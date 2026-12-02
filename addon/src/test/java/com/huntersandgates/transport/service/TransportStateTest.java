@@ -107,9 +107,8 @@ final class TransportStateTest {
         var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
         assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),patient,Purpose.PERSONAL,List.of(out),0,""));
         var ticket=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
-        var restored=TransportCodec.decode(TransportCodec.encode(s));
-        assertEquals(ticket,restored.trip(ticket.id()));
-        assertTrue(restored.trip(ticket.id()).dispatching());
+        assertEquals(ticket,s.trip(ticket.id()));
+        assertTrue(s.trip(ticket.id()).dispatching());
         assertThrows(IllegalArgumentException.class,()->new Route("road/ordinary","hospital",pickup.id(),Mode.TAXI,0,128,2,16,1,
                 ServiceStatus.READY,"proof",List.of()));
     }
@@ -126,15 +125,14 @@ final class TransportStateTest {
         assertEquals(ticket,s.activeMedicalCrew(clinician));
         assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),0,manifest));
         assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),0,"medical_dispatch_v2/invalid"));
-        var restored=TransportCodec.decode(TransportCodec.encode(s));
-        assertEquals(ticket,restored.activeMedicalCrew(clinician));
-        assertTrue(restored.cancel(one,ticket.id(),0));assertNull(restored.activeMedicalCrew(clinician));
-        var next=restored.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),1,manifest);
+        assertEquals(ticket,s.activeMedicalCrew(clinician));
+        assertTrue(s.cancel(one,ticket.id(),0));assertNull(s.activeMedicalCrew(clinician));
+        var next=s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),1,manifest);
         assertEquals(clinician,next.clinician());
-        var legacy=restored.book(UUID.randomUUID(),one,Purpose.EMERGENCY,List.of(out,back),1,TransportState.MEDICAL_DISPATCH);
+        var legacy=s.book(UUID.randomUUID(),one,Purpose.EMERGENCY,List.of(out,back),1,TransportState.MEDICAL_DISPATCH);
         assertTrue(legacy.medicalDispatch());assertNull(legacy.clinician());
     }
-    @Test void savedMedicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration(){
+    @Test void medicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration(){
         var s=new TransportState();
         var out=new Route("road/out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());
         var back=new Route("road/back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of());
@@ -149,7 +147,7 @@ final class TransportStateTest {
         assertTrue(s.arrivePhysical(trip.id(),registration,16));
         s.registerVehicle(new Vehicle(registration,publicOwner,"huntersgates:ambulance","pickup",VehicleStatus.STORED,
                 entity,null,null,-1,0,true,Set.of(),128,100,"{original:1}"));
-        var reopened=TransportCodec.decode(TransportCodec.encode(s));
+        var reopened=s;
         assertEquals(Status.TRANSFER,reopened.trip(trip.id()).status());
         assertEquals(entity,reopened.vehicle(registration).entityId());
         assertEquals("{original:1}",reopened.vehicle(registration).nativeData());

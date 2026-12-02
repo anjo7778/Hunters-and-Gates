@@ -287,6 +287,46 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void medicalDispatchCodecPreservesCrewPrivatePickupAndVehicleThroughBothLegs(GameTestHelper helper){
+        var s=new TransportState();
+        var pickup=new com.huntersandgates.transport.service.MedicalPickup(896,0);
+        String prefix=com.huntersandgates.transport.service.MedicalPickup.ROUTE;
+        var out=new TransportState.Route(prefix+UUID.randomUUID(),"hospital",pickup.id(),TransportState.Mode.TAXI,0,128,2,16,1,
+                TransportState.ServiceStatus.READY,"out-proof",List.of());
+        var back=new TransportState.Route(prefix+UUID.randomUUID(),pickup.id(),"hospital",TransportState.Mode.TAXI,0,128,2,16,1,
+                TransportState.ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        var patient=new TransportState.Actor(TransportState.ActorKind.PLAYER,UUID.randomUUID());
+        var another=new TransportState.Actor(TransportState.ActorKind.PLAYER,UUID.randomUUID());
+        UUID clinician=UUID.randomUUID(),registration=UUID.randomUUID(),entity=UUID.randomUUID();
+        String manifest=TransportState.medicalCrewManifest(clinician);
+        var ticket=s.book(UUID.randomUUID(),patient,TransportState.Purpose.EMERGENCY,List.of(out,back),0,manifest);
+        var restored=com.huntersandgates.transport.service.TransportCodec.decode(com.huntersandgates.transport.service.TransportCodec.encode(s));
+        helper.assertTrue(ticket.equals(restored.trip(ticket.id()))&&ticket.equals(restored.activeMedicalCrew(clinician))
+                &&restored.itinerary("hospital",pickup.id(),0,100,java.util.Set.of(TransportState.Mode.TAXI)).isEmpty(),
+                "The native NBT round trip retains the private pickup and the exact crew reservation");
+        var owner=new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1));
+        restored.registerVehicle(new TransportState.Vehicle(registration,owner,"huntersgates:ambulance","hospital",TransportState.VehicleStatus.STORED,
+                entity,null,null,-1,0,true,java.util.Set.of(),0,100,""));
+        helper.assertTrue(restored.materialize(ticket.id(),registration,0)&&restored.arrivePhysical(ticket.id(),registration,16),
+                "The outbound physical ledger leg reaches transfer");
+        restored.registerVehicle(new TransportState.Vehicle(registration,owner,"huntersgates:ambulance",pickup.id(),TransportState.VehicleStatus.STORED,
+                entity,null,null,-1,0,true,java.util.Set.of(),128,100,"{original:1}"));
+        var reopened=com.huntersandgates.transport.service.TransportCodec.decode(com.huntersandgates.transport.service.TransportCodec.encode(restored));
+        helper.assertTrue(reopened.trip(ticket.id()).status()==TransportState.Status.TRANSFER&&clinician.equals(reopened.trip(ticket.id()).clinician())
+                &&entity.equals(reopened.vehicle(registration).entityId())&&"{original:1}".equals(reopened.vehicle(registration).nativeData()),
+                "The native save retains the same registered ambulance, crew and exact captured components at pickup");
+        helper.assertTrue(reopened.materialize(ticket.id(),registration,16)&&reopened.arrivePhysical(ticket.id(),registration,32)
+                &&!reopened.arrivePhysical(ticket.id(),registration,33)&&reopened.revenue(0)==4&&reopened.refund(patient)==0
+                &&reopened.activeMedicalCrew(clinician)==null,"Two physical ledger legs earn each fare once and release the crew");
+        var legacy=reopened.book(UUID.randomUUID(),another,TransportState.Purpose.EMERGENCY,List.of(out,back),33,TransportState.MEDICAL_DISPATCH);
+        var legacySaved=com.huntersandgates.transport.service.TransportCodec.decode(com.huntersandgates.transport.service.TransportCodec.encode(reopened));
+        helper.assertTrue(legacy.equals(legacySaved.trip(legacy.id()))&&legacySaved.trip(legacy.id()).clinician()==null,
+                "Unstaffed legacy manifests remain readable alongside the new staffed records");
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void ambulanceAdmissionRejectsHealthyAndUnverifiedRequestsWithoutCharging(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var patient=TestHunters.unawakened(helper)){
             var server=fixture.level.getServer();patient.state().golds=1000;

@@ -1,6 +1,8 @@
 package com.huntersandgates.platform;
 
 import com.google.gson.*;
+import com.huntersandgates.families.sans.SansTechniqueRules;
+import com.huntersandgates.policy.PowerMastery;
 import java.io.InputStreamReader;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -18,6 +20,23 @@ class PowerCatalogTest {
         assertEquals(24,data.abilities().get("sans_blaster_wall").steps().getFirst().integer("node_count",0));
         for(var family:data.enabledFamilies())assertTrue(data.abilities().values().stream().filter(a->a.family().equals(family.id())&&a.tier().equals("awakening")).count()>=2);
         assertEquals(data.families().keySet(),FamilyVisuals.all().keySet());
+    }
+    @Test void sansAdditionsKeepTheirExactLevelMasteryAndPlayerScope(){
+        record Gate(int level,PowerMastery mastery){}
+        var gates=java.util.Map.of("sans_bone_lance",new Gate(15,PowerMastery.BEGINNER),
+                "sans_soul_impact",new Gate(35,PowerMastery.INTERMEDIATE),
+                "sans_soul_restoration",new Gate(38,PowerMastery.INTERMEDIATE),
+                "sans_soul_grip",new Gate(41,PowerMastery.ADVANCED),
+                "sans_bone_vortex",new Gate(55,PowerMastery.ADVANCED),
+                "sans_soul_crush",new Gate(55,PowerMastery.ADVANCED));
+        for(var entry:gates.entrySet()){
+            var a=PowerCatalog.get().abilities().get(entry.getKey());
+            assertNotNull(a,entry.getKey());assertEquals("sans",a.family());assertTrue(SansTechniqueRules.playerOnly(a.id()));
+            assertEquals(entry.getValue().level(),SansTechniqueRules.minimumLevel(a.id()),a.id());
+            assertEquals(entry.getValue().mastery(),a.requiredMastery(),a.id());
+        }
+        assertFalse(SansTechniqueRules.playerOnly("bone_barrage"));
+        assertFalse(SansTechniqueRules.playerOnly("shortcut"));
     }
     @Test void supportsTwoHundredFamiliesWithoutJavaEnums(){
         var data=catalog();var families=data.getAsJsonArray("families");

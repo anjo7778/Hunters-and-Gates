@@ -6,6 +6,22 @@ Full-family acceptance: **pending**. Preserved registration, starter or componen
 evidence does not establish complete moveset, mastery, Transcendence, Authority,
 fusion, balance or performance acceptance. Keep unverified content explicit.
 
+## Current local integration — 2026-12-02
+
+Source `f61ff9cff119f035f1fce68c9b8e011cc14961cc` contains **43 registered Sans
+abilities** (42 ordinary techniques plus Sans Authority), including the six
+[additional techniques](../../../docs/SANS_TECHNIQUE_EXPANSION.md). The
+[Colossus integration](../../../docs/SANS_COLOSSUS_COMBAT_CORE.md) combines the
+earned three-slot roster with the owner management menu; those slots are
+instances of the same Colossus ability.
+
+The full-pack Java 21 build and all source sets compiled. All 234 JVM tests,
+489 required Minecraft GameTests, 178 Python tests and generated-content checks
+passed locally. Current menu packet exchange, rendered GUI, natural mastery
+challenge playthrough and full-family acceptance remain pending. Earlier
+rendered receipts below apply only to their recorded source. No remote push,
+release or installed-instance update is claimed by this local checkpoint.
+
 ## Osteoforge request and updated staff choice
 
 The lead is investigating Osteoforge (Bone Arsenal) under

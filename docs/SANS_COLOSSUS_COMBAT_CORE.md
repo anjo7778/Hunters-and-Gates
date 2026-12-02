@@ -1,4 +1,31 @@
-# Sans Colossus combat core — component checkpoint
+# Sans Colossus combat core — integration status and checkpoint history
+
+## Current integration status — 2026-12-02
+
+Local integration source `f61ff9cff119f035f1fce68c9b8e011cc14961cc` combines
+the registered native Colossus, earned three-slot roster, owner management menu,
+and six additional Sans techniques. Sans has 43 registered abilities; the
+three Colossus slots are instances of one ability. The management screen has
+four pages: Roster, Orders, Attacks and Recovery.
+
+On that source, the full-pack Java 21 Gradle build, production/GameTest/client-test
+compilation, **234 JVM tests**, and **489 required Minecraft GameTests** passed.
+The native suite includes paid roster snapshot/selection, independent health,
+selected-source Hold/Dismiss, no redirection after dismissal, and preservation
+of unknown saved data. All **178 Python tests** and generated-content verification
+also passed; the generated catalogue contains 74 families and 296 abilities.
+
+Actual management-menu packet exchange and rendered GUI interaction remain
+unverified on this combined source. Full natural mastery-challenge playthrough,
+multi-body rendered acceptance, final balance and release/Test Studio promotion
+remain pending. The verified work is local; no remote update is claimed.
+
+Earlier checkpoints below record the state at each original implementation
+stage. Their one-body limits, unregistered components, separate branches and
+pending local compilation describe those stages, not the current integration.
+Checkpoint ten and the current verification receipt supersede those statuses.
+
+## First implementation checkpoint — historical
 
 This PR adds a dependency-free Java 21 combat scheduler, not a registered Minecraft summon or a completed Colossus. It is scoped to the Sans lead branch. The existing shared wolf/stag summon bodies and family extension controllers have finite lifetimes; the latter also have a four-block registration bound. Do not reuse those finite lifetimes for a sustained dragon or weaken the bounds of unrelated families.
 
@@ -82,6 +109,54 @@ Proposed certificate objectives: first, 60 actual paid combat seconds plus 10 co
 
 Local Java 21 actual checks: 5,211 roster/certificate checks and 3,665 original combat-controller checks passed; exact committed roster, mastery and checks blobs bd0eb4bbfd34cc54f5deaa802c7c6efe3e943572, 7f7b24a9a5c0dfdf741e803bd3f1d5afc40443a8, 5e1a8d4fc0e48ada007a870c237d92393cd76976; changed combat controller blob 94b175ef3cc4eb73ee327bfb0b71a56138113a21. Native multi-body GameTest uses a restored earned-certificate save fixture, not manufactured runtime payment. Full native challenge playthrough, menu integration, save/rejoin and actual multi-body rendered acceptance remain unverified. No release or Test Studio changes.
 
-## Combined roster and owner menu integration candidate
+## Tenth checkpoint — management of the earned roster
 
-The verified menu and earned roster source are now reconciled on the powers development branch candidate. The menu reads the selected live slot's saved health rather than slot 1 unconditionally, reports the actual slot/earned limit, and offers Next active slot when multiple sources are active. Target-bearing requests include the exact native lease-anchor UUID from the last server snapshot; a missing, stale or changed selection is denied before any order or payment. Slot selection and all attacks still resolve through the owner session; no client-supplied damage, actor or coordinates are accepted. Global recovery preferences retain the original Apply/Revert and stale-baseline checks. The menu protocol is version 2 in this unreleased development candidate. Full combined native/client verification, actual menu interaction and genuinely earned multi-body progression remain required.
+The management and mastery sources are reconciled. `/huntercolossus menu` now
+shows a Roster page with the three stable slots, each slot's own saved health and
+live phase, the earned simultaneous capacity, and the server-owned selection.
+Earned dormant slots can be inspected; locked slots cannot be selected. Orders,
+aimed attacks, riding and dismissal use only the selected active paid source.
+A dormant selection does not silently redirect commands to a sibling. Recovery
+preferences retain their existing owner-wide scope and are labeled as shared.
+
+Menu protocol version 2 sends exactly three bounded display records. The
+server remembers the selected slot and source UUID it last showed, and refuses
+an order if external selection, dismissal or replacement changed that source.
+Client packets cannot supply a target/source UUID, arbitrary slot index, health, capacity,
+damage or payment. Existing menu tokens, sequence/rate checks, settings baseline,
+owner/eligibility checks and the native anchor's execution/payment checks remain
+in force. Opening or selecting a roster slot grants no summon or certificate.
+
+Actual local Java 21 compilation and execution: **4,096 menu protocol checks
+passed**, including source replacement, stale selection, dormant targets,
+capacity/order/health bounds and the existing replay/expiry cases. The native
+paid multi-body fixture now additionally checks the roster snapshot, locked
+selection, independent third-source Hold/Dismiss, no redirect after dismissal,
+unchanged native mana and preservation of an unknown save version. Those new
+Minecraft assertions passed in the combined 489-test run at the source recorded
+above. Actual menu packets and rendered GUI interaction remain unverified;
+current client acceptance is required before release. No release pins or Test
+Studio instance are changed.
+
+### Combined verification commands
+
+Run with Java 21, Gradle 9.2.1 and the hash-pinned full-pack dependencies:
+
+```text
+# From addon/; the local run used an isolated populated Gradle cache and --offline.
+gradle --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava runGameTestServer
+# From the repository root.
+python -m unittest discover -s tests -v
+python tools/family_content.py generate --check
+```
+
+The JVM XML reports 234 tests with zero failures, errors or skips. The fresh
+`addon/build/gametest-world/gametest-results.xml` contains 489 cases with zero
+failures or errors; the server reported all 489 required tests passed. Generated
+content verification reported no changed outputs. The rendered client was not
+run locally because this environment has no Xvfb display runner; hosted or
+interactive client verification must still exercise the current source.
+
+## Combined lead integration candidate
+
+The three-slot menu and six native level-gated techniques from the independently compiled and locally verified #69 checkpoint are retained, including all native selection/health/cleanup assertions. This incorporates the earlier independent owner-menu and mastery integration by retaining its explicit stale-source protection: protocol 3 echoes the exact viewed slot and source UUID from the last server snapshot. Combat/dismiss requests require both that snapshot match and the existing current native selection match; a stale response or dormant slot cannot redirect a command. Noncombat selection and global recovery requests carry no source. The read-only Osteoforge/Job Change/Trial of Judgment foundations from #66 and Eye of Judgment contribution are also staged in this candidate; no new weapon equip, job assignment or Authority grant is enabled. Fresh combined native, optional-dependency, rendered-client and menu interaction evidence is required before promotion. The original development branches and active pack pin are unchanged.

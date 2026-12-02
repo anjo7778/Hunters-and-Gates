@@ -130,7 +130,7 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
         if(renewal.rebuilding())return "Reconstructing";
         return body==null?"Summoning":body.menuPhase();
     }
-    boolean menuOrdersAvailable(){return combatReady()&&leaseValid();}
+    boolean menuOrdersAvailable(){return !closing&&!renewal.rebuilding()&&body!=null&&body.menuReady();}
     public boolean command(ServerPlayer requester,ColossusCombatController.Command next,LivingEntity target,Vec3 location){
         if(execution==null||requester!=execution.actor()||runtime==null||body==null||closing||!leaseValid()
                 ||!execution.level().getServer().isSameThread())return false;

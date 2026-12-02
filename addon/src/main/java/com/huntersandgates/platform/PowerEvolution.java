@@ -10,10 +10,21 @@ public final class PowerEvolution {
     public static final int AUTHORITY_NATIVE_LEVEL=100;
     private PowerEvolution() {}
     public static boolean playerOnly(PowerCatalog.Ability ability){
-        return ability!=null&&com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id());
+        return ability!=null&&(com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id())
+                ||ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()));
+    }
+    public static int minimumLevel(PowerCatalog.Ability ability){
+        if(ability==null)return 1;
+        if(ability.tier().equals("authority"))return AUTHORITY_NATIVE_LEVEL;
+        if(com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id()))return 50;
+        return com.huntersandgates.families.sans.SansTechniqueRules.minimumLevel(ability.id());
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        if(ability.family().equals("sans")&&com.huntersandgates.families.sans.SansTechniqueRules.playerOnly(ability.id()))
+            return actor instanceof ServerPlayer&&com.huntersandgates.families.sans.SansTechniqueRules.eligible(
+                    ability.id(),true,NativeHunterAccess.level(actor),
+                    com.huntersandgates.progression.PowerProgression.earned(actor,"sans").ordinal(),ability.requiredMastery().ordinal());
         if(playerOnly(ability))return actor instanceof ServerPlayer
                 &&com.huntersandgates.families.sans.ColossusSkillRules.eligible(true,NativeHunterAccess.level(actor),
                 com.huntersandgates.progression.PowerProgression.earned(actor,"sans").ordinal()

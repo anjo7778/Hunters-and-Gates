@@ -22,11 +22,11 @@ public final class ColossusRenewalCommands {
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         var command=Commands.literal("huntercolossus").executes(c->status(c.getSource()));
         command.then(Commands.literal("status").executes(c->status(c.getSource())));
-        command.then(Commands.literal("menu").executes(c->openMenu(c.getSource())));
         command.then(Commands.literal("select").then(Commands.argument("slot",IntegerArgumentType.integer(1,3)).executes(c->{
             int slot=IntegerArgumentType.getInteger(c,"slot");
             return result(c.getSource(),ColossusSessions.select(c.getSource().getPlayerOrException(),slot-1),"Selected Colossus "+slot);
         })));
+        command.then(Commands.literal("menu").executes(c->openMenu(c.getSource())));
         command.then(Commands.literal("repair").then(Commands.argument("enabled",BoolArgumentType.bool()).executes(c->
                 edit(c.getSource(),s->new Settings(BoolArgumentType.getBool(c,"enabled"),s.rebuild(),s.reserve(),s.priority(),s.beam())))));
         command.then(Commands.literal("reconstruct").then(Commands.argument("enabled",BoolArgumentType.bool()).executes(c->

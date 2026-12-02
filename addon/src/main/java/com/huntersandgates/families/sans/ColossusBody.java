@@ -135,7 +135,7 @@ public final class ColossusBody extends PathfinderMob {
         mountRequested=true;
         try{return owner.startRiding(this);}finally{mountRequested=false;}
     }
-    boolean menuReady(){return combatReady();}
+    boolean menuReady(){return live()&&level().getGameTime()>=assemblyUntil;}
     String menuPhase(){return level().getGameTime()<assemblyUntil?"Assembling":command.name().toLowerCase(Locale.ROOT);}
     boolean changeCommand(ColossusCombatController.Command next,LivingEntity target,Vec3 location){
         if(!live()||next==null||level().getGameTime()<assemblyUntil)return false;

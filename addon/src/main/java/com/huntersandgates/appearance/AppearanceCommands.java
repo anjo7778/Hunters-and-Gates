@@ -42,6 +42,17 @@ public final class AppearanceCommands {
                         .then(Commands.argument("percent", IntegerArgumentType.integer(10, 100))
                                 .executes(context -> apply(context.getSource(), previous ->
                                         previous.withIntensity(IntegerArgumentType.getInteger(context, "percent") / 100.0)))))
+                .then(Commands.literal("eye")
+                        .then(Commands.literal("mode")
+                                .then(Commands.argument("mode",StringArgumentType.word())
+                                        .suggests((context,builder)->SharedSuggestionProvider.suggest(SansEyeSettings.Mode.ids(),builder))
+                                        .executes(context->applyEye(context.getSource(),old->old.withMode(
+                                                SansEyeSettings.Mode.byId(StringArgumentType.getString(context,"mode")))))))
+                        .then(Commands.literal("side")
+                                .then(Commands.argument("side",StringArgumentType.word())
+                                        .suggests((context,builder)->SharedSuggestionProvider.suggest(SansEyeSettings.Side.ids(),builder))
+                                        .executes(context->applyEye(context.getSource(),old->old.withSide(
+                                                SansEyeSettings.Side.byId(StringArgumentType.getString(context,"side"))))))))
                 .then(Commands.literal("reset").executes(context -> apply(context.getSource(), previous -> SansAppearance.CLASSIC))));
     }
 
@@ -51,6 +62,8 @@ public final class AppearanceCommands {
         success(source, "/hunterappearance color <channel> <RRGGBB> (or quoted \"#RRGGBB\")");
         success(source, "/hunterappearance intensity <10-100> | /hunterappearance reset");
         success(source, "/hunterappearance edit opens the cosmetic editor on a compatible client.");
+        success(source, "/hunterappearance eye mode <progressive|cast_only|combat_only|always_on|off>");
+        success(source, "/hunterappearance eye side <left|right>");
         success(source, "Saved settings apply to newly summoned Sans bones and blasters.");
         return 1;
     }
@@ -78,6 +91,8 @@ public final class AppearanceCommands {
             return fail(source, "Saved appearance version is not recognized; original data preserved.");
         }
         SansAppearance appearance = AppearanceProfiles.saved(player);
+        var eye=AppearanceProfiles.eyeSettings(player);
+        success(source,"Eye of Judgment: "+eye.mode().id()+" | Side: "+eye.side().id());
         success(source, "Sans appearance: " + appearance.presetId() + " | Intensity: "
                 + Math.round(appearance.intensity() * 100) + "%");
         success(source, SansAppearance.Channel.ids().stream()
@@ -95,6 +110,17 @@ public final class AppearanceCommands {
             return 1;
         } catch (IllegalArgumentException | IllegalStateException invalid) {
             return fail(source, invalid.getMessage());
+        }
+    }
+
+    private static int applyEye(CommandSourceStack source, UnaryOperator<SansEyeSettings> edit) throws CommandSyntaxException {
+        ServerPlayer player=source.getPlayerOrException();
+        try {
+            SansEyeSettings next=AppearanceProfiles.changeEye(player,edit);
+            success(source,"Saved Eye of Judgment: "+next.mode().id()+" | Side: "+next.side().id()+".");
+            return 1;
+        } catch(IllegalArgumentException|IllegalStateException invalid){
+            return fail(source,invalid.getMessage());
         }
     }
 

@@ -53,7 +53,10 @@ public final class SpotlightPosterArt {
 
     /** Full original Unicode name stays in item lore; map lettering has a bounded fallback. */
     public static String shortName(String name) {
-        if(name==null)return "HUNTER";
+        return shortLabel(name,"HUNTER");
+    }
+    static String shortLabel(String name,String fallback) {
+        if(name==null)return fallback;
         String normalized=Normalizer.normalize(name,Normalizer.Form.NFKD).toUpperCase(Locale.ROOT);
         StringBuilder result=new StringBuilder();
         normalized.codePoints().forEach(cp->{
@@ -63,11 +66,11 @@ public final class SpotlightPosterArt {
             result.append(cp<128&&ALPHABET.indexOf(cp)>=0?(char)cp:'?');
         });
         String plain=result.toString().strip();
-        if(plain.isEmpty()||plain.chars().noneMatch(Character::isLetterOrDigit))return "HUNTER";
+        if(plain.isEmpty()||plain.chars().noneMatch(Character::isLetterOrDigit))return fallback;
         return plain.length()>14?plain.substring(0,11)+"...":plain;
     }
     private static int width(String text,int scale){return (text.length()*4-1)*scale;}
-    private static void centered(byte[] pixels,String text,int y,int scale,byte color){
+    static void centered(byte[] pixels,String text,int y,int scale,byte color){
         text(pixels,text,(SIZE-width(text,scale))/2,y,scale,color);
     }
     private static void text(byte[] pixels,String value,int x,int y,int scale,byte color){
@@ -79,7 +82,7 @@ public final class SpotlightPosterArt {
                     rect(pixels,x+(i*4+col)*scale,y+row*scale,scale,scale,color);
         }
     }
-    private static void rect(byte[] pixels,int x,int y,int w,int h,byte color){
+    static void rect(byte[] pixels,int x,int y,int w,int h,byte color){
         if(x<0||y<0||w<0||h<0||x+w>SIZE||y+h>SIZE)throw new IllegalArgumentException("Poster geometry exceeds map");
         for(int row=y;row<y+h;row++)Arrays.fill(pixels,row*SIZE+x,row*SIZE+x+w,color);
     }

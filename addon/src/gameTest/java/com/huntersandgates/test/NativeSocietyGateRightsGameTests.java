@@ -378,6 +378,24 @@ public final class NativeSocietyGateRightsGameTests {
                 helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok()
                                 &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
                         "Replay cannot create another poster without a new work appointment");
+                var guild=f.guild(customer);
+                var notice=com.huntersandgates.immersion.GuildPublicityService.localNotice(viewer,f.data,services,guild.id);
+                helper.assertTrue(notice!=null&&!notice.regional()&&notice.id().equals(guild.id),
+                        "Actual guild and registered home region authorize a public directory notice");
+                helper.assertTrue(!com.huntersandgates.immersion.GuildPublicityService.print(viewer,guild.id).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
+                        "Guild notices share the same reporter daily receipt as other merchandise");
+                f.cycle(f.cycle()+1);
+                helper.assertTrue(!com.huntersandgates.immersion.GuildPublicityService.print(viewer,UUID.randomUUID()).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
+                        "Unknown guild cannot consume materials or manufacture a notice");
+                helper.assertTrue(com.huntersandgates.immersion.GuildPublicityService.print(viewer,guild.id).ok(),
+                        "Next work day permits a material-backed guild-directory poster");
+                var noticeId=viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.MAP_ID);
+                var noticeMap=noticeId==null?null:viewer.serverLevel().getMapData(noticeId);
+                helper.assertTrue(noticeMap!=null&&noticeMap.locked&&!noticeId.equals(mapId)
+                                &&viewer.getOffhandItem().isEmpty()&&life.person(reporter.hunterId).workDays()==4,
+                        "A new locked native map has distinct ID and consumes exactly one actual map and ink");
             }finally{
                 if(body!=null)body.discard();
                 f.data.allHunterProfiles().remove(subject);

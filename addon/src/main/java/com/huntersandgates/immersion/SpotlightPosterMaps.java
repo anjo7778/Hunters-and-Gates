@@ -35,20 +35,30 @@ final class SpotlightPosterMaps {
             case "A","S" -> MapColor.GOLD;
             default -> MapColor.COLOR_PURPLE;
         };
-        MapColor[] colors={MapColor.COLOR_BLACK,MapColor.DEEPSLATE,MapColor.QUARTZ,accent,MapColor.COLOR_LIGHT_GRAY};
+        return prepareImage(level,pixels,
+                new MapColor[]{MapColor.COLOR_BLACK,MapColor.DEEPSLATE,MapColor.QUARTZ,accent,MapColor.COLOR_LIGHT_GRAY},
+                "Hunter poster: "+feature.name(),List.of(
+                        Component.literal("Public rank at printing: "+feature.rank()),
+                        Component.literal(counts.summary()),
+                        Component.literal("Society day "+cycle+" | historical print"),
+                        Component.literal("Symbolic illustration; place in an item frame"),
+                        Component.literal("Not a license, current assessment or endorsement")));
+    }
+
+    /** Shared native map preparation, with strict bounded artwork and no map ID allocation yet. */
+    static Prepared prepareImage(ServerLevel level,byte[] pixels,MapColor[] colors,String name,List<Component> lore) {
+        if(pixels.length!=SpotlightPosterArt.SIZE*SpotlightPosterArt.SIZE||colors.length!=5)
+            throw new IllegalArgumentException("Invalid poster dimensions or palette");
+        for(byte pixel:pixels)if(pixel<0||pixel>=colors.length)
+            throw new IllegalArgumentException("Invalid poster palette index");
         byte[] packed=new byte[colors.length];
         for(int i=0;i<colors.length;i++)packed[i]=colors[i].getPackedId(MapColor.Brightness.HIGH);
         var data=MapItemSavedData.createFresh(0,0,(byte)0,false,false,level.dimension()).locked();
         for(int y=0;y<SpotlightPosterArt.SIZE;y++)for(int x=0;x<SpotlightPosterArt.SIZE;x++)
             data.setColor(x,y,packed[pixels[y*SpotlightPosterArt.SIZE+x]]);
         var item=new ItemStack(Items.FILLED_MAP);
-        item.set(DataComponents.CUSTOM_NAME,Component.literal("Hunter poster: "+feature.name()));
-        item.set(DataComponents.LORE,new ItemLore(List.of(
-                Component.literal("Public rank at printing: "+feature.rank()),
-                Component.literal(counts.summary()),
-                Component.literal("Society day "+cycle+" | historical print"),
-                Component.literal("Symbolic illustration; place in an item frame"),
-                Component.literal("Not a license, current assessment or endorsement"))));
+        item.set(DataComponents.CUSTOM_NAME,Component.literal(name));
+        item.set(DataComponents.LORE,new ItemLore(List.copyOf(lore)));
         return new Prepared(data,item);
     }
 }

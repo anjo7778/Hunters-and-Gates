@@ -640,3 +640,27 @@ assertions. These are code changes and test fixtures, not verified native result
   actual NPC skin portraits, merchant purchasing, guild advertising or
   commercial ad scheduling. The prior head's three workflows were still
   queued/pending at inspection. No active pack, Phase 4 or food changes.
+
+## Twenty-second development batch: guild recruitment notices
+
+- Adds public, dated guild-directory notices to the existing guild overview.
+  A real native guild must have a recorded home region or an actually funded
+  local regional office processed on the current society day and still lawful
+  under the existing travel policy. No assumed openings, promise of salary,
+  guild-issued endorsement, hidden member data, or new recruitment owner.
+- Artwork uses the stable native guild crest motif, palette and display code,
+  bounded name, local region, home/office description and print date. The
+  native item retains the full bounded Unicode labels. Existing local reporters
+  print for any visitor using one actual blank map and one ink sac; the shared
+  daily work checkpoint prevents a second edition from bypassing capacity.
+  Reuses the existing native locked-map storage and standard item frames.
+- Compiled the exact pure artwork source and shared typography with Java 21;
+  23,060 standalone checks passed across all crest families, names and dates,
+  including existing spotlight layout regression. Verified the two exact Git
+  source blobs. Added unit and native fixture coverage for shared appointments,
+  missing guild rejection and actual locked-map creation. Native compilation,
+  real printing, office funding transition and rendered placement tests remain
+  unverified. No automatic city placement, NPC purchasing or actual recruitment
+  contract changes. Prior head had a running compatibility workflow and pending
+  addon workflows when inspected; no passing result is claimed. No food,
+  Phase 4 or live pack changes.

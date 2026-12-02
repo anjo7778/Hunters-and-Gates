@@ -110,6 +110,10 @@ public final class SocietyPortal {
             case "contract_cancel": return outcome(CommerceService.cancelContract(viewer, data, state.commerce(), uuid(target)));
             case "branch_open": return outcome(GuildOrganizationService.openBranch(viewer, data, state.commerce(), uuid(target), chosenCountry(viewer, value)));
             case "guild_sponsor": return outcome(CommerceService.requestGuildSponsorship(viewer, data, state.commerce(), uuid(target)));
+            case "guild_notice": {
+                var result = com.huntersandgates.immersion.GuildPublicityService.print(viewer,uuid(target));
+                return new Outcome(result.ok(),result.message());
+            }
             case "guild_banner": {
                 var result = com.huntersandgates.immersion.GuildBrandingService.decorate(viewer,uuid(target));
                 return new Outcome(result.ok(),result.message());
@@ -353,6 +357,9 @@ public final class SocietyPortal {
                     var crest = com.huntersandgates.immersion.GuildCrest.of(organization.guildId());
                     if (com.huntersandgates.immersion.GuildBrandingService.isMember(viewer,organization.guildId()))
                         guildActions.add(action("guild_banner","Decorate banner","Main hand: one blank banner. Off hand: two matching dyes. "+crest.materials()+"."));
+                    if (guildActions.size()<4 && com.huntersandgates.immersion.GuildPublicityService.localNotice(
+                            viewer,data,state,organization.guildId())!=null)
+                        guildActions.add(action("guild_notice","Print guild notice","One empty map and ink sac. Meet a local reporter. Dated directory notice, not a recruitment contract."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
                             List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
                                     organization.branches().size() + " regional recruitment offices",crest.description()), guildActions));

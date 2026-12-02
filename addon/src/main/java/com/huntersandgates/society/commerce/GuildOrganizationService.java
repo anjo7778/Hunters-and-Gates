@@ -133,6 +133,21 @@ public final class GuildOrganizationService {
         }return false;
     }
 
+    /** A public notice may describe only a currently funded and lawful regional office.
+     * Does not promise an open recruitment offer or authorize a new contract. */
+    public static boolean currentFundedOffice(MinecraftServer server,HunterSocietySavedData data,
+                                              CommerceState commerce,UUID guildId,int country,long cycle){
+        if(server==null||!server.isSameThread()||data==null||commerce==null||guildId==null||cycle<0)return false;
+        CountryState countries=countries(server);
+        if(countries==null||country<0||country>=countries.countries().size())return false;
+        Integer home=countries.guildCountry(guildId);
+        GuildData guild=GuildSavedData.get(server.overworld()).getGuild(guildId);
+        var organization=commerce.organizations.organization(guildId);
+        if(home==null||home==country||guild==null||organization==null||!lawful(countries,home,country))return false;
+        return organization.branches().stream().anyMatch(branch->branch.country==country
+                &&branch.funded()&&branch.lastWorkCycle()==cycle);
+    }
+
     public static List<OrganizationView> views(ServerPlayer player,HunterSocietySavedData data,CommerceState commerce){
         CountryState countries=countries(player.server);GuildSavedData guilds=GuildSavedData.get(player.server.overworld());List<OrganizationView> rows=new ArrayList<>();
         for(Organization org:commerce.organizations.organizations.values()){

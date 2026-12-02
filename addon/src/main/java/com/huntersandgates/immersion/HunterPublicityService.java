@@ -2,10 +2,12 @@ package com.huntersandgates.immersion;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.tournament.TournamentService;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -86,10 +88,7 @@ public final class HunterPublicityService {
     }
 
     public static ProfessionDutyService.Result print(ServerPlayer viewer,UUID subject,Edition edition) {
-        if(viewer==null||subject==null||edition==null||viewer.getServer()==null
-                ||!viewer.getServer().isSameThread()||!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
-                ||!viewer.level().dimension().equals(Level.OVERWORLD)||viewer.getLastDamageSource()!=null
-                ||viewer.getPersistentData().hasUUID("hs_active_gate")||TournamentService.protectedEntity(viewer))
+        if(subject==null||edition==null||!canVisitReporter(viewer))
             return no("Visit a reporter outside combat and protected events.");
         var server=viewer.getServer();
         var data=SocietyServices.nativeData(server);
@@ -115,19 +114,7 @@ public final class HunterPublicityService {
             }+" in the main hand and a plain ink sac in the off hand.");
         var countries=CountryServer.data(server);
         int country=countries.state().countryAt(viewer.getX(),viewer.getZ());
-        // Use an actual available reporter's existing daily professional work
-        // checkpoint. No extra salary, cash, progression or publisher ledger.
-        var reporter=viewer.level().getEntitiesOfClass(HunterEntity.class,viewer.getBoundingBox().inflate(8),
-                body->body.isAlive()&&!body.isRemoved()&&body.getLastDamageSource()==null&&!body.isOnFire()
-                        &&viewer.distanceToSqr(body)<=64&&viewer.hasLineOfSight(body))
-                .stream().filter(HunterPresenceManager::isSocietyCombatant)
-                .map(body->HunterPresenceManager.profileFor(data,body)).filter(java.util.Objects::nonNull)
-                .filter(p->ProfessionDutyService.publicDuty(services,p.hunterId)==ProfessionDutyService.Duty.PUBLIC_NEWS
-                        &&services.life().canRecordProfessionalWork(p.hunterId,cycle))
-                .filter(p->{var body=ProfessionDutyService.availableBody(server,data,p,country);
-                    return body!=null&&body.getLastDamageSource()==null&&!body.isOnFire()
-                            &&viewer.distanceToSqr(body)<=64&&viewer.hasLineOfSight(body);})
-                .min(Comparator.comparing(p->p.hunterId)).orElse(null);
+        var reporter=availableReporter(viewer,data,services,country,cycle);
         if(reporter==null)return no("Meet an available local reporter with an unused work appointment today.");
         // Prepare before changing material inputs or allocating a native map ID.
         var poster=edition==Edition.POSTER?SpotlightPosterMaps.prepare(viewer.serverLevel(),feature,cycle):null;
@@ -145,6 +132,32 @@ public final class HunterPublicityService {
                     case CARD -> "a Hunter collector card";
                     case POSTER -> "an illustrated Hunter poster";
                 }+". Materials consumed; historical souvenir only.");
+    }
+
+    static boolean canVisitReporter(ServerPlayer viewer) {
+        return viewer!=null&&viewer.getServer()!=null&&viewer.getServer().isSameThread()
+                &&viewer.isAlive()&&!viewer.isRemoved()&&!viewer.isSpectator()
+                &&viewer.level().dimension().equals(Level.OVERWORLD)&&viewer.getLastDamageSource()==null
+                &&!viewer.getPersistentData().hasUUID("hs_active_gate")&&!TournamentService.protectedEntity(viewer);
+    }
+
+    /** Shared daily work and physical presence check for all native print editions. */
+    static SocietyHunterProfile availableReporter(ServerPlayer viewer,HunterSocietySavedData data,
+            SocietyServicesState services,int country,long cycle) {
+        if(!canVisitReporter(viewer)||services==null||country<0)return null;
+        // Use an actual available reporter's existing daily professional work
+        // checkpoint. No extra salary, cash, progression or publisher ledger.
+        return viewer.level().getEntitiesOfClass(HunterEntity.class,viewer.getBoundingBox().inflate(8),
+                body->body.isAlive()&&!body.isRemoved()&&body.getLastDamageSource()==null&&!body.isOnFire()
+                        &&viewer.distanceToSqr(body)<=64&&viewer.hasLineOfSight(body))
+                .stream().filter(HunterPresenceManager::isSocietyCombatant)
+                .map(body->HunterPresenceManager.profileFor(data,body)).filter(java.util.Objects::nonNull)
+                .filter(p->ProfessionDutyService.publicDuty(services,p.hunterId)==ProfessionDutyService.Duty.PUBLIC_NEWS
+                        &&services.life().canRecordProfessionalWork(p.hunterId,cycle))
+                .filter(p->{var body=ProfessionDutyService.availableBody(server,data,p,country);
+                    return body!=null&&body.getLastDamageSource()==null&&!body.isOnFire()
+                            &&viewer.distanceToSqr(body)<=64&&viewer.hasLineOfSight(body);})
+                .min(Comparator.comparing(p->p.hunterId)).orElse(null);
     }
 
     private static ItemStack create(Feature feature,long cycle,Edition edition) {

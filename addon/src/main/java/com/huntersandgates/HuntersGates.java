@@ -20,6 +20,7 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
+        com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
         com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);

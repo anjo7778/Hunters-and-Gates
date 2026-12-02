@@ -60,6 +60,12 @@ final class CityFixtureWatchdog implements AutoCloseable {
     }
 
     long beginStep(String name, long startedAt) { return deadlines.beginStep(name, startedAt); }
+    long beginNativeStep(String name,long startedAt){return deadlines.beginNativeStep(name,startedAt);}
+    boolean nativeProgress(long token,long entry,long limit,long current,long observedAt){
+        boolean accepted=deadlines.nativeProgress(token,entry,limit,current,observedAt,System.nanoTime());
+        if(!accepted)LockSupport.unpark(monitor);
+        return accepted;
+    }
     boolean completeStep(long token) {
         boolean completed = deadlines.completeStep(token, System.nanoTime());
         if (!completed) LockSupport.unpark(monitor);
@@ -223,12 +229,13 @@ final class CityFixtureWatchdog implements AutoCloseable {
     }
 
     enum Phase { ACTIVE, FINISHED, TIMED_OUT }
-    record State(long sequence, String step, long stepStart, Phase phase, Timeout timeout) {}
+    record NativeClock(long entry,long limit,long current) {}
+    record State(long sequence, String step, long stepStart, Phase phase, Timeout timeout,NativeClock nativeClock) {}
     record Timeout(long sequence, String step, String reason, long stepElapsed, long totalElapsed) {}
 
     /** Pure atomic state machine, also exercised by the separate JVM checks. */
     static final class Deadlines {
-        private final AtomicReference<State> state = new AtomicReference<>(new State(0, "", 0, Phase.ACTIVE, null));
+        private final AtomicReference<State> state = new AtomicReference<>(new State(0, "", 0, Phase.ACTIVE, null,null));
         private final long totalStart;
         private final long totalLimit;
         private final long stepLimit;
@@ -238,38 +245,68 @@ final class CityFixtureWatchdog implements AutoCloseable {
         }
         State snapshot() { return state.get(); }
         long beginStep(String name, long now) {
+            return begin(name,now,false);
+        }
+        long beginNativeStep(String name,long now){return begin(name,now,true);}
+        private long begin(String name,long now,boolean nativeWait){
             String safe = name.replaceAll("[^A-Za-z0-9 _./:,-]", "?");
             safe = safe.substring(0, Math.min(safe.length(), 160));
             while (true) {
                 State previous = state.get();
                 if (previous.phase() != Phase.ACTIVE) return -1;
                 if (expire(previous, now) != null) return -1;
-                State next = new State(previous.sequence() + 1, safe, now, Phase.ACTIVE, null);
+                State next = new State(previous.sequence() + 1, safe, now, Phase.ACTIVE, null,
+                        nativeWait?new NativeClock(-1,-1,-1):null);
                 if (state.compareAndSet(previous, next)) return next.sequence();
+            }
+        }
+        /** Refresh only on an observed native clock advance for this exact step.
+         * Equal observations and late callbacks cannot extend a stalled step. */
+        boolean nativeProgress(long token,long entry,long limit,long current,long now){
+            return nativeProgress(token,entry,limit,current,now,now);
+        }
+        boolean nativeProgress(long token,long entry,long limit,long current,long observedAt,long now){
+            if(entry<0||limit<=entry||current<entry||(current-entry)%50!=0)
+                throw new IllegalArgumentException("Invalid native clock observation");
+            while(true){
+                State previous=state.get();
+                if(previous.phase()!=Phase.ACTIVE||previous.sequence()!=token||previous.nativeClock()==null||previous.step().isEmpty())return false;
+                if(expire(previous,now)!=null)return false;
+                if(observedAt>now||observedAt<previous.stepStart())throw new IllegalArgumentException("Stale or future native observation time");
+                var old=previous.nativeClock();
+                if(old.entry()>=0&&(entry!=old.entry()||limit!=old.limit()||current<old.current()))
+                    throw new IllegalArgumentException("Native wait identity, deadline or clock changed");
+                if(old.entry()>=0&&current==old.current())return true;
+                long progressedAt=old.entry()>=0&&current>old.current()?observedAt:previous.stepStart();
+                State next=new State(token,previous.step(),progressedAt,Phase.ACTIVE,null,new NativeClock(entry,limit,current));
+                if(state.compareAndSet(previous,next))return expire(next,now)==null;
             }
         }
         boolean completeStep(long token, long now) {
             State previous = state.get();
             return previous.phase() == Phase.ACTIVE && previous.sequence() == token && !previous.step().isEmpty()
                     && expire(previous, now) == null
-                    && state.compareAndSet(previous, new State(token, "", 0, Phase.ACTIVE, null));
+                    && (previous.nativeClock()==null||previous.nativeClock().entry()>=0)
+                    && state.compareAndSet(previous, new State(token, "", 0, Phase.ACTIVE, null,null));
         }
         boolean finish(long now) {
             while (true) {
                 State previous = state.get();
                 if (previous.phase() != Phase.ACTIVE) return previous.phase() == Phase.FINISHED;
                 if (expire(previous, now) != null) return false;
-                if (state.compareAndSet(previous, new State(previous.sequence(), previous.step(), previous.stepStart(), Phase.FINISHED, null))) return true;
+                if (state.compareAndSet(previous, new State(previous.sequence(), previous.step(), previous.stepStart(), Phase.FINISHED, null,previous.nativeClock()))) return true;
             }
         }
         Timeout expire(State observed, long now) {
             if (observed.phase() != Phase.ACTIVE) return null;
             long totalElapsed = now - totalStart;
             long stepElapsed = observed.step().isEmpty() ? 0 : now - observed.stepStart();
-            String reason = totalElapsed > totalLimit ? "total" : !observed.step().isEmpty() && stepElapsed > stepLimit ? "step" : null;
+            String reason = totalElapsed > totalLimit ? "total"
+                    : observed.nativeClock()!=null&&observed.nativeClock().entry()>=0&&observed.nativeClock().current()>observed.nativeClock().limit()?"native-schedule"
+                    : !observed.step().isEmpty() && stepElapsed > stepLimit ? observed.nativeClock()==null?"step":"native-clock-stall" : null;
             if (reason == null) return null;
             Timeout timeout = new Timeout(observed.sequence(), observed.step().isEmpty() ? "between fixture steps" : observed.step(), reason, stepElapsed, totalElapsed);
-            return state.compareAndSet(observed, new State(observed.sequence(), observed.step(), observed.stepStart(), Phase.TIMED_OUT, timeout)) ? timeout : null;
+            return state.compareAndSet(observed, new State(observed.sequence(), observed.step(), observed.stepStart(), Phase.TIMED_OUT, timeout,observed.nativeClock())) ? timeout : null;
         }
     }
 }

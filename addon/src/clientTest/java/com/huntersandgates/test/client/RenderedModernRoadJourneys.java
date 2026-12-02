@@ -64,6 +64,9 @@ public final class RenderedModernRoadJourneys {
         Minecraft mc();
         void action(String name,Runnable action);
         void waitFor(String name,BooleanSupplier condition);
+        void nativeWaitFor(String name,BooleanSupplier condition);
+        boolean nativeWaitProgress(String name,long entry,long limit,long current,long observedAt);
+        void nativeWaitEvidence(String name,Map<String,Object> values);
         void serverAction(String name,Consumer<ServerPlayer> action);
         void serverAwait(String name,Function<ServerPlayer,Boolean> condition);
         void waitTicks(String name,int ticks);

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 import verify_modern_smoke as foundation
+import verify_native_timetable
 from verify_modern_journeys import fare, number, samples, uuid
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, finite_vector, integer, mapping, require
 
@@ -87,6 +88,7 @@ def validate(result, source, seed, countries=2, size=1024, regionals=1):
         native = leg.get("native_vehicle")
         require(native in fleet and leg.get("native_model") == "oak_boat_medium_two_level", "The selected actual native ferry model/fleet was not observed.")
         boarding = integer(leg.get("start_tick"), start, finish, "Native ferry boarding")
+        verify_native_timetable.validate(leg.get("native_wait"), leg, start, fleet)
         integer(leg.get("arrival_tick"), boarding + 1, finish, "Native ferry alighting")
         number(leg.get("travelled_metres"), 8, 32768, "Observed ferry movement")
         door = mapping(leg.get("door"), "Native open ferry door")
@@ -106,6 +108,10 @@ def validate(result, source, seed, countries=2, size=1024, regionals=1):
     a, b = receipts
     require(a["origin"] == b["destination"] and a["destination"] == b["origin"] and b["gold_before"] == a["gold_after"],
             "The real return ferry or its conserved native wallet is missing.")
+    outbound_wait, return_wait = a["legs"][0]["native_wait"], b["legs"][0]["native_wait"]
+    require(outbound_wait["origin_platform"] == return_wait["destination_platform"]
+            and outbound_wait["destination_platform"] == return_wait["origin_platform"],
+            "The paid return ferry does not reverse the original actual native boarding platforms.")
     saved = mapping(journeys.get("native_passenger_reload"), "Reopened ferry tickets")
     require(saved.get("arrived_count") == 2 and saved.get("duplicate_ticket_count") == 0 and saved.get("route_preload_requests") == 0
             and type(saved.get("tickets")) is list and len(saved["tickets"]) == 2 and set(saved["tickets"]) == tickets,

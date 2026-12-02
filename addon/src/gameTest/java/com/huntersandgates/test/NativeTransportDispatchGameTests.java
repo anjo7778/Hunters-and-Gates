@@ -34,17 +34,20 @@ public final class NativeTransportDispatchGameTests {
                     helper.assertTrue(fleet.size()==2,"Both real native ferry depots retain their finite vessel");
                     if(identities.isEmpty()){
                         identities.addAll(fleet.keySet());
-                        long budget=0;
+                        var nativeSchedules=new ArrayList<NativeTimetableBound.Schedule>();
                         for(var vehicle:fleet.values()){
                             var schedule=fixture.nativeSchedule(vehicle);
                             circuitMillis.put(vehicle.getId(),schedule.circuitMillis());
-                            budget=Math.addExact(budget,Math.addExact(schedule.maximumGapMillis(),schedule.circuitMillis()+RETURN_GRACE_MILLIS));
+                            nativeSchedules.add(schedule.boundSchedule());
                         }
+                        helper.assertTrue(nativeSchedules.stream().mapToInt(s->s.departures().size()).sum()<=4096,
+                                "Actual native departure rows fit the rendered receipt bound without truncation");
+                        var bound=NativeTimetableBound.calculate(simulator.getCurrentMillis(),nativeSchedules);long budget=bound.budgetMillis();
                         // Finite max-one-vessel sidings retain their real native
                         // slots. Either vessel may depart first; each can wait
                         // at most its cyclic slot gap, then run its full circuit.
                         helper.assertTrue(budget>0&&budget<=MAX_TIMETABLE_BUDGET_MILLIS,"The real generated ferry timetable stays within the fixed native test budget");
-                        completionDeadline[0]=Math.addExact(simulator.getCurrentMillis(),budget);
+                        completionDeadline[0]=bound.deadlineMillis();
                         com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FERRY_TIMETABLE ready_tick={} budget_ms={} {}",ticks[0],budget,fixture.nativeTimetables());
                     }
                     helper.assertTrue(fleet.keySet().equals(identities),"Waiting and returning retain the same native ferry IDs");
@@ -68,6 +71,7 @@ public final class NativeTransportDispatchGameTests {
                         }
                     }
                     if(returned.size()==2){
+                        helper.assertTrue(simulator.getCurrentMillis()<=completionDeadline[0],"Both actual native circuits finish inside the same frozen timetable bound used by rendered ferry boarding");
                         helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null,
                                 "Unobserved native ferry dispatch never loads remote world chunks");
                         closed[0]=true;fixture.close();helper.succeed();return;
@@ -82,7 +86,7 @@ public final class NativeTransportDispatchGameTests {
             }catch(Exception|Error failure){closed[0]=true;fixture.close();if(failure instanceof RuntimeException r)throw r;if(failure instanceof Error e)throw e;throw new AssertionError(failure);}
         });
     }
-    private record NativeSchedule(long circuitMillis,long maximumGapMillis){}
+    private record NativeSchedule(long circuitMillis,long maximumGapMillis,NativeTimetableBound.Schedule boundSchedule){}
     private static final class Fixture implements AutoCloseable {
         static final int X=1_216_000,Z=1_216_000,Y=160;
         final NativeSocietyCityLifeGameTests.Fixture society;final ServerLevel level;final RailInfrastructurePlan plan;
@@ -126,7 +130,14 @@ public final class NativeTransportDispatchGameTests {
                 if(distance<=0)throw new AssertionError("Native ferry slots are not strictly ordered");
                 gap=Math.max(gap,distance);
             }
-            return new NativeSchedule(circuit,gap);
+            var slots=new ArrayList<Long>();for(long departure:departures)slots.add(departure);
+            var depot=simulator.depots.stream().filter(d->d.savedRails.contains(siding)).findFirst().orElseThrow();
+            if(depot.getRepeatInfinitely()||depot.getUseRealTime()||depot.savedRails.size()!=1||siding.getIsManual()||siding.getMaxVehicles()!=1
+                    ||siding.getTransportMode()!=TransportMode.BOAT||siding.getVehicleCars().isEmpty()||!vehicle.isValid()||vehicle.vehicleExtraData.immutablePath.size()<=1
+                    ||!depot.getRouteIds().contains(MtrNativeAdapter.stableId("route/mtr/native_ferry_dispatch")))throw new AssertionError("Native fixture no longer has the finite shared passenger service");
+            var schedule=new NativeTimetableBound.Schedule(siding.getId(),circuit,repeat,slots,vehicle.getIsOnRoute(),true);
+            if(NativeTimetableBound.maximumGap(schedule)!=gap)throw new AssertionError("Rendered timetable calculator differs from the actual native finite schedule");
+            return new NativeSchedule(circuit,gap,schedule);
         }
         String nativeTimetables()throws ReflectiveOperationException{
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();long now=simulator.getCurrentMillis();List<String> values=new ArrayList<>();

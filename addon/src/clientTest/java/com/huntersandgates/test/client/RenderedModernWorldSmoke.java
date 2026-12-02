@@ -87,6 +87,7 @@ public final class RenderedModernWorldSmoke {
     private final Map<String,Object> screenshots=new LinkedHashMap<>();
     private Map<String,Object> captureDiagnostic=Map.of();
     private final Map<String,Object> journeyEvidence=new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<String,Object> nativeWaitEvidence=new java.util.concurrent.ConcurrentHashMap<>();
     private final List<Map<String,Object>> memorySamples=new ArrayList<>();
     private long memorySampleAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
@@ -142,6 +143,12 @@ public final class RenderedModernWorldSmoke {
             public Minecraft mc(){return mc;}
             public void action(String name,Runnable action){RenderedModernWorldSmoke.this.action(name,action);}
             public void waitFor(String name,BooleanSupplier condition){RenderedModernWorldSmoke.this.waitFor(name,condition);}
+            public void nativeWaitFor(String name,BooleanSupplier condition){steps.add(new Step(name,()->{},condition,true));}
+            public boolean nativeWaitProgress(String name,long entry,long limit,long current,long observedAt){
+                check(step!=null&&step.nativeClock&&step.name.equals(name),"Native progress belongs to a different fixture step");
+                return watchdog.nativeProgress(stepToken,entry,limit,current,observedAt);
+            }
+            public void nativeWaitEvidence(String name,Map<String,Object> values){if(values.isEmpty())nativeWaitEvidence.remove(name);else nativeWaitEvidence.put(name,Map.copyOf(values));}
             public void serverAction(String name,Consumer<ServerPlayer> action){RenderedModernWorldSmoke.this.serverAction(name,action);}
             public void serverAwait(String name,Function<ServerPlayer,Boolean> condition){RenderedModernWorldSmoke.this.serverAwait(name,condition);}
             public void waitTicks(String name,int ticks){RenderedModernWorldSmoke.this.waitTicks(name,ticks);}
@@ -513,7 +520,7 @@ public final class RenderedModernWorldSmoke {
     private boolean armNextStep(){
         step=steps.poll();
         if(step==null){if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
-        LOG.info("Modern verification: {}",step.name);stepToken=watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
+        LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
         stepNeedsStart=true;report("running",null);return true;
     }
     private boolean dismissTutorial(){
@@ -540,11 +547,14 @@ public final class RenderedModernWorldSmoke {
         evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
+        if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);
         evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));
     }catch(Exception failure){LOG.error("Could not publish modern acceptance evidence",failure);}}
     private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
-    private record Step(String name,Runnable start,BooleanSupplier done){}
+    private record Step(String name,Runnable start,BooleanSupplier done,boolean nativeClock){
+        Step(String name,Runnable start,BooleanSupplier done){this(name,start,done,false);}
+    }
 }

@@ -67,7 +67,9 @@ if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == 
 }
 
 sourceSets {
+    test { java.srcDir 'src/testSupport/java' }
     gameTest {
+        java.srcDir 'src/testSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
@@ -87,6 +89,7 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     clientTest {
+        java.srcDir 'src/testSupport/java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }

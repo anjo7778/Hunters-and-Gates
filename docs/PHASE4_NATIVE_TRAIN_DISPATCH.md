@@ -122,5 +122,66 @@ its own siding at tick 8,658. Both identity, occupancy and real return assertion
 remain in force. No production timetable, physics, clock, or rendered watchdog
 changed. [The follow-up evidence](evidence/phase4-native-ferry-timetable.json)
 preserves the original failed CI, the unchanged-deadline diagnostic, the passing
-source hash and the captured native event timings. Final complete-source and
-rendered acceptance remain separate gates.
+source hash and the captured native event timings. Those figures describe the
+earlier fixture version; the shared calculator below also accounts for native
+50 ms quantization. Final complete-source and rendered acceptance remain separate gates.
+
+## Rendered ferry waiting uses the actual native clock
+
+The `d893876` coastal push reached a genuine outbound arrival, then exhausted
+240 seconds of wall time waiting for the return boat. Its same-tree PR run
+completed both paid journeys and the actual world reopen, but return boarding
+took 238.400 seconds of wall time. That successful run recorded the return
+ticket at server tick 1,700 and its first authenticated onboard sample at tick
+5,009. The failed run stopped with only 3,790 total server ticks. These observations
+show why client-extrapolated ticks and a fixed boarding wall deadline cannot
+represent this finite native timetable reliably. They do not establish a new
+coastal timetable value; that must be read from each actual running world.
+
+Only the rendered **ferry boarding wait** now reads a frozen schedule from the
+authoritative server. It uses the existing generated physical component and
+requires every member's original automatic BOAT siding, one valid original
+vehicle, a complete native path, finite repeating slots, and at least one
+route that serves the exact adjacent origin and destination platforms. It
+retains all native slot values and revalidates component membership, native
+identity, route order, path length and timetable on every observation. A
+missing or changed member fails the wait; it never reduces the frozen budget.
+
+For each eligible siding, the allowance is its maximum cyclic departure gap
+plus full native circuit, 10 seconds of stopping grace and one 50 ms native
+quantum. The calculator sums one complete fair siding rotation. If a boat is
+already on route, it also allows that boat's full remaining-circuit upper
+bound before the rotation: the boat may already have passed the requested
+platform. The final sum is rounded up to a 50 ms boundary and frozen at entry.
+More than one active boat, invalid or overflowing slots, an absent itinerary,
+or a bound above the unchanged 45-minute Java fixture ceiling is rejected.
+
+The observer submits at most one read-only server request at a time, at most
+once per two seconds. It never claims dispatch admission, changes native time,
+loads a corridor, buys a ticket or moves a passenger. A real native clock
+advance can refresh the original **240-second no-progress guard** only for
+the same current step and before the previous guard expires. Equal or late
+observations cannot revive a stalled wait. The original 35-minute coastal
+process wrapper, 45-minute Java limit and 45-minute workflow job limit remain.
+Train, metro, aircraft and ordinary fixture waits keep their prior behavior.
+
+Every original native door, platform, fare, movement, alighting and reopen
+assertion remains. The receipt includes the entry timetable, computed bound,
+each observed native/server clock pair, the final re-read timetable and the
+first server-confirmed native riding identity. The original client riding
+acknowledgement is still required. An independent Python check recomputes the
+bound from the retained native slots rather than trusting the declared limit.
+
+The shared calculator's three unit cases passed as part of the 367-test Java
+suite, along with the five separate-process watchdog checks in focused run 22.
+Native holder isolation linked all 85 holders.
+The real two-depot test used the same calculator, verified the concrete finite
+siding prerequisites, and retained both original boats through complete native
+circuits. Its budget was 503,800 ms; departures occurred at ticks 1,951 and
+5,951, and the original boats returned at ticks 3,621 and 8,917. The final
+client-only cleanup stops scheduling reads after native boarding is confirmed;
+its separate compilation is recorded with the evidence. These are focused
+checks, **not a completed rendered replay of the new wait policy**.
+[The focused evidence record](evidence/phase4-native-ferry-wait-focused-22.json)
+retains exact source and compiled archive hashes, original native XML/logs,
+and the final client-only compilation's distinct source hash.

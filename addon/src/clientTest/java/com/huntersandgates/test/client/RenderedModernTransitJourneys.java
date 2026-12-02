@@ -9,6 +9,7 @@ import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -88,6 +89,13 @@ public final class RenderedModernTransitJourneys {
         double travelled,maxStep,maxAltitude;
         long diagnosticAt;
         int diagnosticSamples;
+        NativeTimetableObservation nativeObserver;
+        CompletableFuture<NativeTimetableObservation.Reading> nativePending;
+        NativeTimetableObservation.Reading nativeReading;
+        final List<Map<String,Object>> nativeProgress=new ArrayList<>();
+        Map<String,Object> nativeWait=Map.of();
+        long nativeRequestedAt,nativeFirstObservedAt;
+        String boardingStep;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -162,6 +170,7 @@ public final class RenderedModernTransitJourneys {
                     &&ride.legs.stream().anyMatch(l->l.countries.contains(ride.destination.countryId())),"Passenger did not physically enter both countries");
             if(ride.filter.equals("FLIGHT")||ride.charter)require(ride.legs.getFirst().maxAltitude>320,"Native aircraft never reached its clear cruise altitude");
             ride.saved=trip;ride.endTick=p.serverLevel().getGameTime();inJourney=false;completed.add(ride);h.receipt(ride.name+"_journey",receipt(ride));
+            if(ride.filter.equals("FERRY"))h.nativeWaitEvidence(ride.name,Map.of());
         });
         h.action("restore normal camera after "+ride.name,()->{stopWalking();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});
     }
@@ -169,7 +178,10 @@ public final class RenderedModernTransitJourneys {
     private void appendLeg(Ride ride,int index){
         String name=ride.name+" leg "+(index+1);
         h.serverAwait("wait for the paid "+name+" departure",p->{var trip=TransportService.trip(p.server,ride.ticket);return trip!=null&&trip.leg()==index&&TransportService.clock(p.server)>=trip.departureCycle();});
-        h.waitFor("walk through the actual native open doors for "+name,()->walkIntoVehicle(ride,ride.legs.get(index)));
+        String boardingStep="walk through the actual native open doors for "+name;
+        java.util.function.BooleanSupplier board=()->{var leg=ride.legs.get(index);leg.boardingStep=boardingStep;return walkIntoVehicle(ride,leg);};
+        if(ride.filter.equals("FERRY"))h.nativeWaitFor(boardingStep,board);
+        else h.waitFor(boardingStep,board);
         h.serverAwait("verify authenticated native boarding for "+name,p->{
             var leg=ride.legs.get(index);var trip=TransportService.trip(p.server,ride.ticket);var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
             if(trip==null||!trip.materialized()||!simulator.isRiding(p.getUUID(),leg.vehicle))return false;
@@ -244,7 +256,12 @@ public final class RenderedModernTransitJourneys {
     /** Inspect immutable native resources to aim ordinary walking. This never
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
-        if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){stopWalking();return true;}
+        boolean bounded=ride.filter.equals("FERRY");
+        if(bounded&&!nativeWait(ride,leg))return false;
+        if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            stopWalking();
+            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+        }
         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
         long now=System.nanoTime();
         boolean diagnostic=leg.diagnosticSamples<25&&(leg.diagnosticAt==0||now-leg.diagnosticAt>=10_000_000_000L);
@@ -309,6 +326,9 @@ public final class RenderedModernTransitJourneys {
             facts.put("on_ground",mc.player.onGround());facts.put("horizontal_collision",mc.player.horizontalCollision);
             facts.put("below_player",mc.level.getBlockState(mc.player.blockPosition().below()).toString());
             LOG.info("Native passenger boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
+            if(bounded&&leg.nativeReading!=null)LOG.info("Native passenger timetable diagnostic {}",new com.google.gson.Gson().toJson(Map.of(
+                    "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),
+                    "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));
         }
         if(selected==null){stopWalking();return false;}
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
@@ -317,6 +337,43 @@ public final class RenderedModernTransitJourneys {
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
         return false;
+    }
+    private boolean nativeWait(Ride ride,Leg leg){
+        if(leg.nativePending!=null&&leg.nativePending.isDone()){
+            var reading=leg.nativePending.join();leg.nativePending=null;
+            long entryTick=((Number)reading.entry().get("entry_server_tick")).longValue();
+            long elapsed=reading.nativeMillis()-reading.bound().entryMillis();
+            require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,
+                    "Native ferry clock is not the actual50ms server-tick simulation");
+            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),"Native ferry observation moved backwards");
+            require(leg.nativeProgress.size()<4096,"Native ferry wait observation bound exceeded");
+            if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();
+            leg.nativeProgress.add(Map.of("server_tick",reading.serverTick(),"native_millis",reading.nativeMillis(),
+                    "wall_elapsed_millis",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L,"riding_native_vehicle",reading.ridingVehicle()));
+            leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put("progress",List.copyOf(leg.nativeProgress));
+            facts.put("schedule_revalidations",leg.nativeProgress.size());facts.put("final_schedules",reading.schedules());
+            if(!reading.ridingVehicle().isEmpty()){
+                facts.put("boarded_native_vehicle",reading.ridingVehicle());facts.put("boarded_server_tick",reading.serverTick());facts.put("boarded_native_millis",reading.nativeMillis());
+            }
+            leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);
+            if(leg.nativeProgress.size()==1)LOG.info("Native passenger frozen timetable {}",new com.google.gson.Gson().toJson(leg.nativeWait));
+            if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}
+        }
+        // The first authoritative riding read closes the native wait. Keep the
+        // existing client acknowledgement check, without leaving another
+        // server read queued after this fixture step completes.
+        if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;
+        long now=System.nanoTime();
+        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=2_000_000_000L)){
+            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Native ferry wait lost its actual server/player");
+            var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
+            leg.nativePending=server.submit(()->{
+                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native ferry passenger left during wait");
+                if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
+                return leg.nativeObserver.read(player,requested);
+            });
+        }
+        return leg.nativeReading!=null;
     }
     private void stopWalking(){mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);}
     private boolean nativeScene(Leg leg){return mc.player!=null&&mc.level!=null&&mc.screen==null&&leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)
@@ -350,6 +407,7 @@ public final class RenderedModernTransitJourneys {
         result.put("paid",ride.paid);result.put("gold_before",ride.before);result.put("gold_after",ride.after);result.put("start_tick",ride.startTick);result.put("arrival_tick",ride.endTick);
         result.put("legs",ride.legs.stream().map(l->{Map<String,Object> values=new LinkedHashMap<>();values.put("mode",l.route.mode().name());values.put("origin",l.origin.id());values.put("destination",l.destination.id());
             values.put("native_vehicle",Long.toString(l.vehicle));values.put("native_model",l.nativeModel);values.put("door",l.door);values.put("alighting",l.alighting);values.put("start_tick",l.startTick);values.put("arrival_tick",l.endTick);
+            if(!l.nativeWait.isEmpty())values.put("native_wait",l.nativeWait);
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);
         result.put("boarding","Ordinary player movement through real rendered native doors; native platform predicate required");

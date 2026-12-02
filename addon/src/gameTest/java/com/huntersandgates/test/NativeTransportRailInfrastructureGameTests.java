@@ -135,6 +135,64 @@ public final class NativeTransportRailInfrastructureGameTests {
         }helper.succeed();
     }
     @GameTest(template="empty",timeoutTicks=1200)
+    public static void originalLightRailDoorsReachBothPlatformSidesInEveryFacing(GameTestHelper helper)throws Exception{
+        // Use the exact pinned operating model and its authored placement
+        // definitions. The former positive-world-side platform fails this
+        // regression when the original right-hand doorway faces the other side.
+        var loader=org.mtr.MTR.class;
+        com.google.gson.JsonObject model,properties,definitions;
+        try(var stream=loader.getResourceAsStream("/assets/mtr/models/vehicle/light_rail.bbmodel")){
+            helper.assertTrue(stream!=null,"Original light-rail model is unavailable");
+            model=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        try(var stream=loader.getResourceAsStream("/assets/mtr/properties/vehicle/light_rail_3r.json")){
+            helper.assertTrue(stream!=null,"Original three-door light-rail properties are unavailable");
+            properties=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        try(var stream=loader.getResourceAsStream("/assets/mtr/properties/definition/light_rail_rht.json")){
+            helper.assertTrue(stream!=null,"Original right-hand door placement is unavailable");
+            definitions=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        Set<String> doorElements=new HashSet<>();
+        for(var entry:model.getAsJsonArray("outliner"))if(entry.isJsonObject()&&entry.getAsJsonObject().get("name").getAsString().equals("doorway"))
+            entry.getAsJsonObject().getAsJsonArray("children").forEach(child->doorElements.add(child.getAsString()));
+        var offsets=new ArrayList<Double>();
+        for(var definition:definitions.getAsJsonArray("positionDefinitions"))if(definition.getAsJsonObject().get("name").getAsString().equals("door"))
+            for(var at:definition.getAsJsonObject().getAsJsonArray("positions"))offsets.add(at.getAsJsonObject().get("z").getAsDouble()/16);
+        var doors=new ArrayList<AABB>();double yOffset=properties.get("modelYOffset").getAsDouble();
+        for(var entry:model.getAsJsonArray("elements")){
+            var element=entry.getAsJsonObject();if(!doorElements.contains(element.get("uuid").getAsString()))continue;
+            var from=element.getAsJsonArray("from");var to=element.getAsJsonArray("to");
+            for(double z:offsets)doors.add(new AABB(from.get(0).getAsDouble()/16,from.get(1).getAsDouble()/16+yOffset,-from.get(2).getAsDouble()/16-z,
+                    to.get(0).getAsDouble()/16,to.get(1).getAsDouble()/16+yOffset,-to.get(2).getAsDouble()/16-z));
+        }
+        helper.assertTrue(doors.size()==3&&MtrNativeAdapter.car(TransportMode.TRAIN).getVehicleId().equals("light_rail_3r_rht"),"Proof must use all three actual original operating doorways");
+        int checked=0;
+        for(var kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.METRO_STATION))for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+            var f=facility(kind,facing,71);var facilities=facilities(f);var plan=rail(f);var world=new World();
+            for(int z=0;z<kind.depth()/16;z++)for(int x=0;x<kind.width()/16;x++){
+                var chunk=chunk(helper,new ChunkPos(x,z),60);InfrastructureGeneration.build(chunk,facilities);RailInfrastructureGeneration.build(chunk,plan);world.chunks.put(chunk.getPos().toLong(),chunk);
+            }
+            var reached=walk(world,f);var stop=plan.stops().getFirst();var tangent=facing;double length=stop.track().railMath.getLength(),half=MtrNativeAdapter.car(TransportMode.TRAIN).getLength()/2;
+            for(int travel:new int[]{-1,1}){
+                var position=stop.track().railMath.getPosition(travel>0?length-half:half,false);
+                var center=new Vec3(position.x(),position.y(),position.z());float yaw=(float)Math.atan2(-tangent.getStepX()*travel,-tangent.getStepZ()*travel);
+                var normal=new Vec3(1,0,0).yRot(yaw);
+                for(var box:doors){
+                    var doorway=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2).yRot(yaw).add(center);
+                    var approach=BlockPos.containing(doorway.add(normal.scale(.8)));
+                    helper.assertTrue(reached.contains(approach)&&world.getBlockState(approach.below()).getBlock() instanceof org.mtr.block.PlatformHelper,
+                            "Actual original train door has no reachable native platform: "+kind+" "+facing+" travel="+travel+" doorway="+doorway+" approach="+approach);
+                    for(int sample=0;sample<=20;sample++)helper.assertTrue(supportedWithoutCollision(world,Vec3.atBottomCenterOf(approach).lerp(doorway,sample/20.0)),
+                            "Passenger falls or hits construction at an original train door: "+kind+" "+facing+" travel="+travel);
+                    helper.assertTrue(plan.reserved(approach.getX(),approach.getY()-1,approach.getZ()),"Opposite platform escapes its frozen reservation");checked++;
+                }
+                helper.assertTrue(world.getBlockState(BlockPos.containing(center)).isAir(),"Platform construction filled the native running corridor");
+            }
+        }
+        helper.assertTrue(checked==48,"Proof must cover two station types, four facings, two stopping directions and three original doors");helper.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=1200)
     public static void actualFerryDoorwaysHaveDryReachableQuaysAtBothNativeStoppingEnds(GameTestHelper helper)throws Exception{
         // Read the exact pinned original model, not a substitute boarding box.
         var doors=new ArrayList<AABB>();

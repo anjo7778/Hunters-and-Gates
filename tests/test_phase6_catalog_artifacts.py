@@ -3,13 +3,13 @@ from collections import Counter
 from phase6_manufacturing_contract import DATA,load_contract,load_recipe,expand_route
 
 class CatalogArtifactTests(unittest.TestCase):
-    def test_all_44_reviewed_accessories_have_real_effects_and_exact_routes(self):
+    def test_all_52_reviewed_accessories_have_real_effects_and_exact_routes(self):
         cat,manufacturing=load_contract()
         contract=cat["catalog_artifact_contract"]
         rows=contract["items"]
-        self.assertEqual((contract["count"],contract["distinct_effect_families"]),(44,22))
-        self.assertEqual(len(rows),44)
-        self.assertEqual(len({r["id"] for r in rows}),44)
+        self.assertEqual((contract["count"],contract["distinct_effect_families"]),(52,26))
+        self.assertEqual(len(rows),52)
+        self.assertEqual(len({r["id"] for r in rows}),52)
         self.assertTrue(contract["shared_family_cooldowns"])
         self.assertFalse(contract["npc_activation_enabled"])
         self.assertEqual(set(Counter(r["family"] for r in rows).values()),{2})

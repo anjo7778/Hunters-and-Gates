@@ -25,6 +25,10 @@
     "huntersgates:field_medic_charm",
     "huntersgates:lifebond_pendant",
     "huntersgates:purity_seal",
-    "huntersgates:sanctum_relic"
+    "huntersgates:sanctum_relic",
+    "huntersgates:scouts_beacon",
+    "huntersgates:pathfinder_standard",
+    "huntersgates:iron_covenant",
+    "huntersgates:bulwark_emblem"
   ]
 }

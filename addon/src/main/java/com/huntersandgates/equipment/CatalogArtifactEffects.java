@@ -20,18 +20,20 @@ import net.solocraft.entity.DatapackGateEntity;
 
 /** Finite native artifact effects. Read-only preparation never spends charges or creates entities. */
 public final class CatalogArtifactEffects {
-    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE, ALLY_HEAL, ALLY_CLEANSE }
+    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE, ALLY_HEAL, ALLY_CLEANSE, ALLY_STATUS, TARGET_FREEZE, TARGET_IGNITE }
     public record Effect(Mode mode,Holder<MobEffect> status,int ticks,int amplifier,double amount){
         public Effect{
             if(mode==null||!Double.isFinite(amount)||amount<0||amount>1200||ticks<0||ticks>1200||amplifier<0||amplifier>2)
                 throw new IllegalArgumentException("Invalid finite artifact effect");
-            if((mode==Mode.SELF_STATUS||mode==Mode.TARGET_STATUS)!=(status!=null))
+            if((mode==Mode.SELF_STATUS||mode==Mode.TARGET_STATUS||mode==Mode.ALLY_STATUS)!=(status!=null))
                 throw new IllegalArgumentException("Missing or extraneous native status");
             if(status!=null&&ticks<1)throw new IllegalArgumentException("Status needs a real duration");
             boolean valid=switch(mode){
                 case GATE_SCAN -> amount>=1&&amount<=128;
                 case BLINK -> amount>=1&&amount<=6;
                 case TARGET_STATUS,SELF_STATUS -> amount==0;
+                case ALLY_STATUS -> amount==0&&status.value().isBeneficial();
+                case TARGET_FREEZE,TARGET_IGNITE -> ticks==0&&amplifier==0&&amount>=1&&amount<=200&&amount==Math.floor(amount);
                 case KNOCKBACK -> amount>0&&amount<=1.5;
                 case CLEANSE -> amount>=1&&amount<=3&&amount==Math.floor(amount);
                 case HEAL,ALLY_HEAL -> ticks==0&&amplifier==0&&amount>0&&amount<=8;
@@ -64,6 +66,8 @@ public final class CatalogArtifactEffects {
             case FIRE_REDUCE -> player.getRemainingFireTicks()>0;
             case AIR_RESTORE -> player.getMaxAirSupply()>0&&player.getAirSupply()<player.getMaxAirSupply();
             case ALLY_HEAL,ALLY_CLEANSE -> nearestAfflictedAlly(player,e.mode()).isPresent();
+            case ALLY_STATUS -> nearestUnbuffedAlly(player,e).isPresent();
+            case TARGET_FREEZE,TARGET_IGNITE -> elementalTarget(player,e)!=null;
         };
     }
     public static boolean apply(ServerPlayer player,Effect e){
@@ -147,7 +151,42 @@ public final class CatalogArtifactEffects {
                 }
                 yield removed>0;
             }
+            case ALLY_STATUS -> {
+                var ally=nearestUnbuffedAlly(player,e).orElse(null);
+                yield ally!=null&&ally.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
+            }
+            case TARGET_FREEZE -> {
+                var foe=elementalTarget(player,e);
+                if(foe==null)yield false;
+                int before=foe.getTicksFrozen();
+                foe.setTicksFrozen((int)Math.min((long)foe.getTicksRequiredToFreeze(),(long)before+(int)e.amount()));
+                yield foe.getTicksFrozen()>before;
+            }
+            case TARGET_IGNITE -> {
+                var foe=elementalTarget(player,e);
+                if(foe==null)yield false;
+                int before=foe.getRemainingFireTicks();
+                foe.setRemainingFireTicks((int)e.amount());
+                yield foe.getRemainingFireTicks()>before;
+            }
         };
+    }
+    private static LivingEntity elementalTarget(ServerPlayer player,Effect e){
+        var foe=PowerTargets.aimed(player,8);
+        if(foe==null||PowerTargets.ally(player,foe)
+            ||com.huntersandgates.tournament.TournamentService.protectedEntity(foe))return null;
+        return switch(e.mode()){
+            case TARGET_FREEZE -> foe.canFreeze()&&foe.getTicksFrozen()<foe.getTicksRequiredToFreeze()?foe:null;
+            case TARGET_IGNITE -> !foe.fireImmune()&&!foe.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)
+                &&foe.getRemainingFireTicks()<e.amount()?foe:null;
+            default -> null;
+        };
+    }
+    private static Optional<LivingEntity> nearestUnbuffedAlly(ServerPlayer player,Effect e){
+        return player.serverLevel().getEntitiesOfClass(LivingEntity.class,player.getBoundingBox().inflate(8),
+            ally->validAlly(player,ally)&&!ally.hasEffect(e.status())
+                &&(!e.status().equals(net.minecraft.world.effect.MobEffects.ABSORPTION)||ally.getAbsorptionAmount()<=0))
+            .stream().min(Comparator.comparingDouble((LivingEntity ally)->ally.distanceToSqr(player)).thenComparing(LivingEntity::getUUID));
     }
     private static boolean validAlly(ServerPlayer player,LivingEntity ally){
         return ally!=player&&ally.isAlive()&&!ally.isRemoved()&&!ally.isSpectator()

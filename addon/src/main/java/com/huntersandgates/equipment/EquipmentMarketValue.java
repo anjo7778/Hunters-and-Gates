@@ -14,6 +14,14 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:scouts_beacon_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:pathfinder_standard_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:iron_covenant_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:bulwark_emblem_focus",new Profile(Grade.SSS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:frostbind_sigil_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:winters_grasp_focus",new Profile(Grade.SSS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:emberfang_seal_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:dragonfire_signet_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:hunters_mark_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:truthseeker_eye_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:snare_seal_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),

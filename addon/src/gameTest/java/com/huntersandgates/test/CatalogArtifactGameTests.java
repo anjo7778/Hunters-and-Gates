@@ -25,7 +25,7 @@ public final class CatalogArtifactGameTests {
     private static CatalogArtifactContent.Definition artifact(String id){return CatalogArtifactContent.find(id).orElseThrow();}
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=120)
     public static void allCatalogArtifactsHaveRegisteredItemsExclusiveRecipesAndFiniteCharges(GameTestHelper helper)throws Exception{
-        helper.assertTrue(CatalogArtifactContent.all().size()==44,"All actual accessory types");
+        helper.assertTrue(CatalogArtifactContent.all().size()==52,"All actual accessory types");
         var manager=helper.getLevel().getRecipeManager();
         for(var d:CatalogArtifactContent.all()){
             var stack=new ItemStack(d.item());var p=EquipmentMarketValue.profile(stack).orElseThrow();
@@ -219,6 +219,44 @@ public final class CatalogArtifactGameTests {
                 &&purity.remaining(player.getMainHandItem())==purity.charges()-1,
                 "Paid ally cleanse preserves owner's separate effect");
             player.removeEffect(MobEffects.WEAKNESS);
+            var scout=artifact("scouts_beacon");
+            wolf.removeEffect(MobEffects.MOVEMENT_SPEED);
+            player.setItemInHand(hand,new ItemStack(scout.item()));
+            scout.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(wolf.hasEffect(MobEffects.MOVEMENT_SPEED)
+                &&scout.remaining(player.getMainHandItem())==scout.charges()-1
+                &&!foe.hasEffect(MobEffects.MOVEMENT_SPEED),"Paid speed applies only to visible native ally");
+            var shield=artifact("bulwark_emblem");
+            wolf.removeEffect(MobEffects.ABSORPTION);wolf.setAbsorptionAmount(0);
+            player.setItemInHand(hand,new ItemStack(shield.item()));
+            shield.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(wolf.hasEffect(MobEffects.ABSORPTION)
+                &&wolf.getEffect(MobEffects.ABSORPTION).getAmplifier()==1
+                &&shield.remaining(player.getMainHandItem())==shield.charges()-1,
+                "Paid absorption uses the real native ally effect");
+            var lesser=artifact("iron_covenant");
+            player.setItemInHand(hand,new ItemStack(lesser.item()));
+            lesser.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(lesser.remaining(player.getMainHandItem())==lesser.charges()
+                &&wolf.getEffect(MobEffects.ABSORPTION).getAmplifier()==1,"Existing ally shield is not replaced");
+            var frost=artifact("frostbind_sigil");
+            foe.setTicksFrozen(0);player.setItemInHand(hand,new ItemStack(frost.item()));
+            frost.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(foe.getTicksFrozen()==Math.min(60,foe.getTicksRequiredToFreeze())
+                &&wolf.getTicksFrozen()==0&&frost.remaining(player.getMainHandItem())==frost.charges()-1,
+                "Paid freezing affects only the valid hostile's actual frozen ticks");
+            var ember=artifact("dragonfire_signet");
+            foe.clearFire();player.setItemInHand(hand,new ItemStack(ember.item()));
+            ember.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(foe.getRemainingFireTicks()==120&&wolf.getRemainingFireTicks()<=0
+                &&ember.remaining(player.getMainHandItem())==ember.charges()-1,
+                "Paid native ignition excludes ally");
+            var lesserFire=artifact("emberfang_seal");
+            player.setItemInHand(hand,new ItemStack(lesserFire.item()));
+            lesserFire.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(foe.getRemainingFireTicks()==120
+                &&lesserFire.remaining(player.getMainHandItem())==lesserFire.charges(),
+                "Shorter ignition does not replace a longer native duration");
         }finally{wolf.discard();foe.discard();}
     }
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=60)

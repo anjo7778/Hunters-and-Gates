@@ -142,6 +142,62 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void medicalWorkerTreatsActualWoundsOnlyOncePerNativeDay(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var patient = f.player(true);
+            var viewer = patient.player;
+            var p = new SocietyHunterProfile(UUID.randomUUID(),null,"Test medic","E","Healer");
+            p.markIndependent();
+            f.data.putHunterProfile(p);
+            var life = SocietyServices.state(f.server).life();
+            life.enroll(p.hunterId,com.huntersandgates.society.life.LifeState.Career.MEDICAL_WORKER,
+                    com.huntersandgates.society.life.LifeState.Specialty.MEDIC,"Care",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                body.setPos(viewer.getX()+1,viewer.getY(),viewer.getZ());
+                body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Actual medical worker body");
+                p.presenceEntityId=body.getUUID();
+                var services = SocietyServices.state(f.server);
+                float maximum = viewer.getMaxHealth();
+                viewer.setHealth(maximum);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                        && life.person(p.hunterId).workDays()==0,"A healthy patient cannot manufacture work");
+                viewer.setHealth(maximum-4);
+                float before=viewer.getHealth();
+                viewer.getPersistentData().putUUID("hs_active_gate",UUID.randomUUID());
+                try {
+                    helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                            && viewer.getHealth()==before,"First aid cannot bypass a committed Gate session");
+                } finally {viewer.getPersistentData().remove("hs_active_gate");}
+                long wallet=PlayerGuildFunds.balance(viewer), gold=p.marketGold, xp=p.xp;
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                        && viewer.getHealth()==before+2 && life.person(p.hunterId).workDays()==1,
+                        "Native physical health gains exactly the basic first-aid amount");
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                        && viewer.getHealth()==before+2 && life.person(p.hunterId).workDays()==1,
+                        "Same-day repeated requests cannot add healing");
+                helper.assertTrue(wallet==PlayerGuildFunds.balance(viewer)&&gold==p.marketGold&&xp==p.xp,
+                        "Basic care does not create money or combat experience");
+                f.cycle(f.cycle()+1);
+                viewer.setPos(body.getX()+9,body.getY(),body.getZ());
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok(),
+                        "Remote treatment is not available");
+                viewer.setPos(body.getX()-1,body.getY(),body.getZ());
+                f.state.conceal(p.hunterId,true);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok(),
+                        "The public service rechecks the worker's current identity");
+            } finally {
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(p);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void resourceWorkersNeverConferMiningAuthorityOrInventMaterial(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(true);

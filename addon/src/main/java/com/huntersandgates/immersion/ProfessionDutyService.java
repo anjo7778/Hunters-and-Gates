@@ -22,7 +22,7 @@ import net.solocraft.entity.HunterEntity;
 
 /** Native Society only. No second staff roster, economy, job scheduler or Gate lifecycle. */
 public final class ProfessionDutyService {
-    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY, GATE_RESOURCES, PORTER }
+    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY, GATE_RESOURCES, PORTER, MEDICAL_CARE }
     public record Result(boolean ok, String message) {}
     private ProfessionDutyService() {}
 
@@ -39,6 +39,10 @@ public final class ProfessionDutyService {
                 || p.career() == LifeState.Career.ASSOCIATION
                     && services.civic().publicStaffDepartment(id) == CivicState.Department.EMERGENCY_RESPONSE)
             return Duty.SECURITY_ADVISORY;
+        if (p.career() == LifeState.Career.MEDICAL_WORKER
+                || p.career() == LifeState.Career.ALCHEMIST && p.specialty() == LifeState.Specialty.MEDIC
+                    && services.civic().publicStaffDepartment(id) == CivicState.Department.MEDICAL)
+            return Duty.MEDICAL_CARE;
         if (p.career() == LifeState.Career.PORTER) return Duty.PORTER;
         if (p.career() == LifeState.Career.GATE_MINER || p.career() == LifeState.Career.MATERIAL_COLLECTOR)
             return Duty.GATE_RESOURCES;
@@ -77,11 +81,16 @@ public final class ProfessionDutyService {
     public static void observeDaily(MinecraftServer server, HunterSocietySavedData data,
                                     UUID id, long cycle) {
         var services = existingServices(data);
-        if (publicDuty(services, id) != Duty.GATE_INSPECTION) return;
+        var duty = publicDuty(services,id);
+        if (duty != Duty.GATE_INSPECTION && duty != Duty.MEDICAL_CARE) return;
         int country = services.civic().registration(id).country();
         var profile = data.getHunterProfile(id);
         var body = availableBody(server, data, profile, country);
         if (body == null) return;
+        if (duty == Duty.MEDICAL_CARE) {
+            MedicalDutyService.observeDaily(data,services,id,body,country,cycle);
+            return;
+        }
         var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), country);
         if (reading == null) return;
         // Only the native work checkpoint is credited, at most once per society day.
@@ -116,6 +125,8 @@ public final class ProfessionDutyService {
             return GateWorkforceService.interact(viewer,data,services,data.getHunterProfile(id),
                     body,registration.country(),collect);
         long cycle = Math.max(0, data.getSimulationCycle());
+        if (duty == Duty.MEDICAL_CARE)
+            return MedicalDutyService.treat(data,services,id,body,viewer,registration.country(),cycle);
         String message;
         if (duty == Duty.GATE_INSPECTION) {
             var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), registration.country());

@@ -264,3 +264,30 @@ branch remain unchanged.
   interface is already called by the existing Gate rights fixture. Full build,
   live gameplay and verification remain blocked; no automatic resource grant,
   new economy owner, active pack change or Phase 4 change.
+
+## Ninth development batch: bounded basic medical care
+
+- Public medical workers and actually assigned Association medical alchemists
+  can provide a small first-aid service through the existing nearby profession
+  action. The existing biography cursor also offers automatic care to one
+  eligible real loaded Hunter patient, prioritizing the lowest health fraction.
+  Players request their own treatment; ordinary civilian patients need the city
+  owner adapter. No new population or injury-system owner is introduced.
+- This first prototype is conventional first aid, not magical healing: at most
+  two native health points, limited by missing health, and one completed work
+  day per medic per native society day. Uses native heal and checks that real
+  health increased. No payment, item minting, progression, resurrection, mana,
+  native injury-day, illness or raid-state changes. Actual healing potions,
+  supplies, hospitals, medical staffing capacity and serious injury treatment
+  are deferred; free minor care is an initial balance decision for testing.
+- Requires real current native identities, the same country/Overworld, distance,
+  line of sight, living wounded patient, an idle worker and no current combat,
+  fire, tournament protection or committed Gate session. Managed patients
+  must retain their authoritative body and eligible native idle state. The
+  existing persisted professional work checkpoint prevents same-day replay.
+- Added pure policy tests and a native physical-player treatment fixture for
+  full health, native Gate session exclusion, actual healing, repeated requests,
+  money/XP conservation, range and concealment. Full compilation and native
+  gameplay remain pending: the local runner's git fetch cannot resolve
+  github.com, and no previous-head Actions runs were reported. No active pack
+  or Phase 4 changes. Eternal Slumber and mana measurement remain separate work.

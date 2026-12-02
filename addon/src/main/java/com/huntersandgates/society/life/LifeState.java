@@ -286,10 +286,16 @@ public final class LifeState {
         if (p == null || !p.active || cycle <= p.lastCycle || p.career.combat()) return;
         p.routine = p.career == Career.INSTRUCTOR ? Routine.INSTRUCTING : Routine.WORKING; changes++;
     }
+    /** Read-only existing professional work checkpoint, not a separate cooldown owner. */
+    public boolean canRecordProfessionalWork(UUID id, long cycle) {
+        Person p = people.get(id);
+        return p != null && p.active && !p.dead && !p.career.combat()
+                && cycle >= p.enrolledCycle && cycle > p.lastWorkCycle;
+    }
     /** Called after actual native/commission/department work, never merely for an idle day. */
     public boolean recordProfessionalWork(UUID id, long cycle) {
+        if (!canRecordProfessionalWork(id, cycle)) return false;
         Person p = people.get(id);
-        if (p == null || !p.active || p.career.combat() || cycle <= p.lastWorkCycle) return false;
         p.lastWorkCycle = cycle;
         if (p.workDays < Integer.MAX_VALUE) p.workDays++;
         changes++; return true;

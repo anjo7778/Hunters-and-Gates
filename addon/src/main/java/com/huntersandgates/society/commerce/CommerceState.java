@@ -123,8 +123,14 @@ public final class CommerceState {
     }
 
     /** A paid iron-armor reserve order; no live entity equip slot is claimed. */
-    public record NpcArmor(int country,NpcArmorRules.Plan plan){
-        public NpcArmor{Objects.requireNonNull(plan);if(country<0||country>31)throw new IllegalArgumentException("Invalid armor region");}
+    public record NpcArmor(int country,NpcArmorRules.Plan plan,int baseDurability){
+        public NpcArmor{
+            Objects.requireNonNull(plan);
+            var quality=plan.spec().quality();
+            if(country<0||country>31||(quality==NpcCraftRules.Quality.ORDINARY?baseDurability!=0:quality.durability(baseDurability)==0))
+                throw new IllegalArgumentException("Invalid armor reservation");
+        }
+        public NpcArmor(int country,NpcArmorRules.Plan plan){this(country,plan,0);}
     }
 
     public static final class Order {
@@ -278,13 +284,18 @@ public final class CommerceState {
             tag.putString("profession",order.profession);
             if(order.npcArmor!=null){
                 var armor=order.npcArmor;var reservation=new CompoundTag();
-                reservation.putInt("country",armor.country());reservation.putString("recipe",armor.plan().piece().id);
+                reservation.putInt("country",armor.country());reservation.putString("recipe",armor.plan().spec().id());
+                boolean legacy=armor.plan().spec().tier()==NpcArmorRules.Tier.IRON&&armor.plan().spec().quality()==NpcCraftRules.Quality.ORDINARY;
+                if(!legacy){
+                    reservation.putString("quality",armor.plan().spec().quality().name());
+                    reservation.putInt("base_durability",armor.baseDurability());
+                }
                 var takes=new ListTag();
                 for(var t:armor.plan().takes()){
                     var tagPart=new CompoundTag();tagPart.putUUID("lot",t.id());tagPart.putInt("count",t.count());tagPart.putInt("units",t.units());
                     takes.add(tagPart);
                 }
-                reservation.put("iron",takes);tag.put("npc_armor",reservation);
+                reservation.put(legacy?"iron":"materials",takes);tag.put("npc_armor",reservation);
             }
             if(order.npcArrows!=null){
                 var arrows=order.npcArrows;var reservation=new CompoundTag();
@@ -462,20 +473,29 @@ public final class CommerceState {
                         stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
                     }else if(armor){
                         var r=compound(tag,"npc_armor");
-                        if(!r.getAllKeys().equals(java.util.Set.of("country","recipe","iron"))
-                                ||!order.profession.equals("BLACKSMITH")||order.requiredWork>8)
+                        boolean legacy=r.getAllKeys().equals(java.util.Set.of("country","recipe","iron"));
+                        if(!order.profession.equals("BLACKSMITH")||!legacy&&!r.getAllKeys().equals(
+                                java.util.Set.of("country","recipe","materials","quality","base_durability")))
                             throw new IllegalArgumentException("Invalid NPC armor order");
-                        var piece=NpcArmorRules.Piece.fromId(string(r,"recipe",96));
+                        var quality=legacy?NpcCraftRules.Quality.ORDINARY:NpcCraftRules.Quality.valueOf(string(r,"quality",24));
+                        var spec=NpcArmorRules.Spec.fromId(string(r,"recipe",96),quality);
+                        if(legacy&&spec.tier()!=NpcArmorRules.Tier.IRON
+                                ||!legacy&&spec.tier()==NpcArmorRules.Tier.IRON&&quality==NpcCraftRules.Quality.ORDINARY
+                                ||order.requiredWork<1+quality.extraDays||order.requiredWork>8+quality.extraDays
+                                ||quality==NpcCraftRules.Quality.SIGNATURE&&!state.designs.unlocked(
+                                    new MasterworkDesigns.Key(order.specialist,spec.id(),spec.id())))
+                            throw new IllegalArgumentException("Invalid armor quality or learned design");
+                        int base=legacy?0:integer(r,"base_durability",0,5000);
                         var takes=new ArrayList<NpcArmorRules.Take>();
-                        for(Tag part:list(r,"iron",NpcArmorRules.MAX_LOTS)){
+                        for(Tag part:list(r,legacy?"iron":"materials",NpcArmorRules.MAX_LOTS)){
                             var t=(CompoundTag)part;
                             if(!t.getAllKeys().equals(java.util.Set.of("lot","count","units")))
                                 throw new IllegalArgumentException("Invalid armor lot fields");
                             takes.add(new NpcArmorRules.Take(uuid(t,"lot"),integer(t,"count",1,NpcCraftRules.MAX_STACK),
                                     integer(t,"units",1,NpcArmorRules.MAX_LOTS)));
                         }
-                        var plan=new NpcArmorRules.Plan(piece,takes);
-                        order.npcArmor=new NpcArmor(integer(r,"country",0,31),plan);
+                        var plan=new NpcArmorRules.Plan(spec,takes);
+                        order.npcArmor=new NpcArmor(integer(r,"country",0,31),plan,base);
                         stock=plan.takes().stream().map(NpcArmorRules.Take::id).toList();country=order.npcArmor.country();
                     }else if(arrows){
                         var r=compound(tag,"npc_arrows");

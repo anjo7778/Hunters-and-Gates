@@ -2,10 +2,28 @@ package com.huntersandgates.society.commerce;
 
 import java.util.Objects;
 
-/** First reviewed autonomous recipe. Exact stock and native recipe assembly remain authoritative. */
+/** Reviewed autonomous sword recipes. Exact stock and native recipe assembly remain authoritative. */
 public final class NpcCraftRules {
     public static final String RECIPE="minecraft:iron_sword", IRON="minecraft:iron_ingot", STICK="minecraft:stick";
     public static final int IRON_UNITS=2, STICK_UNITS=1, MAX_STACK=64;
+    /** Stable recipe IDs, explicit material and conservative upgrade order. */
+    public enum Recipe {
+        STONE("minecraft:stone_sword","minecraft:cobblestone"),
+        IRON_SWORD(RECIPE,IRON),
+        DIAMOND("minecraft:diamond_sword","minecraft:diamond");
+        public final String id,material;
+        Recipe(String id,String material){this.id=id;this.material=material;}
+        public static Recipe fromId(String id){
+            for(var recipe:values())if(recipe.id.equals(id))return recipe;
+            throw new IllegalArgumentException("Unsupported NPC recipe");
+        }
+        /** Only known inferior ordinary sword loadouts qualify. Unknown modded gear is not replaced. */
+        public boolean upgrades(String current){
+            if(current==null||current.isBlank()||current.equals("minecraft:wooden_sword"))return true;
+            for(var recipe:values())if(recipe.id.equals(current))return ordinal()>recipe.ordinal();
+            return false;
+        }
+    }
     public enum Quality {
         ORDINARY(0,0), MASTERWORK(MasterworkRules.EXTRA_MATERIALS,MasterworkRules.EXTRA_WORK_DAYS),
         SIGNATURE(MasterworkDesigns.SIGNATURE_MATERIALS,MasterworkDesigns.SIGNATURE_WORK_DAYS);
@@ -22,7 +40,11 @@ public final class NpcCraftRules {
     public record Plan(int ironLeft,int sticksLeft,int freedLots) {}
     public record Quote(Quality quality,Plan plan,int days,long fee) {}
     private NpcCraftRules() {}
-    public static boolean ingredient(String id){return IRON.equals(id)||STICK.equals(id);}
+    public static boolean ingredient(String id){
+        if(STICK.equals(id))return true;
+        for(var recipe:Recipe.values())if(recipe.material.equals(id))return true;
+        return false;
+    }
     public static boolean validStock(int iron,int sticks){return validStock(iron,sticks,Quality.ORDINARY);}
     public static boolean validStock(int iron,int sticks,Quality quality){
         Objects.requireNonNull(quality);

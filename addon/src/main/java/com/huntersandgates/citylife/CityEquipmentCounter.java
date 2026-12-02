@@ -73,7 +73,8 @@ public final class CityEquipmentCounter {
         ItemStack stack;
         try{stack=ItemStack.parseOptional(player.server.registryAccess(),lot.stack);}
         catch(RuntimeException invalid){return null;}
-        if(stack.isEmpty()||!com.nexshey.huntersociety.market.HunterMarketManager.isPersonalMarketSellable(stack))return null;
+        if(stack.isEmpty()||stack.is(net.minecraft.world.item.Items.IRON_INGOT)||stack.is(net.minecraft.world.item.Items.STICK)
+                ||!CommerceService.listingEligible(stack,true))return null;
         var row=new Row(lot.title,BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),stack.getCount(),
                 stack.getDamageValue(),stack.getMaxDamage(),lot.reserve);
         return new Offer(lot.id,lot.owner,lot.openedCycle,lot.endsCycle,lot.stack.copy(),row);

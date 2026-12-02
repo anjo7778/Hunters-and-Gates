@@ -101,7 +101,8 @@ public final class CommerceService {
     /** Only ordinary, unmodified supply stacks are added to fixed-price listings.
      * Native Hunter market eligibility remains authoritative for all other items. */
     public static boolean listingEligible(ItemStack stack,boolean fixed){
-        return !stack.isEmpty()&&(HunterMarketManager.isPersonalMarketSellable(stack)||fixed&&productionSupply(stack));
+        return !stack.isEmpty()&&(HunterMarketManager.isPersonalMarketSellable(stack)
+                ||fixed&&(productionSupply(stack)||ordinaryWorkshopProduct(stack)));
     }
     private static boolean productionSupply(ItemStack stack){
         return !stack.isEmpty()&&(stack.is(Items.IRON_INGOT)||stack.is(Items.STICK))
@@ -891,6 +892,10 @@ public final class CommerceService {
     private record SmithProduct(SmithRecipe recipe,ItemStack result){}
     private static boolean workshopProduct(ItemStack stack){
         return SMITH_RECIPES.stream().anyMatch(recipe->stack.is(recipe.output()));
+    }
+    private static boolean ordinaryWorkshopProduct(ItemStack stack){
+        return !stack.isEmpty()&&stack.getCount()==1&&workshopProduct(stack)
+                &&ItemStack.isSameItemSameComponents(stack,new ItemStack(stack.getItem()));
     }
     private static SmithProduct smithProduct(MinecraftServer server,SocietyHunterProfile smith,SmithRecipe plan){
         var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace(plan.id()));

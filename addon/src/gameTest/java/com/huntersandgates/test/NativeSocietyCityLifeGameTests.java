@@ -603,6 +603,72 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void localSupplierFundsSeveralNativeRecipesAndActualForgePresentation(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var server=fixture.level.getServer();var services=SocietyServices.state(server);var ledger=services.commerce();
+            long cycle=fixture.data.getSimulationCycle();
+            var smith=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Local production smith","E","Fighter");
+            smith.level=1;smith.potential=50;smith.awakeningPower=100;smith.powerCeiling=500;smith.marketGold=1000;smith.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(smith);fixture.data.putHunterProfile(smith);
+            net.solocraft.entity.HunterEntity smithBody=null;
+            try{
+                var life=services.life();
+                life.enroll(smith.hunterId,com.huntersandgates.society.life.LifeState.Career.BLACKSMITH,com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Native production",false,25,false,cycle,0,0);
+                life.observe(smith.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.WORKING);
+                var worker=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                String workshop=fixture.workshop.id();
+                helper.assertTrue(fixture.state.employ(worker.id(),workshop),"Existing real civilian has the native workshop job");
+                var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(worker,workshop);
+                var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);
+                var step=com.huntersandgates.society.commerce.CommerceService.class.getDeclaredMethod("autonomousBlacksmith",
+                        net.minecraft.server.MinecraftServer.class,HunterSocietySavedData.class,
+                        com.huntersandgates.society.commerce.CommerceState.class,com.nexshey.huntersociety.data.SocietyHunterProfile.class,long.class);
+                step.setAccessible(true);
+                helper.assertTrue(fixture.state.restock(workshop,cycle),"Ready workshop receives only its funded supplier stock");
+                var business=fixture.state.business(workshop);
+                long money=fixture.state.totalGold()+smith.marketGold;
+                step.invoke(null,server,fixture.data,ledger,smith,cycle);
+                helper.assertTrue(ledger.lots().isEmpty()&&smith.marketGold==1000,"Unstaffed workshop cannot supply a blacksmith");
+                routine.set(worker,CityLifeState.Routine.WORKING);
+                helper.assertTrue(fixture.state.creditCivilian(worker.id(),10_000)&&fixture.state.tryAcquireBusiness(worker.id(),workshop),
+                        "Existing employee buys the actual workshop from funded savings");
+                money=fixture.state.totalGold()+smith.marketGold;
+                var point=fixture.workshop.entrance().relative(Direction.SOUTH,3);
+                fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                smithBody=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(fixture.level);
+                smithBody.setNoAi(true);smithBody.setNoGravity(true);smithBody.setPos(Vec3.atBottomCenterOf(point));
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(smith,smithBody,fixture.level.getGameTime());
+                helper.assertTrue(fixture.level.addFreshEntity(smithBody),"The original native blacksmith has a real local body");
+                smith.presenceEntityId=smithBody.getUUID();
+                // Direct individual decision controls use the real clock and recipe owner;
+                // actual scheduler cadence is a separate existing queue acceptance.
+                for(int i=0;i<6;i++)step.invoke(null,server,fixture.data,ledger,smith,cycle);
+                var products=ledger.lots().stream().filter(l->l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.FIXED_PRICE)
+                        .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).toList();
+                helper.assertTrue(products.size()==2&&products.stream().anyMatch(s->s.is(Items.IRON_SWORD))
+                        &&products.stream().anyMatch(s->s.is(Items.IRON_PICKAXE)),"Two different actual registered native recipes completed from paid finite stock");
+                helper.assertTrue(business.stock().get(CityLifeState.Good.IRON_INGOT)==3&&business.stock().get(CityLifeState.Good.STICK)==5
+                        &&smith.marketGold==954&&fixture.state.totalGold()+smith.marketGold==money,
+                        "Five ingots and three sticks consumed; 46 gold moved into the actual company without minting money");
+                var active=com.huntersandgates.citylife.ForgePresentation.class.getDeclaredField("ACTIVE");active.setAccessible(true);
+                var sequences=(Map<?,?>)active.get(null);
+                helper.assertTrue(sequences.containsKey(smithBody),"Completed production schedules visible work for the original loaded blacksmith");
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(sequences.containsKey(smithBody),"A native swing and sound/particle presentation leave a bounded continuation");
+                smithBody.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody),"Leaving the actual workshop cancels remaining visual swings");
+                var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
+                helper.assertTrue(restored.hg$getServices().cityLife().property(workshop).owner().id().equals(worker.id())
+                        &&restored.hg$getServices().cityLife().business(workshop).stock().equals(business.stock())
+                        &&restored.hg$getServices().commerce().lots().stream().filter(l->l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.FIXED_PRICE).count()==2,
+                        "Private deed, remaining finite supply and original products survive native save/load");
+            }finally{if(smithBody!=null)smithBody.discard();fixture.data.allHunterProfiles().remove(smith);}
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
     public static void staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var source=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){
             var server=fixture.level.getServer();var services=SocietyServices.state(server);

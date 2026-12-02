@@ -13,8 +13,8 @@ class TaczTrialTests(unittest.TestCase):
                 "version_number": "1.2.0-hotfix", "version_type": "release",
                 "game_versions": ["1.21.1"], "loaders": ["neoforge"],
                 "files": [{"primary": True, "filename": trial.FILENAME,
-                           "url": trial.ARTIFACT, "size": 123,
-                           "hashes": {"sha512": "a" * 128, "sha1": "b" * 40}}]}
+                           "url": trial.ARTIFACT, "size": trial.PINNED_SIZE,
+                           "hashes": {"sha512": trial.PINNED_SHA512, "sha1": trial.PINNED_SHA1}}]}
 
     def test_exact_primary_candidate(self):
         doc = self.metadata()
@@ -31,7 +31,9 @@ class TaczTrialTests(unittest.TestCase):
     def test_wrong_identity_digest_size_and_ambiguous_file_rejected(self):
         for change in ({"url": "https://example.com/a.jar"}, {"filename": "sources.jar"},
                        {"size": trial.MAX_BYTES + 1}, {"size": True},
-                       {"primary": False}, {"hashes": {"sha512": "a" * 128}},
+                       {"primary": False}, {"size": trial.PINNED_SIZE - 1},
+                       {"hashes": {"sha512": "a" * 128, "sha1": trial.PINNED_SHA1}},
+                       {"hashes": {"sha512": "a" * 128}},
                        {"hashes": {"sha512": "z" * 128, "sha1": "b" * 40}}):
             doc = self.metadata()
             doc["files"][0].update(change)

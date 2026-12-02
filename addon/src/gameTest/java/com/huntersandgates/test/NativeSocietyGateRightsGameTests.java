@@ -251,6 +251,60 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void autonomousPorterUsesExactNativeExtractedStockAndNoPlayerAuthority(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            UUID master=UUID.randomUUID();
+            var guild=f.guilds.createGuild("NPC resource fixture "+master.toString().substring(0,8),master,"Native NPC master");
+            helper.assertTrue(guild!=null,"Native NPC-owned guild exists");
+            f.createdGuilds.add(guild);guild.level=10;
+            var gp=new SocietyGuildProfile(guild.id,"hg_resource_fixture_"+guild.id,GuildStrategy.ECONOMIC,1_000_000,90);
+            f.data.putProfile(gp);f.data.getOrCreateGuildEconomyAccount(guild.id).treasury=1_000_000;
+            f.countries.registerGuild(guild.id,0);
+            var p=new SocietyHunterProfile(UUID.randomUUID(),null,"Native porter","E","Fighter");
+            p.joinGuild(guild.id,0);guild.hunters.add(new net.solocraft.guild.GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass));
+            f.data.putHunterProfile(p);
+            var services=SocietyServices.state(f.server);
+            services.life().enroll(p.hunterId,com.huntersandgates.society.life.LifeState.Career.PORTER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,guild.id,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            Entity gate=f.gate();
+            var body=(net.solocraft.entity.HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try{
+                helper.assertTrue(GateOperationsManager.claimForNpc(f.server,guild,gp,gate),"Native NPC claim operation");
+                var operation=f.operation(gate);
+                // Controlled extraction-ledger fixture: native extraction itself
+                // remains the already-existing engine, not simulated as a raid.
+                operation.stored=5;operation.active=false;
+                int reserve=operation.reserve;
+                body.setPos(gate.getX()-1,gate.getY(),gate.getZ()+1);body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Actual nearby porter body");
+                p.presenceEntityId=body.getUUID();
+                var crystal=com.nexshey.huntersociety.guild.GuildStorageManager.crystalForRank(operation.gateRank);
+                int rank=com.nexshey.huntersociety.guild.GuildStorageManager.crystalRank(new ItemStack(crystal));
+                int before=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank);
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                int after=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank);
+                helper.assertTrue(after-before==5&&operation.stored==0&&operation.reserve==reserve
+                        &&services.life().person(p.hunterId).workDays()==1,
+                        "Exactly the already extracted stock enters the real native guild warehouse; no reserve or second output is created");
+                operation.stored=3;
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(operation.stored==3&&services.life().person(p.hunterId).workDays()==1,
+                        "A daily worker cannot replay the collection");
+                f.cycle(f.cycle()+1);f.state.conceal(p.hunterId,true);
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(operation.stored==3,"Concealed worker cannot run the public duty");
+            }finally{
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(p);
+                guild.hunters.removeIf(h->p.hunterId.equals(h.id));
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void assignedInspectorRequiresActualBodyAndGateBeforeRecordingWork(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var services = SocietyServices.state(f.server);

@@ -39,9 +39,16 @@ public abstract class NativeExpansionOutcropMixin {
         at=@At("HEAD"),remap=false,require=1)
     private static void huntersgates$traceCallback(DatapackGateEntity gate,List<ServerPlayer> entrants,Map<UUID,Long> tokens,
             ResourceLocation dungeon,ProceduralDungeonRank rank,ServerLevel level,BlockPos origin,CallbackInfo callback){
-        if(Boolean.getBoolean("huntersgates.clientSmoke")&&NativeExpansionDepositContext.pilot(dungeon).isPresent())
-            LogUtils.getLogger().info("HG_PHASE6_UPPER_NATIVE_CALLBACK dungeon={} gate={} dimension={} entrants={} tokens={}",
-                dungeon,gate.getUUID(),level.dimension().location(),entrants.size(),tokens.size());
+        if(Boolean.getBoolean("huntersgates.clientSmoke")&&NativeExpansionDepositContext.pilot(dungeon).isPresent()){
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_NATIVE_CALLBACK dungeon={} gate={} dimension={} origin={} removed={} generating={} entrants={} tokens={}",
+                dungeon,gate.getUUID(),level.dimension().location(),origin,gate.isRemoved(),
+                gate.getPersistentData().getBoolean("slr_datapack_gate_generating"),entrants.size(),tokens.size());
+            for(var player:entrants)
+                LogUtils.getLogger().info("HG_PHASE6_UPPER_NATIVE_ENTRANT alive={} removed={} sameSource={} distanceSquared={} tokenPresent={} nativeInstance={} activeRaid={}",
+                    player.isAlive(),player.isRemoved(),player.level()==gate.level(),player.distanceToSqr(gate),
+                    tokens.containsKey(player.getUUID()),player.getPersistentData().getString("slr_dungeon_instance"),
+                    player.getPersistentData().hasUUID("hs_active_gate"));
+        }
     }
 
     @WrapOperation(method="lambda$teleportEntrants$3(Lnet/solocraft/entity/DatapackGateEntity;Ljava/util/List;Ljava/util/Map;Lnet/minecraft/resources/ResourceLocation;Lnet/solocraft/dungeon/ProceduralDungeonRank;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V",

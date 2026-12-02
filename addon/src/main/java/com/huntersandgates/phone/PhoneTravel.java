@@ -1,0 +1,35 @@
+package com.huntersandgates.phone;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/** Native travel display and one-use choices; never a ticket or routing ledger. */
+public final class PhoneTravel {
+    public static final int MAX_ROWS=32,MAX_TITLE=96,MAX_DETAIL=240;
+    public static final long MAX_FARE=1_000_000_000_000_000L,LEASE_TICKS=1200;
+    public enum Action { NONE, BOOK, BOARD, CANCEL, NAVIGATE, STOP_NAVIGATION }
+    public record Row(String title,String detail,long fare,long departure,long arrival,Action action){
+        public Row{
+            text(title,MAX_TITLE);text(detail,MAX_DETAIL);Objects.requireNonNull(action);
+            if(fare<0||fare>MAX_FARE||departure< -1||arrival< -1||departure==-1&&arrival!=-1
+                    ||arrival!=-1&&arrival<departure||action==Action.BOOK&&(departure<0||arrival<0))
+                throw new IllegalArgumentException("Invalid travel row");
+        }
+    }
+    public record View(boolean available,List<Row> rows,UUID token,String message){
+        public View{
+            rows=List.copyOf(rows);text(message,MAX_DETAIL);
+            if(rows.size()>MAX_ROWS||!available&&(!rows.isEmpty()||token!=null)
+                    ||token!=null&&rows.stream().noneMatch(r->r.action()!=Action.NONE))
+                throw new IllegalArgumentException("Invalid travel snapshot");
+        }
+    }
+    private PhoneTravel(){}
+    public static View unavailable(String message){return new View(false,List.of(),null,PhoneInbox.clean(message,MAX_DETAIL));}
+    static boolean validLease(UUID owner,UUID actor,UUID token,UUID supplied,long issued,long now){
+        return owner.equals(actor)&&token.equals(supplied)&&issued>=0&&now>=issued&&now-issued<=LEASE_TICKS;
+    }
+    static boolean publicRoute(String id){return id!=null&&!id.startsWith("rescue/")&&!id.startsWith("charter/");}
+    private static void text(String s,int max){if(s==null||s.isBlank()||s.length()>max)throw new IllegalArgumentException("Invalid travel text");}
+}

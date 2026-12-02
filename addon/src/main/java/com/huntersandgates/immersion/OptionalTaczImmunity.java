@@ -38,6 +38,7 @@ public final class OptionalTaczImmunity {
                     "com.tacz.guns.api.event.common.EntityHurtByGunEvent$Pre").asSubclass(Event.class);
             Method target = type.getMethod("getHurtEntity");
             Method side = type.getMethod("getLogicalSide");
+            Method attacker = type.getMethod("getAttacker");
             if (!ICancellableEvent.class.isAssignableFrom(type)
                     || !Entity.class.isAssignableFrom(target.getReturnType())
                     || side.getReturnType() != LogicalSide.class) {
@@ -47,7 +48,8 @@ public final class OptionalTaczImmunity {
                 try {
                     if (side.invoke(hit) == LogicalSide.SERVER
                             && target.invoke(hit) instanceof Entity entity && !entity.level().isClientSide
-                            && MagicalBeastImmunity.isMagicalBeast(entity)) {
+                            && (MagicalBeastImmunity.isMagicalBeast(entity)
+                                ||!NativeTaczDuty.permitsImpact((Entity)attacker.invoke(hit),entity))) {
                         ((ICancellableEvent) hit).setCanceled(true);
                     }
                 } catch (ReflectiveOperationException exception) {

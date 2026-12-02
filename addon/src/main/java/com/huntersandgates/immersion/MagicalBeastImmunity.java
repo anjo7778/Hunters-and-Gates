@@ -77,14 +77,20 @@ public final class MagicalBeastImmunity {
     public static void onDetonate(ExplosionEvent.Detonate event) {
         if (!event.getLevel().isClientSide
                 && isConventionalProjectile(event.getExplosion().getDirectSourceEntity())) {
-            event.getAffectedEntities().removeIf(MagicalBeastImmunity::isMagicalBeast);
+            Entity attacker=event.getExplosion().getIndirectSourceEntity();
+            if(NativeTaczDuty.managed(attacker)){
+                // Duty-item use never authorizes explosive damage to buildings.
+                event.getAffectedBlocks().clear();
+                event.getAffectedEntities().clear();
+            }else event.getAffectedEntities().removeIf(MagicalBeastImmunity::isMagicalBeast);
         }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!event.getEntity().level().isClientSide
-                && isMagicalBeast(event.getEntity()) && isConventional(event.getSource())) {
+                && isConventional(event.getSource())
+                &&(isMagicalBeast(event.getEntity())||!NativeTaczDuty.permitsImpact(event.getSource().getEntity(),event.getEntity()))) {
             event.setCanceled(true);
         }
     }

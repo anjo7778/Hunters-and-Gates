@@ -77,7 +77,10 @@ public final class CommerceService {
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
         var printed=PrintedCollectible.read(held);
-        if (held.isEmpty() || printed==null&&!HunterMarketManager.isPersonalMarketSellable(held))
+        boolean duty=DutyArmamentService.accepted(held);
+        if(duty&&state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED&&l.dutyArmament).count()>=DutyArmamentPolicy.MAX_LOTS)
+            return fail("The duty equipment allocation is full.");
+        if (held.isEmpty() || printed==null&&!duty&&!HunterMarketManager.isPersonalMarketSellable(held))
             return fail("Hold a native market item or one marked Hunter Press collectible.");
         if(printed!=null){
             long now=data.getSimulationCycle();
@@ -94,6 +97,7 @@ public final class CommerceService {
         long cycle = data.getSimulationCycle();
         if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
+        lot.dutyArmament=duty;
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
@@ -509,7 +513,7 @@ public final class CommerceService {
     public static Result purchasePrivateLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              UUID buyer,UUID seller,UUID lotId,long amount) {
         thread(server);Lot lot=state.lots.get(lotId);
-        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
@@ -722,6 +726,10 @@ public final class CommerceService {
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
+        if(bidder.kind()==Kind.CIVILIAN||bidder.kind()==Kind.HUNTER&&lot.dutyArmament){
+            if(!DutyArmamentService.eligibleBid(server,data,state,lot,bidder,amount,cycle))
+                return fail("The duty worker cannot acquire this original equipment.");
+        }
         if(bidder.kind()==Kind.HUNTER){
             var print=PrintedCollectible.read(decode(lot.stack,server));
             if(print!=null&&!eligibleCollectorBid(server,data,state,lot,bidder,print,amount,cycle))
@@ -741,7 +749,7 @@ public final class CommerceService {
         if (lot.bidder != null) {
             payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
             if (lot.owner.kind() == Kind.HUNTER) { var seller = data.getHunterProfile(lot.owner.id()); if (seller != null) seller.marketSales++; }
-            else { var seller = data.getOrCreatePlayerProfile(lot.owner.id()); seller.marketSales++; seller.marketEarnings = cappedAdd(seller.marketEarnings, lot.bid); }
+            else if(lot.owner.kind()==Kind.PLAYER) { var seller = data.getOrCreatePlayerProfile(lot.owner.id()); seller.marketSales++; seller.marketEarnings = cappedAdd(seller.marketEarnings, lot.bid); }
             lot.owner = lot.bidder;
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
@@ -777,6 +785,12 @@ public final class CommerceService {
             Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
+            if(lot.dutyArmament){
+                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+                if(next>0&&DutyArmamentService.eligibleBid(server,data,state,lot,owner,next,cycle)
+                        &&placeBid(server,data,state,lot,owner,next,cycle).ok())return;
+                continue;
+            }
             var print=PrintedCollectible.read(item);
             if(print!=null){
                 if(!CollectorMarketPolicy.interested(hunter.hunterId))continue;
@@ -801,7 +815,7 @@ public final class CommerceService {
     private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
-        if(!lot.pressShop.isEmpty())return; // physical counter owns sale of this original stock
+        if(lot.dutyArmament||!lot.pressShop.isEmpty())return; // separate exact duty view or physical counter
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
         if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
         ItemStack item = decode(lot.stack, server);
@@ -981,6 +995,7 @@ public final class CommerceService {
             ServerPlayer player = server.getPlayerList().getPlayer(owner.id());
             return player != null && PlayerGuildFunds.balance(player) <= MAX_WALLET && PlayerGuildFunds.spend(player, amount);
         }
+        if(owner.kind()==Kind.CIVILIAN)return com.huntersandgates.citylife.CityLifeService.spendCivilian(server,owner.id(),amount);
         if(owner.kind()==Kind.GUILD){var guild=GuildSavedData.get(server.overworld()).getGuild(owner.id());return guild!=null&&GuildTreasuryManager.spend(guild,amount,data,GuildTreasuryManager.FlowKind.OPERATIONS);}
         SocietyHunterProfile hunter = data.getHunterProfile(owner.id());
         if (hunter == null || hunter.status != HunterLifeStatus.ACTIVE || hunter.marketGold < amount) return false;
@@ -991,6 +1006,7 @@ public final class CommerceService {
             ServerPlayer player = server.getPlayerList().getPlayer(payment.owner.id());
             return player != null && deliverPlayer(player,payment);
         }
+        if(payment.owner.kind()==Kind.CIVILIAN)return com.huntersandgates.citylife.CityLifeService.creditCivilian(server,payment.owner.id(),payment.amount);
         if(payment.owner.kind()==Kind.GUILD){
             var guild=GuildSavedData.get(server.overworld()).getGuild(payment.owner.id());
             return guild!=null&&GuildTreasuryManager.balance(guild,data)<=Long.MAX_VALUE-payment.amount

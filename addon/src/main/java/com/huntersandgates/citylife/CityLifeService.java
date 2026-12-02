@@ -246,7 +246,9 @@ public final class CityLifeService {
         if (person.trip != null) updateTrip(server, state, person);
         if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
                 && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
-            person.routine = Routine.WORKING; state.payWork(person.id, cycle);
+            person.routine = Routine.WORKING;
+            if(state.payWork(person.id, cycle))
+                com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id,cycle);
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
             state.purchaseNecessities(person.id,person.location,cycle);
@@ -441,7 +443,9 @@ public final class CityLifeService {
         Entity view = server.overworld().getEntity(person.id);
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
-            person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ()); view.discard();
+            person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ());
+            com.huntersandgates.society.commerce.DutyArmamentService.release(view);
+            view.discard();
         }
         Set<UUID> ids = MATERIALIZED.get(server); if (ids != null&&!knownView(server.overworld(),person.id)) ids.remove(person.id);
     }

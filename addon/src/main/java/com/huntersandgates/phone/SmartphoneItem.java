@@ -1,0 +1,41 @@
+package com.huntersandgates.phone;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import net.neoforged.fml.ModList;
+
+/** First actual use binds a blank device. The UUID is a device restriction, never a credential. */
+public final class SmartphoneItem extends Item {
+    private static final String OWNER = "hg_phone_owner";
+    public SmartphoneItem(Properties properties) { super(properties); }
+
+    @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.isSpectator() || !player.isAlive() || player.getCooldowns().isOnCooldown(this))
+            return InteractionResultHolder.fail(stack);
+        if (level.isClientSide) return InteractionResultHolder.sidedSuccess(stack, true);
+        if (!(player instanceof ServerPlayer owner) || !PhoneNetwork.connected(owner))
+            return InteractionResultHolder.fail(stack);
+        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (data.contains(OWNER) && (!data.hasUUID(OWNER) || !owner.getUUID().equals(data.getUUID(OWNER)))) {
+            owner.displayClientMessage(Component.literal("This smartphone is bound to another owner or has invalid ownership data."), true);
+            return InteractionResultHolder.fail(stack);
+        }
+        if (!data.contains(OWNER)) CustomData.update(DataComponents.CUSTOM_DATA, stack,
+                tag -> tag.putUUID(OWNER, owner.getUUID()));
+        // No client-provided identity, account ID, target or private-System request is accepted.
+        owner.getCooldowns().addCooldown(this, 40);
+        PhoneFeed.Snapshot feed = ModList.get().isLoaded("hunter_society")
+                ? PhoneSociety.publicFeed(owner) : PhoneFeed.unavailable();
+        PhoneNetwork.open(owner, feed);
+        return InteractionResultHolder.sidedSuccess(stack, false);
+    }
+}

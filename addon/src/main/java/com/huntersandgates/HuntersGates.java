@@ -19,6 +19,8 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
+        com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
+        modBus.addListener(com.huntersandgates.phone.PhoneNetwork::register);
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);

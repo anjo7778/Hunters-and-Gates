@@ -56,6 +56,13 @@ Road services use actual native seats; trains, boats and scheduled aircraft use
 their working native vehicles and open doors. A ticket does not teleport you to
 another city.
 
+Train and ferry services follow their native timetables. A shared single-track
+component admits one active vehicle at a time, so a train may finish another
+scheduled circuit before your service can depart. Wait at the matching public
+platform; the ticket does not create an immediate departure. The measured
+[native rotation control](PHASE4_NATIVE_TRAIN_ROTATION.md) documents this
+capacity limit separately from the complete rendered journey acceptance.
+
 Tickets retain their paid amount, itinerary, vehicle eligibility and arrival
 state across saving and reopening. **Cancel ticket** follows the implemented
 unused-fare rules. Route closures, national access policy and unavailable stops

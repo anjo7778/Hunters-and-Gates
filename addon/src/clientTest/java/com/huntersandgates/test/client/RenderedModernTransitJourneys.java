@@ -454,7 +454,7 @@ public final class RenderedModernTransitJourneys {
         }
         return leg.nativeReading!=null;
     }
-    /** Test-only proposal: scheduled TRAIN/BOAT waits use the frozen native
+    /** Test-only observation: scheduled TRAIN/BOAT waits use the frozen native
      * deadline and the existing 240s guard without native-clock advance.
      * This permits a progressing scheduled wait to exceed 240s wall time. */
     private static boolean boundedNativeWait(Ride ride){return ride.filter.equals("FERRY")||ride.filter.equals("RAIL")||ride.filter.equals("METRO");}

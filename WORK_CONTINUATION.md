@@ -39,9 +39,17 @@ the actual bus, long border taxi and original vehicle gallery, then failed the
 first international-train boarding step at the unchanged 240-second deadline.
 The original server fleet was present and moving through its finite native
 service circuit. The single-track owner correctly kept the other train in its
-siding. A separate native rotation control and reviewable observer proposal
-are being prepared; no rail deadline exception has been applied to canonical
-acceptance. This is diagnostic feedback, not final combined-source acceptance.
+siding. A separate real native rotation control subsequently measured a
+418,800 ms native wait before the matching original train reached its public
+open-door stop. The reviewed test-only observer passed 385 Java tests, 320
+Python tests, client compilation, five watchdog child-JVM checks and original
+coastal-artifact compatibility. The user explicitly approved its narrow
+rail/metro deadline exception on December 2: the canonical gate now uses the
+frozen native timetable deadline with the unchanged 240-second native-clock
+stall guard and 45/48/60-minute fixture/process/job limits. See
+[the decision and original validation](docs/PHASE4_NATIVE_RAIL_WAIT_PROPOSAL.md).
+The original diagnostic remains failed; final combined-source acceptance is
+still required.
 
 Coastal diagnostic
 [46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)

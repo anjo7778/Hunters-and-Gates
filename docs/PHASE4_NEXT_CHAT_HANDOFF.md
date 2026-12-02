@@ -16,9 +16,15 @@ then failed its first international-train boarding step at the unchanged
 240-second deadline. Its only addition to the checkpoint was the copied
 diagnostic workflow. The original native fleet was present and progressing;
 the longer service circuit still occupied the single-track component. An
-actual native rotation control and a separate bounded-observer proposal are
-being prepared. No longer rail boarding allowance has been applied to the
-canonical gate; the original no-timeout-weakening instruction remains in force.
+actual native rotation control subsequently measured a 418,800 ms native wait
+before the next matching public open-door stop, with unchanged production.
+After reviewing the concrete observer correction and its validation, the user
+explicitly approved the bounded rail/metro timetable exception on December 2.
+The approved observer retains the 240-second native-clock stall guard and the
+45/48/60-minute fixture/process/job limits, but permits a progressing rail
+boarding wait longer than four minutes within its frozen native deadline.
+See [the explicit decision and retained validation](PHASE4_NATIVE_RAIL_WAIT_PROPOSAL.md).
+This is the only exception to the original no-timeout-weakening instruction.
 
 Coastal diagnostic
 [46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)

@@ -1,11 +1,14 @@
-# Finite native rail boarding observation — proposed exception
+# Finite native rail boarding observation — approved exception
 
-## Decision being prepared
+## Explicit decision
 
 The saved [Phase 4 handoff](PHASE4_NEXT_CHAT_HANDOFF.md) explicitly prohibits
-weakening timeouts. The user has authorized completing acceptance, publication
-and separate activation, but the narrower instruction still needs an explicit
-decision before changing how long the rail boarding observer may wait.
+weakening timeouts. On December 2, 2026, after the complete change, native proof
+and validation were prepared, the user explicitly selected **"Apply the bounded
+timetable observer (Recommended)"**. This is a narrow exception for the rail and
+metro boarding observer; all other saved requirements remain in force. The
+existing authorization to complete acceptance, publication and separate
+activation also remains in force.
 
 The proposal extends the existing finite native ferry observation mechanism to
 TRAIN boarding in the rendered rail and metro journeys. It permits a legitimate
@@ -14,14 +17,14 @@ real change to the allowed test wait and must not be described as preserving
 that fixed deadline. It changes only test observation and independent evidence
 validation; ordinary gameplay does not use these test source sets.
 
-**Status:** independently reviewed isolated proposal, awaiting the explicit
-deadline exception requested from the user. Source
+**Status:** independently reviewed and explicitly approved for integration into
+the final combined source. Original implementation source
 `cb068b6e6beec7178f125643fe75ea2dfc86d3fd` passes 385 Java tests, fresh client
 compilation, all five watchdog child-JVM checks, and all 320 Python tests.
 The original successful coastal artifact also passes the proposed verifier.
 [Original validation reports](evidence/phase4-rail-wait-proposal-cb068b6/validation.json)
-retain the exact source, hashes and earlier validation mistakes. The observer
-has not been applied to canonical acceptance. This document does not grant
+retain the exact source, hashes and earlier validation mistakes. The approved
+observer now applies to canonical rail/metro boarding acceptance. This document does not grant
 acceptance or imply that the remaining rendered journeys have passed.
 
 ## Evidence supporting the proposal
@@ -66,8 +69,6 @@ limited by the frozen finite service deadline and unchanged whole-fixture
 deadline; it must not be described as subject to a separate 240-second vehicle
 movement guard.
 
-Once the code and its negative controls are reviewed, the user can approve
-this specific exception. Final acceptance still requires all canonical jobs on
-the combined source and independent review of their original artifacts. If the
-fixed four-minute boarding deadline must remain absolute, the proposal stays
-unapplied and the failed normal journey cannot be marked accepted.
+Final acceptance still requires all canonical jobs on the combined source and
+independent review of their original artifacts. The original failed normal
+journey remains failed; approving the observer does not relabel it successful.

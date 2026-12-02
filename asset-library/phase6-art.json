@@ -3696,13 +3696,13 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/cinderbreak_seal.json",
-      "sha256": "446582539d193c03c77f1fcab8a5eec096cc8ae5b823ca9408e8651ff365e422",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
       "provenance": "First-party definition referencing existing Minecraft textures.",
       "purpose": "Finite-charge artifact or native preparation focus model"
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/cinderbreak_seal_focus.json",
-      "sha256": "446582539d193c03c77f1fcab8a5eec096cc8ae5b823ca9408e8651ff365e422",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
       "provenance": "First-party definition referencing existing Minecraft textures.",
       "purpose": "Finite-charge artifact or native preparation focus model"
     },

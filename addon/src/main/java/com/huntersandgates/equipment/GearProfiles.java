@@ -98,7 +98,19 @@ public final class GearProfiles {
         new Profile("huntersgates:mercy_pendant","artifact","C","RARE",null),
         new Profile("huntersgates:lifeweaver_pendant","artifact","S","EPIC",null),
         new Profile("huntersgates:frost_ward","artifact","B","RARE",null),
-        new Profile("huntersgates:winterheart_ward","artifact","SS","EPIC",null)
+        new Profile("huntersgates:winterheart_ward","artifact","SS","EPIC",null),
+        new Profile("huntersgates:nightglass_charm","artifact","C","RARE",null),
+        new Profile("huntersgates:eclipse_lens","artifact","A","EPIC",null),
+        new Profile("huntersgates:bastion_ring","artifact","B","RARE",null),
+        new Profile("huntersgates:citadel_ring","artifact","SS","EPIC",null),
+        new Profile("huntersgates:springheel_ring","artifact","C","RARE",null),
+        new Profile("huntersgates:skyrunner_band","artifact","S","EPIC",null),
+        new Profile("huntersgates:valor_band","artifact","B","RARE",null),
+        new Profile("huntersgates:warheart_band","artifact","SS","EPIC",null),
+        new Profile("huntersgates:cinderbreak_seal","artifact","B","RARE",null),
+        new Profile("huntersgates:ashen_refuge","artifact","S","EPIC",null),
+        new Profile("huntersgates:breathstone","artifact","C","RARE",null),
+        new Profile("huntersgates:abyssal_lung","artifact","SS","EPIC",null)
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

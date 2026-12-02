@@ -192,6 +192,7 @@ public final class NativeStoryObjectives {
             String name = switch(entry.type()){
                 case INVESTIGATION -> "Your authorized investigation";
                 case CIVILIAN_AID -> "Recorded civilian aid";
+                case CIVILIAN_RESCUE -> "Recorded civilian evacuation";
                 case RECONSTRUCTION -> "Recorded reconstruction contribution";
                 default -> "Recorded crisis episode";
             };

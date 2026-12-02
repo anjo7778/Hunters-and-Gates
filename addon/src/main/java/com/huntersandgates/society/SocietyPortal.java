@@ -589,6 +589,16 @@ public final class SocietyPortal {
                     }
                 }
                 result.add(row(specialist.id().toString(), specialist.name(), work, actions));
+                if(CommerceService.masterworkQualified(viewer.server,provider)){
+                    var designs=state.commerce().learnedDesigns(specialist.id());
+                    for(int i=0;i<designs.size();i++){
+                        var design=designs.get(i).key();
+                        result.add(row(specialist.id()+"/design/"+i,"Signature design · "+specialist.name(),
+                                List.of("Recipe: "+design.recipe(),"Native item: "+design.item(),
+                                        "Four extra repair materials and four extra paid work days; +25% durability.",
+                                        "Use the smith's Masterwork quote with Signature: "+design.recipe()),List.of()));
+                    }
+                }
             }
             if (result.isEmpty()) result.add(row("services", "Specialist services", List.of("Available specialists appear here as their careers develop."), List.of()));
         }

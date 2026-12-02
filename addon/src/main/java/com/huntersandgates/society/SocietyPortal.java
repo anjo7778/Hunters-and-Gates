@@ -338,6 +338,9 @@ public final class SocietyPortal {
                     String rank = NativeSocietyPresentationBridge.publicStatus(viewer.getServer(), profile.hunterId)
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
+                    var biographyRecord = state.life().person(profile.hunterId);
+                    if (registration != null && biographyRecord != null && biographyRecord.credential() != null)
+                        career += " · " + biographyRecord.credential().tier().label;
                     var guild = profile.slrGuildId == null ? null : GuildSavedData.get(viewer.getServer().overworld()).getGuild(profile.slrGuildId);
                     var details = new ArrayList<>(List.of(career, guild == null ? "Independent Hunter" : "Guild: " + safe(guild.name, 160),
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
@@ -357,11 +360,17 @@ public final class SocietyPortal {
             case ACADEMY -> {
                 for (var academy : LifeService.academyViews(viewer.getServer())) result.add(row(Integer.toString(academy.country()), academy.name(),
                         List.of(countryName(viewer, academy.country()), "Instructors: " + (academy.instructors().isEmpty() ? "No available instructors" : String.join(", ", academy.instructors())),
-                                academy.students() + " students · " + academy.completedLessons() + " completed lessons"), List.of()));
+                                academy.students() + " students · " + academy.completedLessons() + " completed lessons",
+                                academy.graduates() + " disclosed qualifications · " + academy.advancedGraduates() + " advanced graduates"), List.of()));
                 if (result.isEmpty()) result.add(row("academy", "Academy formation", List.of(
                         "Experienced Hunters can choose instruction, or the world owner can assign that career.",
                         "Students need a compatible specialty and residence, and funds for tuition.",
                         "Lessons consume time, native fatigue and real payment."), List.of()));
+                result.add(row("academy-programs", "Earned academy qualifications", List.of(
+                        "Foundations: 8 paid lessons.",
+                        "Field qualification: 20 paid lessons, 5 raids and 2 victories.",
+                        "Advanced specialization: 40 paid lessons, 12 raids and 6 victories.",
+                        "Assessments follow actual paid training; graduation grants no extra rank, XP or gold."), List.of()));
             }
             case MARKET, SERVICES -> commerceRows(viewer, data, state, page, result);
             case ASSOCIATION -> {

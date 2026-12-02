@@ -30,7 +30,8 @@ import net.solocraft.entity.HunterEntity;
 
 /** Native-cycle life adapter. All tuition, XP, fatigue and training counters stay in native profiles. */
 public final class LifeService {
-    public record AcademyView(int country, String name, List<String> instructors, int students, int completedLessons) {}
+    public record AcademyView(int country, String name, List<String> instructors, int students, int completedLessons,
+                              long graduates, long advancedGraduates) {}
     public record OutcomeCounters(long training, long raids, long wins) {}
     private LifeService() {}
 
@@ -130,7 +131,8 @@ public final class LifeService {
             if (teacher == null || biography == null || !alive(teacher) || biography.career() != Career.INSTRUCTOR
                     || country >= 0 && teacherCountry >= 0 && teacherCountry != country) state.releaseMentor(profile.hunterId, cycle);
         }
-        if (person.mentor() == null && profile.discipline >= 55 && profile.level < 70 && rawIdle(profile)
+        if (person.mentor() == null && AcademyQualifications.next(person.credential()) != null
+                && profile.discipline >= 55 && profile.level < 70 && rawIdle(profile)
                 && profile.combatFatigue <= 75 && person.career() == Career.HUNTER) {
             for (UUID candidate : state.candidateMentors(country, person.specialty())) {
                 SocietyHunterProfile teacher = data.getHunterProfile(candidate);
@@ -186,7 +188,12 @@ public final class LifeService {
         pupil.combatFatigue = Math.min(100, pupil.combatFatigue + 8);
         teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
         pupil.releaseToIdleIfNotInjured();
-        state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions);
+        if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions)) {
+            var earned = state.assessPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
+                    pupil.trainingSessions, pupil.raids, pupil.wins);
+            if (earned != null && earned.tier() == AcademyQualifications.Tier.ADVANCED)
+                state.releaseMentor(pupil.hunterId, cycle);
+        }
         data.setDirty(); return true;
     }
 
@@ -305,7 +312,16 @@ public final class LifeService {
                 .filter(id -> { var p = state.person(id); return p != null && p.active() && p.country() == a.country() && p.career() == Career.INSTRUCTOR; })
                 .filter(id -> { var registration = services.civic().registration(id); return registration == null || !registration.concealed(); })
                 .map(data::getHunterProfile).filter(java.util.Objects::nonNull).map(p -> boundedName(p.name)).limit(32).toList(),
-                (int) state.people().stream().filter(p -> p.active() && p.country() == a.country() && p.mentor() != null).count(), a.completedLessons())).toList();
+                (int) state.people().stream().filter(p -> p.active() && p.country() == a.country() && p.mentor() != null).count(), a.completedLessons(),
+                state.people().stream().filter(p -> disclosedCredential(services, p, a.country())).count(),
+                state.people().stream().filter(p -> disclosedCredential(services, p, a.country())
+                        && p.credential().tier() == AcademyQualifications.Tier.ADVANCED).count())).toList();
+    }
+
+    private static boolean disclosedCredential(com.huntersandgates.society.SocietyServicesState services, Person p, int country) {
+        var registration = services.civic().registration(p.id());
+        return p.credential() != null && p.credential().country() == country
+                && registration != null && !registration.concealed();
     }
     public static String interact(ServerPlayer player, UUID hunterId) {
         MinecraftServer server = player.getServer(); requireThread(server);

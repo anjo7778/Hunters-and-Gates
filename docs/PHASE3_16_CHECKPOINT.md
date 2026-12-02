@@ -306,6 +306,28 @@ The active pack remains 0.5.0-alpha.5.
   Last verified full addon workflow remains 727fb53. Do not enable any new
   population preset or original-world creation yet.
 
+## Fifteenth slice: academy qualifications (3.16.5)
+
+- Implemented provisional Foundations, Field and Advanced course qualifications
+  in the existing paid academy lesson transaction. Assess only after the real
+  native lesson commits; later tiers require earned native raid/win records.
+  No qualification grants extra gold, XP, Hunter rank or a gate license.
+- Persist the latest earned credential and its evidence on the same biography;
+  old saves without credentials do not receive automatic retroactive awards.
+  Prevent replay and require valid saved instructor/academy references. Advanced
+  graduation frees the mentor slot and prevents automatic reenrollment.
+- Expose disclosed qualifications in the existing Hunters and Academies pages,
+  including aggregate graduation counts and requirements. Concealed people
+  are excluded from the public credential counts.
+- Java 21 standalone smoke of AcademyQualifications passed 11,781 cases.
+  Added JUnit coverage for the pure rubric and life-state progression/reload,
+  plus an assertion against the existing native first-lesson transaction.
+  Full native integration and rendered academy checks have not yet run.
+- Remaining academy work: curriculum and specialty-specific examinations,
+  career placement, physical facilities and full acceptance. The proposed
+  qualification requirements are provisional balance choices.
+  No original-world activation, release or Test Studio update.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

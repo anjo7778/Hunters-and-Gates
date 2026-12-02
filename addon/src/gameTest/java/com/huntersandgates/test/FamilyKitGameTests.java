@@ -68,7 +68,7 @@ public final class FamilyKitGameTests {
         final boolean large,opposing;boolean closed;int cleanupIndex=-1;
         Runnable abilityCleanup=()->{};PvpBatchFixture.Registration registration;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start,targetStart;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
-        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
+        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority")&&!PowerEvolution.playerOnly(a))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
         void start(){
             registration=PvpBatchFixture.observe(h,opposing,this::close);
             fixture=opposing?TestHunters.opposing(h):TestHunters.awakened(h);
@@ -154,7 +154,7 @@ public final class FamilyKitGameTests {
                 }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
                 if(!npc){
-                    fixture.state().Player=ability.tier().equals("authority");fixture.state().Level=ability.tier().equals("authority")?100:1;fixture.state().prevLevel=fixture.state().Level;
+                    fixture.state().Player=ability.tier().equals("authority");fixture.state().Level=ability.tier().equals("authority")?100:PowerEvolution.playerOnly(ability)?50:1;fixture.state().prevLevel=fixture.state().Level;
                     PowerProfiles.ensureAwakening(fixture.player);fixture.state().Mana=HunterMana.maximum(actor);fixture.state().MP=fixture.state().Mana;
                     net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);
                     nativeLevel=fixture.state().Level;nativeRank=NativeHunterAccess.rank(actor);nativeClass=NativeHunterAccess.hunterClass(actor).toString();

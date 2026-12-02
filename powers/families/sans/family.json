@@ -19,5 +19,6 @@
     "rarity": "restricted"
   },
   "module_provider": "com.huntersandgates.families.sans.SansModule",
-  "client_test_provider": "com.huntersandgates.families.sans.clienttest.SansCastClientProbe"
+  "client_test_provider": "com.huntersandgates.families.sans.clienttest.SansCastClientProbe",
+  "game_test_provider": "com.huntersandgates.families.sans.gametest.ColossusNativeProbe"
 }

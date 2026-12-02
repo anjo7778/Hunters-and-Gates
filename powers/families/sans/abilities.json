@@ -929,6 +929,26 @@
           "firing_gap": 2
         }
       ]
+    },
+    {
+      "id": "sans_gaster_colossus",
+      "family": "sans",
+      "name": "Hunter Gaster Colossus",
+      "summary": "Gaster Colossus \u2014 Sans",
+      "detail": "Level 50 and Advanced mastery. Summon a sustained skeletal dragon for 18% of maximum mana, plus 1%/second upkeep. Physical attacks are mana-free; beam costs 4%. Paid repair and reconstruction respect owner controls. /huntercolossus status and commands control the construct.",
+      "color": "AQUA",
+      "cost": "NOMINAL",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:gaster_colossus",
+          "damage": 18,
+          "range": 48
+        }
+      ]
     }
   ]
 }

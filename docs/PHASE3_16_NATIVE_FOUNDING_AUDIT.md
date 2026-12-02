@@ -39,3 +39,7 @@ refer to known founding paths, even if their class names do not match bootstrap
 keywords. These are candidate references, not proof of runtime invocation. The
 bounded disassembly and candidate caps are reported explicitly. No canonical
 registry suppression or replacement is activated on this branch.
+
+## Expanded inventory results
+
+[Run 46921693459](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921693459) passed against affe20b. It selected 56 SLHS and 35 SLR classes, with 28 SLHS reference candidates and no reported class-cap omissions. Candidate substring matches do not establish invocation; symbolic references confirm the operator command's restoreRevivedAffiliation also calls ensureCanonicalHunters. The native registry exposes definitionsFor(long), officialDefinitions(), core definition predicates/floors and a 16-field immutable NpcGuildDefinition record. HunterNameGenerator exposes generateUnique overloads and country normalization. The native guild definition projection uses these verified fields without hooking or replacing the registry. The complete canonical name set, additional role/vessel paths and historical effects still require verification; do not enable original worlds on this basis alone.

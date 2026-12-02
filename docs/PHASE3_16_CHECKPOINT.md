@@ -90,6 +90,29 @@ The active pack remains 0.5.0-alpha.5.
   The scan is bounded and emits symbolic names only; it is not proof of actual
   call flow or canonical exclusion. The expanded inventory must be run in CI.
 
+## Sixth slice: 3.16.1 — native guild definition identity projection
+
+- Expanded native symbol inventory passed for affe20b
+  ([run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921693459)).
+  It selected 56 SLHS and 35 SLR classes including nested definitions and
+  nonobvious callers. The native operator revival path also invokes canonical
+  registration; changing only bootstrap would miss it.
+- Added worldwide unique, bounded founding guild and leader names allocated
+  against a fixed set of native definition IDs, excluding supplied reserved
+  names and old template names. Java 21 standalone smoke passed 1,024 unique
+  guild/leader slots, shuffled enumeration, seed variation, exclusions,
+  invalid inputs and exhaustion. The native record adapter retains the
+  pinned constructor's IDs, country, ranks, classes, levels, historical
+  counters, treasury, strategy and roster fields without modifying the input.
+- Added JUnit coverage and a GameTest against the actual pinned native
+  definition registry. The adapter is not connected to bootstrap yet; no
+  native characters, histories or organizations are created or renamed.
+  Complete canonical exclusions, stable persisted identity mapping for
+  future repairs, original starting history and creation-path integration
+  are still required. Full Gradle/native/client tests remain outstanding.
+- Full addon workflows for intermediate commits were cancelled by subsequent
+  pushes. This checkpoint is not a release or a claim of gameplay acceptance.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

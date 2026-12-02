@@ -574,3 +574,93 @@ reports a capture gap. Broader investigation/reconstruction objectives,
 guild leadership and awakening provenance, monuments, the shared
 Phase 3.16 founding handoff and smartphone history integration remain
 unfinished. Keep the PR draft; main and managed-pack activation unchanged.
+
+## Completion audit: authoritative milestones and cross-lane integration
+
+This checkpoint connects guild succession to the existing committed organization
+reconciliation, not initial appointment or player/native ownership changes.
+A genuine change between distinct guild masters is archived with ordered guild,
+outgoing and incoming identities only when both registrations are disclosed.
+Concealed or absent registrations yield an anonymous leadership report.
+The source identity is stable across replay. No guild membership, rank,
+treasury or power is changed by history.
+
+The player awakening observer requires 40 uninterrupted valid native
+unawakened ticks followed by the native awakened state. Already-awakened
+login, an interrupted/missing baseline and addon family assignment are
+not awakening evidence. The witness is private; an actual successful
+public license registration may publish an anonymous awakening milestone
+citing it. This proves an observed transition, not that a player was the
+first Hunter in the world or had never awakened before installation.
+The observer may miss an awakening that occurs without its continuous
+baseline. NPC founding/replacement provenance remains owned by Phase 3.16.
+
+The regional era recognition now accepts actual observed functioning
+guilds, successful Association staff assignments, active registered
+instructors and funded auction settlements, in addition to the original
+explicit founding event kinds. These are observations of operating
+institutions, not claims about their original creation date. Each regional
+observation has a stable once-per-kind source identity. Veteran recognition
+requires verified legend and succession evidence plus recorded crisis
+recovery or native monster resolution citing its exact public incident
+root. No calendar forces a transition and no regional recognition awards
+rank, power, infrastructure or resources. `/hunterhistory eras` displays
+the independently recognized regional stages.
+
+The existing Society News page now includes an Open archive action. The
+dedicated client history screen retains its calling addon screen and
+returns to it on close. The phone lane can reuse
+HistoryArchiveNetwork.open(ServerPlayer); its own screen/network action
+still needs integration after the phone candidate is available.
+
+The shared founding bridge is prepared for the single Phase 3.16 owner
+transaction. It requires a local server, healthy country state, absent
+chronicle, uninitialized native age and empty native profile collection.
+It prepares immutable-context history before the roster is created, using
+the actual society seed for pre-world topic IDs and the country seed for
+region identity. Phase 3.16 must call prepare with its already authorized
+generation version, seed and era, then installPrepared inside its successful
+pre-bootstrap transaction. Do not call from a generic missing-data/rejoin
+path and do not consume the new-geography flag independently. The upstream
+original founding option remains explicitly disabled; this bridge is
+not proof of a playable First Awakening or other preset.
+
+### Executed local verification
+
+Seven Java 21 standalone regression programs were executed successfully
+after the final regional milestone change: HistoryIntegrationSmoke,
+RegionalEraSmoke, ChronicleBlockSmoke, ChronicleCapacitySmoke,
+ChronicleMigrationSmoke, HistoryArchiveSmoke and StoryDefenseSmoke.
+The 32,768-record fixture again retained 1,024 pending events and produced
+5,166,097 encoded bytes. Exact tested blob hashes:
+WorldChronicle.java b0888c68bfb9af19ea5478ae6ec5ed350bb78ba5,
+AwakeningHistorySource.java f200d116ddaca6dd39fd33581cbec1ff94041c70,
+GuildHistorySource.java e0028b18077ab60635de8759ada2432fb637399b,
+HistoryIntegrationSmoke.java 106e8939b4d6042c50df68c64cb3afcd0948783d,
+RegionalEraSmoke.java e61ad668cb61aa4211d1611380181e06cbae6613.
+Existing codec, story and paging blobs are unchanged from their preceding
+tested checkpoints. The smoke workflow includes both new programs.
+
+### Closure ledger (not acceptance)
+
+| Subphase | Source status | Remaining acceptance/dependency |
+|---|---|---|
+| 3.17.1 | Shared founding preparation and seed separation | Phase 3.16 original activation, actual preset/UI and native population checks |
+| 3.17.2 | Deterministic contextual history and exact save | Native multi-generation retention and richer founding context |
+| 3.17.3 | Native institutional observation and milestone rules | Actual native awakening/organization progression across all eras |
+| 3.17.4 | Committed civic achievements and native succession observer | Native GameTests, NPC recognition and succession gameplay |
+| 3.17.5 | Native competitions, diplomatic policy journal and relationship projections | Autonomous explicit guild rivalry/alliance/conflict producer integration |
+| 3.17.6 | Private optional defense objective and causal stories | Live casualty attribution and broader context objectives |
+| 3.17.7 | Public legacy and private player participation | Native progression/privacy and save/rejoin verification |
+| 3.17.8 | Graphical archive, Society News link and native memorial reports | Rendered checks, physical monuments under Phase 4 property/placement ownership, Phase 7 phone link |
+| 3.17.9 | Causal crisis/recovery and native observations | Actual reconstruction and enduring physical consequences via Phase 4 |
+| 3.17.10 | Bounded detected monster crisis import | Live breach, response, recovery and absent-dependency tests |
+
+No full addon build, exact-head hosted GameTest or rendered-client result
+has been returned for the current candidate. No promotion is authorized
+by standalone model success. Phase 3.16, Phase 4 and Phase 7 remain
+unmerged development lanes, with overlapping source paths requiring a
+reviewed combined integration. Do not activate original-world generation,
+place monuments in player builds, or replace a published addon version to
+make this draft appear complete. Keep the current verified pack pin and
+follow RELEASING.md once the combined source passes all acceptance gates.

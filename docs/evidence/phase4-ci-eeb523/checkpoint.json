@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "status": "partial_acceptance_checkpoint",
+  "source_commit": "eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+  "source_tree": "e606be19086f3973cb01b42d3f052697aa5a0979",
+  "push_run": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353",
+  "pr_run": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831511279",
+  "pr_checkout": "f601ecdf0e4111867f8b7067bc6a93b8691e3fbc",
+  "pr_tree": "e606be19086f3973cb01b42d3f052697aa5a0979",
+  "archives": [
+    {
+      "id": 15581190208,
+      "name": "huntersgates-rendered-client-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:61c6b2c3bafe0630472bbc5c131312a57b26deeb6a990c246c7becd6ac243307",
+      "size": 56149430,
+      "files": 311,
+      "expanded_bytes": 58947547,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15581190208"
+    },
+    {
+      "id": 15581068065,
+      "name": "huntersgates-modern-order-24-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:a8fe47b7488b0b70efa9409709591642428ca736a6c84608af766dd96c56cf89",
+      "size": 182142,
+      "files": 7,
+      "expanded_bytes": 1470964,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15581068065"
+    },
+    {
+      "id": 15580459260,
+      "name": "huntersgates-modern-order-29-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:59cfa078185922bdd565908ebcbbc66313c57dff606bd9ae0bd3017b070a894c",
+      "size": 191887,
+      "files": 7,
+      "expanded_bytes": 1579225,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15580459260"
+    },
+    {
+      "id": 15580434337,
+      "name": "huntersgates-modern-native-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:c075bcd1ffecb5c36ea1e74db63f32189b45934602f8c8e3ce16980a2b512165",
+      "size": 21453,
+      "files": 3,
+      "expanded_bytes": 106409,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15580434337"
+    },
+    {
+      "id": 15580319870,
+      "name": "huntersgates-rendered-cities-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:130d199279b209f1efea62291ef58c152d854a07a8659d12041e006fcd9b6a68",
+      "size": 2354751,
+      "files": 9,
+      "expanded_bytes": 8427088,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15580319870"
+    },
+    {
+      "id": 15579683562,
+      "name": "huntersgates-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:ae6080f4ab22aef06a7288761af0387b66f191f97c718ebb974479da2687298c",
+      "size": 3480313,
+      "files": 3,
+      "expanded_bytes": 3631761,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15579683562"
+    },
+    {
+      "id": 15579209551,
+      "name": "huntersgates-test-results-eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+      "digest": "sha256:6ea0d81432a82367b99a80de585cba7def43cd2e0bb89d4b2bde76888e8cfadb",
+      "size": 120712,
+      "files": 66,
+      "expanded_bytes": 1107103,
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/artifacts/15579209551"
+    }
+  ],
+  "verification": {
+    "modern-full-native.xml": {
+      "tests": 559,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "3fab3bdef03b674251ad445082a83f03675ec73b1e702020f379599279cc8b74"
+    },
+    "modern-without-society.xml": {
+      "tests": 375,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "61c0f7bb169eaef12e88f8bd2e18527bca7bb338379a7d428284c27505a5df7c"
+    },
+    "ordinary-gametest-world-gametest-results.xml": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "4c61097b64e26a98c62de117ca869bd650a51922e555fa7e327785f150b95d4a"
+    },
+    "ordinary-gametest-without-society-gametest-results.xml": {
+      "tests": 310,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "fc368e2d75aa257a8f38fc09faba6fc8245922e1e8af27ef856da7095a41d090"
+    },
+    "native-city-tests.xml": {
+      "tests": 522,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "15a2a4ab0a167bc034b9840008187ff1a50fe8a28c0d18f0948b72a6a93c6b60"
+    },
+    "ordinary-rendered": {
+      "status": "passed",
+      "checks": 2462,
+      "original_pngs": 309,
+      "strict_validator_rechecked": true,
+      "human_playtest": false
+    },
+    "city-rendered": {
+      "status": "passed",
+      "checks": 58,
+      "original_pngs": 5,
+      "strict_validator_rechecked": true,
+      "human_playtest": false
+    },
+    "modern-order-24": {
+      "status": "passed",
+      "target_chunks": 225,
+      "full_height_blocks_per_world": 22118400,
+      "difference_count": 0,
+      "strict_validator_rechecked": true
+    },
+    "modern-order-29": {
+      "status": "passed",
+      "target_chunks": 238,
+      "full_height_blocks_per_world": 23396352,
+      "difference_count": 0,
+      "strict_validator_rechecked": true
+    },
+    "unit_tests": {
+      "status": "pass",
+      "tests": 367,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "retained": {
+    "modern-full-native.xml.gz": {
+      "bytes": 12994,
+      "sha256": "1494fc20504c961ecb4a83083ff609b40fc451f6b9406e8e84c51f333170d9f7"
+    },
+    "modern-without-society.xml.gz": {
+      "bytes": 7959,
+      "sha256": "eed8b05e38bae139de96f065c7ff753d76554d63c6f6d096f9a32e43a3faf125"
+    },
+    "ordinary-gametest-world-gametest-results.xml.gz": {
+      "bytes": 10612,
+      "sha256": "c4343a95420f176b133f109cfd27d3333397b249488930587c86e69cb9404e41"
+    },
+    "ordinary-gametest-without-society-gametest-results.xml.gz": {
+      "bytes": 6026,
+      "sha256": "085d4b05ad179eeed8894946ac8c3635fb84e012b200d1669940f74a961f4bbd"
+    },
+    "native-city-tests.xml.gz": {
+      "bytes": 11783,
+      "sha256": "ff45d662ada814a97d81afe4bd0a23216f04f065bf9b5600f66a3b61508d79c5"
+    },
+    "modern-order-24-comparison.json": {
+      "bytes": 4517,
+      "sha256": "067a35bd99c990312fc23e2fb5d0eed596235364234aea0c753350da8406fa41"
+    },
+    "modern-order-29-comparison.json": {
+      "bytes": 4516,
+      "sha256": "32cb6b85ce3c4dfac43e91a1813c9149d0ffce3142a4cab2cc05864e3bad3e97"
+    },
+    "native-cost-log-excerpt.txt": {
+      "bytes": 2059,
+      "sha256": "9ee02903c772b031e0c58dc4a2521bfe9d40da8884c56b919f4c61c28066feb5"
+    }
+  },
+  "build": {
+    "schema": 1,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_sha": "eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+    "version": "0.6.0-alpha.1",
+    "tag": "huntersgates-v0.6.0-alpha.1",
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "size": 3630869,
+    "sha256": "d51b18bf1ccfe9636b898b3cce3a967aebf11cd594f1c5482db8c33327004121",
+    "tests": {
+      "unit_tests": 367,
+      "native_integration": 481,
+      "society_coverage": {
+        "services": 3,
+        "portal": 4,
+        "life": 7,
+        "lineage": 2,
+        "civic": 11,
+        "commerce": 14,
+        "guild": 5,
+        "wire": 6,
+        "tournament": 10,
+        "tournament_sponsorship": 1,
+        "tournament_suppression": 13,
+        "wire_without_optional_society": 6,
+        "tournament_suppression_without_optional_society": 13
+      }
+    },
+    "scope": "CI build only; not published or activated"
+  },
+  "remaining_failures": [
+    {
+      "run": 46831424353,
+      "job": 143289174164,
+      "step": "verify one paid international_train ticket",
+      "message": "Native terminal did not create exactly one passenger ticket",
+      "diagnostic_limit": "The old report did not retain the purchase response or the new ticket count. Current-player filtering and additional diagnostics are under review; no historical count is inferred."
+    },
+    {
+      "run": 46831424353,
+      "job": 143289174117,
+      "step": "return ferry native movement",
+      "message": "Passenger position diverged from the actual native vehicle",
+      "preceding_server_delay_millis": 23606,
+      "diagnostic_limit": "The failed report contains no numerical return divergence snapshot. The equal-tree PR coastal run passed the unchanged native-wait gate."
+    },
+    {
+      "run": 46831511279,
+      "job": 143289469100,
+      "test": "retreatKeepsNativeCoverPositionWhileAllowingRangedPower",
+      "message": "Native combat lane entity loading/ticking was not ready before actors: 2/4",
+      "scope": "Fixture preparation failed before the native combat decision; the separate push native suite passed."
+    }
+  ],
+  "active_pack": {
+    "version": "0.5.0-alpha.5",
+    "schema": 2,
+    "main_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141"
+  },
+  "native_planning_costs": {
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831424353/job/143289174343",
+    "scope": "Actual native height queries and physical road planning over explicitly synthetic admitted city surveys; not a full populated-world startup",
+    "cases": [
+      {
+        "countries": 8,
+        "countrySize": 4096,
+        "cities": 32,
+        "facilities": 976,
+        "accesses": 976,
+        "vertices": 5681,
+        "spans": 5745,
+        "sourceCoordinates": 203,
+        "nativeLocalStreets": 515,
+        "signs": 1124,
+        "signals": 128,
+        "sourceHeightCalls": 406,
+        "nativeNanos": 959787241,
+        "creationNanos": 3510225526,
+        "cellSize": 512,
+        "logged_at": "2026-12-02T07:20:21.1027518Z"
+      },
+      {
+        "countries": 32,
+        "countrySize": 65536,
+        "cities": 288,
+        "facilities": 8064,
+        "accesses": 8064,
+        "vertices": 111307,
+        "spans": 111794,
+        "sourceCoordinates": 2015,
+        "nativeLocalStreets": 4243,
+        "signs": 9347,
+        "signals": 1179,
+        "sourceHeightCalls": 4030,
+        "nativeNanos": 9427403906,
+        "creationNanos": 96678437107,
+        "cellSize": 4096,
+        "logged_at": "2026-12-02T07:22:43.6026483Z"
+      },
+      {
+        "countries": 8,
+        "countrySize": 4096,
+        "cities": 32,
+        "facilities": 976,
+        "accesses": 976,
+        "vertices": 5681,
+        "spans": 5745,
+        "sourceCoordinates": 203,
+        "nativeLocalStreets": 515,
+        "signs": 1124,
+        "signals": 128,
+        "sourceHeightCalls": 406,
+        "nativeNanos": 856333001,
+        "creationNanos": 3573875718,
+        "cellSize": 512,
+        "logged_at": "2026-12-02T07:25:22.0649499Z"
+      },
+      {
+        "countries": 32,
+        "countrySize": 65536,
+        "cities": 288,
+        "facilities": 8064,
+        "accesses": 8064,
+        "vertices": 111307,
+        "spans": 111794,
+        "sourceCoordinates": 2015,
+        "nativeLocalStreets": 4243,
+        "signs": 9347,
+        "signals": 1179,
+        "sourceHeightCalls": 4030,
+        "nativeNanos": 8180763403,
+        "creationNanos": 93083782125,
+        "cellSize": 4096,
+        "logged_at": "2026-12-02T07:27:41.3624290Z"
+      }
+    ],
+    "profiles_in_order": [
+      "full",
+      "full",
+      "without-society",
+      "without-society"
+    ]
+  }
+}

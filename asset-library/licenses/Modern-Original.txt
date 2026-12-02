@@ -1,0 +1,15 @@
+Hunters & Gates — original modern infrastructure and vehicle assets
+
+The modern building layouts in ModernFacilityTemplates.java, the six vehicle
+bodies in CityVehicleModels.java, their native model definitions and their
+city_palette.png color atlas were created specifically for this project.
+No downloaded building, map, schematic, vehicle body or third-party texture is
+incorporated in these assets. Building palettes refer to blocks supplied by the
+player's Minecraft installation; this project does not redistribute Minecraft
+block models or textures.
+
+This notice records original project provenance and permission to incorporate
+these newly created assets in Hunters & Gates. It does not grant rights in
+third-party material or change the project's existing rights declaration.
+Automobility and MTR remain separate, pinned dependencies with their own
+upstream licenses; their vehicles and rendering code are not copied here.

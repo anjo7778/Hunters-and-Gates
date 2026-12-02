@@ -1,0 +1,101 @@
+{
+  "weight": 0.6,
+  "width": 2.0,
+  "hitboxes": [
+    {
+      "origin": [
+        0,
+        1.2,
+        -1.0625
+      ],
+      "width": 1.75,
+      "height": 2.4
+    },
+    {
+      "origin": [
+        0,
+        1.2,
+        0
+      ],
+      "width": 1.75,
+      "height": 2.4
+    },
+    {
+      "origin": [
+        0,
+        1.2,
+        1.0625
+      ],
+      "width": 1.75,
+      "height": 2.4
+    }
+  ],
+  "display": {
+    "texture": "huntersgates:textures/entity/automobile/city_palette.png",
+    "model": "huntersgates:frame/city_taxi",
+    "length_pixels": 62,
+    "driver_seat": [
+      -7,
+      10,
+      5
+    ],
+    "passenger_seats": [
+      [
+        7,
+        10,
+        5
+      ],
+      [
+        -7,
+        10,
+        -12
+      ],
+      [
+        7,
+        10,
+        -12
+      ]
+    ],
+    "engine_position": [
+      0,
+      1,
+      -20
+    ],
+    "rear_attachment_offset": 32.0,
+    "front_attachment_offset": 32.0,
+    "wheels": [
+      {
+        "forward": 21,
+        "right": -12,
+        "scale": 1.0,
+        "yaw": 0,
+        "end": "front",
+        "side": "left"
+      },
+      {
+        "forward": 21,
+        "right": 12,
+        "scale": 1.0,
+        "yaw": 180,
+        "end": "front",
+        "side": "right"
+      },
+      {
+        "forward": -21,
+        "right": -12,
+        "scale": 1.0,
+        "yaw": 0,
+        "end": "back",
+        "side": "left"
+      },
+      {
+        "forward": -21,
+        "right": 12,
+        "scale": 1.0,
+        "yaw": 180,
+        "end": "back",
+        "side": "right"
+      }
+    ]
+  }
+}

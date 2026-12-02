@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "kind": "native_train_finite_rotation_diagnostic_v1",
+  "status": "passed_focused_native_control_only",
+  "source_commit": "1ea336e3a613953b4878926f9ee09a2dcba205ae",
+  "source_tree": "01702eea1b1c98953437cb9f6cee01ab804d5e15",
+  "base_commit": "32cb5e5d4eb04c599a04bb21fd58eb0c4870cd90",
+  "source_commits": {
+    "c28c8de": "c28c8de12e713ae59cdf1b822b47a9cdf698bc93",
+    "911113c": "911113c8739fc59f4746e60b6db6334ee114dfdf",
+    "1ea336e": "1ea336e3a613953b4878926f9ee09a2dcba205ae"
+  },
+  "original_normal_diagnostic": {
+    "run": "46921282208",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921282208",
+    "source": "750ca6faee56216090312724d22fda3fa6667682",
+    "outcome": "failed at unchanged 240000ms native international train boarding step; diagnostic only"
+  },
+  "command": "python /workspace/scratch/c8e16ef8422a/phase4-gradle.py --project-dir /workspace/scratch/b55fd5baefc3/phase4-train-rotation/addon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=actualNativeTrainRotationWaitsOver240SecondsThenReachesThePublicPlatform runGameTestServer",
+  "native_tests": {
+    "count": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "gradle_exit_code": 0
+  },
+  "events": {
+    "ready": {
+      "details": {
+        "entry_deadline_native_millis": 1796231153858,
+        "schedules": [
+          {
+            "repeat_millis": 1200000,
+            "path": "[{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":-1,\"startDistance\":0.0,\"endDistance\":32.0,\"startPosition\":{\"x\":1311936,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1311968,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":-1,\"startDistance\":32.0,\"endDistance\":64.0,\"startPosition\":{\"x\":1311968,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":2885344078057399600,\"dwellTime\":10000,\"stopIndex\":0,\"startDistance\":64.0,\"endDistance\":96.0,\"startPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":96.0,\"endDistance\":336.0,\"startPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":336.0,\"endDistance\":576.0,\"startPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":576.0,\"endDistance\":816.0,\"startPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":816.0,\"endDistance\":1056.0,\"startPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":1056.0,\"endDistance\":1264.0,\"startPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":-1533476212183225417,\"dwellTime\":10000,\"stopIndex\":1,\"startDistance\":1264.0,\"endDistance\":1296.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1296.0,\"endDistance\":1328.0,\"startPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1328.0,\"endDistance\":1536.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1536.0,\"endDistance\":1776.0,\"startPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1776.0,\"endDistance\":2016.0,\"startPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":2016.0,\"endDistance\":2256.0,\"startPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":2256.0,\"endDistance\":2496.0,\"startPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":2885344078057399600,\"dwellTime\":10000,\"stopIndex\":2,\"startDistance\":2496.0,\"endDistance\":2528.0,\"startPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":2528.0,\"endDistance\":2560.0,\"startPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1311968,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":3862450267410022354,\"dwellTime\":1,\"stopIndex\":4,\"startDistance\":2560.0,\"endDistance\":2592.0,\"startPosition\":{\"x\":1311968,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1311936,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100}]",
+            "routes": [
+              {
+                "route": "-3189368646406883899",
+                "platforms": [
+                  "2885344078057399600",
+                  "-1533476212183225417",
+                  "2885344078057399600"
+                ]
+              }
+            ],
+            "departures": [
+              841308,
+              991308,
+              1141308,
+              1291308,
+              1441308,
+              1591308,
+              1741308,
+              1891308
+            ],
+            "circuit_millis": 142957,
+            "vehicle": "-7284181677324963944",
+            "siding": "3862450267410022354"
+          },
+          {
+            "repeat_millis": 1200000,
+            "path": "[{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":-1,\"startDistance\":0.0,\"endDistance\":32.0,\"startPosition\":{\"x\":1315096,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1315064,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":-1,\"startDistance\":32.0,\"endDistance\":64.0,\"startPosition\":{\"x\":1315064,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1315032,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":-6908147618624290130,\"dwellTime\":10000,\"stopIndex\":0,\"startDistance\":64.0,\"endDistance\":96.0,\"startPosition\":{\"x\":1315032,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":96.0,\"endDistance\":244.0,\"startPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":244.0,\"endDistance\":484.0,\"startPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":484.0,\"endDistance\":724.0,\"startPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":0,\"startDistance\":724.0,\"endDistance\":964.0,\"startPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":2421111504914563696,\"dwellTime\":10000,\"stopIndex\":1,\"startDistance\":964.0,\"endDistance\":996.0,\"startPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":996.0,\"endDistance\":1144.0,\"startPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1144.0,\"endDistance\":1384.0,\"startPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1384.0,\"endDistance\":1624.0,\"startPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":1,\"startDistance\":1624.0,\"endDistance\":1864.0,\"startPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":-1533476212183225417,\"dwellTime\":10000,\"stopIndex\":2,\"startDistance\":1864.0,\"endDistance\":1896.0,\"startPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":2,\"startDistance\":1896.0,\"endDistance\":2104.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":2,\"startDistance\":2104.0,\"endDistance\":2344.0,\"startPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":2,\"startDistance\":2344.0,\"endDistance\":2584.0,\"startPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":2,\"startDistance\":2584.0,\"endDistance\":2824.0,\"startPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":2,\"startDistance\":2824.0,\"endDistance\":3064.0,\"startPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":2885344078057399600,\"dwellTime\":10000,\"stopIndex\":3,\"startDistance\":3064.0,\"endDistance\":3096.0,\"startPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":3096.0,\"endDistance\":3128.0,\"startPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":3128.0,\"endDistance\":3368.0,\"startPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":3368.0,\"endDistance\":3608.0,\"startPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":3608.0,\"endDistance\":3848.0,\"startPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":3848.0,\"endDistance\":4088.0,\"startPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":3,\"startDistance\":4088.0,\"endDistance\":4296.0,\"startPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":-1533476212183225417,\"dwellTime\":10000,\"stopIndex\":4,\"startDistance\":4296.0,\"endDistance\":4328.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":4,\"startDistance\":4328.0,\"endDistance\":4360.0,\"startPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":4,\"startDistance\":4360.0,\"endDistance\":4568.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":4,\"startDistance\":4568.0,\"endDistance\":4808.0,\"startPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":4,\"startDistance\":4808.0,\"endDistance\":5048.0,\"startPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":4,\"startDistance\":5048.0,\"endDistance\":5288.0,\"startPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":4,\"startDistance\":5288.0,\"endDistance\":5528.0,\"startPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":2885344078057399600,\"dwellTime\":10000,\"stopIndex\":5,\"startDistance\":5528.0,\"endDistance\":5560.0,\"startPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":5,\"startDistance\":5560.0,\"endDistance\":5592.0,\"startPosition\":{\"x\":1312000,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":5,\"startDistance\":5592.0,\"endDistance\":5832.0,\"startPosition\":{\"x\":1312032,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":5,\"startDistance\":5832.0,\"endDistance\":6072.0,\"startPosition\":{\"x\":1312272,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":5,\"startDistance\":6072.0,\"endDistance\":6312.0,\"startPosition\":{\"x\":1312512,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":5,\"startDistance\":6312.0,\"endDistance\":6552.0,\"startPosition\":{\"x\":1312752,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":5,\"startDistance\":6552.0,\"endDistance\":6760.0,\"startPosition\":{\"x\":1312992,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":-1533476212183225417,\"dwellTime\":10000,\"stopIndex\":6,\"startDistance\":6760.0,\"endDistance\":6792.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":6,\"startDistance\":6792.0,\"endDistance\":7032.0,\"startPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":6,\"startDistance\":7032.0,\"endDistance\":7272.0,\"startPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":6,\"startDistance\":7272.0,\"endDistance\":7512.0,\"startPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":6,\"startDistance\":7512.0,\"endDistance\":7660.0,\"startPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":2421111504914563696,\"dwellTime\":10000,\"stopIndex\":7,\"startDistance\":7660.0,\"endDistance\":7692.0,\"startPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":7,\"startDistance\":7692.0,\"endDistance\":7724.0,\"startPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":7,\"startDistance\":7724.0,\"endDistance\":7872.0,\"startPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":7,\"startDistance\":7872.0,\"endDistance\":8112.0,\"startPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":7,\"startDistance\":8112.0,\"endDistance\":8352.0,\"startPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":7,\"startDistance\":8352.0,\"endDistance\":8592.0,\"startPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":-1533476212183225417,\"dwellTime\":10000,\"stopIndex\":8,\"startDistance\":8592.0,\"endDistance\":8624.0,\"startPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":8,\"startDistance\":8624.0,\"endDistance\":8656.0,\"startPosition\":{\"x\":1313200,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":8,\"startDistance\":8656.0,\"endDistance\":8896.0,\"startPosition\":{\"x\":1313232,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":8,\"startDistance\":8896.0,\"endDistance\":9136.0,\"startPosition\":{\"x\":1313472,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":8,\"startDistance\":9136.0,\"endDistance\":9376.0,\"startPosition\":{\"x\":1313712,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":8,\"startDistance\":9376.0,\"endDistance\":9524.0,\"startPosition\":{\"x\":1313952,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":2421111504914563696,\"dwellTime\":10000,\"stopIndex\":9,\"startDistance\":9524.0,\"endDistance\":9556.0,\"startPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":9,\"startDistance\":9556.0,\"endDistance\":9796.0,\"startPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":9,\"startDistance\":9796.0,\"endDistance\":10036.0,\"startPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":9,\"startDistance\":10036.0,\"endDistance\":10276.0,\"startPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":9,\"startDistance\":10276.0,\"endDistance\":10424.0,\"startPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":-6908147618624290130,\"dwellTime\":10000,\"stopIndex\":10,\"startDistance\":10424.0,\"endDistance\":10456.0,\"startPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1315032,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":10,\"startDistance\":10456.0,\"endDistance\":10488.0,\"startPosition\":{\"x\":1315032,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":10,\"startDistance\":10488.0,\"endDistance\":10636.0,\"startPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":10,\"startDistance\":10636.0,\"endDistance\":10876.0,\"startPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":10,\"startDistance\":10876.0,\"endDistance\":11116.0,\"startPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":10,\"startDistance\":11116.0,\"endDistance\":11356.0,\"startPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":2421111504914563696,\"dwellTime\":10000,\"stopIndex\":11,\"startDistance\":11356.0,\"endDistance\":11388.0,\"startPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"startAngle\":\"W\",\"endPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"endAngle\":\"E\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":11,\"startDistance\":11388.0,\"endDistance\":11420.0,\"startPosition\":{\"x\":1314100,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":11,\"startDistance\":11420.0,\"endDistance\":11660.0,\"startPosition\":{\"x\":1314132,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":11,\"startDistance\":11660.0,\"endDistance\":11900.0,\"startPosition\":{\"x\":1314372,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":11,\"startDistance\":11900.0,\"endDistance\":12140.0,\"startPosition\":{\"x\":1314612,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":11,\"startDistance\":12140.0,\"endDistance\":12288.0,\"startPosition\":{\"x\":1314852,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":-6908147618624290130,\"dwellTime\":10000,\"stopIndex\":12,\"startDistance\":12288.0,\"endDistance\":12320.0,\"startPosition\":{\"x\":1315000,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1315032,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":0,\"dwellTime\":0,\"stopIndex\":13,\"startDistance\":12320.0,\"endDistance\":12352.0,\"startPosition\":{\"x\":1315032,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1315064,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100},{\"savedRailBaseId\":-2063359535656869833,\"dwellTime\":1,\"stopIndex\":14,\"startDistance\":12352.0,\"endDistance\":12384.0,\"startPosition\":{\"x\":1315064,\"y\":160,\"z\":1312000},\"startAngle\":\"E\",\"endPosition\":{\"x\":1315096,\"y\":160,\"z\":1312000},\"endAngle\":\"W\",\"speedLimit\":100}]",
+            "routes": [
+              {
+                "route": "-2011604048061580593",
+                "platforms": [
+                  "-6908147618624290130",
+                  "2421111504914563696",
+                  "-1533476212183225417",
+                  "2885344078057399600"
+                ]
+              },
+              {
+                "route": "-3189368646406883899",
+                "platforms": [
+                  "2885344078057399600",
+                  "-1533476212183225417",
+                  "2885344078057399600"
+                ]
+              },
+              {
+                "route": "-697041933346852532",
+                "platforms": [
+                  "2885344078057399600",
+                  "-1533476212183225417"
+                ]
+              },
+              {
+                "route": "8832005852319202217",
+                "platforms": [
+                  "-1533476212183225417",
+                  "2421111504914563696",
+                  "-1533476212183225417"
+                ]
+              },
+              {
+                "route": "-9151645311216633912",
+                "platforms": [
+                  "-1533476212183225417",
+                  "2421111504914563696"
+                ]
+              },
+              {
+                "route": "-506244939639472281",
+                "platforms": [
+                  "2421111504914563696",
+                  "-6908147618624290130",
+                  "2421111504914563696"
+                ]
+              },
+              {
+                "route": "-1046647552163237164",
+                "platforms": [
+                  "2421111504914563696",
+                  "-6908147618624290130"
+                ]
+              }
+            ],
+            "departures": [
+              841308,
+              1491308
+            ],
+            "circuit_millis": 646460,
+            "vehicle": "-4087557682308258635",
+            "siding": "-2063359535656869833"
+          }
+        ]
+      },
+      "fleet": [
+        {
+          "vehicle": "-7284181677324963944",
+          "siding": "3862450267410022354",
+          "on_route": false,
+          "moving": false,
+          "head": [
+            1311964.0,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "next_platform": "0",
+          "current_route": "0",
+          "next_route": "0",
+          "departure_index": -1,
+          "stop_index": -1,
+          "railProgress": "27.5",
+          "speed": "0.0",
+          "elapsedDwellTime": "0",
+          "sidingDepartureTime": "-1"
+        },
+        {
+          "vehicle": "-4087557682308258635",
+          "siding": "-2063359535656869833",
+          "on_route": false,
+          "moving": false,
+          "head": [
+            1315069.0,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "next_platform": "0",
+          "current_route": "0",
+          "next_route": "0",
+          "departure_index": -1,
+          "stop_index": -1,
+          "railProgress": "27.5",
+          "speed": "0.0",
+          "elapsedDwellTime": "0",
+          "sidingDepartureTime": "-1"
+        }
+      ],
+      "native_millis": 1796229544308,
+      "event": "ready",
+      "server_tick": 61,
+      "tick": 6
+    },
+    "wait_entry": {
+      "details": {
+        "entry_server_tick": 12810,
+        "entry_native_millis": 1796230181758,
+        "scope": "The requested public stop has already passed; no clock, vehicle, route or timetable mutation",
+        "native_deadline_millis": 1796232447808,
+        "native_budget_millis": 2266050
+      },
+      "fleet": [
+        {
+          "vehicle": "-7284181677324963944",
+          "siding": "3862450267410022354",
+          "on_route": false,
+          "moving": false,
+          "head": [
+            1311964.0,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "2885344078057399600",
+          "next_platform": "2885344078057399600",
+          "current_route": "0",
+          "next_route": "-3189368646406883899",
+          "departure_index": -1,
+          "stop_index": -1,
+          "railProgress": "27.5",
+          "speed": "0.0",
+          "elapsedDwellTime": "50",
+          "sidingDepartureTime": "-1"
+        },
+        {
+          "vehicle": "-4087557682308258635",
+          "siding": "-2063359535656869833",
+          "on_route": true,
+          "moving": true,
+          "head": [
+            1312023.500004,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "2885344078057399600",
+          "next_platform": "-1533476212183225417",
+          "current_route": "-697041933346852532",
+          "next_route": "8832005852319202217",
+          "departure_index": 1,
+          "stop_index": 5,
+          "railProgress": "5583.000004",
+          "speed": "4.0E-6",
+          "elapsedDwellTime": "50",
+          "sidingDepartureTime": "1491308"
+        }
+      ],
+      "native_millis": 1796230181758,
+      "event": "wait_entry",
+      "server_tick": 12810,
+      "tick": 12755
+    },
+    "long_returned": {
+      "details": {
+        "elapsed_native_millis": 356050,
+        "entry_native_millis": 1796230181758
+      },
+      "fleet": [
+        {
+          "vehicle": "-7284181677324963944",
+          "siding": "3862450267410022354",
+          "on_route": false,
+          "moving": false,
+          "head": [
+            1311964.0,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "2885344078057399600",
+          "next_platform": "2885344078057399600",
+          "current_route": "0",
+          "next_route": "-3189368646406883899",
+          "departure_index": -1,
+          "stop_index": -1,
+          "railProgress": "27.5",
+          "speed": "0.0",
+          "elapsedDwellTime": "50",
+          "sidingDepartureTime": "-1"
+        },
+        {
+          "vehicle": "-4087557682308258635",
+          "siding": "-2063359535656869833",
+          "on_route": false,
+          "moving": false,
+          "head": [
+            1315069.0,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "-6908147618624290130",
+          "next_platform": "-6908147618624290130",
+          "current_route": "0",
+          "next_route": "-2011604048061580593",
+          "departure_index": -1,
+          "stop_index": -1,
+          "railProgress": "27.5",
+          "speed": "0.0",
+          "elapsedDwellTime": "50",
+          "sidingDepartureTime": "-1"
+        }
+      ],
+      "native_millis": 1796230537808,
+      "event": "long_returned",
+      "server_tick": 19931,
+      "tick": 19876
+    },
+    "public_stop": {
+      "details": {
+        "native_deadline_millis": 1796232447808,
+        "elapsed_native_millis": 418800,
+        "long_returned_native_millis": 1796230537808,
+        "entry_native_millis": 1796230181758,
+        "unchanged_rendered_step_limit_millis": 240000,
+        "public_vehicle": "-7284181677324963944"
+      },
+      "fleet": [
+        {
+          "vehicle": "-7284181677324963944",
+          "siding": "3862450267410022354",
+          "on_route": true,
+          "moving": false,
+          "head": [
+            1312032.5,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": 1,
+          "current_platform": "2885344078057399600",
+          "next_platform": "-1533476212183225417",
+          "current_route": "-3189368646406883899",
+          "next_route": "-3189368646406883899",
+          "departure_index": 1,
+          "stop_index": 0,
+          "railProgress": "96.0",
+          "speed": "0.0",
+          "elapsedDwellTime": "1050",
+          "sidingDepartureTime": "991308"
+        },
+        {
+          "vehicle": "-4087557682308258635",
+          "siding": "-2063359535656869833",
+          "on_route": false,
+          "moving": false,
+          "head": [
+            1315069.0,
+            160.0,
+            1312000.5
+          ],
+          "door_multiplier": -1,
+          "current_platform": "-6908147618624290130",
+          "next_platform": "-6908147618624290130",
+          "current_route": "0",
+          "next_route": "-2011604048061580593",
+          "departure_index": -1,
+          "stop_index": -1,
+          "railProgress": "27.5",
+          "speed": "0.0",
+          "elapsedDwellTime": "50",
+          "sidingDepartureTime": "-1"
+        }
+      ],
+      "native_millis": 1796230600558,
+      "event": "public_stop",
+      "server_tick": 21186,
+      "tick": 21131
+    }
+  },
+  "native_progress_samples": 109,
+  "production_unchanged": {
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java": {
+      "sha256": "c8c539333bb202515275d11516c8cecc20796aba42693c3f14c268c25ee33988",
+      "identical_to_original_normal_diagnostic_source_750ca6f": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/SingleTrackDispatch.java": {
+      "sha256": "4bac90c0caa92cea4d6f4611a03ff0a6eab0f32b05de967532f87941e0935627",
+      "identical_to_original_normal_diagnostic_source_750ca6f": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeServiceSequencer.java": {
+      "sha256": "de84f6226d280a3a399fb543212f9f0862d78e8f379e2df1e04732b2319c56e0",
+      "identical_to_original_normal_diagnostic_source_750ca6f": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java": {
+      "sha256": "8c096261e0b3d709c13e6303543c0f1808b5453d749db908a85d7e21db7ff94f",
+      "identical_to_original_normal_diagnostic_source_750ca6f": true
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrServerClockMixin.java": {
+      "sha256": "697ec238a81aab4b2b1d1ab1467af2196960329917c804ee406f84fa87dbe9ca",
+      "identical_to_original_normal_diagnostic_source_750ca6f": true
+    }
+  },
+  "attempts": [
+    {
+      "source": "c28c8de",
+      "outcome": "fixture setup failed before native registration because an unsubdivided synthetic connection exceeded the existing 256m rail span bound",
+      "files": [
+        "initial-span-setup-failure.log.gz",
+        "initial-span-setup-failure.xml.gz"
+      ],
+      "classification": "fixture setup failure; no rotation claim"
+    },
+    {
+      "source": "911113c",
+      "outcome": "actual circuits ran, but entry observer incorrectly required the arriving public route ID to remain at the return platform after native metadata had switched to the outgoing connector",
+      "files": [
+        "entry-route-observer-failure.log.gz",
+        "entry-route-observer-failure.xml.gz"
+      ],
+      "classification": "fixture observation failure; not a production failure or accepted test"
+    },
+    {
+      "source": "1ea336e3a613953b4878926f9ee09a2dcba205ae",
+      "outcome": "actual measured 418800ms wait, first long return after356050ms, then original short train reaches exact public stopped/open native platform",
+      "files": [
+        "positive.log.gz",
+        "positive.xml",
+        "native-trace.json.gz"
+      ],
+      "classification": "focused native proof only"
+    }
+  ],
+  "scope": [
+    "Synthetic four-platform native TRAIN line; not the generated seed24 world and not rendered passenger evidence.",
+    "Production register/configure/NativeServiceSequencer and SingleTrackDispatch run unchanged.",
+    "Only initial disposable fixture plan registration changes setup; no live native clock, motion, doors, route, departure or admission mutation.",
+    "Every observation tick checks one active train at most, original fleet identities, and exact native/server 50ms quantum relationship during the wait.",
+    "Native departure lists, route/platform sequences, original vehicle paths and identities are revalidated and unchanged.",
+    "Original rendered 240000ms step watchdog, 45-minute fixture ceiling, all canonical workflows and validators remain unchanged.",
+    "This control does not grant Phase4 acceptance, source release, pack activation or rendered boarding."
+  ],
+  "files": {
+    "entry-route-observer-failure.log.gz": {
+      "sha256": "8cc00c1b3a5ae6d37205398714c931e6273f356962a26d60af0d0cdd100fb91a",
+      "bytes": 20137
+    },
+    "entry-route-observer-failure.xml.gz": {
+      "sha256": "d7507b71f0254559e1ab9e452f1df47c0eca1d253bd354b64ac0a8053c40116d",
+      "bytes": 343
+    },
+    "initial-span-setup-failure.log.gz": {
+      "sha256": "8dbebf23116cdb661fa89bd2615d6fbb522e24405fa059c104fa53d17373d6c5",
+      "bytes": 11245
+    },
+    "initial-span-setup-failure.xml.gz": {
+      "sha256": "672e83da1464e95e4550e699f254365334a95c9697d83f1514d98c245794b7e2",
+      "bytes": 321
+    },
+    "native-test-source.java.gz": {
+      "sha256": "986452ed981e76e9b252d8cabdfa18a82f765f2d6a292ef6cc2526ca2868c084",
+      "bytes": 8080
+    },
+    "native-trace.json.gz": {
+      "sha256": "3d6ab349ce27c6ab284a4c95694dfe20727c06eb834aaea8cd6e0d40be8361a3",
+      "bytes": 6786
+    },
+    "positive.log.gz": {
+      "sha256": "0e1187739aabd5258dd06af9204c5f8e74ec7b5a2c4479542a5fe60e6fea0fc4",
+      "bytes": 17733
+    },
+    "positive.xml": {
+      "sha256": "93c83427a4f5b67905596370597fb45568e39a71744fdfc1a210c11a877f02ff",
+      "bytes": 293
+    }
+  }
+}

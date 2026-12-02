@@ -151,6 +151,8 @@ public final class RenderedClientSmoke {
     private CameraType cameraBeforeLootCapture;
     private CameraType cameraBeforeArenaCapture;
     private boolean hudBeforeArenaCapture;
+    private java.lang.reflect.Field nativeCinematicCurrent;
+    private java.lang.reflect.Field nativeCinematicQueue;
     private Vec3 lootViewPosition;
     private int captureAfterFrames;
     private String captureName;
@@ -681,6 +683,10 @@ public final class RenderedClientSmoke {
             countryEvidence.put("saved_revision", savedCountryRevision);
             if (ModList.get().isLoaded("hunter_society")) NativeSocietyServicesClientProbe.beforeSave(p);
         });
+        serverAction("refill independent reconnect combat after limiter proof", p -> {
+            if (ModList.get().isLoaded("hunter_society")) NativeTournamentClientProbe.reconnectCombatReady(p);
+            refill(p);
+        });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
         action("save and disconnect actual singleplayer session", () -> {
@@ -808,6 +814,7 @@ public final class RenderedClientSmoke {
         societyApplied("arena construction");
         serverAction("tournament arena packet creates actual organizer record", NativeTournamentClientProbe::arenaBuilt);
         action("close tournament panel to view actual arena", () -> mc.setScreen(null));
+        waitFor("native rank ascension finishes before arena capture", () -> nativeCinematicState().clear());
         serverAction("view packet-built arena from supported observation platform", NativeTournamentClientProbe::viewArena);
         action("use unobstructed first-person arena camera", () -> {
             cameraBeforeArenaCapture = mc.options.getCameraType(); hudBeforeArenaCapture = mc.options.hideGui;
@@ -958,6 +965,29 @@ public final class RenderedClientSmoke {
                 && mc.level.getBlockState(center.offset(0, -1, 11)).is(Blocks.RED_CONCRETE)
                 && mc.level.getBlockState(center.offset(11, 0, 2)).is(Blocks.STONE_BRICK_STAIRS)
                 && mc.level.getBlockState(center.offset(13, 3, 13)).is(Blocks.SEA_LANTERN);
+    }
+
+    private record NativeCinematicState(boolean active, int queued) {
+        boolean clear() { return !active && queued == 0; }
+    }
+
+    /** Observe the pinned native cinematic owner; never cancel or empty its queue. */
+    private NativeCinematicState nativeCinematicState() {
+        check(ModList.get().isLoaded("slrdungeons"), "The full-pack arena capture needs its native cinematic owner");
+        try {
+            if (nativeCinematicCurrent == null) {
+                Class<?> owner = Class.forName("fr.saruki.slrdungeons.client.cinematic.ClientCinematics");
+                nativeCinematicCurrent = owner.getDeclaredField("current");
+                nativeCinematicQueue = owner.getDeclaredField("QUEUE");
+                nativeCinematicCurrent.setAccessible(true); nativeCinematicQueue.setAccessible(true);
+            }
+            Object queue = nativeCinematicQueue.get(null);
+            check(queue instanceof java.util.Collection<?>, "The pinned native cinematic queue has changed shape");
+            return new NativeCinematicState(nativeCinematicCurrent.get(null) != null,
+                    ((java.util.Collection<?>) queue).size());
+        } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Cannot observe the pinned native announcement state for arena capture", failure);
+        }
     }
 
     private void restoreArenaCamera() {
@@ -2069,12 +2099,16 @@ public final class RenderedClientSmoke {
                         : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureSource != null
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 if (name.equals("tournament_arena")) {
+                    var announcements = nativeCinematicState();
                     check(arenaGeometryReady() && mc.options.getCameraType() == CameraType.FIRST_PERSON,
                             "Physical arena capture lost its synchronized geometry or unobstructed camera");
+                    check(announcements.clear(), "A native announcement obscures the physical arena capture");
                     capture.put("viewpoint", "supported first-person observation platform outside the actual packet-built arena");
                     capture.put("arena_uuid", NativeTournamentClientProbe.arenaId().toString());
                     capture.put("camera_type", CameraType.FIRST_PERSON.name());
                     capture.put("world_geometry_verified", true);
+                    capture.put("announcements_clear", true);
+                    capture.put("native_announcement_state", Map.of("active", announcements.active(), "queued", announcements.queued()));
                 }
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (isNpcBeamCapture(name)) {

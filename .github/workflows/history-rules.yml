@@ -54,3 +54,5 @@ jobs:
           java -cp "$out" LastTwoSmoke
           javac --release 21 -cp "$out" -d "$out" "$src/CityChronicleSource.java" tools/history-smoke/CityChronicleSmoke.java
           java -cp "$out" CityChronicleSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/HunterMemorialSource.java" tools/history-smoke/HunterMemorialSmoke.java
+          java -cp "$out" HunterMemorialSmoke

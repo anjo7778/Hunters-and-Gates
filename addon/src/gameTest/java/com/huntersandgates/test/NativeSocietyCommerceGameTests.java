@@ -440,6 +440,80 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    @SuppressWarnings("unchecked")
+    public static void npcWorkshopPreservesActualAuctionStockWalletAndItemIdentity(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var buyer=f.hunter("Independent workshop customer",10_000_000);
+                var smith=f.hunter("Local repair blacksmith",50);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Real workshop career");
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                countries.enroll(buyer.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                countries.enroll(smith.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                f.state.autonomousWorkshops(true);
+                var original=markedSword();original.setDamageValue(original.getMaxDamage()*3/5);
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+                var a=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.DIAMOND,5));
+                var b=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(a.ok()&&b.ok()&&seller.player.getMainHandItem().isEmpty(),"Exact worn equipment and ordinary supply enter native escrow");
+                helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,a.id(),20).ok()
+                                &&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,b.id(),20).ok(),
+                        "Real buyer gold funds both lots");
+                long day=f.cycle+1;
+                for(int pass=0;pass<4;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                var equipment=f.state.lot(a.id());var material=f.state.lot(b.id());
+                helper.assertTrue(equipment.status==CommerceState.LotStatus.STORED&&material.status==CommerceState.LotStatus.STORED
+                                &&equipment.stockCountry==0&&material.stockCountry==0&&buyer.marketGold==9_999_960,
+                        "Funded regional purchase delivers the two original lots without another debit");
+                f.state.autonomousWorkshops(false);
+                helper.assertTrue(!CommerceService.commissionNpcRepair(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,a.id(),b.id(),day).ok(),
+                        "Default-off policy rejects new NPC workshop work");
+                f.state.autonomousWorkshops(true);
+                var orderResult=CommerceService.commissionNpcRepair(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,a.id(),b.id(),day);
+                helper.assertTrue(orderResult.ok(),"The exact local owned lots qualify for a funded repair");
+                var order=f.state.order(orderResult.id());var repair=order.npcRepair();long funded=buyer.marketGold;
+                helper.assertTrue(order.customer.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                                &&order.inputs.isEmpty()&&order.outputs.isEmpty()
+                                &&equipment.status==CommerceState.LotStatus.IN_WORKSHOP&&material.status==CommerceState.LotStatus.IN_WORKSHOP
+                                &&funded==9_999_960-order.fee&&!CommerceService.claimOrder(seller.player,f.data,f.state,order.id).ok(),
+                        "One native fee and two exclusive lot reservations; no copied inventory or player claim");
+                helper.assertTrue(!CommerceService.commissionNpcRepair(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,a.id(),b.id(),day).ok()
+                                &&buyer.marketGold==funded,"Repeated booking cannot spend the same stock or fee twice");
+                var saved=f.state.toTag();
+                helper.assertTrue(saved.equals(CommerceState.fromTag(saved).toTag()),"Funded NPC repair persists exact custody and typed customer");
+                var broken=saved.copy();broken.put("orders",new net.minecraft.nbt.ListTag());
+                boolean rejected=false;try{CommerceState.fromTag(broken);}catch(IllegalArgumentException expected){rejected=true;}
+                helper.assertTrue(rejected,"An orphaned workshop reservation is rejected instead of releasing property twice");
+                f.state.autonomousWorkshops(false);
+                for(int pass=0;pass<4;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(order.status==CommerceState.OrderStatus.WORKING&&smith.marketGold==50,"Booking day is not a completed work day");
+                for(int pass=0;pass<4;pass++)CommerceService.advance(f.server,f.data,f.state,day+1,8);
+                var expected=original.copy();expected.setDamageValue(repair.toDamage());
+                helper.assertTrue(equipment.status==CommerceState.LotStatus.STORED&&material.status==CommerceState.LotStatus.STORED
+                                &&ItemStack.matches(expected,ItemStack.parseOptional(f.server.registryAccess(),equipment.stack))
+                                &&ItemStack.parseOptional(f.server.registryAccess(),material.stack).getCount()==5-repair.units()
+                                &&buyer.marketGold==funded&&smith.marketGold==50+order.fee
+                                &&order.status==CommerceState.OrderStatus.CLAIMED&&smith.xp==0,
+                        "Existing funded work completes despite policy pause: exact item, finite consumed materials and one paid fee");
+                var settled=f.state.toTag();
+                for(int pass=0;pass<4;pass++)CommerceService.advance(f.server,f.data,f.state,day+1,8);
+                helper.assertTrue(ItemStack.matches(expected,ItemStack.parseOptional(f.server.registryAccess(),equipment.stack))
+                                &&smith.marketGold==50+order.fee&&buyer.marketGold==funded
+                                &&CommerceState.fromTag(settled).lot(a.id()).stack.equals(equipment.stack),
+                        "Replaying the work day or reading the saved item cannot pay or repair again");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

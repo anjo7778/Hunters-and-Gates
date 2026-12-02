@@ -124,5 +124,7 @@
   "message.huntersgates.aegis.offer_received": "%s offers Eternal Aegis. Empty your main hand and use /hgartifact accept <owner> within 30 seconds.",
   "message.huntersgates.aegis.offer_sent": "Offer sent. Keep the current Eternal Aegis in your main hand.",
   "message.huntersgates.aegis.transfer_denied": "Unique relic transfer denied. Check owner, recipient, distance, current token and empty receiving hand.",
-  "message.huntersgates.aegis.transferred": "Eternal Aegis ownership transferred. Earlier copies are inactive."
+  "message.huntersgates.aegis.transferred": "Eternal Aegis ownership transferred. Earlier copies are inactive.",
+  "item.huntersgates.rune_protection.frost": "7.5% less native freezing health damage per worn piece (30% full set). Disabled in tournaments.",
+  "item.huntersgates.rune_protection.blaze": "7.5% less native fire health damage per worn piece (30% full set). Disabled in tournaments."
 }

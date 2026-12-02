@@ -66,6 +66,34 @@ class WorkshopReservationsTest {
         assertEquals(1,state.workshopJobs.size());
         assertTrue(WorkshopReservations.reserve(state,job(second,"b",new BlockPos(8,64,1),new BlockPos(9,64,1),debit(b,2,false))));
     }
+    @Test void protectedCellsFollowPersistedOriginalsNotLoadedActor(){
+        var state=new CommerceState();var hunter=UUID.randomUUID();
+        var lot=stock(state,hunter,"huntersgates:argentite_ingot",5);
+        var station=new BlockPos(1,64,1);var pylon=new BlockPos(2,64,1);
+        var job=job(hunter,"workshop-a",station,pylon,debit(lot,2,false));
+        assertFalse(WorkshopReservations.protects(state,station,true));
+        assertTrue(WorkshopReservations.reserve(state,job));
+        assertTrue(WorkshopReservations.currentOriginals(state,job));
+        var saved=CommerceState.fromTag(state.toTag());
+        var loaded=saved.workshopJobs.get(job.id());
+        assertTrue(WorkshopReservations.currentOriginals(saved,loaded));
+        assertTrue(WorkshopReservations.protects(saved,station,false));
+        assertTrue(WorkshopReservations.protects(saved,pylon,false));
+        for(var direction:net.minecraft.core.Direction.values()){
+            var neighbor=station.relative(direction);
+            assertTrue(WorkshopReservations.protects(saved,neighbor,true));
+            if(!neighbor.equals(pylon))assertFalse(WorkshopReservations.protects(saved,neighbor,false));
+        }
+        assertFalse(WorkshopReservations.protects(saved,new BlockPos(0,63,1),true));
+        assertFalse(WorkshopReservations.protects(saved,new BlockPos(3,64,2),true));
+        assertFalse(WorkshopReservations.protects(saved,new BlockPos(Integer.MIN_VALUE,64,1),true));
+        assertTrue(WorkshopReservations.release(saved,job.id()));
+        assertFalse(WorkshopReservations.currentOriginals(saved,loaded));
+        assertFalse(WorkshopReservations.protects(saved,station,true));
+        assertFalse(WorkshopReservations.protects(saved,pylon,true));
+        assertTrue(saved.productionEvidence(job.production()).isEmpty());
+    }
+
     @Test void invalidAndOrphanedLocksFailClosed(){
         var state=new CommerceState();var hunter=UUID.randomUUID();
         var a=stock(state,hunter,"huntersgates:argentite_ingot",5);
@@ -77,6 +105,8 @@ class WorkshopReservationsTest {
         var orphan=state.toTag();orphan.remove("workshop_jobs");
         assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(orphan));
         a.stack.putInt("count",4);
+        assertFalse(WorkshopReservations.currentOriginals(state,valid));
+        assertTrue(WorkshopReservations.protects(state,valid.station(),true));
         assertFalse(WorkshopReservations.release(state,valid.id()));
         assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(state.toTag()));
     }

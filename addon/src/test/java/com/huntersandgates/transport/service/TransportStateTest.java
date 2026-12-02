@@ -66,6 +66,31 @@ final class TransportStateTest {
         assertTrue(s.claimRefund(patient,3));
         assertFalse(s.claimRefund(patient,3));
     }
+    @Test void medicalDispatchHasTwoPhysicalLegsAndOnlyCompletedFareIsEarned(){
+        var s=new TransportState();
+        var out=new Route("road/medical-out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of("cell/0/0"));
+        var back=new Route("road/medical-back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of("cell/0/0"));
+        s.register(out);s.register(back);
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        assertTrue(TransportState.medicalItinerary(List.of(out,back)));
+        assertFalse(TransportState.medicalItinerary(List.of(out,out)));
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out),0,TransportState.MEDICAL_DISPATCH));
+        var trip=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
+        assertTrue(trip.dispatching());
+        s.advanceOffscreen(trip.id(),1000);assertEquals(Status.WAITING,s.trip(trip.id()).status());
+        UUID vehicleId=UUID.randomUUID();
+        s.registerVehicle(new Vehicle(vehicleId,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:ambulance","hospital",
+                VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(s.materialize(trip.id(),vehicleId,0));
+        assertFalse(s.cancel(patient,trip.id(),1));
+        assertTrue(s.arrivePhysical(trip.id(),vehicleId,16));
+        var pickup=s.trip(trip.id());
+        assertTrue(pickup.medicalDispatch());assertFalse(pickup.dispatching());
+        assertEquals(Status.TRANSFER,pickup.status());assertEquals(2,pickup.refundable());assertEquals(2,s.revenue(0));
+        s.advanceOffscreen(trip.id(),1000);assertEquals(Status.TRANSFER,s.trip(trip.id()).status());
+        assertTrue(s.cancel(patient,trip.id(),17));assertEquals(2,s.refund(patient));assertEquals(2,s.revenue(0));
+        assertFalse(s.cancel(patient,trip.id(),18));
+    }
     @Test void physicalAndOffscreenRepresentationsCannotBothAdvance(){
         var s=state();var t=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");UUID id=UUID.randomUUID();
         s.registerVehicle(vehicle(id,"automobility:standard_white"));assertTrue(s.materialize(t.id(),id,0));assertFalse(s.materialize(t.id(),id,0));

@@ -69,6 +69,20 @@ final class PhoneSafetyTest{
         assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Clinic","12 gold",PhoneSafety.Action.REQUEST_AMBULANCE));
     }
 
+    @Test void outboundDispatchIsNotAuthorizedByAnOrdinaryRideQuote(){
+        var ordinary=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"Ride","2 gold",PhoneSafety.Action.REQUEST_AMBULANCE);
+        var proof=new PhoneSafety.Evidence("road/back","ordinary",ordinary);
+        var lease=new PhoneSafety.Lease(OWNER,TOKEN,20,List.of(proof));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.DISPATCH_AMBULANCE,proof));
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Clinic","Dispatch",PhoneSafety.Action.DISPATCH_AMBULANCE));
+        var dispatch=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"Dispatch","4 gold",PhoneSafety.Action.DISPATCH_AMBULANCE);
+        var both=new PhoneSafety.Evidence("road/out","out:back:staff",dispatch);
+        var dispatched=new PhoneSafety.Lease(OWNER,TOKEN,20,List.of(both));
+        assertTrue(dispatched.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.DISPATCH_AMBULANCE,both));
+        assertFalse(dispatched.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.DISPATCH_AMBULANCE,
+                new PhoneSafety.Evidence("road/out","out:changed:staff",dispatch)));
+    }
+
     @Test void hunterRescueRequiresExactIncidentAndThreatEvidence(){
         var actor=UUID.randomUUID();var token=UUID.randomUUID();
         var row=new PhoneSafety.Row(PhoneSafety.Kind.HUNTER_SOS,"Hunter SOS","Actual witnessed threat",PhoneSafety.Action.REQUEST_HUNTER);

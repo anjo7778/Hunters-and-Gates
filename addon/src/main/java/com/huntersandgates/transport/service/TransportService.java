@@ -86,6 +86,39 @@ public final class TransportService {
         if(old!=null&&!old.equals(candidate)&&!(old.status()==ServiceStatus.PROVISIONED&&old.withStatus(ServiceStatus.READY,old.verification()).equals(candidate)))return null;
         return state.available(candidate)?candidate:null;
     }
+    /** A dispatch preview may read only already loaded, entity-ticking road chunks. */
+    public static boolean loadedMedicalDispatchPath(ServerLevel level,Route route){
+        if(route==null||route.distance()>CityMedicalResponse.MAX_DISPATCH_DISTANCE)return false;
+        var path=roadPath(level,route);
+        if(path==null||!RoadConstructionServer.isReady(level,path.points()))return false;
+        for(long key:RoadConstructionServer.requiredChunks(path.points())){
+            int x=net.minecraft.world.level.ChunkPos.getX(key),z=net.minecraft.world.level.ChunkPos.getZ(key);
+            if(!level.hasChunk(x,z)||!level.isPositionEntityTicking(new net.minecraft.core.BlockPos(x*16+8,80,z*16+8)))return false;
+        }
+        return true;
+    }
+    public static TripResult requestMedicalDispatch(ServerPlayer player,CityMedicalResponse.DispatchQuote expected){
+        CountryServer.requireThread(player.server);
+        if(expected==null||player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated dispatch request.");
+        var quote=CityMedicalResponse.dispatchQuote(player);
+        if(quote==null||!quote.equals(expected))return fail("Pickup, hospital, staff or physical road changed; no fare taken.");
+        var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());
+        var legs=List.of(quote.outbound(),quote.ride().route());
+        if(state==null||state.trips().size()>=TransportState.MAX_TRIPS||state.vehicles().size()>=TransportState.MAX_VEHICLES
+                ||state.routes().size()+legs.stream().filter(r->state.route(r.id())==null).count()>TransportState.MAX_ROUTES)
+            return fail("Native dispatch capacity is full.");
+        long now=clock(player.server);
+        if(now>Long.MAX_VALUE-1_000_000)return fail("Native transport clock unavailable.");
+        for(var route:legs)state.register(route);
+        SocietyServices.changed(player.server);
+        UUID id=UUID.randomUUID();
+        if(state.trip(id)!=null||!state.canBook(actor,legs,now)||!PlayerGuildFunds.spend(player,quote.fare()))
+            return fail("The dispatch could not be funded; no additional fare taken.");
+        state.book(id,actor,Purpose.EMERGENCY,legs,now,TransportState.MEDICAL_DISPATCH);
+        SocietyServices.changed(player.server);
+        return new TripResult(true,"Ambulance dispatched. Wait at the agreed pickup and reopen Travel when it arrives. Both legs are paid; unused fare is refundable.",id);
+    }
+
     /** Exactly one native ticket; the original wallet and native transport escrow remain authoritative. */
     public static TripResult requestMedicalTransport(ServerPlayer player,CityMedicalResponse.AmbulanceQuote expected){
         CountryServer.requireThread(player.server);
@@ -169,6 +202,9 @@ public final class TransportService {
         var state = state(server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().id().equals(actorId)) return fail("That ticket does not belong to this traveler.");
         long cycle = clock(server);
+        if(trip.dispatching()&&trip.materialized())
+            return ModList.get().isLoaded("automobility")?RoadTrafficServer.cancelMedicalDispatch(server.overworld(),state,trip)
+                    :fail("The native ambulance engine is unavailable.");
         if (trip.purpose() == Purpose.FREIGHT && (trip.status() != Status.WAITING || trip.elapsed() > 0 || trip.leg() > 0))
             return fail("Goods already dispatched must be collected at the destination.");
         if (!state.cancel(trip.actor(), tripId, cycle)) return fail("Leave the vehicle before cancelling; an owned car already travelling must reach a safe stop first.");
@@ -180,6 +216,7 @@ public final class TransportService {
         var state = state(player.server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()))) return fail("That ticket does not belong to you.");
         Route route=state.route(trip.currentRoute());
+        if(trip.dispatching())return fail("The ambulance has not reached your pickup entrance yet.");
         if(trip.purpose()==Purpose.EMERGENCY&&!trip.materialized()&&trip.elapsed()==0
                 &&!CityMedicalResponse.canBoardAmbulance(player,trip,route))return fail("Medical boarding is no longer eligible. Cancel the unused ticket to recover its fare.");
         if (route != null && nativeMode(route.mode())) return ModList.get().isLoaded("mtr") ? MtrJourneyServer.board(player,state,trip) : fail("The native public-transport engine is unavailable.");
@@ -194,6 +231,12 @@ public final class TransportService {
         for (UUID id : state.work(cycle, budget)) {
             Trip trip = state.trip(id);
             if (trip == null || trip.terminal()) continue;
+            if(trip.medicalDispatch()&&!trip.materialized()){
+                var patient=server.getPlayerList().getPlayer(trip.actor().id());
+                if(!CityMedicalResponse.awaitingDispatch(patient,trip))cancelTrip(server,trip.actor().id(),trip.id());
+                // All medical dispatch movement and both arrivals belong to the physical road owner.
+                continue;
+            }
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
             Route route=state.route(trip.currentRoute());
             if(route!=null&&nativeMode(route.mode())&&trip.purpose()!=Purpose.FREIGHT

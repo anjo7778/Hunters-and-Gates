@@ -91,10 +91,16 @@ final class PhoneTravelService {
             boolean medical=t.purpose()==TransportState.Purpose.EMERGENCY;
             String detail=t.status()+" · paid "+t.paid()+" gold · unused fare "+t.refundable()+" gold."
                     +(medical?" Medical transport only; treatment is separate. Leaving your ambulance ends unfinished travel after a brief wait.":"");
-            var boardAction=t.status()==TransportState.Status.WAITING||t.status()==TransportState.Status.BOARDING||t.status()==TransportState.Status.TRANSFER
+            if(t.dispatching()){
+                String pickup=plan.facility(state.route(t.currentRoute()).destination()).map(InfrastructurePlan.Facility::address).orElse("Registered pickup");
+                detail=(t.materialized()?"Ambulance travelling to ":"Dispatch waiting for safe departure to ")+pickup
+                        +" · "+t.refundable()+" gold unused. Remain nearby; reopen to refresh.";
+            }else if(t.medicalDispatch()&&!t.materialized())detail="Ambulance pickup reached · board at the agreed entrance. "+t.refundable()+" gold unused; treatment separate.";
+            var boardAction=!t.dispatching()&&(t.status()==TransportState.Status.WAITING||t.status()==TransportState.Status.BOARDING
+                    ||t.status()==TransportState.Status.TRANSFER||medical&&!t.materialized())
                     ?PhoneTravel.Action.BOARD:PhoneTravel.Action.NONE;
             offers.add(new Offer(row((medical?"Ambulance · ":"Your ticket · ")+destination,detail,t.paid(),-1,-1,boardAction),"","",null,t));
-            if(!t.materialized())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
+            if(!t.materialized()||t.dispatching())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
         }
         if(viewer.level().dimension().equals(Level.OVERWORLD)){
             // Bound work: list registered ready direct services only, without invoking route generation on phone open.

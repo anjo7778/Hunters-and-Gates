@@ -46,6 +46,7 @@ public final class TransportState {
             return new Route(id, origin, destination, mode, country, distance, fare, duration, interval, next, proof, roadEdges);
         }
     }
+    public static final String MEDICAL_DISPATCH="medical_dispatch_v1";
     public record Trip(UUID id, Actor actor, Purpose purpose, String origin, String destination,
                        List<String> routes, int leg, Status status, long createdCycle, long departureCycle,
                        long lastCycle, long elapsed, long paid, long refundable, UUID vehicle,
@@ -60,11 +61,16 @@ public final class TransportState {
                 throw new IllegalArgumentException("Invalid transport trip");
             routes.forEach(TransportState::identifier);
             if (cargo == null || cargo.length() > 512) throw new IllegalArgumentException("Invalid cargo manifest");
+            if(MEDICAL_DISPATCH.equals(cargo)&&(actor.kind()!=ActorKind.PLAYER||purpose!=Purpose.EMERGENCY
+                    ||routes.size()!=2||!origin.equals(destination)))
+                throw new IllegalArgumentException("Invalid medical dispatch identity");
             if (materialized && vehicle == null) throw new IllegalArgumentException("Physical trip requires its authoritative vehicle");
             if (TransportState.terminal(status) != (completedCycle >= 0)) throw new IllegalArgumentException("Trip outcome missing");
         }
         public boolean terminal() { return TransportState.terminal(status); }
         public String currentRoute() { return routes.get(leg); }
+        public boolean medicalDispatch(){return MEDICAL_DISPATCH.equals(cargo);}
+        public boolean dispatching(){return medicalDispatch()&&leg==0&&!terminal();}
     }
     public record Vehicle(UUID id, Actor owner, String model, String garage, VehicleStatus status,
                           UUID entityId, UUID trip, UUID renter, long rentalUntil, long purchasePrice,
@@ -193,9 +199,21 @@ public final class TransportState {
         return true;
     }
 
+    /** Structural invariant of a two-leg medical dispatch, also checked on save restore. */
+    public static boolean medicalItinerary(List<Route> legs){
+        if(legs.size()!=2||legs.get(0)==null||legs.get(1)==null)return false;
+        var out=legs.get(0);var back=legs.get(1);
+        return out.mode()==Mode.TAXI&&back.mode()==Mode.TAXI&&out.country()==back.country()
+                &&out.origin().equals(back.destination())&&out.destination().equals(back.origin())
+                &&out.id().startsWith("road/")&&back.id().startsWith("road/")
+                &&out.fare()>0&&back.fare()>0&&out.distance()<=512&&back.distance()<=512;
+    }
+
     /** Money is debited by the native wallet adapter after canBook and before this infallible commit. */
     public Trip book(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
         if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
+        if(MEDICAL_DISPATCH.equals(cargo)&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER))
+            throw new IllegalArgumentException("Invalid medical dispatch itinerary");
         long fare = 0;
         for (int i = 0; i < itinerary.size(); i++) {
             Route route = itinerary.get(i); fare = Math.addExact(fare, route.fare);

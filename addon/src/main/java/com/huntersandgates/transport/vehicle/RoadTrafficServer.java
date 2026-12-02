@@ -41,11 +41,13 @@ public final class RoadTrafficServer {
     private static final String BOARD_UNTIL = "huntersgates_board_until";
     private static final String PATIENT_MISSING = "huntersgates_patient_missing_since";
     private static final long PATIENT_REJOIN_GRACE=200;
+    private static final String CANCEL_DISPATCH="huntersgates_cancel_medical_dispatch";
     private static final Set<UUID> REMOVING = new java.util.HashSet<>();
     private RoadTrafficServer() {}
 
     public static TransportService.TripResult board(ServerPlayer player, TransportState state, Trip trip) {
         if (trip.terminal()) return fail("This ticket has already completed or been cancelled.");
+        if(trip.dispatching())return fail("Wait at your pickup until the actual ambulance arrives.");
         Route route = state.route(trip.currentRoute());
         if (route == null || !roadMode(route.mode())) return fail("Board this service at its native platform or terminal.");
         var origin = InfrastructureServer.facility(player.serverLevel(), route.origin()).orElse(null);
@@ -87,9 +89,25 @@ public final class RoadTrafficServer {
                     preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
                 continue;
             }
-            // A player's ambulance may never drive an empty seat to a credited
-            // arrival. Allow native mounting/rejoin to settle before safe retirement.
-            if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY){
+            boolean dispatching=trip.dispatching();
+            if(dispatching){
+                var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
+                var tags=auto.getPersistentData();
+                if(level.getGameTime()%20==0&&!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip))
+                    tags.putBoolean(CANCEL_DISPATCH,true);
+                if(tags.getBoolean(CANCEL_DISPATCH)||!auto.getPassengers().isEmpty()){
+                    AutomobilityAdapter.halt(auto);
+                    if(tags.getBoolean(CANCEL_DISPATCH)&&auto.getPassengers().isEmpty()&&Math.abs(auto.getHSpeed())<=.02
+                            &&auto.getDeltaMovement().horizontalDistanceSqr()<=.0004){
+                        retire(level,state,auto,trip,cycle);
+                        TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());
+                        if(patient!=null)patient.sendSystemMessage(Component.literal("Ambulance dispatch ended; unused fare follows the native refund ledger."));
+                    }
+                    continue;
+                }
+            }
+            // Only the deliberately empty outbound dispatch may drive without the patient.
+            if(!dispatching&&trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY){
                 boolean patientPresent=auto.getPassengers().stream().anyMatch(e->e instanceof ServerPlayer p
                         &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&trip.actor().id().equals(p.getUUID()));
                 if(!patientPresent){
@@ -128,7 +146,7 @@ public final class RoadTrafficServer {
             auto.getPersistentData().putDouble(PROGRESS, progress);
             int stuck = auto.getPersistentData().getInt(STUCK);
             auto.getPersistentData().putInt(STUCK, progress > previous + 0.01 ? 0 : Math.min(1200, stuck + 1));
-            boolean player = auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
+            boolean player = dispatching||auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
             if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96))) {
                 for(Trip passenger:state.passengers(registration.id()))state.physicalProgress(passenger.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
                 retire(level, state, auto, trip, cycle); continue;
@@ -160,8 +178,18 @@ public final class RoadTrafficServer {
                 if (budget <= 0) break;
                 Route route = state.route(trip.currentRoute());
                 boolean freight=route!=null&&route.mode()==Mode.FREIGHT_ROAD&&com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip);
-                if (trip.terminal() || trip.materialized() || !freight&&trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
+                boolean dispatch=trip.dispatching();
+                if (trip.terminal() || trip.materialized() || !dispatch&&!freight&&trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
                         || cycle < trip.departureCycle() || route == null || !roadMode(route.mode())) continue;
+                if(dispatch){
+                    var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
+                    if(!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip)){
+                        TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());continue;
+                    }
+                    if(!TransportService.loadedMedicalDispatchPath(level,route))continue;
+                    if(begin(level,state,trip)!=null)budget--;
+                    continue;
+                }
                 var current=TransportService.currentRoadPosition(level.getServer(),trip.id());
                 if(current.isEmpty()||!nearPlayer(level,current.get(),96))continue;
                 AutomobileEntity auto = begin(level, state, trip);
@@ -294,17 +322,33 @@ public final class RoadTrafficServer {
         return level.addFreshEntity(passenger)&&passenger.startRiding(auto,true);
     }
 
+    /** Only the real empty outbound body can acknowledge cancellation; the native tick retires it at rest. */
+    public static TransportService.TripResult cancelMedicalDispatch(ServerLevel level,TransportState state,Trip trip){
+        com.huntersandgates.country.CountryServer.requireThread(level.getServer());
+        if(trip==null||!trip.dispatching()||!trip.materialized())return fail("No active outbound dispatch.");
+        var vehicle=state.vehicle(trip.vehicle());
+        if(vehicle==null||!trip.id().equals(vehicle.trip())||!(level.getEntity(vehicle.entityId()) instanceof AutomobileEntity auto)
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!vehicle.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG)))
+            return fail("The ambulance body is not loaded; cancellation requires native recovery or reload.");
+        auto.getPersistentData().putBoolean(CANCEL_DISPATCH,true);
+        AutomobilityAdapter.halt(auto);
+        return ok("Dispatch cancellation requested. The real ambulance must stop safely before refund.",trip.id());
+    }
+
     private static AutomobileEntity begin(ServerLevel level, TransportState state, Trip trip) {
         Route route = state.route(trip.currentRoute());
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
         if (path == null || !state.available(route)) return null;
         var start = path.sample(Math.min(path.distance() - 1, trip.elapsed() * (double) path.distance() / Math.max(1, route.duration())), 2);
         Vec3 position = new Vec3(start.x(), start.y(), start.z());
-        String run=route.mode()==Mode.BUS?route.id()+":"+trip.departureCycle():trip.id()+":"+trip.leg();
+        String run=trip.medicalDispatch()?trip.id()+":medical":route.mode()==Mode.BUS?route.id()+":"+trip.departureCycle():trip.id()+":"+trip.leg();
         Vehicle reserved=route.mode()==Mode.CAR?NpcVehicleTrips.reservedVehicle(state,trip):null;
         if(route.mode()==Mode.CAR&&reserved==null)return null;
         UUID vehicleId = reserved==null?UUID.nameUUIDFromBytes(("fleet:"+run).getBytes(StandardCharsets.UTF_8)):reserved.id();
         Vehicle registration = state.vehicle(vehicleId);
+        if(trip.medicalDispatch()&&!trip.dispatching()&&(registration==null||registration.status()!=VehicleStatus.STORED
+                ||!registration.garage().equals(route.origin())||registration.nativeData().isEmpty()))return null;
         if(registration!=null&&TransportState.sharedRoad(registration)&&level.getEntity(registration.entityId()) instanceof AutomobileEntity existing){
             if(existing.getPersistentData().getDouble(PROGRESS)>2||level.getGameTime()>=existing.getPersistentData().getLong(BOARD_UNTIL))return null;
             long cycle=TransportService.clock(level.getServer());
@@ -352,6 +396,25 @@ public final class RoadTrafficServer {
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
         UUID vehicleId=trip.vehicle();var facility=InfrastructureServer.facility(level,state.route(trip.currentRoute()).destination()).orElse(null);
         if(facility==null||!InfrastructureServer.isReady(level,facility.id()))return;
+        if(trip.dispatching()){
+            var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
+            var original=state.vehicle(vehicleId);
+            if(original==null||!auto.getPassengers().isEmpty()||!level.hasChunkAt(facility.entrance())
+                    ||!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip)
+                    ||original.odometer()>Long.MAX_VALUE-state.route(trip.currentRoute()).distance()
+                    ||!state.canArriveTogether(vehicleId,cycle))return;
+            // Native terminal handoff: preserve the same registration, UUID and
+            // original components at the physically reached pickup. The return
+            // leg restores this body at the local departure lane, not a remote copy.
+            String saved=AutomobilityAdapter.captureParked(auto).toString();
+            if(saved.length()>131072||!state.arrivePhysical(trip.id(),vehicleId,cycle))return;
+            state.registerVehicle(new Vehicle(original.id(),original.owner(),original.model(),facility.id(),VehicleStatus.STORED,
+                    original.entityId(),null,null,-1,original.purchasePrice(),original.locked(),original.keys(),
+                    original.odometer()+state.route(trip.currentRoute()).distance(),original.condition(),saved));
+            removeActive(level,auto.getUUID());destroyManaged(auto);SocietyServices.changed(level.getServer());
+            patient.sendSystemMessage(Component.literal("Your ambulance reached the pickup. Reopen Travel to board within two active game minutes."));
+            return;
+        }
         if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY
                 &&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()
                 &&!p.isSpectator()&&trip.actor().id().equals(p.getUUID())))return;

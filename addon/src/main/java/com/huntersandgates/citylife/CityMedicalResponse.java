@@ -38,7 +38,16 @@ public final class CityMedicalResponse {
     /** A local facility-to-facility ticket, not a promise of roadside pickup or medical treatment. */
     public record AmbulanceQuote(TransportState.Route route,long originVersion,long hospitalVersion,UUID clinician,
                                  String originAddress,String hospitalAddress){}
+    public record DispatchQuote(AmbulanceQuote ride,TransportState.Route outbound){
+        public DispatchQuote{
+            if(ride==null||!TransportState.medicalItinerary(java.util.Arrays.asList(outbound,ride.route())))
+                throw new IllegalArgumentException("Invalid dispatch quote");
+        }
+        public long fare(){return outbound.fare()+ride.route().fare();}
+    }
     private static final int AMBULANCE_RADIUS=2048;
+    public static final int MAX_DISPATCH_DISTANCE=512,MAX_DISPATCHES=8;
+    private static final long DISPATCH_WAIT_SECONDS=300,PICKUP_WAIT_SECONDS=120;
     private record Request(UUID id,ServerPlayer patient,Quote quote,long start,BlockPos anchor){}
     private static final Map<MinecraftServer,Map<UUID,Request>> ACTIVE=new WeakHashMap<>();
     private CityMedicalResponse(){}
@@ -149,6 +158,44 @@ public final class CityMedicalResponse {
         }
         return null;
     }
+    /** The outbound road must already be loaded and entity-ticking; no new chunk tickets. */
+    public static DispatchQuote dispatchQuote(ServerPlayer patient){
+        var ride=ambulanceQuote(patient);
+        if(ride==null||ride.route().distance()>MAX_DISPATCH_DISTANCE)return null;
+        var transit=TransportService.state(patient.server);
+        if(transit==null||transit.options().trafficDensity()==0||transit.trips().stream()
+                .filter(t->t.medicalDispatch()&&!t.terminal()).count()>=MAX_DISPATCHES)return null;
+        var hospital=InfrastructureServer.facility(patient.serverLevel(),ride.route().destination()).orElse(null);
+        var pickup=InfrastructureServer.facility(patient.serverLevel(),ride.route().origin()).orElse(null);
+        var outbound=TransportService.previewMedicalRoad(patient.serverLevel(),hospital,pickup);
+        if(outbound==null||outbound.distance()>MAX_DISPATCH_DISTANCE
+                ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),outbound)
+                ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),ride.route())
+                ||PlayerGuildFunds.balance(patient)<outbound.fare()+ride.route().fare()+FARE)return null;
+        return new DispatchQuote(ride,outbound);
+    }
+    /** Checks the real owner still waiting at the agreed public pickup. No client coordinates or offscreen arrival. */
+    public static boolean awaitingDispatch(ServerPlayer patient,TransportState.Trip ticket){
+        if(patient==null||ticket==null||!ticket.medicalDispatch()||ticket.terminal()
+                ||!ticket.actor().id().equals(patient.getUUID()))return false;
+        CountryServer.requireThread(patient.server);
+        var city=CityLifeService.state(patient.server);var transit=TransportService.state(patient.server);
+        if(city==null||transit==null||!readyPatient(patient,city)||requests(patient.server).containsKey(patient.getUUID()))return false;
+        long now=TransportService.clock(patient.server);
+        long since=ticket.dispatching()?ticket.createdCycle():ticket.departureCycle();
+        if(now<since||now-since>=(ticket.dispatching()?DISPATCH_WAIT_SECONDS:PICKUP_WAIT_SECONDS))return false;
+        var out=transit.route(ticket.routes().getFirst());var back=transit.route(ticket.routes().getLast());
+        if(!TransportState.medicalItinerary(java.util.Arrays.asList(out,back))
+                ||back.status()!=TransportState.ServiceStatus.READY||!transit.available(back)
+                ||ticket.dispatching()&&(out.status()!=TransportState.ServiceStatus.READY||!transit.available(out)||transit.options().trafficDensity()==0))return false;
+        var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
+        if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return false;
+        var pickup=plan.facility(back.origin()).orElse(null);var hospital=plan.facility(back.destination()).orElse(null);
+        return publicFacility(patient,city,pickup)&&hospital(hospital)&&publicFacility(patient,city,hospital)
+                &&pickup.site().equals(hospital.site())&&onDutyClinician(city,hospital.id())!=null
+                &&patient.serverLevel().hasChunkAt(pickup.entrance())
+                &&patient.distanceToSqr(Vec3.atCenterOf(pickup.entrance()))<=24*24;
+    }
     /** Before first boarding, recheck the actual patient's condition, local departure and staffed destination. */
     public static boolean canBoardAmbulance(ServerPlayer patient,TransportState.Trip ticket,TransportState.Route route){
         CountryServer.requireThread(patient.server);
@@ -156,7 +203,8 @@ public final class CityMedicalResponse {
         if(city==null||!readyPatient(patient,city)||ticket==null||route==null
                 ||ticket.purpose()!=TransportState.Purpose.EMERGENCY
                 ||ticket.actor().kind()!=TransportState.ActorKind.PLAYER||!ticket.actor().id().equals(patient.getUUID())
-                ||ticket.routes().size()!=1||!ticket.currentRoute().equals(route.id())
+                ||ticket.dispatching()||ticket.medicalDispatch()&&!awaitingDispatch(patient,ticket)
+                ||!ticket.medicalDispatch()&&ticket.routes().size()!=1||!ticket.currentRoute().equals(route.id())
                 ||route.mode()!=TransportState.Mode.TAXI||route.status()!=TransportState.ServiceStatus.READY
                 ||!route.id().startsWith("road/")||requests(patient.server).containsKey(patient.getUUID()))return false;
         var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);

@@ -122,6 +122,11 @@ public final class CommerceState {
         public NpcArrows{Objects.requireNonNull(plan);if(country<0||country>31)throw new IllegalArgumentException("Invalid arrow region");}
     }
 
+    /** A paid iron-armor reserve order; no live entity equip slot is claimed. */
+    public record NpcArmor(int country,NpcArmorRules.Plan plan){
+        public NpcArmor{Objects.requireNonNull(plan);if(country<0||country>31)throw new IllegalArgumentException("Invalid armor region");}
+    }
+
     public static final class Order {
         public final UUID id;
         public final UUID player;
@@ -142,6 +147,8 @@ public final class CommerceState {
         public NpcBow npcBow(){return npcBow;}
         NpcArrows npcArrows;
         public NpcArrows npcArrows(){return npcArrows;}
+        NpcArmor npcArmor;
+        public NpcArmor npcArmor(){return npcArmor;}
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -269,6 +276,16 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.npcArmor!=null){
+                var armor=order.npcArmor;var reservation=new CompoundTag();
+                reservation.putInt("country",armor.country());reservation.putString("recipe",armor.plan().piece().id);
+                var takes=new ListTag();
+                for(var t:armor.plan().takes()){
+                    var tagPart=new CompoundTag();tagPart.putUUID("lot",t.id());tagPart.putInt("count",t.count());tagPart.putInt("units",t.units());
+                    takes.add(tagPart);
+                }
+                reservation.put("iron",takes);tag.put("npc_armor",reservation);
+            }
             if(order.npcArrows!=null){
                 var arrows=order.npcArrows;var reservation=new CompoundTag();
                 reservation.putInt("country",arrows.country());
@@ -429,8 +446,8 @@ public final class CommerceState {
                         ||!(order.profession.equals("BLACKSMITH")||order.profession.equals("ENGINEER")))
                     throw new IllegalArgumentException("Invalid NPC workshop order");
                 if(order.status==OrderStatus.WORKING){
-                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft"),bow=tag.contains("npc_bow"),arrows=tag.contains("npc_arrows");
-                    if((repair?1:0)+(craft?1:0)+(bow?1:0)+(arrows?1:0)!=1||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
+                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft"),bow=tag.contains("npc_bow"),arrows=tag.contains("npc_arrows"),armor=tag.contains("npc_armor");
+                    if((repair?1:0)+(craft?1:0)+(bow?1:0)+(arrows?1:0)+(armor?1:0)!=1||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
                         throw new IllegalArgumentException("Invalid or duplicate NPC workshop reservation");
                     List<UUID> stock;int country;
                     if(repair){
@@ -443,6 +460,23 @@ public final class CommerceState {
                                 integer(r,"from_damage",1,NpcRepairRules.MAX_DURABILITY),
                                 integer(r,"to_damage",0,NpcRepairRules.MAX_DURABILITY),integer(r,"units",1,NpcRepairRules.MAX_UNITS));
                         stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
+                    }else if(armor){
+                        var r=compound(tag,"npc_armor");
+                        if(!r.getAllKeys().equals(java.util.Set.of("country","recipe","iron"))
+                                ||!order.profession.equals("BLACKSMITH")||order.requiredWork>8)
+                            throw new IllegalArgumentException("Invalid NPC armor order");
+                        var piece=NpcArmorRules.Piece.fromId(string(r,"recipe",96));
+                        var takes=new ArrayList<NpcArmorRules.Take>();
+                        for(Tag part:list(r,"iron",NpcArmorRules.MAX_LOTS)){
+                            var t=(CompoundTag)part;
+                            if(!t.getAllKeys().equals(java.util.Set.of("lot","count","units")))
+                                throw new IllegalArgumentException("Invalid armor lot fields");
+                            takes.add(new NpcArmorRules.Take(uuid(t,"lot"),integer(t,"count",1,NpcCraftRules.MAX_STACK),
+                                    integer(t,"units",1,NpcArmorRules.MAX_LOTS)));
+                        }
+                        var plan=new NpcArmorRules.Plan(piece,takes);
+                        order.npcArmor=new NpcArmor(integer(r,"country",0,31),plan);
+                        stock=plan.takes().stream().map(NpcArmorRules.Take::id).toList();country=order.npcArmor.country();
                     }else if(arrows){
                         var r=compound(tag,"npc_arrows");
                         if(!r.getAllKeys().equals(java.util.Set.of("country","flint","stick","feather"))
@@ -502,9 +536,9 @@ public final class CommerceState {
                                 ||lot.stockCountry!=country||!reservedLots.add(id))
                             throw new IllegalArgumentException("Missing or multiply reserved workshop lot");
                     }
-                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow")||tag.contains("npc_arrows"))
+                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow")||tag.contains("npc_arrows")||tag.contains("npc_armor"))
                     throw new IllegalArgumentException("Invalid finished NPC order");
-            }else if(tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow")||tag.contains("npc_arrows"))
+            }else if(tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow")||tag.contains("npc_arrows")||tag.contains("npc_armor"))
                 throw new IllegalArgumentException("Player order contains NPC workshop reservation");
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");

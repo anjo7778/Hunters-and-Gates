@@ -736,6 +736,8 @@ public final class RenderedClientSmoke {
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         waitFor("saved slim appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
+        serverAction("equip rejoined unarmored contour fixture",p->Phase2AppearanceProbe.equipContour(p,false));
+        waitTicks("allow rejoined equipment to synchronize",20);
         action("restore native renderer mode after rejoin",()->{Phase2AppearanceProbe.nativeMode(mc);Phase2AppearanceProbe.beginShape();});
         waitFor("rejoined native weighted body geometry submitted",Phase2AppearanceProbe::shapedTorso);
         waitTicks("render rejoined slim appearance", 30);
@@ -743,6 +745,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.captureShape(mc, output, "phase2_rejoined");
             Phase2AppearanceProbe.reset(mc);
         });
+        serverAction("restore equipment after saved contour proof",Phase2AppearanceProbe::restore);
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");

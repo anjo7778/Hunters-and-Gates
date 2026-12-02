@@ -56,6 +56,7 @@ final class Phase2AppearanceProbe {
         report.put("key_mappings", entries);
         report.put("shared_keys_for_context_review", groups);
         report.put("key_audit_scope", "Recorded bindings; shared keys require context/input testing.");
+        report.put("loaded_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom"),"parcool",net.neoforged.fml.ModList.get().isLoaded("parcool"),"epicparcool",net.neoforged.fml.ModList.get().isLoaded("epicparcool")));
     }
 
     static void equip(ServerPlayer p) {
@@ -192,6 +193,7 @@ final class Phase2AppearanceProbe {
     static void captureShape(Minecraft mc,Path output,String name){
         capture(mc,output,name);
         report.put(name+"_native_mesh",new Gson().toJsonTree(EpicBodyContour.audit()));
+        report.put(name+"_native_mesh_before",new Gson().toJsonTree(beforeShape));
     }
 
     static void beforeDisconnect() {

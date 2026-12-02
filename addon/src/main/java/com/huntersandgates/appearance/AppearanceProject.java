@@ -15,8 +15,8 @@ public final class AppearanceProject {
     private static final String PNG="data:image/png;base64,";
     private AppearanceProject(){}
     public static LocalSkinFile.Selection read(Path path) throws IOException {
-        if(!Files.isRegularFile(path)||!path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".appearance.json"))
-            throw new IOException("Select a .appearance.json project");
+        if(!Files.isRegularFile(path)||!path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".json"))
+            throw new IOException("Select a local HD Skin Studio JSON project");
         try(var in=Files.newInputStream(path)){
             byte[] raw=in.readNBytes(MAX_PROJECT_BYTES+1);
             if(raw.length>MAX_PROJECT_BYTES)throw new IOException("Appearance project exceeds 100 MiB");

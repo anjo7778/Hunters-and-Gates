@@ -51,7 +51,7 @@ public final class AppearanceScreen extends Screen {
         if(files.size()!=1){status="Drop exactly one PNG or appearance project.";return;}
         try{
             Path file=files.getFirst();
-            if(file.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".appearance.json")){
+            if(file.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".json")){
                 LocalAvatarSkins.importProject(minecraft,file);chosen=LocalAvatarSkins.model();
             }else LocalAvatarSkins.importSkin(minecraft,file,chosen);
             status="Imported "+LocalAvatarSkins.size()+" x "+LocalAvatarSkins.size()+".";

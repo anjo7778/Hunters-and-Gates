@@ -46,7 +46,8 @@ class AppearanceProjectTest {
         var front=new BodyShape.Point(1.58,7.8,2);
         assertTrue(s.deform(BodyShape.Part.TORSO,front).z()>2.7);
         var back=new BodyShape.Point(1.58,7.8,-2);
-        assertEquals(-2,s.deform(BodyShape.Part.TORSO,back).z(),1e-8);
+        // The Studio hip term also slightly displaces the back; chest projection itself must not.
+        assertEquals(s.chest(0).deform(BodyShape.Part.TORSO,back).z(),s.deform(BodyShape.Part.TORSO,back).z(),1e-8);
         assertEquals(front,s.enabled(false).deform(BodyShape.Part.TORSO,front));
         var side=new BodyShape.Point(4,7.8,2);
         assertEquals(2,s.deform(BodyShape.Part.TORSO,side).z(),1e-8);

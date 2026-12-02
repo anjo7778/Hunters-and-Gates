@@ -23,6 +23,12 @@ public final class ChronicleCapacitySmoke {
                     Kind.MONSTER_CONTAINMENT_OBSERVED, Origin.COMMITTED, Visibility.PUBLIC, subjects, causes);
             check(history.observe(event) == Result.ADDED, "Archive admission " + n);
             events.add(event);
+            if (n == ChronicleCodec.BLOCK_EVENTS - 1 || n == ChronicleCodec.BLOCK_EVENTS ||
+                    n == 2 * ChronicleCodec.BLOCK_EVENTS - 1) {
+                byte[] checkpoint = ChronicleCodec.encode(history);
+                check(history.snapshot().equals(ChronicleCodec.decode(checkpoint).snapshot()), "Append boundary checkpoint");
+                check(Arrays.equals(checkpoint, ChronicleCodec.encode(history)), "Sealed block cache replay");
+            }
         }
         for (int n = 0; n < MAX_PENDING; n++) {
             var event = new Event(new UUID(318, n), MAX_EVENTS + n, REGION, Kind.RAID_CLEARED,
@@ -34,6 +40,7 @@ public final class ChronicleCapacitySmoke {
         var before = history.snapshot();
         byte[] bytes = ChronicleCodec.encode(history);
         check(bytes.length <= ChronicleCodec.MAX_BYTES, "Bounded save size");
+        check(Arrays.equals(bytes, ChronicleCodec.encode(history)), "Full cached checkpoint stays byte-identical");
         var after = ChronicleCodec.decode(bytes);
         check(before.equals(after.snapshot()), "Full capacity roundtrip preserves all facts and pending order");
         check(after.observe(events.get(0)) == Result.DUPLICATE, "First block replay");

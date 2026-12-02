@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.worldgen.lostcities.mixin",
+  "plugin": "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CityFactorMixin",
+    "StructureAvoidanceMixin",
+    "DisabledPlannedBridgeMixin",
+    "ChunkMapCityGenerationMixin",
+    "ServerChunkCacheCityGenerationMixin",
+    "GenerationChunkHolderCityGenerationMixin",
+    "CityConstructionVolumeMixin",
+    "CityPlacedFeatureMixin",
+    "CityFeatureWriteProtectionMixin",
+    "LostCitiesConfigAccessor",
+    "LostCitiesServerStoppingMixin",
+    "MinecraftServerCityCleanupMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

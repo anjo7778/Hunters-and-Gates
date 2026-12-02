@@ -23,8 +23,14 @@ final class CivicCodec {
             reader.setLenient(false);
             JsonObject root = parse(reader, 0, new int[]{2_000_000}).getAsJsonObject();
             if (reader.peek() != JsonToken.END_DOCUMENT) throw new IllegalArgumentException("Trailing civic state");
-            fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
-                    "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions");
+            int schema = number(required(root, "schema")).intValueExact();
+            if (schema == 1) {
+                fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
+                        "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions");
+            } else if (schema == 2) {
+                fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
+                        "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights");
+            } else throw new IllegalArgumentException("Unsupported civil checkpoint schema");
             ints(root, "schema", "crimeIntensity", "cursor", "untrackedPopulation"); longs(root, "revision", "eventFloor", "completedCycle", "workCycle");
             for (JsonElement raw : array(root, "laws", 32)) {
                 JsonObject value = raw.getAsJsonObject(); fields(value, "country", "requireLicense", "recognizeNeutral", "publicUse", "protectProperty", "enforceWarrants");
@@ -120,10 +126,40 @@ final class CivicCodec {
             for(JsonElement raw:array(competitions,"winners",CivicState.MAX_PEOPLE)){
                 JsonObject value=raw.getAsJsonObject();fields(value,"id","wins");uuid(required(value,"id"));longs(value,"wins");
             }
+            if (schema == 1) {
+                // Only the exact legacy shape is eligible. It gains no grants,
+                // restrictions or native ownership when read by the new version.
+                JsonObject rights = new JsonObject();
+                rights.add("rules", new JsonArray()); rights.add("grants", new JsonArray());
+                root.add("gateRights", rights); root.addProperty("schema", 2);
+            } else validateGateRights(required(root, "gateRights").getAsJsonObject());
             return CivicState.restore(CivicState.JSON.fromJson(root, CivicState.Saved.class));
         } catch (Exception invalid) {
             throw new IllegalArgumentException("Invalid civil checkpoint: " + invalid.getMessage(), invalid);
         }
+    }
+    private static void validateGateRights(JsonObject rights) {
+        fields(rights, "rules", "grants");
+        for (JsonElement raw : array(rights, "rules", GateRightsState.MAX_RULES)) {
+            JsonObject value = raw.getAsJsonObject(); fields(value, "key", "country", "restriction", "mandate", "issuedCycle");
+            gateKey(required(value, "key")); ints(value, "country"); strings(value, "restriction");
+            uuid(required(value, "mandate")); longs(value, "issuedCycle");
+        }
+        for (JsonElement raw : array(rights, "grants", GateRightsState.MAX_GRANTS)) {
+            JsonObject value = raw.getAsJsonObject();
+            fields(value, "key", "recipient", "mode", "authority", "issuerUUID", "ownership", "country", "mandate", "issuedCycle", "expiresCycle");
+            gateKey(required(value, "key")); uuid(required(value, "recipient")); uuid(required(value, "issuerUUID"));
+            strings(value, "mode", "authority"); ints(value, "country"); longs(value, "issuedCycle", "expiresCycle");
+            if (!required(value, "mandate").isJsonNull()) uuid(value.get("mandate"));
+            if (!required(value, "ownership").isJsonNull()) {
+                JsonObject ownership = value.getAsJsonObject("ownership"); fields(ownership, "guildId", "masterId", "claimedAtTick");
+                uuid(required(ownership, "guildId")); uuid(required(ownership, "masterId")); longs(ownership, "claimedAtTick");
+            }
+        }
+    }
+    private static void gateKey(JsonElement raw) {
+        JsonObject key = raw.getAsJsonObject(); fields(key, "gateId", "dimension");
+        uuid(required(key, "gateId")); strings(key, "dimension");
     }
     private static JsonElement parse(JsonReader input, int depth, int[] budget) throws Exception {
         if (depth > 12 || --budget[0] < 0) throw new IllegalArgumentException("Civil checkpoint exceeds structural limits");

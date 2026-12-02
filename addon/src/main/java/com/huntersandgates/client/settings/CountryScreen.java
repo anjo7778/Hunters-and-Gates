@@ -5,6 +5,7 @@ import com.huntersandgates.country.CountryModel.BorderPolicy;
 import com.huntersandgates.country.CountryModel.Relation;
 import com.huntersandgates.country.CountryServer.*;
 import com.huntersandgates.country.network.CountryNetwork;
+import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,8 +34,11 @@ public final class CountryScreen extends Screen {
     private static final int PAGE_SIZE = 6;
     private final Screen parent;
     private final Consumer<CountryConfig> creationCommit;
+    private final Consumer<Boolean> creationCitiesCommit;
     private CountryConfig baselineConfig;
     private CountryConfig draftConfig;
+    private boolean baselinePhysicalCities;
+    private boolean draftPhysicalCities;
     private final Map<String, String> creationInputs = new HashMap<>();
     private final Map<Integer, EditDraft> drafts = new HashMap<>();
     private Snapshot snapshot;
@@ -73,10 +77,17 @@ public final class CountryScreen extends Screen {
     }
 
     private CountryScreen(Screen parent, CountryConfig config, Consumer<CountryConfig> commit) {
+        this(parent, config, commit, false, null);
+    }
+
+    private CountryScreen(Screen parent, CountryConfig config, Consumer<CountryConfig> commit,
+                          boolean physicalCities, Consumer<Boolean> citiesCommit) {
         super(Component.literal("Countries"));
         this.parent = parent;
         this.creationCommit = commit;
+        this.creationCitiesCommit = commit != null && citiesCommit != null && LostCitiesIntegration.available() ? citiesCommit : null;
         this.baselineConfig = this.draftConfig = config;
+        this.baselinePhysicalCities = this.draftPhysicalCities = creationCitiesCommit != null && physicalCities;
         if (commit != null) {
             resetCreationInputs();
             resultStatus = "draft";
@@ -88,10 +99,16 @@ public final class CountryScreen extends Screen {
     public static CountryScreen forCreation(Screen parent, CountryConfig config, Consumer<CountryConfig> commit) {
         return new CountryScreen(parent, config, commit);
     }
+    public static CountryScreen forCreation(Screen parent, CountryConfig config, Consumer<CountryConfig> commit,
+                                            boolean physicalCities, Consumer<Boolean> citiesCommit) {
+        return new CountryScreen(parent, config, commit, physicalCities, citiesCommit);
+    }
 
     // Read-only observations for the rendered native-widget fixture.
     public boolean isCreationDraft() { return creationCommit != null; }
     public CountryConfig configDraft() { return draftConfig; }
+    public boolean physicalCitiesDraft() { return draftPhysicalCities; }
+    public boolean physicalCitiesAvailable() { return creationCitiesCommit != null; }
     public Snapshot snapshot() { return snapshot; }
     public boolean pending() { return pending; }
     public String resultStatus() { return resultStatus; }
@@ -140,7 +157,8 @@ public final class CountryScreen extends Screen {
                 ignored -> applyDraft()).bounds(footerLeft, height - 25, buttonWidth, 20).build());
         reload = addRenderableWidget(CivicTheme.button(Component.literal(isCreationDraft() ? "Revert changes" : "Reload current"), ignored -> {
             if (isCreationDraft()) {
-                draftConfig = baselineConfig; resetCreationInputs(); creationValid = true;
+                draftConfig = baselineConfig; draftPhysicalCities = baselinePhysicalCities;
+                resetCreationInputs(); creationValid = true; resultStatus = "draft";
                 message = "Unapplied creation changes reverted."; rebuildWidgets();
             } else CountryClient.read(this);
         }).bounds(footerLeft + buttonWidth + 4, height - 25, buttonWidth, 20).build());
@@ -297,10 +315,13 @@ public final class CountryScreen extends Screen {
 
     private void applyDraft() {
         if (isCreationDraft()) {
-            if (!creationValid || draftConfig.equals(baselineConfig)) return;
+            if (!creationValid || !creationChanged()) return;
             creationCommit.accept(draftConfig);
-            baselineConfig = draftConfig; resultStatus = "draft_applied";
-            message = "These country boundaries and planned city sites will be used for the new world.";
+            if (creationCitiesCommit != null) creationCitiesCommit.accept(draftPhysicalCities);
+            baselineConfig = draftConfig; baselinePhysicalCities = draftPhysicalCities; resultStatus = "draft_applied";
+            message = creationCitiesCommit == null
+                    ? "These country boundaries and city sites will be used for the new world."
+                    : "Country settings saved for this new world. Physical cities: " + (draftPhysicalCities ? "On." : "Off.");
             updateButtons();
             return;
         }
@@ -313,7 +334,7 @@ public final class CountryScreen extends Screen {
 
     private void updateButtons() {
         if (apply != null) {
-            if (isCreationDraft()) apply.active = creationValid && !draftConfig.equals(baselineConfig);
+            if (isCreationDraft()) apply.active = creationValid && creationChanged();
             else {
                 var country = selectedCountry();
                 var draft = country == null ? null : drafts.get(country.id());
@@ -321,7 +342,11 @@ public final class CountryScreen extends Screen {
                         && draft.revision() == snapshot.revision() && !draft.value(country.id()).equals(baseline(country));
             }
         }
-        if (reload != null) reload.active = !pending && (!isCreationDraft() || !creationValid || !draftConfig.equals(baselineConfig));
+        if (reload != null) reload.active = !pending && (!isCreationDraft() || !creationValid || creationChanged());
+    }
+
+    private boolean creationChanged() {
+        return !draftConfig.equals(baselineConfig) || draftPhysicalCities != baselinePhysicalCities;
     }
 
     @Override public void tick() {
@@ -461,6 +486,10 @@ public final class CountryScreen extends Screen {
             graphics.drawCenteredString(font, (pageIndex + 1) + "/" + pageCount(), layout.left + layout.width - 52, selectorY+6, CivicTheme.MUTED);
         }
         String status = message;
+        // The wide dashboard has no overview list to carry its World status row.
+        // Keep the saved physical-city notice visible in the existing status area.
+        if (!pending && !conflict && hasNationalDashboard() && resultStatus.equals("loaded") && !snapshot.notice().isBlank())
+            status = snapshot.notice();
         var country = selectedCountry();
         var draft = country == null ? null : drafts.get(country.id());
         if (!pending && draft != null && snapshot != null && draft.revision() != snapshot.revision())
@@ -482,8 +511,8 @@ public final class CountryScreen extends Screen {
         if (!snapshot.healthy()) { list.row(new InfoRow("Country records unavailable", snapshot.notice())); return; }
         var country = selectedCountry();
         if (page == Page.OVERVIEW) {
-            if (pageIndex == 0) list.row(new InfoRow("Countries and planned city sites",
-                    "These are persistent regions and city records. Physical cities and roads are part of Phase 4."));
+            if (pageIndex == 0) list.row(new InfoRow("Countries and city sites",
+                    "Country records show boundaries and registered city sites. Physical buildings depend on the options chosen when this world was created."));
             for (var row : pageSlice(snapshot.countries())) list.row(new CountryRow(row));
             if (pageIndex == 0 && !snapshot.notice().isBlank()) list.row(new InfoRow("World status", snapshot.notice()));
             return;
@@ -521,8 +550,10 @@ public final class CountryScreen extends Screen {
                 "Country side length: 1,024–65,536 blocks. Boundaries remain fixed after generation."));
         list.row(new NumberRow("Regional city sites per country", "cities", 0, 8,
                 "Each country also has one capital. Choose 0–8 additional planned sites."));
-        list.row(new InfoRow("Planned sites, persistent records",
-                "City coordinates and national records are generated here. Physical buildings and roads belong to Phase 4."));
+        list.row(new PhysicalCitiesRow());
+        list.row(new InfoRow("City sites and buildings", physicalCitiesAvailable()
+                ? "New cities use nearby suitable land. Sites without a suitable location keep their country records but remain unbuilt."
+                : "Country boundaries and city sites remain available. This setup does not include physical city generation."));
         list.row(new InfoRow("Borders and migration", "Laws govern registration and travel permissions, not invisible walls. Countries do not make NPCs hostile to every foreigner."));
     }
 
@@ -711,6 +742,24 @@ public final class CountryScreen extends Screen {
             field.setResponder(value -> creationInput(key, value)); widgets.add(field);
         }
         @Override String detail() { return information; }
+    }
+
+    private final class PhysicalCitiesRow extends Row {
+        PhysicalCitiesRow() {
+            super("Physical cities");
+            button("Physical cities: " + (draftPhysicalCities ? "On" : "Off"), physicalCitiesAvailable()
+                    ? "Build modern cities at the planned sites in this new world. Apply your choices with Use for this world."
+                    : "Physical city generation is unavailable in this setup.", () -> {
+                draftPhysicalCities = !draftPhysicalCities;
+                resultStatus = "draft";
+                message = "Use for this world applies your country and city choices.";
+                rebuildPreservingScroll();
+            }, physicalCitiesAvailable());
+        }
+        @Override String detail() {
+            return physicalCitiesAvailable() ? "Build modern cities at the planned sites. New worlds only."
+                    : "Physical city generation is unavailable in this setup.";
+        }
     }
 
     private final class CountryRow extends Row {

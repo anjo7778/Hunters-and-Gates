@@ -1146,6 +1146,52 @@ justify it.
   equipment invention. No main merge, release publication or Test Studio
   activation.
 
+## Thirty-ninth slice: aggregate finite owned workshop material lots (3.16.4/6)
+
+- Replace the single primary-material stack requirement for the reviewed
+  stone, iron and diamond sword commissions with a bounded deterministic
+  allocation across actual compatible local stock. Use smallest stacks first
+  with stable UUID ordering. Ordinary/Masterwork/Signature require exactly
+  two/four/six primary units respectively plus one stick; at most six
+  primary lots and one stick lot can be reserved. No arbitrary recipe or
+  material substitution, stock generation or inventory copy is introduced.
+- The existing typed NPC order and regional custody remain the owners.
+  Persist every reserved lot's UUID, original count and consumed quantity.
+  Preserve the exact single-lot save representation and existing booking
+  overloads. Validate summed material requirements, unique identities,
+  original first-lot fields, quality, recipe and region; the enclosing
+  commerce decoder rejects orphaned or multiply reserved stock.
+- Before final work, revalidate each actual reserved ordinary stack,
+  material registry identity, frozen quantity and owner/location, exact
+  native recipe, quality authorization evidence and output capacity.
+  Precompute every remainder. Consume only the agreed quantities and
+  deliver exactly one item using the existing paid order transition.
+  Exhausted lots release warehouse slots; partially consumed lots retain
+  their original identity. Cancellation refunds and releases every
+  reserved lot without modifying the material. Unknown data defers.
+- The autonomous chooser aggregates owned stock by reviewed material,
+  evaluates capacity-safe plans per quality, uses the existing bounded
+  provider sample and native budget. When sticks are already owned,
+  partial primary stock can bid for the remaining ordinary units instead
+  of purchasing an unnecessary full two-unit ingredient lot.
+- Java 21 standalone smoke passed 600,000 randomized allocation scenarios,
+  plus quality/budget, deterministic order, full-capacity and duplicate
+  identity checks. Tested helper blob
+  `f77ec4c1cb64c59c46bd0d4286118e447bddd315` matches the committed source.
+  Recompiled the existing pure commerce helpers and reran all 431,274
+  recipe/loadout cases, 400,080 quality cases and 400,000 starter
+  procurement checks successfully. Added JUnit regressions and a native
+  auction/commission fixture for split masterwork stock, save decoding,
+  corrupt duplicates, provider retirement refund, exact residual material
+  and one-time delivery. Full addon compilation, GameTests and rendered
+  native acceptance remain unexecuted on this source.
+- Remaining: broader recipe shapes and multiple ingredient types,
+  ranged/armor production, stronger partial procurement continuity
+  (an isolated insufficient primary lot with no sticks is not a
+  complete procurement plan), physical workshops and Phase 6 materials
+  and genuine original equipment design integration. No change to
+  the existing main branch, open PR head, published release or active pack.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

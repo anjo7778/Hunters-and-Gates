@@ -1,7 +1,9 @@
 package com.huntersandgates.history;
 
 import org.junit.jupiter.api.Test;
-import java.util.Arrays;
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 import static com.huntersandgates.history.WorldChronicle.*;
@@ -80,10 +82,8 @@ class ChronicleInboxTest {
     @Test void schemaOneUpgradesWithoutInventingPendingRecords() {
         var h = history();
         h.observe(event(1, 11, Kind.RAID_CLEARED, List.of()));
-        // Version one used the exact same archived-record prefix, without a pending count.
         var current = ChronicleCodec.encode(h);
-        var legacy = Arrays.copyOf(current, current.length - Integer.BYTES - 2 * Long.BYTES);
-        legacy[7] = 1;
+        var legacy = legacyCheckpoint(h, 1);
         var restored = ChronicleCodec.decode(legacy);
         assertEquals(h.snapshot(), restored.snapshot());
         assertEquals(0, restored.pendingCount());
@@ -93,19 +93,66 @@ class ChronicleInboxTest {
     @Test void schemaTwoRetainsPendingRecordsAndMigratesGapStatus() {
         var h = history();
         h.enqueue(event(1, 11, Kind.RAID_CLEARED, List.of()));
-        var current = ChronicleCodec.encode(h);
-        var legacy = Arrays.copyOf(current, current.length - 2 * Long.BYTES);
-        legacy[7] = 2;
+        var legacy = legacyCheckpoint(h, 2);
         assertEquals(h.snapshot(), ChronicleCodec.decode(legacy).snapshot());
     }
 
     @Test void schemaThreePreservesCaptureGapWithoutInventingCountryRevision() {
         var h = history();
         h.noteCaptureFailure(id(42), 11);
-        var current = ChronicleCodec.encode(h);
-        var legacy = Arrays.copyOf(current, current.length - Long.BYTES);
-        legacy[7] = 3;
+        var legacy = legacyCheckpoint(h, 3);
         assertEquals(h.snapshot(), ChronicleCodec.decode(legacy).snapshot());
+    }
+
+    @Test void schemaFourRetainsExactMigrationRevision() {
+        var h = WorldChronicle.existingWorld(42, 10, Era.ESTABLISHED, List.of(REGION), 17);
+        h.enqueue(event(1, 11, Kind.RAID_CLEARED, List.of()));
+        assertEquals(h.snapshot(), ChronicleCodec.decode(legacyCheckpoint(h, 4)).snapshot());
+    }
+
+    // Independent fixture for the historical flat schema, not a truncation of
+    // the new compressed encoding. This writer is never used by runtime.
+    private static byte[] legacyCheckpoint(WorldChronicle history, int schema) {
+        var state = history.snapshot();
+        try {
+            var bytes = new ByteArrayOutputStream();
+            try (var out = new DataOutputStream(bytes)) {
+                out.writeInt(0x48474348);
+                out.writeInt(schema);
+                out.writeInt(state.generationVersion());
+                out.writeLong(state.seed());
+                out.writeLong(state.startCycle());
+                out.writeUTF(state.initialEra().name());
+                out.writeByte(state.migrated() ? 1 : 0);
+                out.writeInt(state.regions().size());
+                for (UUID region : state.regions()) writeUuid(out, region);
+                legacyRecords(out, state.events());
+                if (schema >= 2) legacyRecords(out, state.pending());
+                if (schema >= 3) {
+                    out.writeLong(state.captureGap().count());
+                    if (state.captureGap().count() > 0) {
+                        writeUuid(out, state.captureGap().firstSource());
+                        out.writeLong(state.captureGap().firstCycle());
+                    }
+                }
+                if (schema >= 4) out.writeLong(state.countryRevisionFloor());
+            }
+            return bytes.toByteArray();
+        } catch (IOException impossible) { throw new AssertionError(impossible); }
+    }
+
+    private static void legacyRecords(DataOutputStream out, List<Event> records) throws IOException {
+        out.writeInt(records.size());
+        for (Event event : records) {
+            writeUuid(out, event.id()); out.writeLong(event.cycle()); writeUuid(out, event.region());
+            out.writeUTF(event.kind().name()); out.writeUTF(event.origin().name()); out.writeUTF(event.visibility().name());
+            out.writeByte(event.subjects().size()); for (UUID id : event.subjects()) writeUuid(out, id);
+            out.writeByte(event.causes().size()); for (UUID id : event.causes()) writeUuid(out, id);
+        }
+    }
+
+    private static void writeUuid(DataOutputStream out, UUID id) throws IOException {
+        out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
     }
 
     @Test void captureOverflowUsesArchiveSpaceBeforeReportingFailure() {

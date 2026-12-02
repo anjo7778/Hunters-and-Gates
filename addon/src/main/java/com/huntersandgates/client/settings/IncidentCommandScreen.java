@@ -85,11 +85,16 @@ public final class IncidentCommandScreen extends Screen {
                 append(body,"Reported world day: "+crisis.reportedDay());
                 for(String line:row.lines())append(body,line);
             }
-            append(body,"Return to the directory and refresh for updated reports. No deployment or dispatch controls are provided by this view.");
+            append(body,"Return to the directory and refresh for updated reports. Owner-authorized live terrain and reinforcement requests are available in Live operations from either map tab.");
             lines=List.copyOf(body);reading=new ReadingLayout(h,84,11,lines.size(),page);page=reading.page;
             button("Previous",x+8,y+h-26,third,()->{page--;rebuildWidgets();},page>0,false);
             button("More",x+12+third,y+h-26,third,()->{page++;rebuildWidgets();},page+1<reading.pages,false);
             button("Back to directory",x+w-third-8,y+h-26,third,this::onClose,true,false);
+        }else if(selected>=0&&parent.snapshot()!=null&&parent.snapshot().canEdit()){
+            button("Live operations",x+8,y+h-26,half,()->{
+                if(minecraft!=null)minecraft.setScreen(new IncidentOperationsScreen(this,selectedId()));
+            },true,false);
+            button("Back to directory",x+16+half,y+h-26,half,this::onClose,true,false);
         }else button("Back to directory",x+8,y+h-26,w-16,this::onClose,true,false);
     }
     private void append(List<FormattedCharSequence> out,String text){out.addAll(font.split(Component.literal(text),w-20));}
@@ -97,7 +102,8 @@ public final class IncidentCommandScreen extends Screen {
     private Button button(String label,int xx,int yy,int ww,Runnable run,boolean active,boolean selectedTab){
         String shortLabel=switch(label){
             case "Back to directory"->"Back";case "Previous"->"Prev";case "Previous incident"->"Prev incident";
-            case "Next incident"->"Next";case "Regional map"->"Region";case "Witness map"->"Witness";default->label;
+            case "Next incident"->"Next";case "Regional map"->"Region";case "Witness map"->"Witness";
+            case "Live operations"->"Live";default->label;
         };
         String visible=font.width(label)>ww-8?shortLabel:label;
         var b=addRenderableWidget(CivicTheme.button(Component.literal(visible),ignored->run.run())

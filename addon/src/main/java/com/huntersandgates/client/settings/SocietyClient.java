@@ -26,6 +26,7 @@ public final class SocietyClient {
             var current = Minecraft.getInstance().screen;
             if (current instanceof SocietyScreen screen) screen.receive(reply);
             else if (current instanceof HunterTabletScreen tablet) tablet.receiveNews(reply);
+            else if (current instanceof IncidentOperationsScreen operations) operations.receive(reply);
         });
     }
     static void readTabletNews(HunterTabletScreen screen) {
@@ -38,6 +39,13 @@ public final class SocietyClient {
         long id = REQUESTS.incrementAndGet();
         screen.waiting(id);
         PacketDistributor.sendToServer(new SocietyNetwork.Request(id, screen.revision(), screen.page(), screen.offset(), verb, target, value));
+    }
+    static void requestOperations(IncidentOperationsScreen screen,boolean dispatch){
+        bindReplies();
+        long id=REQUESTS.incrementAndGet();
+        screen.waiting(id,dispatch);
+        PacketDistributor.sendToServer(new SocietyNetwork.Request(id,screen.revision(),Page.ASSOCIATION,0,
+                dispatch?"incident_dispatch":"incident_live",screen.target(),Integer.toString(screen.focus())));
     }
     @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) { SocietyNetwork.setClientReceiver(null); }
 }

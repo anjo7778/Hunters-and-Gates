@@ -1250,6 +1250,7 @@ public final class CommerceService {
             order.npcArmor=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;state.changed();return;
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider))return;
+        if(!npcWorkshopDayAvailable(server,state,order,cycle))return;
         var stacks=new ArrayList<ItemStack>();
         try{
             for(int i=0;i<lots.size();i++){
@@ -1678,6 +1679,7 @@ public final class CommerceService {
             order.npcBow=null;order.npcArrows=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;state.changed();return;
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider))return;
+        if(!npcWorkshopDayAvailable(server,state,order,cycle))return;
         var stacks=new ArrayList<ItemStack>();
         var samples=new java.util.EnumMap<NpcBowRules.Material,ItemStack>(NpcBowRules.Material.class);
         var arrowSamples=new java.util.EnumMap<NpcArrowRules.Material,ItemStack>(NpcArrowRules.Material.class);
@@ -1981,6 +1983,7 @@ public final class CommerceService {
             state.changed();return;
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider))return;
+        if(!npcWorkshopDayAvailable(server,state,order,cycle))return;
         ItemStack wood;var stacks=new ArrayList<ItemStack>();
         int freed=0;
         try{
@@ -2067,6 +2070,23 @@ public final class CommerceService {
     private static boolean workshopStock(Lot lot,Owner owner,int country){
         return lot!=null&&country>=0&&lot.stockCountry==country&&lot.status==LotStatus.STORED
                 &&lot.owner.equals(owner)&&!lot.equipped&&lot.bidder==null&&lot.freight==null&&!lot.regionalBid;
+    }
+
+    /**
+     * An autonomous commission needs an actual unused professional work day.
+     * Keep existing player commission behavior: pending player orders have priority
+     * over NPC work, and their recorded work day also blocks NPC work after delivery.
+     * LifeState persists the clock, so pruning orders or reloading cannot reset it.
+     * Cancellation and custody validation are intentionally outside this labor gate.
+     */
+    private static boolean npcWorkshopDayAvailable(MinecraftServer server,CommerceState state,Order order,long cycle){
+        var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state
+                ||!services.life().canRecordProfessionalWork(order.specialist,cycle))return false;
+        for(var other:state.orders.values())
+            if(other.customer.kind()==Kind.PLAYER&&other.specialist.equals(order.specialist)
+                    &&other.status==OrderStatus.WORKING)return false;
+        return true;
     }
 
     private static boolean hasRepairOrder(CommerceState state,Owner owner){
@@ -2191,6 +2211,7 @@ public final class CommerceService {
             state.changed();return;
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!canRepair(server,provider))return;
+        if(!npcWorkshopDayAvailable(server,state,order,cycle))return;
         // Validate current registry/components and exact reservation before doing any work.
         ItemStack item,supply;
         try{item=decode(equipment.stack,server);supply=decode(material.stack,server);}

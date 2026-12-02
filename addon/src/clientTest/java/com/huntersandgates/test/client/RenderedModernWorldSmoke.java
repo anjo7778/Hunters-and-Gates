@@ -329,6 +329,17 @@ public final class RenderedModernWorldSmoke {
 
     /** Local isolated original public/private aircraft journeys; never substitutes for complete acceptance. */
     private void planAirDiagnostic(){
+        // Preserve the unchanged full fixture's real facility setup before
+        // isolating its later air journeys. Cold-start attempts remain failed.
+        serverAction("record original facility-tour context for this isolated air diagnostic",p->receipt("air_diagnostic_context",Map.of("policy","unchanged_original_eight_facility_tour","complete_phase4_acceptance",false)));
+        for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
+                FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
+            serverAction("select naturally planned "+kind,player->select(player,kind));
+            serverAwait("explore reserved chunks for "+kind,this::explore);
+            serverAwait("verify actual completed "+kind,player->verifyFacility(player,kind));
+            serverAction("position observer for "+kind,player->observe(player,kind));
+            waitFor(kind+" client scene synchronized",this::viewReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
+        }
         serverAwait("automatic native air diagnostic registration and depot paths ready",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
         action("begin observed air diagnostic journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
         serverAction("protect the disposable noncombat air diagnostic observer from mob attacks",observerProtection::begin);

@@ -1,9 +1,9 @@
-name: Phase 4 isolated public and private aircraft diagnostic
+name: Phase 4 original aircraft with full facility-setup context
 
 on:
   workflow_dispatch:
   push:
-    branches: ['diagnostic/phase4-air-tail-codex']
+    branches: ['diagnostic/phase4-air-context-codex']
 
 permissions:
   contents: read

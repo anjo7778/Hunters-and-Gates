@@ -6,7 +6,6 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.test.NativeTimetableBound;
-import com.huntersandgates.test.NativeEndpointDiscovery;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -45,8 +44,7 @@ public final class RenderedModernTransitJourneys {
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
-    private NativeEndpointDiscovery endpointDiscovery;
-    private String endpointDiscoveryName;
+    private final Queue<ChunkPos> exploration=new ArrayDeque<>();
     private final List<Ride> completed=new ArrayList<>();
     private final Ride train=new Ride("international_train","RAIL",RAIL,1,false);
     private final Ride returnTrain=new Ride("return_train","RAIL",RAIL,1,false);
@@ -122,14 +120,7 @@ public final class RenderedModernTransitJourneys {
     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
     private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
 
-    public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal){
-        h=harness;ui=terminal;mc=h.mc();
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent event)->{
-            if(endpointDiscovery!=null&&endpointDiscovery.level().getServer()==event.getServer()){
-                endpointDiscovery.close();endpointDiscovery=null;
-            }
-        });
-    }
+    public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal){h=harness;ui=terminal;mc=h.mc();}
 
     public void appendJourneys(){
         append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
@@ -296,21 +287,11 @@ public final class RenderedModernTransitJourneys {
                 for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));
             }
         }
-        require(endpointDiscovery==null||endpointDiscovery.closed(),"A prior endpoint discovery is still active");
-        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;
-        endpointDiscovery=new NativeEndpointDiscovery(p.serverLevel(),List.copyOf(chunks),MAX_REQUESTS-explicitRequests);
-        endpointDiscoveryName=ride.name;
+        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);
     }
     private boolean explore(ServerPlayer p){
-        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
-        if(endpointDiscovery==null)return true;
-        require(endpointDiscovery!=null&&endpointDiscovery.level()==p.serverLevel(),"Endpoint discovery changed its native world");
-        int before=endpointDiscovery.requested();boolean done;
-        try{done=endpointDiscovery.poll();}finally{explicitRequests+=endpointDiscovery.requested()-before;}
-        require(explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
-        h.nativeJourneyEvidence(endpointDiscoveryName+"_endpoint_discovery",endpointDiscovery.evidence());
-        if(done)endpointDiscovery=null; // Do not retain a closed world through the later real reopen.
-        return done;
+        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");ChunkPos next=exploration.poll();if(next==null)return true;
+        require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
     }
 
     /** Inspect immutable native resources to aim ordinary walking. This never

@@ -34,20 +34,20 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Prove native asynchronous endpoint lifecycle
+      - name: Prove original station and airport access geometry
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=nativeEndpoint runGameTestServer
-          python -c 'import xml.etree.ElementTree as E; r=E.parse("build/gametest-world/gametest-results.xml"); c=r.findall(".//testcase"); assert len(c)==4 and len({x.get("name") for x in c})==4 and all(x.get("name", "").startswith("nativeendpoint") for x in c); assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")'
-          mkdir -p build/endpoint-diagnostic/full
-          cp build/gametest-world/gametest-results.xml build/endpoint-diagnostic/full/
-      - name: Prove endpoint discovery without Hunter Society
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=realStationMetroAirportAndDockAccessReachesNativeBoardingInEveryFacing runGameTestServer
+          python -c 'import xml.etree.ElementTree as E; r=E.parse("build/gametest-world/gametest-results.xml"); c=r.findall(".//testcase"); assert len(c)==1 and c[0].get("name")=="realstationmetroairportanddockaccessreachesnativeboardingineveryfacing"; assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")'
+          mkdir -p build/air-access-diagnostic/full
+          cp build/gametest-world/gametest-results.xml build/air-access-diagnostic/full/
+      - name: Prove original access without Hunter Society
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=nativeEndpoint runGameTestServer
-          python -c 'import xml.etree.ElementTree as E; r=E.parse("build/gametest-without-society/gametest-results.xml"); c=r.findall(".//testcase"); assert len(c)==4 and len({x.get("name") for x in c})==4 and all(x.get("name", "").startswith("nativeendpoint") for x in c); assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")'
-          mkdir -p build/endpoint-diagnostic/absent
-          cp build/gametest-without-society/gametest-results.xml build/endpoint-diagnostic/absent/
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=realStationMetroAirportAndDockAccessReachesNativeBoardingInEveryFacing runGameTestServer
+          python -c 'import xml.etree.ElementTree as E; r=E.parse("build/gametest-without-society/gametest-results.xml"); c=r.findall(".//testcase"); assert len(c)==1 and c[0].get("name")=="realstationmetroairportanddockaccessreachesnativeboardingineveryfacing"; assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")'
+          mkdir -p build/air-access-diagnostic/absent
+          cp build/gametest-without-society/gametest-results.xml build/air-access-diagnostic/absent/
       - name: Exercise original public flight, reverse charter, private aircraft and native save/reopen
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
@@ -66,9 +66,9 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: phase4-endpoint-native-diagnostic-${{ github.sha }}
+          name: phase4-air-access-native-diagnostic-${{ github.sha }}
           path: |
-            addon/build/endpoint-diagnostic/
+            addon/build/air-access-diagnostic/
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-without-society/gametest-results.xml
           if-no-files-found: warn

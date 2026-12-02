@@ -60,3 +60,7 @@ The existing tagged damage and projectile fallback remains active.
    are functional weapons.
 4. Obtain the approved immutable dependency pin, run all baseline compatibility
    and rendered checks, then follow the normal release and activation workflow.
+
+## Combined-branch CI trial
+
+`integration/manhwa-city-completion` now runs a dedicated read-only dependency trial on push. `tools/prepare_tacz_trial.py` checks the selected publisher version metadata, exact CDN file and publisher hashes before calculating the explicit trial SHA-256. The receipt and GameTest XML, not the donor JAR, are retained as evidence. This is a verification candidate, not the released dependency lock. A failed or absent runtime trial cannot authorize active-pack inclusion.

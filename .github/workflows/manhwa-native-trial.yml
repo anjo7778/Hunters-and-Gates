@@ -1,0 +1,64 @@
+name: Manhwa native dependency trial
+
+on:
+  push:
+    branches: ['integration/manhwa-city-completion']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manhwa-native-trial-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-trial:
+    if: github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/integration/manhwa-city-completion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify native dependencies using existing locks
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Record exact native mining and equipment API signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/manhwa
+          javap -public -classpath 'addon/.runtime-libs/*' \
+            com.nexshey.huntersociety.gate.GateOperationsManager \
+            com.nexshey.huntersociety.data.GateMiningOperation \
+            com.nexshey.huntersociety.guild.GuildStorageManager \
+            com.nexshey.huntersociety.equipment.HunterEquipmentManager \
+            com.nexshey.huntersociety.data.HunterSocietySavedData \
+            > test-results/manhwa/native-api.txt
+          cat test-results/manhwa/native-api.txt
+      - name: Acquire and hash-check actual optional candidate
+        run: python tools/prepare_tacz_trial.py "$RUNNER_TEMP/tacz-trial" --receipt test-results/manhwa/tacz-candidate.json
+      - name: Run real optional-runtime GameTests without publishing anything
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="$(python -c 'import json;print(json.load(open("test-results/manhwa/tacz-candidate.json"))["sha256"])')"
+          cd addon
+          ./gradlew --no-daemon -PfullPackRuntime=true \
+            "-PtaczRuntimeJar=$RUNNER_TEMP/tacz-trial/tacz-neoforge-1.21.1-1.2.0-hotfix.jar" \
+            "-PtaczRuntimeSha256=$digest" runGameTestServer
+      - name: Preserve exact trial receipt and native reports (no donor JARs)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: manhwa-trial-${{ github.sha }}
+          path: |
+            test-results/manhwa/
+            addon/build/gametest-tacz/gametest-results.xml
+          if-no-files-found: warn
+          retention-days: 7

@@ -209,6 +209,16 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar({"META-INF/licenses/Unverified-Donor.txt": b"Unverified"}), VERSION)
 
+    def test_archive_accepts_exact_immersion_notice_without_widening_license_allowlist(self):
+        name = "META-INF/licenses/Immersion-Original.txt"
+        notice = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+        release.inspect_jar(make_jar({name: notice.read_bytes()}), VERSION)
+        for unknown in ("META-INF/licenses/Immersion-Unverified.txt",
+                        "META-INF/licenses/extra/Immersion-Original.txt"):
+            with self.subTest(name=unknown), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unknown: b"unreviewed"}), VERSION)
+
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),
                          METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),

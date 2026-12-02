@@ -100,6 +100,10 @@ public final class SocietyPortal {
             case "contract_cancel": return outcome(CommerceService.cancelContract(viewer, data, state.commerce(), uuid(target)));
             case "branch_open": return outcome(GuildOrganizationService.openBranch(viewer, data, state.commerce(), uuid(target), chosenCountry(viewer, value)));
             case "guild_sponsor": return outcome(CommerceService.requestGuildSponsorship(viewer, data, state.commerce(), uuid(target)));
+            case "guild_banner": {
+                var result = com.huntersandgates.immersion.GuildBrandingService.decorate(viewer,uuid(target));
+                return new Outcome(result.ok(),result.message());
+            }
             case "standings_country": {
                 STANDINGS.put(viewer, chosenCountry(viewer, value));
                 return new Outcome(true, "Public national standings loaded.");
@@ -336,9 +340,12 @@ public final class SocietyPortal {
                     var guildActions = new ArrayList<Action>();
                     if (owns) guildActions.add(action("branch_open", "Open regional office", "Enter a country name. Costs 500 guild gold plus 25 gold per active day."));
                     if (organization.maySponsor()) guildActions.add(action("guild_sponsor", "Business sponsorship", "Ask this economic guild to fund a future recorded native gate clear."));
+                    var crest = com.huntersandgates.immersion.GuildCrest.of(organization.guildId());
+                    if (com.huntersandgates.immersion.GuildBrandingService.isMember(viewer,organization.guildId()))
+                        guildActions.add(action("guild_banner","Decorate banner","Main hand: one blank banner. Off hand: two matching dyes. "+crest.materials()+"."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
                             List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
-                                    organization.branches().size() + " regional recruitment offices"), guildActions));
+                                    organization.branches().size() + " regional recruitment offices",crest.description()), guildActions));
                     for (var branch : organization.branches()) result.add(row(organization.guildId() + "/" + branch.country(),
                             organization.name() + " · " + branch.name(), List.of(display(branch.status()), branch.lastRecruitment(),
                                     "Funded offices make lawful native recruitment offers."), branch.mayClose()

@@ -289,6 +289,39 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void guildBannerConsumesRealDyesAndNeverConfersMembership(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var owner = f.player(true);
+            var outsider = f.player(false);
+            var guild = f.guild(owner);
+            var crest = com.huntersandgates.immersion.GuildCrest.of(guild.id);
+            var material = com.huntersandgates.immersion.GuildBrandingService.bannerMaterial(crest);
+            var dye = com.huntersandgates.immersion.GuildBrandingService.dyeMaterial(crest);
+            for (var actor : List.of(owner,outsider)) {
+                actor.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(material));
+                actor.player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(dye,2));
+            }
+            long wallet = PlayerGuildFunds.balance(owner.player);
+            helper.assertTrue(!com.huntersandgates.immersion.GuildBrandingService.decorate(outsider.player,guild.id).ok()
+                            && outsider.player.getOffhandItem().getCount()==2,
+                    "A foreign guild cannot be selected by an unaffiliated player");
+            helper.assertTrue(com.huntersandgates.immersion.GuildBrandingService.decorate(owner.player,guild.id).ok(),
+                    "Native guild membership allows decorative branding with real materials");
+            var banner=owner.player.getMainHandItem();
+            var layers=banner.get(net.minecraft.core.component.DataComponents.BANNER_PATTERNS);
+            helper.assertTrue(banner.is(material)&&banner.getCount()==1&&layers!=null&&layers.layers().size()==2
+                            && owner.player.getOffhandItem().isEmpty()&&PlayerGuildFunds.balance(owner.player)==wallet,
+                    "One native banner remains, two dyes are consumed, and money is unchanged");
+            owner.player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(dye,2));
+            helper.assertTrue(!com.huntersandgates.immersion.GuildBrandingService.decorate(owner.player,guild.id).ok()
+                            && owner.player.getOffhandItem().getCount()==2,
+                    "Repeated decoration of a patterned banner is refused without consuming materials");
+            helper.assertTrue(f.guilds.getGuildForPlayer(outsider.player.getUUID())==null,
+                    "The decorative object cannot confer guild rights");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void scannerReadsActualNearbyGateWithoutOpeningOrReservingIt(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var visitor = f.player(true);

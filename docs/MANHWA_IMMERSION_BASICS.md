@@ -377,3 +377,32 @@ branch remain unchanged.
   commit, three workflow runs were queued for the prior Eternal Slumber head;
   the repository's concurrency rules may cancel superseded runs. No release,
   pack activation, Phase 4 or food changes.
+
+## Thirteenth development batch: native guild branding
+
+- Derives a stable cosmetic crest from each actual native guild UUID: eight
+  contrasting palettes, six motif options, and a short display code. No new
+  guild owner or persisted competing record. Different guilds may share a
+  motif or color; the display code is decorative, not a security identifier.
+  Names are bounded and stripped of formatting controls. The directory shows
+  actual guild name, crest and required banner materials.
+- A current native guild member may decorate a real blank vanilla banner in
+  the main hand using two matching dyes in the off hand. Both layers are
+  built from the existing native banner pattern registry before any materials
+  change; the original banner is retained and two dyes consumed. No recipe
+  grant, extra banner, free resources, or guild permissions. Uses the
+  Minecraft 1.21.1 BannerPatternLayers.Builder and BannerPatterns API
+  (https://mappings.dev/1.21.1/net/minecraft/world/level/block/entity/BannerPatternLayers$Builder.html).
+  No third-party art, additional texture or equipment-slot changes.
+- Loaded native Hunter nameplates may append a colored current guild name
+  when both their authoritative profile and actual native member roster agree
+  and the civic registration is active and publicly disclosed. No marks for
+  concealed, retired, deceased, missing or stale membership. Presentation only;
+  does not modify actual skins, uniforms, gear, rank or guild statistics.
+- Unit regression tests cover deterministic crests and bounded names; native
+  fixture covers material conservation and rejection of foreign/repeated
+  requests. No native test execution claimed. Prior head had two outstanding
+  workflow runs when inspected. Automatic generated-building decoration,
+  guild outfit overlays, native renderer compatibility and public merchandise
+  integration still require the appropriate world/appearance owners.
+  No merge, release, food expansion, Phase 4 or active pack changes.

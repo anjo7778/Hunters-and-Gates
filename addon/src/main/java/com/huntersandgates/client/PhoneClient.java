@@ -12,10 +12,10 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 public final class PhoneClient {
     private PhoneClient() {}
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
-        PhoneNetwork.setClientReceiver(feed -> {
+        PhoneNetwork.setClientReceiver(view -> {
             var mc = Minecraft.getInstance();
             if (mc.player != null && mc.level != null && mc.player.isAlive() && mc.screen == null)
-                mc.setScreen(new PhoneScreen(feed));
+                mc.setScreen(new PhoneScreen(view));
         });
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {

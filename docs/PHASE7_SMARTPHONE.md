@@ -31,3 +31,9 @@ The roadmap remains the accepted authority. Do not merge over the other Phase 2â
 - Unit tests cover projection, duplicate events, cap, anonymous redaction and status. They are authored, not a claim of successful execution.
 
 No publication, merge, or Minecraft Test Studio activation is authorized by this checkpoint alone.
+
+## Phase 7.2 checkpoint: service inbox and contacts
+
+The next source candidate retains owner-only recent service history in a versioned, bounded player attachment copied on death. Actual native commission and contract status records are projected as automated service notices (not authored NPC dialogue), with stable transaction IDs and no duplicate state-change alerts. Contacts are derived from actual assigned specialists on the retained records and resolved against the current disclosed civic identity, never hidden NPC profiles. The inbox never transfers money, creates contracts, completes work or claims items. Quiet by default; sneak-use toggles alerts; opt-in checks only the owning player's inventory and native service state every 200 active ticks. The phone has News, Inbox and Contacts views. Unknown or malformed saved history is preserved unavailable. History is bounded to 64 transactions; 24 messages and 24 disclosed contacts are shown per snapshot. Initial observations do not interrupt the player. Free-form NPC messaging, invitations, manual contacts, recruitment and category-specific notification controls remain pending, as do native and rendered tests.
+
+The first compatibility run failed at the asset verifier on an unrecorded phone localization file; the new original localization and model are explicitly allowlisted and hashed with matching provenance notices rather than exempting arbitrary resources. This correction and the communications source require fresh exact-head CI.

@@ -17,6 +17,12 @@ public final class SmartphoneItem extends Item {
     private static final String OWNER = "hg_phone_owner";
     public SmartphoneItem(Properties properties) { super(properties); }
 
+    static boolean ownedBy(ItemStack stack, ServerPlayer player) {
+        if (!stack.is(PhoneItems.SMARTPHONE.get())) return false;
+        var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return tag.hasUUID(OWNER) && player.getUUID().equals(tag.getUUID(OWNER));
+    }
+
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isSpectator() || !player.isAlive() || player.getCooldowns().isOnCooldown(this))
@@ -33,9 +39,11 @@ public final class SmartphoneItem extends Item {
                 tag -> tag.putUUID(OWNER, owner.getUUID()));
         // No client-provided identity, account ID, target or private-System request is accepted.
         owner.getCooldowns().addCooldown(this, 40);
-        PhoneFeed.Snapshot feed = ModList.get().isLoaded("hunter_society")
-                ? PhoneSociety.publicFeed(owner) : PhoneFeed.unavailable();
-        PhoneNetwork.open(owner, feed);
+        if (owner.isShiftKeyDown()) PhoneProfiles.toggle(owner);
+        PhoneNetwork.Open view = ModList.get().isLoaded("hunter_society")
+                ? PhoneSociety.open(owner) : new PhoneNetwork.Open(PhoneFeed.unavailable(),
+                PhoneInbox.unavailable(PhoneProfiles.read(owner).map(PhoneInbox.State::alerts).orElse(false)));
+        PhoneNetwork.open(owner, view);
         return InteractionResultHolder.sidedSuccess(stack, false);
     }
 }

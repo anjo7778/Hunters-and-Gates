@@ -12,46 +12,71 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** Server-to-client only: an authenticated held-item use opens a bounded public snapshot. */
+/** Server-to-client only: held-item use receives the authenticated owner's bounded projection. */
 public final class PhoneNetwork {
-    private static volatile Consumer<PhoneFeed.Snapshot> receiver = ignored -> {};
+    private static volatile Consumer<Open> receiver = ignored -> {};
     private PhoneNetwork() {}
-    public static void setClientReceiver(Consumer<PhoneFeed.Snapshot> value) {
-        receiver = value == null ? ignored -> {} : value;
-    }
+    public static void setClientReceiver(Consumer<Open> value) { receiver = value == null ? ignored -> {} : value; }
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload.feed()));
+        event.registrar("1").playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
     }
     public static boolean connected(ServerPlayer player) {
         return player.connection != null && player.connection.getConnection().channel() != null
                 && player.connection.hasChannel(Open.TYPE);
     }
-    public static void open(ServerPlayer player, PhoneFeed.Snapshot feed) {
-        if (connected(player)) PacketDistributor.sendToPlayer(player, new Open(feed));
+    public static void open(ServerPlayer player, Open view) {
+        if (connected(player)) PacketDistributor.sendToPlayer(player, view);
     }
-    public record Open(PhoneFeed.Snapshot feed) implements CustomPacketPayload {
+    private static int count(RegistryFriendlyByteBuf b, int limit, boolean available) {
+        int n = b.readVarInt();
+        if (n < 0 || n > limit || (!available && n != 0)) throw new DecoderException("Invalid phone record count");
+        return n;
+    }
+    private static long cycle(RegistryFriendlyByteBuf b) {
+        long n = b.readVarLong();
+        if (n < 0) throw new DecoderException("Invalid phone cycle");
+        return n;
+    }
+    public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) implements CustomPacketPayload {
         public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
-                int count = b.readVarInt();
-                if (count < 0 || count > PhoneFeed.MAX_REPORTS || (!available && count != 0))
-                    throw new DecoderException("Invalid phone report count");
-                var reports = new ArrayList<PhoneFeed.Report>(count);
-                for (int i = 0; i < count; i++) {
+                int n = count(b, PhoneFeed.MAX_REPORTS, available);
+                var reports = new ArrayList<PhoneFeed.Report>(n);
+                for (int i = 0; i < n; i++) {
                     String title = b.readUtf(PhoneFeed.MAX_TITLE), detail = b.readUtf(PhoneFeed.MAX_DETAIL);
                     int country = b.readVarInt();
-                    long cycle = b.readVarLong();
-                    if (country < 0 || country > 31 || cycle < 0) throw new DecoderException("Invalid phone report metadata");
-                    reports.add(new PhoneFeed.Report(title, detail, country, cycle, b.readBoolean()));
+                    if (country < 0 || country > 31) throw new DecoderException("Invalid phone report country");
+                    reports.add(new PhoneFeed.Report(title, detail, country, cycle(b), b.readBoolean()));
                 }
-                return new Open(new PhoneFeed.Snapshot(available, reports));
+                boolean communications = b.readBoolean(), alerts = b.readBoolean();
+                n = count(b, PhoneInbox.MAX_CONTACTS, communications);
+                var contacts = new ArrayList<PhoneInbox.Contact>(n);
+                for (int i = 0; i < n; i++) contacts.add(new PhoneInbox.Contact(
+                        b.readUtf(PhoneInbox.MAX_NAME), b.readUtf(PhoneInbox.MAX_NAME)));
+                n = count(b, PhoneInbox.MAX_VISIBLE, communications);
+                var messages = new ArrayList<PhoneInbox.Message>(n);
+                for (int i = 0; i < n; i++) messages.add(new PhoneInbox.Message(b.readUtf(PhoneInbox.MAX_NAME),
+                        b.readUtf(PhoneInbox.MAX_TEXT), b.readUtf(PhoneInbox.MAX_NAME), cycle(b)));
+                return new Open(new PhoneFeed.Snapshot(available, reports),
+                        new PhoneInbox.View(communications, alerts, contacts, messages));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
-                for (var report : payload.feed().reports()) {
-                    b.writeUtf(report.title(), PhoneFeed.MAX_TITLE); b.writeUtf(report.detail(), PhoneFeed.MAX_DETAIL);
-                    b.writeVarInt(report.country()); b.writeVarLong(report.cycle()); b.writeBoolean(report.verified());
+                for (var r : payload.feed().reports()) {
+                    b.writeUtf(r.title(), PhoneFeed.MAX_TITLE); b.writeUtf(r.detail(), PhoneFeed.MAX_DETAIL);
+                    b.writeVarInt(r.country()); b.writeVarLong(r.cycle()); b.writeBoolean(r.verified());
+                }
+                b.writeBoolean(payload.inbox().available()); b.writeBoolean(payload.inbox().alerts());
+                b.writeVarInt(payload.inbox().contacts().size());
+                for (var c : payload.inbox().contacts()) {
+                    b.writeUtf(c.name(), PhoneInbox.MAX_NAME); b.writeUtf(c.service(), PhoneInbox.MAX_NAME);
+                }
+                b.writeVarInt(payload.inbox().messages().size());
+                for (var m : payload.inbox().messages()) {
+                    b.writeUtf(m.sender(), PhoneInbox.MAX_NAME); b.writeUtf(m.title(), PhoneInbox.MAX_TEXT);
+                    b.writeUtf(m.status(), PhoneInbox.MAX_NAME); b.writeVarLong(m.cycle());
                 }
             }
         };

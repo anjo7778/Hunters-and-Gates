@@ -670,6 +670,8 @@ public final class CommerceService {
     private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         UUID sellerBefore = lot.bidder == null ? null : lot.owner.id();
+        UUID guildTradeBuyer = lot.bidder != null && lot.owner.kind() == Kind.HUNTER && lot.bidder.kind() == Kind.HUNTER
+                ? lot.bidder.id() : null;
         if (lot.bidder != null) {
             payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
             if (lot.owner.kind() == Kind.HUNTER) { var seller = data.getHunterProfile(lot.owner.id()); if (seller != null) seller.marketSales++; }
@@ -681,6 +683,8 @@ public final class CommerceService {
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
         if (sellerBefore != null) com.huntersandgates.history.NativeChronicleRuntime.observeMarketSale(server, data,
                 sellerBefore, data.getSimulationCycle());
+        if (guildTradeBuyer != null) com.huntersandgates.history.NativeGuildPolitics.trade(server,data,
+                sellerBefore,guildTradeBuyer,data.getSimulationCycle());
     }
 
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {

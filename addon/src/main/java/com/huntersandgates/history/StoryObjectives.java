@@ -62,6 +62,12 @@ public final class StoryObjectives {
         if (complete.isPresent()) {
             var c = complete.get();
             if (type == Type.INVESTIGATION && (funded.isEmpty() || !c.subjects().equals(funded.get().subjects()))) return Status.INCONSISTENT;
+            if (type == Type.RECOVERY) {
+                return c.kind() == type.complete && c.origin() == Origin.COMMITTED && c.visibility() == Visibility.PRIVATE &&
+                        c.region().equals(a.region()) && c.cycle() >= a.cycle() && c.subjects().size() == 2 &&
+                        c.subjects().getFirst().equals(player) && c.causes().equals(List.of(a.id(), c.subjects().get(1))) &&
+                        validRecovery(h, a, root, c.subjects().get(1), c.cycle()) ? Status.COMPLETED : Status.INCONSISTENT;
+            }
             return matches(c, funded.orElse(a), player, type.complete, true) ? Status.COMPLETED : Status.INCONSISTENT;
         }
         if (abandoned.isPresent()) return matches(abandoned.get(), a, player, type.abandon, false) ? Status.ABANDONED : Status.INCONSISTENT;
@@ -85,15 +91,18 @@ public final class StoryObjectives {
         if (type == Type.INVESTIGATION || status(h, player, root, type) != Status.ACCEPTED) return Result.CONFLICT;
         var a = record(h, player, root, type.accept).orElseThrow();
         if (type == Type.RECOVERY) {
-            var evidence = h.retainedEvent(proof);
-            if (evidence.isEmpty()) return Result.MISSING_CAUSE;
-            var e = evidence.get();
-            if ((e.kind() != Kind.MONSTER_RECOVERY_OBSERVED && e.kind() != Kind.MONSTER_RESOLUTION_OBSERVED) ||
-                    e.origin() != Origin.COMMITTED || e.visibility() != Visibility.PUBLIC ||
-                    !e.region().equals(a.region()) || !e.causes().equals(List.of(root)) || e.cycle() > cycle)
+            if (h.retainedEvent(proof).isEmpty()) return Result.MISSING_CAUSE;
+            if (!validRecovery(h, a, root, proof, cycle) || cycle < a.cycle() || player.equals(proof) || a.id().equals(proof))
                 return Result.CONFLICT;
+            return h.observe(new Event(id(player, root, type.complete), cycle, a.region(), type.complete,
+                    Origin.COMMITTED, Visibility.PRIVATE, List.of(player, proof), List.of(a.id(), proof)));
         }
         return action(h, player, root, a, type.complete, proof, cycle);
+    }
+    private static boolean validRecovery(WorldChronicle h, Event accepted, UUID root, UUID proof, long cycle) {
+        return h.retainedEvent(proof).filter(e -> (e.kind() == Kind.MONSTER_RECOVERY_OBSERVED || e.kind() == Kind.MONSTER_RESOLUTION_OBSERVED) &&
+                e.origin() == Origin.COMMITTED && e.visibility() == Visibility.PUBLIC && e.region().equals(accepted.region()) &&
+                e.subjects().isEmpty() && e.causes().equals(List.of(root)) && e.cycle() <= cycle).isPresent();
     }
     /** Called after actual native escrow is funded, not merely on clicking a UI offer. */
     public static Result funded(WorldChronicle h, UUID player, UUID caseId, UUID bounty, long cycle) {

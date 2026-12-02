@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.dragon.DragonModule",
+  "client_module_provider": "com.huntersandgates.families.dragon.client.DragonClientModule",
+  "game_test_provider": "com.huntersandgates.families.dragon.gametest.DragonNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.dragon.clienttest.DragonClientProbe"
 }

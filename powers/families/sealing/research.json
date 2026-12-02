@@ -1,12 +1,149 @@
 {
   "schema": 1,
   "family": "sealing",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Four new scripts have actual native/client component evidence. Seal Reading, Ward Seal, Protective Script and Counter-Sigil remain pending.",
+    "Full mastery playthrough, player/NPC visual polish, broken-state animation capture and crowded Sealing-specific performance remain unaccepted.",
+    "No donor art is newly imported; existing asset permissions and historical exclusions remain unchanged."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "jujutsu_craft",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/sorceryfight/license",
+      "author": "Orca_san_",
+      "source_version": "1.20.1 / ver51",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/sorceryfight/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Seal and barrier expressions are relevant, but project rights are reserved. No donor textures, animations or gameplay classes imported.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "mahou_tsukai",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai/license",
+      "author": "stepcros",
+      "source_version": "Project license reviewed 2026-12-01; no archive selected",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Circles and defensive/support effects match this family; the official license is reserved. No art, sound or donor implementation imported.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_particles",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0 (2018); existing individual file hashes in canonical manifest",
+      "source_files": [
+        "PNG (Transparent)/circle_03.png",
+        "PNG (Transparent)/dirt_01.png",
+        "PNG (Transparent)/flame_01.png",
+        "PNG (Transparent)/light_01.png",
+        "PNG (Transparent)/magic_01.png",
+        "PNG (Transparent)/magic_02.png",
+        "PNG (Transparent)/slash_01.png",
+        "PNG (Transparent)/smoke_07.png",
+        "PNG (Transparent)/spark_01.png",
+        "PNG (Transparent)/star_01.png",
+        "PNG (Transparent)/trace_01.png",
+        "PNG (Transparent)/twirl_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_01",
+        "assets:kenney/particles/magic_02",
+        "assets:kenney/particles/star_01",
+        "assets:kenney/particles/spark_01",
+        "assets:kenney/particles/circle_03",
+        "assets:kenney/flame_01",
+        "assets:kenney/smoke_07",
+        "assets:kenney/slash_01",
+        "assets:kenney/twirl_01",
+        "assets:kenney/dirt_01",
+        "assets:kenney/light_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already reviewed assets with their existing byte hashes and notices; this is not a new import.",
+      "comparison": {
+        "online_vs_mod": "Relevant mod candidates were reviewed first; reserved or unresolved art was not imported. Preserve our already admitted CC0 effect textures.",
+        "visible_improvement": "No new visual superiority claim: existing sprites support legible technique-specific geometry. Runtime comparisons remain pending.",
+        "technical_suitability": "Existing shared renderer and texture cache already consume these sprites. No new rig or donor runtime dependency."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "dependency_graph_geometry",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates forms/support lane",
+      "source_version": "power/forms-support from READY 09715a8d83e702d53210b8a11a768352b99ec642",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/sealing/client/SealArrayRenderer.java"
+      ],
+      "license": "Project-owned procedural renderer; no imported asset",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Reserved donor sigils cannot be imported. Original dependency edges and cracked/spent rune geometry communicate actual server graph state, rather than merely recoloring an existing spell.",
+      "comparison": {
+        "online_vs_mod": "Relevant Jujutsu Craft and Mahou Tsukai candidates are reserved; retain existing approved shared sprites for legacy techniques. No replacement online model selected.",
+        "visible_improvement": "Actual Minecraft captures show the server-authored anchor counts and dependency edges. This verifies drawing, not superiority over unlicensed donor art or final family visual quality.",
+        "technical_suitability": "At most eight glyphs and seven graph edges in one production entity renderer; native actor animation remains unchanged."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/forms-support/rendered/probe_sealing_interlocking_seal_array_dependency_graph.png",
+          "source_commit": "7564e06c25bee6b7fae572521cefe9261886aaa6",
+          "sha256": "677b7026e7976033cb43d61b480f86924d22f4083f0aa191f6a946c59bb01391"
+        },
+        {
+          "reference": "test-results/forms-support/rendered/probe_sealing_layered_binding_dependency_graph.png",
+          "source_commit": "7564e06c25bee6b7fae572521cefe9261886aaa6",
+          "sha256": "f6af036f963b3bcb52d7f9e204d5b7e38eeb8fe317e6d53a64b1e6704b8830c6"
+        },
+        {
+          "reference": "test-results/forms-support/rendered/probe_sealing_living_seal_script_dependency_graph.png",
+          "source_commit": "7564e06c25bee6b7fae572521cefe9261886aaa6",
+          "sha256": "8703df61361bfbbfad947bc5965c87567fd56743656c52e8931977b7ab49f62e"
+        },
+        {
+          "reference": "test-results/forms-support/rendered/probe_sealing_prepared_script_dependency_graph.png",
+          "source_commit": "7564e06c25bee6b7fae572521cefe9261886aaa6",
+          "sha256": "06c5b746ee5b7dd7b52719d9e5e43b8d688dca5cc2f6147d5a979d8e58e4f272"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

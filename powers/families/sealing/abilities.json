@@ -49,8 +49,8 @@
       "id": "sealing_authority",
       "family": "sealing",
       "name": "Hunter Sealing Authority",
-      "summary": "God-class expression of Sealing.",
-      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "summary": "High-mastery signature of Sealing.",
+      "detail": "High-mastery signature earned through family discipline. Uses native hunter resources and cooldowns; grants no true Authority or automatic Hunter rank. The historical native skill name is retained for saved loadouts.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
@@ -71,6 +71,138 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "sealing_prepared_script",
+      "family": "sealing",
+      "name": "Hunter Prepared Script",
+      "summary": "Prepared Script \u2014 Sealing",
+      "detail": "Plant three visible ground-anchored prerequisites as a short trip seal. One hostile entering within 2.5 blocks of a leaf is rooted once for 30 ticks; the cast never multiplies its target budget. When a living script exists, a paid preparation instead repairs one supported broken node without restoring spent expressions or extending expiry.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "prepared",
+          "node_count": 3,
+          "range": 12,
+          "duration_ticks": 140,
+          "bind_ticks": 30
+        }
+      ]
+    },
+    {
+      "id": "sealing_layered_binding",
+      "family": "sealing",
+      "name": "Hunter Layered Binding",
+      "summary": "Layered Binding \u2014 Sealing",
+      "detail": "Four interdependent ground anchors bind one eligible hostile once. Breaking its prerequisite terrain releases dependents. Crossing the local boundary releases this source-owned restraint.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "binding",
+          "node_count": 4,
+          "range": 12,
+          "duration_ticks": 160,
+          "bind_ticks": 40
+        }
+      ]
+    },
+    {
+      "id": "sealing_interlocking_seal_array",
+      "family": "sealing",
+      "name": "Hunter Interlocking Seal Array",
+      "summary": "Interlocking Seal Array \u2014 Sealing",
+      "detail": "Six visible anchors share a maximum of three one-use hostile bindings. Broken supports release their descendant expressions; native allies and occluded targets are excluded.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "array",
+          "node_count": 6,
+          "range": 12,
+          "duration_ticks": 220,
+          "bind_ticks": 50
+        }
+      ]
+    },
+    {
+      "id": "sealing_living_seal_script",
+      "family": "sealing",
+      "name": "Hunter Living Seal Script",
+      "summary": "Living Seal Script \u2014 Sealing",
+      "detail": "An eight-node dependency script suppresses one hostile at a time, with a 20-tick recovery gap and at most three distinct victims. Only leaf expressions can bind. Prepared Script can reweave two broken supported nodes at its own native cost; used nodes never recharge, the root cannot be repaired and the original lease expiry remains fixed.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 500,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "living",
+          "node_count": 8,
+          "range": 12,
+          "duration_ticks": 280,
+          "bind_ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "sealing_seal_reading",
+      "family": "sealing",
+      "name": "Hunter Seal Reading",
+      "summary": "Seal Reading - Sealing",
+      "detail": "Study a visible hostile Sealing array and reveal its actual load-bearing root for nine seconds. The reading belongs to that exact live array. At Expert mastery, Counter-Sigil can consume the reading to interrupt its caster; ended or replaced arrays invalidate the observation.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:reading",
+          "range": 12,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "sealing_counter_sigil",
+      "family": "sealing",
+      "name": "Hunter Counter-Sigil",
+      "summary": "Counter-Sigil - Sealing",
+      "detail": "Consume one live Seal Reading to apply one second of native suppression to the eligible caster of that exact hostile array. Its source lease ends the dependent seals through normal cleanup. Reading and sight must still be valid; no permanent ownership or progression is changed.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:counter",
+          "range": 12,
+          "duration_ticks": 20
+        }
+      ]
     }
   ]
 }

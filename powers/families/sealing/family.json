@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.sealing.SealingModule",
+  "client_module_provider": "com.huntersandgates.families.sealing.client.SealingClientModule",
+  "game_test_provider": "com.huntersandgates.families.sealing.gametest.SealingNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.sealing.clienttest.SealingClientProbe"
 }

@@ -49,8 +49,8 @@
       "id": "beast_transformation_authority",
       "family": "beast_transformation",
       "name": "Hunter Beast Transformation Authority",
-      "summary": "God-class expression of Beast Transformation.",
-      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "summary": "High-mastery signature of Beast Transformation.",
+      "detail": "High-mastery signature earned through family discipline. Uses native hunter resources and cooldowns; grants no true Authority or automatic Hunter rank. The historical native skill name is retained for saved loadouts.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
@@ -71,6 +71,26 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "beast_transformation_territorial_roar",
+      "family": "beast_transformation",
+      "name": "Hunter Territorial Roar",
+      "summary": "Territorial Roar - Beast Transformation",
+      "detail": "Roar into a six-block frontal territory to restrain up to four visible hostile threats for one and a half seconds. The 140-degree cone cannot reach through walls, behind the beast or more than three blocks vertically. It deals no damage and does not refresh an existing root; a roar with no eligible threat is not charged. Native movement and combat resume when its short source-owned control expires.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "beast_transformation:territorial_roar",
+          "range": 6,
+          "duration_ticks": 30
+        }
+      ]
     }
   ]
 }

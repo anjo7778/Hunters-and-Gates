@@ -48,6 +48,11 @@ public final class NativeStoryObjectives {
         return (phase == MonsterDisasters.Phase.RECOVERY || phase == MonsterDisasters.Phase.RESOLVED) &&
                 incident.nativeResolved() && ctx.monsters().disasters().canResolve(ctx.monsters(),incident.id());
     }
+    private static boolean recoveryArchived(NativeStoryRuntime.Context ctx, MonsterDisasters.Incident incident) {
+        if (!recoveryReady(ctx,incident)) return false;
+        boolean resolved=ctx.monsters().disasters().reportedPhase(incident.id())==MonsterDisasters.Phase.RESOLVED;
+        return ctx.history().archivedEvent(MonsterChronicleSource.recoveryEvidenceId(incident,resolved)).isPresent();
+    }
     private static boolean fieldAvailable(NativeStoryRuntime.Context ctx, MonsterDisasters.Incident incident, Type type) {
         return type == Type.SCOUT ? NativeStoryRuntime.hasTarget(incident) :
                 type == Type.RECOVERY && incident.detected();
@@ -69,7 +74,7 @@ public final class NativeStoryObjectives {
                 result.add(new FieldOffer(incident.id(),incident.civilEpisode(),type,incident.name(),
                         ctx.countries().country(country).name(),incident.anchor().x(),incident.anchor().z(),status,
                         status == Status.NOT_STARTED && possible && allowed && ctx.history().archivedCount() < WorldChronicle.MAX_EVENTS,
-                        status == Status.ACCEPTED && allowed && (type == Type.SCOUT ? NativeStoryRuntime.hasTarget(incident) : recoveryReady(ctx,incident))));
+                        status == Status.ACCEPTED && allowed && (type == Type.SCOUT ? NativeStoryRuntime.hasTarget(incident) : recoveryArchived(ctx,incident))));
                 if (result.size() >= 12) return List.copyOf(result);
             }
         }
@@ -118,7 +123,7 @@ public final class NativeStoryObjectives {
                 return fail("Visit the loaded public breach origin within 32 blocks.");
             boolean resolved = ctx.monsters().disasters().reportedPhase(incident.id()) == MonsterDisasters.Phase.RESOLVED;
             proof = MonsterChronicleSource.recoveryEvidenceId(incident,resolved);
-            if (ctx.history().retainedEvent(proof).isEmpty()) return fail("Wait for the actual public recovery observation to be recorded.");
+            if (ctx.history().archivedEvent(proof).isEmpty()) return fail("Wait for the actual public recovery observation to be recorded.");
         }
         return save(ctx.data(),StoryObjectives.surveyed(ctx.history(),actor,root,type,proof,ctx.cycle()),
                 type == Type.SCOUT ? "Scouting completed: a living native escaped monster was observed."

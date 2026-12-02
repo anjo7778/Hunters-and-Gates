@@ -23,6 +23,7 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     private final ColossusRenewal renewal=new ColossusRenewal();
     private int initialCost,slot=-1;
     int slot(){return slot;}
+    Vec3 pendingPosition(){return body==null&&!closing?planned:null;}
     boolean combatReady(){return !closing&&!renewal.rebuilding()&&bodyCommitted&&body!=null&&body.combatReady();}
     void confirmedHit(UUID target,double damage,long tick){
         if(execution!=null&&execution.actor() instanceof ServerPlayer owner&&combatReady()&&leaseValid())ColossusSessions.confirmedHit(owner,this,target,damage,tick);
@@ -50,15 +51,17 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     private Vec3 findPosition(FamilyExecution e,ServerPlayer actor){
         Vec3 direction=actor.getLookAngle().multiply(1,0,1).normalize();
         if(direction.lengthSqr()<.1)direction=new Vec3(0,0,1);
-        for(int distance:new int[]{5,7,9}){
-            Vec3 p=actor.position().add(direction.scale(distance)).add(0,.5,0);
-            if(e.loaded(ColossusBody.boundsAt(p))&&ColossusBody.available(e.level(),actor,p))return p;
+        for(int distance:new int[]{5,7,9})for(int side:new int[]{0,4,-4}){
+            Vec3 p=actor.position().add(direction.scale(distance)).add(-direction.z*side,.5,direction.x*side);
+            if(e.loaded(ColossusBody.boundsAt(p))&&ColossusBody.available(e.level(),actor,p)
+                    &&ColossusSessions.positionAvailable(actor,this,p))return p;
         }
         return null;
     }
     @Override protected boolean validateFundedPlan(FamilyExecution e){
         return eligible(e)&&planned!=null&&ColossusSessions.reserved((ServerPlayer)e.actor(),this)
-                &&e.loaded(ColossusBody.boundsAt(planned))&&ColossusBody.available(e.level(),e.actor(),planned);
+                &&e.loaded(ColossusBody.boundsAt(planned))&&ColossusBody.available(e.level(),e.actor(),planned)
+                &&ColossusSessions.positionAvailable((ServerPlayer)e.actor(),this,planned);
     }
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder){}
     boolean ownsBody(ColossusBody value){return !closing&&body==value;}
@@ -100,7 +103,7 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
             if(!renewal.finish(now))return;
             Vec3 p=planned;
             if(p==null||p.distanceToSqr(actor.position())>36*36||!e.loaded(ColossusBody.boundsAt(p))
-                    ||!ColossusBody.available(e.level(),actor,p))p=findPosition(e,actor);
+                    ||!ColossusBody.available(e.level(),actor,p)||!ColossusSessions.positionAvailable(actor,this,p))p=findPosition(e,actor);
             if(p==null||!joinBody(e,actor,p,ColossusRecovery.RECONSTRUCTED_HEALTH,true)
                     ||!runtime.command(getUUID(),ColossusCombatController.Command.FOLLOW)){discard();return;}
         }

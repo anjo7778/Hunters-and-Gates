@@ -115,7 +115,7 @@ public final class ColossusSessions {
         Session s=ACTIVE.get(owner);
         if(!reserved(owner,source)||!source.combatReady()||s.runtime==null)return;
         var proof=challenge(owner,s);
-        if(proof!=null)proof.strike(source.slot(),target,now,damage);
+        if(proof!=null&&proof.strike(source.slot(),target,now,damage))certify(owner,s,proof);
     }
     static void paidUpkeep(ServerPlayer owner,ColossusNativeRuntime runtime,List<UUID> receipts,long now){
         if(receipts.isEmpty())return;Session s=ACTIVE.get(owner);
@@ -128,10 +128,23 @@ public final class ColossusSessions {
                 ready.add(i);if(receipts.contains(anchor.getUUID()))paid.add(i);
             }
         }
-        if(proof.upkeep(paid,ready,now)&&proof.complete()&&ColossusRecoveryStore.certify(owner,proof)){
+        if(proof.upkeep(paid,ready,now))certify(owner,s,proof);
+    }
+    private static void certify(ServerPlayer owner,Session s,ColossusMastery proof){
+        if(proof.complete()&&ColossusRecoveryStore.certify(owner,proof)){
             s.challenge=null;
             owner.displayClientMessage(Component.literal("Colossus mastery earned — "+(proof.stage()+1)+" simultaneous summons unlocked."),false);
         }
+    }
+    static boolean positionAvailable(ServerPlayer owner,ColossusLeaseAnchor source,net.minecraft.world.phys.Vec3 position){
+        Session s=ACTIVE.get(owner);if(s==null)return true;
+        if(!valid(owner,s))return false;
+        var box=ColossusBody.boundsAt(position);
+        for(var other:s.anchors)if(other!=null&&other!=source&&!other.isRemoved()){
+            var pending=other.pendingPosition();
+            if(pending!=null&&box.intersects(ColossusBody.boundsAt(pending)))return false;
+        }
+        return true;
     }
     static String status(ServerPlayer owner){
         Session s=ACTIVE.get(owner);int limit=earnedLimit(owner);

@@ -23,7 +23,7 @@ public final class SansModule implements FamilyModule {
         SansCastMotions.register(bus);ColossusRegistration.register(bus);ColossusRecoveryStore.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
     }
-    /** No catalogue skill references this handler until native acceptance is available. */
+    /** Native funded entry for the level-50 development candidate. */
     private static final class ColossusHandler implements Handler {
         public Set<String> parameters(){return Set.of("damage","range");}
         public Limits limits(){return new Limits(1,0,1200,48);}

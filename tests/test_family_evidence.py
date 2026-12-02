@@ -16,7 +16,7 @@ class FamilyEvidenceTests(unittest.TestCase):
         for family in families:
             kit=[a for a in self.catalog["abilities"] if a["family"]==family]
             self.evidence["players"][family]=[a["id"] for a in kit]
-            self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority"]
+            self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority" and a["id"]!="sans_gaster_colossus"]
 
     def test_complete_exact_kit_matrix_is_required(self):
         self.assertEqual(verify_gameplay(self.catalog,self.evidence,"test")["families"],74)

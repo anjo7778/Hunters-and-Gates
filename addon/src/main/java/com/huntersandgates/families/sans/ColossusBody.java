@@ -145,7 +145,15 @@ public final class ColossusBody extends PathfinderMob {
     }
     private static ColossusBeamGeometry.Vec vec(Vec3 p){return new ColossusBeamGeometry.Vec(p.x,p.y,p.z);}
     private static Vec3 vec(ColossusBeamGeometry.Vec p){return new Vec3(p.x(),p.y(),p.z());}
-    private Vec3 mouth(){return position().add(0,2.35,0).add(facing.scale(1.65));}
+    private Vec3 mouth(){
+        var p=ColossusRig.mouth(new ColossusRig.V(getX(),getY(),getZ()),new ColossusRig.V(facing.x,facing.y,facing.z));
+        return new Vec3(p.x(),p.y(),p.z());
+    }
+    @Override public AABB getBoundingBoxForCulling(){
+        // Wing/tail extent and the bounded beam are presentation, not multipart hitboxes.
+        var tag=entityData.get(FRAME);
+        return getBoundingBox().inflate(tag.getString("phase").startsWith("beam_")?36:5);
+    }
     private ColossusBeamGeometry.Beam clipped(ColossusBeamGeometry.Beam candidate){
         Vec3 start=vec(candidate.mouth()),end=vec(candidate.end());
         Vec3 stop=PowerCombat.blockedEnd((ServerLevel)level(),this,start,end);

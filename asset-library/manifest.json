@@ -740,9 +740,9 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "ead34d981acf38d940564320b90bbcc0e5167150f20f5487e52e502ce805fd05",
+      "sha256": "2e9c1727d68ccfb8a6b64855ba1f94fa330b73291130071f3269ee9f2377edea",
       "modifications": [],
-      "purpose": "English names for smartphone and issued credential items."
+      "purpose": "English names for smartphone, credential and device items."
     },
     {
       "id": "huntersgates/phone/smartphone.json",
@@ -808,6 +808,45 @@
       "sha256": "33fa1ab03b9625cc025ee14e797c3d76a9a2cfc15ee382a4bee5d0e7df2ce467",
       "modifications": [],
       "purpose": "Development item model referencing a vanilla texture identifier only."
+    },
+    {
+      "id": "huntersgates/phone/smartwatch.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.10 first-party device item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/smartwatch.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "modifications": [],
+      "purpose": "Development device item model referencing a vanilla item texture identifier only."
+    },
+    {
+      "id": "huntersgates/phone/hunter_scanner.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.10 first-party device item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_scanner.json",
+      "sha256": "1606ed7283fd2d346d647afabb27f60e339a8386da4992e65dc722eb07957d4f",
+      "modifications": [],
+      "purpose": "Development device item model referencing a vanilla item texture identifier only."
+    },
+    {
+      "id": "huntersgates/phone/gate_detector.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.10 first-party device item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gate_detector.json",
+      "sha256": "cd337fa785d3ef97059de3e608764290f0ebf7eec1ba43e9e0e1cbd2dfa6eeb4",
+      "modifications": [],
+      "purpose": "Development device item model referencing a vanilla item texture identifier only."
     }
   ]
 }

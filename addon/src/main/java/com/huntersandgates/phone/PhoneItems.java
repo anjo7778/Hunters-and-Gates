@@ -26,5 +26,11 @@ public final class PhoneItems {
             case PROPERTY_KEYCARD->throw new IllegalArgumentException("Existing native property keycard");
         };
     }
+    public static final Supplier<Item> SMARTWATCH=ITEMS.register("smartwatch",
+            ()->new PhoneDeviceItem(new Item.Properties().stacksTo(1),PhoneDeviceItem.Kind.WATCH));
+    public static final Supplier<Item> HUNTER_SCANNER=ITEMS.register("hunter_scanner",
+            ()->new PhoneDeviceItem(new Item.Properties().stacksTo(1),PhoneDeviceItem.Kind.HUNTER_SCANNER));
+    public static final Supplier<Item> GATE_DETECTOR=ITEMS.register("gate_detector",
+            ()->new PhoneDeviceItem(new Item.Properties().stacksTo(1),PhoneDeviceItem.Kind.GATE_DETECTOR));
     private PhoneItems() {}
 }

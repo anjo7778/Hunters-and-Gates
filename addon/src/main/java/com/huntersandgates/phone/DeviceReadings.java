@@ -1,0 +1,34 @@
+package com.huntersandgates.phone;
+
+import java.util.Optional;
+import java.util.Set;
+
+/** Deliberately separates a public registration from a physical power measurement. */
+public final class DeviceReadings {
+    public static final int HUNTER_RANGE=12, GATE_RANGE=32;
+    private static final Set<String> RANKS=Set.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
+    public record Registration(String name,String rank,String status){}
+    public record GateSignal(int distance,String direction,String strength){}
+    private DeviceReadings(){}
+    public static Optional<Registration> disclosedRegistration(String name,String rank,String status,boolean concealed){
+        if(concealed||name==null||name.isBlank()||rank==null||!RANKS.contains(rank)||status==null
+                ||!Set.of("ACTIVE","SUSPENDED","RETIRED").contains(status))return Optional.empty();
+        return Optional.of(new Registration(name,rank,status));
+    }
+    public static Optional<GateSignal> gateSignal(double dx,double dy,double dz){
+        double range=Math.hypot(Math.hypot(dx,dz),dy);
+        if(!Double.isFinite(range)||range>GATE_RANGE)return Optional.empty();
+        int distance=(int)Math.ceil(range);
+        String direction;
+        if(Math.hypot(dx,dz)<0.5)direction=dy>0.5?"Above":dy< -0.5?"Below":"Here";
+        else{
+            int sector=Math.floorMod((int)Math.round(Math.toDegrees(Math.atan2(dx,-dz))/45.0),8);
+            direction=new String[]{"N","NE","E","SE","S","SW","W","NW"}[sector];
+        }
+        return Optional.of(new GateSignal(distance,direction,range<=8?"Strong":range<=20?"Moderate":"Weak"));
+    }
+    public static int percent(double current,double maximum){
+        if(!Double.isFinite(current)||!Double.isFinite(maximum)||maximum<=0)return 0;
+        return (int)Math.round(Math.max(0,Math.min(1,current/maximum))*100);
+    }
+}

@@ -20,7 +20,7 @@ PHONE_SOURCE = "Hunters & Gates original smartphone resources"
 PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
                PREFIX + "assets/huntersgates/models/item/smartphone.json"}
 PHONE_PATHS.update(PREFIX + "assets/huntersgates/models/item/" + name + ".json"
-                   for name in ("hunter_license", "passport", "bank_card", "vehicle_key"))
+                   for name in ("hunter_license", "passport", "bank_card", "vehicle_key", "smartwatch", "hunter_scanner", "gate_detector"))
 PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS}
 NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 

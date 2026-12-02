@@ -65,7 +65,7 @@ public final class PhoneChatService {
             case SERVICES->"My recorded career is "+person.career().name().replace('_',' ').toLowerCase(java.util.Locale.ROOT)
                     +". Use the native Society service to request eligible work.";
             case RECRUITMENT->"Recruitment decisions and contracts are handled through the native Guild office. No membership change is reserved here.";
-            case FOLLOW_UP,APPOINTMENT->throw new IllegalStateException("Topic must use its dedicated transition");
+            case FOLLOW_UP,APPOINTMENT,CANCEL_APPOINTMENT->throw new IllegalStateException("Topic must use its dedicated transition");
         };
         return new PhoneChat.Answer(PhoneChat.Status.ANSWERED,answer);
     }
@@ -157,7 +157,11 @@ public final class PhoneChatService {
         var state=update(viewer,services,saved.get()).state();
         String notice;
         if(!expected.equals(known(viewer,services,expected.id())))notice="Contact changed or is no longer available.";
-        else{
+        else if(request.topic()==PhoneChat.Topic.CANCEL_APPOINTMENT){
+            var next=PhoneChat.cancelAppointment(state,expected.id());
+            if(next.isPresent()){state=next.get();save(viewer,state);notice="Meeting cancelled.";}
+            else notice="No active meeting with this Hunter.";
+        }else{
             var next=PhoneChat.send(state,expected.id(),request.topic(),now,UUID.randomUUID());
             if(next.isPresent()){
                 state=next.get();save(viewer,state);notice="Message queued. The Hunter may answer once available.";

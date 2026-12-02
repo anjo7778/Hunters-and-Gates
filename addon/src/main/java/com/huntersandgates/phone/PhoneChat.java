@@ -17,7 +17,7 @@ public final class PhoneChat {
     static final long DELAY=200,EXPIRY=24_000,GLOBAL_COOLDOWN=200,CONTACT_COOLDOWN=1200,LEASE_TICKS=1200;
     private static final Gson GSON=new Gson();
     public enum Topic{
-        GREETING("Say hello"),AVAILABILITY("Ask to meet"),SERVICES("Ask about services"),RECRUITMENT("Ask about recruitment"),FOLLOW_UP("Follow-up from Hunter"),APPOINTMENT("Request meeting");
+        GREETING("Say hello"),AVAILABILITY("Ask to meet"),SERVICES("Ask about services"),RECRUITMENT("Ask about recruitment"),FOLLOW_UP("Follow-up from Hunter"),APPOINTMENT("Request meeting"),CANCEL_APPOINTMENT("Cancel meeting");
         private final String label;
         Topic(String label){this.label=label;}
         public String label(){return label;}
@@ -31,7 +31,7 @@ public final class PhoneChat {
         public Message{
             text(name,MAX_NAME,false);Objects.requireNonNull(topic);Objects.requireNonNull(status);
             text(reply,MAX_TEXT,true);
-            if(sentTick<0||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank()
+            if(topic==Topic.CANCEL_APPOINTMENT||sentTick<0||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank()
                     ||(status==Status.SCHEDULED||status==Status.COMPLETED||status==Status.CANCELLED)&&topic!=Topic.APPOINTMENT)
                 throw new IllegalArgumentException("Invalid message projection");
         }
@@ -59,7 +59,7 @@ public final class PhoneChat {
         Entry{
             Objects.requireNonNull(id);Objects.requireNonNull(peer);Objects.requireNonNull(topic);Objects.requireNonNull(status);
             text(reply,MAX_TEXT,true);
-            if(sent<0||topic==Topic.FOLLOW_UP&&status!=Status.ANSWERED||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank()
+            if(topic==Topic.CANCEL_APPOINTMENT||sent<0||topic==Topic.FOLLOW_UP&&status!=Status.ANSWERED||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank()
                     ||(status==Status.SCHEDULED)!=(appointment!=null)
                     ||(status==Status.SCHEDULED||status==Status.COMPLETED||status==Status.CANCELLED)&&topic!=Topic.APPOINTMENT
                     ||appointment!=null&&appointment.accepted()<sent)
@@ -113,6 +113,18 @@ public final class PhoneChat {
         }
         return changed?Optional.of(new State(1,state.owner(),next,state.followups(),state.lastIncomingCycle())):Optional.empty();
     }
+    /** Cancellation affects only the requesting player's actual active meeting. */
+    static Optional<State> cancelAppointment(State state,UUID peer){
+        if(peer==null)return Optional.empty();
+        var next=new ArrayList<Entry>(state.entries().size());boolean changed=false;
+        for(var e:state.entries()){
+            if(e.peer().equals(peer)&&e.topic()==Topic.APPOINTMENT&&e.active()){
+                next.add(new Entry(e.id(),e.peer(),e.topic(),e.sent(),Status.CANCELLED,"Meeting cancelled by you."));
+                changed=true;
+            }else next.add(e);
+        }
+        return changed?Optional.of(new State(1,state.owner(),next,state.followups(),state.lastIncomingCycle())):Optional.empty();
+    }
     record Update(State state,int answered){}
     private PhoneChat(){}
     private static void text(String value,int max,boolean empty){
@@ -132,7 +144,7 @@ public final class PhoneChat {
         return value;
     }
     static Optional<State> send(State state,UUID peer,Topic topic,long now,UUID id){
-        if(now<0||peer==null||topic==null||!topic.outgoing()||state.owner().equals(peer)||id==null
+        if(now<0||peer==null||topic==null||!topic.outgoing()||topic==Topic.CANCEL_APPOINTMENT||state.owner().equals(peer)||id==null
                 ||state.entries().stream().anyMatch(e->e.id().equals(id))
                 ||state.entries().stream().filter(Entry::active).count()>=MAX_PENDING)return Optional.empty();
         for(var e:state.entries()){

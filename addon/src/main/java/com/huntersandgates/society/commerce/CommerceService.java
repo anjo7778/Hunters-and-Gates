@@ -1,6 +1,8 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -151,6 +153,40 @@ public final class CommerceService {
                 ||!sender.isAlive()||sender.isRemoved()||sender.isSpectator()
                 ||!recipient.isAlive()||recipient.isRemoved()||recipient.isSpectator())
             return fail("Choose another active native player account.");
+        return fundPlayerTransfer(sender,recipient.getUUID(),data,state,amount);
+    }
+
+    /** An offline destination must be an existing, disclosed player account, not a client-supplied identity. */
+    public static CivicState.Registration offlineTransferRecipient(ServerPlayer sender, UUID recipient) {
+        thread(sender.server);
+        if(recipient==null||sender.getUUID().equals(recipient)||sender.server.getPlayerList().getPlayer(recipient)!=null)
+            return null;
+        var services=SocietyServices.state(sender.server);
+        if(services==null)return null;
+        var registration=services.civic().registration(recipient);
+        if(registration==null||!registration.player()||registration.concealed()
+                ||registration.status()==CivicState.LicenseStatus.UNREGISTERED
+                ||registration.status()==CivicState.LicenseStatus.DECEASED)return null;
+        var countries=CountryServer.data(sender.server);
+        if(!countries.healthy()||registration.country()>=countries.state().config().countryCount())return null;
+        var citizen=countries.state().citizen(recipient);
+        if(citizen==null||!citizen.player()||!citizen.active()
+                ||SocietyServices.nativeData(sender.server).getPlayerProfile(recipient)==null)return null;
+        return registration;
+    }
+
+    /** Fund existing recipient-only escrow without creating an offline profile or editing a player file. */
+    public static Result queueOfflinePlayerTransfer(ServerPlayer sender,UUID recipient,HunterSocietySavedData data,CommerceState state,long amount) {
+        thread(sender.server);
+        var services=SocietyServices.state(sender.server);
+        if(!sender.isAlive()||sender.isRemoved()||sender.isSpectator()||services==null
+                ||services.commerce()!=state||SocietyServices.nativeData(sender.server)!=data
+                ||offlineTransferRecipient(sender,recipient)==null)
+            return fail("Choose another disclosed registered native player account.");
+        return fundPlayerTransfer(sender,recipient,data,state,amount);
+    }
+
+    private static Result fundPlayerTransfer(ServerPlayer sender,UUID recipient,HunterSocietySavedData data,CommerceState state,long amount) {
         if(amount<1||amount>CommerceState.MAX_PRICE||PlayerGuildFunds.balance(sender)>MAX_WALLET)
             return fail("Invalid transfer amount.");
         // Leave capacity for existing auction and service refund obligations.
@@ -158,7 +194,7 @@ public final class CommerceService {
             return fail("Native payment escrow is busy. Collect existing proceeds first.");
         UUID id=UUID.randomUUID();
         if(state.payments.containsKey(id))return fail("Retry the transfer.");
-        var payment=new Payment(id,Owner.player(recipient.getUUID()),amount,
+        var payment=new Payment(id,Owner.player(recipient),amount,
                 trim("Bank transfer from "+sender.getGameProfile().getName(),96));
         if(!PlayerGuildFunds.spend(sender,amount))return fail("Insufficient native gold for that transfer.");
         state.payments.put(id,payment);state.changed();data.setDirty();

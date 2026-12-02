@@ -9,6 +9,7 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.commerce.CommerceService;
+import com.huntersandgates.society.civic.CivicState;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -64,6 +65,15 @@ public final class PhoneFinanceService {
                     .filter(p->!player.getUUID().equals(p.getUUID())&&p.isAlive()&&!p.isRemoved()&&!p.isSpectator())
                     .sorted(Comparator.comparing(ServerPlayer::getUUID)).map(p->recipient(player,services,p,wallet))
                     .filter(Objects::nonNull).limit(12).forEach(result::add);
+            // Keep the existing online choices first. Fill remaining recipient rows with
+            // verified offline accounts, never hidden civic identities or arbitrary UUIDs.
+            long remaining=12-result.stream().filter(o->o.row().action()==PhoneFinance.Action.TRANSFER).count();
+            if(remaining>0)services.civic().registrations().stream()
+                    .filter(r->r.player()&&!r.concealed()&&r.status()!=CivicState.LicenseStatus.UNREGISTERED
+                            &&r.status()!=CivicState.LicenseStatus.DECEASED)
+                    .sorted(Comparator.comparing(CivicState.Registration::id))
+                    .map(r->offlineRecipient(player,r.id(),wallet)).filter(Objects::nonNull)
+                    .limit(remaining).forEach(result::add);
             if(PhoneCredentialService.carriesBankCard(player)&&player.level().dimension().equals(Level.OVERWORLD)
                     &&ModernWorldServer.enabled(player.server.overworld())){
                 var plan=InfrastructureServer.planFor(player.server.overworld()).orElse(null);
@@ -102,6 +112,14 @@ public final class PhoneFinanceService {
         return row(target.getUUID().toString(),"",PhoneFinance.Action.TRANSFER,"Send to "+target.getGameProfile().getName(),detail,1,
                 Math.min(wallet,PhoneFinance.MAX_TRANSFER));
     }
+    private static Offer offlineRecipient(ServerPlayer player,UUID id,long wallet){
+        var r=CommerceService.offlineTransferRecipient(player,id);
+        if(r==null)return null;
+        var country=CountryServer.data(player.server).state().country(r.country()).name();
+        return row(id.toString(),"",PhoneFinance.Action.TRANSFER,"Send to "+r.name(),
+                "Offline registered player · "+country+" · funded recipient escrow; collect after login.",
+                1,Math.min(wallet,PhoneFinance.MAX_TRANSFER));
+    }
     private static boolean nearPublicShop(ServerPlayer player,SocietyServicesState services,InfrastructurePlan.Facility f){
         var p=services.cityLife().property(f.id());
         return p!=null&&p.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server))
@@ -131,8 +149,13 @@ public final class PhoneFinanceService {
             message=switch(request.action()){
                 case DEPOSIT->PhoneSavingsAccount.move(player,true,amount)?"Deposited "+amount+" native gold.":"Savings deposit refused.";
                 case WITHDRAW->PhoneSavingsAccount.move(player,false,amount)?"Withdrew "+amount+" native gold.":"Savings withdrawal refused.";
-                case TRANSFER->CommerceService.queuePlayerTransfer(player,player.server.getPlayerList().getPlayer(UUID.fromString(expected.target())),
-                        SocietyServices.nativeData(player.server),services.commerce(),amount).message();
+                case TRANSFER->{
+                    UUID target=UUID.fromString(expected.target());
+                    var online=player.server.getPlayerList().getPlayer(target);
+                    var data=SocietyServices.nativeData(player.server);
+                    yield (online==null?CommerceService.queueOfflinePlayerTransfer(player,target,data,services.commerce(),amount)
+                            :CommerceService.queuePlayerTransfer(player,online,data,services.commerce(),amount)).message();
+                }
                 case BUY_GOODS->CityLifeService.buyGoods(player,expected.target(),expected.item(),(int)request.quantity()).message();
             };
         }

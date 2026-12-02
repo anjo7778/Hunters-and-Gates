@@ -122,6 +122,61 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void offlinePhoneTransferUsesRegisteredNativeEscrow(GameTestHelper helper){
+        var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();
+        try(var owner=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);
+            owner.state().golds=1000;other.state().golds=100;
+            var id=other.player.getUUID();long day=Math.max(0,data.getSimulationCycle());
+            helper.assertTrue(server.getPlayerList().getPlayer(id)==null,"Fixture recipient is outside the online player list");
+            var countries=com.huntersandgates.country.CountryServer.data(server);
+            helper.assertTrue(countries.healthy(),"Native country records are healthy");
+            var citizen=countries.state().enroll(id,true,"",0,0,false,null,day);
+            countries.setDirty();
+            data.getOrCreatePlayerProfile(id);
+            services.civic().observe(id,true,"Offline phone recipient",citizen.nationality(),"E",CivicState.LicenseStatus.ACTIVE,day);
+            bind(helper,owner);
+            var view=PhoneFinanceService.open(owner.player);
+            int index=offlineTransferIndex(view);
+            helper.assertTrue(index>=0&&view.token()!=null,"Previously registered offline account has a real funded transfer quote");
+            var stale=new PhoneNetwork.FinanceRequest(view.token(),index,PhoneFinance.Action.TRANSFER,200);
+            services.civic().conceal(id,true);
+            PhoneFinanceService.act(owner.player,stale);
+            helper.assertTrue(PlayerGuildFunds.balance(owner.player)==1000&&services.commerce().payments().isEmpty()
+                    &&offlineTransferIndex(PhoneFinanceService.open(owner.player))<0,
+                    "Concealment invalidates the issued quote and removes the offline recipient");
+            services.civic().conceal(id,false);
+            view=PhoneFinanceService.open(owner.player);index=offlineTransferIndex(view);
+            helper.assertTrue(index>=0&&view.token()!=null,"Disclosed native account can be selected again");
+            var request=new PhoneNetwork.FinanceRequest(view.token(),index,PhoneFinance.Action.TRANSFER,200);
+            helper.assertTrue(!PhoneFinanceService.act(other.player,request).finance().available(),"Foreign actor cannot use an offline quote");
+            PhoneFinanceService.act(owner.player,request);
+            helper.assertTrue(PlayerGuildFunds.balance(owner.player)==800&&PlayerGuildFunds.balance(other.player)==100
+                    &&services.commerce().payments().size()==1,"Transfer funds escrow without mutating the offline wallet");
+            helper.assertTrue(!PhoneFinanceService.act(owner.player,request).finance().available()
+                    &&PlayerGuildFunds.balance(owner.player)==800,"Replaying the quote cannot fund a second transfer");
+            helper.assertTrue(!CommerceService.claimProceeds(owner.player,data,services.commerce()).ok(),"Sender cannot collect the recipient payment");
+            helper.assertTrue(CommerceService.claimProceeds(other.player,data,services.commerce()).ok()
+                    &&PlayerGuildFunds.balance(other.player)==300&&services.commerce().payments().isEmpty(),"Recipient alone collects the exact funded gold");
+            helper.assertTrue(!CommerceService.queueOfflinePlayerTransfer(owner.player,java.util.UUID.randomUUID(),data,services.commerce(),1).ok()
+                    &&PlayerGuildFunds.balance(owner.player)==800,"Unknown identities cannot receive a new funded transfer");
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+
+    private static int offlineTransferIndex(PhoneFinance.View view){
+        for(int i=0;i<view.rows().size();i++){
+            var row=view.rows().get(i);
+            if(row.action()==PhoneFinance.Action.TRANSFER&&row.title().equals("Send to Offline phone recipient")
+                    &&row.detail().startsWith("Offline registered player"))return i;
+        }
+        return -1;
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void savingsAndTransfersConserveNativeGold(GameTestHelper helper){
         var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
         var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();

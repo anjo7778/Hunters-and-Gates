@@ -2265,6 +2265,142 @@
       "acquisition": "authenticated_native_god_boss_room_discovery_pending_verification",
       "effects": [],
       "ordinary_trade_enabled": false
+    },
+    {
+      "id": "huntersgates:mana_crystal_ss",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_upper_crystal_refinement_pending_verification",
+      "effects": [],
+      "max_stack": 64,
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/mana_crystal_ss",
+        "fallback": "huntersgates:mana_crystal_ss",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640,
+        "ingredients": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "assembly_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mana_crystal_sss",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_upper_crystal_refinement_pending_verification",
+      "effects": [],
+      "max_stack": 64,
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/mana_crystal_sss",
+        "fallback": "huntersgates:mana_crystal_sss",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960,
+        "ingredients": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "assembly_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mana_crystal_ex",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_upper_crystal_refinement_pending_verification",
+      "effects": [],
+      "max_stack": 64,
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/mana_crystal_ex",
+        "fallback": "huntersgates:mana_crystal_ex",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "ingredients": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "assembly_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mana_crystal_x",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_upper_crystal_refinement_pending_verification",
+      "effects": [],
+      "max_stack": 64,
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/mana_crystal_x",
+        "fallback": "huntersgates:mana_crystal_x",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 1920,
+        "time_ticks": 1920,
+        "ingredients": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "assembly_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mana_crystal_omega",
+      "kind": "component",
+      "grade": "OMEGA",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "acquisition": "exceptional_discovery_source_pending",
+      "effects": [],
+      "max_stack": 16
+    },
+    {
+      "id": "huntersgates:mana_crystal_god",
+      "kind": "component",
+      "grade": "GOD",
+      "rarity": "DIVINE",
+      "status": "prototype_registered",
+      "acquisition": "exceptional_discovery_source_pending",
+      "effects": [],
+      "max_stack": 16
     }
   ],
   "worldgen_enabled": false,
@@ -3225,6 +3361,58 @@
         "tier": 6,
         "mana": 640,
         "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mana_crystal_ss",
+        "output": "huntersgates:mana_crystal_ss",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mana_crystal_sss",
+        "output": "huntersgates:mana_crystal_sss",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mana_crystal_ex",
+        "output": "huntersgates:mana_crystal_ex",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mana_crystal_x",
+        "output": "huntersgates:mana_crystal_x",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1920,
+        "time_ticks": 1920
       }
     ],
     "routes": [
@@ -3839,6 +4027,66 @@
           "huntersgates:forgeworks/preparation/resonant_a_core",
           "huntersgates:forgeworks/phantom_cloak"
         ]
+      },
+      {
+        "output": "huntersgates:mana_crystal_ss",
+        "kind": "component",
+        "recipe": "huntersgates:forgeworks/mana_crystal_ss",
+        "raw_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss"
+        ]
+      },
+      {
+        "output": "huntersgates:mana_crystal_sss",
+        "kind": "component",
+        "recipe": "huntersgates:forgeworks/mana_crystal_sss",
+        "raw_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 960,
+        "time_ticks": 960,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss"
+        ]
+      },
+      {
+        "output": "huntersgates:mana_crystal_ex",
+        "kind": "component",
+        "recipe": "huntersgates:forgeworks/mana_crystal_ex",
+        "raw_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex"
+        ]
+      },
+      {
+        "output": "huntersgates:mana_crystal_x",
+        "kind": "component",
+        "recipe": "huntersgates:forgeworks/mana_crystal_x",
+        "raw_inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 1920,
+        "time_ticks": 1920,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -4080,5 +4328,82 @@
     "unique_npc_auction_and_inheritance_enabled": false,
     "eternal_aegis_discovery_core_enforced": true,
     "era_availability_enabled": false
+  },
+  "ranked_crystal_contract": {
+    "status": "registered_refining_candidate_pending_verification",
+    "native_e_to_s_unchanged": true,
+    "upper_crystals_are_crafting_catalysts": true,
+    "native_wallet_conversion_enabled": false,
+    "mana_refill_enabled": false,
+    "native_gate_payout_override_enabled": false,
+    "exceptional_loot_enabled": false,
+    "grades": [
+      {
+        "id": "huntersgates:mana_crystal_ss",
+        "grade": "SS",
+        "rarity": "EPIC",
+        "refinable": true,
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "station_mana": 640,
+        "processing_ticks": 640
+      },
+      {
+        "id": "huntersgates:mana_crystal_sss",
+        "grade": "SSS",
+        "rarity": "EPIC",
+        "refinable": true,
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "station_mana": 960,
+        "processing_ticks": 960
+      },
+      {
+        "id": "huntersgates:mana_crystal_ex",
+        "grade": "EX",
+        "rarity": "LEGENDARY",
+        "refinable": true,
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "station_mana": 1280,
+        "processing_ticks": 1280
+      },
+      {
+        "id": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "refinable": true,
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "station_mana": 1920,
+        "processing_ticks": 1920
+      },
+      {
+        "id": "huntersgates:mana_crystal_omega",
+        "grade": "OMEGA",
+        "rarity": "MYTHICAL",
+        "refinable": false,
+        "survival_discovery_enabled": false
+      },
+      {
+        "id": "huntersgates:mana_crystal_god",
+        "grade": "GOD",
+        "rarity": "DIVINE",
+        "refinable": false,
+        "survival_discovery_enabled": false
+      }
+    ]
   }
 }

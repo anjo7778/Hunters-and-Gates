@@ -1,6 +1,7 @@
 package com.huntersandgates.monster;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.history.NativeStoryRuntime;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -25,6 +26,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -44,7 +46,8 @@ public final class NativeMonsterGateBridge {
     private record Context(MinecraftServer server, NativeMonsterIncident incident) {}
     private static final ThreadLocal<Deque<Context>> CONTEXT = ThreadLocal.withInitial(ArrayDeque::new);
     private static final Map<MinecraftServer, LinkedHashMap<UUID, Mob>> WATCHED = new WeakHashMap<>();
-    private static final Map<MinecraftServer, LinkedHashMap<UUID, LivingDeathEvent>> DEATHS = new WeakHashMap<>();
+    private record PendingDeath(LivingDeathEvent event, NativeStoryRuntime.PendingDeath story) {}
+    private static final Map<MinecraftServer, LinkedHashMap<UUID, PendingDeath>> DEATHS = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, Long>> REINFORCEMENT = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, LinkedHashMap<UUID, Mob>>> LOADED_THREATS = new WeakHashMap<>();
     private NativeMonsterGateBridge() {}
@@ -123,17 +126,29 @@ public final class NativeMonsterGateBridge {
     public static void deathPending(LivingDeathEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !escaped(event.getEntity())) return;
         var deaths = DEATHS.computeIfAbsent(level.getServer(), ignored -> new LinkedHashMap<>());
-        if (deaths.size() < WATCH_LIMIT) deaths.put(event.getEntity().getUUID(), event);
+        if (deaths.size() < WATCH_LIMIT) {
+            NativeStoryRuntime.PendingDeath story = null;
+            if (level.dimension() == Level.OVERWORLD && level.getServer().isSameThread() &&
+                    event.getEntity() instanceof Mob mob && !firstParty(mob) &&
+                    event.getSource().getEntity() instanceof ServerPlayer actor && actor.level() == level &&
+                    net.neoforged.fml.ModList.get().isLoaded("hunter_society")) {
+                story = NativeStoryRuntime.prepare(actor, mob.getPersistentData().getUUID(INCIDENT), mob.getUUID());
+            }
+            deaths.put(event.getEntity().getUUID(), new PendingDeath(event, story));
+        }
     }
     public static void tick(MinecraftServer server) {
         if (server.overworld() == null || !server.isSameThread()) return;
         var deaths = DEATHS.get(server);
         if (deaths != null) for (int work = 0; work < WORK_PER_TICK && !deaths.isEmpty(); work++) {
-            var entry = deaths.pollFirstEntry(); var event = entry.getValue();
+            var entry = deaths.pollFirstEntry(); var pending = entry.getValue(); var event = pending.event();
             // Read the final cancellation state after all event subscribers have run.
             if (!event.isCanceled() && event.getEntity().isDeadOrDying()
-                    && event.getEntity().level() instanceof ServerLevel level)
+                    && event.getEntity().level() instanceof ServerLevel level) {
                 confirmedDeath(level, (Mob) event.getEntity());
+                // The native casualty ledger, not this event alone, proves completion.
+                if (pending.story() != null) NativeStoryRuntime.confirmed(server, pending.story());
+            }
         }
         var watched = WATCHED.get(server);
         if (watched == null || server.overworld().getGameTime() % 20 != 0) return;

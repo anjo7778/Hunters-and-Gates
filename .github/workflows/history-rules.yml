@@ -1,0 +1,54 @@
+name: Phase 3.17 history rules
+on:
+  push:
+    branches: ['development/phase-3.17-world-history']
+  pull_request:
+    paths:
+      - 'addon/src/main/java/com/huntersandgates/history/**'
+      - 'tools/history-smoke/**'
+      - '.github/workflows/history-rules.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: history-rules-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  history-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and exercise independent history models
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=addon/src/main/java/com/huntersandgates/history
+          out="$(mktemp -d)"
+          javac --release 21 -d "$out" \
+            "$src/WorldChronicle.java" "$src/ChronicleCodec.java" "$src/ChronicleBlockCodec.java" \
+            "$src/HistoricalLegacy.java" "$src/HistoricalRelations.java" "$src/HistoricalArcs.java" \
+            tools/history-smoke/HistoryRulesSmoke.java
+          java -cp "$out" HistoryRulesSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/HistoryArchiveView.java" tools/history-smoke/HistoryArchiveSmoke.java
+          java -cp "$out" HistoryArchiveSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleBlockSmoke.java
+          java -cp "$out" ChronicleBlockSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleCapacitySmoke.java
+          java -Xmx512m -cp "$out" ChronicleCapacitySmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleMigrationSmoke.java
+          java -cp "$out" ChronicleMigrationSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/StoryDefense.java" tools/history-smoke/StoryDefenseSmoke.java
+          java -cp "$out" StoryDefenseSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/AwakeningHistorySource.java" "$src/GuildHistorySource.java" tools/history-smoke/HistoryIntegrationSmoke.java
+          java -cp "$out" HistoryIntegrationSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/RegionalEraSmoke.java
+          java -cp "$out" RegionalEraSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/GuildPolitics.java" "$src/StoryObjectives.java" tools/history-smoke/LastTwoSmoke.java
+          java -cp "$out" LastTwoSmoke

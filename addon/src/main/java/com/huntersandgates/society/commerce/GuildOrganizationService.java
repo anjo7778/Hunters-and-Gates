@@ -57,7 +57,9 @@ public final class GuildOrganizationService {
         Organization org=state.organizations.get(guildId);
         if(org==null){if(state.organizations.size()>=MAX_GUILDS)return;org=new Organization(guildId);state.organizations.put(guildId,org);}
         if(cycle<=org.lastCycle)return;
-        if(!Objects.equals(org.observedOwner,guild.ownerUUID)){
+        UUID priorLeader = org.leader;
+        boolean sameNativeOwner = Objects.equals(org.observedOwner, guild.ownerUUID);
+        if(!sameNativeOwner){
             org.observedOwner=guild.ownerUUID;org.leader=null;org.challenger=null;org.resolveChallenge=-1;
         }
         List<SocietyHunterProfile> members=members(guild,data);
@@ -80,6 +82,11 @@ public final class GuildOrganizationService {
         }
         for(Branch branch:org.branches.values())workBranch(server,data,commerce,guild,branch,cycle);
         org.lastCycle=cycle;commerce.changed();data.setDirty();guilds.markDirty();
+        if (org.leader != null && data.getProfile(guildId) != null)
+            com.huntersandgates.history.NativeChronicleRuntime.observeGuild(server, data, guildId, cycle);
+        if (sameNativeOwner && priorLeader != null && org.leader != null && !priorLeader.equals(org.leader))
+            com.huntersandgates.history.NativeChronicleRuntime.guildSuccession(
+                    server, data, guild.id, priorLeader, org.leader, cycle);
     }
 
     /** Read-only identity for civic policy; a synthetic native owner UUID is never mistaken for a hunter. */
@@ -213,12 +220,28 @@ public final class GuildOrganizationService {
         if(guild.hunters.size()>=50||branch.lastOfferCycle>=0&&cycle-branch.lastOfferCycle<7||cycle>Long.MAX_VALUE-12)return;
         var profile=data.getProfile(guild.id);if(profile!=null&&guild.hunters.size()>=Math.max(8,profile.targetRosterSize))return;
         var candidates=commerce.pendingHunters.isEmpty()?data.allHunterProfiles().stream().map(p->p.hunterId).sorted().limit(CommerceState.MAX_ACTORS).toList():commerce.pendingHunters;
+        // Inspect only the already committed funded regional-office offers, not private native
+        // negotiations or hypothetical candidates. No extra money or contract is created.
+        var competing = new java.util.HashMap<UUID,java.util.List<UUID>>();
+        var alliedPeers = new java.util.HashMap<UUID,Boolean>();
+        if (com.huntersandgates.history.NativeChronicleRuntime.configured(server).isPresent())
+            for (UUID owned : commerce.organizations.ownedOffers) {
+                var offer = data.getHunterRecruitmentOffer(owned);
+                if (offer == null || !offer.isOpen() || offer.expiresCycle < cycle || guild.id.equals(offer.guildId)) continue;
+                var other = commerce.organizations.organization(offer.guildId);
+                if (other == null || other.branches().stream().noneMatch(b -> b.funded() && b.country == branch.country && owned.equals(b.offerId()))) continue;
+                var peers = competing.computeIfAbsent(offer.hunterId, ignored -> new java.util.ArrayList<>());
+                if (peers.size() < 4 && !peers.contains(offer.guildId)) peers.add(offer.guildId);
+            }
         for(int visited=0;visited<Math.min(64,candidates.size());visited++){
             if(branch.candidateCursor>=candidates.size())branch.candidateCursor=0;
             var candidate=data.getHunterProfile(candidates.get(branch.candidateCursor++));
             if(candidate==null||candidate.canonical||!candidate.isFreeAgent()||!candidate.isAvailable()||candidate.retirementRequested)continue;
             var citizen=countries.citizen(candidate.hunterId);
             if(citizen==null||!citizen.active()||citizen.residence()!=branch.country||data.findOpenRecruitmentOffer(guild.id,candidate.hunterId)!=null)continue;
+            var rivals = competing.getOrDefault(candidate.hunterId, java.util.List.of());
+            if (rivals.stream().anyMatch(other -> alliedPeers.computeIfAbsent(other,
+                    id -> com.huntersandgates.history.NativeGuildPolitics.allied(server,data,guild.id,id)))) continue;
             long signing=Math.clamp(FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
             long salary=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,data);
             if(salary<1||salary>CommerceState.MAX_PRICE||!GuildTreasuryManager.canSpend(guild,signing,data)
@@ -232,7 +255,9 @@ public final class GuildOrganizationService {
             offer.status=HunterRecruitmentOfferStatus.THINKING;offer.lastAction="regional_office_offer";
             offer.addHistory("Paid regional office offered a native contract in "+countries.country(branch.country).name());
             data.putHunterRecruitmentOffer(offer);commerce.organizations.ownedOffers.add(offer.id);
-            branch.offer=offer.id;branch.lastOfferCycle=cycle;branch.outcome="Funded native offer: "+candidate.name;return;
+            branch.offer=offer.id;branch.lastOfferCycle=cycle;branch.outcome="Funded native offer: "+candidate.name;
+            for (UUID other : rivals) com.huntersandgates.history.NativeGuildPolitics.contest(server,data,guild.id,other,cycle);
+            return;
         }
         branch.outcome="Office operating; seeking eligible local recruits";
     }

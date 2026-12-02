@@ -16,6 +16,7 @@ public final class NativeSocietyMonsterClientProbe {
     private static boolean reported,shown;
     private NativeSocietyMonsterClientProbe() {}
     public static String rowId() { return "outbreak-" + incident; }
+    public static UUID incidentId() { return incident; }
     public static Map<String,Object> evidence() { return Map.of("native_escape_observed",reported,"public_association_card_rendered",shown); }
     public static void prepare(ServerPlayer player) {
         incident=UUID.randomUUID();

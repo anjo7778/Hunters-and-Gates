@@ -123,6 +123,10 @@ public final class LifeService {
                 active, dead, country, routine(profile, person));
         if (!active) return;
         state.registerInstructor(profile.hunterId);
+        if (country >= 0 && person.career() == Career.INSTRUCTOR &&
+                state.academies().stream().anyMatch(a -> a.country() == country && a.instructors().contains(profile.hunterId)))
+            com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, data, country, cycle,
+                    com.huntersandgates.history.WorldChronicle.Kind.ACADEMY_STAFFED_OBSERVED);
         if (person.mentor() != null) {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());
             Person biography = state.person(person.mentor());
@@ -145,7 +149,11 @@ public final class LifeService {
         if (rawIdle(profile) && state.relationshipsEnabled()) socialVisit(server, data, state, profile, cycle);
         if (person.predecessor() == null && !person.canonical()) {
             for (UUID previous : state.candidatePredecessors(country, person.specialty())) {
-                if (state.succession(previous, profile.hunterId, cycle)) break;
+                if (state.succession(previous, profile.hunterId, cycle)) {
+                    com.huntersandgates.history.NativeChronicleRuntime.professionalSuccession(
+                            server, data, previous, profile.hunterId, country, cycle);
+                    break;
+                }
             }
         }
     }
@@ -234,6 +242,8 @@ public final class LifeService {
                     activity == Activity.TRAINING ? "native_training" : "native_raid", sequence);
         }
         if (state.changes() != changes) data.setDirty();
+        if (activity == Activity.RAID_SUCCESS)
+            com.huntersandgates.history.NativeGuildPolitics.sharedSuccess(server,data,actual,before,cycle);
     }
     public static Map<UUID, OutcomeCounters> counters(HunterSocietySavedData data, Iterable<UUID> participants) {
         Map<UUID, OutcomeCounters> result = new java.util.LinkedHashMap<>();

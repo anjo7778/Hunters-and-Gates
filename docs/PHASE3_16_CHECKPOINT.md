@@ -1403,6 +1403,72 @@ justify it.
   performance, Phase 6 content and original equipment inventions
   remain open. No main merge, published release or Test Studio activation.
 
+## Forty-fourth slice: earned iron and diamond armor reserve variants (3.16.4/6)
+
+- Expand the four reviewed iron armor recipes to matching vanilla diamond
+  armor, and support Ordinary/Masterwork/Signature craftsmanship for each
+  exact recipe. The original native recipe consumes 8/7/5/4 appropriate
+  ingots or diamonds for chest/legs/head/feet. Enhanced orders consume
+  two/four additional compatible units and two/four extra paid work days,
+  granting 15%/25% extra maximum durability using the existing shared
+  policy. At most twelve real primary-material lots are reserved. No
+  new attack, protection, rarity or registry-item definitions.
+- Retain the old ordinary iron order and save representations. Other
+  reviewed recipes persist the exact item/recipe, quality, enhanced
+  base durability and all material reservations. Decode strictly and
+  reject unsupported recipes, incorrect quality-specific labor or totals,
+  wrong-owner/duplicate stock and signatures lacking exact learned
+  design evidence. Existing material custody, capacity, refund and
+  one-time product/payment settlement remain authoritative.
+- New armor reserves fill absent owned slots. Automatic diamond upgrades
+  consider already complete four-slot reserves and actually owned local
+  diamond stock only. An occupied slot permits a diamond replacement
+  reserve only when all corresponding owned armor is ordinary unmodified
+  local unequipped iron. Unknown, damaged, custom, enchanted, other-tier,
+  nonlocal or funded/in-transit armor blocks that upgrade. Never overwrite
+  the old item or debit it as a recipe ingredient. Ordinary iron may
+  become surplus after actual diamond delivery and follow existing
+  resale. Protect custom and unknown locally stored armor from automatic
+  reserve cleanup. Fill missing slots first and purchase only ordinary
+  iron for missing-slot procurement; no speculative diamond purchases
+  for armor upgrades. Quote actual local providers and select the
+  highest affordable earned quality within the reviewed stock/tier.
+- Completed paid NPC armor masterworks contribute to the same shared
+  design ledger as player commissions, keyed to the exact smith, recipe,
+  and item. Three distinct completed masterworks on different native days
+  earn a signature; signature production itself grants no further study.
+  The existing 60-work-day/85-reputation master qualification applies.
+- Actual Java 21 execution: 480,000 randomized armor-tier/quality
+  allocation scenarios and 480,000 associated qualification and budget
+  checks passed, plus malformed/duplicate, full-capacity and reserve
+  boundaries. Recompiled the helper sources and reran all 400,000
+  original armor allocation and 100,000 funding scenarios successfully.
+  Exact tested helper blob `7c29d65b73ec5140b356cf6efc5d03afcfc7aa2b`
+  matches the committed source. Added JUnit regressions and a native
+  fixture for actual purchased ordinary iron armor and split diamond
+  stock, named-armor protection, frozen enhanced orders, three
+  completed masterwork design receipts followed by one signature,
+  conserved materials, payment, and repeat-order refusal. Historical
+  qualification inputs are controlled fixture evidence, not live
+  verification of sixty gameplay days. Full Gradle compilation and
+  the Minecraft fixtures have not run.
+- Native armor ownership audit remains a blocker to live equipping:
+  the pinned profile symbol inventory exposes main/off-hand weapons
+  and aggregate equipment fields, not authoritative per-armor-slot
+  identities. Existing CommerceEquipmentMixin captures native
+  equipIfDifferent/clearHands only for MAINHAND; presence hooks capture
+  that same weapon view at native save/discard. Native temporary armor
+  sessions also require review. Before adding worn-armor integration,
+  obtain exact pinned native bytecode for equip, transformation,
+  sheathing, save/rejoin, death/drop, replacement and managed discard;
+  demonstrate exclusive per-slot custody, correct native durability and
+  no duplicated item/drop or restoration of stale armor. Do not infer
+  safe armor lifecycle from the current symbol inventory alone.
+  These new armor variants remain warehouse-owned reserves, not worn
+  combat equipment. Ammo consumption, full native armor lifecycle,
+  Phase 6 content, profession-specific invention and broad native
+  acceptance remain open. No main merge, release or active pack change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

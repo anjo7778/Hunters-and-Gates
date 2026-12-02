@@ -740,7 +740,7 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "930a5c6e5a8076593f148d0a0ec359ae58019ea843a9a6d4a14bc27ffe26390a",
+      "sha256": "0d153209afef0a5c3ca2ec2164d39bf68e1aba6ee99b153436116fcc33769b4e",
       "modifications": [],
       "purpose": "English device and medical stretcher names and emergency audio subtitle."
     },
@@ -857,7 +857,7 @@
       "license_verified": true,
       "attribution": "Original synthesized audio, no sampled recording or third-party sound incorporated.",
       "path": "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg",
-      "sha256": "64461ec571c3f3a1faee29c4aaac793dd30bd29a499765c8ce30d643b616c2e1",
+      "sha256": "b4b9e3d3f0ef7285ae395289c79c9471b2a69e69465c79f2ebc91a4ea6a6a3c9",
       "modifications": [],
       "purpose": "Spatial emergency warning for actual player medical road journeys."
     }

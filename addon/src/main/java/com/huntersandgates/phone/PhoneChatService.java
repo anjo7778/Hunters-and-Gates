@@ -154,8 +154,11 @@ public final class PhoneChatService {
         var services=SocietyServices.state(viewer.server);
         return services==null?0:update(viewer,services,before.get()).answered();
     }
-    static PhoneChat.View open(ServerPlayer viewer){
+    public static PhoneChat.View open(ServerPlayer viewer){
         CountryServer.requireThread(viewer.server);invalidate(viewer);
+        if(!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
+                ||!(SmartphoneItem.ownedBy(viewer.getMainHandItem(),viewer)||SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer)))
+            return PhoneChat.unavailable("Hold your own smartphone to open private messages.");
         var services=SocietyServices.state(viewer.server);var before=read(viewer);
         if(services==null||before.isEmpty())return PhoneChat.unavailable("Message records unavailable; preserved saved data was not replaced.");
         return snapshot(viewer,services,update(viewer,services,before.get()).state(),true,"Known Hunters may follow up after a real conversation. Replies wait for availability. Reopen to refresh.");

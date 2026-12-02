@@ -13,6 +13,14 @@ import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.GuildOrganizationService;
 import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.phone.PhoneChat;
+import com.huntersandgates.phone.PhoneChatService;
+import com.huntersandgates.phone.PhoneItems;
+import com.huntersandgates.phone.SmartphoneItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import com.nexshey.huntersociety.data.GuildMemberGrade;
 import com.nexshey.huntersociety.data.GuildStrategy;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -48,6 +56,55 @@ import net.solocraft.guild.GuildSavedData;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyGuildGameTests {
     private static final String BATCH="huntersgates_society_guilds";
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void nativeGuildLeaderInvitesOnlyEligibleKnownPlayer(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var viewer=TestHunters.awakened(helper)){
+            var guild=f.guild(null,"Phone recruiting master");
+            var leader=f.member(guild,"Phone recruiting master",GuildMemberGrade.GUILD_MASTER,5);
+            f.reconcile(guild,0);
+            helper.assertTrue(leader.hunterId.equals(GuildOrganizationService.leaderId(f.server,guild.id)),
+                    "The invitation comes from the real reconciled NPC master");
+            UUID player=viewer.player.getUUID();var services=SocietyServices.state(f.server);
+            var capital=f.countries.country(0).cities().getFirst();
+            f.countries.enroll(player,true,"",capital.x(),capital.z(),true,null,f.cycle);
+            f.countries.enroll(leader.hunterId,false,"",capital.x(),capital.z(),true,guild.id,f.cycle);
+            var account=new SocietyPlayerProfile(player);account.soloGateClears=1;
+            f.data.putPlayerProfile(account);f.players.add(account);
+            services.civic().observe(player,true,"Disclosed player",0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle);
+            services.civic().observe(leader.hunterId,false,leader.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle);
+            helper.assertTrue(services.life().playerConversation(leader.hunterId,player,f.cycle),
+                    "Fixture supplies an actual native conversation checkpoint, not a fabricated phone contact");
+            var phone=new ItemStack(PhoneItems.SMARTPHONE.get());
+            viewer.player.setItemSlot(EquipmentSlot.MAINHAND,phone);
+            phone.getItem().use(viewer.player.level(),viewer.player,InteractionHand.MAIN_HAND);
+            helper.assertTrue(SmartphoneItem.ownedBy(viewer.player.getMainHandItem(),viewer.player),"The authenticated phone is bound by actual item use");
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream().noneMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION),
+                    "No same-day interview invitation is fabricated");
+            services.civic().conceal(leader.hunterId,true);
+            long day=f.data.nextSimulationCycle();
+            helper.assertTrue(day>f.cycle&&PhoneChatService.open(viewer.player).messages().stream().noneMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION),
+                    "A concealed master cannot generate an incoming invitation");
+            services.civic().conceal(leader.hunterId,false);
+            var invitation=PhoneChatService.open(viewer.player);
+            helper.assertTrue(invitation.messages().stream().anyMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION
+                    &&m.status()==PhoneChat.Status.INVITED&&m.reply().contains(guild.name)),
+                    "The real unfilled NPC guild issues a private invitation on the next native day");
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream()
+                    .filter(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION).count()==1,
+                    "Refreshing does not repeat the incoming encounter invitation");
+            helper.assertTrue(account.guildId==null,"The invitation itself never changes actual native membership");
+            account.guildId=guild.id;f.data.setDirty();
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream().anyMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION
+                    &&m.status()==PhoneChat.Status.UNAVAILABLE),
+                    "An independently changed native guild membership invalidates the outstanding interview");
+            account.guildId=null;f.data.setDirty();
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream().noneMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION
+                    &&m.status()==PhoneChat.Status.INVITED),"Invalidated invitations do not revive on the same encounter");
+        }
+        helper.succeed();
+    }
+
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
     public static void canonicalLeaderIsPreservedThenDeadMasterGetsOneStableNativeSuccessor(GameTestHelper helper)throws Exception{

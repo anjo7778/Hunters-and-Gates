@@ -1,0 +1,56 @@
+# Manhwa immersion basics — isolated development lane
+
+Requested 2026-12-02. Extend the existing original-world project with recognizable
+Solo Leveling roles, props and basic interactions. Do not expand into a full
+police/military simulator or create competing population, Gate, economy, power,
+progression or transport owners. Agriculture/food/hunger is deferred until the
+current Phase 4 work is accepted. No pack activation or dependency changes in
+this initial commit.
+
+| Work | Minimal acceptance |
+| --- | --- |
+| Conventional weapon immunity | Zero damage to magical beasts regardless of rank or the shooter's awakening; audit every native and optional damage path. Conventional firearms remain useful against appropriate ordinary targets. Awakened human durability is a separate undecided rule. |
+| Police / military | Automatically generated personnel, uniforms and conventional equipment; local patrol, Gate cordon, evacuation, basic incident response. In desperation an NPC may try ineffective weapons; no forced damage, stun or aggro. Awakened personnel retain jobs and use their own eligible abilities. |
+| Association | Use existing nine departments, actual staff and available responders. Provide visible employees, investigators, inspectors, security and assessment equipment. No invented duplicate roster. |
+| Gate workforce | Reuse native extraction, raid and item owners for miners, collectors and porters, with actual rewards and safe access; simple work animations and clothing. |
+| Civic presentation | Medical staff, reporters, civilian reactions, physical licenses, uniforms, signs, Gate countdown/alerts, guild branding, modern clothing and optional basic merchandise derived from actual public records. |
+| World props | Police stations, military bases, hospitals, labs, resource warehouses and news offices use the shared generated facility placement pipeline; no manual player building required. |
+| Distinctive mechanics | Explicit mana perception bounds; false-ranker concealment; era-dependent scanner limits; Gate resource distinction; optional rare fictional Eternal Slumber condition and specialized treatment. No general disease simulation. |
+| Integration trials | Official TaCZ 1.2.0-hotfix NeoForge 1.21.1 and WH NPCs 1.0.2; preserve existing Epic Fight and appearance rules. Refurbished Furniture remains planned; Sound Physics optional; inspect SmartBrainLib only if needed. Do not add Recruits, Easy NPC or PlayerRevive by default. |
+
+## Initial implementation in this branch
+
+- Introduces explicit entity and damage-type tags, using first-party colony guard/core,
+  two verified native SLR goblin registry handles and the existing native escaped-mob
+  UUID provenance. Does not classify ordinary humans or all vanilla/SLR mobs by namespace.
+- Adds a cancellable server incoming-damage listener for tagged conventional sources.
+  The tag contains the four optional TaCZ bullet types; the projectile tag contains
+  the optional TaCZ bullet entity. Absent TaCZ must remain safe.
+- Registers a guarded optional pre-hit listener using the inspected official TaCZ
+  API, not a required runtime dependency. It rejects a classified target before
+  the gun code applies its direct ignition, hit damage and direct-hit effects.
+  Source references: [official release](https://github.com/MCModderAnchor/TACZ/releases/tag/1.2.0-hotfix-neoforge-mc1.21.1),
+  [pre-hit event](https://github.com/MCModderAnchor/TACZ/blob/1.2.0-hotfix-neoforge-mc1.21.1/src/main/java/com/tacz/guns/api/event/common/EntityHurtByGunEvent.java),
+  [bullet implementation](https://github.com/MCModderAnchor/TACZ/blob/1.2.0-hotfix-neoforge-mc1.21.1/src/main/java/com/tacz/guns/entity/EntityKineticBullet.java),
+  [damage registry](https://github.com/MCModderAnchor/TACZ/blob/1.2.0-hotfix-neoforge-mc1.21.1/src/main/java/com/tacz/guns/init/ModDamageTypes.java).
+- Adds a native GameTest using a test-only damage type to exercise cancellation,
+  unclassified targets and the native magic source; the fixture is not a live
+  firearm test.
+
+## Remaining before accepting the damage rule
+
+Audit exact native dungeon/monster registry and additional-mod roster, ordinary
+melee/projectile/explosive paths versus legitimate awakened weapon and magic
+attacks, splash/secondary effects and multipart hit behavior. Verify actual TaCZ
+shots on the exact pinned build, including altered damage source, both bullet
+damage components, ignition and explosions (including shots into nearby blocks),
+and ordinary target/awakened attacker controls. Inspect any unclassified paths
+rather than globally disabling vanilla damage or native skill damage.
+Compile and run native tests with and without optional Society/other mods;
+test a disposable live pack with the firearm/NPC/animation combination before
+promotion. The initial code is development-only; no in-game results are claimed.
+
+Preserve the current Phase 4 and all concurrent lanes; use a separate branch,
+review shared identities and facility contracts before merging, and do not
+change the active pack lock until exact-source compatibility and delivery gates
+pass. All other rows remain implementation work, not completed features.

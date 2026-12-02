@@ -116,6 +116,66 @@ public final class UniqueAegisService {
             return Result.UNAVAILABLE;
         }
     }
+    /**
+     * Trusted server custody boundary. The caller must authenticate both stable
+     * owners and provide the actual sole held/escrow slot, not an item preview.
+     * A transition always rotates the world token and never shortens cooldown.
+     */
+    public static Result rotateCustody(MinecraftServer server,UUID from,UUID to,ArtifactActivation.Access slot){
+        if(server==null||!server.isSameThread()||from==null||to==null||slot==null)return Result.INELIGIBLE;
+        var ledger=UniqueAegisLedger.get(server);var claim=ledger.current().orElse(null);
+        var before=slot.read().copy();
+        if(!authorized(claim,from,before))return Result.INELIGIBLE;
+        var next=ledger.transition(claim,to,claim.readyAt()).orElse(null);
+        if(next==null)return Result.UNAVAILABLE;
+        try{
+            var after=stamp(before,next);
+            if(slot.replace(before,after)&&ItemStack.matches(slot.read(),after))return Result.ACTIVATED;
+            if(ItemStack.matches(slot.read(),before))ledger.rollbackTransition(next,claim);
+            return Result.SLOT_CHANGED;
+        }catch(RuntimeException failure){
+            LogUtils.getLogger().error("Unique Aegis custody transition failed; retaining authoritative reservation",failure);
+            return Result.UNAVAILABLE;
+        }
+    }
+    public static Result activateNpc(net.minecraft.world.entity.LivingEntity actor,UUID owner,ArtifactActivation.Access slot,
+                                     java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> authorizedActor){
+        if(!npcEligible(actor,authorizedActor)||owner==null||slot==null||actor.hasEffect(MobEffects.ABSORPTION)
+                ||actor.getAbsorptionAmount()>0)return Result.INELIGIBLE;
+        var server=actor.getServer();var ledger=UniqueAegisLedger.get(server);var claim=ledger.current().orElse(null);
+        var before=slot.read().copy();long tick=server.overworld().getGameTime();
+        if(!authorized(claim,owner,before))return Result.INELIGIBLE;
+        if(tick<claim.readyAt())return Result.COOLDOWN;
+        if(tick<0||tick>Long.MAX_VALUE-COOLDOWN)return Result.UNAVAILABLE;
+        var next=ledger.transition(claim,owner,tick+COOLDOWN).orElse(null);
+        if(next==null)return Result.UNAVAILABLE;
+        try{
+            var after=stamp(before,next);
+            if(!slot.replace(before,after)||!ItemStack.matches(slot.read(),after)){
+                if(ItemStack.matches(slot.read(),before))ledger.rollbackTransition(next,claim);
+                return Result.SLOT_CHANGED;
+            }
+            if(!npcEligible(actor,authorizedActor)||actor.hasEffect(MobEffects.ABSORPTION)||actor.getAbsorptionAmount()>0
+                    ||!actor.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,DURATION,AMPLIFIER))){
+                if(slot.replace(after,before)&&ItemStack.matches(slot.read(),before))ledger.rollbackTransition(next,claim);
+                return Result.EFFECT_REJECTED;
+            }
+            return Result.ACTIVATED;
+        }catch(RuntimeException failure){
+            LogUtils.getLogger().error("Unique NPC Aegis activation failed; retaining new token",failure);
+            return Result.UNAVAILABLE;
+        }
+    }
+    private static boolean npcEligible(net.minecraft.world.entity.LivingEntity actor,
+            java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> authorizedActor){
+        return actor!=null&&!(actor instanceof net.minecraft.world.entity.player.Player)&&actor.isAlive()&&!actor.isRemoved()
+            &&actor.level() instanceof net.minecraft.server.level.ServerLevel level&&level.getServer().isSameThread()
+            &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor)
+            &&!com.huntersandgates.tournament.TournamentService.protectedEntity(actor)
+            &&!com.huntersandgates.platform.PowerOperations.suppressed(actor)
+            &&!com.huntersandgates.platform.PowerOperations.phasing(actor)
+            &&authorizedActor!=null&&authorizedActor.test(actor);
+    }
     private static boolean nearby(ServerPlayer owner,ServerPlayer recipient){
         return survival(owner)&&survival(recipient)&&owner!=recipient&&owner.getServer()==recipient.getServer()
             &&owner.serverLevel()==recipient.serverLevel()&&owner.distanceToSqr(recipient)<=64;

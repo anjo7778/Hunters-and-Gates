@@ -262,6 +262,7 @@ public final class NpcArtifactUse {
             long now=server.overworld().getGameTime();
             if(now<0)return false;
             LivingEntity target=safeIdle?null:NpcArtifactCombat.target(hunter);
+            if(target!=null&&NpcAegisEscrow.activate(hunter,data,state,profile,target,now))return true;
             java.util.List<HunterEntity> nearby=null;
             java.util.List<LivingEntity> summons=null;
             Choice choice=null;

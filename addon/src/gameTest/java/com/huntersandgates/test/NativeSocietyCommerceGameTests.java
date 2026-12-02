@@ -1639,6 +1639,69 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void authenticUniqueAegisAuctionTransfersLedgerAndNpcWardWithoutSecondOriginal(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.awakened(helper)){
+            var storage=f.server.overworld().getDataStorage();
+            var prior=com.huntersandgates.equipment.UniqueAegisLedger.get(f.server);
+            var ledger=new com.huntersandgates.equipment.UniqueAegisLedger();
+            storage.set(com.huntersandgates.equipment.UniqueAegisLedger.NAME,ledger);
+            try{
+                seller.state().golds=1000;
+                var core=com.huntersandgates.equipment.AegisGameTestDiscoveryFixture.seed(seller.player);
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(com.huntersandgates.equipment.ArtifactContent.AEGIS_FRAME.get()));
+                seller.player.setItemSlot(EquipmentSlot.OFFHAND,core);
+                helper.assertTrue(com.huntersandgates.equipment.UniqueAegisService.awaken(seller.player,net.minecraft.world.InteractionHand.MAIN_HAND)
+                    ==com.huntersandgates.equipment.ArtifactActivation.Result.ACTIVATED,"Authentic fixture core and real frame produce the sole lineage");
+                var original=seller.player.getMainHandItem().copy();var initial=ledger.current().orElseThrow();
+                helper.assertTrue(!CommerceService.openAuction(seller.player,f.data,f.state,20,1).ok(),"Ordinary unique appraisal remains unavailable");
+                var opened=CommerceService.openAegisAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok()&&seller.player.getMainHandItem().isEmpty(),"Explicit unique custody removes actual original from hand");
+                var lot=f.state.lot(opened.id());
+                var escrow=ledger.current().orElseThrow();
+                helper.assertTrue(lot.uniqueAegis&&escrow.identity().equals(initial.identity())&&!escrow.token().equals(initial.token())
+                    &&!com.huntersandgates.equipment.UniqueAegisService.authorized(escrow,seller.player.getUUID(),original),
+                    "Even the former owner's copied physical token is invalidated when escrow opens");
+                var buyer=f.hunter("Unique relic buyer",1000);
+                helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,20).ok()
+                    &&buyer.marketGold==980,"Real funded native bid");
+                for(int i=0;i<64&&lot.status==CommerceState.LotStatus.AUCTION;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+                var current=ledger.current().orElseThrow();
+                helper.assertTrue(lot.status==CommerceState.LotStatus.STORED&&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                    &&lot.uniqueLastPaid==20&&current.owner().equals(buyer.hunterId)&&current.identity().equals(initial.identity())
+                    &&!current.token().equals(escrow.token())
+                    &&com.huntersandgates.equipment.UniqueAegisService.authorized(current,buyer.hunterId,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                    &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                    &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                    "Settlement rotates to stable NPC identity and pays the real seller once");
+                var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setHealth(1);
+                var foe=EntityType.HUSK.create(helper.getLevel());helper.assertTrue(foe!=null,"Native hostile fixture");
+                try{
+                    foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                    helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded hostile");
+                    hunter.setTarget(foe);
+                    helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                        &&hunter.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION)
+                        &&lot.accessorySlot.equals("necklace")&&lot.status==CommerceState.LotStatus.STORED,
+                        "NPC uses real renewable unique ward without minting a second item");
+                    var used=ledger.current().orElseThrow();
+                    helper.assertTrue(used.revision()==current.revision()+1&&used.readyAt()==f.server.overworld().getGameTime()
+                        +com.huntersandgates.equipment.UniqueAegisService.COOLDOWN
+                        &&!used.token().equals(current.token()),"Global unique deadline and rotating token are authoritative");
+                    hunter.removeEffect(net.minecraft.world.effect.MobEffects.ABSORPTION);hunter.setAbsorptionAmount(0);
+                    helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No repeat before world cooldown");
+                    var saved=CommerceState.fromTag(f.state.toTag()).lot(lot.id);
+                    var restored=com.huntersandgates.equipment.UniqueAegisLedger.load(
+                        ledger.save(new CompoundTag(),f.server.registryAccess()),f.server.registryAccess());
+                    helper.assertTrue(saved.uniqueAegis&&saved.stack.equals(lot.stack)&&saved.owner.equals(lot.owner)
+                        &&com.huntersandgates.equipment.UniqueAegisService.authorized(restored.current().orElseThrow(),buyer.hunterId,
+                            ItemStack.parseOptional(f.server.registryAccess(),saved.stack)),"Exact unique custody and deadline round trip");
+                }finally{foe.discard();}
+            }finally{storage.set(com.huntersandgates.equipment.UniqueAegisLedger.NAME,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

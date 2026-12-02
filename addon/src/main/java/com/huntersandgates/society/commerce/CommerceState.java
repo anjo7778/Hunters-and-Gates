@@ -65,6 +65,9 @@ public final class CommerceState {
         public RegionalFreightRouting.Transit freight;
         public RefiningJob refining;
         public UUID refiningFor;
+        /** Explicit ledger-backed unique custody; ordinary appraisal stays unavailable. */
+        public boolean uniqueAegis;
+        public long uniqueLastPaid;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
@@ -286,6 +289,7 @@ public final class CommerceState {
                 tag.put("refining",work);
             }
             if(lot.refiningFor!=null)tag.putUUID("refining_for",lot.refiningFor);
+            if(lot.uniqueAegis){tag.putBoolean("unique_aegis",true);tag.putLong("unique_last_paid",lot.uniqueLastPaid);}
             lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -366,6 +370,7 @@ public final class CommerceState {
             }
         var armorSlots=new java.util.HashSet<String>();
         var accessorySlots=new java.util.HashSet<String>();
+        boolean liveUnique=false;
         for (Tag entry : list(root, "lots", MAX_LOTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
@@ -436,6 +441,20 @@ public final class CommerceState {
                         ||!state.canReserveProduction(lot.refining.production())))
                     throw new IllegalArgumentException("Invalid refining evidence reservation");
             }else if(lot.refining!=null||lot.refiningFor!=null)throw new IllegalArgumentException("Unlocked lot retains refining state");
+            if(tag.contains("unique_aegis")){
+                lot.uniqueAegis=flag(tag,"unique_aegis");
+                if(!lot.uniqueAegis)throw new IllegalArgumentException("Unexpected inactive unique custody record");
+                lot.uniqueLastPaid=number(tag,"unique_last_paid",0,MAX_PRICE);
+                if(lot.equipped||lot.refining!=null||lot.refiningFor!=null
+                        ||(!lot.accessorySlot.isEmpty()&&!lot.accessorySlot.equals("necklace"))
+                        ||lot.status==LotStatus.REFINING||lot.owner.kind()==Kind.GUILD)
+                    throw new IllegalArgumentException("Invalid unique relic custody");
+                if(lot.status!=LotStatus.CLAIMED){
+                    if(liveUnique||!"huntersgates:eternal_aegis".equals(lot.stack.getString("id")))
+                        throw new IllegalArgumentException("Duplicate or invalid unique relic original");
+                    liveUnique=true;
+                }
+            }else if(tag.contains("unique_last_paid"))throw new IllegalArgumentException("Unique paid price without custody");
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
             if (lot.status != LotStatus.AUCTION && lot.bidder != null) throw new IllegalArgumentException("Closed auction retains escrow");

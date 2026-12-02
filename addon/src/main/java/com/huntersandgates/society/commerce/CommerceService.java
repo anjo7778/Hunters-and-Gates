@@ -100,6 +100,48 @@ public final class CommerceService {
             +(reviewed!=null?" Suggested regional appraisal: "+regionalSuggestion+" gold (not a guaranteed sale).":""), lot.id);
     }
 
+    /** Explicit unique listing. Never use ordinary market appraisal or generate an unissued item. */
+    public static Result openAegisAuction(ServerPlayer player,HunterSocietySavedData data,CommerceState state,long reserve,int days){
+        thread(player.server);prune(state);
+        var services=SocietyServices.state(player.server);
+        if(services==null||services.commerce()!=state||SocietyServices.nativeData(player.server)!=data
+                ||!player.isAlive()||player.isSpectator()||player.getAbilities().instabuild
+                ||com.huntersandgates.tournament.TournamentService.protectedEntity(player)
+                ||com.huntersandgates.tournament.TournamentSuppression.limited(player))
+            return fail("Unique custody is unavailable for this player.");
+        if(reserve<1||reserve>CommerceState.MAX_PRICE||days<1||days>7||state.lots.size()>=CommerceState.MAX_LOTS)
+            return fail("Choose a valid explicit reserve and 1–7 days; an auction slot must be available.");
+        Owner owner=Owner.player(player.getUUID());
+        if(!NpcAegisEscrow.identity(player.server,data,owner)
+                ||state.lots.values().stream().anyMatch(l->l.uniqueAegis&&l.status!=LotStatus.CLAIMED)
+                ||state.lots.values().stream().filter(l->l.owner.equals(owner)&&l.status==LotStatus.AUCTION).count()>=8)
+            return fail("Unique custody or auction capacity is unavailable.");
+        var original=player.getMainHandItem().copy();
+        var ledger=com.huntersandgates.equipment.UniqueAegisLedger.get(player.server);
+        if(!com.huntersandgates.equipment.UniqueAegisService.authorized(ledger.current().orElse(null),owner.id(),original)
+                ||OwnedArmor.hasViewToken(original)||encode(original,player.server).toString().length()>65_000)
+            return fail("Hold your authentic issued Eternal Aegis, not a copy or an unissued frame.");
+        long cycle=data.getSimulationCycle();
+        if(cycle<0||cycle>Long.MAX_VALUE-days)return fail("The native clock cannot open this auction.");
+        var lot=new Lot(UUID.randomUUID(),owner,encode(original,player.server),name(original),cycle);
+        lot.uniqueAegis=true;lot.stockCountry=RegionalFreightService.residence(player.server,owner);
+        startAuction(lot,reserve,days,cycle);
+        var moved=com.huntersandgates.equipment.UniqueAegisService.rotateCustody(player.server,owner.id(),owner.id(),
+            new com.huntersandgates.equipment.ArtifactActivation.Access(){
+                public ItemStack read(){return state.lots.get(lot.id)==lot?decode(lot.stack,player.server):player.getMainHandItem();}
+                public boolean replace(ItemStack expected,ItemStack replacement){
+                    if(state.lots.containsKey(lot.id)||!ItemStack.matches(player.getMainHandItem(),expected))return false;
+                    var encoded=encode(replacement,player.server);
+                    player.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+                    if(!player.getMainHandItem().isEmpty())return false;
+                    lot.stack=encoded;state.lots.put(lot.id,lot);state.changed();data.setDirty();return true;
+                }
+            });
+        return moved==com.huntersandgates.equipment.ArtifactActivation.Result.ACTIVATED
+            ?ok("Authentic Eternal Aegis placed into unique auction custody; previous tokens invalidated.",lot.id)
+            :fail("Unique custody could not be completed. Existing lineage is preserved for recovery.");
+    }
+
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
     public static Result bid(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id, long amount) {
         thread(player.server); Lot lot = state.lots.get(id);
@@ -118,6 +160,7 @@ public final class CommerceService {
         if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("Only the seller can cancel this auction.");
         if (lot.status != LotStatus.AUCTION) return fail("This auction is already closed.");
         if (lot.bidder != null) return fail("An auction with a funded bid must finish normally.");
+        if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(player.server,data,state,lot))return fail("Unique custody requires recovery.");
         lot.status = LotStatus.STORED; lot.endsCycle = data.getSimulationCycle(); state.changed(); data.setDirty();
         return ok("Auction cancelled. Claim your item from the warehouse.", lot.id);
     }
@@ -130,7 +173,12 @@ public final class CommerceService {
         if (stack.isEmpty()) return fail("The original item's registry is unavailable. Its saved data has been preserved.");
         int empty = emptySlot(player);
         if (empty < 0) return fail("Keep one inventory slot empty to claim the complete item safely.");
+        if(lot.uniqueAegis){
+            if(!NpcAegisEscrow.rotateLot(player.server,data,state,lot,lot.owner))return fail("Unique custody requires recovery.");
+            stack=decode(lot.stack,player.server);
+        }
         player.getInventory().setItem(empty, stack);
+        if(!ItemStack.matches(player.getInventory().getItem(empty),stack))return fail("Claim could not be written safely.");
         lot.stack = new CompoundTag(); lot.status = LotStatus.CLAIMED; state.changed(); data.setDirty();
         return ok("Item claimed with its original components and condition.", id);
     }
@@ -743,7 +791,10 @@ public final class CommerceService {
         if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
         var item=decode(lot.stack,server);
-        if(item.isEmpty()||EquipmentMarketValue.profile(item).isPresent()&&marketValue(item,data)<=0)
+        if(lot.uniqueAegis){
+            if(!NpcAegisEscrow.authentic(server,data,state,lot)||!NpcAegisEscrow.identity(server,data,bidder))
+                return fail("Unique lot or recipient identity cannot be authenticated.");
+        }else if(item.isEmpty()||EquipmentMarketValue.profile(item).isPresent()&&marketValue(item,data)<=0)
             return fail("The lot has no valid ordinary market appraisal.");
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
@@ -761,11 +812,15 @@ public final class CommerceService {
 
     private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if(lot.uniqueAegis&&!NpcAegisEscrow.authentic(server,data,state,lot))return;
         if (lot.bidder != null) {
-            payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
-            if (lot.owner.kind() == Kind.HUNTER) { var seller = data.getHunterProfile(lot.owner.id()); if (seller != null) seller.marketSales++; }
-            else { var seller = data.getOrCreatePlayerProfile(lot.owner.id()); seller.marketSales++; seller.marketEarnings = cappedAdd(seller.marketEarnings, lot.bid); }
-            lot.owner = lot.bidder;
+            Owner sellerOwner=lot.owner;long paid=lot.bid;
+            if(lot.uniqueAegis&&!NpcAegisEscrow.rotateLot(server,data,state,lot,lot.bidder))return;
+            lot.owner=lot.bidder;
+            if(lot.uniqueAegis)lot.uniqueLastPaid=paid;
+            payment(state,sellerOwner,paid,"Auction sale: "+trim(lot.title,72));
+            if(sellerOwner.kind()==Kind.HUNTER){var seller=data.getHunterProfile(sellerOwner.id());if(seller!=null)seller.marketSales++;}
+            else{var seller=data.getOrCreatePlayerProfile(sellerOwner.id());seller.marketSales++;seller.marketEarnings=cappedAdd(seller.marketEarnings,paid);}
             lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
@@ -791,6 +846,15 @@ public final class CommerceService {
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if(item.isEmpty())continue;
+            if(lot.uniqueAegis){
+                // The explicit asking price is a willingness-to-pay signal,
+                // not a fabricated appraisal of a world-unique item.
+                if(!NpcAegisEscrow.wantsPurchase(server,data,state,hunter,lot))continue;
+                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+                if(next>0&&next<=CommerceRules.npcBidLimit(hunter.marketGold,lot.reserve,hunter.greed)
+                        &&placeBid(server,data,state,lot,owner,next,cycle).ok())break;
+                continue;
+            }
             boolean refiningCandidate=NpcRefining.isInput(item);
             boolean armorCandidate=item.getItem() instanceof ArmorItem;
             boolean artifactCandidate=EquipmentMarketValue.profile(item)
@@ -835,6 +899,13 @@ public final class CommerceService {
             return;
         }
         if(hunter.status==HunterLifeStatus.RETIRED){NpcArtifactUse.releaseSelection(lot);return;}
+        if(lot.uniqueAegis){
+            if(NpcAegisEscrow.shouldRelist(server,data,state,hunter,lot,cycle)
+                    &&NpcAegisEscrow.rotateLot(server,data,state,lot,lot.owner)){
+                startAuction(lot,lot.uniqueLastPaid,3,cycle);state.changed();data.setDirty();
+            }
+            return;
+        }
         if(!lot.accessorySlot.isEmpty())return; // Selected original cannot be relisted.
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
@@ -908,7 +979,9 @@ public final class CommerceService {
         if(heir==null||heir.status!=HunterLifeStatus.ACTIVE||life.person(heir.hunterId)==null)return;
         var item=decode(lot.stack,server);
         var reviewed=EquipmentMarketValue.profile(item).orElse(null);
-        if(reviewed==null||reviewed.unique()||!reviewed.finishedEquipment()||marketValue(item,data)<=0)return;
+        if(lot.uniqueAegis){
+            if(!NpcAegisEscrow.rotateLot(server,data,state,lot,Owner.hunter(heir.hunterId)))return;
+        }else if(reviewed==null||reviewed.unique()||!reviewed.finishedEquipment()||marketValue(item,data)<=0)return;
         lot.owner=Owner.hunter(heir.hunterId);
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
         lot.precedingWeapon="";lot.lastActionCycle=cycle;

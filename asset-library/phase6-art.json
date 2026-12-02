@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "f200ff08714b599bd64235964461dd7edc8ba5d607da725eacdf863aab1c99e5",
+      "sha256": "270cd34eef1aa16a6ea2bcd5d4d11b53cfad7265d2b6234052336e94f5a7ec9f",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1983,6 +1983,12 @@
       "sha256": "7817b4528b3044825ec91c260e59dfa87ae845ed75e8952ce077775b23b512e4",
       "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
       "purpose": "Equipment runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/phantom_cloak.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Phantom Cloak inventory model"
     }
   ]
 }

@@ -3,10 +3,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "slrforge"
-    },
-    {
-      "type": "neoforge:item_exists",
-      "item": "slrforge:armor_lining_c"
     }
   ],
   "type": "slrforge:assembly",
@@ -15,15 +11,12 @@
       "item": "huntersgates:mithril_chestplate_blank"
     },
     {
-      "item": "huntersgates:frost_crystal"
-    },
-    {
-      "item": "slrforge:armor_lining_c"
+      "item": "huntersgates:runefrost_lining"
     }
   ],
   "tier": 3,
-  "mana": 160,
-  "time": 160,
+  "mana": 80,
+  "time": 80,
   "result": {
     "id": "huntersgates:runefrost_chestplate",
     "count": 1

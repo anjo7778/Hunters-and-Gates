@@ -255,7 +255,7 @@
       "moveset": "vanilla_sword_pending_epic_fight_validation",
       "effects": [],
       "manufacturing": {
-        "status": "native_recipe_pilot_tested",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/argentite_sword",
         "fallback": "huntersgates:argentite_sword",
         "requires_mod": "slrforge",
@@ -265,7 +265,14 @@
         "time_ticks": 100,
         "metal_count": 2,
         "metal": "huntersgates:argentite_ingot",
-        "catalysts": []
+        "catalysts": [],
+        "station": "slrforge:mana_anvil",
+        "preparation": [],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d"
+        ]
       }
     },
     {
@@ -285,7 +292,7 @@
       "moveset": "vanilla_sword_pending_epic_fight_dagger_validation",
       "effects": [],
       "manufacturing": {
-        "status": "native_recipe_pilot_tested",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/argentite_dagger",
         "fallback": "huntersgates:argentite_dagger",
         "requires_mod": "slrforge",
@@ -295,7 +302,13 @@
         "time_ticks": 70,
         "metal_count": 1,
         "metal": "huntersgates:argentite_ingot",
-        "catalysts": []
+        "catalysts": [],
+        "station": "slrforge:mana_anvil",
+        "preparation": [],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d"
+        ]
       }
     },
     {
@@ -307,7 +320,7 @@
       "effects": [],
       "moveset": "vanilla_sword_pending_epic_fight_validation",
       "manufacturing": {
-        "status": "native_recipe_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/mithril_sword",
         "fallback": "huntersgates:mithril_sword",
         "requires_mod": "slrforge",
@@ -317,7 +330,14 @@
         "time_ticks": 160,
         "metal_count": 2,
         "metal": "huntersgates:mithril_ingot",
-        "catalysts": []
+        "catalysts": [],
+        "station": "slrforge:mana_anvil",
+        "preparation": [],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c"
+        ]
       }
     },
     {
@@ -347,7 +367,7 @@
       "effects": [],
       "acquisition": "native_a_trial_trophy_catalyst_recipe_pending_verification",
       "manufacturing": {
-        "status": "native_assembly_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/corrupted_crystal",
         "fallback": "huntersgates:corrupted_crystal",
         "requires_mod": "slrforge",
@@ -360,6 +380,14 @@
           "huntersgates:orichalcum_ingot",
           "huntersgates:resonance_crystal",
           "sololeveling:mana_crystal_a"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/resonant_a_core",
+          "huntersgates:forgeworks/preparation/dragon_scale_matrix"
+        ],
+        "assembly_inputs": [
+          "huntersgates:resonant_a_core",
+          "huntersgates:dragon_scale_matrix"
         ]
       }
     },
@@ -378,7 +406,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runefrost_helmet",
         "fallback": "huntersgates:runefrost_helmet",
         "shaping": "huntersgates:forgeworks/shaping/mithril_helmet_blank",
@@ -391,7 +419,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runefrost_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_helmet_blank",
+          "huntersgates:runefrost_lining"
+        ]
       }
     },
     {
@@ -409,7 +445,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runefrost_chestplate",
         "fallback": "huntersgates:runefrost_chestplate",
         "shaping": "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
@@ -422,7 +458,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runefrost_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_chestplate_blank",
+          "huntersgates:runefrost_lining"
+        ]
       }
     },
     {
@@ -440,7 +484,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runefrost_leggings",
         "fallback": "huntersgates:runefrost_leggings",
         "shaping": "huntersgates:forgeworks/shaping/mithril_leggings_blank",
@@ -453,7 +497,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runefrost_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_leggings_blank",
+          "huntersgates:runefrost_lining"
+        ]
       }
     },
     {
@@ -471,7 +523,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runefrost_boots",
         "fallback": "huntersgates:runefrost_boots",
         "shaping": "huntersgates:forgeworks/shaping/mithril_boots_blank",
@@ -484,7 +536,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runefrost_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_boots_blank",
+          "huntersgates:runefrost_lining"
+        ]
       }
     },
     {
@@ -502,7 +562,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runeblaze_helmet",
         "fallback": "huntersgates:runeblaze_helmet",
         "shaping": "huntersgates:forgeworks/shaping/mithril_helmet_blank",
@@ -515,7 +575,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runeblaze_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_helmet_blank",
+          "huntersgates:runeblaze_lining"
+        ]
       }
     },
     {
@@ -533,7 +601,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runeblaze_chestplate",
         "fallback": "huntersgates:runeblaze_chestplate",
         "shaping": "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
@@ -546,7 +614,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runeblaze_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_chestplate_blank",
+          "huntersgates:runeblaze_lining"
+        ]
       }
     },
     {
@@ -564,7 +640,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runeblaze_leggings",
         "fallback": "huntersgates:runeblaze_leggings",
         "shaping": "huntersgates:forgeworks/shaping/mithril_leggings_blank",
@@ -577,7 +653,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runeblaze_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_leggings_blank",
+          "huntersgates:runeblaze_lining"
+        ]
       }
     },
     {
@@ -595,7 +679,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/runeblaze_boots",
         "fallback": "huntersgates:runeblaze_boots",
         "shaping": "huntersgates:forgeworks/shaping/mithril_boots_blank",
@@ -608,7 +692,15 @@
         "lining": "slrforge:armor_lining_c",
         "tier": 3,
         "mana_per_stage": 160,
-        "time_ticks_per_stage": 160
+        "time_ticks_per_stage": 160,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/runeblaze_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_boots_blank",
+          "huntersgates:runeblaze_lining"
+        ]
       }
     },
     {
@@ -625,7 +717,7 @@
       "role": "heavy",
       "repair": "huntersgates:adamantite_ingot",
       "manufacturing": {
-        "status": "native_recipe_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/adamantite_greatsword",
         "fallback": "huntersgates:adamantite_greatsword",
         "requires_mod": "slrforge",
@@ -635,7 +727,16 @@
         "time_ticks": 320,
         "metal_count": 4,
         "metal": "huntersgates:adamantite_ingot",
-        "catalysts": []
+        "catalysts": [],
+        "station": "slrforge:mana_anvil",
+        "preparation": [],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b"
+        ]
       }
     },
     {
@@ -652,7 +753,7 @@
       "role": "conductive",
       "repair": "huntersgates:orichalcum_ingot",
       "manufacturing": {
-        "status": "native_recipe_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/orichalcum_runeblade",
         "fallback": "huntersgates:orichalcum_runeblade",
         "requires_mod": "slrforge",
@@ -664,6 +765,14 @@
         "metal": "huntersgates:orichalcum_ingot",
         "catalysts": [
           "huntersgates:resonance_crystal"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_runeblade_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_runeblade_core"
         ]
       }
     },
@@ -682,7 +791,7 @@
       "repair": "huntersgates:aetherium_ingot",
       "model_reuse": "orichalcum_runeblade",
       "manufacturing": {
-        "status": "native_recipe_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/aetherium_blade",
         "fallback": "huntersgates:aetherium_blade",
         "requires_mod": "slrforge",
@@ -695,6 +804,16 @@
         "catalysts": [
           "huntersgates:resonance_crystal",
           "sololeveling:mana_crystal_s"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/aetherium_blade_focus",
+          "huntersgates:forgeworks/preparation/aetherium_blade_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_blade_core"
         ]
       }
     },
@@ -713,7 +832,7 @@
       "repair": "huntersgates:abyssium_ingot",
       "model_reuse": "adamantite_greatsword",
       "manufacturing": {
-        "status": "native_recipe_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/abyssium_reaver",
         "fallback": "huntersgates:abyssium_reaver",
         "requires_mod": "slrforge",
@@ -726,6 +845,16 @@
         "catalysts": [
           "huntersgates:corrupted_crystal",
           "sololeveling:mana_crystal_s"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/abyssium_reaver_focus",
+          "huntersgates:forgeworks/preparation/abyssium_reaver_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_reaver_core"
         ]
       }
     },
@@ -744,7 +873,7 @@
       "repair": "huntersgates:astralite_ingot",
       "model_reuse": "argentite_sword",
       "manufacturing": {
-        "status": "native_recipe_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/astralite_edge",
         "fallback": "huntersgates:astralite_edge",
         "requires_mod": "slrforge",
@@ -757,6 +886,16 @@
         "catalysts": [
           "minecraft:echo_shard",
           "sololeveling:mana_crystal_s"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/astralite_edge_focus",
+          "huntersgates:forgeworks/preparation/astralite_edge_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_edge_core"
         ]
       }
     },
@@ -778,7 +917,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:adamantite_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/adamantite_guardian_helmet",
         "fallback": "huntersgates:adamantite_guardian_helmet",
         "shaping": "huntersgates:forgeworks/shaping/adamantite_helmet_blank",
@@ -791,7 +930,15 @@
         "lining": "slrforge:armor_lining_b",
         "tier": 4,
         "mana_per_stage": 320,
-        "time_ticks_per_stage": 320
+        "time_ticks_per_stage": 320,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_helmet_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ]
       }
     },
     {
@@ -812,7 +959,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:adamantite_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/adamantite_guardian_chestplate",
         "fallback": "huntersgates:adamantite_guardian_chestplate",
         "shaping": "huntersgates:forgeworks/shaping/adamantite_chestplate_blank",
@@ -825,7 +972,15 @@
         "lining": "slrforge:armor_lining_b",
         "tier": 4,
         "mana_per_stage": 320,
-        "time_ticks_per_stage": 320
+        "time_ticks_per_stage": 320,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_chestplate_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ]
       }
     },
     {
@@ -846,7 +1001,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:adamantite_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/adamantite_guardian_leggings",
         "fallback": "huntersgates:adamantite_guardian_leggings",
         "shaping": "huntersgates:forgeworks/shaping/adamantite_leggings_blank",
@@ -859,7 +1014,15 @@
         "lining": "slrforge:armor_lining_b",
         "tier": 4,
         "mana_per_stage": 320,
-        "time_ticks_per_stage": 320
+        "time_ticks_per_stage": 320,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_leggings_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ]
       }
     },
     {
@@ -880,7 +1043,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:adamantite_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/adamantite_guardian_boots",
         "fallback": "huntersgates:adamantite_guardian_boots",
         "shaping": "huntersgates:forgeworks/shaping/adamantite_boots_blank",
@@ -893,7 +1056,15 @@
         "lining": "slrforge:armor_lining_b",
         "tier": 4,
         "mana_per_stage": 320,
-        "time_ticks_per_stage": 320
+        "time_ticks_per_stage": 320,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_boots_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ]
       }
     },
     {
@@ -914,7 +1085,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:orichalcum_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/orichalcum_arcanist_helmet",
         "fallback": "huntersgates:orichalcum_arcanist_helmet",
         "shaping": "huntersgates:forgeworks/shaping/orichalcum_helmet_blank",
@@ -927,7 +1098,15 @@
         "lining": "slrforge:armor_lining_a",
         "tier": 5,
         "mana_per_stage": 640,
-        "time_ticks_per_stage": 640
+        "time_ticks_per_stage": 640,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_helmet_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ]
       }
     },
     {
@@ -948,7 +1127,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:orichalcum_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/orichalcum_arcanist_chestplate",
         "fallback": "huntersgates:orichalcum_arcanist_chestplate",
         "shaping": "huntersgates:forgeworks/shaping/orichalcum_chestplate_blank",
@@ -961,7 +1140,15 @@
         "lining": "slrforge:armor_lining_a",
         "tier": 5,
         "mana_per_stage": 640,
-        "time_ticks_per_stage": 640
+        "time_ticks_per_stage": 640,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_chestplate_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ]
       }
     },
     {
@@ -982,7 +1169,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:orichalcum_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/orichalcum_arcanist_leggings",
         "fallback": "huntersgates:orichalcum_arcanist_leggings",
         "shaping": "huntersgates:forgeworks/shaping/orichalcum_leggings_blank",
@@ -995,7 +1182,15 @@
         "lining": "slrforge:armor_lining_a",
         "tier": 5,
         "mana_per_stage": 640,
-        "time_ticks_per_stage": 640
+        "time_ticks_per_stage": 640,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_leggings_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ]
       }
     },
     {
@@ -1016,7 +1211,7 @@
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:orichalcum_ingot",
       "manufacturing": {
-        "status": "native_two_stage_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/orichalcum_arcanist_boots",
         "fallback": "huntersgates:orichalcum_arcanist_boots",
         "shaping": "huntersgates:forgeworks/shaping/orichalcum_boots_blank",
@@ -1029,7 +1224,15 @@
         "lining": "slrforge:armor_lining_a",
         "tier": 5,
         "mana_per_stage": 640,
-        "time_ticks_per_stage": 640
+        "time_ticks_per_stage": 640,
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_boots_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ]
       }
     },
     {
@@ -1060,7 +1263,7 @@
         }
       ],
       "manufacturing": {
-        "status": "native_assembly_pending_verification",
+        "status": "two_slot_native_route_pending_verification",
         "preferred": "huntersgates:forgeworks/guardian_pendant",
         "fallback": "huntersgates:guardian_pendant",
         "requires_mod": "slrforge",
@@ -1074,6 +1277,15 @@
           "huntersgates:resonance_crystal",
           "huntersgates:orichalcum_ingot",
           "sololeveling:mana_crystal_a"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/resonant_a_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonant_a_core"
         ]
       }
     },
@@ -1337,6 +1549,279 @@
       "acquisition": "native_a_trial_live_acquisition_verified",
       "source_monster": "huntersgates:young_dragon",
       "purpose": "flame crystal catalyst"
+    },
+    {
+      "id": "huntersgates:orichalcum_runeblade_core",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_runeblade_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_blade_focus",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_blade_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:resonance_crystal"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_blade_core",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_blade_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:aetherium_blade_focus",
+          "sololeveling:mana_crystal_s"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_reaver_focus",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_reaver_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:corrupted_crystal"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_reaver_core",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_reaver_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:abyssium_reaver_focus",
+          "sololeveling:mana_crystal_s"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:astralite_edge_focus",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_edge_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "minecraft:echo_shard"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:astralite_edge_core",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_edge_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:astralite_edge_focus",
+          "sololeveling:mana_crystal_s"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:runefrost_lining",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/runefrost_lining",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:armor_lining_c",
+          "huntersgates:frost_crystal"
+        ],
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      }
+    },
+    {
+      "id": "huntersgates:runeblaze_lining",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/runeblaze_lining",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:armor_lining_c",
+          "huntersgates:flame_crystal"
+        ],
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_guardian_lining",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_guardian_lining",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:armor_lining_b",
+          "huntersgates:resonance_crystal"
+        ],
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_arcanist_lining",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:armor_lining_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:resonant_a_core",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/resonant_a_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:dragon_scale_matrix",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/dragon_scale_matrix",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:young_dragon_scale",
+          "huntersgates:orichalcum_ingot"
+        ],
+        "tier": 5,
+        "mana": 160,
+        "time_ticks": 160
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -1487,5 +1972,1208 @@
       "generation_evidence_run": 46761351325,
       "live_acquisition_evidence_run": 46767780855
     }
-  ]
+  ],
+  "manufacturing_contract": {
+    "schema": 1,
+    "station": "slrforge:mana_anvil",
+    "physical_input_slots": 2,
+    "pattern_is_separate": true,
+    "recipes": [
+      {
+        "recipe": "huntersgates:forgeworks/argentite_sword",
+        "output": "huntersgates:argentite_sword",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 20,
+        "time_ticks": 100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/argentite_dagger",
+        "output": "huntersgates:argentite_dagger",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 12,
+        "time_ticks": 70
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mithril_sword",
+        "output": "huntersgates:mithril_sword",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_greatsword",
+        "output": "huntersgates:adamantite_greatsword",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_runeblade_core",
+        "output": "huntersgates:orichalcum_runeblade_core",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_runeblade",
+        "output": "huntersgates:orichalcum_runeblade",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_runeblade_core"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_blade_focus",
+        "output": "huntersgates:aetherium_blade_focus",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:resonance_crystal"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_blade_core",
+        "output": "huntersgates:aetherium_blade_core",
+        "inputs": [
+          "huntersgates:aetherium_blade_focus",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_blade",
+        "output": "huntersgates:aetherium_blade",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_blade_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_reaver_focus",
+        "output": "huntersgates:abyssium_reaver_focus",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:corrupted_crystal"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_reaver_core",
+        "output": "huntersgates:abyssium_reaver_core",
+        "inputs": [
+          "huntersgates:abyssium_reaver_focus",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_reaver",
+        "output": "huntersgates:abyssium_reaver",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_reaver_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_edge_focus",
+        "output": "huntersgates:astralite_edge_focus",
+        "inputs": [
+          "slrforge:handle_s",
+          "minecraft:echo_shard"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_edge_core",
+        "output": "huntersgates:astralite_edge_core",
+        "inputs": [
+          "huntersgates:astralite_edge_focus",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_edge",
+        "output": "huntersgates:astralite_edge",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_edge_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/runefrost_lining",
+        "output": "huntersgates:runefrost_lining",
+        "inputs": [
+          "slrforge:armor_lining_c",
+          "huntersgates:frost_crystal"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/mithril_helmet_blank",
+        "output": "huntersgates:mithril_helmet_blank",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runefrost_helmet",
+        "output": "huntersgates:runefrost_helmet",
+        "inputs": [
+          "huntersgates:mithril_helmet_blank",
+          "huntersgates:runefrost_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
+        "output": "huntersgates:mithril_chestplate_blank",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runefrost_chestplate",
+        "output": "huntersgates:runefrost_chestplate",
+        "inputs": [
+          "huntersgates:mithril_chestplate_blank",
+          "huntersgates:runefrost_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/mithril_leggings_blank",
+        "output": "huntersgates:mithril_leggings_blank",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runefrost_leggings",
+        "output": "huntersgates:runefrost_leggings",
+        "inputs": [
+          "huntersgates:mithril_leggings_blank",
+          "huntersgates:runefrost_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/mithril_boots_blank",
+        "output": "huntersgates:mithril_boots_blank",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runefrost_boots",
+        "output": "huntersgates:runefrost_boots",
+        "inputs": [
+          "huntersgates:mithril_boots_blank",
+          "huntersgates:runefrost_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/runeblaze_lining",
+        "output": "huntersgates:runeblaze_lining",
+        "inputs": [
+          "slrforge:armor_lining_c",
+          "huntersgates:flame_crystal"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runeblaze_helmet",
+        "output": "huntersgates:runeblaze_helmet",
+        "inputs": [
+          "huntersgates:mithril_helmet_blank",
+          "huntersgates:runeblaze_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runeblaze_chestplate",
+        "output": "huntersgates:runeblaze_chestplate",
+        "inputs": [
+          "huntersgates:mithril_chestplate_blank",
+          "huntersgates:runeblaze_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runeblaze_leggings",
+        "output": "huntersgates:runeblaze_leggings",
+        "inputs": [
+          "huntersgates:mithril_leggings_blank",
+          "huntersgates:runeblaze_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/runeblaze_boots",
+        "output": "huntersgates:runeblaze_boots",
+        "inputs": [
+          "huntersgates:mithril_boots_blank",
+          "huntersgates:runeblaze_lining"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_guardian_lining",
+        "output": "huntersgates:adamantite_guardian_lining",
+        "inputs": [
+          "slrforge:armor_lining_b",
+          "huntersgates:resonance_crystal"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/adamantite_helmet_blank",
+        "output": "huntersgates:adamantite_helmet_blank",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_helmet",
+        "output": "huntersgates:adamantite_guardian_helmet",
+        "inputs": [
+          "huntersgates:adamantite_helmet_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/adamantite_chestplate_blank",
+        "output": "huntersgates:adamantite_chestplate_blank",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_chestplate",
+        "output": "huntersgates:adamantite_guardian_chestplate",
+        "inputs": [
+          "huntersgates:adamantite_chestplate_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/adamantite_leggings_blank",
+        "output": "huntersgates:adamantite_leggings_blank",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_leggings",
+        "output": "huntersgates:adamantite_guardian_leggings",
+        "inputs": [
+          "huntersgates:adamantite_leggings_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/adamantite_boots_blank",
+        "output": "huntersgates:adamantite_boots_blank",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_boots",
+        "output": "huntersgates:adamantite_guardian_boots",
+        "inputs": [
+          "huntersgates:adamantite_boots_blank",
+          "huntersgates:adamantite_guardian_lining"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining",
+        "output": "huntersgates:orichalcum_arcanist_lining",
+        "inputs": [
+          "slrforge:armor_lining_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/orichalcum_helmet_blank",
+        "output": "huntersgates:orichalcum_helmet_blank",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_helmet",
+        "output": "huntersgates:orichalcum_arcanist_helmet",
+        "inputs": [
+          "huntersgates:orichalcum_helmet_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/orichalcum_chestplate_blank",
+        "output": "huntersgates:orichalcum_chestplate_blank",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_chestplate",
+        "output": "huntersgates:orichalcum_arcanist_chestplate",
+        "inputs": [
+          "huntersgates:orichalcum_chestplate_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/orichalcum_leggings_blank",
+        "output": "huntersgates:orichalcum_leggings_blank",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_leggings",
+        "output": "huntersgates:orichalcum_arcanist_leggings",
+        "inputs": [
+          "huntersgates:orichalcum_leggings_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/orichalcum_boots_blank",
+        "output": "huntersgates:orichalcum_boots_blank",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_boots",
+        "output": "huntersgates:orichalcum_arcanist_boots",
+        "inputs": [
+          "huntersgates:orichalcum_boots_blank",
+          "huntersgates:orichalcum_arcanist_lining"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/resonant_a_core",
+        "output": "huntersgates:resonant_a_core",
+        "inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/dragon_scale_matrix",
+        "output": "huntersgates:dragon_scale_matrix",
+        "inputs": [
+          "huntersgates:young_dragon_scale",
+          "huntersgates:orichalcum_ingot"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/guardian_pendant",
+        "output": "huntersgates:guardian_pendant",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonant_a_core"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/corrupted_crystal",
+        "output": "huntersgates:corrupted_crystal",
+        "inputs": [
+          "huntersgates:resonant_a_core",
+          "huntersgates:dragon_scale_matrix"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    ],
+    "routes": [
+      {
+        "output": "huntersgates:argentite_sword",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_sword",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d"
+        ],
+        "mana": 20,
+        "time_ticks": 100,
+        "stages": [
+          "huntersgates:forgeworks/argentite_sword"
+        ]
+      },
+      {
+        "output": "huntersgates:argentite_dagger",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_dagger",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d"
+        ],
+        "mana": 12,
+        "time_ticks": 70,
+        "stages": [
+          "huntersgates:forgeworks/argentite_dagger"
+        ]
+      },
+      {
+        "output": "huntersgates:mithril_sword",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/mithril_sword",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c"
+        ],
+        "mana": 160,
+        "time_ticks": 160,
+        "stages": [
+          "huntersgates:forgeworks/mithril_sword"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_greatsword",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/adamantite_greatsword",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/adamantite_greatsword"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_runeblade",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/orichalcum_runeblade",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonance_crystal",
+          "slrforge:handle_a"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/preparation/orichalcum_runeblade_core",
+          "huntersgates:forgeworks/orichalcum_runeblade"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_blade",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/aetherium_blade",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "slrforge:handle_s"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/preparation/aetherium_blade_focus",
+          "huntersgates:forgeworks/preparation/aetherium_blade_core",
+          "huntersgates:forgeworks/aetherium_blade"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_reaver",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/abyssium_reaver",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:corrupted_crystal",
+          "sololeveling:mana_crystal_s",
+          "slrforge:handle_s"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/preparation/abyssium_reaver_focus",
+          "huntersgates:forgeworks/preparation/abyssium_reaver_core",
+          "huntersgates:forgeworks/abyssium_reaver"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_edge",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/astralite_edge",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "minecraft:echo_shard",
+          "sololeveling:mana_crystal_s",
+          "slrforge:handle_s"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/preparation/astralite_edge_focus",
+          "huntersgates:forgeworks/preparation/astralite_edge_core",
+          "huntersgates:forgeworks/astralite_edge"
+        ]
+      },
+      {
+        "output": "huntersgates:runefrost_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runefrost_helmet",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:frost_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_helmet_blank",
+          "huntersgates:forgeworks/preparation/runefrost_lining",
+          "huntersgates:forgeworks/runefrost_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:runefrost_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runefrost_chestplate",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:frost_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
+          "huntersgates:forgeworks/preparation/runefrost_lining",
+          "huntersgates:forgeworks/runefrost_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:runefrost_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runefrost_leggings",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:frost_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_leggings_blank",
+          "huntersgates:forgeworks/preparation/runefrost_lining",
+          "huntersgates:forgeworks/runefrost_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:runefrost_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runefrost_boots",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:frost_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_boots_blank",
+          "huntersgates:forgeworks/preparation/runefrost_lining",
+          "huntersgates:forgeworks/runefrost_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:runeblaze_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runeblaze_helmet",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:flame_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_helmet_blank",
+          "huntersgates:forgeworks/preparation/runeblaze_lining",
+          "huntersgates:forgeworks/runeblaze_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:runeblaze_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runeblaze_chestplate",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:flame_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
+          "huntersgates:forgeworks/preparation/runeblaze_lining",
+          "huntersgates:forgeworks/runeblaze_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:runeblaze_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runeblaze_leggings",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:flame_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_leggings_blank",
+          "huntersgates:forgeworks/preparation/runeblaze_lining",
+          "huntersgates:forgeworks/runeblaze_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:runeblaze_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/runeblaze_boots",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:armor_lining_c",
+          "huntersgates:flame_crystal"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/shaping/mithril_boots_blank",
+          "huntersgates:forgeworks/preparation/runeblaze_lining",
+          "huntersgates:forgeworks/runeblaze_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_guardian_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_helmet",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:armor_lining_b",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/adamantite_helmet_blank",
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining",
+          "huntersgates:forgeworks/adamantite_guardian_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_guardian_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_chestplate",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:armor_lining_b",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/adamantite_chestplate_blank",
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining",
+          "huntersgates:forgeworks/adamantite_guardian_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_guardian_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_leggings",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:armor_lining_b",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/adamantite_leggings_blank",
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining",
+          "huntersgates:forgeworks/adamantite_guardian_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_guardian_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/adamantite_guardian_boots",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:armor_lining_b",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/adamantite_boots_blank",
+          "huntersgates:forgeworks/preparation/adamantite_guardian_lining",
+          "huntersgates:forgeworks/adamantite_guardian_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_arcanist_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_helmet",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:armor_lining_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/shaping/orichalcum_helmet_blank",
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining",
+          "huntersgates:forgeworks/orichalcum_arcanist_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_arcanist_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_chestplate",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:armor_lining_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/shaping/orichalcum_chestplate_blank",
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining",
+          "huntersgates:forgeworks/orichalcum_arcanist_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_arcanist_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_leggings",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:armor_lining_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/shaping/orichalcum_leggings_blank",
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining",
+          "huntersgates:forgeworks/orichalcum_arcanist_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_arcanist_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/orichalcum_arcanist_boots",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:armor_lining_a",
+          "huntersgates:resonance_crystal"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/shaping/orichalcum_boots_blank",
+          "huntersgates:forgeworks/preparation/orichalcum_arcanist_lining",
+          "huntersgates:forgeworks/orichalcum_arcanist_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:guardian_pendant",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/guardian_pendant",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonance_crystal",
+          "huntersgates:orichalcum_ingot",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/preparation/resonant_a_core",
+          "huntersgates:forgeworks/guardian_pendant"
+        ]
+      },
+      {
+        "output": "huntersgates:corrupted_crystal",
+        "kind": "component",
+        "recipe": "huntersgates:forgeworks/corrupted_crystal",
+        "raw_inputs": [
+          "huntersgates:young_dragon_scale",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/preparation/resonant_a_core",
+          "huntersgates:forgeworks/preparation/dragon_scale_matrix",
+          "huntersgates:forgeworks/corrupted_crystal"
+        ]
+      }
+    ],
+    "status": "two_slot_native_and_physical_test_pending_verification"
+  }
 }

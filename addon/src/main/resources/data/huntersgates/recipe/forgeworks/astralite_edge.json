@@ -3,10 +3,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "slrforge"
-    },
-    {
-      "type": "neoforge:item_exists",
-      "item": "slrforge:handle_s"
     }
   ],
   "type": "slrforge:assembly",
@@ -18,18 +14,12 @@
       "item": "huntersgates:astralite_ingot"
     },
     {
-      "item": "minecraft:echo_shard"
-    },
-    {
-      "item": "sololeveling:mana_crystal_s"
-    },
-    {
-      "item": "slrforge:handle_s"
+      "item": "huntersgates:astralite_edge_core"
     }
   ],
   "tier": 6,
-  "mana": 1280,
-  "time": 1280,
+  "mana": 640,
+  "time": 640,
   "result": {
     "id": "huntersgates:astralite_edge",
     "count": 1

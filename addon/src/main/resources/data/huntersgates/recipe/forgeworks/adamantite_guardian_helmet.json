@@ -3,10 +3,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "slrforge"
-    },
-    {
-      "type": "neoforge:item_exists",
-      "item": "slrforge:armor_lining_b"
     }
   ],
   "type": "slrforge:assembly",
@@ -15,15 +11,12 @@
       "item": "huntersgates:adamantite_helmet_blank"
     },
     {
-      "item": "huntersgates:resonance_crystal"
-    },
-    {
-      "item": "slrforge:armor_lining_b"
+      "item": "huntersgates:adamantite_guardian_lining"
     }
   ],
   "tier": 4,
-  "mana": 320,
-  "time": 320,
+  "mana": 160,
+  "time": 160,
   "result": {
     "id": "huntersgates:adamantite_guardian_helmet",
     "count": 1

@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "2edce1914d9d3bdc77ecaf6c35868ee8a69fee94c6010df98562ef66670f3afa",
+      "sha256": "95608e4e051a0b251967a9d56674664ce5ab69dde0efc082566846e6928150e4",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1821,6 +1821,84 @@
       "sha256": "be7605995cd9d0aa85ebf0952dad43e50aa0122f0ff5a57a848026dd4dcb54a2",
       "provenance": "First-party Minecraft model using built-in vanilla item texture",
       "purpose": "Temporary monster-specific material icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_runeblade_core.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_blade_focus.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_blade_core.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_reaver_focus.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_reaver_core.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_edge_focus.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_edge_core.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runefrost_lining.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runeblaze_lining.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_guardian_lining.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arcanist_lining.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/resonant_a_core.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/dragon_scale_matrix.json",
+      "sha256": "be7605995cd9d0aa85ebf0952dad43e50aa0122f0ff5a57a848026dd4dcb54a2",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary prepared manufacturing component icon"
     }
   ]
 }

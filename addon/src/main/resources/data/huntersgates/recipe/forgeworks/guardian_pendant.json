@@ -14,18 +14,15 @@
       "item": "huntersgates:orichalcum_ingot"
     },
     {
-      "item": "huntersgates:resonance_crystal"
-    },
-    {
       "item": "huntersgates:orichalcum_ingot"
     },
     {
-      "item": "sololeveling:mana_crystal_a"
+      "item": "huntersgates:resonant_a_core"
     }
   ],
   "tier": 5,
-  "mana": 640,
-  "time": 640,
+  "mana": 320,
+  "time": 320,
   "result": {
     "id": "huntersgates:guardian_pendant",
     "count": 1

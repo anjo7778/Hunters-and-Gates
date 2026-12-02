@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:abyssium_reaver_focus"
+    },
+    {
+      "item": "sololeveling:mana_crystal_s"
+    }
+  ],
+  "tier": 6,
+  "mana": 320,
+  "time": 320,
+  "result": {
+    "id": "huntersgates:abyssium_reaver_core",
+    "count": 1
+  }
+}

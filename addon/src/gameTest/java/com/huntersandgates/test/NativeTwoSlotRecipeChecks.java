@@ -1,0 +1,129 @@
+package com.huntersandgates.test;
+
+import java.util.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.neoforged.fml.ModList;
+
+/** Test all actual serializers with two physical input stacks, not one slot per ingredient. */
+final class NativeTwoSlotRecipeChecks {
+    record Stage(String recipe,String output,List<String> inputs,String pattern,int tier,int mana,int time){}
+    static final List<Stage> STAGES=List.of(
+        new Stage("huntersgates:forgeworks/argentite_sword","huntersgates:argentite_sword",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot","slrforge:handle_d"),null,2,20,100),
+        new Stage("huntersgates:forgeworks/argentite_dagger","huntersgates:argentite_dagger",List.of("huntersgates:argentite_ingot","slrforge:handle_d"),null,2,12,70),
+        new Stage("huntersgates:forgeworks/mithril_sword","huntersgates:mithril_sword",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","slrforge:handle_c"),null,3,160,160),
+        new Stage("huntersgates:forgeworks/adamantite_greatsword","huntersgates:adamantite_greatsword",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","slrforge:handle_b"),null,4,320,320),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_runeblade_core","huntersgates:orichalcum_runeblade_core",List.of("slrforge:handle_a","huntersgates:resonance_crystal"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/orichalcum_runeblade","huntersgates:orichalcum_runeblade",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_runeblade_core"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_blade_focus","huntersgates:aetherium_blade_focus",List.of("slrforge:handle_s","huntersgates:resonance_crystal"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_blade_core","huntersgates:aetherium_blade_core",List.of("huntersgates:aetherium_blade_focus","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/aetherium_blade","huntersgates:aetherium_blade",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_blade_core"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_reaver_focus","huntersgates:abyssium_reaver_focus",List.of("slrforge:handle_s","huntersgates:corrupted_crystal"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_reaver_core","huntersgates:abyssium_reaver_core",List.of("huntersgates:abyssium_reaver_focus","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/abyssium_reaver","huntersgates:abyssium_reaver",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_reaver_core"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/astralite_edge_focus","huntersgates:astralite_edge_focus",List.of("slrforge:handle_s","minecraft:echo_shard"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/astralite_edge_core","huntersgates:astralite_edge_core",List.of("huntersgates:astralite_edge_focus","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/astralite_edge","huntersgates:astralite_edge",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_edge_core"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/runefrost_lining","huntersgates:runefrost_lining",List.of("slrforge:armor_lining_c","huntersgates:frost_crystal"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/shaping/mithril_helmet_blank","huntersgates:mithril_helmet_blank",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot"),"slrforge:helmet_plate_pattern",3,160,160),
+        new Stage("huntersgates:forgeworks/runefrost_helmet","huntersgates:runefrost_helmet",List.of("huntersgates:mithril_helmet_blank","huntersgates:runefrost_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/shaping/mithril_chestplate_blank","huntersgates:mithril_chestplate_blank",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot"),"slrforge:chestplate_plate_pattern",3,160,160),
+        new Stage("huntersgates:forgeworks/runefrost_chestplate","huntersgates:runefrost_chestplate",List.of("huntersgates:mithril_chestplate_blank","huntersgates:runefrost_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/shaping/mithril_leggings_blank","huntersgates:mithril_leggings_blank",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot"),"slrforge:leggings_plate_pattern",3,160,160),
+        new Stage("huntersgates:forgeworks/runefrost_leggings","huntersgates:runefrost_leggings",List.of("huntersgates:mithril_leggings_blank","huntersgates:runefrost_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/shaping/mithril_boots_blank","huntersgates:mithril_boots_blank",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot"),"slrforge:boots_plate_pattern",3,160,160),
+        new Stage("huntersgates:forgeworks/runefrost_boots","huntersgates:runefrost_boots",List.of("huntersgates:mithril_boots_blank","huntersgates:runefrost_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/preparation/runeblaze_lining","huntersgates:runeblaze_lining",List.of("slrforge:armor_lining_c","huntersgates:flame_crystal"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/runeblaze_helmet","huntersgates:runeblaze_helmet",List.of("huntersgates:mithril_helmet_blank","huntersgates:runeblaze_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/runeblaze_chestplate","huntersgates:runeblaze_chestplate",List.of("huntersgates:mithril_chestplate_blank","huntersgates:runeblaze_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/runeblaze_leggings","huntersgates:runeblaze_leggings",List.of("huntersgates:mithril_leggings_blank","huntersgates:runeblaze_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/runeblaze_boots","huntersgates:runeblaze_boots",List.of("huntersgates:mithril_boots_blank","huntersgates:runeblaze_lining"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_guardian_lining","huntersgates:adamantite_guardian_lining",List.of("slrforge:armor_lining_b","huntersgates:resonance_crystal"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/shaping/adamantite_helmet_blank","huntersgates:adamantite_helmet_blank",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot"),"slrforge:helmet_plate_pattern",4,320,320),
+        new Stage("huntersgates:forgeworks/adamantite_guardian_helmet","huntersgates:adamantite_guardian_helmet",List.of("huntersgates:adamantite_helmet_blank","huntersgates:adamantite_guardian_lining"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/shaping/adamantite_chestplate_blank","huntersgates:adamantite_chestplate_blank",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot"),"slrforge:chestplate_plate_pattern",4,320,320),
+        new Stage("huntersgates:forgeworks/adamantite_guardian_chestplate","huntersgates:adamantite_guardian_chestplate",List.of("huntersgates:adamantite_chestplate_blank","huntersgates:adamantite_guardian_lining"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/shaping/adamantite_leggings_blank","huntersgates:adamantite_leggings_blank",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot"),"slrforge:leggings_plate_pattern",4,320,320),
+        new Stage("huntersgates:forgeworks/adamantite_guardian_leggings","huntersgates:adamantite_guardian_leggings",List.of("huntersgates:adamantite_leggings_blank","huntersgates:adamantite_guardian_lining"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/shaping/adamantite_boots_blank","huntersgates:adamantite_boots_blank",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot"),"slrforge:boots_plate_pattern",4,320,320),
+        new Stage("huntersgates:forgeworks/adamantite_guardian_boots","huntersgates:adamantite_guardian_boots",List.of("huntersgates:adamantite_boots_blank","huntersgates:adamantite_guardian_lining"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_arcanist_lining","huntersgates:orichalcum_arcanist_lining",List.of("slrforge:armor_lining_a","huntersgates:resonance_crystal"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/shaping/orichalcum_helmet_blank","huntersgates:orichalcum_helmet_blank",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot"),"slrforge:helmet_plate_pattern",5,640,640),
+        new Stage("huntersgates:forgeworks/orichalcum_arcanist_helmet","huntersgates:orichalcum_arcanist_helmet",List.of("huntersgates:orichalcum_helmet_blank","huntersgates:orichalcum_arcanist_lining"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/shaping/orichalcum_chestplate_blank","huntersgates:orichalcum_chestplate_blank",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot"),"slrforge:chestplate_plate_pattern",5,640,640),
+        new Stage("huntersgates:forgeworks/orichalcum_arcanist_chestplate","huntersgates:orichalcum_arcanist_chestplate",List.of("huntersgates:orichalcum_chestplate_blank","huntersgates:orichalcum_arcanist_lining"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/shaping/orichalcum_leggings_blank","huntersgates:orichalcum_leggings_blank",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot"),"slrforge:leggings_plate_pattern",5,640,640),
+        new Stage("huntersgates:forgeworks/orichalcum_arcanist_leggings","huntersgates:orichalcum_arcanist_leggings",List.of("huntersgates:orichalcum_leggings_blank","huntersgates:orichalcum_arcanist_lining"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/shaping/orichalcum_boots_blank","huntersgates:orichalcum_boots_blank",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot"),"slrforge:boots_plate_pattern",5,640,640),
+        new Stage("huntersgates:forgeworks/orichalcum_arcanist_boots","huntersgates:orichalcum_arcanist_boots",List.of("huntersgates:orichalcum_boots_blank","huntersgates:orichalcum_arcanist_lining"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/preparation/resonant_a_core","huntersgates:resonant_a_core",List.of("huntersgates:resonance_crystal","sololeveling:mana_crystal_a"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/preparation/dragon_scale_matrix","huntersgates:dragon_scale_matrix",List.of("huntersgates:young_dragon_scale","huntersgates:orichalcum_ingot"),null,5,160,160),
+        new Stage("huntersgates:forgeworks/guardian_pendant","huntersgates:guardian_pendant",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:resonant_a_core"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/corrupted_crystal","huntersgates:corrupted_crystal",List.of("huntersgates:resonant_a_core","huntersgates:dragon_scale_matrix"),null,5,160,160)
+    );
+    static ItemStack stack(GameTestHelper helper,String id){
+        var key=ResourceLocation.parse(id);
+        helper.assertTrue(BuiltInRegistries.ITEM.containsKey(key),"Registered native input "+id);
+        return new ItemStack(BuiltInRegistries.ITEM.get(key));
+    }
+    static List<ItemStack> packed(GameTestHelper helper,Stage stage){
+        var counts=new LinkedHashMap<String,Integer>();
+        for(String id:stage.inputs())counts.merge(id,1,Integer::sum);
+        helper.assertTrue(counts.size()<=2,"Native input budget");
+        var result=new ArrayList<ItemStack>(2);
+        counts.forEach((id,count)->{
+            var item=stack(helper,id);item.setCount(count);result.add(item);
+        });
+        while(result.size()<2)result.add(ItemStack.EMPTY);
+        return result;
+    }
+    @SuppressWarnings("unchecked")
+    static void check(GameTestHelper helper,String group)throws Exception{
+        boolean forge=ModList.get().isLoaded("slrforge");
+        var manager=helper.getLevel().getRecipeManager();
+        var ctor=forge?Class.forName("net.slrforge.recipe.StationRecipeInput").getConstructor(List.class,ItemStack.class):null;
+        for(var stage:STAGES){
+            String path=ResourceLocation.parse(stage.recipe()).getPath();
+            boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
+            String output=ResourceLocation.parse(stage.output()).getPath();
+            boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge").contains(output);
+            boolean artifact=Set.of("guardian_pendant","corrupted_crystal").contains(output);
+            if(group.equals("weapon")&&!weapon||group.equals("artifact")&&!artifact
+                ||group.equals("armor")&&(weapon||artifact))continue;
+            var holder=manager.byKey(ResourceLocation.parse(stage.recipe()));
+            helper.assertTrue(holder.isPresent()==forge,"Exclusive native stage: "+stage.recipe());
+            if(!preparation&&!shaping){
+                helper.assertTrue(manager.byKey(ResourceLocation.parse(stage.output())).isPresent()!=forge,
+                    "Exactly one final manufacturing route: "+stage.output());
+            }
+            if(!forge)continue;
+            var recipe=(Recipe<RecipeInput>)holder.orElseThrow().value();
+            helper.assertTrue(ResourceLocation.parse("slrforge:"+(shaping?"shaping":"assembly")).equals(BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType())),
+                "Actual native recipe type");
+            helper.assertTrue(((Number)recipe.getClass().getMethod("tier").invoke(recipe)).intValue()==stage.tier()
+                &&((Number)recipe.getClass().getMethod("mana").invoke(recipe)).intValue()==stage.mana()
+                &&((Number)recipe.getClass().getMethod("time").invoke(recipe)).intValue()==stage.time(),"Exact native processing contract");
+            var inputs=packed(helper,stage);
+            var pattern=stage.pattern()==null?ItemStack.EMPTY:stack(helper,stage.pattern());
+            var input=(RecipeInput)ctor.newInstance(inputs,pattern);
+            helper.assertTrue(recipe.matches(input,helper.getLevel()),"Native two physical stacks match: "+stage.recipe());
+            helper.assertTrue(ItemStack.matches(recipe.assemble(input,helper.getLevel().registryAccess()),stack(helper,stage.output())),
+                "Native exact single output");
+            for(int i=0;i<2;i++)if(!inputs.get(i).isEmpty()){
+                var missing=new ArrayList<ItemStack>();for(var item:inputs)missing.add(item.copy());
+                missing.get(i).shrink(1);
+                helper.assertTrue(!recipe.matches((RecipeInput)ctor.newInstance(missing,pattern),helper.getLevel()),
+                    "One missing unit denies native packed recipe: "+stage.recipe()+"/"+i);
+            }
+            if(shaping)helper.assertTrue(!recipe.matches((RecipeInput)ctor.newInstance(inputs,ItemStack.EMPTY),helper.getLevel())
+                &&!recipe.matches((RecipeInput)ctor.newInstance(inputs,new ItemStack(Items.STICK)),helper.getLevel()),
+                "Real native pattern is required");
+        }
+    }
+    private NativeTwoSlotRecipeChecks(){}
+}

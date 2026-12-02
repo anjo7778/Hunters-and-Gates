@@ -3,10 +3,6 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "slrforge"
-    },
-    {
-      "type": "neoforge:item_exists",
-      "item": "slrforge:armor_lining_a"
     }
   ],
   "type": "slrforge:assembly",
@@ -15,15 +11,12 @@
       "item": "huntersgates:orichalcum_helmet_blank"
     },
     {
-      "item": "huntersgates:resonance_crystal"
-    },
-    {
-      "item": "slrforge:armor_lining_a"
+      "item": "huntersgates:orichalcum_arcanist_lining"
     }
   ],
   "tier": 5,
-  "mana": 640,
-  "time": 640,
+  "mana": 320,
+  "time": 320,
   "result": {
     "id": "huntersgates:orichalcum_arcanist_helmet",
     "count": 1

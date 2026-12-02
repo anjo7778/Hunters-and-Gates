@@ -8,21 +8,15 @@
   "type": "slrforge:assembly",
   "ingredients": [
     {
-      "item": "huntersgates:young_dragon_scale"
+      "item": "huntersgates:resonant_a_core"
     },
     {
-      "item": "huntersgates:orichalcum_ingot"
-    },
-    {
-      "item": "huntersgates:resonance_crystal"
-    },
-    {
-      "item": "sololeveling:mana_crystal_a"
+      "item": "huntersgates:dragon_scale_matrix"
     }
   ],
   "tier": 5,
-  "mana": 640,
-  "time": 640,
+  "mana": 160,
+  "time": 160,
   "result": {
     "id": "huntersgates:corrupted_crystal",
     "count": 1

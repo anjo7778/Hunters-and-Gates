@@ -17,6 +17,11 @@ import java.util.UUID;
 
 /** Public civil records around native identities. This ledger never owns strength, money, equipment or XP. */
 public final class CivicState {
+    // Runtime-only observer; native civic persistence and transactions remain authoritative.
+    private transient java.util.function.Consumer<News> historyPublisher;
+    public void bindHistoryPublisher(java.util.function.Consumer<News> observer) {
+        historyPublisher = observer;
+    }
     public static final int MAX_PEOPLE = 16_384, MAX_EVENTS = 8192, MAX_CASES = 2048, MAX_NEWS = 512;
     public static final int MAX_BYTES = 64 * 1024 * 1024;
     private static final List<String> RANKS = List.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
@@ -411,7 +416,19 @@ public final class CivicState {
         News item = new News(event, topic, organization, country, cycle, name, detail, false, true);
         if (!receipt(event, cycle)) return false; appendNews(item); return true;
     }
-    private void appendNews(News item) { news.add(item); while (news.size() > MAX_NEWS) news.removeFirst(); changes++; }
+    private void appendNews(News item) {
+        news.add(item);
+        while (news.size() > MAX_NEWS) news.removeFirst();
+        changes++;
+        // The runtime observer is bound only to the actual server-owned ledger.
+        // Restore does not invoke it. A history failure must not invalidate native news.
+        if (historyPublisher != null) {
+            try { historyPublisher.accept(item); }
+            catch (RuntimeException failure) {
+                com.mojang.logging.LogUtils.getLogger().error("World history publication observer failed; civic report retained", failure);
+            }
+        }
+    }
     public List<PublicProfile> publicProfiles(int country, int limit) {
         if (limit < 0 || limit > 256) invalid("Invalid roster limit");
         return people.values().stream().filter(p -> country < 0 || p.country() == country).filter(p -> !p.concealed() && p.status() != LicenseStatus.UNREGISTERED)

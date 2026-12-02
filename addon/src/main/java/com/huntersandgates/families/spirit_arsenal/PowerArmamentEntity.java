@@ -34,7 +34,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
         Slot(int index,Vec3 position){this.layoutIndex=index;this.position=position;}
     }
     private UUID ownerId,escortId;private PowerEngine.StepLease lease;private PowerCatalog.Step spec;
-    private final List<Slot> slots=new ArrayList<>();private int layoutCount,age,charge,duration,hits,interceptions,recalls,volleys;private boolean recalled;
+    private final List<Slot> slots=new ArrayList<>();private int layoutCount,age,charge,duration,hits,interceptions,recalls,volleys;private boolean recalled,closed;
     private CompoundTag cached;private List<Blade> visual=List.of(),previousVisual=List.of();private int frameAt;
     public PowerArmamentEntity(EntityType<? extends PowerArmamentEntity> type,Level level){super(type,level);noPhysics=true;}
     public static boolean activate(LivingEntity actor,String id,PowerCatalog.Step spec){
@@ -47,7 +47,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
             for(var formation:level.getEntitiesOfClass(PowerArmamentEntity.class,actor.getBoundingBox().inflate(64),f->f.ownedBy(actor)&&f.valid(actor))){
                 var origin=formation.slots.stream().filter(s->s.role!=SPENT).map(s->s.position).findFirst().orElse(actor.getEyePosition());
                 if(formation.recall(actor)){
-                    if(!changed)PowerEffectEntity.spawn(actor,ability.id(),PowerEffectEntity.ARC,origin,actor.getEyePosition(),.1f,24);
+                    if(!changed&&formation.valid(actor))PowerEffectEntity.spawn(actor,ability.id(),PowerEffectEntity.ARC,origin,actor.getEyePosition(),.1f,24);
                     changed=true;
                 }
             }
@@ -61,6 +61,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
         if(formations.stream().mapToInt(f->f.slots.size()).sum()+count>384||formations.stream().anyMatch(f->f.ownedBy(actor)&&f.sourceAbility().equals(ability.id())))return false;
         var field=new PowerArmamentEntity(PowerEntities.ARMAMENT.get(),level);field.ownerId=actor.getUUID();field.spec=spec;field.lease=PowerEngine.lease(actor,id,spec);
         if(field.lease==null)return false;
+        field.lease=field.lease.narrow(actor,()->!field.closed&&!field.isRemoved());if(field.lease==null)return false;
         field.entityData.set(SOURCE,ability.id());field.entityData.set(FAMILY,ability.family());field.entityData.set(MODE,spec.text("mode","volley"));
         field.entityData.set(VISUAL_OWNER,Optional.of(actor.getUUID()));
         field.layoutCount=count;field.charge=spec.integer("charge_ticks",16);field.duration=spec.integer("duration_ticks",120);field.setPos(actor.position());
@@ -75,7 +76,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
             var slot=new Slot(i,point);if(field.defensive())slot.role=GUARD;field.slots.add(slot);
         }
         if(field.slots.isEmpty())return false;field.publish();
-        if(!level.addFreshEntity(field)){field.discard();return false;}PowerCombat.trackArmament(actor,field);return true;
+        if(!level.addFreshEntity(field)||!field.valid(actor)){field.discard();return false;}PowerCombat.trackArmament(actor,field);return true;
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){builder.define(FRAME,new CompoundTag());builder.define(SOURCE,"");builder.define(FAMILY,"spirit_arsenal");builder.define(MODE,"");builder.define(VISUAL_OWNER,Optional.empty());}
     public String sourceAbility(){return entityData.get(SOURCE);}public String family(){return entityData.get(FAMILY);}public String mode(){return entityData.get(MODE);}
@@ -95,7 +96,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
     }
     public Blade previousBlade(int index){return index<previousVisual.size()?previousVisual.get(index):visual.get(index);}
     public float interpolation(float partial){return Math.max(0,Math.min(1,(tickCount-frameAt+partial)/2f));}
-    private boolean valid(LivingEntity actor){return !isRemoved()&&lease!=null&&lease.valid(actor)&&!PowerOperations.suppressed(actor)&&actor.distanceToSqr(this)<=64*64;}
+    private boolean valid(LivingEntity actor){return !closed&&!isRemoved()&&lease!=null&&lease.valid(actor)&&!PowerOperations.suppressed(actor)&&actor.distanceToSqr(this)<=64*64;}
     private LivingEntity protectedActor(LivingEntity actor){
         if(escortId!=null&&level()instanceof ServerLevel level&&level.getEntity(escortId)instanceof LivingEntity ally
                 &&ally.isAlive()&&actor.distanceToSqr(ally)<=64&&PowerTargets.ally(actor,ally)&&PowerCombat.hasLoadedLineOfSight(actor,ally))return ally;
@@ -110,13 +111,13 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
     }
     private AutomationControls controls(LivingEntity actor){return PowerPreferences.controls(actor,family()).orElse(AutomationControls.DEFAULT);}
     @Override public void tick(){
-        super.tick();if(!(level()instanceof ServerLevel level))return;age++;
+        if(closed||isRemoved())return;super.tick();if(!(level()instanceof ServerLevel level))return;age++;
         var owner=ownerId==null?null:level.getEntity(ownerId);if(!(owner instanceof LivingEntity actor)||!valid(actor)||age>charge+duration){discard();return;}
         var preferences=controls(actor);
         if(autonomous()&&slots.size()>preferences.maximumConstructs()){
             for(int i=preferences.maximumConstructs();i<slots.size();i++){
                 var slot=slots.get(i);if(slot.role==PINNED&&slot.target!=null&&level.getEntity(slot.target)instanceof LivingEntity pinned)PowerOperations.releaseControl(actor,pinned,lease);
-                slot.role=SPENT;slot.target=null;
+                if(!valid(actor))return;slot.role=SPENT;slot.target=null;
             }
         }
         if(autonomous()){
@@ -127,12 +128,12 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
                 if(slot.role==READY||slot.role==GUARD){slot.role=assigned++<guards?GUARD:READY;}
             }
         }
-        if(age>=charge&&age%2==0)interceptProjectiles(level,actor);
+        if(age>=charge&&age%2==0){interceptProjectiles(level,actor);if(!valid(actor))return;}
         if(age>=charge&&(age-charge)%30==0){
             var targets=PowerTargets.hostiles(actor,Math.min(spec.number("range",24),autonomous()?preferences.range():32),16);
             if(!recalled&&!defensive()&&(!autonomous()||preferences.offense())&&!targets.isEmpty()){
                 boolean available=slots.stream().anyMatch(s->s.role==READY);
-                boolean paid=available&&(!autonomous()||PowerSustain.spend(actor,lease,preferences));int launched=0;
+                boolean paid=available&&(!autonomous()||PowerSustain.spend(actor,lease,preferences));if(!valid(actor))return;int launched=0;
                 if(paid)for(int i=0;i<slots.size();i++){
                     var slot=slots.get(i);if(slot.role!=READY)continue;
                     var target=targets.get(i%targets.size());slot.role=FLYING;slot.counterAttack=false;slot.target=target.getUUID();slot.changed=age;launched++;
@@ -142,7 +143,9 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
         }
         var nearby=age>=charge?PowerTargets.hostiles(actor,32,16):List.<LivingEntity>of();
         for(int i=0;i<slots.size();i++){
-            var slot=slots.get(i);if(slot.role==SPENT)continue;
+            // Full native validation occurs at entry and after callbacks;
+            // pure node iteration only needs the immediate source-removal check.
+            if(closed||isRemoved())return;var slot=slots.get(i);if(slot.role==SPENT)continue;
             if(slot.role==READY||slot.role==GUARD){
                 var destination=home(actor,slot.layoutIndex,preferences.reposition()?age:0);
                 slot.position=PowerCombat.blockedEnd(level,actor,slot.position,destination);slot.direction=PowerTargets.aim(actor);continue;
@@ -151,7 +154,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
                 var target=slot.target==null?null:level.getEntity(slot.target);
                 if(!(target instanceof LivingEntity living)||!living.isAlive()||age-slot.changed>=40){
                     if(target instanceof LivingEntity pinnedTarget)PowerOperations.releaseControl(actor,pinnedTarget,lease);
-                    slot.role=autonomous()?RETURNING:SPENT;slot.target=null;
+                    if(!valid(actor))return;slot.role=autonomous()?RETURNING:SPENT;slot.target=null;
                 }
                 else slot.position=living.position().add(0,.7,0);
                 continue;
@@ -171,10 +174,15 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
             if(slot.role==RETURNING){if(end.distanceToSqr(destination)<.25){slot.role=autonomous()?READY:GUARD;slot.target=null;}continue;}
             for(var target:nearby){
                 if(target.getBoundingBox().inflate(.25).clip(before,end).isEmpty()&&!target.getBoundingBox().inflate(.25).contains(end))continue;
-                if(FormationCombatBudget.mayHit(actor,target.getUUID())&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",6)),spec,lease)){
-                    FormationCombatBudget.hit(actor,target.getUUID());hits++;
+                boolean admitted=FormationCombatBudget.mayHit(actor,target.getUUID())&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",6)),spec,lease);
+                if(admitted){FormationCombatBudget.hit(actor,target.getUUID());hits++;}
+                // Native damage may synchronously discard this exact source.
+                // Preserve the admitted hit, but never resume pinning or slots.
+                if(!valid(actor))return;
+                if(admitted){
                     if(mode().equals("pinning")){
                         slot.role=PINNED;slot.changed=age;slot.target=target.getUUID();PowerOperations.applyControl(actor,target,"root",40,lease);
+                        if(!valid(actor)){PowerOperations.releaseControls(actor,lease);return;}
                     }else slot.role=autonomous()?RETURNING:SPENT;
                 }else slot.role=autonomous()?RETURNING:SPENT;
                 break;
@@ -185,7 +193,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
     private boolean recall(LivingEntity actor){
         if(!valid(actor)||recalled)return false;boolean changed=false;
         for(var slot:slots)if(slot.role==FLYING||slot.role==PINNED||slot.role==READY||slot.role==GUARD){slot.role=RETURNING;slot.target=null;changed=true;}
-        if(changed){recalls++;recalled=true;escortId=null;PowerOperations.releaseControls(actor,lease);publish();}return changed;
+        if(changed){recalls++;recalled=true;escortId=null;PowerOperations.releaseControls(actor,lease);if(valid(actor))publish();}return changed;
     }
     private boolean reaction(LivingEntity actor,LivingEntity attacker,Vec3 intercept){
         if(age<charge||!valid(actor)||!NativeHunterAccess.isValidTarget(actor,attacker)||!PowerCombat.hasLoadedLineOfSight(actor,attacker)
@@ -194,9 +202,11 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
         if(slot==null)return false;
         var destination=PowerCombat.blockedEnd((ServerLevel)level(),actor,slot.position,intercept);
         if(destination.distanceToSqr(intercept)>.25||autonomous()&&!PowerSustain.spend(actor,lease,controls(actor)))return false;
+        if(!valid(actor)||slot.role!=GUARD||!NativeHunterAccess.isValidTarget(actor,attacker))return false;
         slot.position=destination;
         slot.role=SPENT;interceptions++;FormationCombatBudget.react(actor);
         PowerMasteryEvents.defended(actor,attacker,sourceAbility(),MasteryEvidence.Kind.INTERCEPT,1);
+        if(!valid(actor))return true;
         if(mode().equals("parry")||autonomous()&&controls(actor).counters()){
             var counter=slots.stream().filter(s->s.role==GUARD||s.role==READY).findFirst().orElse(null);
             if(counter!=null){counter.role=FLYING;counter.counterAttack=true;counter.target=attacker.getUUID();counter.changed=age;}
@@ -207,6 +217,7 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
         var protectedActor=protectedActor(actor);
         for(var projectile:level.getEntitiesOfClass(Projectile.class,protectedActor.getBoundingBox().inflate(8),p->!p.isRemoved()
                 &&!(p instanceof ThrownTrident)&&!(p instanceof FishingHook)&&!(p instanceof ThrownEnderpearl)).stream().limit(16).toList()){
+            if(!valid(actor))return;
             if(!(projectile.getOwner()instanceof LivingEntity attacker)||projectile.getDeltaMovement().lengthSqr()<.01
                     ||projectile.getDeltaMovement().dot(protectedActor.getEyePosition().subtract(projectile.position()))<=0
                     ||protectedActor.getBoundingBox().inflate(.5).clip(projectile.position(),projectile.position().add(projectile.getDeltaMovement().scale(5))).isEmpty())continue;
@@ -224,13 +235,17 @@ public final class PowerArmamentEntity extends Entity implements com.huntersandg
         }
     }
     private void publish(){
-        int[] packed=new int[slots.size()*STRIDE];for(int i=0;i<slots.size();i++){
+        if(closed||isRemoved())return;int[] packed=new int[slots.size()*STRIDE];for(int i=0;i<slots.size();i++){
             var slot=slots.get(i);var point=slot.position.subtract(position());int o=i*STRIDE;
             packed[o]=(int)Math.round(point.x*4096);packed[o+1]=(int)Math.round(point.y*4096);packed[o+2]=(int)Math.round(point.z*4096);
             packed[o+3]=(int)Math.round(slot.direction.x*32767);packed[o+4]=(int)Math.round(slot.direction.y*32767);packed[o+5]=(int)Math.round(slot.direction.z*32767);packed[o+6]=slot.role;packed[o+7]=i%3;
         }var frame=new CompoundTag();frame.putIntArray("blades",packed);frame.putInt("age",age);frame.putInt("charge",charge);entityData.set(FRAME,frame);
     }
-    @Override public void remove(RemovalReason reason){if(level()instanceof ServerLevel level&&ownerId!=null&&level.getEntity(ownerId)instanceof LivingEntity actor)PowerOperations.releaseControls(actor,lease);super.remove(reason);}
+    @Override public void remove(RemovalReason reason){
+        if(closed){if(isAddedToLevel())super.remove(reason);return;}closed=true;
+        try{if(level()instanceof ServerLevel level&&ownerId!=null&&level.getEntity(ownerId)instanceof LivingEntity actor)PowerOperations.releaseControls(actor,lease);}
+        finally{super.remove(reason);}
+    }
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(64);}
     @Override public boolean shouldRenderAtSqrDistance(double distance){return distance<128*128;}
     @Override protected void readAdditionalSaveData(CompoundTag tag){ownerId=null;}

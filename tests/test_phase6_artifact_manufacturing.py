@@ -29,4 +29,5 @@ class ArtifactManufacturingTests(unittest.TestCase):
         self.assertEqual(load_recipe(ring["recipe"])["result"],fallback["result"])
         self.assertFalse((DATA/"recipe/divine_alloy.json").exists())
         self.assertFalse(catalog["gate_rewards_enabled"])
-        self.assertFalse(catalog["unique_ownership_enabled"])
+        self.assertTrue(catalog["unique_ownership_enabled"])
+        self.assertEqual(catalog["unique_contract"]["items"],["huntersgates:eternal_aegis"])

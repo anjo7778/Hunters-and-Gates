@@ -23,5 +23,6 @@ class EndgameWeaponTests(unittest.TestCase):
             self.assertEqual(len(route["stages"]),3)
             self.assertEqual(load_recipe(route["stages"][0])["pattern"],{"item":"slrforge:sword_blade_pattern"})
         self.assertFalse((DATA/"recipe/divine_alloy.json").exists())
-        self.assertFalse(catalog["unique_ownership_enabled"])
+        self.assertTrue(catalog["unique_ownership_enabled"])
+        self.assertEqual(catalog["unique_contract"]["items"],["huntersgates:eternal_aegis"])
         self.assertFalse(catalog["rank_enforcement_enabled"])

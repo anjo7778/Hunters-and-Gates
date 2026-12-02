@@ -12,13 +12,16 @@ class EquipmentCatalogTests(unittest.TestCase):
         self.assertEqual(catalog["native_crystals"], ["sololeveling:mana_crystal_" + r for r in "edcbas"])
         for material in catalog["materials"]:
             self.assertTrue(set(material["grades"]).issubset(catalog["rank_order"]))
-        for flag in ["worldgen_enabled", "gate_rewards_enabled", "rank_enforcement_enabled", "unique_ownership_enabled"]:
+        for flag in ["worldgen_enabled", "gate_rewards_enabled", "rank_enforcement_enabled"]:
             self.assertFalse(catalog[flag])
         for item in catalog["items"]:
             self.assertIn(item["grade"], catalog["rank_order"])
             self.assertIn(item["rarity"], catalog["rarities"])
             if item["id"] == "huntersgates:guardian_pendant":
                 self.assertEqual(item["effects"][0]["type"], "native_absorption")
+            elif item["id"] == "huntersgates:eternal_aegis":
+                self.assertEqual(item["effects"][0]["type"], "native_absorption")
+                self.assertTrue(item["unique"])
             elif item["id"] == "huntersgates:regeneration_ring":
                 self.assertEqual(item["effects"][0]["type"], "native_regeneration")
             else:

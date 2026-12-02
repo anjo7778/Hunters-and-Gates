@@ -31,7 +31,8 @@ class SpecialtyGearTests(unittest.TestCase):
         self.assertFalse((DATA/"recipe/divine_alloy.json").exists())
         self.assertFalse(catalog["worldgen_enabled"])
         self.assertFalse(catalog["gate_rewards_enabled"])
-        self.assertFalse(catalog["unique_ownership_enabled"])
+        self.assertTrue(catalog["unique_ownership_enabled"])
+        self.assertEqual(catalog["unique_contract"]["items"],["huntersgates:eternal_aegis"])
     def test_pendant_cost_and_declared_effect(self):
         catalog=json.loads((DATA/"equipment/catalog.json").read_text())
         effect=next(i for i in catalog["items"] if i["id"]=="huntersgates:guardian_pendant")["effects"][0]

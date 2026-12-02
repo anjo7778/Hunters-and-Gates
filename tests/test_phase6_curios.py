@@ -12,7 +12,8 @@ class CuriosContractTests(unittest.TestCase):
         self.assertEqual(entity,{"replace":False,"entities":["minecraft:player"],"slots":["ring","necklace"]})
         for name,size,item in (("ring",2,"regeneration_ring"),("necklace",1,"guardian_pendant")):
             self.assertEqual(self.read("huntersgates/curios/slots/"+name+".json"),{"replace":False,"size":size,"operation":"SET"})
-            self.assertEqual(self.read("curios/tags/item/"+name+".json"),{"replace":False,"values":["huntersgates:"+item]})
+            values=["huntersgates:"+item]+(["huntersgates:eternal_aegis"] if name=="necklace" else [])
+            self.assertEqual(self.read("curios/tags/item/"+name+".json"),{"replace":False,"values":values})
         catalog=self.read("huntersgates/equipment/catalog.json")
         entries={item["id"]:item for item in catalog["items"]}
         self.assertEqual(catalog["curios_contract"]["slots"],{"ring":2,"necklace":1})

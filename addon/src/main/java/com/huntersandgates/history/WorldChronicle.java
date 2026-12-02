@@ -55,7 +55,11 @@ public final class WorldChronicle {
         STORY_DEFENSE_ACCEPTED, STORY_DEFENSE_COMPLETED, STORY_DEFENSE_ABANDONED,
         AWAKENING_WITNESSED_PRIVATE,
         GUILD_FUNCTIONAL_OBSERVED, ASSOCIATION_STAFFED_OBSERVED,
-        ACADEMY_STAFFED_OBSERVED, MARKET_TRADE_OBSERVED
+        ACADEMY_STAFFED_OBSERVED, MARKET_TRADE_OBSERVED,
+        GUILD_COOPERATION_OBSERVED, GUILD_CONTEST_OBSERVED,
+        STORY_SCOUT_ACCEPTED, STORY_SCOUT_COMPLETED, STORY_SCOUT_ABANDONED,
+        STORY_RECOVERY_ACCEPTED, STORY_RECOVERY_COMPLETED, STORY_RECOVERY_ABANDONED,
+        STORY_CASE_AVAILABLE, STORY_CASE_ACCEPTED, STORY_CASE_FUNDED, STORY_CASE_COMPLETED, STORY_CASE_ABANDONED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -83,6 +87,19 @@ public final class WorldChronicle {
                         subjects.size() != subjectCount || causes.size() != 1)
                     throw new IllegalArgumentException("Invalid private story record");
             }
+            if (kind == Kind.STORY_CASE_AVAILABLE) {
+                if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE || subjects.size() != 2 || !causes.isEmpty())
+                    throw new IllegalArgumentException("Invalid private investigation context");
+            } else if (kind.name().startsWith("STORY_SCOUT_") || kind.name().startsWith("STORY_RECOVERY_") || kind.name().startsWith("STORY_CASE_")) {
+                boolean evidence = kind == Kind.STORY_SCOUT_COMPLETED || kind == Kind.STORY_RECOVERY_COMPLETED ||
+                        kind == Kind.STORY_CASE_FUNDED || kind == Kind.STORY_CASE_COMPLETED;
+                if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE ||
+                        subjects.size() != (evidence ? 2 : 1) || causes.size() != 1)
+                    throw new IllegalArgumentException("Invalid private contextual objective");
+            }
+            if ((kind == Kind.GUILD_COOPERATION_OBSERVED || kind == Kind.GUILD_CONTEST_OBSERVED) &&
+                    (origin != Origin.COMMITTED || visibility != Visibility.PUBLIC || (subjects.size() != 2 && !subjects.isEmpty()) || !causes.isEmpty()))
+                throw new IllegalArgumentException("Invalid guild relation evidence");
             boolean historicalTopic = kind.ordinal() <= Kind.PAST_GENERATIONS.ordinal();
             if ((origin == Origin.BACKSTORY) != historicalTopic)
                 throw new IllegalArgumentException("Backstory topic/origin mismatch");
@@ -248,6 +265,7 @@ public final class WorldChronicle {
 
     public int pendingCount() { return pending.size(); }
     public int archivedCount() { return insertionOrder.size(); }
+    public Event archivedAt(int index) { return insertionOrder.get(index); }
     public List<UUID> regions() { return regions; }
     public CaptureGap captureGap() { return captureGap; }
     public Era initialEra() { return initialEra; }
@@ -329,6 +347,8 @@ public final class WorldChronicle {
         Objects.requireNonNull(event);
         if (event.origin() == Origin.BACKSTORY)
             throw new IllegalArgumentException("Backstory can only be initialized");
+        if ((event.kind() == Kind.GUILD_COOPERATION_OBSERVED || event.kind() == Kind.GUILD_CONTEST_OBSERVED) && event.subjects().size() != 2)
+            throw new IllegalArgumentException("Cannot queue a redacted guild signal");
         if (!regionSet.contains(event.region()) || event.cycle() < startCycle)
             throw new IllegalArgumentException("Event outside its chronology");
     }
@@ -346,6 +366,8 @@ public final class WorldChronicle {
 
     private Result insert(Event event) {
         if (!regionSet.contains(event.region())) throw new IllegalArgumentException("Unknown region");
+        if ((event.kind() == Kind.GUILD_COOPERATION_OBSERVED || event.kind() == Kind.GUILD_CONTEST_OBSERVED) && event.subjects().size() != 2)
+            throw new IllegalArgumentException("Cannot archive a redacted guild signal");
         if (event.origin() == Origin.BACKSTORY ?
                 (migrated || event.cycle() >= startCycle) : event.cycle() < startCycle)
             throw new IllegalArgumentException("Event outside its chronology");

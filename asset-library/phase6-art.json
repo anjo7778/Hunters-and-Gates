@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "a76fac0f28700b91611f5ee3d13b883682742fcf02716cd0c8e33563c2586c27",
+      "sha256": "85cec9f6a33f585d98517511c68fa6f84ca7579e7c1ee5d980a50a9357115c4b",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1995,6 +1995,42 @@
       "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
       "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
       "purpose": "Dormant Aegis Core inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_ss.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_sss.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_ex.json",
+      "sha256": "c4c46a38db06b4c5e3f87015d6a1ebd5c86feee8dd298ffa7fb966926ec0fe60",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_x.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_omega.json",
+      "sha256": "16f271ea52131dda551cd82123e52ddf0e8c602c70bac80331c6292ebe7943a4",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_god.json",
+      "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
     }
   ]
 }

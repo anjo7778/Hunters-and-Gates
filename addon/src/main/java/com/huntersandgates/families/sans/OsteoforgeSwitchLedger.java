@@ -17,6 +17,16 @@ public final class OsteoforgeSwitchLedger {
         SPEAR, STAFF, ECLIPSE;
         public Form next() { return values()[(ordinal()+1)%values().length]; }
     }
+    /** Native staff identity is immutable for an entire paid manifestation.
+     * JINGUBANG is a future adapter contract only; production currently uses WOM.
+     * This enum alone never resolves an item, loads a mod or authorizes equipment.
+     */
+    public enum StaffProvider {
+        WOM("wom:netherite_staff"), JINGUBANG("wukong:jingubang");
+        private final String itemId;
+        StaffProvider(String itemId){this.itemId=itemId;}
+        public String itemId(){return itemId;}
+    }
     public enum Result { SWITCHED, DENIED, STALE, ROLLED_BACK, RETIRE_REQUIRED }
     /** Immutable native-provider payload. Absolute time is recorded at capture. */
     public static final class Snapshot {
@@ -54,6 +64,7 @@ public final class OsteoforgeSwitchLedger {
         boolean rollback(Form from,Snapshot outgoing,long now);
     }
     private final UUID owner,source;
+    private final StaffProvider staffProvider;
     private final EnumMap<Form,Snapshot> dormant=new EnumMap<>(Form.class);
     private Form active;
     private long generation,lastTick;
@@ -62,9 +73,26 @@ public final class OsteoforgeSwitchLedger {
 
     /** Only the eventual paid native equipment owner may retain this session. */
     OsteoforgeSwitchLedger(UUID owner,UUID source,Form initial,long tick) {
-        if(!identity(owner)||!identity(source)||owner.equals(source)||initial==null||tick<0)
+        this(owner,source,initial,tick,StaffProvider.WOM);
+    }
+    /** A future, independently verified native adapter may select JinGuBang at admission.
+     * Never change providers mid-session, even before first use of a form. */
+    OsteoforgeSwitchLedger(UUID owner,UUID source,Form initial,long tick,StaffProvider staffProvider) {
+        if(!identity(owner)||!identity(source)||owner.equals(source)||initial==null||tick<0||staffProvider==null)
             throw new IllegalArgumentException("Invalid native switch session");
         this.owner=owner;this.source=source;this.active=initial;this.lastTick=tick;this.generation=1;
+        this.staffProvider=staffProvider;
+    }
+    String expectedProvider(Form form){
+        return switch(form){
+            case SPEAR -> "wom:agony";
+            case STAFF -> staffProvider.itemId();
+            case ECLIPSE -> "wom:moonless";
+        };
+    }
+    private boolean providersMatch(Port port){
+        for(var form:Form.values())if(!expectedProvider(form).equals(port.provider(form)))return false;
+        return true;
     }
     private static boolean identity(UUID id){return id!=null&&(id.getMostSignificantBits()!=0||id.getLeastSignificantBits()!=0);}
     public Form active(){return active;}
@@ -84,20 +112,21 @@ public final class OsteoforgeSwitchLedger {
         boolean mutationAttempted=false;
         Form from=active,to=active.next();
         try {
-            if(!port.ownsPaidSource(owner,source,generation,from)||!port.safeToSwitch())return Result.DENIED;
-            String fromProvider=port.provider(from),toProvider=port.provider(to);
-            if(fromProvider==null||toProvider==null)return Result.DENIED;
+            if(!port.ownsPaidSource(owner,source,generation,from)||!port.safeToSwitch()||!providersMatch(port))return Result.DENIED;
+            String fromProvider=expectedProvider(from),toProvider=expectedProvider(to);
             var previous=Optional.ofNullable(dormant.get(to));
             // No migration between providers, e.g. a native WoM staff and an unverified Wukong port.
             if(previous.isPresent()&&(!previous.get().provider().equals(toProvider)||previous.get().tick()>now))return Result.DENIED;
             outgoing=port.capture(from,now).orElse(null);
             if(outgoing==null||outgoing.form()!=from||!outgoing.provider().equals(fromProvider)||outgoing.tick()!=now
-                    ||retired||!port.ownsPaidSource(owner,source,generation,from)||!port.safeToSwitch())return Result.DENIED;
+                    ||retired||!port.ownsPaidSource(owner,source,generation,from)||!port.safeToSwitch()
+                    ||!providersMatch(port)||retired)return Result.DENIED;
             // Native replace may fail after partial mutation. Every such path must roll back.
             mutationAttempted=true;
             boolean restored=port.replaceAndRestore(from,to,previous,now);
-            if(!restored||retired||!port.verify(to,previous,now)||retired
-                    ||!port.ownsPaidSource(owner,source,generation,to)||retired)return recover(port,from,outgoing,now);
+            if(!restored||retired||!providersMatch(port)||retired||!port.verify(to,previous,now)||retired
+                    ||!port.ownsPaidSource(owner,source,generation,to)||!providersMatch(port)||retired)
+                return recover(port,from,outgoing,now);
             dormant.put(from,outgoing);dormant.remove(to);
             active=to;generation++;lastTick=now;
             return Result.SWITCHED;
@@ -109,8 +138,11 @@ public final class OsteoforgeSwitchLedger {
     private Result recover(Port port,Form from,Snapshot outgoing,long now){
         try{
             // Revocation during a mutation must retire; don't resurrect a lost source.
-            if(!retired&&port.rollback(from,outgoing,now)&&!retired
-                    &&port.ownsPaidSource(owner,source,generation,from)){
+            if(!retired&&expectedProvider(from).equals(outgoing.provider())
+                    &&expectedProvider(from).equals(port.provider(from))&&!retired
+                    &&port.rollback(from,outgoing,now)&&!retired
+                    &&port.ownsPaidSource(owner,source,generation,from)
+                    &&expectedProvider(from).equals(port.provider(from))&&!retired){
                 lastTick=now;
                 return Result.ROLLED_BACK;
             }

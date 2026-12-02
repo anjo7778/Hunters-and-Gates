@@ -621,6 +621,7 @@ public final class RenderedClientSmoke {
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
+        serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
         // Native entry is an asynchronous donor transaction. Run it in the
         // original integrated session, before the deliberate save/reopen and
         // the later direct-generation D-S acquisition fixtures.
@@ -1946,6 +1947,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_ranked_live_trials", NativeOreTrialLiveProbe.rankedEvidence());
             evidence.put("phase6_expansion_layouts", NativeExpansionLayoutClientProbe.evidence());
             evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
+            evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

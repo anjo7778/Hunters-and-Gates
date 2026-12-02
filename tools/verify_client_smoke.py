@@ -364,6 +364,46 @@ def verify_upper_outcrops(result):
                 raise ValueError("Upper outcrop missing execution step: "+rank+"/"+step)
 
 
+def verify_upper_generated_ores(result):
+    """Independent physical generation/replay proof, never a substitute for automatic entry."""
+    rows = result.get("phase6_upper_generated_ores")
+    if not isinstance(rows, list) or len(rows) != 3:
+        raise ValueError("Upper generated ore evidence missing complete rank coverage.")
+    ranks, gates, instances = set(), set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Upper generated ore evidence record missing.")
+        rank = row.get("rank")
+        if not isinstance(rank, str) or rank not in UPPER_OUTCROP_QUOTAS or rank in ranks:
+            raise ValueError("Upper generated ore rank missing or repeated.")
+        ranks.add(rank)
+        if row.get("dungeon") != UPPER_EXPANSION_PILOTS[rank][1] or row.get("dimension") != "sololeveling:dungeon_dimension_s":
+            raise ValueError("Upper generated ore native identity mismatch.")
+        for field,seen in (("gate_uuid",gates),("instance_uuid",instances)):
+            value=row.get(field)
+            if not isinstance(value,str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",value) or value in seen:
+                raise ValueError("Upper generated ore duplicate or invalid native UUID.")
+            seen.add(value)
+        if gates & instances:
+            raise ValueError("Upper generated ore identities conflated.")
+        for field in ("native_generator","explicit_observer","one_receipt","no_refill"):
+            if row.get(field) is not True:
+                raise ValueError("Upper generated ore missing observed behavior: "+field)
+        for field in ("automatic_gate_entry","actual_survival_break"):
+            if row.get(field) is not False:
+                raise ValueError("Upper generated ore claims behavior outside direct fixture: "+field)
+        quota=UPPER_OUTCROP_QUOTAS[rank]
+        for field,expected in (("ore_counts",{"huntersgates:"+m+"_ore":n for m,n in quota.items()}),
+                               ("remaining_ores",{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()})):
+            actual=row.get(field)
+            if not isinstance(actual,dict) or actual!=expected or any(type(n) is not int for n in actual.values()):
+                raise ValueError("Upper generated ore exact quota mismatch: "+rank+"/"+field)
+        if type(row.get("native_loot_types_checked")) is not int or row["native_loot_types_checked"]!=len(quota):
+            raise ValueError("Upper generated ore native loot checks missing.")
+    if "native upper generation and explicit finite outcrop allocator replay" not in result.get("checks",[]):
+        raise ValueError("Upper generated ore execution step missing.")
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -375,6 +415,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_live_ore_trial(result)
     verify_ranked_live_trials(result)
     verify_expansion_layouts(result)
+    verify_upper_generated_ores(result)
     verify_upper_outcrops(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")

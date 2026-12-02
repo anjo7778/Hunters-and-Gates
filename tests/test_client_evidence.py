@@ -200,6 +200,16 @@ class ClientEvidenceTests(unittest.TestCase):
              "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
              "actual_portal_entry":False,"physical_ore_placement":False}
             for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
+        self.result["phase6_upper_generated_ores"] = [
+            {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
+             "dimension":"sololeveling:dungeon_dimension_s","gate_uuid":f"30000000-0000-4000-8000-{i:012d}",
+             "instance_uuid":f"40000000-0000-4000-8000-{i:012d}","native_generator":True,
+             "explicit_observer":True,"automatic_gate_entry":False,"actual_survival_break":False,
+             "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
+             "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
+             "native_loot_types_checked":len(quota),"one_receipt":True,"no_refill":True}
+            for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
+        self.result["checks"].append("native upper generation and explicit finite outcrop allocator replay")
         self.result["phase6_upper_outcrops"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
              "dimension":"sololeveling:dungeon_dimension_s","native_threat":client.UPPER_EXPANSION_PILOTS[rank][0],
@@ -355,6 +365,21 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["phase6_expansion_layouts"][0]["ore_face_survey"]=[];self.save()
         with self.assertRaisesRegex(ValueError,"Expansion ore survey"):
             client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_direct_upper_generation_is_not_automatic_entry(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_upper_generated_ores"]
+        for bad in (None,[],rows[:-1],rows[:-1]+rows[:1]):
+            self.result=deepcopy(original);self.result["phase6_upper_generated_ores"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Upper generated ore"):
+                client.verify(self.evidence,"abc123")
+        for field,bad in (("explicit_observer",False),("automatic_gate_entry",True),("actual_survival_break",True),
+                          ("ore_counts",{}),("remaining_ores",{}),("native_loot_types_checked",True),
+                          ("one_receipt",False),("no_refill",False)):
+            self.result=deepcopy(original);self.result["phase6_upper_generated_ores"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Upper generated ore"):
+                client.verify(self.evidence,"abc123")
         self.result=original;self.save()
 
     def test_upper_outcrops_require_real_entry_and_exact_finite_mining(self):

@@ -115,7 +115,9 @@ public final class ColossusMenuScreen extends Screen {
         update();
         try{
             PacketDistributor.sendToServer(new ColossusMenuNetwork.Request(state.token(),pending,action.name(),
-                    action==Action.SAVE?baseline.encode():"",action==Action.SAVE?draft.encode():""));
+                    action==Action.SAVE?baseline.encode():"",action==Action.SAVE?draft.encode():"",
+                    com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource(action)?state.roster().selected():-1,
+                    com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource(action)?state.viewedSource():null));
         }catch(RuntimeException disconnected){
             pending=0;stale=true;status="Connection unavailable. Reopen menu.";update();
         }

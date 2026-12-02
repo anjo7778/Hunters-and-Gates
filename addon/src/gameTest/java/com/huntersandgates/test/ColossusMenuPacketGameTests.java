@@ -44,8 +44,8 @@ public final class ColossusMenuPacketGameTests {
                         &&owner.last.roster().slots().get(1).phase().equals("Dormant")
                         &&owner.last.roster().slots().get(2).phase().equals("Locked"),
                         "Decoded server response reflects restored earned capacity, dormant selection and locked third slot");
-                owner.silent(new Request(other.last.token(),1,"SAVE",initial,saved));
-                other.silent(new Request(owner.last.token(),1,"SAVE",initial,saved));
+                owner.silent(new Request(other.last.token(),1,"SAVE",initial,saved,-1,null));
+                other.silent(new Request(owner.last.token(),1,"SAVE",initial,saved,-1,null));
                 owner.request(1,"SELECT_2",true,"Selected Colossus 2.");
                 h.assertTrue(owner.last.roster().selected()==1&&!owner.last.roster().slots().get(1).orders(),
                         "Earned dormant slot is selectable without becoming an active source");
@@ -58,18 +58,18 @@ public final class ColossusMenuPacketGameTests {
             }),
             step(4,()->owner.request(3,"SELECT_1",true,"Selected Colossus 1.")),
             step(4,()->{
-                acceptedSave[0]=new Request(owner.last.token(),4,"SAVE",owner.last.encoded(),saved);
+                acceptedSave[0]=new Request(owner.last.token(),4,"SAVE",owner.last.encoded(),saved,-1,null);
                 owner.request(acceptedSave[0],true,"Recovery preferences saved.");
                 h.assertTrue(owner.last.encoded().equals(saved),"Accepted native handler persists every submitted recovery setting");
             }),
             step(4,()->{
                 h.assertTrue(owner.command("huntercolossus reserve 37")==1,"Production owner command creates a real concurrent settings edit");
-                owner.request(new Request(owner.last.token(),5,"SAVE",saved,initial),false,
+                owner.request(new Request(owner.last.token(),5,"SAVE",saved,initial,-1,null),false,
                         "Settings changed elsewhere. Review the refreshed values.");
                 h.assertTrue(owner.last.encoded().equals(external),"Stale baseline cannot overwrite the concurrent native edit");
             }),
             step(4,()->{
-                owner.request(new Request(owner.last.token(),6,"SAVE",external,"1:0:0:91:HIGH:MANUAL"),false,"Invalid recovery settings.");
+                owner.request(new Request(owner.last.token(),6,"SAVE",external,"1:0:0:91:HIGH:MANUAL",-1,null),false,"Invalid recovery settings.");
                 h.assertTrue(owner.last.encoded().equals(external),"Invalid draft leaves the real settings intact");
             }),
             step(4,()->{
@@ -80,7 +80,7 @@ public final class ColossusMenuPacketGameTests {
                 UUID old=owner.last.token();owner.open();
                 h.assertTrue(!owner.last.token().equals(old)&&owner.last.encoded().equals(external),
                         "Reopening rotates the real session token and reloads persisted settings");
-                owner.silent(new Request(old,7,"SAVE",external,initial));
+                owner.silent(new Request(old,7,"SAVE",external,initial,-1,null));
                 owner.request(1,"REFRESH",true,"Refreshed.");
                 other.request(1,"REFRESH",true,"Refreshed.");
                 h.assertTrue(owner.last.encoded().equals(external)&&other.last.encoded().equals(initial),
@@ -111,7 +111,7 @@ public final class ColossusMenuPacketGameTests {
                 owner.request(1,"SELECT_2",true,"Selected Colossus 2.");
             }),
             step(4,()->{
-                owner.request(2,"HOLD",false,"Selected Colossus changed. Review the refreshed roster.");
+                owner.request(2,"HOLD",false,"Displayed Colossus source changed. Review the refreshed roster.");
                 h.assertTrue(owner.last.roster().selected()==1&&owner.last.roster().slots().getFirst().phase().equals("follow"),
                         "Dormant-slot order never redirects to another live paid source");
             }),
@@ -133,20 +133,24 @@ public final class ColossusMenuPacketGameTests {
                         "Unchanged slot index cannot authorize an order against a replacement source UUID");
             }),
             step(4,()->{
-                owner.request(5,"HOLD",true,"Order accepted: hold");
+                owner.request(new Request(owner.last.token(),5,"HOLD","","",0,sources[0]),false,"Displayed Colossus source changed. Review the refreshed roster.");
+                h.assertTrue(owner.last.roster().slots().getFirst().phase().equals("follow"),"Delayed old-source packet cannot redirect after server refresh");
+            }),
+            step(4,()->{
+                owner.request(6,"HOLD",true,"Order accepted: hold");
                 h.assertTrue(owner.last.roster().slots().getFirst().phase().equals("hold"),"Refreshed source identity admits the real native order");
             }),
             step(4,()->{
-                owner.request(5,"FOLLOW",false,"Request refused: REPLAY");
+                owner.request(6,"FOLLOW",false,"Request refused: REPLAY");
                 h.assertTrue(owner.last.roster().slots().getFirst().phase().equals("hold"),"Replayed sequence cannot change the actual command");
             }),
             step(4,()->{
-                owner.request(6,"DISMISS",true,"Order accepted: dismiss");
+                owner.request(7,"DISMISS",true,"Order accepted: dismiss");
                 h.assertTrue(owner.last.roster().activeCount()==0&&!owner.last.roster().slots().getFirst().orders(),
                         "Real packet dismissal retires the selected source and disables its orders");
             }),
             step(4,()->{
-                owner.request(7,"HOLD",false,"Selected Colossus changed. Review the refreshed roster.");
+                owner.request(8,"HOLD",false,"Displayed Colossus source changed. Review the refreshed roster.");
                 h.assertTrue(receipts.size()==2&&HunterMana.current(owner.f.player)<=before-2*price,
                         "Rejected orders and dismissal do not create payments or refund native mana");
             }));
@@ -196,7 +200,10 @@ public final class ColossusMenuPacketGameTests {
             var states=receive();h.assertTrue(states.size()==1,"Command must send exactly one actual menu State");last=states.getFirst();
             h.assertTrue(last.open()&&last.success()&&last.sequence()==0,"Command response carries the server-issued initial session token");
         }
-        void request(int sequence,String action,boolean success,String message){request(new Request(last.token(),sequence,action,"",""),success,message);}
+        void request(int sequence,String action,boolean success,String message){
+            boolean targeted=ColossusMenuProtocol.requiresSource(ColossusMenuProtocol.Action.parse(action).orElseThrow());
+            request(new Request(last.token(),sequence,action,"","",targeted?last.roster().selected():-1,targeted?last.viewedSource():null),success,message);
+        }
         void request(Request request,boolean success,String message){
             dispatch(request);var states=receive();h.assertTrue(states.size()==1,"Registered "+request.action()+" handler must actually send one response");
             last=states.getFirst();

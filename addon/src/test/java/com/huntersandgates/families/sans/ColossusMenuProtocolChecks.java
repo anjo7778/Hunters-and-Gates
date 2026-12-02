@@ -59,6 +59,19 @@ public final class ColossusMenuProtocolChecks {
         check(!sameSelection(1,token,1,null),"A dismissed source cannot redirect to a sibling");
         check(!sameSelection(1,null,1,token),"Dormant snapshot cannot command newly admitted source");
         check(!sameSelection(-1,token,-1,token),"No selection cannot command");
+        for(var action:Action.values()){
+            if(requiresSource(action)){
+                check(validRequestSource(action,1,token,1,token),"Order echoes exact displayed source");
+                check(!validRequestSource(action,1,foreign,1,token),"Replacement cannot consume stale displayed order");
+                check(!validRequestSource(action,0,token,1,token),"Wrong displayed slot refused");
+                check(!validRequestSource(action,1,null,1,token),"Missing displayed source refused");
+                check(!validRequestSource(action,1,token,1,null),"Dormant or retired source refused");
+            }else{
+                check(validRequestSource(action,-1,null,1,token),"Global and selection requests do not target a summon");
+                check(!validRequestSource(action,1,token,1,token),"Unexpected target refused on noncombat request");
+            }
+        }
+        check(!validRequestSource(null,-1,null,1,token),"Unknown action never authorizes a request");
         System.out.println("Colossus menu protocol: "+checks+" checks passed");
     }
 }

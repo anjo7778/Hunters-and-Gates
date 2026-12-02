@@ -218,3 +218,7 @@ Actual client execution must still load their mixins, interact with the menu,
 submit Eye vertices, capture real PNGs and complete the real save/rejoin sequence.
 Local graphical execution is blocked by the runtime's denial of Unix display
 sockets; the hosted Xvfb workflow provides that execution environment.
+
+### Reconciled protocol-3 candidate
+
+Retains the newer PR 69 native earning, actual packet and rendered menu/Eye acceptance fixtures, and the PR 72 viewed-slot/source UUID echo guard. The registered packet and rendered probes now submit the v3 source fields. An additional native regression sends the retired source UUID after the replacement has already been shown; the delayed order must not act on the replacement. Dormant orders are refused at the stricter displayed-source boundary. The synthetic verifier fixture reflects that denial; no observed screenshots or runtime receipts are claimed for this source. All exact-source verification gates remain required.

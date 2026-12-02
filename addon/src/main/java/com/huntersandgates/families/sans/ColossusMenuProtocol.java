@@ -45,6 +45,14 @@ public final class ColossusMenuProtocol {
     public static boolean sameSelection(int viewedSlot,UUID viewedSource,int currentSlot,UUID currentSource){
         return viewedSlot>=0&&viewedSlot<3&&viewedSlot==currentSlot&&viewedSource!=null&&viewedSource.equals(currentSource);
     }
+    public static boolean requiresSource(Action action){
+        return action!=null&&action!=Action.REFRESH&&action!=Action.SAVE&&action.selection()<0;
+    }
+    /** The client must echo the exact displayed selection, not just a live menu token. */
+    public static boolean validRequestSource(Action action,int viewedSlot,UUID viewedSource,int sentSlot,UUID sentSource){
+        if(action==null)return false;
+        return requiresSource(action)?sameSelection(viewedSlot,viewedSource,sentSlot,sentSource):viewedSlot==-1&&viewedSource==null;
+    }
     public enum Admission { ACCEPT, WRONG_TOKEN, EXPIRED, REPLAY, RATE_LIMIT }
     public static final class Gate {
         private final UUID token;

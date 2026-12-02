@@ -17,6 +17,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.neoforged.neoforge.network.PacketDistributor;
 import static com.huntersandgates.families.sans.ColossusMenuProtocol.Action;
+import static com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource;
 
 /** Actual command transport, mouse routing and packets in the disposable client-test world. */
 public final class ColossusMenuClientProbe {
@@ -103,7 +104,7 @@ public final class ColossusMenuClientProbe {
         host.await("Colossus menu ready before foreign token packet",ColossusMenuClientProbe::ready);
         host.action("send actual Colossus packet with foreign menu token",()->{
             foreignToken=UUID.randomUUID();require(!foreignToken.equals(state().token()),"Foreign token fixture collided");
-            PacketDistributor.sendToServer(new ColossusMenuNetwork.Request(foreignToken,state().sequence()+1,Action.DISMISS.name(),"",""));
+            PacketDistributor.sendToServer(new ColossusMenuNetwork.Request(foreignToken,state().sequence()+1,Action.DISMISS.name(),"","",state().roster().selected(),state().viewedSource()));
         });
         request(host,"foreign_barrier","Refresh",Action.REFRESH,true,s->s.roster().activeCount()==2&&s.roster().slots().get(1).phase().equals("hold"));
         host.serverAction("foreign token cannot dismiss the selected Colossus",p->fixture.expect(p,1,2,"follow","hold"));
@@ -116,7 +117,7 @@ public final class ColossusMenuClientProbe {
         request(host,"selected_dismiss","Dismiss Colossus",Action.DISMISS,true,s->s.roster().selected()==1&&s.roster().activeCount()==1&&!s.roster().slots().get(1).active());
         host.serverAction("Colossus menu dismissal retires only the selected paid source",p->{fixture.expect(p,1,1,"follow","Dormant");flags.put("selected_dismiss_packet",true);});
         host.await("Colossus menu dormant orders become disabled",()->ready()&&!button("Hold").active&&!button("Dismiss Colossus").active);
-        raw(host,"no_redirect",Action.HOLD,false,false,s->s.message().startsWith("Selected Colossus changed.")&&s.roster().selected()==1&&s.roster().activeCount()==1);
+        raw(host,"no_redirect",Action.HOLD,false,false,s->s.message().startsWith("Displayed Colossus source changed.")&&s.roster().selected()==1&&s.roster().activeCount()==1);
         host.serverAction("Colossus menu refuses a dormant order without redirecting to a sibling",p->{fixture.expect(p,1,1,"follow","Dormant");flags.put("no_redirect",true);});
         open(host,"saved recovery reopen");page(host,"Recovery");
         host.serverAction("Colossus recovery remains saved after actual menu close and reopen",p->fixture.expectSettings(p,SAVED));
@@ -160,7 +161,7 @@ public final class ColossusMenuClientProbe {
         host.action("Colossus real screen request: "+name,()->{
             var before=state();String base=action==Action.SAVE?baseline().encode():"",draft=action==Action.SAVE?draft().encode():"";
             start[0]=WIRE.size();clickWidget(button(label));int sequence=(Integer)field("pending");
-            require(sequence>0,"Screen click did not create its normal pending packet");sent[0]=new ColossusMenuNetwork.Request(before.token(),sequence,action.name(),base,draft);
+            require(sequence>0,"Screen click did not create its normal pending packet");sent[0]=new ColossusMenuNetwork.Request(before.token(),sequence,action.name(),base,draft,requiresSource(action)?before.roster().selected():-1,requiresSource(action)?before.viewedSource():null);
         });
         host.await("Colossus actual screen response: "+name,()->{
             var reply=reply(sent[0],start[0]);if(reply==null||(Integer)field("pending")!=0)return false;
@@ -176,7 +177,7 @@ public final class ColossusMenuClientProbe {
             var current=state();start[0]=WIRE.size();
             int sequence=replay?(Integer)responses.stream().filter(r->r.get("case").equals("foreign_barrier"))
                     .findFirst().orElseThrow().get("response_sequence"):current.sequence()+1;
-            sent[0]=new ColossusMenuNetwork.Request(current.token(),sequence,action.name(),"","");
+            sent[0]=new ColossusMenuNetwork.Request(current.token(),sequence,action.name(),"","",requiresSource(action)?current.roster().selected():-1,requiresSource(action)?current.viewedSource():null);
             PacketDistributor.sendToServer(sent[0]);
         });
         host.await("observe actual denied Colossus response: "+name,()->{

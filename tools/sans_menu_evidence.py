@@ -47,7 +47,7 @@ RESPONSES = {
     "foreign_barrier": ("REFRESH", True, 1, 2, ""),
     "replay": ("FOLLOW", False, 1, 2, "Request refused: REPLAY"),
     "selected_dismiss": ("DISMISS", True, 1, 1, ""),
-    "no_redirect": ("HOLD", False, 1, 1, "Selected Colossus changed."),
+    "no_redirect": ("HOLD", False, 1, 1, "Displayed Colossus source changed."),
 }
 
 

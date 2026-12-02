@@ -1092,7 +1092,7 @@
               "request_session": 2,
               "response_session": 2,
               "success": false,
-              "message": "Selected Colossus changed. Review the refreshed roster.",
+              "message": "Displayed Colossus source changed. Review the refreshed roster.",
               "selected": 1,
               "active": 1,
               "encoded": "1:0:0:26:NORMAL:DISABLED"
@@ -1239,7 +1239,7 @@
               "selected": 1,
               "active": 1,
               "encoded": "1:0:0:26:NORMAL:DISABLED",
-              "message": "Selected Colossus changed. Review the refreshed roster."
+              "message": "Displayed Colossus source changed. Review the refreshed roster."
             },
             {
               "session": 3,

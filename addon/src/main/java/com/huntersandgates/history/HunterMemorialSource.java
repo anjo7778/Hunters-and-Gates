@@ -11,6 +11,7 @@ public final class HunterMemorialSource {
     private static final class Index {
         int cursor;
         final Map<UUID,ArrayList<UUID>> deaths=new HashMap<>();
+        final Set<UUID> archivedDeaths=new HashSet<>();
         final Map<UUID,Integer> next=new HashMap<>();
         final Map<UUID,UUID> slots=new HashMap<>();
     }
@@ -31,7 +32,10 @@ public final class HunterMemorialSource {
         int end=Math.min(h.archivedCount(),index.cursor+SCAN_BUDGET);
         while(index.cursor<end){
             var e=h.archivedAt(index.cursor++);
-            if(publicDeath(e))index.deaths.computeIfAbsent(e.region(),ignored->new ArrayList<>()).add(e.id());
+            if(publicDeath(e)){
+                index.archivedDeaths.add(e.id());
+                index.deaths.computeIfAbsent(e.region(),ignored->new ArrayList<>()).add(e.id());
+            }
             else if(e.kind()==Kind.HUNTER_MEMORIAL_INSTALLED&&e.origin()==Origin.COMMITTED&&
                     e.visibility()==Visibility.PUBLIC&&e.subjects().size()==2&&
                     receiptId(e.subjects().getFirst()).equals(e.id()))
@@ -65,8 +69,7 @@ public final class HunterMemorialSource {
         // Death must already be archived, not merely queued.
         if(e==null||!publicDeath(e)||!e.region().equals(region)||e.cycle()>cycle||
                 !e.subjects().equals(List.of(hunter)))return false;
-        var known=index.deaths.get(region);
-        return known!=null&&known.contains(death);
+        return index.archivedDeaths.contains(death);
     }
     /** Called after the real, protected plaque placement and inscription readback. */
     public static synchronized CityChronicleSource.Update installed(WorldChronicle h,UUID hunter,UUID slot,

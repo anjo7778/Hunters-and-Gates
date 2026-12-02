@@ -15,8 +15,14 @@ import java.util.UUID;
  */
 public final class ChronicleCodec {
     private static final int MAGIC = 0x48474348; // HGCH
-    public static final int SCHEMA = 4;
-    public static final int MAX_BYTES = 4 * 1024 * 1024;
+    public static final int SCHEMA = 5;
+    public static final int BLOCK_EVENTS = 1024;
+    private static final int LEGACY_MAX_BYTES = 4 * 1024 * 1024;
+    private static final int LEGACY_MAX_EVENTS = 8192;
+    // Worst-case raw fallback for all blocks plus bounded chronology metadata.
+    public static final int MAX_BYTES = ((WorldChronicle.MAX_EVENTS + BLOCK_EVENTS - 1) / BLOCK_EVENTS +
+            (WorldChronicle.MAX_PENDING + BLOCK_EVENTS - 1) / BLOCK_EVENTS) *
+            (ChronicleBlockCodec.MAX_RAW_BYTES + ChronicleBlockCodec.HEADER_BYTES) + 4096;
     private ChronicleCodec() {}
 
     public static byte[] encode(WorldChronicle chronicle) {
@@ -33,10 +39,8 @@ public final class ChronicleCodec {
                 out.writeByte(saved.migrated() ? 1 : 0);
                 out.writeInt(saved.regions().size());
                 for (UUID region : saved.regions()) writeUuid(out, region);
-                out.writeInt(saved.events().size());
-                for (var event : saved.events()) writeEvent(out, event);
-                out.writeInt(saved.pending().size());
-                for (var event : saved.pending()) writeEvent(out, event);
+                writeBlocks(out, saved.events());
+                writeBlocks(out, saved.pending());
                 out.writeLong(saved.captureGap().count());
                 if (saved.captureGap().count() > 0) {
                     writeUuid(out, saved.captureGap().firstSource());
@@ -59,6 +63,8 @@ public final class ChronicleCodec {
             int schema = in.readInt();
             if (schema < 1 || schema > SCHEMA)
                 throw new IllegalArgumentException("Unsupported chronology schema");
+            if (schema < 5 && bytes.length > LEGACY_MAX_BYTES)
+                throw new IllegalArgumentException("Oversized legacy chronology");
             int version = in.readInt();
             if (version != WorldChronicle.GENERATION_VERSION)
                 throw new IllegalArgumentException("Unsupported generation version");
@@ -70,12 +76,10 @@ public final class ChronicleCodec {
             int regionCount = bounded(in.readInt(), 1, WorldChronicle.MAX_REGIONS);
             var regions = new ArrayList<UUID>(regionCount);
             for (int i = 0; i < regionCount; i++) regions.add(readUuid(in));
-            int eventCount = bounded(in.readInt(), 0, WorldChronicle.MAX_EVENTS);
-            var events = new ArrayList<WorldChronicle.Event>(eventCount);
-            for (int i = 0; i < eventCount; i++) events.add(readEvent(in));
+            int eventCount = bounded(in.readInt(), 0, schema < 5 ? LEGACY_MAX_EVENTS : WorldChronicle.MAX_EVENTS);
+            var events = readRecords(in, eventCount, schema);
             int pendingCount = schema == 1 ? 0 : bounded(in.readInt(), 0, WorldChronicle.MAX_PENDING);
-            var pending = new ArrayList<WorldChronicle.Event>(pendingCount);
-            for (int i = 0; i < pendingCount; i++) pending.add(readEvent(in));
+            var pending = readRecords(in, pendingCount, schema);
             long gaps = schema >= 3 ? in.readLong() : 0;
             if (gaps < 0) throw new IllegalArgumentException("Invalid capture gap count");
             var gap = gaps == 0 ? WorldChronicle.CaptureGap.none() :
@@ -87,6 +91,35 @@ public final class ChronicleCodec {
         } catch (IOException invalid) {
             throw new IllegalArgumentException("Unreadable chronology", invalid);
         }
+    }
+
+    private static void writeBlocks(DataOutputStream out, List<WorldChronicle.Event> events) throws IOException {
+        out.writeInt(events.size());
+        for (int start = 0; start < events.size(); start += BLOCK_EVENTS) {
+            var raw = new ByteArrayOutputStream();
+            try (var block = new DataOutputStream(raw)) {
+                int end = Math.min(events.size(), start + BLOCK_EVENTS);
+                for (int i = start; i < end; i++) writeEvent(block, events.get(i));
+            }
+            ChronicleBlockCodec.write(out, raw.toByteArray());
+        }
+    }
+
+    private static List<WorldChronicle.Event> readRecords(DataInputStream in, int count, int schema) throws IOException {
+        var events = new ArrayList<WorldChronicle.Event>(count);
+        if (schema < 5) {
+            for (int i = 0; i < count; i++) events.add(readEvent(in));
+            return events;
+        }
+        for (int start = 0; start < count; start += BLOCK_EVENTS) {
+            byte[] raw = ChronicleBlockCodec.read(in);
+            try (var block = new DataInputStream(new ByteArrayInputStream(raw))) {
+                int end = Math.min(count, start + BLOCK_EVENTS);
+                for (int i = start; i < end; i++) events.add(readEvent(block));
+                if (block.read() != -1) throw new IllegalArgumentException("Trailing chronology block records");
+            }
+        }
+        return events;
     }
 
     private static void writeEvent(DataOutputStream out, WorldChronicle.Event event) throws IOException {

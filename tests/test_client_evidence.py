@@ -30,7 +30,9 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "catalog_sha256":client.CATALOG_SHA,
-            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True},
+            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True,
+                "dispatch_review_dismissed": True, "owner_dispatch_packet": True, "native_request_consumed": True,
+                "dispatch_outcome": "DISPATCHED", "additional_hunters": 2, "physical_responders": 2},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
                 "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
@@ -208,6 +210,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "show restored gate status through real command", "connected client receives restored gate status",
             "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
         self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
+        self.result["checks"] += sorted(client.OPERATIONS_CHECKS)
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -216,6 +219,14 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        # Synthetic verifier inputs only, never actual Minecraft evidence.
+        for index, (name, (details, confirming)) in enumerate(client.OPERATIONS_PAGES.items()):
+            settled = name in {"society_command_dispatch_receipt", "society_command_live_details"}
+            self.result["screenshots"][name].update({"screen": "huntersgates_incident_live_operations",
+                "construct_kind": -2, "details": details, "confirming_dispatch": confirming,
+                "terrain_samples": 50, "physical_responders": 2 if settled else 0,
+                "sampled_tick": 100 + index, "dispatch_status": "DISPATCHED" if settled else "READY",
+                "assigned_hunters": 2 if settled else 0})
         self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
             "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
@@ -340,6 +351,24 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name][field] = value
             self.save()
             with self.assertRaises(ValueError):
+                client.verify(self.evidence, "abc123")
+        self.result = good
+        self.save()
+
+    def test_live_operations_require_authenticated_command_and_real_receipt(self):
+        good = deepcopy(self.result)
+        for field, bad in (("owner_dispatch_packet", False), ("native_request_consumed", False),
+                           ("additional_hunters", 0), ("dispatch_outcome", "QUEUED")):
+            self.result = deepcopy(good); self.result["monster_response"][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "emergency dispatch"):
+                client.verify(self.evidence, "abc123")
+        for name, field, bad in (
+                ("society_command_live_terrain", "terrain_samples", 0),
+                ("society_command_dispatch_review", "confirming_dispatch", False),
+                ("society_command_dispatch_receipt", "assigned_hunters", 3),
+                ("society_command_dispatch_receipt", "sampled_tick", 0)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "[Ee]mergency"):
                 client.verify(self.evidence, "abc123")
         self.result = good
         self.save()

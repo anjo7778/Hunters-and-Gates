@@ -44,7 +44,22 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_tournaments": "TOURNAMENTS", "society_tournaments_wide": "TOURNAMENTS",
                  "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
-FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+OPERATIONS_PAGES = {
+    "society_command_live_terrain": (False, False),
+    "society_command_dispatch_review": (False, True),
+    "society_command_dispatch_receipt": (False, False),
+    "society_command_live_details": (True, False),
+}
+OPERATIONS_CHECKS = {
+    "actual loaded incident terrain received",
+    "verify the request is only a local confirmation",
+    "dismissed confirmation leaves the native queue untouched",
+    "submit owner-confirmed native reinforcement request",
+    "owner request receives actual native status",
+    "native callback consumes authenticated owner request",
+    "live client receives native dispatch receipt",
+}
+FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
@@ -169,6 +184,38 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
             raise ValueError("Projectile capture lacks its matching live source, renderer or age evidence: " + key)
 
 
+def verify_incident_operations(response, screenshots, checks):
+    """Require actual owner packet, native consumption and matching live-screen evidence."""
+    flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed")
+    assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
+    outcome = response.get("dispatch_outcome")
+    if (any(response.get(flag) is not True for flag in flags)
+            or not OPERATIONS_CHECKS.issubset(checks)
+            or type(assigned) is not int or not 0 <= assigned <= 24
+            or type(physical) is not int or not 0 <= physical <= 32
+            or outcome not in ("DISPATCHED", "NO_ADDITIONAL_TEAM")
+            or (assigned > 0) != (outcome == "DISPATCHED")):
+        raise ValueError("Missing authenticated emergency dispatch and actual native response evidence.")
+    ticks = []
+    for name, (details, confirming) in OPERATIONS_PAGES.items():
+        frame = screenshots.get(name, {})
+        samples, tracked, tick = (frame.get(key) for key in ("terrain_samples", "physical_responders", "sampled_tick"))
+        if (frame.get("screen") != "huntersgates_incident_live_operations"
+                or frame.get("construct_kind") != -2 or frame.get("details") is not details
+                or frame.get("confirming_dispatch") is not confirming
+                or type(samples) is not int or not 1 <= samples <= 121
+                or type(tracked) is not int or not 0 <= tracked <= 32
+                or type(tick) is not int or tick < 0):
+            raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
+        ticks.append(tick)
+    receipt = screenshots["society_command_dispatch_receipt"]
+    if (screenshots["society_command_dispatch_review"].get("dispatch_status") != "READY"
+            or receipt.get("dispatch_status") != outcome
+            or type(receipt.get("assigned_hunters")) is not int or receipt["assigned_hunters"] != assigned
+            or ticks != sorted(ticks)):
+        raise ValueError("Emergency dispatch receipt contradicts the native command or sample chronology.")
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -184,6 +231,7 @@ def verify(evidence=EVIDENCE, expected=None):
     response = result.get("monster_response", {})
     if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
         raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")
+    verify_incident_operations(response, screenshots, result.get("checks", []))
     monsters = result.get("monster_society", {})
     if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
             or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",

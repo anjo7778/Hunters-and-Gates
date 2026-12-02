@@ -20,6 +20,7 @@ public final class NativeSocietyMonsterClientProbe {
     private static UUID incident;
     private static boolean reported,shown,reviewDismissed,ownerRequestObserved,nativeRequestConsumed;
     private static Object nativeIncident;
+    private static boolean droveFixtureResponse;
     private static int assigned,physical;
     private static String outcome="";
     private static final int RANK=5;
@@ -86,6 +87,9 @@ public final class NativeSocietyMonsterClientProbe {
                 ensure.setAccessible(true);
                 ensure.invoke(null,player.server,HunterSocietySavedData.get(player.server.overworld()),
                         nativeIncident,player.serverLevel().getGameTime());
+                droveFixtureResponse=true;
+                var operation=manager.getDeclaredMethod("ensureOperationRecord",HunterSocietySavedData.class,nativeIncident.getClass());
+                operation.setAccessible(true);operation.invoke(null,HunterSocietySavedData.get(player.server.overworld()),nativeIncident);
             }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native response callback changed",failure);}
         }
         var after=response(player);
@@ -106,9 +110,11 @@ public final class NativeSocietyMonsterClientProbe {
             if(!escapee.isDeadOrDying())throw new IllegalStateException("Report fixture must have an actual confirmed defeat");
             escapee.discard();escapee=null;
         }
-        if(nativeIncident!=null){
-            // Finish the disposable real native incident through its original
-            // clearance method, preserving all normal result rules.
+        NativeMonsterGateBridge.tick(player.server);
+        if(nativeIncident!=null&&droveFixtureResponse){
+            // Finish only the fixture response actually driven by this test.
+            // If the real scheduler consumed the request, leave its own
+            // incident/roster and ordinary clearance lifecycle to that owner.
             try{
                 var manager=Class.forName("com.nexshey.huntersociety.gate.GateBreakResponseManager");
                 Method resolve=manager.getDeclaredMethod("resolveIncident",net.minecraft.server.MinecraftServer.class,
@@ -116,7 +122,7 @@ public final class NativeSocietyMonsterClientProbe {
                 resolve.setAccessible(true);resolve.invoke(null,player.server,HunterSocietySavedData.get(player.server.overworld()),
                         nativeIncident,player.serverLevel().getGameTime());
             }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native response clearance changed",failure);}
-            nativeIncident=null;
         }
+        nativeIncident=null;droveFixtureResponse=false;
     }
 }

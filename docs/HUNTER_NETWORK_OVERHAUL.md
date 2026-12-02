@@ -691,3 +691,15 @@ native regional fixture retains the positive lawful additional-Hunter
 assignment, closed-border exclusion, and actual loaded-body position
 assertions. Both suites must pass before acceptance. Native compilation
 and client execution of these new tests are pending.
+
+The strict rendered evidence verifier now requires the four live
+operations framebuffer captures, their actual screen identity, bounded
+terrain counts, confirmation state, monotonically received sample ticks,
+and a matching terminal native command receipt. Its synthetic Python
+regression fixture tests missing owner authorization, false native
+consumption, missing terrain, invalid confirmation, mismatched counts
+and stale capture chronology. No existing verifier requirements are
+removed. If the real scheduler has already consumed the request, the
+rendered fixture leaves that scheduler's incident and clearance
+lifecycle intact; only a fixture-driven native response is explicitly
+settled by its test cleanup after confirmed death.

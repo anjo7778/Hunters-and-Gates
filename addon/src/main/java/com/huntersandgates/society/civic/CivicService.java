@@ -137,6 +137,32 @@ public final class CivicService {
         }
         return processed;
     }
+    /**
+     * The country reconciler already owns a bounded, real native identity observation.
+     * Register newly reconciled Hunters here rather than waiting for another society
+     * day. This never changes existing licenses or runs the daily review twice.
+     */
+    public static void observeNewNativeHunter(MinecraftServer server,CountryState countries,
+                                              SocietyHunterProfile profile,long cycle){
+        requireThread(server);
+        if(profile==null||profile.hunterId==null||cycle<0)return;
+        var saved=CountryServer.data(server);
+        if(!saved.healthy()||saved.state()!=countries)return;
+        var data=HunterSocietySavedData.get(server.overworld());
+        if(data.getHunterProfile(profile.hunterId)!=profile||data.getPlayerProfile(profile.hunterId)!=null)return;
+        var carrier=(com.huntersandgates.society.SocietyServicesCarrier)(Object)data;
+        var services=carrier.hg$getServices();
+        if(services==null||carrier.hg$getQuarantinedServices()!=null)return;
+        var state=services.civic();var citizen=countries.citizen(profile.hunterId);
+        if(citizen==null||citizen.player()||!citizen.active()||profile.status!=HunterLifeStatus.ACTIVE
+                ||profile.retirementRequested||state.registration(profile.hunterId)!=null
+                ||!state.canObserve(profile.hunterId))return;
+        if(((com.huntersandgates.society.NativeGrowthCarrier)(Object)profile).hg$getQuarantinedGrowth()!=null)return;
+        long before=state.changes();
+        observeHunter(server,data,state,countries,profile,cycle);
+        if(state.changes()!=before)data.setDirty();
+    }
+
     private static void observeHunter(MinecraftServer server, HunterSocietySavedData nativeData, CivicState state,
                                       CountryState countries, SocietyHunterProfile profile, long cycle) {
         if (countries.citizen(profile.hunterId) == null) {

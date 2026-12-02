@@ -4,6 +4,10 @@ package com.huntersandgates.society.commerce;
 public final class CommerceRules {
     public static final long MAX_PRICE = 1_000_000_000_000L;
     private CommerceRules() {}
+    /** Only actual available stock ages toward resale; tolerate an older observed clock. */
+    public static boolean mayRelist(long cycle,long availableSince){
+        return availableSince>=0&&cycle>=availableSince&&cycle-availableSince>=7;
+    }
     public static long nextBid(long reserve, long current) {
         if (reserve < 1 || reserve > MAX_PRICE || current < 0 || current > MAX_PRICE) throw new IllegalArgumentException("Invalid auction price");
         if (current == 0) return reserve;

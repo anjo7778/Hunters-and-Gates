@@ -29,12 +29,19 @@ import net.neoforged.fml.ModList;
 /** Native tickets remain authoritative, including real proximity, funding, capacity and boarding rules. */
 final class PhoneTravelService {
     private record Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,
-                         PhoneVehicleService.Offer vehicle,List<TransportState.Route> itinerary,PrivateAirService.Offer charter){
+                         PhoneVehicleService.Offer vehicle,List<TransportState.Route> itinerary,PrivateAirService.Offer charter,PhoneAirService.Offer air){
         Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip){
-            this(row,origin,destination,route,trip,null,List.of(),null);
+            this(row,origin,destination,route,trip,null,List.of(),null,null);
         }
         Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,PhoneVehicleService.Offer vehicle){
-            this(row,origin,destination,route,trip,vehicle,List.of(),null);
+            this(row,origin,destination,route,trip,vehicle,List.of(),null,null);
+        }
+        Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,
+              PhoneVehicleService.Offer vehicle,List<TransportState.Route> itinerary,PrivateAirService.Offer charter){
+            this(row,origin,destination,route,trip,vehicle,itinerary,charter,null);
+        }
+        Offer(PhoneAirService.Offer air){
+            this(air.row(),"","",null,null,null,List.of(),null,air);
         }
     }
     private record Lease(UUID actor,UUID token,long tick,List<Offer> offers){}
@@ -180,7 +187,11 @@ final class PhoneTravelService {
             if(!t.materialized()||t.dispatching())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
         }
         if(viewer.level().dimension().equals(Level.OVERWORLD)){
-            for(var vehicle:PhoneVehicleService.offers(viewer).stream().limit(12).toList())
+            var air=PhoneAirService.aircraft(viewer);var guests=PhoneAirService.guests(viewer);
+            for(var guest:guests)offers.add(new Offer(guest));
+            for(var aircraft:air)offers.add(new Offer(aircraft));
+            int vehicleSlots=Math.max(0,12-air.size()-guests.size());
+            for(var vehicle:PhoneVehicleService.offers(viewer).stream().limit(vehicleSlots).toList())
                 offers.add(new Offer(vehicle.row(),"","",null,null,vehicle));
             // Limit the vehicle section so the public timetable and transfers
             // cannot be crowded out by dealership catalogue rows.
@@ -260,6 +271,10 @@ final class PhoneTravelService {
                         ?CityNavigationService.start(viewer,from.id(),to.id()):"Departure facility changed or is too far away.";
             }
             case STOP_NAVIGATION -> message=CityNavigationService.stop(viewer);
+            case BUY_AIRCRAFT,COLLECT_AIRCRAFT,STORE_AIRCRAFT,REPAIR_AIRCRAFT,INVITE_CHARTER_GUEST,REVOKE_CHARTER_GUEST -> {
+                message=PhoneAirService.execute(viewer,offer.air()).message();
+                PhoneSafetyService.invalidate(viewer);PhoneCredentialService.invalidate(viewer);
+            }
             case BUY_VEHICLE,BUY_USED_VEHICLE,SELL_VEHICLE,RENT_VEHICLE,COLLECT_VEHICLE,STORE_VEHICLE,RETURN_RENTAL,REPAIR_VEHICLE -> {
                 message=PhoneVehicleService.execute(viewer,offer.vehicle()).message();
                 PhoneSafetyService.invalidate(viewer);PhoneCredentialService.invalidate(viewer);

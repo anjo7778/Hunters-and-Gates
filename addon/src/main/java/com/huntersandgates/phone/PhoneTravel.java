@@ -11,11 +11,14 @@ public final class PhoneTravel {
     public enum Action {
         NONE, BOOK, BOARD, CANCEL, NAVIGATE, STOP_NAVIGATION,
         BUY_VEHICLE, BUY_USED_VEHICLE, SELL_VEHICLE, RENT_VEHICLE, COLLECT_VEHICLE, STORE_VEHICLE, RETURN_RENTAL, REPAIR_VEHICLE,
-        BOOK_TRANSFER, BOOK_CHARTER;
+        BOOK_TRANSFER, BOOK_CHARTER,
+        BUY_AIRCRAFT, COLLECT_AIRCRAFT, STORE_AIRCRAFT, REPAIR_AIRCRAFT, INVITE_CHARTER_GUEST, REVOKE_CHARTER_GUEST;
+        public boolean aircraftAction(){return ordinal()>=BUY_AIRCRAFT.ordinal()&&ordinal()<=REPAIR_AIRCRAFT.ordinal();}
+        public boolean guestAction(){return this==INVITE_CHARTER_GUEST||this==REVOKE_CHARTER_GUEST;}
         public boolean vehicleAction(){return ordinal()>=BUY_VEHICLE.ordinal()&&ordinal()<=REPAIR_VEHICLE.ordinal();}
         public boolean paidVehicle(){return this==BUY_VEHICLE||this==BUY_USED_VEHICLE||this==SELL_VEHICLE||this==RENT_VEHICLE||this==REPAIR_VEHICLE;}
         public boolean scheduledBooking(){return this==BOOK||this==BOOK_TRANSFER;}
-        public boolean requiresConfirmation(){return scheduledBooking()||this==BOOK_CHARTER||vehicleAction();}
+        public boolean requiresConfirmation(){return scheduledBooking()||this==BOOK_CHARTER||vehicleAction()||aircraftAction()||guestAction();}
     }
     public record Row(String title,String detail,long fare,long departure,long arrival,Action action){
         public Row{
@@ -23,7 +26,9 @@ public final class PhoneTravel {
             if(fare<0||fare>MAX_FARE||departure< -1||arrival< -1||departure==-1&&arrival!=-1
                     ||arrival!=-1&&arrival<departure||action.scheduledBooking()&&(departure<0||arrival<0)
                     ||action==Action.BOOK_CHARTER&&(departure!=-1||arrival!=-1||fare<1)
-                    ||action.vehicleAction()&&(departure!=-1||arrival!=-1||(action.paidVehicle()?fare<1:fare!=0)))
+                    ||action.vehicleAction()&&(departure!=-1||arrival!=-1||(action.paidVehicle()?fare<1:fare!=0))
+                    ||action.aircraftAction()&&(departure!=-1||arrival!=-1||((action==Action.BUY_AIRCRAFT||action==Action.REPAIR_AIRCRAFT)?fare<1:fare!=0))
+                    ||action.guestAction()&&(fare!=0||departure!=-1||arrival!=-1))
                 throw new IllegalArgumentException("Invalid travel row");
         }
     }

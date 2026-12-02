@@ -125,7 +125,7 @@ public final class PhoneScreen extends Screen {
         if(action==PhoneTravel.Action.NONE)return;
         if(action.requiresConfirmation()){
             var row=travel.rows().get(page);
-            minecraft.setScreen(new PhoneTransactionScreen(this,action.scheduledBooking()?"Confirm travel fare":action==PhoneTravel.Action.BOOK_CHARTER?"Confirm private aircraft charter":"Confirm vehicle transaction",
+            minecraft.setScreen(new PhoneTransactionScreen(this,action.scheduledBooking()?"Confirm travel fare":action==PhoneTravel.Action.BOOK_CHARTER?"Confirm private aircraft charter":action.guestAction()?"Confirm charter guest":action.aircraftAction()?"Confirm aircraft transaction":"Confirm vehicle transaction",
                     List.of(),v->row.title()+" · "+(action.scheduledBooking()
                             ?row.fare()+" gold · Departure "+row.departure()+" · estimated arrival "+row.arrival()+" game seconds. ":"")
                             +row.detail(),v->sendTravel(action)));
@@ -301,6 +301,9 @@ public final class PhoneScreen extends Screen {
             case BUY_VEHICLE,BUY_USED_VEHICLE->"Review purchase";case SELL_VEHICLE->"Review sale";
             case RENT_VEHICLE->"Review rental";case COLLECT_VEHICLE->"Collect vehicle";case STORE_VEHICLE->"Store vehicle";
             case RETURN_RENTAL->"Return rental";case REPAIR_VEHICLE->"Review repair";
+            case BUY_AIRCRAFT->"Review aircraft";case COLLECT_AIRCRAFT->"Collect aircraft";
+            case STORE_AIRCRAFT->"Store aircraft";case REPAIR_AIRCRAFT->"Review repair";
+            case INVITE_CHARTER_GUEST->"Invite guest";case REVOKE_CHARTER_GUEST->"Revoke guest";
         }));
         travelAction.active=travelAction.visible&&travelOffer!=PhoneTravel.Action.NONE&&travel.token()!=null
                 &&!travelPending&&!safetyPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;

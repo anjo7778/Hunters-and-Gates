@@ -37,6 +37,11 @@ public final class ColossusSessions {
         }else if(!session.runtime.admit(anchor,1))return Optional.empty();
         session.anchor=anchor;return Optional.of(session.runtime);
     }
+    static Optional<ColossusLeaseAnchor> current(ServerPlayer owner){
+        Session session=ACTIVE.get(owner);
+        return session!=null&&valid(owner,session)&&session.anchor!=null&&!session.anchor.isRemoved()&&session.anchor.leaseValid()
+                ?Optional.of(session.anchor):Optional.empty();
+    }
     static float health(ServerPlayer owner){return ColossusRecoveryStore.health(owner);}
     static void rememberHealth(ServerPlayer owner,ColossusLeaseAnchor source,float value){
         Session s=ACTIVE.get(owner);

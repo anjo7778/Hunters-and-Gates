@@ -36,7 +36,7 @@ public final class ColossusBody extends PathfinderMob {
     private Vec3 guardPosition,landPosition,facing=new Vec3(0,0,1);
     private ColossusCombatController.Ticket attack;
     private ColossusBeamGeometry.Beam ray;
-    private long lastDrive=-1,showUntil=-1;
+    private long lastDrive=-1,showUntil=-1,assemblyUntil=-1;
     private boolean mountRequested;
     public ColossusBody(EntityType<? extends PathfinderMob> type,Level level){
         super(type,level);setNoAi(true);setNoGravity(true);setPersistenceRequired();setCanPickUpLoot(false);
@@ -65,7 +65,8 @@ public final class ColossusBody extends PathfinderMob {
         // Provisional native attribute sizing; the separate uncapped balance work owns final tuning.
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.max(32,Math.min(1024,actor.getMaxHealth()*2.0)));
         setHealth(getMaxHealth()*healthFraction);
-        entityData.set(PALETTE,AppearanceProfiles.saved(actor).encode());face(actor.getLookAngle());publish("idle",-1,null);return true;
+        entityData.set(PALETTE,AppearanceProfiles.saved(actor).encode());face(actor.getLookAngle());
+        assemblyUntil=level.getGameTime()+22;publish("assemble",assemblyUntil,null);return true;
     }
     private boolean live(){
         return source!=null&&owner!=null&&owner.isAlive()&&!owner.isRemoved()&&!isRemoved()&&isAlive()
@@ -134,7 +135,7 @@ public final class ColossusBody extends PathfinderMob {
         try{return owner.startRiding(this);}finally{mountRequested=false;}
     }
     boolean changeCommand(ColossusCombatController.Command next,LivingEntity target,Vec3 location){
-        if(!live()||next==null)return false;
+        if(!live()||next==null||level().getGameTime()<assemblyUntil)return false;
         if(next==ColossusCombatController.Command.RIDE&&!mount())return false;
         if(next==ColossusCombatController.Command.ATTACK&&!hostile(target))return false;
         if(next==ColossusCombatController.Command.GUARD&&(location==null||!Double.isFinite(location.lengthSqr())
@@ -224,6 +225,7 @@ public final class ColossusBody extends PathfinderMob {
     void drive(FamilyExecution e,ColossusNativeRuntime runtime,UUID sourceId){
         if(!live()||!e.valid()||!e.level().getServer().isSameThread())return;
         long now=e.level().getGameTime();if(now==lastDrive)return;lastDrive=now;
+        if(now<assemblyUntil)return;
         if(attack!=null){
             if(now<attack.strikeTick)return;
             var ticket=attack;attack=null;
@@ -277,6 +279,23 @@ public final class ColossusBody extends PathfinderMob {
         // Insufficient beam mana never stops ordinary pursuit/melee.
         Vec3 offset=position().subtract(target.position()).multiply(1,0,1).normalize().scale(3.5);
         travelToward(target.position().add(offset).add(0,.4,0),true);
+    }
+    boolean manualStrike(ColossusNativeRuntime runtime,UUID sourceId,ColossusCombatController.Attack kind,LivingEntity target){
+        long now=level().getGameTime();
+        if(!live()||kind==null||!hostile(target)||attack!=null||now<showUntil||now<assemblyUntil
+                ||command==ColossusCombatController.Command.RIDE&&owner.getVehicle()!=this)return false;
+        face(target.getBoundingBox().getCenter().subtract(position().add(0,1.8,0)));
+        ColossusBeamGeometry.Beam plan=null;
+        if(kind==ColossusCombatController.Attack.GASTER_BEAM){
+            if(distanceToSqr(target)>28*28||!PowerCombat.hasLoadedLineOfSight(this,target))return false;
+            plan=ColossusBeamGeometry.aim(vec(mouth()),vec(target.getBoundingBox().getCenter()),32).map(this::clipped).orElse(null);
+            if(plan==null||plan.length()<1)return false;
+        }else if(!physicalReach(target,kind)||kind==ColossusCombatController.Attack.GROUND_SLAM&&!PowerTargets.standable(this,position()))return false;
+        var ticket=runtime.begin(sourceId,kind,true);
+        if(ticket.isEmpty())return false;
+        attack=ticket.get();ray=plan;
+        publish(kind==ColossusCombatController.Attack.GASTER_BEAM?"beam_charge":kind.name().toLowerCase(Locale.ROOT),attack.strikeTick,ray);
+        return true;
     }
     private boolean physicalReach(LivingEntity target,ColossusCombatController.Attack kind){
         if(!hostile(target)||!PowerCombat.hasLoadedLineOfSight(this,target))return false;

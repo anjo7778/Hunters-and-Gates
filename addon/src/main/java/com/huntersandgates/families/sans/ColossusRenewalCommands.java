@@ -36,7 +36,37 @@ public final class ColossusRenewalCommands {
                 .suggests((c,b)->net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"automatic","manual","disabled"},b))
                 .executes(c->edit(c.getSource(),s->new Settings(s.repair(),s.rebuild(),s.reserve(),s.priority(),
                         Beam.valueOf(StringArgumentType.getString(c,"mode").toUpperCase(Locale.ROOT)))))));
+        for(var next:ColossusCombatController.Command.values()){
+            String id=next.name().toLowerCase(Locale.ROOT);
+            command.then(Commands.literal(id).executes(c->control(c.getSource(),next)));
+        }
+        command.then(Commands.literal("dismiss").executes(c->dismiss(c.getSource())));
+        command.then(Commands.literal("strike").then(Commands.argument("attack",StringArgumentType.word())
+                .suggests((c,b)->net.minecraft.commands.SharedSuggestionProvider.suggest(
+                        java.util.Arrays.stream(ColossusCombatController.Attack.values()).map(a->a.name().toLowerCase(Locale.ROOT)).toList(),b))
+                .executes(c->strike(c.getSource(),StringArgumentType.getString(c,"attack")))));
         event.getDispatcher().register(command);
+    }
+    private static int control(CommandSourceStack source,ColossusCombatController.Command next)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();var active=ColossusSessions.current(owner);
+        var target=next==ColossusCombatController.Command.ATTACK?com.huntersandgates.platform.PowerTargets.aimed(owner,36):null;
+        return result(source,active.isPresent()&&active.get().command(owner,next,target,owner.position()),"Colossus: "+next.name().toLowerCase(Locale.ROOT));
+    }
+    private static int dismiss(CommandSourceStack source)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        return result(source,ColossusSessions.current(owner).map(a->a.dismiss(owner)).orElse(false),"Colossus dismissed");
+    }
+    private static int strike(CommandSourceStack source,String name)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        try{
+            var kind=ColossusCombatController.Attack.valueOf(name.toUpperCase(Locale.ROOT));
+            return result(source,ColossusSessions.current(owner).map(a->a.strike(owner,kind,
+                    com.huntersandgates.platform.PowerTargets.aimed(owner,36))).orElse(false),"Colossus attack prepared");
+        }catch(IllegalArgumentException invalid){return result(source,false,"");}
+    }
+    private static int result(CommandSourceStack source,boolean success,String message){
+        if(!success){source.sendFailure(Component.literal("No active Colossus, valid target, safe position, available attack or sufficient mana."));return 0;}
+        source.sendSuccess(()->Component.literal(message),false);return 1;
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();

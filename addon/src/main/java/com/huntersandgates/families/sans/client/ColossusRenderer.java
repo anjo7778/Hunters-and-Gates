@@ -4,6 +4,7 @@ import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.client.appearance.ClientVisualSettings;
 import com.huntersandgates.client.appearance.WorldPowerEffects;
 import com.huntersandgates.families.sans.ColossusBody;
+import com.huntersandgates.families.sans.ColossusSkillRules;
 import com.huntersandgates.families.sans.ColossusRig;
 import com.huntersandgates.families.sans.ColossusRig.V;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -27,7 +28,7 @@ public final class ColossusRenderer extends EntityRenderer<ColossusBody> {
     }
     private static int duration(String phase){
         if(phase.endsWith("_impact")||phase.equals("beam_fire"))return 6;
-        return switch(phase){case "claw"->8;case "bite"->12;case "tail_sweep"->16;case "ground_slam","beam_charge"->20;default->1;};
+        return switch(phase){case "assemble"->22;case "claw"->8;case "bite"->12;case "tail_sweep"->16;case "ground_slam","beam_charge"->20;default->1;};
     }
     @Override public void render(ColossusBody entity,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var frame=entity.visualFrame();
@@ -53,6 +54,15 @@ public final class ColossusRenderer extends EntityRenderer<ColossusBody> {
         for(var face:ColossusRig.mesh(distant)){
             var transform=animated.joints().get(face.joint());
             V a=transform.point(face.a()),b=transform.point(face.b()),c=transform.point(face.c());
+            if(phase.equals("assemble")){
+                double delay=switch(face.joint()){case BODY->0;case FORE_L,FORE_R,HIND_L,HIND_R->.12;
+                    case HEAD,JAW->.30;case TAIL_1,TAIL_2,TAIL_3->.38;case WING_L,WING_R->.52;};
+                double t=Math.max(0,Math.min(1,(progress-delay)/(1-delay)));
+                if(t<=0)continue;
+                double ease=t*t*(3-2*t);
+                V offset=transform.origin().mul((1-ease)*.32).add(new V(0,-2.1*(1-ease),0));
+                a=a.add(offset);b=b.add(offset);c=c.add(offset);
+            }
             V normal=b.sub(a).cross(c.sub(a)).unit();
             double shade=face.material()==ColossusRig.Material.EYE?1:.62+.38*Math.abs(normal.dot(new V(.3,.7,.6).unit()));
             int color=switch(face.material()){
@@ -72,6 +82,7 @@ public final class ColossusRenderer extends EntityRenderer<ColossusBody> {
             double radius=phase.equals("beam_fire")?.52:.055;
             WorldPowerEffects.sansBeam(pose,buffers,vec(animated.mouth()),vec(end),camera,radius,appearance,quality,light);
         }
+        com.huntersandgates.client.FamilyRenderAudit.drawn(ColossusSkillRules.ID,"sans","colossus_body");
         super.render(entity,yaw,partial,pose,buffers,light);
     }
     private static void vertex(VertexConsumer out,PoseStack pose,V p,int r,int g,int b){

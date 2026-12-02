@@ -125,6 +125,12 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
         if(runtime.command(getUUID(),next))return true;
         discard();return false;
     }
+    public boolean strike(ServerPlayer requester,ColossusCombatController.Attack kind,LivingEntity target){
+        if(execution==null||requester!=execution.actor()||runtime==null||body==null||closing||!leaseValid()
+                ||!execution.level().getServer().isSameThread())return false;
+        runtime.advance(1);
+        return !isRemoved()&&!closing&&body.manualStrike(runtime,getUUID(),kind,target);
+    }
     public boolean dismiss(ServerPlayer requester){
         if(execution==null||requester!=execution.actor()||closing||!execution.level().getServer().isSameThread())return false;
         if(body!=null&&!body.prepareDismiss())return false;

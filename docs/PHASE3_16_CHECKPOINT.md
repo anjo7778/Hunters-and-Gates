@@ -762,7 +762,7 @@ Remaining high-level implementation and acceptance obligations include:
 | 3.16.2 | Audit/adapt remaining native public and admin level/XP presentations, verify earned growth and private-data boundaries |
 | 3.16.3 | Actual lawful guild consolidation/dissolution, claim preservation, configurable political and economic competition |
 | 3.16.4 | Broader finite procurement/production and regional stocks; coordinate Phase 6 content and Phase 4 transport |
-| 3.16.5 | Specialty examinations and qualification-to-career integration acceptance |
+| 3.16.5 | Validate new specialty curricula, add actual skill-performance evidence where supported, verify qualification-to-career integration |
 | 3.16.6 | Actual exceptional craft/commission and discovery paths; broader authorized agent contract negotiation |
 | 3.16.7 | Remaining governance decisions and Phase 5 tournament integration |
 | 3.16.8 | Detailed verified news, interviews, archive/history integration, disclosure acceptance |
@@ -773,6 +773,45 @@ No default change, merge, publication, or activation until exact-source
 native, rendered and pack compatibility gates pass. The 50,000 population
 target remains explicitly unsupported until capacity and measured workloads
 justify it.
+
+## Thirty-first slice: specialty academy assessments and tuition protection (3.16.5)
+
+- The existing native paid academy lesson owner now uses the immutable
+  biography specialty to assess seven distinct advanced curricula. Existing
+  Foundations and Field qualification requirements remain. Advanced study
+  requires fresh paid lessons and actual native raid/victory counters after
+  the recorded Field qualification, plus the existing total minima. The
+  curriculum thresholds are provisional balance decisions, not evidence of
+  individual blocking/healing/accuracy/scouting performance.
+- Freeze the prior field qualification's day, training, paid lessons, raids
+  and wins in the advanced credential. Verify track consistency with the
+  biography and reject invalid, contradictory or regressed counters.
+  Old advanced credentials without the optional specialization evidence
+  remain earned and do not receive a retroactive specialty examination.
+  New native Tanker biographies correctly use the protection curriculum;
+  existing general biographies keep their general curriculum.
+- Before any native payment, defer the next assessment lesson when its
+  study threshold would be reached but field evidence is insufficient.
+  Invalid/regressed native counters also defer rather than charge. Resume
+  the actual paid lesson when the evidence qualifies. No new reward,
+  rank, gold, XP, native raid outcome or alternative academy owner is added.
+- The existing Academies page lists all seven requirements and the tuition
+  policy. Disclosed Hunter records show earned specialization without
+  publishing the underlying evidence or concealed identities.
+- Java 21 standalone smoke passed 3,420,144 combinations of specialty,
+  field baseline and subsequent evidence, plus legacy, replay, malformed
+  evidence and tuition deferral checks. The exact committed model blob
+  `78ef63b562c8e22d9cf567e1640f7fa3515a7246` matches the tested source.
+  Added JUnit coverage and extended biography round-trip/migration cases.
+  Authored a native fixture exercising real tuition and XP transactions
+  over controlled day inputs; it checks that the missing field requirement
+  prevents payment and that valid seeded historical counters allow
+  assessment to resume. That fixture and the full Gradle suite have not
+  been executed here.
+- Still required: skill-specific actual combat performance evidence where
+  the native runtime supports it, curriculum balance, advanced graduate
+  career placement and rendered/native acceptance. Physical academies
+  remain Phase 4. No changes to main, the open PR head or the active pack.
 
 ## Next integration gate
 

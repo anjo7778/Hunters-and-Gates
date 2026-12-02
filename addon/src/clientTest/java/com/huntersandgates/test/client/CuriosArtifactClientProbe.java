@@ -43,13 +43,13 @@ final class CuriosArtifactClientProbe {
         String version=ModList.get().getModContainerById("curios").orElseThrow().getModInfo().getVersion().toString();
         check(version.equals("9.5.1+1.21.1"),"Exact locked Curios loaded: "+version);
         var hand=player.getMainHandItem().copy();var off=player.getOffhandItem().copy();float health=player.getHealth();
-        Slots rings=null,necklace=null;boolean wrote=false;
+        Slots rings=null,necklace=null,back=null;boolean wrote=false;
         try{
-            rings=slots(player,"ring");necklace=slots(player,"necklace");
-            check(rings.items().getSlots()==2&&necklace.items().getSlots()==1,"Actual registered two ring slots and one necklace slot");
-            check(rings.active(0)&&rings.active(1)&&necklace.active(0),"Actual active Curios slots");
+            rings=slots(player,"ring");necklace=slots(player,"necklace");back=slots(player,"back");
+            check(rings.items().getSlots()==2&&necklace.items().getSlots()==1&&back.items().getSlots()==1,"Actual registered two ring slots, necklace and back slot");
+            check(rings.active(0)&&rings.active(1)&&necklace.active(0)&&back.active(0),"Actual active Curios slots");
             check(rings.items().getStackInSlot(0).isEmpty()&&rings.items().getStackInSlot(1).isEmpty()
-                &&necklace.items().getStackInSlot(0).isEmpty(),"Test accessory slots start empty");
+                &&necklace.items().getStackInSlot(0).isEmpty()&&back.items().getStackInSlot(0).isEmpty(),"Test accessory slots start empty");
             check(!player.hasEffect(MobEffects.REGENERATION)&&!player.hasEffect(MobEffects.ABSORPTION)
                 &&player.getAbsorptionAmount()==0F,"No pre-existing healing or ward effect");
             var ring=new ItemStack(ArtifactContent.REGENERATION_RING.get());
@@ -124,7 +124,31 @@ final class CuriosArtifactClientProbe {
             check(UniqueAegisService.awaken(player,InteractionHand.OFF_HAND)==ArtifactActivation.Result.UNAVAILABLE
                 &&player.getOffhandItem().is(ArtifactContent.AEGIS_FRAME.get())
                 &&ledger.current().filter(newClaim::equals).isPresent(),"Second precursor cannot mint another relic");
+            var cloak=new ItemStack(ArtifactContent.PHANTOM_CLOAK.get());
+            check(!player.hasEffect(MobEffects.INVISIBILITY)&&!player.isInvisible(),"Fresh actor is not concealed");
+            check(back.items().isItemValid(0,cloak)&&!back.items().isItemValid(0,pendant)
+                &&!rings.items().isItemValid(0,cloak)&&!necklace.items().isItemValid(0,cloak),"Exact real back-slot validation");
+            player.setItemInHand(InteractionHand.OFF_HAND,cloak.copy());
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.PHANTOM)==ArtifactActivation.Result.NOT_EQUIPPED,
+                "A held cloak cannot substitute for its equipped activation");
+            player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            check(back.items().insertItem(0,cloak.copy(),false).isEmpty(),"Actual Curios back-slot insertion");
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.PHANTOM)==ArtifactActivation.Result.ACTIVATED
+                &&player.hasEffect(MobEffects.INVISIBILITY)&&player.getEffect(MobEffects.INVISIBILITY).getDuration()==200
+                &&PhantomCloakItem.remaining(back.items().getStackInSlot(0))==3
+                &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.PHANTOM_CLOAK)==1800
+                &&player.getMainHandItem().is(Items.IRON_SWORD),"Equipped cloak pays exactly one charge and preserves weapon hand");
+            player.removeEffect(MobEffects.INVISIBILITY);
+            player.getCooldowns().removeCooldown(cloak.getItem());
+            player.setItemInHand(InteractionHand.OFF_HAND,cloak.copy());
+            cloak.getItem().use(player.level(),player,InteractionHand.OFF_HAND);
+            check(!player.hasEffect(MobEffects.INVISIBILITY)&&PhantomCloakItem.remaining(player.getOffhandItem())==4
+                &&PhantomCloakItem.remaining(back.items().getStackInSlot(0))==3,"Held copy cannot bypass equipped cloak cooldown");
             evidence=Map.ofEntries(
+                Map.entry("back_slots",back.items().getSlots()),Map.entry("cloak_equipped_activation",true),
+                Map.entry("cloak_charges_after",3),Map.entry("cloak_cooldown_ticks",1800),
+                Map.entry("cloak_slot_validation",true),Map.entry("cloak_hand_copy_denied",true),
+                Map.entry("cloak_unequipped_denied",true),
                 Map.entry("version",version),Map.entry("ring_slots",rings.items().getSlots()),
                 Map.entry("necklace_slots",necklace.items().getSlots()),Map.entry("native_slot_validation",true),
                 Map.entry("authenticated_player_command",true),Map.entry("ring_charges_after",5),
@@ -142,6 +166,8 @@ final class CuriosArtifactClientProbe {
             if(wrote){
                 if(rings!=null)for(int i=0;i<2;i++)rings.items().setStackInSlot(i,ItemStack.EMPTY);
                 if(necklace!=null)necklace.items().setStackInSlot(0,ItemStack.EMPTY);
+                if(back!=null)back.items().setStackInSlot(0,ItemStack.EMPTY);
+                player.removeEffect(MobEffects.INVISIBILITY);
                 player.removeEffect(MobEffects.REGENERATION);player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
             }
             player.setItemInHand(InteractionHand.MAIN_HAND,hand);player.setItemInHand(InteractionHand.OFF_HAND,off);

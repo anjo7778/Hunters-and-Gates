@@ -142,6 +142,42 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void scannerReadsActualNearbyGateWithoutOpeningOrReservingIt(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var visitor = f.player(true);
+            Entity gate = f.gate();
+            var player = visitor.player;
+            int threat = DungeonExpansionCompatibility.gateRank(gate);
+            var before = gate.getPersistentData().copy();
+            var playerBefore = player.getPersistentData().copy();
+            long wallet = PlayerGuildFunds.balance(player);
+            String expected = com.huntersandgates.immersion.GateScannerReading.format(threat);
+            helper.assertTrue(threat >= 1 && threat <= 9, "Actual fixture has a native threat assessment");
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate).equals(expected),
+                    "Scanner uses the real loaded Gate and its native threat assessment");
+            if (threat <= 6)
+                helper.assertTrue(expected.contains("estimated " + DungeonExpansionCompatibility.rankLabel(threat) + "-rank"),
+                        "Scanner's standard calibration agrees with the existing native display vocabulary");
+            helper.assertTrue(before.equals(gate.getPersistentData()) && playerBefore.equals(player.getPersistentData())
+                            && PlayerGuildFunds.balance(player) == wallet
+                            && !GateOperationsManager.isOwnedGate(gate) && !GateEntryManager.isOccupied(gate),
+                    "Read-only measurement does not change native entry, ownership, session or funds");
+            player.setPos(gate.getX() + 17, gate.getY(), gate.getZ());
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate)
+                            .contains("no available Gate"),
+                    "A caller cannot scan a distant Gate by supplying its entity");
+            f.near(player, gate);
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, null)
+                            .contains("no available Gate"),
+                    "Missing target yields no invented reading");
+            gate.discard();
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate)
+                            .contains("no available Gate"),
+                    "A discarded Gate cannot continue yielding a reading");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void publicUnclaimedGatePreservesNaturalFreeIndependentSolo(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var visitor = f.player(true);

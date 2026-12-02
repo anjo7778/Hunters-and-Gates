@@ -1,3 +1,3 @@
 Hunters & Gates project-original immersion artwork and item definitions.
-The Hunter license icon, model and localization were authored for this project.
+The Hunter license and Gate scanner icons, models and localization were authored for this project.
 No third-party assets were copied. No additional license grant is asserted.

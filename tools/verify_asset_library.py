@@ -15,7 +15,9 @@ ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civi
 IMMERSION_SOURCE = "Hunters & Gates original immersion props"
 IMMERSION_PATHS = {PREFIX + "assets/huntersgates/models/item/hunter_license.json",
                    PREFIX + "assets/huntersgates/lang/en_us.json",
-                   PREFIX + "assets/huntersgates/textures/item/hunter_license.png"}
+                   PREFIX + "assets/huntersgates/textures/item/hunter_license.png",
+                   PREFIX + "assets/huntersgates/models/item/gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/gate_scanner.png"}
 ORIGINAL_ASSET_PATHS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, IMMERSION_SOURCE: IMMERSION_PATHS}
 NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", IMMERSION_SOURCE: "Immersion-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 

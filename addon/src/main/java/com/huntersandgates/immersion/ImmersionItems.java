@@ -2,13 +2,27 @@ package com.huntersandgates.immersion;
 
 import com.huntersandgates.HuntersGates;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The card is a physical presentation item; native civic registration is the sole authority. */
+@EventBusSubscriber(modid = HuntersGates.ID, bus = EventBusSubscriber.Bus.MOD)
 public final class ImmersionItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(HuntersGates.ID);
     public static final DeferredItem<HunterLicenseCard> HUNTER_LICENSE = ITEMS.registerItem(
             "hunter_license", HunterLicenseCard::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<GateScannerItem> GATE_SCANNER = ITEMS.registerItem(
+            "gate_scanner", GateScannerItem::new, new Item.Properties().stacksTo(1));
+
     private ImmersionItems() {}
+
+    @SubscribeEvent
+    public static void creativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES))
+            event.accept(GATE_SCANNER.get());
+    }
 }

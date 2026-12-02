@@ -140,3 +140,37 @@ The food lane and active pack remain untouched.
 The first three development commits have no reported Actions runs at the time
 of this batch. Compilation, native and rendered tests, actual NPC equipment and
 all publication gates remain pending. No Phase 4 or active pack changes.
+
+## Fifth development batch: basic portable Gate mana scanner
+
+- Registers a single-stack handheld scanner, its original 16x16 icon, generated
+  model and localization. Available in the creative Tools & Utilities tab (or
+  /give @s huntersgates:gate_scanner). Right-click from an active player in the
+  Overworld selects the closest real, loaded deployable Gate within 16 blocks.
+- Reads DungeonExpansionCompatibility.gateRank, the existing native threat
+  estimate. Standard calibration shows E through S; native threats 7–9 report
+  above-range without disclosing the exact rank. Invalid values give unavailable.
+  It does not report mana quantities, discover hidden rooms, inspect NPC/player
+  private power, guess Gate countdowns, or resolve mistaken assessments. A
+  one-second per-item cooldown bounds repeated use. Without optional Hunter
+  Society it reports unavailable rather than linking to absent classes.
+- The native target validation requires actual server entity identity, distance,
+  deployable status, and same level. No entry permission, Gate operation,
+  reservation, resource or progression write is performed. Tests exercise the
+  real Gate fixture, native threat vocabulary, state conservation, remote,
+  missing and removed targets. The standalone Java formatter was compiled and
+  exercised locally across 14 valid/over-range/invalid cases; this is not a
+  complete addon build or actual scanner gameplay test.
+- Asset checks locally verified the existing Hunter license PNG and its three
+  exact asset SHA-256 digests. The new original icon was generated as a valid
+  16x16 PNG with measured SHA-256. Model/localization hashes are measured from
+  their exact UTF-8 contents. Complete asset-library CI still needs execution.
+- Survival procurement, automatic NPC equipment, era-specific availability,
+  advanced scanner calibration and actual timed Gate assessments remain to
+  integrate with the appropriate native/Phase 4 owners. This prototype adds
+  no universal equipment grant, no survival recipe and no fake deadline.
+
+No new workflow execution was reported for the previous head. Local git fetch
+fails because github.com cannot be resolved; the full native dependency build
+and rendered gameplay are still pending. The active pack, food lane and Phase 4
+branch remain unchanged.

@@ -764,3 +764,63 @@ to obtain a complete checkout/dependencies. Source-level independent
 implementations of 3.17.5 and the expanded 3.17.6 are now present; this does
 not close their native acceptance gates or the dependent 3.16, 4 and 7
 integration gates. Do not merge or publish before combined verification.
+
+## Hosted verification and focused rendered history gate (December 2, 2026)
+
+The previous independent implementation checkpoint
+`c4eacd7f790dbdc47ec3fe6e2ed43faf96001042` now has completed hosted
+verification. The Actions checkout is PR merge commit
+`59de925c1c209f8f83ab696e2e026e5c2f026205`. The GitHub compare endpoint
+reports an ahead-by-one merge commit with **zero changed files** relative to
+the checkpoint. The run logs confirm both exact commit identities.
+
+| Verified run | Actual result |
+|---|---|
+| [History rules 46937793309](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46937793309) | All nine Java 21 smoke programs passed, including expanded capacity (32,768 archived and 1,024 pending, 5,166,097 encoded bytes), original chronology rules, guild politics and contextual objectives. |
+| [Addon 46937792890](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46937792890) | Build succeeded; 351 Java unit tests, 442 full native required GameTests, 281 required GameTests with optional Hunter Society absent; zero skips in the packaging report. All city regression and rendered-client jobs passed. |
+| [Compatibility 46937792704](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46937792704) | Boot/tick/save/shutdown and pack verification passed for the existing pinned distribution, not an installed Phase 3.17 release. |
+
+The addon rendered-client log reports 2,462 checks and 309 screenshots.
+Those captures cover the existing rendered client suite; the old suite
+did not require a populated World History screen or actual scout
+completion. The retained addon and test-results artifacts are bound to
+the PR merge checkout. They are development artifacts only: the source
+still carries the existing alpha.5 version and must not replace the
+published alpha.5 bytes. No publication job ran.
+
+### Focused verification candidate
+
+The archive screen now exposes its read-only view and calling screen.
+A Society reply addressed to that calling screen is delivered even while
+the archive is open, avoiding a lost acknowledgement and stale/pending
+News page after returning.
+
+The disposable rendered-client plan now checks that an ordinary world
+starts without history, runs the actual owner-only opt-in command, and
+publishes eighteen explicitly labeled fixture reports through the civic
+ledger. The fixture proves those reports were archived by the live
+observer and that a private record does not enter the public count.
+These are test-only publications, not eighteen simulated gameplay
+victories. It reuses the existing actual native escaped-goblin fixture,
+waits for the real public incident and eligible scout objective, and
+runs the actual accepted reconnaissance and survey commands while the
+loaded escapee is alive. The story record must survive the suite's
+actual singleplayer world closure/reopen.
+
+The rendered plan opens history through the actual Society News widget,
+tests a populated first page, next page with frozen prefix, Hunter
+filter, return to the acknowledged parent News page, and command-opened
+archive after actual reconnect. The new independent verifier
+`tools/verify_history_client.py` requires the four exact archive
+framebuffer paths and their recorded SHA-256 values, spatial contrast,
+page/filter/count metadata, same-source successful result, and native
+scout/private-record/rejoin receipts. The existing general verifier and
+all existing gameplay acceptance assertions remain intact.
+
+These focused checks are **authored and wired into CI, not yet verified
+on the new source head**. The previous green run is preserved as evidence
+only for its identical source tree. Live guild alliance/recruitment
+behavior, defense casualty attribution, recovery surveys, investigation
+escrow completion and long-run retention still require targeted
+acceptance. The upstream Phase 3.16, Phase 4 and Phase 7 branches remain
+unmerged. No new release, merged main change, or Test Studio activation.

@@ -1,0 +1,1252 @@
+{
+  "schema": 1,
+  "policy": "modern_furnished_v1",
+  "provenance_notice": "licenses/Modern-Original.txt",
+  "functional_verification": "InfrastructureConstructionGameTests, native vehicle trials and RenderedModernWorldSmoke are independent acceptance gates; this manifest alone is not runtime proof.",
+  "facilities": [
+    {
+      "kind": "APARTMENT",
+      "label": "Apartments",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 3,
+      "reserved_y_relative_to_ground": [
+        -4,
+        23
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "HOUSE",
+      "label": "House",
+      "footprint_blocks": [
+        16,
+        16
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "HOTEL",
+      "label": "Hotel",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 3,
+      "reserved_y_relative_to_ground": [
+        -4,
+        23
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "PENTHOUSE",
+      "label": "Penthouse",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 5,
+      "reserved_y_relative_to_ground": [
+        -4,
+        33
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "MANSION",
+      "label": "Mansion",
+      "footprint_blocks": [
+        48,
+        48
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "ISLAND_ESTATE",
+      "label": "Island estate",
+      "footprint_blocks": [
+        48,
+        48
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "GARAGE",
+      "label": "Garage",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "HANGAR",
+      "label": "Hangar",
+      "footprint_blocks": [
+        64,
+        48
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "HELIPAD",
+      "label": "Helipad",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 0,
+      "reserved_y_relative_to_ground": [
+        -4,
+        12
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "TRAINING_CENTER",
+      "label": "Training center",
+      "footprint_blocks": [
+        48,
+        48
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -12,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "ACADEMY",
+      "label": "Hunter academy",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -12,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "GUILD_HQ",
+      "label": "Guild headquarters",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 3,
+      "reserved_y_relative_to_ground": [
+        -4,
+        23
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "ASSOCIATION",
+      "label": "Hunter Association",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 3,
+      "reserved_y_relative_to_ground": [
+        -4,
+        23
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "HOSPITAL",
+      "label": "Hospital",
+      "footprint_blocks": [
+        32,
+        48
+      ],
+      "floors": 3,
+      "reserved_y_relative_to_ground": [
+        -4,
+        23
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "CLINIC",
+      "label": "Clinic",
+      "footprint_blocks": [
+        16,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "POLICE",
+      "label": "Police station",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "FIRE_STATION",
+      "label": "Fire station",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "SCHOOL",
+      "label": "School",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "UNIVERSITY",
+      "label": "University",
+      "footprint_blocks": [
+        48,
+        48
+      ],
+      "floors": 3,
+      "reserved_y_relative_to_ground": [
+        -4,
+        23
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "SHOP",
+      "label": "Shop",
+      "footprint_blocks": [
+        16,
+        16
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "SUPERMARKET",
+      "label": "Supermarket",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "RESTAURANT",
+      "label": "Restaurant",
+      "footprint_blocks": [
+        16,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "CINEMA",
+      "label": "Cinema",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "PARK",
+      "label": "Park",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 0,
+      "reserved_y_relative_to_ground": [
+        -4,
+        12
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "GOVERNMENT",
+      "label": "Government services",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "WORKSHOP",
+      "label": "Workshop",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "LABORATORY",
+      "label": "Research laboratory",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -12,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "BANK",
+      "label": "Bank",
+      "footprint_blocks": [
+        16,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "DEALERSHIP",
+      "label": "Dealership",
+      "footprint_blocks": [
+        32,
+        48
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "BUS_STOP",
+      "label": "Bus stop",
+      "footprint_blocks": [
+        16,
+        16
+      ],
+      "floors": 0,
+      "reserved_y_relative_to_ground": [
+        -4,
+        12
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "BUS_TERMINAL",
+      "label": "Bus terminal",
+      "footprint_blocks": [
+        32,
+        48
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "RAIL_STATION",
+      "label": "Railway station",
+      "footprint_blocks": [
+        48,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        32
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": "Exact native rail stop and accessible elevated platform",
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "RAIL_DEPOT",
+      "label": "Rail depot",
+      "footprint_blocks": [
+        64,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        32
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": "Exact native rail stop and accessible elevated platform",
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "METRO_STATION",
+      "label": "Metro station",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        32
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": "Exact native rail stop and accessible elevated platform",
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "AIRPORT",
+      "label": "Airport",
+      "footprint_blocks": [
+        192,
+        96
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        48
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "PORT",
+      "label": "Ferry terminal",
+      "footprint_blocks": [
+        64,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "PARKING",
+      "label": "Parking",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 0,
+      "reserved_y_relative_to_ground": [
+        -4,
+        12
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "SERVICE_AREA",
+      "label": "Roadside service area",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "AUCTION_HOUSE",
+      "label": "Auction house",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "INSURANCE",
+      "label": "Insurance office",
+      "footprint_blocks": [
+        16,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "NEWSROOM",
+      "label": "Newsroom",
+      "footprint_blocks": [
+        16,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "ARENA",
+      "label": "Tournament arena",
+      "footprint_blocks": [
+        64,
+        64
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -12,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "CONTAINMENT",
+      "label": "Gate response center",
+      "footprint_blocks": [
+        32,
+        32
+      ],
+      "floors": 2,
+      "reserved_y_relative_to_ground": [
+        -4,
+        18
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    },
+    {
+      "kind": "FREIGHT_TERMINAL",
+      "label": "Freight terminal",
+      "footprint_blocks": [
+        48,
+        32
+      ],
+      "floors": 1,
+      "reserved_y_relative_to_ground": [
+        -4,
+        13
+      ],
+      "rotations": [
+        "NORTH",
+        "EAST",
+        "SOUTH",
+        "WEST"
+      ],
+      "entrance": "Center of the selected outer facing edge at groundY + 1",
+      "terminal": "Three blocks beside the entrance, outside private controlled interiors",
+      "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+      "rail_anchor": null,
+      "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
+      "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",
+      "palette": "Minecraft 1.21.1 native blocks; no third-party schematic or block palette",
+      "status": "Blueprint entry; placement depends on city scale and the applicable terrain/access admission"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "huntersgates:city_car",
+      "definition": "addon/src/main/resources/data/huntersgates/automobility/automobile_frame/city_car.json",
+      "sha256": "eae84e64e7ee7797334fec8d6efc1fe9344fec8b74a9a133974af7f4c95fefd0",
+      "width_blocks": 2.0,
+      "passenger_seats": 3,
+      "driver_seats": 1,
+      "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"
+    },
+    {
+      "id": "huntersgates:city_taxi",
+      "definition": "addon/src/main/resources/data/huntersgates/automobility/automobile_frame/city_taxi.json",
+      "sha256": "9a75a3da49f94a2e16ef09f6df493df81d748200f313d1fdb34b78accc0bb50d",
+      "width_blocks": 2.0,
+      "passenger_seats": 3,
+      "driver_seats": 1,
+      "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"
+    },
+    {
+      "id": "huntersgates:city_bus",
+      "definition": "addon/src/main/resources/data/huntersgates/automobility/automobile_frame/city_bus.json",
+      "sha256": "6c4fface73d7c2288842cf516a8e7213a98ba501ba3453b76296591888403894",
+      "width_blocks": 2.375,
+      "passenger_seats": 10,
+      "driver_seats": 1,
+      "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"
+    },
+    {
+      "id": "huntersgates:ambulance",
+      "definition": "addon/src/main/resources/data/huntersgates/automobility/automobile_frame/ambulance.json",
+      "sha256": "380369d2a3f19fbebe7394b66133a38dcff52381d4728c62b917246efb1d37b3",
+      "width_blocks": 2.25,
+      "passenger_seats": 3,
+      "driver_seats": 1,
+      "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"
+    },
+    {
+      "id": "huntersgates:delivery_van",
+      "definition": "addon/src/main/resources/data/huntersgates/automobility/automobile_frame/delivery_van.json",
+      "sha256": "36fa569d28ef17ad11d6f353ca5ec988b1e12aa96fe153da695c13eafedf64c6",
+      "width_blocks": 2.25,
+      "passenger_seats": 1,
+      "driver_seats": 1,
+      "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"
+    },
+    {
+      "id": "huntersgates:freight_truck",
+      "definition": "addon/src/main/resources/data/huntersgates/automobility/automobile_frame/freight_truck.json",
+      "sha256": "1da1f2ac452aa6c7699a2275f3ba49c9b6c4a082b603ad2fb08bfbf35c0554e1",
+      "width_blocks": 2.25,
+      "passenger_seats": 1,
+      "driver_seats": 1,
+      "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"
+    }
+  ]
+}

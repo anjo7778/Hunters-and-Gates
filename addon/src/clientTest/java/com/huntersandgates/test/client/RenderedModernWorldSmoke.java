@@ -1,0 +1,357 @@
+package com.huntersandgates.test.client;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.city.ui.CityTerminalNetwork;
+import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.TrainingService;
+import com.huntersandgates.client.settings.*;
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.transport.RoadNetworkServer;
+import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.huntersandgates.transport.service.MtrNativeAdapter;
+import com.huntersandgates.transport.service.RailInfrastructureServer;
+import com.huntersandgates.worldgen.WorldCityServer;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.logging.LogUtils;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.BackupConfirmScreen;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.solocraft.network.SololevelingModVariables;
+import org.slf4j.Logger;
+
+/**
+ * Full optional-runtime acceptance world. Geometry is produced only by the
+ * ordinary new-world path. The fixture can explore chunks, fund its disposable
+ * customer and move an observer; it never pastes a road, building, platform or
+ * native service registration. Native widgets and the real block-use packet
+ * exercise the same terminal boundary as a player.
+ */
+public final class RenderedModernWorldSmoke {
+    private static final Logger LOG=LogUtils.getLogger();
+    private static final String WORLD="hunters-gates-modern-smoke";
+    private static final CountryConfig COUNTRIES=new CountryConfig(2,4096,1);
+    private static final long TOTAL_LIMIT=2_700_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","9"));
+    private final Minecraft mc=Minecraft.getInstance();
+    private final Path output=mc.gameDirectory.toPath().resolve("modern-evidence");
+    private final long started=System.nanoTime();
+    private final CityFixtureWatchdog watchdog;
+    private final Queue<Step> steps=new ArrayDeque<>();
+    private final List<String> passed=new ArrayList<>();
+    private final Map<String,Object> screenshots=new LinkedHashMap<>();
+    private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
+    private final Map<String,Object> facilityScans=new LinkedHashMap<>();
+    private final Map<String,String> identities=new TreeMap<>();
+    private final Map<FacilityKind,InfrastructurePlan.Facility> selected=new EnumMap<>(FacilityKind.class);
+    private final Queue<ChunkPos> exploration=new ArrayDeque<>();
+    private Step step;
+    private long stepToken;
+    private int tick,frames,worldFrames,lastGuiFrame=-1,chunkRequests,captureAfter;
+    private boolean activeTick,finished,creating,reloading,captureGui;
+    private String folder=WORLD,captureName;
+    private UUID playerId;
+    private InfrastructurePlan infrastructure;
+    private InfrastructurePlan.Facility observed;
+    private volatile Vec3 viewpoint;
+    private long walletBefore,walletSaved,betaWarningSeen;
+    private int breadBefore;
+    private String purchased;
+
+    public RenderedModernWorldSmoke(){
+        if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
+        watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
+        NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(this::rendered);
+        NeoForge.EVENT_BUS.addListener(this::frame);
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre e)->{if(mc.screen==null)mc.mouseHandler.releaseMouse();});
+        plan();report("running",null);
+    }
+
+    private void plan(){
+        waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
+        action("open ordinary new-world screen with exact native runtimes",()->{
+            check(ModernWorldServer.available(),"Pinned modern-world dependencies are unavailable");
+            mc.options.pauseOnLostFocus=false;mc.options.renderDistance().set(5);mc.options.simulationDistance().set(5);
+            mc.options.framerateLimit().set(30);mc.options.enableVsync().set(false);mc.options.guiScale().set(2);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);CreateWorldScreen.openFresh(mc,new TitleScreen());
+        });
+        waitFor("native world settings ready",()->mc.screen instanceof CreateWorldScreen);
+        action("choose reproducible normal terrain and disposable observation rules",()->{
+            var s=((CreateWorldScreen)mc.screen).getUiState();s.setName(WORLD);folder=s.getTargetFolder();
+            s.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL);s.setDifficulty(Difficulty.NORMAL);s.setAllowCommands(true);
+            s.setSeed(Long.toString(seed));s.setGenerateStructures(true);s.setBonusChest(false);
+            s.setWorldType(s.getNormalPresetList().stream().filter(t->t.preset()!=null&&t.preset().is(WorldPresets.NORMAL)).findFirst().orElseThrow());
+            s.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
+            s.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(false,null);
+            s.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,null);
+            s.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false,null);
+            s.getGameRules().getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
+        });
+        action("open Hunters and Gates creation tab",()->click("Hunters & Gates"));
+        action("open creation settings",()->click(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("creation settings ready",()->mc.screen instanceof PowerSettingsScreen s&&s.isCreationDraft());
+        action("open country editor",()->click(CountryClient.ENTRY_LABEL));
+        waitFor("country editor ready",()->mc.screen instanceof CountryScreen s&&s.isCreationDraft());
+        action("choose two countries with capitals and regional cities",()->{
+            check(country().physicalCitiesAvailable()&&!country().physicalCitiesDraft(),"Fresh physical-city choice must be available and default off");
+            field("Countries").setValue("2");field("Country size in blocks").setValue("4096");field("Regional city sites per country").setValue("1");
+            countryList().setScrollAmount(180);
+        });
+        action("enable the actual physical city creation option",()->click("Physical cities: Off"));
+        action("apply the native creation draft",()->{
+            click("Use for this world");check(country().configDraft().equals(COUNTRIES)&&country().physicalCitiesDraft()&&country().resultStatus().equals("draft_applied"),"Creation draft did not apply");
+        });
+        capture("creation",true);
+        action("return from country editor",()->click("Done"));action("return to native world creation",()->click("Done"));
+        action("create the real modern world",()->{creating=true;click(Component.translatable("selectWorld.create").getString());});
+        waitFor("fresh world joined",this::joined);
+        action("retain the actual customer identity",()->{playerId=mc.player.getUUID();creating=false;});
+        serverAction("verify the automatic full-world activation",this::beginWorld);
+
+        for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
+                FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
+            serverAction("select naturally planned "+kind,player->select(player,kind));
+            serverAwait("explore reserved chunks for "+kind,this::explore);
+            serverAwait("verify actual completed "+kind,player->verifyFacility(player,kind));
+            serverAction("position observer for "+kind,player->observe(player,kind));
+            waitFor(kind+" client scene synchronized",this::viewReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
+        }
+        openTerminal(FacilityKind.PENTHOUSE);
+        action("open native property page",()->click("Property"));
+        waitFor("property page received",()->section(CityTerminalNetwork.Section.PROPERTY));
+        capture("property_offer",true);
+        serverAction("record the native wallet before purchase",p->walletBefore=PlayerGuildFunds.balance(p));
+        action("buy the generated furnished penthouse",()->clickAction("buy_property"));
+        waitFor("purchase reply received",()->terminalMessage().toLowerCase(Locale.ROOT).contains("purchased"));
+        serverAction("verify deed and exact shared-wallet debit",p->{
+            var f=selected.get(FacilityKind.PENTHOUSE);var property=CityLifeService.state(p.server).property(f.id());
+            check(property.mayManage(p.getUUID())&&PlayerGuildFunds.balance(p)==walletBefore-property.price(),"Property UI did not atomically transfer its deed and native gold");
+            purchased=f.id();serviceEvidence=Map.of("purchased_property",purchased,"price",property.price(),"gold_after_purchase",PlayerGuildFunds.balance(p));
+        });
+        capture("property_owned",true);action("close property terminal",()->click("Close"));
+
+        openTerminal(FacilityKind.SUPERMARKET);
+        action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
+        serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});
+        action("buy one actual grocery item",()->clickAction("shop_buy"));
+        waitFor("goods purchase reply received",()->!terminalMessage().isBlank());
+        serverAction("verify real goods and debit",p->{check(PlayerGuildFunds.balance(p)<walletBefore,"Shop did not debit native gold");check(p.getInventory().countItem(Items.BREAD)>breadBefore,"Shop did not deliver its advertised bread");});
+        capture("shop_purchase",true);action("close shop terminal",()->click("Close"));
+
+        openTerminal(FacilityKind.HOSPITAL);
+        serverAction("give disposable patient a bounded injury",p->p.setHealth(Math.max(1,p.getMaxHealth()-8)));
+        action("open medical services",()->click("Services"));waitFor("medical services received",()->section(CityTerminalNetwork.Section.SERVICES));
+        serverAction("record native treatment balance",p->walletBefore=PlayerGuildFunds.balance(p));
+        action("request actual funded recovery",()->clickAction("medical_care"));
+        waitFor("medical reply received",()->!terminalMessage().isBlank());
+        serverAction("verify physical healing and payment",p->check(p.getHealth()==p.getMaxHealth()&&PlayerGuildFunds.balance(p)==walletBefore-40,"Medical care did not apply its exact funded treatment"));
+        capture("hospital_treatment",true);action("close medical terminal",()->click("Close"));
+
+        openTerminal(FacilityKind.TRAINING_CENTER);
+        action("open native training menu",()->click("Training"));waitFor("training menu received",()->section(CityTerminalNetwork.Section.TRAINING));
+        capture("training_systems",true);
+        action("start the real bounded training session",()->clickAction("train"));
+        serverAwait("native session is active",TrainingService::active);
+        action("leave training menu",()->click("Close"));waitTicks("physical training runs",60);
+        serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
+
+        serverAwait("automatic native rail registration and depot paths ready",p->{
+            String status=RailInfrastructureServer.status(p.serverLevel());
+            if(status.contains("suspended")||status.contains("failed")||status.contains("could not")||status.contains("timed out"))throw new IllegalStateException(status);
+            return RailInfrastructureServer.nativeReady(p.serverLevel());
+        });
+        serverAction("record actual native rail operations",p->{
+            var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
+            check(!simulator.stations.isEmpty()&&!simulator.platforms.isEmpty()&&!simulator.routes.isEmpty()&&!simulator.depots.isEmpty()&&!simulator.sidings.isEmpty(),"Native rail registry is incomplete");
+            Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("native_stations",simulator.stations.size());updated.put("native_platforms",simulator.platforms.size());updated.put("native_routes",simulator.routes.size());updated.put("native_depots",simulator.depots.size());updated.put("native_sidings",simulator.sidings.size());serviceEvidence=Map.copyOf(updated);
+        });
+        serverAction("checkpoint the original wallet and deed",p->{walletSaved=PlayerGuildFunds.balance(p);p.server.saveEverything(false,true,true);});
+        action("save and close the real integrated world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("integrated server shut down normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        waitTicks("closed-world interval",80);
+        action("reopen the same saved world",()->{reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native saved world open failed");});});
+        waitFor("saved modern world rejoined",this::joined);
+        action("retain rejoined customer",()->{playerId=mc.player.getUUID();reloading=false;});
+        serverAction("verify frozen identities, wallet and deed after actual reload",p->{
+            check(ModernWorldServer.enabled(p.serverLevel()),"Saved full-world policy did not restore");
+            check(currentIdentities(p).equals(identities),"A frozen physical plan changed on reload");
+            check(PlayerGuildFunds.balance(p)==walletSaved&&CityLifeService.state(p.server).property(purchased).mayManage(p.getUUID()),"Wallet or purchased deed changed on reload");
+            check(WorldCityServer.terrainDiagnosticsFor(p.serverLevel()).isEmpty(),"Reload resampled city terrain");
+            infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();
+            reloadEvidence=Map.of("identities_unchanged",true,"wallet_unchanged",true,"deed_preserved",true,"city_terrain_resampled",false);
+        });
+        openTerminal(FacilityKind.PENTHOUSE);capture("reopened_property",true);action("close reopened terminal",()->click("Close"));
+        action("finish with normal world shutdown",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
+    }
+
+    private Map<String,String> currentIdentities(ServerPlayer p){return Map.of(
+            "cities",WorldCityServer.planFor(p.serverLevel()).orElseThrow().fingerprint(),
+            "roads",RoadNetworkServer.planFor(p.serverLevel()).orElseThrow().fingerprint(),
+            "facilities",InfrastructureServer.planFor(p.serverLevel()).orElseThrow().fingerprint(),
+            "construction",RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().fingerprint(),
+            "rail",RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().fingerprint());}
+    private void beginWorld(ServerPlayer p){
+        check(ModernWorldServer.enabled(p.serverLevel()),"Ordinary creation did not activate the complete modern policy");
+        infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();identities.putAll(currentIdentities(p));
+        var cities=WorldCityServer.planFor(p.serverLevel()).orElseThrow();var terrain=WorldCityServer.terrainFor(p.serverLevel()).orElseThrow();
+        check(cities.sites().stream().filter(s->s.capital()&&terrain.admitted(s.countryId(),s.cityId())).count()==2,"This acceptance world requires two naturally admitted capitals");
+        check(cities.sites().stream().anyMatch(s->!s.capital()&&terrain.admitted(s.countryId(),s.cityId())),"This acceptance world requires a naturally admitted regional city");
+        check(infrastructure.omissions().isEmpty(),"Required facility placement was omitted: "+infrastructure.omissions());
+        var rail=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();check(rail.omissions().isEmpty(),"Native rail geometry was omitted: "+rail.omissions());
+        for(FacilityKind kind:FacilityKind.values())infrastructure.facilities().stream().filter(f->f.kind()==kind&&f.countryId()==0&&f.cityId()==0).findFirst().ifPresent(f->selected.put(kind,f));
+        p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().golds=1_000_000;
+        p.setGameMode(GameType.SPECTATOR);
+        worldEvidence=Map.of("seed",seed,"countries",2,"country_size",4096,"regional_sites_per_country",1,
+                "identities",Map.copyOf(identities),"facilities",infrastructure.facilities().size(),"coastal_sites",infrastructure.coasts().size(),
+                "road_vertices",RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().vertices().size(),"native_rail_segments",rail.tracks().size());
+    }
+    private void select(ServerPlayer p,FacilityKind kind){
+        observed=Optional.ofNullable(selected.get(kind)).orElseThrow(()->new IllegalStateException("No capital facility: "+kind));exploration.clear();var b=observed.footprint();
+        for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)exploration.add(new ChunkPos(x,z));
+    }
+    private boolean explore(ServerPlayer p){
+        ChunkPos next=exploration.poll();if(next==null)return true;
+        check(++chunkRequests<=2048,"Explicit exploration exceeded the fixed fixture budget");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
+    }
+    private boolean verifyFacility(ServerPlayer p,FacilityKind kind){
+        var f=selected.get(kind);var level=p.serverLevel();if(!InfrastructureServer.isReady(level,f.id()))return false;
+        check(level.getBlockState(f.terminal()).is(Blocks.LECTERN),"Generated exterior terminal missing at "+f.id()+" "+f.terminal());
+        check(level.getBlockState(f.entrance()).getCollisionShape(level,f.entrance()).isEmpty()&&level.getBlockState(f.entrance().above()).getCollisionShape(level,f.entrance().above()).isEmpty(),"Actual entrance is obstructed");
+        check(!level.getBlockState(f.entrance().below()).getCollisionShape(level,f.entrance().below()).isEmpty(),"Actual entrance has no foundation");
+        Map<String,Integer> palette=new TreeMap<>();var pos=new BlockPos.MutableBlockPos();var b=f.footprint();
+        for(int y=f.minimumY();y<=f.maximumY();y++)for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
+            pos.set(x,y,z);var state=level.getBlockState(pos);if(!state.isAir())palette.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),1,Integer::sum);
+        }
+        check(palette.size()>=4,"Generated facility lacks its physical palette");
+        if(kind==FacilityKind.PENTHOUSE)check(palette.containsKey("minecraft:light_blue_bed")&&palette.containsKey("minecraft:barrel")&&palette.containsKey("minecraft:furnace"),"Residence is not furnished with working native blocks");
+        if(kind==FacilityKind.TRAINING_CENTER)check(palette.containsKey("minecraft:reinforced_deepslate")&&palette.containsKey("minecraft:lodestone"),"Training facility lacks containment or installed equipment");
+        facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"chunks",b.chunks(),"palette",palette,"complete",true));facilityEvidence=Map.copyOf(facilityScans);return true;
+    }
+    private void observe(ServerPlayer p,FacilityKind kind){
+        observed=selected.get(kind);var b=observed.footprint();double cx=(b.minX()+b.maxX())/2.0,cz=(b.minZ()+b.maxZ())/2.0;
+        viewpoint=new Vec3(cx,observed.groundY()+Math.max(24,observed.kind().floors()*5+12),b.minZ()-26);
+        p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,28);
+    }
+    private void openTerminal(FacilityKind kind){
+        serverAction("approach the physical "+kind+" terminal",p->{
+            observed=selected.get(kind);var end=observed.terminal().relative(observed.facing(),2);viewpoint=Vec3.atBottomCenterOf(end);
+            p.setGameMode(GameType.SURVIVAL);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,observed.facing().getOpposite().toYRot(),15);
+        });
+        waitFor(kind+" terminal synchronized",()->viewReady()&&mc.level.getBlockState(observed.terminal()).is(Blocks.LECTERN));
+        action("use the actual "+kind+" terminal block",()->{mc.options.hideGui=false;mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(observed.terminal()),Direction.UP,observed.terminal(),false));});
+        waitFor(kind+" authenticated native menu opened",()->mc.screen instanceof CityTerminalScreen s&&s.snapshot().facility().equals(observed.id()));
+    }
+    private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
+    private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}
+    private String terminalMessage(){return mc.screen instanceof CityTerminalScreen s?s.snapshot().message():"";}
+    private void clickAction(String verb){
+        var s=(CityTerminalScreen)mc.screen;var action=s.snapshot().rows().stream().flatMap(r->r.actions().stream()).filter(a->a.verb().equals(verb)).findFirst().orElseThrow(()->new IllegalStateException("Missing actual terminal action "+verb));click(action.label());
+    }
+    private CountryScreen country(){return (CountryScreen)mc.screen;}
+    private AbstractSelectionList<?> countryList(){return country().children().stream().filter(AbstractSelectionList.class::isInstance).map(AbstractSelectionList.class::cast).findFirst().orElseThrow();}
+    private EditBox field(String label){return widgets(country().children()).stream().filter(EditBox.class::isInstance).map(EditBox.class::cast).filter(w->w.active&&w.getMessage().getString().equals(label)).findFirst().orElseThrow();}
+    private static List<AbstractWidget> widgets(List<? extends GuiEventListener> children){List<AbstractWidget> all=new ArrayList<>();for(var child:children){if(child instanceof AbstractWidget w)all.add(w);if(child instanceof ContainerEventHandler c)all.addAll(widgets(c.children()));}return all;}
+    private void click(String label){
+        var screen=mc.screen;check(screen!=null,"No native screen for "+label);var widget=widgets(screen.children()).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow(()->new IllegalStateException("Missing active visible widget "+label));
+        check(widget.getX()>=0&&widget.getY()>=0&&widget.getRight()<=screen.width&&widget.getBottom()<=screen.height,"Widget is outside screen: "+label);
+        double x=widget.getX()+widget.getWidth()/2.0,y=widget.getY()+widget.getHeight()/2.0;check(screen.mouseClicked(x,y,0),"Native click was rejected: "+label);screen.mouseReleased(x,y,0);
+    }
+    private boolean joined(){return mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null;}
+    private void action(String name,Runnable start){steps.add(new Step(name,start,()->true));}
+    private void waitFor(String name,BooleanSupplier done){steps.add(new Step(name,()->{},done));}
+    private void waitTicks(String name,int amount){int[] end={0};steps.add(new Step(name,()->end[0]=tick+amount,()->tick>=end[0]));}
+    private void serverAction(String name,Consumer<ServerPlayer> action){serverAwait(name,p->{action.accept(p);return true;});}
+    private void serverAwait(String name,Function<ServerPlayer,Boolean> condition){
+        class Poll implements BooleanSupplier{CompletableFuture<Boolean> pending;
+            public boolean getAsBoolean(){if(pending==null){var server=mc.getSingleplayerServer();check(server!=null,"Integrated server absent: "+name);pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Actual customer absent");return condition.apply(player);});return false;}
+                if(!pending.isDone())return false;boolean done=pending.join();pending=null;return done;}}
+        steps.add(new Step(name,()->{},new Poll()));
+    }
+    private void capture(String name,boolean gui){action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});waitFor(name+" screenshot captured",()->screenshots.containsKey(name));}
+    private void rendered(RenderLevelStageEvent e){if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES)worldFrames++;}
+    private void frame(RenderFrameEvent.Post e){
+        frames++;if(finished||!watchdog.active()||captureName==null||(captureGui?frames:worldFrames)<captureAfter)return;
+        if(captureGui?mc.screen==null:!viewReady())return;
+        try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+            Set<Integer> colors=new HashSet<>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
+            check(image.getWidth()>=960&&image.getHeight()>=540&&colors.size()>32,"Framebuffer lacks the expected real rendered detail");Files.createDirectories(output);String name=captureName;Path file=output.resolve(name+".png");image.writeToFile(file);
+            Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
+            record.put("view",captureGui?mc.screen.getClass().getSimpleName():"unmodified generated facility");if(observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
+            screenshots.put(name,Map.copyOf(record));captureName=null;
+        }catch(Throwable error){fail(error);}
+    }
+    private void tick(ClientTickEvent.Post e){
+        if(finished||!watchdog.active()||activeTick)return;activeTick=true;
+        try{
+            tick++;
+            if(mc.screen!=null&&mc.screen.getClass().getName().equals("org.mtr.screen.BetaWarningScreen")){
+                // The exact pinned client requires twenty seconds of visible warning
+                // before its ordinary Escape handler accepts acknowledgement.
+                if(betaWarningSeen==0){betaWarningSeen=System.nanoTime();LOG.info("Modern verification: displaying native MTR beta warning");}
+                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){var warning=mc.screen;warning.keyPressed(256,0,0);if(mc.screen!=warning)passed.add("acknowledged the visible native MTR beta warning through Escape");}
+                return;
+            }
+            if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||s.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))){click(Component.translatable("gui.yes").getString());return;}
+            if(dismissTutorial())return;
+            if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable("selectWorld.backupJoinSkipButton"))).findFirst().orElseThrow().onPress();return;}
+            if(step==null){if(mc.screen!=null&&frames==lastGuiFrame)return;step=steps.poll();if(step==null){if(!watchdog.finish())return;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return;}
+                LOG.info("Modern verification: {}",step.name);stepToken=watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return;report("running",null);step.start.run();}
+            if(step.done.getAsBoolean()){if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;}
+        }catch(Throwable error){fail(error);}finally{activeTick=false;}
+    }
+    private boolean dismissTutorial(){
+        String name=mc.screen==null?"":mc.screen.getClass().getName();boolean society=name.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen"),system=name.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");if(!society&&!system)return false;
+        var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;
+        check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
+    }
+    private void fail(Throwable error){if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+    private void report(String status,String error){try{
+        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
+        evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
+        evidence.put("scope","Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.");
+        evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
+        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));
+    }catch(Exception failure){LOG.error("Could not publish modern acceptance evidence",failure);}}
+    private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    private record Step(String name,Runnable start,BooleanSupplier done){}
+}

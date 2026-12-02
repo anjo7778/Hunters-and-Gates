@@ -1,0 +1,184 @@
+package com.huntersandgates.transport.service;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.mojang.serialization.Codec;
+import java.nio.file.Files;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.mtr.MTR;
+import org.mtr.core.data.*;
+import org.mtr.core.operation.DepotOperationByIds;
+import org.mtr.core.operation.UpdateDataRequest;
+import org.mtr.core.operation.UpdateDataResponse;
+import org.mtr.core.serializer.JsonReader;
+import org.mtr.core.simulation.Simulator;
+import org.mtr.core.servlet.OperationProcessor;
+import org.mtr.core.tool.Utilities;
+import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
+/** Registers the immutable world network with MTR's existing persistent simulator through its public operations. */
+public final class RailInfrastructureServer {
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
+    public static final Supplier<AttachmentType<String>> CHUNK_PROOF=ATTACHMENTS.register("rail_construction_proof",()->AttachmentType.builder(()->"").serialize(Codec.STRING).build());
+    private static final Map<ServerLevel,Active> ACTIVE=new ConcurrentHashMap<>();
+    private static final class Active {
+        final RailInfrastructurePlan plan; final List<RailInfrastructurePlan.Track> tracks;
+        int cursor; boolean pending, configured, deployed, ready; String failure=""; long sentAt;
+        Active(RailInfrastructurePlan plan){this.plan=plan;tracks=plan.tracks().stream().sorted(Comparator.comparing(t->t.rail().getHexId())).toList();}
+    }
+    private RailInfrastructureServer(){}
+    public static void initialize(ServerLevel level,boolean freshAuthorized){
+        CountryServer.requireThread(level.getServer());ACTIVE.remove(level);
+        if(!level.dimension().equals(Level.OVERWORLD))throw new IllegalArgumentException("Modern transport is Overworld-only");
+        var plan=RailInfrastructurePlan.create(RoadConstructionServer.planFor(level).orElseThrow(),InfrastructureServer.planFor(level).orElseThrow());
+        var factory=new SavedData.Factory<Checkpoint>(Checkpoint::unreadable,Checkpoint::load,null);
+        Checkpoint checkpoint=level.getDataStorage().get(factory,Checkpoint.NAME);
+        boolean file=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(Checkpoint.NAME+".dat"));
+        if(checkpoint==null){
+            if(file||!freshAuthorized)throw new IllegalStateException("Existing rail checkpoint is absent or unreadable; preserve the world");
+            checkpoint=new Checkpoint(plan.fingerprint(),null);checkpoint.setDirty();level.getDataStorage().set(Checkpoint.NAME,checkpoint);
+        }else if(!checkpoint.matches(plan.fingerprint()))throw new IllegalStateException("Rail construction policy no longer matches its saved native geometry");
+        ACTIVE.put(level,new Active(plan));
+    }
+    public static Optional<RailInfrastructurePlan> planFor(ServerLevel level){return Optional.ofNullable(ACTIVE.get(level)).map(a->a.plan);}
+    public static boolean reserved(ServerLevel level,int x,int y,int z){return planFor(level).map(p->p.reserved(x,y,z)).orElse(false);}
+    public static boolean reservesChunk(ServerLevel level,int x,int z){return planFor(level).map(p->p.reservesChunk(x,z)).orElse(false);}
+    public static String status(ServerLevel level){Active a=ACTIVE.get(level);return a==null?"No modern rail network":!a.failure.isBlank()?a.failure:a.ready?"Native routes and depots generated":a.pending?"Native registration in progress":"Preparing automatic rail service";}
+    public static boolean nativeReady(ServerLevel level){Active a=ACTIVE.get(level);return a!=null&&a.ready&&a.failure.isEmpty();}
+    public static void tick(ServerLevel level){
+        Active active=ACTIVE.get(level);if(active==null||!active.failure.isEmpty())return;
+        Simulator simulator=MtrNativeAdapter.simulator(level).orElse(null);if(simulator==null)return;
+        if(active.pending){if(level.getGameTime()-active.sentAt>1200)active.failure="Native registration timed out; existing data is preserved.";return;}
+        if(active.cursor<active.tracks.size()){
+            ClientData data=new ClientData();UpdateDataRequest request=new UpdateDataRequest(data);
+            int end=Math.min(active.tracks.size(),active.cursor+256);
+            for(int i=active.cursor;i<end;i++){
+                Rail rail=active.tracks.get(i).rail();Rail existing=simulator.railIdMap.get(rail.getHexId());
+                if(existing!=null&&!same(existing,rail)){active.failure="A native rail was edited; automatic service is suspended without overwriting it.";return;}
+                if(existing==null)request.addRail(rail);
+            }
+            active.pending=true;active.sentAt=level.getGameTime();
+            MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,request,response->{
+                if(ACTIVE.get(level)!=active)return;active.cursor=end;active.pending=false;
+            },UpdateDataResponse.class);return;
+        }
+        if(!active.configured){configure(level,active,simulator);return;}
+        boolean all=true; int expectedRoutes=0, expectedDepots=0, vehicleCount=0;
+        Set<String> servedGroups=new HashSet<>();
+        for(var link:active.plan.links()){
+            var from=active.plan.stop(link.from()).orElseThrow();var to=active.plan.stop(link.to()).orElseThrow();
+            if(from.depot()||to.depot())continue;expectedRoutes++;servedGroups.add(group(from));
+            var nativeRoute=simulator.routeIdMap.get(MtrNativeAdapter.stableId("route/"+link.id()));
+            if(nativeRoute==null||nativeRoute.getRoutePlatforms().size()!=3){all=false;continue;}
+            for(var p:nativeRoute.getRoutePlatforms())if(p.getPlatform()==null||p.getPlatform().rail==null)all=false;
+        }
+        DepotOperationByIds deploy=new DepotOperationByIds();
+        for(var stop:active.plan.stops())if(stop.depot()&&servedGroups.contains(group(stop))){
+            expectedDepots++;Depot depot=simulator.depotIdMap.get(MtrNativeAdapter.stableId("depot/"+stop.id()));
+            if(depot==null||depot.getRouteIds().isEmpty()||depot.savedRails.isEmpty()){all=false;continue;}
+            String generation=depot.getLastGeneratedStatus().toString();
+            if(generation.contains("FAIL")||generation.contains("NOT_FOUND")){active.failure="Native depot could not connect every platform: "+stop.id()+" ("+generation+")";return;}
+            if(depot.getPath().isEmpty())all=false;
+            for(Siding siding:depot.savedRails){
+                if(siding.getVehicleCars().isEmpty()||siding.getMaxVehicles()<1)all=false;
+                int[] count={0};siding.iterateVehicles(v->{if(v.isValid())count[0]++;});vehicleCount+=count[0];
+            }
+            deploy.addDepotId(depot.getId());
+        }
+        if(expectedRoutes==0||expectedDepots==0){active.failure="The planned railway has no connected passenger route and fleet depot.";return;}
+        if(all&&!active.deployed){active.deployed=true;MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);return;}
+        if(all&&active.deployed&&vehicleCount>0&&!active.ready){active.ready=true;registerServices(level,active,simulator);}
+    }
+
+    private static boolean same(Rail first,Rail second){return first.isPlatform()==second.isPlatform()&&first.isSiding()==second.isSiding()
+            &&first.getTransportMode()==second.getTransportMode()&&Math.abs(first.railMath.getLength()-second.railMath.getLength())<.001
+            &&first.railMath.getShape()==second.railMath.getShape();}
+    private static void configure(ServerLevel level,Active active,Simulator simulator){
+        ClientData data=new ClientData();UpdateDataRequest request=new UpdateDataRequest(data);
+        Map<String,Platform> platforms=new HashMap<>();Map<String,Siding> sidings=new HashMap<>();
+        for(var stop:active.plan.stops()){
+            Position a=stop.inside(),b=stop.entrance();
+            if(stop.depot()){
+                Siding existing=simulator.sidings.stream().filter(s->s.containsPos(a)&&s.containsPos(b)).findFirst().orElse(null);
+                if(existing==null){active.failure="Native siding was not created for "+stop.id();return;}
+                Siding siding=new Siding(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);siding.setName("City fleet "+stop.facility().countryId());
+                siding.setVehicleCars(ObjectArrayList.of(MtrNativeAdapter.car(stop.track().getTransportMode())));siding.setIsManual(false);siding.setUnlimitedVehicles(false);siding.setMaxVehicles(2);
+                request.addSiding(siding);sidings.put(stop.id(),siding);
+            }else{
+                Platform existing=simulator.platforms.stream().filter(p->p.containsPos(a)&&p.containsPos(b)).findFirst().orElse(null);
+                if(existing==null){active.failure="Native platform was not created for "+stop.id();return;}
+                Platform platform=new Platform(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);platform.setName("1");platform.setDwellTime(10_000);request.addPlatform(platform);platforms.put(stop.id(),platform);
+                Station station=new Station(MtrNativeAdapter.identity("station/"+stop.id(),stop.track().getTransportMode()),data);
+                station.setName(stop.facility().kind().label()+" "+stop.facility().countryId()+"-"+stop.facility().cityId());station.setColor(0x2A9FCA);
+                station.setCorners(Position.getMin(a,b).offset(-5,-3,-5),Position.getMax(a,b).offset(5,7,5));request.addStation(station);
+            }
+        }
+        Map<String,List<Long>> routes=new TreeMap<>();
+        for(var link:active.plan.links()){
+            Platform a=platforms.get(link.from()),b=platforms.get(link.to());if(a==null||b==null)continue;
+            var from=active.plan.stop(link.from()).orElseThrow();var to=active.plan.stop(link.to()).orElseThrow();
+            Route route=new Route(MtrNativeAdapter.identity("route/"+link.id(),from.track().getTransportMode()),data);
+            route.setName(from.facility().countryId()+"-"+from.facility().cityId()+" / "+to.facility().countryId()+"-"+to.facility().cityId());route.setColor(0x2A9FCA);route.setRouteNumber("H"+Math.floorMod(link.id().hashCode(),999));
+            route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));
+            request.addRoute(route);routes.computeIfAbsent(group(from),k->new ArrayList<>()).add(route.getId());
+        }
+        DepotOperationByIds generate=new DepotOperationByIds();
+        for(var stop:active.plan.stops())if(stop.depot()){
+            List<Long> own=routes.getOrDefault(group(stop),List.of());if(own.isEmpty())continue;
+            Depot depot=new Depot(MtrNativeAdapter.identity("depot/"+stop.id(),stop.track().getTransportMode()),data);depot.setName("City depot "+stop.facility().countryId()+"-"+stop.facility().cityId());
+            depot.setCorners(Position.getMin(stop.inside(),stop.entrance()).offset(-3,-2,-3),Position.getMax(stop.inside(),stop.entrance()).offset(3,5,3));
+            depot.getRouteIds().addAll(own);depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(256);for(int h=0;h<24;h++)depot.setFrequency(h,12);
+            request.addDepot(depot);generate.addDepotId(depot.getId());
+        }
+        active.pending=true;active.sentAt=level.getGameTime();
+        MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,request,response->{
+            if(ACTIVE.get(level)!=active)return;active.pending=false;active.configured=true;
+            MTR.sendMessageC2S(OperationProcessor.GENERATE_BY_DEPOT_IDS,level.getServer(),level,generate,null,null);
+        },UpdateDataResponse.class);
+    }
+    private static String group(RailInfrastructurePlan.Stop stop){return stop.facility().countryId()+"/"+stop.track().getTransportMode();}
+    private static void registerServices(ServerLevel level,Active active,Simulator simulator){
+        var state=TransportService.state(level.getServer());if(state==null)return;
+        for(var link:active.plan.links()){
+            var a=active.plan.stop(link.from()).orElseThrow();var b=active.plan.stop(link.to()).orElseThrow();if(a.depot()||b.depot())continue;
+            TransportState.Mode mode=a.track().getTransportMode()==TransportMode.AIRPLANE?TransportState.Mode.FLIGHT:a.track().getTransportMode()==TransportMode.BOAT?TransportState.Mode.FERRY:a.facility().countryId()!=b.facility().countryId()?TransportState.Mode.INTERNATIONAL_RAIL:
+                    a.facility().cityId()==b.facility().cityId()?TransportState.Mode.METRO:TransportState.Mode.REGIONAL_RAIL;
+            for(int direction=0;direction<2;direction++){
+                var from=direction==0?a:b;var to=direction==0?b:a;String id=link.id()+"/"+direction;
+                state.register(new TransportState.Route(id,from.id(),to.id(),mode,from.facility().countryId(),link.distance(),Math.max(2,link.distance()/(mode==TransportState.Mode.FLIGHT?512:2048)+2),
+                        Math.max(1,link.distance()/(mode==TransportState.Mode.FLIGHT?8192:4096)+1),2,TransportState.ServiceStatus.PROVISIONED,active.plan.fingerprint(),List.of(link.id())));
+            }
+        }
+        com.huntersandgates.society.SocietyServices.changed(level.getServer());
+    }
+    public static void clear(ServerLevel level){ACTIVE.remove(level);}
+    public static void stopped(net.minecraft.server.MinecraftServer server){ACTIVE.keySet().removeIf(l->l.getServer()==server);}
+    private static final class Checkpoint extends SavedData {
+        static final String NAME="huntersgates_rail_infrastructure";
+        final String fingerprint;final CompoundTag preserved;
+        Checkpoint(String fingerprint,CompoundTag preserved){this.fingerprint=fingerprint;this.preserved=preserved;}
+        static Checkpoint unreadable(){return new Checkpoint("",new CompoundTag());}
+        boolean matches(String fingerprint){return preserved==null&&this.fingerprint.equals(fingerprint);}
+        static Checkpoint load(CompoundTag tag,HolderLookup.Provider provider){
+            if(!tag.getAllKeys().equals(Set.of("schema","policy","fingerprint"))||!tag.contains("schema",Tag.TAG_INT)||tag.getInt("schema")!=1
+                    ||!tag.contains("policy",Tag.TAG_STRING)||!tag.getString("policy").equals(RailInfrastructurePlan.POLICY)
+                    ||!tag.contains("fingerprint",Tag.TAG_STRING)||!tag.getString("fingerprint").matches("[0-9a-f]{64}"))return new Checkpoint("",tag.copy());
+            return new Checkpoint(tag.getString("fingerprint"),null);
+        }
+        public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){if(preserved!=null)return preserved.copy();tag.putInt("schema",1);tag.putString("policy",RailInfrastructurePlan.POLICY);tag.putString("fingerprint",fingerprint);return tag;}
+    }
+}

@@ -79,6 +79,7 @@ public final class PowerEngine {
     }
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
+                ||!com.huntersandgates.citylife.TrainingService.permits(caster,ability)
                 ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
         var family=PowerFamily.fromId(ability.family()).orElse(null);
         if(!(caster.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
@@ -93,6 +94,7 @@ public final class PowerEngine {
                 changed|=executeStep(caster,family,operationId,step);
             }
             if(changed&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
+            if(changed)com.huntersandgates.citylife.TrainingService.executed(caster,ability);
             return changed;
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }
@@ -106,6 +108,7 @@ public final class PowerEngine {
     public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
         var parent=CURRENT.get();
         if(caster==null||source==null||parent==null||parent.actor!=caster
+                ||!com.huntersandgates.citylife.TrainingService.permits(caster,source)
                 ||parent.definition.steps().stream().noneMatch(step->step.type()==PowerCatalog.Operator.COPY&&step.text("mode","").equals("replay"))
                 ||PowerCatalog.get().abilities().get(source.id())!=source||source.tier().equals("authority")
                 ||source.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.COPY||step.type()==PowerCatalog.Operator.REVIVE)

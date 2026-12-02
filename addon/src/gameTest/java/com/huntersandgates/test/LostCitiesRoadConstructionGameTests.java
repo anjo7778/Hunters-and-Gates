@@ -1,0 +1,229 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.CoastalSurvey;
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.country.CountryModel;
+import com.huntersandgates.transport.RoadNetworkPlan;
+import com.huntersandgates.transport.roads.LostCitiesStreetReservations;
+import com.huntersandgates.transport.roads.RoadAccessPlanner;
+import com.huntersandgates.transport.roads.RoadConstructionPlan;
+import com.huntersandgates.transport.roads.RoadConstructionSavedData;
+import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.huntersandgates.transport.roads.RoadTerrainSampler;
+import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityTerrainSampler;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
+import com.huntersandgates.worldgen.WorldCityServer;
+import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
+import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Proxy;
+import java.util.List;
+import java.util.Map;
+import mcjty.lostcities.config.ProfileSetup;
+import mcjty.lostcities.varia.ChunkCoord;
+import mcjty.lostcities.worldgen.IDimensionInfo;
+import mcjty.lostcities.worldgen.lost.BuildingInfo;
+import mcjty.lostcities.worldgen.lost.City;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Exact native street reuse and hook dispatch. These are separate from actual-world rendered acceptance. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class LostCitiesRoadConstructionGameTests {
+    private static final String BATCH = "huntersgates_lostcities_isolation";
+    private record Fixture(CitySitePlan cities, CityTerrainSurvey.Result terrain, RoadNetworkPlan roads) {}
+
+    @GameTest(template = "empty", timeoutTicks = 1200, batch = BATCH)
+    public static void measuresOneThousandRawRoadTerrainPairsWithoutRequestingChunks(GameTestHelper helper) throws Exception {
+        var level = helper.getLevel().getServer().overworld(); var registries = level.registryAccess();
+        var settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD);
+        var generator = new NoiseBasedChunkGenerator(WorldPresets.getNormalOverworld(registries).generator().getBiomeSource(), settings);
+        var random = RandomState.create(settings.value(), registries.registryOrThrow(Registries.NOISE).asLookup(), 23);
+        var sampler = RoadTerrainSampler.fromGenerationInputs(generator, random, settings.value().noiseSettings().minY(), settings.value().noiseSettings().height());
+        int loaded = level.getChunkSource().getLoadedChunksCount();
+        for (int i = 0; i < 1000; i++) sampler.sample(1_200_000 + (i % 50) * 128, -1_200_000 + (i / 50) * 128);
+        long elapsed = sampler.elapsedNanos();
+        for (int i = 999; i >= 0; i--) sampler.sample(1_200_000 + (i % 50) * 128, -1_200_000 + (i / 50) * 128);
+        helper.assertTrue(sampler.sampledCoordinates() == 1000 && sampler.baseHeightCalls() == 2000 && sampler.elapsedNanos() == elapsed
+                        && level.getChunkSource().getLoadedChunksCount() == loaded,
+                "Each distinct road coordinate uses exactly two native heights; reverse repeat performs no native work and no chunk is requested");
+        var report = level.getServer().getServerDirectory().resolve("road-evidence").resolve("terrain-cost.json");
+        java.nio.file.Files.createDirectories(report.toAbsolutePath().getParent());
+        java.nio.file.Files.writeString(report, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(Map.of(
+                "schema", 1, "seed", 23, "coordinates", 1000, "baseHeightCalls", 2000, "elapsedNanos", elapsed,
+                "scope", "Actual native NoiseBasedChunkGenerator on detached reviewed Overworld inputs; not a full-world generation timing",
+                "sampleSpacingBlocks", 128, "loadedChunksUnchanged", true)));
+        com.mojang.logging.LogUtils.getLogger().info("Native road terrain benchmark: 1000 coordinates / 2000 exact height calls in {} ms", elapsed / 1_000_000.0);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 1800, batch = BATCH)
+    public static void boundedCoarseSurveyCalibratesDefaultAndMaximumPhysicalPlansOnActualNoise(GameTestHelper helper) throws Exception {
+        var level = helper.getLevel().getServer().overworld(); var registries = level.registryAccess();
+        var settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD);
+        var generator = new NoiseBasedChunkGenerator(WorldPresets.getNormalOverworld(registries).generator().getBiomeSource(), settings);
+        var random = RandomState.create(settings.value(), registries.registryOrThrow(Registries.NOISE).asLookup(), 23);
+        var results = new java.util.ArrayList<Map<String, Object>>();
+        int loaded = level.getChunkSource().getLoadedChunksCount();
+        for (var config : List.of(new CountryConfig(8, 4096, 3), new CountryConfig(32, 65536, 8))) {
+            long started = System.nanoTime(); var f = fixture(23, config);
+            var streets = LostCitiesStreetReservations.create(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
+            var infrastructure = InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads());
+            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
+            var sampler = RoadTerrainSampler.fromGenerationInputs(generator, random, settings.value().noiseSettings().minY(), settings.value().noiseSettings().height());
+            var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, sampler);
+            long created = System.nanoTime() - started, nativeNanos = sampler.elapsedNanos();
+            helper.assertTrue(sampler.sampledCoordinates() == plan.snapshot().samples().size()
+                            && sampler.sampledCoordinates() <= RoadConstructionPlan.MAX_TERRAIN_SAMPLES
+                            && sampler.baseHeightCalls() == 2L * sampler.sampledCoordinates(),
+                    "Only the bounded, spatially distributed source measurements count as native terrain queries");
+            var restored = RoadConstructionPlan.restore(plan.snapshot(), f.roads(), f.cities(), f.terrain(), access, streets);
+            helper.assertTrue(restored.snapshot().equals(plan.snapshot()) && sampler.elapsedNanos() == nativeNanos,
+                    "Reload uses the exact persisted source coordinates and interpolation policy without resampling");
+            Map<String, Object> row = new java.util.LinkedHashMap<>(); row.put("countries", config.countryCount()); row.put("countrySize", config.countrySize());
+            row.put("cities", f.cities().sites().size()); row.put("facilities", infrastructure.facilities().size()); row.put("accesses", access.size());
+            row.put("vertices", plan.vertices().size()); row.put("spans", plan.spans().size()); row.put("sourceCoordinates", sampler.sampledCoordinates());
+            row.put("sourceHeightCalls", sampler.baseHeightCalls()); row.put("nativeNanos", nativeNanos); row.put("creationNanos", created);
+            row.put("cellSize", plan.snapshot().surveyPolicy().cellSize()); results.add(row);
+            com.mojang.logging.LogUtils.getLogger().info("Bounded native road plan calibration: {}", row);
+        }
+        helper.assertTrue(level.getChunkSource().getLoadedChunksCount() == loaded, "Neither maximum planning nor its replay may request a world chunk");
+        var report = level.getServer().getServerDirectory().resolve("road-evidence").resolve("coarse-survey-cost.json");
+        java.nio.file.Files.createDirectories(report.toAbsolutePath().getParent());
+        java.nio.file.Files.writeString(report, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(Map.of(
+                "schema", 1, "seed", 23, "scope", "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
+                "policy", RoadConstructionPlan.SURVEY_POLICY, "cases", results)));
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300, batch = BATCH)
+    public static void seaLevelPortsReceiveRealRampLengthFromLowAndHighNativeCityGrades(GameTestHelper helper) {
+        for (int size : new int[]{1024, 4096}) for (int height : new int[]{72, 96, 116}) {
+            var f = fixture(23, new CountryConfig(1, size, 0), height);
+            var streets = LostCitiesStreetReservations.create(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
+            var coasts = CoastalSurvey.survey(f.terrain().countries(), f.cities(), f.terrain(), f.roads(), (x, z) -> new CityTerrainSurvey.Heights(48, 63));
+            var infrastructure = InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), coasts);
+            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
+            var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, (x, z) -> new CityTerrainSurvey.Heights(48, 63));
+            helper.assertTrue(coasts.size() == 1, "The controlled wet footprint admits one actual sea-level port");
+            var port = infrastructure.facilities().stream().filter(facility -> facility.kind() == FacilityKind.PORT).findFirst().orElseThrow();
+            helper.assertTrue(plan.surface(port.entrance().getX(), port.entrance().getZ()).orElseThrow().halfY() == 128,
+                    "A high city cannot move the waterfront or its saved sea-level doorway");
+            var spur = access.stream().filter(a -> a.id().equals(port.id())).findFirst().orElseThrow();
+            for (int i = 1; i < spur.waypoints().size(); i++) {
+                var a = spur.waypoints().get(i - 1); var b = spur.waypoints().get(i); int previous = plan.surface(a.x(), a.z()).orElseThrow().halfY();
+                int length = Math.abs(a.x() - b.x()) + Math.abs(a.z() - b.z());
+                for (int at = 1; at <= length; at++) {
+                    int next = plan.surface(a.x() + Integer.signum(b.x() - a.x()) * at, a.z() + Integer.signum(b.z() - a.z()) * at).orElseThrow().halfY();
+                    helper.assertTrue(Math.abs(next - previous) <= 1, "A harbor switchback remains driveable through all actual intersections"); previous = next;
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200, batch = BATCH)
+    public static void everyGeneratedFacilityAndNativeStreetJoinsOneSafePhysicalRoadGraph(GameTestHelper helper) {
+        for (long seed : new long[]{9, 23}) {
+            var f = fixture(seed, new CountryConfig(2, 1024, 1));
+            var streets = LostCitiesStreetReservations.create(seed, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
+            var infrastructure = InfrastructurePlan.create(seed, f.terrain().countries(), f.cities(), f.terrain(), f.roads());
+            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
+            var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets,
+                    (x, z) -> new CityTerrainSurvey.Heights(72, 72));
+            helper.assertTrue(!streets.isEmpty() && access.size() == infrastructure.facilities().size(),
+                    "Every actual reserved facility receives an approach and native local streets are reused");
+            for (var facility : infrastructure.facilities()) {
+                var entrance = facility.entrance(); var surface = plan.surface(entrance.getX(), entrance.getZ()).orElseThrow();
+                helper.assertTrue(surface.halfY() == entrance.getY() * 2
+                                && plan.snapshot().access().stream().anyMatch(a -> a.id().equals(facility.id()) && a.entrance().x() == entrance.getX() && a.entrance().z() == entrance.getZ()),
+                        "Saved facility doorway, road grade and route endpoint are identical");
+            }
+            for (var spur : access) for (int i = 1; i < spur.waypoints().size(); i++) {
+                var a = spur.waypoints().get(i - 1); var b = spur.waypoints().get(i);
+                int length = Math.abs(a.x() - b.x()) + Math.abs(a.z() - b.z());
+                int dx = Integer.compare(b.x(), a.x()), dz = Integer.compare(b.z(), a.z());
+                int previous = plan.surface(a.x(), a.z()).orElseThrow().halfY();
+                for (int at = 1; at <= length; at++) {
+                    int next = plan.surface(a.x() + dx * at, a.z() + dz * at).orElseThrow().halfY();
+                    helper.assertTrue(Math.abs(next - previous) <= 1, "A facility driveway may not acquire an impassable join"); previous = next;
+                }
+            }
+            helper.assertTrue(plan.snapshot().equals(RoadConstructionPlan.restore(plan.snapshot(), f.roads(), f.cities(), f.terrain(), access, streets).snapshot()),
+                    "Reload exactly preserves all native streets, reserved driveways and grades");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100, batch = BATCH)
+    public static void newWorldHooksReserveRoadsBeforeNativeBuildingsAndKeepOldCityPolicyUntouched(GameTestHelper helper) throws Exception {
+        var level = helper.getLevel().getServer().overworld(); var f = fixture(9, new CountryConfig(1, 1024, 0));
+        var streets = LostCitiesStreetReservations.create(9, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
+        var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), List.of(), streets, (x, z) -> new CityTerrainSurvey.Heights(72, 72));
+        var profile = ProfileSetup.STANDARD_PROFILES.get(LostCitiesIntegration.PROFILE);
+        IDimensionInfo provider = (IDimensionInfo) Proxy.newProxyInstance(IDimensionInfo.class.getClassLoader(), new Class[]{IDimensionInfo.class}, (proxy, method, args) -> switch (method.getName()) {
+            case "getWorld" -> level;
+            case "getProfile" -> profile;
+            default -> throw new AssertionError("New-world grade hook unexpectedly queried mutable native data: " + method.getName());
+        });
+        var anchor = f.roads().snapshot().anchors().getFirst().anchors().junction().point(); var coordinate = new ChunkCoord(Level.OVERWORLD, anchor.x() >> 4, anchor.z() >> 4);
+        try (var fixture = new Published(level, f, plan)) {
+            helper.assertTrue(City.getCityFactor(coordinate, provider, profile) == 0F,
+                    "The actual native City hook must remove reserved road building occupancy before selection");
+            helper.assertTrue(BuildingInfo.computeCityLevel(coordinate, provider) == 0,
+                    "The actual native grade hook returns the saved city tier without any native terrain cache access");
+            fixture.disable();
+            helper.assertTrue(City.getCityFactor(coordinate, provider, profile) == 1F,
+                    "Removing only the full-world activation restores the historical city factor exactly");
+        }
+        helper.succeed();
+    }
+
+    private static Fixture fixture(long seed, CountryConfig config) {
+        return fixture(seed, config, 72);
+    }
+    private static Fixture fixture(long seed, CountryConfig config, int height) {
+        var countries = CountryModel.generate(seed, config);
+        var terrain = CityTerrainSurvey.survey(seed, countries, (x, z) -> new CityTerrainSurvey.Heights(height, height));
+        var cities = CitySitePlan.of(seed, terrain.countries());
+        var hints = LostCitiesRoadCandidates.candidates(seed, "minecraft:overworld", LostCitiesIntegration.PROFILE, cities, terrain);
+        var roads = RoadNetworkPlan.create(seed, terrain.countries(), cities, terrain, hints.anchors());
+        return new Fixture(cities, terrain, roads);
+    }
+    private static final class Published implements AutoCloseable {
+        private final ServerLevel level;
+        private final Map<ServerLevel, Object> modern, city, roads;
+        private final Object previousModern, previousCity, previousRoads;
+        Published(ServerLevel level, Fixture f, RoadConstructionPlan plan) throws Exception {
+            this.level = level; modern = map(ModernWorldServer.class, "ACTIVE"); city = map(WorldCityServer.class, "PLANS"); roads = map(RoadConstructionServer.class, "ACTIVE");
+            Constructor<?> cityConstructor = Class.forName(WorldCityServer.class.getName() + "$ActivePlan").getDeclaredConstructor(CitySitePlan.class, CityTerrainSurvey.Result.class, CityTerrainSampler.Diagnostics.class, List.class);
+            cityConstructor.setAccessible(true);
+            Constructor<?> roadConstructor = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class);
+            roadConstructor.setAccessible(true);
+            previousCity = city.put(level, cityConstructor.newInstance(f.cities(), f.terrain(), null, null));
+            previousRoads = roads.put(level, roadConstructor.newInstance(plan, RoadConstructionSavedData.create(plan), new RoadConstructionServer.Diagnostics(true, 0, 0)));
+            previousModern = modern.put(level, true);
+        }
+        void disable() { modern.remove(level); }
+        @Override public void close() { restore(modern, previousModern); restore(city, previousCity); restore(roads, previousRoads); }
+        private void restore(Map<ServerLevel, Object> values, Object original) { if (original == null) values.remove(level); else values.put(level, original); }
+        @SuppressWarnings("unchecked") private static Map<ServerLevel, Object> map(Class<?> type, String name) throws Exception {
+            Field field = type.getDeclaredField(name); field.setAccessible(true); return (Map<ServerLevel, Object>) field.get(null);
+        }
+    }
+}

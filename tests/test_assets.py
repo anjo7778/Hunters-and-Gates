@@ -34,6 +34,18 @@ class AssetTests(unittest.TestCase):
             expected=ROOT/f"addon/src/main/resources/assets/huntersgates/meshes/spirit_blade_{i}.json"
             self.assertEqual(actual,expected.read_text())
 
+    def test_modern_original_notice_cannot_authorize_a_donor_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            manifest=root/"asset-library/manifest.json"
+            data=json.loads(manifest.read_text())
+            data["assets"][0]["source"]=assets.MODERN_SOURCE
+            data["assets"][0]["license"]="PROJECT-ORIGINAL"
+            manifest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
+
     def test_permission_and_integrity_fail_closed(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)

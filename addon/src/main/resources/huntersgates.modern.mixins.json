@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.city.infrastructure.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ModernWorldgenMixin", "StructureManagerAccessor", "ModernFeatureProtectionMixin"],
+  "injectors": {"defaultRequire": 1}
+}

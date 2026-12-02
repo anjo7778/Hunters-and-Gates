@@ -1,0 +1,369 @@
+package com.huntersandgates.transport.service;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+
+/** Server-thread transport extension in the authoritative native society save. No wall-clock progression. */
+public final class TransportState {
+    public static final int MAX_ROUTES = 4096, MAX_TRIPS = 8192, MAX_VEHICLES = 4096, MAX_LEGS = 16;
+    public static final long MAX_MONEY = 1_000_000_000_000_000L;
+    public enum ActorKind { PLAYER, HUNTER, CIVILIAN, GUILD, PUBLIC }
+    public enum Mode { WALK, CAR, TAXI, BUS, METRO, REGIONAL_RAIL, INTERCITY_RAIL, INTERNATIONAL_RAIL, FERRY, FLIGHT, HELICOPTER, FREIGHT_ROAD, FREIGHT_RAIL, FREIGHT_WATER, FREIGHT_AIR }
+    public enum Purpose { COMMUTE, SHOP, GATE, EMERGENCY, FREIGHT, PERSONAL }
+    public enum Status { WAITING, BOARDING, TRAVELLING, TRANSFER, ARRIVED, CANCELLED, DISRUPTED }
+    public enum ServiceStatus { PLANNED, PROVISIONED, INCOMPLETE, READY, CLOSED, FAILED }
+    public enum VehicleStatus { STORED, PARKED, TRAVELLING, RENTED, IMPOUNDED, WRECKED }
+    public record Actor(ActorKind kind, UUID id) {
+        public Actor { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
+    }
+    public record Route(String id, String origin, String destination, Mode mode, int country,
+                        long distance, long fare, long duration, long interval,
+                        ServiceStatus status, String verification, List<String> roadEdges) {
+        public Route {
+            id = identifier(id); origin = identifier(origin); destination = identifier(destination);
+            Objects.requireNonNull(mode); Objects.requireNonNull(status);
+            if (origin.equals(destination) || country < 0 || country > 31 || distance < 1 || distance > 16_000_000
+                    || fare < 0 || fare > MAX_MONEY || duration < 1 || duration > 10_000
+                    || interval < 1 || interval > 10_000) throw new IllegalArgumentException("Invalid transport route");
+            verification = Objects.requireNonNull(verification);
+            if (verification.length() > 128 || (status == ServiceStatus.READY || status == ServiceStatus.PROVISIONED) && verification.isBlank())
+                throw new IllegalArgumentException("Ready route requires verified physical/native identity");
+            roadEdges = List.copyOf(roadEdges);
+            if (roadEdges.size() > 512 || new LinkedHashSet<>(roadEdges).size() != roadEdges.size())
+                throw new IllegalArgumentException("Invalid road references");
+            roadEdges.forEach(TransportState::identifier);
+        }
+        public Route withStatus(ServiceStatus next, String proof) {
+            return new Route(id, origin, destination, mode, country, distance, fare, duration, interval, next, proof, roadEdges);
+        }
+    }
+    public record Trip(UUID id, Actor actor, Purpose purpose, String origin, String destination,
+                       List<String> routes, int leg, Status status, long createdCycle, long departureCycle,
+                       long lastCycle, long elapsed, long paid, long refundable, UUID vehicle,
+                       String cargo, boolean materialized, long completedCycle) {
+        public Trip {
+            Objects.requireNonNull(id); Objects.requireNonNull(actor); Objects.requireNonNull(purpose); Objects.requireNonNull(status);
+            origin = identifier(origin); destination = identifier(destination); routes = List.copyOf(routes);
+            if (routes.isEmpty() || routes.size() > MAX_LEGS || leg < 0 || leg >= routes.size()
+                    || createdCycle < 0 || departureCycle < createdCycle || lastCycle < createdCycle || elapsed < 0
+                    || paid < 0 || paid > MAX_MONEY || refundable < 0 || refundable > paid
+                    || completedCycle < -1 || completedCycle > -1 && completedCycle < createdCycle)
+                throw new IllegalArgumentException("Invalid transport trip");
+            routes.forEach(TransportState::identifier);
+            if (cargo == null || cargo.length() > 512) throw new IllegalArgumentException("Invalid cargo manifest");
+            if (materialized && vehicle == null) throw new IllegalArgumentException("Physical trip requires its authoritative vehicle");
+            if (TransportState.terminal(status) != (completedCycle >= 0)) throw new IllegalArgumentException("Trip outcome missing");
+        }
+        public boolean terminal() { return TransportState.terminal(status); }
+        public String currentRoute() { return routes.get(leg); }
+    }
+    public record Vehicle(UUID id, Actor owner, String model, String garage, VehicleStatus status,
+                          UUID entityId, UUID trip, UUID renter, long rentalUntil, long purchasePrice,
+                          boolean locked, Set<UUID> keys, long odometer, int condition, String nativeData) {
+        public Vehicle {
+            Objects.requireNonNull(id); Objects.requireNonNull(owner); Objects.requireNonNull(status); Objects.requireNonNull(entityId);
+            model = identifier(model); garage = identifier(garage); keys = Set.copyOf(keys);
+            if (keys.size() > 16 || rentalUntil < -1 || purchasePrice < 0 || purchasePrice > MAX_MONEY
+                    || odometer < 0 || condition < 0 || condition > 100 || nativeData == null || nativeData.length() > 131_072
+                    || renter == null && rentalUntil != -1 || renter != null && rentalUntil < 0)
+                throw new IllegalArgumentException("Invalid vehicle registration");
+        }
+        public boolean canUse(UUID user, long cycle) {
+            return !locked || owner.kind == ActorKind.PLAYER && owner.id.equals(user) || keys.contains(user)
+                    || user.equals(renter) && cycle <= rentalUntil;
+        }
+    }
+    public record Options(int trafficDensity, boolean internationalTravel, boolean skipTravel,
+                          boolean fuel, boolean maintenance, boolean licenses, boolean theft) {
+        public Options { if (trafficDensity < 0 || trafficDensity > 64) throw new IllegalArgumentException("Invalid traffic density"); }
+        public static Options defaults() { return new Options(12, true, false, false, false, false, false); }
+    }
+
+    final LinkedHashMap<String, Route> routes = new LinkedHashMap<>();
+    final LinkedHashMap<UUID, Trip> trips = new LinkedHashMap<>();
+    final LinkedHashMap<UUID, Vehicle> vehicles = new LinkedHashMap<>();
+    final LinkedHashMap<Actor, Long> refunds = new LinkedHashMap<>();
+    final LinkedHashMap<Integer, Long> revenue = new LinkedHashMap<>();
+    final LinkedHashSet<String> closedRoadEdges = new LinkedHashSet<>();
+    private Set<String> effectiveClosures;
+    Options options = Options.defaults();
+    long changes, workCycle = -1;
+    int cursor;
+
+    public TransportState() {}
+    public long changes() { return changes; }
+    public Options options() { return options; }
+    public Collection<Route> routes() { return List.copyOf(routes.values()); }
+    public Collection<Trip> trips() { return List.copyOf(trips.values()); }
+    public Collection<Vehicle> vehicles() { return List.copyOf(vehicles.values()); }
+    public Route route(String id) { return routes.get(id); }
+    public Trip trip(UUID id) { return trips.get(id); }
+    public Vehicle vehicle(UUID id) { return vehicles.get(id); }
+    public long refund(Actor actor) { return refunds.getOrDefault(actor, 0L); }
+    public long revenue(int country) { return revenue.getOrDefault(country, 0L); }
+    public Set<String> closedRoadEdges() {
+        if (effectiveClosures == null) { Set<String> result=new LinkedHashSet<>(); for(String id:closedRoadEdges){int cell=id.indexOf("cell/");result.add(cell>=0?id.substring(cell):id);}effectiveClosures=Set.copyOf(result); }
+        return effectiveClosures;
+    }
+    public void configure(Options next) { options = Objects.requireNonNull(next); changed(); }
+    void changed() { if (changes == Long.MAX_VALUE) throw new IllegalStateException("Transport revision exhausted"); changes++; }
+
+    public void register(Route route) {
+        Route old = routes.get(route.id);
+        if (old != null && (!old.origin.equals(route.origin) || !old.destination.equals(route.destination)
+                || old.mode != route.mode || old.distance != route.distance || old.country != route.country
+                || old.fare != route.fare || old.duration != route.duration || old.interval != route.interval))
+            throw new IllegalArgumentException("A saved service identity cannot change endpoints or physical mode");
+        if (old == null && routes.size() >= MAX_ROUTES) throw new IllegalStateException("Transport route budget exhausted");
+        if (!route.equals(old)) { routes.put(route.id, route); changed(); }
+    }
+
+    public boolean available(Route route) {
+        return route != null && (route.status == ServiceStatus.READY || route.status == ServiceStatus.PROVISIONED)
+                && route.roadEdges.stream().noneMatch(closedRoadEdges()::contains)
+                && (options.internationalTravel || route.mode != Mode.INTERNATIONAL_RAIL);
+    }
+
+    /** Earliest-arrival planning on registered services. Ties are stable by ID; transfers are explicit legs. */
+    public List<Route> itinerary(String origin, String destination, long now, long budget, Set<Mode> allowed) {
+        identifier(origin); identifier(destination);
+        if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || origin.equals(destination)) return List.of();
+        record Label(String stop, long arrival, long fare, List<Route> path) {}
+        Comparator<Label> order = Comparator.comparingLong(Label::arrival).thenComparingLong(Label::fare)
+                .thenComparing(l -> l.path.stream().map(Route::id).reduce("", (a,b) -> a + "/" + b));
+        var queue = new java.util.PriorityQueue<>(order);
+        Map<String, List<Label>> labels = new HashMap<>();
+        queue.add(new Label(origin, now, 0, List.of()));
+        List<Route> sorted = routes.values().stream().filter(this::available).filter(r -> allowed.contains(r.mode))
+                .sorted(Comparator.comparing(Route::id)).toList();
+        int expanded = 0;
+        while (!queue.isEmpty() && expanded++ < MAX_ROUTES * 16) {
+            Label current = queue.remove();
+            if (current.stop.equals(destination)) return current.path;
+            if (current.path.size() >= MAX_LEGS) continue;
+            for (Route route : sorted) if (route.origin.equals(current.stop)) {
+                if (current.path.stream().anyMatch(r -> r.origin.equals(route.destination))) continue;
+                long cost = current.fare + route.fare;
+                if (cost < 0 || cost > budget) continue;
+                long departure = departure(current.arrival, route.interval);
+                long arrival = departure + route.duration;
+                if (arrival < 0) continue;
+                var existing = labels.computeIfAbsent(route.destination, x -> new ArrayList<>());
+                if (existing.stream().anyMatch(l -> l.arrival <= arrival && l.fare <= cost)) continue;
+                existing.removeIf(l -> l.arrival >= arrival && l.fare >= cost);
+                if (existing.size() >= 16) continue;
+                var path = new ArrayList<>(current.path); path.add(route);
+                Label next = new Label(route.destination, arrival, cost, List.copyOf(path));
+                existing.add(next); queue.add(next);
+            }
+        }
+        return List.of();
+    }
+
+    public boolean canBook(Actor actor, List<Route> itinerary, long cycle) {
+        if (actor == null || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
+                || itinerary.isEmpty() || itinerary.size() > MAX_LEGS
+                || trips.values().stream().anyMatch(t -> t.actor.equals(actor) && !t.terminal())) return false;
+        long fare = 0;
+        for (int i=0;i<itinerary.size();i++) {
+            Route route=itinerary.get(i);
+            if (route == null || !route.equals(routes.get(route.id)) || !available(route)
+                    || i>0&&!itinerary.get(i-1).destination.equals(route.origin) || route.fare > MAX_MONEY-fare) return false;
+            fare+=route.fare;
+        }
+        return true;
+    }
+
+    /** Money is debited by the native wallet adapter after canBook and before this infallible commit. */
+    public Trip book(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
+        if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
+        long fare = 0;
+        for (int i = 0; i < itinerary.size(); i++) {
+            Route route = itinerary.get(i); fare = Math.addExact(fare, route.fare);
+            if (i > 0 && !itinerary.get(i - 1).destination.equals(route.origin)) throw new IllegalArgumentException("Unconnected transfer");
+        }
+        if (fare > MAX_MONEY) throw new IllegalArgumentException("Fare exceeds wallet bound");
+        Trip trip = new Trip(id, actor, purpose, itinerary.getFirst().origin, itinerary.getLast().destination,
+                itinerary.stream().map(Route::id).toList(), 0, Status.WAITING, cycle,
+                departure(cycle, itinerary.getFirst().interval), cycle, 0, fare, fare, null, cargo, false, -1);
+        trips.put(id, trip); changed(); return trip;
+    }
+
+    public boolean cancel(Actor actor, UUID id, long cycle) {
+        Trip trip = trips.get(id);
+        if (trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
+        if (!addRefund(actor, trip.refundable)) return false;
+        trips.put(id, copy(trip, trip.leg, Status.CANCELLED, trip.departureCycle, cycle, trip.elapsed, 0, null, false, cycle));
+        changed(); return true;
+    }
+
+    public boolean claimRefund(Actor actor, long amount) {
+        if (amount <= 0 || refund(actor) != amount) return false;
+        refunds.remove(actor); changed(); return true;
+    }
+
+    public void closeRoad(String edge, boolean closed) {
+        identifier(edge);
+        if (closed && closedRoadEdges.size() >= 16_384 && !closedRoadEdges.contains(edge)) throw new IllegalStateException("Closure budget exhausted");
+        if (closed ? closedRoadEdges.add(edge) : closedRoadEdges.remove(edge)) { effectiveClosures=null; changed(); }
+    }
+
+    public void clearIncidentClosures(UUID source) {
+        String prefix="incident/"+source+"/";
+        if(closedRoadEdges.removeIf(id->id.startsWith(prefix))){effectiveClosures=null;changed();}
+    }
+
+    /** Returns at most budget persistent trips; all work is driven by the native society cycle. */
+    public List<UUID> work(long cycle, int budget) {
+        if (cycle < 0 || budget <= 0 || trips.isEmpty()) return List.of();
+        if (workCycle != cycle) { workCycle = cycle; cursor = 0; changed(); }
+        List<UUID> ids = trips.keySet().stream().sorted().toList();
+        if (cursor >= ids.size()) return List.of();
+        int end = Math.min(ids.size(), cursor + Math.min(32, budget));
+        List<UUID> result = List.copyOf(ids.subList(cursor, end)); cursor = end; changed(); return result;
+    }
+
+    /** Distant NPC records advance without entities/chunks. Physical riders are observed by their native adapter. */
+    public void advanceOffscreen(UUID id, long cycle) {
+        Trip trip = trips.get(id);
+        if (trip == null || trip.terminal() || trip.materialized || trip.actor.kind == ActorKind.PLAYER && trip.purpose != Purpose.FREIGHT || cycle <= trip.lastCycle) return;
+        Route route = routes.get(trip.currentRoute());
+        if (!available(route)) {
+            trips.put(id, copy(trip, trip.leg, Status.DISRUPTED, trip.departureCycle, cycle, trip.elapsed,
+                    trip.refundable, null, false, -1)); changed(); return;
+        }
+        if (cycle < trip.departureCycle) return;
+        long elapsed = Math.min(route.duration, trip.elapsed + Math.min(10_000, cycle - Math.max(trip.lastCycle, trip.departureCycle)));
+        if (elapsed >= route.duration) completeLeg(trip, route, cycle);
+        else { trips.put(id, copy(trip, trip.leg, Status.TRAVELLING, trip.departureCycle, cycle, elapsed, trip.refundable, null, false, -1)); changed(); }
+    }
+
+    public boolean materialize(UUID tripId, UUID vehicleId, long cycle) {
+        Trip trip = trips.get(tripId); Vehicle vehicle = vehicles.get(vehicleId);
+        if (trip == null || trip.terminal() || trip.materialized || vehicle == null || vehicle.trip != null
+                || !available(routes.get(trip.currentRoute())) || cycle < trip.departureCycle) return false;
+        trips.put(tripId, copy(trip, trip.leg, Status.TRAVELLING, trip.departureCycle, Math.max(cycle, trip.lastCycle), trip.elapsed,
+                trip.refundable, vehicleId, true, -1));
+        vehicles.put(vehicleId, vehicleWithTrip(vehicle, shared(vehicle) ? null : tripId, VehicleStatus.TRAVELLING)); changed(); return true;
+    }
+
+    public boolean dematerialize(UUID tripId, UUID vehicleId, long cycle) {
+        Trip trip = trips.get(tripId); Vehicle vehicle = vehicles.get(vehicleId);
+        if (trip == null || vehicle == null || !trip.materialized || !vehicleId.equals(trip.vehicle)
+                || !shared(vehicle) && !tripId.equals(vehicle.trip)) return false;
+        trips.put(tripId, copy(trip, trip.leg, trip.status, trip.departureCycle, Math.max(trip.lastCycle, cycle), trip.elapsed,
+                trip.refundable, null, false, -1));
+        vehicles.put(vehicleId, vehicleWithTrip(vehicle, null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.STORED)); changed(); return true;
+    }
+
+    public boolean arrivePhysical(UUID tripId, UUID vehicleId, long cycle) {
+        Trip trip = trips.get(tripId); Vehicle vehicle = vehicles.get(vehicleId);
+        if (trip == null || vehicle == null || !trip.materialized || !vehicleId.equals(trip.vehicle)
+                || !shared(vehicle) && !tripId.equals(vehicle.trip) || cycle < trip.lastCycle) return false;
+        Route route = routes.get(trip.currentRoute());
+        if (route == null || revenue(route.country) > MAX_MONEY - Math.min(trip.refundable, route.fare)) return false;
+        vehicles.put(vehicleId, vehicleWithTrip(vehicle, null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.PARKED));
+        completeLeg(trip, route, cycle); return true;
+    }
+
+    public void registerVehicle(Vehicle vehicle) {
+        Vehicle old = vehicles.get(vehicle.id);
+        if (old == null && vehicles.size() >= MAX_VEHICLES) throw new IllegalStateException("Vehicle registry is full");
+        if (old != null && (!old.entityId.equals(vehicle.entityId) || !old.model.equals(vehicle.model)))
+            throw new IllegalArgumentException("Native vehicle identity cannot change");
+        if (vehicles.values().stream().anyMatch(v -> !v.id.equals(vehicle.id) && v.entityId.equals(vehicle.entityId)))
+            throw new IllegalArgumentException("Duplicate vehicle entity identity");
+        vehicles.put(vehicle.id, vehicle); changed();
+    }
+
+    public void captureVehicle(UUID id, String nativeData, long odometer, int condition, VehicleStatus status) {
+        Vehicle v = vehicles.get(id); if (v == null) throw new IllegalArgumentException("Unknown vehicle");
+        vehicles.put(id, new Vehicle(v.id, v.owner, v.model, v.garage, status, v.entityId, v.trip,
+                v.renter, v.rentalUntil, v.purchasePrice, v.locked, v.keys,
+                Math.max(v.odometer, odometer), Math.clamp(condition, 0, 100), nativeData)); changed();
+    }
+
+    public boolean setKeys(UUID id, Actor owner, boolean locked, Set<UUID> keys) {
+        Vehicle v = vehicles.get(id); if (v == null || !v.owner.equals(owner) || keys.size() > 16) return false;
+        vehicles.put(id, new Vehicle(v.id, v.owner, v.model, v.garage, v.status, v.entityId, v.trip,
+                v.renter, v.rentalUntil, v.purchasePrice, locked, keys, v.odometer, v.condition, v.nativeData)); changed(); return true;
+    }
+
+    public void physicalProgress(UUID id, long elapsed) {
+        Trip t = trips.get(id); if (t == null || !t.materialized || t.terminal()) return;
+        Route route = routes.get(t.currentRoute()); if (route == null) return;
+        long next = Math.clamp(elapsed, t.elapsed, Math.max(0, route.duration - 1));
+        if (next != t.elapsed) { trips.put(id, copy(t, t.leg, t.status, t.departureCycle, t.lastCycle, next,
+                t.refundable, t.vehicle, true, -1)); changed(); }
+    }
+
+    public void removeIdlePublicVehicle(UUID id) {
+        Vehicle v = vehicles.get(id);
+        if (v != null && v.owner.kind == ActorKind.PUBLIC && v.trip == null && v.nativeData.isEmpty()) { vehicles.remove(id); changed(); }
+    }
+
+    public boolean transferVehicle(UUID id, Actor seller, Actor buyer, String garage) {
+        Vehicle v = vehicles.get(id);
+        if (v == null || !v.owner.equals(seller) || v.trip != null || v.renter != null || v.status != VehicleStatus.STORED) return false;
+        vehicles.put(id, new Vehicle(v.id, buyer, v.model, garage, v.status, v.entityId, null, null, -1,
+                v.purchasePrice, true, Set.of(), v.odometer, v.condition, v.nativeData)); changed(); return true;
+    }
+
+    public void prune(long cycle) {
+        if (cycle < 0) return;
+        int removed = 0;
+        var iterator = trips.values().iterator();
+        while (iterator.hasNext() && removed < 32) {
+            Trip trip = iterator.next();
+            if (trip.terminal() && trip.purpose != Purpose.FREIGHT && cycle - trip.completedCycle > 30) { iterator.remove(); removed++; }
+        }
+        if (removed > 0) { cursor = 0; changed(); }
+    }
+
+    private void completeLeg(Trip trip, Route route, long cycle) {
+        long earned = Math.min(trip.refundable, route.fare);
+        long oldRevenue = revenue(route.country);
+        if (oldRevenue > MAX_MONEY - earned) return; // preserve escrow rather than destroy money
+        revenue.put(route.country, oldRevenue + earned);
+        boolean finished = trip.leg + 1 == trip.routes.size();
+        int leg = finished ? trip.leg : trip.leg + 1;
+        Route next = finished ? route : routes.get(trip.routes.get(leg));
+        long departure = finished ? trip.departureCycle : departure(cycle, next.interval);
+        trips.put(trip.id, copy(trip, leg, finished ? Status.ARRIVED : Status.TRANSFER, departure, cycle,
+                finished ? route.duration : 0, trip.refundable - earned, null, false, finished ? cycle : -1)); changed();
+    }
+
+    private boolean addRefund(Actor actor, long amount) {
+        if (refund(actor) > MAX_MONEY - amount || !refunds.containsKey(actor) && refunds.size() >= MAX_TRIPS) return false;
+        if (amount > 0) refunds.put(actor, refund(actor) + amount); return true;
+    }
+    public static boolean shared(Vehicle vehicle) { return vehicle.model.startsWith("mtr:"); }
+    private static Vehicle vehicleWithTrip(Vehicle v, UUID trip, VehicleStatus status) {
+        return new Vehicle(v.id, v.owner, v.model, v.garage, status, v.entityId, trip, v.renter, v.rentalUntil,
+                v.purchasePrice, v.locked, v.keys, v.odometer, v.condition, v.nativeData);
+    }
+    private static Trip copy(Trip t, int leg, Status status, long departure, long cycle, long elapsed,
+                             long refundable, UUID vehicle, boolean materialized, long completed) {
+        return new Trip(t.id, t.actor, t.purpose, t.origin, t.destination, t.routes, leg, status,
+                t.createdCycle, departure, cycle, elapsed, t.paid, refundable, vehicle, t.cargo, materialized, completed);
+    }
+    public static long departure(long cycle, long interval) {
+        if (cycle < 0 || interval < 1 || cycle > Long.MAX_VALUE - interval) throw new IllegalArgumentException("Invalid departure time");
+        return cycle % interval == 0 ? cycle : cycle + interval - cycle % interval;
+    }
+    static boolean terminal(Status status) { return status == Status.ARRIVED || status == Status.CANCELLED; }
+    static String identifier(String value) {
+        if (value == null || value.isBlank() || value.length() > 128 || !value.matches("[A-Za-z0-9_:/.,+\\-]+"))
+            throw new IllegalArgumentException("Invalid transport identifier");
+        return value;
+    }
+}

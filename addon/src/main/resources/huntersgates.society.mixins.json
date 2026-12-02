@@ -34,7 +34,9 @@
     "HunterPresentationMixin",
     "HunterSocietyHubPresentationMixin",
     "HunterCountryOperationMixin",
-    "HunterCountryEmergencyMixin"
+    "HunterCountryEmergencyMixin",
+    "CityGateBreakMixin",
+    "CityGateIncidentAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

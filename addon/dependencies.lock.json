@@ -35,6 +35,37 @@
       "side": "both",
       "runtimeGroup": "cities",
       "source": "https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707"
+    },
+    {
+      "name": "Automobility",
+      "projectID": 658286,
+      "filename": "automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+      "url": "https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar",
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e",
+      "size": 1238327,
+      "side": "both",
+      "runtimeGroup": "transport",
+      "source": "https://github.com/FoundationGames/Automobility/releases/tag/0.5.0.b%2B1.21.1",
+      "sourceArtifact": {
+        "name": "Automobility",
+        "filename": "automobility-0.5.0.b+1.21.1-neoforge.jar",
+        "url": "https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar",
+        "sha256": "06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5",
+        "size": 1238335
+      },
+      "compatibilityPatch": "automobility-client-entity-mixin-v1"
+    },
+    {
+      "name": "Minecraft Transit Railway",
+      "projectID": 266707,
+      "fileID": 8371973,
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "size": 110673298,
+      "side": "both",
+      "runtimeGroup": "transport",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
     }
   ]
 }

@@ -1,0 +1,104 @@
+package com.huntersandgates.citylife;
+
+import com.google.gson.JsonParser;
+import com.huntersandgates.citylife.CityLifeState.*;
+import java.util.List;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class CityLifeStateTest {
+    private static CityLifeState populated(){
+        var state=new CityLifeState();assertTrue(state.bind("a".repeat(64)));
+        for(int n=0;n<4;n++)state.registerFacility("f/0/0/house/"+n,"HOUSE",0,0,(n+1)+" Cedar Avenue");
+        state.registerFacility("f/0/0/shop/0","SHOP",0,0,"20 Cedar Avenue");
+        state.registerFacility("f/0/0/hospital/0","HOSPITAL",0,0,"22 Cedar Avenue");
+        state.registerFacility("f/0/0/training_center/0","TRAINING_CENTER",0,0,"24 Cedar Avenue");
+        assertFalse(state.civilians().isEmpty());return state;
+    }
+    @Test void automaticHouseholdsHaveIndependentCivilianIdentityAndConservedCapital(){
+        var state=populated();assertEquals(1_000_000,state.initialCapital());assertEquals(state.initialCapital(),state.totalGold());
+        assertTrue(state.civilians().stream().allMatch(c->c.adultAge()>=18&&c.home()!=null&&c.household()!=null));
+        for(var household:state.households())for(UUID id:household.members())assertEquals(household.id(),state.civilian(id).household());
+        assertEquals(state.households().size()*2,state.civilians().size());
+        assertFalse(state.bind("b".repeat(64)),"Changed physical plan cannot silently move occupants or deeds");
+    }
+    @Test void repeatedCommissioningCannotMintCapitalOrRerollPeople(){
+        var state=populated();String before=CityLifeCodec.encode(state);long total=state.totalGold();
+        assertFalse(state.registerFacility("f/0/0/shop/0","SHOP",0,0,"20 Cedar Avenue"));
+        assertEquals(before,CityLifeCodec.encode(state));assertEquals(total,state.totalGold());
+        assertThrows(IllegalArgumentException.class,()->state.registerFacility("f/0/0/shop/0","SHOP",1,0,"20 Cedar Avenue"));
+    }
+    @Test void wagesRequireActualWorkAndCannotReplayOnSameOrOlderCycle(){
+        var state=populated();var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),"f/0/0/shop/0"));long start=person.gold();long total=state.totalGold();
+        assertFalse(state.payWork(person.id(),5));person.routine=Routine.WORKING;
+        assertTrue(state.payWork(person.id(),5));assertEquals(start+30,person.gold());
+        assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
+    }
+    @Test void realConsumerPurchasePaysBusinessOncePerDay(){
+        var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
+        long business=state.business("f/0/0/shop/0").cash();
+        assertTrue(state.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
+        assertFalse(state.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
+        assertFalse(state.purchaseNecessities(person.id(),"f/0/0/hospital/0",11));
+        assertEquals(buyer-8,person.gold());assertEquals(business+8,state.business("f/0/0/shop/0").cash());assertEquals(total,state.totalGold());
+    }
+    @Test void sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers(){
+        var state=populated();var id=state.civilians().iterator().next().id();long balance=state.civilian(id).gold();
+        assertFalse(state.spendCivilian(id,-1));assertFalse(state.spendCivilian(id,balance+1));assertFalse(state.creditCivilian(id,CityLifeState.MAX_MONEY));
+        assertTrue(state.spendCivilian(id,12));assertTrue(state.creditPublic(0,12));
+        assertEquals(state.initialCapital(),state.totalGold());assertEquals(12,state.externalInflow());assertEquals(12,state.externalOutflow());
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
+    }
+    @Test void lockedPropertiesCheckOwnerRentalDeadlineAndRevocableGuests(){
+        var state=populated();var p=state.property("f/0/0/house/0");UUID owner=UUID.randomUUID(),guest=UUID.randomUUID(),stranger=UUID.randomUUID();
+        p.owner=Owner.player(owner);p.listed=false;p.guests.clear();p.renter=UUID.randomUUID();p.rentalUntil=20;
+        assertTrue(p.mayEnter(owner,100));assertTrue(p.mayEnter(p.renter,19));assertFalse(p.mayEnter(p.renter,20));
+        assertFalse(state.grant(stranger,p.id(),guest,true));assertTrue(state.grant(owner,p.id(),guest,true));assertTrue(p.mayEnter(guest,30));
+        assertTrue(state.grant(owner,p.id(),guest,false));assertFalse(p.mayEnter(guest,30));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertEquals(owner,restored.property(p.id()).owner().id());assertFalse(restored.property(p.id()).mayEnter(guest,30));
+    }
+    @Test void fullCheckpointKeepsCivilianLocationTripEmploymentAndSessionIdentity(){
+        var state=populated();var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        state.employ(person.id(),"f/0/0/shop/0");person.trip=UUID.randomUUID();person.destination=person.workplace();person.routine=Routine.COMMUTING;
+        person.position=new Position(12,71,-80);state.trainingSessions.put(UUID.fromString("00000000-0000-0000-0000-000000000001"),
+                new TrainingReservation(UUID.randomUUID(),UUID.fromString("00000000-0000-0000-0000-000000000001"),"f/0/0/training_center/0",Equipment.DUMMY,Grade.E,100));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertEquals(person.trip(),restored.civilian(person.id()).trip());
+        assertEquals(person.position(),restored.civilian(person.id()).position());assertEquals(1,restored.trainingSessions().size());
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(restored));
+    }
+    @Test void forgedMoneyAndBrokenHouseholdReferencesAreRejected(){
+        var state=populated();var money=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        money.getAsJsonArray("civilians").get(0).getAsJsonObject().addProperty("gold",900_000);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(money.toString()));
+        var home=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();home.getAsJsonArray("households").remove(0);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(home.toString()));
+    }
+    @Test void exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists(){
+        var base=CityLifeCodec.encode(populated());
+        for(String field:List.of("schema","density","properties","trainingSessions")){
+            var root=JsonParser.parseString(base).getAsJsonObject();root.remove(field);assertThrows(RuntimeException.class,()->CityLifeCodec.decode(root.toString()));
+        }
+        var future=JsonParser.parseString(base).getAsJsonObject();future.addProperty("schema",2);assertThrows(RuntimeException.class,()->CityLifeCodec.decode(future.toString()));
+        var wrong=JsonParser.parseString(base).getAsJsonObject();wrong.addProperty("density","24");assertThrows(RuntimeException.class,()->CityLifeCodec.decode(wrong.toString()));
+        var extra=JsonParser.parseString(base).getAsJsonObject();extra.addProperty("unownedWallet",4);assertThrows(RuntimeException.class,()->CityLifeCodec.decode(extra.toString()));
+    }
+    @Test void emptyLegacyMigrationIsAnExactStableEmptyState(){
+        var state=new CityLifeState();var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(0,recovered.totalGold());assertTrue(recovered.civilians().isEmpty());assertTrue(recovered.properties().isEmpty());assertEquals("",recovered.infrastructureFingerprint());
+    }
+    @Test void incidentIdempotencyKeepsActualSourceAndBoundedAffectedResidents(){
+        var state=populated();UUID id=UUID.randomUUID();var first=state.reportIncident(id,IncidentKind.GATE_BREAK,0,0,"native:incident",new Position(5,71,6),10);
+        first.affected.add(state.civilians().iterator().next().id());
+        assertSame(first,state.reportIncident(id,IncidentKind.FIRE,1,0,"other",new Position(100,90,100),11));
+        state.resolveNativeIncident(id);var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(IncidentKind.GATE_BREAK,restored.incident(id).kind());assertEquals(first.affected(),restored.incident(id).affected());assertTrue(restored.incident(id).nativeResolved);
+    }
+    @Test void practiceReportsCannotDuplicateAndCarryNoCurrencyOrRaidReward(){
+        var state=populated();long money=state.totalGold();var report=new TrainingReport(UUID.randomUUID(),UUID.randomUUID(),"f/0/0/training_center/0",Equipment.PRECISION,Grade.E,10,610,8,42.5,6,true,"Completed practice");
+        state.trainingReport(report);state.trainingReport(report);assertEquals(1,state.reports().size());assertEquals(money,state.totalGold());
+        assertEquals(report,CityLifeCodec.decode(CityLifeCodec.encode(state)).reports().iterator().next());
+    }
+}

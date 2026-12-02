@@ -1,0 +1,459 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.SocietyServices;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Server-thread implementation; all distant work runs under the existing Society coordinator. */
+public final class CityLifeService {
+    public record ShopOffer(String id,String label,String item,long price,int available){}
+    public static final String CIVILIAN_TAG = "huntersgates:civilian";
+    private static final Map<MinecraftServer, Long> LAST_TICK = new WeakHashMap<>();
+    private static final Map<MinecraftServer, Set<UUID>> MATERIALIZED = new WeakHashMap<>();
+    private CityLifeService() {}
+
+    public static CityLifeState state(MinecraftServer server) {
+        CountryServer.requireThread(server); var services = SocietyServices.state(server); return services == null ? null : services.cityLife();
+    }
+    public static void advance(MinecraftServer server, HunterSocietySavedData nativeData, CityLifeState state, long cycle, int budget) {
+        CountryServer.requireThread(server);
+        ServerLevel level = server.overworld(); long now = level.getGameTime();
+        if (LAST_TICK.getOrDefault(server, -1L) == now) return;
+        LAST_TICK.put(server, now);
+        var plan = InfrastructureServer.planFor(level).orElse(null);
+        if (plan == null || !state.bind(plan.fingerprint())) return;
+        int work = Math.clamp(budget, 1, 16);
+        long deadline=System.nanoTime()+1_000_000;
+        List<InfrastructurePlan.Facility> facilities = plan.facilities();
+        for (int i = 0; i < Math.min(work, facilities.size())&&(i==0||System.nanoTime()<deadline); i++) {
+            if (state.facilityCursor >= facilities.size()) state.facilityCursor = 0;
+            var facility = facilities.get(state.facilityCursor++);
+            if (InfrastructureServer.isReady(level, facility.id())){
+                state.registerFacility(facility.id(), facility.kind().name(),facility.countryId(), facility.cityId(), facility.address());
+                staffEssential(state,facility.id());
+            }
+        }
+        List<Civilian> people = new ArrayList<>(state.civilians.values());
+        for (int i = 0; i < Math.min(work, people.size())&&(i==0||System.nanoTime()<deadline); i++) {
+            if (state.personCursor >= people.size()) state.personCursor = 0;
+            processPerson(server, state, people.get(state.personCursor++), cycle, now, plan);
+        }
+        List<Business> shops=new ArrayList<>(state.businesses.values());
+        for(int i=0;i<Math.min(work,shops.size())&&(i==0||System.nanoTime()<deadline);i++){
+            if(state.businessCursor>=shops.size())state.businessCursor=0;
+            state.restock(shops.get(state.businessCursor++).facility,cycle);
+        }
+        if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
+            CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
+        TrainingService.tick(server, state);
+        state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
+    }
+    private static void staffEssential(CityLifeState state,String facility){
+        Business business=state.business(facility);Property property=state.property(facility);
+        if(business==null||property==null||!business.employees.isEmpty()||!Set.of(Job.DOCTOR,Job.POLICE,Job.FIREFIGHTER).contains(business.job))return;
+        Civilian recruit=state.civilians.values().stream().filter(c->c.country==property.country&&c.city==property.city&&c.health>0
+                &&c.job==Job.CLERK&&c.routine!=Routine.RESPONDING&&c.routine!=Routine.EVACUATING&&c.routine!=Routine.SHELTERED)
+                .min(Comparator.comparingInt((Civilian c)->c.workplace.isEmpty()?0:1).thenComparing(Civilian::id)).orElse(null);
+        if(recruit==null)return;Business old=state.business(recruit.workplace);if(old!=null)old.employees.remove(recruit.id);
+        recruit.workplace="";state.employ(recruit.id,facility);recruit.lastRoutineSlot=-1;
+    }
+
+    private static void processPerson(MinecraftServer server, CityLifeState state, Civilian person, long cycle,
+                                      long now, InfrastructurePlan plan) {
+        if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
+        if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
+            state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
+                    .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
+                            .thenComparingInt(b->Set.of(Job.DOCTOR,Job.POLICE,Job.FIREFIGHTER).contains(b.job)&&b.employees.isEmpty()?0:1)
+                            .thenComparingInt(b->b.employees.size()).thenComparing(Business::facility))
+                    .limit(8).anyMatch(b -> state.employ(person.id, b.facility));
+        }
+        if(person.trip!=null)updateTrip(server,state,person);
+        if(person.routine==Routine.RECOVERING&&person.trip==null&&person.recoveryUntil>=0&&person.recoveryUntil<=cycle){
+            var clinic=state.business(person.location);var property=state.property(person.location);
+            if(clinic!=null&&property!=null&&Set.of("HOSPITAL","CLINIC").contains(property.kind)&&clinic.cash<=CityLifeState.MAX_MONEY-8){
+                boolean paid=person.gold>=8;
+                if(paid)person.gold-=8;
+                else if(state.publicBalance(person.country)>=8){state.publicFunds.put(person.country,state.publicBalance(person.country)-8);paid=true;}
+                if(paid){clinic.cash+=8;person.health=Math.min(20,person.health+4);
+                    Entity view=server.overworld().getEntity(person.id);if(view instanceof Villager patient)patient.setHealth(person.health);
+                    person.recoveryUntil=person.health<20?safeAdd(cycle,1):-1;
+                    if(person.health==20){person.routine=Routine.HOME;person.lastRoutineSlot=-1;}state.changed();}
+            }
+        }
+        long slot = now / 6_000;
+        if (person.trip == null && person.lastRoutineSlot != slot && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING) {
+            person.lastRoutineSlot = slot;
+            int dayPart = (int)Math.floorMod(server.overworld().getDayTime(), 24_000) / 6_000;
+            String destination;
+            if (person.recoveryUntil >= 0) {
+                destination = nearest(state, person.country, person.city, Set.of("HOSPITAL", "CLINIC"), person.home);
+                person.routine = Routine.RECOVERING;
+            } else if ((dayPart==0||dayPart==1)&&person.job==Job.STUDENT){
+                destination=nearest(state,person.country,person.city,Set.of("SCHOOL","UNIVERSITY"),person.home);person.routine=Routine.STUDYING;
+            } else if ((dayPart == 0 || dayPart == 1) && !person.workplace.isEmpty()) {
+                destination = person.workplace; person.routine = Routine.COMMUTING;
+            } else if (dayPart == 2) {
+                destination = nearest(state, person.country, person.city,
+                        person.lastNeedsCycle < cycle ? Set.of("SHOP", "SUPERMARKET", "RESTAURANT") : Set.of("PARK", "CINEMA"), person.home);
+                person.routine = Routine.SHOPPING;
+            } else { destination = person.home; person.routine = Routine.HOME; }
+            travel(server, state, person, destination);
+        }
+        if(person.trip==null&&!person.destination.isEmpty())travel(server,state,person,person.destination);
+        if (person.trip != null) updateTrip(server, state, person);
+        if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
+                && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
+            person.routine = Routine.WORKING; state.payWork(person.id, cycle);
+        }
+        if (person.trip == null && person.routine == Routine.SHOPPING) state.purchaseNecessities(person.id, person.location, cycle);
+        materialize(server, state, person, plan);
+    }
+
+    private static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {
+        if (destination.equals(person.location)) { person.destination = ""; if(person.routine==Routine.EVACUATING)person.routine=Routine.SHELTERED; return; }
+        person.destination = destination;
+        long now=server.overworld().getGameTime();if(now<person.nextTravelTick)return;person.nextTravelTick=safeAdd(now,200);
+        var result = com.huntersandgates.transport.service.TransportService.requestTrip(server, person.id,
+                com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN, person.location, destination,
+                person.routine == Routine.EVACUATING||person.routine==Routine.RESPONDING ? com.huntersandgates.transport.service.TransportState.Purpose.EMERGENCY
+                        : person.routine == Routine.SHOPPING ? com.huntersandgates.transport.service.TransportState.Purpose.SHOP
+                        : com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE,
+                Math.min(person.gold, 100));
+        if (result.ok()) { person.trip = result.tripId(); discardView(server, person); state.changed(); }
+    }
+    private static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
+        var trip = com.huntersandgates.transport.service.TransportService.trip(server, person.trip);
+        if (trip == null) { person.trip = null; person.destination = ""; person.lastRoutineSlot = -1; state.changed(); return; }
+        String status = trip.status().name();
+        if (status.equals("ARRIVED") || status.equals("COMPLETED")) {
+            person.location = person.destination; person.destination = ""; person.trip = null; person.position = null;
+            if (person.routine == Routine.EVACUATING) person.routine = Routine.SHELTERED;
+            state.changed();
+        } else if (status.equals("CANCELLED") || status.equals("FAILED")) {
+            person.destination = ""; person.trip = null; person.lastRoutineSlot = -1; state.changed();
+        }
+    }
+
+    /** An identity has one view UUID. No view creates another biography, wallet, or native Hunter profile. */
+    private static void materialize(MinecraftServer server, CityLifeState state, Civilian person, InfrastructurePlan plan) {
+        ServerLevel level = server.overworld();
+        Set<UUID> active = MATERIALIZED.computeIfAbsent(server, ignored -> new java.util.LinkedHashSet<>());
+        Entity existing = level.getEntity(person.id);
+        if (existing != null && (!(existing instanceof Villager) || !existing.getPersistentData().getBoolean(CIVILIAN_TAG))) return;
+        var location = plan.facility(person.location).orElse(null);
+        if(person.trip!=null&&existing!=null&&validPassenger(level,existing,person)&&existing.isPassenger()){
+            active.add(person.id);person.position=new Position(existing.getBlockX(),existing.getBlockY(),existing.getBlockZ());return;
+        }
+        if (location == null || person.trip != null || state.density == 0) { discardView(server, person); return; }
+        BlockPos destination = location.entrance();
+        boolean nearby = level.players().stream().anyMatch(p -> !p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(destination)) <= 64 * 64);
+        if (!nearby || !level.hasChunkAt(destination)) { discardView(server, person); return; }
+        if (existing instanceof Villager villager) {
+            active.add(person.id);
+            person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
+            person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
+            BlockPos workplacePoint=activityPoint(level,location,person.id,villager);
+            if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>2*2)
+                villager.getNavigation().moveTo(workplacePoint.getX()+.5,workplacePoint.getY(),workplacePoint.getZ()+.5,.65);
+            return;
+        }
+        active.removeIf(id -> level.getEntity(id) == null);
+        if (active.size() >= state.density) return;
+        BlockPos spawn=person.position==null?null:new BlockPos(person.position.x(),person.position.y(),person.position.z());
+        if(spawn==null||spawn.distSqr(destination)>128*128||!safeSpawn(level,spawn,null))spawn=activityPoint(level,location,person.id,null);
+        if(spawn==null)return;
+        Villager villager = EntityType.VILLAGER.create(level); if (villager == null) return;
+        villager.setUUID(person.id); villager.setCustomName(Component.literal(person.name + " · " + person.job.name().toLowerCase(Locale.ROOT)));
+        villager.setCustomNameVisible(false); villager.setPersistenceRequired(); villager.setHealth(person.health);
+        villager.setVillagerData(villager.getVillagerData().setProfession(profession(person.job)).setLevel(1));
+        villager.setCanPickUpLoot(false); villager.getPersistentData().putBoolean(CIVILIAN_TAG, true);
+        villager.moveTo(spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5,0,0);
+        if (level.addFreshEntity(villager)) { active.add(person.id); person.position = new Position(spawn.getX(),spawn.getY(),spawn.getZ()); }
+    }
+    private static BlockPos activityPoint(ServerLevel level,InfrastructurePlan.Facility facility,UUID identity,Entity ignored){
+        List<InfrastructurePlan.Room> rooms=facility.rooms().stream().filter(r->!r.kind().equals("combat_arena")&&!r.kind().equals("runway")).toList();
+        int seed=Math.floorMod(identity.hashCode(),10_000);
+        for(int attempt=0;attempt<32;attempt++){
+            BlockPos candidate;
+            if(!rooms.isEmpty()&&attempt<24){var room=rooms.get((seed+attempt)%rooms.size());
+                int width=Math.max(1,room.maxX()-room.minX()-1),depth=Math.max(1,room.maxZ()-room.minZ()-1);
+                candidate=new BlockPos(room.minX()+1+Math.floorMod(seed*13+attempt*7,width),room.minY(),room.minZ()+1+Math.floorMod(seed*7+attempt*11,depth));
+            }else candidate=facility.entrance().relative(facility.facing(),(attempt-24)/3).relative(facility.facing().getClockWise(),(attempt%3)-1);
+            if(safeSpawn(level,candidate,ignored))return candidate;
+        }
+        return safeSpawn(level,facility.entrance(),ignored)?facility.entrance():null;
+    }
+    private static boolean safeSpawn(ServerLevel level, BlockPos pos,Entity ignored) {
+        AABB body=new AABB(pos.getX()+.2,pos.getY(),pos.getZ()+.2,pos.getX()+.8,pos.getY()+1.95,pos.getZ()+.8);
+        return level.hasChunkAt(pos) && level.hasChunkAt(pos.above()) && level.hasChunkAt(pos.below())
+                && level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
+                && level.noCollision(ignored,body)&&!level.containsAnyLiquid(body)
+                &&level.getEntities(ignored,body,e->e.isAlive()&&e instanceof net.minecraft.world.entity.LivingEntity).isEmpty();
+    }
+    private static VillagerProfession profession(Job job) { return switch (job) {
+        case DOCTOR, NURSE, RESEARCHER -> VillagerProfession.CLERIC;
+        case TEACHER, STUDENT, INSTRUCTOR -> VillagerProfession.LIBRARIAN;
+        case ENGINEER -> VillagerProfession.TOOLSMITH; case COOK -> VillagerProfession.BUTCHER;
+        case POLICE, FIREFIGHTER -> VillagerProfession.ARMORER; default -> VillagerProfession.NONE;
+    }; }
+    static void discardView(MinecraftServer server, Civilian person) {
+        Entity view = server.overworld().getEntity(person.id);
+        if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
+            if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
+            person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ()); view.discard();
+        }
+        Set<UUID> ids = MATERIALIZED.get(server); if (ids != null) ids.remove(person.id);
+    }
+    public static void joined(ServerLevel level, Entity entity) {
+        if(entity.getPersistentData().hasUUID("hs_gate_break_id")){
+            var tag=entity.getPersistentData();
+            observedGateBreak(level,tag.getUUID("hs_gate_break_id"),new BlockPos(tag.getInt("hs_gate_break_origin_x"),tag.getInt("hs_gate_break_origin_y"),tag.getInt("hs_gate_break_origin_z")));
+        }
+        if (!entity.getPersistentData().getBoolean(CIVILIAN_TAG)) return;
+        CityLifeState state = state(level.getServer());
+        Civilian person = state == null ? null : state.civilian(entity.getUUID());
+        if (person == null || person.health <= 0 || person.trip != null&&!validPassenger(level,entity,person) || !level.dimension().equals(Level.OVERWORLD)) { entity.discard(); return; }
+        if(entity instanceof Villager villager){villager.setHealth(person.health);villager.setCustomName(Component.literal(person.name+" · "+person.job.name().toLowerCase(Locale.ROOT)));
+            villager.setVillagerData(villager.getVillagerData().setProfession(profession(person.job)).setLevel(1));villager.setCanPickUpLoot(false);}
+        MATERIALIZED.computeIfAbsent(level.getServer(), ignored -> new java.util.LinkedHashSet<>()).add(person.id);
+    }
+    private static boolean validPassenger(ServerLevel level,Entity entity,Civilian person){
+        String marker=com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG;
+        if(person.trip==null||!entity.getPersistentData().hasUUID(marker)||!person.trip.equals(entity.getPersistentData().getUUID(marker)))return false;
+        var trip=com.huntersandgates.transport.service.TransportService.trip(level.getServer(),person.trip);
+        return trip!=null&&trip.materialized()&&!trip.terminal()&&trip.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&trip.actor().id().equals(person.id);
+    }
+    public static void injured(ServerLevel level, net.minecraft.world.entity.LivingEntity entity) {
+        if (!entity.getPersistentData().getBoolean(CIVILIAN_TAG)) return;
+        CityLifeState state = state(level.getServer()); Civilian person = state == null ? null : state.civilian(entity.getUUID());
+        if (person == null) return;
+        person.health = Math.clamp((int)Math.ceil(entity.getHealth()),0,20);
+        if (person.health == 0) { person.routine = Routine.DECEASED; person.trip = null; }
+        else if (person.health < 16) { person.recoveryUntil = safeAdd(cycle(level.getServer()),1); person.routine = Routine.RECOVERING; person.lastRoutineSlot = -1; }
+        state.changed(); SocietyServices.changed(level.getServer());
+    }
+
+    public static Outcome purchase(ServerPlayer player, String id, long expectedVersion) {
+        CityLifeState state = state(player.server); Property p = state == null ? null : state.property(id);
+        if (p == null || !InfrastructureServer.isReady(player.server.overworld(), id)) return fail("This furnished property is not ready.");
+        if (p.version != expectedVersion || !p.listed || p.owner.kind() != OwnerKind.PUBLIC || p.price < 1 || p.renter != null&&p.rentalUntil>cycle(player.server))
+            return fail("This listing has changed or is no longer available.");
+        if (state.publicBalance(p.country) > CityLifeState.MAX_MONEY - p.price || state.externalInflow > CityLifeState.MAX_MONEY - p.price)
+            return fail("The property account cannot receive this payment.");
+        if (!PlayerGuildFunds.spend(player,p.price)) return fail("The completed property costs " + p.price + " native gold.");
+        state.creditPublic(p.country,p.price); p.owner = Owner.player(player.getUUID()); p.listed = false;
+        p.renter=null;p.rentalUntil=-1;
+        p.guests.clear(); p.locked = true; p.version++; state.changed(); SocietyServices.changed(player.server);
+        giveKeycard(player,p);
+        return ok("Purchased " + p.address + ". The existing furnished building and storage are yours.",id);
+    }
+    public static Outcome sell(ServerPlayer player, String id, long expectedVersion) {
+        CityLifeState state = state(player.server); Property p = state == null ? null : state.property(id);
+        if (p == null || p.version != expectedVersion || !p.mayManage(player.getUUID()) || p.renter != null&&p.rentalUntil>cycle(player.server))
+            return fail("Only the current owner can sell a property without an active rental.");
+        long price = p.price * 4 / 5;
+        if (price < 1 || state.publicBalance(p.country) < price || state.externalOutflow > CityLifeState.MAX_MONEY - price
+                || PlayerGuildFunds.balance(player) > CityLifeState.MAX_MONEY - price) return fail("The estate service cannot fund that sale now.");
+        if (!PlayerGuildFunds.add(player,price)) return fail("Your native wallet could not receive the sale price.");
+        state.spendPublic(p.country,price); p.owner = Owner.publicOwner(p.country); p.listed = true; p.guests.clear(); p.locked = true;
+        p.renter=null;p.rentalUntil=-1;
+        p.version++; state.changed(); SocietyServices.changed(player.server);
+        return ok("Sold for " + price + " native gold. Ownership of the building and its remaining contents transferred together.",id);
+    }
+    public static Outcome rent(ServerPlayer player, String id, int days, long expectedVersion) {
+        CityLifeState state = state(player.server); Property p = state == null ? null : state.property(id); long cycle = cycle(player.server);
+        if (p == null || !InfrastructureServer.isReady(player.server.overworld(),id) || p.version != expectedVersion || days < 1 || days > 30
+                || p.nightlyRent < 1 || p.owner.kind() != OwnerKind.PUBLIC || p.renter != null && p.rentalUntil > cycle)
+            return fail("Choose an available furnished rental for 1–30 society days.");
+        long fee = p.nightlyRent * days;
+        if (cycle > Long.MAX_VALUE-days || state.publicBalance(p.country) > CityLifeState.MAX_MONEY-fee
+                || state.externalInflow > CityLifeState.MAX_MONEY-fee || !PlayerGuildFunds.spend(player,fee)) return fail("This stay costs " + fee + " native gold.");
+        state.creditPublic(p.country,fee); p.renter = player.getUUID(); p.rentalUntil = cycle + days; p.version++;
+        state.changed(); SocietyServices.changed(player.server); giveKeycard(player,p);
+        return ok("Rental access lasts until society day " + p.rentalUntil + ". Stored belongings are never deleted when the stay ends.",id);
+    }
+    public static Outcome access(ServerPlayer player,String id,UUID guest,boolean allow) {
+        CityLifeState state = state(player.server);
+        if (state == null || !state.grant(player.getUUID(),id,guest,allow)) return fail("Only the property owner can change a guest's access; at most 32 guests are supported.");
+        SocietyServices.changed(player.server); return ok(allow ? "Guest access granted." : "Guest access revoked.",id);
+    }
+    public static boolean mayUse(ServerPlayer player, BlockPos position, boolean alterBuilding) {
+        CityLifeState state = state(player.server); if (state == null) return true;
+        var plan = InfrastructureServer.planFor(player.serverLevel()).orElse(null); if (plan == null) return true;
+        var facility = plan.at(position.getX(),position.getY(),position.getZ()).orElse(null); if (facility == null) return true;
+        if(!alterBuilding&&position.equals(facility.terminal()))return true;
+        Property property = state.property(facility.id()); if (property == null) return false;
+        return alterBuilding ? property.mayManage(player.getUUID()) : property.mayEnter(player.getUUID(),cycle(player.server));
+    }
+    public static boolean canUseGarage(ServerPlayer player,String id){
+        CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);
+        if(property==null||!Set.of("GARAGE","PARKING","HANGAR","SERVICE_AREA","DEALERSHIP","MANSION","PENTHOUSE").contains(property.kind)
+                ||!InfrastructureServer.isReady(player.server.overworld(),id))return false;
+        return property.mayEnter(player.getUUID(),cycle(player.server));
+    }
+    public static Outcome install(ServerPlayer player,String id,Equipment equipment,Grade grade) {
+        CityLifeState state = state(player.server); Property property = state == null ? null : state.property(id);
+        var facility = InfrastructureServer.facility(player.server.overworld(),id).orElse(null);
+        if (property == null || facility == null || !property.mayManage(player.getUUID()) || !facility.kind().training()
+                || !InfrastructureServer.isReady(player.server.overworld(),id)) return fail("Buy a completed private training facility before installing equipment.");
+        if (grade.ordinal() > property.grade.ordinal()+1) return fail("Install facility containment one grade at a time.");
+        if (property.equipment.contains(equipment) && grade.ordinal() <= property.grade.ordinal()) return fail("This equipment and containment grade are already installed.");
+        long fee = (grade.ordinal()+1L)*1_000;
+        if (state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee || state.externalInflow>CityLifeState.MAX_MONEY-fee || !PlayerGuildFunds.spend(player,fee)) return fail("The professional installation costs " + fee + " native gold.");
+        state.creditPublic(property.country,fee); property.equipment.add(equipment);
+        if (grade.ordinal()>property.grade.ordinal()) property.grade=grade;
+        property.version++; state.changed(); SocietyServices.changed(player.server);
+        return ok("Equipment installed in the existing reserved room. Facility containment: " + property.grade + ".",id);
+    }
+    public static List<ShopOffer> shopOffers(MinecraftServer server,String id){
+        CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null)return List.of();
+        return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
+    }
+    public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
+        CityLifeState state=state(player.server);Business shop=state==null?null:state.business(id);Good good;
+        try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
+        if(shop==null||!nearService(player,id)||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
+        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
+        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
+        var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
+        player.getInventory().setItem(slot,new ItemStack(item,count));shop.stock.put(good,shop.stock.get(good)-count);shop.cash+=cost;shop.totalSales+=cost;
+        state.externalInflow+=cost;state.changed();SocietyServices.changed(player.server);
+        return ok("Purchased "+count+" "+good.label()+" for "+cost+" native gold.",id);
+    }
+    public static Outcome medicalCare(ServerPlayer player,String id){
+        CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);long cycle=cycle(player.server);
+        if(property==null||!Set.of("HOSPITAL","CLINIC").contains(property.kind)||!nearService(player,id))return fail("Visit a commissioned hospital or clinic for treatment.");
+        if(player.getHealth()>=player.getMaxHealth()||!player.isAlive()||TrainingService.active(player)||state.recoveryUsedCycle.getOrDefault(player.getUUID(),-1L)>=cycle)
+            return fail("Medical recovery treats an actual injury once per society day.");
+        state.recoveryUsedCycle.entrySet().removeIf(e->e.getValue()<cycle-30);
+        if(state.recoveryUsedCycle.size()>=4_096||state.publicBalance(property.country)>CityLifeState.MAX_MONEY-40
+                ||state.externalInflow>CityLifeState.MAX_MONEY-40||!PlayerGuildFunds.spend(player,40))return fail("Medical treatment costs 40 native gold.");
+        state.creditPublic(property.country,40);state.recoveryUsedCycle.put(player.getUUID(),cycle);
+        player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
+        return ok("Medical care restored up to eight health. The treatment is recorded for this society day.",id);
+    }
+    private static boolean nearService(ServerPlayer player,String id){
+        var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
+        return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
+                &&(facility.usableBounds().contains(player.position())||player.distanceToSqr(Vec3.atCenterOf(facility.terminal()))<=16*16);
+    }
+    private static void giveKeycard(ServerPlayer player,Property property) {
+        ItemStack card = new ItemStack(Items.PAPER); card.set(DataComponents.CUSTOM_NAME,Component.literal("Keycard · " + property.address));
+        CompoundTag tag = new CompoundTag(); tag.putString("facility",property.id); tag.putUUID("holder",player.getUUID());
+        tag.putLong("version",property.version); card.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        if (!player.getInventory().add(card)) player.drop(card,false);
+    }
+
+    public static void observedGateBreak(ServerLevel level,UUID incident,BlockPos origin){
+        if(!level.dimension().equals(Level.OVERWORLD)||incident==null||origin==null||origin.getY()<-64||origin.getY()>319)return;
+        var plan=InfrastructureServer.planFor(level).orElse(null);var countries=CountryServer.data(level.getServer());
+        if(plan==null||!countries.healthy())return;int country=countries.state().countryAt(origin.getX(),origin.getZ());if(country<0)return;
+        var nearest=plan.facilities().stream().filter(f->f.countryId()==country)
+                .min(Comparator.comparingDouble(f->f.entrance().distSqr(origin))).orElse(null);if(nearest==null)return;
+        CityLifeState state=state(level.getServer());if(state==null)return;
+        state.reportIncident(incident,IncidentKind.GATE_BREAK,country,nearest.cityId(),"native-gate-break:"+incident,new Position(origin.getX(),origin.getY(),origin.getZ()),cycle(level.getServer()));
+        SocietyServices.changed(level.getServer());
+    }
+    public static void resolvedGateBreak(MinecraftServer server,UUID incident){
+        CityLifeState state=state(server);if(state!=null){state.resolveNativeIncident(incident);
+            com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(server,incident,BlockPos.ZERO,0,false);SocietyServices.changed(server);}
+    }
+    private static void processIncidents(MinecraftServer server,CityLifeState state,long cycle,InfrastructurePlan plan,int budget) {
+        List<Incident> incidents = new ArrayList<>(state.incidents.values());
+        for (int work=0;work<Math.min(budget,incidents.size());work++) {
+            if (state.incidentCursor>=incidents.size()) state.incidentCursor=0;
+            Incident incident=incidents.get(state.incidentCursor++); if (incident.status==IncidentStatus.CLOSED) continue;
+            com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(server,incident.id,
+                    new BlockPos(incident.position.x(),incident.position.y(),incident.position.z()),32,!incident.nativeResolved&&incident.status!=IncidentStatus.RECOVERY);
+            if (incident.status==IncidentStatus.REPORTED) {
+                incident.shelter=nearest(state,incident.country,incident.city,Set.of("SCHOOL","GOVERNMENT","HOTEL"),"");
+                incident.hospital=nearest(state,incident.country,incident.city,Set.of("HOSPITAL","CLINIC"),"");
+                incident.responder=nearest(state,incident.country,incident.city,Set.of("POLICE","FIRE_STATION"),"");
+                if (incident.shelter.isEmpty()||incident.hospital.isEmpty()||incident.responder.isEmpty()) continue;
+                state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>=16
+                        &&Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)&&c.routine!=Routine.RESPONDING)
+                        .limit(8).forEach(c->incident.workers.add(c.id));
+                state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>0&&!incident.workers.contains(c.id))
+                        .limit(64).forEach(c->incident.affected.add(c.id));
+                incident.status=IncidentStatus.EVACUATING; incident.changedCycle=cycle;
+            }
+            for(UUID id:incident.workers){Civilian worker=state.civilian(id);if(worker==null||worker.health<=0)continue;
+                if(worker.trip!=null){updateTrip(server,state,worker);if(worker.trip!=null)continue;}
+                worker.routine=Routine.RESPONDING;travel(server,state,worker,Set.of(Job.DOCTOR,Job.NURSE).contains(worker.job)?incident.hospital:incident.shelter);
+                if(worker.trip==null&&worker.destination.isEmpty()){
+                    worker.routine=Routine.WORKING;state.payWork(worker.id,cycle);worker.routine=Routine.RESPONDING;
+                }
+            }
+            if (incident.status==IncidentStatus.EVACUATING) {
+                int dispatched=0;
+                for (UUID id:incident.affected) {
+                    Civilian civilian=state.civilian(id); if (civilian==null||civilian.health<=0)continue;
+                    if(civilian.trip!=null){updateTrip(server,state,civilian);if(civilian.trip!=null)continue;}
+                    if(civilian.routine==Routine.SHELTERED)continue;
+                    civilian.routine=Routine.EVACUATING; travel(server,state,civilian,civilian.health<16?incident.hospital:incident.shelter);
+                    if (++dispatched>=8) break;
+                }
+                if (incident.affected.stream().map(state::civilian).allMatch(c->c==null||c.health<=0||c.routine==Routine.SHELTERED)) {
+                    incident.status=IncidentStatus.RESPONDING; incident.changedCycle=cycle;
+                }
+            }
+            if (incident.status==IncidentStatus.RESPONDING && (incident.nativeResolved || incident.kind!=IncidentKind.GATE_BREAK && cycle>incident.changedCycle)) {
+                incident.status=IncidentStatus.RECOVERY; incident.changedCycle=cycle;
+            }
+            if (incident.status==IncidentStatus.RECOVERY && cycle>incident.changedCycle) {
+                for (UUID id:incident.affected) releaseResponder(state,incident,id);
+                for(UUID id:incident.workers)releaseResponder(state,incident,id);
+                incident.status=IncidentStatus.CLOSED; incident.changedCycle=cycle;
+            }
+        }
+    }
+    private static void releaseResponder(CityLifeState state,Incident incident,UUID id){
+        Civilian c=state.civilian(id);if(c==null||c.health<=0)return;
+        boolean other=state.incidents.values().stream().anyMatch(i->i!=incident&&i.status!=IncidentStatus.CLOSED&&(i.affected.contains(id)||i.workers.contains(id)));
+        if(!other){c.routine=c.recoveryUntil>=0?Routine.RECOVERING:Routine.HOME;c.lastRoutineSlot=-1;}
+    }
+    static String nearest(CityLifeState state,int country,int city,Set<String> kinds,String fallback) {
+        return state.properties.values().stream().filter(p->p.country==country&&kinds.contains(p.kind))
+                .sorted(Comparator.comparingInt((Property p)->p.city==city?0:1).thenComparing(Property::id)).map(Property::id).findFirst().orElse(fallback);
+    }
+    public static long balanceCivilian(MinecraftServer server,UUID id) { var state=state(server); var p=state==null?null:state.civilian(id); return p==null?0:p.gold; }
+    public static boolean spendCivilian(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.spendCivilian(id,amount); if(ok)SocietyServices.changed(server); return ok; }
+    public static boolean creditCivilian(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.creditCivilian(id,amount); if(ok)SocietyServices.changed(server); return ok; }
+    public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
+    public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
+    public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server); }
+    private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
+    static Outcome fail(String message) { return new Outcome(false,message,null); }
+    static Outcome ok(String message,String id) { return new Outcome(true,message,id); }
+}

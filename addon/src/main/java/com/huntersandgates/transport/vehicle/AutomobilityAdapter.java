@@ -1,0 +1,104 @@
+package com.huntersandgates.transport.vehicle;
+
+import io.github.foundationgames.automobility.automobile.AutomobileEngine;
+import io.github.foundationgames.automobility.automobile.AutomobileFrame;
+import io.github.foundationgames.automobility.automobile.AutomobileWheel;
+import io.github.foundationgames.automobility.automobile.attachment.FrontAttachmentType;
+import io.github.foundationgames.automobility.automobile.attachment.front.AutopilotFrontAttachment;
+import io.github.foundationgames.automobility.block.AutopilotSignBlock;
+import io.github.foundationgames.automobility.entity.AutomobileEntity;
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Exact Automobility 0.5.0.b adapter. Native components, movement, collision and rendering remain native. */
+public final class AutomobilityAdapter {
+    public static final String MOD_ID = "automobility";
+    public static final String VERSION = "0.5.0.b+1.21.1";
+    public static final String VEHICLE_TAG = "huntersgates_vehicle";
+    public static final String TRIP_TAG = "huntersgates_trip";
+    private AutomobilityAdapter() {}
+    private static FrontAttachmentType<CityAutopilotAttachment> DRIVER;
+    public static synchronized void initialize() {
+        if (DRIVER != null) return;
+        DRIVER = new FrontAttachmentType<>(ResourceLocation.fromNamespaceAndPath("huntersgates", "city_driver"), CityAutopilotAttachment::new, FrontAttachmentType.AUTOPILOT.model());
+        FrontAttachmentType.REGISTRY.register(DRIVER);
+    }
+
+    public static AutomobileEntity create(ServerLevel level, UUID entityId, String frame,
+                                         Vec3 position, float yaw, boolean autonomous) {
+        if (!level.getServer().isSameThread()) throw new IllegalStateException("Vehicle creation requires server thread");
+        if (!level.hasChunkAt(net.minecraft.core.BlockPos.containing(position)))
+            throw new IllegalArgumentException("Vehicle creation cannot load a chunk");
+        if (level.getEntity(entityId) != null) throw new IllegalStateException("Vehicle identity already materialized");
+        var registries = level.registryAccess();
+        var frameKey = ResourceKey.create(AutomobileFrame.REGISTRY, ResourceLocation.parse(frame));
+        var frameHolder = registries.lookupOrThrow(AutomobileFrame.REGISTRY).getOrThrow(frameKey);
+        var wheels = registries.lookupOrThrow(AutomobileWheel.REGISTRY).getOrThrow(AutomobileWheel.STANDARD);
+        var engine = registries.lookupOrThrow(AutomobileEngine.REGISTRY).getOrThrow(AutomobileEngine.IRON);
+        AutomobileEntity auto = new AutomobileEntity(level);
+        auto.setUUID(entityId);
+        auto.setPos(position);
+        auto.setYRot(yaw);
+        auto.setComponents(frameHolder, wheels, engine);
+        if (autonomous) { initialize(); auto.setFrontAttachment(DRIVER); }
+        // Caller commits its persistent identity before addFreshEntity. Construction itself never publishes.
+        return auto;
+    }
+
+    /** Feed a surveyed, loaded road heading to the native autopilot; no teleport or replacement physics. */
+    public static void steer(AutomobileEntity automobile, Vec3 destination, boolean stop) {
+        if (automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver) driver.command(destination, stop);
+        automobile.markDirty();
+    }
+
+    public static void halt(AutomobileEntity automobile) {
+        if (automobile.getFrontAttachment() instanceof CityAutopilotAttachment driver) driver.command(automobile.position(), true);
+        automobile.input.clearInputs(); automobile.input.braking = automobile.getHSpeed() > .02;
+        automobile.markDirty();
+    }
+
+    /** Native front hitbox extent plus the measured braking margin; shared by production and handling trials. */
+    public static double parkingApproach(AutomobileEntity auto) {
+        Vec3 forward=auto.getLookAngle();double front=0;
+        for(var hitbox:auto.hitboxes) {
+            var bounds=hitbox.getBoundingBox();
+            for(double x:new double[]{bounds.minX,bounds.maxX})for(double z:new double[]{bounds.minZ,bounds.maxZ})
+                front=Math.max(front,(x-auto.getX())*forward.x+(z-auto.getZ())*forward.z);
+        }
+        return Math.max(6,front+3+Math.max(0,auto.getHSpeed())*4);
+    }
+
+    public static boolean supported(Entity entity) { return entity instanceof AutomobileEntity; }
+
+    public static boolean clear(ServerLevel level, Vec3 point, double width, double height) {
+        int minX = Math.floorDiv((int) Math.floor(point.x - width / 2), 16);
+        int maxX = Math.floorDiv((int) Math.floor(point.x + width / 2), 16);
+        int minZ = Math.floorDiv((int) Math.floor(point.z - width / 2), 16);
+        int maxZ = Math.floorDiv((int) Math.floor(point.z + width / 2), 16);
+        for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++)
+            if (!level.hasChunk(x, z)) return false;
+        return level.noCollision(new AABB(point.x - width / 2, point.y + 0.1, point.z - width / 2,
+                point.x + width / 2, point.y + height, point.z + width / 2));
+    }
+
+    /** Capture complete native components, upgrades and inventory before unloading a managed vehicle. */
+    public static CompoundTag capture(AutomobileEntity auto) {
+        CompoundTag result = new CompoundTag(); auto.saveWithoutId(result);
+        if (result.toString().length() > 131_072) throw new IllegalStateException("Vehicle data exceeds bounded storage");
+        return result;
+    }
+
+    public static AutomobileEntity restore(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position) {
+        if (saved.toString().length() > 131_072 || !level.hasChunkAt(net.minecraft.core.BlockPos.containing(position)))
+            throw new IllegalArgumentException("Vehicle restoration is unavailable");
+        if (level.getEntity(entityId) != null) throw new IllegalStateException("Duplicate vehicle restoration");
+        AutomobileEntity auto = new AutomobileEntity(level); auto.load(saved.copy());
+        auto.setUUID(entityId); auto.setPos(position); return auto;
+    }
+}

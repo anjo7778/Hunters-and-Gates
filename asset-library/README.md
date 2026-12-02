@@ -31,6 +31,31 @@ This does not edit the manifest or grant permissions. Review a new source first,
 then record its source and derived hashes. Raw mod archives and research downloads
 remain outside this repository. See [the research log](../docs/ASSET_RESEARCH.md).
 
+## Original modern-world construction and vehicles
+
+`modern-infrastructure.json` records the 44 code-defined building blueprints,
+their dimensions, floor counts, underground/overhead reservations, rotations,
+public terminals and transport anchors. The production chunk writer constructs
+these from native Minecraft blocks during the authorized first FEATURES pass.
+There is no WorldEdit requirement and no downloaded schematic is bundled.
+Harbors additionally require water and road-access admission; the manifest is
+a blueprint portfolio, not a promise that every optional building occurs in
+every town.
+
+Six original Automobility bodies supply a car, taxi, eleven-seat bus, ambulance,
+delivery van and freight truck. Their models and color atlas are hash-pinned in
+the main art manifest. Native frame definitions, dimensions and passenger-seat
+counts are included in the infrastructure manifest. Automobility retains the
+vehicle mechanics; the project supplies its own body geometry and service
+integration.
+
+The matching [original asset notice](licenses/Modern-Original.txt) is packaged
+verbatim in the addon. `tools/update_modern_asset_manifest.py` records only the
+fixed original modern asset paths; it cannot authorize a new third-party source.
+The permission verifier also rejects relabeling donor assets as original art.
+The building collision/room-access, reversed-order generation, native vehicle
+handling and actual rendered-world tests remain separate acceptance gates.
+
 ## All-family development additions
 
 The library currently verifies 35 licensed records. Twelve Kenney CC0 sprites

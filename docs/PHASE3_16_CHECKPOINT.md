@@ -1192,6 +1192,59 @@ justify it.
   and genuine original equipment design integration. No change to
   the existing main branch, open PR head, published release or active pack.
 
+## Fortieth slice: funded autonomous ordinary bow commissions (3.16.4/6)
+
+- Add the ordinary native bow recipe for independent offscreen Ranger/Archer
+  NPCs with absent, wooden-sword or stone-sword fallback loadouts and no
+  compatible owned/funded weapon. Existing native safety and role checks
+  remain authoritative. Do not automatically replace stronger, existing
+  ranged or unreviewed modded equipment.
+- Use the actual registered 3x3 native bow recipe and exact ordinary
+  result components with no container remainder. Reserve three real
+  sticks and three real string units across up to six owned local lots.
+  Each material group uses deterministic smallest-stack allocation.
+  Revalidate every actual reserved lot, count, material, owner, region
+  and warehouse capacity before settlement. The existing paid order
+  owner releases exhausted slots, retains exact partial remainders
+  and delivers one ordinary bow after native work. No speculative
+  owned product, additional XP, currency or inventory owner.
+- Extend the owner-opt-in workshop policy to actual ordinary string
+  auctions. The native actor cursor can quote missing stick/string
+  supplies and labor even from an empty inventory, requiring the
+  combined current quote to fit one quarter of native gold. Place
+  just one actual funded local bid at a time; existing outstanding
+  bids/transit defer additional procurement. Eligible ranged Hunters
+  retain their compatible local supplies for a later decision. Subsequent
+  purchases and workshop availability are not guaranteed. Existing
+  native equipment auction fallback remains when the bow plan cannot
+  proceed.
+- Persist the two ingredient-group reservations in a distinct typed
+  NPC bow order under the existing commerce save, rejecting mixed,
+  duplicated, wrong-owner and orphaned reservations. Existing sword
+  and repair order representation is unchanged. Retirement/migration/
+  career or known loadout invalidation releases all stock and refunds
+  the actual reserved fee; unreadable location or unavailable actors
+  defer. Disabling new workshops does not cancel funded work.
+- Executed Java 21 standalone smoke: 200,000 randomized two-group
+  allocations and 200,000 funding quotes passed, plus role, capacity
+  and duplicate-lot boundaries. Exact compiled helper blob
+  `f598481b5454f0ed8ffd75361eaa56449cb569bc` matches the committed source.
+  Recompiled existing pure commerce helpers and reran 600,000 material
+  allocation, 431,274 sword recipe, 400,080 quality and 400,000 starter
+  procurement scenarios successfully (1,831,354 prior cases).
+  Added JUnit regressions and native GameTest fixtures for split-stock
+  bow commission, cancellation, exact item and payment delivery, save
+  decoding and the starter bid decision with controlled actor samples.
+  Full Gradle compilation, the native fixtures, actual NPC bow combat/
+  equipment materialization and long-run scheduler acceptance have not
+  been executed on this source.
+- Ordinary bows only: no crossbow/arrow production, premium bow
+  durability, new ammunition behavior, armor equip-slot ownership or
+  Phase 6 equipment changes. Partial supply procurement still requires
+  a sufficiently large missing-material listing. Waiting stock can
+  remain owned while an eligible ranged customer seeks supplies.
+  No main merge, release publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

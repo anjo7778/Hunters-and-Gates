@@ -69,7 +69,7 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)||bowSupply(held)))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
+        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)||bowSupply(held)||arrowMaterialId(held)!=null))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -791,6 +791,7 @@ public final class CommerceService {
                                       RegionalAuctionMarket market) {
         if (!canWork(server, hunter) || hunter.marketGold < 4 || hasRepairOrder(state,Owner.hunter(hunter.hunterId))) return;
         if(state.autonomousWorkshops()&&NpcBowRules.rangedRole(hunter.hunterClass)){
+            if(tryAutonomousArrows(server,data,state,hunter,cycle,market))return;
             if(tryAutonomousBow(server,data,state,hunter,cycle,market))return;
         }else if(tryStarterProcurement(server,data,state,hunter,cycle,market))return;
         for (Lot lot : state.lots.values()) {
@@ -819,6 +820,11 @@ public final class CommerceService {
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if(!lot.equipped&&tryAutonomousRepair(server,data,state,hunter,lot,item,cycle,market))return;
         if(state.autonomousWorkshops()&&!lot.equipped&&repairSupply(item)&&neededRepairSupply(server,state,hunter,lot,item))return;
+        if(!lot.equipped&&state.autonomousWorkshops()&&NpcArrowRules.eligible(hunter.hunterClass,hunter.mainWeaponId)){
+            if(item.is(net.minecraft.world.item.Items.ARROW))return;
+            if(arrowMaterialId(item)!=null&&workshopStock(lot,lot.owner,RegionalFreightService.residence(server,lot.owner))
+                    &&NpcArrowRules.needsBatch(ownedArrowCount(server,state,lot.owner)))return;
+        }
         if(!lot.equipped&&state.autonomousWorkshops()&&NpcBowRules.rangedRole(hunter.hunterClass)){
             // Keep locally owned ordinary bow ingredients for the native actor's next procurement decision.
             if(bowSupply(item)&&workshopStock(lot,lot.owner,RegionalFreightService.residence(server,lot.owner))
@@ -929,6 +935,147 @@ public final class CommerceService {
         if(chosen==null)return false;
         var lot=state.lots.get(chosen.material().lot());
         return lot!=null&&placeBid(server,data,state,lot,owner,chosen.material().price(),cycle).ok();
+    }
+
+    private static NpcArrowRules.Material arrowMaterialId(ItemStack item){
+        if(item.isEmpty()||item.getCount()>NpcCraftRules.MAX_STACK
+                ||!ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem())))return null;
+        return NpcArrowRules.Material.byId(BuiltInRegistries.ITEM.getKey(item.getItem()).toString());
+    }
+
+    /** Count actual ordinary-arrow item IDs in owned and funded commerce custody, including transit.
+     * This is not a claim about a native combat inventory or a shot-consumption mechanism. */
+    private static int ownedArrowCount(MinecraftServer server,CommerceState state,Owner owner){
+        int count=0;
+        try{
+            for(var lot:state.lots.values()){
+                if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
+                var item=decode(lot.stack,server);
+                if(item.isEmpty())return -1;
+                if(item.is(net.minecraft.world.item.Items.ARROW)){
+                    if(item.getCount()>NpcCraftRules.MAX_STACK)return -1;
+                    count+=item.getCount();
+                }
+            }
+        }catch(RuntimeException unavailable){return -1;}
+        return count;
+    }
+
+    private static ItemStack assembleNpcArrows(MinecraftServer server,java.util.Map<NpcArrowRules.Material,ItemStack> samples){
+        for(var m:NpcArrowRules.Material.values())if(samples.get(m)==null||arrowMaterialId(samples.get(m))!=m)return ItemStack.EMPTY;
+        try{
+            var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("arrow"));
+            if(holder.isEmpty()||!(holder.get().value() instanceof CraftingRecipe recipe)||recipe.isSpecial())return ItemStack.EMPTY;
+            var input=CraftingInput.of(1,3,List.of(samples.get(NpcArrowRules.Material.FLINT).copyWithCount(1),
+                    samples.get(NpcArrowRules.Material.STICK).copyWithCount(1),
+                    samples.get(NpcArrowRules.Material.FEATHER).copyWithCount(1)));
+            if(!recipe.matches(input,server.overworld())||recipe.getRemainingItems(input).stream().anyMatch(s->!s.isEmpty()))
+                return ItemStack.EMPTY;
+            var output=recipe.assemble(input,server.registryAccess());
+            var expected=new ItemStack(net.minecraft.world.item.Items.ARROW,NpcArrowRules.BATCH);
+            return ItemStack.matches(output,expected)?output:ItemStack.EMPTY;
+        }catch(RuntimeException unavailable){return ItemStack.EMPTY;}
+    }
+
+    private static ItemStack previewArrows(MinecraftServer server){
+        return assembleNpcArrows(server,java.util.Map.of(NpcArrowRules.Material.FLINT,new ItemStack(net.minecraft.world.item.Items.FLINT),
+                NpcArrowRules.Material.STICK,new ItemStack(net.minecraft.world.item.Items.STICK),
+                NpcArrowRules.Material.FEATHER,new ItemStack(net.minecraft.world.item.Items.FEATHER)));
+    }
+
+    private static boolean tryAutonomousArrows(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                               SocietyHunterProfile customer,long cycle,RegionalAuctionMarket market){
+        if(!state.autonomousWorkshops()||cycle<0||!repairCustomer(server,data,customer)
+                ||!NpcArrowRules.eligible(customer.hunterClass,customer.mainWeaponId)
+                ||state.orders.size()>=CommerceState.MAX_ORDERS)return false;
+        var owner=Owner.hunter(customer.hunterId);int country=RegionalFreightService.residence(server,owner);
+        int owned=ownedArrowCount(server,state,owner);
+        if(country<0||hasRepairOrder(state,owner)||!NpcArrowRules.needsBatch(owned))return false;
+        var stocks=new java.util.EnumMap<NpcArrowRules.Material,List<NpcMaterialAllocation.Stock>>(NpcArrowRules.Material.class);
+        for(var m:NpcArrowRules.Material.values())stocks.put(m,new ArrayList<>());
+        for(var lot:state.lots.values()){
+            if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
+            var item=decode(lot.stack,server);var m=arrowMaterialId(item);
+            if(m==null)continue;
+            if(owner.equals(lot.bidder)&&lot.status==LotStatus.AUCTION||owner.equals(lot.owner)&&lot.status==LotStatus.IN_TRANSIT)return true;
+            if(workshopStock(lot,owner,country))stocks.get(m).add(new NpcMaterialAllocation.Stock(lot.id,item.getCount()));
+        }
+        var output=previewArrows(server);if(output.isEmpty())return false;
+        SocietyHunterProfile provider=null;long fee=Long.MAX_VALUE;int size=state.pendingHunters.size();
+        long value=nativeValue(output,data);
+        if(size>0){
+            int offset=(int)Math.floorMod((long)customer.hunterId.hashCode()+Math.floorMod(cycle,size)*64L,size);
+            for(int i=0;i<Math.min(size,64);i++){
+                var p=data.getHunterProfile(state.pendingHunters.get((offset+i)%size));
+                if(p==null||p==customer||!workshopActor(server,data,p)||!"BLACKSMITH".equals(profession(server,p))
+                        ||activeOrders(state,p.hunterId)>=3||RegionalFreightService.residence(server,Owner.hunter(p.hunterId))!=country)continue;
+                long price=CommerceRules.workFee(value,CommerceRules.workDays(p.professionalReputation,output.getRarity().ordinal()));
+                if(price<fee){provider=p;fee=price;}
+            }
+        }
+        if(provider==null||!NpcRepairRules.affordable(customer.marketGold,fee))return false;
+        var plan=NpcArrowRules.select(stocks,state.lots.size(),CommerceState.MAX_LOTS,owned);
+        if(plan!=null)return commissionNpcArrows(server,data,state,customer.hunterId,provider.hunterId,
+                plan.flint().id(),plan.stick().id(),plan.feather().id(),cycle).ok();
+        var missing=java.util.EnumSet.noneOf(NpcArrowRules.Material.class);
+        for(var m:NpcArrowRules.Material.values())if(stocks.get(m).isEmpty())missing.add(m);
+        if(missing.isEmpty())return false;
+        var offers=new java.util.EnumMap<NpcArrowRules.Material,NpcProcurementRules.Offer>(NpcArrowRules.Material.class);
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
+            var item=decode(lot.stack,server);var m=arrowMaterialId(item);
+            if(m==null||!missing.contains(m))continue;
+            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+            if(next<1||!RegionalFreightService.checkBid(server,lot,owner).allowed()
+                    ||next>CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,item,nativeValue(item,data)),customer.greed))continue;
+            offers.put(m,NpcProcurementRules.cheaper(offers.get(m),new NpcProcurementRules.Offer(lot.id,next)));
+        }
+        if(offers.size()!=missing.size()||!NpcArrowRules.affordable(customer.marketGold,
+                offers.values().stream().map(NpcProcurementRules.Offer::price).toList(),fee))return false;
+        // Fund one actual lot; the other current listings are not guaranteed.
+        var chosen=offers.values().iterator().next();
+        return placeBid(server,data,state,state.lots.get(chosen.lot()),owner,chosen.price(),cycle).ok();
+    }
+
+    public static Result commissionNpcArrows(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                              UUID customerId,UUID providerId,UUID flintId,UUID stickId,UUID featherId,long cycle){
+        thread(server);var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state||data!=HunterSocietySavedData.get(server.overworld())
+                ||!state.autonomousWorkshops()||cycle<0||customerId==null||providerId==null||customerId.equals(providerId)
+                ||flintId==null||stickId==null||featherId==null||flintId.equals(stickId)||flintId.equals(featherId)||stickId.equals(featherId))
+            return fail("NPC arrow workshop is unavailable.");
+        var customer=data.getHunterProfile(customerId);var provider=data.getHunterProfile(providerId);
+        var owner=Owner.hunter(customerId);int country=RegionalFreightService.residence(server,owner);
+        if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!"BLACKSMITH".equals(profession(server,provider))
+                ||country<0||RegionalFreightService.residence(server,Owner.hunter(providerId))!=country
+                ||hasRepairOrder(state,owner)||state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,providerId)>=3
+                ||!NpcArrowRules.eligible(customer.hunterClass,customer.mainWeaponId))
+            return fail("A local ranged customer or blacksmith does not qualify.");
+        var ids=List.of(flintId,stickId,featherId);
+        var stocks=new java.util.EnumMap<NpcArrowRules.Material,List<NpcMaterialAllocation.Stock>>(NpcArrowRules.Material.class);
+        var samples=new java.util.EnumMap<NpcArrowRules.Material,ItemStack>(NpcArrowRules.Material.class);
+        for(var m:NpcArrowRules.Material.values()){
+            var id=ids.get(m.ordinal());var lot=state.lots.get(id);
+            if(!workshopStock(lot,owner,country))return fail("Every arrow ingredient must be locally owned.");
+            var item=decode(lot.stack,server);
+            if(arrowMaterialId(item)!=m)return fail("The exact ordinary arrow ingredient is required.");
+            stocks.put(m,List.of(new NpcMaterialAllocation.Stock(id,item.getCount())));samples.put(m,item);
+        }
+        var plan=NpcArrowRules.select(stocks,state.lots.size(),CommerceState.MAX_LOTS,ownedArrowCount(server,state,owner));
+        if(plan==null)return fail("Arrow stock target or warehouse capacity prevents a new batch.");
+        var output=assembleNpcArrows(server,samples);
+        if(output.isEmpty())return fail("The registered ordinary arrow recipe is unavailable.");
+        int days=CommerceRules.workDays(provider.professionalReputation,output.getRarity().ordinal());
+        long fee=CommerceRules.workFee(nativeValue(output,data),days);
+        if(!NpcRepairRules.affordable(customer.marketGold,fee))return fail("Native arrow labor budget is insufficient.");
+        var order=new Order(UUID.randomUUID(),owner,providerId,"NPC arrow batch commission",List.of(),List.of(),fee,days,cycle);
+        order.profession="BLACKSMITH";order.npcArrows=new NpcArrows(country,plan);
+        if(!spend(server,data,owner,fee))return fail("Native arrow fee could not be reserved.");
+        for(var take:plan.all()){
+            var lot=state.lots.get(take.id());lot.status=LotStatus.IN_WORKSHOP;lot.lastActionCycle=cycle;
+        }
+        state.orders.put(order.id,order);state.changed();data.setDirty();
+        return ok("NPC arrow batch funded with actual owned ingredients.",order.id);
     }
 
     private static boolean bowSupply(ItemStack item){
@@ -1153,39 +1300,59 @@ public final class CommerceService {
     }
 
     private static void workNpcBow(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
-        var bow=order.npcBow;if(bow==null)return;
-        var takes=bow.plan().all();var lots=new ArrayList<Lot>();
+        var bow=order.npcBow;var arrows=order.npcArrows;
+        if((bow==null)==(arrows==null))return;
+        int country=bow!=null?bow.country():arrows.country();
+        var takes=bow!=null?bow.plan().all():arrows.plan().all();
+        var lots=new ArrayList<Lot>();
         for(var take:takes){
             var lot=state.lots.get(take.id());
-            if(!reservedFor(lot,order,bow.country()))return;
+            if(!reservedFor(lot,order,country))return;
             lots.add(lot);
         }
         var customer=data.getHunterProfile(order.customer.id());var provider=data.getHunterProfile(order.specialist);
         int customerCountry=RegionalFreightService.residence(server,order.customer);
         int providerCountry=RegionalFreightService.residence(server,Owner.hunter(order.specialist));
         boolean cancel=gone(customer)||gone(provider)||!"BLACKSMITH".equals(profession(server,provider))
-                ||customerCountry>=0&&customerCountry!=bow.country()||providerCountry>=0&&providerCountry!=bow.country()
+                ||customerCountry>=0&&customerCountry!=country||providerCountry>=0&&providerCountry!=country
                 ||!customer.isIndependent()||!provider.isIndependent()||customer.slrGuildId!=null||provider.slrGuildId!=null
-                ||!"HUNTER".equals(profession(server,customer))||!NpcBowRules.eligible(customer.hunterClass,customer.mainWeaponId);
+                ||!"HUNTER".equals(profession(server,customer))||(bow!=null
+                    ?!NpcBowRules.eligible(customer.hunterClass,customer.mainWeaponId)
+                    :!NpcArrowRules.eligible(customer.hunterClass,customer.mainWeaponId));
         if(!cancel&&(customerCountry<0||providerCountry<0))return;
+        if(!cancel&&arrows!=null){
+            int owned=ownedArrowCount(server,state,order.customer);
+            if(owned<0)return;
+            cancel=!NpcArrowRules.needsBatch(owned);
+        }
         if(cancel){
             payment(state,order.customer,order.fee,"Cancelled NPC ranged refund");
             for(var lot:lots)releaseRepairLot(server,lot,cycle);
-            order.npcBow=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;state.changed();return;
+            order.npcBow=null;order.npcArrows=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;state.changed();return;
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider))return;
         var stacks=new ArrayList<ItemStack>();
         var samples=new java.util.EnumMap<NpcBowRules.Material,ItemStack>(NpcBowRules.Material.class);
+        var arrowSamples=new java.util.EnumMap<NpcArrowRules.Material,ItemStack>(NpcArrowRules.Material.class);
         try{
-            for(var m:NpcBowRules.Material.values())for(var take:bow.plan().group(m)){
-                var item=decode(lots.get(stacks.size()).stack,server);
-                if(rangedMaterialId(item)!=m||item.getCount()!=take.count())return;
-                stacks.add(item);samples.put(m,item);
+            if(bow!=null){
+                for(var m:NpcBowRules.Material.values())for(var take:bow.plan().group(m)){
+                    var item=decode(lots.get(stacks.size()).stack,server);
+                    if(rangedMaterialId(item)!=m||item.getCount()!=take.count())return;
+                    stacks.add(item);samples.put(m,item);
+                }
+            }else{
+                for(var m:NpcArrowRules.Material.values()){
+                    var take=arrows.plan().group(m);var item=decode(lots.get(stacks.size()).stack,server);
+                    if(arrowMaterialId(item)!=m||item.getCount()!=take.count())return;
+                    stacks.add(item);arrowSamples.put(m,item);
+                }
             }
         }catch(RuntimeException unavailable){return;}
-        if(state.lots.size()-bow.plan().freed()>=CommerceState.MAX_LOTS)return;
-        var output=assembleNpcRanged(server,bow.plan().recipe(),samples);
-        if(output.isEmpty()||!roleCompatible(customer,output))return;
+        int freed=bow!=null?bow.plan().freed():arrows.plan().freed();
+        if(state.lots.size()-freed>=CommerceState.MAX_LOTS)return;
+        var output=bow!=null?assembleNpcRanged(server,bow.plan().recipe(),samples):assembleNpcArrows(server,arrowSamples);
+        if(output.isEmpty()||bow!=null&&!roleCompatible(customer,output))return;
         if(order.completedWork+1<order.requiredWork){
             order.completedWork++;order.lastWorkCycle=cycle;state.changed();
             var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
@@ -1193,7 +1360,7 @@ public final class CommerceService {
         }
         var productId=UUID.randomUUID();if(state.lots.containsKey(productId))return;
         var product=new Lot(productId,order.customer,encode(output,server),name(output),cycle);
-        product.stockCountry=bow.country();product.lastActionCycle=cycle;
+        product.stockCountry=country;product.lastActionCycle=cycle;
         var leftovers=new ArrayList<CompoundTag>();
         for(int i=0;i<lots.size();i++){
             int left=takes.get(i).left();
@@ -1201,11 +1368,11 @@ public final class CommerceService {
         }
         payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed NPC ranged labor");
         for(int i=0;i<lots.size();i++)finishCraftInput(server,state,lots.get(i),leftovers.get(i),cycle);
-        state.lots.put(product.id,product);order.completedWork=order.requiredWork;order.npcBow=null;
+        state.lots.put(product.id,product);order.completedWork=order.requiredWork;order.npcBow=null;order.npcArrows=null;
         order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
         var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
         provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
-        provider.addCareerEvent("Completed a funded NPC ranged commission.");state.changed();
+        provider.addCareerEvent(arrows!=null?"Completed a funded NPC arrow batch.":"Completed a funded NPC ranged commission.");state.changed();
     }
 
     private static boolean craftSupply(ItemStack item){
@@ -1739,7 +1906,7 @@ public final class CommerceService {
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
         if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if(order.customer.kind()==Kind.HUNTER){
-            if(order.npcBow!=null)workNpcBow(server,data,state,order,cycle);
+            if(order.npcBow!=null||order.npcArrows!=null)workNpcBow(server,data,state,order,cycle);
             else if(order.npcCraft!=null)workNpcCraft(server,data,state,order,cycle);
             else workNpcRepair(server,data,state,order,cycle);
             return;

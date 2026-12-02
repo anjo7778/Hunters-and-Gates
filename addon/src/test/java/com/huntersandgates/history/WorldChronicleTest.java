@@ -54,6 +54,13 @@ class WorldChronicleTest {
         h.observe(event(8, 10006, NORTH, Kind.SUCCESSION));
         assertEquals(Era.ESTABLISHED, h.recognizedEra(NORTH));
         h.observe(event(9, 10007, NORTH, Kind.CRISIS_RECOVERED));
+        assertEquals(Era.ESTABLISHED, h.recognizedEra(NORTH));
+        assertTrue(h.milestone(NORTH, Kind.LEGEND_RECOGNIZED).isEmpty());
+        UUID hunter = id(100);
+        h.observe(new Event(id(10), 10008, NORTH, Kind.HUNTER_ACHIEVEMENT,
+                Origin.COMMITTED, Visibility.PUBLIC, List.of(hunter), List.of()));
+        h.observe(new Event(id(11), 10009, NORTH, Kind.LEGEND_RECOGNIZED,
+                Origin.COMMITTED, Visibility.PUBLIC, List.of(hunter), List.of(id(10))));
         assertEquals(Era.VETERAN, h.recognizedEra(NORTH));
         assertEquals(Era.FIRST_AWAKENING, h.recognizedEra(SOUTH));
         var reloaded = ChronicleCodec.decode(ChronicleCodec.encode(h));

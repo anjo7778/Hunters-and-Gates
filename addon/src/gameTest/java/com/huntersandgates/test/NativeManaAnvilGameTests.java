@@ -233,7 +233,7 @@ public final class NativeManaAnvilGameTests {
         void finish(){
             helper.assertTrue(initialMana-integer(menu,"mana")==totalCost&&charged==totalCost
                 &&initialMana-integer(pylon,"storedMana")==totalCost&&fuelConsumed.getAsBoolean(),
-                "Exact cumulative mana debit across all four timed native stages, measured at station and physical pylon");
+                "Exact cumulative mana debit across the complete timed native route, measured at station and physical pylon");
             var actual=new TreeSet<String>();
             components.forEach((id,item)->{if(!item.isEmpty())actual.add(id);});
             helper.assertTrue(actual.equals(expectedFinished),"Only actual expected finished products remain: "+actual);
@@ -253,6 +253,23 @@ public final class NativeManaAnvilGameTests {
         var stages=RECIPE_ORDER.stream().map(id->NativeTwoSlotRecipeChecks.STAGES.stream()
             .filter(s->s.recipe().equals(id)).findFirst().orElseThrow()).toList();
         runRoute(helper,stages,Set.of("huntersgates:argentite_sword","huntersgates:argentite_dagger","huntersgates:runefrost_chestplate"));
+    }
+
+    private static List<NativeTwoSlotRecipeChecks.Stage> endgameRoute(String weapon){
+        return List.of("huntersgates:forgeworks/shaping/"+weapon+"_blade",
+                "huntersgates:forgeworks/preparation/"+weapon+"_tempered_blade",
+                "huntersgates:forgeworks/"+weapon).stream()
+            .map(id->NativeTwoSlotRecipeChecks.STAGES.stream().filter(s->s.recipe().equals(id)).findFirst().orElseThrow()).toList();
+    }
+    @GameTest(template="empty",batch="equipment_endgame_anvil",timeoutTicks=2400)
+    public static void nativeAnvilManufacturesVoidsteelSaber(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        runRoute(helper,endgameRoute("voidsteel_saber"),Set.of("huntersgates:voidsteel_saber"));
+    }
+    @GameTest(template="empty",batch="equipment_endgame_anvil",timeoutTicks=3000)
+    public static void nativeAnvilManufacturesPrimordiumGreatblade(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        runRoute(helper,endgameRoute("primordium_greatblade"),Set.of("huntersgates:primordium_greatblade"));
     }
 
     // Controls intentionally keep the original addon test mandatory. They

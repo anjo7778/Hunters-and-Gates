@@ -33,6 +33,12 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/preparation/astralite_edge_focus","huntersgates:astralite_edge_focus",List.of("slrforge:handle_s","minecraft:echo_shard"),null,6,320,320),
         new Stage("huntersgates:forgeworks/preparation/astralite_edge_core","huntersgates:astralite_edge_core",List.of("huntersgates:astralite_edge_focus","sololeveling:mana_crystal_s"),null,6,320,320),
         new Stage("huntersgates:forgeworks/astralite_edge","huntersgates:astralite_edge",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_edge_core"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/shaping/voidsteel_saber_blade","huntersgates:voidsteel_saber_blade",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot"),"slrforge:sword_blade_pattern",6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade","huntersgates:voidsteel_saber_tempered_blade",List.of("huntersgates:voidsteel_saber_blade","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/voidsteel_saber","huntersgates:voidsteel_saber",List.of("huntersgates:voidsteel_saber_tempered_blade","slrforge:handle_s"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/shaping/primordium_greatblade_blade","huntersgates:primordium_greatblade_blade",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot"),"slrforge:sword_blade_pattern",6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade","huntersgates:primordium_greatblade_tempered_blade",List.of("huntersgates:primordium_greatblade_blade","sololeveling:mana_crystal_s"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/primordium_greatblade","huntersgates:primordium_greatblade",List.of("huntersgates:primordium_greatblade_tempered_blade","slrforge:handle_s"),null,6,640,640),
         new Stage("huntersgates:forgeworks/preparation/runefrost_lining","huntersgates:runefrost_lining",List.of("slrforge:armor_lining_c","huntersgates:frost_crystal"),null,3,80,80),
         new Stage("huntersgates:forgeworks/shaping/mithril_helmet_blank","huntersgates:mithril_helmet_blank",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot"),"slrforge:helmet_plate_pattern",3,160,160),
         new Stage("huntersgates:forgeworks/runefrost_helmet","huntersgates:runefrost_helmet",List.of("huntersgates:mithril_helmet_blank","huntersgates:runefrost_lining"),null,3,80,80),
@@ -95,7 +101,7 @@ final class NativeTwoSlotRecipeChecks {
             String path=ResourceLocation.parse(stage.recipe()).getPath();
             boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
             String output=ResourceLocation.parse(stage.output()).getPath();
-            boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge").contains(output);
+            boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output);
             boolean artifact=Set.of("guardian_pendant","corrupted_crystal").contains(output);
             if(group.equals("weapon")&&!weapon||group.equals("artifact")&&!artifact
                 ||group.equals("armor")&&(weapon||artifact))continue;

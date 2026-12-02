@@ -1870,6 +1870,177 @@
         "mana": 35,
         "time_ticks": 35
       }
+    },
+    {
+      "id": "huntersgates:voidsteel_saber",
+      "kind": "weapon",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 13,
+      "attack_speed": 1.8,
+      "durability": 1800,
+      "enchantability": 18,
+      "role": "fast_endgame_blade",
+      "repair": "huntersgates:voidsteel_ingot",
+      "model_reuse": "orichalcum_runeblade",
+      "model_palette_reuse": "abyssium",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_saber",
+        "fallback": "huntersgates:voidsteel_saber",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "metal_count": 3,
+        "metal": "huntersgates:voidsteel_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/shaping/voidsteel_saber_blade",
+          "huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade"
+        ],
+        "assembly_inputs": [
+          "huntersgates:voidsteel_saber_tempered_blade",
+          "slrforge:handle_s"
+        ],
+        "pattern": "slrforge:sword_blade_pattern"
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_saber_blade",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/voidsteel_saber_blade",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:sword_blade_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_saber_tempered_blade",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:voidsteel_saber_blade",
+          "sololeveling:mana_crystal_s"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:primordium_greatblade",
+      "kind": "weapon",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 16,
+      "attack_speed": 1,
+      "durability": 2200,
+      "enchantability": 22,
+      "role": "heavy_endgame_blade",
+      "repair": "huntersgates:primordium_ingot",
+      "model_reuse": "adamantite_greatsword",
+      "model_palette_reuse": "astralite",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_greatblade",
+        "fallback": "huntersgates:primordium_greatblade",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1920,
+        "time_ticks": 1920,
+        "metal_count": 2,
+        "metal": "huntersgates:primordium_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/shaping/primordium_greatblade_blade",
+          "huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_greatblade_tempered_blade",
+          "slrforge:handle_s"
+        ],
+        "pattern": "slrforge:sword_blade_pattern"
+      }
+    },
+    {
+      "id": "huntersgates:primordium_greatblade_blade",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/primordium_greatblade_blade",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:sword_blade_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:primordium_greatblade_tempered_blade",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:primordium_greatblade_blade",
+          "sololeveling:mana_crystal_s"
+        ],
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -2718,6 +2889,79 @@
         "tier": 5,
         "mana": 160,
         "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/voidsteel_saber_blade",
+        "output": "huntersgates:voidsteel_saber_blade",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:sword_blade_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade",
+        "output": "huntersgates:voidsteel_saber_tempered_blade",
+        "inputs": [
+          "huntersgates:voidsteel_saber_blade",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_saber",
+        "output": "huntersgates:voidsteel_saber",
+        "inputs": [
+          "huntersgates:voidsteel_saber_tempered_blade",
+          "slrforge:handle_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/primordium_greatblade_blade",
+        "output": "huntersgates:primordium_greatblade_blade",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:sword_blade_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade",
+        "output": "huntersgates:primordium_greatblade_tempered_blade",
+        "inputs": [
+          "huntersgates:primordium_greatblade_blade",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_greatblade",
+        "output": "huntersgates:primordium_greatblade",
+        "inputs": [
+          "huntersgates:primordium_greatblade_tempered_blade",
+          "slrforge:handle_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
       }
     ],
     "routes": [
@@ -3243,6 +3487,43 @@
           "huntersgates:forgeworks/preparation/resonant_a_core",
           "huntersgates:forgeworks/preparation/dragon_scale_matrix",
           "huntersgates:forgeworks/corrupted_crystal"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_saber",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/voidsteel_saber",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "slrforge:handle_s"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/shaping/voidsteel_saber_blade",
+          "huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade",
+          "huntersgates:forgeworks/voidsteel_saber"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_greatblade",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/primordium_greatblade",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "slrforge:handle_s"
+        ],
+        "mana": 1920,
+        "time_ticks": 1920,
+        "stages": [
+          "huntersgates:forgeworks/shaping/primordium_greatblade_blade",
+          "huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade",
+          "huntersgates:forgeworks/primordium_greatblade"
         ]
       }
     ],

@@ -117,7 +117,7 @@ public final class SocietyPortal {
                 return new Outcome(result.ok(), result.message());
             }
             case "proceeds_claim": return outcome(CommerceService.claimProceeds(viewer, data, state.commerce()));
-            case "repair", "commission", "enchant", "brew", "manager", "insurance", "security": return offer(viewer, state, verb, target, value);
+            case "repair", "commission", "masterwork", "enchant", "brew", "manager", "insurance", "security": return offer(viewer, state, verb, target, value);
             case "accept_offer": return acceptOffer(viewer, state, uuid(target));
             case "decline_offer": {
                 var current = OFFERS.get(viewer);
@@ -229,6 +229,7 @@ public final class SocietyPortal {
         return switch (verb) {
             case "repair" -> CommerceService.quoteRepair(viewer, data, state.commerce(), specialist);
             case "commission" -> CommerceService.quoteRecipe(viewer, data, state.commerce(), specialist, recipe);
+            case "masterwork" -> CommerceService.quoteMasterwork(viewer, data, state.commerce(), specialist, recipe);
             case "enchant" -> CommerceService.quoteEnchant(viewer, data, state.commerce(), specialist);
             case "brew" -> CommerceService.quoteBrew(viewer, data, state.commerce(), specialist);
             case "manager" -> CommerceService.quoteManager(viewer.server, data, specialist, 7);
@@ -239,11 +240,11 @@ public final class SocietyPortal {
     }
     private static Outcome offer(ServerPlayer viewer, SocietyServicesState state, String verb, String target, String value) {
         UUID specialist = verb.equals("insurance") ? null : uuid(target);
-        ResourceLocation recipe = verb.equals("commission") ? recipe(viewer, value) : null;
+        ResourceLocation recipe = verb.equals("commission") || verb.equals("masterwork") ? recipe(viewer, value) : null;
         var quoted = quote(viewer, state, verb, specialist, recipe);
         if (!quoted.available()) return new Outcome(false, quoted.message());
         String subject = List.of("repair", "enchant", "brew").contains(verb) ? viewer.getMainHandItem().getHoverName().getString()
-                : verb.equals("commission") ? viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value()
+                : (verb.equals("commission") || verb.equals("masterwork")) ? viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value()
                     .getResultItem(viewer.registryAccess()).getHoverName().getString() : display(verb);
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
@@ -256,7 +257,7 @@ public final class SocietyPortal {
         if (offered == null || !offered.id().equals(id)) return new Outcome(false, "This offer is no longer available.");
         OFFERS.remove(viewer);
         if (viewer.server.overworld().getGameTime() > offered.expires()) return new Outcome(false, "The offer expired. Request a current quote.");
-        if (List.of("repair", "commission", "enchant", "brew").contains(offered.verb())) {
+        if (List.of("repair", "commission", "masterwork", "enchant", "brew").contains(offered.verb())) {
             boolean same = ItemStack.matches(offered.held(), viewer.getMainHandItem()) && ItemStack.matches(offered.material(), viewer.getOffhandItem())
                     && offered.inventory().size() == viewer.getInventory().items.size();
             for (int i = 0; same && i < offered.inventory().size(); i++) same = ItemStack.matches(offered.inventory().get(i), viewer.getInventory().getItem(i));
@@ -269,6 +270,7 @@ public final class SocietyPortal {
         return outcome(switch (offered.verb()) {
             case "repair" -> CommerceService.commissionRepair(viewer, data, state.commerce(), offered.specialist());
             case "commission" -> CommerceService.commissionRecipe(viewer, data, state.commerce(), offered.specialist(), offered.recipe());
+            case "masterwork" -> CommerceService.commissionMasterwork(viewer, data, state.commerce(), offered.specialist(), offered.recipe());
             case "enchant" -> CommerceService.commissionEnchant(viewer, data, state.commerce(), offered.specialist());
             case "brew" -> CommerceService.commissionBrew(viewer, data, state.commerce(), offered.specialist());
             case "manager" -> CommerceService.hireManager(viewer, data, state.commerce(), offered.specialist(), 7);
@@ -557,6 +559,8 @@ public final class SocietyPortal {
                 if (specialist.profession().equalsIgnoreCase("ALCHEMIST")) actions.add(action("brew", "Brewing quote", "Hold a native brewing input, reagent in your off hand, and blaze powder in inventory."));
                 if (specialist.canRepair()) actions.add(action("repair", "Repair quote", "Hold a damaged item and its repair material in your off hand."));
                 if (specialist.canCraft()) actions.add(action("commission", "Commission quote", "Enter the output item's name. Bring the recipe ingredients."));
+                if (CommerceService.masterworkQualified(viewer.server, data.getHunterProfile(specialist.id())))
+                    actions.add(action("masterwork", "Masterwork quote", "Enter a supported ordinary equipment recipe. Bring its ingredients and two extra repair materials."));
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));

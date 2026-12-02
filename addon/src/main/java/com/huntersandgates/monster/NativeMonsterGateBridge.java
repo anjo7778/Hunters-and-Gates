@@ -193,7 +193,7 @@ public final class NativeMonsterGateBridge {
         if(!server.isSameThread())throw new IllegalStateException("Emergency dispatch requires server thread");
         return DISPATCHES.computeIfAbsent(server,ignored->new EmergencyDispatchQueue());
     }
-    private static void observeDispatch(MinecraftServer server,NativeMonsterIncident incident){
+    public static void observeDispatch(MinecraftServer server,NativeMonsterIncident incident){
         dispatches(server).observe(incident.hg$monsterId(),server.overworld().getGameTime(),
                 incident.hg$monsterResolved(),incident.hg$monsterResponders());
     }

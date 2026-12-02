@@ -92,7 +92,8 @@ public final class IncidentCommandScreen extends Screen {
             button("Back to directory",x+w-third-8,y+h-26,third,this::onClose,true,false);
         }else if(selected>=0&&parent.snapshot()!=null&&parent.snapshot().canEdit()){
             button("Live operations",x+8,y+h-26,half,()->{
-                if(minecraft!=null)minecraft.setScreen(new IncidentOperationsScreen(this,selectedId()));
+                if(minecraft!=null&&selectedRow()!=null&&selectedRow().card() instanceof Crisis crisis)
+                    minecraft.setScreen(new IncidentOperationsScreen(this,selectedId(),crisis.originX(),crisis.originZ()));
             },true,false);
             button("Back to directory",x+16+half,y+h-26,half,this::onClose,true,false);
         }else button("Back to directory",x+8,y+h-26,w-16,this::onClose,true,false);

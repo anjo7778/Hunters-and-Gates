@@ -166,7 +166,12 @@ public final class SocietyWireGameTests {
                 new AcademyPanel(0,"Region",2,7,false,List.of(new AcademyInstructor("Teacher","FRONTLINE",""))),
                 new AcademyPanel(1,"Region",2,7,true,List.of(new AcademyInstructor("Teacher","MEDIC","00000000-0000-0000-0000-000000000001"))),
                 new NewsArticle(ArticleKind.REPORT,"RESCUE","Region",2,true,false,"As published."),
-                new NewsArticle(ArticleKind.MEMORIAL,"MEMORIAL","Region",3,false,false,"Recorded achievements."));
+                new NewsArticle(ArticleKind.MEMORIAL,"MEMORIAL","Region",3,false,false,"Recorded achievements."),
+                new com.huntersandgates.society.network.IncidentOperationsView(100,8,8,0,2,2,
+                        List.of(new com.huntersandgates.society.network.IncidentOperationsView.Terrain(0,63,
+                                com.huntersandgates.society.network.IncidentOperationsView.Surface.WATER)),
+                        List.of(new com.huntersandgates.society.network.IncidentOperationsView.Responder(9,-3)),
+                        com.huntersandgates.society.network.IncidentOperationsView.Dispatch.DISPATCHED,false,1));
         var rows=new ArrayList<Row>();
         for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
         var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));
@@ -195,6 +200,21 @@ public final class SocietyWireGameTests {
             oversized.writeVarInt(com.huntersandgates.society.network.ItemMetadata.MAX_ENCHANTMENTS+1);
             rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(oversized),"Oversized public enchantment metadata is rejected before allocation");
         }finally{oversized.release();}
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void oversizedLiveTerrainIsRejectedBeforeAllocation(GameTestHelper helper){
+        var b=buffer(helper);
+        try{
+            b.writeVarLong(1);b.writeByte(Page.ASSOCIATION.ordinal());b.writeVarInt(0);b.writeVarInt(1);
+            b.writeVarLong(0);b.writeVarLong(0);b.writeBoolean(true);b.writeBoolean(true);b.writeUtf("loaded");b.writeUtf("");
+            b.writeVarInt(1);b.writeUtf("row");b.writeUtf("Live");b.writeVarInt(0);b.writeVarInt(0);
+            b.writeByte(11);b.writeVarLong(0);b.writeInt(8);b.writeInt(8);b.writeVarInt(0);b.writeVarInt(1);b.writeInt(0);
+            b.writeByte(com.huntersandgates.society.network.IncidentOperationsView.Dispatch.READY.ordinal());b.writeBoolean(true);b.writeVarInt(0);
+            b.writeVarInt(com.huntersandgates.society.network.IncidentOperationsView.MAX_TERRAIN+1);
+            rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(b),"Oversized live terrain data must fail before allocation");
+        }finally{b.release();}
         helper.succeed();
     }
 

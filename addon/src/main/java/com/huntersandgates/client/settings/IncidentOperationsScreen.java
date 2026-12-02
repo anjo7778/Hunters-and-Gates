@@ -19,6 +19,7 @@ public final class IncidentOperationsScreen extends Screen {
     private static final long POLL_NS=2_000_000_000L, STALE_NS=5_000_000_000L, TIMEOUT_NS=10_000_000_000L;
     private final IncidentCommandScreen parent;
     private final String target;
+    private final int breachX,breachZ;
     private IncidentOperationsView view;
     private long revision,requestId=-1,requestedAt,lastReceived,lastPoll,confirmStarted;
     private boolean dispatching,confirming,details,ready,stale;
@@ -27,8 +28,9 @@ public final class IncidentOperationsScreen extends Screen {
     private ReadingLayout reading;
     private List<FormattedCharSequence> text=List.of();
 
-    IncidentOperationsScreen(IncidentCommandScreen parent,String target){
+    IncidentOperationsScreen(IncidentCommandScreen parent,String target,int breachX,int breachZ){
         super(Component.literal("Live incident operations"));this.parent=parent;this.target=target;
+        this.breachX=breachX;this.breachZ=breachZ;
     }
     String target(){return target;}
     long revision(){return revision;}
@@ -122,6 +124,7 @@ public final class IncidentOperationsScreen extends Screen {
                     int min=view.terrain().stream().mapToInt(Terrain::height).min().orElseThrow();
                     int max=view.terrain().stream().mapToInt(Terrain::height).max().orElseThrow();
                     append(lines,"Observed surface heights: "+min+" to "+max+" blocks. Brighter cells are higher within the sample.");
+                    append(lines,"Gold cross: reported breach. Bright green dots: loaded native responders. Blue: water; orange: lava; green: vegetation; grey: rock; tan: sand.");
                 }
                 append(lines,rosterText());
                 append(lines,"Positions are actual loaded native response Hunters, not historical deployments or inferred positions.");
@@ -190,9 +193,9 @@ public final class IncidentOperationsScreen extends Screen {
             renderTerrain(g);
             CivicTheme.line(g,font,(fresh()?"":"STALE · ")+"Terrain "+view.terrain().size()+"/"+MAX_TERRAIN+" · blank = unknown",
                     x+10,y+h-75,w-20,CivicTheme.MUTED);
-            CivicTheme.line(g,font,rosterText(),x+10,y+h-64,w-20,CivicTheme.GREEN);
+            CivicTheme.line(g,font,(fresh()?"":"Last sample · ")+rosterText(),x+10,y+h-64,w-20,CivicTheme.GREEN);
         }
-        if(!confirming)CivicTheme.wrap(g,font,dispatchText(),x+20+(w-24)/2,y+h-45,w-28-(w-24)/2,2,
+        if(!confirming)CivicTheme.line(g,font,dispatchText(),x+20+(w-24)/2,y+h-42,w-28-(w-24)/2,
                 fresh()?CivicTheme.GOLD:CivicTheme.MUTED);
     }
     private void renderTerrain(GuiGraphics g){
@@ -208,6 +211,12 @@ public final class IncidentOperationsScreen extends Screen {
         for(int i=1;i<GRID;i++){
             g.fill(px+i*cell,py,px+i*cell+1,py+size,0x30202020);
             g.fill(px,py+i*cell,px+size,py+i*cell+1,0x30202020);
+        }
+        if(breachX>=view.minX()&&breachX<view.minX()+GRID*STEP&&breachZ>=view.minZ()&&breachZ<view.minZ()+GRID*STEP){
+            int xx=px+(int)((long)(breachX-view.minX())*size/(GRID*STEP));
+            int yy=py+(int)((long)(breachZ-view.minZ())*size/(GRID*STEP));
+            g.fill(Math.max(px,xx-3),yy,Math.min(px+size,xx+4),yy+1,CivicTheme.GOLD);
+            g.fill(xx,Math.max(py,yy-3),xx+1,Math.min(py+size,yy+4),CivicTheme.GOLD);
         }
         if(fresh())for(var r:view.responders())if(view.onMap(r)){
             int xx=px+(int)((long)(r.x()-view.minX())*size/(GRID*STEP));

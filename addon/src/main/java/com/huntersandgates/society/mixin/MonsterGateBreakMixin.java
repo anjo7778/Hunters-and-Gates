@@ -71,6 +71,7 @@ public abstract class MonsterGateBreakMixin {
         try {
             NativeMonsterGateBridge.reinforce(server,data,view);
             original.call(server,level,data,incident,threats);
+            NativeMonsterGateBridge.observeDispatch(server,view);
         } finally { NativeMonsterGateBridge.endResponse(); }
     }
     @Inject(method = "ensureOperationRecord", at = @At("HEAD"), cancellable = true)

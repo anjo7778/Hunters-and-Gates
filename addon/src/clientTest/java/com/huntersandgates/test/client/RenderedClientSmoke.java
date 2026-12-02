@@ -673,6 +673,19 @@ public final class RenderedClientSmoke {
                     &&command.showingRegionalMap()&&command.incidentCount()>=1
                     &&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),"Command center lost the native reported incident"));
             screenCapture("society_command_regional");
+            action("open live operations for the actual reported incident",()->clickWidget("Live operations"));
+            waitFor("actual loaded incident terrain received",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.displays(NativeSocietyMonsterClientProbe.rowId())&&operations.received()&&operations.sampleCount()>0);
+            action("live terrain reads never confirm a dispatch",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&!operations.confirmingDispatch(),"Opening live terrain must not confirm an emergency request"));
+            screenCapture("society_command_live_terrain");
+            action("read the current native response telemetry",()->clickWidget("Details"));
+            action("verify live report details",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.showingDetails()&&operations.received(),"Live operations detail lost the server observation"));
+            screenCapture("society_command_live_details");
+            action("return to the same incident command view",()->mc.screen.onClose());
+            action("verify retained regional command selection",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
+                    &&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),"Live view changed the selected incident"));
             action("inspect the selected breach witness locations",()->clickWidget("Witness map"));
             action("verify witnessed command view",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
                     &&command.showingWitnessMap()&&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),
@@ -2226,6 +2239,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
@@ -2440,6 +2454,11 @@ public final class RenderedClientSmoke {
                         capture.put("notices",dashboard.showingNotices());capture.put("core_records",dashboard.hasCoreRecords());
                         capture.put("society_day",dashboard.snapshotDay());capture.put("notice_count",dashboard.noticeCount());
                         capture.put("gui_width",dashboard.width);capture.put("gui_height",dashboard.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations){
+                        capture.put("screen","huntersgates_incident_live_operations");
+                        capture.put("details",operations.showingDetails());capture.put("terrain_samples",operations.sampleCount());
+                        capture.put("physical_responders",operations.responderCount());capture.put("dispatch_status",operations.dispatchStatus());
+                        capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){
                         capture.put("screen","huntersgates_incident_command");
                         capture.put("regional_map",command.showingRegionalMap());capture.put("witness_map",command.showingWitnessMap());

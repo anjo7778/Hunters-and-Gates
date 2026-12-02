@@ -595,3 +595,54 @@ and rendered verification of this follow-up remain pending. Revision
 11 compatibility run 46975983085 succeeded; addon run 46975983145 was
 still queued when inspected. Keep the active PR unchanged until that
 run finishes. No release, merge or installed pack pin change.
+
+## Revision 14 follow-up — live terrain, physical responders and dispatch
+
+The integrated world owner can open Live operations for a detected
+Association crisis. Every two seconds the client requests one bounded
+server observation; no polling while a dispatch confirmation is open.
+The server chooses the original breach or an existing witnessed region,
+then samples an 11 x 11 grid of actual loaded overworld surface columns
+(16-block spacing) with native surface type and height. Unloaded or
+unreported cells remain blank; no chunk tickets, terrain generation,
+undetected colony positions, inferred borders, or private inventory.
+Terrain is a coarse sampled surface map, not a full-resolution terrain
+scan. The original reported origin is a gold cross. Physical Hunter
+markers use only the current native response roster, an actual loaded
+Hunter entity, matching native profile, group and incident tags. No
+historical deployments are presented as live units. Missing/stale
+native roster observations are unavailable. Off-map responders are
+listed by actual block coordinates, without names or UUIDs.
+
+Owner-confirmed Request reinforcement queues one session-only request
+for the actual native response callback, with an expiry and cooldown.
+The server rechecks the authenticated integrated owner, living actor,
+current policy revision, detected incident, active native response and
+valid focus. Requests do not force load terrain or create free teams.
+The existing native lawful coalition selector consumes the request,
+retaining actual strength requirements, existing Hunter identities,
+readiness, borders, loaded safe anchors and the 24-Hunter coalition cap.
+The automatic SS+ response remains in place; a confirmed request may
+attempt the same lawful under-strength reinforcement for lower native
+ranks. The reported result is the number actually appended by that
+reinforcement attempt, not a claim that combat or evacuation succeeded.
+No arbitrary unit selection, recall, reward, forced clearance or
+independent military ledger. Pending requests are not persisted or
+automatically replayed after a response timeout or world restart.
+Normal native Hunter movement, combat, injuries, completion, and
+persistence remain authoritative. Public users retain the earlier
+public incident summary and witnessed schematic; exact live operations
+and dispatch are owner-only.
+
+Protocol 7 adds a bounded live-operations card. The original public
+crisis and directory packet fields remain unchanged; matching client
+and server builds are required. Local OpenJDK 21 compiled the exact
+EmergencyDispatchQueue blob 723dc81dcb509920e18919d7c9d93d203d8961cb and
+IncidentOperationsView blob 75be2325af709512cc4d65c219073228992c45f7
+against a minimal Card interface, and passed 251,033 standalone
+assertions. This is not a NeoForge compilation. Add JUnit, native
+authorization, loaded surface, actual lawful request consumption,
+physical roster, bounded wire and rendered-client test sources.
+Full native and rendered verification, including the positive owner
+dispatch path in an integrated game, are still required. No release
+or installed pack change. Preserve Revision 11's existing CI candidate.

@@ -679,6 +679,41 @@ The active pack remains 0.5.0-alpha.5.
   native integration remain pending. The dependent checkpoint branch protects
   the queued a659ae1 native CI from another premature cancellation.
 
+## Twenty-ninth slice: contextual native independent encounter pressure (3.16.10)
+
+- Rechecked the successful pinned symbol inventory run [46946445578](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46946445578).
+  The independent runtime's advanceGroups invokes canClaimForIndependentRaid.
+  Its separate resolveLiveRaids reads the occupied native Hunter IDs and calls
+  gateTeamPower, teamPower, the native probability clamp and random roll, then
+  finishRaid. Observed completion and fallback are separate. The audit provides
+  symbols and invocation references, not verified local-variable frames.
+- Add an invocation-scoped bounded candidate tracker around the actual native
+  advanceGroups pass (64 distinct candidates/invalidation entries maximum).
+  Only a candidate checked by the original native admission that becomes an
+  actual live independent occupation after that pass receives the token. A
+  recursive pass invalidates the outer scope; exceptions remove the scope.
+  Observer entry and native clear invalidate ownership. No loaded-gate scan,
+  native admission override, additional random roll or raid creation.
+- Persist the exact gate/group/due/rank and sorted native participant IDs and
+  activity start ticks. The existing three-stage pressure calculation uses
+  current power, class, fatigue, injury, discipline and reliability at the
+  actual independent abstract requirement call. The original independent
+  probability, settlement, public contracts, loot, recovery, and physical
+  completion remain native. Old occupations, malformed data, player affiliation,
+  loaded bodies, changed identity/due and missing ownership retain the original
+  requirement. The independent resolver has no audited guild red-gate flag;
+  no extra red-gate modifier is invented.
+- Added a native portal fixture for default-off behavior, duplicate eligibility,
+  unoccupied gate refusal, observer invalidation, fresh scope and recursion.
+  These are authored tests, not executed evidence. Full addon compilation,
+  MixinExtras local capture and positive actual native independent admission,
+  contextual outcome, save/reload, observed handoff, and exactly-once settlement
+  tests remain mandatory. No claim that a real independent raid has passed.
+- Keep this slice on the dependent checkpoint branch. No PR #55 head change,
+  merge, published release or active Test Studio pack change. Persistent
+  encounter progression, special power execution in abstract encounters,
+  scouting, retreat/extraction and reinforcements are still open.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

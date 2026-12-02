@@ -117,6 +117,11 @@ public final class CommerceState {
         public NpcBow{Objects.requireNonNull(plan);if(country<0||country>31)throw new IllegalArgumentException("Invalid bow region");}
     }
 
+    /** Finite ordinary arrow production uses the same exclusive native lot custody. */
+    public record NpcArrows(int country,NpcArrowRules.Plan plan){
+        public NpcArrows{Objects.requireNonNull(plan);if(country<0||country>31)throw new IllegalArgumentException("Invalid arrow region");}
+    }
+
     public static final class Order {
         public final UUID id;
         public final UUID player;
@@ -135,6 +140,8 @@ public final class CommerceState {
         public NpcCraft npcCraft(){return npcCraft;}
         NpcBow npcBow;
         public NpcBow npcBow(){return npcBow;}
+        NpcArrows npcArrows;
+        public NpcArrows npcArrows(){return npcArrows;}
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -262,6 +269,14 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.npcArrows!=null){
+                var arrows=order.npcArrows;var reservation=new CompoundTag();
+                reservation.putInt("country",arrows.country());
+                reservation.put("flint",bowTakes(List.of(arrows.plan().flint())));
+                reservation.put("stick",bowTakes(List.of(arrows.plan().stick())));
+                reservation.put("feather",bowTakes(List.of(arrows.plan().feather())));
+                tag.put("npc_arrows",reservation);
+            }
             if(order.npcBow!=null){
                 var bow=order.npcBow;var reservation=new CompoundTag();
                 reservation.putInt("country",bow.country());
@@ -414,8 +429,8 @@ public final class CommerceState {
                         ||!(order.profession.equals("BLACKSMITH")||order.profession.equals("ENGINEER")))
                     throw new IllegalArgumentException("Invalid NPC workshop order");
                 if(order.status==OrderStatus.WORKING){
-                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft"),bow=tag.contains("npc_bow");
-                    if((repair?1:0)+(craft?1:0)+(bow?1:0)!=1||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
+                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft"),bow=tag.contains("npc_bow"),arrows=tag.contains("npc_arrows");
+                    if((repair?1:0)+(craft?1:0)+(bow?1:0)+(arrows?1:0)!=1||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
                         throw new IllegalArgumentException("Invalid or duplicate NPC workshop reservation");
                     List<UUID> stock;int country;
                     if(repair){
@@ -428,6 +443,14 @@ public final class CommerceState {
                                 integer(r,"from_damage",1,NpcRepairRules.MAX_DURABILITY),
                                 integer(r,"to_damage",0,NpcRepairRules.MAX_DURABILITY),integer(r,"units",1,NpcRepairRules.MAX_UNITS));
                         stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
+                    }else if(arrows){
+                        var r=compound(tag,"npc_arrows");
+                        if(!r.getAllKeys().equals(java.util.Set.of("country","flint","stick","feather"))
+                                ||!order.profession.equals("BLACKSMITH")||order.requiredWork>8)
+                            throw new IllegalArgumentException("Invalid NPC arrow order");
+                        var plan=new NpcArrowRules.Plan(readArrowTake(r,"flint"),readArrowTake(r,"stick"),readArrowTake(r,"feather"));
+                        order.npcArrows=new NpcArrows(integer(r,"country",0,31),plan);
+                        stock=plan.all().stream().map(NpcMaterialAllocation.Take::id).toList();country=order.npcArrows.country();
                     }else if(bow){
                         var r=compound(tag,"npc_bow");
                         boolean legacy=r.getAllKeys().equals(java.util.Set.of("country","sticks","string"));
@@ -479,9 +502,9 @@ public final class CommerceState {
                                 ||lot.stockCountry!=country||!reservedLots.add(id))
                             throw new IllegalArgumentException("Missing or multiply reserved workshop lot");
                     }
-                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow"))
+                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow")||tag.contains("npc_arrows"))
                     throw new IllegalArgumentException("Invalid finished NPC order");
-            }else if(tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow"))
+            }else if(tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow")||tag.contains("npc_arrows"))
                 throw new IllegalArgumentException("Player order contains NPC workshop reservation");
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
@@ -537,6 +560,11 @@ public final class CommerceState {
                     integer(t,"units",1,NpcBowRules.UNITS)));
         }
         return result;
+    }
+    private static NpcMaterialAllocation.Take readArrowTake(CompoundTag root,String key){
+        var takes=readBowTakes(root,key);
+        if(takes.size()!=1||takes.getFirst().units()!=1)throw new IllegalArgumentException("Invalid arrow ingredient group");
+        return takes.getFirst();
     }
     private static ListTag stackTags(List<CompoundTag> stacks) { ListTag list = new ListTag(); stacks.forEach(stack -> list.add(stack.copy())); return list; }
     private static List<CompoundTag> readStacks(CompoundTag root, String key) {

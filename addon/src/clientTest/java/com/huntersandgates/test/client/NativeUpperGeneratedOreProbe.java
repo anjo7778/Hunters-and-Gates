@@ -82,6 +82,13 @@ final class NativeUpperGeneratedOreProbe {
                 &&instance.participants().equals(Set.of(player.getUUID()))&&instance.createdGameTime()==target.getGameTime(),
                 "Exact fresh native generation contract");
             check(ledger.size()==priorReceipts&&!ledger.contains(instanceId),"Unrelated direct native generator does not auto-grant upper ores");
+            var definitions=new TreeMap<String,Integer>();var placedKeys=new HashSet<String>();
+            for(var room:instance.rooms()){
+                definitions.merge(room.roomId(),1,Integer::sum);
+                check(placedKeys.add(NativeExpansionOutcrops.placedRoomKey(room)),"Exact native placed geometry has distinct identity");
+            }
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_PLACED_IDENTITIES rank={} definitions={} placedRooms={}",
+                pilot.rank(),definitions,placedKeys.size());
             NativeExpansionOutcrops.generated(gate,binding,target,pilot.dungeon(),List.of(player),result);
             var receipt=ledger.receipt(instanceId).orElseThrow(()->new IllegalStateException("Upper allocator did not reserve "+pilot.rank()));
             check(receipt.nativeThreat()==pilot.threat()&&receipt.plannedBlocks()==GateDepositPlan.count(pilot.threat())

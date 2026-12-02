@@ -42,7 +42,6 @@ public final class NativeExpansionOutcrops {
     }
     private static GateDepositService.Result place(DatapackGateEntity gate,NativeExpansionDepositContext.Binding before,ServerLevel level,
             ResourceLocation dungeon,Collection<ServerPlayer> entrants,DungeonRuntimeGenerator.GenerationResult generation){
-        var invalid=result(GateDepositService.Status.INVALID_CONTEXT,0,0);
         // Retain strict context checks. Log the precise failed invariant in
         // the disposable profile, not a guessed relaxation of native ownership.
         if(gate==null||level==null||!level.getServer().isSameThread()||gate.level().getServer()!=level.getServer())
@@ -76,30 +75,48 @@ public final class NativeExpansionOutcrops {
         var protectedPositions=new ArrayList<BlockPos>();
         protectedPositions.add(instance.playerStart().orElseThrow());protectedPositions.add(instance.exit().orElseThrow());
         for(var e:instance.encounters())for(var marker:e.markers()){
-            if(protectedPositions.size()>=2048)return invalid;protectedPositions.add(marker.position());
+            if(protectedPositions.size()>=2048)return rejected("protected_marker_limit");
+            protectedPositions.add(marker.position());
         }
-        var rooms=new ArrayList<>(instance.rooms());rooms.sort(Comparator.comparing(DungeonInstanceSavedData.PlacedRoom::roomId));
-        var seen=new HashSet<String>();
+        var rooms=new ArrayList<>(instance.rooms());rooms.sort(Comparator.comparing(NativeExpansionOutcrops::placedRoomKey));
+        var seen=new LinkedHashMap<String,DungeonInstanceSavedData.PlacedRoom>();
         var snapshots=new HashMap<ResourceLocation,Optional<NativeUpperRoomTemplates.Snapshot>>();
         var candidates=new ArrayList<Site>();var ore=new HashSet<BlockPos>();var reserved=new HashSet<BlockPos>();
         for(var room:rooms){
-            if(!seen.add(room.roomId()))return invalid;
+            // A native room ID may identify a reusable definition, not an
+            // occurrence in this instance. Separate repeated templates by
+            // their actual placed bounds; identical bounds remain ambiguous.
+            var roomKey=placedRoomKey(room);
+            if(seen.putIfAbsent(roomKey,room)!=null)return rejected("duplicate_placed_room_bounds "+roomKey);
+            if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info(
+                "HG_PHASE6_UPPER_PLACED_ROOM definition={} structure={} key={}",room.roomId(),room.structureId(),roomKey);
             var snapshot=snapshots.computeIfAbsent(room.structureId(),k->NativeUpperRoomTemplates.read(level,dungeon,k)).orElse(null);
-            if(snapshot==null)continue;
+            if(snapshot==null){
+                if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_ROOM_SKIPPED key={} reason=not_reviewed_normal_template",roomKey);
+                continue;
+            }
             var prepared=DungeonTemplatePlacer.prepare(level,room.structureId(),room.bounds().min(),room.rotation());
-            if(!prepared.success()||prepared.template()==null)continue;
+            if(!prepared.success()||prepared.template()==null){
+                if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_ROOM_SKIPPED key={} reason=template_prepare",roomKey);
+                continue;
+            }
             var template=prepared.template();var size=snapshot.size();
             if(template.sourceSize().getX()!=size.x()||template.sourceSize().getY()!=size.y()||template.sourceSize().getZ()!=size.z()
-                ||!template.worldBounds().min().equals(room.bounds().min())||!template.worldBounds().max().equals(room.bounds().max()))continue;
+                ||!template.worldBounds().min().equals(room.bounds().min())||!template.worldBounds().max().equals(room.bounds().max())){
+                if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_ROOM_SKIPPED key={} reason=transform_bounds",roomKey);
+                continue;
+            }
             var transformed=new HashMap<UpperOreOutcropPlan.Node,Site>();
             var nodes=UpperOreOutcropPlan.survey(size,snapshot.blocks(),snapshot.exclusions(),
-                instance.seed()^id.getMostSignificantBits()^room.roomId().hashCode(),node->{
-                var site=transform(room,template,node);
+                instance.seed()^id.getMostSignificantBits()^roomKey.hashCode(),node->{
+                var site=transform(roomKey,template,node);
                 if(site.column().stream().anyMatch(reserved::contains)||site.footprint().stream().anyMatch(ore::contains)
                     ||ore.stream().anyMatch(p->UpperOreOutcropPlan.near(cell(p),cell(site.pos())))
                     ||!safe(level,instance,room,protectedPositions,site))return false;
                 transformed.put(node,site);return true;
             });
+            if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_LIVE_ROOM key={} columns={} blocks={}",
+                roomKey,nodes.size(),nodes.stream().mapToInt(UpperOreOutcropPlan.Node::height).sum());
             for(var node:nodes){
                 var site=transformed.get(node);
                 if(site==null||site.column().stream().anyMatch(ore::contains))return rejected("duplicate_mineral_column");
@@ -115,10 +132,11 @@ public final class NativeExpansionOutcrops {
         var byCell=new HashMap<Cell,Site>();for(var site:candidates)for(var p:site.column())byCell.put(cell(p),site);
         for(var p:plan.orElseThrow()){
             var site=byCell.get(p.cell());
-            var room=rooms.stream().filter(r->r.roomId().equals(site.room())).findFirst().orElseThrow();
+            var room=seen.get(site.room());
+            if(room==null)return rejected("missing_placed_room_key");
             if(!safe(level,instance,room,protectedPositions,site))return result(GateDepositService.Status.DEFERRED,count,0);
             var key=ResourceLocation.parse(p.metal().oreId());
-            if(!BuiltInRegistries.BLOCK.containsKey(key))return invalid;
+            if(!BuiltInRegistries.BLOCK.containsKey(key))return rejected("unregistered_ore "+key);
             states.putIfAbsent(p.metal(),BuiltInRegistries.BLOCK.get(key).defaultBlockState());
         }
         var claim=ledger.reserve(id,new GateDepositLedger.Receipt(level.dimension().location().toString(),threat,count));
@@ -136,12 +154,18 @@ public final class NativeExpansionOutcrops {
         }
         return result(placed==count?GateDepositService.Status.PLACED:GateDepositService.Status.PARTIAL,count,placed);
     }
-    private static Site transform(DungeonInstanceSavedData.PlacedRoom room,DungeonTemplatePlacer.PreparedTemplate template,UpperOreOutcropPlan.Node node){
+    /** Geometry identity within one already-validated native instance. */
+    public static String placedRoomKey(DungeonInstanceSavedData.PlacedRoom room){
+        Objects.requireNonNull(room);
+        var b=room.bounds();var min=b.min();var max=b.max();
+        return "placed@"+min.getX()+","+min.getY()+","+min.getZ()+":"+max.getX()+","+max.getY()+","+max.getZ();
+    }
+    private static Site transform(String roomKey,DungeonTemplatePlacer.PreparedTemplate template,UpperOreOutcropPlan.Node node){
         var air=new HashSet<BlockPos>();var floor=new HashSet<BlockPos>();
         for(var p:node.air())air.add(template.transformRelative(pos(p)).immutable());
         for(var p:node.floors())floor.add(template.transformRelative(pos(p)).immutable());
         var column=node.oreCells().stream().map(p->template.transformRelative(pos(p)).immutable()).toList();
-        return new Site(room.roomId(),column.getFirst(),column,Set.copyOf(air),Set.copyOf(floor));
+        return new Site(roomKey,column.getFirst(),column,Set.copyOf(air),Set.copyOf(floor));
     }
     private static boolean safe(ServerLevel level,DungeonInstanceSavedData.Instance instance,DungeonInstanceSavedData.PlacedRoom room,List<BlockPos> markers,Site site){
         for(var p:site.footprint()){

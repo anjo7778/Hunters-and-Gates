@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.equipment.NativeGateDepositContext;
+import com.huntersandgates.equipment.NativeExpansionOutcrops;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +20,24 @@ import net.solocraft.dungeon.runtime.DungeonRuntimeGenerator;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeGateDepositContextGameTests {
+    @GameTest(template="empty",batch="gate_deposit",timeoutTicks=40)
+    public static void repeatedNativeRoomDefinitionsKeepSeparatePlacedIdentity(GameTestHelper helper){
+        var structure=ResourceLocation.parse("slrdungeons:demon_kingdom_vault");
+        var min=helper.absolutePos(new BlockPos(1,2,1));
+        var firstBounds=new DungeonInstanceSavedData.Bounds(min,min.offset(18,10,18));
+        var next=min.offset(30,0,0);
+        var nextBounds=new DungeonInstanceSavedData.Bounds(next,next.offset(18,10,18));
+        var first=new DungeonInstanceSavedData.PlacedRoom("vault",structure,Rotation.NONE,firstBounds);
+        var second=new DungeonInstanceSavedData.PlacedRoom("vault",structure,Rotation.CLOCKWISE_90,nextBounds);
+        var sameBounds=new DungeonInstanceSavedData.PlacedRoom("different_definition",structure,Rotation.CLOCKWISE_180,firstBounds);
+        var a=NativeExpansionOutcrops.placedRoomKey(first);var b=NativeExpansionOutcrops.placedRoomKey(second);
+        helper.assertTrue(!a.equals(b)&&a.length()<=160&&b.length()<=160,
+            "Repeated native definition is distinct at separate real placed bounds");
+        helper.assertTrue(a.equals(NativeExpansionOutcrops.placedRoomKey(sameBounds)),
+            "Identical placed bounds stay ambiguous even if template ID or rotation differs");
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch="gate_deposit",timeoutTicks=40)
     public static void exactNativeInstanceBoundsAndGenerationResultAuthorizeOnlyFreshCells(GameTestHelper helper){
         var level=helper.getLevel();long now=level.getGameTime();

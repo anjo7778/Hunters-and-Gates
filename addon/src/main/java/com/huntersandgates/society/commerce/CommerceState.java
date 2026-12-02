@@ -84,6 +84,7 @@ public final class CommerceState {
         public final long fee;
         public final int requiredWork;
         public String profession="";
+        MasterworkDesigns.Key designStudy;
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -130,6 +131,7 @@ public final class CommerceState {
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Contract> contracts = new LinkedHashMap<>();
     OrganizationsState organizations = new OrganizationsState();
+    MasterworkDesigns designs = new MasterworkDesigns();
     final ArrayList<UUID> pendingHunters = new ArrayList<>();
     long pendingCycle = -1;
     int hunterCursor;
@@ -146,6 +148,7 @@ public final class CommerceState {
     public List<Contract> contracts() { return List.copyOf(contracts.values()); }
     public List<Payment> payments() { return List.copyOf(payments.values()); }
     public OrganizationsState organizations() { return organizations; }
+    public List<MasterworkDesigns.Evidence> learnedDesigns(UUID smith) { return designs.learned(smith); }
     public Lot lot(UUID id) { return lots.get(id); }
     public Order order(UUID id) { return orders.get(id); }
     public long insuranceReserve() { return insuranceReserve; }
@@ -192,6 +195,10 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.designStudy!=null&&order.status==OrderStatus.WORKING){
+                var study=new CompoundTag();study.putString("recipe",order.designStudy.recipe());study.putString("item",order.designStudy.item());
+                tag.put("design_study",study);
+            }
             tag.putLong("last_work", order.lastWorkCycle); tag.putString("status", order.status.name()); orderTags.add(tag);
         }
         root.put("orders", orderTags);
@@ -207,13 +214,18 @@ public final class CommerceState {
             tag.putBoolean("claim_observed", contract.claimObserved); tag.putBoolean("added_alliance", contract.addedAlliance);
             tag.putString("status", contract.status.name()); contractTags.add(tag);
         }
-        root.put("contracts", contractTags); root.put("organizations",organizations.toTag()); return root;
+        root.put("contracts", contractTags); root.put("organizations",organizations.toTag());
+        root.putByteArray("masterwork_designs",designs.save());return root;
     }
 
     /** Invalid/future records must be quarantined by the enclosing native carrier. */
     public static CommerceState fromTag(CompoundTag root) {
         if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1) throw new IllegalArgumentException("Unknown commerce schema");
         CommerceState state = new CommerceState();
+        if(root.contains("masterwork_designs")){
+            if(!root.contains("masterwork_designs",Tag.TAG_BYTE_ARRAY))throw new IllegalArgumentException("Invalid design book");
+            state.designs=MasterworkDesigns.load(root.getByteArray("masterwork_designs"));
+        }
         if(root.contains("organizations"))state.organizations=OrganizationsState.fromTag(compound(root,"organizations"));
         state.insuranceReserve = number(root, "insurance_reserve", 0, MAX_PRICE);
         state.pendingCycle = number(root, "pending_cycle", -1, Long.MAX_VALUE);
@@ -280,6 +292,14 @@ public final class CommerceState {
             order.completedWork = integer(tag, "completed", 0, order.requiredWork);
             order.profession=tag.contains("profession")?string(tag,"profession",32):"";
             order.status = OrderStatus.valueOf(string(tag, "status", 24));
+            if(tag.contains("design_study")){
+                var study=compound(tag,"design_study");
+                if(!study.getAllKeys().equals(java.util.Set.of("recipe","item"))||order.status!=OrderStatus.WORKING
+                        ||!order.profession.equals("BLACKSMITH")||order.requiredWork<3||order.completedWork>=order.requiredWork
+                        ||order.inputs.isEmpty()||order.outputs.isEmpty())throw new IllegalArgumentException("Invalid pending design study");
+                order.designStudy=new MasterworkDesigns.Key(order.specialist,string(study,"recipe",MasterworkDesigns.MAX_ID),
+                        string(study,"item",MasterworkDesigns.MAX_ID));
+            }
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
             if (order.status == OrderStatus.READY && (!order.inputs.isEmpty() || order.completedWork != order.requiredWork))

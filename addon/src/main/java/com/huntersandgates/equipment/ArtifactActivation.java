@@ -20,6 +20,7 @@ public final class ArtifactActivation {
         GUARDIAN("necklace",ArtifactCooldowns.GUARDIAN_PENDANT,GuardianPendantItem.COOLDOWN_TICKS),
         REGENERATION("ring",ArtifactCooldowns.REGENERATION_RING,RegenerationRingItem.COOLDOWN_TICKS),
         PHANTOM("back",ArtifactCooldowns.PHANTOM_CLOAK,PhantomCloakItem.COOLDOWN_TICKS),
+        MANA_HEART("necklace",ArtifactCooldowns.MANA_HEART,ManaHeartItem.COOLDOWN_TICKS),
         AEGIS("necklace","eternal_aegis",UniqueAegisService.COOLDOWN);
         private final String slot,key;
         private final int cooldown;
@@ -32,11 +33,13 @@ public final class ArtifactActivation {
             case REGENERATION -> ArtifactContent.REGENERATION_RING.get();
             case AEGIS -> ArtifactContent.ETERNAL_AEGIS.get();
             case PHANTOM -> ArtifactContent.PHANTOM_CLOAK.get();
+            case MANA_HEART -> ArtifactContent.MANA_HEART.get();
         };}
         public int remaining(ItemStack stack){
             if(stack==null||!stack.is(item())||stack.getCount()!=1)return 0;
             if(this==REGENERATION)return RegenerationRingItem.remaining(stack);
             if(this==PHANTOM)return PhantomCloakItem.remaining(stack);
+            if(this==MANA_HEART)return ManaHeartItem.remaining(stack);
             if(this==AEGIS)return UniqueAegisService.hasToken(stack)?1:0;
             int damage=stack.getDamageValue();
             return damage>=0&&damage<GuardianPendantItem.CHARGES?GuardianPendantItem.CHARGES-damage:0;
@@ -44,6 +47,7 @@ public final class ArtifactActivation {
         private boolean available(Player player,ItemStack stack){
             if(remaining(stack)==0||!player.isAlive()||player.isSpectator())return false;
             if(this==PHANTOM)return !player.hasEffect(MobEffects.INVISIBILITY)&&!player.isInvisible();
+            if(this==MANA_HEART)return ManaHeartItem.available(player);
             if(this!=REGENERATION)return !player.hasEffect(MobEffects.ABSORPTION)&&player.getAbsorptionAmount()<=0F;
             return player.getHealth()<player.getMaxHealth()&&!player.hasEffect(MobEffects.REGENERATION);
         }
@@ -52,7 +56,7 @@ public final class ArtifactActivation {
                 case GUARDIAN -> new MobEffectInstance(MobEffects.ABSORPTION,GuardianPendantItem.DURATION_TICKS,0);
                 case REGENERATION -> new MobEffectInstance(MobEffects.REGENERATION,RegenerationRingItem.DURATION_TICKS,RegenerationRingItem.AMPLIFIER);
                 case PHANTOM -> new MobEffectInstance(MobEffects.INVISIBILITY,PhantomCloakItem.DURATION_TICKS,0);
-                case AEGIS -> throw new IllegalStateException("Unique Aegis uses its own transaction");
+                case AEGIS,MANA_HEART -> throw new IllegalStateException("Non-potion artifact uses its own native effect");
             };
         }
         private ItemStack spent(ItemStack stack){
@@ -61,6 +65,7 @@ public final class ArtifactActivation {
             var next=stack.copy();
             if(this==GUARDIAN)next.setDamageValue(GuardianPendantItem.CHARGES-left);
             else if(this==PHANTOM)CustomData.update(DataComponents.CUSTOM_DATA,next,t->t.putInt(PhantomCloakItem.SPENT,PhantomCloakItem.CHARGES-left));
+            else if(this==MANA_HEART)CustomData.update(DataComponents.CUSTOM_DATA,next,t->t.putInt(ManaHeartItem.SPENT,ManaHeartItem.CHARGES-left));
             else CustomData.update(DataComponents.CUSTOM_DATA,next,t->t.putInt(RegenerationRingItem.SPENT,RegenerationRingItem.CHARGES-left));
             return next;
         }
@@ -116,7 +121,8 @@ public final class ArtifactActivation {
             }else if(!ItemStack.matches(slot.read(),current)){
                 ArtifactCooldowns.rollback(player,kind.key(),token);return Result.SLOT_CHANGED;
             }
-            if(!player.addEffect(kind.effect())){
+            boolean applied=kind==Kind.MANA_HEART?ManaHeartItem.restore(player):player.addEffect(kind.effect());
+            if(!applied){
                 // Native effect cancellation: refund only the exact slot we changed.
                 if(!paid||slot.replace(next,current))ArtifactCooldowns.rollback(player,kind.key(),token);
                 return Result.EFFECT_REJECTED;

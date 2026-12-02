@@ -1838,8 +1838,8 @@ public final class RenderedClientSmoke {
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
-            if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty())return;
-            if(directionalTarget?frameConstructAge<24||frameGalleryBeamLength<=0:frameConstructAge>=24)return;
+            if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
+            if(directionalTarget?frameConstructAge<24||frameGalleryBeamLength<=0:frameConstructAge>=24){captureRejected(CaptureBlocker.DIRECTIONAL_PHASE_NOT_READY);return;}
         }
         if (isNpcBeamCapture(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) {captureRejected(CaptureBlocker.NPC_BEAM_NOT_FIRING);return;}
@@ -2059,7 +2059,8 @@ public final class RenderedClientSmoke {
         GUI_SCREEN,GUI_SETTLING,WORLD_ABSENT,SCREEN_OPEN,WORLD_SETTLING,
         KIND_NOT_VISIBLE,CAMERA_NOT_APPLIED,SOURCE_NOT_DRAWN,
         TRANSFORMATION_NOT_SYNCED,SUMMON_NOT_VISIBLE,CONSTRUCT_TOO_YOUNG,
-        NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY
+        NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY,
+        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY
     }
 
     /** Fixed counters only: no unbounded per-frame or per-entity diagnostic log. */

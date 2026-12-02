@@ -14,6 +14,11 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:precision_omega_runestone",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:fury_omega_runestone",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:protection_omega_runestone",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:vitality_god_runestone",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:swiftness_god_runestone",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
         Map.entry("huntersgates:skill_runestone_fleet_step_c",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
         Map.entry("huntersgates:skill_runestone_fleet_step_b",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
         Map.entry("huntersgates:skill_runestone_fleet_step_a",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),

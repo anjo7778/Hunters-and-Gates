@@ -10910,5 +10910,81 @@
       "huntersgates:origin_regalia_leggings",
       "huntersgates:origin_regalia_boots"
     ]
+  },
+  "exceptional_runestone_contract": {
+    "status": "equipment_variants_registered_discovery_source_pending",
+    "count": 5,
+    "skill_count": 0,
+    "equipment_count": 5,
+    "ordinary_recipes_enabled": false,
+    "live_discovery_verified": false,
+    "npc_learning_enabled": false,
+    "items": [
+      {
+        "id": "huntersgates:precision_omega_runestone",
+        "kind": "equipment",
+        "family": "precision",
+        "grade": "OMEGA",
+        "rarity": "MYTHICAL",
+        "eligible_kind": "weapon",
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_value",
+        "amount": 4.5,
+        "base_xp_levels": 30,
+        "minimum_gear_grade": "OMEGA"
+      },
+      {
+        "id": "huntersgates:fury_omega_runestone",
+        "kind": "equipment",
+        "family": "fury",
+        "grade": "OMEGA",
+        "rarity": "MYTHICAL",
+        "eligible_kind": "weapon",
+        "attribute": "minecraft:generic.attack_speed",
+        "operation": "add_value",
+        "amount": 0.32,
+        "base_xp_levels": 30,
+        "minimum_gear_grade": "OMEGA"
+      },
+      {
+        "id": "huntersgates:protection_omega_runestone",
+        "kind": "equipment",
+        "family": "protection",
+        "grade": "OMEGA",
+        "rarity": "MYTHICAL",
+        "eligible_kind": "armor",
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": 2,
+        "base_xp_levels": 30,
+        "minimum_gear_grade": "OMEGA"
+      },
+      {
+        "id": "huntersgates:vitality_god_runestone",
+        "kind": "equipment",
+        "family": "vitality",
+        "grade": "GOD",
+        "rarity": "DIVINE",
+        "eligible_kind": "armor",
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "amount": 4,
+        "base_xp_levels": 36,
+        "minimum_gear_grade": "GOD"
+      },
+      {
+        "id": "huntersgates:swiftness_god_runestone",
+        "kind": "equipment",
+        "family": "swiftness",
+        "grade": "GOD",
+        "rarity": "DIVINE",
+        "eligible_kind": "armor",
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "amount": 0.1,
+        "base_xp_levels": 36,
+        "minimum_gear_grade": "GOD"
+      }
+    ]
   }
 }

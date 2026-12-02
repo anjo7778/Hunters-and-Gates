@@ -25,7 +25,7 @@ public final class EquipmentPriceRules {
     public record Profile(Grade grade,Rarity rarity,Kind kind){
         public Profile{java.util.Objects.requireNonNull(grade);java.util.Objects.requireNonNull(rarity);java.util.Objects.requireNonNull(kind);}
         public boolean finishedEquipment(){return kind==Kind.WEAPON||kind==Kind.ARMOR||kind==Kind.ARTIFACT;}
-        public boolean discoveryOnly(){return finishedEquipment()&&grade.discoveryOnly();}
+        public boolean discoveryOnly(){return (finishedEquipment()||kind==Kind.RUNESTONE)&&grade.discoveryOnly();}
         public boolean unique(){return rarity==Rarity.UNIQUE;}
     }
     /** MAX_PRICE and every factor are bounded so all intermediate products fit long. */

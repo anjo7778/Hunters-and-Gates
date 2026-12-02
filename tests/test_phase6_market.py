@@ -24,9 +24,11 @@ class Phase6MarketContractTests(unittest.TestCase):
                         for rune in catalog["runestone_contract"]["items"])
         expected.extend((rune["id"],rune["grade"],rune["rarity"],"RUNESTONE")
                         for rune in catalog["skill_runestone_contract"]["items"])
+        expected.extend((rune["id"],rune["grade"],rune["rarity"],"RUNESTONE")
+                        for rune in catalog["exceptional_runestone_contract"]["items"])
         self.assertCountEqual(rows,expected)
         self.assertEqual(len(rows),len({row[0] for row in rows}))
-        self.assertEqual(len(rows)+sum(i["kind"] in ("weapon","armor","artifact") for i in catalog["items"]),305)
+        self.assertEqual(len(rows)+sum(i["kind"] in ("weapon","armor","artifact") for i in catalog["items"]),310)
         market=catalog["market_contract"]
         self.assertEqual(market["currency"],"native_hunter_society_gold")
         self.assertTrue(market["native_crystal_pricing_unchanged"])
@@ -45,6 +47,7 @@ class Phase6MarketContractTests(unittest.TestCase):
         exceptional={item["id"] for item in catalog["items"] if item["kind"] in ("weapon","armor","artifact")
                      and (item["grade"] in ("OMEGA","GOD") or item.get("unique"))}
         exceptional.add("huntersgates:aegis_core")
+        exceptional.update(r["id"] for r in catalog["exceptional_runestone_contract"]["items"])
         for recipe in (DATA/"recipe").rglob("*.json"):
             body=json.loads(recipe.read_text())
             result=body.get("result")

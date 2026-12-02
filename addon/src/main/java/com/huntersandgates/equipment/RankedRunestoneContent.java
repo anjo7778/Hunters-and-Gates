@@ -23,7 +23,8 @@ public final class RankedRunestoneContent {
     static Item item(EquipmentRunestones.Rune rune){return REGISTRY.get(rune).get();}
     public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(RankedRunestoneContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
-        if(event.getTabKey().equals(CreativeModeTabs.INGREDIENTS))REGISTRY.values().forEach(item->event.accept(item.get()));
+        if(event.getTabKey().equals(CreativeModeTabs.INGREDIENTS))
+            REGISTRY.forEach((rune,item)->{if(rune.ordinary())event.accept(item.get());});
     }
     private RankedRunestoneContent(){}
 }

@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "0c6d39681b405587b7e89b75420bdc57c01d38c1411a729723c45a689cfc7b35",
+      "sha256": "20c5e52ca2b25bd8f025c3fd7d2283360b6086cc3ede954253622445b5b50a5a",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -3219,6 +3219,36 @@
       "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
       "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
       "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_omega_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_omega_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_omega_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_god_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_god_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
     }
   ]
 }

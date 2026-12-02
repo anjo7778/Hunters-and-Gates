@@ -343,5 +343,10 @@
   "item.huntersgates.origin_regalia_helmet": "Origin Regalia Helmet",
   "item.huntersgates.origin_regalia_chestplate": "Origin Regalia Chestplate",
   "item.huntersgates.origin_regalia_leggings": "Origin Regalia Leggings",
-  "item.huntersgates.origin_regalia_boots": "Origin Regalia Boots"
+  "item.huntersgates.origin_regalia_boots": "Origin Regalia Boots",
+  "item.huntersgates.precision_omega_runestone": "Omega-grade Precision Runestone",
+  "item.huntersgates.fury_omega_runestone": "Omega-grade Fury Runestone",
+  "item.huntersgates.protection_omega_runestone": "Omega-grade Protection Runestone",
+  "item.huntersgates.vitality_god_runestone": "God-grade Vitality Runestone",
+  "item.huntersgates.swiftness_god_runestone": "God-grade Swiftness Runestone"
 }

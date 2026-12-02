@@ -107,7 +107,12 @@ public final class EquipmentRunestones {
         LEAP_B(Family.LEAP,"leap_b",EquipmentPriceRules.Grade.B,"RARE",0.03,10,"sololeveling:mana_crystal_b"),
         LEAP_A(Family.LEAP,"leap_a",EquipmentPriceRules.Grade.A,"EPIC",0.04,14,"sololeveling:mana_crystal_a"),
         LEAP_S(Family.LEAP,"leap_s",EquipmentPriceRules.Grade.S,"LEGENDARY",0.05,18,"sololeveling:mana_crystal_s"),
-        LEAP_X(Family.LEAP,"leap_x",EquipmentPriceRules.Grade.X,"MYTHICAL",0.06,24,"huntersgates:mana_crystal_x");
+        LEAP_X(Family.LEAP,"leap_x",EquipmentPriceRules.Grade.X,"MYTHICAL",0.06,24,"huntersgates:mana_crystal_x"),
+        PRECISION_OMEGA(Family.PRECISION,"precision_omega",EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",4.5,30,""),
+        FURY_OMEGA(Family.FURY,"fury_omega",EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",0.32,30,""),
+        PROTECTION_OMEGA(Family.PROTECTION,"protection_omega",EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",2,30,""),
+        VITALITY_GOD(Family.VITALITY,"vitality_god",EquipmentPriceRules.Grade.GOD,"DIVINE",4,36,""),
+        SWIFTNESS_GOD(Family.SWIFTNESS,"swiftness_god",EquipmentPriceRules.Grade.GOD,"DIVINE",0.1,36,"");
         private final Family family;
         private final String id,rarity,crystal;
         private final EquipmentPriceRules.Grade grade;
@@ -124,6 +129,7 @@ public final class EquipmentRunestones {
         public int xp(){return xp;}
         public String catalyst(){return family.catalyst;}
         public String crystal(){return crystal;}
+        public boolean ordinary(){return !grade.discoveryOnly();}
         public Holder<Attribute> attribute(){return family.attribute();}
         public AttributeModifier.Operation operation(){return family.operation;}
         public boolean supports(GearProfiles.Profile profile){
@@ -262,6 +268,7 @@ public final class EquipmentRunestones {
             event.getToolTip().add(Component.literal("Anvil: empty compatible socket, "+rune.xp()+"+ XP levels").withStyle(ChatFormatting.GRAY));
             event.getToolTip().add(Component.literal(rune.description()).withStyle(ChatFormatting.AQUA));
             event.getToolTip().add(Component.literal("Permanent; one rune per effect family.").withStyle(ChatFormatting.DARK_GRAY));
+            if(!rune.ordinary())event.getToolTip().add(Component.literal("Exceptional discovery only.").withStyle(ChatFormatting.GOLD));
             return;
         }
         if(!eligible(stack))return;

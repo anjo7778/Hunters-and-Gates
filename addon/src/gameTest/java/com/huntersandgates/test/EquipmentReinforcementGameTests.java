@@ -278,6 +278,7 @@ public final class EquipmentReinforcementGameTests {
             var player=actor.player;player.giveExperienceLevels(100);
             var distinct=new HashSet<String>();
             for(var rune:EquipmentRunestones.Rune.values()){
+                if(!rune.ordinary())continue;
                 var recipeId=ResourceLocation.parse("huntersgates:"+rune.id()+"_runestone");
                 helper.assertTrue(distinct.add(recipeId.toString()),"Unique registered rune identity");
                 var recipe=(net.minecraft.world.item.crafting.CraftingRecipe)helper.getLevel().getRecipeManager().byKey(recipeId).orElseThrow().value();
@@ -347,6 +348,37 @@ public final class EquipmentReinforcementGameTests {
                 helper.assertTrue(!sword.isEmpty()&&player.experienceLevel==old-fee,"Real paid high-grade rune pickup");
             }
             helper.assertTrue(EquipmentRunestones.socket(sword).runes().size()==3,"All three distinct weapon families installed");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=60)
+    public static void exceptionalRunesHavePaidNativeSocketsAndNoCraftingRecipe(GameTestHelper helper){
+        try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;player.giveExperienceLevels(100);int count=0;
+            for(var rune:EquipmentRunestones.Rune.values())if(!rune.ordinary()){
+                count++;
+                var id=ResourceLocation.parse("huntersgates:"+rune.id()+"_runestone");
+                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isEmpty(),"No ordinary exceptional rune recipe");
+                var gear=List.of(stack("huntersgates:origin_edge"),stack("huntersgates:origin_regalia_chestplate"))
+                    .stream().filter(g->rune.supports(GearProfiles.find(g).orElseThrow())).findFirst().orElseThrow();
+                var m=menu(helper,player,gear,new ItemStack(rune.item()));
+                var preview=m.getSlot(2).getItem().copy();int xp=player.experienceLevel,cost=m.getCost();
+                helper.assertTrue(cost==rune.xp()&&EquipmentRunestones.socket(preview).rune()==rune,"Exact native exceptional rune preview");
+                m.clicked(2,0,ClickType.PICKUP,player);
+                var paid=m.getCarried().copy();m.setCarried(ItemStack.EMPTY);
+                helper.assertTrue(ItemStack.matches(paid,preview)&&player.experienceLevel==xp-cost&&m.getSlot(1).getItem().isEmpty(),
+                    "Actual rune and XP payment");
+                player.giveExperienceLevels(cost);
+                var profile=GearProfiles.find(gear).orElseThrow();
+                var mods=paid.getAttributeModifiers().modifiers().stream()
+                    .filter(e->e.modifier().id().equals(EquipmentRunestones.modifierId(profile))).toList();
+                helper.assertTrue(mods.size()==1&&mods.getFirst().attribute().equals(rune.attribute())
+                    &&mods.getFirst().modifier().amount()==rune.bonus(),"Exact native exceptional modifier");
+                var x=profile.weapon()?stack("huntersgates:primordium_greatblade"):stack("huntersgates:primordium_warden_chestplate");
+                helper.assertTrue(menu(helper,player,x,new ItemStack(rune.item())).getSlot(2).getItem().isEmpty(),"X gear cannot accept an exceptional rune");
+            }
+            helper.assertTrue(count==5,"Five exceptional equipment rune variants");
         }
         helper.succeed();
     }

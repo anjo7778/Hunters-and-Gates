@@ -25,7 +25,7 @@ public final class ArtifactContent {
         ()->new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item,EternalAegisItem> ETERNAL_AEGIS=ITEMS.register("eternal_aegis",
         ()->new EternalAegisItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
-    public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(ArtifactContent::tabs);}
+    public static void register(IEventBus bus){ITEMS.register(bus);CatalogArtifactContent.register(bus);bus.addListener(ArtifactContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
         if(event.getTabKey().equals(CreativeModeTabs.COMBAT)){
             event.accept(GUARDIAN_PENDANT.get());event.accept(REGENERATION_RING.get());event.accept(PHANTOM_CLOAK.get());event.accept(MANA_HEART.get());

@@ -1,0 +1,123 @@
+package com.huntersandgates.equipment;
+
+import com.huntersandgates.HuntersGates;
+import java.util.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import static com.huntersandgates.equipment.CatalogArtifactEffects.Mode;
+
+/** Fixed reviewed accessory variants; reuse native item slots and the paid transaction. */
+public final class CatalogArtifactContent {
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,HuntersGates.ID);
+    public static final String SPENT="huntersgates:catalog_artifact_spent";
+    public record Definition(String id,String family,String title,String slot,String grade,String rarity,
+        int charges,int cooldown,CatalogArtifactEffects.Effect effect,String detail,String focus,String metal,String crystal,String catalyst)
+        implements ArtifactActivation.Spec {
+        public String key(){return "catalog_"+family;}
+        public Item item(){return ITEMS_BY_ID.get(id).get();}
+        public int remaining(ItemStack stack){
+            if(stack==null||!stack.is(item())||stack.getCount()!=1)return 0;
+            var data=stack.get(DataComponents.CUSTOM_DATA);
+            if(data==null||!data.contains(SPENT))return charges;
+            var root=data.copyTag();
+            if(!root.contains(SPENT,Tag.TAG_INT))return 0;
+            int used=root.getInt(SPENT);
+            return used>=0&&used<charges?charges-used:0;
+        }
+        public boolean available(Player player,ItemStack stack){
+            if(player==null||!player.isAlive()||player.isSpectator()||remaining(stack)==0)return false;
+            return player instanceof ServerPlayer server?CatalogArtifactEffects.available(server,effect):player.level().isClientSide;
+        }
+        public ItemStack spent(ItemStack stack){
+            int left=remaining(stack)-1;
+            if(left<1)return ItemStack.EMPTY;
+            var next=stack.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA,next,tag->tag.putInt(SPENT,charges-left));
+            return next;
+        }
+        public boolean apply(ServerPlayer player){return CatalogArtifactEffects.apply(player,effect);}
+    }
+    private static final List<Definition> DEFINITIONS=List.of(
+        new Definition("spatial_compass","spatial_compass","Spatial Compass","necklace","A","EPIC",6,600,new CatalogArtifactEffects.Effect(Mode.GATE_SCAN,null,0,0,64),"Find the nearest loaded bound datapack gate in your dimension.","spatial_compass_focus","huntersgates:orichalcum_ingot","sololeveling:mana_crystal_a","minecraft:compass"),
+        new Definition("astral_compass","spatial_compass","Astral Compass","necklace","SS","EPIC",6,900,new CatalogArtifactEffects.Effect(Mode.GATE_SCAN,null,0,0,128),"Find the nearest loaded bound datapack gate in your dimension.","astral_compass_focus","huntersgates:abyssium_ingot","huntersgates:mana_crystal_ss","minecraft:compass"),
+        new Definition("dimensional_ring","dimensional_ring","Dimensional Ring","ring","S","EPIC",5,1200,new CatalogArtifactEffects.Effect(Mode.BLINK,null,0,0,4),"Blink through a checked, unobstructed path to supported ground; no dimension crossing.","dimensional_ring_focus","huntersgates:aetherium_ingot","sololeveling:mana_crystal_s","minecraft:ender_pearl"),
+        new Definition("voidstep_ring","dimensional_ring","Voidstep Ring","ring","EX","LEGENDARY",5,1800,new CatalogArtifactEffects.Effect(Mode.BLINK,null,0,0,6),"Blink through a checked, unobstructed path to supported ground; no dimension crossing.","voidstep_ring_focus","huntersgates:voidsteel_ingot","huntersgates:mana_crystal_ex","minecraft:ender_pearl"),
+        new Definition("suppression_bracelet","suppression_bracelet","Suppression Bracelet","ring","A","EPIC",5,1200,new CatalogArtifactEffects.Effect(Mode.TARGET_STATUS,MobEffects.WEAKNESS,100,0,0),"Weaken one visible hostile's native physical attacks; not a mana or skill lock.","suppression_bracelet_focus","huntersgates:orichalcum_ingot","sololeveling:mana_crystal_a","minecraft:fermented_spider_eye"),
+        new Definition("nullstrike_bracelet","suppression_bracelet","Nullstrike Bracelet","ring","SSS","LEGENDARY",5,1600,new CatalogArtifactEffects.Effect(Mode.TARGET_STATUS,MobEffects.WEAKNESS,160,1,0),"Weaken one visible hostile's native physical attacks; not a mana or skill lock.","nullstrike_bracelet_focus","huntersgates:astralite_ingot","huntersgates:mana_crystal_sss","minecraft:fermented_spider_eye"),
+        new Definition("kinetic_gauntlet","kinetic_gauntlet","Kinetic Gauntlet","ring","B","RARE",6,800,new CatalogArtifactEffects.Effect(Mode.KNOCKBACK,null,0,0,0.6),"Repel one visible hostile using native knockback; no free family energy.","kinetic_gauntlet_focus","huntersgates:adamantite_ingot","sololeveling:mana_crystal_b","minecraft:piston"),
+        new Definition("titan_gauntlet","kinetic_gauntlet","Titan Gauntlet","ring","X","MYTHICAL",5,1600,new CatalogArtifactEffects.Effect(Mode.KNOCKBACK,null,0,0,1.2),"Repel one visible hostile using native knockback; no free family energy.","titan_gauntlet_focus","huntersgates:primordium_ingot","huntersgates:mana_crystal_x","minecraft:piston"),
+        new Definition("ember_ward","ember_ward","Ember Ward","necklace","B","RARE",6,1200,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.FIRE_RESISTANCE,200,0,0),"Temporary native fire resistance.","ember_ward_focus","huntersgates:adamantite_ingot","sololeveling:mana_crystal_b","minecraft:magma_cream"),
+        new Definition("inferno_ward","ember_ward","Inferno Ward","necklace","S","EPIC",5,1800,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.FIRE_RESISTANCE,400,0,0),"Temporary native fire resistance.","inferno_ward_focus","huntersgates:aetherium_ingot","sololeveling:mana_crystal_s","minecraft:magma_cream"),
+        new Definition("tidal_pendant","tidal_pendant","Tidal Pendant","necklace","C","RARE",8,1200,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.WATER_BREATHING,400,0,0),"Temporary water breathing.","tidal_pendant_focus","huntersgates:mithril_ingot","sololeveling:mana_crystal_c","minecraft:nautilus_shell"),
+        new Definition("abyss_diver_pendant","tidal_pendant","Abyss Diver Pendant","necklace","A","EPIC",6,1800,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.WATER_BREATHING,800,0,0),"Temporary water breathing.","abyss_diver_pendant_focus","huntersgates:orichalcum_ingot","sololeveling:mana_crystal_a","minecraft:nautilus_shell"),
+        new Definition("windstep_ring","windstep_ring","Windstep Ring","ring","C","RARE",8,900,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.MOVEMENT_SPEED,160,0,0),"Temporary native movement speed.","windstep_ring_focus","huntersgates:mithril_ingot","sololeveling:mana_crystal_c","minecraft:sugar"),
+        new Definition("gale_strider_ring","windstep_ring","Gale Strider Ring","ring","S","EPIC",6,1400,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.MOVEMENT_SPEED,240,1,0),"Temporary native movement speed.","gale_strider_ring_focus","huntersgates:aetherium_ingot","sololeveling:mana_crystal_s","minecraft:sugar"),
+        new Definition("feather_charm","feather_charm","Feather Charm","back","C","RARE",8,1000,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.SLOW_FALLING,200,0,0),"Temporary slow falling; no flight.","feather_charm_focus","huntersgates:mithril_ingot","sololeveling:mana_crystal_c","minecraft:phantom_membrane"),
+        new Definition("skyfall_cloak","feather_charm","Skyfall Cloak","back","SS","EPIC",5,1600,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.SLOW_FALLING,400,0,0),"Temporary slow falling; no flight.","skyfall_cloak_focus","huntersgates:abyssium_ingot","huntersgates:mana_crystal_ss","minecraft:phantom_membrane"),
+        new Definition("miners_seal","miners_seal","Miner's Seal","ring","B","RARE",7,1200,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.DIG_SPEED,200,0,0),"Temporary native mining haste; no change to ore yield.","miners_seal_focus","huntersgates:adamantite_ingot","sololeveling:mana_crystal_b","minecraft:clock"),
+        new Definition("deepforge_seal","miners_seal","Deepforge Seal","ring","A","EPIC",6,1600,new CatalogArtifactEffects.Effect(Mode.SELF_STATUS,MobEffects.DIG_SPEED,320,1,0),"Temporary native mining haste; no change to ore yield.","deepforge_seal_focus","huntersgates:orichalcum_ingot","sololeveling:mana_crystal_a","minecraft:clock"),
+        new Definition("clarity_pendant","clarity_pendant","Clarity Pendant","necklace","A","EPIC",6,1200,new CatalogArtifactEffects.Effect(Mode.CLEANSE,null,0,0,1),"Remove a bounded number of existing negative native effects.","clarity_pendant_focus","huntersgates:orichalcum_ingot","sololeveling:mana_crystal_a","minecraft:honey_bottle"),
+        new Definition("purifying_amulet","clarity_pendant","Purifying Amulet","necklace","X","MYTHICAL",4,2400,new CatalogArtifactEffects.Effect(Mode.CLEANSE,null,0,0,2),"Remove a bounded number of existing negative native effects.","purifying_amulet_focus","huntersgates:primordium_ingot","huntersgates:mana_crystal_x","minecraft:honey_bottle"),
+        new Definition("mercy_pendant","mercy_pendant","Mercy Pendant","necklace","C","RARE",6,900,new CatalogArtifactEffects.Effect(Mode.HEAL,null,0,0,4),"Instant bounded missing-health recovery.","mercy_pendant_focus","huntersgates:mithril_ingot","sololeveling:mana_crystal_c","minecraft:glistering_melon_slice"),
+        new Definition("lifeweaver_pendant","mercy_pendant","Lifeweaver Pendant","necklace","S","EPIC",5,1500,new CatalogArtifactEffects.Effect(Mode.HEAL,null,0,0,8),"Instant bounded missing-health recovery.","lifeweaver_pendant_focus","huntersgates:aetherium_ingot","sololeveling:mana_crystal_s","minecraft:glistering_melon_slice"),
+        new Definition("frost_ward","frost_ward","Frost Ward","necklace","B","RARE",8,900,new CatalogArtifactEffects.Effect(Mode.THAW,null,0,0,80),"Remove up to a fixed number of actual frozen ticks; not freeze immunity.","frost_ward_focus","huntersgates:adamantite_ingot","sololeveling:mana_crystal_b","minecraft:snowball"),
+        new Definition("winterheart_ward","frost_ward","Winterheart Ward","necklace","SS","EPIC",6,1500,new CatalogArtifactEffects.Effect(Mode.THAW,null,0,0,200),"Remove up to a fixed number of actual frozen ticks; not freeze immunity.","winterheart_ward_focus","huntersgates:abyssium_ingot","huntersgates:mana_crystal_ss","minecraft:snowball")
+    );
+    private static final Map<String,Definition> BY_ID=DEFINITIONS.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(Definition::id,d->d));
+    private static final Map<String,DeferredHolder<Item,Item>> FOCI=new LinkedHashMap<>();
+    private static final Map<String,DeferredHolder<Item,AccessoryItem>> ITEMS_BY_ID=new LinkedHashMap<>();
+    static {
+        for(var d:DEFINITIONS){
+            var rarity=Set.of("C","B","A","S").contains(d.grade())?Rarity.RARE:Rarity.EPIC;
+            ITEMS_BY_ID.put(d.id(),ITEMS.register(d.id(),()->new AccessoryItem(d,new Item.Properties().rarity(rarity).stacksTo(1))));
+            FOCI.put(d.focus(),ITEMS.register(d.focus(),()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON))));
+        }
+    }
+    public static List<Definition> all(){return DEFINITIONS;}
+    public static Optional<Definition> find(String id){return Optional.ofNullable(BY_ID.get(id));}
+    public static Optional<Definition> find(ItemStack stack){
+        if(stack==null||stack.isEmpty())return Optional.empty();
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals(HuntersGates.ID)?find(id.getPath()).filter(d->stack.is(d.item())):Optional.empty();
+    }
+    public static boolean supportsCooldown(String key){return key!=null&&DEFINITIONS.stream().anyMatch(d->d.key().equals(key));}
+    public static boolean isArtifactId(String id){return BY_ID.containsKey(id);}
+    public static boolean isFocusId(String id){return FOCI.containsKey(id);}
+    public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(CatalogArtifactContent::tabs);}
+    private static void tabs(BuildCreativeModeTabContentsEvent event){
+        if(event.getTabKey().equals(CreativeModeTabs.COMBAT))DEFINITIONS.forEach(d->event.accept(d.item()));
+        if(ModList.get().isLoaded("slrforge")&&event.getTabKey().equals(CreativeModeTabs.INGREDIENTS))
+            FOCI.values().forEach(h->event.accept(h.get()));
+    }
+    private static final class AccessoryItem extends Item{
+        private final Definition definition;
+        AccessoryItem(Definition d,Properties properties){super(properties);definition=d;}
+        @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
+            return ArtifactActivation.useInHand(definition,level,player,hand);
+        }
+        @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
+            lines.add(Component.literal(definition.detail()).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("Charges: "+definition.remaining(stack)+"/"+definition.charges()).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal("Shared family cooldown: "+definition.cooldown()/20+" seconds; requires awakening.").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("Right-click or equip in "+definition.slot()+"; /hgartifact select "+definition.id()).withStyle(ChatFormatting.DARK_AQUA));
+        }
+    }
+    private CatalogArtifactContent(){}
+}

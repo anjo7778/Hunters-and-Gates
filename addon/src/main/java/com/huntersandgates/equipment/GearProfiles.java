@@ -74,7 +74,31 @@ public final class GearProfiles {
         new Profile("huntersgates:origin_regalia_helmet","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
         new Profile("huntersgates:origin_regalia_chestplate","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
         new Profile("huntersgates:origin_regalia_leggings","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
-        new Profile("huntersgates:origin_regalia_boots","armor","GOD","DIVINE","huntersgates:mana_crystal_god")
+        new Profile("huntersgates:origin_regalia_boots","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
+        new Profile("huntersgates:spatial_compass","artifact","A","EPIC",null),
+        new Profile("huntersgates:astral_compass","artifact","SS","EPIC",null),
+        new Profile("huntersgates:dimensional_ring","artifact","S","EPIC",null),
+        new Profile("huntersgates:voidstep_ring","artifact","EX","LEGENDARY",null),
+        new Profile("huntersgates:suppression_bracelet","artifact","A","EPIC",null),
+        new Profile("huntersgates:nullstrike_bracelet","artifact","SSS","LEGENDARY",null),
+        new Profile("huntersgates:kinetic_gauntlet","artifact","B","RARE",null),
+        new Profile("huntersgates:titan_gauntlet","artifact","X","MYTHICAL",null),
+        new Profile("huntersgates:ember_ward","artifact","B","RARE",null),
+        new Profile("huntersgates:inferno_ward","artifact","S","EPIC",null),
+        new Profile("huntersgates:tidal_pendant","artifact","C","RARE",null),
+        new Profile("huntersgates:abyss_diver_pendant","artifact","A","EPIC",null),
+        new Profile("huntersgates:windstep_ring","artifact","C","RARE",null),
+        new Profile("huntersgates:gale_strider_ring","artifact","S","EPIC",null),
+        new Profile("huntersgates:feather_charm","artifact","C","RARE",null),
+        new Profile("huntersgates:skyfall_cloak","artifact","SS","EPIC",null),
+        new Profile("huntersgates:miners_seal","artifact","B","RARE",null),
+        new Profile("huntersgates:deepforge_seal","artifact","A","EPIC",null),
+        new Profile("huntersgates:clarity_pendant","artifact","A","EPIC",null),
+        new Profile("huntersgates:purifying_amulet","artifact","X","MYTHICAL",null),
+        new Profile("huntersgates:mercy_pendant","artifact","C","RARE",null),
+        new Profile("huntersgates:lifeweaver_pendant","artifact","S","EPIC",null),
+        new Profile("huntersgates:frost_ward","artifact","B","RARE",null),
+        new Profile("huntersgates:winterheart_ward","artifact","SS","EPIC",null)
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

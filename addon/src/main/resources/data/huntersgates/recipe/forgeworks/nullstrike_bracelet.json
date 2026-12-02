@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:astralite_ingot"
+    },
+    {
+      "item": "huntersgates:astralite_ingot"
+    },
+    {
+      "item": "huntersgates:nullstrike_bracelet_focus"
+    }
+  ],
+  "tier": 6,
+  "mana": 480,
+  "time": 480,
+  "result": {
+    "id": "huntersgates:nullstrike_bracelet",
+    "count": 1
+  }
+}

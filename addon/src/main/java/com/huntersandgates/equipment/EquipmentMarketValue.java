@@ -14,6 +14,30 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:spatial_compass_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:astral_compass_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:dimensional_ring_focus",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:voidstep_ring_focus",new Profile(Grade.EX,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:suppression_bracelet_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:nullstrike_bracelet_focus",new Profile(Grade.SSS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:kinetic_gauntlet_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:titan_gauntlet_focus",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:ember_ward_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:inferno_ward_focus",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:tidal_pendant_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:abyss_diver_pendant_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:windstep_ring_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:gale_strider_ring_focus",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:feather_charm_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:skyfall_cloak_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:miners_seal_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:deepforge_seal_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:clarity_pendant_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:purifying_amulet_focus",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:mercy_pendant_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:lifeweaver_pendant_focus",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:frost_ward_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:winterheart_ward_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:skill_runestone_blink_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
         Map.entry("huntersgates:skill_runestone_blink_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
         Map.entry("huntersgates:skill_runestone_sanctuary_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
@@ -307,7 +331,9 @@ public final class EquipmentMarketValue {
             socketCount=socket.runes().size();
         }else if(p.kind()==Kind.ARTIFACT){
             if(stack.getCount()!=1)return OptionalLong.of(0);
-            var kind=java.util.Arrays.stream(ArtifactActivation.Kind.values()).filter(k->stack.is(k.item())).findFirst().orElse(null);
+            ArtifactActivation.Spec kind=java.util.Arrays.stream(ArtifactActivation.Kind.values())
+                .filter(k->stack.is(k.item())).findFirst().orElse(null);
+            if(kind==null)kind=CatalogArtifactContent.find(stack).orElse(null);
             if(kind==null||kind==ArtifactActivation.Kind.AEGIS)return OptionalLong.of(0);
             int total=kind.charges();
             int left=kind.remaining(stack);

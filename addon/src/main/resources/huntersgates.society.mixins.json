@@ -9,6 +9,7 @@
     "SocietyServicesSavedDataMixin",
     "OriginalGuildBootstrapMixin",
     "OriginalEliteFactoryInvoker",
+    "OriginalIndependentPopulationMixin",
     "LifeCareerMixin",
     "LifeOutcomeMixin",
     "LifePartyMixin",

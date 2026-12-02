@@ -7,6 +7,9 @@ import com.huntersandgates.society.generation.SocietyGenerationCarrier;
 import com.huntersandgates.society.generation.SocietyGenerationStorage;
 import com.huntersandgates.society.generation.SocietyGenerationSettings;
 import com.huntersandgates.society.generation.FoundingGuildManifest;
+import com.huntersandgates.society.generation.FoundingIndependentRoster;
+import com.huntersandgates.society.generation.FoundingEliteIdentity;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -36,6 +39,11 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
     }
 
     @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds) {
+        return hg$initializeGeneration(settings, guilds, null);
+    }
+
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+                                                      FoundingIndependentRoster roster) {
         var data = (HunterSocietySavedData) (Object) this;
         if (settings == null || huntersgates$nativeLoaded
                 || hg$getGenerationSnapshot().status() != SocietyGenerationStorage.Status.ABSENT
@@ -44,9 +52,26 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
                 || !data.allPlayerProfiles().isEmpty() || huntersgates$services != null
                 || huntersgates$quarantinedServices != null) return false;
         if (guilds != null && !guilds.matches(settings.plan())) return false;
-        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings, guilds);
+        if (roster != null && (guilds == null || !roster.matches(settings.plan())
+                || settings.plan().population().target() > FoundingIndependentRoster.MAX_SLOTS)) return false;
+        if (roster != null) SocietyGenerationStorage.validateNames(guilds, roster);
+        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings, guilds,
+                roster == null ? null : new FoundingIndependentRoster.Progress(roster, 0));
         data.setDirty();
         return true;
+    }
+
+    @Override public void hg$commitIndependentSlot(int slot, SocietyHunterProfile profile) {
+        var data = (HunterSocietySavedData) (Object) this;
+        var snapshot = hg$getGenerationSnapshot();
+        var progress = snapshot.independents();
+        if (data.isWorldAgeInitialized() || data.getSimulationCycle() != 0 || progress == null
+                || progress.cursor() != slot || progress.remaining() == 0 || profile == null
+                || !FoundingEliteIdentity.id(snapshot.settings().plan(), slot).equals(profile.hunterId)
+                || !progress.nextName().equals(profile.name) || data.getHunterProfile(profile.hunterId) != profile)
+            throw new IllegalStateException("Native founding slot was not registered");
+        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(snapshot.settings(), snapshot.guilds(), progress.commit(slot));
+        data.setDirty();
     }
 
     @Override public void hg$restoreGenerationSnapshot(SocietyGenerationStorage.Snapshot snapshot) {

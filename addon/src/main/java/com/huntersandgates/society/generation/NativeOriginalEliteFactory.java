@@ -6,12 +6,14 @@ import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
 import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.society.mixin.OriginalEliteFactoryInvoker;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.guild.NpcGuildDefinition;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -36,6 +38,8 @@ public final class NativeOriginalEliteFactory {
         requireThread();
         var snapshot = snapshot(owner);
         var plan = snapshot.settings().plan();
+        if (snapshot.independents() != null)
+            throw new IllegalStateException("Native scheduler owns the reserved founding vacancies");
         if (plan.population().target() > LifeState.MAX_PEOPLE)
             throw new IllegalStateException("Founding population target exceeds current native life-state capacity");
         var candidates = NativeOriginalEliteRoster.preview(plan, snapshot.guilds(), definitions, List.of());
@@ -56,6 +60,50 @@ public final class NativeOriginalEliteFactory {
     private static void requireThread() {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread()) throw new IllegalStateException("Native elite factory requires server thread");
+    }
+
+    /** Build exactly one unregistered profile; the native scheduler owns its registration. */
+    static SocietyHunterProfile createFoundingProfile(SocietyGenerationPlan plan, int slot, String name,
+            String country, String rank, String hunterClass, Random random, OriginalEliteCandidates.Rank elite) {
+        requireThread();
+        if (name == null || name.isBlank() || country == null || country.isBlank() || rank == null
+                || hunterClass == null || hunterClass.isBlank() || FOUNDING_RECRUIT.get() != null)
+            throw new IllegalArgumentException("Invalid native founding vacancy");
+        UUID id = FoundingEliteIdentity.id(plan, slot);
+        String nativeRank = elite == null ? rank : "S";
+        var recruit = new GuildHunter(id, name, nativeRank, hunterClass);
+        SocietyHunterProfile profile;
+        FOUNDING_RECRUIT.set(recruit);
+        try {
+            profile = OriginalEliteFactoryInvoker.huntersgates$createProfile(recruit, nativeRank, country, random, 0);
+        } finally {
+            FOUNDING_RECRUIT.remove();
+        }
+        if (profile == null || !id.equals(profile.hunterId) || !name.equals(profile.name)
+                || !country.equalsIgnoreCase(profile.country) || !nativeRank.equals(profile.rank)
+                || !hunterClass.equals(profile.hunterClass) || profile.slrGuildId != null
+                || profile.canonical || profile.nationalLevel || profile.trainingSessions != 0
+                || profile.raids != 0 || profile.wins != 0)
+            throw new IllegalStateException("Native factory did not preserve founding identity or clean history");
+        if (elite == null) return profile;
+
+        HunterProgressionRules.ensureAwakeningPowerModel(profile);
+        var baseline = FoundingEliteIdentity.baseline(plan, slot, elite, profile.awakeningPower, profile.powerCeiling);
+        var growth = NativeGrowthState.enroll(id, HumanRank.valueOf(elite.name()),
+                baseline.innate(), baseline.ceiling(), profile.potential, 0, 0, 0, 0);
+        var carrier = (NativeGrowthCarrier) (Object) profile;
+        if (carrier.hg$getGrowth() != null || carrier.hg$getQuarantinedGrowth() != null)
+            throw new IllegalStateException("Unexpected existing growth owner on founding candidate");
+        carrier.hg$setGrowth(growth);
+        profile.awakeningPower = baseline.innate();
+        profile.powerCeiling = baseline.ceiling();
+        long xpBefore = profile.xp;
+        int levelBefore = profile.level;
+        HunterProgressionRules.recalculatePower(profile);
+        if (profile.awakeningPower != baseline.innate() || profile.powerCeiling != baseline.ceiling()
+                || profile.power <= 0 || profile.xp != xpBefore || profile.level != levelBefore)
+            throw new IllegalStateException("Native power model did not retain the founding baseline without a mastery award");
+        return profile;
     }
 
     public static final class Prepared {
@@ -86,39 +134,9 @@ public final class NativeOriginalEliteFactory {
             if (nativeVacancy == null || nativeVacancy.hunterClass == null || nativeVacancy.hunterClass.isBlank()
                     || nativeVacancy.hunterClass.length() > 64 || FOUNDING_RECRUIT.get() != null)
                 throw new IllegalArgumentException("A valid native founding vacancy is required");
-            var recruit = new GuildHunter(id, candidate.name(), "S", nativeVacancy.hunterClass);
-            com.nexshey.huntersociety.data.SocietyHunterProfile profile;
-            FOUNDING_RECRUIT.set(recruit);
-            try {
-                profile = OriginalEliteFactoryInvoker.huntersgates$createProfile(recruit, "S",
-                        candidate.nativeOrigin(), new Random(id.getMostSignificantBits() ^ id.getLeastSignificantBits()), 0);
-            } finally {
-                FOUNDING_RECRUIT.remove();
-            }
-            if (profile == null || !id.equals(profile.hunterId) || !candidate.name().equals(profile.name)
-                    || !candidate.nativeOrigin().equalsIgnoreCase(profile.country) || !"S".equals(profile.rank)
-                    || !nativeVacancy.hunterClass.equals(profile.hunterClass) || profile.slrGuildId != null
-                    || profile.canonical || profile.nationalLevel || profile.trainingSessions != 0
-                    || profile.raids != 0 || profile.wins != 0)
-                throw new IllegalStateException("Native elite factory did not preserve the founding identity or clean history");
-
-            HunterProgressionRules.ensureAwakeningPowerModel(profile);
-            var baseline = FoundingEliteIdentity.baseline(plan, slot, candidate.proposedRank(),
-                    profile.awakeningPower, profile.powerCeiling);
-            var growth = NativeGrowthState.enroll(id, HumanRank.valueOf(candidate.proposedRank().name()),
-                    baseline.innate(), baseline.ceiling(), profile.potential, 0, 0, 0, 0);
-            var carrier = (NativeGrowthCarrier) (Object) profile;
-            if (carrier.hg$getGrowth() != null || carrier.hg$getQuarantinedGrowth() != null)
-                throw new IllegalStateException("Unexpected existing growth owner on founding candidate");
-            carrier.hg$setGrowth(growth);
-            profile.awakeningPower = baseline.innate();
-            profile.powerCeiling = baseline.ceiling();
-            long xpBefore = profile.xp;
-            int levelBefore = profile.level;
-            HunterProgressionRules.recalculatePower(profile);
-            if (profile.awakeningPower != baseline.innate() || profile.powerCeiling != baseline.ceiling()
-                    || profile.power <= 0 || profile.xp != xpBefore || profile.level != levelBefore)
-                throw new IllegalStateException("Native power model did not retain the founding baseline without a mastery award");
+            var profile = createFoundingProfile(plan, slot, candidate.name(), candidate.nativeOrigin(),
+                    "S", nativeVacancy.hunterClass, new Random(id.getMostSignificantBits() ^ id.getLeastSignificantBits()),
+                    candidate.proposedRank());
 
             owner.putHunterProfile(profile);
             owner.setDirty();

@@ -183,6 +183,33 @@ The active pack remains 0.5.0-alpha.5.
   population scheduler; a complete native vacancy budget, canonical role
   substitution and history integration are still required before activation.
 
+## Tenth slice: persisted independent founding slots and actual native batch hook
+
+- The complete addon workflow passed for ac8d90e
+  ([run 46923441594](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46923441594)),
+  including the native guild creation/repair test, optional-dependency run,
+  rendered client and city checks. Later elite factory commits still require
+  their own verification.
+- Added immutable independent founding names and a monotonic committed-slot
+  cursor inside the native society save. Java 21 standalone smoke passed 9,998
+  unique reserved names, cursor interruption/reload, wrong-seed checks, invalid
+  records and bounds. The explicit budget is not a new population owner.
+- The audited native IndependentHunterPopulation.ensureBatch path is now
+  adapted for an explicit founding roster. It creates unregistered profiles
+  through its own native factory, preserves native class/origin and ordinary
+  rank selection, applies a planned elite band where appropriate and advances
+  the cursor only after the existing native putHunterProfile succeeds. Legacy
+  owners and ordinary post-founding replacements keep native behavior.
+- Added JUnit and a native GameTest that invokes the actual scheduler in a
+  detached native owner, interrupts after three of eight slots, reloads, checks
+  the planned SS slot and verifies exhaustion and corrupt cursor preservation.
+  These native tests are not yet run at this source commit.
+- The player-facing original-world handoff still rejects activation. Native
+  target reconciliation, guild member slots, full canonical role/history
+  substitution, ordinary replacement name exclusion and real new-world
+  reproducibility remain necessary. A too-small founding budget can leave the
+  native bootstrap target unmet; no unsupported population preset is enabled.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

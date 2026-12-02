@@ -113,6 +113,27 @@ final class TransportStateTest {
         assertThrows(IllegalArgumentException.class,()->new Route("road/ordinary","hospital",pickup.id(),Mode.TAXI,0,128,2,16,1,
                 ServiceStatus.READY,"proof",List.of()));
     }
+    @Test void staffedDispatchReservesExactlyOneClinicianAndKeepsLegacyTicketsReadable(){
+        var s=new TransportState();
+        var out=new Route("road/crew-out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());
+        var back=new Route("road/crew-back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        UUID clinician=UUID.randomUUID();
+        var one=new Actor(ActorKind.PLAYER,UUID.randomUUID());var two=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var manifest=TransportState.medicalCrewManifest(clinician);
+        var ticket=s.book(UUID.randomUUID(),one,Purpose.EMERGENCY,List.of(out,back),0,manifest);
+        assertTrue(ticket.medicalDispatch());assertTrue(ticket.dispatching());assertEquals(clinician,ticket.clinician());
+        assertEquals(ticket,s.activeMedicalCrew(clinician));
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),0,manifest));
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),0,"medical_dispatch_v2/invalid"));
+        var restored=TransportCodec.decode(TransportCodec.encode(s));
+        assertEquals(ticket,restored.activeMedicalCrew(clinician));
+        assertTrue(restored.cancel(one,ticket.id(),0));assertNull(restored.activeMedicalCrew(clinician));
+        var next=restored.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),1,manifest);
+        assertEquals(clinician,next.clinician());
+        var legacy=restored.book(UUID.randomUUID(),one,Purpose.EMERGENCY,List.of(out,back),1,TransportState.MEDICAL_DISPATCH);
+        assertTrue(legacy.medicalDispatch());assertNull(legacy.clinician());
+    }
     @Test void savedMedicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration(){
         var s=new TransportState();
         var out=new Route("road/out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());

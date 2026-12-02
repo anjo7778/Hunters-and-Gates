@@ -272,8 +272,8 @@ final class PhoneSafetyService {
         return evidence(out.id(),out.verification()+":"+back.id()+":"+back.verification()+":"+out.fare()+":"+back.fare()
                         +":"+ride.originVersion()+":"+ride.hospitalVersion()+":"+ride.clinician(),PhoneSafety.Kind.AMBULANCE,
                 "Dispatch ambulance to your pickup",
-                "Wait at "+ride.originAddress()+". Ambulance comes from "+ride.hospitalAddress()+". "+q.fare()
-                        +" gold round-trip fare; completed legs paid, unused fare refundable. 40 gold treatment separate.",
+                "Wait at "+ride.originAddress()+". Actual clinician comes from "+ride.hospitalAddress()+". "+q.fare()
+                        +" gold round-trip; unused fare refundable. Physical assessment required; 40 gold treatment separate.",
                 PhoneSafety.Action.DISPATCH_AMBULANCE);
     }
     private static boolean nearTerminal(ServerPlayer player,SocietyServicesState services,String id){

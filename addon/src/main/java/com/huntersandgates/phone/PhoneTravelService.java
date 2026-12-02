@@ -97,7 +97,8 @@ final class PhoneTravelService {
                 String pickup=roadside!=null?roadside.label():plan.facility(pickupId).map(InfrastructurePlan.Facility::address).orElse("Registered pickup");
                 detail=(t.materialized()?"Ambulance travelling to ":"Dispatch waiting for safe departure to ")+pickup
                         +" · "+t.refundable()+" gold unused. Remain nearby; reopen to refresh.";
-            }else if(t.medicalDispatch()&&!t.materialized())detail="Ambulance pickup reached · stand within six blocks of the departure lane to board. "+t.refundable()+" gold unused; treatment separate.";
+            }else if(t.medicalDispatch()&&!t.materialized())detail=(t.clinician()==null?"Ambulance pickup reached":"Ambulance pickup reached · wait for your clinician's physical assessment")
+                    +" · stand within six blocks of the departure lane. "+t.refundable()+" gold unused; treatment separate.";
             var boardAction=!t.dispatching()&&(t.status()==TransportState.Status.WAITING||t.status()==TransportState.Status.BOARDING
                     ||t.status()==TransportState.Status.TRANSFER||medical&&!t.materialized())
                     ?PhoneTravel.Action.BOARD:PhoneTravel.Action.NONE;

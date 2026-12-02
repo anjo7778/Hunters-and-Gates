@@ -143,7 +143,8 @@ public final class TransportService {
         if(quote==null||!quote.equals(expected))return fail("Pickup, hospital, staff or physical road changed; no fare taken.");
         var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());
         var legs=List.of(quote.outbound(),quote.ride().route());
-        if(state==null||state.trips().size()>=TransportState.MAX_TRIPS||state.vehicles().size()>=TransportState.MAX_VEHICLES
+        if(state==null||state.activeMedicalCrew(quote.ride().clinician())!=null
+                ||state.trips().size()>=TransportState.MAX_TRIPS||state.vehicles().size()>=TransportState.MAX_VEHICLES
                 ||state.routes().size()+legs.stream().filter(r->state.route(r.id())==null).count()>TransportState.MAX_ROUTES)
             return fail("Native dispatch capacity is full.");
         long now=clock(player.server);
@@ -153,9 +154,9 @@ public final class TransportService {
         UUID id=UUID.randomUUID();
         if(state.trip(id)!=null||!state.canBook(actor,legs,now)||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("The dispatch could not be funded; no additional fare taken.");
-        state.book(id,actor,Purpose.EMERGENCY,legs,now,TransportState.MEDICAL_DISPATCH);
+        state.book(id,actor,Purpose.EMERGENCY,legs,now,TransportState.medicalCrewManifest(quote.ride().clinician()));
         SocietyServices.changed(player.server);
-        return new TripResult(true,"Ambulance dispatched. Wait at the agreed pickup and reopen Travel when it arrives. Both legs are paid; unused fare is refundable.",id);
+        return new TripResult(true,"Staffed ambulance reserved. Wait at pickup for the actual clinician; reopen Travel after assessment. Completed legs are paid; unused fare is refundable.",id);
     }
 
     /** Exactly one native ticket; the original wallet and native transport escrow remain authoritative. */
@@ -247,6 +248,7 @@ public final class TransportService {
         if (trip.purpose() == Purpose.FREIGHT && (trip.status() != Status.WAITING || trip.elapsed() > 0 || trip.leg() > 0))
             return fail("Goods already dispatched must be collected at the destination.");
         if (!state.cancel(trip.actor(), tripId, cycle)) return fail("Leave the vehicle before cancelling; an owned car already travelling must reach a safe stop first.");
+        CityMedicalResponse.releaseDispatchCrew(server,trip,false);
         claimRefund(server, trip.actor()); SocietyServices.changed(server);
         return new TripResult(true, "Unused travel refunded to its original account; completed legs remain paid.", tripId);
     }

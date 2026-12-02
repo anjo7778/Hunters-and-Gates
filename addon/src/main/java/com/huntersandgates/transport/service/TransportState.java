@@ -53,6 +53,20 @@ public final class TransportState {
         }
     }
     public static final String MEDICAL_DISPATCH="medical_dispatch_v1";
+    public static final String STAFFED_DISPATCH="medical_dispatch_v2/";
+    public static String medicalCrewManifest(UUID clinician){
+        return STAFFED_DISPATCH+Objects.requireNonNull(clinician);
+    }
+    public static UUID medicalCrew(String manifest){
+        if(manifest==null||!manifest.startsWith(STAFFED_DISPATCH))return null;
+        try{
+            UUID id=UUID.fromString(manifest.substring(STAFFED_DISPATCH.length()));
+            return medicalCrewManifest(id).equals(manifest)?id:null;
+        }catch(IllegalArgumentException malformed){return null;}
+    }
+    public static boolean medicalDispatchManifest(String manifest){
+        return MEDICAL_DISPATCH.equals(manifest)||medicalCrew(manifest)!=null;
+    }
     public record Trip(UUID id, Actor actor, Purpose purpose, String origin, String destination,
                        List<String> routes, int leg, Status status, long createdCycle, long departureCycle,
                        long lastCycle, long elapsed, long paid, long refundable, UUID vehicle,
@@ -67,15 +81,17 @@ public final class TransportState {
                 throw new IllegalArgumentException("Invalid transport trip");
             routes.forEach(TransportState::identifier);
             if (cargo == null || cargo.length() > 512) throw new IllegalArgumentException("Invalid cargo manifest");
-            if(MEDICAL_DISPATCH.equals(cargo)&&(actor.kind()!=ActorKind.PLAYER||purpose!=Purpose.EMERGENCY
-                    ||routes.size()!=2||!origin.equals(destination)))
+            if(cargo.startsWith(STAFFED_DISPATCH)&&medicalCrew(cargo)==null
+                    ||medicalDispatchManifest(cargo)&&(actor.kind()!=ActorKind.PLAYER||purpose!=Purpose.EMERGENCY
+                    ||routes.size()!=2||!origin.equals(destination)||actor.id().equals(medicalCrew(cargo))))
                 throw new IllegalArgumentException("Invalid medical dispatch identity");
             if (materialized && vehicle == null) throw new IllegalArgumentException("Physical trip requires its authoritative vehicle");
             if (TransportState.terminal(status) != (completedCycle >= 0)) throw new IllegalArgumentException("Trip outcome missing");
         }
         public boolean terminal() { return TransportState.terminal(status); }
         public String currentRoute() { return routes.get(leg); }
-        public boolean medicalDispatch(){return MEDICAL_DISPATCH.equals(cargo);}
+        public boolean medicalDispatch(){return medicalDispatchManifest(cargo);}
+        public UUID clinician(){return medicalCrew(cargo);}
         public boolean dispatching(){return medicalDispatch()&&leg==0&&!terminal();}
     }
     public record Vehicle(UUID id, Actor owner, String model, String garage, VehicleStatus status,
@@ -217,11 +233,19 @@ public final class TransportState {
                 &&out.fare()>0&&back.fare()>0&&out.distance()<=512&&back.distance()<=512;
     }
 
+    /** One physical medical worker cannot serve two active patients. */
+    public Trip activeMedicalCrew(UUID clinician){
+        if(clinician==null)return null;
+        return trips.values().stream().filter(t->!t.terminal()&&clinician.equals(t.clinician())).findFirst().orElse(null);
+    }
     /** Money is debited by the native wallet adapter after canBook and before this infallible commit. */
     public Trip book(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
         if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
-        if(MEDICAL_DISPATCH.equals(cargo)&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER)
-                ||!MEDICAL_DISPATCH.equals(cargo)&&itinerary.stream().anyMatch(r->MedicalPickup.privateRoute(r.id())))
+        boolean dispatch=medicalDispatchManifest(cargo);UUID clinician=medicalCrew(cargo);
+        if(cargo!=null&&cargo.startsWith(STAFFED_DISPATCH)&&clinician==null
+                ||dispatch&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER
+                ||actor.id().equals(clinician)||activeMedicalCrew(clinician)!=null)
+                ||!dispatch&&itinerary.stream().anyMatch(r->MedicalPickup.privateRoute(r.id())))
             throw new IllegalArgumentException("Invalid medical dispatch itinerary");
         long fare = 0;
         for (int i = 0; i < itinerary.size(); i++) {

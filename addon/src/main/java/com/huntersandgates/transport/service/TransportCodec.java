@@ -116,7 +116,7 @@ public final class TransportCodec {
                 || state.routes.size() > TransportState.MAX_ROUTES || state.trips.size() > TransportState.MAX_TRIPS
                 || state.vehicles.size() > TransportState.MAX_VEHICLES || state.refunds.size() > TransportState.MAX_TRIPS
                 || state.revenue.size() > 32 || state.closedRoadEdges.size() > 16_384) throw new IllegalArgumentException("Transport bound exceeded");
-        var active = new HashSet<Actor>(); var entities = new HashSet<UUID>();
+        var active = new HashSet<Actor>(); var entities = new HashSet<UUID>();var activeClinicians=new HashSet<UUID>();
         for (Trip trip : state.trips.values()) {
             if(trip.medicalDispatch()&&!TransportState.medicalItinerary(trip.routes().stream().map(state::route).toList())
                     ||!trip.medicalDispatch()&&trip.routes().stream().anyMatch(MedicalPickup::privateRoute))
@@ -132,6 +132,8 @@ public final class TransportCodec {
                     || trip.terminal() && trip.refundable() != 0 || !trip.terminal() && trip.refundable() != unearned)
                 throw new IllegalArgumentException("Invalid ticket escrow or progress");
             if (!trip.terminal() && !active.add(trip.actor())) throw new IllegalArgumentException("Duplicate active traveler");
+            if(!trip.terminal()&&trip.clinician()!=null&&!activeClinicians.add(trip.clinician()))
+                throw new IllegalArgumentException("Duplicated active ambulance clinician");
             if (trip.materialized()) {
                 Vehicle vehicle = state.vehicles.get(trip.vehicle());
                 if (vehicle == null || !TransportState.shared(vehicle) && !trip.id().equals(vehicle.trip()) || vehicle.status() != VehicleStatus.TRAVELLING)

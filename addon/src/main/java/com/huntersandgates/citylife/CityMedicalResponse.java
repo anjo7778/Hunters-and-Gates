@@ -22,6 +22,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
+import com.huntersandgates.society.SocietyServices;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -49,6 +52,7 @@ public final class CityMedicalResponse {
     private static final int AMBULANCE_RADIUS=2048;
     public static final int MAX_DISPATCH_DISTANCE=512,MAX_DISPATCHES=8;
     private static final long DISPATCH_WAIT_SECONDS=300,PICKUP_WAIT_SECONDS=120;
+    private static final String CREW_TRIP="huntersgates_ambulance_crew",ATTENDED="huntersgates_ambulance_attended";
     private record Request(UUID id,ServerPlayer patient,Quote quote,long start,BlockPos anchor){}
     private static final Map<MinecraftServer,Map<UUID,Request>> ACTIVE=new WeakHashMap<>();
     private CityMedicalResponse(){}
@@ -85,7 +89,9 @@ public final class CityMedicalResponse {
                 &&body.distanceToSqr(patient)<=RANGE*RANGE?body:null;
     }
     private static boolean inUse(MinecraftServer server,UUID medic){
-        return requests(server).values().stream().anyMatch(r->r.quote().medic().equals(medic));
+        var transit=TransportService.state(server);
+        return requests(server).values().stream().anyMatch(r->r.quote().medic().equals(medic))
+                ||transit!=null&&transit.activeMedicalCrew(medic)!=null;
     }
     /** Select only real nearby, already materialized on-duty clinicians. */
     public static Quote quote(ServerPlayer patient){
@@ -129,6 +135,19 @@ public final class CityMedicalResponse {
         return business==null?null:business.employees().stream().sorted()
                 .filter(id->medicAvailable(state,state.civilian(id),facility)).findFirst().orElse(null);
     }
+    /** A staffed dispatch can reserve only an existing loaded clinician near the hospital's actual entrance. */
+    private static UUID physicalDispatchClinician(ServerPlayer patient,CityLifeState city,InfrastructurePlan.Facility hospital){
+        if(hospital==null||city.density()==0)return null;
+        var business=city.business(hospital.id());
+        if(business==null)return null;
+        return business.employees().stream().sorted().filter(id->!inUse(patient.server,id)
+                &&medicAvailable(city,city.civilian(id),hospital.id())).filter(id->{
+            var body=CityLifeService.transitBody(patient.serverLevel(),id);
+            return body!=null&&!body.isPassenger()&&!body.isRemoved()&&body.getHealth()>=16
+                    &&patient.serverLevel().isPositionEntityTicking(body.blockPosition())
+                    &&body.distanceToSqr(Vec3.atBottomCenterOf(hospital.entrance()))<=24*24;
+        }).findFirst().orElse(null);
+    }
     /** Read-only bounded survey; no generation, no new ticket/vehicle and no fee on phone open. */
     public static AmbulanceQuote ambulanceQuote(ServerPlayer patient){
         CountryServer.requireThread(patient.server);
@@ -169,12 +188,15 @@ public final class CityMedicalResponse {
         if(ride==null||ride.route().distance()>MAX_DISPATCH_DISTANCE)return roadsideDispatchQuote(patient,transit);
         var hospital=InfrastructureServer.facility(patient.serverLevel(),ride.route().destination()).orElse(null);
         var pickup=InfrastructureServer.facility(patient.serverLevel(),ride.route().origin()).orElse(null);
+        var city=CityLifeService.state(patient.server);
+        UUID clinician=city==null?null:physicalDispatchClinician(patient,city,hospital);
         var outbound=TransportService.previewMedicalRoad(patient.serverLevel(),hospital,pickup);
-        if(outbound==null||outbound.distance()>MAX_DISPATCH_DISTANCE
+        if(clinician==null||outbound==null||outbound.distance()>MAX_DISPATCH_DISTANCE
                 ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),outbound)
                 ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),ride.route())
                 ||PlayerGuildFunds.balance(patient)<outbound.fare()+ride.route().fare()+FARE)return roadsideDispatchQuote(patient,transit);
-        return new DispatchQuote(ride,outbound);
+        return new DispatchQuote(new AmbulanceQuote(ride.route(),ride.originVersion(),ride.hospitalVersion(),clinician,
+                ride.originAddress(),ride.hospitalAddress()),outbound);
     }
     private static boolean samePickupCity(ServerPlayer patient,MedicalPickup point,InfrastructurePlan.Facility hospital){
         var saved=CountryServer.data(patient.server);
@@ -202,10 +224,12 @@ public final class CityMedicalResponse {
                 ||plan.at(patient.getBlockX(),patient.getBlockY(),patient.getBlockZ()).isPresent())return null;
         var hospitals=plan.facilities().stream().filter(f->hospital(f)&&publicFacility(patient,city,f)
                         &&patient.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=MAX_DISPATCH_DISTANCE*MAX_DISPATCH_DISTANCE
-                        &&onDutyClinician(city,f.id())!=null)
+                        &&physicalDispatchClinician(patient,city,f)!=null)
                 .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->patient.distanceToSqr(Vec3.atCenterOf(f.entrance())))
                         .thenComparing(InfrastructurePlan.Facility::id)).limit(2).toList();
         for(var h:hospitals){
+            UUID clinician=physicalDispatchClinician(patient,city,h);
+            if(clinician==null)continue;
             var legs=TransportService.previewRoadsideMedical(patient,h);
             if(legs.size()!=2)continue;
             var out=legs.getFirst();var back=legs.getLast();var pickup=MedicalPickup.parse(back.origin());
@@ -213,7 +237,7 @@ public final class CityMedicalResponse {
                     ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),out)
                     ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),back)
                     ||PlayerGuildFunds.balance(patient)<out.fare()+back.fare()+FARE)continue;
-            return new DispatchQuote(new AmbulanceQuote(back,0,city.property(h.id()).version(),onDutyClinician(city,h.id()),
+            return new DispatchQuote(new AmbulanceQuote(back,0,city.property(h.id()).version(),clinician,
                     pickup.label(),h.address()),out);
         }
         return null;
@@ -224,7 +248,8 @@ public final class CityMedicalResponse {
                 ||!ticket.actor().id().equals(patient.getUUID()))return false;
         CountryServer.requireThread(patient.server);
         var city=CityLifeService.state(patient.server);var transit=TransportService.state(patient.server);
-        if(city==null||transit==null||!readyPatient(patient,city)||requests(patient.server).containsKey(patient.getUUID()))return false;
+        if(city==null||transit==null||!readyPatient(patient,city)||requests(patient.server).containsKey(patient.getUUID())
+                ||ticket.clinician()!=null&&!crewEligible(patient.serverLevel(),ticket))return false;
         long now=TransportService.clock(patient.server);
         long since=ticket.dispatching()?ticket.createdCycle():ticket.departureCycle();
         if(now<since||now-since>=(ticket.dispatching()?DISPATCH_WAIT_SECONDS:PICKUP_WAIT_SECONDS))return false;
@@ -260,6 +285,7 @@ public final class CityMedicalResponse {
                 ||!route.id().startsWith("road/")||requests(patient.server).containsKey(patient.getUUID()))return false;
         var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
         if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return false;
+        if(ticket.clinician()!=null&&!pickupAssessed(patient.serverLevel(),ticket))return false;
         if(MedicalPickup.privateRoute(route.id()))
             return ticket.medicalDispatch()&&!ticket.dispatching()&&awaitingDispatch(patient,ticket)
                     &&TransportService.loadedMedicalDispatchPath(patient.serverLevel(),route);
@@ -269,6 +295,128 @@ public final class CityMedicalResponse {
                 &&patient.serverLevel().hasChunkAt(from.entrance())
                 &&route.equals(TransportService.previewMedicalRoad(patient.serverLevel(),from,to));
     }
+    /** Existing worker, exact persisted ticket, never a newly created civilian. */
+    public static Villager crewBody(ServerLevel level,TransportState.Trip ticket){
+        if(ticket==null||ticket.clinician()==null)return null;
+        return CityLifeService.transitBody(level,ticket.clinician());
+    }
+    private static boolean crewEligible(ServerLevel level,TransportState.Trip ticket){
+        var city=CityLifeService.state(level.getServer());
+        var transit=TransportService.state(level.getServer());
+        if(city==null||transit==null||ticket.clinician()==null||!ticket.equals(transit.activeMedicalCrew(ticket.clinician()))
+                ||!medicAvailable(city,city.civilian(ticket.clinician()),ticket.destination()))return false;
+        var body=crewBody(level,ticket);
+        if(body==null||body.isRemoved()||body.getHealth()<16||!level.hasChunkAt(body.blockPosition()))return false;
+        var tag=body.getPersistentData();
+        if(tag.hasUUID(CREW_TRIP)&&ticket.id().equals(tag.getUUID(CREW_TRIP))){
+            if(!body.isPassenger())return true;
+            var vehicle=body.getVehicle();
+            return vehicle!=null&&vehicle.getPersistentData().hasUUID("huntersgates_trip")
+                    &&ticket.id().equals(vehicle.getPersistentData().getUUID("huntersgates_trip"));
+        }
+        var home=InfrastructureServer.facility(level,ticket.destination()).orElse(null);
+        return ticket.dispatching()&&!body.isPassenger()&&home!=null
+                &&body.distanceToSqr(Vec3.atBottomCenterOf(home.entrance()))<=24*24;
+    }
+    public static boolean assignedCrew(TransportState.Trip ticket,Entity body){
+        return ticket!=null&&ticket.clinician()!=null&&body instanceof Villager
+                &&ticket.clinician().equals(body.getUUID())&&body.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                &&body.getPersistentData().hasUUID(CREW_TRIP)&&ticket.id().equals(body.getPersistentData().getUUID(CREW_TRIP));
+    }
+    /** Real local approach and mount. The native automobile must wait for this exact body. */
+    public static boolean boardDispatchCrew(ServerLevel level,TransportState.Trip ticket,Entity vehicle){
+        if(ticket.clinician()==null)return true;
+        if(!crewEligible(level,ticket))return false;
+        var body=crewBody(level,ticket);
+        var tags=body.getPersistentData();
+        if(!tags.hasUUID(CREW_TRIP)||!ticket.id().equals(tags.getUUID(CREW_TRIP))){
+            tags.putUUID(CREW_TRIP,ticket.id());tags.remove(ATTENDED);
+        }
+        if(body.getVehicle()==vehicle)return true;
+        if(body.isPassenger()||!ticket.dispatching()&&!pickupAssessed(level,ticket))return false;
+        if(body.distanceToSqr(vehicle)>16||!body.hasLineOfSight(vehicle)){
+            body.setNoAi(false);
+            if(RoadFurnitureServer.mayCross(level,body.position(),vehicle.position()))
+                body.getNavigation().moveTo(vehicle,0.8);
+            else body.getNavigation().stop();
+            return false;
+        }
+        body.getNavigation().stop();
+        boolean mounted=body.startRiding(vehicle,true);
+        body.setNoAi(mounted);
+        return mounted;
+    }
+    public static boolean pickupAssessed(ServerLevel level,TransportState.Trip ticket){
+        if(ticket.clinician()==null)return true;
+        var body=crewBody(level,ticket);
+        return crewEligible(level,ticket)&&assignedCrew(ticket,body)&&body.getPersistentData().getBoolean(ATTENDED);
+    }
+    /** Called only after the road owner has physically stopped and verified a safe local exit. */
+    public static void crewDismounted(ServerLevel level,TransportState.Trip ticket,Villager body,Vec3 position){
+        if(!assignedCrew(ticket,body))return;
+        body.stopRiding();body.setNoAi(false);body.getNavigation().stop();
+        body.moveTo(position.x,position.y,position.z,body.getYRot(),body.getXRot());
+        var city=CityLifeService.state(level.getServer());var worker=city==null?null:city.civilian(body.getUUID());
+        if(worker!=null){
+            worker.position=new CityLifeState.Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+            worker.health=Math.clamp((int)Math.ceil(body.getHealth()),0,20);
+            city.changed();SocietyServices.changed(level.getServer());
+        }
+    }
+    /** During pickup, the actual clinician must reach and inspect the actual patient.
+     * This acknowledges attendance only; it does not heal or take a treatment payment. */
+    static boolean tickDispatchCrew(ServerLevel level,CityLifeState city,CityLifeState.Civilian worker,Villager body){
+        var transit=TransportService.state(level.getServer());
+        var trip=transit==null?null:transit.activeMedicalCrew(worker.id());
+        if(trip==null){
+            if(body.getPersistentData().hasUUID(CREW_TRIP)&&!body.isPassenger()){
+                body.getPersistentData().remove(CREW_TRIP);body.getPersistentData().remove(ATTENDED);
+                body.setNoAi(false);body.getNavigation().stop();
+            }
+            return false;
+        }
+        worker.position=new CityLifeState.Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        worker.health=Math.clamp((int)Math.ceil(body.getHealth()),0,20);
+        if(!trip.dispatching()&&!trip.materialized()&&assignedCrew(trip,body)&&!body.isPassenger()
+                &&!body.getPersistentData().getBoolean(ATTENDED)&&crewEligible(level,trip)){
+            var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
+            if(patient!=null&&awaitingDispatch(patient,trip)){
+                if(body.distanceToSqr(patient)<=9&&body.hasLineOfSight(patient)){
+                    body.getNavigation().stop();body.getLookControl().setLookAt(patient.getX(),patient.getEyeY(),patient.getZ());
+                    body.getPersistentData().putBoolean(ATTENDED,true);
+                    patient.sendSystemMessage(Component.literal("The assigned clinician reached you. Reopen Travel and board beside the ambulance. Hospital treatment remains separate."));
+                }else if(RoadFurnitureServer.mayCross(level,body.position(),patient.position())){
+                    body.setNoAi(false);body.getNavigation().moveTo(patient,0.8);
+                }else body.getNavigation().stop();
+            }
+        }
+        city.changed();SocietyServices.changed(level.getServer());return true;
+    }
+    /** Terminal cancellation/arrival releases the existing worker without creating a replacement body. */
+    public static void releaseDispatchCrew(MinecraftServer server,TransportState.Trip ticket,boolean arrived){
+        if(ticket==null||ticket.clinician()==null)return;
+        var transit=TransportService.state(server);var current=transit==null?null:transit.trip(ticket.id());
+        var city=CityLifeService.state(server);
+        if(city==null||current==null||!current.terminal())return;
+        var worker=city.civilian(ticket.clinician());var body=crewBody(server.overworld(),ticket);
+        if(worker==null||body!=null&&body.isPassenger())return;
+        if(body!=null&&assignedCrew(ticket,body)){
+            body.getPersistentData().remove(CREW_TRIP);body.getPersistentData().remove(ATTENDED);
+            body.setNoAi(false);body.getNavigation().stop();
+            worker.position=new CityLifeState.Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+            worker.health=Math.clamp((int)Math.ceil(body.getHealth()),0,20);
+        }
+        if(arrived){
+            worker.location=ticket.destination();worker.destination="";
+        }else if(worker.position!=null){
+            var point=new Vec3(worker.position.x()+.5,worker.position.y(),worker.position.z()+.5);
+            var near=CityLifeService.nearestTransitEntrance(server.overworld(),point);
+            if(near!=null)worker.location=near.id();
+        }
+        worker.lastRoutineSlot=-1;
+        city.changed();SocietyServices.changed(server);
+    }
+
     public static Pending pending(ServerPlayer patient){
         CountryServer.requireThread(patient.server);
         var request=requests(patient.server).get(patient.getUUID());
@@ -303,6 +451,8 @@ public final class CityMedicalResponse {
     }
     /** A real incident always wins; ordinary routine scheduling pauses only this on-duty worker. */
     static boolean reserved(MinecraftServer server,CityLifeState state,CityLifeState.Civilian worker){
+        var transit=TransportService.state(server);
+        if(transit!=null&&transit.activeMedicalCrew(worker.id())!=null)return true;
         var active=ACTIVE.get(server);
         if(active==null||active.isEmpty()||worker.trip()!=null)return false;
         for(var r:active.values()){

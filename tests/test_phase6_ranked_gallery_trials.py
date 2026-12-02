@@ -100,4 +100,8 @@ class RankedGalleryTrialsTests(unittest.TestCase):
                 self.assertEqual(pool["entries"],[entry])
         self.assertFalse(catalog["worldgen_enabled"])
         self.assertFalse(catalog["gate_rewards_enabled"])
-        self.assertFalse(catalog["unique_ownership_enabled"])
+        # The single unique relic is created from a paid precursor, never
+        # automatically awarded by a ranked gate or its replay.
+        self.assertTrue(catalog["unique_ownership_enabled"])
+        self.assertEqual(catalog["unique_contract"]["items"],["huntersgates:eternal_aegis"])
+        self.assertEqual(catalog["unique_contract"]["max_per_world"],1)

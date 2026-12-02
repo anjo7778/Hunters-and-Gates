@@ -39,6 +39,7 @@ public final class SmartphoneItem extends Item {
                 tag -> tag.putUUID(OWNER, owner.getUUID()));
         // No client-provided identity, account ID, target or private-System request is accepted.
         owner.getCooldowns().addCooldown(this, 40);
+        PhoneBankSessions.invalidate(owner);
         if (owner.isShiftKeyDown()) PhoneProfiles.toggle(owner);
         PhoneNetwork.Open view = ModList.get().isLoaded("hunter_society")
                 ? PhoneSociety.open(owner) : new PhoneNetwork.Open(PhoneFeed.unavailable(),

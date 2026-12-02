@@ -1,6 +1,8 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.phone.PhoneNetwork;
+import com.huntersandgates.phone.PhoneBank;
+import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -11,15 +13,17 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** Phone-specific navigation, including independently scrollable public and private record views. */
 final class PhoneScreen extends Screen {
-    private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS }
+    private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK }
     private record Line(FormattedCharSequence value, int color) {}
     private final PhoneNetwork.Open view;
+    private PhoneBank.View bank;
+    private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down;
+    private Button previous, next, up, down, collect;
     private int left, top, frameWidth, frameHeight;
     private List<Line> lines = List.of();
-    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; }
+    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); }
     @Override protected void init() {
         frameWidth = Math.max(1, Math.min(290, width - 12));
         frameHeight = Math.max(1, Math.min(260, height - 12));
@@ -28,7 +32,7 @@ final class PhoneScreen extends Screen {
         for (var value : Tab.values()) {
             addRenderableWidget(Button.builder(Component.literal(switch (value) {
                 case NEWS -> "News"; case INBOX -> "Inbox"; case CONTACTS -> "People";
-                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts";
+                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank";
             }), ignored -> { tab = value; page = 0; scroll = 0; update(); })
                     .bounds(left + 8 + value.ordinal() * (tw + 4), top + 26, tw, 20).build());
         }
@@ -43,7 +47,19 @@ final class PhoneScreen extends Screen {
                 .bounds(left + frameWidth - 23, top + 53, 16, 16).build());
         down = addRenderableWidget(Button.builder(Component.literal("v"), ignored -> move(1))
                 .bounds(left + frameWidth - 23, top + 71, 16, 16).build());
+        collect = addRenderableWidget(Button.builder(Component.literal("Collect proceeds"), ignored -> collect())
+                .bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
         update();
+    }
+    private void collect() {
+        if (collecting || bank.token() == null || tab != Tab.BANK) return;
+        collecting = true;
+        update();
+        PacketDistributor.sendToServer(new PhoneNetwork.Collect(bank.token()));
+    }
+    void receiveBank(PhoneNetwork.BankReply reply) {
+        if (!collecting || bank.token() == null || !bank.token().equals(reply.token())) return;
+        collecting = false; bank = reply.bank(); scroll = 0; update();
     }
     private int count() {
         return switch (tab) {
@@ -52,6 +68,7 @@ final class PhoneScreen extends Screen {
             case CONTACTS -> view.inbox().contacts().size();
             case RANKINGS -> view.publicView().ranks().size();
             case ALERTS -> view.publicView().crises().size();
+            case BANK -> bank.available() ? 1 : 0;
         };
     }
     private int capacity() { return Math.max(1, (frameHeight - 115) / 10); }
@@ -62,24 +79,27 @@ final class PhoneScreen extends Screen {
     private void update() {
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
+        collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && bank.token() != null;
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
-            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES";
+            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET";
         }, 0xff77d9e9);
         boolean available = switch (tab) {
             case NEWS -> view.feed().available();
             case INBOX, CONTACTS -> view.inbox().available();
             case RANKINGS -> view.publicView().ranksAvailable();
             case ALERTS -> view.publicView().crisesAvailable();
+            case BANK -> bank.available();
         };
-        if (!available) add(content, "Records unavailable. No hidden world information is inferred.", 0xffafbed0);
+        if (!available) add(content, tab == Tab.BANK ? bank.message() : "Records unavailable. No hidden world information is inferred.", 0xffafbed0);
         else if (count() == 0) add(content, switch (tab) {
             case NEWS -> "No public reports recorded yet.";
             case INBOX -> "Recorded services, Association notices and guild updates will appear here.";
             case CONTACTS -> "Meet a registered Hunter or use their services to establish a contact.";
             case RANKINGS -> "No recorded public achievements yet.";
             case ALERTS -> "No known crisis reports. This does not mean the world is safe.";
+            case BANK -> "No available wallet records.";
         }, 0xffafbed0);
         else switch (tab) {
             case NEWS -> {
@@ -114,6 +134,14 @@ final class PhoneScreen extends Screen {
                 add(content, "World day " + c.day() + " · known report", 0xffa8bdd5);
                 add(content, c.advisory(), 0xffd2deed);
             }
+            case BANK -> {
+                add(content, "Available: " + bank.wallet() + " gold", 0xff91dbb8);
+                add(content, "Pending proceeds: " + bank.pending() + " gold (" + bank.count() + ")", 0xffffca85);
+                add(content, collecting ? "Collecting through native economy..." : bank.message(), 0xffafbed0);
+                for (var payment : bank.payments()) add(content, payment.amount() + " gold · " + payment.reason(), 0xffd2deed);
+                if (bank.count() > bank.payments().size())
+                    add(content, "Showing " + bank.payments().size() + " of " + bank.count() + " payable records.", 0xffafbed0);
+            }
         }
         lines = List.copyOf(content); move(0);
     }
@@ -137,9 +165,13 @@ final class PhoneScreen extends Screen {
             g.drawString(font, line.value(), left + 8, y, line.color(), false); y += 10;
         }
         int bottom = top + frameHeight - 54;
-        if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);
-        g.drawString(font, font.plainSubstrByWidth("Service alerts " + (view.inbox().alerts() ? "ON" : "OFF") + " · Sneak + use",
-                Math.max(1, frameWidth - 16)), left + 8, bottom + 12, 0xffa8bdd5, false);
+        if (tab == Tab.BANK) {
+            g.drawString(font, "Native gold", left + 8, bottom + 6, 0xffa8bdd5, false);
+        } else {
+            if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);
+            g.drawString(font, font.plainSubstrByWidth("Service alerts " + (view.inbox().alerts() ? "ON" : "OFF") + " · Sneak + use",
+                    Math.max(1, frameWidth - 16)), left + 8, bottom + 12, 0xffa8bdd5, false);
+        }
     }
     @Override public boolean isPauseScreen() { return false; }
 }

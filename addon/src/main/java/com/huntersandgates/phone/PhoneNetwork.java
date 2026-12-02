@@ -3,6 +3,8 @@ package com.huntersandgates.phone;
 import com.huntersandgates.HuntersGates;
 import io.netty.handler.codec.DecoderException;
 import java.util.ArrayList;
+import java.util.UUID;
+import net.neoforged.fml.ModList;
 import java.util.function.Consumer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -15,10 +17,21 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** Server-to-client only: held-item use receives the authenticated owner's bounded projection. */
 public final class PhoneNetwork {
     private static volatile Consumer<Open> receiver = ignored -> {};
+    private static volatile Consumer<BankReply> bankReceiver = ignored -> {};
     private PhoneNetwork() {}
     public static void setClientReceiver(Consumer<Open> value) { receiver = value == null ? ignored -> {} : value; }
+    public static void setBankReceiver(Consumer<BankReply> value) { bankReceiver = value == null ? ignored -> {} : value; }
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
+        var registrar = event.registrar("1");
+        registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
+        registrar.playToClient(BankReply.TYPE, BankReply.CODEC, (payload, context) -> bankReceiver.accept(payload));
+        registrar.playToServer(Collect.TYPE, Collect.CODEC, (payload, context) -> {
+            if (!(context.player() instanceof ServerPlayer player) || !connected(player)) return;
+            var bank = ModList.get().isLoaded("hunter_society")
+                    ? PhoneBankService.collect(player, payload.token())
+                    : PhoneBank.unavailable("Native economy is unavailable.");
+            context.reply(new BankReply(payload.token(), bank));
+        });
     }
     public static boolean connected(ServerPlayer player) {
         return player.connection != null && player.connection.getConnection().channel() != null
@@ -37,9 +50,12 @@ public final class PhoneNetwork {
         if (n < 0) throw new DecoderException("Invalid phone cycle");
         return n;
     }
-    public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView) implements CustomPacketPayload {
-        public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) { this(feed, inbox, PhonePublic.unavailable()); }
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v2"));
+    public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
+                       PhoneBank.View bank) implements CustomPacketPayload {
+        public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) {
+            this(feed, inbox, PhonePublic.unavailable(), PhoneBank.unavailable("Native economy is unavailable."));
+        }
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v3"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -77,7 +93,7 @@ public final class PhoneNetwork {
                         b.readUtf(PhonePublic.MAX_LABEL), b.readUtf(PhonePublic.MAX_LABEL), cycle(b), b.readUtf(PhonePublic.MAX_DETAIL)));
                 return new Open(new PhoneFeed.Snapshot(available, reports),
                         new PhoneInbox.View(communications, alerts, contacts, messages),
-                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises));
+                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
@@ -108,8 +124,44 @@ public final class PhoneNetwork {
                     b.writeUtf(crisis.region(), PhonePublic.MAX_LABEL); b.writeVarLong(crisis.day());
                     b.writeUtf(crisis.advisory(), PhonePublic.MAX_DETAIL);
                 }
+                writeBank(b, payload.bank());
             }
         };
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    private static PhoneBank.View readBank(RegistryFriendlyByteBuf b) {
+        boolean available = b.readBoolean();
+        long wallet = b.readVarLong(), pending = b.readVarLong();
+        int total = count(b, PhoneBank.MAX_PAYMENTS, available);
+        int n = count(b, PhoneBank.MAX_VISIBLE, available);
+        var payments = new ArrayList<PhoneBank.Payment>(n);
+        for (int i = 0; i < n; i++) payments.add(new PhoneBank.Payment(b.readVarLong(), b.readUtf(PhoneBank.MAX_REASON)));
+        UUID token = b.readBoolean() ? b.readUUID() : null;
+        return new PhoneBank.View(available, wallet, pending, total, payments, token, b.readUtf(PhoneBank.MAX_MESSAGE));
+    }
+    private static void writeBank(RegistryFriendlyByteBuf b, PhoneBank.View view) {
+        b.writeBoolean(view.available()); b.writeVarLong(view.wallet()); b.writeVarLong(view.pending());
+        b.writeVarInt(view.count()); b.writeVarInt(view.payments().size());
+        for (var p : view.payments()) { b.writeVarLong(p.amount()); b.writeUtf(p.reason(), PhoneBank.MAX_REASON); }
+        b.writeBoolean(view.token() != null);
+        if (view.token() != null) b.writeUUID(view.token());
+        b.writeUtf(view.message(), PhoneBank.MAX_MESSAGE);
+    }
+    public record Collect(UUID token) implements CustomPacketPayload {
+        public static final Type<Collect> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_collect"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Collect> CODEC = new StreamCodec<>() {
+            public Collect decode(RegistryFriendlyByteBuf b) { return new Collect(b.readUUID()); }
+            public void encode(RegistryFriendlyByteBuf b, Collect p) { b.writeUUID(p.token()); }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+    public record BankReply(UUID token, PhoneBank.View bank) implements CustomPacketPayload {
+        public static final Type<BankReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_bank_reply"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, BankReply> CODEC = new StreamCodec<>() {
+            public BankReply decode(RegistryFriendlyByteBuf b) { return new BankReply(b.readUUID(), readBank(b)); }
+            public void encode(RegistryFriendlyByteBuf b, BankReply p) { b.writeUUID(p.token()); writeBank(b, p.bank()); }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 }

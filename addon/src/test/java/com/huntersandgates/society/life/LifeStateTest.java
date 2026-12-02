@@ -104,7 +104,9 @@ class LifeStateTest {
         for (int n = 1; n <= 40; n++) {
             long cycle = n + 2L;
             assertTrue(state.completeLesson(id(2), id(1), cycle, n));
-            var earned = state.assessPaidLesson(id(2), id(1), cycle, n, n >= 20 ? 12 : 0, n >= 20 ? 6 : 0);
+            long raids = n >= 20 ? 5 + (n - 20) * 7 / 20 : 0;
+            long wins = n >= 20 ? 2 + (n - 20) * 4 / 20 : 0;
+            var earned = state.assessPaidLesson(id(2), id(1), cycle, n, raids, wins);
             if (n == 8) assertEquals(AcademyQualifications.Tier.FOUNDATIONS, earned.tier());
             else if (n == 20) assertEquals(AcademyQualifications.Tier.FIELD_READY, earned.tier());
             else if (n == 40) assertEquals(AcademyQualifications.Tier.ADVANCED, earned.tier());
@@ -117,6 +119,24 @@ class LifeStateTest {
         assertEquals(40, restored.person(id(2)).observedTraining());
         assertEquals(40, restored.person(id(2)).lessons());
         assertEquals(AcademyQualifications.Tier.ADVANCED, restored.person(id(2)).credential().tier());
+        var spec = restored.person(id(2)).credential().specialization();
+        assertEquals(AcademyQualifications.Track.FRONTLINE, spec.track());
+        assertEquals(5, spec.fieldRaids());
+        assertEquals(2, spec.fieldWins());
+        var legacy = JsonParser.parseString(state.toJson()).getAsJsonObject();
+        legacy.getAsJsonArray("people").get(1).getAsJsonObject().getAsJsonObject("credential").remove("specialization");
+        var legacyRestored = LifeState.fromJson(legacy.toString());
+        assertEquals(AcademyQualifications.Tier.ADVANCED, legacyRestored.person(id(2)).credential().tier());
+        assertNull(legacyRestored.person(id(2)).credential().specialization());
+        assertFalse(legacyRestored.canCompleteLesson(id(2), id(1), 100));
+        var wrongTrack = JsonParser.parseString(state.toJson()).getAsJsonObject();
+        wrongTrack.getAsJsonArray("people").get(1).getAsJsonObject().getAsJsonObject("credential")
+                .getAsJsonObject("specialization").addProperty("track", "GENERAL");
+        assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(wrongTrack.toString()));
+        var falseBaseline = JsonParser.parseString(state.toJson()).getAsJsonObject();
+        falseBaseline.getAsJsonArray("people").get(1).getAsJsonObject().getAsJsonObject("credential")
+                .getAsJsonObject("specialization").addProperty("fieldRaids", 6);
+        assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(falseBaseline.toString()));
         var malformed = JsonParser.parseString(state.toJson()).getAsJsonObject();
         malformed.getAsJsonArray("people").get(1).getAsJsonObject().getAsJsonObject("credential").addProperty("nativeWins", 99);
         assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(malformed.toString()));

@@ -25,6 +25,7 @@ public final class SansModule implements FamilyModule {
         bus.addListener(ColossusMenuNetwork::register);
         com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentProgressCommands.class);
     }
     /** Native funded entry for the level-50 development candidate. */
     private static final class ColossusHandler implements Handler {

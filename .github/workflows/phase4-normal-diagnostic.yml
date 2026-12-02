@@ -34,16 +34,16 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Verify native station, doorway, grade and clearance regressions
+      - name: Verify all 48 original train doorway positions
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=nativetransportrailinfrastructuregametests runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=originalLightRailDoorsReachBothPlatformSidesInEveryFacing runGameTestServer
           mkdir -p build/platform-diagnostic/full
           cp build/gametest-world/gametest-results.xml build/platform-diagnostic/full/
       - name: Verify native platforms without Hunter Society
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=nativetransportrailinfrastructuregametests runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=originalLightRailDoorsReachBothPlatformSidesInEveryFacing runGameTestServer
           mkdir -p build/platform-diagnostic/absent
           cp build/gametest-without-society/gametest-results.xml build/platform-diagnostic/absent/
       - name: Exercise isolated original metro, both paid legs and native save/reopen

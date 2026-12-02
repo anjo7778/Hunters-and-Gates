@@ -63,7 +63,7 @@ public final class CityStoryWork {
     private static boolean publicIncident(Context ctx,CityLifeState.Incident incident){
         var region=region(ctx,incident.country());
         if(region==null)return false;
-        var event=ctx.history().retainedEvent(incidentRoot(incident)).orElse(null);
+        var event=ctx.history().archivedEvent(incidentRoot(incident)).orElse(null);
         return event!=null&&event.region().equals(region)&&event.origin()==WorldChronicle.Origin.COMMITTED&&
                 event.visibility()==WorldChronicle.Visibility.PUBLIC&&event.subjects().isEmpty()&&event.causes().isEmpty();
     }

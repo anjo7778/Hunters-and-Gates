@@ -1,0 +1,169 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.huntersandgates.transport.service.*;
+import java.util.*;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.gametest.*;
+import org.mtr.core.data.*;
+import org.mtr.core.operation.DeleteDataRequest;
+
+/** Real generated two-airport configuration and native physics only.
+ * Actual generated terrain, paid boarding and passenger motion remain client gates. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeTransportAirDispatchGameTests {
+    @GameTest(template="empty",batch="huntersgates_native_air_start",timeoutTicks=14000)
+    public static void twoGeneratedAirportsCompleteOriginalAircraftRoundtrip(GameTestHelper helper)throws Exception {
+        var fixture=new Fixture(helper);
+        helper.testInfo.addListener(new GameTestListener() {
+            public void testStructureLoaded(GameTestInfo test) {}
+            public void testPassed(GameTestInfo test,GameTestRunner runner){fixture.close();}
+            public void testFailed(GameTestInfo test,GameTestRunner runner){fixture.close();}
+            public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){fixture.close();}
+        });
+        int[] ticks={0};Map<Long,Progress> progress=new HashMap<>();
+        long entryTick=fixture.level.getGameTime();
+        long entryMillis=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
+        helper.onEachTick(()->{
+            if(fixture.closed)return;
+            try {
+                ticks[0]++;
+                var simulator=MtrNativeAdapter.simulator(fixture.level).orElseThrow();
+                helper.assertTrue(Math.abs(simulator.getCurrentMillis()-entryMillis
+                                -(fixture.level.getGameTime()-entryTick)*50)<=50,
+                        "Original aircraft advance only through completed native Minecraft quanta");
+                var fleet=MtrJourneyServer.fleet(simulator,fixture.plan);
+                helper.assertTrue(fleet.size()<=4,"Two original max-two-aircraft sidings retain the authored fleet bound");
+                if(RailInfrastructureServer.nativeReady(fixture.level)) {
+                    var origin=simulator.platforms.stream().filter(x->x.containsPos(fixture.origin.inside())&&x.containsPos(fixture.origin.entrance())).findFirst().orElseThrow();
+                    var destination=simulator.platforms.stream().filter(x->x.containsPos(fixture.destination.inside())&&x.containsPos(fixture.destination.entrance())).findFirst().orElseThrow();
+                    for(var stop:fixture.plan.stops())if(stop.depot()) {
+                        var depot=simulator.depotIdMap.get(MtrNativeAdapter.stableId("depot/"+stop.id()));
+                        helper.assertTrue(depot!=null&&!depot.getUseRealTime()&&!depot.getRepeatInfinitely(),"Original native finite timetable remains configured");
+                        helper.assertTrue(depot.savedRails.size()==1,"Each original airport retains its one native siding");
+                        for(var siding:depot.savedRails)helper.assertTrue(siding.getMaxVehicles()==2&&!siding.getIsManual()
+                                        &&siding.getVehicleCars().size()==1&&siding.getVehicleCars().getFirst().getVehicleId().equals("a320"),
+                                "Same original A320 model and max-two fleet capacity remain unchanged");
+                    }
+                    for(var vehicle:fleet.values()) {
+                        var track=progress.computeIfAbsent(vehicle.getId(),ignored->new Progress());
+                        var head=vehicle.getHeadPositionAndTiltAngle().position();
+                        track.minX=Math.min(track.minX,head.x());track.maxX=Math.max(track.maxX,head.x());track.maxY=Math.max(track.maxY,head.y());
+                        var extra=vehicle.vehicleExtraData;
+                        if(vehicle.getIsOnRoute()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0&&extra.getThisRouteId()==fixture.publicRoute) {
+                            long platform=extra.getThisPlatformId();
+                            if(track.stage==0&&platform==origin.getId())track.stage=1;
+                            else if(track.stage==1&&platform==destination.getId())track.stage=2;
+                            else if(track.stage==2&&platform==origin.getId())track.stage=3;
+                        }
+                        if(track.stage==3) {
+                            helper.assertTrue(track.maxY>380&&track.maxX-track.minX>1000,"One original native aircraft physically flies the full A-B-A route");
+                            helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null,
+                                    "Unobserved native aircraft do not load remote world chunks");
+                            fixture.log(ticks[0],progress);fixture.close();helper.succeed();return;
+                        }
+                    }
+                }
+                if(ticks[0]%1000==0)fixture.log(ticks[0],progress);
+                if(ticks[0]>=13800) {
+                    fixture.log(ticks[0],progress);
+                    helper.fail("Original paired native aircraft did not complete the A-B-A roundtrip");
+                }
+            } catch(RuntimeException|Error failure) {fixture.close();throw failure;}
+        });
+    }
+    private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
+    private static final class Fixture implements AutoCloseable {
+        static final int X=1_225_000,Z=1_225_000,Y=72;
+        final ServerLevel level;final RailInfrastructurePlan plan;
+        final RailInfrastructurePlan.Stop origin,destination;
+        final String linkId="mtr/native_air_start_regression";final long publicRoute=MtrNativeAdapter.stableId("route/"+linkId);
+        final Map<ServerLevel,Object> active;final Object previous,installed;
+        final Map<ServerLevel,Map<Long,Vehicle>> fleetCache;final Map<Long,Vehicle> previousFleet;
+        final Map<String,TransportState.Route> routes;boolean closed;
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper)throws Exception {
+            level=helper.getLevel();
+            var a=facility(0,1,91,X,Z);var b=facility(1,0,92,X+1440,Z+320);
+            var first=AirportGeometry.layout(a,-1);var second=AirportGeometry.layout(b,1);
+            origin=stop(first,false);destination=stop(second,false);
+            var stops=List.of(origin,destination,stop(first,true),stop(second,true));
+            var tracks=new TreeMap<String,RailInfrastructurePlan.Track>();
+            var put=RailInfrastructurePlan.class.getDeclaredMethod("put",Map.class,Rail.class);put.setAccessible(true);
+            for(var layout:List.of(first,second))for(var rail:List.of(
+                    MtrNativeAdapter.straight(layout.sidingStart(),layout.sidingEnd(),TransportMode.AIRPLANE,false,true),
+                    MtrNativeAdapter.straight(layout.sidingEnd(),layout.gateStart(),TransportMode.AIRPLANE,false,false),
+                    MtrNativeAdapter.straight(layout.gateStart(),layout.gateEnd(),TransportMode.AIRPLANE,true,false),layout.runway()))
+                put.invoke(null,tracks,rail);
+            var constructor=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);constructor.setAccessible(true);
+            plan=(RailInfrastructurePlan)constructor.newInstance("e".repeat(64),stops,
+                    List.of(new RailInfrastructurePlan.Link(linkId,origin.id(),destination.id(),Math.round(Math.hypot(1440,320)),List.of())),List.of(),tracks);
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+            for(var stop:stops)if(stop.depot()) {
+                if(simulator.depotIdMap.containsKey(MtrNativeAdapter.stableId("depot/"+stop.id())))throw new IllegalStateException("Native aircraft fixture identity already exists");
+            }
+            var state=TransportService.state(level.getServer());
+            if(state==null)routes=null;
+            else {
+                var field=TransportState.class.getDeclaredField("routes");field.setAccessible(true);routes=(Map<String,TransportState.Route>)field.get(state);
+                if(routes.containsKey(linkId+"/0")||routes.containsKey(linkId+"/1"))throw new IllegalStateException("Aircraft fixture route already exists");
+            }
+            var field=RailInfrastructureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);active=(Map<ServerLevel,Object>)field.get(null);
+            Class<?> checkpoint=Class.forName(RailInfrastructureServer.class.getName()+"$Checkpoint");
+            var cc=checkpoint.getDeclaredConstructor(String.class,boolean.class,CompoundTag.class);cc.setAccessible(true);
+            Class<?> holder=Class.forName(RailInfrastructureServer.class.getName()+"$Active");
+            var ac=holder.getDeclaredConstructor(RailInfrastructurePlan.class,checkpoint);ac.setAccessible(true);
+            var cacheField=MtrJourneyServer.class.getDeclaredField("FLEET_CACHE");cacheField.setAccessible(true);
+            fleetCache=(Map<ServerLevel,Map<Long,Vehicle>>)cacheField.get(null);previousFleet=fleetCache.get(level);
+            installed=ac.newInstance(plan,cc.newInstance(plan.fingerprint(),false,null));previous=active.put(level,installed);
+        }
+        static InfrastructurePlan.Facility facility(int country,int city,int index,int x,int z) {
+            return new InfrastructurePlan.Facility("f/"+country+"/"+city+"/airport/"+index,new SiteKey(country,city),FacilityKind.AIRPORT,
+                    new InfrastructurePlan.Footprint(x,z,x+191,z+95),Y-1,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,List.of());
+        }
+        static RailInfrastructurePlan.Stop stop(AirportGeometry.Layout layout,boolean depot) {
+            var a=depot?layout.sidingStart():layout.gateStart();var b=depot?layout.sidingEnd():layout.gateEnd();
+            return new RailInfrastructurePlan.Stop((depot?"depot/":"")+layout.facility().id(),layout.facility(),a,b,
+                    MtrNativeAdapter.straight(a,b,TransportMode.AIRPLANE,!depot,depot),depot);
+        }
+        void log(int tick,Map<Long,Progress> progress) {
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+            var values=new ArrayList<Map<String,Object>>();
+            for(var vehicle:MtrJourneyServer.fleet(simulator,plan).values()) {
+                var head=vehicle.getHeadPositionAndTiltAngle().position();var p=progress.get(vehicle.getId());
+                values.add(Map.of("id",Long.toString(vehicle.getId()),"on_route",vehicle.getIsOnRoute(),"moving",vehicle.isMoving(),
+                        "head",List.of(head.x(),head.y(),head.z()),"stage",p==null?0:p.stage,
+                        "platform",Long.toString(vehicle.vehicleExtraData.getThisPlatformId()),"doors",vehicle.vehicleExtraData.getDoorMultiplier()));
+            }
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_START tick={} native_millis={} registration={} fleet={}",
+                    tick,simulator.getCurrentMillis(),RailInfrastructureServer.status(level),values);
+        }
+        public void close() {
+            if(closed)return;closed=true;
+            if(active.get(level)==installed) {
+                active.remove(level);if(previous!=null)active.put(level,previous);
+                if(previousFleet==null)fleetCache.remove(level);else fleetCache.put(level,previousFleet);
+            }
+            MtrNativeAdapter.simulator(level).ifPresent(simulator->{
+                var remove=new DeleteDataRequest();
+                for(var stop:plan.stops())if(stop.depot()) {
+                    long id=MtrNativeAdapter.stableId("depot/"+stop.id());var depot=simulator.depotIdMap.get(id);
+                    if(depot!=null)for(long route:depot.getRouteIds())remove.addRouteId(route);
+                    remove.addDepotId(id);
+                    simulator.sidings.stream().filter(s->s.containsPos(stop.inside())&&s.containsPos(stop.entrance())).forEach(s->remove.addSidingId(s.getId()));
+                } else {
+                    remove.addStationId(MtrNativeAdapter.stableId("station/"+stop.id()));
+                    simulator.platforms.stream().filter(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())).forEach(p->remove.addPlatformId(p.getId()));
+                }
+                remove.addRouteId(publicRoute);plan.tracks().forEach(t->remove.addRailId(t.rail().getHexId()));remove.delete(simulator);
+            });
+            if(routes!=null)for(var id:List.of(linkId+"/0",linkId+"/1")) {
+                var route=routes.get(id);if(route!=null&&route.verification().equals(plan.fingerprint()))routes.remove(id);
+            }
+        }
+    }
+}

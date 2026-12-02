@@ -105,10 +105,10 @@ public final class RailInfrastructureServer {
                 int[] count={0};siding.iterateVehicles(v->{if(v.isValid())count[0]++;});vehicleCount+=count[0];depotVehicles+=count[0];
             }
             if(active.deployed&&depotVehicles==0)all=false;
-            // Instant deployment simulates with native vehiclePositions=null,
-            // placing opposing trains/ferries on their single track before
-            // admission can protect it. Surface fleets depart normally.
-            if(!NativeTrainDispatch.controlled(stop.track().getTransportMode())){deploy.addDepotId(depot.getId());instantDeploy=true;}
+            // Instant deployment simulates without native position reservations.
+            // Generated surface fleets and aircraft use native departures.
+            if(!NativeTrainDispatch.controlled(stop.track().getTransportMode())
+                    &&stop.track().getTransportMode()!=TransportMode.AIRPLANE){deploy.addDepotId(depot.getId());instantDeploy=true;}
         }
         if(expectedRoutes==0||expectedDepots==0){active.failure="The planned railway has no connected passenger route and fleet depot.";return;}
         if(all&&!active.deployed){active.deployed=true;if(instantDeploy)MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);return;}

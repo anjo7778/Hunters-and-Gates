@@ -1,0 +1,38 @@
+name: Phase 3.17 history rules
+on:
+  push:
+    branches: ['development/phase-3.17-world-history']
+  pull_request:
+    paths:
+      - 'addon/src/main/java/com/huntersandgates/history/**'
+      - 'tools/history-smoke/**'
+      - '.github/workflows/history-rules.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: history-rules-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  history-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and exercise independent history models
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=addon/src/main/java/com/huntersandgates/history
+          out="$(mktemp -d)"
+          javac --release 21 -d "$out" \
+            "$src/WorldChronicle.java" "$src/ChronicleCodec.java" \
+            "$src/HistoricalLegacy.java" "$src/HistoricalRelations.java" "$src/HistoricalArcs.java" \
+            tools/history-smoke/HistoryRulesSmoke.java
+          java -cp "$out" HistoryRulesSmoke

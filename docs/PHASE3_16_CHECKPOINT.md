@@ -18,6 +18,25 @@ The active pack remains 0.5.0-alpha.5.
   organization records are modified by this slice. It is not a second population
   ledger and no runtime hook invokes it yet.
 
+## Second slice: 3.16.9 — founding settings persistence
+
+- Added a fixed-size (25-byte), versioned generation settings codec with explicit
+  stable field IDs. It includes the resolved seed, era, population target,
+  original/legacy mode, growth/death/guild/awakening switches and event intensity.
+  These are founding inputs, not an alternate mutable policy owner.
+- Added an independent native saved-data tag through the existing
+  SocietyServicesSavedDataMixin. Missing settings remain absent (not proof of a
+  new world); unknown or corrupt data is isolated, retained on save and exposes
+  no valid configuration. Native services continue to load independently.
+- Java 21 standalone smoke passed all 10,240 valid combinations of settings and
+  extreme seeds, a frozen binary vector and malformed/unknown input rejection.
+  Added JUnit regression coverage and three native GameTests for round-trip,
+  legacy preservation and quarantine isolation; the native tests are not yet
+  executed. No new-world settings screen or actual roster generator is enabled.
+- Pinned SLHS binary could not be retrieved in this execution environment.
+  The remaining upstream bootstrap/replacement audit and actual native
+  verification must precede activation. No guesses at new native mixin targets.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

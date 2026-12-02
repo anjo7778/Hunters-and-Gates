@@ -15,7 +15,7 @@ import java.util.UUID;
  */
 public final class ChronicleCodec {
     private static final int MAGIC = 0x48474348; // HGCH
-    public static final int SCHEMA = 3;
+    public static final int SCHEMA = 4;
     public static final int MAX_BYTES = 4 * 1024 * 1024;
     private ChronicleCodec() {}
 
@@ -42,6 +42,7 @@ public final class ChronicleCodec {
                     writeUuid(out, saved.captureGap().firstSource());
                     out.writeLong(saved.captureGap().firstCycle());
                 }
+                out.writeLong(saved.countryRevisionFloor());
             }
             if (bytes.size() > MAX_BYTES) throw new IllegalStateException("Chronicle exceeds byte budget");
             return bytes.toByteArray();
@@ -79,9 +80,10 @@ public final class ChronicleCodec {
             if (gaps < 0) throw new IllegalArgumentException("Invalid capture gap count");
             var gap = gaps == 0 ? WorldChronicle.CaptureGap.none() :
                     new WorldChronicle.CaptureGap(gaps, readUuid(in), in.readLong());
+            long countryRevisionFloor = schema >= 4 ? in.readLong() : -1;
             if (in.read() != -1) throw new IllegalArgumentException("Trailing chronology data");
             return WorldChronicle.restore(new WorldChronicle.Snapshot(
-                    version, seed, start, era, migrated == 1, regions, events, pending, gap));
+                    version, seed, start, era, migrated == 1, regions, events, pending, gap, countryRevisionFloor));
         } catch (IOException invalid) {
             throw new IllegalArgumentException("Unreadable chronology", invalid);
         }

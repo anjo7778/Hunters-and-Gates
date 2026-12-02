@@ -9,8 +9,8 @@ import static com.huntersandgates.monster.MonsterSocietyState.*;
 public final class MonsterExpeditions {
     public static final int MEMBERS = 2, RAID_MEMBERS = 4;
     public enum Kind { SCOUT, REINFORCE, RAID }
-    public enum Status { OUTBOUND, RETURNING, SCOUTED, REINFORCED, ABORTED, DISPERSED, ENGAGING, RAIDED }
-    public enum RaidOutcome { NONE, CANCELLED, REPELLED, DISRUPTED }
+    public enum Status { OUTBOUND, RETURNING, SCOUTED, REINFORCED, ABORTED, DISPERSED, ENGAGING, RAIDED, OCCUPYING, WITHDRAWING }
+    public enum RaidOutcome { NONE, CANCELLED, REPELLED, DISRUPTED, CONQUERED }
     public enum Observation { UNKNOWN, EMPTY, EXTINCT, ALLY, RIVAL }
     public record Mission(UUID id, Region target, Kind kind, Status status, long departed, long due,
                           Observation observation, long observedDay, long intelDay,
@@ -28,14 +28,14 @@ public final class MonsterExpeditions {
                     || (kind == Kind.RAID && (intelDay < 0 || intelDay >= departed || departed - intelDay > 28))
                     || ((raidOutcome == RaidOutcome.NONE || raidOutcome == RaidOutcome.CANCELLED)
                         && (attackerLosses != 0 || defenderLosses != 0 || stockDisrupted != 0))
-                    || (raidOutcome != RaidOutcome.DISRUPTED && stockDisrupted != 0)
-                    || ((raidOutcome == RaidOutcome.DISRUPTED || raidOutcome == RaidOutcome.REPELLED) && observation != Observation.RIVAL))
+                    || (raidOutcome != RaidOutcome.DISRUPTED && raidOutcome != RaidOutcome.CONQUERED && stockDisrupted != 0)
+                    || ((raidOutcome == RaidOutcome.DISRUPTED || raidOutcome == RaidOutcome.REPELLED || raidOutcome == RaidOutcome.CONQUERED) && observation != Observation.RIVAL))
                 throw new IllegalArgumentException("Invalid raid outcome");
             if (departed < 0 || due <= departed || (observation == Observation.UNKNOWN) != (observedDay == -1)
                     || (observedDay != -1 && (observedDay <= departed || observedDay > due)))
                 throw new IllegalArgumentException("Invalid expedition chronology");
         }
-        public boolean active() { return status == Status.OUTBOUND || status == Status.RETURNING || status == Status.ENGAGING; }
+        public boolean active() { return status == Status.OUTBOUND || status == Status.RETURNING || status == Status.ENGAGING || status == Status.OCCUPYING || status == Status.WITHDRAWING; }
         public int survivors() { return (kind == Kind.RAID ? RAID_MEMBERS : MEMBERS) - attackerLosses; }
         Mission transition(Status next, long nextDue, Observation seen, long seenDay) {
             return new Mission(id, target, kind, next, departed, nextDue, seen, seenDay,
@@ -46,6 +46,13 @@ public final class MonsterExpeditions {
     private final NavigableMap<Region, Mission> lastRaids = new TreeMap<>();
     public Optional<Mission> lastRaid(Region home) { return Optional.ofNullable(lastRaids.get(home)); }
     public Optional<Mission> mission(Region home) { return Optional.ofNullable(missions.get(home)); }
+    public Optional<Region> occupier(Region target) {
+        for (Region home : candidates(target,1)) {
+            Mission m = missions.get(home);
+            if (m != null && m.status() == Status.OCCUPYING && m.target().equals(target)) return Optional.of(home);
+        }
+        return Optional.empty();
+    }
     public int away(Region home) { Mission m = missions.get(home); return m != null && m.active() ? m.survivors() : 0; }
     public int traveling() { return missions.values().stream().filter(Mission::active).mapToInt(Mission::survivors).sum(); }
     private static UUID id(Colony c, Region target, Kind kind, long day) {
@@ -67,22 +74,22 @@ public final class MonsterExpeditions {
         var c = state.colony(target).orElse(null);
         if (c == null || c.founded() > day) return Observation.EMPTY;
         if (c.extinct()) return Observation.EXTINCT;
-        return state.strategy(home).orElseThrow().faction().equals(state.strategy(target).orElseThrow().faction()) ? Observation.ALLY : Observation.RIVAL;
+        return state.controller(home).equals(state.controller(target)) ? Observation.ALLY : Observation.RIVAL;
     }
     private boolean needsAid(MonsterSocietyState state, Region home, Region target, long day) {
         var c = state.colony(target).orElse(null);
-        if (c == null || c.founded() >= day || c.extinct() || observe(state, home, target, day) != Observation.ALLY) return false;
+        if (c == null || c.founded() >= day || c.extinct() || state.occupied(home) || state.occupied(target) || observe(state, home, target, day) != Observation.ALLY) return false;
         int alert = state.strategy(target).orElseThrow().alert();
         return c.population() + state.reservedGuardSlots(target) + MEMBERS <= c.species().capacity
                 && (c.guards() < Math.max(3, c.population() / 6) || (alert >= 35 && c.guards() < c.population() / 3));
     }
-    private static boolean raidHostile(MonsterSocietyState state, Colony home, Colony target) {
+    static boolean raidHostile(MonsterSocietyState state, Colony home, Colony target) {
         var own = state.strategy(home.region()).orElseThrow();
         var other = state.strategy(target.region()).orElseThrow();
-        if (home.species() == target.species() || own.faction().equals(other.faction())) return false;
+        if (state.occupied(home.region()) || state.occupied(target.region()) || own.faction().equals(other.faction())) return false;
         if (MonsterDiplomacy.negotiable(home.species(), target.species()))
             return state.relation(own.faction(), other.faction()).map(r -> r.stance() == MonsterDiplomacy.Stance.HOSTILE).orElse(false);
-        return inherentlyHostile(home.species(), target.species()) || other.faction().equals(own.lastRival());
+        return home.species() != target.species() && (inherentlyHostile(home.species(), target.species()) || other.faction().equals(own.lastRival()));
     }
     /** A raid may wait for a later-coordinate target to finish its own ecology. Only adjacent origins can be pending. */
     void resolveIncoming(MonsterSocietyState state, Region target, long day) {
@@ -114,16 +121,23 @@ public final class MonsterExpeditions {
                 int roll = Math.floorMod(Long.hashCode(state.seed() ^ m.id().getLeastSignificantBits() ^ day ^ salt), attack + defense);
                 if (roll < attack) {
                     state.raidGuardLoss(m.target(), day, new UUID(m.id().getMostSignificantBits(), m.id().getLeastSignificantBits() ^ salt));
-                    defenseLost++;
-                } else attackLost++;
+                    state.campaigns().casualties(state,home,1); defenseLost++;
+                } else { state.campaigns().casualties(state,m.target(),1); attackLost++; }
             }
             target = state.colony(m.target()).orElseThrow();
             result = attackLost < 2 && (target.guards() == 0 || defenseLost == 2) ? RaidOutcome.DISRUPTED : RaidOutcome.REPELLED;
-            if (result == RaidOutcome.DISRUPTED) disrupted = state.raidDisruptStock(m.target(), 6);
+            if (result == RaidOutcome.DISRUPTED) {
+                disrupted = state.raidDisruptStock(m.target(), 6);
+                if (target.guards() == 0 && state.presence(m.target()).isEmpty()
+                        && !state.occupied(m.target()) && !state.occupied(home)) {
+                    result = RaidOutcome.CONQUERED;
+                    state.campaigns().victory(home);
+                }
+            }
             state.raidAlert(home, 12 + attackLost * 8);
             state.raidAlert(m.target(), 24 + defenseLost * 8);
         }
-        missions.put(home, new Mission(m.id(), m.target(), Kind.RAID, Status.RETURNING, m.departed(), day + 1,
+        missions.put(home, new Mission(m.id(), m.target(), Kind.RAID, result == RaidOutcome.CONQUERED ? Status.OCCUPYING : Status.RETURNING, m.departed(), day + 1,
                 seen, day, m.intelDay(), result, attackLost, defenseLost, disrupted));
     }
     /** Called once, after this home's daily ecology update. Delivery uses current committed target state. */
@@ -133,6 +147,26 @@ public final class MonsterExpeditions {
         if (m != null && m.active()) {
             if (day < m.due()) return;
             int distance = distance(home, m.target());
+            if (m.status() == Status.OCCUPYING) {
+                Colony occupied = state.colony(m.target()).orElseThrow();
+                // A real garrison stays committed. No offscreen instant return or duplicate home defenders.
+                if (c.extinct() || occupied.extinct() || state.occupied(home) || c.stock() < c.population() + m.survivors()
+                        || occupied.guards() >= m.survivors() * 2 || state.campaigns().ruined(home)) {
+                    missions.put(home,m.transition(Status.WITHDRAWING,day + distance,m.observation(),m.observedDay()));
+                } else {
+                    state.adjustExpeditionRoster(home,0,-m.survivors());
+                    c = state.colony(home).orElseThrow();
+                    // Tribute transfers only compatible surplus after local feeding.
+                    if (resource(c.species()) == resource(occupied.species())) {
+                        int tribute = Math.min(4,Math.min(Math.max(0,occupied.stock()-occupied.population()*2),c.species().stockCapacity()-c.stock()));
+                        if (tribute > 0) {
+                            state.adjustExpeditionRoster(m.target(),0,-tribute); state.adjustExpeditionRoster(home,0,tribute);
+                        }
+                    }
+                    missions.put(home,m.transition(Status.OCCUPYING,day + 1,m.observation(),m.observedDay()));
+                }
+                return;
+            }
             if (m.status() == Status.OUTBOUND) {
                 if (m.kind() == Kind.RAID) {
                     Colony target = state.colony(m.target()).orElse(null);
@@ -148,9 +182,9 @@ public final class MonsterExpeditions {
                 } else {
                     missions.put(home, new Mission(m.id(), m.target(), m.kind(), Status.RETURNING, m.departed(), day + distance, sighting, day));
                 }
-            } else if (m.status() == Status.RETURNING) {
+            } else if (m.status() == Status.RETURNING || m.status() == Status.WITHDRAWING) {
                 Status result;
-                if (c.extinct()) result = Status.DISPERSED;
+                if (c.extinct()) { state.recordDispersal(home,m.survivors(),day); result = Status.DISPERSED; }
                 else {
                     state.adjustExpeditionRoster(home, m.survivors(), 0);
                     result = switch (m.kind()) { case SCOUT -> Status.SCOUTED; case REINFORCE -> Status.ABORTED;
@@ -163,7 +197,7 @@ public final class MonsterExpeditions {
             return;
         }
         // One small group at a time; leave the champion and a home defense reserve behind.
-        if (day % 14 != 3 || day > Long.MAX_VALUE - 4 || c.extinct() || c.stage() < 2 || day - c.founded() < 28
+        if (state.occupied(home) || state.campaigns().ruined(home) || day % 14 != 3 || day > Long.MAX_VALUE - 4 || c.extinct() || c.stage() < 2 || day - c.founded() < 28
                 || c.guards() - state.castes(home).exceptional() < 6 || state.strategy(home).orElseThrow().alert() >= 50) return;
         Region target = null; Kind kind = Kind.REINFORCE;
         for (Region candidate : candidates(home, 2)) {
@@ -228,8 +262,10 @@ public final class MonsterExpeditions {
             if (latest == null || (!latest.equals(report) && report.due() >= latest.departed()))
                 throw new IllegalArgumentException("Invalid raid archive chronology");
         }
+        Set<Region> occupied = new HashSet<>();
         for (var entry : missions.entrySet()) {
             Mission m = entry.getValue();
+            if (m.status() == Status.OCCUPYING && !occupied.add(m.target())) throw new IllegalArgumentException("Duplicate occupation");
             if (m.kind() == Kind.RAID && !m.active() && !m.equals(lastRaids.get(entry.getKey())))
                 throw new IllegalArgumentException("Completed raid is missing its report");
         }
@@ -247,6 +283,8 @@ public final class MonsterExpeditions {
             Mission m = schema >= 6 ? new Mission(uuid, target, kind, status, departed, due, observation, observedDay,
                     in.readLong(), RaidOutcome.valueOf(in.readUTF()), in.readUnsignedByte(), in.readUnsignedByte(), in.readUnsignedByte())
                     : new Mission(uuid, target, kind, status, departed, due, observation, observedDay);
+            if (schema < 9 && (status == Status.OCCUPYING || status == Status.WITHDRAWING || m.raidOutcome() == RaidOutcome.CONQUERED))
+                throw new IllegalArgumentException("Unknown legacy occupation");
             if (schema < 6 && (kind == Kind.RAID || status == Status.ENGAGING || status == Status.RAIDED))
                 throw new IllegalArgumentException("Unknown legacy mission");
             Colony c = state.colony(home).orElseThrow(() -> new IllegalArgumentException("Missing expedition home"));
@@ -265,7 +303,7 @@ public final class MonsterExpeditions {
             if (m.kind() == Kind.RAID) {
                 Colony rival = state.colony(target).orElseThrow(() -> new IllegalArgumentException("Missing raid target"));
                 if (rival.founded() > m.intelDay() || c.founded() >= m.intelDay() || c.stage() < 3
-                        || c.species() == rival.species() || state.strategy(home).orElseThrow().faction().equals(state.strategy(target).orElseThrow().faction()))
+                        || (schema < 9 && c.species() == rival.species()) || state.strategy(home).orElseThrow().faction().equals(state.strategy(target).orElseThrow().faction()))
                     throw new IllegalArgumentException("Invalid raid intelligence or target");
                 if (m.status() == Status.ENGAGING && (rival.lastDay() != m.due() - 1 || target.compareTo(home) <= 0
                         || state.completedDay() != m.due() - 1)) throw new IllegalArgumentException("Invalid pending engagement");
@@ -276,13 +314,15 @@ public final class MonsterExpeditions {
             boolean valid = switch (m.status()) {
                 case OUTBOUND -> m.due() == arrival && m.observation() == Observation.UNKNOWN && !resolvedRaid;
                 case ENGAGING -> raid && m.due() == arrival && m.observation() == Observation.UNKNOWN && !resolvedRaid;
+                case OCCUPYING -> raid && m.raidOutcome() == RaidOutcome.CONQUERED && m.due() > arrival && m.observedDay() == arrival;
+                case WITHDRAWING -> raid && m.raidOutcome() == RaidOutcome.CONQUERED && m.due() > arrival + 1 && m.observedDay() == arrival;
                 case RETURNING -> m.due() == returnDay && m.observedDay() == arrival && (!raid || resolvedRaid);
                 case SCOUTED -> m.kind() == Kind.SCOUT && m.due() == returnDay && m.observedDay() == arrival;
                 case REINFORCED -> m.kind() == Kind.REINFORCE && m.due() == arrival && m.observedDay() == arrival && m.observation() == Observation.ALLY;
                 case ABORTED -> (m.kind() == Kind.REINFORCE || raid && m.raidOutcome() == RaidOutcome.CANCELLED)
                         && m.due() == returnDay && m.observedDay() == arrival;
-                case RAIDED -> resolvedRaid && m.raidOutcome() != RaidOutcome.CANCELLED && m.due() == returnDay && m.observedDay() == arrival;
-                case DISPERSED -> m.due() == returnDay && m.observedDay() == arrival && c.extinct() && (!raid || resolvedRaid);
+                case RAIDED -> resolvedRaid && m.raidOutcome() != RaidOutcome.CANCELLED && (m.raidOutcome() == RaidOutcome.CONQUERED ? m.due() > returnDay : m.due() == returnDay) && m.observedDay() == arrival;
+                case DISPERSED -> (m.raidOutcome() == RaidOutcome.CONQUERED ? m.due() > returnDay : m.due() == returnDay) && m.observedDay() == arrival && c.extinct() && (!raid || resolvedRaid);
             };
             if (!valid || (archive && (!raid || m.active())) || records.putIfAbsent(home, m) != null)
                 throw new IllegalArgumentException("Invalid expedition phase");

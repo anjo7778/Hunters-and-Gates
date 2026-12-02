@@ -32,14 +32,17 @@ COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVI
                  "countries_registered_rankings": "RANKINGS", "countries_overview_wide": "OVERVIEW"}
 REQUIRED |= COUNTRY_PAGES.keys()
 SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "society_academy": "ACADEMY",
-                 "society_association": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
+                 "society_association": "ASSOCIATION", "society_monster_response": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
                  "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
                  "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
 REQUIRED |= SOCIETY_PAGES.keys()
-REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
+FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
+REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
+REQUIRED |= FLAT_DASHBOARDS
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
-             "native_registered_roster_wide", "native_registered_roster_full_size",
+             "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
              "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
 
 
@@ -72,6 +75,15 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    response = result.get("monster_response", {})
+    if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
+        raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")
+    monsters = result.get("monster_society", {})
+    if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
+            or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",
+                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"))
+            or not 0 < monsters.get("saved_health_fraction", 0) < 1):
+        raise ValueError("Missing actual colony models, owner commands, or wounded survivor save/rejoin evidence.")
     if set(result.get("family_native_casts",[]))!=set(GALLERY):
         raise ValueError("Every family ability must cast through the native skill interface.")
     audit=result.get("family_render_audit",{})
@@ -113,7 +125,17 @@ def verify(evidence=EVIDENCE, expected=None):
         if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
             raise ValueError("Client screenshot does not match its recorded hash.")
         width, height = struct.unpack(">II", data[16:24])
-        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) <= 32:
+        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360:
+            raise ValueError("Blank or inconsistent framebuffer capture.")
+        colors = entry.get("sampled_colors")
+        if name in FLAT_DASHBOARDS:
+            cells, rows, columns = (entry.get("dashboard_contrast_"+key) for key in ("cells", "rows", "columns"))
+            if (type(colors) is not int or colors < 5
+                    or any(type(value) is not int for value in (cells, rows, columns))
+                    or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8
+                    or cells > rows * columns or cells < max(rows, columns)):
+                raise ValueError("Blank or inconsistent dashboard framebuffer capture: "+name)
+        elif type(colors) is not int or colors <= 32:
             raise ValueError("Blank or inconsistent framebuffer capture.")
     required_checks = {
         "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -149,6 +171,8 @@ def verify(evidence=EVIDENCE, expected=None):
         "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
         "tablet receives authenticated home records", "refresh tablet home through native control",
         "tablet refresh receives authenticated home records",
+        "compact tablet shows authenticated national identity",
+        "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
         "native tablet shell renders the actual roster",
         "native tablet full-size control retains the original screen",
         "restore framed native tablet using its keyboard shortcut",
@@ -324,6 +348,7 @@ def verify_civic_layouts(screenshots):
         if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
                 or frame.get("desktop_apps") is not desktop or frame.get("framed_app_grid") is not True
                 or frame.get("home_records_loaded") is not True
+                or frame.get("compact_identity_strip") is not (not desktop)
                 or type(frame.get("public_report_count")) is not int or not 0 <= frame["public_report_count"] <= 3
                 or frame.get("construct_kind") != -2):
             raise ValueError("Missing authentic redesigned tablet home: " + name)
@@ -459,7 +484,8 @@ def verify_presentation(presentation, screenshots):
     for name, framed, dimensions in (
             ("native_registered_roster", True, (480, 270)),
             ("native_registered_roster_wide", True, (960, 540)),
-            ("native_registered_roster_full_size", False, (480, 270))):
+            ("native_registered_roster_full_size", False, (480, 270)),
+            ("native_registered_roster_original_default", False, (480, 270))):
         frame = screenshots[name]
         scale = frame.get("native_frame_scale")
         if (frame.get("screen") != "hunter_society_hub" or frame.get("page") != "hunters"

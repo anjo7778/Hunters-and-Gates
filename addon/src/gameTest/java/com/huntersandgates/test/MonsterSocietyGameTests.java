@@ -169,11 +169,11 @@ public final class MonsterSocietyGameTests {
         var state = new MonsterSocietyState(0, 0);
         var a = state.found(new Region(0, 0), Species.GOBLIN, 0);
         var b = state.found(new Region(1, 0), Species.ORC, 0);
-        while (state.completedDay() < 21) state.advance(21, 32);
+        while (state.completedDay() < 35) state.advance(35, 32);
         var relation = state.relation(a.id(), b.id()).orElseThrow();
         helper.assertTrue(relation.stance() == com.huntersandgates.monster.MonsterDiplomacy.Stance.COOPERATIVE
-                && relation.meetings() == 3, "Three real peaceful meetings create cooperation");
-        state.advance(22, 1);
+                && relation.meetings() == 5, "Peaceful meetings earn cooperation after the slower-maturing tribe's initial shortage");
+        state.advance(36, 1);
         var registries = helper.getLevel().registryAccess();
         var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(), registries);
         var restored = MonsterSocietySavedData.load(encoded, registries);
@@ -181,8 +181,15 @@ public final class MonsterSocietyGameTests {
         while (state.completedDay() < 70) state.advance(70, 32);
         while (restored.state().completedDay() < 70) restored.state().advance(70, 1);
         helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Reload cannot repeat faction meetings or supplies");
+        // Real repair spending lowers the reserve; cooperation must pay aid from the other faction's actual surplus.
+        var core = state.settlement(a.region()).orElseThrow();
+        helper.assertTrue(state.damageSettlement(a.region(), core.id(), 1, 70)
+                && restored.state().damageSettlement(a.region(), core.id(), 1, 70), "Equivalent living-core repair need is admitted");
+        while (state.completedDay() < 77) state.advance(77, 32);
+        while (restored.state().completedDay() < 77) restored.state().advance(77, 1);
+        helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Repair and diplomatic aid remain conserved across native NBT reload");
         helper.assertTrue(restored.state().relation(a.id(), b.id()).orElseThrow().suppliesShared() > 0,
-                "Autonomous cooperating factions share existing resources");
+                "Autonomous cooperating factions share existing resources after a real expense");
         helper.succeed();
     }
 

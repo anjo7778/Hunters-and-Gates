@@ -162,6 +162,11 @@ public final class RenderedClientSmoke {
     private double galleryMana;
     private double galleryBaseScale=1;
     private UUID galleryOpponent;
+    private volatile UUID directionalSkull;
+    private int directionalScenario;
+    private float directionalYaw,directionalPitch;
+    private double directionalMana;
+    private boolean directionalTarget;
     // Accessed only by the owning integrated server thread. Keep only the exact
     // native actors created by our explicit fixtures out of background cleanup.
     private final Set<UUID> protectedNativeHunters = new HashSet<>();
@@ -207,7 +212,10 @@ public final class RenderedClientSmoke {
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
-        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
+        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
+            FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
+            com.huntersandgates.client.MonsterRenderAudit.beginFrame();
+        });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
@@ -402,6 +410,7 @@ public final class RenderedClientSmoke {
         waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
         waitTicks("blaster charge and beam render interval", 32);
         serverAction("blaster expires normally", p -> check(constructs(p) == 0, "Blaster outlived its bounded cast"));
+        planSansFacingDirections();
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("first skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 1);
         serverAction("prepare shortcut", p -> { resetPosition(p); refill(p); zBefore = p.getZ(); });
@@ -475,6 +484,7 @@ public final class RenderedClientSmoke {
             waitFor("tablet receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
             action("refresh tablet home through native control", () -> clickWidget("Refresh home"));
             waitFor("tablet refresh receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
+            action("compact tablet shows authenticated national identity", () -> check(mc.screen instanceof HunterTabletScreen tablet&&tablet.hasCompactIdentityStrip(),"Compact identity strip absent"));
             screenCapture("hunter_tablet_home");
             action("resize tablet to wide layout", () -> {
                 mc.options.guiScale().set(1); mc.resizeDisplay();
@@ -486,6 +496,17 @@ public final class RenderedClientSmoke {
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
             action("observe registered ranks in native roster", NativePresentationClientProbe::observeRoster);
+            action("native tablet opens original dashboard without extra transform", () -> {
+                check(NativeTabletShell.attached(mc.screen)&&!NativeTabletShell.framed(mc.screen),"Native dashboard was wrapped by default");
+                check(NativeTabletShell.themedSurfaceCount(mc.screen)==0&&NativeTabletShell.themedLabelCount(mc.screen)==0,"Original dashboard was recolored");
+            });
+            screenCapture("native_registered_roster_original_default");
+            action("optional native frame remains accessible", () -> {
+                var hub=mc.screen;
+                var event=new ScreenEvent.KeyPressed.Pre(hub,org.lwjgl.glfw.GLFW.GLFW_KEY_F,0,org.lwjgl.glfw.GLFW.GLFW_MOD_ALT);
+                NeoForge.EVENT_BUS.post(event);
+                check(event.isCanceled()&&mc.screen==hub&&NativeTabletShell.framed(hub),"Optional frame replaced native screen or failed to open");
+            });
             waitFor("native tablet shell renders the actual roster", () -> NativeTabletShell.hasRenderedFrame(mc.screen));
             screenCapture("native_registered_roster");
             action("native tablet full-size control retains the original screen", () -> {
@@ -593,6 +614,30 @@ public final class RenderedClientSmoke {
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
         if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        for (var species : com.huntersandgates.monster.MonsterSocietyState.Species.values()) {
+            serverAction("prepare monster species gallery " + species.name(),p -> MonsterClientProbe.prepareSpecies(p,species));
+            waitFor("monster species synchronized " + species.name(),MonsterClientProbe::clientReady);
+            waitFor("monster species rendered " + species.name(),MonsterClientProbe::frameReady);
+            screenshot("monster_" + species.name().toLowerCase(java.util.Locale.ROOT),-1);
+        }
+        action("all monster species and living cores rendered",MonsterClientProbe::observeGallery);
+        serverAction("prepare exceptional monster renderer",MonsterClientProbe::prepareExceptional);
+        waitFor("exceptional monster synchronized",MonsterClientProbe::clientReady);
+        waitFor("exceptional monster rendered",MonsterClientProbe::frameReady);
+        screenshot("monster_exceptional",-1);
+        action("exceptional monster native model rendered",MonsterClientProbe::observeExceptionalGallery);
+        serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
+        if (ModList.get().isLoaded("hunter_society")) {
+            serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
+            openSocietyPlan("monster response"); societyPage(SocietyView.Page.ASSOCIATION);
+            action("show actual native monster response card",() -> scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
+            waitTicks("render public monster response card",3);
+            screenCapture("society_monster_response");
+            action("native monster response card rendered",NativeSocietyMonsterClientProbe::shown);
+            action("close monster response page",() -> mc.setScreen(null));
+            serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
+        }
+        serverAction("prepare production monster owner command and persistence fixture",MonsterClientProbe::preparePersistence);
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -612,6 +657,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) NativeSocietyServicesClientProbe.beforeSave(p);
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
+        serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -635,6 +681,7 @@ public final class RenderedClientSmoke {
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
             serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
         }
+        serverAction("monster survivor identity and injury survive actual reconnect",MonsterClientProbe::afterReconnect);
         serverAction("world power settings survive actual reconnect", p -> {
             var snapshot = PowerPolicyServer.snapshot(p);
             check(savedPolicy.equals(snapshot.policy()) && snapshot.revision() >= savedPolicyRevision,
@@ -713,7 +760,7 @@ public final class RenderedClientSmoke {
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
         }
         societyPage(SocietyView.Page.ASSOCIATION);
-        action("register awakened Hunter through Association widget", () -> clickWidget("Register"));
+        action("register awakened Hunter through Association widget", () -> clickSocietyRowAction("license","Register"));
         societyApplied("registration");
         serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
         screenCapture("society_association");
@@ -725,7 +772,7 @@ public final class RenderedClientSmoke {
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
         screenCapture("society_market");
         societyPage(SocietyView.Page.SERVICES);
-        action("review insurance before payment", () -> clickWidget("Review coverage"));
+        action("review insurance before payment", () -> clickSocietyRowAction("insurance","Review coverage"));
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_quote");
@@ -802,9 +849,16 @@ public final class RenderedClientSmoke {
         societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
     }
     private void clickSocietyRowAction(String id, String label) {
-        GuiEventListener entry = (GuiEventListener) ((List<?>) societyList().children()).get(societyRowIndex(id));
-        var widget = widgets(List.of(entry)).stream().filter(w -> w.active && w.getMessage().getString().equals(label)).findFirst().orElseThrow();
-        clickWidget(widget, label);
+        var list=societyList();
+        GuiEventListener entry=(GuiEventListener)((List<?>)list.children()).get(societyRowIndex(id));
+        var widget=widgets(List.of(entry)).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow();
+        check(widget.getX()>=list.getX()&&widget.getRight()<=list.getRight()
+                &&widget.getY()>=list.getY()&&widget.getBottom()<=list.getBottom(),
+                "Society action is clipped by its list: "+label+" widget="+widget.getX()+","+widget.getY()
+                        +".."+widget.getRight()+","+widget.getBottom()+" list="+list.getX()+","+list.getY()
+                        +".."+list.getRight()+","+list.getBottom());
+        clickWidget(widget,label);
+        check(societyScreen().pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
     private void settingsPlan() {
@@ -1325,6 +1379,53 @@ public final class RenderedClientSmoke {
                         .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
     }
 
+    private void planSansFacingDirections(){
+        float[][] cases={{0,0},{90,0},{180,0},{-90,0},{45,-35},{-135,35}};
+        for(int i=0;i<cases.length;i++){
+            final int index=i;final float yaw=cases[i][0],pitch=cases[i][1];final boolean rear=i==2;
+            String name="gaster_aim_"+i;
+            serverAction("independent native directional fixture setup "+name,p->{
+                PowerCombat.clear(p);clearConstructs(p);clearTargets(p);directionalSkull=null;
+                p.connection.teleport(.5,81,.5,yaw,pitch);p.yBodyRot=0;p.setDeltaMovement(Vec3.ZERO);p.fallDistance=0;
+                // Independent paid casts, not resource/cooldown mutation during a cast.
+                refill(p);AbilityCooldowns.clear(p,"huntersgates","gaster_blaster");directionalMana=HunterMana.current(p);
+                if(rear){
+                    spawnTarget(p,-8);var hostile=target(p);hostile.setPos(.5,p.getEyeY()-hostile.getEyeHeight(),-8);
+                    check(NativeHunterAccess.isValidTarget(p,hostile)&&PowerTargets.aimed(p,24)==hostile,"Rear scenario must use an actual native-valid hostile behind retained body heading");
+                }else check(PowerTargets.aimed(p,24)==null,"Directional scenario has no native hostile target");
+            });
+            waitFor("directional view and grounded position synchronize "+name,()->mc.player!=null
+                    &&Math.abs(mc.player.getY()-81)<.05&&Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-yaw))<.1&&Math.abs(mc.player.getXRot()-pitch)<.1);
+            waitFor("preceding directional skull retires "+name,()->{
+                for(var entity:mc.level.entitiesForRendering())if(entity instanceof PowerConstructEntity c&&c.kind()==PowerConstructEntity.BLASTER)return false;return true;
+            });
+            action("arm actual directional framebuffer "+name,()->{
+                mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);
+                directionalScenario=index;directionalYaw=yaw;directionalPitch=pitch;directionalTarget=rear;
+                beginCapture(name,PowerConstructEntity.BLASTER);captureSource="gaster_blaster";captureMinimumAge=rear?24:4;
+            });
+            pressSlot(8,"directional native hotbar input "+name);
+            serverAwait("paid native directional cast "+name,p->{
+                if(!cooldown(p,"gaster_blaster"))return false;
+                var skulls=p.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,p.getBoundingBox().inflate(48),c->c.kind()==PowerConstructEntity.BLASTER&&c.ownedBy(p)&&c.sourceAbility().equals("gaster_blaster"));
+                check(skulls.size()==1&&HunterMana.current(p)<directionalMana,"One genuine native directional cast spends mana and starts cooldown");
+                directionalSkull=skulls.getFirst().getUUID();return true;
+            });
+            waitFor("actual source-pose directional frame saved "+name,()->screenshots.containsKey(name));
+            action("directional frame has exact source UUID and observed pose "+name,()->{
+                var frame=(Map<?,?>)screenshots.get(name);var aim=(Map<?,?>)frame.get("sans_aim");var draw=(Map<?,?>)aim.get("draw");
+                check(directionalSkull.toString().equals(draw.get("entity_uuid"))&&draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,
+                        "Actual renderer muzzle must follow synchronized source ray in the captured frame");
+                check(rear?((Number)frame.get("construct_age")).intValue()>=24&&((Number)aim.get("beam_length")).doubleValue()>0
+                        :((Number)frame.get("construct_age")).intValue()<24,"Rear case captures firing and the five unopposed cases capture charge");
+            });
+        }
+        serverAction("restore ordinary native view after directional cases",p->{PowerCombat.clear(p);clearConstructs(p);clearTargets(p);resetPosition(p);});
+        waitFor("normal native view synchronizes after directional cases",()->mc.player!=null&&Math.abs(mc.player.getYRot())<.1&&Math.abs(mc.player.getXRot())<.1);
+    }
+
+    private static boolean directionalCapture(String name){return name!=null&&name.startsWith("gaster_aim_");}
+
     private void castWithCapture(String id, int visibleSlot, int kind) {
         castWithCapture(id, visibleSlot, kind, id);
     }
@@ -1581,6 +1682,7 @@ public final class RenderedClientSmoke {
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
+        MonsterClientProbe.frame(event.getFrustum());
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -1617,6 +1719,7 @@ public final class RenderedClientSmoke {
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
             }
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBoxForCulling().inflate(1))) {
+                if(directionalCapture(captureName)&&!construct.getUUID().equals(directionalSkull))continue;
                 // Correlate the native NPC capture with the exact construct
                 // observed on the server, not any player cast in the same scene.
                 if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
@@ -1671,7 +1774,12 @@ public final class RenderedClientSmoke {
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
+        if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) return;
         if (captureMinimumAge > frameConstructAge) return;
+        if(directionalCapture(captureName)){
+            if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty())return;
+            if(directionalTarget?frameConstructAge<24||frameGalleryBeamLength<=0:frameConstructAge>=24)return;
+        }
         if (isNpcBeamCapture(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) return;
         if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
@@ -1689,19 +1797,59 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             String name = captureName;
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                // A deliberately limited dashboard palette is not a blank frame.
+                // Use spatial contrast for our opaque, flat screens; preserve
+                // the existing >32-color guard for every world and donor capture.
+                boolean flatDashboard=guiCapture&&!isNativeHubScreen();
                 Set<Integer> colors = new HashSet<>();
-                for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
-                check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
+                int stride=flatDashboard?2:11;
+                int[] minimum=new int[48],maximum=new int[48];
+                java.util.Arrays.fill(minimum,255);
+                for (int y=0;y<image.getHeight();y+=stride) for(int x=0;x<image.getWidth();x+=stride){
+                    int pixel=image.getPixelRGBA(x,y);
+                    colors.add(pixel&0xffffff);
+                    if(flatDashboard){
+                        int luma=(299*(pixel&255)+587*((pixel>>>8)&255)+114*((pixel>>>16)&255))/1000;
+                        int cell=Math.min(5,y*6/image.getHeight())*8+Math.min(7,x*8/image.getWidth());
+                        minimum[cell]=Math.min(minimum[cell],luma);
+                        maximum[cell]=Math.max(maximum[cell],luma);
+                    }
+                }
+                int contrastCells=0,contrastRows=0,contrastColumns=0;
+                for(int i=0;i<48;i++)if(maximum[i]-minimum[i]>=48){
+                    contrastCells++;contrastRows|=1<<(i/8);contrastColumns|=1<<(i%8);
+                }
+                int activeRows=Integer.bitCount(contrastRows),activeColumns=Integer.bitCount(contrastColumns);
+                // Retain the actual failed framebuffer for debugging instead of
+                // losing the only visual evidence when the assertion fails.
                 image.writeToFile(output.resolve(name + ".png"));
+                check(image.getWidth()>=640&&image.getHeight()>=360&&
+                        (flatDashboard?colors.size()>=5&&contrastCells>=6&&activeRows>=2&&activeColumns>=2:colors.size()>32),
+                        "Framebuffer is too small or blank: "+name+" colors="+colors.size()+" contrastCells="+contrastCells
+                                +" rows="+activeRows+" columns="+activeColumns);
                 Map<String, Object> capture = new LinkedHashMap<>();
                 capture.put("filename", name + ".png");
                 capture.put("width", image.getWidth());
                 capture.put("height", image.getHeight());
                 capture.put("sampled_colors", colors.size());
+                if(flatDashboard){
+                    capture.put("dashboard_contrast_cells",contrastCells);
+                    capture.put("dashboard_contrast_rows",activeRows);
+                    capture.put("dashboard_contrast_columns",activeColumns);
+                }
                 if (mc.player != null) capture.put("client_actor_scale", mc.player.getAttributeValue(Attributes.SCALE));
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(directionalCapture(name)){
+                    var draw=SansFacingAudit.current(directionalSkull);
+                    check(draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,"Actual captured typed renderer pose is misaligned: "+draw);
+                    var ray=(List<?>)draw.get("ray");var actual=new Vec3(((Number)ray.get(0)).doubleValue(),((Number)ray.get(1)).doubleValue(),((Number)ray.get(2)).doubleValue());
+                    check(actual.dot(Vec3.directionFromRotation(directionalPitch,directionalYaw))>.9999,"Native cast ray must retain actual player view aim");
+                    capture.put("sans_aim",Map.of("scenario",directionalScenario,"yaw",directionalYaw,"pitch",directionalPitch,
+                            "target_present",directionalTarget,"skull_uuid",directionalSkull.toString(),"beam_length",frameGalleryBeamLength,
+                            "ground_y",mc.player.getY(),"draw",draw));
+                }
                 if(captureSource!=null&&name.startsWith("firing_")){
                     capture.put("source_ability",captureSource);
                     capture.put("beam_length",frameGalleryBeamLength);
@@ -1790,6 +1938,7 @@ public final class RenderedClientSmoke {
                         capture.put("desktop_apps", tablet.hasDesktopApps());
                         capture.put("framed_app_grid", tablet.hasFramedAppGrid());
                         capture.put("home_records_loaded", tablet.hasLiveHomeRecords());
+                        capture.put("compact_identity_strip", tablet.hasCompactIdentityStrip());
                         capture.put("public_report_count", tablet.publicReportCount());
                         capture.put("gui_width", tablet.width);
                         capture.put("gui_height", tablet.height);
@@ -1890,6 +2039,8 @@ public final class RenderedClientSmoke {
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
+            evidence.put("monster_society",MonsterClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

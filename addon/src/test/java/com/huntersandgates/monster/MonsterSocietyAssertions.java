@@ -20,6 +20,30 @@ public final class MonsterSocietyAssertions {
         }
         return state;
     }
+    private static int indexOf(byte[] bytes,byte[] pattern) {
+        outer: for (int i=0;i<=bytes.length-pattern.length;i++) {
+            for (int j=0;j<pattern.length;j++) if (bytes[i+j]!=pattern[j]) continue outer;
+            return i;
+        }
+        throw new AssertionError("Expected encoded field not found");
+    }
+    private static byte[] uuidBytes(java.util.UUID id) { return java.nio.ByteBuffer.allocate(16).putLong(id.getMostSignificantBits()).putLong(id.getLeastSignificantBits()).array(); }
+    private static void corruptUuid(byte[] bytes,java.util.UUID id) { bytes[indexOf(bytes,uuidBytes(id))] ^= 1; }
+    private static void corruptEliteDay(byte[] bytes,Elite elite,boolean fallen,long value) {
+        int index = indexOf(bytes,uuidBytes(elite.id()))+16;
+        try (var in = new java.io.DataInputStream(new java.io.ByteArrayInputStream(bytes,index,bytes.length-index))) {
+            in.readUTF(); int dayOffset = bytes.length-in.available()+(fallen ? Long.BYTES : 0);
+            java.nio.ByteBuffer.wrap(bytes).putLong(dayOffset,value);
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
+    private static int firstAlertOffset(byte[] bytes) {
+        try (var in = new java.io.DataInputStream(new java.io.ByteArrayInputStream(bytes))) {
+            in.readInt(); in.readLong(); in.readLong(); if (in.readBoolean()) { in.readInt(); in.readInt(); }
+            if (in.readInt()<1) throw new AssertionError("No colony to corrupt");
+            in.readInt(); in.readInt(); in.readUTF();
+            in.skipNBytes(16+8+8+7*4+16); return bytes.length-in.available();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
     public static void ecologyAndPersistence() {
         var origin = new Region(0, 0);
         var a = new MonsterSocietyState(19, 0);
@@ -53,7 +77,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 9;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 10;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -99,7 +123,7 @@ public final class MonsterSocietyAssertions {
         var original = migrated.colony(west).orElseThrow();
         check(original.population() == 9 && original.stock() == 24 && migrated.strategy(west).orElseThrow().faction().equals(original.id()), "Legacy colony retained without invented lineage");
         check(MonsterSocietyState.decode(migrated.encode()).colony(west).orElseThrow().equals(original), "Migrated record round-trip");
-        byte[] invalid = migrated.encode(); invalid[invalid.length - 58] = 127; // alert high byte (no rival)
+        byte[] invalid = migrated.encode(); invalid[firstAlertOffset(invalid)] = 127; // explicit alert field, independent of appended ledgers
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] legacyCheckpoint(long seed) {
@@ -163,7 +187,7 @@ public final class MonsterSocietyAssertions {
         check(fallen.elite(region).orElseThrow().id().equals(original.id()) && fallen.elite(region).orElseThrow().fallen() == 63, "Death keeps the historical identity");
         var later = run(fallen, 90, 32, true);
         check(later.elite(region).orElseThrow().equals(fallen.elite(region).orElseThrow()), "Dead exceptional monster never respawns");
-        byte[] invalid = later.encode(); invalid[invalid.length - 29] = 127;
+        byte[] invalid = later.encode(); corruptEliteDay(invalid,original,true,9999);
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] eliteFixture(long seed, boolean starving) {
@@ -217,7 +241,7 @@ public final class MonsterSocietyAssertions {
                 check(!history.getLast().id().equals(prior.id()) && history.getLast().emerged() == 77, "Successor is a new identity");
                 check(candidate.castes(west).exceptional() == 1 && candidate.colony(west).orElseThrow().population() == 22, "One existing guard promoted");
                 check(Arrays.equals(candidate.encode(), MonsterSocietyState.decode(candidate.encode()).encode()), "History round-trip");
-                byte[] invalid = candidate.encode(); invalid[invalid.length - 37] = 70;
+                byte[] invalid = candidate.encode(); corruptEliteDay(invalid,history.getLast(),false,70);
                 byte[] corrupt = invalid; rejects(() -> MonsterSocietyState.decode(corrupt));
                 successor = candidate;
             }
@@ -233,7 +257,7 @@ public final class MonsterSocietyAssertions {
     private static void writeFixtureColony(java.io.DataOutputStream out, Colony c, long lastDay, int workers, int guards, int stock, int habitat, java.util.UUID faction) throws java.io.IOException {
         out.writeInt(c.region().x()); out.writeInt(c.region().z()); out.writeUTF(c.species().name());
         out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
-        out.writeLong(0); out.writeLong(lastDay); out.writeInt(1); out.writeInt(workers); out.writeInt(guards); out.writeInt(0);
+        out.writeLong(0); out.writeLong(lastDay); out.writeInt(c.leaders()); out.writeInt(workers); out.writeInt(guards); out.writeInt(0);
         out.writeInt(stock); out.writeInt(habitat); out.writeInt(120);
         out.writeLong(faction.getMostSignificantBits()); out.writeLong(faction.getLeastSignificantBits());
         out.writeInt(0); out.writeLong(0); out.writeLong(0); out.writeLong(-1); out.writeBoolean(false);
@@ -329,7 +353,7 @@ public final class MonsterSocietyAssertions {
         scout = run(scout, 33, 1, true);
         check(scout.expedition(home).orElseThrow().status() == MonsterExpeditions.Status.SCOUTED && scout.travelingGuards() == 0
                 && scout.colony(home).orElseThrow().guards() == 8, "Scouts return to the existing roster");
-        byte[] invalid = scout.encode(); invalid[invalid.length - 21] = 127;
+        byte[] invalid = scout.encode(); corruptUuid(invalid,scouting.id());
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] expeditionFixture(boolean allied, boolean starving) {
@@ -379,7 +403,7 @@ public final class MonsterSocietyAssertions {
         check(completed.equals(state.expedition(home).orElseThrow()) && completed.status() == MonsterExpeditions.Status.RAIDED, "Completed operation archived");
         var retained = run(state, 50, 1, true);
         check(retained.lastRaid(home).orElseThrow().equals(completed), "Archive survives later days and reloads");
-        byte[] invalid = retained.encode(); invalid[invalid.length - 21] = 127;
+        byte[] invalid = retained.encode(); corruptUuid(invalid,completed.id());
         rejects(() -> MonsterSocietyState.decode(invalid));
 
         var strong = run(MonsterSocietyState.decode(raidFixture(1, 1, 16, false, false)), 45, 32, false);
@@ -394,8 +418,9 @@ public final class MonsterSocietyAssertions {
         var priorTarget = reverse.colony(west).orElseThrow();
         reverse.advance(46, 1); // home resolves the raid immediately against the updated target
         var western = reverse.expedition(home).orElseThrow();
-        check(western.status() == MonsterExpeditions.Status.RETURNING && western.raidOutcome() == MonsterExpeditions.RaidOutcome.DISRUPTED,
-                "Earlier-coordinate target can also be attacked");
+        check((western.status() == MonsterExpeditions.Status.RETURNING && western.raidOutcome() == MonsterExpeditions.RaidOutcome.DISRUPTED)
+                        || (western.status() == MonsterExpeditions.Status.OCCUPYING && western.raidOutcome() == MonsterExpeditions.RaidOutcome.CONQUERED),
+                "Earlier-coordinate target can also be attacked or occupied after losing every defender");
         var damaged = reverse.colony(west).orElseThrow();
         check(priorTarget.stock() - damaged.stock() == western.stockDisrupted()
                 && priorTarget.guards() - damaged.guards() == western.defenderLosses(), "Exact defender stock and guard debit");
@@ -411,7 +436,7 @@ public final class MonsterSocietyAssertions {
         boolean eliteFell = false;
         for (int seed = 0; seed < 32 && !eliteFell; seed++) {
             var guard = run(MonsterSocietyState.decode(raidFixture(seed, 1, 1, true, true)), 47, 1, true);
-            var report = guard.lastRaid(home).orElseThrow();
+            var report = guard.lastRaid(home).orElseGet(() -> guard.expedition(home).orElseThrow());
             if (report.defenderLosses() == 1) {
                 var champion = guard.elite(east).orElseThrow();
                 check(!champion.alive() && champion.fallen() == 46 && guard.castes(east).exceptional() == 0, "Raid casualty preserves actual exceptional death identity");
@@ -444,6 +469,7 @@ public final class MonsterSocietyAssertions {
         } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
     }
     private static void writeRaidTarget(java.io.DataOutputStream out, Colony c, long day, int guards, boolean elite) throws java.io.IOException {
+        if (guards == 0) c = new Colony(c.id(),c.region(),c.species(),c.founded(),c.lastDay(),0,0,0,0,0,0,0);
         writeFixtureColony(out,c,day,guards == 0 ? 0 : 12,guards,guards == 0 ? 0 : 240,guards == 0 ? 0 : 384,c.id());
         out.writeByte(elite ? 1 : 0);
         if (elite) {
@@ -459,14 +485,18 @@ public final class MonsterSocietyAssertions {
         var b = state.found(east, Species.ORC, 0);
         var distant = state.found(new Region(100,100), Species.ORC, 0);
         var copy = MonsterSocietyState.decode(state.encode());
-        state = run(state, 21, 32, false);
+        state = run(state, 35, 32, false);
         var treaty = state.relation(a.id(), b.id()).orElseThrow();
-        check(treaty.stance() == MonsterDiplomacy.Stance.COOPERATIVE && treaty.meetings() == 3, "Three peaceful meetings build cooperation");
+        check(treaty.stance() == MonsterDiplomacy.Stance.COOPERATIVE && treaty.meetings() == 5, "Peaceful meetings rebuild trust after the slower maturing tribe's initial shortage");
         check(state.relation(b.id(),a.id()).orElseThrow().equals(treaty) && state.relation(a.id(),distant.id()).isEmpty(), "Symmetric local relations, not global alliances");
         check(!state.strategy(west).orElseThrow().faction().equals(state.strategy(east).orElseThrow().faction()), "Cooperation does not merge independent factions");
         state = run(state, 70, 32, false); copy = run(copy, 70, 1, true);
         check(Arrays.equals(state.encode(),copy.encode()), "Diplomacy is deterministic across interrupted work");
-        check(state.relation(a.id(), b.id()).orElseThrow().suppliesShared() > 0, "Natural cross-faction aid transfers actual resources");
+        // The new species maturation costs delay early surplus; a real subsequent shortage requests conserved aid.
+        var needingAid = state.colony(west).orElseThrow();
+        state.adjustExpeditionRoster(west,0,-Math.max(0,needingAid.stock()-needingAid.population()));
+        state = run(state,77,32,false);
+        check(state.relation(a.id(), b.id()).orElseThrow().suppliesShared() > 0, "Cooperative cross-faction aid transfers actual resources");
         check(state.strategy(west).orElseThrow().contacts() == 0 && state.lastRaid(west).isEmpty(), "Cooperating factions do not fight each other");
         var scarce = MonsterSocietyState.decode(diplomacyFixture(false));
         var scarceA = scarce.colony(west).orElseThrow(); var scarceB = scarce.colony(east).orElseThrow();
@@ -488,7 +518,10 @@ public final class MonsterSocietyAssertions {
         int moved = supply.shareSupplies(donor,recipient);
         check(moved == 12 && supply.colony(west).orElseThrow().stock() == donor.stock()-moved
                 && supply.colony(east).orElseThrow().stock() == recipient.stock()+moved, "Cross-species compatible food transfer is conserved");
-        byte[] invalid = state.encode(); invalid[invalid.length - 24] = 127;
+        byte[] invalid = state.encode();
+        var relationKey = java.nio.ByteBuffer.allocate(32).putLong(treaty.first().getMostSignificantBits()).putLong(treaty.first().getLeastSignificantBits())
+                .putLong(treaty.second().getMostSignificantBits()).putLong(treaty.second().getLeastSignificantBits()).array();
+        java.nio.ByteBuffer.wrap(invalid).putInt(indexOf(invalid,relationKey)+32,127);
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] diplomacyFixture(boolean four) {
@@ -557,7 +590,7 @@ public final class MonsterSocietyAssertions {
         for (int i=0;i<MonsterPresences.MAX_ACTIVE;i++) check(cap.reservePresence(new Region(i,0)).isPresent(), "Projection capacity");
         check(cap.reservePresence(new Region(MonsterPresences.MAX_ACTIVE,0)).isEmpty(), "World-wide projection cap");
         check(MonsterSocietyState.decode(cap.encode()).physicalGuards() == MonsterPresences.MAX_ACTIVE, "Maximum active leases round-trip");
-        byte[] invalid = cap.encode(); invalid[invalid.length-1] = 127;
+        byte[] invalid = cap.encode(); corruptUuid(invalid,cap.presence(home).orElseThrow().id());
         rejects(() -> MonsterSocietyState.decode(invalid));
         check(MonsterPresences.profile(Species.ORC,MonsterPresences.Role.DEFENDER).health() > MonsterPresences.profile(Species.GOBLIN,MonsterPresences.Role.SCOUT).health(), "Species and roles affect provisional physical capabilities");
     }

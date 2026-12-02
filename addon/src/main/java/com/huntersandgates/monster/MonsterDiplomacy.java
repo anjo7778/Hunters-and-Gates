@@ -25,7 +25,10 @@ public final class MonsterDiplomacy {
     }
     private final NavigableMap<Pair, Relation> relations = new TreeMap<>();
     public static boolean negotiable(Species a, Species b) {
-        return (a == Species.GOBLIN || a == Species.ORC) && (b == Species.GOBLIN || b == Species.ORC);
+        return sapient(a) && sapient(b);
+    }
+    private static boolean sapient(Species s) {
+        return s == Species.GOBLIN || s == Species.ORC || s == Species.DRAGON || s == Species.DEMON;
     }
     public Optional<Relation> relation(UUID a, UUID b) { return Optional.ofNullable(relations.get(Pair.of(a,b))); }
     public int size() { return relations.size(); }
@@ -43,7 +46,7 @@ public final class MonsterDiplomacy {
         if (prior == null && relations.size() >= MAX_RELATIONS) return null;
         int trust = prior == null ? 0 : prior.trust;
         boolean scarcity = a.stock() < a.population() * 2 || b.stock() < b.population() * 2;
-        int shared = prior != null && prior.stance() == Stance.COOPERATIVE && scarcity ? state.shareSupplies(a,b) : 0;
+        int shared = prior != null && prior.stance() == Stance.COOPERATIVE && scarcity && resource(a.species()) == resource(b.species()) ? state.shareSupplies(a,b) : 0;
         int change = !scarcity || shared > 0 ? 1 : -1;
         Relation next = new Relation(key.first, key.second, Math.max(-6, Math.min(6, trust + change)),
                 prior == null ? day : prior.firstDay, day, prior == null ? 1 : prior.meetings + 1,

@@ -30,6 +30,10 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "catalog_sha256":client.CATALOG_SHA,
+            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True},
+            "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
+                "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
+                "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1} for key in client.GALLERY},
@@ -66,6 +70,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
                 "tablet receives authenticated home records", "refresh tablet home through native control",
                 "tablet refresh receives authenticated home records",
+                "compact tablet shows authenticated national identity",
+                "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
                 "native tablet shell renders the actual roster",
                 "native tablet full-size control retains the original screen",
                 "restore framed native tablet using its keyboard shortcut",
@@ -154,6 +160,9 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+            if name in client.FLAT_DASHBOARDS:
+                self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
+                    "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
         for key in client.BEAMS:
             ability=client.GALLERY[key]
             step=next(s for s in ability["operators"] if s["type"]=="beam")
@@ -191,7 +200,7 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
             self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
                 "construct_kind": -2, "desktop_apps": desktop, "framed_app_grid": True,
-                "home_records_loaded": True, "public_report_count": 0,
+                "home_records_loaded": True, "public_report_count": 0, "compact_identity_strip": not desktop,
                 "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,
@@ -209,7 +218,8 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, framed, width, height, scale in (
                 ("native_registered_roster", True, 480, 270, 222/270),
                 ("native_registered_roster_wide", True, 960, 540, 492/540),
-                ("native_registered_roster_full_size", False, 480, 270, 1.0)):
+                ("native_registered_roster_full_size", False, 480, 270, 1.0),
+                ("native_registered_roster_original_default", False, 480, 270, 1.0)):
             self.result["screenshots"][name].update({"screen": "hunter_society_hub", "construct_kind": -2,
                 "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"],
                 "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height,
@@ -234,6 +244,9 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, field, value in (
                 ("native_registered_roster", "native_theme_surfaces", 0),
                 ("native_registered_roster_full_size", "native_theme_labels", 1),
+                ("native_registered_roster_original_default", "native_frame_drawn", True),
+                ("native_registered_roster_original_default", "native_frame_scale", .9),
+                ("hunter_tablet_home", "compact_identity_strip", False),
                 ("native_tab_market", "native_theme_surfaces", -1),
                 ("native_tab_rankings", "page", "market")):
             self.result = deepcopy(good)
@@ -253,6 +266,21 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
+            client.verify(self.evidence, "abc123")
+
+    def test_monsters_require_actual_models_owner_commands_and_wounded_rejoin(self):
+        original = deepcopy(self.result)
+        for field in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command", "owner_projection_command",
+                      "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"):
+            self.result = deepcopy(original)
+            self.result["monster_society"][field] = False
+            self.save()
+            with self.assertRaises(ValueError):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["monster_society"]["rendered_species"] = ["GOBLIN"]
+        self.save()
+        with self.assertRaises(ValueError):
             client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):
@@ -287,6 +315,25 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError,"firing-stage beam frame"):
                 client.verify(self.evidence,"abc123")
+
+    def test_flat_dashboard_uses_spatial_contrast_not_world_color_count(self):
+        good=deepcopy(self.result)
+        self.result["screenshots"]["settings_creation"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        for field,value in (("sampled_colors",1),("dashboard_contrast_cells",1),
+                            ("dashboard_contrast_rows",1),("dashboard_contrast_columns",1),
+                            ("dashboard_contrast_cells",49),("dashboard_contrast_rows",True)):
+            self.result=deepcopy(good)
+            self.result["screenshots"]["settings_creation"][field]=value
+            self.save()
+            with self.subTest(field=field,value=value),self.assertRaisesRegex(ValueError,"dashboard framebuffer"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(good)
+        self.result["screenshots"]["gaster_blaster"]["sampled_colors"]=8
+        self.save()
+        with self.assertRaisesRegex(ValueError,"framebuffer"):
+            client.verify(self.evidence,"abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):
         path = self.evidence / "gaster_blaster.png"

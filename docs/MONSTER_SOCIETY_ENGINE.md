@@ -1,4 +1,189 @@
-# Monster Society Engine — experimental ecology foundation
+# Monster Society Engine
+
+## Current implementation — Revision 9
+
+The engine connects native gate escapes, persistent ecology, physical colony
+representatives, faction strategy and native Hunter Society response. Native
+Hunter Society continues to own Hunters, team selection, combat injuries,
+operation records and rewards. The implementation uses the existing pinned
+Minecraft 1.21.1 / NeoForge pack and independently authored code and geometry.
+
+### Runtime flow
+
+1. The pinned native gate-break manager tags an actually spawned escaped mob.
+   The engine records that exact incident and creature UUID. Chunk unload and
+   an entity disappearing from the local scan are not deaths.
+2. A healthy, idle, loaded survivor may enter the colony census after two world
+   days, with no nearby player, mount, leash or combat target. The transfer
+   adds exactly one existing creature. Its original UUID becomes a persistent
+   tombstone before the native body is retired; stale transferred or confirmed
+   dead originals are rejected during entity admission. Damaged originals remain
+   native bodies.
+3. Population growth spends finite resources. Species have different maturation,
+   reproduction costs and cadence. Lone biological survivors can forage but
+   cannot invent breeding partners. Undead and demons recruit only from actual
+   opposing casualties and paid supplies. A loaded 3×3 terrain survey can replace
+   the initial seed-derived habitat estimate.
+4. Earned development creates a living colony core. Nearby players can encounter
+   that core and conserved sentries, with separate models for all eight species,
+   local patrol, melee, species abilities, visible threat sharing and low-health
+   retreat. Native combat samples from the actual transferred creatures determine
+   automatic bodies' base attributes; no extra gate-rank power curve is invented.
+   Sources that implement attacks in custom procedures and expose a zero attack
+   attribute use the existing species/role damage profile instead of becoming
+   harmless. Positive native damage samples retain their measured scaling.
+5. A mature colony can promote an existing guard into a rare exceptional
+   individual. That identity can be physically encountered, wounded, released,
+   killed and succeeded. Projection never leaves a second copy in the home roster.
+6. Factions scout, reinforce, negotiate, share compatible resources, raid and
+   occupy territory. A conquering expedition's surviving guards become its
+   garrison; supplies and tribute are debited and credited in the same simulation.
+   Founder identity remains immutable while territorial control can change.
+7. Actual sightings and native response activity reveal reports to the
+   Association. Its public cards use witnessed territory, confirmed casualties
+   and actual deployed Hunter identities. Hidden colony population is diagnostic
+   data, not public intelligence.
+8. The original native response manager remains responsible for fighting and
+   settling its incident. Its target set includes loaded descendants beyond the
+   original local scan. Lawful additional guild members can reinforce SS+
+   responses. Original and expanded destinations both respect country policy.
+9. Crisis phases follow recorded events and current managed threats: breach,
+   infestation, evacuation advisory, regional disaster, containment, reclamation,
+   recovery and resolution. Population loss can produce containment; renewed
+   pressure can break it. Clearance requires the tracked native sources and all
+   linked colonies, travelers and physical leases to be clear. A native response
+   acknowledgement and a three-day recovery watch precede final resolution.
+
+### Physical and strategic ownership
+
+A living core is the colony's existing leader. Accepted native damage is saved
+as integrity, including fractional damage when a native source has much greater
+health than the strategic scale. Repairs spend real colony supplies. Destroying
+that core kills exactly the leader. Surviving residents are recorded as diaspora,
+with faction, species, carried supplies and any exceptional survivor preserved.
+Active sentries and expedition members remain accounted for until settlement.
+Departure is not reported as a monster kill.
+
+Ordinary sentry wounds and identity persist across release and actual world
+rejoin. Exceptional sentries keep a separate injury profile keyed to the real
+exceptional identity. A new lease UUID rejects stale callbacks. Paid offscreen
+healing applies only when the survivor is at home. Active combat prevents routine
+observer/age retirement from making a fighting representative disappear.
+
+The local model is intentionally bounded: one sentry and one living core per
+represented colony, at most 16 sentries and 16 cores worldwide. Occupying armies,
+workers and young remain simulated cohorts. Diaspora is a preserved departure
+ledger: those survivors leave the managed territory census; this revision does
+not physically migrate or resettle them. Nests and settlements are living entity
+models with collisions and damage, rather than arbitrary block stamping over
+player builds.
+
+Native Hunter operation rewards, injuries and reputation remain owned by Hunter
+Society. First-party colony sentries and cores add no item or XP drops. Native
+survivor transfer preserves census and combat attributes, not the original
+concrete entity class's loot table or equipment. Untransferred original monsters
+continue to use their native combat and drop hooks.
+
+### City and history integration
+
+Detected incidents and witnessed expansion areas are sent to the existing
+`CityLifeService.observedGateBreak` / `resolvedGateBreak` interface when the city
+lane is installed. That owner handles civilians, emergency workers, shelters,
+road closures and recovery. The optional adapter does not invent civilian
+counts, teleport residents or claim that buildings were reconstructed. Without
+that lane, the Association still issues actual threat reports and evacuation
+advisories; physical civilian evacuation is a dependency, not a second simulated
+city system in this branch.
+
+The adapter verifies the city's saved acknowledgement and retries a silent
+callback when city infrastructure is not ready. A real clearance followed by
+new escapes gets a persisted evacuation episode, with prior episodes closed
+before the new one opens; containment setbacks retain the current episode.
+
+Each incident retains a bounded factual event history and stable event IDs for
+history/news integration. Sequence records ingestion order; a delayed ecological
+fact retains its original world day. External observations have a saved clock
+watermark so catch-up work cannot retrospectively reinterpret a newer native
+response. Debug-founded colonies never acquire fabricated native provenance.
+
+### Commands and normal play
+
+Normal ecological origins come from native gate escapes. Integrated-world-owner
+commands remain available for controlled diagnostics:
+
+- `/hgmobs status` — census, local factions, missions, exceptional history,
+  gate-backed crisis state and displaced survivors.
+- `/hgmobs found <species>` — explicit nine-member diagnostic colony. Species:
+  `insectoid`, `goblin`, `orc`, `undead`, `dragon`, `fungal`, `demon`, `beast`.
+- `/hgmobs project` — physically reserve an existing local guard.
+- `/hgmobs core` — show the existing developed local living core.
+
+Debug colonies do not become public gate incidents. There are no new natural
+spawn placements or automatic fantasy overworld spawns without a verified gate
+origin. Physical projection is disabled on Peaceful. Runtime terrain reads use
+loaded chunks and bounded collision checks; production does not purchase chunk
+tickets for colonies or responses.
+
+### Persistence and capacity
+
+Inner checkpoint schema 9 reads schemas 1–8. The outer SavedData envelope remains
+schema 1. Unknown, invalid or foreign-seed state is preserved read-only. The file
+stores the partial daily cursor, census, diplomacy, expeditions, occupations,
+exceptional history, injuries, core damage, terrain surveys, diaspora, native
+source identities, observed areas and crisis history together.
+
+| Limit | Value |
+|---|---:|
+| Colony regions | 1,024 |
+| Region width | 256 blocks |
+| Daily scheduler visits per server tick | 16 |
+| Physical sentries / living cores | 16 / 16 |
+| New physical admissions per sweep | 2 every 40 ticks |
+| Faction relations | 2,048 |
+| Exceptional historical generations per colony | 4 |
+| Native breach incidents | 128 |
+| Retained original native creature identities | 2,048 total; 128 per incident |
+| Confirmed casualty identities | 2,048 |
+| Retained crisis events | 24 per incident |
+| Saved response identities | 32 per incident |
+| Native coalition roster cap | 24 |
+| Checkpoint byte ceiling | 4,000,000 |
+
+A saturated simultaneous-history fixture demonstrated that the former 1 MB
+ceiling was insufficient. The new ceiling covers that case without silently
+truncating creature identities or event tombstones. Full ledgers decline new
+admissions rather than overwrite historical ownership. This is ordinary Minecraft
+SavedData durability, not cross-file crash atomicity.
+
+### Verification record
+
+Revision 8 passed its build, native GameTests, optional-Hunter-Society-absent
+run, rendered client smoke and compatibility workflow. Revision 9 adds focused
+coverage for conserved conquest and withdrawal, exact native survivor transfer,
+physical exceptional death, core collapse and survivor accounting, strict
+malformed-field rejection, maximum simultaneous histories, delayed factual
+history, stale source rejection, actual retreat movement, native coalition and
+clearance ownership, all species renderers, public Association cards and a real
+save/disconnect/rejoin of an injured production sentry.
+
+The saturated schema-9 fixture round-trips 1,425,470 bytes, below the 4 MB ceiling.
+The 360-day / 1,024-region simulation fixture retained 30,182 managed members in
+a 349,556-byte checkpoint before adding the fixed-size civil episode field.
+These are bounded Java simulation measurements, not Minecraft FPS or a human
+acceptance playtest.
+
+[PR #39](https://github.com/anjo7778/Hunters-and-Gates/pull/39) records candidate
+commits, exact run totals, completed CI results and rendered evidence. Its required
+workflows build the full pinned pack, run native GameTests with and without the
+optional Hunter Society dependency, and verify actual rendered client frames and
+world save/disconnect/rejoin.
+
+## Historical implementation notes
+
+The following sections record earlier iterations and their limitations at the
+time. The current behavior and limits are described above.
+
+# Revision 1 — experimental ecology foundation
 
 Status: first-party Phase 6.8 prototype; not a release or a physical invasion.
 This branch does not require any of the six reference mods, copy their source

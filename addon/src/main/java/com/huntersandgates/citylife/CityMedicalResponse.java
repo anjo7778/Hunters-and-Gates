@@ -326,8 +326,11 @@ public final class CityMedicalResponse {
     /** Real local approach and mount. The native automobile must wait for this exact body. */
     public static boolean boardDispatchCrew(ServerLevel level,TransportState.Trip ticket,Entity vehicle){
         if(ticket.clinician()==null)return true;
-        if(!crewEligible(level,ticket))return false;
         var body=crewBody(level,ticket);
+        // Once the actual crew is seated on the hospital-bound leg, injury or
+        // a changed duty must not strand the patient and worker away from care.
+        if(!ticket.dispatching()&&assignedCrew(ticket,body)&&body.getVehicle()==vehicle)return true;
+        if(!crewEligible(level,ticket))return false;
         var tags=body.getPersistentData();
         if(!tags.hasUUID(CREW_TRIP)||!ticket.id().equals(tags.getUUID(CREW_TRIP))){
             tags.putUUID(CREW_TRIP,ticket.id());tags.remove(ATTENDED);
@@ -366,12 +369,19 @@ public final class CityMedicalResponse {
     /** During pickup, the actual clinician must reach and inspect the actual patient.
      * This acknowledges attendance only; it does not heal or take a treatment payment. */
     static boolean tickDispatchCrew(ServerLevel level,CityLifeState city,CityLifeState.Civilian worker,Villager body){
+        // Unrelated civilians never scan the native trip ledger in the physical tick.
+        if(!body.getPersistentData().hasUUID(CREW_TRIP))return false;
         var transit=TransportService.state(level.getServer());
         var trip=transit==null?null:transit.activeMedicalCrew(worker.id());
         if(trip==null){
-            if(body.getPersistentData().hasUUID(CREW_TRIP)&&!body.isPassenger()){
-                body.getPersistentData().remove(CREW_TRIP);body.getPersistentData().remove(ATTENDED);
-                body.setNoAi(false);body.getNavigation().stop();
+            if(!body.isPassenger()){
+                var old=transit==null?null:transit.trip(body.getPersistentData().getUUID(CREW_TRIP));
+                if(old!=null&&old.terminal()&&worker.id().equals(old.clinician()))
+                    releaseDispatchCrew(level.getServer(),old,old.status()==TransportState.Status.ARRIVED);
+                else{
+                    body.getPersistentData().remove(CREW_TRIP);body.getPersistentData().remove(ATTENDED);
+                    body.setNoAi(false);body.getNavigation().stop();
+                }
             }
             return false;
         }
@@ -451,9 +461,18 @@ public final class CityMedicalResponse {
     }
     /** A real incident always wins; ordinary routine scheduling pauses only this on-duty worker. */
     static boolean reserved(MinecraftServer server,CityLifeState state,CityLifeState.Civilian worker){
-        var transit=TransportService.state(server);
-        if(transit!=null&&transit.activeMedicalCrew(worker.id())!=null)return true;
         var active=ACTIVE.get(server);
+        // Only medical staff (or an existing crew-tagged body whose job
+        // changed during dispatch) need the reservation lookup.
+        boolean clinician=worker.job()==CityLifeState.Job.DOCTOR||worker.job()==CityLifeState.Job.NURSE;
+        if(!clinician){
+            var existing=CityLifeService.transitBody(server.overworld(),worker.id());
+            clinician=existing!=null&&existing.getPersistentData().hasUUID(CREW_TRIP);
+        }
+        if(clinician){
+            var transit=TransportService.state(server);
+            if(transit!=null&&transit.activeMedicalCrew(worker.id())!=null)return true;
+        }
         if(active==null||active.isEmpty()||worker.trip()!=null)return false;
         for(var r:active.values()){
             if(!r.quote().medic().equals(worker.id()))continue;

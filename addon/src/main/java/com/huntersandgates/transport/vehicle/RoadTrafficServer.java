@@ -582,7 +582,12 @@ public final class RoadTrafficServer {
         if (v == null) return;
         // Natural chunk unloading keeps the native entity authoritative. It is never respawned as a second view.
         boolean destroyed = entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy();
-        if(destroyed)for(Trip trip:state.passengers(v.id()))state.dematerialize(trip.id(),v.id(),TransportService.clock(level.getServer()));
+        if(destroyed)for(Trip trip:state.passengers(v.id())){
+            if(!state.dematerialize(trip.id(),v.id(),TransportService.clock(level.getServer())))continue;
+            // An actual destroyed staffed ambulance cannot retain a reusable
+            // pickup or wait forever for a body that no longer exists.
+            if(trip.medicalDispatch())TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());
+        }
         state.captureVehicle(v.id(), destroyed ? "" : AutomobilityAdapter.capture(auto).toString(), v.odometer(),
                 entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() ? 0 : v.condition(),
                 entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() ? VehicleStatus.WRECKED : v.status());

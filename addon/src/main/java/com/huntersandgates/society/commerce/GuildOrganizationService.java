@@ -57,7 +57,9 @@ public final class GuildOrganizationService {
         Organization org=state.organizations.get(guildId);
         if(org==null){if(state.organizations.size()>=MAX_GUILDS)return;org=new Organization(guildId);state.organizations.put(guildId,org);}
         if(cycle<=org.lastCycle)return;
-        if(!Objects.equals(org.observedOwner,guild.ownerUUID)){
+        UUID priorLeader = org.leader;
+        boolean sameNativeOwner = Objects.equals(org.observedOwner, guild.ownerUUID);
+        if(!sameNativeOwner){
             org.observedOwner=guild.ownerUUID;org.leader=null;org.challenger=null;org.resolveChallenge=-1;
         }
         List<SocietyHunterProfile> members=members(guild,data);
@@ -80,6 +82,9 @@ public final class GuildOrganizationService {
         }
         for(Branch branch:org.branches.values())workBranch(server,data,commerce,guild,branch,cycle);
         org.lastCycle=cycle;commerce.changed();data.setDirty();guilds.markDirty();
+        if (sameNativeOwner && priorLeader != null && org.leader != null && !priorLeader.equals(org.leader))
+            com.huntersandgates.history.NativeChronicleRuntime.guildSuccession(
+                    server, data, guild.id, priorLeader, org.leader, cycle);
     }
 
     /** Read-only identity for civic policy; a synthetic native owner UUID is never mistaken for a hunter. */

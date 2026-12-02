@@ -15,11 +15,17 @@ FRAMES = {
     "history_archive_phone_rejoined": (0, "ALL"),
 }
 FLAGS = ("initially_absent", "owner_command", "private_excluded", "native_incident_archived",
-         "scout_accept_command", "scout_real_survey", "save_rejoin_verified")
+         "scout_accept_command", "scout_real_survey", "save_rejoin_verified",
+         "defense_accept_command", "defense_player_attributed_damage", "defense_native_loss_confirmed",
+         "defense_private_archived_once", "defense_rejoin_verified")
 CHECKS = {
     "owner enables history through the real command",
     "native history archives publications and excludes private records",
     "survey the real living escaped monster",
+    "actual native incident offers eligible defense objective",
+    "accept defense through the real command",
+    "defeat the original escapee with player attributed damage",
+    "native casualty and private defense receipt are committed once",
     "open public history through authenticated News widget",
     "second page retains frozen public prefix",
     "filtered page uses same public prefix",
@@ -42,7 +48,7 @@ def verify(evidence=EVIDENCE, expected=None):
         raise ValueError("History evidence is not from the current successful rendered client.")
     history = result.get("world_history", {})
     if any(history.get(key) is not True for key in FLAGS) or history.get("publications_archived") != 18:
-        raise ValueError("Missing owner opt-in, native publication, real scout, privacy or rejoin proof.")
+        raise ValueError("Missing owner opt-in, native publication, real scout, native defense, privacy or rejoin proof.")
     if not CHECKS.issubset(result.get("checks", [])):
         raise ValueError("Missing actual history gameplay or connected UI checks.")
     frames = result.get("screenshots", {})
@@ -79,4 +85,4 @@ def verify(evidence=EVIDENCE, expected=None):
 
 if __name__ == "__main__":
     verify()
-    print("Phase 3.17 connected-client history, scout and save/rejoin verification passed.")
+    print("Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed.")

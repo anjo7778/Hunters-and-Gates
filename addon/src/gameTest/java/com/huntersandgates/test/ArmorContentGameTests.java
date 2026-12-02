@@ -46,4 +46,52 @@ public final class ArmorContentGameTests {
         helper.assertTrue(ArmorContent.RUNEFROST.get()!=ArmorContent.RUNEBLAZE.get(), "Distinct registered materials");
         helper.succeed();
     }
+
+    private static float actualDamage(GameTestHelper helper,List<ArmorItem> primary,List<ArmorItem> alternate,
+                                      int matching,String source){
+        var level=helper.getLevel();
+        var wearer=EntityType.ZOMBIE.create(level);
+        helper.assertTrue(wearer!=null,"Create actual native armor wearer");
+        wearer.setNoAi(true);
+        var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+        wearer.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        for(int piece=0;piece<4;piece++){
+            var armor=(piece<matching?primary:alternate).get(piece);
+            wearer.setItemSlot(armor.getEquipmentSlot(),new ItemStack(armor));
+        }
+        helper.assertTrue(level.addFreshEntity(wearer),"Add native wearer to the server world");
+        try{
+            wearer.setHealth(wearer.getMaxHealth());
+            float before=wearer.getHealth();
+            var damage=switch(source){
+                case "freeze"->level.damageSources().freeze();
+                case "fire"->level.damageSources().onFire();
+                default->level.damageSources().generic();
+            };
+            helper.assertTrue(wearer.hurt(damage,8F),"Actual native damage is admitted: "+source);
+            float taken=before-wearer.getHealth();
+            helper.assertTrue(taken>0F,"No immunity or fictitious damage: "+source);
+            return taken;
+        }finally{wearer.discard();}
+    }
+    @GameTest(template="empty",batch="equipment_content",timeoutTicks=60)
+    public static void matchingRuneArmorReducesOnlyItsNativeElement(GameTestHelper helper){
+        var frost=ArmorContent.frostSet();
+        var blaze=ArmorContent.blazeSet();
+        for(String element:List.of("freeze","fire")){
+            var matching=element.equals("freeze")?frost:blaze;
+            var other=element.equals("freeze")?blaze:frost;
+            float base=actualDamage(helper,matching,other,0,element);
+            for(int count:List.of(1,2,4)){
+                float taken=actualDamage(helper,matching,other,count,element);
+                float expected=base*(1F-com.huntersandgates.equipment.RuneArmorProtection.PER_PIECE*count);
+                helper.assertTrue(Math.abs(taken-expected)<.08F,
+                    "Matching native slots reduce only the designated damage: "+element+" pieces="+count+" got="+taken+" expected="+expected);
+            }
+        }
+        float physicalFrost=actualDamage(helper,frost,blaze,4,"generic");
+        float physicalBlaze=actualDamage(helper,blaze,frost,4,"generic");
+        helper.assertTrue(Math.abs(physicalFrost-physicalBlaze)<.01F,"No additional generic protection from either rune");
+        helper.succeed();
+    }
 }

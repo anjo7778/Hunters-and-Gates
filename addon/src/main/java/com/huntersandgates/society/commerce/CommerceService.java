@@ -55,7 +55,7 @@ public final class CommerceService {
     public record Snapshot(List<AuctionView> auctions, List<LotView> lots, List<OrderView> orders,
                            List<SpecialistView> specialists, List<String> contracts, long pendingProceeds, int backlog,
                            List<ContractView> contractRows) {}
-    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used) {}
+    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used,MasterworkDesigns.Key study) {}
     private record PreparedHands(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int fuelSlot) {}
     private static final long MAX_WALLET = 1_000_000_000_000_000L;
     private static final String OWNED_VIEW = "huntersgates:commerce_owned_view";
@@ -141,7 +141,7 @@ public final class CommerceService {
         long earned=order.fee*order.completedWork/order.requiredWork;
         payment(state,Owner.hunter(order.specialist),earned,"Completed commission work before cancellation");
         payment(state,Owner.player(order.player),order.fee-earned,"Unused commission labor refund");
-        order.outputs.clear();order.status=OrderStatus.CANCELLED;state.changed();data.setDirty();
+        order.outputs.clear();order.designStudy=null;order.status=OrderStatus.CANCELLED;state.changed();data.setDirty();
         return ok("Commission cancelled. Original materials and unused labor are ready to collect; completed work has been paid.",id);
     }
 
@@ -159,22 +159,28 @@ public final class CommerceService {
     /** Uses the actual native recipe, ingredients, result components and container remainders. */
     public static Result commissionRecipe(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
                                           UUID specialistId, ResourceLocation recipeId) {
-        return commissionCraft(player,data,state,specialistId,recipeId,false);
+        return commissionCraft(player,data,state,specialistId,recipeId,false,false);
     }
 
     /** Optional exceptional craftsmanship; the same native recipe escrow and work transaction own it. */
     public static Result commissionMasterwork(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
                                               UUID specialistId,ResourceLocation recipeId) {
-        return commissionCraft(player,data,state,specialistId,recipeId,true);
+        return commissionCraft(player,data,state,specialistId,recipeId,true,false);
+    }
+
+    public static Result commissionSignature(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                             UUID specialistId,ResourceLocation recipeId) {
+        return commissionCraft(player,data,state,specialistId,recipeId,true,true);
     }
 
     private static Result commissionCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
-                                          UUID specialistId,ResourceLocation recipeId,boolean masterwork) {
-        thread(player.server);prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId,masterwork);
+                                          UUID specialistId,ResourceLocation recipeId,boolean masterwork,boolean signature) {
+        thread(player.server);prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId,masterwork,signature);
         if(!prepared.quote.available())return fail(prepared.quote.message());
         long fee=prepared.quote.fee();int days=prepared.quote.days();
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialistId,prepared.title,prepared.inputs,prepared.outputs,fee,days,data.getSimulationCycle());
         order.profession=profession(player.server,data.getHunterProfile(specialistId));
+        order.designStudy=prepared.study();
         if(!PlayerGuildFunds.spend(player,fee))return fail("This commission costs "+fee+" gold in labor, plus its ingredients.");
         for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
         state.orders.put(order.id,order);state.changed();data.setDirty();
@@ -182,12 +188,17 @@ public final class CommerceService {
     }
 
     public static Quote quoteRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
-        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,false).quote;
+        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,false,false).quote;
     }
 
     public static Quote quoteMasterwork(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
                                         UUID specialistId,ResourceLocation recipeId) {
-        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,true).quote;
+        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,true,false).quote;
+    }
+
+    public static Quote quoteSignature(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                       UUID specialistId,ResourceLocation recipeId) {
+        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,true,true).quote;
     }
 
     public static boolean masterworkQualified(MinecraftServer server,SocietyHunterProfile specialist) {
@@ -202,7 +213,7 @@ public final class CommerceService {
     }
 
     private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
-                                               UUID specialistId,ResourceLocation recipeId,boolean masterwork) {
+                                               UUID specialistId,ResourceLocation recipeId,boolean masterwork,boolean signature) {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
         if(masterwork&&(!masterworkQualified(player.server,specialist)||recipeId==null
@@ -239,6 +250,7 @@ public final class CommerceService {
         int days = CommerceRules.workDays(specialist.professionalReputation, rarity);
         long value = nativeValue(result,data);
         String detail="Labor plus the selected native recipe's real ingredients.";
+        MasterworkDesigns.Key study=null;
         if(masterwork){
             // Deliberately restrict this first technique to unmodified vanilla equipment.
             // Custom Phase 6 equipment tiers, rarity, attack, protection and enchantments are not rewritten.
@@ -249,7 +261,14 @@ public final class CommerceService {
                     ||result.getCount()!=1||result.isDamaged()||!result.isDamageableItem()||improved==0
                     ||!ItemStack.isSameItemSameComponents(result,new ItemStack(item)))
                 return craftFailure("This recipe does not produce supported, ordinary unmodified equipment for masterwork.");
-            for(int extra=0;extra<MasterworkRules.EXTRA_MATERIALS;extra++){
+            String recipeKey=recipeId.toString(),itemKey=BuiltInRegistries.ITEM.getKey(item).toString();
+            if(MasterworkDesigns.validId(recipeKey)&&MasterworkDesigns.validId(itemKey))
+                study=new MasterworkDesigns.Key(specialistId,recipeKey,itemKey);
+            if(signature&&(study==null||!state.designs.unlocked(study)))
+                return craftFailure("This blacksmith has not discovered a signature design for this exact recipe and item.");
+            if(signature)improved=MasterworkDesigns.signatureDurability(result.getMaxDamage());
+            int extras=signature?MasterworkDesigns.SIGNATURE_MATERIALS:MasterworkRules.EXTRA_MATERIALS;
+            for(int extra=0;extra<extras;extra++){
                 int found=-1;
                 for(int slot=0;slot<used.length;slot++){
                     ItemStack candidate=player.getInventory().getItem(slot);
@@ -258,22 +277,28 @@ public final class CommerceService {
                             &&ItemStack.isSameItemSameComponents(candidate,new ItemStack(candidate.getItem()))
                             &&item.isValidRepairItem(result,candidate)){found=slot;break;}
                 }
-                if(found<0)return craftFailure("Bring two additional ordinary native repair materials beyond the recipe ingredients.");
+                if(found<0)return craftFailure("Bring "+extras+" additional ordinary native repair materials beyond the recipe ingredients.");
                 used[found]++;
                 inputs.add(encode(player.getInventory().getItem(found).copyWithCount(1),player.server));
             }
             result.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,improved);
             result.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-                    net.minecraft.network.chat.Component.literal("Masterwork ").append(result.getHoverName()));
-            days=MasterworkRules.workDays(days);
-            detail="Masterwork: actual recipe ingredients, two extra native repair materials, two extra work days, and 15% additional maximum durability (rounded down).";
+                    net.minecraft.network.chat.Component.literal(signature?"Signature Masterwork ":"Masterwork ").append(result.getHoverName()));
+            if(signature){
+                days+=MasterworkDesigns.SIGNATURE_WORK_DAYS;
+                detail="Signature design: actual recipe ingredients, four extra native repair materials, four extra work days, and 25% additional maximum durability (rounded down).";
+                study=null; // Signature products do not research further automatic upgrades.
+            }else{
+                days=MasterworkRules.workDays(days);
+                detail="Masterwork: actual recipe ingredients, two extra native repair materials, two extra work days, and 15% additional maximum durability (rounded down).";
+            }
         }
         List<CompoundTag> outputs = new ArrayList<>(); outputs.add(encode(result, player.server));
         for (ItemStack remainder : recipe.getRemainingItems(input)) if (!remainder.isEmpty()) outputs.add(encode(remainder, player.server));
         long fee = CommerceRules.workFee(value, days);
-        return new PreparedCraft(new Quote(true,detail,fee,days),name(result),inputs,outputs,used);
+        return new PreparedCraft(new Quote(true,detail,fee,days),name(result),inputs,outputs,used,study);
     }
-    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0]);}
+    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0],null);}
 
     public static Quote quoteEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
         thread(player.server);return prepareEnchant(player,data,state,specialist).quote();
@@ -807,7 +832,7 @@ public final class CommerceService {
         SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
         if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
             payment(state, Owner.player(order.player), order.fee, "Cancelled commission labor refund");
-            order.outputs.clear(); order.status = OrderStatus.CANCELLED; order.lastWorkCycle = cycle; state.changed(); return;
+            order.outputs.clear(); order.designStudy=null; order.status = OrderStatus.CANCELLED; order.lastWorkCycle = cycle; state.changed(); return;
         }
         if (!canWork(server, provider) || !specialist(server, provider)||!order.profession.isEmpty()&&!order.profession.equals(profession(server,provider))) return;
         order.lastWorkCycle = cycle; order.completedWork++;
@@ -817,8 +842,24 @@ public final class CommerceService {
             payment(state, Owner.hunter(provider.hunterId), order.fee, "Completed commission labor");
             provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
             provider.addCareerEvent("Completed paid commission: " + trim(order.description, 80));
+            recordDesignCompletion(server,state,order,provider,cycle);
         }
         state.changed();
+    }
+
+    /** Only the existing successful order transition may produce a study receipt. */
+    private static void recordDesignCompletion(MinecraftServer server,CommerceState state,Order order,SocietyHunterProfile provider,long cycle){
+        var key=order.designStudy;order.designStudy=null;
+        if(key==null||!key.smith().equals(provider.hunterId)||!"BLACKSMITH".equals(order.profession)
+                ||order.status!=OrderStatus.READY||order.completedWork!=order.requiredWork||order.outputs.isEmpty())return;
+        // Missing or changed item registries must not fabricate a discovery or prevent delivery of the saved output.
+        ItemStack result=decode(order.outputs.getFirst(),server);
+        if(result.isEmpty()||result.getCount()!=1||result.isDamaged()
+                ||!key.item().equals(BuiltInRegistries.ITEM.getKey(result.getItem()).toString())
+                ||result.getMaxDamage()!=MasterworkRules.improvedDurability(new ItemStack(result.getItem()).getMaxDamage())
+                ||result.getMaxDamage()==0)return;
+        if(state.designs.completed(key,order.id,cycle)==MasterworkDesigns.Result.DISCOVERED)
+            provider.addCareerEvent("Discovered a signature masterwork design: "+trim(key.recipe(),72));
     }
 
     private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {

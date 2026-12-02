@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:voidsteel_ingot"
+    },
+    {
+      "item": "huntersgates:voidsteel_ingot"
+    },
+    {
+      "item": "huntersgates:voidsteel_eclipse_wrapped_grip"
+    }
+  ],
+  "tier": 6,
+  "mana": 1050,
+  "time": 1050,
+  "result": {
+    "id": "huntersgates:voidsteel_eclipse",
+    "count": 1
+  }
+}

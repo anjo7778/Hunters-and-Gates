@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:mana_crystal_sss"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "tier": 6,
+  "mana": 850,
+  "time": 850,
+  "result": {
+    "id": "huntersgates:astralite_starcleaver_wrap_focus",
+    "count": 1
+  }
+}

@@ -73,5 +73,5 @@ class RankedCrystalTests(unittest.TestCase):
         self.assertTrue(spec["weapon_use_enabled"])
         self.assertEqual(spec["weapon_consumers"],[
             {"weapon":"huntersgates:"+weapon,"crystal":"huntersgates:mana_crystal_"+grade}
-            for weapon,grade in (("abyssium_reaver","ss"),("astralite_edge","sss"),("voidsteel_saber","ex"),("primordium_greatblade","x"),("abyssium_waraxe","ss"),("astralite_cleaver","sss"),("voidsteel_executioner","ex"),("primordium_worldsplitter","x"),("abyssium_lance","ss"),("astralite_halberd","sss"),("voidsteel_glaive","ex"),("primordium_skyspike","x"))
+            for weapon,grade in (("abyssium_reaver","ss"),("astralite_edge","sss"),("voidsteel_saber","ex"),("primordium_greatblade","x"),("abyssium_waraxe","ss"),("astralite_cleaver","sss"),("voidsteel_executioner","ex"),("primordium_worldsplitter","x"),("abyssium_lance","ss"),("astralite_halberd","sss"),("voidsteel_glaive","ex"),("primordium_skyspike","x"),("abyssium_nightfang","ss"),("astralite_starcleaver","sss"),("voidsteel_eclipse","ex"),("primordium_heavens_edge","x"))
         ])

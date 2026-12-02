@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "12f7ea240cbdcce54f078308e50a9f0608a3cd1568f7541cb45940892ce5739d",
+      "sha256": "0c744550de98d1b5491c0e80320e52392b5ec3c700332e5d9d106a690975dc2f",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -4224,6 +4224,168 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_katana.json",
+      "sha256": "b777356a67d93aede1ae606a47f6c40e7b746c2c353b8c03114349d3e0b632f7",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_katana_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_katana_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_moonblade.json",
+      "sha256": "c9c357a335ca29e04e56fa68f164f19d48153d58c7675e317b3250cfb1ae88bc",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_moonblade_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_moonblade_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_crimson_edge.json",
+      "sha256": "6eee7fd9271efcad6de7e9610bc72c68a0b586fb6b5779c8dc3837faded6ad93",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_crimson_edge_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_crimson_edge_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sunblade.json",
+      "sha256": "4a0fc7f079c4cb9b45f7d570ed9ac6b3abe8745d0a580c41e0faa80ed65e3b4b",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sunblade_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sunblade_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_storm_katana.json",
+      "sha256": "d9c017f321eb163d8eb2b4ddf1d5d60a5a8a73f0fe36344a95eacfe0f6d1d494",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_storm_katana_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_storm_katana_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_nightfang.json",
+      "sha256": "275aa444a51cbda754860bf27bcf81ec614ead08e8ddac0620809dad74ebbcee",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_nightfang_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_nightfang_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starcleaver.json",
+      "sha256": "07d2404466f1b836870cecc49a9ed58087abb892f1b3714450ce49e0dc863ae9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starcleaver_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starcleaver_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_eclipse.json",
+      "sha256": "d9a81e079c1c5f1f5e9a19fdcab53bc9a6b0f65c008c034ecce45692a96ff241",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_eclipse_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_eclipse_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge.json",
+      "sha256": "1c0752739980fe8267f79b9fa31bcfc7c299d3ccd03731a42e17bc8177d0708f",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge_wrapped_grip.json",
       "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
       "provenance": "First-party model definition using existing Minecraft textures.",
       "purpose": "Provisional preparation icon"

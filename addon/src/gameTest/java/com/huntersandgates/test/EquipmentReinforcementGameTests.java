@@ -98,8 +98,49 @@ public final class EquipmentReinforcementGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=100)
+    public static void katanasHaveNativeCombatProfilesAndPaidWeaponSockets(GameTestHelper helper){
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;
+            player.giveExperienceLevels(100);
+            helper.assertTrue(KatanaContent.all().size()==9,"Nine real katana definitions");
+            for(var d:KatanaContent.all()){
+                var item=stack("huntersgates:"+d.id());
+                var profile=GearProfiles.find(item).orElseThrow();
+                helper.assertTrue(item.getItem() instanceof SwordItem&&KatanaContent.isKatana(item)
+                    &&profile.weapon()&&profile.grade().equals(d.grade())&&profile.rarity().equals(d.rarity())
+                    &&item.getMaxDamage()==d.durability(),"Native katana identity, grade and durability");
+                helper.assertTrue(item.getItem().isValidRepairItem(item,stack(d.repair()))
+                    &&!item.getItem().isValidRepairItem(item,new ItemStack(Items.IRON_INGOT)),
+                    "Exact matching katana metal repair only");
+                var mods=item.getAttributeModifiers().modifiers();
+                double damage=1+mods.stream().filter(e->e.attribute().equals(Attributes.ATTACK_DAMAGE)
+                    &&e.slot().test(EquipmentSlot.MAINHAND)).mapToDouble(e->e.modifier().amount()).sum();
+                double speed=4+mods.stream().filter(e->e.attribute().equals(Attributes.ATTACK_SPEED)
+                    &&e.slot().test(EquipmentSlot.MAINHAND)).mapToDouble(e->e.modifier().amount()).sum();
+                helper.assertTrue(Math.abs(damage-d.damage())<.001&&Math.abs(speed-d.speed())<.001,
+                    "Exact provisional katana attack attributes");
+                if(net.neoforged.fml.ModList.get().isLoaded("epicfight"))EpicFightPresetProbe.katana(helper,item);
+            }
+            var weapon=stack("huntersgates:mithril_moonblade");
+            var m=menu(helper,player,weapon,stack("huntersgates:precision_runestone"));
+            var result=m.getSlot(2).getItem().copy();int cost=m.getCost(),xp=player.experienceLevel;
+            helper.assertTrue(result.is(weapon.getItem())&&EquipmentRunestones.socket(result).rune()==EquipmentRunestones.Rune.PRECISION
+                &&cost==EquipmentRunestones.BASE_XP,"Real katana accepts the native paid socket");
+            m.clicked(2,0,ClickType.PICKUP,player);
+            helper.assertTrue(ItemStack.matches(result,m.getCarried())&&m.getSlot(1).getItem().isEmpty()
+                &&player.experienceLevel==xp-cost,"Exact rune and experience paid");
+        }
+        helper.succeed();
+    }
+
     /** Optional native capability access isolated from the absent-mod class-loading path. */
     private static final class EpicFightPresetProbe{
+        static void katana(GameTestHelper helper,ItemStack item){
+            var cap=yesman.epicfight.world.capabilities.EpicFightCapabilities.getItemCapability(item).orElseThrow();
+            helper.assertTrue(cap.isWeaponCategory(yesman.epicfight.world.capabilities.item.CapabilityItem.WeaponCategories.UCHIGATANA),
+                "Actual loaded Epic Fight Uchigatana category rather than the fallback sword category");
+        }
         static void spear(GameTestHelper helper,ItemStack item){
             var cap=yesman.epicfight.world.capabilities.EpicFightCapabilities.getItemCapability(item).orElseThrow();
             helper.assertTrue(cap.isWeaponCategory(yesman.epicfight.world.capabilities.item.CapabilityItem.WeaponCategories.SPEAR),
@@ -153,7 +194,7 @@ public final class EquipmentReinforcementGameTests {
         var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
         try(var actor=TestHunters.awakened(helper)){
             var player=actor.player;
-            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate","huntersgates:mithril_waraxe","huntersgates:mithril_lance")){
+            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate","huntersgates:mithril_waraxe","huntersgates:mithril_lance","huntersgates:mithril_moonblade")){
                 var item=stack(id);int damage=item.getMaxDamage()/2;item.setDamageValue(damage);
                 item.set(DataComponents.CUSTOM_NAME,Component.literal("Persistent test item"));
                 item.enchant(enchantment,1);
@@ -199,7 +240,7 @@ public final class EquipmentReinforcementGameTests {
         try(var actor=TestHunters.awakened(helper)){
             var player=actor.player;
             var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
-            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate","huntersgates:mithril_waraxe","huntersgates:mithril_lance")){
+            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate","huntersgates:mithril_waraxe","huntersgates:mithril_lance","huntersgates:mithril_moonblade")){
                 var item=stack(id);
                 var reagent=new ItemStack(EquipmentContent.CORRUPTED_CRYSTAL.get(),8);
                 helper.assertTrue(menu(helper,player,item,reagent).getSlot(2).getItem().isEmpty(),
@@ -279,7 +320,7 @@ public final class EquipmentReinforcementGameTests {
             var artifact=menu(helper,player,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()),crystals(64));
             helper.assertTrue(artifact.getSlot(2).getItem().isEmpty(),"No finite-charge artifact enhancement");
             // Every listed item is real and type-checked, including the two endgame weapons.
-            helper.assertTrue(GearProfiles.all().size()==134,"Exact finished gear catalogue");
+            helper.assertTrue(GearProfiles.all().size()==143,"Exact finished gear catalogue");
             for(var p:GearProfiles.all())helper.assertTrue(GearProfiles.find(stack(p.id())).filter(p::equals).isPresent(),"Real registered gear metadata "+p.id());
         }
         helper.succeed();

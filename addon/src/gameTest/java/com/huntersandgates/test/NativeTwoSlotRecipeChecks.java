@@ -269,6 +269,33 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus","huntersgates:primordium_skyspike_tip_focus",List.of("huntersgates:mana_crystal_x","minecraft:flint"),null,6,1200,1200),
         new Stage("huntersgates:forgeworks/preparation/primordium_skyspike_shaft","huntersgates:primordium_skyspike_shaft",List.of("slrforge:handle_s","huntersgates:primordium_skyspike_tip_focus"),null,6,1200,1200),
         new Stage("huntersgates:forgeworks/primordium_skyspike","huntersgates:primordium_skyspike",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_skyspike_shaft"),null,6,1200,1200),
+        new Stage("huntersgates:forgeworks/preparation/argentite_katana_wrap_focus","huntersgates:argentite_katana_wrap_focus",List.of("sololeveling:mana_crystal_d","minecraft:leather"),null,2,65,65),
+        new Stage("huntersgates:forgeworks/preparation/argentite_katana_wrapped_grip","huntersgates:argentite_katana_wrapped_grip",List.of("slrforge:handle_d","huntersgates:argentite_katana_wrap_focus"),null,2,65,65),
+        new Stage("huntersgates:forgeworks/argentite_katana","huntersgates:argentite_katana",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot","huntersgates:argentite_katana_wrapped_grip"),null,2,65,65),
+        new Stage("huntersgates:forgeworks/preparation/mithril_moonblade_wrap_focus","huntersgates:mithril_moonblade_wrap_focus",List.of("sololeveling:mana_crystal_c","minecraft:leather"),null,3,100,100),
+        new Stage("huntersgates:forgeworks/preparation/mithril_moonblade_wrapped_grip","huntersgates:mithril_moonblade_wrapped_grip",List.of("slrforge:handle_c","huntersgates:mithril_moonblade_wrap_focus"),null,3,100,100),
+        new Stage("huntersgates:forgeworks/mithril_moonblade","huntersgates:mithril_moonblade",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_moonblade_wrapped_grip"),null,3,100,100),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrap_focus","huntersgates:adamantite_crimson_edge_wrap_focus",List.of("sololeveling:mana_crystal_b","minecraft:leather"),null,4,180,180),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrapped_grip","huntersgates:adamantite_crimson_edge_wrapped_grip",List.of("slrforge:handle_b","huntersgates:adamantite_crimson_edge_wrap_focus"),null,4,180,180),
+        new Stage("huntersgates:forgeworks/adamantite_crimson_edge","huntersgates:adamantite_crimson_edge",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_crimson_edge_wrapped_grip"),null,4,180,180),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_sunblade_wrap_focus","huntersgates:orichalcum_sunblade_wrap_focus",List.of("sololeveling:mana_crystal_a","minecraft:leather"),null,5,290,290),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_sunblade_wrapped_grip","huntersgates:orichalcum_sunblade_wrapped_grip",List.of("slrforge:handle_a","huntersgates:orichalcum_sunblade_wrap_focus"),null,5,290,290),
+        new Stage("huntersgates:forgeworks/orichalcum_sunblade","huntersgates:orichalcum_sunblade",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_sunblade_wrapped_grip"),null,5,290,290),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_storm_katana_wrap_focus","huntersgates:aetherium_storm_katana_wrap_focus",List.of("sololeveling:mana_crystal_s","minecraft:leather"),null,6,540,540),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_storm_katana_wrapped_grip","huntersgates:aetherium_storm_katana_wrapped_grip",List.of("slrforge:handle_s","huntersgates:aetherium_storm_katana_wrap_focus"),null,6,540,540),
+        new Stage("huntersgates:forgeworks/aetherium_storm_katana","huntersgates:aetherium_storm_katana",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_storm_katana_wrapped_grip"),null,6,540,540),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_nightfang_wrap_focus","huntersgates:abyssium_nightfang_wrap_focus",List.of("huntersgates:mana_crystal_ss","minecraft:leather"),null,6,680,680),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_nightfang_wrapped_grip","huntersgates:abyssium_nightfang_wrapped_grip",List.of("slrforge:handle_s","huntersgates:abyssium_nightfang_wrap_focus"),null,6,680,680),
+        new Stage("huntersgates:forgeworks/abyssium_nightfang","huntersgates:abyssium_nightfang",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_nightfang_wrapped_grip"),null,6,680,680),
+        new Stage("huntersgates:forgeworks/preparation/astralite_starcleaver_wrap_focus","huntersgates:astralite_starcleaver_wrap_focus",List.of("huntersgates:mana_crystal_sss","minecraft:leather"),null,6,850,850),
+        new Stage("huntersgates:forgeworks/preparation/astralite_starcleaver_wrapped_grip","huntersgates:astralite_starcleaver_wrapped_grip",List.of("slrforge:handle_s","huntersgates:astralite_starcleaver_wrap_focus"),null,6,850,850),
+        new Stage("huntersgates:forgeworks/astralite_starcleaver","huntersgates:astralite_starcleaver",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_starcleaver_wrapped_grip"),null,6,850,850),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_eclipse_wrap_focus","huntersgates:voidsteel_eclipse_wrap_focus",List.of("huntersgates:mana_crystal_ex","minecraft:leather"),null,6,1050,1050),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_eclipse_wrapped_grip","huntersgates:voidsteel_eclipse_wrapped_grip",List.of("slrforge:handle_s","huntersgates:voidsteel_eclipse_wrap_focus"),null,6,1050,1050),
+        new Stage("huntersgates:forgeworks/voidsteel_eclipse","huntersgates:voidsteel_eclipse",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_eclipse_wrapped_grip"),null,6,1050,1050),
+        new Stage("huntersgates:forgeworks/preparation/primordium_heavens_edge_wrap_focus","huntersgates:primordium_heavens_edge_wrap_focus",List.of("huntersgates:mana_crystal_x","minecraft:leather"),null,6,1350,1350),
+        new Stage("huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip","huntersgates:primordium_heavens_edge_wrapped_grip",List.of("slrforge:handle_s","huntersgates:primordium_heavens_edge_wrap_focus"),null,6,1350,1350),
+        new Stage("huntersgates:forgeworks/primordium_heavens_edge","huntersgates:primordium_heavens_edge",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_heavens_edge_wrapped_grip"),null,6,1350,1350),
         new Stage("huntersgates:forgeworks/preparation/soul_anchor_focus","huntersgates:soul_anchor_focus",List.of("huntersgates:mana_crystal_x","minecraft:echo_shard"),null,6,960,960),
         new Stage("huntersgates:forgeworks/soul_anchor","huntersgates:soul_anchor",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:soul_anchor_focus"),null,6,960,960),
         new Stage("huntersgates:forgeworks/preparation/winterheart_ward_focus","huntersgates:winterheart_ward_focus",List.of("huntersgates:mana_crystal_ss","minecraft:snowball"),null,6,400,400),
@@ -302,7 +329,8 @@ final class NativeTwoSlotRecipeChecks {
             String output=ResourceLocation.parse(stage.output()).getPath();
             boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output)
                 ||com.huntersandgates.equipment.BattleAxeContent.ownsRecipeOutput(output)
-                ||com.huntersandgates.equipment.PolearmContent.ownsRecipeOutput(output);
+                ||com.huntersandgates.equipment.PolearmContent.ownsRecipeOutput(output)
+                ||com.huntersandgates.equipment.KatanaContent.ownsRecipeOutput(output);
             boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","mana_heart","aegis_frame","corrupted_crystal").contains(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isArtifactId(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isFocusId(output);

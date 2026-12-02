@@ -10084,6 +10084,854 @@
         "mana": 1200,
         "time_ticks": 1200
       }
+    },
+    {
+      "id": "huntersgates:argentite_katana",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 6,
+      "attack_speed": 1.7,
+      "durability": 300,
+      "enchantability": 16,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:argentite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_katana",
+        "fallback": "huntersgates:argentite_katana",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 195,
+        "time_ticks": 195,
+        "metal_count": 2,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/argentite_katana_wrap_focus",
+          "huntersgates:forgeworks/preparation/argentite_katana_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_katana_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_d"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:argentite_katana_wrap_focus",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_katana_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:leather"
+        ],
+        "tier": 2,
+        "mana": 65,
+        "time_ticks": 65
+      }
+    },
+    {
+      "id": "huntersgates:argentite_katana_wrapped_grip",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_katana_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_katana_wrap_focus"
+        ],
+        "tier": 2,
+        "mana": 65,
+        "time_ticks": 65
+      }
+    },
+    {
+      "id": "huntersgates:mithril_moonblade",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 7,
+      "attack_speed": 1.75,
+      "durability": 700,
+      "enchantability": 18,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/mithril_moonblade",
+        "fallback": "huntersgates:mithril_moonblade",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_c",
+        "tier": 3,
+        "mana": 300,
+        "time_ticks": 300,
+        "metal_count": 2,
+        "metal": "huntersgates:mithril_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/mithril_moonblade_wrap_focus",
+          "huntersgates:forgeworks/preparation/mithril_moonblade_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_moonblade_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_c"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mithril_moonblade_wrap_focus",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_moonblade_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:leather"
+        ],
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      }
+    },
+    {
+      "id": "huntersgates:mithril_moonblade_wrapped_grip",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_moonblade_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_moonblade_wrap_focus"
+        ],
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_crimson_edge",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 9,
+      "attack_speed": 1.65,
+      "durability": 980,
+      "enchantability": 18,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_crimson_edge",
+        "fallback": "huntersgates:adamantite_crimson_edge",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_b",
+        "tier": 4,
+        "mana": 540,
+        "time_ticks": 540,
+        "metal_count": 2,
+        "metal": "huntersgates:adamantite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrap_focus",
+          "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_crimson_edge_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_b"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_crimson_edge_wrap_focus",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:leather"
+        ],
+        "tier": 4,
+        "mana": 180,
+        "time_ticks": 180
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_crimson_edge_wrapped_grip",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_crimson_edge_wrap_focus"
+        ],
+        "tier": 4,
+        "mana": 180,
+        "time_ticks": 180
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_sunblade",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 11,
+      "attack_speed": 1.7,
+      "durability": 1120,
+      "enchantability": 20,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_sunblade",
+        "fallback": "huntersgates:orichalcum_sunblade",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_a",
+        "tier": 5,
+        "mana": 870,
+        "time_ticks": 870,
+        "metal_count": 2,
+        "metal": "huntersgates:orichalcum_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrap_focus",
+          "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_sunblade_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_sunblade_wrap_focus",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:leather"
+        ],
+        "tier": 5,
+        "mana": 290,
+        "time_ticks": 290
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_sunblade_wrapped_grip",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_sunblade_wrap_focus"
+        ],
+        "tier": 5,
+        "mana": 290,
+        "time_ticks": 290
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_storm_katana",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 13,
+      "attack_speed": 1.8,
+      "durability": 1300,
+      "enchantability": 20,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_storm_katana",
+        "fallback": "huntersgates:aetherium_storm_katana",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1620,
+        "time_ticks": 1620,
+        "metal_count": 2,
+        "metal": "huntersgates:aetherium_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrap_focus",
+          "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_storm_katana_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_storm_katana_wrap_focus",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:leather"
+        ],
+        "tier": 6,
+        "mana": 540,
+        "time_ticks": 540
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_storm_katana_wrapped_grip",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_storm_katana_wrap_focus"
+        ],
+        "tier": 6,
+        "mana": 540,
+        "time_ticks": 540
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_nightfang",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 15,
+      "attack_speed": 1.65,
+      "durability": 1500,
+      "enchantability": 22,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_nightfang",
+        "fallback": "huntersgates:abyssium_nightfang",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 2680,
+        "time_ticks": 2680,
+        "metal_count": 2,
+        "metal": "huntersgates:abyssium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_nightfang_wrap_focus",
+          "huntersgates:forgeworks/preparation/abyssium_nightfang_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_nightfang_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_nightfang_wrap_focus",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_nightfang_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:leather"
+        ],
+        "tier": 6,
+        "mana": 680,
+        "time_ticks": 680
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_nightfang_wrapped_grip",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_nightfang_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_nightfang_wrap_focus"
+        ],
+        "tier": 6,
+        "mana": 680,
+        "time_ticks": 680
+      }
+    },
+    {
+      "id": "huntersgates:astralite_starcleaver",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 16,
+      "attack_speed": 1.7,
+      "durability": 1700,
+      "enchantability": 24,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_starcleaver",
+        "fallback": "huntersgates:astralite_starcleaver",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 3510,
+        "time_ticks": 3510,
+        "metal_count": 2,
+        "metal": "huntersgates:astralite_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_starcleaver_wrap_focus",
+          "huntersgates:forgeworks/preparation/astralite_starcleaver_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_starcleaver_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_sss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:astralite_starcleaver_wrap_focus",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_starcleaver_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:leather"
+        ],
+        "tier": 6,
+        "mana": 850,
+        "time_ticks": 850
+      }
+    },
+    {
+      "id": "huntersgates:astralite_starcleaver_wrapped_grip",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_starcleaver_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_starcleaver_wrap_focus"
+        ],
+        "tier": 6,
+        "mana": 850,
+        "time_ticks": 850
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_eclipse",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 18,
+      "attack_speed": 1.65,
+      "durability": 1900,
+      "enchantability": 24,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_eclipse",
+        "fallback": "huntersgates:voidsteel_eclipse",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 4430,
+        "time_ticks": 4430,
+        "metal_count": 2,
+        "metal": "huntersgates:voidsteel_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrap_focus",
+          "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_eclipse_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ex",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_eclipse_wrap_focus",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:leather"
+        ],
+        "tier": 6,
+        "mana": 1050,
+        "time_ticks": 1050
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_eclipse_wrapped_grip",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_eclipse_wrap_focus"
+        ],
+        "tier": 6,
+        "mana": 1050,
+        "time_ticks": 1050
+      }
+    },
+    {
+      "id": "huntersgates:primordium_heavens_edge",
+      "kind": "weapon",
+      "weapon_family": "katana",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "moveset": "epicfight:uchigatana",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 20,
+      "attack_speed": 1.6,
+      "durability": 2350,
+      "enchantability": 26,
+      "role": "fast_draw_melee_katana",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_heavens_edge",
+        "fallback": "huntersgates:primordium_heavens_edge",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 5970,
+        "time_ticks": 5970,
+        "metal_count": 2,
+        "metal": "huntersgates:primordium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:leather"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrap_focus",
+          "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_heavens_edge_wrapped_grip"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_x",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:primordium_heavens_edge_wrap_focus",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrap_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:leather"
+        ],
+        "tier": 6,
+        "mana": 1350,
+        "time_ticks": 1350
+      }
+    },
+    {
+      "id": "huntersgates:primordium_heavens_edge_wrapped_grip",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_heavens_edge_wrap_focus"
+        ],
+        "tier": 6,
+        "mana": 1350,
+        "time_ticks": 1350
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -13561,6 +14409,339 @@
         "tier": 6,
         "mana": 1200,
         "time_ticks": 1200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_katana_wrap_focus",
+        "output": "huntersgates:argentite_katana_wrap_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 65,
+        "time_ticks": 65
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_katana_wrapped_grip",
+        "output": "huntersgates:argentite_katana_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_katana_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 65,
+        "time_ticks": 65
+      },
+      {
+        "recipe": "huntersgates:forgeworks/argentite_katana",
+        "output": "huntersgates:argentite_katana",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_katana_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 65,
+        "time_ticks": 65
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_moonblade_wrap_focus",
+        "output": "huntersgates:mithril_moonblade_wrap_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_moonblade_wrapped_grip",
+        "output": "huntersgates:mithril_moonblade_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_moonblade_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mithril_moonblade",
+        "output": "huntersgates:mithril_moonblade",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_moonblade_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrap_focus",
+        "output": "huntersgates:adamantite_crimson_edge_wrap_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 180,
+        "time_ticks": 180
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrapped_grip",
+        "output": "huntersgates:adamantite_crimson_edge_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_crimson_edge_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 180,
+        "time_ticks": 180
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_crimson_edge",
+        "output": "huntersgates:adamantite_crimson_edge",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_crimson_edge_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 180,
+        "time_ticks": 180
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrap_focus",
+        "output": "huntersgates:orichalcum_sunblade_wrap_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 290,
+        "time_ticks": 290
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrapped_grip",
+        "output": "huntersgates:orichalcum_sunblade_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_sunblade_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 290,
+        "time_ticks": 290
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_sunblade",
+        "output": "huntersgates:orichalcum_sunblade",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_sunblade_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 290,
+        "time_ticks": 290
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrap_focus",
+        "output": "huntersgates:aetherium_storm_katana_wrap_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 540,
+        "time_ticks": 540
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrapped_grip",
+        "output": "huntersgates:aetherium_storm_katana_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_storm_katana_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 540,
+        "time_ticks": 540
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_storm_katana",
+        "output": "huntersgates:aetherium_storm_katana",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_storm_katana_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 540,
+        "time_ticks": 540
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_nightfang_wrap_focus",
+        "output": "huntersgates:abyssium_nightfang_wrap_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 680,
+        "time_ticks": 680
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_nightfang_wrapped_grip",
+        "output": "huntersgates:abyssium_nightfang_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_nightfang_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 680,
+        "time_ticks": 680
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_nightfang",
+        "output": "huntersgates:abyssium_nightfang",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_nightfang_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 680,
+        "time_ticks": 680
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_starcleaver_wrap_focus",
+        "output": "huntersgates:astralite_starcleaver_wrap_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 850,
+        "time_ticks": 850
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_starcleaver_wrapped_grip",
+        "output": "huntersgates:astralite_starcleaver_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_starcleaver_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 850,
+        "time_ticks": 850
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_starcleaver",
+        "output": "huntersgates:astralite_starcleaver",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_starcleaver_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 850,
+        "time_ticks": 850
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrap_focus",
+        "output": "huntersgates:voidsteel_eclipse_wrap_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1050,
+        "time_ticks": 1050
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrapped_grip",
+        "output": "huntersgates:voidsteel_eclipse_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_eclipse_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1050,
+        "time_ticks": 1050
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_eclipse",
+        "output": "huntersgates:voidsteel_eclipse",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_eclipse_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1050,
+        "time_ticks": 1050
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrap_focus",
+        "output": "huntersgates:primordium_heavens_edge_wrap_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:leather"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1350,
+        "time_ticks": 1350
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip",
+        "output": "huntersgates:primordium_heavens_edge_wrapped_grip",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_heavens_edge_wrap_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1350,
+        "time_ticks": 1350
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_heavens_edge",
+        "output": "huntersgates:primordium_heavens_edge",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_heavens_edge_wrapped_grip"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1350,
+        "time_ticks": 1350
       }
     ],
     "routes": [
@@ -16025,6 +17206,189 @@
           "huntersgates:forgeworks/preparation/primordium_skyspike_shaft",
           "huntersgates:forgeworks/primordium_skyspike"
         ]
+      },
+      {
+        "output": "huntersgates:argentite_katana",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_katana",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_d"
+        ],
+        "mana": 195,
+        "time_ticks": 195,
+        "stages": [
+          "huntersgates:forgeworks/preparation/argentite_katana_wrap_focus",
+          "huntersgates:forgeworks/preparation/argentite_katana_wrapped_grip",
+          "huntersgates:forgeworks/argentite_katana"
+        ]
+      },
+      {
+        "output": "huntersgates:mithril_moonblade",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/mithril_moonblade",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_c"
+        ],
+        "mana": 300,
+        "time_ticks": 300,
+        "stages": [
+          "huntersgates:forgeworks/preparation/mithril_moonblade_wrap_focus",
+          "huntersgates:forgeworks/preparation/mithril_moonblade_wrapped_grip",
+          "huntersgates:forgeworks/mithril_moonblade"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_crimson_edge",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/adamantite_crimson_edge",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_b"
+        ],
+        "mana": 540,
+        "time_ticks": 540,
+        "stages": [
+          "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrap_focus",
+          "huntersgates:forgeworks/preparation/adamantite_crimson_edge_wrapped_grip",
+          "huntersgates:forgeworks/adamantite_crimson_edge"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_sunblade",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/orichalcum_sunblade",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 870,
+        "time_ticks": 870,
+        "stages": [
+          "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrap_focus",
+          "huntersgates:forgeworks/preparation/orichalcum_sunblade_wrapped_grip",
+          "huntersgates:forgeworks/orichalcum_sunblade"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_storm_katana",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/aetherium_storm_katana",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 1620,
+        "time_ticks": 1620,
+        "stages": [
+          "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrap_focus",
+          "huntersgates:forgeworks/preparation/aetherium_storm_katana_wrapped_grip",
+          "huntersgates:forgeworks/aetherium_storm_katana"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_nightfang",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/abyssium_nightfang",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 2680,
+        "time_ticks": 2680,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_nightfang_wrap_focus",
+          "huntersgates:forgeworks/preparation/abyssium_nightfang_wrapped_grip",
+          "huntersgates:forgeworks/abyssium_nightfang"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_starcleaver",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/astralite_starcleaver",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 3510,
+        "time_ticks": 3510,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_starcleaver_wrap_focus",
+          "huntersgates:forgeworks/preparation/astralite_starcleaver_wrapped_grip",
+          "huntersgates:forgeworks/astralite_starcleaver"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_eclipse",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/voidsteel_eclipse",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 4430,
+        "time_ticks": 4430,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrap_focus",
+          "huntersgates:forgeworks/preparation/voidsteel_eclipse_wrapped_grip",
+          "huntersgates:forgeworks/voidsteel_eclipse"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_heavens_edge",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/primordium_heavens_edge",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:leather",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 5970,
+        "time_ticks": 5970,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrap_focus",
+          "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip",
+          "huntersgates:forgeworks/primordium_heavens_edge"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -17386,6 +18750,22 @@
       },
       {
         "weapon": "huntersgates:primordium_skyspike",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "weapon": "huntersgates:abyssium_nightfang",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "weapon": "huntersgates:astralite_starcleaver",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "weapon": "huntersgates:voidsteel_eclipse",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "weapon": "huntersgates:primordium_heavens_edge",
         "crystal": "huntersgates:mana_crystal_x"
       }
     ],
@@ -21460,6 +22840,38 @@
     "native_item_class": "SwordItem subclass with bounded mainhand entity reach",
     "reach_bonus": 1,
     "epic_fight_preset": "epicfight:spear",
+    "epic_fight_verified": false,
+    "npc_weapon_selection_enabled": false,
+    "tournament_enabled": false,
+    "exceptional_discovery_only_unchanged": true
+  },
+  "katana_contract": {
+    "status": "native_katana_prototypes_pending_compile_and_gameplay",
+    "count": 9,
+    "grades": [
+      "D",
+      "C",
+      "B",
+      "A",
+      "S",
+      "SS",
+      "SSS",
+      "EX",
+      "X"
+    ],
+    "items": [
+      "huntersgates:argentite_katana",
+      "huntersgates:mithril_moonblade",
+      "huntersgates:adamantite_crimson_edge",
+      "huntersgates:orichalcum_sunblade",
+      "huntersgates:aetherium_storm_katana",
+      "huntersgates:abyssium_nightfang",
+      "huntersgates:astralite_starcleaver",
+      "huntersgates:voidsteel_eclipse",
+      "huntersgates:primordium_heavens_edge"
+    ],
+    "native_item_class": "SwordItem subclass",
+    "epic_fight_preset": "epicfight:uchigatana",
     "epic_fight_verified": false,
     "npc_weapon_selection_enabled": false,
     "tournament_enabled": false,

@@ -19,7 +19,7 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     private Vec3 planned;
     private ColossusBody body;
     private ColossusNativeRuntime runtime;
-    private boolean closing;
+    private boolean closing,bodyCommitted;
     public ColossusLeaseAnchor(EntityType<? extends LeasedFamilyController> type,Level level,Supplier<EntityType<ColossusBody>> bodyType){
         super(type,level);this.bodyType=Objects.requireNonNull(bodyType);
     }
@@ -47,6 +47,10 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     }
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder){}
     boolean ownsBody(ColossusBody value){return !closing&&body==value;}
+    void snapshotHealth(ColossusBody value){
+        if(bodyCommitted&&body==value&&execution!=null&&execution.actor() instanceof ServerPlayer owner)
+            ColossusSessions.rememberHealth(owner,this,value.getHealth()/Math.max(1,value.getMaxHealth()));
+    }
     @Override protected void serverTick(FamilyExecution e,int age){
         if(closing||!eligible(e)||!fundedActive()||!leaseValid()){discard();return;}
         var actor=(ServerPlayer)e.actor();setPos(actor.position());
@@ -58,6 +62,8 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
             var dragon=new ColossusBody(bodyType.get(),e.level());body=dragon;
             if(!dragon.bind(this,actor,planned,ColossusSessions.health(actor))||!e.level().addFreshEntity(dragon)
                     ||!leaseValid()||dragon.isRemoved()){dragon.discard();discard();return;}
+            bodyCommitted=true;
+            snapshotHealth(dragon);
         }
         if(body.isRemoved()||!body.isAlive()||body.distanceToSqr(actor)>40*40){discard();return;}
         runtime.advance(1); // Extra bodies stay locked until the earned higher-Transcendent challenges exist.
@@ -65,21 +71,24 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     }
     public boolean command(ServerPlayer requester,ColossusCombatController.Command next,LivingEntity target,Vec3 location){
         if(execution==null||requester!=execution.actor()||runtime==null||body==null||closing||!leaseValid()
-                ||!execution.level().getServer().isSameThread()||!body.changeCommand(next,target,location))return false;
+                ||!execution.level().getServer().isSameThread())return false;
+        runtime.advance(1);
+        if(isRemoved()||closing||!body.changeCommand(next,target,location))return false;
         // Command must reach the scheduler too; no untracked new strike permissions.
         if(runtime.command(getUUID(),next))return true;
         discard();return false;
     }
     public boolean dismiss(ServerPlayer requester){
         if(execution==null||requester!=execution.actor()||closing||!execution.level().getServer().isSameThread())return false;
+        if(body!=null&&!body.prepareDismiss())return false;
         discard();return true;
     }
     @Override protected void cleanup(FamilyExecution e){
         closing=true;
         if(e.actor() instanceof ServerPlayer owner){
             if(body!=null){
-                // A body removed because its owner moved or logged out is not necessarily defeated.
-                ColossusSessions.rememberHealth(owner,body.getHealth()/Math.max(1,body.getMaxHealth()));
+                snapshotHealth(body);
+                body.prepareDismiss(); // Forced lease loss must still retire the body; native fall rules remain fallback.
                 if(!body.isRemoved())body.discard();
             }
             ColossusSessions.release(owner,this);

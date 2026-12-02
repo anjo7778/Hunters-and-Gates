@@ -17,7 +17,6 @@ public final class ColossusSessions {
         final UUID generation;
         final ColossusNativeRuntime runtime;
         ColossusLeaseAnchor anchor;
-        float health=1;
         Session(ServerPlayer owner,ColossusNativeRuntime runtime){generation=PowerCombat.castSession(owner);this.runtime=runtime;}
     }
     private ColossusSessions(){}
@@ -26,8 +25,7 @@ public final class ColossusSessions {
     }
     static boolean canAdmit(ServerPlayer owner){
         Session s=ACTIVE.get(owner);
-        // A defeated dragon cannot be resummoned in the same session until an earned recovery path is implemented.
-        return s==null||valid(owner,s)&&s.anchor==null&&s.health>0;
+        return ColossusRecoveryStore.health(owner)>0&&(s==null||valid(owner,s)&&s.anchor==null);
     }
     static Optional<ColossusNativeRuntime> admit(ServerPlayer owner,ColossusLeaseAnchor anchor){
         if(!canAdmit(owner))return Optional.empty();
@@ -38,9 +36,10 @@ public final class ColossusSessions {
         }else if(!session.runtime.admit(anchor,1))return Optional.empty();
         session.anchor=anchor;return Optional.of(session.runtime);
     }
-    static float health(ServerPlayer owner){Session s=ACTIVE.get(owner);return s==null?1:s.health;}
-    static void rememberHealth(ServerPlayer owner,float value){
-        Session s=ACTIVE.get(owner);if(s!=null&&Float.isFinite(value))s.health=Math.max(0,Math.min(1,value));
+    static float health(ServerPlayer owner){return ColossusRecoveryStore.health(owner);}
+    static void rememberHealth(ServerPlayer owner,ColossusLeaseAnchor source,float value){
+        Session s=ACTIVE.get(owner);
+        if(s!=null&&s.anchor==source&&Float.isFinite(value))ColossusRecoveryStore.observe(owner,Math.max(0,Math.min(1,value)));
     }
     static void release(ServerPlayer owner,ColossusLeaseAnchor anchor){
         Session s=ACTIVE.get(owner);if(s==null||s.anchor!=anchor)return;
@@ -49,12 +48,12 @@ public final class ColossusSessions {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         for(var owner:List.copyOf(ACTIVE.keySet())){
             Session s=ACTIVE.get(owner);
-            if(s!=null&&owner.getServer()==event.getServer()&&!valid(owner,s)){ACTIVE.remove(owner);s.runtime.close();}
+            if(s!=null&&owner.getServer()==event.getServer()&&!valid(owner,s)){s.runtime.close();ACTIVE.remove(owner);}
         }
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent event){
         for(var owner:List.copyOf(ACTIVE.keySet()))if(owner.getServer()==event.getServer()){
-            Session s=ACTIVE.remove(owner);if(s!=null)s.runtime.close();
+            Session s=ACTIVE.get(owner);if(s!=null){s.runtime.close();ACTIVE.remove(owner);}
         }
     }
 }

@@ -37,6 +37,7 @@ public final class ColossusBody extends PathfinderMob {
     private ColossusCombatController.Ticket attack;
     private ColossusBeamGeometry.Beam ray;
     private long lastDrive=-1,showUntil=-1;
+    private boolean mountRequested;
     public ColossusBody(EntityType<? extends PathfinderMob> type,Level level){
         super(type,level);setNoAi(true);setNoGravity(true);setPersistenceRequired();setCanPickUpLoot(false);
     }
@@ -76,13 +77,69 @@ public final class ColossusBody extends PathfinderMob {
         // The funded anchor owns movement/attacks. Do not let vanilla drift bypass swept-volume checks.
         if(!level().isClientSide)setDeltaMovement(Vec3.ZERO);
         super.tick();
-        if(!level().isClientSide)setDeltaMovement(Vec3.ZERO);
+        if(!level().isClientSide){setDeltaMovement(Vec3.ZERO);if(source!=null)source.snapshotHealth(this);}
+    }
+    @Override public boolean hurt(DamageSource damage,float amount){
+        boolean hit=super.hurt(damage,amount);
+        if(!level().isClientSide&&source!=null)source.snapshotHealth(this);
+        return hit;
+    }
+    @Override protected boolean canAddPassenger(Entity passenger){
+        return !level().isClientSide&&mountRequested&&passenger==owner&&live()&&getPassengers().isEmpty();
+    }
+    private Vec3 seat(Vec3 at){return at.add(0,HEIGHT+.12,0);}
+    @Override public Vec3 getPassengerRidingPosition(Entity passenger){return seat(position());}
+    private boolean safeLanding(LivingEntity passenger,Vec3 candidate,Vec3 dragonAt){
+        if(!(level() instanceof ServerLevel level)||!PowerTargets.standable(passenger,candidate))return false;
+        var box=passenger.getDimensions(Pose.STANDING).makeBoundingBox(candidate);
+        if(box.intersects(boundsAt(dragonAt))||!PowerCombat.isLoadedAndUnobstructed(level,passenger,box))return false;
+        // Refuse crossing walls; the native loaded-only trace treats unavailable terrain as solid.
+        Vec3 start=seat(dragonAt).add(0,1,0),end=candidate.add(0,1,0);
+        if(PowerCombat.blockedEnd(level,this,start,end).distanceToSqr(end)>.001)return false;
+        var feet=net.minecraft.core.BlockPos.containing(candidate);
+        if(!level.hasChunkAt(feet)||!level.hasChunkAt(feet.below()))return false;
+        var support=level.getBlockState(feet.below());var air=level.getBlockState(feet);
+        for(var hazard:List.of(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK,net.minecraft.world.level.block.Blocks.CAMPFIRE,
+                net.minecraft.world.level.block.Blocks.SOUL_CAMPFIRE,net.minecraft.world.level.block.Blocks.CACTUS,
+                net.minecraft.world.level.block.Blocks.FIRE,net.minecraft.world.level.block.Blocks.SOUL_FIRE,
+                net.minecraft.world.level.block.Blocks.POWDER_SNOW,net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH,
+                net.minecraft.world.level.block.Blocks.WITHER_ROSE))
+            if(support.is(hazard)||air.is(hazard))return false;
+        return true;
+    }
+    private Vec3 landing(LivingEntity passenger,Vec3 dragonAt){
+        if(!(level() instanceof ServerLevel))return null;
+        // A conservative first riding implementation: every move must retain a nearby supported exit.
+        for(int down=0;down<=12;down++)for(int[] offset:new int[][]{{3,0},{-3,0},{0,3},{0,-3},{3,3},{-3,3},{3,-3},{-3,-3}}){
+            Vec3 p=new Vec3(Math.floor(dragonAt.x)+.5+offset[0],Math.floor(dragonAt.y)+1-down,Math.floor(dragonAt.z)+.5+offset[1]);
+            if(safeLanding(passenger,p,dragonAt))return p;
+        }
+        return null;
+    }
+    @Override public Vec3 getDismountLocationForPassenger(LivingEntity passenger){
+        Vec3 p=landing(passenger,position());
+        return p==null?super.getDismountLocationForPassenger(passenger):p;
+    }
+    boolean prepareDismiss(){
+        if(owner==null||owner.getVehicle()!=this)return true;
+        if(landing(owner,position())==null)return false;
+        owner.stopRiding();return owner.getVehicle()!=this;
+    }
+    private boolean mount(){
+        if(owner.getVehicle()==this)return true;
+        if(owner.isPassenger()||owner.distanceToSqr(this)>25||attack!=null||level().getGameTime()<showUntil
+                ||!getPassengers().isEmpty()||landing(owner,position())==null||!PowerCombat.hasLoadedLineOfSight(owner,this)
+                ||!PowerCombat.isLoadedAndUnobstructed((ServerLevel)level(),owner,owner.getDimensions(Pose.STANDING).makeBoundingBox(seat(position()))))return false;
+        mountRequested=true;
+        try{return owner.startRiding(this);}finally{mountRequested=false;}
     }
     boolean changeCommand(ColossusCombatController.Command next,LivingEntity target,Vec3 location){
-        if(!live()||next==null||next==ColossusCombatController.Command.RIDE)return false; // riding not admitted until safe mount/dismount exists
+        if(!live()||next==null)return false;
+        if(next==ColossusCombatController.Command.RIDE&&!mount())return false;
         if(next==ColossusCombatController.Command.ATTACK&&!hostile(target))return false;
         if(next==ColossusCombatController.Command.GUARD&&(location==null||!Double.isFinite(location.lengthSqr())
                 ||location.distanceToSqr(owner.position())>24*24))return false;
+        if(next!=ColossusCombatController.Command.RIDE&&next!=ColossusCombatController.Command.LAND&&!prepareDismiss())return false;
         if(command!=next){attack=null;ray=null;publish("idle",-1,null);}
         command=next;markedTarget=next==ColossusCombatController.Command.ATTACK?target.getUUID():null;
         guardPosition=next==ColossusCombatController.Command.GUARD?location:null;landPosition=null;return true;
@@ -110,7 +167,12 @@ public final class ColossusBody extends PathfinderMob {
     private boolean clearMove(ColossusMotion.Step step){
         Vec3 delta=new Vec3(step.x(),step.y(),step.z());AABB box=getBoundingBox().expandTowards(delta).deflate(.01);
         if(!PowerCombat.isLoadedAndUnobstructed((ServerLevel)level(),this,box))return false;
-        return level().getEntitiesOfClass(LivingEntity.class,box,e->e!=this&&e.isAlive()).isEmpty();
+        if(!level().getEntitiesOfClass(LivingEntity.class,box,e->e!=this&&e.isAlive()&&e.getVehicle()!=this).isEmpty())return false;
+        if(owner!=null&&owner.getVehicle()==this){
+            var passenger=owner.getDimensions(Pose.STANDING).makeBoundingBox(seat(position())).expandTowards(delta);
+            if(!PowerCombat.isLoadedAndUnobstructed((ServerLevel)level(),owner,passenger)||landing(owner,position().add(delta))==null)return false;
+        }
+        return true;
     }
     private void travelToward(Vec3 goal,boolean flying){
         if(goal==null||!Double.isFinite(goal.lengthSqr()))return;
@@ -139,7 +201,7 @@ public final class ColossusBody extends PathfinderMob {
             }
         }
         if(landPosition!=null&&PowerTargets.standable(this,landPosition)){
-            if(distanceToSqr(landPosition)<.04){publish("landed",-1,null);return;}
+            if(distanceToSqr(landPosition)<.04){prepareDismiss();publish("landed",-1,null);return;}
             travelToward(landPosition,true);
         }else {landPosition=null;publish("idle",-1,null);}
     }
@@ -171,6 +233,19 @@ public final class ColossusBody extends PathfinderMob {
             return;
         }
         if(now<showUntil)return;
+        if(command==ColossusCombatController.Command.RIDE){
+            if(owner.getVehicle()!=this){
+                command=ColossusCombatController.Command.FOLLOW;
+                runtime.command(sourceId,command);publish("idle",-1,null);return;
+            }
+            var desired=ColossusRiding.direction(owner.getYRot(),owner.getXRot(),owner.zza,owner.xxa);
+            if(desired.length()<1e-6){publish("idle",-1,null);return;}
+            var step=ColossusMotion.choose(desired,.38,true,this::clearMove);
+            if(step.length()>0){
+                Vec3 move=new Vec3(step.x(),step.y(),step.z());face(move);move(MoverType.SELF,move);publish("fly",-1,null);
+            }else publish("idle",-1,null);
+            return; // No automatic or free attacks from mounted input.
+        }
         if(command==ColossusCombatController.Command.HOLD){publish("idle",-1,null);return;}
         if(command==ColossusCombatController.Command.LAND){land();return;}
         LivingEntity target=enemy(e);

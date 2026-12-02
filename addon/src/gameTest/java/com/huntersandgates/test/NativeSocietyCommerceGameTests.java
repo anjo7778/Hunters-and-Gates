@@ -1552,6 +1552,34 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    @SuppressWarnings("unchecked")
+    public static void pendingPlayerAndUnavailableAccountsCannotStarveNpcPayments(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper)){
+            var smith=f.hunter("Payment fairness recipient",50);
+            var field=CommerceState.class.getDeclaredField("payments");field.setAccessible(true);
+            var queue=(java.util.LinkedHashMap<UUID,CommerceState.Payment>)field.get(f.state);
+            // Controlled escrow fixture: these are existing payables, not new native income.
+            var player=new CommerceState.Payment(UUID.randomUUID(),CommerceState.Owner.player(UUID.randomUUID()),20,"Offline player proceeds");
+            var missing=new CommerceState.Payment(UUID.randomUUID(),CommerceState.Owner.hunter(UUID.randomUUID()),30,"Missing native recipient");
+            var labor=new CommerceState.Payment(UUID.randomUUID(),CommerceState.Owner.hunter(smith.hunterId),40,"Funded workshop labor");
+            queue.put(player.id,player);queue.put(missing.id,missing);queue.put(labor.id,labor);
+            helper.assertTrue(f.state.payments().size()==3&&smith.marketGold==50,"Three distinct existing payment owners");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle,1);
+            helper.assertTrue(smith.marketGold==50&&f.state.payments().size()==3,
+                    "One unavailable native attempt retains escrow and rotates behind payable native labor");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle,1);
+            helper.assertTrue(smith.marketGold==90&&f.state.payments().size()==2
+                            &&queue.containsKey(player.id)&&queue.containsKey(missing.id)&&!queue.containsKey(labor.id),
+                    "Offline player proceeds and unavailable recipients do not starve a funded workshop");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+            helper.assertTrue(smith.marketGold==90&&f.state.payments().size()==2
+                            &&f.state.toTag().equals(CommerceState.fromTag(f.state.toTag()).toTag()),
+                    "Failed recipients retain exact escrow and paid recipients cannot be credited twice");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

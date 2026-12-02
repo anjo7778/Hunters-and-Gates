@@ -51,7 +51,12 @@ if (slr == null || epicFight == null || hunterSociety == null || lostCities == n
 sourceSets {
     gameTest {
         // This separate smoke exercises the real optional-dependency contract.
-        if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
+        if (withoutSociety) {
+            java.exclude '**/NativeSociety*GameTests.java'
+            // Directly imports the optional SLHS registry and save owner; its
+            // assertions still run in every native full-pack GameTest launch.
+            java.exclude '**/NativeOriginalFoundingCoordinatorGameTests.java'
+        }
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output

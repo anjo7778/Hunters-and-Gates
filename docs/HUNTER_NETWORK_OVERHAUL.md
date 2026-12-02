@@ -458,3 +458,37 @@ not native client/server builds or screenshots. Revision 6 compatibility
 run 46958856390 completed successfully; full addon run 46958856282
 remains queued at the time of this check. Keep the follow-up branch
 separate until verification can proceed. No merge or Test Studio update.
+
+## Revision 10 follow-up — native market inspection and comparison
+
+Add a read-only item inspection screen reached from actual typed Market
+previews. The selected item retains its exact projected registry type,
+count, damage, maximum durability, and original native directory lines.
+Known auction terms are parsed only from the exact existing reserve,
+funded bid and close-day projection. Unknown terms remain source text;
+a collectable warehouse lot is not a priced listing. Same-type items
+appear first among the other previews in the same authorized page,
+without changing server pagination or suggesting a best purchase.
+Wide screens show side-by-side type icons, quantity, condition and
+reserve/bid summaries; compact screens retain wrapped, paged records.
+The comparison explicitly distinguishes different quantities, item
+types, unknown components, and auction lot totals from final prices.
+No arbitrary item components, private inventory, enchantments, damage
+statistics or rarity are inferred. Bidding, cancellation and collection
+continue through the native directory controls; inspection and comparison
+send no packets, charge nothing and never construct an entitled stack.
+
+Standalone OpenJDK 21 compiled MarketInspectionData (exact Git blob
+9515f43de5b503576f33099e5cc3d57d84e2532a) and ReadingLayout (exact blob
+1935a7be0671262b63c94e66dd9c37859131dd6d). A local harness passed
+2,984,877 assertions, including real-format auction term parsing,
+ambiguous and duplicate records, actual condition, item type preference,
+and compact/wide pagination. Add matching JUnit regression source.
+The rendered-client fixture now opens the actual damaged sword auction,
+inspects its exact reserve and type, enters comparison, returns to the
+directory, and repeats the existing native escrow/wallet conservation
+assertion. Actual two-item rendered comparison evidence and full native
+client/server verification remain pending. No new network or saved-world
+schema, merge, publication, or installed pack pin change. Revision 6
+compatibility was successful and the full addon run remained queued
+when checked; preserve that verification candidate.

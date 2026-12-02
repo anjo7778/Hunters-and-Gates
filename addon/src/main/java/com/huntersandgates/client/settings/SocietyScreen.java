@@ -149,7 +149,10 @@ public final class SocietyScreen extends Screen {
     }
     private void openDetails(Row row){
         if(pending||snapshot==null||!snapshot.healthy()||minecraft==null||!snapshot.rows().contains(row))return;
-        if(row.card() instanceof Bracket bracket)minecraft.setScreen(new TournamentBracketScreen(this,row,bracket));
+        if(row.card() instanceof ItemPreview&&page==Page.MARKET){
+            if(snapshot.rows().stream().filter(r->r.id().equals(row.id())).count()==1)
+                minecraft.setScreen(new MarketInspectionScreen(this,snapshot,row));
+        }else if(row.card() instanceof Bracket bracket)minecraft.setScreen(new TournamentBracketScreen(this,row,bracket));
         else if(row.card() instanceof GuildPanel guild)minecraft.setScreen(new GuildManagementScreen(this,row,guild));
         else if(row.card() instanceof AcademyPanel academy)minecraft.setScreen(new AcademyScreen(this,row,academy));
         else if(row.card() instanceof NewsArticle)minecraft.setScreen(new NewsArticleScreen(this,snapshot.rows(),row));
@@ -325,6 +328,12 @@ public final class SocietyScreen extends Screen {
                 var overview=CivicTheme.button(Component.literal("Open dashboard"),ignored->openOverview(row)).bounds(0,0,104,ACTION_HEIGHT).build();
                 overview.setTooltip(Tooltip.create(Component.literal("Read the public overview and processing notices included in this response.")));
                 overview.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(overview);
+            }
+            if(page==Page.MARKET&&row.card() instanceof ItemPreview){
+                var inspect=CivicTheme.button(Component.literal("Inspect item"),ignored->openDetails(row)).bounds(0,0,104,ACTION_HEIGHT).build();
+                inspect.setTooltip(Tooltip.create(Component.literal("Inspect actual item type, condition and recorded terms; compare other visible previews.")));
+                inspect.active=!pending&&snapshot!=null&&snapshot.healthy()&&snapshot.rows().stream().filter(r->r.id().equals(row.id())).count()==1;
+                actions.add(inspect);
             }
             if(row.card() instanceof Dossier||row.card() instanceof Crisis||row.card() instanceof Bracket||row.card() instanceof GuildPanel
                     ||row.card() instanceof AcademyPanel||row.card() instanceof NewsArticle){

@@ -994,6 +994,22 @@ public final class RenderedClientSmoke {
                     "The actual auction icon and durability were not received");
         });
         screenCapture("society_market");
+        action("scroll exact escrow preview into view",()->scrollSocietyRow(NativeSocietyServicesClientProbe.auctionId().toString()));
+        waitTicks("render actual item inspection control",3);
+        action("inspect exact native auction",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.auctionId().toString(),"Inspect item"));
+        action("verify inspector received exact native auction condition and reserve",()->check(
+                mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                &&inspect.itemType().equals("minecraft:diamond_sword")&&inspect.damage()==87
+                &&inspect.reserve()==1000000000L&&!inspect.showingComparison(),"Inspection changed the native preview"));
+        screenCapture("society_market_inspect");
+        action("open read-only comparison mode",()->clickWidget("Compare"));
+        action("verify comparison mode",()->check(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString()),
+                "Comparison lost its selected item"));
+        screenCapture("society_market_compare");
+        action("return without bidding or claiming",()->mc.screen.onClose());
+        action("verify retained market response",()->check(societyReady(SocietyView.Page.MARKET),"Inspection changed the directory request"));
+        serverAction("market inspection preserves escrow and native wallet",NativeSocietyServicesClientProbe::auctionOpened);
         societyPage(SocietyView.Page.SERVICES);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
         action("insurance directory contains only the native insurance record", () ->
@@ -1172,6 +1188,9 @@ public final class RenderedClientSmoke {
         clickWidget(widget,label);
         if(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review)
             check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
+        else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection)
+            check(inspection.displays(id)&&inspection.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
+                    "Inspection changed the selected snapshot or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard)
             check(dashboard.displays(id)&&dashboard.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),"Dashboard changed the selected snapshot or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail)
@@ -2156,6 +2175,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen
@@ -2358,6 +2378,11 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_society_review");
                         capture.put("action",review.getTitle().getString());
                         capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection){
+                        capture.put("screen","huntersgates_market_inspection");
+                        capture.put("comparison",inspection.showingComparison());capture.put("comparison_count",inspection.comparisonCount());
+                        capture.put("item_type",inspection.itemType());capture.put("damage",inspection.damage());capture.put("reserve",inspection.reserve());
+                        capture.put("gui_width",inspection.width);capture.put("gui_height",inspection.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard){
                         capture.put("screen","huntersgates_society_dashboard");
                         capture.put("notices",dashboard.showingNotices());capture.put("core_records",dashboard.hasCoreRecords());

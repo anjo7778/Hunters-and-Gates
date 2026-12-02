@@ -1006,6 +1006,63 @@ justify it.
   recipes and balance, and physical workshop interaction. No main merge,
   published artifact or active Test Studio pack change.
 
+## Thirty-sixth slice: NPC-funded masterwork and signature equipment (3.16.4/6)
+
+- Extend the reviewed autonomous iron-sword recipe to Ordinary, Masterwork
+  and Signature quality. Masterwork requires the existing earned master
+  blacksmith qualification; Signature additionally requires the exact
+  smith/recipe/item learned-design record. Use actual compatible vanilla
+  iron ingots for the additional materials, the original native recipe,
+  and the same durability and labor policy as player commissions. Ordinary
+  consumes two ingots and one stick, Masterwork four ingots and one stick,
+  Signature six ingots and one stick. The latter two add two/four paid work
+  days and 15%/25% maximum durability respectively, rounded down.
+- Within the existing bounded 64-identity local provider sample, prefer the
+  highest affordable authorized quality available from real stock, then the
+  cheaper equivalent quote. Choose the smallest sufficient owned iron lot
+  per quality and the smallest sufficient stick lot; this handles capacity
+  reuse and avoids ignoring extra materials behind the first ordinary lot.
+  The existing quarter-wallet limit applies to labor; the initial procurement
+  path still buys only missing ordinary ingredients, not speculative premium
+  stock. Native stronger loadouts, active orders, unsupported recipes and
+  unavailable providers preserve the existing gates.
+- Persist the chosen quality, frozen enhanced base durability and exact
+  original lot reservations in the existing typed NPC order. Old ordinary
+  reservations retain their previous representation. Save validation rejects
+  impossible material counts, quality-specific duration or missing learned
+  signature evidence. Actual recipe, item and repair compatibility and frozen
+  enhanced durability must still agree at completion; otherwise defer.
+  Consume materials only after final paid work and capacity validation.
+  Cancellation and policy pause preserve the existing refund/custody contract.
+  No additional inventory, currency, item IDs, damage/armor modifiers or
+  rarity levels are introduced.
+- Actual completed NPC masterworks contribute to the same bounded learned
+  design ledger as player orders, using the native order identity and day
+  after conserved product/payment settlement. Signature deliveries do not
+  grant more discovery evidence. Equipment acquisition messages now describe
+  owned equipment rather than incorrectly attributing a crafted item to an
+  auction. The owner policy page describes the new available quality choices.
+- Java 21 standalone smoke actually passed 400,080 independent quality,
+  stock, capacity and budget scenarios, plus durability boundary checks.
+  The compiled quality rules blob
+  `0ab199d3bc04f5f16fa36713c993f39411e598a6` matches the committed source;
+  the existing native pricing and masterwork/design/repair helper blobs
+  also match the tested inputs. Added equivalent JUnit regressions and
+  a native fixture for three completed NPC-funded masterworks followed
+  by a learned signature, real auctions, qualification denial, exact
+  ingredient consumption, payment, persisted quality, and replay.
+  The native fixture seeds historical professional work-day inputs rather
+  than asserting 60 actual days of live gameplay. Neither full Gradle
+  compilation nor these Minecraft fixtures or rendered acceptance have run
+  on this exact source.
+- Still open: production of additional registered recipes and aggregated
+  material stocks, procurement from an empty inventory, actual autonomous
+  provider/quality selection acceptance, profession-specific earned evidence,
+  genuinely new equipment inventions, Phase 6 equipment registry/materials,
+  and native durability/market balance. This slice is not Unique/X/Omega/God
+  integration. No main merge, PR #55 head change, release or active Test
+  Studio pack change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

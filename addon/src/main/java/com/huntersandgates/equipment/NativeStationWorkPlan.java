@@ -7,7 +7,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -121,7 +120,7 @@ public final class NativeStationWorkPlan {
             var recipe=(Recipe<RecipeInput>)holder.value();
             var type=ResourceLocation.parse("slrforge:"+(stage.pattern()==null?"assembly":"shaping"));
             if(!type.equals(BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()))
-                    ||recipe.isSpecial()||integer(recipe,"tier")!=stage.tier()
+                    ||integer(recipe,"tier")!=stage.tier()
                     ||integer(recipe,"mana")!=stage.mana()||integer(recipe,"time")!=stage.time())return Optional.empty();
             var declared=recipe.getResultItem(level.registryAccess());
             if(!ItemStack.matches(declared,registered(stage.output()))||declared.isEmpty())return Optional.empty();

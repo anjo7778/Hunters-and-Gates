@@ -20,6 +20,10 @@ public interface FamilyClientProbe {
         void await(String name,BooleanSupplier condition);
         /** Native input, resource reset and known test fixture setup remain explicit named actions. */
         void capture(String name,String abilityId,int constructKind,int minimumAge);
+        /** Preserve the ordinary gallery frame before a family opens its real management UI. */
+        default void awaitCapture(String name){throw new UnsupportedOperationException("This host does not support capture prerequisites");}
+        /** Actual production screen, photographed after two rendered frames; metadata is observation only. */
+        default void captureScreen(String name,String abilityId,BooleanSupplier ready,Supplier<java.util.Map<String,Object>> details){throw new UnsupportedOperationException("This host does not support family screens");}
         /** Arm before native input to capture a short actual production-rendered phase. */
         default void armFrameCapture(String name,String abilityId,BooleanSupplier ready,Supplier<java.util.Map<String,Object>> details){throw new UnsupportedOperationException("This host does not support short-phase captures");}
         /** Same actual framebuffer capture, with a temporary four-block caster view.

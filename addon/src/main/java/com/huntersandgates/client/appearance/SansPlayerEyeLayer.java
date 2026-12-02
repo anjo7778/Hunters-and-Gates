@@ -61,12 +61,14 @@ public final class SansPlayerEyeLayer extends RenderLayer<AbstractClientPlayer,P
         double opacity=SansEyePulse.opacity(cue,partialTick);
         if(opacity<=0||quality==null)return 0;
         int tint=EffectMotion.opacity(cue.argb(),opacity);
+        Vec3 center=cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.LEFT?CENTER:
+                new Vec3(-CENTER.x,CENTER.y,CENTER.z);
         int count=0;
         if(quality.glowPlanes()>0)
             count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.EYE_FLARE.location(),
-                    CENTER,RIGHT,UP,.085,.061,EffectMotion.opacity(tint,.55),true,LightTexture.FULL_BRIGHT);
+                    center,RIGHT,UP,.085,.061,EffectMotion.opacity(tint,.55),true,LightTexture.FULL_BRIGHT);
         count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.EYE_FLARE.location(),
-                CENTER.add(0,0,-.001),RIGHT,UP,.048,.048,tint,true,LightTexture.FULL_BRIGHT);
+                center.add(0,0,-.001),RIGHT,UP,.048,.048,tint,true,LightTexture.FULL_BRIGHT);
         return count;
     }
 }

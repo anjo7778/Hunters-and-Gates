@@ -73,18 +73,25 @@ public final class ColossusSessions {
         return Optional.of(s.runtime);
     }
     static boolean select(ServerPlayer owner,int slot){
-        Session s=ACTIVE.get(owner);
-        if(s==null||!valid(owner,s)||slot<0||slot>=earnedLimit(owner)||!active(s.anchors[slot]))return false;
+        if(slot<0||slot>=earnedLimit(owner))return false;
+        Session s=ACTIVE.computeIfAbsent(owner,Session::new);
+        if(!valid(owner,s))return false;
         s.selected=slot;return true;
     }
     private static boolean active(ColossusLeaseAnchor anchor){return anchor!=null&&!anchor.isRemoved()&&anchor.fundedActive()&&anchor.leaseValid();}
-    static Optional<ColossusLeaseAnchor> current(ServerPlayer owner){
+    static int selectedSlot(ServerPlayer owner){
+        int limit=earnedLimit(owner);if(limit==0)return -1;
         Session s=ACTIVE.get(owner);
-        if(s==null||!valid(owner,s))return Optional.empty();
-        int limit=earnedLimit(owner);
-        if(s.selected<limit&&active(s.anchors[s.selected]))return Optional.of(s.anchors[s.selected]);
-        for(int i=0;i<limit;i++)if(active(s.anchors[i])){s.selected=i;return Optional.of(s.anchors[i]);}
-        return Optional.empty();
+        return s!=null&&valid(owner,s)&&s.selected<limit?s.selected:0;
+    }
+    static Optional<ColossusLeaseAnchor> at(ServerPlayer owner,int slot){
+        Session s=ACTIVE.get(owner);
+        return s!=null&&valid(owner,s)&&slot>=0&&slot<earnedLimit(owner)&&active(s.anchors[slot])
+                ?Optional.of(s.anchors[slot]):Optional.empty();
+    }
+    static Optional<ColossusLeaseAnchor> current(ServerPlayer owner){
+        // A dormant selection never silently redirects an order to a different paid source.
+        return at(owner,selectedSlot(owner));
     }
     static float health(ServerPlayer owner,ColossusLeaseAnchor source){return reserved(owner,source)?ColossusRecoveryStore.health(owner,source.slot()):0;}
     private static boolean ownsSlot(Session s,ColossusLeaseAnchor source){

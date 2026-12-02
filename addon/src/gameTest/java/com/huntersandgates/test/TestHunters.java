@@ -3,10 +3,13 @@ package com.huntersandgates.test;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
@@ -86,6 +89,18 @@ final class TestHunters implements AutoCloseable {
         // explicitly enter Survival after login so native casts must pay.
         if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
         observing=true;
+    }
+    /** Observe packets actually sent by the native listener through its mock transport. */
+    List<Packet<?>> drainOutboundPackets(){
+        channel.runPendingTasks();
+        channel.checkException();
+        var sent=new ArrayList<Packet<?>>();
+        Object next;
+        while((next=channel.readOutbound())!=null){
+            if(!(next instanceof Packet<?> packet))throw new AssertionError("Unexpected mock transport output: "+next.getClass());
+            sent.add(packet);
+        }
+        return List.copyOf(sent);
     }
 
     @Override

@@ -89,6 +89,7 @@ def verify(evidence=EVIDENCE,expected=None):
     verify_parkour(result,evidence)
     verify_camera(result,evidence)
     verify_live_defense(result,evidence)
+    verify_hand_lifecycle(result,evidence)
     print("Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.")
     return phase
 
@@ -171,5 +172,28 @@ def verify_live_defense(result,evidence):
                 check(incoming.get("result")=="BLOCKED" and incoming.get("canceled") is True and incoming.get("parried")== (name=="parry")
                     and s.get("hurtReturned") is False and s.get("healthBefore")==s.get("healthAfter"),"Actual logged-in guard/parry health result missing")
 
+def verify_hand_lifecycle(result,evidence):
+    phase=result.get("phase2_hand_lifecycle",{})
+    binding=phase.get("swap_binding",{})
+    check(binding.get("unused_before_rebind") is True and binding.get("original")!=binding.get("temporary")
+        and phase.get("swap_binding_restored") is True,"Missing native offhand binding restoration")
+    check(phase.get("client_mainhand")==phase.get("server_mainhand")=="MAIN_HAND"
+        and phase.get("client_offhand")==phase.get("server_offhand")=="OFF_HAND","Native primary hand transition not observed")
+    for name,hand,camera in (("offhand","OFF_HAND","FIRST_PERSON"),("interrupt","MAIN_HAND","THIRD_PERSON_FRONT"),("recovery","MAIN_HAND","THIRD_PERSON_FRONT")):
+        row=phase.get(name,{})
+        check(row.get("primary_hand")==hand and row.get("camera")==camera and row.get("native_draws_this_frame",0)>0,"Native hand render evidence absent")
+        path=evidence/("phase2_hands_"+name+".png")
+        check(path.is_file() and not path.is_symlink() and row.get("file")==path.name,"Native hand screenshot missing")
+        data=path.read_bytes()
+        check(len(data)>1000 and data[:8]==b"\x89PNG\r\n\x1a\n" and hashlib.sha256(data).hexdigest()==row.get("sha256"),"Native hand screenshot checksum mismatch")
+        check(row.get("client_animation") and row["client_animation"]==row.get("server_animation"),"Native hand animation mismatch")
+        mapped=phase.get(name+"_mapped",[])
+        if name=="interrupt":
+            check(row.get("interrupted_attack") in mapped and row["client_animation"]!=row["interrupted_attack"]
+                and row.get("native_hurt") is True and row.get("health_after",999)<row.get("health_before",0)
+                and abs(row.get("client_health",-999)-row["health_after"])<.01,"Actual native damage interruption not established")
+        else:
+            check(row["client_animation"] in mapped,"Native hand attack not mapped")
+        
 if __name__=="__main__":
     verify(expected=os.environ.get("GITHUB_SHA","local"))

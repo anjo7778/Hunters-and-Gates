@@ -229,7 +229,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
-            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();
+            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -239,7 +239,7 @@ public final class RenderedClientSmoke {
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
-            NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);
+            NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);NativeHandLifecycleProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
                     .forEach(net.minecraft.world.entity.Entity::discard);
@@ -457,6 +457,7 @@ public final class RenderedClientSmoke {
         parkourPlan();
         cameraPlan();
         liveDefensePlan();
+        handLifecyclePlan();
         action("switch shaped avatar to first-person",()->{Phase2AppearanceProbe.camera(mc,true);Phase2AppearanceProbe.beginShape();});
         waitFor("native first-person weighted arms submitted",Phase2AppearanceProbe::shapedFirst);
         waitTicks("render shaped first-person arms",30);
@@ -987,6 +988,8 @@ public final class RenderedClientSmoke {
         });
         societyApplied("tournament withdrawal");
         serverAction("tournament withdrawal releases entry without minting prizes", NativeTournamentClientProbe::withdrawn);
+        serverAction("prepare isolated limiter neutral gear and retain original loadout",NativeTournamentClientProbe::prepareClientLease);
+        serverAwait("independent limiter fixture waits for prior native combat effects to expire",NativeTournamentClientProbe::leaseEffectsSettled);
         serverAction("issue isolated E limiter through real server network", NativeTournamentClientProbe::beginClientLease);
         waitFor("native tournament limiter reaches the real client", () -> mc.player != null && clientVars() != null
                 && com.huntersandgates.tournament.TournamentSuppression.cap(mc.player) == com.huntersandgates.platform.HumanPotential.Rank.E
@@ -1585,6 +1588,10 @@ public final class RenderedClientSmoke {
             if(legacy.contains(skill.id()))continue;
             String id=skill.id();
             boolean projectile=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE);
+            // The projection authority has a real fast, single launched sword and barrier.
+            // A 12-block target remains inside native aim/range while extending its visible
+            // flight, independently of the ordinary projectile evidence contract.
+            boolean projectionFormation=id.equals("weapon_projection_authority");
             serverAction("gallery setup "+id,p->{
                 PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
                 p.serverLevel().getEntitiesOfClass(PowerDecoyEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerDecoyEntity::discard);
@@ -1604,7 +1611,13 @@ public final class RenderedClientSmoke {
                 // A nearby single-hit projectile can disappear before two client
                 // ticks and a rendered frame overlap. Give its real trajectory
                 // more room; never change the production speed or lifetime.
-                spawnTarget(p,projectile?p.getZ()+GALLERY_PROJECTILE_DISTANCE:5);
+                if(projectionFormation){
+                    var formation=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.FORMATION).findFirst().orElseThrow();
+                    double speed=formation.number("speed",1.25);
+                    check(speed>0&&formation.integer("lifetime",70)>formation.integer("charge_ticks",16)+Math.ceil(12/speed)+2,
+                            "Projection fixture target exceeds original formation lifetime");
+                }
+                spawnTarget(p,projectile?p.getZ()+GALLERY_PROJECTILE_DISTANCE:projectionFormation?p.getZ()+12:5);
                 target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 galleryProjectileTarget=projectile?target(p):null;
                 galleryTargetHealth=projectile?galleryProjectileTarget.getHealth():0;
@@ -1624,6 +1637,9 @@ public final class RenderedClientSmoke {
                 galleryMana=HunterMana.current(p);
             });
             waitFor("gallery native sync "+id,()->mc.player!=null&&clientVars()!=null&&clientVars().combatmode&&clientVars().PskillPage==1&&ability(id).equals(NativeHunterAccess.equipped(mc.player,1))&&NativeHunterAccess.hasLearned(mc.player,ability(id)));
+            if(projectionFormation)waitFor("projection fixture origin and native aim synchronized",()->mc.player!=null
+                    &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                    &&Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()))<.2&&Math.abs(mc.player.getXRot())<.2);
             serverAwait("gallery native action ready "+id,p->!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p)&&PowerEvolution.canUse(p,skill));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
@@ -1645,6 +1661,12 @@ public final class RenderedClientSmoke {
                     evidence.put("target_health_after",galleryProjectileTarget.getHealth());
                 }
                 check(HunterMana.current(p)<galleryMana,"Native gallery cast had no gameplay effect: "+id+" "+evidence);
+                if(projectionFormation){
+                    evidence.put("formation_target_distance",p.distanceTo(target(p)));
+                    evidence.put("formation_native_constructs",p.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,p.getBoundingBox().inflate(96),
+                            e->e.kind()==PowerConstructEntity.SWORD&&e.sourceAbility().equals(id)&&e.ownedBy(p)).stream()
+                            .map(e->Map.of("visual_age",e.visualAge(),"position",List.of(e.getX(),e.getY(),e.getZ()),"flying",e.flying())).toList());
+                }
                 galleryCasts.add(id);return true;
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
@@ -1897,6 +1919,40 @@ public final class RenderedClientSmoke {
         serverAwait("server ordinary combat recovered after Roll",LiveDefenseProbe::releasedServer);
         action("restore original native key mappings",LiveDefenseProbe::cleanupKeys);
         serverAction("restore disposable native skills and equipment",p->{LiveDefenseProbe.restore(p);resetPosition(p);});
+    }
+
+    private void handLifecyclePlan(){
+        action("rebind actual vanilla offhand swap to an unused disposable key",()->NativeHandLifecycleProbe.setupKey(mc));
+        serverAction("prepare native one-handed sword fixture",p->{resetPosition(p);NativeHandLifecycleProbe.prepare(p);});
+        waitFor("native mainhand sword synchronized",()->NativeHandLifecycleProbe.clientOwner(mc,false));
+        serverAwait("actual server owns the mainhand weapon",p->NativeHandLifecycleProbe.serverOwner(p,false));
+        action("click actual native offhand swap mapping",()->NativeHandLifecycleProbe.swap(mc));
+        serverAwait("server switches sword to the offhand exactly once",p->NativeHandLifecycleProbe.serverOwner(p,true));
+        waitFor("client native offhand sword ownership synchronized",()->NativeHandLifecycleProbe.clientOwner(mc,true));
+        action("request actual native mirrored offhand attack",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.FIRST_PERSON);NativeHandLifecycleProbe.begin(mc,"OFFHAND");
+        });
+        waitFor("native offhand attack and shaped first-person frame",NativeHandLifecycleProbe::done);
+        action("finish offhand attack evidence",NativeHandLifecycleProbe::end);
+        waitFor("native client recovers after offhand attack",()->Phase2AppearanceProbe.recovered(mc));
+        serverAwait("native server recovers after offhand attack",NativeHandLifecycleProbe::recoveredServer);
+        action("swap native sword back to mainhand",()->NativeHandLifecycleProbe.swap(mc));
+        serverAwait("server restores mainhand without duplication",p->NativeHandLifecycleProbe.serverOwner(p,false));
+        waitFor("native mainhand ownership restored on actual client",()->NativeHandLifecycleProbe.clientOwner(mc,false));
+        action("request a native attack and arm real incoming stun damage",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.THIRD_PERSON_FRONT);NativeHandLifecycleProbe.begin(mc,"INTERRUPT");
+        });
+        waitFor("actual damage interrupts attack and renders native hurt animation",NativeHandLifecycleProbe::done);
+        action("retain interrupted attack evidence",NativeHandLifecycleProbe::end);
+        waitFor("native client recovers from interrupted attack",()->Phase2AppearanceProbe.recovered(mc));
+        serverAwait("native server recovers from interrupted attack",NativeHandLifecycleProbe::recoveredServer);
+        action("request ordinary attack after native interruption",()->NativeHandLifecycleProbe.begin(mc,"RECOVERY"));
+        waitFor("ordinary native attack and shaped mesh return after interruption",NativeHandLifecycleProbe::done);
+        action("retain recovered attack evidence",NativeHandLifecycleProbe::end);
+        waitFor("native client fully recovered from fixture",()->Phase2AppearanceProbe.recovered(mc));
+        serverAwait("native server fully recovered from fixture",NativeHandLifecycleProbe::recoveredServer);
+        action("restore original offhand swap control",()->NativeHandLifecycleProbe.cleanup(mc));
+        serverAction("restore disposable gear health and position",p->{NativeHandLifecycleProbe.restore(p);resetPosition(p);});
     }
 
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
@@ -2226,7 +2282,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
+        if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);NativeHandLifecycleProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
         var diagnostic=captureDiagnostics.get(captureName);
@@ -2562,7 +2618,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
-        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();
+        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2599,6 +2655,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase2_parkour",NativeParkourProbe.evidence());
             evidence.put("phase2_camera",NativeCameraProbe.evidence());
             evidence.put("phase2_live_defense",LiveDefenseProbe.evidence());
+            evidence.put("phase2_hand_lifecycle",NativeHandLifecycleProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)

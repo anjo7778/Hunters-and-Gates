@@ -11,6 +11,11 @@ import com.huntersandgates.citylife.CityPropertyAccess;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.citylife.CityReconstruction;
 import com.huntersandgates.citylife.TrainingService;
+import com.huntersandgates.history.ChronicleCarrier;
+import com.huntersandgates.history.ChronicleStorage;
+import com.huntersandgates.history.CityChronicleSource;
+import com.huntersandgates.history.StoryObjectives;
+import com.huntersandgates.history.WorldChronicle;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
@@ -507,6 +512,21 @@ public final class NativeSocietyCityLifeGameTests {
                 catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
             };
             helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir(),"No native closure, no memorial");
+            UUID root=CityChronicleSource.rootId(incident,sourceType);
+            helper.assertTrue(history.enqueue(new WorldChronicle.Event(root,10,region,
+                    WorldChronicle.Kind.CITY_FIRE_REPORTED,WorldChronicle.Origin.COMMITTED,
+                    WorldChronicle.Visibility.PUBLIC,List.of(),List.of()))==WorldChronicle.Offer.QUEUED,
+                    "Disposable public city report queued");
+            helper.assertTrue(history.enqueue(new WorldChronicle.Event(closure,11,region,
+                    WorldChronicle.Kind.CITY_CLOSED_OBSERVED,WorldChronicle.Origin.COMMITTED,
+                    WorldChronicle.Visibility.PUBLIC,List.of(),List.of(root)))==WorldChronicle.Offer.QUEUED,
+                    "Disposable closure queued, not archived");
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir()&&
+                    fixture.level.getBlockState(sign).isAir(),"Pending evidence cannot authorize any physical memorial blocks");
+            helper.assertTrue(history.drain(1).recorded()==1&&!place.getAsBoolean()&&
+                    fixture.level.getBlockState(pos).isAir()&&fixture.level.getBlockState(sign).isAir(),
+                    "An archived report without an archived closure cannot place a memorial");
+            helper.assertTrue(history.drain(1).recorded()==1,"Closure now has its archived causal parent");
             com.huntersandgates.history.CityChronicleSource.incident(history,incident,region,sourceType,closedStage,true,11);
             fixture.level.setBlock(pos,Blocks.GOLD_BLOCK.defaultBlockState(),3);
             helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).is(Blocks.GOLD_BLOCK),
@@ -687,11 +707,21 @@ public final class NativeSocietyCityLifeGameTests {
             setCityField(person,"nextTravelTick",0L);
             var start=fixture.apartment.entrance();var finish=fixture.hospital.entrance();
             UUID incidentId=UUID.randomUUID();
+            // A disposable chronology tracks the exact native ticket, not an invented completion.
+            UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(7L,0);
+            var history=WorldChronicle.existingWorld(7L,cycle,WorldChronicle.Era.ESTABLISHED,List.of(region));
+            var root=CityChronicleSource.rootId(incidentId,CityChronicleSource.IncidentType.GATE_BREAK);
+            var type=StoryObjectives.Type.CIVILIAN_RESCUE;
+            UUID player=actor.player.getUUID();
             var incident=fixture.state.reportIncident(incidentId,CityLifeState.IncidentKind.GATE_BREAK,0,0,"disposable-rescue-fixture",
                     new CityLifeState.Position(start.getX(),start.getY(),start.getZ()),cycle);
             setCityField(incident,"status",CityLifeState.IncidentStatus.EVACUATING);
             setCityField(incident,"hospital",fixture.hospital.id());
             setCityField(incident,"shelter",fixture.hotel.id());
+            helper.assertTrue(CityChronicleSource.incident(history,incidentId,region,CityChronicleSource.IncidentType.GATE_BREAK,
+                    CityChronicleSource.Stage.EVACUATING,false,cycle).changed()&&
+                    StoryObjectives.accept(history,player,root,type,cycle)==WorldChronicle.Result.ADDED,
+                    "Explicit player acceptance of the fixture incident before actual native booking");
             var affected=CityLifeState.Incident.class.getDeclaredField("affected");affected.setAccessible(true);
             @SuppressWarnings("unchecked") var ids=(java.util.Set<UUID>)affected.get(incident);ids.add(person.id());
             var transport=SocietyServices.state(server).transport();
@@ -722,6 +752,18 @@ public final class NativeSocietyCityLifeGameTests {
             var confirm=CityLifeService.class.getDeclaredMethod("rescueArrival",net.minecraft.server.level.ServerPlayer.class,
                     CityLifeState.class,CityLifeState.Incident.class,com.huntersandgates.history.StoryObjectives.RescueTicket.class);
             confirm.setAccessible(true);
+            helper.assertTrue(StoryObjectives.rescueDispatched(history,player,root,claim,cycle)==WorldChronicle.Result.ADDED&&
+                    StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.DISPATCHED,
+                    "Real booked ticket is recorded privately as dispatched, never completed");
+            var dispatchSave=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            ((ChronicleCarrier)(Object)dispatchSave).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+            var dispatchReload=load(dispatchSave.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            var dispatchHistory=((ChronicleCarrier)(Object)dispatchReload).hg$getChronicleSnapshot().chronicle();
+            var dispatchServices=((SocietyServicesCarrier)(Object)dispatchReload).hg$getServices();
+            helper.assertTrue(dispatchServices!=null&&dispatchServices.cityLife().civilian(person.id()).trip().equals(trip.id())&&
+                    dispatchServices.transport().trips().stream().anyMatch(t->t.id().equals(trip.id()))&&
+                    StoryObjectives.rescueTicket(dispatchHistory,player,root).orElseThrow().equals(claim),
+                    "Actual transformed native save retains the matching city, transport and private dispatch receipt together");
             helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim)&&
                     !com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
                     "A reservation and an actor at the wrong physical stop cannot complete evacuation");
@@ -739,6 +781,20 @@ public final class NativeSocietyCityLifeGameTests {
                     "Player beside the original living body can confirm its retained arrived ticket");
             var incorrect=new com.huntersandgates.history.StoryObjectives.RescueTicket(person.id(),UUID.randomUUID(),claim.destination());
             helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,incorrect),"Unrelated journey never qualifies");
+            helper.assertTrue(StoryObjectives.rescueArrived(history,player,root,claim,cycle)==WorldChronicle.Result.ADDED&&
+                    StoryObjectives.rescueArrived(history,player,root,claim,cycle)==WorldChronicle.Result.CONFLICT,
+                    "After the native arrival predicate passes, exactly one private completion is recorded");
+            var completedSave=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            ((ChronicleCarrier)(Object)completedSave).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+            var completedReload=load(completedSave.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            var completedHistory=((ChronicleCarrier)(Object)completedReload).hg$getChronicleSnapshot().chronicle();
+            var completedServices=((SocietyServicesCarrier)(Object)completedReload).hg$getServices();
+            var recoveredPerson=completedServices.cityLife().civilian(person.id());
+            helper.assertTrue(recoveredPerson.trip()==null&&recoveredPerson.location().equals(fixture.hospital.id())&&
+                    recoveredPerson.routine()==CityLifeState.Routine.SHELTERED&&
+                    StoryObjectives.status(completedHistory,player,root,type)==StoryObjectives.Status.COMPLETED&&
+                    completedHistory.publicPage(0,128).stream().noneMatch(e->e.kind().name().startsWith("STORY_")),
+                    "Native shelter outcome and private completion survive one combined save without public identity leakage");
             actor.player.setPos(Vec3.atBottomCenterOf(start));
             helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim),"Remote confirmation never qualifies");
             body.discard();

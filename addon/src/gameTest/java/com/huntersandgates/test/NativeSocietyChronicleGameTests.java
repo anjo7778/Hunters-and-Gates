@@ -66,6 +66,30 @@ public final class NativeSocietyChronicleGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeChroniclePendingInboxSurvivesSave(GameTestHelper helper) throws Exception {
+        var data = new HunterSocietySavedData();
+        var history = WorldChronicle.newWorld(SEED, 10, WorldChronicle.Era.FIRST_AWAKENING, List.of(REGION));
+        var report = new CivicState.News(REPORT, CivicState.Topic.RESCUE, HUNTER,
+                0, 11, "Anonymous Hunter", "Recorded rescue", true, true);
+        var event = CivicChronicleSource.project(report, SEED).orElseThrow();
+        helper.assertTrue(history.enqueue(event) == WorldChronicle.Offer.QUEUED, "Source accepted into history inbox");
+        carrier(data).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+        var saved = data.save(new CompoundTag(), helper.getLevel().registryAccess());
+        var loaded = load(saved, helper.getLevel().registryAccess());
+        var restored = carrier(loaded).hg$getChronicleSnapshot().chronicle();
+        helper.assertTrue(restored != null && restored.pendingCount() == 1 &&
+                restored.enqueue(event) == WorldChronicle.Offer.ALREADY_QUEUED, "Pending event survived native save and replay");
+        var result = restored.drain(1);
+        helper.assertTrue(result.recorded() == 1 && restored.pendingCount() == 0 &&
+                restored.publicPage(0, 1).equals(List.of(event)), "Exactly one record is archived");
+        var savedAgain = loaded.save(new CompoundTag(), helper.getLevel().registryAccess());
+        var finalHistory = carrier(load(savedAgain, helper.getLevel().registryAccess())).hg$getChronicleSnapshot().chronicle();
+        helper.assertTrue(finalHistory.enqueue(event) == WorldChronicle.Offer.ALREADY_RECORDED &&
+                finalHistory.pendingCount() == 0, "Archived event stays acknowledged across reload");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void nativeChronicleMissingMetadataStaysAbsent(GameTestHelper helper) throws Exception {
         var saved = new HunterSocietySavedData().save(new CompoundTag(), helper.getLevel().registryAccess());
         var loaded = load(saved, helper.getLevel().registryAccess());
@@ -84,7 +108,7 @@ public final class NativeSocietyChronicleGameTests {
         checkQuarantine(helper, saved);
         var bytes = ChronicleCodec.encode(WorldChronicle.existingWorld(SEED, 10,
                 WorldChronicle.Era.ESTABLISHED, List.of(REGION)));
-        bytes[7] = 2;
+        bytes[7] = (byte) (ChronicleCodec.SCHEMA + 1);
         saved.putByteArray(ChronicleStorage.TAG_KEY, bytes);
         checkQuarantine(helper, saved);
         helper.succeed();

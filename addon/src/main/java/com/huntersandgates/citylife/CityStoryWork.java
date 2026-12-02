@@ -172,9 +172,11 @@ public final class CityStoryWork {
         var recorded=ctx.history().observe(receipt.get());
         if(recorded!=WorldChronicle.Result.ADDED&&recorded!=WorldChronicle.Result.DUPLICATE){
             ctx.history().noteCaptureFailure(receipt.get().id(),ctx.cycle());ctx.data().setDirty();
+            if(type==Type.RECONSTRUCTION)CityHistoryRuntime.repair(player.serverLevel(),target.property(),target.job(),ctx.cycle());
             return new NativeStoryRuntime.Result(true,"Native work and payment completed, but the private history record could not be retained.");
         }
         ctx.data().setDirty();
+        if(type==Type.RECONSTRUCTION)CityHistoryRuntime.repair(player.serverLevel(),target.property(),target.job(),ctx.cycle());
         return new NativeStoryRuntime.Result(true,type==Type.CIVILIAN_AID?
                 "Verified civilian aid completed: 8 gold paid to the existing hospital, actual injury treated. No extra rescue reward.":
                 "Verified reconstruction contribution completed: 1 gold paid to the existing workshop, original block restored. No extra reward.");

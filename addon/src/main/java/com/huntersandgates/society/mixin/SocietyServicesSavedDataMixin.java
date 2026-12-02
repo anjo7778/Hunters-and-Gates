@@ -68,6 +68,27 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
         return true;
     }
 
+    @Override public boolean hg$initializeGenerationWithHistory(SocietyGenerationSettings settings,
+            FoundingGuildManifest guilds, FoundingIndependentRoster roster, FoundingGuildMemberRoster members,
+            com.huntersandgates.history.WorldChronicle history) {
+        if (settings == null || guilds == null || roster == null || members == null || history == null ||
+                settings.plan().mode() != com.huntersandgates.society.generation.SocietyGenerationPlan.Mode.ORIGINAL)
+            return false;
+        var chronicle = (com.huntersandgates.history.ChronicleCarrier) (Object) this;
+        if (chronicle.hg$getChronicleSnapshot().status() != com.huntersandgates.history.ChronicleStorage.Status.ABSENT)
+            return false;
+        // Preflight both records before the existing native fresh-owner transaction mutates anything.
+        var expected = com.huntersandgates.history.WorldChronicle.newWorld(history.seed(), settings.plan().seed(),
+                0, com.huntersandgates.history.WorldChronicle.Era.valueOf(settings.plan().era().name()), history.regions());
+        if (!expected.snapshot().equals(history.snapshot())) return false;
+        var ready = com.huntersandgates.history.ChronicleStorage.Snapshot.configured(history);
+        if (!hg$initializeGeneration(settings,guilds,roster,members)) return false;
+        // Both owners are fields on this same native SavedData object. No asynchronous handoff,
+        // extra persistence owner or fallible generation work follows the prepared assignment.
+        chronicle.hg$setChronicleSnapshot(ready);
+        return true;
+    }
+
     @Override public void hg$commitIndependentSlot(int slot, SocietyHunterProfile profile) {
         var data = (HunterSocietySavedData) (Object) this;
         var snapshot = hg$getGenerationSnapshot();

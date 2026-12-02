@@ -512,6 +512,40 @@ The active pack remains 0.5.0-alpha.5.
   another completed-program lesson. Specialty-specific exams and physical
   campus/business placement still need development and verification.
 
+## Twenty-fourth slice: native pre-commit tactical decisions and loaded action selection (3.16.10)
+
+- The existing native raidStartChance method now receives the actual
+  formed squad's readiness when the owner enables the tactical policy.
+  New critically unsafe raids are deferred; high-risk minimum threats
+  reduce willingness. Native startRaidPreparation selects a safer threat
+  at or below its own proposal. It never changes an active deployment,
+  makes a second random roll, bypasses financial/admission rules or
+  forces a required class. The existing independent native team selector
+  may decline its critically unsafe selected party without replacing IDs.
+- Loaded managed Hunters' admitted custom power action windows now use
+  real health, current target health/range, bounded nearby hostile samples
+  and native fatigue. Prioritize protection/recovery under pressure,
+  useful area attacks against nearby enemies and resource conservation
+  against nearly defeated targets; equal utility retains native custom
+  least-recently-used ordering. All actual casting, eligibility, target,
+  movement, cooldown, guard energy and single fatigue commits stay in
+  the existing native power bridge. Native support/escape priorities
+  are not replaced.
+- Added owner-controlled persistent Autonomous raid tactics policy;
+  absent legacy data defaults off. The actual runtime hooks operate
+  when enabled, not just a GUI risk estimate. Java 21 standalone smoke
+  passed 54,243 native preparation cases and 148,176 action observations.
+  Added JUnit and real native GameTest fixtures for transformed preparation,
+  capable solo, contextual cast selection and unchanged native resources.
+  Latest exact-source native execution is still pending.
+- Expanded the locked binary inventory to include the remaining abstract
+  resolution/retreat/physical deployment paths. The currently verified
+  native symbols show resolveRaid selects a native team and pays through
+  recordRaid. Do not override the result after that commit or introduce a
+  second settlement. Multi-stage encounter resolution, rescue, retreat
+  execution and physical/offscreen authority handoff remain unfinished.
+  No production release or Test Studio activation is proposed.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

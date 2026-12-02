@@ -92,6 +92,38 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeRaidPreparationUsesActualSquadReadinessWithoutMutatingDeployment(GameTestHelper helper)throws Exception {
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                var member=f.add("S","Fighter",12000,100);member.power=100;
+                var method=HunterSocietySimulation.class.getDeclaredMethod("raidStartChance",GuildData.class,
+                        SocietyGuildProfile.class,HunterSocietySavedData.class);
+                method.setAccessible(true);
+                double before=(Double)method.invoke(null,f.guild,f.guildProfile,f.society);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==9,
+                        "Disabled tactical policy leaves the native proposed threat untouched");
+                services.autonomousTactics(true);
+                double after=(Double)method.invoke(null,f.guild,f.guildProfile,f.society);
+                helper.assertTrue(after==0&&after<=before
+                                &&com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==1
+                                &&!com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),9),
+                        "Actual transformed native preparation is deferred for a critically weak roster");
+                member.power=250000;
+                helper.assertTrue(com.huntersandgates.society.raid.NativeTacticalReadiness.prepareThreat(f.guild,f.society,9)==9
+                                &&com.huntersandgates.society.raid.NativeTacticalReadiness.approveIndependent(List.of(member),9),
+                        "A capable single Hunter is not rejected for missing mandatory classes");
+                helper.assertTrue(f.guild.deployments.isEmpty()&&member.raids==0&&member.wins==0,
+                        "Readiness never creates deployments, raid outcomes or rewards");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeHighThreatTeamSelectionUsesAllMembersAndEarnedNumericPower(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             String[] roles = {"Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin", "Tanker", "Fighter", "Mage"};

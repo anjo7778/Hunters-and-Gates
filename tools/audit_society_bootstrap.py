@@ -16,7 +16,7 @@ REQUIRED = {
               "com.nexshey.huntersociety.data.HunterSocietySavedData"),
     1003429: ("net.solocraft.guild.GuildHunter", "net.solocraft.guild.GuildSavedData"),
 }
-CLASS_HINT = re.compile(r"bootstrap|canon|roster|population|replacement|recruit|awakening|vessel|history|worldage|guildhunter|guildsaveddata|societyhunterprofile|huntersocietysaveddata|npcguilddefinition|npcguildregistry|hunternamegenerator|worldage|worldhistory", re.I)
+CLASS_HINT = re.compile(r"bootstrap|canon|roster|population|replacement|recruit|awakening|vessel|history|worldage|guildhunter|guildsaveddata|societyhunterprofile|huntersocietysaveddata|npcguilddefinition|npcguildregistry|hunternamegenerator|worldage|worldhistory|HunterLifeSimulation|IndependentHunterWorldRuntime|GateOperationsManager|GateWorldRuntime", re.I)
 REFERENCE_MARKERS = (
     b"com/nexshey/huntersociety/guild/CanonicalHunterRegistry",
     b"com/nexshey/huntersociety/guild/NpcGuildBootstrap",
@@ -35,8 +35,12 @@ MAX_EDGES_PER_CLASS = 100
 TARGET_METHODS = {
     "NpcGuildBootstrap": ("initialize", "finalizeIfReady", "seedNewGuild", "repairCoreGuilds", "ensureDefinition"),
     "IndependentHunterPopulation": ("ensureBatch", "createProfile"),
-    "HunterSocietySimulation": ("advance", "initialize", "catchUp"),
+    "HunterSocietySimulation": ("advance", "initialize", "catchUp", "raidStartChance", "startRaidPreparation", "selectGateRank", "resolveRaid"),
     "CanonicalHunterRegistry": ("ensureCanonicalHunters",),
+    "HunterLifeSimulation": ("selectRaidTeam","selectHighRankRaidTeam","recordRaid","recordRaidProfiles"),
+    "IndependentHunterWorldRuntime": ("selectTeam","resolve","retreat","complete"),
+    "GateOperationsManager": ("completeDeployment","deploy","resolve","fail"),
+    "GateWorldRuntime": ("raid","resolve","deploy","complete"),
 }
 MAX_TARGET_EDGES = 180
 

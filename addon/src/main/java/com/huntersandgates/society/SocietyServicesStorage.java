@@ -33,8 +33,11 @@ public final class SocietyServicesStorage {
             if (tag.contains("autonomous_summits") && (!tag.contains("autonomous_summits", Tag.TAG_BYTE)
                     || tag.getByte("autonomous_summits") != 0 && tag.getByte("autonomous_summits") != 1))
                 throw new IllegalArgumentException("Invalid autonomous summit policy");
+            if (tag.contains("autonomous_tactics") && (!tag.contains("autonomous_tactics", Tag.TAG_BYTE)
+                    || tag.getByte("autonomous_tactics") != 0 && tag.getByte("autonomous_tactics") != 1))
+                throw new IllegalArgumentException("Invalid autonomous tactics policy");
             owner.hg$setServices(new SocietyServicesState(life, commerce, civic, tag.getLong("policy_revision"),
-                    tag.getBoolean("autonomous_summits")));
+                    tag.getBoolean("autonomous_summits"),tag.getBoolean("autonomous_tactics")));
         } catch (RuntimeException invalid) {
             owner.hg$setQuarantinedServices(original.copy());
             LogUtils.getLogger().error("Hunters & Gates preserved unreadable society services: {}", invalid.getMessage());
@@ -52,6 +55,7 @@ public final class SocietyServicesStorage {
         tag.putInt("schema", 1);
         tag.putLong("policy_revision", state.policyRevision());
         if (state.autonomousSummits()) tag.putBoolean("autonomous_summits", true);
+        if (state.autonomousTactics()) tag.putBoolean("autonomous_tactics",true);
         writeJson(tag, "life", state.life().toJson());
         writeJson(tag, "civic", state.civic().toJson());
         tag.put("commerce", state.commerce().toTag());

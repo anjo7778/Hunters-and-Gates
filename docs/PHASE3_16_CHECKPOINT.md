@@ -1469,6 +1469,59 @@ justify it.
   Phase 6 content, profession-specific invention and broad native
   acceptance remain open. No main merge, release or active pack change.
 
+## Forty-fifth slice: exact-checkpoint native validation and equipment lifecycle audit
+
+- The accumulated checkpoint 44 production source is
+  `dd8a8d78438c96461c559a70cdcad3eac1a41525`. Its checkpoint branch
+  does not match the ordinary addon CI push filters; no full native
+  acceptance can be inferred from the standalone arithmetic suites.
+- Created the separate feature branch
+  `feature/phase316-native-validation-20261202` from that exact commit.
+  Added a bounded equipment lifecycle symbol inventory
+  (`tools/audit_equipment_lifecycle.py`) using the existing locked-JAR
+  integrity checks for both native dependencies. It explicitly inspects
+  HunterEquipmentManager, HunterPresenceManager, SocietyHunterProfile
+  and HunterEntity, and ranks other candidate classes by relevant
+  equipment/ammunition references. The report contains method
+  declarations, descriptors, ordered matching symbolic references and
+  aggregate branch/exit counts, not raw disassembly, offsets, local
+  variables or string literals. It is an inventory, not proof of
+  complete behavior or a safe combat hook.
+- The validation branch's audit workflow is scoped to that branch;
+  normal bootstrap audit behavior on the original feature branch
+  remains intact. Exact validation source commit:
+  `9297dd1b0e9ac46923b816b148241f994b8b3675`.
+  Its production addon source is unchanged from checkpoint 44.
+  GitHub accepted the following push-triggered runs:
+  - full addon, native GameTests and rendered/city validation:
+    https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46987393212
+  - pinned native equipment symbol inventory:
+    https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46987393147
+  Both runs were queued at the last inspection. Neither is a passing
+  native test result. Only release branches can invoke the existing
+  publication job; this isolated feature branch is not a release.
+- Recompiled the available standalone Java 21 commerce, academy and
+  expedition helpers and executed fifteen smoke suites successfully:
+  academy qualifications, original and expanded armor, arrows,
+  expedition progress, masterwork policy, multi-lot allocation, bows,
+  ordinary crafting, crossbows, procurement, quality, sword recipe
+  selection, repair and learned-design persistence. These are
+  standalone tests, not Minecraft integration. The audit script
+  passed Python syntax checking and an actual compiled Java 21
+  synthetic equipment fixture for method association, call references,
+  aggregate control counts and exclusion of bytecode/literals.
+  Committed audit script blob `9c8d952f443a43ad01f7f559c2a651f6810074c5`
+  matches that tested local script.
+- Next: inspect the real job logs and fix compiler or native GameTest
+  failures on an isolated validation source, without relaxing any
+  gameplay acceptance assertions. Examine the actual pinned equipment
+  and ranged call-site inventory for authoritative armor and projectile
+  owners. Only after establishing the native lifecycle and validating
+  capture/materialization/drop/temporary transformation and ammunition
+  consumption should combat integration be enabled. No new gameplay
+  behavior, main merge, PR #55 modification, publication or Test Studio
+  activation in this slice.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

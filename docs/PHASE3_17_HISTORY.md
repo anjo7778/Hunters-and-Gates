@@ -138,3 +138,45 @@ actual raid. These cases require hosted GameTest results, and actual world
 creation/save/rejoin and rendered presentation remain pending. The initial
 compatibility workflow result applies only to the earlier source, not this
 checkpoint.
+
+## Durable inbox and historical legacy checkpoint
+
+The version-two chronology payload persists up to 1,024 queued events together
+with the 8,192 archived records, using the same native save tag. Schema-one
+records load with an empty inbox. Identical queued and already archived events
+are acknowledged separately; conflicting payloads and exhausted capacity are
+explicitly rejected. At most 32 attempts per drain rotate missing or invalid
+causal dependencies to the back without deleting them or starving independent
+records. A full archive stops draining and retains the pending records. Direct
+imports cannot overwrite a queued event. Native queue and drain methods mark
+the owning data dirty and never initialize a world by themselves.
+
+This is the **consumer inbox**, not proof of a durable producer. A native
+publisher must still preserve unacknowledged source observations (including
+FULL and CONFLICT) and reconcile acknowledgement with its committed transaction.
+No continuous producer or server tick registration is active. Archive compaction,
+retained replay evidence beyond the current capacity and diagnostics for
+blocked dependencies remain integration gates.
+
+`HistoricalLegacy` is a bounded read-only projection for an explicitly
+disclosable Hunter identity. Only committed public, individually attributed
+HUNTER_ACHIEVEMENT records count; rank assessments, group or anonymous reports,
+rumors and private evidence do not. LEGEND_RECOGNIZED is valid as a public
+milestone only when it directly cites a public committed achievement belonging
+to the same individual. This also protects the regional Veteran transition
+against unsupported legend claims. A legacy view records an acknowledged
+recognition and the latest evidenced retirement or death; retirement cannot
+overwrite a recorded death. Recognition is issued by the authoritative owner,
+not an automatic rank or reward grant. Recent evidence is capped at 32 IDs
+while the total reflects all retained eligible events. The caller must provide
+the current disclosure policy; no client endpoint or automatic legend issuer
+is present. Actor-linked source hooks, correction/disclosure lifecycle,
+succession, competitive surpassing and actual reputation gameplay remain pending.
+
+Six new inbox unit tests and four legacy unit tests cover durable replay,
+fairness, invalid dependencies, capacity, schema-one upgrade, individually
+attributed evidence, current disclosure and lasting careers. A fifth native
+GameTest fixture exercises pending-event save/load and post-drain replay.
+The original era test now requires a supported legend milestone. All new
+tests are authored, not yet verified on the exact candidate source. No active
+pack, release or main modification.

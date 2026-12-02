@@ -246,7 +246,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "aegis_stale_copy_denied":True,"aegis_duplicate_mint_denied":True,
             "aegis_unequipped_denied":True,"aegis_world_cooldown_denied":True,
             "aegis_cooldown_ticks":3600,"back_slots":1,"cloak_charges_after":3,"cloak_cooldown_ticks":1800,
-            "cloak_equipped_activation":True,"cloak_slot_validation":True,"cloak_hand_copy_denied":True,"cloak_unequipped_denied":True,"actual_reconnect":False}
+            "cloak_equipped_activation":True,"cloak_slot_validation":True,"cloak_hand_copy_denied":True,"cloak_unequipped_denied":True,
+            "aegis_frame_only_denied":True,"aegis_core_consumed":True,"aegis_discovery_fixture":True,"aegis_live_discovery":False,"actual_reconnect":False}
         self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
@@ -505,7 +506,8 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("aegis_world_cooldown_denied",False),("aegis_cooldown_ticks",3599),
                           ("back_slots",0),("cloak_charges_after",4),("cloak_cooldown_ticks",0),
                           ("cloak_equipped_activation",False),("cloak_slot_validation",False),("cloak_hand_copy_denied",False),("cloak_unequipped_denied",False),
-                          ("actual_reconnect",True)):
+                          ("aegis_frame_only_denied",False),("aegis_core_consumed",False),
+                          ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True)):
             self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
                 client.verify(self.evidence,"abc123")

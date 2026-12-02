@@ -692,7 +692,10 @@ public final class NativeSocietyCommerceGameTests {
                                         ItemStack.parseOptional(f.server.registryAccess(),metal.stack).getCount()==remaining)
                                     &&ItemStack.parseOptional(f.server.registryAccess(),wood.stack).getCount()==1
                                     &&customer.marketGold==funded&&smith.marketGold==smithGold&&smith.xp==0,
-                            "Only the agreed materials and labor produce one enhanced item and one payment");
+                            "Only the agreed materials and labor produce one enhanced item and one payment: iteration="+n
+                                    +", status="+order.status+", products="+products.size()+", durability="+product.getMaxDamage()
+                                    +", remaining metal="+(f.state.lot(metal.id)==null?0:ItemStack.parseOptional(f.server.registryAccess(),metal.stack).getCount())
+                                    +", customer="+customer.marketGold+"/"+funded+", smith="+smith.marketGold+"/"+smithGold+", XP="+smith.xp);
                     var book=com.huntersandgates.society.commerce.MasterworkDesigns.load(f.state.toTag().getByteArray("masterwork_designs"));
                     helper.assertTrue(book.evidence(key).completions()==Math.min(n,3)&&book.unlocked(key)==(n>=3),
                             "Actual NPC masterwork delivery advances the shared study once, never signature deliveries");
@@ -814,8 +817,6 @@ public final class NativeSocietyCommerceGameTests {
                 countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
                 countries.enroll(buyer.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
                 countries.enroll(smith.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
-                var actorsField=CommerceState.class.getDeclaredField("pendingHunters");actorsField.setAccessible(true);
-                var actors=(java.util.List<UUID>)actorsField.get(f.state);
                 var starter=CommerceService.class.getDeclaredMethod("tryStarterProcurement",MinecraftServer.class,
                         HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class,
                         com.huntersandgates.society.commerce.RegionalAuctionMarket.class);
@@ -825,7 +826,7 @@ public final class NativeSocietyCommerceGameTests {
                         com.huntersandgates.society.commerce.RegionalAuctionMarket.class);
                 craft.setAccessible(true);
                 f.state.autonomousWorkshops(true);
-                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                f.controlledActors(buyer,smith);
                 seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT,2));
                 var metalOffer=CommerceService.openAuction(seller.player,f.data,f.state,1,1);
                 helper.assertTrue(metalOffer.ok(),"Actual iron enters regional auction escrow");
@@ -862,7 +863,7 @@ public final class NativeSocietyCommerceGameTests {
                 helper.assertTrue(metal.status==CommerceState.LotStatus.STORED&&metal.owner.equals(CommerceState.Owner.hunter(buyer.hunterId)),
                         "Native auction settlement delivers the original material lot");
                 f.state.autonomousWorkshops(true);
-                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                f.controlledActors(buyer,smith);
                 day++;
                 helper.assertTrue((Boolean)craft.invoke(null,f.server,f.data,f.state,buyer,metal,day,
                                 com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day))
@@ -874,7 +875,7 @@ public final class NativeSocietyCommerceGameTests {
                 helper.assertTrue(wood.status==CommerceState.LotStatus.STORED&&wood.owner.equals(CommerceState.Owner.hunter(buyer.hunterId)),
                         "Second material arrives through its own native auction");
                 f.state.autonomousWorkshops(true);
-                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                f.controlledActors(buyer,smith);
                 day++;
                 helper.assertTrue((Boolean)craft.invoke(null,f.server,f.data,f.state,buyer,metal,day,
                                 com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day)),
@@ -1108,9 +1109,7 @@ public final class NativeSocietyCommerceGameTests {
                 countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
                 for(var p:List.of(buyer,smith))
                     countries.enroll(p.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
-                var actorsField=CommerceState.class.getDeclaredField("pendingHunters");actorsField.setAccessible(true);
-                var actors=(java.util.List<UUID>)actorsField.get(f.state);
-                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                f.controlledActors(buyer,smith);
                 var decide=CommerceService.class.getDeclaredMethod("tryAutonomousBow",MinecraftServer.class,
                         HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class,
                         com.huntersandgates.society.commerce.RegionalAuctionMarket.class);
@@ -1200,9 +1199,7 @@ public final class NativeSocietyCommerceGameTests {
                 helper.assertTrue(!CommerceService.commissionNpcRanged(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
                                 recipe,materialIds,day).ok()&&buyer.marketGold==9_999_900&&f.state.orders().isEmpty(),
                         "No crossbow can be booked without a real reserved hook");
-                var actorsField=CommerceState.class.getDeclaredField("pendingHunters");actorsField.setAccessible(true);
-                var actors=(java.util.List<UUID>)actorsField.get(f.state);
-                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                f.controlledActors(buyer,smith);
                 var choose=CommerceService.class.getDeclaredMethod("tryAutonomousBow",MinecraftServer.class,
                         HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class,
                         com.huntersandgates.society.commerce.RegionalAuctionMarket.class);
@@ -1287,9 +1284,7 @@ public final class NativeSocietyCommerceGameTests {
                 helper.assertTrue(!CommerceService.commissionNpcArrows(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
                                 ids.get(0),ids.get(0),ids.get(2),day).ok()&&buyer.marketGold==9_999_920,
                         "A duplicated ingredient identity cannot debit the customer");
-                var actorField=CommerceState.class.getDeclaredField("pendingHunters");actorField.setAccessible(true);
-                var actors=(java.util.List<UUID>)actorField.get(f.state);
-                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                f.controlledActors(buyer,smith);
                 var decide=CommerceService.class.getDeclaredMethod("tryAutonomousArrows",MinecraftServer.class,
                         HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class,
                         com.huntersandgates.society.commerce.RegionalAuctionMarket.class);
@@ -1531,7 +1526,8 @@ public final class NativeSocietyCommerceGameTests {
                             &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
                             &&ItemStack.parseOptional(f.server.registryAccess(),l.stack).is(Items.DIAMOND_BOOTS)).toList();
                     helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&products.size()==1,
-                            "One finished reserve piece is delivered");
+                            "One finished reserve piece is delivered: iteration="+n+", status="+order.status
+                                    +", progress="+order.completedWork+"/"+order.requiredWork+", products="+products.size()+", old armor="+iron.status);
                     var product=ItemStack.parseOptional(f.server.registryAccess(),products.getFirst().stack);
                     int base=new ItemStack(Items.DIAMOND_BOOTS).getMaxDamage();
                     helper.assertTrue(product.getMaxDamage()==quality.durability(base)
@@ -1778,6 +1774,15 @@ public final class NativeSocietyCommerceGameTests {
             data.putHunterProfile(hunter);profiles.add(hunter);
             var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,role.equalsIgnoreCase("Ranger")?LifeState.Specialty.MARKSMAN:LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);
             life.observe(hunter.hunterId,cycle,0,0,true,false,0,LifeState.Routine.AVAILABLE);return hunter;
+        }
+        /** A controlled provider sample is a completed actor snapshot, not a partially rewritten cursor. */
+        @SuppressWarnings("unchecked")
+        void controlledActors(SocietyHunterProfile... selected)throws ReflectiveOperationException {
+            var field=CommerceState.class.getDeclaredField("pendingHunters");field.setAccessible(true);
+            var actors=(List<UUID>)field.get(state);actors.clear();
+            for(var p:selected)actors.add(p.hunterId);
+            var cursor=CommerceState.class.getDeclaredField("hunterCursor");cursor.setAccessible(true);
+            cursor.setInt(state,actors.size());
         }
         CommerceState.Lot sellToNpc(TestHunters seller,SocietyHunterProfile buyer,ItemStack item) {
             seller.player.setItemSlot(EquipmentSlot.MAINHAND,item.copy());var opened=CommerceService.openAuction(seller.player,data,state,20,1);

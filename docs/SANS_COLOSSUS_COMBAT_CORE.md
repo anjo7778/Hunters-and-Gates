@@ -218,3 +218,20 @@ Actual client execution must still load their mixins, interact with the menu,
 submit Eye vertices, capture real PNGs and complete the real save/rejoin sequence.
 Local graphical execution is blocked by the runtime's denial of Unix display
 sockets; the hosted Xvfb workflow provides that execution environment.
+
+## Twelfth checkpoint — real menu input timing
+
+The first hosted attempt on `fd1cbd62` reached the real Roster, Orders, Attacks
+and Recovery captures, then stopped at the Apply click. The screen's normal
+two-second refresh started between the fixture's separate readiness and input
+steps, temporarily disabling the button. The captured controls fit their real
+480-by-270 GUI; this was an input scheduling race in the fixture.
+
+Client-test correction `86f8679d` checks readiness and performs the actual mouse
+or packet input in one client-thread polling call. A pending refresh continues
+the existing wait. Active/layout guards, one send per action, correlated real
+responses, all capture requirements and existing timeouts remain intact.
+Production behavior is unchanged. The corrected fixture compiles against the
+pinned runtime; its 28 menu-contract and 60 broader client-evidence tests pass.
+The development PR tracks the required new graphical execution, including the
+two remaining menu captures and Eye scenarios not reached by the first attempt.

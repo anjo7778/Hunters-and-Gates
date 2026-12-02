@@ -46,7 +46,12 @@ public final class CityReconstruction {
         for(RepairJob job:List.copyOf(state.repairs.values())){
             if(inspected>=budget)break;if(job.complete()||cycle<=job.observedCycle)continue;
             var property=state.property(job.facility);var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
-            if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){job.cursor=job.blocks.size();state.changed();continue;}
+            int restoredBefore=job.restored;
+            if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null){
+                job.cursor=job.blocks.size();state.changed();
+                CityHistoryRuntime.repair(level,property,job,cycle);
+                continue;
+            }
             while(job.cursor<job.blocks.size()&&inspected<budget){
                 RepairBlock repair=job.blocks.get(job.cursor);Position point=repair.position();BlockPos pos=new BlockPos(point.x(),point.y(),point.z());
                 if(!level.hasChunkAt(pos))break;
@@ -70,6 +75,8 @@ public final class CityReconstruction {
                 }
                 job.cursor++;state.changed();
             }
+            if(job.restored>restoredBefore||job.complete())
+                CityHistoryRuntime.repair(level,property,job,cycle);
         }
         state.repairs.entrySet().removeIf(e->e.getValue().complete()&&cycle-e.getValue().observedCycle>30);
         return written;

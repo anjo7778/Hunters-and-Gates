@@ -8,7 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 public final class SansModule implements FamilyModule {
     public String familyId(){return "sans";}
     public void register(Registrar registrar){}
-    @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){SansCastMotions.register(bus);}
+    @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){SansCastMotions.register(bus);com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);}
     @Override public void afterExecution(LivingEntity actor,PowerCatalog.Ability ability){SansCastMotions.start(actor,ability);}
     @Override public void clearFeedback(LivingEntity actor){SansCastMotions.clear(actor);}
 }

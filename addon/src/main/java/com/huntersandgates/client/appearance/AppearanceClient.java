@@ -17,6 +17,7 @@ public final class AppearanceClient {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             AppearanceNetwork.installClientReceiver(AppearanceClient::receive);
+            com.huntersandgates.appearance.SansEyeStateNetwork.installClientReceiver(ClientEyeCues::receive);
             EpicFightEyeBridge.register();
         });
     }

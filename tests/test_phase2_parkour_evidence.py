@@ -25,18 +25,20 @@ class NativeParkourEvidenceTests(unittest.TestCase):
         data=png_fixture()
         self.phase={"crawl_binding":{"original":"key.keyboard.c","temporary":"key.keyboard.f6","mapping":"key.parcool.Crawl","unused_before_rebind":True},
                     "crawl_binding_restored":True,"crawl_released_under_roof":{"z":4.2,"height":.6},
-                    "crawl_exit_server":{"doing":False,"pose":"STANDING","z":7.5},"stairs_height_delta":1.0}
+                    "crawl_exit_server":{"doing":False,"pose":"STANDING","z":7.5},"stairs_height_delta":1.0,
+                    "vault_exit_server":{"doing":False,"pose":"STANDING","z":10.9},"vault_height_delta":1.65}
         for name,stage,doing,pose,height,x,y,z in (
             ("fast_run","RUN",True,"STANDING",1.8,10.5,81,-4),
             ("slide","SLIDE",True,"SWIMMING",.6,10.5,81,1),
             ("crawl_under_roof","TUNNEL",True,"SWIMMING",.6,12.5,81,4.5),
             ("stairs","STAIRS",False,"STANDING",1.8,-11.5,82,4.5),
+            ("vault","VAULT",True,"STANDING",1.8,15.5,81.6,8.5),
         ):
             file="phase2_parkour_"+name+".png"
             (self.root/file).write_bytes(data)
             self.phase[name]={"file":file,"sha256":hashlib.sha256(data).hexdigest(),"native_torso_draws_this_frame":1,
                               "position":[x,y,z],"camera":"THIRD_PERSON_BACK","pose":pose,"height":height,
-                              "action_active":doing,"animation":"epicparcool:biped/"+name}
+                              "action_active":doing,"animation":"epicparcool:biped/"+("vault_forward" if name=="vault" else name)}
             self.phase[name+"_server"]={"stage":stage,"doing":doing,"pose":pose,"height":height,"x":x,"y":y,"z":z}
         self.result={"phase2_parkour":self.phase}
 
@@ -59,6 +61,8 @@ class NativeParkourEvidenceTests(unittest.TestCase):
         self.reject(lambda p:p["crawl_exit_server"].update(doing=True))
         self.reject(lambda p:p["crawl_released_under_roof"].update(z=1))
         self.reject(lambda p:p.update(stairs_height_delta=.5))
+        self.reject(lambda p:p["vault_exit_server"].update(z=8.0))
+        self.reject(lambda p:p["vault"].update(animation="epicfight:biped/living/run"))
 
     def test_reject_unrestored_or_conflicting_binding(self):
         self.reject(lambda p:p.update(crawl_binding_restored=False))

@@ -8,7 +8,8 @@
     "NativeHubThemeMixin",
     "LocalAvatarSkinMixin",
     "EpicBodyContourMixin",
-    "EpicAppearanceModelMixin"
+    "EpicAppearanceModelMixin",
+    "CameraPositionInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

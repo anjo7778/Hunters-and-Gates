@@ -61,7 +61,7 @@ final class NativeCameraProbe {
         if(name.equals("camera_wall")&&(first||distance>=openDistance-.5||distance<.1))return;
         if(name.equals("camera_first")&&(!first||distance>.5||movementStart==null||mc.player.position().distanceToSqr(movementStart)<.16))return;
         BlockPos block=BlockPos.containing(pos);
-        if(mc.level.getBlockState(block).is(Blocks.STONE_BRICKS))throw new IllegalStateException("Actual camera inside solid obstacle");
+        if(mc.level.getBlockState(block).is(Blocks.STONE_BRICKS))throw new IllegalStateException("Actual camera inside solid obstacle: camera="+pos+", eye="+eye+", distance="+distance+", block="+block);
         try{
             Path file=output.resolve("phase2_"+name+".png");
             try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){image.writeToFile(file);}

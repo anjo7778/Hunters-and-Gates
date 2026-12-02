@@ -834,8 +834,10 @@ public final class CommerceService {
         if(state.autonomousWorkshops()&&!lot.equipped&&armorReserveCustomer(server,hunter)){
             if(keepArmorReserve(server,data,state,lot,item))return;
             if(armorMaterial(item)&&workshopStock(lot,lot.owner,RegionalFreightService.residence(server,lot.owner))){
-                int mask=ownedArmorMask(server,state,lot.owner);
-                if(mask>=0&&mask!=NpcArmorRules.ALL_SLOTS)return;
+                var reserve=ownedArmorReserve(server,state,lot.owner);
+                var tier=armorMaterialTier(item);
+                if(reserve!=null&&(reserve.occupied()!=NpcArmorRules.ALL_SLOTS
+                        ||tier==NpcArmorRules.Tier.DIAMOND&&reserve.plainIron()!=0))return;
             }
         }
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
@@ -945,10 +947,16 @@ public final class CommerceService {
         return lot!=null&&placeBid(server,data,state,lot,owner,chosen.material().price(),cycle).ok();
     }
 
-    private static boolean armorMaterial(ItemStack item){
-        return !item.isEmpty()&&item.is(net.minecraft.world.item.Items.IRON_INGOT)
-                &&item.getCount()<=NpcCraftRules.MAX_STACK
-                &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem()));
+    private static NpcArmorRules.Tier armorMaterialTier(ItemStack item){
+        if(item.isEmpty()||item.getCount()>NpcCraftRules.MAX_STACK
+                ||!ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem())))return null;
+        return NpcArmorRules.Tier.fromMaterial(BuiltInRegistries.ITEM.getKey(item.getItem()).toString());
+    }
+
+    private static boolean armorMaterial(ItemStack item){return armorMaterialTier(item)!=null;}
+
+    private static ItemStack armorSample(NpcArmorRules.Tier tier){
+        return new ItemStack(tier==NpcArmorRules.Tier.IRON?net.minecraft.world.item.Items.IRON_INGOT:net.minecraft.world.item.Items.DIAMOND);
     }
 
     private static boolean armorReserveCustomer(MinecraftServer server,SocietyHunterProfile customer){
@@ -961,83 +969,121 @@ public final class CommerceService {
                 ?NpcArmorRules.Piece.knownArmor(BuiltInRegistries.ITEM.getKey(item.getItem()).toString()):null;
     }
 
-    /** Count actual owned/funded commerce armor; this is not native worn armor or combat protection. */
-    private static int ownedArmorMask(MinecraftServer server,CommerceState state,Owner owner){
-        int mask=0;
+    /** This is actual stored/funded property, not the native entity's worn armor. */
+    private static NpcArmorRules.Reserve ownedArmorReserve(MinecraftServer server,CommerceState state,Owner owner){
+        int occupied=0,plainIron=0,blocked=0;
+        int country=RegionalFreightService.residence(server,owner);
         try{
             for(var lot:state.lots.values()){
                 if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
                 var item=decode(lot.stack,server);
-                if(item.isEmpty())return -1;
+                if(item.isEmpty())return null;
                 if(item.getItem() instanceof ArmorItem){
                     var slot=knownArmor(item);
-                    if(slot==null||item.getCount()!=1)return -1;
-                    mask|=slot.bit();
+                    if(slot==null||item.getCount()!=1)return null;
+                    int bit=slot.bit();occupied|=bit;
+                    if(workshopStock(lot,owner,country)
+                            &&slot.id.equals(BuiltInRegistries.ITEM.getKey(item.getItem()).toString())
+                            &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem())))plainIron|=bit;
+                    else blocked|=bit;
                 }
             }
-        }catch(RuntimeException unavailable){return -1;}
-        return mask;
+            return new NpcArmorRules.Reserve(occupied,plainIron&~blocked);
+        }catch(RuntimeException unavailable){return null;}
     }
 
-    /** Keep one local unequipped reserve per known armor slot. Other property follows existing resale rules. */
+    /** Retain custom/unknown armor. Ordinary iron may become surplus only after real diamond delivery. */
     private static boolean keepArmorReserve(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Lot lot,ItemStack item){
-        var slot=knownArmor(item);
-        if(slot==null||item.getCount()!=1)return false;
+        if(!(item.getItem() instanceof ArmorItem))return false;
         int country=RegionalFreightService.residence(server,lot.owner);
         if(!workshopStock(lot,lot.owner,country))return false;
+        var slot=knownArmor(item);
+        if(slot==null||item.getCount()!=1||!ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem())))return true;
+        String itemId=BuiltInRegistries.ITEM.getKey(item.getItem()).toString();
         long value=nativeValue(item,data);
         for(var other:state.lots.values()){
             if(other==lot||!workshopStock(other,lot.owner,country))continue;
             var exact=decode(other.stack,server);
             if(exact.getCount()!=1||knownArmor(exact)!=slot)continue;
+            String otherId=BuiltInRegistries.ITEM.getKey(exact.getItem()).toString();
+            String diamondId="minecraft:diamond_"+slot.suffix;
+            if(itemId.equals(slot.id)&&otherId.equals(diamondId))return false;
+            if(itemId.equals(diamondId)&&otherId.equals(slot.id))continue;
             long otherValue=nativeValue(exact,data);
             if(otherValue>value||otherValue==value&&other.id.compareTo(lot.id)<0)return false;
         }
         return true;
     }
 
-    private static ItemStack assembleNpcArmor(MinecraftServer server,NpcArmorRules.Piece piece,ItemStack iron){
-        if(!armorMaterial(iron))return ItemStack.EMPTY;
+    private static ItemStack assembleNpcArmor(MinecraftServer server,NpcArmorRules.Spec spec,ItemStack material){
+        if(armorMaterialTier(material)!=spec.tier())return ItemStack.EMPTY;
+        var piece=spec.piece();
         try{
-            var holder=server.getRecipeManager().byKey(ResourceLocation.parse(piece.id));
+            var holder=server.getRecipeManager().byKey(ResourceLocation.parse(spec.id()));
             if(holder.isEmpty()||!(holder.get().value() instanceof CraftingRecipe recipe)||recipe.isSpecial())return ItemStack.EMPTY;
             var grid=new ArrayList<ItemStack>();
             for(String row:piece.grid)for(int col=0;col<row.length();col++)
-                grid.add(row.charAt(col)=='I'?iron.copyWithCount(1):ItemStack.EMPTY);
+                grid.add(row.charAt(col)=='I'?material.copyWithCount(1):ItemStack.EMPTY);
             var input=CraftingInput.of(piece.width,piece.height,grid);
             if(!recipe.matches(input,server.overworld())||recipe.getRemainingItems(input).stream().anyMatch(s->!s.isEmpty()))
                 return ItemStack.EMPTY;
             var output=recipe.assemble(input,server.registryAccess());
-            var expected=new ItemStack(switch(piece){
-                case CHEST -> net.minecraft.world.item.Items.IRON_CHESTPLATE;
-                case LEGS -> net.minecraft.world.item.Items.IRON_LEGGINGS;
-                case HEAD -> net.minecraft.world.item.Items.IRON_HELMET;
-                case FEET -> net.minecraft.world.item.Items.IRON_BOOTS;
-            });
-            return ItemStack.matches(output,expected)&&knownArmor(output)==piece?output:ItemStack.EMPTY;
+            return output.getCount()==1&&knownArmor(output)==piece
+                    &&spec.id().equals(BuiltInRegistries.ITEM.getKey(output.getItem()).toString())
+                    &&ItemStack.isSameItemSameComponents(output,new ItemStack(output.getItem()))?output:ItemStack.EMPTY;
         }catch(RuntimeException unavailable){return ItemStack.EMPTY;}
     }
 
-    /** Native actor decision for an owned ordinary iron-armor reserve, not a combat equip override. */
+    private static MasterworkDesigns.Key armorDesign(UUID smith,NpcArmorRules.Spec spec){
+        return new MasterworkDesigns.Key(smith,spec.id(),spec.id());
+    }
+
+    private static NpcArmorRules.Quote armorQuote(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                                SocietyHunterProfile customer,SocietyHunterProfile smith,ItemStack output,
+                                                ItemStack material,NpcArmorRules.Plan plan){
+        boolean master=masterworkQualified(server,smith)&&output.getItem().isValidRepairItem(output,material);
+        boolean learned=master&&state.designs.unlocked(armorDesign(smith.hunterId,plan.spec()));
+        int days=CommerceRules.workDays(smith.professionalReputation,output.getRarity().ordinal());
+        return NpcArmorRules.quote(plan,master,learned,output.getMaxDamage(),days,nativeValue(output,data),customer.marketGold);
+    }
+
+    private static boolean applyArmorQuality(ItemStack output,ItemStack material,NpcArmor armor){
+        var quality=armor.plan().spec().quality();
+        if(quality==NpcCraftRules.Quality.ORDINARY)return true;
+        int durability=quality.durability(armor.baseDurability());
+        if(durability==0||output.getMaxDamage()!=armor.baseDurability()
+                ||!output.getItem().isValidRepairItem(output,material))return false;
+        output.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,durability);
+        output.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                net.minecraft.network.chat.Component.literal(quality==NpcCraftRules.Quality.SIGNATURE
+                        ?"Signature Masterwork ":"Masterwork ").append(output.getHoverName()));
+        return true;
+    }
+
+    /** Fill missing reserve slots first; upgrade only known ordinary iron with actually owned diamond. */
     private static boolean tryAutonomousArmor(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                                SocietyHunterProfile customer,long cycle,RegionalAuctionMarket market){
         if(!state.autonomousWorkshops()||cycle<0||!repairCustomer(server,data,customer)
                 ||state.orders.size()>=CommerceState.MAX_ORDERS)return false;
         var owner=Owner.hunter(customer.hunterId);int country=RegionalFreightService.residence(server,owner);
-        int mask=ownedArmorMask(server,state,owner);
-        if(country<0||mask<0||mask==NpcArmorRules.ALL_SLOTS||hasRepairOrder(state,owner))return false;
-        var stocks=new ArrayList<NpcMaterialAllocation.Stock>();int owned=0;
+        var reserve=ownedArmorReserve(server,state,owner);
+        if(country<0||reserve==null||reserve.occupied()==NpcArmorRules.ALL_SLOTS&&reserve.plainIron()==0
+                ||hasRepairOrder(state,owner))return false;
+        var tiers=NpcArmorRules.Tier.values();var qualities=NpcCraftRules.Quality.values();
+        var stocks=new java.util.EnumMap<NpcArmorRules.Tier,List<NpcMaterialAllocation.Stock>>(NpcArmorRules.Tier.class);
+        int ownedIron=0;
+        for(var tier:tiers)stocks.put(tier,new ArrayList<>());
         for(var lot:state.lots.values()){
             if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
-            var item=decode(lot.stack,server);
-            if(!armorMaterial(item))continue;
+            var item=decode(lot.stack,server);var tier=armorMaterialTier(item);
+            if(tier==null)continue;
             if(owner.equals(lot.bidder)&&lot.status==LotStatus.AUCTION||owner.equals(lot.owner)&&lot.status==LotStatus.IN_TRANSIT)return true;
             if(workshopStock(lot,owner,country)){
-                stocks.add(new NpcMaterialAllocation.Stock(lot.id,item.getCount()));owned+=item.getCount();
+                stocks.get(tier).add(new NpcMaterialAllocation.Stock(lot.id,item.getCount()));
+                if(tier==NpcArmorRules.Tier.IRON)ownedIron+=item.getCount();
             }
         }
 
-        // Reuse the bounded native provider sample for all four pieces.
         var providers=new ArrayList<SocietyHunterProfile>();int size=state.pendingHunters.size();
         if(size>0){
             int offset=(int)Math.floorMod((long)customer.hunterId.hashCode()+Math.floorMod(cycle,size)*64L,size);
@@ -1049,27 +1095,47 @@ public final class CommerceService {
             }
         }
         if(providers.isEmpty())return false;
+        boolean upgrading=reserve.occupied()==NpcArmorRules.ALL_SLOTS;
+        for(var piece:NpcArmorRules.Piece.values()){
+            if(!upgrading&&!NpcArmorRules.needs(piece,reserve.occupied()))continue;
+            for(int t=tiers.length-1;t>=0;t--){
+                var tier=tiers[t];var material=armorSample(tier);
+                var ordinary=new NpcArmorRules.Spec(piece,tier,NpcCraftRules.Quality.ORDINARY);
+                if(!reserve.permits(ordinary)||stocks.get(tier).isEmpty())continue;
+                var output=assembleNpcArmor(server,ordinary,material);
+                if(output.isEmpty())continue;
+                NpcArmorRules.Quote best=null;SocietyHunterProfile smith=null;
+                for(int q=qualities.length-1;q>=0;q--){
+                    var spec=new NpcArmorRules.Spec(piece,tier,qualities[q]);
+                    var plan=NpcArmorRules.select(spec,stocks.get(tier),state.lots.size(),CommerceState.MAX_LOTS,reserve);
+                    if(plan==null)continue;
+                    for(var p:providers){
+                        var quote=armorQuote(server,data,state,customer,p,output,material,plan);
+                        if(quote!=null&&(best==null||quote.fee()<best.fee())){best=quote;smith=p;}
+                    }
+                    if(best!=null)break;
+                }
+                if(best!=null)return commissionNpcArmor(server,data,state,customer.hunterId,smith.hunterId,best.plan().spec(),
+                        best.plan().takes().stream().map(NpcArmorRules.Take::id).toList(),cycle).ok();
+            }
+        }
+        // Buy only ordinary iron for missing slots. Never buy speculative diamond upgrades.
+        if(upgrading)return false;
         NpcProcurementRules.Offer bestBid=null;long bestCost=Long.MAX_VALUE;
         for(var piece:NpcArmorRules.Piece.values()){
-            if(!NpcArmorRules.needs(piece,mask))continue;
-            var preview=assembleNpcArmor(server,piece,new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
+            if(!NpcArmorRules.needs(piece,reserve.occupied()))continue;
+            var spec=new NpcArmorRules.Spec(piece,NpcArmorRules.Tier.IRON,NpcCraftRules.Quality.ORDINARY);
+            var preview=assembleNpcArmor(server,spec,armorSample(spec.tier()));
             if(preview.isEmpty())continue;
-            long value=nativeValue(preview,data),fee=Long.MAX_VALUE;SocietyHunterProfile provider=null;
-            for(var p:providers){
-                long price=CommerceRules.workFee(value,CommerceRules.workDays(p.professionalReputation,preview.getRarity().ordinal()));
-                if(price<fee){provider=p;fee=price;}
-            }
-            if(provider==null||!NpcRepairRules.affordable(customer.marketGold,fee))continue;
-            var plan=NpcArmorRules.select(piece,stocks,state.lots.size(),CommerceState.MAX_LOTS,mask);
-            if(plan!=null)return commissionNpcArmor(server,data,state,customer.hunterId,provider.hunterId,piece,
-                    plan.takes().stream().map(NpcArmorRules.Take::id).toList(),cycle).ok();
-            int missing=piece.units-owned;
-            if(missing<=0)continue;
+            long value=nativeValue(preview,data),fee=Long.MAX_VALUE;
+            for(var p:providers)fee=Math.min(fee,CommerceRules.workFee(value,CommerceRules.workDays(p.professionalReputation,preview.getRarity().ordinal())));
+            int missing=piece.units-ownedIron;
+            if(missing<=0||!NpcRepairRules.affordable(customer.marketGold,fee))continue;
             for(var lot:state.lots.values()){
                 if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle
                         ||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
                 var item=decode(lot.stack,server);
-                if(!armorMaterial(item)||item.getCount()<missing)continue;
+                if(armorMaterialTier(item)!=NpcArmorRules.Tier.IRON||item.getCount()<missing)continue;
                 long next=CommerceRules.nextBid(lot.reserve,lot.bid);
                 if(next<1||!RegionalFreightService.checkBid(server,lot,owner).allowed()
                         ||next>CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,item,nativeValue(item,data)),customer.greed)
@@ -1085,10 +1151,17 @@ public final class CommerceService {
 
     public static Result commissionNpcArmor(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                             UUID customerId,UUID providerId,NpcArmorRules.Piece piece,List<UUID> materialIds,long cycle){
+        if(piece==null)return fail("NPC armor workshop is unavailable.");
+        return commissionNpcArmor(server,data,state,customerId,providerId,
+                new NpcArmorRules.Spec(piece,NpcArmorRules.Tier.IRON,NpcCraftRules.Quality.ORDINARY),materialIds,cycle);
+    }
+
+    public static Result commissionNpcArmor(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                            UUID customerId,UUID providerId,NpcArmorRules.Spec spec,List<UUID> materialIds,long cycle){
         thread(server);var services=SocietyServices.state(server);
         if(services==null||services.commerce()!=state||data!=HunterSocietySavedData.get(server.overworld())
                 ||!state.autonomousWorkshops()||cycle<0||customerId==null||providerId==null||customerId.equals(providerId)
-                ||piece==null||materialIds==null||materialIds.isEmpty()||materialIds.size()>piece.units)
+                ||spec==null||materialIds==null||materialIds.isEmpty()||materialIds.size()>spec.units())
             return fail("NPC armor workshop is unavailable.");
         var customer=data.getHunterProfile(customerId);var provider=data.getHunterProfile(providerId);
         var owner=Owner.hunter(customerId);int country=RegionalFreightService.residence(server,owner);
@@ -1100,26 +1173,28 @@ public final class CommerceService {
         for(var id:materialIds){
             if(id==null||!seen.add(id))return fail("Duplicate or invalid armor material lot.");
             var lot=state.lots.get(id);
-            if(!workshopStock(lot,owner,country))return fail("Every iron lot must be locally owned.");
+            if(!workshopStock(lot,owner,country))return fail("Every armor material lot must be locally owned.");
             var stack=decode(lot.stack,server);
-            if(!armorMaterial(stack))return fail("Ordinary native iron is required.");
+            if(armorMaterialTier(stack)!=spec.tier())return fail("The exact ordinary native armor material is required.");
             stocks.add(new NpcMaterialAllocation.Stock(id,stack.getCount()));sample=stack;
         }
-        var plan=NpcArmorRules.select(piece,stocks,state.lots.size(),CommerceState.MAX_LOTS,ownedArmorMask(server,state,owner));
+        var plan=NpcArmorRules.select(spec,stocks,state.lots.size(),CommerceState.MAX_LOTS,ownedArmorReserve(server,state,owner));
         if(plan==null)return fail("Owned armor slot, insufficient materials or warehouse capacity prevents a new reserve piece.");
-        var output=assembleNpcArmor(server,piece,sample);
+        var output=assembleNpcArmor(server,spec,sample);
         if(output.isEmpty())return fail("The registered ordinary armor recipe is unavailable.");
-        int days=CommerceRules.workDays(provider.professionalReputation,output.getRarity().ordinal());
-        long fee=CommerceRules.workFee(nativeValue(output,data),days);
-        if(!NpcRepairRules.affordable(customer.marketGold,fee))return fail("Native armor labor budget is insufficient.");
-        var order=new Order(UUID.randomUUID(),owner,providerId,trim("NPC armor reserve "+name(output),160),List.of(),List.of(),fee,days,cycle);
-        order.profession="BLACKSMITH";order.npcArmor=new NpcArmor(country,plan);
+        var quote=armorQuote(server,data,state,customer,provider,output,sample,plan);
+        if(quote==null)return fail("The requested armor quality lacks qualification, learned design or native budget.");
+        long fee=quote.fee();
+        var order=new Order(UUID.randomUUID(),owner,providerId,trim("NPC "+spec.quality().name().toLowerCase(Locale.ROOT)+" armor reserve "+name(output),160),
+                List.of(),List.of(),fee,quote.days(),cycle);
+        order.profession="BLACKSMITH";order.npcArmor=new NpcArmor(country,plan,
+                spec.quality()==NpcCraftRules.Quality.ORDINARY?0:output.getMaxDamage());
         if(!spend(server,data,owner,fee))return fail("Native armor fee could not be reserved.");
         for(var take:plan.takes()){
             var lot=state.lots.get(take.id());lot.status=LotStatus.IN_WORKSHOP;lot.lastActionCycle=cycle;
         }
         state.orders.put(order.id,order);state.changed();data.setDirty();
-        return ok("NPC armor reserve funded with actual owned iron lots.",order.id);
+        return ok("NPC armor reserve funded with actual owned material lots.",order.id);
     }
 
     private static void workNpcArmor(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
@@ -1139,9 +1214,9 @@ public final class CommerceService {
                 ||!"HUNTER".equals(profession(server,customer));
         if(!cancel&&(customerCountry<0||providerCountry<0))return;
         if(!cancel){
-            int mask=ownedArmorMask(server,state,order.customer);
-            if(mask<0)return;
-            cancel=!NpcArmorRules.needs(plan.piece(),mask);
+            var reserve=ownedArmorReserve(server,state,order.customer);
+            if(reserve==null)return;
+            cancel=!reserve.permits(plan.spec());
         }
         if(cancel){
             payment(state,order.customer,order.fee,"Cancelled NPC armor refund");
@@ -1153,12 +1228,15 @@ public final class CommerceService {
         try{
             for(int i=0;i<lots.size();i++){
                 var item=decode(lots.get(i).stack,server);
-                if(!armorMaterial(item)||item.getCount()!=plan.takes().get(i).count())return;
+                if(armorMaterialTier(item)!=plan.spec().tier()||item.getCount()!=plan.takes().get(i).count())return;
                 stacks.add(item);
             }
         }catch(RuntimeException unavailable){return;}
         if(state.lots.size()-plan.freed()>=CommerceState.MAX_LOTS)return;
-        var output=assembleNpcArmor(server,plan.piece(),stacks.getFirst());if(output.isEmpty())return;
+        var output=assembleNpcArmor(server,plan.spec(),stacks.getFirst());
+        if(output.isEmpty()||plan.spec().quality()==NpcCraftRules.Quality.SIGNATURE
+                &&!state.designs.unlocked(armorDesign(order.specialist,plan.spec()))
+                ||!applyArmorQuality(output,stacks.getFirst(),armor))return;
         if(order.completedWork+1<order.requiredWork){
             order.completedWork++;order.lastWorkCycle=cycle;state.changed();
             var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
@@ -1178,7 +1256,10 @@ public final class CommerceService {
         order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
         var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
         provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
-        provider.addCareerEvent("Completed a funded NPC armor reserve commission.");state.changed();
+        provider.addCareerEvent("Completed a funded NPC armor reserve commission.");
+        if(plan.spec().quality()==NpcCraftRules.Quality.MASTERWORK)
+            recordCompletedDesign(state,armorDesign(provider.hunterId,plan.spec()),order.id,provider,cycle,output);
+        state.changed();
     }
 
     private static boolean ordinaryArrowStock(ItemStack item){

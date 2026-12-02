@@ -1625,6 +1625,44 @@ justify it.
   implementation and final acceptance remain open; no main merge,
   PR #55 modification, release publication or active-pack change.
 
+## Forty-eighth slice: full-pack native success and optional dependency correction
+
+- Corrected-source run 46990588402, commit
+  `d1d93ffb5a4aa29ec2e016921baf1324f086d24f`, job 143856191990:
+  the full addon build/unit-test step succeeded, followed by **all
+  477 full-pack native GameTests passing**. This verifies the five
+  earlier workshop failures, the added payment fairness regression
+  and first native civic observation regression on checkpoint 46
+  production/test sources. The new checkpoint-47 fragmented-supply
+  implementation is not in that run.
+- The actual optional-Hunter-Society-absent test run passed 282 of 283
+  GameTests. Its sole failure was
+  `fullnativefoundingquotamustpreparebeforeanyregistration`.
+  Downloaded artifact 15664819906 and inspected the original
+  `gametest-without-society/gametest-results.xml`: the failure is
+  `NoClassDefFoundError: com/nexshey/huntersociety/guild/NpcGuildRegistry`.
+  The native founding coordinator test's class name does not match
+  the existing native-only source exclusion. Extend that exclusion
+  to this exact fixture only for `-PwithoutSociety=true`. The
+  fixture's original acceptance assertions remain unchanged and
+  it still runs in the full-pack test suite.
+- Recompiled the available standalone Java 21 commerce, academy and
+  expedition source helpers, and executed all seventeen local smoke
+  suites successfully (including stock age and fragmented supply
+  quotes). These are additional standalone results, not acceptance
+  of the current native addon. The native dependency CDN remains
+  unreachable from the local execution environment (DNS resolution).
+- Preserve the outstanding rendered-client and city jobs on the
+  original corrected-source run, and pinned native equipment audit
+  run 46987393147. They remained queued on the latest inspection.
+  A separate focused server validation branch is used for the
+  latest checkpoint, without canceling those jobs or replacing
+  the full mandatory integration/release workflow.
+- Live armor equipment and native projectile consumption remain
+  blocked until the actual pinned equipment lifecycle inventory
+  and acceptance tests establish the ownership seams. No invented
+  native hook, main merge, publication, or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

@@ -100,6 +100,13 @@ public final class SocietyPortal {
                 var result = NativeStoryObjectives.field(viewer, uuid(key[0]), Integer.parseInt(key[1]), type, verb.substring(6));
                 return new Outcome(result.ok(),result.message());
             }
+            case "context_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false,"Open your own story journal in News.");
+                String[] key = target.split("/",-1);
+                if (key.length != 2) return new Outcome(false,"Refresh your private journal.");
+                var result = NativeStoryObjectives.abandonJournal(viewer,uuid(key[0]),StoryObjectives.Type.valueOf(key[1]));
+                return new Outcome(result.ok(),result.message());
+            }
             case "story_case_accept", "story_case_abandon": {
                 if (request.page() != Page.ASSOCIATION) return new Outcome(false, "Open your authorized case in Association.");
                 var result = verb.equals("story_case_accept") ? NativeStoryObjectives.acceptCase(viewer,uuid(target))
@@ -332,10 +339,12 @@ public final class SocietyPortal {
                             "Episode " + offer.episode() + " · " + display(offer.status()), goal,
                             "Optional private objective. No additional rewards."), actions));
         }
-        int contextIndex = 0;
         for (var entry : NativeStoryObjectives.journal(viewer))
-            result.add(row("own-context-story-" + contextIndex++, "Your story · " + display(entry.type()) + " · " + entry.name(),
-                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()), "Private participation record."), List.of()));
+            result.add(row(entry.root() + "/" + entry.type().name(), "Your story · " + display(entry.type()) + " · " + entry.name(),
+                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()), "Private participation record."),
+                    entry.status() == StoryObjectives.Status.ACCEPTED || entry.status() == StoryObjectives.Status.FUNDED
+                            ? List.of(action("context_abandon","Abandon story","Stop tracking your own objective without changing native activity or escrow."))
+                            : List.of()));
         int index = 0;
         for (var entry : NativeStoryRuntime.journal(viewer))
             result.add(row("own-story-" + index++, "Your story journal · " + entry.name(),

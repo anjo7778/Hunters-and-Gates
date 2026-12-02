@@ -99,7 +99,7 @@ def inspect_jar(data: bytes, version: str) -> None:
             # additive compatibility tags, never its implementation or overrides.
             allowed_curios = {
                 "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring"},
-                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis"},
+                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis", "huntersgates:mana_heart"},
                 "data/curios/tags/item/back.json": {"huntersgates:phantom_cloak"},
             }
             for name, allowed in allowed_curios.items():

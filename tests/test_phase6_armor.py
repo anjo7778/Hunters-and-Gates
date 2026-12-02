@@ -30,7 +30,9 @@ class Phase6ArmorTests(unittest.TestCase):
                 self.assertEqual(sum(row.count("C") for row in recipe["pattern"]),1)
                 self.assertEqual(recipe["result"],{"id":"huntersgates:"+name,"count":1})
                 item=entries["huntersgates:"+name]
-                self.assertEqual(item["effects"],[])
+                self.assertEqual(item["effects"],[{"type":"native_elemental_health_damage_reduction",
+                    "element":"freeze" if family=="runefrost" else "fire", "per_piece":0.075,
+                    "max_matching_pieces":4, "tournament_enabled":False}])
                 self.assertEqual(item["set"],family)
                 pieces.append(item)
             self.assertEqual(sum(x["defense"] for x in pieces),15)

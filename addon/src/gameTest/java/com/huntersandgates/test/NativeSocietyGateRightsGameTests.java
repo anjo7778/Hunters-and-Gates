@@ -290,6 +290,77 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void publicSpotlightPrintsOnlyActualNamedVerifiedAchievements(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            var customer=f.player(true);
+            var viewer=customer.player;
+            var services=SocietyServices.state(f.server);
+            var subject=new SocietyHunterProfile(UUID.randomUUID(),null,"Recorded Hunter","E","Fighter");
+            subject.markIndependent();
+            f.data.putHunterProfile(subject);
+            f.state.observe(subject.hunterId,false,subject.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var reporter=new SocietyHunterProfile(UUID.randomUUID(),null,"Local reporter","E","Fighter");
+            reporter.markIndependent();
+            f.data.putHunterProfile(reporter);
+            var life=services.life();
+            life.enroll(reporter.hunterId,com.huntersandgates.society.life.LifeState.Career.REPORTER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Report",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(reporter.hunterId,false,"",viewer.getX(),viewer.getZ(),true,null,f.cycle());
+            f.state.observe(reporter.hunterId,false,reporter.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body=(net.solocraft.entity.HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                body.setPos(viewer.getX()+1,viewer.getY(),viewer.getZ());body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(reporter,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Actual nearby reporter body");
+                reporter.presenceEntityId=body.getUUID();
+                var magazine=com.huntersandgates.immersion.HunterPublicityService.Edition.MAGAZINE;
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC,2));
+                // Controlled ledger fixture: not a claim that five actual raids were run by this GameTest.
+                for(int i=0;i<5;i++)f.state.publish(UUID.randomUUID(),CivicState.Topic.RAID_SUCCESS,
+                        subject.hunterId,0,f.cycle(),"Unverified claim",false);
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.features(f.data,f.state,0,f.cycle()).isEmpty(),
+                        "Unverified headlines cannot manufacture celebrity status");
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,magazine).ok()
+                                &&viewer.getMainHandItem().is(Items.BOOK)&&viewer.getOffhandItem().getCount()==2,
+                        "Rejected printing consumes no material");
+                for(int i=0;i<5;i++)helper.assertTrue(f.state.achievement(UUID.randomUUID(),subject.hunterId,0,
+                        CivicState.Topic.RAID_SUCCESS,f.cycle(),true),"Record distinct verified achievement fixture");
+                var featured=com.huntersandgates.immersion.HunterPublicityService.features(f.data,f.state,0,f.cycle());
+                helper.assertTrue(featured.size()==1&&featured.getFirst().counts().raids()==5,"Only named verified records count");
+                long wallet=PlayerGuildFunds.balance(viewer),gold=reporter.marketGold,xp=reporter.xp;
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,magazine).ok(),
+                        "Available local reporter prints actual native written-book content");
+                var content=viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+                helper.assertTrue(viewer.getMainHandItem().is(Items.WRITTEN_BOOK)&&content!=null&&content.pages().size()==3
+                                &&viewer.getOffhandItem().getCount()==1&&life.person(reporter.hunterId).workDays()==1,
+                        "Real book and ink are replaced by a single printed book, one work checkpoint");
+                helper.assertTrue(wallet==PlayerGuildFunds.balance(viewer)&&gold==reporter.marketGold&&xp==reporter.xp,
+                        "No additional gold or combat XP is awarded");
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));
+                var card=com.huntersandgates.immersion.HunterPublicityService.Edition.CARD;
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,card).ok(),
+                        "The same reporter cannot print again during their existing work day");
+                f.cycle(f.cycle()+1);
+                f.state.conceal(subject.hunterId,true);
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,card).ok()
+                                &&viewer.getMainHandItem().is(Items.PAPER)&&viewer.getOffhandItem().getCount()==1,
+                        "Current concealment prevents new named merchandise even after prior public exposure");
+                f.state.conceal(subject.hunterId,false);
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,card).ok()
+                                &&viewer.getMainHandItem().is(Items.PAPER)
+                                &&viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.LORE)!=null
+                                &&viewer.getOffhandItem().isEmpty(),
+                        "A new work day permits a single material-backed native collector card");
+            }finally{
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(subject);
+                f.data.allHunterProfiles().remove(reporter);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void guildBannerConsumesRealDyesAndNeverConfersMembership(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(true);

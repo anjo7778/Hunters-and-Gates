@@ -578,3 +578,32 @@ assertions. These are code changes and test fixtures, not verified native result
   compilation, real in-game walking, interruption, emergency assistance and
   city-life integration remain unverified. Previous-head workflows were queued
   or pending at inspection. No active-pack, Phase 4 or food changes.
+
+## Twentieth development batch: earned public Hunter spotlights
+
+- Adds up to eight local Hunter Spotlight rows in the existing News page,
+  derived only from the capped existing verified named public records over
+  the last 30 society days. Subjects must be actual active native NPCs and
+  currently disclosed active registrations in the local country. Prototype
+  fame threshold: five recorded clears, two rescues, three discoveries, or
+  a verified actual competition win (not a draw). Weighted selection favors
+  repeated achievements, not hidden power, canonical identity, or raw rank.
+  This is a bounded recent-report excerpt, not a complete fame simulation.
+- A nearby available real reporter can convert one plain book or paper plus
+  one real ink sac into a physical readable native written-book magazine or
+  a named native paper collector card. Uses the existing once-per-day
+  professional work checkpoint for printing capacity. No additional money,
+  XP, items or authentication rights. Written copies are explicitly dated
+  historical souvenirs and do not refresh when a subject conceals their
+  identity; current concealment rejects new named prints. The card currently
+  uses vanilla paper and tooltip lore, not an illustrated portrait.
+- Adds unit tests for score/threshold, bounded counts and report dates, plus
+  a native material-backed print fixture using controlled verified/unverified
+  ledger records. The fixture does not itself run five actual raids.
+  Verified Minecraft 1.21.1 WrittenBookContent, Filterable and ItemLore API
+  signatures. Ran 1,689 standalone Java 21 publicity policy checks, with
+  source blob verification. Full native print/render tests, illustrated
+  posters, advertisements, automated NPC procurement/shops, pricing and
+  placement in generated buildings remain unfinished. Previous head had
+  three queued workflow runs; local github.com DNS still fails. No live
+  pack, food or Phase 4 changes.

@@ -92,14 +92,15 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "data/minecraft/tags/block/mineable/pickaxe.json",
                                  "data/minecraft/tags/block/needs_iron_tool.json",
                                  "data/minecraft/tags/block/needs_diamond_tool.json",
-                                 "data/curios/tags/item/ring.json", "data/curios/tags/item/necklace.json"}:
+                                 "data/curios/tags/item/ring.json", "data/curios/tags/item/necklace.json", "data/curios/tags/item/back.json"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
-            # Curios is an external dependency. Permit only our two exact,
+            # Curios is an external dependency. Permit only our three exact,
             # additive compatibility tags, never its implementation or overrides.
             allowed_curios = {
                 "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring"},
                 "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis"},
+                "data/curios/tags/item/back.json": {"huntersgates:phantom_cloak"},
             }
             for name, allowed in allowed_curios.items():
                 if name not in seen:

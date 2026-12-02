@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.city.infrastructure.CoastalSurvey;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.IslandSurvey;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.transport.RoadNetworkPlan;
@@ -48,7 +49,9 @@ public final class ModernTerrainCalibration {
         var cases=new ArrayList<Map<String,Object>>();
         int count=Integer.getInteger("huntersgates.modernTerrainSeeds",128);
         long first=Long.getLong("huntersgates.modernTerrainFirstSeed",0L);
-        var config=new CountryConfig(2,Integer.getInteger("huntersgates.modernTerrainCountrySize",4096),1);
+        var config=new CountryConfig(Integer.getInteger("huntersgates.modernTerrainCountries",2),
+                Integer.getInteger("huntersgates.modernTerrainCountrySize",4096),
+                Integer.getInteger("huntersgates.modernTerrainRegionals",1));
         report.put("schema",1);report.put("scope","Bounded raw native noise and pre-generation planning only; no rendered, generated-block or passenger proof");
         report.put("source",System.getProperty("huntersgates.modernTerrainSource","local"));
         report.put("startedAt",Instant.now().toString());report.put("firstSeed",first);report.put("seedCount",count);report.put("config",config);
@@ -59,7 +62,7 @@ public final class ModernTerrainCalibration {
             for(long seed=first;seed<Math.addExact(first,count);seed++) {
                 var row=calibrate(level,seed,config);cases.add(row);
                 Files.writeString(output,new GsonBuilder().setPrettyPrinting().create().toJson(report));
-                LogUtils.getLogger().info("Modern calibration seed {}: {} capitals, {} regionals, {} raw coasts, {} facilities",seed,row.get("capitals"),row.get("regionals"),row.getOrDefault("rawCoasts",List.of()),row.getOrDefault("facilityCount",0));
+                LogUtils.getLogger().info("Modern calibration seed {}: {} capitals, {} regionals, {} accepted coasts, {} islands, {} native water links, {} facilities",seed,row.get("capitals"),row.get("regionals"),row.getOrDefault("acceptedCoasts",List.of()),row.getOrDefault("acceptedIslands",List.of()),row.getOrDefault("nativeWaterLinks",List.of()),row.getOrDefault("facilityCount",0));
             }
             report.put("status","completed");
         } catch(Throwable error) {
@@ -84,20 +87,43 @@ public final class ModernTerrainCalibration {
         long regionals=terrain.decisions().stream().filter(CityTerrainSurvey.Decision::admitted).filter(d->d.cityId()!=0).count();
         var row=new LinkedHashMap<String,Object>();row.put("seed",seed);row.put("capitals",capitals);row.put("regionals",regionals);
         row.put("terrainFingerprint",terrain.fingerprint());row.put("decisions",terrain.decisions());
-        if(capitals+regionals>=2) {
+        if(capitals+regionals>=1) {
             var countries=terrain.countries();var cities=CitySitePlan.of(seed,countries);
             var hints=LostCitiesRoadCandidates.candidates(seed,Level.OVERWORLD.location().toString(),LostCitiesIntegration.PROFILE,cities,terrain);
             var roads=RoadNetworkPlan.create(seed,countries,cities,terrain,hints.anchors());
             var coasts=CoastalSurvey.survey(countries,cities,terrain,roads,sampler);row.put("rawCoasts",coasts);
-            if(capitals+regionals>=2) {
+            if(capitals+regionals>=1) {
                 try {
                     var streets=LostCitiesStreetReservations.create(seed,Level.OVERWORLD.location().toString(),LostCitiesIntegration.PROFILE,cities,terrain,roads);
                     var admission=HarborAccessAdmission.admit(seed,countries,cities,terrain,roads,streets,coasts);
                     var facilities=InfrastructurePlan.create(seed,countries,cities,terrain,roads,admission.accepted())
                             .withCoastalRejections(admission.rejected().stream().map(HarborAccessAdmission.Rejection::city).toList());
                     facilities=RoadGradeAdmission.fit(facilities,roads,cities,terrain,streets,countries);
+                    // Match fresh InfrastructureServer initialization exactly: ordinary
+                    // road/grade admission precedes the bounded optional offshore survey.
+                    var ordinaryAccess=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,facilities,countries,terrain);
+                    var islands=IslandSurvey.survey(seed,countries,cities,terrain,roads,facilities,ordinaryAccess,sampler);
+                    facilities=facilities.withIslands(islands.sites(),islands.rejected());
                     row.put("facilitiesFingerprint",facilities.fingerprint());row.put("facilityCount",facilities.facilities().size());
                     row.put("acceptedCoasts",facilities.coasts());row.put("omissions",facilities.omissions());
+                    row.put("acceptedIslands",facilities.islands());row.put("islandRejections",islands.rejected());
+                    row.put("coastalRejections",admission.rejected());
+                    var endpoints=facilities.facilities().stream().filter(com.huntersandgates.transport.service.WaterwayPlan::ferryFacility).toList();
+                    row.put("ferryEndpoints",endpoints.stream().map(f->Map.of("id",f.id(),"footprint",f.footprint(),"groundY",f.groundY(),"facing",f.facing().name(),"dock",com.huntersandgates.transport.service.WaterwayPlan.dock(f).boarding())).toList());
+                    if(endpoints.size()>=2){
+                        var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,facilities,countries,terrain);
+                        var physical=com.huntersandgates.transport.roads.RoadConstructionPlan.create(roads,cities,terrain,access,streets,sampler::sample);
+                        var water=com.huntersandgates.transport.service.WaterwayPlan.survey(facilities,(x,z,y)->{
+                            if(physical.surface(x,z).isPresent())return false;
+                            var column=generator.getBaseColumn(x,z,level,random);
+                            for(int below=1;below<=4;below++)if(!column.getBlock(y-below).getFluidState().is(net.minecraft.tags.FluidTags.WATER))return false;
+                            for(int up=0;up<=6;up++)if(!column.getBlock(y+up).isAir())return false;
+                            return true;
+                        });
+                        row.put("nativeWaterLinks",water.connections().stream().map(c->Map.of("from",c.from(),"to",c.to(),"distance",c.distance())).toList());
+                        row.put("nativeWaterExclusions",water.exclusions());row.put("nativeWaterColumns",water.probes().size());
+                        row.put("nativeWaterRejectedColumns",water.probes().stream().filter(p->!p.navigable()).toList());
+                    }
                 } catch(RuntimeException planningFailure){row.put("planningFailure",planningFailure.toString());}
             }
         }

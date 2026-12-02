@@ -57,6 +57,9 @@ public final class InfrastructureServer {
             var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted())
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
             planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
+            var access=com.huntersandgates.transport.roads.RoadAccessPlanner.create(roads,streets,planned,countries.state().countries(),terrain);
+            var islands=IslandSurvey.survey(level.getSeed(),countries.state().countries(),cities,terrain,roads,planned,access,sampler);
+            planned=planned.withIslands(islands.sites(),islands.rejected());
             saved=InfrastructureSavedData.create(planned);
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
@@ -64,6 +67,7 @@ public final class InfrastructureServer {
             var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts())
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
             expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
+            expected=expected.withIslands(saved.plan().islands(),saved.plan().omissions().stream().filter(o->o.kind()==FacilityKind.ISLAND_ESTATE).map(InfrastructurePlan.Omission::site).toList());
             if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
         }
         ACTIVE.put(level,saved);

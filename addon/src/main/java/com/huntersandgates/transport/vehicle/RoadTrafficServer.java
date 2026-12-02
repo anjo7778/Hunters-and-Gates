@@ -79,6 +79,12 @@ public final class RoadTrafficServer {
             if (trip == null || registration == null || !trip.materialized() || !drive.vehicleId.equals(trip.vehicle())) {
                 AutomobilityAdapter.halt(auto); active.remove(entry.getKey()); continue;
             }
+            if (auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)) {
+                AutomobilityAdapter.halt(auto);
+                if (registration.owner().kind() == ActorKind.PUBLIC && registration.renter() == null)
+                    preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
+                continue;
+            }
             boolean boarded=true;
             for(Trip passenger:state.passengers(registration.id())){
                 // An expired assignment cannot stall other passengers or return a privately owned car to its origin.
@@ -124,12 +130,14 @@ public final class RoadTrafficServer {
             for (Trip trip : state.trips()) {
                 if (budget <= 0) break;
                 Route route = state.route(trip.currentRoute());
-                if (trip.terminal() || trip.materialized() || trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
+                boolean freight=route!=null&&route.mode()==Mode.FREIGHT_ROAD&&com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip);
+                if (trip.terminal() || trip.materialized() || !freight&&trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
                         || cycle < trip.departureCycle() || route == null || !roadMode(route.mode())) continue;
                 var current=TransportService.currentRoadPosition(level.getServer(),trip.id());
                 if(current.isEmpty()||!nearPlayer(level,current.get(),96))continue;
                 AutomobileEntity auto = begin(level, state, trip);
                 if (auto != null) {
+                    if(freight){budget--;continue;}
                     if(trip.actor().kind()==ActorKind.HUNTER){
                         if(!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,trip.actor().id(),trip.id(),auto))AutomobilityAdapter.halt(auto);
                         budget--;continue;
@@ -139,6 +147,104 @@ public final class RoadTrafficServer {
                 }
             }
         }
+    }
+
+    /** Local evacuation is immediate once the real bus is stopped and exits
+     * are safe. Its exact body remains here until a funded timed tow accepts it. */
+    public static boolean preparePublicIncidentRecovery(ServerLevel level,UUID vehicleId,UUID incidentId) {
+        com.huntersandgates.country.CountryServer.requireThread(level.getServer());
+        if(incidentId==null)return false;
+        var state=TransportService.state(level.getServer());var registration=state==null?null:state.vehicle(vehicleId);
+        if(registration==null||registration.owner().kind()!=ActorKind.PUBLIC||registration.renter()!=null
+                ||!(level.getEntity(registration.entityId()) instanceof AutomobileEntity auto)||auto.isRemoved()
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!vehicleId.equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                ||!auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                ||!incidentId.equals(auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)))return false;
+        var city = CityLifeService.state(level.getServer());
+        var incident = city == null ? null : city.incident(incidentId);
+        if (incident == null || incident.nativeResolved() || incident.status() == com.huntersandgates.citylife.CityLifeState.IncidentStatus.CLOSED) {
+            auto.getPersistentData().remove(com.huntersandgates.citylife.CityDisasterService.ACCIDENT);
+            auto.getPersistentData().remove(com.huntersandgates.citylife.CityDisasterService.ACCIDENT_TICK); return false;
+        }
+        if(incident.kind()!=com.huntersandgates.citylife.CityLifeState.IncidentKind.ROAD_ACCIDENT
+                ||!incident.source().equals("native-vehicle:"+vehicleId))return false;
+        AutomobilityAdapter.halt(auto);
+        if(Math.abs(auto.getHSpeed())>.02||auto.getDeltaMovement().horizontalDistanceSqr()>.0004)return false;
+        if(registration.status()==VehicleStatus.PARKED&&registration.trip()==null&&state.passengers(vehicleId).isEmpty())return auto.getPassengers().isEmpty();
+        List<Trip> tickets = state.passengers(registration.id());
+        List<Entity> occupants = List.copyOf(auto.getPassengers());
+        if (tickets.isEmpty() || occupants.stream().anyMatch(p -> ticketForPassenger(level, tickets, p) == null)) return false;
+        Map<UUID, Vec3> exits = new java.util.LinkedHashMap<>();
+        List<net.minecraft.world.phys.AABB> reserved = new java.util.ArrayList<>();
+        for (Entity body : occupants) {
+            Trip ticket=ticketForPassenger(level,tickets,body);
+            Vec3 exit = incidentExit(level, auto, body, reserved);
+            if (exit == null) return false; // No passenger is moved until every local exit and refund can commit.
+            exits.put(ticket.id(), exit);
+        }
+        CompoundTag nativeCopy;
+        try {
+            long generation=auto.getPersistentData().getLong(GENERATION);
+            if(generation<1||TagParser.parseTag(registration.nativeData()).getCompound("NeoForgeData").getLong(GENERATION)!=generation)return false;
+            nativeCopy = AutomobilityAdapter.capture(auto);
+        }catch(Exception preserved){return false;}
+        CompoundTag extension = nativeCopy.getCompound("NeoForgeData");
+        extension.remove(AutomobilityAdapter.TRIP_TAG);
+        nativeCopy.put("NeoForgeData", extension);
+        boolean freight=tickets.size()==1&&tickets.getFirst().purpose()==Purpose.FREIGHT;
+        boolean interrupted=freight?com.huntersandgates.citylife.CityFreightService.interruptRoadFreight(level,registration.id(),incidentId,
+                auto.getPersistentData().getLong(GENERATION),nativeCopy.toString())
+                :state.interruptPhysicalPublicService(registration.id(),TransportService.clock(level.getServer()),nativeCopy.toString());
+        if(!interrupted)return false;
+        for (Entity body : occupants) {
+            Trip ticket = ticketForPassenger(level, tickets, body); Vec3 exit = exits.get(ticket.id());
+            body.stopRiding();
+            if (body instanceof ServerPlayer player) {
+                player.teleportTo(level, exit.x, exit.y, exit.z, player.getYRot(), player.getXRot());
+                player.sendSystemMessage(Component.literal("This service stopped after a road accident. You have been let out beside the vehicle; unfinished fares are refunded."
+                        +(freight?" Your original parcel awaits the timed tow and collection at its recorded recovery terminal.":"")));
+            } else body.moveTo(exit.x, exit.y, exit.z, body.getYRot(), body.getXRot());
+        }
+        for (Trip ticket : tickets) {
+            // A reserved NPC may still be walking to boarding. Null preserves
+            // that person's actual view/anchor instead of inventing an exit.
+            Vec3 exit = exits.get(ticket.id());
+            if (ticket.actor().kind() == ActorKind.CIVILIAN)
+                CityLifeService.interruptedTransit(level, ticket.actor().id(), ticket.id(), exit);
+            else if (ticket.actor().kind() == ActorKind.HUNTER)
+                com.huntersandgates.citylife.TransportHunterBridge.interruptedTransit(level, ticket.actor().id(), ticket.id(), exit);
+            TransportService.claimRefund(level.getServer(), ticket.actor());
+        }
+        auto.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);removeActive(level,auto.getUUID());
+        SocietyServices.changed(level.getServer());return true;
+    }
+
+    /** Bounded loaded walking space beside a stopped car; never the remote ticket destination. */
+    private static Vec3 incidentExit(ServerLevel level, AutomobileEntity auto, Entity passenger,
+                                     List<net.minecraft.world.phys.AABB> reserved) {
+        double half = passenger == null ? .35 : passenger.getBbWidth() / 2.0;
+        double height = passenger == null ? 1.95 : passenger.getBbHeight();
+        BlockPos center = auto.blockPosition();
+        for (int radius = 4; radius <= 12; radius += 2) for (int side = 0; side < 8; side++) {
+            double angle = Math.PI * side / 4;
+            int x = center.getX() + (int)Math.round(Math.cos(angle) * radius);
+            int z = center.getZ() + (int)Math.round(Math.sin(angle) * radius);
+            for (int dy : new int[]{0, 1, -1, 2, -2}) {
+                BlockPos feet = new BlockPos(x, center.getY() + dy, z);
+                if (!level.hasChunkAt(feet) || !level.getWorldBorder().isWithinBounds(feet)
+                        || !level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), net.minecraft.core.Direction.UP)
+                        || !level.getFluidState(feet).isEmpty() || !level.getFluidState(feet.above()).isEmpty()) continue;
+                Vec3 position = Vec3.atBottomCenterOf(feet);
+                var box = new net.minecraft.world.phys.AABB(position.x - half, position.y + .01, position.z - half,
+                        position.x + half, position.y + height, position.z + half);
+                if (reserved.stream().anyMatch(b -> b.intersects(box.inflate(.2)))
+                        || !level.noCollision(passenger, box)
+                        || !level.getEntitiesOfClass(HitboxEntity.class, box.inflate(.2)).isEmpty()) continue;
+                reserved.add(box); return position;
+            }
+        }
+        return null;
     }
 
     /** Reuses the authoritative visible civilian instead of creating a second passenger. */
@@ -337,6 +443,77 @@ public final class RoadTrafficServer {
         return tickets.stream().filter(t->t.actor().kind()!=ActorKind.HUNTER&&t.actor().id().equals(passenger.getUUID())).findFirst().orElse(null);
     }
     private static void removeActive(ServerLevel level, UUID entity) { var active = ACTIVE.get(level); if (active != null) active.remove(entity); }
+    /** Stop the original NPC-owned car at its incident before a separately
+     * quoted tow. A player's body or rental is never evacuated by this path. */
+    public static boolean prepareNpcIncidentRecovery(ServerLevel level,UUID vehicleId,UUID incidentId){
+        com.huntersandgates.country.CountryServer.requireThread(level.getServer());
+        var state=TransportService.state(level.getServer());var vehicle=state==null?null:state.vehicle(vehicleId);
+        var city=CityLifeService.state(level.getServer());var incident=city==null?null:city.incident(incidentId);
+        if(vehicle==null||vehicle.renter()!=null||vehicle.owner().kind()!=ActorKind.CIVILIAN
+                &&vehicle.owner().kind()!=ActorKind.HUNTER&&vehicle.owner().kind()!=ActorKind.GUILD
+                ||incident==null||incident.kind()!=com.huntersandgates.citylife.CityLifeState.IncidentKind.ROAD_ACCIDENT
+                ||incident.nativeResolved()||incident.status()==com.huntersandgates.citylife.CityLifeState.IncidentStatus.CLOSED
+                ||!incident.source().equals("native-vehicle:"+vehicleId))return false;
+        if(!(level.getEntity(vehicle.entityId()) instanceof AutomobileEntity auto)||auto.isRemoved()
+                ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
+                ||!vehicleId.equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))
+                ||!auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)
+                ||!incidentId.equals(auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)))return false;
+        if(auto.getPassengers().stream().anyMatch(p->p instanceof ServerPlayer))return false;
+        AutomobilityAdapter.halt(auto);
+        if(Math.abs(auto.getHSpeed())>.02||auto.getDeltaMovement().horizontalDistanceSqr()>.0004)return false;
+        if(vehicle.status()==VehicleStatus.PARKED&&vehicle.trip()==null&&state.passengers(vehicleId).isEmpty())return auto.getPassengers().isEmpty();
+        List<Trip> tickets=state.passengers(vehicleId);if(tickets.size()!=1)return false;
+        var exits=new java.util.LinkedHashMap<Entity,Vec3>();
+        for(Entity passenger:List.copyOf(auto.getPassengers())){
+            Trip ticket=ticketForPassenger(level,tickets,passenger);
+            if(ticket==null||ticket.actor().kind()!=ActorKind.CIVILIAN&&ticket.actor().kind()!=ActorKind.HUNTER)return false;
+            Vec3 exit=npcIncidentExit(level,auto,passenger,List.copyOf(exits.values()));if(exit==null)return false;exits.put(passenger,exit);
+        }
+        CompoundTag captured;
+        try{
+            long generation=auto.getPersistentData().getLong(GENERATION);
+            if(generation<1||TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData").getLong(GENERATION)!=generation)return false;
+            captured=AutomobilityAdapter.captureParked(auto);captured.getCompound("NeoForgeData").remove(AutomobilityAdapter.TRIP_TAG);
+        }catch(Exception preserved){return false;}
+        if(!state.interruptPhysicalNpcVehicle(vehicleId,TransportService.clock(level.getServer()),captured.toString()))return false;
+        removeActive(level,auto.getUUID());auto.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
+        Set<UUID> synchronizedTickets=new java.util.HashSet<>();
+        for(var entry:exits.entrySet()){
+            Entity passenger=entry.getKey();Vec3 exit=entry.getValue();Trip ticket=ticketForPassenger(level,tickets,passenger);
+            synchronizedTickets.add(ticket.id());
+            passenger.stopRiding();passenger.moveTo(exit.x,exit.y,exit.z,passenger.getYRot(),passenger.getXRot());
+            if(ticket.actor().kind()==ActorKind.CIVILIAN)CityLifeService.interruptedTransit(level,ticket.actor().id(),ticket.id(),exit);
+            else com.huntersandgates.citylife.TransportHunterBridge.interruptedTransit(level,ticket.actor().id(),ticket.id(),exit);
+        }
+        for(Trip ticket:tickets){
+            if(!synchronizedTickets.contains(ticket.id())){
+                var body=ticket.actor().kind()==ActorKind.CIVILIAN?CityLifeService.transitBody(level,ticket.actor().id())
+                        :com.huntersandgates.citylife.TransportHunterBridge.transitBody(level,ticket.actor().id());
+                Vec3 current=body==null?null:body.position();
+                if(ticket.actor().kind()==ActorKind.CIVILIAN)CityLifeService.interruptedTransit(level,ticket.actor().id(),ticket.id(),current);
+                else com.huntersandgates.citylife.TransportHunterBridge.interruptedTransit(level,ticket.actor().id(),ticket.id(),current);
+            }
+            TransportService.claimRefund(level.getServer(),ticket.actor());
+        }
+        SocietyServices.changed(level.getServer());return true;
+    }
+
+    /** Loaded, collision-free local exits, also reusable by public recovery. */
+    private static Vec3 npcIncidentExit(ServerLevel level,AutomobileEntity auto,Entity passenger,List<Vec3> occupied){
+        int y=auto.getBlockY();double half=Math.max(.3,passenger.getBbWidth()/2.0),height=Math.max(1.8,passenger.getBbHeight());
+        for(int radius=2;radius<=12;radius++)for(int dx=-radius;dx<=radius;dx++)for(int dz=-radius;dz<=radius;dz++){
+            if(Math.abs(dx)!=radius&&Math.abs(dz)!=radius)continue;
+            for(int dy=2;dy>=-3;dy--){
+                BlockPos feet=new BlockPos(auto.getBlockX()+dx,y+dy,auto.getBlockZ()+dz);if(!level.hasChunkAt(feet))continue;
+                Vec3 point=Vec3.atBottomCenterOf(feet);
+                if(occupied.stream().anyMatch(p->p.distanceToSqr(point)<1.5*1.5)||!level.getFluidState(feet).isEmpty()
+                        ||!level.getBlockState(feet.below()).isCollisionShapeFullBlock(level,feet.below()))continue;
+                if(level.noCollision(passenger,new net.minecraft.world.phys.AABB(point.x-half,point.y,point.z-half,point.x+half,point.y+height,point.z+half)))return point;
+            }
+        }
+        return null;
+    }
     /** The recovery owner commits native NBT and payment before removing this exact loaded view. */
     public static boolean retireForRecovery(ServerLevel level, UUID vehicleId) {
         com.huntersandgates.country.CountryServer.requireThread(level.getServer());
@@ -346,9 +523,13 @@ public final class RoadTrafficServer {
                 || !state.passengers(vehicleId).isEmpty()) return false;
         Entity entity = level.getEntity(vehicle.entityId());
         if (!(entity instanceof AutomobileEntity auto) || auto.isRemoved() || !auto.getPassengers().isEmpty()
-                || Math.abs(auto.getHSpeed()) > 0.02
+                || Math.abs(auto.getHSpeed()) > 0.02 || auto.getDeltaMovement().horizontalDistanceSqr() > .0004
                 || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
                 || !vehicleId.equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))) return false;
+        try {
+            long generation=auto.getPersistentData().getLong(GENERATION);
+            if(generation<1||TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData").getLong(GENERATION)!=generation)return false;
+        } catch(Exception preserved) { return false; }
         removeActive(level, auto.getUUID());
         destroyManaged(auto);
         return auto.isRemoved();
@@ -388,6 +569,7 @@ public final class RoadTrafficServer {
         result.put("position",auto.position().toString());result.put("speed",Float.toString(auto.getHSpeed()));
         result.put("input",auto.input.accelerating+"/"+auto.input.braking+"/"+auto.input.steering);
         result.put("front",auto.getFrontAttachment().getClass().getSimpleName());
+        if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver)result.put("driverStop",driver.stopReason());
         result.put("controller",String.valueOf(auto.getControllingPassenger()==null?null:auto.getControllingPassenger().getUUID()));
         result.put("passengers",auto.getPassengers().stream().map(e->e.getUUID().toString()).toList().toString());
         result.put("boardingTicks",Long.toString(Math.max(0,auto.getPersistentData().getLong(BOARD_UNTIL)-level.getGameTime())));
@@ -402,6 +584,15 @@ public final class RoadTrafficServer {
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
         result.put("clear",Boolean.toString(AutomobilityAdapter.clear(level,targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));
+        double width=Math.max(2.5,auto.getBbWidth()),height=Math.max(3,auto.getBbHeight());
+        var clearance=new net.minecraft.world.phys.AABB(targetPos.x-width/2,targetPos.y+.1,targetPos.z-width/2,targetPos.x+width/2,targetPos.y+height,targetPos.z+width/2);
+        List<String> blocks=new java.util.ArrayList<>();
+        for(var p:BlockPos.betweenClosed(BlockPos.containing(clearance.minX,clearance.minY,clearance.minZ),BlockPos.containing(clearance.maxX,clearance.maxY,clearance.maxZ))){
+            var block=level.getBlockState(p);if(block.getCollisionShape(level,p).toAabbs().stream().anyMatch(box->box.move(p).intersects(clearance))){blocks.add(p.toShortString()+"="+block);if(blocks.size()>=8)break;}
+        }
+        result.put("clearanceBlocks",blocks.toString());
+        result.put("clearanceEntities",level.getEntities((Entity)null,clearance).stream().limit(12).map(e->e.getClass().getSimpleName()+"/"+e.getUUID()+"@"+e.position()+(e instanceof HitboxEntity hitbox&&hitbox.automobile()!=null?" owner="+hitbox.automobile().getUUID():"")).toList().toString());
+        result.put("clearanceEntityShapes",Integer.toString(level.getEntityCollisions(null,clearance).size()));
         result.put("signalStop",Boolean.toString(com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level,auto.position(),targetPos,auto.getLookAngle())));
         result.put("state","active");return Map.copyOf(result);
     }

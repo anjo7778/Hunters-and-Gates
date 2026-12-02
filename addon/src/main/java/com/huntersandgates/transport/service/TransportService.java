@@ -102,11 +102,6 @@ public final class TransportService {
                 : kind == ActorKind.PLAYER ? EnumSet.complementOf(EnumSet.of(Mode.WALK, Mode.CAR, Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR))
                 : EnumSet.complementOf(EnumSet.of(Mode.CAR,Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR));
         if(requestedModes!=null)allowed=requestedModes;
-        if((kind==ActorKind.HUNTER||kind==ActorKind.CIVILIAN)&&purpose!=Purpose.FREIGHT){
-            var start=InfrastructureServer.facility(server.overworld(),origin).orElse(null);
-            if(start!=null&&server.overworld().players().stream().anyMatch(p->!p.isSpectator()&&p.distanceToSqr(Vec3.atCenterOf(start.entrance()))<96*96))
-                allowed=EnumSet.of(Mode.WALK,Mode.BUS,Mode.TAXI);
-        }
         boolean emergency = purpose == Purpose.EMERGENCY && kind != ActorKind.PLAYER;
         Quote quote = quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
         if (emergency && quote.available()) {
@@ -161,6 +156,13 @@ public final class TransportService {
             Trip trip = state.trip(id);
             if (trip == null || trip.terminal()) continue;
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
+            Route route=state.route(trip.currentRoute());
+            if(route!=null&&nativeMode(route.mode())&&trip.purpose()!=Purpose.FREIGHT
+                    &&(trip.actor().kind()==ActorKind.HUNTER||trip.actor().kind()==ActorKind.CIVILIAN)){
+                // The same actual MTR fleet carries distant and visible NPCs.
+                // A duration estimate cannot independently finish a native ride.
+                state.holdObserved(id,cycle);continue;
+            }
             if(trip.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.mayAdvanceOffscreen(server,trip.id())){state.holdObserved(id,cycle);continue;}
             if(trip.actor().kind()==ActorKind.CIVILIAN&&!com.huntersandgates.citylife.CityLifeService.mayAdvanceOffscreen(server,trip.id())){state.holdObserved(id,cycle);continue;}
             state.advanceOffscreen(id, cycle);

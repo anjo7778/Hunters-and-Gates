@@ -50,6 +50,6 @@ public final class TransportEvents {
         if (enabled() && event.getEntity() instanceof ServerPlayer player && !RoadTrafficServer.mayInteract(player, event.getTarget())) event.setCanceled(true);
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
-        TransportService.stopped(event.getServer()); if (ModList.get().isLoaded("mtr")) RailInfrastructureServer.stopped(event.getServer()); if (enabled()) RoadTrafficServer.stopped(event.getServer());
+        TransportService.stopped(event.getServer()); if (ModList.get().isLoaded("mtr")) { MtrJourneyServer.stopped(event.getServer()); RailInfrastructureServer.stopped(event.getServer()); } if (enabled()) RoadTrafficServer.stopped(event.getServer());
     }
 }

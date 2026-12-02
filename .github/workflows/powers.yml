@@ -13,6 +13,11 @@ on:
       - 'tools/city_terrain_evidence.py'
       - 'tools/city_physical_evidence.py'
       - '.github/workflows/city-client.yml'
+      - '.github/workflows/modern-world.yml'
+      - 'tools/verify_modern_smoke.py'
+      - 'tools/verify_modern_journeys.py'
+      - 'tools/verify_modern_ferry.py'
+      - 'tools/compare_modern_generation_order.py'
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'
       - 'tools/packlib.py'
@@ -41,6 +46,9 @@ jobs:
 
   city-smoke:
     uses: ./.github/workflows/city-client.yml
+
+  modern-smoke:
+    uses: ./.github/workflows/modern-world.yml
 
   build-and-test:
     runs-on: ubuntu-latest
@@ -102,7 +110,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke]
+    needs: [build-and-test, client-smoke, city-smoke, modern-smoke]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

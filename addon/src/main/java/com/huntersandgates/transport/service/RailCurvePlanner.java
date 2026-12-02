@@ -1,6 +1,7 @@
 package com.huntersandgates.transport.service;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import java.util.*;
 import org.mtr.core.data.Position;
 import org.mtr.core.data.Rail;
@@ -12,14 +13,15 @@ final class RailCurvePlanner {
     private static final int INTERVAL=16, MAX_ANCHORS=16384, MAX_CANDIDATES=262144;
     private record Anchor(long distance,Position position,Angle heading) {}
     private RailCurvePlanner(){}
-    static List<Rail> fit(RoadVehicleRoute.Path path,InfrastructurePlan facilities,RailInfrastructurePlan.Stop from,RailInfrastructurePlan.Stop to){
-        try { return fit(path,facilities,from,to,false); }
+    static List<Rail> fit(RoadVehicleRoute.Path path,RoadConstructionPlan roads,InfrastructurePlan facilities,RailInfrastructurePlan.Stop from,RailInfrastructurePlan.Stop to){
+        var clearance=new RoadClearance(roads);
+        try { return fit(path,clearance,facilities,from,to,false); }
         catch(IllegalArgumentException centerlineRejected) {
             if(!centerlineRejected.getMessage().startsWith("no_collision_free_native_curve"))throw centerlineRejected;
-            return fit(path,facilities,from,to,true);
+            return fit(path,clearance,facilities,from,to,true);
         }
     }
-    private static List<Rail> fit(RoadVehicleRoute.Path path,InfrastructurePlan facilities,RailInfrastructurePlan.Stop from,RailInfrastructurePlan.Stop to,boolean expandApproaches){
+    private static List<Rail> fit(RoadVehicleRoute.Path path,RoadClearance clearance,InfrastructurePlan facilities,RailInfrastructurePlan.Stop from,RailInfrastructurePlan.Stop to,boolean expandApproaches){
         TreeSet<Long> offsets=new TreeSet<>();offsets.add(0L);offsets.add(path.distance());
         for(long p=INTERVAL;p<path.distance();p+=INTERVAL)offsets.add(p);
         long accumulated=0;List<Long> corners=new ArrayList<>();
@@ -58,7 +60,7 @@ final class RailCurvePlanner {
                 double length=rail.railMath.getLength();var radii=rail.railMath.getHorizontalRadii();
                 if(length>256||length>(b.distance-a.distance)*1.6+16||radii.leftDouble()>0&&radii.leftDouble()<RailInfrastructurePlan.RADIUS-.01||radii.rightDouble()>0&&radii.rightDouble()<RailInfrastructurePlan.RADIUS-.01)continue;
                 double candidate=cost[i]+length+16;
-                if(candidate>=cost[j]||!clear(rail,facilities,from.id(),to.id(),blockers))continue;
+                if(candidate>=cost[j]||!clear(rail,facilities,from.id(),to.id(),blockers)||!clearance.clear(rail,blockers))continue;
                 cost[j]=candidate;previous[j]=i;selected[j]=rail;
             }
         }
@@ -68,6 +70,51 @@ final class RailCurvePlanner {
             throw new IllegalArgumentException("no_collision_free_native_curve_with_16m_radius:reached="+at.distance+"/"+path.distance()+"@"+at.position.getX()+","+at.position.getZ()+":blocked="+nearby);
         }
         List<Rail> result=new ArrayList<>();for(int i=anchors.size()-1;i>0;i=previous[i])result.add(selected[i]);Collections.reverse(result);return List.copyOf(result);
+    }
+    /** A long native vertical curve can cut through a road crest even when
+     * both endpoints are safely elevated. Validate its actual discrete deck
+     * and beam footprint before admitting it to the published rail plan. */
+    private static final class RoadClearance {
+        private static final int MAX_CACHED_COLUMNS=131072;
+        private static final int MAX_CURVE_COLUMNS=16384;
+        private static final class Nearest {double squared;int y;Nearest(double squared,int y){this.squared=squared;this.y=y;}}
+        private final RoadConstructionPlan roads;
+        private final Map<Long,Integer> floors=new HashMap<>();
+        RoadClearance(RoadConstructionPlan roads){this.roads=roads;}
+        boolean clear(Rail rail,Map<String,Integer> blockers){
+            var math=rail.railMath;double length=math.getLength();
+            int minimum=Integer.MAX_VALUE;
+            for(double along=0;along<length;along++)minimum=Math.min(minimum,(int)Math.floor(math.getPosition(along,false).y()));
+            minimum=Math.min(minimum,(int)Math.floor(math.getPosition(length,false).y()));
+            var upper=roads.maximumFloor((int)math.minX-10,(int)math.minZ-10,(int)math.maxX+10,(int)math.maxZ+10);
+            if(upper.isEmpty()||minimum-2>upper.getAsInt()+RoadConstructionPlan.CLEARANCE+2)return true;
+            Map<Long,Nearest> columns=new HashMap<>();
+            for(double along=0;along<=Math.ceil(length);along++){
+                var p=math.getPosition(Math.min(along,length),false);int railY=(int)Math.floor(p.y());
+                for(int z=(int)Math.floor(p.z()-9);z<=(int)Math.floor(p.z()+9);z++)
+                    for(int x=(int)Math.floor(p.x()-9);x<=(int)Math.floor(p.x()+9);x++){
+                        double squared=(p.x()-x-.5)*(p.x()-x-.5)+(p.z()-z-.5)*(p.z()-z-.5);
+                        boolean beam=(Math.floorMod(x,16)<=1||Math.floorMod(z,16)<=1)&&squared>3.5*3.5&&squared<=8.5*8.5;
+                        if(squared>3.5*3.5&&!beam)continue;
+                        long key=((long)x<<32)|(z&0xffffffffL);var closest=columns.get(key);
+                        if(closest==null){if(columns.size()>=MAX_CURVE_COLUMNS)throw new IllegalArgumentException("native_curve_clearance_budget");
+                            columns.put(key,new Nearest(squared,railY));}
+                        else if(squared<closest.squared){closest.squared=squared;closest.y=railY;}
+                    }
+            }
+            // Construction uses the nearest native sample at each column.
+            // Checking every sample within the beam radius would incorrectly
+            // compare a lower point eight metres behind an uphill road crest.
+            for(var entry:columns.entrySet()){
+                long key=entry.getKey();Integer floor=floors.get(key);
+                if(floor==null){if(floors.size()>=MAX_CACHED_COLUMNS)floors.clear();
+                    floor=roads.surface((int)(key>>32),(int)key).map(RoadConstructionPlan.Column::floorY).orElse(Integer.MIN_VALUE);floors.put(key,floor);}
+                if(floor!=Integer.MIN_VALUE&&entry.getValue().y-2<=floor+RoadConstructionPlan.CLEARANCE+2){
+                    blockers.merge("road_clearance",1,Integer::sum);return false;
+                }
+            }
+            return true;
+        }
     }
     private static boolean clear(Rail rail,InfrastructurePlan facilities,String from,String to,Map<String,Integer> blockers){
         Set<InfrastructurePlan.Facility> nearby=new HashSet<>();var math=rail.railMath;

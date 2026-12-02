@@ -14,11 +14,12 @@ import xyz.przemyk.simpleplanes.entities.PlaneEntity;
 
 @Mixin(value = {PlaneInventoryContainer.class, ModifyUpgradesContainer.class}, remap = false)
 public abstract class PrivateAircraftInventoryMixin {
-    @Shadow public PlaneEntity planeEntity;
+    @Shadow(remap = false) public PlaneEntity planeEntity;
     @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
     private void huntersgates$ownerStillPresent(Player player, CallbackInfoReturnable<Boolean> callback) {
         if (player instanceof ServerPlayer server && planeEntity != null && PrivateAircraftService.managed(planeEntity)
                 && (!PrivateAircraftService.mayInteract(server, planeEntity) || player.distanceToSqr(planeEntity) > 16 * 16
+                || (Object)this instanceof PlaneInventoryContainer && player.getVehicle() != planeEntity
                 || (Object)this instanceof ModifyUpgradesContainer && !PrivateAircraftService.mayManageParts(server, planeEntity))) callback.setReturnValue(false);
     }
 }

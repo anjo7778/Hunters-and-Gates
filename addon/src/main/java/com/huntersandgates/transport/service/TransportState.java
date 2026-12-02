@@ -225,6 +225,70 @@ public final class TransportState {
         refunds.remove(actor); changed(); return true;
     }
 
+    /** Local evacuation preserves one stopped public body at its scene. The
+     * separately authenticated recovery must still pay and traverse its route. */
+    public boolean interruptPhysicalPublicService(UUID vehicleId, long cycle, String nativeData) {
+        Vehicle vehicle = vehicles.get(vehicleId);
+        if (vehicle == null || vehicle.owner.kind != ActorKind.PUBLIC) return false;
+        List<Trip> occupants = passengers(vehicleId);
+        if (occupants.isEmpty()) return false;
+        for (Trip passenger : occupants) {
+            Route route = routes.get(passenger.currentRoute());
+            if (route == null || passenger.purpose == Purpose.FREIGHT || route.mode != Mode.BUS && route.mode != Mode.TAXI) return false;
+        }
+        return interruptPhysicalTrips(vehicle, occupants, cycle, vehicle.garage, VehicleStatus.PARKED, nativeData);
+    }
+
+    /** The freight owner must attach the exact parcel recovery before its
+     * cancelled ticket can release goods at any terminal. */
+    public boolean interruptPhysicalPublicFreight(UUID vehicleId,long cycle,String nativeData) {
+        Vehicle vehicle=vehicles.get(vehicleId);
+        if(vehicle==null||vehicle.owner.kind!=ActorKind.PUBLIC)return false;
+        List<Trip> occupants=passengers(vehicleId);if(occupants.size()!=1)return false;
+        Trip shipment=occupants.getFirst();Route route=routes.get(shipment.currentRoute());
+        if(shipment.purpose!=Purpose.FREIGHT||shipment.actor.kind!=ActorKind.PLAYER||shipment.cargo.isBlank()
+                ||route==null||route.mode!=Mode.FREIGHT_ROAD||!shipment.id.equals(vehicle.trip))return false;
+        return interruptPhysicalTrips(vehicle,occupants,cycle,vehicle.garage,VehicleStatus.PARKED,nativeData);
+    }
+
+    /** A private NPC car stops at the real scene; its existing native body is
+     * left parked for the separately funded and authenticated recovery. */
+    public boolean interruptPhysicalNpcVehicle(UUID vehicleId, long cycle, String nativeData) {
+        Vehicle vehicle = vehicles.get(vehicleId);
+        if (vehicle == null || vehicle.owner.kind != ActorKind.CIVILIAN && vehicle.owner.kind != ActorKind.HUNTER
+                && vehicle.owner.kind != ActorKind.GUILD) return false;
+        List<Trip> occupants = passengers(vehicleId);
+        if (occupants.size() != 1) return false;
+        Trip trip = occupants.getFirst(); Route owned = ownedCarRoute(trip, vehicle);
+        if (owned == null || !owned.id.equals(trip.currentRoute()) || !trip.id.equals(vehicle.trip)) return false;
+        return interruptPhysicalTrips(vehicle, occupants, cycle, vehicle.garage, VehicleStatus.PARKED, nativeData);
+    }
+
+    private boolean interruptPhysicalTrips(Vehicle vehicle, List<Trip> occupants, long cycle,
+                                           String garage, VehicleStatus status, String nativeData) {
+        if (changes == Long.MAX_VALUE || vehicle.renter != null || vehicle.status != VehicleStatus.TRAVELLING || nativeData == null || nativeData.isBlank()
+                || nativeData.length() > 131_072 || !vehicle.model.startsWith("huntersgates:")) return false;
+        identifier(garage);
+        Map<Actor, Long> amounts = new LinkedHashMap<>();
+        for (Trip passenger : occupants) {
+            if (passenger.terminal() || cycle < passenger.lastCycle) return false;
+            long prior = amounts.getOrDefault(passenger.actor, refund(passenger.actor));
+            if (prior > MAX_MONEY - passenger.refundable) return false;
+            amounts.put(passenger.actor, prior + passenger.refundable);
+        }
+        long newAccounts = amounts.entrySet().stream().filter(e -> e.getValue() > 0 && !refunds.containsKey(e.getKey())).count();
+        if (refunds.size() + newAccounts > MAX_TRIPS) return false;
+        // No mutation occurs until every passenger's money and destination fit.
+        amounts.forEach((actor, amount) -> { if (amount > 0) refunds.put(actor, amount); });
+        for (Trip passenger : occupants) trips.put(passenger.id,
+                copy(passenger, passenger.leg, Status.CANCELLED, passenger.departureCycle,
+                        cycle, passenger.elapsed, 0, null, false, cycle));
+        vehicles.put(vehicle.id, new Vehicle(vehicle.id, vehicle.owner, vehicle.model, garage, status,
+                vehicle.entityId, null, null, -1, vehicle.purchasePrice, vehicle.locked, vehicle.keys,
+                vehicle.odometer, vehicle.condition, nativeData));
+        changed(); return true;
+    }
+
     public void closeRoad(String edge, boolean closed) {
         identifier(edge);
         if (closed && closedRoadEdges.size() >= 16_384 && !closedRoadEdges.contains(edge)) throw new IllegalStateException("Closure budget exhausted");
@@ -281,7 +345,9 @@ public final class TransportState {
     }
     public Vehicle reservedOwnedVehicle(Trip trip){
         if(trip==null||trip.terminal())return null;
-        return vehicles.values().stream().filter(v->trip.id.equals(v.trip)&&validOwnedReservation(trip,v)).findFirst().orElse(null);
+        String route=trip.routes.getLast();if(!route.startsWith("owned/")||route.length()<43||route.charAt(42)!='/')return null;
+        try{Vehicle vehicle=vehicles.get(UUID.fromString(route.substring(6,42)));return validOwnedReservation(trip,vehicle)?vehicle:null;}
+        catch(IllegalArgumentException malformed){return null;}
     }
     public boolean validOwnedReservation(Trip trip,Vehicle vehicle){
         return trip!=null&&vehicle!=null&&!trip.terminal()&&trip.id.equals(vehicle.trip)&&vehicle.renter==null

@@ -40,14 +40,17 @@ def update():
     facilities = []
     for kind, label, width, depth, floors in kinds:
         training = kind in {"TRAINING_CENTER", "ACADEMY", "ARENA", "LABORATORY"}
-        height = 32 if kind in {"RAIL_STATION", "RAIL_DEPOT", "METRO_STATION"} else 48 if kind in {"AIRPORT", "HELIPAD"} else max(12, int(floors) * 5 + 8)
+        island = kind == "ISLAND_ESTATE"
+        height = 32 if kind in {"RAIL_STATION", "RAIL_DEPOT", "METRO_STATION"} else 48 if kind in {"AIRPORT", "HELIPAD", "ISLAND_ESTATE"} else max(12, int(floors) * 5 + 8)
         facilities.append({
             "kind": kind, "label": label, "footprint_blocks": [int(width), int(depth)], "floors": int(floors),
-            "reserved_y_relative_to_ground": [-12 if training else -4, height],
-            "rotations": ["NORTH", "EAST", "SOUTH", "WEST"],
-            "entrance": "Center of the selected outer facing edge at groundY + 1",
+            "reserved_y_relative_to_ground": [-12 if training else -5 if island else -4, height],
+            "rotations": ["NORTH"] if island else ["NORTH", "EAST", "SOUTH", "WEST"],
+            "entrance": "Center of the north shore, six blocks inside the reservation, at groundY + 1" if island else "Center of the selected outer facing edge at groundY + 1",
             "terminal": "Three blocks beside the entrance, outside private controlled interiors",
-            "road_anchor": "Exact saved entrance coordinate, connected by a planned access spur",
+            "road_anchor": None if island else "Exact saved entrance coordinate, connected by a planned access spur",
+            "water_anchor": "South public pier at groundY - 1, joined to the independently surveyed native ferry platform" if island else None,
+            "private_residence": "Two furnished upper floors at groundY + 41 through groundY + 50, above a shared lobby and staircase" if kind == "PENTHOUSE" else None,
             "rail_anchor": "Exact native rail stop and accessible elevated platform" if kind in {"RAIL_STATION", "RAIL_DEPOT", "METRO_STATION"} else None,
             "placement": "Before first chunk FEATURES; original city shells, other facilities and protected routes are reserved",
             "source": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFacilityTemplates.java",

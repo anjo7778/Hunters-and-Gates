@@ -89,6 +89,18 @@ public final class SimplePlanesAdapter {
     public static int condition(PlaneEntity aircraft) {
         return Math.clamp(Math.round(100F * aircraft.getHealth() / Math.max(1, aircraft.getMaxHealth())), 0, 100);
     }
+    /** Native grounded planes accumulate downward gravity between their
+     * four-tick collision updates. Verify real support and actual movement,
+     * without mistaking that unexecuted downward force for taxiing or flight. */
+    public static boolean stoppedOnGround(PlaneEntity aircraft) {
+        Vec3 motion=aircraft.getDeltaMovement();
+        double moved=aircraft.position().distanceToSqr(new Vec3(aircraft.xo,aircraft.yo,aircraft.zo));
+        if(!aircraft.onGround()||aircraft.getThrottle()!=0||!Double.isFinite(motion.lengthSqr())||!Double.isFinite(moved)
+                ||motion.horizontalDistanceSqr()>.0025||motion.y>.05||moved>.0025)return false;
+        var box=aircraft.getBoundingBox();
+        var support=new AABB(box.minX+.1,box.minY-.06,box.minZ+.1,box.maxX-.1,box.minY+.01,box.maxZ-.1);
+        return aircraft.level().getBlockCollisions(aircraft,support).iterator().hasNext();
+    }
     /** Conservative mesh envelope exceeds native 3x2.3 / 2.5x2.2 hitboxes;
      * the native large-plane wingspan itself is 122/16 = 7.625 blocks. */
     public static AABB envelope(Vec3 position) {

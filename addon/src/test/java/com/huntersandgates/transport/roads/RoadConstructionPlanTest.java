@@ -93,6 +93,32 @@ final class RoadConstructionPlanTest {
                 (x, z) -> new CityTerrainSurvey.Heights(80, 80)));
     }
 
+    @Test void turningApronsCoverTheWholeVehicleFootprintAndReserveAdjacentChunks() {
+        var f = fixture(6, new CountryConfig(1, 1024, 0));
+        var anchor = f.roads.snapshot().anchors().getFirst().anchors().north().point();
+        Point corner = new Point(Math.floorDiv(anchor.x() + 160, 16) * 16, anchor.z() - 160);
+        Point door = new Point(corner.x(), corner.z() - 64);
+        var spur = new RoadConstructionPlan.AccessSpur("facility/turn", new SiteKey(0, 0), door, 77,
+                List.of(anchor, new Point(anchor.x(), corner.z()), corner, door));
+        var plan = RoadConstructionPlan.create(f.roads, f.cities, f.terrain, List.of(spur), List.of(),
+                (x, z) -> new CityTerrainSurvey.Heights(80, 80));
+        int grade = plan.surface(corner.x(), corner.z()).orElseThrow().halfY();
+        for (int dz = -RoadConstructionPlan.HALF_WIDTH; dz <= RoadConstructionPlan.HALF_WIDTH; dz++)
+            for (int dx = -RoadConstructionPlan.HALF_WIDTH; dx <= RoadConstructionPlan.HALF_WIDTH; dx++) {
+                int x = corner.x() + dx, z = corner.z() + dz;
+                var column = plan.surface(x, z).orElseThrow(() -> new AssertionError("Unbuilt vehicle turning footprint at " + x + "," + z));
+                assertFalse(column.shoulder(), "A complete junction square is driveable, including its outer quarter");
+                assertEquals(grade, column.halfY());
+                assertTrue(plan.reservesChunk(Math.floorDiv(x, 16), Math.floorDiv(z, 16)));
+                assertTrue(plan.reserved(x, column.floorY() + 3, z), "Other generation must preserve vehicle headroom");
+            }
+        assertTrue(plan.surface(door.x(), door.z() - 1).isEmpty(),
+                "A degree-one entrance must not gain an apron inside the destination building");
+        var restored = RoadConstructionPlan.restore(plan.snapshot(), f.roads, f.cities, f.terrain, List.of(spur), List.of());
+        assertEquals(plan.snapshot(), restored.snapshot());
+        assertEquals(plan.surface(corner.x() + 3, corner.z() + 3), restored.surface(corner.x() + 3, corner.z() + 3));
+    }
+
     @Test void maximumCountryGraphUsesFiniteSamplesWithoutEnumeratingEveryRoadBlockOrChunk() {
         var f = fixture(Long.MIN_VALUE, new CountryConfig(32, 65536, 8)); AtomicInteger count = new AtomicInteger();
         var plan = RoadConstructionPlan.create(f.roads, f.cities, f.terrain, List.of(), List.of(), (x, z) -> {

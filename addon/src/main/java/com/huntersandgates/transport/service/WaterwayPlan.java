@@ -24,7 +24,7 @@ import org.mtr.core.tool.Utilities;
 
 /** Frozen native water-column proof. The survey never requests, loads or mutates a chunk. */
 public final class WaterwayPlan {
-    public static final String POLICY="native_water_corridor_v1";
+    public static final String POLICY="native_water_corridor_v3_harbor_turns";
     public static final int MAX_COLUMNS=32768, MAX_LINKS=576, MAX_SPAN=8192, MAX_CANDIDATES=256;
     public record Probe(int x,int z,int waterY,boolean navigable){
         public Probe {if(Math.abs((long)x)>29_999_984||Math.abs((long)z)>29_999_984||waterY<63||waterY>128)throw new IllegalArgumentException("Invalid water proof coordinate");}
@@ -34,7 +34,7 @@ public final class WaterwayPlan {
     }
     public record Dock(InfrastructurePlan.Facility facility,Position sidingStart,Position sidingEnd,Position platformStart,Position platformEnd,Angle forward){
         public List<Rail> rails(){return List.of(MtrNativeAdapter.straight(sidingStart,sidingEnd,TransportMode.BOAT,false,true),MtrNativeAdapter.straight(sidingEnd,platformStart,TransportMode.BOAT,false,false),MtrNativeAdapter.straight(platformStart,platformEnd,TransportMode.BOAT,true,false));}
-        public BlockPos boarding(){var outward=facility.facing().getOpposite();return new BlockPos((int)((platformStart.getX()+platformEnd.getX())/2)-outward.getStepX()*3,facility.groundY()+1,(int)((platformStart.getZ()+platformEnd.getZ())/2)-outward.getStepZ()*3);}
+        public BlockPos boarding(){var outward=facility.facing().getOpposite();return new BlockPos((int)((platformStart.getX()+platformEnd.getX())/2)-outward.getStepX()*3,(int)platformStart.getY()+1,(int)((platformStart.getZ()+platformEnd.getZ())/2)-outward.getStepZ()*3);}
     }
     @FunctionalInterface public interface Sampler {boolean navigable(int x,int z,int waterY);}
     private final String facilities,fingerprint;
@@ -57,26 +57,31 @@ public final class WaterwayPlan {
     public List<Probe> probes(){return probes;}
     public static WaterwayPlan empty(InfrastructurePlan facilities){return new WaterwayPlan(facilities.fingerprint(),List.of(),List.of(),List.of());}
     public static Dock dock(InfrastructurePlan.Facility f){
-        if(f.kind()!=FacilityKind.PORT)throw new IllegalArgumentException("A boat dock requires a real admitted harbor");
+        if(!ferryFacility(f))throw new IllegalArgumentException("A boat dock requires a real admitted harbor or surveyed island estate");
         var b=f.footprint();Direction outward=f.facing().getOpposite();int x=(b.minX()+b.maxX()+1)/2,z=(b.minZ()+b.maxZ()+1)/2;
         switch(outward){case NORTH->z=b.minZ()-8;case SOUTH->z=b.maxZ()+9;case WEST->x=b.minX()-8;case EAST->x=b.maxX()+9;default->throw new IllegalArgumentException("Horizontal harbor required");}
         Direction tangent=outward.getAxis()==Direction.Axis.Z?Direction.EAST:Direction.SOUTH;
-        Position center=new Position(x,f.groundY(),z),a=center.offset(-tangent.getStepX()*8L,0,-tangent.getStepZ()*8L),end=center.offset(tangent.getStepX()*8L,0,tangent.getStepZ()*8L);
+        Position center=new Position(x,waterLevel(f),z),a=center.offset(-tangent.getStepX()*8L,0,-tangent.getStepZ()*8L),end=center.offset(tangent.getStepX()*8L,0,tangent.getStepZ()*8L);
         return new Dock(f,a.offset(-tangent.getStepX()*20L,0,-tangent.getStepZ()*20L),a.offset(-tangent.getStepX()*4L,0,-tangent.getStepZ()*4L),a,end,MtrNativeAdapter.heading(a,end));
     }
+    public static boolean ferryFacility(InfrastructurePlan.Facility f){return f.kind()==FacilityKind.PORT||f.kind()==FacilityKind.ISLAND_ESTATE;}
+    public static int waterLevel(InfrastructurePlan.Facility f){return f.kind()==FacilityKind.ISLAND_ESTATE?f.groundY()-1:f.groundY();}
     public static WaterwayPlan survey(InfrastructurePlan facilities,Sampler sampler){
-        var ports=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.PORT).sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).toList();
+        var ports=facilities.facilities().stream().filter(WaterwayPlan::ferryFacility).sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).toList();
         Map<Long,Probe> samples=new LinkedHashMap<>();List<String> exclusions=new ArrayList<>();Map<String,Dock> docks=new TreeMap<>();
         for(var port:ports){var dock=dock(port);boolean wet=true;for(var rail:dock.rails())if(!clear(rail,facilities,samples,sampler)){wet=false;break;}if(wet)docks.put(port.id(),dock);else exclusions.add(port.id()+":dock_water_or_clearance_rejected");}
         record Pair(Dock a,Dock b,long distance) {}
         Map<String,Pair> pairs=new TreeMap<>();
-        for(var a:docks.values())docks.values().stream().filter(b->b!=a&&a.facility.groundY()==b.facility.groundY()&&a.platformEnd.manhattanDistance(b.platformEnd)<=MAX_SPAN)
+        for(var a:docks.values())docks.values().stream().filter(b->b!=a&&a.platformEnd.getY()==b.platformEnd.getY()&&a.platformEnd.manhattanDistance(b.platformEnd)<=MAX_SPAN)
                 .sorted(Comparator.comparingLong(b->a.platformEnd.manhattanDistance(b.platformEnd))).limit(2).forEach(b->{var first=a.facility.id().compareTo(b.facility.id())<0?a:b;var last=first==a?b:a;pairs.putIfAbsent(first.facility.id()+">"+last.facility.id(),new Pair(first,last,first.platformEnd.manhattanDistance(last.platformEnd)));});
         List<Connection> accepted=new ArrayList<>();int attempted=0;
         for(var pair:pairs.values().stream().sorted(Comparator.comparingLong(Pair::distance)).toList()){
             if(++attempted>MAX_CANDIDATES||samples.size()>=MAX_COLUMNS){exclusions.add(pair.a.facility.id()+">"+pair.b.facility.id()+":water_survey_budget");continue;}
             List<Rail> chosen=null;double length=0;
-            for(int bend:new int[]{0,128,-128,256,-256,512,-512}){
+            // Nearby harbor/island stops often share a narrow inlet. Preserve
+            // native turning radii and full hull-volume water proof while trying
+            // compact approaches before wider offshore detours.
+            for(int bend:new int[]{0,16,-16,32,-32,48,-48,64,-64,96,-96,128,-128,256,-256,512,-512}){
                 List<Rail> candidate=curves(pair.a,pair.b,bend);if(candidate.isEmpty())continue;
                 boolean valid=true;for(var rail:candidate)if(!clear(rail,facilities,samples,sampler)){valid=false;break;}
                 if(valid){chosen=candidate;length=candidate.stream().mapToDouble(r->r.railMath.getLength()).sum();break;}

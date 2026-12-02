@@ -63,6 +63,7 @@ public final class CityPropertyAccess {
     }
     private static boolean interior(InfrastructurePlan.Facility facility,Vec3 position){
         var footprint=facility.footprint();
+        if(facility.publicPassage(BlockPos.containing(position)))return false;
         return position.x>footprint.minX()+1&&position.x<footprint.maxX()
                 &&position.z>footprint.minZ()+1&&position.z<footprint.maxZ()
                 &&position.y>=facility.minimumY()&&position.y<=facility.maximumY();

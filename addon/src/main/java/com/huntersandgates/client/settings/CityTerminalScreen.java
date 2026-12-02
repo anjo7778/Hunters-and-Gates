@@ -2,6 +2,8 @@ package com.huntersandgates.client.settings;
 
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.city.ui.CityTerminalNetwork.*;
+import com.huntersandgates.society.network.SocietyView.Page;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.client.gui.GuiGraphics;
@@ -49,7 +51,12 @@ public final class CityTerminalScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Close"),b->onClose()).bounds(left+panelWidth-102,footer,88,20).build());
     }
     private void request(Section section,int offset,String verb,String target,String value){
-        if(awaiting>=0)return;awaiting=REQUESTS.incrementAndGet();
+        if(awaiting>=0)return;
+        if(verb.equals("institution_open")){
+            SocietyClient.openAtFacility(this,snapshot.facility(),snapshot.title(),Page.valueOf(target),
+                    Arrays.stream(value.split(",")).map(Page::valueOf).toList());return;
+        }
+        awaiting=REQUESTS.incrementAndGet();
         PacketDistributor.sendToServer(new Request(awaiting,snapshot.facility(),section,offset,verb,target,value,snapshot.revision()));rebuildWidgets();
     }
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){

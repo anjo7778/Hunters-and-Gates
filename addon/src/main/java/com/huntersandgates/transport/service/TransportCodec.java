@@ -135,18 +135,19 @@ public final class TransportCodec {
                     throw new IllegalArgumentException("Trip and physical vehicle disagree");
             }
         }
+        java.util.Map<UUID,Vehicle> reservations=new java.util.HashMap<>();
         for (Vehicle vehicle : state.vehicles.values()) {
             if (!entities.add(vehicle.entityId())) throw new IllegalArgumentException("Duplicated native vehicle");
             if (vehicle.trip() != null) {
+                if(reservations.putIfAbsent(vehicle.trip(),vehicle)!=null)throw new IllegalArgumentException("Duplicated vehicle reservation");
                 Trip trip = state.trips.get(vehicle.trip());
                 if(trip==null||trip.terminal()||!trip.materialized()&&!state.validOwnedReservation(trip,vehicle)
                         ||trip.materialized()&&!vehicle.id().equals(trip.vehicle()))throw new IllegalArgumentException("Orphan physical vehicle or private reservation");
             }
         }
         for(Trip trip:state.trips.values())if(!trip.terminal()){
-            long reservations=state.vehicles.values().stream().filter(v->trip.id().equals(v.trip())).count();
             boolean owned=trip.routes().stream().anyMatch(id->id.startsWith("owned/"));
-            if(reservations>1||owned&&(reservations!=1||state.reservedOwnedVehicle(trip)==null))
+            if(owned&&!state.validOwnedReservation(trip,reservations.get(trip.id())))
                 throw new IllegalArgumentException("Private ticket must retain exactly its original reserved vehicle");
         }
         state.refunds.values().forEach(TransportCodec::money);

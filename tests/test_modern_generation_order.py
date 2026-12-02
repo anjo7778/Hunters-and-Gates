@@ -1,0 +1,70 @@
+"""Negative controls for independent modern block comparisons; no runtime proof."""
+from copy import deepcopy
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import compare_modern_generation_order as gate
+
+SOURCE = "a" * 40
+
+
+def synthetic(direction):
+    hashes={name:str(i+1)*64 for i,name in enumerate(("cities","roads","facilities","construction","rail"))}
+    manifest=[[x,z] for x in range(30,42) for z in range(30,38)]
+    order={"schema":1,"direction":direction,"seed":24,"world_folder":"hunters-gates-modern-smoke-order-24-"+direction,
+        "identities":hashes,"fresh_at_level_load":True,"cold_verified":True,"server_stopped":True,
+        "minimum_spawn_distance_chunks":30,"minimum_player_distance_chunks":30,"manifest":manifest,
+        "request_order":manifest if direction=="forward" else list(reversed(manifest)),"explicit_full_requests":96,
+        "retained_tickets":0,"hash_scope":gate.HASH_SCOPE,
+        "facilities":[{"id":"f/0/1/airport/0","kind":"AIRPORT","country":0,"city":1,"complete":True},
+                      {"id":"f/1/0/rail_station/0","kind":"RAIL_STATION","country":1,"city":0,"complete":True}],
+        "chunks":{f"{x},{z}":{"chunk":[x,z],"min_y":-64,"max_y":319,"sha256":"b"*64,
+                  "block_counts":{"minecraft:air":98304},"infrastructure_reserved":True,
+                  "infrastructure_proof":hashes["facilities"],"construction_proof":"","rail_proof":""} for x,z in manifest},
+        "planning_cost":{"native_city_sample_coordinates":80,"native_city_base_height_calls":160,"native_city_sample_nanos":100,
+                         "road_sample_coordinates":400,"road_base_height_calls":800,"road_sample_nanos":100,
+                         "facilities_planned":70,"road_vertices":500},"full_request_nanos":[100]*96,"elapsed_nanos":20000}
+    return {"schema":1,"status":"passed","error":None,"source_commit":SOURCE,
+        "screen":"net.minecraft.client.gui.screens.TitleScreen","current_step":"startup",
+        "checks":["verify cold modern generation targets","finish actual modern construction order evidence",
+                  "generation-order server stopped normally","verify generation-order saved world and released plans","creation screenshot captured"],
+        "world":{"seed":24,"countries":2,"country_size":1024,"regional_sites_per_country":1,"rail_omissions":[],"identities":hashes},
+        "generation_order":order}
+
+
+class ModernOrderGateTests(unittest.TestCase):
+    def test_opposite_metadata_contract_then_full_height_comparison(self):
+        forward=gate.validate(synthetic("forward"),SOURCE,24,"forward")
+        reverse=gate.validate(synthetic("reverse"),SOURCE,24,"reverse")
+        self.assertEqual(gate.compare(forward,reverse)["status"],"passed")
+        reverse=deepcopy(reverse);reverse["chunks"]["30,30"]["sha256"]="c"*64
+        result=gate.compare(forward,reverse)
+        self.assertEqual(result["status"],"failed")
+        self.assertEqual(result["differences"][0]["chunk"],"30,30")
+
+    def test_stale_warm_partial_or_same_order_is_rejected(self):
+        changes=[lambda r:r.update(source_commit="b"*40),lambda r:r.update(status="running"),
+            lambda r:r["generation_order"].update(cold_verified=False),
+            lambda r:r["generation_order"].update(fresh_at_level_load=False),
+            lambda r:r["generation_order"].update(server_stopped=False),
+            lambda r:r["generation_order"].update(request_order=list(reversed(r["generation_order"]["manifest"]))),
+            lambda r:r["generation_order"]["chunks"].pop("30,30"),
+            lambda r:r["generation_order"]["chunks"]["30,30"]["block_counts"].update({"minecraft:air":100}),
+            lambda r:r["generation_order"]["planning_cost"].update(road_sample_coordinates=4097),
+            lambda r:r["generation_order"].update(retained_tickets=1)]
+        for change in changes:
+            with self.subTest(change=change):
+                report=synthetic("forward");change(report)
+                with self.assertRaises(ValueError):gate.validate(report,SOURCE,24,"forward")
+
+    def test_changed_plan_and_shared_save_cannot_count_as_independent_worlds(self):
+        forward=synthetic("forward")["generation_order"]
+        for edit in (lambda r:r.update(world_folder=forward["world_folder"]),
+                     lambda r:r["identities"].update(rail="d"*64)):
+            reverse=synthetic("reverse")["generation_order"];edit(reverse)
+            with self.assertRaises(ValueError):gate.compare(forward,reverse)
+
+
+if __name__ == "__main__":unittest.main()

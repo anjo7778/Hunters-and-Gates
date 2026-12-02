@@ -49,10 +49,45 @@ public final class InfrastructureConstructionGameTests {
                     if(entity instanceof net.minecraft.world.level.block.entity.BedBlockEntity)beds++;
                     if(entity instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity)storage++;
                 }
-                helper.assertTrue(beds>=2*kind.floors()&&storage>=kind.floors(),"Furnished "+kind+" lacks usable native beds/storage on its floors");
+                long inhabited=f.rooms().stream().filter(r->r.kind().equals("residence")).count();
+                helper.assertTrue(beds>=2*inhabited&&storage>=inhabited,"Furnished "+kind+" lacks usable native beds/storage on its inhabited floors");
+                if(kind==FacilityKind.PENTHOUSE)for(var chunk:world.chunks.values())for(BlockEntity entity:chunk.getBlockEntities().values())
+                    if(entity instanceof net.minecraft.world.level.block.entity.BedBlockEntity||entity instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity)
+                        helper.assertTrue(entity.getBlockPos().getY()>=f.privateFloorY(),"A penthouse deed must cover furnished upper floors, with a shared lower lobby and staircase");
             }
         }
         helper.assertTrue(assets==FacilityKind.values().length&&rooms>60,"The native template portfolio was not fully covered");helper.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=300)
+    public static void surveyedIslandKeepsRealWaterRingDockAndClearHelicopterApronAcrossNativeReload(GameTestHelper helper)throws Exception {
+        var f=facility(FacilityKind.ISLAND_ESTATE,Direction.NORTH,64);var world=build(helper,f,false);var box=f.footprint();
+        for(int edge=0;edge<64;edge++)for(var point:List.of(new BlockPos(edge,62,0),new BlockPos(edge,62,63),new BlockPos(0,62,edge),new BlockPos(63,62,edge))){
+            helper.assertTrue(world.getBlockState(point).is(Blocks.WATER),"Island moat must contain actual water at the surveyed sea surface");
+            if(point.getZ()!=63||point.getX()<29||point.getX()>33)helper.assertTrue(world.getBlockState(point.above()).isAir(),"The surveyed water ring must not be raised above its native sea level");
+        }
+        for(int x=27;x<=37;x++)for(int z=45;z<=55;z++)for(int y=65;y<=80;y++)
+            helper.assertTrue(world.getBlockState(new BlockPos(x,y,z)).isAir(),"The private helicopter apron must have real clear rotor and takeoff volume");
+        var reachable=walk(world,f);helper.assertTrue(reachable.contains(new BlockPos(31,64,62))&&reachable.contains(new BlockPos(32,65,50)),
+                "Actual stairs and paths must join the island home, helicopter apron and physical dock");
+        var publicRoute=walk(world,f,f::publicPassage);
+        helper.assertTrue(publicRoute.contains(new BlockPos(31,64,62))&&!publicRoute.contains(new BlockPos(32,65,50))
+                &&!publicRoute.contains(new BlockPos(31,65,10)),"Visitors must reach the actual ferry pier from the public counter without crossing the private home or helicopter apron");
+        var negativeBox=new InfrastructurePlan.Footprint(-128,-64,-65,-1);
+        var negativeIsland=new InfrastructurePlan.Facility(f.id(),f.site(),f.kind(),negativeBox,f.groundY(),f.facing(),f.templateId(),InfrastructurePlan.rooms(f.kind(),negativeBox,f.groundY()));
+        var terminal=negativeIsland.terminal();
+        helper.assertTrue(ModernFacilityTemplates.block(negativeIsland,terminal.getX(),terminal.getY(),terminal.getZ()).is(Blocks.LECTERN),
+                "The real island terminal must remain aligned west of the origin; Java's signed integer division must not shift its service anchor");
+        var samples=new ArrayList<com.huntersandgates.worldgen.CityTerrainSurvey.Sample>();
+        for(int z:new int[]{0,31,63})for(int x:new int[]{0,31,63})samples.add(new com.huntersandgates.worldgen.CityTerrainSurvey.Sample(x,z,54,63));
+        var site=new IslandSurvey.Site(new SiteKey(0,0),box,63,samples);
+        var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
+        var empty=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(),List.of(),List.of());
+        var planned=empty.withIslands(List.of(site),List.of());var saved=InfrastructureSavedData.create(planned);
+        for(int z=0;z<4;z++)for(int x=0;x<4;x++)saved.markComplete(x,z);
+        var tag=saved.save(new CompoundTag(),helper.getLevel().registryAccess());var loaded=InfrastructureSavedData.load(tag,helper.getLevel().registryAccess());
+        helper.assertTrue(loaded.healthy()&&loaded.ready(f.id())&&loaded.plan().islands().equals(List.of(site))&&tag.equals(loaded.save(new CompoundTag(),helper.getLevel().registryAccess())),
+                "The exact pre-generation island water survey and all sixteen completion receipts survive native save and load");
+        helper.succeed();
     }
     @GameTest(template="empty",timeoutTicks=600)
     public static void multiChunkBuildingsAreIdenticalInReverseOrderAndEveryEntranceRotationWorks(GameTestHelper helper)throws Exception{
@@ -84,6 +119,9 @@ public final class InfrastructureConstructionGameTests {
         var nbt=checkpoint.save(new CompoundTag(),registries);var loaded=InfrastructureSavedData.load(nbt,registries);
         helper.assertTrue(loaded.healthy()&&loaded.complete(0,0)&&!loaded.ready(f.id())&&nbt.equals(loaded.save(new CompoundTag(),registries)),"Incomplete physical facility was falsely commissioned after native reload");
         var bad=nbt.copy();bad.putLongArray("completed",new long[]{0,0});loaded=InfrastructureSavedData.load(bad,registries);helper.assertTrue(!loaded.healthy()&&bad.equals(loaded.save(new CompoundTag(),registries)),"Duplicate completion receipt was accepted");
+        var priorTemplate=nbt.copy();priorTemplate.getList("facilities",net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putString("template","modern_furnished_v3");
+        loaded=InfrastructureSavedData.load(priorTemplate,registries);
+        helper.assertTrue(!loaded.healthy()&&priorTemplate.equals(loaded.save(new CompoundTag(),registries)),"The previous template must be preserved and paused, never interpreted with expanded penthouse or island geometry");
         helper.succeed();
     }
     @GameTest(template="empty",timeoutTicks=100)
@@ -113,7 +151,7 @@ public final class InfrastructureConstructionGameTests {
     }
     private static InfrastructurePlan.Facility facility(FacilityKind kind,Direction facing,int ground){var f=new InfrastructurePlan.Footprint(0,0,kind.width()-1,kind.depth()-1);return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,0),kind,f,ground,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,f,ground));}
     @SuppressWarnings("unchecked") private static InfrastructurePlan plan(InfrastructurePlan.Facility f)throws Exception{
-        Constructor<InfrastructurePlan> c=(Constructor<InfrastructurePlan>)InfrastructurePlan.class.getDeclaredConstructors()[0];c.setAccessible(true);return c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());
+        Constructor<InfrastructurePlan> c=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);c.setAccessible(true);return c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());
     }
     private static NativeBuilding build(GameTestHelper helper,InfrastructurePlan.Facility f,boolean reverse)throws Exception{
         var plan=plan(f);var chunks=new LinkedHashMap<Long,ProtoChunk>();var order=new ArrayList<ChunkPos>();
@@ -125,12 +163,15 @@ public final class InfrastructureConstructionGameTests {
         var p=new BlockPos.MutableBlockPos();for(int y=-64;y<=top;y++)for(int z=0;z<16;z++)for(int x=0;x<16;x++){p.set(position.getMinBlockX()+x,y,position.getMinBlockZ()+z);chunk.setBlockState(p,Blocks.STONE.defaultBlockState(),false);}return chunk;
     }
     private static Set<BlockPos> walk(NativeBuilding world,InfrastructurePlan.Facility f){
+        return walk(world,f,p->true);
+    }
+    private static Set<BlockPos> walk(NativeBuilding world,InfrastructurePlan.Facility f,java.util.function.Predicate<BlockPos> permitted){
         Set<BlockPos> visited=new HashSet<>();Queue<BlockPos> pending=new ArrayDeque<>();visited.add(f.entrance());pending.add(f.entrance());
         while(!pending.isEmpty()){
             var here=pending.remove();for(Direction direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST))for(int rise:new int[]{0,1,-1}){
                 BlockPos next=here.relative(direction).offset(0,rise,0);if(!f.footprint().contains(next.getX(),next.getZ())||next.getY()<f.minimumY()||next.getY()>f.maximumY()||visited.contains(next))continue;
                 if(rise!=0&&!(world.getBlockState(here.below()).getBlock() instanceof StairBlock)&&!(world.getBlockState(next.below()).getBlock() instanceof StairBlock))continue;
-                if(canStand(world,next)){visited.add(next);pending.add(next);if(visited.size()>250_000)throw new IllegalStateException("Asset walkability search exceeded its fixed volume budget");}
+                if(permitted.test(next)&&canStand(world,next)){visited.add(next);pending.add(next);if(visited.size()>250_000)throw new IllegalStateException("Asset walkability search exceeded its fixed volume budget");}
             }
         }return visited;
     }

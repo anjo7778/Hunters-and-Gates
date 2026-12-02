@@ -100,7 +100,7 @@ public final class NativeSocietyCityLifeGameTests {
                     &&property.owner().id().equals(buyer.player.getUUID()),"One native-wallet debit and funded public credit transfer the exact deed");
             helper.assertTrue(!CityLifeService.purchase(stranger.player,id,version).ok()&&PlayerGuildFunds.balance(stranger.player)==100_000,
                     "A stale competing listing cannot charge a second buyer or duplicate ownership");
-            BlockPos privateRoom=fixture.home.entrance().relative(Direction.SOUTH,2);
+            BlockPos privateRoom=fixture.home.entrance().relative(Direction.SOUTH,2).atY(fixture.home.privateFloorY());
             helper.assertTrue(CityLifeService.mayUse(buyer.player,privateRoom,true)&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Actual world-volume access checks use registered owner identity");
             helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),true).ok()&&CityLifeService.mayUse(stranger.player,privateRoom,false)
                     &&!CityLifeService.mayUse(stranger.player,privateRoom,true),"A guest may use the property without acquiring building alteration rights");
@@ -121,10 +121,13 @@ public final class NativeSocietyCityLifeGameTests {
     public static void realPlayerEntryEnforcesDeedAndRevokedGuestsCanExitSafely(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var owner=TestHunters.unawakened(helper);var guest=TestHunters.unawakened(helper)){
             owner.state().golds=100_000;helper.assertTrue(CityLifeService.purchase(owner.player,fixture.home.id(),0).ok(),"A built deed is purchased with native gold");
-            BlockPos inside=fixture.home.entrance().relative(Direction.SOUTH,3);fixture.level.setBlock(inside.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+            BlockPos inside=fixture.home.entrance().relative(Direction.SOUTH,3).atY(fixture.home.privateFloorY());fixture.level.setBlock(inside.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
             fixture.level.setBlock(inside,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(inside.above(),Blocks.AIR.defaultBlockState(),3);
             Vec3 interior=Vec3.atBottomCenterOf(inside),outside=Vec3.atBottomCenterOf(fixture.home.entrance());
             guest.player.setPos(outside);net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(guest.player));
+            Vec3 lobby=Vec3.atBottomCenterOf(fixture.home.entrance().relative(Direction.SOUTH,3));guest.player.setPos(lobby);CityPropertyAccess.enforce(guest.player);
+            helper.assertTrue(guest.player.position().equals(lobby)&&CityLifeService.mayUse(guest.player,BlockPos.containing(lobby),false)
+                    &&!CityLifeService.mayUse(owner.player,BlockPos.containing(lobby),true),"The penthouse leaves its shared lower-floor lobby accessible and outside the private alteration deed");
             guest.player.setPos(interior);net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(guest.player));
             helper.assertTrue(!fixture.home.usableBounds().contains(guest.player.position()),"The actual server player tick ejects unauthorized entry through the open door to a loaded exterior point");
             helper.assertTrue(CityLifeService.mayUse(guest.player,fixture.home.terminal(),false),"The listing terminal remains accessible outside the protected interior");
@@ -139,6 +142,35 @@ public final class NativeSocietyCityLifeGameTests {
             var saved=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
             fixture.carrier.hg$setServices(saved.hg$getServices());guest.player.setPos(interior);CityPropertyAccess.enforce(guest.player);
             helper.assertTrue(!fixture.home.usableBounds().contains(guest.player.position()),"Physical denial and revoked access survive the real native save/load boundary");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void ownedIslandKeepsItsFerryCounterAndPierPublicWhileItsHomeRemainsPrivate(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.ISLAND_ESTATE);var owner=TestHunters.unawakened(helper);var visitor=TestHunters.unawakened(helper)){
+            var island=InfrastructureServer.planFor(fixture.level).orElseThrow().facilities().stream().filter(f->f.kind()==FacilityKind.ISLAND_ESTATE).findFirst().orElseThrow();
+            owner.state().golds=1_000_000;
+            helper.assertTrue(CityLifeService.purchase(owner.player,island.id(),0).ok(),"The real paid island deed must be owned before testing public ferry access");
+            var box=island.footprint();
+            for(var local:List.of(new BlockPos(31,1,6),new BlockPos(51,1,30),new BlockPos(44,1,56),new BlockPos(31,0,62))){
+                var point=local.offset(box.minX(),island.groundY(),box.minZ());
+                fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                var position=Vec3.atBottomCenterOf(point);visitor.player.setPos(position);CityPropertyAccess.enforce(visitor.player);
+                helper.assertTrue(visitor.player.position().equals(position)&&CityLifeService.mayUse(visitor.player,point,false)
+                        &&!CityLifeService.mayUse(visitor.player,point,true)&&!CityLifeService.mayUse(owner.player,point,true),
+                        "The bounded public ferry passage remains usable but cannot be demolished by its island owner or visitor");
+            }
+            var inside=new BlockPos(box.minX()+31,island.groundY()+1,box.minZ()+10);
+            var apron=new BlockPos(box.minX()+32,island.groundY()+1,box.minZ()+50);
+            helper.assertTrue(!CityLifeService.mayUse(visitor.player,inside,false)&&!CityLifeService.mayUse(visitor.player,apron,false)
+                    &&CityLifeService.mayUse(owner.player,inside,true),"Public ferry access cannot unlock the home or private helicopter apron");
+            visitor.player.setPos(Vec3.atBottomCenterOf(inside));CityPropertyAccess.enforce(visitor.player);
+            helper.assertTrue(island.publicPassage(visitor.player.blockPosition()),"Unauthorized entry returns the visitor to the already loaded public pier");
+            var loaded=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
+            fixture.carrier.hg$setServices(loaded.hg$getServices());
+            helper.assertTrue(CityLifeService.mayUse(visitor.player,island.entrance(),false)&&!CityLifeService.mayUse(visitor.player,inside,false),
+                    "Public ferry access and private ownership survive the native society save and load");
         }helper.succeed();
     }
 
@@ -177,7 +209,7 @@ public final class NativeSocietyCityLifeGameTests {
     public static void realExplosionReconstructionNeverOverwritesPrivateInventoryOrReplacementBlocks(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var owner=TestHunters.unawakened(helper)){
             owner.state().golds=100_000;helper.assertTrue(CityLifeService.purchase(owner.player,fixture.home.id(),0).ok(),"Fixture acquires a real deed through native gold");
-            BlockPos owned=fixture.home.entrance().relative(Direction.SOUTH,4);fixture.level.setBlock(owned,Blocks.CHEST.defaultBlockState(),3);
+            BlockPos owned=fixture.home.entrance().relative(Direction.SOUTH,4).atY(fixture.home.privateFloorY());fixture.level.setBlock(owned,Blocks.CHEST.defaultBlockState(),3);
             var chest=(ChestBlockEntity)fixture.level.getBlockEntity(owned);chest.setItem(0,new ItemStack(Items.DIAMOND,3));
             fixture.level.explode(null,owned.getX()+.5,owned.getY()+.5,owned.getZ()+.5,4,Level.ExplosionInteraction.BLOCK);
             helper.assertTrue(fixture.level.getBlockEntity(owned) instanceof ChestBlockEntity protectedChest&&protectedChest.getItem(0).getCount()==3,
@@ -311,7 +343,7 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
-    private static HunterSocietySavedData load(CompoundTag tag,HolderLookup.Provider registries)throws Exception{
+    static HunterSocietySavedData load(CompoundTag tag,HolderLookup.Provider registries)throws Exception{
         var method=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);method.setAccessible(true);
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
@@ -381,14 +413,19 @@ public final class NativeSocietyCityLifeGameTests {
         });
     }
 
-    @FunctionalInterface private interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
-    private static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
+    @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
+    static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
         var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
             fixture.buildResidence();fixture.state.density(0);
+            // Entity IO is asynchronous, so keep this disposable cohort out of ordinary commute
+            // selection while it prepares. Otherwise a real failed booking advances its retry
+            // throttle before the test issues the explicit trip below.
+            var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);
+            for(var person:fixture.state.civilians())routine.set(person,CityLifeState.Routine.SHELTERED);
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
@@ -440,52 +477,6 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(restored.hg$getServices().cityLife().incident(incident).workers().equals(event.workers()),"Real responder identities and completed disaster outcome survive the native checkpoint");
         }helper.succeed();
     }
-    @GameTest(template="empty",batch="huntersgates_citylife_ready_passengers",timeoutTicks=260)
-    public static void actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload(GameTestHelper helper)throws Exception{
-        whenResidenceReady(helper,(fixture,observer)->{
-            fixture.state.density(24);
-            var server=fixture.level.getServer();var person=fixture.state.civilians().iterator().next();
-            BlockPos origin=fixture.apartment.entrance();
-            for(int dx=-5;dx<=5;dx++)for(int dz=-5;dz<=5;dz++){
-                var at=origin.offset(dx,0,dz);fixture.level.setBlock(at.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
-                for(int dy=0;dy<4;dy++)fixture.level.setBlock(at.above(dy),Blocks.AIR.defaultBlockState(),3);
-            }
-            observer.player.setPos(Vec3.atBottomCenterOf(origin).add(-4,0,0));
-            var original=EntityType.VILLAGER.create(fixture.level);original.setUUID(person.id());original.setPos(Vec3.atBottomCenterOf(origin));
-            original.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);original.setNoAi(true);fixture.level.addFreshEntity(original);
-            var transport=SocietyServices.state(server).transport();
-            transport.register(new TransportState.Route("civilian/actual_boarding",fixture.apartment.id(),fixture.hotel.id(),TransportState.Mode.BUS,0,160,9,2,1,
-                    TransportState.ServiceStatus.READY,"Explicit native passenger fixture",List.of()));
-            var travel=CityLifeService.class.getDeclaredMethod("travel",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,String.class);travel.setAccessible(true);
-            travel.invoke(null,server,fixture.state,person,fixture.hotel.id());UUID tripId=person.trip();
-            helper.assertTrue(tripId!=null&&!original.isRemoved()&&fixture.level.getEntity(person.id())==original,
-                    "Committing the actual paid civilian commute retains the existing visible person");
-            var routine=CityLifeService.class.getDeclaredMethod("materialize",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);routine.setAccessible(true);
-            routine.invoke(null,server,fixture.state,person,InfrastructureServer.planFor(fixture.level).orElseThrow());
-            helper.assertTrue(!original.isRemoved(),"The ordinary civilian routine retains its waiting traveler instead of discarding the boarding approach");
-            UUID vehicleId=UUID.randomUUID(),entityId=UUID.randomUUID();
-            transport.registerVehicle(new TransportState.Vehicle(vehicleId,new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:city_bus",fixture.apartment.id(),
-                    TransportState.VehicleStatus.STORED,entityId,null,null,-1,0,true,java.util.Set.of(),0,100,""));
-            helper.assertTrue(transport.materialize(tripId,vehicleId,com.huntersandgates.transport.service.TransportService.clock(server)),"The real transport owner reserves the exact civilian ticket");
-            var bus=com.huntersandgates.transport.vehicle.AutomobilityAdapter.create(fixture.level,entityId,"huntersgates:city_bus",Vec3.atBottomCenterOf(origin).add(2,0,0),0,true);fixture.level.addFreshEntity(bus);
-            try{
-                var board=com.huntersandgates.transport.vehicle.RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,TransportState.Trip.class,io.github.foundationgames.automobility.entity.AutomobileEntity.class);board.setAccessible(true);
-                helper.assertTrue((boolean)board.invoke(null,fixture.level,transport.trip(tripId),bus)&&original.getVehicle()==bus,
-                        "The production RoadTraffic materializer boards the same actual villager into the native bus");
-                routine.invoke(null,server,fixture.state,person,InfrastructureServer.planFor(fixture.level).orElseThrow());
-                helper.assertTrue(!original.isRemoved()&&fixture.level.getEntity(person.id())==original&&fixture.data.getHunterProfile(person.id())==null,
-                        "A boarded civilian survives the next ordinary routine without duplication or a fake Hunter biography");
-                var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());fixture.carrier.hg$setServices(restored.hg$getServices());
-                var current=CityLifeService.state(server);routine.invoke(null,server,current,current.civilian(person.id()),InfrastructureServer.planFor(fixture.level).orElseThrow());
-                helper.assertTrue(!original.isRemoved()&&current.civilian(person.id()).trip().equals(tripId)&&original.getVehicle()==bus,
-                        "The authoritative native checkpoint reload reconnects the same physical civilian and its unchanged ticket");
-                helper.assertTrue(!CityLifeService.mayAdvanceOffscreen(server,tripId),"Visible passengers cannot complete a waiting journey through abstract movement");
-                SocietyServices.state(server).transport().configure(new TransportState.Options(0,true,false,false,false,false,false));
-                helper.assertTrue(CityLifeService.mayAdvanceOffscreen(server,tripId),"Explicitly disabled traffic preserves the user's choice without freezing the civilian economy");
-            }finally{original.stopRiding();original.discard();bus.destroyAutomobile(false,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);}
-        });
-    }
-
     static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;

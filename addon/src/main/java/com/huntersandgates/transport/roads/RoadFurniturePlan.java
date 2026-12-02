@@ -159,6 +159,7 @@ public final class RoadFurniturePlan {
         }
         Map<String, RoadConstructionPlan.AccessSpur> access = new HashMap<>(); road.snapshot().access().forEach(a -> access.put(a.id(), a));
         for (var facility : infrastructure.facilities()) {
+            if(facility.kind()==com.huntersandgates.city.infrastructure.FacilityKind.ISLAND_ESTATE)continue; // An offshore helipad has no mainland driveway sign.
             var spur = access.get(facility.id()); if (spur == null) throw new IllegalArgumentException("Address lacks a physical driveway");
             Sign sign = address(road, infrastructure, facility, spur, occupied);
             if (sign == null) throw new IllegalArgumentException("Address lacks a safe reserved sign position: " + facility.id());

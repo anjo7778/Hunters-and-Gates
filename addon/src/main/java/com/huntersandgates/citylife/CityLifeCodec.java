@@ -152,13 +152,21 @@ public final class CityLifeCodec {
         }
         int parcelBytes=0;
         for(JsonElement raw:array(root,"parcels",512)){
-            JsonObject row=object(raw);fields(row,"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
+            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
             String item=primitiveString(row.get("item"));if(item.length()>65_536)throw invalid();parcelBytes=Math.addExact(parcelBytes,item.getBytes(StandardCharsets.UTF_8).length);
             if(parcelBytes>8*1024*1024)throw invalid();
             Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
             parcel.item=item;parcel.trip=uuid(row,"trip");parcel.status=enumeration(row,"status",ParcelStatus.class);parcel.completedCycle=number(row,"completedCycle",-1,Long.MAX_VALUE);
+            if(row.has("recovery")){
+                var recovery=object(row.get("recovery"));fields(recovery,"vehicle","incident","generation");
+                parcel.recovery=new ParcelRecovery(uuid(recovery,"vehicle"),uuid(recovery,"incident"),number(recovery,"generation",1,Long.MAX_VALUE));
+            }
+            parcel.returnFacility=row.has("returnFacility")?text(row,"returnFacility",128,false):null;
             if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT)
-                    ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle)throw invalid();
+                    ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle
+                    ||parcel.returnFacility!=null&&(parcel.recovery==null||parcel.status!=ParcelStatus.RETURNED&&parcel.status!=ParcelStatus.CLAIMED)
+                    ||parcel.recovery!=null&&(parcel.status==ParcelStatus.READY
+                    ||(parcel.status==ParcelStatus.RETURNED||parcel.status==ParcelStatus.CLAIMED)&&parcel.returnFacility==null))throw invalid();
             put(s.parcels,parcel.id,parcel);
         }
         for(JsonElement raw:array(root,"hunterJourneys",512)){
@@ -205,13 +213,14 @@ public final class CityLifeCodec {
         for (TrainingReport report : s.reports.values()) if (!s.properties.containsKey(report.facility())) throw invalid();
         for (TrainingReservation reservation:s.trainingSessions.values()) if(!s.properties.containsKey(reservation.facility())||s.reports.containsKey(reservation.id())) throw invalid();
         for(RepairJob job:s.repairs.values())if(!s.properties.containsKey(job.facility))throw invalid();
-        for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination))throw invalid();
+        for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
+                ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility))throw invalid();
         Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
         for(HunterJourney journey:s.hunterJourneys.values()){
             if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();
         }
     }
-    private static Position position(JsonObject row) { fields(row,"x","y","z"); return new Position(integer(row,"x",-2_000_000,2_000_000),integer(row,"y",-64,319),integer(row,"z",-2_000_000,2_000_000)); }
+    private static Position position(JsonObject row) { fields(row,"x","y","z"); return new Position(integer(row,"x",-2_000_000,2_000_000),integer(row,"y",-64,4095),integer(row,"z",-2_000_000,2_000_000)); }
     private static void fields(JsonObject row,String... names) { if (!row.keySet().equals(Set.of(names))) throw invalid(); }
     private static void optionalFields(JsonObject row,Set<String> optional,String... names) { Set<String> actual = new HashSet<>(row.keySet()); actual.removeAll(optional); if (!actual.equals(Set.of(names))) throw invalid(); }
     private static JsonObject object(JsonElement value) { if (value == null || !value.isJsonObject()) throw invalid(); return value.getAsJsonObject(); }

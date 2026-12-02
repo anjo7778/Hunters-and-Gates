@@ -216,6 +216,24 @@ public final class HunterCityTravel {
         if(Math.abs(y-hunter.getY())>6&&distance>24)return;
         hunter.getNavigation().moveTo(next.x,distance>24?y:next.y,next.z,1.15);
     }
+    /** Keep the real platform height so native navigation can use station and terminal stairs. */
+    static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding){
+        if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return;
+        Vec3 destination=Vec3.atBottomCenterOf(boarding);
+        if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),destination)){
+            actor.getNavigation().stop();return;
+        }
+        actor.setNoAi(false);actor.setTarget(null);
+        if(actor.distanceToSqr(destination)<=2.25){actor.getNavigation().stop();return;}
+        // A path search may inspect neighbouring chunks, but may never request a missing chunk.
+        int minX=Math.min(actor.getBlockX(),boarding.getX())-8,maxX=Math.max(actor.getBlockX(),boarding.getX())+8;
+        int minZ=Math.min(actor.getBlockZ(),boarding.getZ())-8,maxZ=Math.max(actor.getBlockZ(),boarding.getZ())+8;
+        if(maxX-minX>256||maxZ-minZ>256)return;
+        for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
+            if(!level.hasChunk(x,z))return;
+        if(actor.getNavigation().isDone()||level.getGameTime()%10==0)
+            actor.getNavigation().moveTo(destination.x,destination.y,destination.z,1.05);
+    }
     static HunterEntity view(ServerLevel level,SocietyHunterProfile profile,HunterJourney journey){
         Entity existing=profile.presenceEntityId==null?null:level.getEntity(profile.presenceEntityId);
         if(existing==null&&journey!=null&&journey.view!=null)existing=level.getEntity(journey.view);

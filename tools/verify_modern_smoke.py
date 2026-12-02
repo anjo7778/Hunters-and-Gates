@@ -110,13 +110,18 @@ def validate(result, expected_source, expected_seed, expected_country_size=1024)
     integer(world.get("native_rail_segments"), 1, 131072, "Native rail segments")
     require(world.get("rail_omissions") == [], "Generated native rail connections are incomplete.")
     exclusions = world.get("coastal_exclusions")
-    require(type(exclusions) is list and len(exclusions) <= 4, "Coastal admission exclusions must be bounded.")
+    require(type(exclusions) is list and len(exclusions) <= 6, "Coastal admission exclusions must be bounded.")
+    excluded_sites = set()
     for exclusion in exclusions:
         exclusion = mapping(exclusion, "Coastal exclusion")
-        integer(exclusion.get("country"), 0, 1, "Excluded country")
-        integer(exclusion.get("city"), 0, 1, "Excluded city")
-        require(exclusion.get("reason") in {"no_coastal_water", "no_safe_access"},
+        country = integer(exclusion.get("country"), 0, 1, "Excluded country")
+        city = integer(exclusion.get("city"), 0, 1, "Excluded city")
+        kind = exclusion.get("kind")
+        require((kind == "PORT" and exclusion.get("reason") in {"no_coastal_water", "no_safe_access"})
+                or (kind == "ISLAND_ESTATE" and exclusion.get("reason") == "no_coastal_water"),
                 "Required facilities cannot be waived as coastal exclusions.")
+        require((country, city, kind) not in excluded_sites, "Duplicate coastal admission exclusion.")
+        excluded_sites.add((country, city, kind))
 
     facilities = mapping(result.get("facilities"), "Actual facility scans")
     require(len(facilities) == len(KINDS), "Every representative generated facility requires an actual scan.")

@@ -363,8 +363,13 @@ public final class RenderedModernRoadJourneys {
         h.action("close the previous native menu before "+name,()->{if(mc.screen instanceof CityTerminalScreen)h.click("Close");else require(mc.screen==null,"Unexpected native screen before "+name);});
         h.serverAction("approach the real "+name+" lectern",p->{
             require(riding==null&&!p.isPassenger(),"Fixture cannot relocate a road passenger");var f=facility.get();require(ready(p,f),"Facility is not actually completed: "+f.id());
-            viewpoint=Vec3.atBottomCenterOf(f.terminal().relative(f.facing(),2));p.setGameMode(GameType.SURVIVAL);
-            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,f.facing().getOpposite().toYRot(),15);
+            var approach=f.kind()==FacilityKind.ISLAND_ESTATE?f.facing().getClockWise():f.facing();
+            var standing=f.terminal().relative(approach,2);
+            if(f.kind()==FacilityKind.ISLAND_ESTATE)require(f.publicPassage(standing)
+                    &&p.serverLevel().getBlockState(standing.below()).isFaceSturdy(p.serverLevel(),standing.below(),Direction.UP),
+                    "The actual island counter must have a dry public approach beside its retained water ring");
+            viewpoint=Vec3.atBottomCenterOf(standing);p.setGameMode(GameType.SURVIVAL);
+            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,approach.getOpposite().toYRot(),15);
         });
         h.waitFor(name+" physical lectern synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null
                 &&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(facility.get().terminal())&&mc.level.getBlockState(facility.get().terminal()).is(Blocks.LECTERN));

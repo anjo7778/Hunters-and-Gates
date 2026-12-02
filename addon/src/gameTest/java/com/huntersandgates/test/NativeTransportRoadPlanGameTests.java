@@ -52,7 +52,7 @@ public final class NativeTransportRoadPlanGameTests {
             java.nio.file.Files.writeString(report, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(Map.of(
                     "seed", seed, "facilities", facilities.facilities().size(), "stops", rail.stops().size(), "links", rail.links(),
                     "omissions", rail.omissions(), "physicalRoutes", routes)));
-            helper.assertTrue(facilities.facilities().size() == 136 && access.size() == 136,
+            helper.assertTrue(facilities.facilities().size() == 140 && access.size() == 140,
                     "This proof includes every facility and actual registered native street in the full four-city layout");
             helper.assertTrue(!rail.links().isEmpty() && rail.omissions().isEmpty(),
                     "All generated rail stations, metro stops and depots need real native route geometry: " + rail.omissions());

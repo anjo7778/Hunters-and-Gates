@@ -22,6 +22,9 @@ public final class SocietyScreen extends Screen {
     private static final int DESCRIPTION_TOP = 18;
     private static final int ACTION_HEIGHT = 18;
     private final Screen parent;
+    private final String facility;
+    private final String facilityTitle;
+    private final List<Page> availablePages;
     private Page page = Page.OVERVIEW;
     private int offset;
     private long revision;
@@ -44,8 +47,13 @@ public final class SocietyScreen extends Screen {
 
     public SocietyScreen(Screen parent) { this(parent, Page.OVERVIEW); }
     public SocietyScreen(Screen parent, Page initialPage) {
-        super(Component.literal("Hunter society")); this.parent=parent; this.page=initialPage;
+        this(parent,initialPage,"","",List.of(Page.values()));
     }
+    public SocietyScreen(Screen parent,Page initialPage,String facility,String title,List<Page> pages) {
+        super(Component.literal(facility.isEmpty()?"Hunter society":title));this.parent=parent;this.page=initialPage;
+        this.facility=facility;this.facilityTitle=title;this.availablePages=List.copyOf(pages);
+    }
+    public String facility(){return facility;}
     public Page page() { return page; }
     public int offset() { return offset; }
     public long revision() { return revision; }
@@ -58,9 +66,10 @@ public final class SocietyScreen extends Screen {
         int contentWidth=layout.width,left=layout.left;
         int tabWidth=(contentWidth-12)/4;
         int navStep=Math.min(28, Math.max(22,(layout.bottom-56)/8));
-        for (Page choice : Page.values()) {
-            int navX=layout.wide?left+5:left+(choice.ordinal()%4)*(tabWidth+4);
-            int navY=layout.wide?53+choice.ordinal()*navStep:40+(choice.ordinal()/4)*23;
+        for (int index=0;index<availablePages.size();index++) {
+            Page choice=availablePages.get(index);
+            int navX=layout.wide?left+5:left+(index%4)*(tabWidth+4);
+            int navY=layout.wide?53+index*navStep:40+(index/4)*23;
             int navW=layout.wide?layout.railWidth-10:tabWidth;
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
                 page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
@@ -99,6 +108,9 @@ public final class SocietyScreen extends Screen {
                     .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(3).build());
             auction.setTooltip(Tooltip.create(Component.literal("Enter a starting price. The item in your main hand goes into escrow.")));
             auction.active=!pending&&snapshot!=null&&snapshot.healthy();
+        } else if(!facility.isEmpty()) {
+            addRenderableWidget(CivicTheme.button(Component.literal("Back to terminal"),ignored->onClose())
+                    .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(0).build());
         } else {
             var help=addRenderableWidget(CivicTheme.button(Component.literal("Native Society Hub"),ignored->{
                 if(minecraft!=null&&minecraft.player!=null&&net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
@@ -143,12 +155,12 @@ public final class SocietyScreen extends Screen {
         super.renderBackground(graphics,mouseX,mouseY,partialTick);
         String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
-        CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
+        CivicTheme.header(graphics,font,layout.left,4,layout.width,facility.isEmpty()?"HUNTER SOCIETY • HUNTERS & GATES":facilityTitle,subtitle);
         int top=layout.wide?39:84;
         CivicTheme.panel(graphics,layout.bodyX,top,layout.bodyWidth,layout.bottom-top,false);
         if(layout.wide){
             CivicTheme.panel(graphics,layout.left,39,layout.railWidth,layout.bottom-39,false);
-            CivicTheme.line(graphics,font,"SOCIETY NETWORK",layout.left+6,43,layout.railWidth-12,CivicTheme.BLUE);
+            CivicTheme.line(graphics,font,facility.isEmpty()?"SOCIETY NETWORK":"SERVICE COUNTER",layout.left+6,43,layout.railWidth-12,CivicTheme.BLUE);
             int navStep=Math.min(28,Math.max(22,(layout.bottom-56)/8));
             int free=layout.bottom-(53+8*navStep);
             if(free>38)CivicTheme.art(graphics,layout.left+(layout.railWidth-24)/2,layout.bottom-37,24,32,0,24,24,32);

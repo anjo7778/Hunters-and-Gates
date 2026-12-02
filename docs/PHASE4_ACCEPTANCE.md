@@ -1,0 +1,167 @@
+# Phase 4 completion and acceptance ledger
+
+This ledger follows every accepted Phase 4.1–4.18 row in `ROADMAP.md`. It is a
+completion checklist, not a release declaration. A source file, enum, synthetic
+test report or model declaration does not count as a completed gameplay feature.
+The final source commit and retained native/rendered artifacts must be recorded
+before any row is marked accepted for release.
+
+## Scope matrix
+
+| Phase | Implemented ownership and integration | Evidence required for completion |
+|---|---|---|
+| 4.1 | Country-bound Lost Cities placement, frozen terrain decisions and first-generation protection | Existing city acceptance plus the combined infrastructure generation-order runs; save/reopen must not resurvey or rebuild |
+| 4.2 | Scoped gate owner, civic and solo entry rights around native reservations/payments | Native entry/party/revocation tests and unchanged return travel; physical Association access must reuse these authorities |
+| 4.3 | Persistent regional, national and international road topology | All admitted mainland cities reachable in the surveyed physical graph; raw logical edges alone do not pass |
+| 4.4 | Graded roads, bridges, tunnels, junctions, facility spurs and border furniture | Generated continuous surfaces and representative actual vehicles, including turning footprints and national-border journeys |
+| 4.5 | Pinned Automobility, native registration/components/cargo, dealerships, rental, used/guild ownership, repairs and recovery | Acquisition, keys/revocation, storage/recollection, actual native motion and exact identities/cargo across reload; optional engines absent must still boot |
+| 4.6 | GPS and directory use the frozen road/closure graph | Physical terminal navigation and rerouting; JourneyMap is optional and its source/API review is not a runtime claim |
+| 4.7 | Civilian/Hunter journeys, visible native vehicles, bounded distant trips and emergency dispatch | Existing-body walking/boarding, native rail passengers, final approach, interruptions, duplicate prevention and disabled-traffic behavior |
+| 4.8 | Independent native, rendered, construction-order and performance gates | Every applicable gate passes for the exact source and pinned artifacts; a high native test pass count cannot substitute for this row |
+| 4.9 | Original furnished templates, facility/entrance reservations, provenance manifest and bounded construction | Actual interior/foundation/access scans across capital, regional, airport and admitted coastal sites; all functional institutions connected to their service owners |
+| 4.10 | Frozen elevated native rail curves, station/depot approaches, road separation and access stairs | Complete generated native connectivity, physical clearance and forward/reverse chunk-order equality; no silently omitted required links |
+| 4.11 | Native MTR registration, depots, routes, timetables and fleet save owner | Real train operation, return/depot path, idempotent reopen and one 50 ms native quantum per Minecraft tick |
+| 4.12 | Road buses/taxis, train/metro, ferry/flight adapters and private plane/helicopter integration | Separate paid bus/taxi/train/metro/ferry/flight journeys; real private takeoff/landing, fuel/cargo and owned aircraft reopen; unavailable geography must not be relabeled ferry proof |
+| 4.13 | Shared native gold, ticket escrow/refunds, itineraries, transfers, terminal UI and native boarding guards | Actual paid journeys through generated terminals, exact mode/vehicle/ticket identity, transfers, alighting, disruption and reload |
+| 4.14 | Civilian identities, households, finite employer wages, needs/stock, routines and businesses | Independent native identities, real work/commerce attendance and visible body preservation; no invented Hunter profiles or duplicate money |
+| 4.15 | Furnished listings, deeds, rentals/hotels, permissions, storage and professional installations | Purchase/sale/rental and physical entry/exit/revocation; exact belongings and deed reload; conditional clinic/island/luxury placement must match its advertised geometry |
+| 4.16 | Shared training service, native abilities/targets, grade containment, equipment and emergency cleanup | Real practice and native learned-ability experiments, finite rewards/recovery, possession protection, safe exit and persistence |
+| 4.17 | Native gate event ownership, city consequences, evacuation, care, closures and reconstruction | Natural/native deadline/break/red-gate observations; explicit mistaken-rank and non-puzzle hidden-chamber implementation/proof; property-safe emergency response without player setup |
+| 4.18 | Saved addresses, signals/signs, route closures, exact-item freight and roadside recovery | Actual signal right-of-way, delivery escrow/claim/reload, physical recovery and preservation of native cargo; mode-specific freight claims must match supported services |
+
+## Mandatory evidence lanes
+
+1. **Source and artifact identity:** exact commit/tree, Java 21, Minecraft 1.21.1,
+   NeoForge 21.1.259 and the committed dependency hashes. The active release pins
+   remain separate from a development checkpoint.
+2. **Ordinary compatibility:** full existing pack without city/transport, city
+   without transport, full optional runtime, and Hunter Society absent. Do not
+   leave excluded test holders in another profile's compiled output.
+3. **Native operation:** complete fresh native suite, unit tests and evidence
+   validators, followed by absence runs. Record counts and failures by suite.
+4. **Rendered passenger operation:** actual generated terminals, native paid
+   tickets, sampled passenger and vehicle identities, original model captures,
+   arrival and actual save/close/reopen. No manually constructed service,
+   teleporting passenger or explicitly preloaded route corridor can pass.
+5. **Independent modern generation:** seeds 24 and 29, independently created
+   forward/reverse worlds, cold target manifests, full-height block ID scans,
+   frozen physical identities, released tickets and normal shutdown.
+6. **Bounded costs:** terrain query counts, construction request/tick costs,
+   native entity/chunk budgets, offscreen trip work and configured maximum-world
+   planning. Report measured settings and limits with the evidence.
+
+The corresponding workflow is `.github/workflows/modern-world.yml`. Its
+rendered and order jobs are independent from the existing city-only fixture.
+`verify_modern_smoke.py` validates facilities and civic/reload evidence;
+`verify_modern_journeys.py` must additionally validate every required journey;
+`verify_modern_ferry.py` requires the independent natural coastal return trip;
+`compare_modern_generation_order.py` compares the independent physical results.
+
+The coastal fixture uses seed **70**, **8 countries**, country size **4096** and
+**3 regional sites per country**. The bounded native noise diagnostic, using the
+production ordinary-road admission and offshore survey sequence, found a
+114-metre port/island link within the unchanged native water
+column contract. That diagnostic establishes a reproducible candidate only.
+The separate `rendered-coastal-ferry` job must create the world normally, generate
+its real docks, buy both native tickets, board the original ferry, observe both
+arrivals and reopen the same world. Absent coastal service fails the gate.
+
+## Runtime holder isolation
+
+GameTest compilation now uses a distinct output directory for each pack/city/
+transport/Society combination. `verifyGameTestRuntimeIsolation` compares selected
+source classes to compiled output and reflectively resolves every holder's
+declared methods using only that profile's runtime classpath. It is a prerequisite
+of `check` and `runGameTestServer`.
+
+The real civilian bus regression resides in
+`NativeTransportCityLifeGameTests`, preserving its native assertions while the
+nontransport `NativeSocietyCityLifeGameTests` continue to run without Automobility.
+The modern workflow switches from full transport to city-only and back after an
+absence run, so stale optional classes cannot be mistaken for an isolated run.
+
+Initial local reflection checks passed for 46 ordinary-pack holders, 69 full
+city/transport holders, 57 city-only holders after full compilation, and 42
+city/transport holders without Society. These are **linkage checks only**, before
+the continuing implementation and complete native/rendered acceptance reruns.
+
+## Coverage distinctions that must remain explicit
+
+- The six original road bodies are city car, taxi, bus, ambulance, delivery van
+  and freight truck. The roadmap's wider vehicle list is an aim conditional on
+  reviewed support; six bodies must not be presented as motorcycles, luxury
+  vehicles, police/fire models or every other aspirational type.
+- Native MTR supplies the selected train, ferry and A320 models. Simple Planes
+  supplies the selected pilotable private plane and helicopter. Their existence
+  does not prove generated-world boarding, flight or landing.
+- A facility label/asset entry does not establish placement. Clinic and island
+  estate admission, the penthouse's actual upper-floor residence, and physical
+  specialist service binding require explicit implementation and verification.
+- Hospital paid healing, contained laboratory experiments and bounded arena
+  replay already have concrete gameplay code. International tournament rules
+  remain Phase 5; all bosses and fusion progression are not implied by this
+  Phase 4 training integration.
+- Fire/road-accident enum values do not prove automatic fire suppression or a
+  complete accident system. The connected gate-break producer and any newly
+  implemented producers must be described separately.
+- A native story/statue puzzle is not the accepted ordinary non-puzzle hidden
+  double-dungeon variation. A surprise red gate does not by itself establish a
+  persisted wrong public rank assessment.
+
+## Completion work now implemented
+
+The following changes close concrete implementation gaps identified during the
+scope audit. They still require the final combined evidence runs above.
+
+- **Physical institution counters:** completed nearby academies/universities,
+  guild offices, Association/public offices, workshops/laboratories, auction
+  houses, banks, shops, insurance offices and newsrooms expose their applicable
+  existing Society services. The server rechecks facility readiness, proximity,
+  life state, page/action authorization and native revision for every request.
+  Workshop/laboratory specialist lists derive stable workplaces from original
+  native identities, profession and residence in the frozen facility plan.
+  Concealed identities remain hidden. Quotes bind to the issuing counter and
+  revalidate staff assignment before acceptance; auctions, claims, insurance,
+  materials, wallets and contracts continue through their original service
+  owners. Two actual native transaction regressions passed in the first combined
+  diagnostic; this does not make that incomplete diagnostic a suite pass.
+- **Private property geometry:** clinics are requested in each admitted city's
+  normal facility portfolio. Penthouse deeds cover the two furnished upper
+  floors of a ten-floor tower; its lower lobby/staircase remains shared access
+  and is outside the private alteration permission. Native geometry tests count
+  and reach actual inhabited rooms rather than assuming every floor is private.
+- **Optional offshore estates:** a bounded raw-terrain survey admits a rare
+  64-by-64 wet coastal reservation, preferentially near an actual harbor. The
+  original template constructs its residence, actual surrounding water, a
+  stepped dock connection and a clear helicopter apron. It never receives a
+  mainland driveway. Aircraft purchase/storage uses the original native deed,
+  keys and registration services. Saved schema 2 retains all nine exact water
+  observations and construction receipts; reload reconstructs the same plan
+  without resampling. Unsuitable geography remains an explicit optional coastal
+  omission. Ferry availability additionally needs the independent native water
+  route proof; an island label alone does not grant it. The public counter,
+  bounded east-side path and south pier remain accessible after purchase, while
+  the home and helicopter apron retain the original deed permissions. Neither
+  visitors nor the deed owner may remove that public connection. Native ferry
+  curves try compact harbor turns before wide detours, always retaining the
+  original minimum radius, exact hull clearance and fixed survey budget.
+- **Road/rail coexistence:** admission tests each native curve's actual deck and
+  beam footprint against frozen road crests before publishing the rail plan.
+  Pier legs are suppressed within paved roads, corner aprons and shoulders;
+  overhead beams retain the full vehicle and roadside guard clearance. The
+  construction writer also rejects inconsistent clearance. Native composition
+  regressions compare actual blocks in both writer orders and require crossing,
+  apron, graded-crest and retained foundation-pier coverage.
+- **Journey acceptance:** the verifier expects the real `INTERNATIONAL_RAIL`
+  transport mode for both cross-border train journeys. It also requires all
+  three personally purchased native aircraft, both private property payments,
+  the two real piloted flights, native fuel/health/control/continuity samples,
+  decoded aircraft captures and exact native records on reopen/recollection.
+  Synthetic negative tests exercise rejection paths; they remain separate from
+  gameplay evidence.
+
+## Final completion record
+
+Pending: final tested source, all required test results and artifact locations,
+remaining limitations, merge status and active-pack promotion. No completion or
+release claim is granted by this ledger while those fields are pending.

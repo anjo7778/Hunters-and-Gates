@@ -14,6 +14,7 @@ import org.mtr.core.simulation.Simulator;
 
 /** Observes real native boarding and arrival. It never moves the player along a calculated substitute route. */
 public final class MtrJourneyServer {
+    private static final Map<ServerLevel,Map<Long,Vehicle>> FLEET_CACHE=new WeakHashMap<>();
     private MtrJourneyServer(){}
     public static boolean nativeMode(Mode mode){return switch(mode){case METRO,REGIONAL_RAIL,INTERCITY_RAIL,INTERNATIONAL_RAIL,FERRY,FLIGHT,FREIGHT_RAIL,FREIGHT_WATER,FREIGHT_AIR->true;default->false;};}
     public static TransportService.TripResult board(ServerPlayer player,TransportState state,Trip trip){
@@ -25,11 +26,14 @@ public final class MtrJourneyServer {
         return new TransportService.TripResult(true,"Ticket valid. Walk through the open vehicle doors; boarding and arrival are recorded from the native engine.",trip.id());
     }
     public static void tick(ServerLevel level){
-        if(level.getGameTime()%10!=0||RailInfrastructureServer.planFor(level).isEmpty())return;
+        if(RailInfrastructureServer.planFor(level).isEmpty())return;
         var state=TransportService.state(level.getServer());if(state==null)return;
         var simulator=MtrNativeAdapter.simulator(level).orElse(null);if(simulator==null)return;
         var plan=RailInfrastructureServer.planFor(level).orElseThrow();long cycle=TransportService.clock(level.getServer());
-        Map<Long,Vehicle> vehicles=fleet(simulator,plan);long before=state.changes();
+        Map<Long,Vehicle> vehicles=level.getGameTime()%10==0?fleet(simulator,plan):FLEET_CACHE.getOrDefault(level,Map.of());
+        FLEET_CACHE.put(level,vehicles);long before=state.changes();
+        MtrNpcPassengers.tick(level,state,simulator,plan,vehicles);
+        if(level.getGameTime()%10!=0){if(before!=state.changes())SocietyServices.changed(level.getServer());return;}
         for(ServerPlayer player:level.players()){
             Trip trip=state.trips().stream().filter(t->!t.terminal()&&t.actor().kind()==ActorKind.PLAYER&&t.actor().id().equals(player.getUUID())&&t.purpose()!=Purpose.FREIGHT).findFirst().orElse(null);
             if(trip==null)continue;var route=state.route(trip.currentRoute());if(route==null||!nativeMode(route.mode()))continue;
@@ -48,14 +52,7 @@ public final class MtrJourneyServer {
                 if(platform==null||!InfrastructureServer.isReady(level,origin.id())||cycle<trip.departureCycle())continue;
                 for(Vehicle vehicle:vehicles.values())if(simulator.isRiding(player.getUUID(),vehicle.getId())
                         &&vehicle.vehicleExtraData.getThisPlatformId()==platform.getId()&&vehicle.vehicleExtraData.getDoorMultiplier()>0){
-                    UUID id=UUID.nameUUIDFromBytes(("mtr:"+level.dimension().location()+":"+vehicle.getId()).getBytes(StandardCharsets.UTF_8));
-                    var existing=state.vehicle(id);
-                    if(existing==null){
-                        if(state.vehicles().size()>=TransportState.MAX_VEHICLES)break;
-                        state.registerVehicle(new TransportState.Vehicle(id,new Actor(ActorKind.PUBLIC,new UUID(0,route.country()+1)),
-                                "mtr:"+vehicle.vehicleExtraData.immutableVehicleCars.getFirst().getVehicleId(),origin.id(),VehicleStatus.TRAVELLING,
-                                id,null,null,-1,0,true,Set.of(),0,100,"mtr/"+vehicle.vehicleExtraData.getSidingId()+"/"+vehicle.getId()));
-                    }
+                    UUID id=ensureFleetRecord(level,state,route,origin,vehicle);if(id==null)break;
                     state.materialize(trip.id(),id,cycle);break;
                 }
             }
@@ -75,6 +72,17 @@ public final class MtrJourneyServer {
         return Map.copyOf(result);
     }
     private static Platform platform(Simulator simulator,RailInfrastructurePlan.Stop stop){return simulator.platforms.stream().filter(p->p.containsPos(stop.entrance())&&p.containsPos(stop.inside())).findFirst().orElse(null);}
-    private static long nativeVehicleId(String reference){try{return Long.parseLong(reference.substring(reference.lastIndexOf('/')+1));}catch(RuntimeException invalid){return 0;}}
+    static UUID ensureFleetRecord(ServerLevel level,TransportState state,Route route,RailInfrastructurePlan.Stop origin,Vehicle vehicle){
+        UUID id=UUID.nameUUIDFromBytes(("mtr:"+level.dimension().location()+":"+vehicle.getId()).getBytes(StandardCharsets.UTF_8));
+        if(state.vehicle(id)==null){
+            if(state.vehicles().size()>=TransportState.MAX_VEHICLES||vehicle.vehicleExtraData.immutableVehicleCars.isEmpty())return null;
+            state.registerVehicle(new TransportState.Vehicle(id,new Actor(ActorKind.PUBLIC,new UUID(0,route.country()+1)),
+                    "mtr:"+vehicle.vehicleExtraData.immutableVehicleCars.getFirst().getVehicleId(),origin.id(),VehicleStatus.TRAVELLING,
+                    id,null,null,-1,0,true,Set.of(),0,100,"mtr/"+vehicle.vehicleExtraData.getSidingId()+"/"+vehicle.getId()));
+        }
+        return id;
+    }
+    static long nativeVehicleId(String reference){try{return Long.parseLong(reference.substring(reference.lastIndexOf('/')+1));}catch(RuntimeException invalid){return 0;}}
+    public static void stopped(net.minecraft.server.MinecraftServer server){FLEET_CACHE.keySet().removeIf(level->{if(level.getServer()!=server)return false;MtrNpcPassengers.stopped(level);return true;});}
     private static TransportService.TripResult fail(String message){return new TransportService.TripResult(false,message,null);}
 }

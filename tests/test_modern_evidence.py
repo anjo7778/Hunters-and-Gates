@@ -103,6 +103,25 @@ class ModernEvidenceTests(unittest.TestCase):
                 report = synthetic_report(); change(report)
                 with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
 
+    def test_only_specific_conditional_waterfront_omissions_are_allowed(self):
+        report = synthetic_report()
+        report["world"]["coastal_exclusions"] = [
+            {"country": 0, "city": 0, "kind": "PORT", "reason": "no_safe_access"},
+            {"country": 0, "city": 0, "kind": "ISLAND_ESTATE", "reason": "no_coastal_water"},
+        ]
+        modern.validate(report, SOURCE, 9)
+        for change in (
+            lambda r: r["world"]["coastal_exclusions"][1].update(reason="no_safe_access"),
+            lambda r: r["world"]["coastal_exclusions"][1].update(reason="no_reserved_site"),
+            lambda r: r["world"]["coastal_exclusions"][1].update(kind="CLINIC"),
+            lambda r: r["world"]["coastal_exclusions"][1].pop("kind"),
+            lambda r: r["world"]["coastal_exclusions"].append(deepcopy(r["world"]["coastal_exclusions"][0])),
+        ):
+            with self.subTest(change=change):
+                altered = deepcopy(report)
+                change(altered)
+                with self.assertRaises(ValueError): modern.validate(altered, SOURCE, 9)
+
     def test_wallet_and_deed_must_reconcile_to_actual_saved_values(self):
         changes = [lambda r: r["services"].update(gold_after_purchase=1000000),
                    lambda r: r["reload"].update(wallet=909953),

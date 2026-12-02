@@ -50,7 +50,9 @@ public final class CityLifeState {
     public record Outcome(boolean ok, String message, String id) {}
     public record Position(int x, int y, int z) {
         public Position {
-            if (Math.abs((long)x) > 2_000_000 || Math.abs((long)z) > 2_000_000 || y < -64 || y > 319)
+            // Native aircraft carry living entities above the block build
+            // limit; their actual saved position must remain representable.
+            if (Math.abs((long)x) > 2_000_000 || Math.abs((long)z) > 2_000_000 || y < -64 || y > 4095)
                 throw new IllegalArgumentException("Invalid civilian position");
         }
     }
@@ -189,10 +191,12 @@ public final class CityLifeState {
         }
         public UUID id() { return id; }
         public IncidentKind kind() { return kind; }
+        public String source() { return source; }
         public int country() { return country; }
         public int city() { return city; }
         public Position position() { return position; }
         public IncidentStatus status() { return status; }
+        public boolean nativeResolved() { return nativeResolved; }
         public Set<UUID> affected() { return Set.copyOf(affected); }
         public Set<UUID> workers(){return Set.copyOf(workers);}
         public String shelter() { return shelter; }
@@ -235,6 +239,12 @@ public final class CityLifeState {
         public long observedCycle(){return observedCycle;}public int cursor(){return cursor;}public int restored(){return restored;}
         public boolean complete(){return cursor==blocks.size();}
     }
+    public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {
+        public ParcelRecovery {
+            Objects.requireNonNull(vehicle);Objects.requireNonNull(incident);
+            if(generation<1)throw new IllegalArgumentException("Invalid parcel recovery generation");
+        }
+    }
     public static final class Parcel {
         final UUID id,sender,recipient;
         final String origin,destination;
@@ -243,6 +253,8 @@ public final class CityLifeState {
         String item;
         ParcelStatus status=ParcelStatus.IN_TRANSIT;
         long completedCycle=-1;
+        ParcelRecovery recovery;
+        String returnFacility;
         Parcel(UUID id,UUID sender,UUID recipient,String origin,String destination,String item,long cycle){
             this.id=Objects.requireNonNull(id);this.sender=Objects.requireNonNull(sender);this.recipient=Objects.requireNonNull(recipient);
             this.origin=key(origin);this.destination=key(destination);if(origin.equals(destination))throw new IllegalArgumentException("Parcel must have a destination");
@@ -251,6 +263,12 @@ public final class CityLifeState {
         public UUID id(){return id;}public UUID sender(){return sender;}public UUID recipient(){return recipient;}
         public String origin(){return origin;}public String destination(){return destination;}public UUID trip(){return trip;}
         public ParcelStatus status(){return status;}public long openedCycle(){return openedCycle;}public long completedCycle(){return completedCycle;}
+        public boolean recovering(){return recovery!=null&&status==ParcelStatus.IN_TRANSIT;}
+        public ParcelRecovery recovery(){return recovery;}
+        public String collectionFacility(){
+            if(status==ParcelStatus.RETURNED||status==ParcelStatus.CLAIMED&&returnFacility!=null)return returnFacility==null?origin:returnFacility;
+            return destination;
+        }
     }
 
     /** A transport attachment to the native Hunter/operation, never another Hunter or raid record. */

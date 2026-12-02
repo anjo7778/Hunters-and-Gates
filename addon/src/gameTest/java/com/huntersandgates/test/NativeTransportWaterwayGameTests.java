@@ -44,8 +44,32 @@ public final class NativeTransportWaterwayGameTests {
         var box=new InfrastructurePlan.Footprint(x,z,x+63,z+31);
         return new InfrastructurePlan.Facility("f/0/"+city+"/port/0",new SiteKey(0,city),FacilityKind.PORT,box,63,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.PORT,box,63));
     }
+    @GameTest(template="empty",timeoutTicks=600,batch="huntersgates_native_transport_water")
+    public static void nearbyIslandFerryFitsNativeTurnsInsideAProvedNarrowInlet(GameTestHelper helper)throws Exception{
+        // Translation of the real port/island orientations and 16-by-176 m
+        // reservation offset admitted in normal-noise seed 70. The bounded
+        // synthetic inlet here is a geometry regression, not terrain evidence.
+        var box=new InfrastructurePlan.Footprint(0,0,63,63);
+        var island=new InfrastructurePlan.Facility("f/0/0/island_estate/0",new SiteKey(0,0),FacilityKind.ISLAND_ESTATE,box,64,Direction.NORTH,
+                InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.ISLAND_ESTATE,box,64));
+        var harborBox=new InfrastructurePlan.Footprint(16,176,79,207);
+        var harbor=new InfrastructurePlan.Facility("f/0/0/port/0",new SiteKey(0,0),FacilityKind.PORT,harborBox,63,Direction.SOUTH,
+                InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.PORT,harborBox,63));
+        var facilities=plan(List.of(harbor,island));
+        var inlet=WaterwayPlan.survey(facilities,(x,z,y)->x>=-16&&x<=128&&z>=67&&z<=173);
+        helper.assertTrue(inlet.connections().size()==1,"The adjacent real dock geometry must fit a bounded native turn inside its wet inlet: "+inlet.exclusions());
+        helper.assertTrue(inlet.probes().size()<=WaterwayPlan.MAX_COLUMNS,
+                "The accepted ferry must retain the original exact-column budget");
+        for(var rail:inlet.connections().getFirst().rails())for(double d=0;d<=rail.railMath.getLength();d+=.5){
+            var p=rail.railMath.getPosition(d,false);
+            helper.assertTrue(p.x()>=-13&&p.x()<=125&&p.z()>=70&&p.z()<=170,"An accepted curve cannot exceed the surveyed water hull envelope");
+        }
+        var blocked=WaterwayPlan.survey(facilities,(x,z,y)->x>=-16&&x<=128&&z>=67&&z<=173&&(z<110||z>120));
+        helper.assertTrue(blocked.connections().isEmpty(),"Compact native turns must still reject a solid dry barrier across the entire inlet");
+        helper.succeed();
+    }
     private static InfrastructurePlan plan(List<InfrastructurePlan.Facility> facilities)throws Exception{
-        var constructor=InfrastructurePlan.class.getDeclaredConstructors()[0];constructor.setAccessible(true);
+        var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
         return (InfrastructurePlan)constructor.newInstance(11L,"a".repeat(64),"b".repeat(64),facilities,List.of(),List.of());
     }
 }

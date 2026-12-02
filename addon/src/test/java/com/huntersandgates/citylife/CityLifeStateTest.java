@@ -76,6 +76,16 @@ final class CityLifeStateTest {
         var home=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();home.getAsJsonArray("households").remove(0);
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(home.toString()));
     }
+    @Test void nativeAirlinePassengersKeepActualCruisingAltitudeAcrossCheckpoint(){
+        var state=populated();var person=state.civilians().iterator().next();
+        person.position=new Position(12,387,-80);person.trip=UUID.randomUUID();
+        long balance=person.gold();var restored=CityLifeCodec.decode(CityLifeCodec.encode(state)).civilian(person.id());
+        assertEquals(person.position(),restored.position());assertEquals(person.trip(),restored.trip());assertEquals(balance,restored.gold());
+        assertThrows(IllegalArgumentException.class,()->new Position(0,4096,0));
+        var malformed=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        malformed.getAsJsonArray("civilians").get(0).getAsJsonObject().getAsJsonObject("position").addProperty("y",4096);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(malformed.toString()));
+    }
     @Test void exactSchemaRejectsMissingUnknownWrongTypesAndOversizedLists(){
         var base=CityLifeCodec.encode(populated());
         for(String field:List.of("schema","density","properties","trainingSessions")){
@@ -84,6 +94,28 @@ final class CityLifeStateTest {
         var future=JsonParser.parseString(base).getAsJsonObject();future.addProperty("schema",2);assertThrows(RuntimeException.class,()->CityLifeCodec.decode(future.toString()));
         var wrong=JsonParser.parseString(base).getAsJsonObject();wrong.addProperty("density","24");assertThrows(RuntimeException.class,()->CityLifeCodec.decode(wrong.toString()));
         var extra=JsonParser.parseString(base).getAsJsonObject();extra.addProperty("unownedWallet",4);assertThrows(RuntimeException.class,()->CityLifeCodec.decode(extra.toString()));
+    }
+    @Test void interruptedParcelKeepsExactEscrowAndActualReturnTerminalAcrossCheckpoint(){
+        var state=populated();String origin="f/0/0/shop/0",destination="f/0/0/hospital/0",garage="f/0/0/parking/0";
+        state.registerFacility(garage,"PARKING",0,0,"Actual recovery terminal");
+        var parcel=new Parcel(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),origin,destination,"{id:original,count:7,components:exact}",3);
+        parcel.trip=UUID.randomUUID();state.parcels.put(parcel.id(),parcel);
+        var legacy=CityLifeCodec.decode(CityLifeCodec.encode(state)).parcel(parcel.id());
+        assertNull(legacy.recovery());assertFalse(legacy.recovering());assertEquals(parcel.item,legacy.item);
+        parcel.recovery=new ParcelRecovery(UUID.randomUUID(),UUID.randomUUID(),9);
+        var pending=CityLifeCodec.decode(CityLifeCodec.encode(state)).parcel(parcel.id());
+        assertEquals(parcel.recovery(),pending.recovery());assertTrue(pending.recovering());assertEquals(ParcelStatus.IN_TRANSIT,pending.status());
+        assertEquals(parcel.item,pending.item);assertEquals(-1,pending.completedCycle());
+        parcel.status=ParcelStatus.RETURNED;parcel.completedCycle=5;parcel.returnFacility=garage;
+        var arrived=CityLifeCodec.decode(CityLifeCodec.encode(state)).parcel(parcel.id());
+        assertEquals(garage,arrived.collectionFacility());assertFalse(arrived.recovering());assertEquals(parcel.item,arrived.item);
+        assertEquals(origin,arrived.origin());assertEquals(destination,arrived.destination());assertEquals(parcel.trip(),arrived.trip());
+        var malformed=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        malformed.getAsJsonArray("parcels").get(0).getAsJsonObject().remove("returnFacility");
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(malformed.toString()));
+        var badGeneration=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        badGeneration.getAsJsonArray("parcels").get(0).getAsJsonObject().getAsJsonObject("recovery").addProperty("generation",0);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badGeneration.toString()));
     }
     @Test void emptyLegacyMigrationIsAnExactStableEmptyState(){
         var state=new CityLifeState();var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));

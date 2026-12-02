@@ -1,0 +1,139 @@
+"""Compare actual full-height modern construction from two independent fresh saves.
+
+Every target chunk, explicit request, frozen plan and decoded creation capture is
+required. The legacy city-only audit and native-noise calibration cannot satisfy
+this gate. Differences are retained and cause a failure, never a waived pass.
+"""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+
+from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, integer, mapping, require
+from verify_modern_smoke import identities
+
+ROOT = Path(__file__).resolve().parents[1]
+HASH_SCOPE = "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
+
+
+def coordinates(value, label):
+    require(type(value) is list and 96 <= len(value) <= 384, label + " is missing or unbounded.")
+    result = []
+    for pair in value:
+        require(type(pair) is list and len(pair) == 2 and all(type(v) is int and -2048 <= v <= 2048 for v in pair), "Invalid modern target coordinate.")
+        result.append(tuple(pair))
+    require(len(set(result)) == len(result), "Modern targets are duplicated.")
+    return result
+
+
+def validate(report, source, seed, direction):
+    require(type(source) is str and re.fullmatch(r"[0-9a-f]{40}", source) is not None, "Exact expected source commit is required.")
+    require(report.get("schema") == 1 and report.get("status") == "passed" and report.get("error") is None
+            and report.get("source_commit") == source, "Modern order run is incomplete, failed or from another source.")
+    require(report.get("screen") == "net.minecraft.client.gui.screens.TitleScreen" and report.get("current_step") == "startup", "Order fixture did not complete normal shutdown.")
+    checks = report.get("checks")
+    require(type(checks) is list and len(checks) <= 200 and all(type(v) is str for v in checks), "Modern order checks are unbounded.")
+    for key in ("verify cold modern generation targets", "finish actual modern construction order evidence",
+                "generation-order server stopped normally", "verify generation-order saved world and released plans", "creation screenshot captured"):
+        require(checks.count(key) == 1, "Required modern order lifecycle check is missing or duplicated: " + key)
+    world = mapping(report.get("world"), "Modern order world")
+    require(world.get("seed") == seed and world.get("countries") == 2 and world.get("country_size") == 1024
+            and world.get("regional_sites_per_country") == 1 and world.get("rail_omissions") == [], "Order fixture world or native geometry differs from its declared scope.")
+    frozen = identities(world.get("identities"), "World identities")
+    order = mapping(report.get("generation_order"), "Actual modern generation order")
+    require(order.get("schema") == 1 and order.get("direction") == direction and order.get("seed") == seed, "Generation order direction/seed is inconsistent.")
+    require(order.get("fresh_at_level_load") is True and order.get("cold_verified") is True and order.get("server_stopped") is True,
+            "Modern order lacks a cold, fresh, independently closed world.")
+    require(type(order.get("world_folder")) is str and order["world_folder"].endswith(f"-order-{seed}-{direction}"), "Unexpected independent modern save identity.")
+    require(identities(order.get("identities"), "Order identities") == frozen, "Frozen physical plans changed during generation.")
+    for key in ("minimum_spawn_distance_chunks", "minimum_player_distance_chunks"):
+        integer(order.get(key), 16, 4096, key)
+    manifest = coordinates(order.get("manifest"), "Modern manifest")
+    require(manifest == sorted(manifest), "The canonical cold manifest is not sorted.")
+    requests = coordinates(order.get("request_order"), "Actual FULL requests")
+    require(requests == (manifest if direction == "forward" else list(reversed(manifest))), "Actual generation did not follow the declared opposite request order.")
+    require(order.get("explicit_full_requests") == len(manifest) and order.get("retained_tickets") == 0, "Modern exploration repeated targets or leaked retention tickets.")
+    require(order.get("hash_scope") == HASH_SCOPE, "Full-height block comparison scope changed.")
+    chunks = mapping(order.get("chunks"), "Generated modern chunks")
+    require(set(chunks) == {f"{x},{z}" for x, z in manifest}, "Modern full-height scan coverage is incomplete.")
+    for (x, z) in manifest:
+        scan = mapping(chunks[f"{x},{z}"], "Actual modern chunk")
+        require(scan.get("chunk") == [x, z] and scan.get("min_y") == -64 and scan.get("max_y") == 319, "Actual modern chunk bounds are inconsistent.")
+        digest(scan.get("sha256"), "Full-height block hash")
+        palette = mapping(scan.get("block_counts"), "Actual native block counts")
+        require(1 <= len(palette) <= 1024 and all(re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", key) for key in palette), "Native block palette is invalid.")
+        require(sum(integer(value, 1, 98_304, "Native block count") for value in palette.values()) == 98_304,
+                "Modern scan does not cover every block at every build height.")
+        require(type(scan.get("infrastructure_reserved")) is bool, "Missing infrastructure scope for actual target.")
+        if scan["infrastructure_reserved"]:
+            require(scan.get("infrastructure_proof") == frozen["facilities"], "Actual infrastructure chunk lacks its production generation receipt.")
+        for key, identity in (("construction_proof", "construction"), ("rail_proof", "rail")):
+            require(scan.get(key) in ("", frozen[identity]), "Actual construction proof belongs to another plan.")
+    facilities = order.get("facilities")
+    require(type(facilities) is list and 2 <= len(facilities) <= 40, "Modern order facility coverage is missing.")
+    require({f.get("country") for f in facilities} == {0, 1} and {"AIRPORT", "RAIL_STATION"} <= {f.get("kind") for f in facilities}, "Modern order lacks physical infrastructure in both countries.")
+    require(all(f.get("complete") is True for f in facilities) and len({f.get("id") for f in facilities}) == len(facilities), "Actual modern facility construction is incomplete or duplicated.")
+    cost = mapping(order.get("planning_cost"), "Observed native planning cost")
+    for prefix, maximum in (("native_city", 100), ("road", 4096)):
+        count = integer(cost.get(prefix + "_sample_coordinates"), 1, maximum, prefix + " sampled coordinates")
+        require(cost.get(prefix + "_base_height_calls") == count * 2, "Native planning repeated or exceeded paired height queries.")
+        integer(cost.get(prefix + "_sample_nanos"), 1, 240_000_000_000, prefix + " planning elapsed time")
+    integer(cost.get("facilities_planned"), len(facilities), 200, "All planned facilities")
+    integer(cost.get("road_vertices"), 1, 131072, "Road vertices")
+    durations = order.get("full_request_nanos")
+    require(type(durations) is list and len(durations) == len(manifest), "Actual generation costs are missing.")
+    for elapsed in durations: integer(elapsed, 1, 240_000_000_000, "Actual FULL request cost")
+    integer(order.get("elapsed_nanos"), sum(durations), 2_700_000_000_000, "Whole native generation elapsed time")
+    return order
+
+
+def read(evidence, source, seed, direction):
+    evidence = Path(evidence)
+    report = json.loads(_read_file(evidence / "result.json", 64, 4_000_000), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    order = validate(mapping(report, "Modern order report"), source, seed, direction)
+    screenshot = _capture(evidence, mapping(report.get("screenshots"), "Creation captures").get("creation"), "creation")
+    require(screenshot.get("view") == "CountryScreen" and screenshot["width"] >= 960 and screenshot["height"] >= 540, "Missing actual modern world creation UI.")
+    return order
+
+
+def compare(forward, reverse):
+    require(forward["world_folder"] != reverse["world_folder"] and forward["seed"] == reverse["seed"], "Order worlds must be distinct fresh saves for the same seed.")
+    require(forward["manifest"] == reverse["manifest"] and forward["identities"] == reverse["identities"]
+            and forward["facilities"] == reverse["facilities"], "Independent native plans or target manifests differ.")
+    differences = []
+    for key, value in forward["chunks"].items():
+        other = reverse["chunks"][key]
+        if value != other:
+            differences.append({"chunk": key, "forward_sha256": value["sha256"], "reverse_sha256": other["sha256"],
+                                "changed_fields": [field for field in value if value[field] != other.get(field)]})
+    return {"status": "failed" if differences else "passed", "seed": forward["seed"], "identities": forward["identities"],
+            "independent_worlds": [forward["world_folder"], reverse["world_folder"]], "compared_chunks": len(forward["manifest"]),
+            "full_height_blocks_per_world": 98_304 * len(forward["manifest"]), "differences": differences,
+            "costs": {"forward": forward["planning_cost"], "reverse": reverse["planning_cost"]},
+            "slowest_full_request_millis": {"forward": max(forward["full_request_nanos"]) / 1_000_000,
+                                             "reverse": max(reverse["full_request_nanos"]) / 1_000_000}}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--forward", type=Path)
+    parser.add_argument("--reverse", type=Path)
+    parser.add_argument("--expected-source", default=os.environ.get("GITHUB_SHA"))
+    parser.add_argument("--expected-seed", type=int, default=24)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    forward = args.forward or ROOT / f"addon/build/modern-order-{args.expected_seed}-forward/modern-evidence"
+    reverse = args.reverse or ROOT / f"addon/build/modern-order-{args.expected_seed}-reverse/modern-evidence"
+    result = compare(read(forward, args.expected_source, args.expected_seed, "forward"), read(reverse, args.expected_source, args.expected_seed, "reverse"))
+    result["source_commit"] = args.expected_source
+    text = json.dumps(result, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True); args.output.write_text(text, encoding="utf-8")
+    print(text, end="")
+    require(result["status"] == "passed", "Actual modern block content differs between independent generation orders.")
+
+
+if __name__ == "__main__":
+    main()

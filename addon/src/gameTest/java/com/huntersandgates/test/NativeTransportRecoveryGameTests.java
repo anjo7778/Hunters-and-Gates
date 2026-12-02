@@ -43,19 +43,27 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeTransportRecoveryGameTests {
     @GameTest(template = "empty", timeoutTicks = 2200, batch = "huntersgates_native_transport_recovery")
     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
-        var fixture = new Fixture(helper); boolean[] finished = {false}; int[] ticks = {0}, acceptedAt = {-1}; long[] fare = {0};
+        var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
         helper.onEachTick(() -> {
             if (finished[0]) return;
             try {
+                if (!published[0]) {
+                    if (!fixture.entityChunksReady()) {
+                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
+                        return;
+                    }
+                    fixture.publish(helper); published[0] = true;
+                }
                 ticks[0]++;
                 var state = TransportService.state(fixture.level.getServer());
                 if (ticks[0] == 20) {
                     helper.assertTrue(VehicleRecoveryService.nearby(fixture.owner.player).stream().anyMatch(v -> v.id().equals(fixture.vehicle)),
-                            "The roadside command discovers the actual nearby registered automobile without spawning a view");
+                            "The roadside command discovers the actual nearby registered automobile without spawning a view: " + fixture.visibility());
                     var quote = VehicleRecoveryService.quote(fixture.owner.player, fixture.vehicle, fixture.garage.id());
                     helper.assertTrue(quote.available() && quote.seconds() < 90, "The real completed road and parking entrance offer a bounded recovery: " + quote.message());
                     fare[0] = quote.fare(); int loaded = fixture.level.getChunkSource().getLoadedChunksCount();
-                    String command = "huntertransport recover confirm " + fixture.vehicle + " " + fixture.garage.id() + " " + quote.fare();
+                    String command = "huntertransport recover confirm " + fixture.vehicle + " "
+                            + com.mojang.brigadier.arguments.StringArgumentType.escapeIfRequired(fixture.garage.id()) + " " + quote.fare();
                     fixture.level.getServer().getCommands().getDispatcher().execute(command, fixture.intruder.player.createCommandSourceStack());
                     helper.assertTrue(PlayerGuildFunds.balance(fixture.intruder.player) == 10_000 && state.vehicle(fixture.vehicle).status() == VehicleStatus.PARKED,
                             "A forged command cannot charge an unrelated account or recover another owner's vehicle");
@@ -135,15 +143,16 @@ public final class NativeTransportRecoveryGameTests {
         });
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final NativeSocietyCityLifeGameTests.Fixture society; final TestHunters owner, intruder; final ServerLevel level;
-        final InfrastructurePlan.Facility garage; final UUID vehicle = UUID.randomUUID(), entity = UUID.randomUUID(), guest = UUID.randomUUID();
-        final AutomobileEntity original; final CompoundTag originalData; final Set<Long> chunks; final Map<ServerLevel, Object> roads; final Object previousRoads;
-        final ItemStack cargo; final String closedCell; final AABB pickupBox, destinationBox;
+        final InfrastructurePlan.Facility garage; final UUID vehicle = UUID.randomUUID(), entity = UUID.randomUUID(), guest;
+        AutomobileEntity original; CompoundTag originalData; final Set<Long> chunks; final Map<ServerLevel, Object> roads; final Object previousRoads;
+        final ItemStack cargo; final String closedCell; final AABB pickupBox, destinationBox; final Vec3 pickup;
         boolean closed;
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper) throws Exception {
             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false); level = society.level;
             owner = TestHunters.unawakened(helper); intruder = TestHunters.unawakened(helper); society.registerPlayer(owner.player); society.registerPlayer(intruder.player);
+            guest = intruder.player.getUUID();
             owner.state().golds = 10_000; intruder.state().golds = 10_000;
             var f = RoadFurnitureGameTests.fixture(23, 805376, 800000);
             garage = f.infrastructure().facilities().stream().filter(facility -> facility.kind() == FacilityKind.PARKING).findFirst().orElseThrow();
@@ -175,17 +184,36 @@ public final class NativeTransportRecoveryGameTests {
             var field = RoadConstructionServer.class.getDeclaredField("ACTIVE"); field.setAccessible(true); roads = (Map<ServerLevel, Object>) field.get(null);
             var active = Class.forName(RoadConstructionServer.class.getName() + "$Active").getDeclaredConstructor(RoadConstructionPlan.class, RoadConstructionSavedData.class, RoadConstructionServer.Diagnostics.class); active.setAccessible(true);
             previousRoads = roads.put(level, active.newInstance(f.road(), roadData, new RoadConstructionServer.Diagnostics(true, 0, 0)));
-            Vec3 pickup = new Vec3(junction.x() + .5, f.road().surface(junction.x(), junction.z()).orElseThrow().surfaceY(), junction.z() + .5);
+            pickup = new Vec3(junction.x() + .5, f.road().surface(junction.x(), junction.z()).orElseThrow().surfaceY(), junction.z() + .5);
             owner.player.setPos(pickup.add(4, 0, 0)); intruder.player.setPos(pickup.add(5, 0, 0));
-            original = AutomobilityAdapter.create(level, entity, "huntersgates:delivery_van", pickup, 0, false);
-            original.setRearAttachment(RearAttachmentType.CHEST); cargo = new ItemStack(Items.DIAMOND, 7); cargo.set(DataComponents.CUSTOM_NAME, Component.literal("Serialized recovery cargo"));
+            cargo = new ItemStack(Items.DIAMOND, 7); cargo.set(DataComponents.CUSTOM_NAME, Component.literal("Serialized recovery cargo"));
+            pickupBox = new AABB(pickup, pickup).inflate(24); destinationBox = new AABB(Vec3.atCenterOf(garage.entrance()), Vec3.atCenterOf(garage.entrance())).inflate(32);
+        }
+        boolean entityChunksReady() {
+            return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)
+                    && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));
+        }
+        void publish(GameTestHelper helper) {
+            publish(helper, "huntersgates:delivery_van", new Actor(ActorKind.PLAYER, owner.player.getUUID()));
+        }
+        void publish(GameTestHelper helper, String model, Actor account) {
+            helper.assertTrue(original == null && entityChunksReady(), "Publish only after actual native entity-chunk readiness");
+            original = AutomobilityAdapter.create(level, entity, model, pickup, 0, false);
+            original.setRearAttachment(RearAttachmentType.CHEST);
             ((Container) original.getRearAttachment()).setItem(0, cargo.copy());
             original.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicle); original.getPersistentData().putLong("huntersgates_generation", 1);
             originalData = AutomobilityAdapter.capture(original);
-            TransportService.state(level.getServer()).registerVehicle(new Vehicle(vehicle, new Actor(ActorKind.PLAYER, owner.player.getUUID()), "huntersgates:delivery_van", garage.id(),
+            TransportService.state(level.getServer()).registerVehicle(new Vehicle(vehicle, account, model, garage.id(),
                     VehicleStatus.PARKED, entity, null, null, -1, 2400, true, Set.of(guest), 1234, 47, originalData.toString()));
             helper.assertTrue(level.addFreshEntity(original), "The exact registered native cargo van joins the live fixture world");
-            pickupBox = new AABB(pickup, pickup).inflate(24); destinationBox = new AABB(Vec3.atCenterOf(garage.entrance()), Vec3.atCenterOf(garage.entrance())).inflate(32);
+            helper.assertTrue(level.getEntity(entity) == original, "Ready native publication makes precisely the registered body visible: " + visibility());
+        }
+        String visibility() {
+            var v = TransportService.state(level.getServer()).vehicle(vehicle);
+            return "body=" + level.getEntity(entity) + " originalRemoved=" + (original != null && original.isRemoved())
+                    + " ready=" + entityChunksReady() + " status=" + (v == null ? null : v.status())
+                    + " managed=" + (v != null && VehicleOwnershipService.mayManage(owner.player, v))
+                    + " owner=" + owner.player.position() + " pickup=" + pickup + " native=" + (original == null ? null : original.position());
         }
         void assertCargo(GameTestHelper helper, AutomobileEntity body) {
             helper.assertTrue(body != null && body.getUUID().equals(entity) && body.getRearAttachment() instanceof Container,

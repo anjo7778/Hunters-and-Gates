@@ -17,12 +17,12 @@ import org.mtr.core.tool.Vector;
 
 /** Frozen native curves and matching construction reservation, established before any city feature runs. */
 public final class RailInfrastructurePlan {
-    public static final String POLICY = "elevated_native_rail_v2";
+    public static final String POLICY = "elevated_native_rail_v5_graded_clearance";
     public static final int HEIGHT = 13, RADIUS = 16, SUPPORT_DEPTH = 272, MAX_RAILS = 131072, MAX_LINKS = 1024;
     public record Stop(String id, InfrastructurePlan.Facility facility, Position inside, Position entrance, Rail track, boolean depot) {
         public BlockPos boarding() {
             if(track.getTransportMode()==TransportMode.BOAT)return WaterwayPlan.dock(facility).boarding();
-            if(track.getTransportMode()==TransportMode.AIRPLANE)return new BlockPos((int)entrance.getX()-2,(int)inside.getY()+3,(int)inside.getZ()-3);
+            if(track.getTransportMode()==TransportMode.AIRPLANE)return new BlockPos((int)entrance.getX()-2*Long.signum(entrance.getX()-inside.getX()),(int)inside.getY()+3,(int)inside.getZ()-3);
             long x = (inside.getX() + entrance.getX()) / 2, z = (inside.getZ() + entrance.getZ()) / 2;
             return new BlockPos((int)x + (inside.getZ() != entrance.getZ() ? 3 : 0), (int)inside.getY() + 1,
                     (int)z + (inside.getX() != entrance.getX() ? 3 : 0));
@@ -39,11 +39,17 @@ public final class RailInfrastructurePlan {
     private final Map<Long,List<Track>> chunks;
     private final Map<String,Stop> byId;
     private final WaterwayPlan waterways;
+    private final AirApproachPlan airspace;
+    private final RoadConstructionPlan roads;
     private RailInfrastructurePlan(String fingerprint, List<Stop> stops, List<Link> links, List<String> omissions, Map<String,Track> tracks) {
-        this(fingerprint,stops,links,omissions,tracks,null);
+        this(fingerprint,stops,links,omissions,tracks,null,AirApproachPlan.empty());
     }
-    private RailInfrastructurePlan(String fingerprint, List<Stop> stops, List<Link> links, List<String> omissions, Map<String,Track> tracks,WaterwayPlan waterways) {
-        this.fingerprint=fingerprint; this.stops=List.copyOf(stops); this.links=List.copyOf(links); this.omissions=List.copyOf(omissions); this.tracks=Map.copyOf(tracks);this.waterways=waterways;
+    private RailInfrastructurePlan(String fingerprint, List<Stop> stops, List<Link> links, List<String> omissions, Map<String,Track> tracks,WaterwayPlan waterways,AirApproachPlan airspace) {
+        this(fingerprint,stops,links,omissions,tracks,waterways,airspace,null);
+    }
+    private RailInfrastructurePlan(String fingerprint, List<Stop> stops, List<Link> links, List<String> omissions, Map<String,Track> tracks,WaterwayPlan waterways,AirApproachPlan airspace,RoadConstructionPlan roads) {
+        this.fingerprint=fingerprint; this.stops=List.copyOf(stops); this.links=List.copyOf(links); this.omissions=List.copyOf(omissions); this.tracks=Map.copyOf(tracks);this.waterways=waterways;this.airspace=airspace;
+        this.roads=roads;
         Map<String,Stop> stopMap=new HashMap<>(); stops.forEach(s->stopMap.put(s.id(),s)); byId=Map.copyOf(stopMap);
         Map<Long,List<Track>> index = new HashMap<>();
         for (Track track:tracks.values()) {
@@ -59,10 +65,17 @@ public final class RailInfrastructurePlan {
     public List<String> waterwayExclusions(){return waterways==null?List.of():waterways.exclusions();}
     public Optional<Stop> stop(String id){return Optional.ofNullable(byId.get(id));}
     public List<Track> atChunk(int x,int z){return chunks.getOrDefault(ChunkPos.asLong(x,z),List.of());}
-    public boolean reservesChunk(int x,int z){return chunks.containsKey(ChunkPos.asLong(x,z)) || stops.stream().anyMatch(s->s.facility.footprint().intersectsChunk(x,z));}
+    public boolean reservesChunk(int x,int z){return airspace.reservesChunk(x,z)||chunks.containsKey(ChunkPos.asLong(x,z)) || stops.stream().anyMatch(s->s.facility.footprint().intersectsChunk(x,z));}
+    public Optional<AirApproachPlan.Range> airColumn(int x,int z){return airspace.column(x,z);}
+    public List<String> nativeFlightPaths(){return airspace.nativePaths();}
     public boolean reserved(int x,int y,int z){
+        var air=airspace.column(x,z);if(air.isPresent()&&y>=air.get().minY()&&y<=air.get().maxY())return true;
+        boolean road=roads!=null&&roads.surface(x,z).isPresent();
         for (Track track:atChunk(x>>4,z>>4)) for(Vector p:track.samples){
             var mode=track.rail.getTransportMode();int radius=mode==TransportMode.AIRPLANE?19:10,below=mode==TransportMode.TRAIN?SUPPORT_DEPTH:4,above=mode==TransportMode.AIRPLANE?18:7;
+            // A crossing retains its overhead deck/beam, while the road owns
+            // its full clear column (including junction aprons and shoulders).
+            if(mode==TransportMode.TRAIN&&road)below=2;
             if(Math.abs(p.x()-x-.5)<=radius&&Math.abs(p.z()-z-.5)<=radius&&y>=Math.floor(p.y())-below&&y<=Math.ceil(p.y())+above)return true;
         }
         return false;
@@ -75,7 +88,16 @@ public final class RailInfrastructurePlan {
         boolean support=best>=7.5&&best<=8.5&&crossSection;
         boolean beam=best>3.5&&best<=8.5&&crossSection;
         if(best>3.5&&!beam)return Optional.empty();
-        return Optional.of(new Column((int)Math.floor(near.y()),(int)Math.round(best),support,beam));
+        int y=(int)Math.floor(near.y());
+        var road=roads==null?null:roads.surface(x,z).orElse(null);
+        if(road!=null){
+            if(y-2<=road.floorY()+RoadConstructionPlan.CLEARANCE+2)
+                throw new IllegalStateException("Elevated railway infringes frozen road clearance at "+x+","+z+": rail="+y+", road="+road.floorY());
+            // The regular crossbeam bridges this road. Never grow its pier
+            // down through a perpendicular lane or a paved turning apron.
+            support=false;
+        }
+        return Optional.of(new Column(y,(int)Math.round(best),support,beam));
     }
     public OptionalInt waterColumn(int x,int z){
         for(var track:atChunk(x>>4,z>>4))if(track.rail.getTransportMode()==TransportMode.BOAT)for(var p:track.samples)
@@ -106,23 +128,28 @@ public final class RailInfrastructurePlan {
         for(Stop[] pair:pairs){Stop a=pair[0],b=pair[1];String id="mtr/"+UUID.nameUUIDFromBytes((a.id()+">"+b.id()).getBytes(StandardCharsets.UTF_8));
             var path=router.route(new Point((int)a.entrance.getX(),(int)a.entrance.getZ()),new Point((int)b.entrance.getX(),(int)b.entrance.getZ())).orElse(null);
             if(path==null){omissions.add(id+":disconnected_road_reservation");continue;}
-            try{List<Rail> rails=RailCurvePlanner.fit(path,facilities,a,b);for(Rail rail:rails)put(tracks,rail);
+            try{List<Rail> rails=RailCurvePlanner.fit(path,road,facilities,a,b);for(Rail rail:rails)put(tracks,rail);
                 links.add(new Link(id,a.id(),b.id(),Math.max(1,path.distance()),rails.stream().map(Rail::getHexId).toList()));
             }catch(IllegalArgumentException rejected){omissions.add(id+":"+rejected.getMessage());}
         }
-        List<Stop> airports=new ArrayList<>();
+        List<Stop> airports=new ArrayList<>();List<AirportGeometry.Layout> airportLayouts=new ArrayList<>();
         for(var f:facilities.facilities())if(f.kind()==FacilityKind.AIRPORT){
-            int x=f.footprint().minX(),z=f.footprint().minZ()+64,y=f.groundY()+1;
-            Position sidingStart=new Position(x+2,y,z),sidingEnd=new Position(x+34,y,z),gateStart=new Position(x+36,y,z),gateEnd=new Position(x+68,y,z),runwayEnd=new Position(f.footprint().maxX()-7,y,z);
+            int preferred=AirportGeometry.preferredDirection(f,facilities);AirportGeometry.Layout layout=null;List<String> rejected=new ArrayList<>();
+            for(int direction:new int[]{preferred,-preferred}){
+                var candidate=AirportGeometry.layout(f,direction);var conflicts=AirApproachPlan.conflicts(candidate,facilities,tracks.values(),road);
+                if(conflicts.isEmpty()){layout=candidate;break;}rejected.add(direction+":"+conflicts);
+            }
+            if(layout==null){omissions.add(f.id()+":no_clear_native_airport_approach:"+rejected);continue;}
+            Position sidingStart=layout.sidingStart(),sidingEnd=layout.sidingEnd(),gateStart=layout.gateStart(),gateEnd=layout.gateEnd();
             Rail siding=MtrNativeAdapter.straight(sidingStart,sidingEnd,TransportMode.AIRPLANE,false,true),gate=MtrNativeAdapter.straight(gateStart,gateEnd,TransportMode.AIRPLANE,true,false);
-            Stop stop=new Stop(f.id(),f,gateStart,gateEnd,gate,false);airports.add(stop);stops.add(stop);
+            Stop stop=new Stop(f.id(),f,gateStart,gateEnd,gate,false);airports.add(stop);stops.add(stop);airportLayouts.add(layout);
             stops.add(new Stop("depot/"+f.id(),f,sidingStart,sidingEnd,siding,true));put(tracks,siding);put(tracks,gate);
-            put(tracks,MtrNativeAdapter.straight(sidingEnd,gateStart,TransportMode.AIRPLANE,false,false));
-            put(tracks,MtrNativeAdapter.rail(gateEnd,Angle.E,runwayEnd,Angle.W,TransportMode.AIRPLANE,false,false,true));
+            put(tracks,MtrNativeAdapter.straight(sidingEnd,gateStart,TransportMode.AIRPLANE,false,false));put(tracks,layout.runway());
         }
         airports.sort(Comparator.comparing(Stop::id));
         for(int i=1;i<airports.size();i++){var a=airports.get(i-1);var b=airports.get(i);String id="mtr/"+UUID.nameUUIDFromBytes(("flight:"+a.id()+">"+b.id()).getBytes(StandardCharsets.UTF_8));
             links.add(new Link(id,a.id(),b.id(),Math.max(1,a.entrance.manhattanDistance(b.entrance)),List.of()));}
+        AirApproachPlan airspace=AirApproachPlan.create(airportLayouts,links);
         Set<String> ports=new TreeSet<>();waterways.connections().forEach(c->{ports.add(c.from());ports.add(c.to());});
         for(String id:ports){var f=facilities.facilities().stream().filter(p->p.id().equals(id)).findFirst().orElseThrow();var dock=WaterwayPlan.dock(f);var nativeRails=dock.rails();
             stops.add(new Stop(f.id(),f,dock.platformStart(),dock.platformEnd(),nativeRails.get(2),false));
@@ -131,8 +158,8 @@ public final class RailInfrastructurePlan {
         for(var connection:waterways.connections()){connection.rails().forEach(r->put(tracks,r));String id="mtr/"+UUID.nameUUIDFromBytes(("ferry:"+connection.from()+">"+connection.to()).getBytes(StandardCharsets.UTF_8));
             links.add(new Link(id,connection.from(),connection.to(),connection.distance(),connection.rails().stream().map(Rail::getHexId).toList()));}
         stops.sort(Comparator.comparing(Stop::id));
-        String canonical=POLICY+"\n"+road.fingerprint()+"\n"+facilities.fingerprint()+"\n"+waterways.fingerprint()+"\n"+links+"\n"+omissions+"\n"+String.join(",",tracks.keySet());
-        try{return new RailInfrastructurePlan(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))),stops,links,omissions,tracks,waterways);}
+        String canonical=POLICY+"\n"+road.fingerprint()+"\n"+facilities.fingerprint()+"\n"+waterways.fingerprint()+"\n"+links+"\n"+omissions+"\n"+String.join(",",tracks.keySet())+"\n"+airspace.nativePaths();
+        try{return new RailInfrastructurePlan(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))),stops,links,omissions,tracks,waterways,airspace,road);}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }
     private static void put(Map<String,Track> tracks,Rail rail){

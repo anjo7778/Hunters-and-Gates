@@ -41,7 +41,7 @@ public final class PrivateAircraftService {
     public static boolean supports(String model, InfrastructurePlan.Facility facility) {
         return supported(model) && (facility.kind() == FacilityKind.AIRPORT
                 || model.equals(SimplePlanesAdapter.PLANE) && facility.kind() == FacilityKind.HANGAR
-                || model.equals(SimplePlanesAdapter.HELICOPTER) && facility.kind() == FacilityKind.HELIPAD);
+                || model.equals(SimplePlanesAdapter.HELICOPTER) && (facility.kind() == FacilityKind.HELIPAD || facility.kind() == FacilityKind.ISLAND_ESTATE));
     }
     public static List<InfrastructurePlan.Facility> facilities(ServerPlayer player, String model) {
         CountryServer.requireThread(player.server); var plan = InfrastructureServer.planFor(player.serverLevel()).orElse(null);
@@ -53,6 +53,7 @@ public final class PrivateAircraftService {
     public static Vec3 collectionPosition(InfrastructurePlan.Facility facility) {
         var box = facility.footprint();
         if (facility.kind() == FacilityKind.AIRPORT) return new Vec3(box.minX() + 112.5, facility.groundY() + 1, box.minZ() + 24.5);
+        if (facility.kind() == FacilityKind.ISLAND_ESTATE) return new Vec3(box.minX()+32.5,facility.groundY()+1,box.minZ()+50.5);
         return new Vec3((box.minX() + box.maxX() + 1) / 2.0, facility.groundY() + 1, (box.minZ() + box.maxZ() + 1) / 2.0);
     }
     public static float collectionYaw(InfrastructurePlan.Facility facility) { return facility.kind() == FacilityKind.AIRPORT ? -90 : facility.facing().toYRot(); }
@@ -124,8 +125,8 @@ public final class PrivateAircraftService {
                 || facility == null || !supports(vehicle.model(), facility) || !mayUseFacility(player, facility)
                 || vehicle.renter() != null && !facilityId.equals(vehicle.garage())) return fail("Store an owned or rented aircraft at an authorized compatible air facility.");
         Entity raw = level.getEntity(vehicle.entityId());
-        if (!(raw instanceof PlaneEntity plane) || !current(level, plane, vehicle) || player.distanceToSqr(plane) > 16 * 16
-                || !plane.getPassengers().isEmpty() || !plane.onGround() || plane.getThrottle() != 0 || plane.getDeltaMovement().lengthSqr() > .0025
+        if (!(raw instanceof PlaneEntity plane) || !current(level, plane, vehicle) || player.distanceToSqr(plane) > 16 * 16 && !atFacility(player, facility)
+                || !plane.getPassengers().isEmpty() || !SimplePlanesAdapter.stoppedOnGround(plane)
                 || plane.position().distanceToSqr(collectionPosition(facility)) > 12 * 12)
             return fail("Land at the collection apron, stop the native engine and let every passenger leave before storage.");
         String nativeData = SimplePlanesAdapter.capture(plane).toString();

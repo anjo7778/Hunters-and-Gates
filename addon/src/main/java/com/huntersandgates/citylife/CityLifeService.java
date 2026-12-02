@@ -53,6 +53,94 @@ public final class CityLifeService {
     private static boolean knownView(ServerLevel level,UUID identity){
         return ((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections().isLoaded(identity);
     }
+    /** Native transit asks for the existing person, then supplies its own real seat and boarding check. */
+    public static Villager prepareTransitPassenger(ServerLevel level,UUID civilianId,UUID tripId,BlockPos boarding){
+        var city=state(level.getServer());var person=city==null?null:city.civilian(civilianId);
+        var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
+        var ticket=transport==null?null:transport.trip(tripId);
+        var route=ticket==null?null:transport.route(ticket.currentRoute());
+        if(!level.dimension().equals(Level.OVERWORLD)||person==null||person.health<=0||city.density()==0
+                ||!tripId.equals(person.trip)||ticket==null||ticket.terminal()||route==null
+                ||ticket.actor().kind()!=com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN
+                ||!ticket.actor().id().equals(civilianId)||boarding==null||!level.hasChunkAt(boarding))return null;
+        Entity existing=level.getEntity(civilianId);
+        if(existing==null){
+            if(knownView(level,civilianId))return null;
+            var origin=InfrastructureServer.facility(level,route.origin()).orElse(null);
+            BlockPos at=person.position==null?origin==null?null:origin.entrance():new BlockPos(person.position.x(),person.position.y(),person.position.z());
+            var active=MATERIALIZED.computeIfAbsent(level.getServer(),ignored->new java.util.LinkedHashSet<>());
+            active.removeIf(id->!knownView(level,id));
+            if(at==null||active.size()>=city.density()||!HunterCityTravel.nearPlayer(level,Vec3.atBottomCenterOf(at),96))return null;
+            if(!safeSpawn(level,at,null)){Vec3 safe=HunterCityTravel.safeExit(level,Vec3.atBottomCenterOf(at));at=safe==null?null:BlockPos.containing(safe);}
+            if(at==null)return null;
+            existing=createView(level,person,at,tripId);
+        }
+        if(!(existing instanceof Villager body)||!existing.isAlive()||!existing.getPersistentData().getBoolean(CIVILIAN_TAG)
+                ||!validPassenger(level,existing,person))return null;
+        person.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
+        person.health=Math.clamp((int)Math.ceil(body.getHealth()),1,20);
+        MATERIALIZED.computeIfAbsent(level.getServer(),ignored->new java.util.LinkedHashSet<>()).add(civilianId);
+        if(!body.isPassenger())HunterCityTravel.navigateTransit(level,body,boarding);
+        city.changed();SocietyServices.changed(level.getServer());return body;
+    }
+    public static Villager transitBody(ServerLevel level,UUID civilianId){
+        Entity body=level.getEntity(civilianId);
+        return body instanceof Villager villager&&body.isAlive()&&body.getPersistentData().getBoolean(CIVILIAN_TAG)?villager:null;
+    }
+    /** A failed physical service leaves the original person at its safe local
+     * exit. A later ticket starts from that scene, with no completed arrival. */
+    public static void interruptedTransit(ServerLevel level,UUID civilianId,UUID tripId,Vec3 position){
+        var city=state(level.getServer());var person=city==null?null:city.civilian(civilianId);
+        var ticket=com.huntersandgates.transport.service.TransportService.trip(level.getServer(),tripId);
+        if(person==null||!tripId.equals(person.trip)||ticket==null||!ticket.terminal()
+                ||ticket.actor().kind()!=com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN
+                ||!ticket.actor().id().equals(civilianId))return;
+        var body=transitBody(level,civilianId);
+        if(position==null)position=body!=null?body.position():person.position==null?null:
+                new Vec3(person.position.x()+.5,person.position.y(),person.position.z()+.5);
+        if(body!=null){body.stopRiding();body.setNoAi(false);body.getNavigation().stop();
+            body.getPersistentData().remove(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG);
+            person.health=Math.clamp((int)Math.ceil(body.getHealth()),0,20);}
+        if(position!=null){
+            var nearby=nearestTransitEntrance(level,position);if(nearby!=null)person.location=nearby.id();
+            person.position=new Position((int)Math.floor(position.x),(int)Math.floor(position.y),(int)Math.floor(position.z));
+        }
+        person.trip=null;person.lastRoutineSlot=-1;person.nextTravelTick=safeAdd(level.getGameTime(),200);
+        city.changed();SocietyServices.changed(level.getServer());
+    }
+    static InfrastructurePlan.Facility nearestTransitEntrance(ServerLevel level,Vec3 position){
+        var plan=InfrastructureServer.planFor(level).orElse(null);if(plan==null)return null;
+        return plan.facilities().stream().filter(f->InfrastructureServer.isReady(level,f.id()))
+                .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->position.distanceToSqr(Vec3.atBottomCenterOf(f.entrance())))
+                        .thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
+    }
+    /** The native transit registry supplies its actual car pose. Only the view
+     * is retired at distance; the civilian, wallet and native rider survive. */
+    public static Villager nativeTransitPosition(ServerLevel level,UUID civilianId,UUID tripId,Vec3 position,boolean observed,boolean arrived){
+        var city=state(level.getServer());var person=city==null?null:city.civilian(civilianId);
+        var transport=com.huntersandgates.transport.service.TransportService.state(level.getServer());
+        var ticket=transport==null?null:transport.trip(tripId);
+        if(person==null||person.health<=0||!tripId.equals(person.trip)||ticket==null
+                ||ticket.actor().kind()!=com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN
+                ||!ticket.actor().id().equals(civilianId)||ticket.terminal()&&!arrived)return null;
+        Villager body=transitBody(level,civilianId);
+        if(!arrived&&(!observed||city.density()==0)){
+            if(body!=null){com.huntersandgates.transport.service.MtrNpcPassengers.restore(body);discardView(level.getServer(),person);body=null;}
+        }else if(body==null&&observed){
+            var active=MATERIALIZED.computeIfAbsent(level.getServer(),ignored->new java.util.LinkedHashSet<>());
+            active.removeIf(id->!knownView(level,id));
+            if(active.size()<city.density()&&!knownView(level,civilianId)&&level.hasChunkAt(BlockPos.containing(position))
+                    &&level.noCollision(new AABB(position.x-.3,position.y,position.z-.3,position.x+.3,position.y+1.95,position.z+.3)))
+                body=createView(level,person,BlockPos.containing(position),tripId);
+        }
+        if(body!=null){
+            person.health=Math.clamp((int)Math.ceil(body.getHealth()),1,20);
+            MATERIALIZED.computeIfAbsent(level.getServer(),ignored->new java.util.LinkedHashSet<>()).add(civilianId);
+            if(arrived&&ticket.terminal())body.getPersistentData().remove(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG);
+        }
+        person.position=new Position((int)Math.floor(position.x),(int)Math.floor(position.y),(int)Math.floor(position.z));
+        city.changed();SocietyServices.changed(level.getServer());return body;
+    }
     /** Visible waiting and boarding cannot be bypassed by a distant-cycle completion. */
     public static boolean mayAdvanceOffscreen(MinecraftServer server,UUID tripId){
         var transport=com.huntersandgates.transport.service.TransportService.state(server);
@@ -232,7 +320,15 @@ public final class CityLifeService {
             var ticket=com.huntersandgates.transport.service.TransportService.trip(server,person.trip);
             if(walkPhysical(level,traveler,person))return;
             if(!ticket.materialized()){
-                var origin=plan.facility(ticket.origin()).orElse(null);
+                var service=com.huntersandgates.transport.service.TransportService.state(server).route(ticket.currentRoute());
+                if(service!=null&&net.neoforged.fml.ModList.get().isLoaded("mtr")
+                        &&com.huntersandgates.transport.service.MtrJourneyServer.nativeMode(service.mode())){
+                    var network=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElse(null);
+                    var stop=network==null?null:network.stop(service.origin()).orElse(null);
+                    if(stop!=null)HunterCityTravel.navigateTransit(level,traveler,stop.boarding());
+                    return;
+                }
+                var origin=service==null?null:plan.facility(service.origin()).orElse(null);
                 if(origin!=null&&level.hasChunkAt(origin.entrance())){
                     Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
                     if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
@@ -241,9 +337,20 @@ public final class CityLifeService {
             }
             return;
         }
+        // A visible responder is already at a real scene. The remote station
+        // may unload after the worker leaves; it does not own the scene's view.
+        if(person.trip==null&&state.density>0&&existing instanceof Villager responder&&responder.isAlive()
+                &&level.hasChunkAt(responder.blockPosition())&&HunterCityTravel.nearPlayer(level,responder.position(),64)
+                &&CityDisasterService.physicalResponse(level,state,person,responder)){
+            active.add(person.id);
+            person.position=new Position(responder.getBlockX(),responder.getBlockY(),responder.getBlockZ());
+            person.health=Math.clamp((int)Math.ceil(responder.getHealth()),1,20);
+            return;
+        }
         if (location == null || person.trip != null || state.density == 0) { discardView(server, person); return; }
         BlockPos destination = location.entrance();
-        boolean nearby = level.players().stream().anyMatch(p -> !p.isSpectator() && p.distanceToSqr(Vec3.atCenterOf(destination)) <= 64 * 64);
+        Vec3 actualPosition=existing==null?Vec3.atCenterOf(destination):existing.position();
+        boolean nearby = level.players().stream().anyMatch(p -> !p.isSpectator() && p.distanceToSqr(actualPosition) <= 64 * 64);
         if (!nearby || !level.hasChunkAt(destination)) { discardView(server, person); return; }
         if (existing instanceof Villager villager) {
             active.add(person.id);
@@ -278,6 +385,7 @@ public final class CityLifeService {
         if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        if(person!=null&&CityDisasterService.physicalResponse(level,state,person,villager)){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
     }
@@ -423,6 +531,7 @@ public final class CityLifeService {
         CityLifeState state = state(player.server); if (state == null) return true;
         var plan = InfrastructureServer.planFor(player.serverLevel()).orElse(null); if (plan == null) return true;
         var facility = plan.at(position.getX(),position.getY(),position.getZ()).orElse(null); if (facility == null) return true;
+        if(facility.publicPassage(position))return !alterBuilding;
         if(!alterBuilding&&position.equals(facility.terminal()))return true;
         Property property = state.property(facility.id()); if (property == null) return false;
         return alterBuilding ? property.mayManage(player.getUUID()) : property.mayEnter(player.getUUID(),cycle(player.server));
@@ -510,10 +619,14 @@ public final class CityLifeService {
             if (incident.status==IncidentStatus.REPORTED) {
                 incident.shelter=nearest(state,incident.country,incident.city,Set.of("SCHOOL","GOVERNMENT","HOTEL"),"");
                 incident.hospital=nearest(state,incident.country,incident.city,Set.of("HOSPITAL","CLINIC"),"");
-                incident.responder=nearest(state,incident.country,incident.city,Set.of("POLICE","FIRE_STATION"),"");
+                incident.responder=nearest(state,incident.country,incident.city,
+                        incident.kind==IncidentKind.FIRE?Set.of("FIRE_STATION")
+                                :incident.kind==IncidentKind.ROAD_ACCIDENT?Set.of("POLICE"):Set.of("POLICE","FIRE_STATION"),"");
                 if (incident.shelter.isEmpty()||incident.hospital.isEmpty()||incident.responder.isEmpty()) continue;
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>=16
                         &&Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)&&c.routine!=Routine.RESPONDING)
+                        .sorted(Comparator.comparingInt(c->incident.kind==IncidentKind.FIRE&&c.job==Job.FIREFIGHTER
+                                ||incident.kind==IncidentKind.ROAD_ACCIDENT&&c.job==Job.POLICE?0:1))
                         .limit(8).forEach(c->incident.workers.add(c.id));
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>0&&!incident.workers.contains(c.id))
                         .limit(64).forEach(c->incident.affected.add(c.id));
@@ -521,7 +634,9 @@ public final class CityLifeService {
             }
             for(UUID id:incident.workers){Civilian worker=state.civilian(id);if(worker==null||worker.health<=0)continue;
                 if(worker.trip!=null){updateTrip(server,state,worker);if(worker.trip!=null)continue;}
-                worker.routine=Routine.RESPONDING;travel(server,state,worker,Set.of(Job.DOCTOR,Job.NURSE).contains(worker.job)?incident.hospital:incident.shelter);
+                worker.routine=Routine.RESPONDING;travel(server,state,worker,Set.of(Job.DOCTOR,Job.NURSE).contains(worker.job)?incident.hospital
+                        :incident.kind==IncidentKind.FIRE&&worker.job==Job.FIREFIGHTER
+                                ||incident.kind==IncidentKind.ROAD_ACCIDENT&&worker.job==Job.POLICE?incident.responder:incident.shelter);
                 if(worker.trip==null&&worker.destination.isEmpty()){
                     worker.routine=Routine.WORKING;state.payWork(worker.id,cycle);worker.routine=Routine.RESPONDING;
                 }
@@ -539,7 +654,8 @@ public final class CityLifeService {
                     incident.status=IncidentStatus.RESPONDING; incident.changedCycle=cycle;
                 }
             }
-            if (incident.status==IncidentStatus.RESPONDING && (incident.nativeResolved || incident.kind!=IncidentKind.GATE_BREAK && cycle>incident.changedCycle)) {
+            CityDisasterService.advance(server.overworld(),state,incident);
+            if (incident.status==IncidentStatus.RESPONDING && incident.nativeResolved) {
                 incident.status=IncidentStatus.RECOVERY; incident.changedCycle=cycle;
             }
             if (incident.status==IncidentStatus.RECOVERY && cycle>incident.changedCycle) {

@@ -28,6 +28,8 @@ public final class RailInfrastructureGeneration {
         if(chunk.hasData(RailInfrastructureServer.CHUNK_PROOF))throw new IllegalStateException("A partial rail chunk cannot be rebuilt from changed terrain");
         List<Write> writes=new ArrayList<>();BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
         for(int z=chunk.getPos().getMinBlockZ();z<=chunk.getPos().getMaxBlockZ();z++)for(int x=chunk.getPos().getMinBlockX();x<=chunk.getPos().getMaxBlockX();x++){
+            var air=plan.airColumn(x,z);
+            if(air.isPresent())for(int y=Math.max(chunk.getMinBuildHeight(),air.get().minY());y<=Math.min(chunk.getMaxBuildHeight()-1,air.get().maxY());y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState()));
             var water=plan.waterColumn(x,z);
             if(water.isPresent()){
                 int surface=water.getAsInt();
@@ -37,6 +39,8 @@ public final class RailInfrastructureGeneration {
             var column=plan.column(x,z).orElse(null);if(column==null)continue;
             if(column.y()-2<chunk.getMinBuildHeight()||column.y()+8>=chunk.getMaxBuildHeight())throw new IllegalStateException("Native railway has no bounded construction height");
             int low=column.y()-2;
+            // The frozen plan excludes pier legs from every reserved road
+            // column; its crossbeam remains above the full driving clearance.
             if(column.support()){
                 low=column.y()-3;
                 int floor=Math.max(chunk.getMinBuildHeight(),column.y()-RailInfrastructurePlan.SUPPORT_DEPTH);
@@ -60,16 +64,19 @@ public final class RailInfrastructureGeneration {
             for(int along=0;along<=6;along++)for(int side=-2;side<=2;side++){
                 int x=centerX+outward.getStepX()*along+sideX*side,z=centerZ+outward.getStepZ()*along+sideZ*side;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z)continue;
-                writes.add(new Write(new BlockPos(x,f.groundY(),z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
-                for(int up=1;up<=4;up++)writes.add(new Write(new BlockPos(x,f.groundY()+up,z),Blocks.AIR.defaultBlockState()));
-                if(Math.abs(side)==2&&along<5)writes.add(new Write(new BlockPos(x,f.groundY()+1,z),Blocks.IRON_BARS.defaultBlockState()));
+                int dockY=WaterwayPlan.waterLevel(f);
+                writes.add(new Write(new BlockPos(x,dockY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
+                for(int up=1;up<=4;up++)writes.add(new Write(new BlockPos(x,dockY+up,z),Blocks.AIR.defaultBlockState()));
+                if(Math.abs(side)==2&&along<5)writes.add(new Write(new BlockPos(x,dockY+1,z),Blocks.IRON_BARS.defaultBlockState()));
             }
         }
         // The native A320 front doorway is three blocks above its rail, near
         // fourteen blocks in front of the vehicle center. These are real stairs.
         for(var stop:plan.stops())if(!stop.depot()&&stop.track().getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE){
             var f=stop.facility();var b=f.footprint();
-            for(int localZ=33;localZ<=61;localZ++)for(int localX=65;localX<=67;localX++){
+            int direction=Long.signum(stop.entrance().getX()-stop.inside().getX());
+            for(int door:new int[]{38,66})for(int localZ=33;localZ<=61;localZ++)for(int side=-1;side<=1;side++){
+                int localX=direction>0?door+side:b.width()-1-door+side;
                 int x=b.minX()+localX,z=b.minZ()+localZ;if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z)continue;
                 int rise=Math.clamp(localZ-39,0,3),y=f.groundY()+rise;
                 BlockState surface=rise>0&&localZ<=42?Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH):localZ>=43?org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState():Blocks.SMOOTH_STONE.defaultBlockState();

@@ -15,6 +15,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     private Vec3 target;
     private boolean stop = true;
     private long commandUntil;
+    private String stopReason = "no_command";
     public CityAutopilotAttachment(FrontAttachmentType<?> type, AutomobileEntity vehicle) { super(type, vehicle); }
     public void command(Vec3 destination, boolean stop) {
         if (!Double.isFinite(destination.x + destination.y + destination.z) || destination.distanceToSqr(automobile().position()) > 256*256) return;
@@ -25,11 +26,23 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         if (world().isClientSide()) return;
         Vec3 delta = target == null ? Vec3.ZERO : target.subtract(vehicle.position()).multiply(1,0,1);
         boolean blocked = target == null || stop || world().getGameTime() > commandUntil || delta.lengthSqr() < .25;
+        stopReason = blocked ? target == null ? "no_command" : stop ? "commanded_stop"
+                : world().getGameTime() > commandUntil ? "expired_command" : "at_target" : "clear";
         Vec3 forward = vehicle.getLookAngle().multiply(1,0,1).normalize();
         double stoppingDistance = 3 + Math.max(0,vehicle.getHSpeed())*9;
-        for (var hitbox:world().getEntitiesOfClass(HitboxEntity.class, vehicle.getBoundingBox().inflate(1.2,1,1.2)
-                .expandTowards(forward.scale(stoppingDistance)))) {
-            if (!vehicle.isOneOfMyHitboxes(hitbox) && hitbox.automobile() != null) { blocked = true; break; }
+        // Sweep the actual native body, rather than a widened square around the reference point.
+        // The old 1.2m lateral inflation overlapped the opposing lane and deadlocked two safe cars.
+        var bodies = vehicle.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList();
+        if (bodies.isEmpty()) bodies = java.util.List.of(vehicle.getBoundingBox());
+        traffic: for (var body : bodies) {
+            var swept = body.inflate(.12, .1, .12).expandTowards(forward.scale(stoppingDistance));
+            for (var hitbox : world().getEntitiesOfClass(HitboxEntity.class, swept)) {
+                var other = hitbox.automobile();
+                if (!hitbox.isRemoved() && other != null && !other.isRemoved()
+                        && !other.getUUID().equals(vehicle.getUUID()) && !vehicle.isOneOfMyHitboxes(hitbox)) {
+                    blocked = true; stopReason = "vehicle:" + other.getUUID(); break traffic;
+                }
+            }
         }
         if (blocked) { input.braking = vehicle.getHSpeed() > .02; return; }
         float desired = (float)Math.toDegrees(Math.atan2(-delta.x,delta.z));
@@ -41,6 +54,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         // Never request acceleration and braking together: native treats that as a stationary burnout.
         if (input.braking) input.accelerating=false;
     }
+    public String stopReason() { return stopReason; }
     @Override public void tick() { super.tick(); updateTrackedAnimation(target == null || stop ? 2 : 1); }
     @Override public void writeNbt(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putInt("city_driver_schema",1); // Do not persist a stale command; saved trips supply their next local heading.

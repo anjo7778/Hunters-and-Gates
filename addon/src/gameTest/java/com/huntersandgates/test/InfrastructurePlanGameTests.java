@@ -32,7 +32,7 @@ public final class InfrastructurePlanGameTests {
         for(long seed:new long[]{3,9,23}){
             var config=new CountryConfig(2,4096,1);var plan=create(seed,config);
             assertTrue(plan.omissions().isEmpty(),()->"Missing sites "+plan.omissions());
-            assertEquals(136,plan.facilities().size());
+            assertEquals(140,plan.facilities().size());
             var countries=CountryModel.generate(seed,config);var cities=CitySitePlan.of(seed,countries);
             Set<String> ids=new HashSet<>();
             for(var f:plan.facilities()){
@@ -51,7 +51,7 @@ public final class InfrastructurePlanGameTests {
     }
     @GameTest(template="empty",timeoutTicks=200) public static void smallestCountriesStillProvideAllCoreServicesOrExplicitBoundedOmissions(GameTestHelper helper){
         var plan=create(23,new CountryConfig(1,1024,8));
-        assertEquals(243,plan.facilities().size()+plan.omissions().size());
+        assertEquals(252,plan.facilities().size()+plan.omissions().size());
         assertTrue(plan.facilities().size()<=InfrastructurePlan.MAX_FACILITIES);
         for(int city=0;city<9;city++){
             int id=city;var local=plan.facilities().stream().filter(f->f.cityId()==id).toList();
@@ -72,7 +72,7 @@ public final class InfrastructurePlanGameTests {
         assertEquals(expected.fingerprint(),actual.fingerprint());assertEquals(expected.facilities(),actual.facilities());
         helper.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=200) public static void inhabitedCountriesKeepAnAirportHubWithoutInventingCapitalAdmission(GameTestHelper helper){
+    @GameTest(template="empty",timeoutTicks=200) public static void inhabitedCountriesKeepNationalAirportAndDepotWithoutInventingCapitalAdmission(GameTestHelper helper){
         long seed=24;var countries=CountryModel.generate(seed,new CountryConfig(2,4096,1));
         var terrain=CityTerrainSurvey.survey(seed,countries,(x,z)->countries.stream().map(c->c.cities().getFirst())
                 .anyMatch(c->Math.abs(x-c.x())<=2*c.radius()&&Math.abs(z-c.z())<=2*c.radius())
@@ -84,6 +84,8 @@ public final class InfrastructurePlanGameTests {
             var airports=plan.facilities().stream().filter(f->f.countryId()==country.id()&&f.kind()==FacilityKind.AIRPORT).toList();
             assertEquals(1,airports.size());assertEquals(1,airports.getFirst().cityId());
             assertTrue(plan.facilities().stream().anyMatch(f->f.countryId()==country.id()&&f.cityId()==1&&f.kind()==FacilityKind.HANGAR));
+            var depots=plan.facilities().stream().filter(f->f.countryId()==country.id()&&f.kind()==FacilityKind.RAIL_DEPOT).toList();
+            assertEquals(1,depots.size());assertEquals(1,depots.getFirst().cityId());
             assertTrue(plan.facilities().stream().noneMatch(f->f.countryId()==country.id()&&f.cityId()==0));
         }
         var repeated=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads);

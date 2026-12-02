@@ -26,7 +26,7 @@ public final class VehicleRecoveryCommands {
                 .then(Commands.literal("recover").executes(VehicleRecoveryCommands::nearby)
                         .then(Commands.literal("vehicle").then(Commands.argument("vehicle", UuidArgument.uuid()).executes(VehicleRecoveryCommands::quotes)))
                         .then(Commands.literal("confirm").then(Commands.argument("vehicle", UuidArgument.uuid())
-                                .then(Commands.argument("destination", StringArgumentType.word())
+                                .then(Commands.argument("destination", StringArgumentType.string())
                                         .then(Commands.argument("fare", LongArgumentType.longArg(1, TransportState.MAX_MONEY)).executes(VehicleRecoveryCommands::confirm)))))
                         .then(Commands.literal("status").executes(VehicleRecoveryCommands::status))));
     }
@@ -48,7 +48,7 @@ public final class VehicleRecoveryCommands {
             var quote = VehicleRecoveryService.quote(player, id, destination.id());
             if (!quote.available()) { reason = quote.message(); continue; }
             send(player, Component.literal(destination.kind().label() + " · " + destination.address() + " · " + quote.fare() + " gold · about " + quote.seconds() + " seconds ")
-                    .append(button("[Confirm recovery]", "/huntertransport recover confirm " + id + " " + destination.id() + " " + quote.fare())));
+                    .append(button("[Confirm recovery]", "/huntertransport recover confirm " + id + " " + StringArgumentType.escapeIfRequired(destination.id()) + " " + quote.fare())));
             offered++;
         }
         if (offered == 0) send(player, Component.literal(reason));

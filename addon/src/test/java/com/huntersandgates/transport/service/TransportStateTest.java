@@ -134,5 +134,59 @@ final class TransportStateTest {
         assertFalse(s.arriveWalking(new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),t.id(),1));assertTrue(s.arriveWalking(ACTOR,t.id(),1));assertFalse(s.arriveWalking(ACTOR,t.id(),1));
         var next=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),2,"");assertFalse(s.arriveWalking(ACTOR,next.id(),3));
     }
+    @Test void crashedPublicBusRefundsAllUnfinishedFaresAndPreservesTheSameNativeVehicleExactlyOnce(){
+        var s=state();UUID id=UUID.randomUUID(),body=UUID.randomUUID();
+        var owner=new Actor(ActorKind.PUBLIC,UUID.randomUUID());
+        s.registerVehicle(new Vehicle(id,owner,"huntersgates:city_bus","depot",VehicleStatus.STORED,body,null,null,-1,0,true,Set.of(),43,81,""));
+        var one=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a"),s.route("b")),0,"");
+        var player=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var two=s.book(UUID.randomUUID(),player,Purpose.PERSONAL,List.of(s.route("a")),0,"");
+        assertTrue(s.materialize(one.id(),id,0));assertTrue(s.materialize(two.id(),id,0));
+        s.refunds.put(player,TransportState.MAX_MONEY);
+        var unchangedOne=s.trip(one.id());var unchangedVehicle=s.vehicle(id);
+        assertFalse(s.interruptPhysicalPublicService(id,1,"{inventory:original}"));
+        assertEquals(unchangedOne,s.trip(one.id()));assertEquals(unchangedVehicle,s.vehicle(id));assertEquals(0,s.refund(ACTOR));
+        s.refunds.remove(player);
+        assertTrue(s.interruptPhysicalPublicService(id,1,"{inventory:original}"));
+        assertEquals(12,s.refund(ACTOR));assertEquals(5,s.refund(player));assertEquals(0,s.revenue(0));
+        assertEquals(Status.CANCELLED,s.trip(one.id()).status());assertEquals(Status.CANCELLED,s.trip(two.id()).status());
+        assertTrue(s.passengers(id).isEmpty());var saved=s.vehicle(id);
+        assertEquals(body,saved.entityId());assertEquals(owner,saved.owner());assertEquals(43,saved.odometer());assertEquals(81,saved.condition());
+        assertEquals("{inventory:original}",saved.nativeData());assertEquals("depot",saved.garage());assertEquals(VehicleStatus.PARKED,saved.status());
+        assertFalse(s.interruptPhysicalPublicService(id,2,"{inventory:original}"));
+        s.advanceOffscreen(one.id(),100);assertEquals(12,s.refund(ACTOR));assertEquals(0,s.revenue(0));
+    }
+    @Test void privatelyOwnedNpcCrashStopsAtTheSceneWithoutMovingRegistrationOrAwardingArrival(){
+        var s=new TransportState();UUID id=UUID.randomUUID(),body=UUID.randomUUID();
+        var route=new Route("owned/"+id+"/survey","parking","work",Mode.CAR,0,160,0,20,1,ServiceStatus.READY,"physical",List.of());s.register(route);
+        s.registerVehicle(new Vehicle(id,ACTOR,"huntersgates:city_car","parking",VehicleStatus.STORED,body,null,null,-1,1200,true,Set.of(),75,64,"{cargo:original}"));
+        var trip=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(route),0,"");
+        assertTrue(s.reserveOwnedVehicle(ACTOR,trip.id(),id));assertTrue(s.materialize(trip.id(),id,0));s.physicalProgress(trip.id(),8);
+        assertFalse(s.interruptPhysicalPublicService(id,9,"{cargo:original}"));
+        assertTrue(s.interruptPhysicalNpcVehicle(id,9,"{cargo:original,position:scene}"));
+        var stopped=s.vehicle(id);assertEquals(VehicleStatus.PARKED,stopped.status());assertEquals("parking",stopped.garage());
+        assertEquals(body,stopped.entityId());assertEquals(ACTOR,stopped.owner());assertNull(stopped.trip());
+        assertEquals(75,stopped.odometer());assertEquals(64,stopped.condition());assertEquals("{cargo:original,position:scene}",stopped.nativeData());
+        assertEquals(Status.CANCELLED,s.trip(trip.id()).status());assertEquals(0,s.revenue(0));assertTrue(s.passengers(id).isEmpty());
+        assertFalse(s.interruptPhysicalNpcVehicle(id,10,"{cargo:duplicate}"));s.advanceOffscreen(trip.id(),100);
+        assertEquals(stopped,s.vehicle(id));assertEquals(0,s.refund(ACTOR));
+    }
+    @Test void interruptedPublicFreightKeepsExactTicketCargoAndBodyWithoutAnArrival(){
+        var s=new TransportState();UUID id=UUID.randomUUID(),body=UUID.randomUUID(),parcel=UUID.randomUUID();
+        var sender=new Actor(ActorKind.PLAYER,UUID.randomUUID());var owner=new Actor(ActorKind.PUBLIC,UUID.randomUUID());
+        var route=new Route("freight","origin","destination",Mode.FREIGHT_ROAD,0,400,31,40,1,ServiceStatus.READY,"physical",List.of());s.register(route);
+        s.registerVehicle(new Vehicle(id,owner,"huntersgates:delivery_van","origin",VehicleStatus.STORED,body,null,null,-1,0,true,Set.of(),12,80,""));
+        var ticket=s.book(UUID.randomUUID(),sender,Purpose.FREIGHT,List.of(route),0,parcel.toString());
+        assertTrue(s.materialize(ticket.id(),id,0));assertFalse(s.interruptPhysicalPublicService(id,1,"{cargo:original}"));
+        long revision=s.changes;var original=s.trip(ticket.id());var originalBody=s.vehicle(id);s.changes=Long.MAX_VALUE;
+        assertFalse(s.interruptPhysicalPublicFreight(id,1,"{cargo:original}"));
+        assertEquals(original,s.trip(ticket.id()));assertEquals(originalBody,s.vehicle(id));assertEquals(0,s.refund(sender));s.changes=revision;
+        assertTrue(s.interruptPhysicalPublicFreight(id,1,"{cargo:original}"));
+        assertEquals(Status.CANCELLED,s.trip(ticket.id()).status());assertEquals(parcel.toString(),s.trip(ticket.id()).cargo());
+        assertEquals(31,s.refund(sender));assertEquals(0,s.revenue(0));assertEquals(body,s.vehicle(id).entityId());
+        assertEquals(VehicleStatus.PARKED,s.vehicle(id).status());assertEquals("origin",s.vehicle(id).garage());
+        assertFalse(s.interruptPhysicalPublicFreight(id,2,"{cargo:duplicate}"));s.advanceOffscreen(ticket.id(),1000);s.prune(100_000);
+        assertEquals(Status.CANCELLED,s.trip(ticket.id()).status());assertEquals(31,s.refund(sender));
+    }
     private static Vehicle vehicle(UUID id,String model){return new Vehicle(id,new Actor(ActorKind.PLAYER,UUID.randomUUID()),model,"garage",VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,100,true,Set.of(),0,100,model.startsWith("mtr:")?"mtr/1/2":"");}
 }

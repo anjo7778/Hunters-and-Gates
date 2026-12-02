@@ -3,6 +3,7 @@ package com.huntersandgates.city.ui;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import com.huntersandgates.society.network.SocietyNetwork;
 import io.netty.handler.codec.DecoderException;
 import java.util.*;
 import java.util.function.Consumer;
@@ -23,6 +24,7 @@ public final class CityTerminalNetwork {
     public record Snapshot(String facility,String title,String address,Section section,String message,long gold,long revision,int offset,int total,List<Row> rows){public Snapshot{rows=List.copyOf(rows);if(rows.size()>PAGE_SIZE)throw new IllegalArgumentException("Terminal page exceeds its display budget");}}
     private static volatile Consumer<Reply> RECEIVER=ignored->{};
     private static final Map<ServerPlayer,Budget> BUDGET=new WeakHashMap<>();
+    private static final Map<ServerPlayer,Budget> INSTITUTION_BUDGET=new WeakHashMap<>();
     private CityTerminalNetwork(){}
     public static void setReceiver(Consumer<Reply> receiver){RECEIVER=Objects.requireNonNull(receiver);}
     public static void open(ServerPlayer player,String facility){
@@ -37,6 +39,10 @@ public final class CityTerminalNetwork {
             context.reply(new Reply(request.request(),CityTerminalPortal.handle(player,request)));
         });
         registrar.playToClient(Reply.TYPE,Reply.CODEC,(reply,context)->RECEIVER.accept(reply));
+        registrar.playToServer(InstitutionRequest.TYPE,InstitutionRequest.CODEC,(request,context)->{
+            if(!(context.player() instanceof ServerPlayer player)||!INSTITUTION_BUDGET.computeIfAbsent(player,ignored->new Budget()).take(request.action().requestId()))return;
+            context.reply(new SocietyNetwork.Reply(request.action().requestId(),CityInstitutionService.handle(player,request.facility(),request.action())));
+        });
     }
     private static boolean permitted(ServerPlayer player,String id){
         if(!ModernWorldServer.enabled(player.serverLevel()))return false;
@@ -46,6 +52,14 @@ public final class CityTerminalNetwork {
     private static final class Budget{
         long previous=-1,updated=System.nanoTime();double tokens=12;
         boolean take(long request){long now=System.nanoTime();tokens=Math.min(12,tokens+Math.max(0,now-updated)/250_000_000.0);updated=now;if(request<=previous||tokens<1)return false;previous=request;tokens--;return true;}
+    }
+    public record InstitutionRequest(String facility,SocietyNetwork.Request action) implements CustomPacketPayload {
+        public static final Type<InstitutionRequest> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"city_institution_request"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,InstitutionRequest> CODEC=new StreamCodec<>(){
+            public InstitutionRequest decode(RegistryFriendlyByteBuf b){return new InstitutionRequest(b.readUtf(96),SocietyNetwork.Request.CODEC.decode(b));}
+            public void encode(RegistryFriendlyByteBuf b,InstitutionRequest r){b.writeUtf(r.facility(),96);SocietyNetwork.Request.CODEC.encode(b,r.action());}
+        };
+        public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record Request(long request,String facility,Section section,int offset,String verb,String target,String value,long revision)implements CustomPacketPayload{
         public static final Type<Request> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"city_terminal_request"));

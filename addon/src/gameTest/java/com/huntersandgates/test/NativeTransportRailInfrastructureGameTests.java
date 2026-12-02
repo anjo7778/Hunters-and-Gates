@@ -2,6 +2,9 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.roads.RoadConstruction;
+import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.service.*;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -30,10 +33,92 @@ import org.mtr.core.tool.Vector;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportRailInfrastructureGameTests {
+    @GameTest(template="empty",timeoutTicks=400)
+    public static void nativeRailCurvesFollowRoadCrestsBeforeAnyChunkIsPublished(GameTestHelper helper)throws Exception {
+        var vertices=List.of(new RoadConstructionPlan.Vertex(new Point(0,0),144),
+                new RoadConstructionPlan.Vertex(new Point(128,0),168),new RoadConstructionPlan.Vertex(new Point(256,0),144));
+        var snapshot=new RoadConstructionPlan.Snapshot(RoadConstructionPlan.POLICY,"a".repeat(64),"b".repeat(64),"c".repeat(64),
+                new RoadConstructionPlan.SurveyPolicy(RoadConstructionPlan.SURVEY_POLICY,RoadConstructionPlan.MIN_SURVEY_CELL),
+                List.of(),List.of(),List.of(),List.of(),vertices,List.of(new RoadConstructionPlan.Span(0,1),new RoadConstructionPlan.Span(1,2)),"d".repeat(64));
+        var roadConstructor=RoadConstructionPlan.class.getDeclaredConstructor(RoadConstructionPlan.Snapshot.class);roadConstructor.setAccessible(true);
+        var roads=(RoadConstructionPlan)roadConstructor.newInstance(snapshot);
+        var aBox=new InfrastructurePlan.Footprint(-47,-15,0,16);var bBox=new InfrastructurePlan.Footprint(256,-15,303,16);
+        var a=new InfrastructurePlan.Facility("f/0/0/rail_station/0",new SiteKey(0,0),FacilityKind.RAIL_STATION,aBox,71,Direction.EAST,
+                InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.RAIL_STATION,aBox,71));
+        var b=new InfrastructurePlan.Facility("f/1/0/rail_station/0",new SiteKey(1,0),FacilityKind.RAIL_STATION,bBox,71,Direction.WEST,
+                InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.RAIL_STATION,bBox,71));
+        var facilityConstructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);facilityConstructor.setAccessible(true);
+        var facilities=(InfrastructurePlan)facilityConstructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(a,b),List.of(),List.of());
+        var rail=RailInfrastructurePlan.create(roads,facilities);
+        helper.assertTrue(rail.omissions().isEmpty()&&rail.links().size()==1&&rail.links().getFirst().rails().size()>1,
+                "A real native curve must climb the road crest while keeping both stations connected: "+rail.omissions());
+        int checked=0;
+        for(int cx=1;cx<16;cx++)for(int cz=-1;cz<=0;cz++){
+            var position=new ChunkPos(cx,cz);var first=chunk(helper,position,63);var opposite=chunk(helper,position,63);var baseline=chunk(helper,position,63);
+            RoadConstruction.build(baseline,roads);
+            RoadConstruction.build(first,roads);RailInfrastructureGeneration.build(first,rail);
+            RailInfrastructureGeneration.build(opposite,rail);RoadConstruction.build(opposite,roads);
+            for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++)for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++){
+                var road=roads.surface(x,z).orElse(null);if(road==null)continue;
+                if(!road.shoulder())helper.assertTrue(RoadConstruction.traversableColumn(first,x,z,road)&&RoadConstruction.traversableColumn(opposite,x,z,road),
+                        "A native rail curve makes a real driving lane impassable at "+x+","+z);
+                for(int y=road.floorY();y<=road.floorY()+RoadConstructionPlan.CLEARANCE+2;y++){
+                    var at=new BlockPos(x,y,z);checked++;
+                    helper.assertTrue(first.getBlockState(at).equals(baseline.getBlockState(at))&&opposite.getBlockState(at).equals(baseline.getBlockState(at)),
+                            "The admitted native curve changes the road surface, bridge guard or headroom in a construction order: "+at);
+                }
+            }
+        }
+        helper.assertTrue(checked>10000,"The grade regression must inspect the actual long crest and both road lanes");helper.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=400)
+    public static void railwayPiersBridgeCrossingLanesAndTurningApronsInEitherWriterOrder(GameTestHelper helper)throws Exception {
+        var vertices=List.of(new RoadConstructionPlan.Vertex(new Point(8,-32),144),new RoadConstructionPlan.Vertex(new Point(8,0),144),
+                new RoadConstructionPlan.Vertex(new Point(48,0),144),new RoadConstructionPlan.Vertex(new Point(-16,-32),144),
+                new RoadConstructionPlan.Vertex(new Point(-16,32),144));
+        var snapshot=new RoadConstructionPlan.Snapshot(RoadConstructionPlan.POLICY,"a".repeat(64),"b".repeat(64),"c".repeat(64),
+                new RoadConstructionPlan.SurveyPolicy(RoadConstructionPlan.SURVEY_POLICY,RoadConstructionPlan.MIN_SURVEY_CELL),
+                List.of(),List.of(),List.of(),List.of(),vertices,List.of(new RoadConstructionPlan.Span(0,1),new RoadConstructionPlan.Span(1,2),new RoadConstructionPlan.Span(3,4)),"d".repeat(64));
+        var roadConstructor=RoadConstructionPlan.class.getDeclaredConstructor(RoadConstructionPlan.Snapshot.class);roadConstructor.setAccessible(true);
+        var roads=(RoadConstructionPlan)roadConstructor.newInstance(snapshot);
+        var track=MtrNativeAdapter.straight(new Position(-48,84,-2),new Position(64,84,-2),TransportMode.TRAIN,false,false);
+        List<Vector> samples=new ArrayList<>();for(double at=0;at<=track.railMath.getLength();at++)samples.add(track.railMath.getPosition(at,false));
+        Map<String,RailInfrastructurePlan.Track> tracks=Map.of(track.getHexId(),new RailInfrastructurePlan.Track(track,List.copyOf(samples)));
+        var constructor=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class,WaterwayPlan.class,AirApproachPlan.class,RoadConstructionPlan.class);constructor.setAccessible(true);
+        var rail=(RailInfrastructurePlan)constructor.newInstance("e".repeat(64),List.of(),List.of(),List.of(),tracks,null,AirApproachPlan.empty(),roads);
+        var original=(RailInfrastructurePlan)constructor.newInstance("f".repeat(64),List.of(),List.of(),List.of(),tracks,null,AirApproachPlan.empty(),null);
+        int crossings=0,aprons=0,retainedPiers=0;
+        for(int cz=-1;cz<=0;cz++)for(int cx=-2;cx<=3;cx++){
+            var pos=new ChunkPos(cx,cz);var first=chunk(helper,pos,71);var opposite=chunk(helper,pos,71);
+            RoadConstruction.build(first,roads);RailInfrastructureGeneration.build(first,rail);
+            RailInfrastructureGeneration.build(opposite,rail);RoadConstruction.build(opposite,roads);
+            for(int z=pos.getMinBlockZ();z<=pos.getMaxBlockZ();z++)for(int x=pos.getMinBlockX();x<=pos.getMaxBlockX();x++){
+                var road=roads.surface(x,z).orElse(null);var column=rail.column(x,z).orElse(null);var old=original.column(x,z).orElse(null);
+                if(road!=null){
+                    for(int y=road.floorY()+1;y<=road.floorY()+RoadConstructionPlan.CLEARANCE;y++){
+                        var at=new BlockPos(x,y,z);
+                        helper.assertTrue(first.getBlockState(at).isAir()&&!rail.reserved(x,y,z),"An elevated rail pier obstructs reserved road headroom at "+at);
+                    }
+                    if(old!=null&&old.support()){
+                        crossings++;if(x>=1&&x<8&&z>0&&z<=7)aprons++;
+                        helper.assertTrue(column!=null&&!column.support()&&column.beam()
+                                &&first.getBlockState(new BlockPos(x,column.y()-2,z)).is(Blocks.SMOOTH_STONE),
+                                "A crossing must retain its overhead beam while spanning the road without a pier leg");
+                    }
+                }else if(column!=null&&column.support()){
+                    retainedPiers++;helper.assertTrue(first.getBlockState(new BlockPos(x,72,z)).is(Blocks.SMOOTH_STONE),"Rail piers outside road reservations must still reach their real foundation");
+                }
+                for(int y=68;y<=91;y++)helper.assertTrue(first.getBlockState(new BlockPos(x,y,z)).equals(opposite.getBlockState(new BlockPos(x,y,z))),
+                        "Road and rail writer order changes actual constructed blocks at "+x+","+y+","+z);
+            }
+        }
+        helper.assertTrue(crossings>0&&aprons>0&&retainedPiers>0,"Fixture must cover a perpendicular road, its paved L-turn apron and remaining real piers: crossing="+crossings+", apron="+aprons+", retained="+retainedPiers);
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=1200)
     public static void realStationMetroAirportAndDockAccessReachesNativeBoardingInEveryFacing(GameTestHelper helper)throws Exception{
-        for(var kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.METRO_STATION,FacilityKind.AIRPORT,FacilityKind.PORT))for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
-            var f=facility(kind,facing,kind==FacilityKind.PORT?63:71);var facilities=facilities(f);var rail=rail(f);var world=new World();
+        for(var kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.METRO_STATION,FacilityKind.AIRPORT,FacilityKind.PORT))for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST))for(int runway:kind==FacilityKind.AIRPORT?new int[]{1,-1}:new int[]{1}){
+            var f=facility(kind,facing,kind==FacilityKind.PORT?63:71);var facilities=facilities(f);var rail=rail(f,runway);var world=new World();
             int extra=kind==FacilityKind.PORT?1:0;
             for(int z=-extra;z<kind.depth()/16+extra;z++)for(int x=-extra;x<kind.width()/16+extra;x++){
                 var chunk=chunk(helper,new ChunkPos(x,z),60);InfrastructureGeneration.build(chunk,facilities);RailInfrastructureGeneration.build(chunk,rail);world.chunks.put(chunk.getPos().toLong(),chunk);
@@ -65,13 +150,33 @@ public final class NativeTransportRailInfrastructureGameTests {
         try{RailInfrastructureGeneration.build(occupied,plan);}catch(IllegalStateException expected){refused=true;}
         helper.assertTrue(refused&&occupied.getBlockState(new BlockPos(23,204,17)).hashCode()==before,"Rail inventory conflict must fail before any physical write");helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=400)
+    public static void exactNativeFlightApproachesReserveAndClearTerrainBeforeConstruction(GameTestHelper helper)throws Exception{
+        var a=facility(FacilityKind.AIRPORT,Direction.EAST,71);var box=new InfrastructurePlan.Footprint(2000,0,2191,95);
+        var b=new InfrastructurePlan.Facility("f/1/0/airport/0",new SiteKey(1,0),FacilityKind.AIRPORT,box,71,Direction.WEST,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.AIRPORT,box,71));
+        var first=AirportGeometry.layout(a,-1);var last=AirportGeometry.layout(b,1);
+        var air=AirApproachPlan.create(List.of(first,last),List.of(new RailInfrastructurePlan.Link("flight",a.id(),b.id(),2000,List.of())));
+        helper.assertTrue(air.nativePaths().size()>=2&&air.reservedChunkCount()>0&&air.reservedChunkCount()<AirApproachPlan.MAX_CHUNKS,"The exact native runway flight path has no bounded physical approach proof");
+        var constructor=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class,WaterwayPlan.class,AirApproachPlan.class);constructor.setAccessible(true);
+        var plan=(RailInfrastructurePlan)constructor.newInstance("d".repeat(64),List.of(),List.of(),List.of(),Map.of(),null,air);
+        var point=AirApproachPlan.climb(first).railMath.getPosition(360,false);int x=(int)Math.floor(point.x()),z=(int)Math.floor(point.z());var range=plan.airColumn(x,z).orElseThrow();
+        int terrainTop=Math.max(250,range.maxY());
+        var position=new ChunkPos(x>>4,z>>4);var terrain=chunk(helper,position,terrainTop);RailInfrastructureGeneration.build(terrain,plan);
+        for(int y=range.minY();y<=range.maxY();y++)helper.assertTrue(terrain.getBlockState(new BlockPos(x,y,z)).isAir()&&plan.reserved(x,y,z),"The native approach intersects uncleared terrain or escapes its three-dimensional reservation");
+        helper.assertTrue(terrain.getBlockState(new BlockPos(x,range.minY()-1,z)).is(Blocks.STONE),"Airport clearance destroyed terrain outside its frozen vertical envelope");
+        var occupied=chunk(helper,position,terrainTop);var chest=new BlockPos(x,range.minY()+1,z);occupied.setBlockState(chest,Blocks.CHEST.defaultBlockState(),false);boolean rejected=false;
+        try{RailInfrastructureGeneration.build(occupied,plan);}catch(IllegalStateException expected){rejected=true;}
+        helper.assertTrue(rejected&&occupied.getBlockState(chest.below()).is(Blocks.STONE)&&!occupied.hasData(RailInfrastructureServer.CHUNK_PROOF),"Approach block-entity conflict must reject the whole untouched chunk transaction");
+        helper.assertTrue(AirportGeometry.privateApron(a).getZ()<a.footprint().minZ()+40,"Private apron entered the public aircraft wing corridor");helper.succeed();
+    }
     private static InfrastructurePlan.Facility facility(FacilityKind kind,Direction facing,int ground){var footprint=new InfrastructurePlan.Footprint(0,0,kind.width()-1,kind.depth()-1);return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,ground,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,ground));}
     private static InfrastructurePlan facilities(InfrastructurePlan.Facility f)throws Exception{
-        var c=InfrastructurePlan.class.getDeclaredConstructors()[0];c.setAccessible(true);return (InfrastructurePlan)c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());
+        var c=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);c.setAccessible(true);return (InfrastructurePlan)c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());
     }
-    private static RailInfrastructurePlan rail(InfrastructurePlan.Facility f)throws Exception{
+    private static RailInfrastructurePlan rail(InfrastructurePlan.Facility f)throws Exception{return rail(f,1);}
+    private static RailInfrastructurePlan rail(InfrastructurePlan.Facility f,int runway)throws Exception{
         var e=f.entrance();var inward=f.facing().getOpposite();var entrance=new Position(e.getX(),f.groundY()+RailInfrastructurePlan.HEIGHT,e.getZ());var inside=entrance.offset(inward.getStepX()*28L,0,inward.getStepZ()*28L);TransportMode mode=TransportMode.TRAIN;
-        if(f.kind()==FacilityKind.AIRPORT){mode=TransportMode.AIRPLANE;inside=new Position(f.footprint().minX()+36,f.groundY()+1,f.footprint().minZ()+64);entrance=inside.offset(32,0,0);}
+        if(f.kind()==FacilityKind.AIRPORT){mode=TransportMode.AIRPLANE;var airport=AirportGeometry.layout(f,runway);inside=airport.gateStart();entrance=airport.gateEnd();}
         if(f.kind()==FacilityKind.PORT){mode=TransportMode.BOAT;var dock=WaterwayPlan.dock(f);inside=dock.platformStart();entrance=dock.platformEnd();}
         var track=MtrNativeAdapter.straight(inside,entrance,mode,true,false);var stop=new RailInfrastructurePlan.Stop(f.id(),f,inside,entrance,track,false);var samples=new ArrayList<Vector>();
         for(double at=0;at<=track.railMath.getLength();at++)samples.add(track.railMath.getPosition(at,false));

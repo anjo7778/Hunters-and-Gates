@@ -20,6 +20,7 @@ public final class ModernFacilityTemplates {
     public static BlockState block(InfrastructurePlan.Facility f,int worldX,int y,int worldZ){
         var box=f.footprint();int x=worldX-box.minX(),z=worldZ-box.minZ(),w=box.width(),d=box.depth(),h=y-f.groundY();
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
+        if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);
         if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14){
             int stairH=4-z;
             if(h==stairH)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
@@ -121,6 +122,11 @@ public final class ModernFacilityTemplates {
     private static BlockState residence(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){
         int ly=(h-1)%5;
         if(ly!=0&&ly!=1)return AIR;
+        if(f.kind()==FacilityKind.PENTHOUSE&&h<(f.kind().floors()-2)*5+1){
+            if(ly==0&&x>=5&&x<=8&&z==d-6)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
+            if(ly==0&&x==6&&z==7)return Blocks.FLOWER_POT.defaultBlockState();
+            return AIR;
+        }
         // Beds, personal storage, kitchen, sitting room and dining table on every inhabited floor.
         if(ly==0&&x==5&&(z==6||z==7))return Blocks.LIGHT_BLUE_BED.defaultBlockState().setValue(BedBlock.FACING,Direction.SOUTH).setValue(BedBlock.PART,z==6?BedPart.FOOT:BedPart.HEAD);
         if(ly==0&&x==5&&z==10)return Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING,Direction.UP);
@@ -131,6 +137,45 @@ public final class ModernFacilityTemplates {
         if(ly==0&&x==w/2+2&&z==d/2+3)return Blocks.OAK_FENCE.defaultBlockState();
         if(ly==1&&x==w/2+2&&z==d/2+3)return Blocks.OAK_PRESSURE_PLATE.defaultBlockState();
         return AIR;
+    }
+    private static BlockState island(InfrastructurePlan.Facility f,int x,int h,int z){
+        // The estate's water ring is actual terrain, not a label on a mainland
+        // mansion. The complete reservation keeps clear air for approach.
+        boolean water=x<6||x>57||z<6||z>57;
+        if(water){
+            if(x>=29&&x<=33&&z>=58){
+                if(h==-1)return z==58?Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH):Blocks.SMOOTH_STONE.defaultBlockState();
+                if(h==0&&(x==29||x==33)&&z<63)return Blocks.IRON_BARS.defaultBlockState();
+            }
+            return h<=-2?Blocks.WATER.defaultBlockState():AIR;
+        }
+        boolean house=x>=16&&x<=47&&z>=8&&z<=39;
+        boolean pad=x>=20&&x<=43&&z>=43&&z<=57;
+        if(h<0)return h==-1?Blocks.DIRT.defaultBlockState():Blocks.STONE.defaultBlockState();
+        if(h==0){
+            if(pad)return Math.abs(x-32)==4&&Math.abs(z-50)<=4||Math.abs(z-50)<=1&&Math.abs(x-32)<=4?Blocks.WHITE_CONCRETE.defaultBlockState():Blocks.GRAY_CONCRETE.defaultBlockState();
+            if(house)return Blocks.SMOOTH_QUARTZ.defaultBlockState();
+            if(x>=30&&x<=33||x>=48&&x<=50)return Blocks.SMOOTH_STONE.defaultBlockState();
+            return Blocks.GRASS_BLOCK.defaultBlockState();
+        }
+        if(x==34&&z==6){if(h==1)return Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING,Direction.NORTH);if(h==3)return Blocks.SEA_LANTERN.defaultBlockState();}
+        if(!house||h>10)return AIR;
+        boolean wall=x==16||x==47||z==8||z==39;
+        if(wall){
+            if(z==8&&(x==31||x==32)&&h<=3){
+                if(h<=2)return Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.NORTH).setValue(DoorBlock.HALF,h==1?DoubleBlockHalf.LOWER:DoubleBlockHalf.UPPER).setValue(DoorBlock.OPEN,true);
+                return AIR;
+            }
+            if(h%5==0)return Blocks.GRAY_CONCRETE.defaultBlockState();
+            return h%5==2||h%5==3?Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState():Blocks.WHITE_CONCRETE.defaultBlockState();
+        }
+        if((x==42||x==43)&&z>=12&&z<=16){int step=z-11;
+            if(h==step)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH);
+            if(h>step&&h<=step+3)return AIR;
+        }
+        if(h%5==0)return Blocks.SMOOTH_QUARTZ.defaultBlockState();
+        if(h%5==4&&x%8==4&&z%8==4)return Blocks.SEA_LANTERN.defaultBlockState();
+        return residence(f,x-16,h,z-8,32,32);
     }
     private static BlockState institution(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){
         int ly=(h-1)%5;if(ly>1)return AIR;

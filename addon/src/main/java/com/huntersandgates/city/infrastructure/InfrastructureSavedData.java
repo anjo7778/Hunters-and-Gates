@@ -30,8 +30,10 @@ public final class InfrastructureSavedData extends SavedData {
     }
     public static InfrastructureSavedData load(CompoundTag tag,HolderLookup.Provider provider){
         try{
-            exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
-            if(integer(tag,"schema")!=1)throw new IllegalArgumentException("Unknown infrastructure schema");
+            int schema=integer(tag,"schema");
+            if(schema==1)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","completed");
+            else if(schema==2)exact(tag,"schema","seed","geometry","roads","fingerprint","facilities","omissions","coasts","islands","completed");
+            else throw new IllegalArgumentException("Unknown infrastructure schema");
             long seed=longValue(tag,"seed");String geometry=string(tag,"geometry",64),road=string(tag,"roads",64),hash=string(tag,"fingerprint",64);
             List<InfrastructurePlan.Facility> facilities=new ArrayList<>();
             for(Tag entry:list(tag,"facilities",InfrastructurePlan.MAX_FACILITIES)){
@@ -57,7 +59,14 @@ public final class InfrastructureSavedData extends SavedData {
                 }
                 coasts.add(new CoastalSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples));
             }
-            InfrastructurePlan plan=InfrastructurePlan.restore(seed,geometry,road,facilities,omissions,coasts,hash);
+            List<IslandSurvey.Site> islands=new ArrayList<>();if(schema==2)for(Tag entry:list(tag,"islands",IslandSurvey.MAX_SITES)){
+                CompoundTag c=(CompoundTag)entry;exact(c,"country","city","min_x","min_z","max_x","max_z","water_y","samples");
+                List<com.huntersandgates.worldgen.CityTerrainSurvey.Sample> samples=new ArrayList<>();for(Tag value:list(c,"samples",9)){
+                    CompoundTag s=(CompoundTag)value;exact(s,"x","z","floor","surface");samples.add(new com.huntersandgates.worldgen.CityTerrainSurvey.Sample(integer(s,"x"),integer(s,"z"),integer(s,"floor"),integer(s,"surface")));
+                }
+                islands.add(new IslandSurvey.Site(new SiteKey(integer(c,"country"),integer(c,"city")),new InfrastructurePlan.Footprint(integer(c,"min_x"),integer(c,"min_z"),integer(c,"max_x"),integer(c,"max_z")),integer(c,"water_y"),samples));
+            }
+            InfrastructurePlan plan=InfrastructurePlan.restore(seed,geometry,road,facilities,omissions,coasts,islands,hash);
             if(!tag.contains("completed",Tag.TAG_LONG_ARRAY))throw new IllegalArgumentException("Invalid completion array");
             long[] receipts=tag.getLongArray("completed");long maximum=facilities.stream().mapToLong(f->f.footprint().chunks()).sum();
             if(receipts.length>maximum)throw new IllegalArgumentException("Too many completion receipts");
@@ -68,7 +77,7 @@ public final class InfrastructureSavedData extends SavedData {
     @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){
         if(unreadable)throw new IllegalStateException("Unreadable infrastructure file cannot be overwritten");
         if(preserved!=null)return preserved.copy();
-        tag.putInt("schema",1);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
+        tag.putInt("schema",2);tag.putLong("seed",plan.seed());tag.putString("geometry",plan.geometryFingerprint());tag.putString("roads",plan.roadFingerprint());tag.putString("fingerprint",plan.fingerprint());
         ListTag facilities=new ListTag();for(var f:plan.facilities()){
             CompoundTag value=new CompoundTag();value.putString("id",f.id());value.putInt("country",f.countryId());value.putInt("city",f.cityId());value.putString("kind",f.kind().name());
             value.putInt("min_x",f.footprint().minX());value.putInt("min_z",f.footprint().minZ());value.putInt("max_x",f.footprint().maxX());value.putInt("max_z",f.footprint().maxZ());value.putInt("y",f.groundY());value.putString("facing",f.facing().name());value.putString("template",f.templateId());
@@ -81,6 +90,10 @@ public final class InfrastructureSavedData extends SavedData {
             CompoundTag c=new CompoundTag();c.putInt("country",coast.city().countryId());c.putInt("city",coast.city().cityId());c.putInt("min_x",coast.footprint().minX());c.putInt("min_z",coast.footprint().minZ());c.putInt("max_x",coast.footprint().maxX());c.putInt("max_z",coast.footprint().maxZ());c.putInt("water_y",coast.waterY());
             ListTag samples=new ListTag();for(var sample:coast.samples()){CompoundTag s=new CompoundTag();s.putInt("x",sample.x());s.putInt("z",sample.z());s.putInt("floor",sample.oceanFloorHeight());s.putInt("surface",sample.surfaceHeight());samples.add(s);}c.put("samples",samples);coasts.add(c);
         }tag.put("coasts",coasts);
+        ListTag islands=new ListTag();for(var island:plan.islands()){
+            CompoundTag c=new CompoundTag();c.putInt("country",island.city().countryId());c.putInt("city",island.city().cityId());c.putInt("min_x",island.footprint().minX());c.putInt("min_z",island.footprint().minZ());c.putInt("max_x",island.footprint().maxX());c.putInt("max_z",island.footprint().maxZ());c.putInt("water_y",island.waterY());
+            ListTag samples=new ListTag();for(var sample:island.samples()){CompoundTag s=new CompoundTag();s.putInt("x",sample.x());s.putInt("z",sample.z());s.putInt("floor",sample.oceanFloorHeight());s.putInt("surface",sample.surfaceHeight());samples.add(s);}c.put("samples",samples);islands.add(c);
+        }tag.put("islands",islands);
         tag.putLongArray("completed",completed.stream().mapToLong(Long::longValue).sorted().toArray());return tag;
     }
     static void exact(CompoundTag tag,String...keys){if(!tag.getAllKeys().equals(Set.of(keys)))throw new IllegalArgumentException("Unknown infrastructure fields");}

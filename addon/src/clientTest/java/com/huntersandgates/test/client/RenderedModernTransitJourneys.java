@@ -44,6 +44,9 @@ public final class RenderedModernTransitJourneys {
     private final Ride metro=new Ride("metro_transfer","METRO",Set.of(Mode.METRO),2,false);
     private final Ride flight=new Ride("passenger_flight","FLIGHT",Set.of(Mode.FLIGHT),1,false);
     private final Ride charter=new Ride("private_charter","CHARTER",Set.of(Mode.FLIGHT),1,true);
+    private final Ride ferry=new Ride("coastal_ferry","FERRY",Set.of(Mode.FERRY),1,false);
+    private final Ride returnFerry=new Ride("return_ferry","FERRY",Set.of(Mode.FERRY),1,false);
+    private int expectedJourneys;
     private int explicitRequests;
     private volatile Vec3 viewpoint;
     private volatile boolean inJourney;
@@ -92,9 +95,10 @@ public final class RenderedModernTransitJourneys {
     public void appendJourneys(){
         append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
     }
+    public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}
     public void appendReloadVerification(){
         h.serverAction("verify native passenger tickets after the real world reopen",p->{
-            require(completed.size()==5,"Not every required native passenger journey completed");
+            require(expectedJourneys>0&&completed.size()==expectedJourneys,"Not every required native passenger journey completed");
             var state=TransportService.state(p.server);
             for(Ride ride:completed){var saved=state.trip(ride.ticket);
                 require(saved!=null&&saved.status()==Status.ARRIVED&&saved.paid()==ride.paid&&saved.routes().equals(ride.saved.routes())
@@ -106,6 +110,7 @@ public final class RenderedModernTransitJourneys {
     }
 
     private void append(Ride ride,Ride reverse){
+        expectedJourneys++;
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
         h.serverAwait("explore only "+ride.name+" endpoint footprints",this::explore);
         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
@@ -186,9 +191,9 @@ public final class RenderedModernTransitJourneys {
         List<Candidate> pairs=new ArrayList<>();
         if(reverse!=null)pairs.add(new Candidate(reverse.destination,reverse.origin,1));
         else{
-            FacilityKind kind=ride.filter.equals("METRO")?FacilityKind.METRO_STATION:ride.filter.equals("FLIGHT")?FacilityKind.AIRPORT:FacilityKind.RAIL_STATION;
-            var stops=facilities.facilities().stream().filter(f->f.kind()==kind).toList();
-            for(var from:stops)for(var to:stops)if(from.id().compareTo(to.id())<0&&(kind==FacilityKind.METRO_STATION?from.site().equals(to.site()):from.countryId()!=to.countryId()))
+            FacilityKind kind=ride.filter.equals("FERRY")?FacilityKind.PORT:ride.filter.equals("METRO")?FacilityKind.METRO_STATION:ride.filter.equals("FLIGHT")?FacilityKind.AIRPORT:FacilityKind.RAIL_STATION;
+            var stops=facilities.facilities().stream().filter(f->kind==FacilityKind.PORT?com.huntersandgates.transport.service.WaterwayPlan.ferryFacility(f):f.kind()==kind).toList();
+            for(var from:stops)for(var to:stops)if(from.id().compareTo(to.id())<0&&(kind==FacilityKind.PORT|| (kind==FacilityKind.METRO_STATION?from.site().equals(to.site()):from.countryId()!=to.countryId())))
                 pairs.add(new Candidate(from,to,(long)from.entrance().distSqr(to.entrance())));
         }
         pairs.sort(Comparator.comparingLong(Candidate::distance).thenComparing(c->c.from.id()));

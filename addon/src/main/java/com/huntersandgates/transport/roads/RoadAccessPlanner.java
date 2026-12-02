@@ -60,8 +60,8 @@ public final class RoadAccessPlanner {
      * publishing or silently dropping a requested constructed route. */
     public static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
                                     InfrastructurePlan infrastructure, List<Country> countries) {
-        int minimum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT).mapToInt(InfrastructurePlan.Facility::groundY).min().orElse(71);
-        int maximum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT).mapToInt(InfrastructurePlan.Facility::groundY).max().orElse(71);
+        int minimum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT && f.kind() != FacilityKind.ISLAND_ESTATE).mapToInt(InfrastructurePlan.Facility::groundY).min().orElse(71);
+        int maximum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT && f.kind() != FacilityKind.ISLAND_ESTATE).mapToInt(InfrastructurePlan.Facility::groundY).max().orElse(71);
         return assess(roads, localStreets, infrastructure, countries, minimum, maximum);
     }
     public static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
@@ -89,7 +89,7 @@ public final class RoadAccessPlanner {
         var geometry = CitySitePlan.of(infrastructure.seed(), countries);
         List<RoadConstructionPlan.AccessSpur> result = new ArrayList<>();
         List<HarborRejection> rejected = new ArrayList<>();
-        for (var facility : infrastructure.facilities().stream().sorted(Comparator
+        for (var facility : infrastructure.facilities().stream().filter(f->f.kind()!=FacilityKind.ISLAND_ESTATE).sorted(Comparator
                 .comparing((InfrastructurePlan.Facility f) -> f.kind() == FacilityKind.PORT).thenComparing(InfrastructurePlan.Facility::id)).toList()) {
             boolean coastal = facility.kind() == FacilityKind.PORT; Set<Long> obstacles = coastal ? blocked : ordinaryBlocked;
             try {

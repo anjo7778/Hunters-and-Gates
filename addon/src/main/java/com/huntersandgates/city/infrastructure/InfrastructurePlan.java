@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 /** Immutable site reservations. No world, chunk or mutable economic record is retained. */
 public final class InfrastructurePlan {
     public static final int POLICY=1, MAX_FACILITIES=288*48, MAX_CANDIDATES=2048;
-    public static final String TEMPLATE_POLICY="modern_furnished_v2";
+    public static final String TEMPLATE_POLICY="modern_furnished_v4";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -55,6 +55,7 @@ public final class InfrastructurePlan {
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
             int x=(footprint.minX+footprint.maxX)/2,z=(footprint.minZ+footprint.maxZ)/2;
+            if(kind==FacilityKind.ISLAND_ESTATE)return new BlockPos(footprint.minX+(footprint.width()-1)/2,groundY+1,footprint.minZ+6);
             return switch(facing){
                 case NORTH -> new BlockPos(x,groundY+1,footprint.minZ);
                 case SOUTH -> new BlockPos(x,groundY+1,footprint.maxZ);
@@ -63,11 +64,24 @@ public final class InfrastructurePlan {
                 default -> throw new IllegalStateException("Vertical entrance");
             };
         }
-        public AABB usableBounds(){return new AABB(footprint.minX+1,groundY+1,footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
+        public int privateFloorY(){return groundY+1+(kind==FacilityKind.PENTHOUSE?(kind.floors()-2)*5:0);}
+        /** Ground-level public passage remains outside a residential deed. The
+         * island's east path joins its public counter to the south ferry pier;
+         * neither its house nor its helicopter apron is a public shortcut. */
+        public boolean publicPassage(BlockPos position){
+            if(kind==FacilityKind.PENTHOUSE)return position.getY()<privateFloorY();
+            if(kind!=FacilityKind.ISLAND_ESTATE||position.getY()<groundY-1||position.getY()>groundY+4)return false;
+            int x=position.getX()-footprint.minX,z=position.getZ()-footprint.minZ;
+            return x>=29&&x<=53&&z>=6&&z<=7
+                    ||x>=49&&x<=53&&z>=6&&z<=57
+                    ||x>=29&&x<=53&&z>=56&&z<=57
+                    ||x>=29&&x<=33&&z>=58&&z<=63;
+        }
+        public AABB usableBounds(){return new AABB(footprint.minX+1,privateFloorY(),footprint.minZ+1,footprint.maxX,groundY+Math.max(5,kind.floors()*5),footprint.maxZ);}
         /** Public-facing terminal stays accessible even when a private residence is locked. */
         public BlockPos terminal(){return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
-        public int minimumY(){return groundY-(kind.training()?12:4);}
-        public int maximumY(){return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD?48:Math.max(12,kind.floors()*5+8));}
+        public int minimumY(){return groundY-(kind.training()?12:kind==FacilityKind.ISLAND_ESTATE?5:4);}
+        public int maximumY(){return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD||kind==FacilityKind.ISLAND_ESTATE?48:Math.max(12,kind.floors()*5+8));}
         public UUID identity(){return UUID.nameUUIDFromBytes(("huntersgates:"+id).getBytes(StandardCharsets.UTF_8));}
         public String address(){return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
     }
@@ -79,14 +93,19 @@ public final class InfrastructurePlan {
     private final List<Facility> facilities;
     private final List<Omission> omissions;
     private final List<CoastalSurvey.Site> coasts;
+    private final List<IslandSurvey.Site> islands;
     private final Map<String,Facility> byId;
     private final Map<Long,List<Facility>> byChunk;
 
     private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts) {
+        this(seed,geometry,road,facilities,omissions,coasts,List.of());
+    }
+    private InfrastructurePlan(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands) {
         if(!digest(geometry)||!digest(road)||facilities.size()>MAX_FACILITIES||omissions.size()>MAX_FACILITIES)throw new IllegalArgumentException("Invalid infrastructure plan");
         this.seed=seed;this.geometryFingerprint=geometry;this.roadFingerprint=road;
         this.facilities=List.copyOf(facilities);this.omissions=List.copyOf(omissions);
         this.coasts=List.copyOf(coasts);if(coasts.size()>288||coasts.stream().map(CoastalSurvey.Site::city).distinct().count()!=coasts.size())throw new IllegalArgumentException("Invalid bounded harbor sites");
+        this.islands=List.copyOf(islands);if(islands.size()>IslandSurvey.MAX_SITES||islands.stream().map(s->s.city().countryId()).distinct().count()!=islands.size())throw new IllegalArgumentException("Invalid bounded island sites");
         var ids=new LinkedHashMap<String,Facility>();var chunks=new HashMap<Long,List<Facility>>();
         for(Facility facility:facilities){
             if(ids.putIfAbsent(facility.id,facility)!=null)throw new IllegalArgumentException("Duplicate facility");
@@ -107,6 +126,23 @@ public final class InfrastructurePlan {
     public List<Facility> facilities(){return facilities;}
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
+    public List<IslandSurvey.Site> islands(){return islands;}
+    /** Offshore properties are added only after the ordinary road grades have
+     * been solved. Their own helicopter apron is the physical access route. */
+    public InfrastructurePlan withIslands(List<IslandSurvey.Site> sites,List<SiteKey> rejected){
+        if(!islands.isEmpty()||facilities.stream().anyMatch(f->f.kind()==FacilityKind.ISLAND_ESTATE))throw new IllegalArgumentException("Island admission may only run once");
+        var all=new ArrayList<>(facilities);var exclusions=new ArrayList<>(omissions);
+        for(var site:sites){
+            if(all.stream().anyMatch(f->f.footprint().intersects(site.footprint(),24)))throw new IllegalArgumentException("Island overlaps another completed reservation");
+            var key=site.city();String id="f/"+key.countryId()+"/"+key.cityId()+"/island_estate/0";int grade=site.waterY()+1;
+            all.add(new Facility(id,key,FacilityKind.ISLAND_ESTATE,site.footprint(),grade,Direction.NORTH,TEMPLATE_POLICY,rooms(FacilityKind.ISLAND_ESTATE,site.footprint(),grade)));
+        }
+        for(var site:rejected){
+            if(sites.stream().anyMatch(s->s.city().countryId()==site.countryId())||exclusions.stream().anyMatch(o->o.site().equals(site)&&o.kind()==FacilityKind.ISLAND_ESTATE))throw new IllegalArgumentException("Conflicting island admission");
+            exclusions.add(new Omission(site,FacilityKind.ISLAND_ESTATE,"no_coastal_water"));
+        }
+        all.sort(Comparator.comparing(Facility::id));return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,all,exclusions,coasts,sites);
+    }
     /** Apply the complete, proven driveway grade assignment before this plan is
      * frozen. Positions and identities stay fixed; room floors follow their
      * own foundation. A waterfront may never be moved away from its water. */
@@ -114,11 +150,11 @@ public final class InfrastructurePlan {
         if(!grades.keySet().equals(byId.keySet()))throw new IllegalArgumentException("Facility grade assignment lost a reservation");
         boolean changed=false;var adjusted=new ArrayList<Facility>();
         for(var f:facilities){
-            int grade=grades.get(f.id());if(f.kind()==FacilityKind.PORT&&grade!=f.groundY())throw new IllegalArgumentException("A port cannot leave its surveyed water grade");
+            int grade=grades.get(f.id());if((f.kind()==FacilityKind.PORT||f.kind()==FacilityKind.ISLAND_ESTATE)&&grade!=f.groundY())throw new IllegalArgumentException("A waterfront cannot leave its surveyed water grade");
             if(grade==f.groundY()){adjusted.add(f);continue;}
             changed=true;adjusted.add(new Facility(f.id(),f.site(),f.kind(),f.footprint(),grade,f.facing(),f.templateId(),rooms(f.kind(),f.footprint(),grade)));
         }
-        return changed?new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,adjusted,omissions,coasts):this;
+        return changed?new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,adjusted,omissions,coasts,islands):this;
     }
     /** Admission exclusions are frozen with the accepted layout, without resampling on reload. */
     public InfrastructurePlan withCoastalRejections(List<SiteKey> rejected){
@@ -129,7 +165,7 @@ public final class InfrastructurePlan {
             if(coasts.stream().anyMatch(c->c.city().equals(site))||all.stream().anyMatch(o->o.site().equals(site)&&o.kind()==FacilityKind.PORT&&o.reason().equals("no_safe_access")))throw new IllegalArgumentException("A harbor cannot be both accepted and rejected");
             all.add(new Omission(site,FacilityKind.PORT,"no_safe_access"));
         }
-        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,facilities,all,coasts);
+        return new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,facilities,all,coasts,islands);
     }
     public Optional<Facility> facility(String id){return Optional.ofNullable(byId.get(id));}
     public List<Facility> bySite(SiteKey site){return facilities.stream().filter(f->f.site.equals(site)).toList();}
@@ -198,7 +234,10 @@ public final class InfrastructurePlan {
         return restore(seed,geometry,road,facilities,omissions,List.of(),expectedFingerprint);
     }
     public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,String expectedFingerprint) {
-        var plan=new InfrastructurePlan(seed,geometry,road,facilities,omissions,coasts);
+        return restore(seed,geometry,road,facilities,omissions,coasts,List.of(),expectedFingerprint);
+    }
+    public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,List<CoastalSurvey.Site> coasts,List<IslandSurvey.Site> islands,String expectedFingerprint) {
+        var plan=new InfrastructurePlan(seed,geometry,road,facilities,omissions,coasts,islands);
         if(!plan.fingerprint.equals(expectedFingerprint))throw new IllegalArgumentException("Infrastructure identity changed");return plan;
     }
     public static int initialCityGrade(CityTerrainSurvey.Decision decision){
@@ -211,12 +250,12 @@ public final class InfrastructurePlan {
                 FacilityKind.SCHOOL,FacilityKind.POLICE,FacilityKind.FIRE_STATION,FacilityKind.GOVERNMENT,
                 FacilityKind.GUILD_HQ,FacilityKind.WORKSHOP,FacilityKind.RESTAURANT,FacilityKind.SHOP,FacilityKind.HOTEL,
                 FacilityKind.DEALERSHIP,FacilityKind.PARKING,FacilityKind.GARAGE,FacilityKind.HELIPAD,
-                FacilityKind.FREIGHT_TERMINAL,FacilityKind.PARK,FacilityKind.BUS_STOP,FacilityKind.HOUSE));
+                FacilityKind.FREIGHT_TERMINAL,FacilityKind.PARK,FacilityKind.BUS_STOP,FacilityKind.HOUSE,FacilityKind.CLINIC));
         if(capital)base.addAll(List.of(FacilityKind.AIRPORT,FacilityKind.RAIL_DEPOT,FacilityKind.METRO_STATION,FacilityKind.METRO_STATION,
                 FacilityKind.UNIVERSITY,FacilityKind.PENTHOUSE,FacilityKind.MANSION,FacilityKind.HANGAR,FacilityKind.ACADEMY,
                 FacilityKind.LABORATORY,FacilityKind.BANK,FacilityKind.CINEMA,FacilityKind.AUCTION_HOUSE,
                 FacilityKind.INSURANCE,FacilityKind.NEWSROOM,FacilityKind.ARENA,FacilityKind.CONTAINMENT,FacilityKind.SERVICE_AREA));
-        else if(airportHub)base.addAll(List.of(FacilityKind.AIRPORT,FacilityKind.HANGAR));
+        else if(airportHub)base.addAll(List.of(FacilityKind.AIRPORT,FacilityKind.RAIL_DEPOT,FacilityKind.HANGAR));
         return List.copyOf(base);
     }
     private record Candidate(int x,int z,long score){}
@@ -268,6 +307,12 @@ public final class InfrastructurePlan {
     }
     public static List<Room> rooms(FacilityKind kind,Footprint f,int y){
         List<Room> result=new ArrayList<>();
+        if(kind==FacilityKind.ISLAND_ESTATE){
+            result.add(new Room("reception",f.minX+29,y+1,f.minZ+6,f.minX+35,y+4,f.minZ+7));
+            for(int floor=0;floor<2;floor++)result.add(new Room("residence",f.minX+17,y+floor*5+1,f.minZ+9,f.minX+46,y+floor*5+4,f.minZ+38));
+            result.add(new Room("helipad",f.minX+20,y+1,f.minZ+43,f.minX+43,y+12,f.minZ+57));
+            result.add(new Room("dock",f.minX+29,y,f.minZ+58,f.minX+33,y+4,f.minZ+63));return List.copyOf(result);
+        }
         result.add(new Room("reception",f.minX+3,y+1,f.minZ+3,Math.min(f.minX+10,f.maxX-3),y+4,Math.min(f.minZ+10,f.maxZ-3)));
         if(kind.training()){
             result.add(new Room("combat_arena",f.minX+4,y-10,f.minZ+4,f.maxX-4,y-3,f.maxZ-4));
@@ -275,7 +320,9 @@ public final class InfrastructurePlan {
             int cell=(f.width()-6)/4;
             for(int i=0;i<equipment.length;i++){int x=f.minX+3+(i%4)*cell,z=f.minZ+3+(i/4)*10;result.add(new Room(equipment[i],x,y+1,z,x+cell-2,y+4,z+6));}
         }else if(kind.residential()){
-            for(int floor=0;floor<Math.max(1,kind.floors());floor++){
+            // The luxury deed covers only the upper two floors. The tower's
+            // ground lobby and connecting stairs remain shared building access.
+            for(int floor=kind==FacilityKind.PENTHOUSE?kind.floors()-2:0;floor<Math.max(1,kind.floors());floor++){
                 result.add(new Room("residence",f.minX+3,y+floor*5+1,f.minZ+3,f.maxX-3,y+floor*5+4,f.maxZ-3));
             }
         }else if(kind==FacilityKind.HOSPITAL||kind==FacilityKind.CLINIC)result.add(new Room("recovery",f.minX+3,y+1,f.minZ+12,f.maxX-3,y+4,f.maxZ-3));
@@ -292,7 +339,7 @@ public final class InfrastructurePlan {
     private String canonical(){
         StringBuilder s=new StringBuilder("huntersgates:infrastructure:").append(POLICY).append('\n').append(seed).append('\n').append(geometryFingerprint).append('\n').append(roadFingerprint).append('\n');
         for(Facility f:facilities){s.append(f.id).append('|').append(f.site.countryId()).append('|').append(f.site.cityId()).append('|').append(f.kind).append('|').append(f.footprint).append('|').append(f.groundY).append('|').append(f.facing).append('|').append(f.templateId).append('\n');for(Room r:f.rooms)s.append(r).append('\n');}
-        for(Omission o:omissions)s.append(o).append('\n');for(CoastalSurvey.Site coast:coasts)s.append(coast).append('\n');return s.toString();
+        for(Omission o:omissions)s.append(o).append('\n');for(CoastalSurvey.Site coast:coasts)s.append(coast).append('\n');for(IslandSurvey.Site island:islands)s.append(island).append('\n');return s.toString();
     }
     public static String hash(String value){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));}catch(NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}}
     public static boolean digest(String value){return value!=null&&value.matches("[0-9a-f]{64}");}

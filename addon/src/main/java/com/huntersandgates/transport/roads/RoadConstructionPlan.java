@@ -31,7 +31,7 @@ import java.util.TreeSet;
  * object does not load chunks or claim that an ungenerated road is operational.
  */
 public final class RoadConstructionPlan {
-    public static final int POLICY = 1;
+    public static final int POLICY = 2;
     public static final int HALF_WIDTH = 6;
     public static final int SHOULDER = 1;
     public static final int CLEARANCE = 7;
@@ -154,17 +154,30 @@ public final class RoadConstructionPlan {
     private final Snapshot snapshot;
     private final Map<SiteKey, Integer> cityGrades;
     private final Map<Integer, List<Indexed>> horizontal, vertical;
+    private final Map<Integer, List<Vertex>> junctions;
 
     private RoadConstructionPlan(Snapshot snapshot) {
         this.snapshot = snapshot;
         var grades = new TreeMap<SiteKey, Integer>(); snapshot.cityGrades().forEach(g -> grades.put(g.city(), g.groundY()));
         cityGrades = Map.copyOf(grades);
         var h = new HashMap<Integer, List<Indexed>>(); var v = new HashMap<Integer, List<Indexed>>();
+        int[] axes = new int[snapshot.vertices().size()];
         for (Span span : snapshot.spans()) {
             var indexed = new Indexed(snapshot.vertices().get(span.from()), snapshot.vertices().get(span.to()));
             (indexed.horizontal() ? h : v).computeIfAbsent(indexed.fixed(), ignored -> new ArrayList<>()).add(indexed);
+            int axis = indexed.horizontal() ? 1 : 2;
+            axes[span.from()] |= axis; axes[span.to()] |= axis;
         }
         horizontal = freezeIndex(h); vertical = freezeIndex(v);
+        var turns = new HashMap<Integer, List<Vertex>>();
+        for (int i = 0; i < axes.length; i++) if (axes[i] == 3) {
+            var vertex = snapshot.vertices().get(i);
+            turns.computeIfAbsent(vertex.point().z(), ignored -> new ArrayList<>()).add(vertex);
+        }
+        var frozenTurns = new HashMap<Integer, List<Vertex>>();
+        turns.forEach((z, row) -> frozenTurns.put(z, row.stream()
+                .sorted(Comparator.comparingInt(vertex -> vertex.point().x())).toList()));
+        junctions = Map.copyOf(frozenTurns);
     }
 
     public static int initialCityGrade(CityTerrainSurvey.Decision decision) {
@@ -362,6 +375,19 @@ public final class RoadConstructionPlan {
             var h = at(horizontal.get(z + side), x); var v = at(vertical.get(x + side), z);
             if (h != null) { halfY = Math.max(halfY, h.heightAt(Math.clamp(x, h.minimum(), h.maximum()))); nearest = Math.min(nearest, Math.abs(side)); directions |= 1; }
             if (v != null) { halfY = Math.max(halfY, v.heightAt(Math.clamp(z, v.minimum(), v.maximum()))); nearest = Math.min(nearest, Math.abs(side)); directions |= 2; }
+            // Two rectangles meeting at their endpoints leave an unbuilt outer
+            // quarter at an L turn. A real vehicle's footprint needs that apron,
+            // even when its reference point stays on the surveyed centerline.
+            // Terminal-only vertices are deliberately excluded: a road must not
+            // extend through a reserved building entrance into its interior.
+            var row = junctions.get(z + side);
+            if (row != null) for (int i = firstJunction(row, x - HALF_WIDTH - SHOULDER);
+                    i < row.size() && row.get(i).point().x() <= x + HALF_WIDTH + SHOULDER; i++) {
+                var turn = row.get(i);
+                halfY = Math.max(halfY, turn.halfY());
+                nearest = Math.min(nearest, Math.max(Math.abs(side), Math.abs(x - turn.point().x())));
+                directions |= 3;
+            }
         }
         return halfY == Integer.MIN_VALUE ? Optional.empty()
                 : Optional.of(new Column(halfY, nearest, nearest > HALF_WIDTH, directions == 3));
@@ -371,7 +397,42 @@ public final class RoadConstructionPlan {
         int padding = HALF_WIDTH + SHOULDER;
         for (int z = minZ - padding; z <= minZ + 15 + padding; z++) if (overlaps(horizontal.get(z), minX, minX + 15)) return true;
         for (int x = minX - padding; x <= minX + 15 + padding; x++) if (overlaps(vertical.get(x), minZ, minZ + 15)) return true;
+        for (int z = minZ - padding; z <= minZ + 15 + padding; z++) {
+            var row = junctions.get(z); if (row == null) continue;
+            int i = firstJunction(row, minX - padding);
+            if (i < row.size() && row.get(i).point().x() <= minX + 15 + padding) return true;
+        }
         return false;
+    }
+    /** Exact upper road floor in a small rectangle, using the frozen segment
+     * index rather than querying every block of each native rail candidate. */
+    public OptionalInt maximumFloor(int minX, int minZ, int maxX, int maxZ) {
+        if (minX > maxX || minZ > maxZ || (long) maxX - minX > 1024 || (long) maxZ - minZ > 1024)
+            throw new IllegalArgumentException("Road clearance query exceeds its bounded rectangle");
+        int halfY = Integer.MIN_VALUE, padding = HALF_WIDTH + SHOULDER;
+        for (int z = minZ - padding; z <= maxZ + padding; z++) {
+            halfY = Math.max(halfY, maximumHeight(horizontal.get(z), minX, maxX));
+            var row = junctions.get(z);
+            if (row != null) for (int i = firstJunction(row, minX - padding);
+                    i < row.size() && row.get(i).point().x() <= maxX + padding; i++)
+                halfY = Math.max(halfY, row.get(i).halfY());
+        }
+        for (int x = minX - padding; x <= maxX + padding; x++)
+            halfY = Math.max(halfY, maximumHeight(vertical.get(x), minZ, maxZ));
+        return halfY == Integer.MIN_VALUE ? OptionalInt.empty() : OptionalInt.of(Math.floorDiv(halfY - 1, 2));
+    }
+    private static int maximumHeight(List<Indexed> line, int minimum, int maximum) {
+        int result = Integer.MIN_VALUE;
+        if (line == null) return result;
+        int lo=0,hi=line.size();
+        while(lo<hi){int mid=(lo+hi)>>>1;if(line.get(mid).maximum()<minimum)lo=mid+1;else hi=mid;}
+        for (int i=lo;i<line.size();i++) {
+            var span=line.get(i);
+            if (span.minimum() > maximum) break;
+            result = Math.max(result, Math.max(span.heightAt(Math.max(minimum, span.minimum())),
+                    span.heightAt(Math.min(maximum, span.maximum()))));
+        }
+        return result;
     }
     public boolean reserved(int x, int y, int z) {
         var column = surface(x, z);
@@ -397,7 +458,7 @@ public final class RoadConstructionPlan {
         }
     }
     public static String fingerprint(Snapshot snapshot) {
-        StringBuilder value = new StringBuilder("huntersgates:road-construction:1\ngrade:coherent_city_annex_v1\n").append(snapshot.graph()).append('\n')
+        StringBuilder value = new StringBuilder("huntersgates:road-construction:2\ngrade:coherent_city_annex_v1\njunction_aprons:square_v1\n").append(snapshot.graph()).append('\n')
                 .append(snapshot.geometry()).append('\n').append(snapshot.terrain()).append('\n')
                 .append("survey:").append(snapshot.surveyPolicy().interpolation()).append(':').append(snapshot.surveyPolicy().cellSize()).append('\n');
         for (var access : snapshot.access()) { value.append("access:").append(access.id()).append(':').append(access.city()).append(':').append(access.groundY()).append(':'); for (Point p : access.waypoints()) value.append(p.x()).append(',').append(p.z()).append(';'); value.append('\n'); }
@@ -574,6 +635,11 @@ public final class RoadConstructionPlan {
         while (lo < hi) { int mid = (lo + hi) >>> 1; if (list.get(mid).minimum() <= coordinate) lo = mid + 1; else hi = mid; }
         if (lo > 0 && list.get(lo - 1).maximum() >= coordinate) return list.get(lo - 1);
         return null;
+    }
+    private static int firstJunction(List<Vertex> row, int x) {
+        int lo = 0, hi = row.size();
+        while (lo < hi) { int mid = (lo + hi) >>> 1; if (row.get(mid).point().x() < x) lo = mid + 1; else hi = mid; }
+        return lo;
     }
     private static boolean overlaps(List<Indexed> list, int minimum, int maximum) {
         if (list == null) return false;

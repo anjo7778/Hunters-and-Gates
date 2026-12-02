@@ -29,7 +29,7 @@ public final class CityTerminalPortal {
         CHARTER("Private charter",EnumSet.of(Mode.FLIGHT));
         final String label;final Set<Mode> modes;
         TravelChoice(String label,Set<Mode> modes){this.label=label;this.modes=Set.copyOf(modes);}
-        boolean destination(FacilityKind kind){return switch(this){case ALL,TAXI->kind.transit()&&kind!=FacilityKind.RAIL_DEPOT;case BUS->kind==FacilityKind.BUS_STOP||kind==FacilityKind.BUS_TERMINAL;case RAIL->kind==FacilityKind.RAIL_STATION;case METRO->kind==FacilityKind.METRO_STATION;case FERRY->kind==FacilityKind.PORT;case FLIGHT,CHARTER->kind==FacilityKind.AIRPORT;};}
+        boolean destination(FacilityKind kind){return switch(this){case ALL->kind==FacilityKind.ISLAND_ESTATE||kind.transit()&&kind!=FacilityKind.RAIL_DEPOT;case TAXI->kind.transit()&&kind!=FacilityKind.RAIL_DEPOT;case BUS->kind==FacilityKind.BUS_STOP||kind==FacilityKind.BUS_TERMINAL;case RAIL->kind==FacilityKind.RAIL_STATION;case METRO->kind==FacilityKind.METRO_STATION;case FERRY->kind==FacilityKind.PORT||kind==FacilityKind.ISLAND_ESTATE;case FLIGHT,CHARTER->kind==FacilityKind.AIRPORT;};}
     }
     private CityTerminalPortal(){}
     public static Snapshot handle(ServerPlayer player,Request request){
@@ -115,10 +115,25 @@ public final class CityTerminalPortal {
     }
     private static List<Row> overview(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>();rows.add(row("Welcome",List.of("Country "+f.countryId()+" · city "+f.cityId(),"Entrance "+coordinates(f.entrance())+" · construction complete")));
+        rows.addAll(institutions(f));
         var property=state.property(f.id());rows.add(row("Property and access",List.of(property.listed()?"Listed for "+property.price()+" gold":"Owner: "+property.owner().kind().name().toLowerCase(Locale.ROOT),"Access: "+(property.mayEnter(player.getUUID(),CityLifeService.cycle(player.server))?"permitted":"keycard required"))));
         long people=state.civilians().stream().filter(c->c.country()==f.countryId()&&c.city()==f.cityId()).count();
         rows.add(row("Local services",List.of(people+" registered civilian residents","Transport, property and training use your existing gold account.")));
         if(f.kind().training())rows.add(row("Training safety",List.of("Containment grade "+property.grade()+" · "+property.equipment().size()+" installed systems","Sessions protect civilians and possessions; simulated targets do not drop gate rewards.")));
+        return rows;
+    }
+    private static List<Row> institutions(InfrastructurePlan.Facility facility){
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))return List.of();
+        var pages=CityInstitutionService.pages(facility.kind());List<Row> rows=new ArrayList<>();
+        String choices=String.join(",",pages.stream().map(Enum::name).toList());
+        for(int first=0;first<pages.size();first+=3){
+            List<Action> actions=new ArrayList<>();
+            for(int index=first;index<Math.min(first+3,pages.size());index++){
+                var page=pages.get(index);actions.add(new Action(page.label(),"institution_open",page.name(),choices));
+            }
+            rows.add(new Row("Hunter institution · "+facility.kind().label(),List.of("Meet the staff assigned to this physical institution.",
+                    "Services retain your existing items, contracts and gold account."),actions));
+        }
         return rows;
     }
     private static List<Row> property(ServerPlayer player,InfrastructurePlan.Facility f,Property p){
@@ -180,9 +195,12 @@ public final class CityTerminalPortal {
                 continue;
             }
             var quote=TransportService.quote(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),selected.modes);
+            var actions=new ArrayList<Action>();
+            if(quote.available())actions.add(new Action("Buy · "+quote.fare()+" gold","ticket",destination.id(),selected.name()+":"+quote.fare()));
+            if(destination.kind()!=FacilityKind.ISLAND_ESTATE&&f.kind()!=FacilityKind.ISLAND_ESTATE)actions.add(new Action("Road directions","navigate",destination.id(),""));
             rows.add(new Row(destination.kind().label()+" · country "+destination.countryId()+", city "+destination.cityId(),
                     quote.available()?List.of(quote.fare()+" gold · "+quote.message(),quote.legs().stream().map(leg->label(leg.mode().name())).distinct().collect(java.util.stream.Collectors.joining(" → ")),"Departure "+quote.departure()+" · arrival "+quote.arrival()):List.of(quote.message()),
-                    quote.available()?List.of(new Action("Buy · "+quote.fare()+" gold","ticket",destination.id(),selected.name()+":"+quote.fare()),new Action("Road directions","navigate",destination.id(),"")):List.of(new Action("Road directions","navigate",destination.id(),""))));
+                    actions));
         }
         return rows.isEmpty()?List.of(row("Departures",List.of("No passenger destinations are registered yet."))):rows;
     }
@@ -227,7 +245,7 @@ public final class CityTerminalPortal {
     private static List<Row> garage(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan){
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);UUID selected=vehicleOwner(player);
         boolean aircraft=net.neoforged.fml.ModList.get().isLoaded("simpleplanes");
-        if(f.kind()==FacilityKind.DEALERSHIP||f.kind()==FacilityKind.HANGAR||f.kind()==FacilityKind.HELIPAD||f.kind()==FacilityKind.AIRPORT){
+        if(f.kind()==FacilityKind.DEALERSHIP||f.kind()==FacilityKind.HANGAR||f.kind()==FacilityKind.HELIPAD||f.kind()==FacilityKind.ISLAND_ESTATE||f.kind()==FacilityKind.AIRPORT){
             rows.add(new Row("Purchase account",List.of(selected==null?"Personal ownership · your native gold":"Guild ownership · selected native treasury"),List.of(new Action("Use personal account","vehicle_owner","",""))));
             for(UUID guild:VehicleOwnershipService.managedGuilds(player).stream().limit(32).toList()){
                 var nativeGuild=net.solocraft.guild.GuildSavedData.get(player.serverLevel()).getGuild(guild);
@@ -277,7 +295,7 @@ public final class CityTerminalPortal {
         return rows.isEmpty()?List.of(row("Vehicle services",List.of("Visit a dealership to buy a road vehicle, or an authorized airfield for a private aircraft."))):rows;
     }
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
-        List<Row> rows=new ArrayList<>();var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
+        List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         for(var offer:CityLifeService.shopOffers(player.server,f.id()))rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.available()+" in stock"),offer.available()>0?List.of(new Action("Buy one","shop_buy",offer.id(),"1")):List.of()));
         business.ifPresent(b->rows.add(row("Business services",List.of("Staff "+b.employees().size()+" · "+label(b.job().name()),"Recorded sales "+b.totalSales()+" gold · wages paid "+b.totalWages()))));
@@ -286,7 +304,10 @@ public final class CityTerminalPortal {
         for(var parcel:state.parcels())if(parcel.sender().equals(player.getUUID())||parcel.recipient().equals(player.getUUID())){
             List<Action> actions=new ArrayList<>();actions.add(new Action("Collect parcel","freight_claim",parcel.id().toString(),""));
             if(parcel.sender().equals(player.getUUID()))actions.add(new Action("Cancel dispatch","freight_cancel",parcel.id().toString(),""));
-            rows.add(new Row("Parcel · "+label(parcel.status().name()),List.of("From "+parcel.origin(),"To "+parcel.destination()),actions));
+            var details=new ArrayList<String>();details.add("From "+parcel.origin());details.add("To "+parcel.destination());
+            if(parcel.recovering())details.add("Awaiting roadside recovery");
+            else if(parcel.status()==ParcelStatus.READY||parcel.status()==ParcelStatus.RETURNED)details.add("Collect at "+parcel.collectionFacility());
+            rows.add(new Row("Parcel · "+label(parcel.status().name()),details,actions));
         }
         if(f.kind()==FacilityKind.FREIGHT_TERMINAL){
             var plan=InfrastructureServer.planFor(player.serverLevel()).orElseThrow();
@@ -303,7 +324,7 @@ public final class CityTerminalPortal {
     }
     private static List<Row> directory(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan){
         List<Row> rows=new ArrayList<>();if(CityNavigationService.active(player))rows.add(new Row("Active road directions",List.of("Guidance follows the saved road network and does not load distant chunks."),List.of(new Action("End directions","stop_navigation","",""))));
-        for(var v:plan.bySite(f.site()))rows.add(new Row(v.kind().label(),List.of(v.address(),coordinates(v.entrance())+" · "+(InfrastructureServer.isReady(player.serverLevel(),v.id())?"open":"construction pending exploration")),v.id().equals(f.id())?List.of():List.of(new Action("Road directions","navigate",v.id(),""))));
+        for(var v:plan.bySite(f.site()))rows.add(new Row(v.kind().label(),List.of(v.address(),coordinates(v.entrance())+" · "+(InfrastructureServer.isReady(player.serverLevel(),v.id())?"open":"construction pending exploration"),v.kind()==FacilityKind.ISLAND_ESTATE?"Offshore estate · private helicopter apron":"Connected city address"),v.id().equals(f.id())||v.kind()==FacilityKind.ISLAND_ESTATE?List.of():List.of(new Action("Road directions","navigate",v.id(),""))));
         return rows;
     }
     private static String coordinates(net.minecraft.core.BlockPos p){return p.getX()+", "+p.getY()+", "+p.getZ();}

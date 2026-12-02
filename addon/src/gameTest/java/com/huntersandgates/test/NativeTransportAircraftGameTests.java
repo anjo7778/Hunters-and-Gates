@@ -42,6 +42,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import xyz.przemyk.simpleplanes.entities.HelicopterEntity;
 import xyz.przemyk.simpleplanes.entities.PlaneEntity;
+import xyz.przemyk.simpleplanes.container.PlaneInventoryContainer;
+import xyz.przemyk.simpleplanes.container.ModifyUpgradesContainer;
+import xyz.przemyk.simpleplanes.container.StorageContainer;
 import xyz.przemyk.simpleplanes.misc.MathUtil;
 import xyz.przemyk.simpleplanes.network.*;
 import xyz.przemyk.simpleplanes.setup.SimplePlanesRegistries;
@@ -72,7 +75,11 @@ public final class NativeTransportAircraftGameTests {
     }
 
     private static void lifecycle(GameTestHelper helper, String model, FacilityKind kind, int x) throws Exception {
-        var fixture = new Fixture(helper, kind, x); UUID id = fixture.purchase(helper, model);
+        var fixture = new Fixture(helper, kind, x);
+        afterEntityChunksReady(helper,fixture,()->beginLifecycle(helper,fixture,model));
+    }
+    private static TickAction beginLifecycle(GameTestHelper helper, Fixture fixture, String model) throws Exception {
+        UUID id = fixture.purchase(helper, model);
         Vec3 collection = PrivateAircraftService.collectionPosition(fixture.facility);
         BlockPos obstruction = BlockPos.containing(collection).above(); fixture.level.setBlock(obstruction, Blocks.STONE.defaultBlockState(), 2);
         int loaded = fixture.level.getChunkSource().getLoadedChunksCount();
@@ -82,7 +89,8 @@ public final class NativeTransportAircraftGameTests {
                 "Obstructed native collection neither publishes a body nor loads remote chunks");
         fixture.level.setBlock(obstruction, Blocks.AIR.defaultBlockState(), 2);
         helper.assertTrue(PrivateAircraftService.collect(fixture.owner.player,id).ok(), "The completed generated air facility collects its registered native aircraft");
-        var plane = fixture.body(id); helper.assertTrue(SimplePlanesAdapter.matches(plane,model), "Collection uses the exact native aircraft entity type");
+        var plane = fixture.body(id); helper.assertTrue(plane!=null&&SimplePlanesAdapter.matches(plane,model),
+                "Collection uses the exact visible native aircraft entity type: "+fixture.visibility(id));
         ItemStack cargo = new ItemStack(Items.EMERALD,19); cargo.set(DataComponents.CUSTOM_NAME,Component.literal("Native private air cargo"));
         chest(plane).itemStackHandler.setStackInSlot(0,cargo.copy());
         furnace(plane).burnTime = 733; furnace(plane).burnTimeTotal = 1600; plane.setHealth(7);
@@ -93,6 +101,14 @@ public final class NativeTransportAircraftGameTests {
         helper.assertTrue(fixture.owner.player.startRiding(plane,true), "The registered owner can pilot the real native entity");
         helper.assertTrue(VehicleOwnershipService.keys(fixture.owner.player,id,true,fixture.intruder.player.getUUID(),true).ok()
                         && fixture.intruder.player.startRiding(plane,true), "An explicitly granted named key permits a real passenger seat");
+        var ownerFuel=new PlaneInventoryContainer(60,fixture.owner.player.getInventory(),plane);
+        var ownerCargo=new StorageContainer(61,fixture.owner.player.getInventory(),chest(plane).itemStackHandler,"minecraft:chest",1);
+        var guestFuel=new PlaneInventoryContainer(62,fixture.intruder.player.getInventory(),plane);
+        var guestCargo=new StorageContainer(63,fixture.intruder.player.getInventory(),chest(plane).itemStackHandler,"minecraft:chest",1);
+        var guestParts=new ModifyUpgradesContainer(64,fixture.intruder.player.getInventory(),plane.getId());
+        helper.assertTrue(ownerFuel.stillValid(fixture.owner.player)&&ownerCargo.stillValid(fixture.owner.player)
+                        &&guestFuel.stillValid(fixture.intruder.player)&&guestCargo.stillValid(fixture.intruder.player)&&!guestParts.stillValid(fixture.intruder.player),
+                "Actual keyed native fuel and cargo menus work, while a passenger key cannot remove the owner's installed parts");
         new ChangeThrottlePacket(ChangeThrottlePacket.Direction.UP).handle(context(fixture.intruder.player));
         helper.assertTrue(plane.getThrottle()==0, "A keyed passenger cannot forge the pilot's native throttle packet");
         new RotationPacket(MathUtil.toQuaternionf(90,0,0)).handle(context(fixture.intruder.player));
@@ -100,18 +116,30 @@ public final class NativeTransportAircraftGameTests {
                 "The native rotation packet also requires the current controlling pilot");
         new ChangeThrottlePacket(ChangeThrottlePacket.Direction.UP).handle(context(fixture.owner.player));
         helper.assertTrue(plane.getThrottle()==1, "The authenticated native pilot packet reaches the unmodified throttle implementation");
-        throttle(fixture.owner.player,plane,0); fixture.intruder.player.stopRiding(); fixture.owner.player.stopRiding();
+        throttle(fixture.owner.player,plane,0);
         helper.assertTrue(VehicleOwnershipService.keys(fixture.owner.player,id,true,fixture.intruder.player.getUUID(),false).ok()
-                        && !fixture.intruder.player.startRiding(plane,true), "Revoked keys immediately stop another native boarding attempt");
+                        &&!guestFuel.stillValid(fixture.intruder.player)&&!guestCargo.stillValid(fixture.intruder.player),
+                "Revoked keys immediately close the real native fuel and cargo menus while their passenger is still seated");
+        fixture.intruder.player.stopRiding(); fixture.owner.player.stopRiding();
+        helper.assertTrue(!fixture.intruder.player.startRiding(plane,true), "Revoked keys immediately stop another native boarding attempt");
+        var other=SimplePlanesAdapter.create(fixture.level,UUID.randomUUID(),model,collection.add(6,0,0),0);
+        try{
+            helper.assertTrue(fixture.level.addFreshEntity(other)&&fixture.owner.player.startRiding(other,true),"A separate unregistered native aircraft supplies an actual negative menu control");
+            helper.assertTrue(!ownerFuel.stillValid(fixture.owner.player)&&!ownerCargo.stillValid(fixture.owner.player),
+                    "Switching native aircraft cannot keep the first aircraft's fuel or chest inventory open");
+        }finally{fixture.owner.player.stopRiding();other.discard();}
         int[] ticks={0}; boolean[] done={false}; CompoundTag[] firstNative={null};
-        helper.onEachTick(()->{
+        return ()->{
             if(done[0])return;
             try{
                 ticks[0]++;
                 if(ticks[0]==25){
                     var original=fixture.body(id); firstNative[0]=SimplePlanesAdapter.capture(original);
-                    helper.assertTrue(PrivateAircraftService.store(fixture.owner.player,id,fixture.facility.id()).ok() && original.isRemoved(),
-                            "A landed stopped native aircraft can enter its completed air facility storage");
+                    var storedResult=PrivateAircraftService.store(fixture.owner.player,id,fixture.facility.id());
+                    helper.assertTrue(storedResult.ok() && original.isRemoved(),
+                            "A landed stopped native aircraft can enter its completed air facility storage: "+storedResult.message()
+                                    +"; position="+original.position()+", apron="+collection+", ground="+original.onGround()
+                                    +", throttle="+original.getThrottle()+", motion="+original.getDeltaMovement()+", passengers="+original.getPassengers().size());
                     fixture.noDrops(helper); var stored=TransportService.state(fixture.level.getServer()).vehicle(id);
                     helper.assertTrue(stored.condition()==70 && stored.owner().id().equals(fixture.owner.player.getUUID()), "Native damage and registered ownership survive hangar storage");
                     fixture.reload(helper); var after=TransportService.state(fixture.level.getServer()).vehicle(id);
@@ -138,7 +166,7 @@ public final class NativeTransportAircraftGameTests {
                     done[0]=true; fixture.close(); helper.succeed();
                 }
             }catch(Exception|Error failure){done[0]=true;fixture.close();rethrow(failure);}
-        });
+        };
     }
     private static void assertContents(GameTestHelper helper,PlaneEntity plane,ItemStack cargo,CompoundTag expected){
         var actual=chest(plane).itemStackHandler.getStackInSlot(0);
@@ -148,12 +176,16 @@ public final class NativeTransportAircraftGameTests {
     }
     private static void flight(GameTestHelper helper,boolean helicopter,int x)throws Exception{
         var fixture=new Fixture(helper,helicopter?FacilityKind.HELIPAD:FacilityKind.AIRPORT,x);
+        afterEntityChunksReady(helper,fixture,()->beginFlight(helper,fixture,helicopter));
+    }
+    private static TickAction beginFlight(GameTestHelper helper,Fixture fixture,boolean helicopter)throws Exception{
         String model=helicopter?SimplePlanesAdapter.HELICOPTER:SimplePlanesAdapter.PLANE;UUID id=fixture.purchase(helper,model);
         helper.assertTrue(PrivateAircraftService.collect(fixture.owner.player,id).ok(),"The real generated apron publishes the purchased native aircraft");
-        var plane=fixture.body(id);Vec3 initial=plane.position();fixture.owner.player.setPos(initial.add(-8,0,0));
+        var plane=fixture.body(id);helper.assertTrue(plane!=null,"The actual native body is visible after ready chunk publication: "+fixture.visibility(id));
+        Vec3 initial=plane.position();fixture.owner.player.setPos(initial.add(-8,0,0));
         helper.assertTrue(fixture.owner.player.startRiding(plane,true)&&!plane.isCreative(),"A real survival native player pilots without creative fuel bypass");
         int[] ticks={0};boolean[] done={false},airborne={false};double[] peak={initial.y},distance={0};int[] landingAt={-1};
-        helper.onEachTick(()->{
+        return ()->{
             if(done[0])return;
             try{
                 ticks[0]++;peak[0]=Math.max(peak[0],plane.getY());distance[0]=Math.max(distance[0],plane.position().distanceTo(initial));
@@ -194,10 +226,30 @@ public final class NativeTransportAircraftGameTests {
                 if(ticks[0]>=1350)helper.fail("Native private air trial incomplete: type="+model+" pos="+plane.position()+" velocity="+plane.getDeltaMovement()+" throttle="+plane.getThrottle()
                         +" pitch="+plane.getXRot()+" nativeTicks="+plane.tickCount+" peak="+peak[0]+" distance="+distance[0]+" landing="+landingAt[0]+" ground="+plane.onGround());
             }catch(Exception|Error failure){done[0]=true;fixture.close();rethrow(failure);}
-        });
+        };
     }
     private static void throttle(ServerPlayer player,PlaneEntity aircraft,int desired){
         for(int i=0;i<10&&aircraft.getThrottle()!=desired;i++)new ChangeThrottlePacket(aircraft.getThrottle()<desired?ChangeThrottlePacket.Direction.UP:ChangeThrottlePacket.Direction.DOWN).handle(context(player));
+    }
+    @FunctionalInterface private interface TickAction { void run() throws Exception; }
+    @FunctionalInterface private interface ReadyAction { TickAction run() throws Exception; }
+    /** Forced block chunks are not yet entity-visible until their native IO promotion completes. */
+    private static void afterEntityChunksReady(GameTestHelper helper,Fixture fixture,ReadyAction action){
+        boolean[] stopped={false};int[] waited={0};TickAction[] ticking={null};
+        // Register once before GameTestInfo starts iterating its scheduled map.
+        // Installing another onEachTick from a running callback mutates that
+        // native fastutil iterator and can crash the entire GameTest server.
+        helper.onEachTick(()->{
+            if(stopped[0])return;
+            try{
+                if(ticking[0]!=null){ticking[0].run();return;}
+                if(!fixture.entityChunksReady()){
+                    if(++waited[0]>=180)helper.fail("Native aircraft fixture entity chunks did not become ready: "+fixture.facility.id());
+                    return;
+                }
+                ticking[0]=action.run();
+            }catch(Exception|Error failure){stopped[0]=true;fixture.close();rethrow(failure);}
+        });
     }
     private static FurnaceEngineUpgrade furnace(PlaneEntity plane){return(FurnaceEngineUpgrade)plane.engineUpgrade;}
     private static ChestUpgrade chest(PlaneEntity plane){return(ChestUpgrade)plane.upgrades.get(SimplePlanesRegistries.UPGRADE_TYPE.getKey(SimplePlanesUpgrades.CHEST.get()));}
@@ -248,6 +300,10 @@ public final class NativeTransportAircraftGameTests {
             vehicles.add(bought.tripId());return bought.tripId();
         }
         PlaneEntity body(UUID id){var v=TransportService.state(level.getServer()).vehicle(id);return(PlaneEntity)level.getEntity(v.entityId());}
+        boolean entityChunksReady(){return chunks.stream().allMatch(key->level.areEntitiesLoaded(key)
+                &&level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key)*16+8,facility.groundY()+1,ChunkPos.getZ(key)*16+8)));}
+        String visibility(UUID id){var v=TransportService.state(level.getServer()).vehicle(id);return "registration="+v+" ready="+entityChunksReady()
+                +" anchor="+PrivateAircraftService.collectionPosition(facility)+" body="+(v==null?null:level.getEntity(v.entityId()));}
         void noDrops(GameTestHelper helper){Vec3 anchor=PrivateAircraftService.collectionPosition(facility);helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class,new AABB(anchor,anchor).inflate(24)).isEmpty(),"Storage does not drop another copy of native fuel, installed parts or cargo");}
         void reload(GameTestHelper helper)throws Exception{
             var load=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);load.setAccessible(true);

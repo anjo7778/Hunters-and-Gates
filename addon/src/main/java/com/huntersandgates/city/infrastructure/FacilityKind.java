@@ -3,7 +3,7 @@ package com.huntersandgates.city.infrastructure;
 /** First-party assets; dimensions include their reserved pedestrian and service access. */
 public enum FacilityKind {
     APARTMENT("Apartments",32,32,3), HOUSE("House",16,16,1), HOTEL("Hotel",32,32,3),
-    PENTHOUSE("Penthouse",32,32,5), MANSION("Mansion",48,48,2), ISLAND_ESTATE("Island estate",48,48,2),
+    PENTHOUSE("Penthouse",32,32,10), MANSION("Mansion",48,48,2), ISLAND_ESTATE("Island estate",64,64,2),
     GARAGE("Garage",32,32,1), HANGAR("Hangar",64,48,2), HELIPAD("Helipad",32,32,0),
     TRAINING_CENTER("Training center",48,48,2), ACADEMY("Hunter academy",32,32,2),
     GUILD_HQ("Guild headquarters",32,32,3), ASSOCIATION("Hunter Association",32,32,3),

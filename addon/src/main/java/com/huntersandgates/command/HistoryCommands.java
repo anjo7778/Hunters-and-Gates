@@ -37,6 +37,14 @@ public final class HistoryCommands {
                 .requires(source -> source.getEntity() instanceof ServerPlayer)
                 .executes(context -> status(context.getSource()))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(Commands.literal("open").executes(context -> {
+                    var player = context.getSource().getPlayerOrException();
+                    if (!com.huntersandgates.history.HistoryArchiveNetwork.open(player)) {
+                        context.getSource().sendFailure(Component.literal("History screen is unavailable or busy. Use /hunterhistory archive or retry."));
+                        return 0;
+                    }
+                    return 1;
+                }))
                 .then(Commands.literal("archive")
                         .executes(context -> archive(context.getSource(), 1))
                         .then(Commands.argument("page", IntegerArgumentType.integer(1,
@@ -104,7 +112,7 @@ public final class HistoryCommands {
                     countries.state().diplomaticHistoryOverflow() + " policy changes were not retained in that journal.");
         if (NativeChronicleRuntime.monsterImportBlocked(history))
             say(source, "WARNING: Some public monster observations could not be retained this session.");
-        say(source, "Read /hunterhistory archive [page], /hunterhistory crises <country index> [page], or /hunterhistory legacy [public Hunter name].");
+        say(source, "Open /hunterhistory open, read /hunterhistory archive [page], /hunterhistory crises <country index> [page], or /hunterhistory legacy [public Hunter name].");
         return 1;
     }
 

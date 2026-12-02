@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.generation.NativeOriginalGuildDefinitions;
+import com.huntersandgates.society.generation.NativeOriginalPopulationGuard;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.guild.NpcGuildDefinition;
 import java.util.Set;
@@ -10,11 +11,24 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Pinned SLHS contract: initialization, pending batches and core repairs share ensureDefinition. */
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.guild.NpcGuildBootstrap", remap = false)
 public abstract class OriginalGuildBootstrapMixin {
+    @Inject(method = "ensureDefinition(Lnet/minecraft/server/level/ServerLevel;"
+            + "Lnet/solocraft/guild/GuildSavedData;"
+            + "Lcom/nexshey/huntersociety/data/HunterSocietySavedData;"
+            + "Lcom/nexshey/huntersociety/guild/NpcGuildDefinition;Ljava/util/Set;)I",
+            at = @At("HEAD"), cancellable = true)
+    private static void huntersgates$protectUnknownDefinition(ServerLevel level, GuildSavedData guilds,
+            HunterSocietySavedData owner, NpcGuildDefinition definition, Set<String> usedNames,
+            CallbackInfoReturnable<Integer> callback) {
+        if (NativeOriginalPopulationGuard.blockGuildDefinition(owner, definition.id())) callback.setReturnValue(0);
+    }
+
     @ModifyVariable(method = "ensureDefinition(Lnet/minecraft/server/level/ServerLevel;"
             + "Lnet/solocraft/guild/GuildSavedData;"
             + "Lcom/nexshey/huntersociety/data/HunterSocietySavedData;"

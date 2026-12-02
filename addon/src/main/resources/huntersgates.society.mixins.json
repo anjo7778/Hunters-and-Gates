@@ -10,6 +10,7 @@
     "OriginalGuildBootstrapMixin",
     "OriginalEliteFactoryInvoker",
     "OriginalIndependentPopulationMixin",
+    "OriginalCanonicalRegistryMixin",
     "LifeCareerMixin",
     "LifeOutcomeMixin",
     "LifePartyMixin",

@@ -30,6 +30,15 @@ MAX_REFERENCE_CLASSES = 200
 EDGE_HINT = re.compile(r"bootstrap|canon|roster|population|replacement|recruit|awakening|vessel|history|worldage|createProfile|putHunterProfile|hunterId|staffRole|canonical|GuildHunter|GuildSavedData|SocietyHunterProfile|HunterSocietySavedData", re.I)
 MAX_CLASSES = 80
 MAX_EDGES_PER_CLASS = 100
+# Dedicated method budgets avoid dropping late seedNewGuild references when
+# earlier initialization methods consume the ordinary class-wide cap.
+TARGET_METHODS = {
+    "NpcGuildBootstrap": ("initialize", "finalizeIfReady", "seedNewGuild", "repairCoreGuilds", "ensureDefinition"),
+    "IndependentHunterPopulation": ("ensureBatch", "createProfile"),
+    "HunterSocietySimulation": ("advance", "initialize", "catchUp"),
+    "CanonicalHunterRegistry": ("ensureCanonicalHunters",),
+}
+MAX_TARGET_EDGES = 180
 
 
 def pinned_jar(root: Path, entry: dict) -> Path:
@@ -106,6 +115,37 @@ def extract_symbols(output: str) -> list[str]:
     return result
 
 
+def targeted_symbols(name: str, output: str) -> list[str]:
+    selectors = TARGET_METHODS.get(name.rsplit(".", 1)[-1], ())
+    if not selectors:
+        return []
+    results = []
+    method = ""
+    seen = set()
+    omitted = 0
+    for line in output.splitlines():
+        value = line.strip()
+        if line.startswith("  ") and not line.startswith("   ") and value.endswith(";"):
+            method = value
+            seen = set()
+            if any(selector.lower() in method.lower() for selector in selectors) and "(" in method:
+                results.append("  target: " + method)
+            if "TARGET_INDEPENDENT_HUNTERS =" in value:
+                results.append("  quota: " + value)
+        elif "(" in method and any(selector.lower() in method.lower() for selector in selectors) and "// " in line:
+            ref = line.split("// ", 1)[1]
+            if not ref.startswith(("Method ", "InterfaceMethod ", "Field ")) or ref in seen:
+                continue
+            seen.add(ref)
+            if len(seen) <= MAX_TARGET_EDGES:
+                results.append("    ref: " + ref)
+            else:
+                omitted += 1
+    if omitted:
+        results.append(f"  [omitted {omitted} targeted method references]")
+    return results
+
+
 def audit(root: Path) -> str:
     lock = json.loads((root / "pack.lock.json").read_text(encoding="utf-8"))
     entries = {entry["projectID"]: entry for entry in lock["mods"]}
@@ -130,10 +170,11 @@ def audit(root: Path) -> str:
         if omitted:
             report.append("Uninspected candidates: " + ", ".join(omitted))
         for name in selected:
-            output = subprocess.run(["javap", "-classpath", classpath, "-p", "-s", "-c", name],
+            output = subprocess.run(["javap", "-classpath", classpath, "-p", "-s", "-c", "-constants", name],
                                     check=True, capture_output=True, text=True, timeout=30).stdout
             report.append("\n### " + name)
             report.extend(extract_symbols(output))
+            report.extend(targeted_symbols(name, output))
     return "\n".join(report) + "\n"
 
 

@@ -210,6 +210,33 @@ The active pack remains 0.5.0-alpha.5.
   reproducibility remain necessary. A too-small founding budget can leave the
   native bootstrap target unmet; no unsupported population preset is enabled.
 
+## Eleventh slice: canonical creation guard and native population budget preflight
+
+- Verified prior full addon workflow ac8d90e: native runtime logged 200 managed
+  guilds, 2,811 Hunter profiles and 420 independent Hunters. That historical
+  observed bootstrap is not a universal population target.
+- Added an original-world canonical registration guard at the audited common
+  native registry entry point (initialize, finalize, operator revival). It
+  activates only for the complete experimental independent founding manifest
+  or quarantined founding metadata. Legacy worlds are unchanged. This is
+  exclusion protection, not yet replacement of functional canonical roles.
+- Unknown guild definitions and quarantined founding metadata cannot initiate
+  new guild creation through ensureDefinition. Quarantined founding metadata
+  also stops independent seeding, preserving existing profile/service data.
+- Added native quota preflight reading pinned initial/target guild roster
+  sizes, core floors and independent target against current storage capacity.
+  Standalone Java 21 smoke passed 134,736 budget combinations, bounds,
+  arithmetic and exact/mismatched targets. Native definition totals are
+  estimates until actual original bootstrap is verified. Original-world
+  activation still refuses all drafts, with the preflight logged.
+- Expanded the audit with dedicated per-method budgets for late guild seeding,
+  independent batches and history-related methods. Added native GameTests
+  for canonical registry, quarantine and budget inspection; the new code's
+  native build and runtime checks remain pending.
+- Remaining: actual guild-member naming, original functional role substitutes,
+  native quota reconciliation, replacement paths and founding history. Do not
+  turn on original worlds until these are tested together.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

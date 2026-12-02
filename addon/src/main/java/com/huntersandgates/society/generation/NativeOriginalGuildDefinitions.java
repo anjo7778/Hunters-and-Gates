@@ -56,7 +56,8 @@ public final class NativeOriginalGuildDefinitions {
         Objects.requireNonNull(definition);
         var snapshot = ((SocietyGenerationCarrier) (Object) owner).hg$getGenerationSnapshot();
         // All published worlds and settings-only drafts remain native. No implicit allocation.
-        if (snapshot.guilds() == null) return definition;
+        if (snapshot.guilds() == null || NativeOriginalPopulationGuard.blockGuildDefinition(owner, definition.id()))
+            return definition; // The native entry hook cancels blocked creation before any mutation.
         return projectDefinition(snapshot.guilds(), definition);
     }
 

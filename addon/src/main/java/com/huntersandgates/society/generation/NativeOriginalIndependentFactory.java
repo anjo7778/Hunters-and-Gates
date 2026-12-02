@@ -29,6 +29,7 @@ public final class NativeOriginalIndependentFactory {
 
     /** Negative means ordinary native behavior. Only founding vacancies have this explicit cap. */
     public static int room(HunterSocietySavedData owner) {
+        if (NativeOriginalPopulationGuard.quarantined(owner)) return 0;
         var snapshot = active(owner);
         if (snapshot == null) return -1;
         return Math.max(0, Math.min(snapshot.independents().remaining(),

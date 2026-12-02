@@ -115,6 +115,50 @@ class MonsterChronicleSourceTest {
         assertNotEquals(first.incident(), arcs.getFirst().incident());
     }
 
+    @Test void defenseRequiresExactNativeDeadMemberAndLossReceiptInAcceptedEpisode() {
+        var monsters = monsters(2);
+        var ledger = monsters.disasters();
+        var incident = ledger.incident(INCIDENT).orElseThrow();
+        assertFalse(MonsterChronicleSource.trackedEscape(incident, creature(1)));
+        assertTrue(ledger.witness(INCIDENT, 0));
+        assertTrue(MonsterChronicleSource.trackedEscape(incident, creature(1)));
+        assertFalse(MonsterChronicleSource.confirmedEscape(incident, creature(1), 0));
+        assertFalse(MonsterChronicleSource.confirmedEscape(incident, creature(99), 0));
+        var history = history();
+        poll(history, monsters, 100); drain(history);
+        UUID root = MonsterChronicleSource.rootId(incident);
+        assertEquals(StoryDefense.Action.RECORDED, StoryDefense.accept(history, HUNTER, root, 100));
+        var claim = StoryDefense.prepare(history, HUNTER, root, creature(1)).orElseThrow();
+        assertTrue(ledger.confirmDeath(INCIDENT, creature(1), 1));
+        assertFalse(MonsterChronicleSource.trackedEscape(incident, creature(1)));
+        assertTrue(MonsterChronicleSource.confirmedEscape(incident, creature(1), 0));
+        assertFalse(MonsterChronicleSource.confirmedEscape(incident, creature(2), 0));
+        assertEquals(StoryDefense.Action.QUEUED, StoryDefense.complete(history, claim, 101));
+        history = ChronicleCodec.decode(ChronicleCodec.encode(history));
+        assertEquals(StoryDefense.Status.COMPLETED, StoryDefense.status(history, HUNTER, root));
+        assertEquals(StoryDefense.Action.NOT_ACTIVE, StoryDefense.complete(history, claim, 102));
+        assertTrue(ledger.confirmDeath(INCIDENT, creature(2), 2));
+        ledger.refresh(monsters, 2);
+        assertTrue(ledger.response(INCIDENT, List.of(), true, 2));
+        ledger.refresh(monsters, 5);
+        assertTrue(ledger.observeEscape(INCIDENT, creature(3), MonsterSocietyState.Species.INSECTOID,
+                7, "Native breach", ANCHOR, 6));
+        assertNotEquals(root, MonsterChronicleSource.rootId(incident));
+        assertFalse(MonsterChronicleSource.confirmedEscape(incident, creature(1), 0));
+        assertTrue(MonsterChronicleSource.trackedEscape(incident, creature(3)));
+    }
+
+    @Test void transferredEscapeIsNeverAnOriginalDefenseCasualty() {
+        var monsters = monsters(1);
+        var ledger = monsters.disasters();
+        assertTrue(ledger.witness(INCIDENT, 0));
+        var incident = ledger.incident(INCIDENT).orElseThrow();
+        assertTrue(ledger.transfer(monsters, INCIDENT, creature(1), ANCHOR.region(), 2));
+        assertFalse(MonsterChronicleSource.trackedEscape(incident, creature(1)));
+        assertFalse(ledger.confirmDeath(INCIDENT, creature(1), 3));
+        assertFalse(MonsterChronicleSource.confirmedEscape(incident, creature(1), 0));
+    }
+
     @Test void unmappedPublicIncidentAndBoundedPollingDoNotInventCountries() {
         var monsters = monsters(1);
         monsters.disasters().witness(INCIDENT, 0);

@@ -36,7 +36,7 @@ jobs:
           for file in HG-City-Architecture.zip HG-City-Roads.zip HG-Dungeon-Environments.zip city-pack-manifest.json dungeon-pack-manifest.json; do
             cmp "dist/$file" "/tmp/hg-environment-packs/$file"
           done
-      - uses: actions/upload-artifact@b7c566a772e6bfb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: hg-environment-visual-packs
           path: dist/

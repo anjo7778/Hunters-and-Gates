@@ -28,7 +28,7 @@ public final class CountryWireGameTests {
             for (int city = 0; city < 9; city++) cities.add(new CityView(city, "C".repeat(48), id * 65536 + 512 + city * 256,
                     512 + city * 256, 128, city == 0));
             var rankings = new ArrayList<RankView>();
-            for (int rank = 0; rank < 10; rank++) rankings.add(new RankView("N".repeat(256), "SSS", 100, "G".repeat(128)));
+            for (int rank = 0; rank < 10; rank++) rankings.add(new RankView("N".repeat(256), "SSS", "G".repeat(128)));
             countries.add(new CountryView(id, "N".repeat(48), "G".repeat(80), "A".repeat(80), id * 65536, 0,
                     (id + 1) * 65536, 65536, BorderPolicy.ALLIES, true, false, cities, 1000, 900, 20, 3,
                     Long.MAX_VALUE, 42, rankings));
@@ -52,6 +52,38 @@ public final class CountryWireGameTests {
             helper.assertTrue(unhealthy.equals(CountryNetwork.readSnapshot(unavailable)),
                     "A quarantined world can report unavailable countries without inventing a player citizenship record");
         } finally { unavailable.release(); }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void legacyCountryRankingWireSlotIsDiscardedAndNeverPublishesNativeLevel(GameTestHelper helper) {
+        var buffer=buffer(helper);
+        try {
+            // Exact existing v1 layout with one country and one rank row.
+            buffer.writeVarLong(0);buffer.writeBoolean(true);buffer.writeBoolean(false);
+            buffer.writeVarInt(1);buffer.writeVarInt(4096);buffer.writeVarInt(0);buffer.writeVarInt(1);
+            buffer.writeVarInt(0);buffer.writeUtf("Country",48);buffer.writeUtf("Government",128);buffer.writeUtf("Association",128);
+            buffer.writeInt(-2048);buffer.writeInt(-2048);buffer.writeInt(2048);buffer.writeInt(2048);
+            buffer.writeByte(BorderPolicy.OPEN.ordinal());buffer.writeBoolean(true);buffer.writeBoolean(true);
+            buffer.writeVarInt(0); // cities
+            buffer.writeVarInt(1);buffer.writeVarInt(1);buffer.writeVarInt(0);buffer.writeVarInt(0);
+            buffer.writeVarLong(0);buffer.writeVarLong(0);buffer.writeVarInt(1);
+            buffer.writeUtf("Public Hunter",256);buffer.writeUtf("S",16);
+            int obsoleteSlot=buffer.writerIndex();buffer.writeVarInt(83);buffer.writeUtf("Independent",128);
+            buffer.writeVarInt(0);buffer.writeBoolean(true);buffer.writeVarInt(0);buffer.writeVarInt(0);buffer.writeVarInt(0);
+            buffer.writeVarLong(-1);buffer.writeVarLong(0);buffer.writeVarInt(0);buffer.writeUtf("",2048);
+            var snapshot=CountryNetwork.readSnapshot(buffer);
+            helper.assertTrue(snapshot.countries().getFirst().rankings().equals(List.of(new RankView("Public Hunter","S","Independent")))
+                    &&buffer.readableBytes()==0,"Legacy level is discarded without changing the remaining public fields");
+            var encoded=buffer(helper);
+            try {
+                CountryNetwork.writeSnapshot(encoded,snapshot);
+                helper.assertTrue(encoded.writerIndex()==buffer.writerIndex()&&encoded.getUnsignedByte(obsoleteSlot)==1,
+                        "The unchanged v1 wire layout sends only a constant in the obsolete private-level slot");
+                helper.assertTrue(snapshot.equals(CountryNetwork.readSnapshot(encoded)),
+                        "New public view round-trips without an RPG level");
+            }finally{encoded.release();}
+        }finally{buffer.release();}
         helper.succeed();
     }
 

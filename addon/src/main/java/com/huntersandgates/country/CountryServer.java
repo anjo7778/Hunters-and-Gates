@@ -33,7 +33,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class CountryServer {
     public record CityView(int id, String name, int x, int z, int radius, boolean capital) {}
-    public record RankView(String name, String rank, int level, String guild) {}
+    /** Only disclosed public registration and affiliation; no NPC RPG level in this view. */
+    public record RankView(String name, String rank, String guild) {}
     public record CountryView(int id, String name, String government, String association, int minX, int minZ,
                               int maxX, int maxZ, BorderPolicy border, boolean migrationAllowed, boolean internationalAid,
                               List<CityView> cities, int citizens, int residents, int guilds, int emergencies,

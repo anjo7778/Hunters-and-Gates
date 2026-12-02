@@ -188,6 +188,53 @@ public final class NativeSocietyCountryGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void nationalStandingsUseOnlyDisclosedRegistrationAndNotNativeLevels(GameTestHelper helper){
+        try(var f=new Fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                var local=new CountryState(316,new CountryConfig(2,4096,1));
+                var capital=local.country(0).cities().getFirst();
+                var lower=f.strong.members.get(0);var higher=f.strong.members.get(1);
+                var hidden=f.strong.members.get(2);var unregistered=f.weaker.members.get(0);
+                var suspended=f.weaker.members.get(1);var retired=f.weaker.members.get(2);
+                for(var hunter:List.of(lower,higher,hidden,unregistered,suspended,retired))
+                    local.enroll(hunter.hunterId,false,"Test",capital.x(),capital.z(),true,hunter.slrGuildId,f.cycle);
+                var civic=services.civic();
+                var active=com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE;
+                civic.observe(lower.hunterId,false,"Lower native level",0,"S",active,f.cycle);
+                civic.observe(higher.hunterId,false,"Higher native level",0,"S",active,f.cycle);
+                civic.observe(hidden.hunterId,false,"Concealed X Hunter",0,"X",active,f.cycle);
+                civic.conceal(hidden.hunterId,true);
+                civic.observe(suspended.hunterId,false,"Suspended Hunter",0,"X",
+                        com.huntersandgates.society.civic.CivicState.LicenseStatus.SUSPENDED,f.cycle);
+                civic.observe(retired.hunterId,false,"Retired Hunter",0,"X",active,f.cycle);
+                retired.status=HunterLifeStatus.RETIRED; // stale civic/country observation must not disclose retired person
+                lower.level=1;higher.level=100;
+                helper.assertTrue(civic.achievement(UUID.randomUUID(),lower.hunterId,0,
+                        com.huntersandgates.society.civic.CivicState.Topic.RESCUE,f.cycle,true),
+                        "The disposable civic fixture has a disclosed rescue receipt");
+                var result=NativeSocietyCountryBridge.rankings(f.server,local).get(0);
+                helper.assertTrue(result.size()==2&&result.get(0).name().equals("Lower native level")
+                                &&result.get(1).name().equals("Higher native level"),
+                        "Disclosed rescue breaks registered-rank tie; concealed, absent, suspended and stale retired identities are omitted");
+                lower.level=100;higher.level=1;
+                helper.assertTrue(result.equals(NativeSocietyCountryBridge.rankings(f.server,local).get(0)),
+                        "Changing the native internal level does not change public ordering or payload");
+                civic.conceal(lower.hunterId,true);
+                helper.assertTrue(NativeSocietyCountryBridge.rankings(f.server,local).get(0).size()==1,
+                        "A disclosure change immediately removes the person from the national public view");
+                owner.hg$setQuarantinedServices(new CompoundTag());
+                helper.assertTrue(NativeSocietyCountryBridge.rankings(f.server,local).isEmpty(),
+                        "Unreadable society services cannot fall back to publishing native numeric profiles");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeRegistrationKeepsNationalitySeparateFromGuildAndProgress(GameTestHelper helper) {
         NativeSocietyEncounterGameTests.prepareNativeBridge(helper);

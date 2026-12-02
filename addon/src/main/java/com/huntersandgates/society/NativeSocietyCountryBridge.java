@@ -2,6 +2,8 @@ package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.country.PublicHunterStandings;
+import com.huntersandgates.society.civic.CivicState;
 import com.nexshey.huntersociety.data.GuildOperationRecord;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -180,24 +182,40 @@ public final class NativeSocietyCountryBridge {
         }
         return result;
     }
+    /**
+     * Nationality is a retained regional identity. The actual disclosed civic
+     * registration owns the public rank and achievement counts, even while a
+     * Hunter's private native training counters change. No view creates services.
+     */
     public static Map<Integer, List<CountryServer.RankView>> rankings(MinecraftServer server, CountryState state) {
-        Map<Integer, List<CountryServer.RankView>> result = new HashMap<>();
-        var data = HunterSocietySavedData.get(server.overworld()); var guilds = GuildSavedData.get(server.overworld());
-        Comparator<CountryServer.RankView> order = Comparator.comparingInt((CountryServer.RankView row) ->
-                NpcGrowthProfile.HumanRank.valueOf(row.rank()).ordinal()).reversed()
-                .thenComparing(Comparator.comparingInt(CountryServer.RankView::level).reversed()).thenComparing(CountryServer.RankView::name);
-        for (CountryState.Citizen citizen : state.citizens()) {
-            if (citizen.player() || !citizen.active()) continue;
-            var profile = data.getHunterProfile(citizen.id()); if (profile == null) continue;
-            var registered = NativeSocietyPresentationBridge.publicStatus(server, citizen.id());
-            if (registered.isEmpty()) continue;
-            GuildData guild = profile.slrGuildId == null ? null : guilds.getGuild(profile.slrGuildId);
-            var row = new CountryServer.RankView(bounded(profile.name, 256), registered.get().registeredRank().name(),
-                    Math.clamp(profile.level, 1, 100), guild == null ? "Independent" : bounded(guild.name, 128));
-            var rows = result.computeIfAbsent(citizen.nationality(), ignored -> new ArrayList<>());
-            rows.add(row); rows.sort(order); if (rows.size() > 10) rows.removeLast();
+        CountryServer.requireThread(server);
+        var data = HunterSocietySavedData.get(server.overworld());
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        var services = carrier.hg$getServices();
+        if (carrier.hg$getQuarantinedServices() != null || services == null) return Map.of();
+        var guilds = GuildSavedData.get(server.overworld());
+        var disclosed = new ArrayList<PublicHunterStandings.Entry>();
+        for (var person : services.civic().registrations()) {
+            if (person.player() || person.concealed() || person.status() != CivicState.LicenseStatus.ACTIVE
+                    || "GOD".equals(person.rank())) continue;
+            var citizen = state.citizen(person.id());
+            if (citizen == null || citizen.player() || !citizen.active()
+                    || citizen.nationality() < 0 || citizen.nationality() >= state.config().countryCount()) continue;
+            var profile = data.getHunterProfile(person.id());
+            if (profile == null || !person.id().equals(profile.hunterId)
+                    || profile.status == null || profile.status == HunterLifeStatus.DEAD
+                    || profile.status == HunterLifeStatus.RETIRED || profile.retirementRequested) continue;
+            // A stale civic record cannot disclose an unreadable growth record.
+            if (((NativeGrowthCarrier)(Object)profile).hg$getQuarantinedGrowth() != null) continue;
+            var guild = profile.slrGuildId == null ? null : guilds.getGuild(profile.slrGuildId);
+            disclosed.add(new PublicHunterStandings.Entry(person.id(),citizen.nationality(),person.name(),person.rank(),
+                    guild == null ? "Independent" : bounded(guild.name,128),
+                    person.rescues(),person.raids(),person.discoveries()));
         }
-        return result;
+        var result = new java.util.TreeMap<Integer,List<CountryServer.RankView>>();
+        PublicHunterStandings.top(disclosed).forEach((country,rows)->result.put(country,rows.stream()
+                .map(row->new CountryServer.RankView(row.name(),row.rank(),row.guild())).toList()));
+        return java.util.Collections.unmodifiableMap(result);
     }
     private static String bounded(String value, int limit) {
         return value == null ? "" : value.substring(0, Math.min(value.length(), limit));

@@ -22,6 +22,9 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** Authenticated country administration and public views; no client supplies a player identity. */
 public final class CountryNetwork {
+    // Preserve the existing v1 packet layout. This formerly carried a private
+    // NPC level; new writers send a constant and new readers discard it.
+    private static final int LEGACY_RANK_LEVEL_SLOT = 1;
     private static volatile Consumer<Reply> clientReceiver = ignored -> {};
     private static final Map<ServerPlayer, RequestBudget> BUDGETS = new WeakHashMap<>();
 
@@ -173,7 +176,8 @@ public final class CountryNetwork {
             buffer.writeVarInt(country.emergencies()); buffer.writeVarLong(country.aidSent()); buffer.writeVarLong(country.aidReceived());
             writeCount(buffer, country.rankings().size(), 10);
             for (var rank : country.rankings()) {
-                buffer.writeUtf(rank.name(), 256); buffer.writeUtf(rank.rank(), 16); buffer.writeVarInt(rank.level()); buffer.writeUtf(rank.guild(), 128);
+                buffer.writeUtf(rank.name(), 256); buffer.writeUtf(rank.rank(), 16);
+                buffer.writeVarInt(LEGACY_RANK_LEVEL_SLOT); buffer.writeUtf(rank.guild(), 128);
             }
         }
         writeCount(buffer, state.relations().size(), 496);
@@ -220,8 +224,11 @@ public final class CountryNetwork {
             long sent = nonnegative(buffer.readVarLong(), "aid sent"), received = nonnegative(buffer.readVarLong(), "aid received");
             int rankCount = count(buffer, 10);
             List<RankView> rankings = new ArrayList<>(rankCount);
-            for (int r = 0; r < rankCount; r++) rankings.add(new RankView(buffer.readUtf(256), buffer.readUtf(16),
-                    bounded(buffer.readVarInt(), 1, 100, "hunter level"), buffer.readUtf(128)));
+            for (int r = 0; r < rankCount; r++) {
+                String hunterName = buffer.readUtf(256), hunterRank = buffer.readUtf(16);
+                bounded(buffer.readVarInt(), 1, 100, "legacy rank slot");
+                rankings.add(new RankView(hunterName,hunterRank,buffer.readUtf(128)));
+            }
             countries.add(new CountryView(id, name, government, association, minX, minZ, maxX, maxZ, border,
                     migration, aid, List.copyOf(cities), citizens, residents, guilds, emergencies, sent, received, List.copyOf(rankings)));
         }

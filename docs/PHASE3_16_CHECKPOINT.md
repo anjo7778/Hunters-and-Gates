@@ -613,6 +613,37 @@ The active pack remains 0.5.0-alpha.5.
   Latest confirmed full addon CI remains 82b8813 (46934708230); subsequent
   builds have been cancelled or are not yet visible. No production release.
 
+## Twenty-seventh slice: disclosed national standings (3.16.2 / 3.16.8)
+
+- Country rankings now use the active, disclosed civic registration and
+  its recorded rescues, clear and discovery counts. Nationality remains
+  the grouping authority; native identity must still be alive and registered
+  in the country ledger. Concealed, unregistered, suspended, retired and
+  unreadable records cannot fall back to publishing internal native stats.
+- The native internal level is neither a ranking tie-break nor a public DTO
+  field. The Countries overview, ranking rows and narration no longer
+  display RPG levels. Rank first, then public rescues, clears and discoveries,
+  stable names/UUID only for ties. Native rank mechanics, growth, XP,
+  nationality and salary are untouched.
+- Keep the existing country wire layout: send a constant 1 in the obsolete
+  legacy level slot, validate and discard that slot when reading. No live
+  Hunter level is serialized by the new writer. Old clients may still label
+  that compatibility constant as level 1; matching addon versions are required
+  for the updated presentation. No wire protocol change or save migration.
+- Exact standalone Java 21 smoke passed 2,002 comparisons against an
+  independently written full-sort oracle (333,680 candidate observations,
+  including two full 16,384-record inputs), duplicate, rank and immutable
+  result checks. Added JUnit and native country fixture/wire tests for
+  disclosure, internal-level independence, stale records and old payloads.
+  The latest full native/client build is still pending.
+- This resolves the addon's country ranking exposure only. The pinned native
+  Hunter Society hub and dossier UI still retain the earlier numeric fields
+  pending a targeted client-contract audit. Full 3.16.2 acceptance is open.
+- Save this implementation on a dependent checkpoint branch while the
+  a659ae1 addon builds and c5134a9 native audit are queued. Do not repeatedly
+  advance PR #55 and cancel its exact-source verification. Fast-forward only
+  after checking the base head/results; no main/release/Test Studio change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

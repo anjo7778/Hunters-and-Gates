@@ -1574,6 +1574,57 @@ justify it.
   and shot-by-shot native ammunition remain blocked. No gameplay
   acceptance checks removed, no main/PR #55/release/pack update.
 
+## Forty-seventh slice: fragmented whole-auction material procurement (3.16.4/6)
+
+- Keep the isolated checkpoint-46 corrected native run
+  (46990588402, source `d1d93ffb5a4aa29ec2e016921baf1324f086d24f`)
+  and original equipment lifecycle audit (46987393147) unchanged.
+  Both remained queued on the latest inspection in this session.
+  Do not infer native acceptance from either run.
+- Add a bounded whole-lot procurement optimizer. It covers a missing
+  material quantity with the lowest total asking price among actual
+  eligible listings, preferring fewer lots and deterministic lot-ID
+  tie handling. A saturating 0/1 dynamic program limits its search to
+  512 candidate offers and 12 required units per material. Each offer
+  is used at most once; the quote contains real whole-lot identities
+  and prices, not generated stock or a claim against future inventory.
+  A complete quote for up to four material groups plus labor must fit
+  one quarter of the current native wallet.
+- Reuse the same lawful local market scan, native bid-price limit,
+  native escrow, current residence and available provider checks in
+  the existing sword, bow/crossbow and ordinary iron-armor supply
+  paths. Sword procurement can now begin with several small primary
+  material listings or continue from insufficient owned primary stock
+  without already owning sticks. Ranged recipes cover each missing
+  ingredient independently. Ordinary armor procurement covers the
+  missing iron using actual smaller lots; no speculative enhanced or
+  diamond purchase is introduced.
+- Fund exactly one actual selected auction per successful procurement
+  decision, not the entire quotation. Subsequent availability and
+  prices are revalidated, and funded compatible supply or transit
+  still defers an additional supply bid. These quotes do not guarantee
+  eventual delivery, future available funds, or an additional
+  per-native-day spending limit. Keep the previous native work,
+  warehouse capacity, real material consumption and refund owners.
+  No change to the save format or native combat state.
+- Executed Java 21 smoke: 100,000 randomized exact-cover scenarios
+  compared against exhaustive independent subset enumeration, and
+  100,000 four-group funding cases passed, including maximum offer
+  count, large prices, deterministic ordering and duplicate boundaries.
+  The exact tested optimizer blob
+  `f752dfd7f30eb02d3bb54ca7f29ac4471ec1c403` matches the committed
+  source. Added JUnit coverage and a native fixture for actual one-ingot
+  listings, incomplete quote refusal, one funded bid, actual unsold
+  return/relisting, subsequent procurement, split-stock reservation,
+  payment and exact sword delivery. Native integration compilation
+  and the new fixture have not executed. The previous corrected
+  validation branch does not contain this new implementation.
+- Native armor materialization/temporary replacement/wear/drop and
+  actual shot consumption remain blocked on the pinned equipment
+  lifecycle audit and real native tests. Further Phase 3.16 roadmap
+  implementation and final acceptance remain open; no main merge,
+  PR #55 modification, release publication or active-pack change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

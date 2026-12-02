@@ -174,6 +174,17 @@ public final class SocietyPortal {
             var result = CivicService.startChallenge(viewer, first.getFirst().hunterId, second.getFirst().hunterId);
             return new Outcome(result.ok(), result.message());
         }
+        if (verb.equals("slumber_toggle")) {
+            state.advancePolicyRevision();
+            var families = state.life().families();
+            families.configureSlumber(!families.slumberEnabled(),viewer.getServer().overworld().getGameTime() / 24_000L);
+            data.setDirty();
+            return new Outcome(true,"Eternal Slumber policy saved. Existing medical histories are retained.");
+        }
+        if (verb.equals("slumber_treat")) {
+            var result = com.huntersandgates.immersion.EternalSlumberService.treat(viewer,uuid(target));
+            return new Outcome(result.ok(),result.message());
+        }
         if (verb.equals("families_toggle") || verb.equals("family_year")) {
             int years = state.life().families().cyclesPerYear();
             if (verb.equals("family_year")) {
@@ -544,6 +555,20 @@ public final class SocietyPortal {
                 "Adult children can enter existing native replacement vacancies; no extra Hunter population."), edit ? List.of(
                 action("families_toggle", "Toggle families", "Existing family records are preserved."),
                 action("family_year", "Set family year", "Enter 8–365 society days. Existing children's age rates remain fixed.")) : List.of()));
+        var families = state.life().families();
+        result.add(row("slumber", "Eternal Slumber · optional",
+                List.of("New cases: " + on(families.slumberEnabled()),
+                        "Rare fictional illness in eligible unawakened adult family civilians.",
+                        "Prototype regional exposure; specialized treatment requires a Slumber Elixir and a local medic."),
+                edit ? List.of(action("slumber_toggle","Toggle new cases","Existing illness and recovered histories are retained.")) : List.of()));
+        if (edit) for (var patient : families.dependents()) {
+            if (!patient.slumberActive() && patient.slumberCureCycle() < 0) continue;
+            result.add(row(patient.id().toString(),patient.name() + " · " + patient.medicalStatus(),
+                    List.of("Owner-only family medical record", "Country: " + countryName(viewer,patient.country()),
+                            "Onset society day " + patient.slumberOnsetCycle()),
+                    patient.slumberActive() ? List.of(action("slumber_treat","Provide specialized cure",
+                            "Hold a Slumber Elixir and meet an available medic in the patient's country.")) : List.of()));
+        }
         result.add(row("competitions", "Voluntary raid challenges", List.of("Optional challenges: " + on(state.civic().competitions().enabled()),
                 "Competitive Hunters can compare actual future raids over seven society days.",
                 "No participation means cancellation; no XP or currency is generated."), edit ? List.of(

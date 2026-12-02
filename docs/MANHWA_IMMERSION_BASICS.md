@@ -322,3 +322,35 @@ branch remain unchanged.
   no verified compile/gameplay result. Updating this branch may supersede that
   workflow under its existing concurrency policy. No release, merge, food or
   Phase 4 modification.
+
+## Eleventh development batch: optional Eternal Slumber prototype
+
+- Adds an opt-in, saved condition on existing permanent unawakened adult family
+  civilian records. Default off. A stable one-in-512 susceptibility is selected
+  by original identity, never rerolled daily. The current isolated branch has no
+  physical city civilian owner, so this uses a deliberately limited **regional
+  proxy**, not a physical exposure measurement: a detected active Gate-break
+  incident with a witnessed area in the recorded country, detected on or after
+  the activation world day and within the last world day. No historical
+  catch-up, cases on children, awakened Hunters or pending native recruitment,
+  new civilian identity, spontaneous deaths, or loss of native stats. Recorded
+  onset and cure use the existing society clock; exposure uses world days.
+- Family save fields are additive and validated; legacy records load healthy
+  and disabled. Turning off new cases retains existing cases and recoveries.
+  Private family memories and owner-only medical rows show the condition.
+- Registers a craftless Slumber Elixir prototype (original model/icon and
+  localization); no loot, creative tab, economy supply or recipes. The explicit
+  world-owner treatment action requires the actual held item, an active case
+  in the patient's country and a nearby available native medical worker with
+  an unused professional appointment. Success consumes one real elixir and
+  records recovery; repeated/invalid requests cannot cure a second time. The
+  action treats the abstract record, not a physically simulated hospital
+  patient; ordinary first aid cannot cure it. The provisional item is available
+  through development /give only until approved rare-resource integration.
+- Added rarity, migration, clock and condition round-trip/replay unit tests.
+  The PNG was generated locally and decoded as a 16x16 RGBA image; model and
+  localization SHA-256 values were calculated from the exact text. Full
+  addon compilation, native cure testing, automatic NPC procurement, actual
+  city civilian/hospital care, animation and normal survival integration remain
+  unfinished. The previous mana-sense head had queued Actions runs, not a
+  successful build. No pack pin, Phase 4 or food changes.

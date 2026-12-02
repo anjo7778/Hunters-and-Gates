@@ -49,7 +49,7 @@ public final class ProfessionDutyService {
         return p.career() == LifeState.Career.REPORTER ? Duty.PUBLIC_NEWS : Duty.NONE;
     }
 
-    private static HunterEntity availableBody(MinecraftServer server, HunterSocietySavedData data,
+    static HunterEntity availableBody(MinecraftServer server, HunterSocietySavedData data,
                                                 SocietyHunterProfile p, int country) {
         if (p == null || p.hunterId == null || p.presenceEntityId == null
                 || p.status != HunterLifeStatus.ACTIVE || p.retirementRequested
@@ -71,7 +71,7 @@ public final class ProfessionDutyService {
         return body;
     }
 
-    private static SocietyServicesState existingServices(HunterSocietySavedData data) {
+    static SocietyServicesState existingServices(HunterSocietySavedData data) {
         if (!((Object) data instanceof SocietyServicesCarrier carrier)
                 || carrier.hg$getQuarantinedServices() != null) return null;
         return carrier.hg$getServices();

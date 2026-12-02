@@ -18,6 +18,10 @@ public final class ImmersionItems {
     public static final DeferredItem<GateScannerItem> GATE_SCANNER = ITEMS.registerItem(
             "gate_scanner", GateScannerItem::new, new Item.Properties().stacksTo(1));
 
+    // No recipe, loot, creative tab or survival distribution until rare-item balance is approved.
+    public static final DeferredItem<Item> SLUMBER_ELIXIR = ITEMS.registerSimpleItem(
+            "slumber_elixir", new Item.Properties().stacksTo(1));
+
     private ImmersionItems() {}
 
     @SubscribeEvent

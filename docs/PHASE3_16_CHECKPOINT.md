@@ -951,6 +951,61 @@ justify it.
   finite material production requirements remain open. No main merge,
   published artifact or active Test Studio pack change.
 
+## Thirty-fifth slice: funded autonomous NPC ordinary recipe production (3.16.4/6)
+
+- Extend the existing opt-in local workshop policy and lot cursor to an
+  initial reviewed iron-sword recipe. Eligible independent offscreen
+  Hunters with no owned or funded compatible weapon lot and an empty,
+  wooden-sword or stone-sword native loadout can book a local available
+  blacksmith. A rotating bounded 64-identity search uses the native
+  actor snapshot. Existing stronger or unknown native loadouts defer.
+- The initial crafting supply path admits actual ordinary iron ingots
+  and sticks into existing auctions. An NPC with one sufficient owned
+  ingredient lot may fund a compatible local auction for the missing
+  ingredient using native wallet and regional price/admission checks.
+  No starting inventory or material is created. Two actual local lots
+  containing at least two iron ingots and one stick are required; the
+  initial implementation does not aggregate multiple partial iron lots
+  or procure every input from an empty inventory. Existing native
+  autonomous equipment purchases are deferred during a funded NPC
+  workshop order.
+- Reuse typed NPC orders and exclusive IN_WORKSHOP custody; persist
+  the two exact ingredient lot identities, frozen counts and region.
+  Reject overlapping repair/craft reservations or wrong-owner and
+  orphaned lots at load. No speculative output is saved. Actual
+  registered vanilla iron-sword recipe matching, assembly, standard
+  result components and absence of remainders are checked at booking
+  and during paid work. Unknown/changed recipes or missing registries
+  defer rather than mint a replacement.
+- Use existing bounded work duration and native labor pricing; new
+  bookings require at most one quarter of the customer's available
+  native wallet. Only successful final work consumes two iron ingots
+  and one stick and delivers one ordinary sword as a new owned lot.
+  Nonempty remainders retain their original identities. A full
+  warehouse may reuse only exhausted ingredient slots; otherwise
+  completion waits. No duplicate inventory, fabricated XP or additional
+  payment owner. Cancellation upon confirmed retirement, departure,
+  migration or career invalidation refunds the full fee and releases
+  the unconsumed stock via existing regional custody. Unavailable
+  actors, unreadable regional records and insufficient capacity defer.
+  Turning off new workshop bookings does not cancel funded work.
+- Java 21 standalone smoke passed 2,744,021 exhaustive and randomized
+  stock/capacity scenarios plus boundary checks. The exact committed
+  rules blob `cc1f5037722dce49f55e513f2ed6d628725eebe8` matches the
+  compiled and tested source. Added equivalent JUnit coverage and a
+  native fixture exercising actual funded auctions, recipe booking,
+  duplicate/unauthorized claims, save round-trip, retirement cancellation,
+  partial work, exact material consumption and one-time product delivery.
+  The native fixture has not executed; full Gradle compilation, automatic
+  provider/procurement selection, capacity pressure, migration and
+  rendered policy acceptance remain unverified.
+- This is the first ordinary NPC production recipe, not a complete
+  general recipe/material planner. Remaining specialist scope includes
+  broader finite procurement, NPC masterwork and signature production,
+  genuine profession-specific invention evidence, Phase 6 equipment
+  recipes and balance, and physical workshop interaction. No main merge,
+  published artifact or active Test Studio pack change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

@@ -8,6 +8,7 @@ import com.huntersandgates.transport.RoadNetworkPlan;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -45,10 +46,32 @@ public final class RoadAccessPlanner {
         if (!assessed.rejected().isEmpty()) throw new HarborAccessException(assessed.rejected());
         return assessed.access();
     }
+    /** The original surveyed tier range keeps harbor geometry independent of
+     * the later pre-freeze annex grade correction. */
+    public static List<RoadConstructionPlan.AccessSpur> create(RoadNetworkPlan roads,
+                                                              List<RoadConstructionPlan.LocalStreet> localStreets,
+                                                              InfrastructurePlan infrastructure, List<Country> countries,
+                                                              CityTerrainSurvey.Result terrain) {
+        var assessed = assess(roads, localStreets, infrastructure, countries, terrain);
+        if (!assessed.rejected().isEmpty()) throw new HarborAccessException(assessed.rejected());
+        return assessed.access();
+    }
     /** A pre-freeze admission pass gathers every unsuitable harbor without
      * publishing or silently dropping a requested constructed route. */
     public static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
                                     InfrastructurePlan infrastructure, List<Country> countries) {
+        int minimum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT).mapToInt(InfrastructurePlan.Facility::groundY).min().orElse(71);
+        int maximum = infrastructure.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT).mapToInt(InfrastructurePlan.Facility::groundY).max().orElse(71);
+        return assess(roads, localStreets, infrastructure, countries, minimum, maximum);
+    }
+    public static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
+                                    InfrastructurePlan infrastructure, List<Country> countries, CityTerrainSurvey.Result terrain) {
+        int minimum = terrain.decisions().stream().filter(CityTerrainSurvey.Decision::admitted).mapToInt(RoadConstructionPlan::initialCityGrade).min().orElse(71);
+        int maximum = terrain.decisions().stream().filter(CityTerrainSurvey.Decision::admitted).mapToInt(RoadConstructionPlan::initialCityGrade).max().orElse(71);
+        return assess(roads, localStreets, infrastructure, countries, minimum, maximum);
+    }
+    private static Assessment assess(RoadNetworkPlan roads, List<RoadConstructionPlan.LocalStreet> localStreets,
+                                     InfrastructurePlan infrastructure, List<Country> countries, int minimumGrade, int maximumGrade) {
         if (!roads.fingerprint().equals(infrastructure.roadFingerprint())) throw new IllegalArgumentException("Access geometry belongs to another graph");
         SegmentIndex network = new SegmentIndex(), original = new SegmentIndex();
         for (var edge : roads.edges()) for (int i = 1; i < edge.waypoints().size(); i++) {
@@ -90,7 +113,7 @@ public final class RoadAccessPlanner {
             // gap outside the building, then enter along its declared normal.
             appendAxis(all, approach); appendAxis(all, entrance);
             List<Point> compact = compress(all);
-            if (coastal) compact = coastalRamp(compact, infrastructure, facility, bounds, geometry, network);
+            if (coastal) compact = coastalRamp(compact, infrastructure, facility, bounds, geometry, network, minimumGrade, maximumGrade);
             validateClearance(compact, infrastructure, facility);
             var spur = new RoadConstructionPlan.AccessSpur(facility.id(), facility.site(), entrance, facility.groundY(), compact);
             result.add(spur);
@@ -117,9 +140,8 @@ public final class RoadAccessPlanner {
     /** Lengthen a low harbor's approach before fixing any grade. Other roads and
      * city footprints are conservatively treated as high-grade contacts. */
     private static List<Point> coastalRamp(List<Point> direct, InfrastructurePlan plan, InfrastructurePlan.Facility port,
-                                           Bounds bounds, CitySitePlan geometry, SegmentIndex network) {
-        int required = plan.facilities().stream().filter(f -> f.kind() != FacilityKind.PORT)
-                .mapToInt(f -> Math.abs(f.groundY() - port.groundY()) * 2).max().orElse(0);
+                                           Bounds bounds, CitySitePlan geometry, SegmentIndex network, int minimumGrade, int maximumGrade) {
+        int required = 2 * Math.max(Math.abs(minimumGrade - port.groundY()), Math.abs(maximumGrade - port.groundY()));
         List<Segment> nearby = network.near(direct.getLast(), 3);
         List<List<Point>> candidates = new ArrayList<>(); candidates.add(direct);
         Point door = direct.getLast(), road = direct.getFirst();
@@ -200,9 +222,9 @@ public final class RoadAccessPlanner {
         boolean h = a.z() == b.z(); int min = Math.min(h ? a.x() : a.z(), h ? b.x() : b.z()), max = Math.max(h ? a.x() : a.z(), h ? b.x() : b.z());
         int total = 0, prior = min;
         for (int at = (Math.floorDiv(min, RoadConstructionPlan.SAMPLE_INTERVAL) + 1) * RoadConstructionPlan.SAMPLE_INTERVAL; at < max; at += RoadConstructionPlan.SAMPLE_INTERVAL) {
-            total += Math.max(0, at - prior - 2 * RoadConstructionPlan.APRON) / 4; prior = at;
+            total += 2 * (Math.max(0, at - prior - 2 * RoadConstructionPlan.APRON) / 8); prior = at;
         }
-        return total + Math.max(0, max - prior - 2 * RoadConstructionPlan.APRON) / 4;
+        return total + 2 * (Math.max(0, max - prior - 2 * RoadConstructionPlan.APRON) / 8);
     }
 
     private static List<Goal> goals(Point start, List<Segment> network, Set<Long> blocked, InfrastructurePlan infrastructure, Bounds bounds) {

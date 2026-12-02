@@ -13,11 +13,19 @@ final class RailCurvePlanner {
     private record Anchor(long distance,Position position,Angle heading) {}
     private RailCurvePlanner(){}
     static List<Rail> fit(RoadVehicleRoute.Path path,InfrastructurePlan facilities,RailInfrastructurePlan.Stop from,RailInfrastructurePlan.Stop to){
+        try { return fit(path,facilities,from,to,false); }
+        catch(IllegalArgumentException centerlineRejected) {
+            if(!centerlineRejected.getMessage().startsWith("no_collision_free_native_curve"))throw centerlineRejected;
+            return fit(path,facilities,from,to,true);
+        }
+    }
+    private static List<Rail> fit(RoadVehicleRoute.Path path,InfrastructurePlan facilities,RailInfrastructurePlan.Stop from,RailInfrastructurePlan.Stop to,boolean expandApproaches){
         TreeSet<Long> offsets=new TreeSet<>();offsets.add(0L);offsets.add(path.distance());
         for(long p=INTERVAL;p<path.distance();p+=INTERVAL)offsets.add(p);
-        long accumulated=0;
+        long accumulated=0;List<Long> corners=new ArrayList<>();
         for(int i=1;i<path.points().size();i++){
             var a=path.points().get(i-1);var b=path.points().get(i);accumulated+=Math.abs((long)a.x()-b.x())+Math.abs((long)a.z()-b.z());
+            if(i<path.points().size()-1)corners.add(accumulated);
             for(int offset:new int[]{-32,-24,-16,16,24,32})if(accumulated+offset>0&&accumulated+offset<path.distance())offsets.add(accumulated+offset);
         }
         if(offsets.size()>MAX_ANCHORS)throw new IllegalArgumentException("native_curve_anchor_budget");
@@ -28,12 +36,22 @@ final class RailCurvePlanner {
             Angle heading=offset==0?MtrNativeAdapter.heading(from.inside(),from.entrance()):offset==path.distance()?MtrNativeAdapter.heading(to.entrance(),to.inside()):
                     Angle.fromAngle((float)Math.toDegrees(Math.atan2(next.z()-point.z(),next.x()-point.x())));
             anchors.add(new Anchor(offset,position,heading));
+            // A road apron turns after 12m in compact cities. Native trains need
+            // 16m. The rail reservation may use the clear four/eight metres next
+            // to that apron; its native swept volume is checked before admission.
+            if(expandApproaches && offset>0 && offset<path.distance()
+                    && (offset<128 || offset>path.distance()-128 || corners.stream().anyMatch(c->Math.abs(c-offset)<=48))) {
+                for(int lateral:new int[]{-4,4,-8,8})anchors.add(new Anchor(offset,
+                        position.offset(Math.round(-heading.sin*lateral),0,Math.round(heading.cos*lateral)),heading));
+            }
         }
+        if(anchors.size()>MAX_ANCHORS)throw new IllegalArgumentException("native_curve_anchor_budget");
         double[] cost=new double[anchors.size()];Arrays.fill(cost,Double.POSITIVE_INFINITY);cost[0]=0;
         int[] previous=new int[anchors.size()];Arrays.fill(previous,-1);Rail[] selected=new Rail[anchors.size()];int examined=0;Map<String,Integer> blockers=new TreeMap<>();
         for(int i=0;i<anchors.size()-1;i++){
             if(!Double.isFinite(cost[i]))continue;var a=anchors.get(i);
             for(int j=i+1;j<anchors.size()&&anchors.get(j).distance-a.distance<=256;j++){
+                if(anchors.get(j).distance==a.distance)continue;
                 if(++examined>MAX_CANDIDATES)throw new IllegalArgumentException("native_curve_candidate_budget");var b=anchors.get(j);
                 Rail rail;
                 try{rail=MtrNativeAdapter.rail(a.position,a.heading,b.position,b.heading.getOpposite(),TransportMode.TRAIN,false,false,false);}catch(IllegalArgumentException invalid){continue;}

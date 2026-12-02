@@ -21,7 +21,7 @@ public final class TransportState {
     public enum Purpose { COMMUTE, SHOP, GATE, EMERGENCY, FREIGHT, PERSONAL }
     public enum Status { WAITING, BOARDING, TRAVELLING, TRANSFER, ARRIVED, CANCELLED, DISRUPTED }
     public enum ServiceStatus { PLANNED, PROVISIONED, INCOMPLETE, READY, CLOSED, FAILED }
-    public enum VehicleStatus { STORED, PARKED, TRAVELLING, RENTED, IMPOUNDED, WRECKED }
+    public enum VehicleStatus { STORED, PARKED, TRAVELLING, RENTED, RECOVERING, IMPOUNDED, WRECKED }
     public record Actor(ActorKind kind, UUID id) {
         public Actor { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
     }
@@ -32,7 +32,7 @@ public final class TransportState {
             id = identifier(id); origin = identifier(origin); destination = identifier(destination);
             Objects.requireNonNull(mode); Objects.requireNonNull(status);
             if (origin.equals(destination) || country < 0 || country > 31 || distance < 1 || distance > 16_000_000
-                    || fare < 0 || fare > MAX_MONEY || duration < 1 || duration > 10_000
+                    || fare < 0 || fare > MAX_MONEY || duration < 1 || duration > 4_000_000
                     || interval < 1 || interval > 10_000) throw new IllegalArgumentException("Invalid transport route");
             verification = Objects.requireNonNull(verification);
             if (verification.length() > 128 || (status == ServiceStatus.READY || status == ServiceStatus.PROVISIONED) && verification.isBlank())
@@ -175,7 +175,7 @@ public final class TransportState {
         Set<String> used=new LinkedHashSet<>();trips.values().forEach(t->used.addAll(t.routes));int removed=0;
         var iterator=routes.entrySet().iterator();
         while(iterator.hasNext()&&removed<32){var entry=iterator.next();String id=entry.getKey();
-            if((id.startsWith("road/")||id.startsWith("rescue/road/"))&&!used.contains(id)){iterator.remove();removed++;}}
+            if((id.startsWith("road/")||id.startsWith("rescue/road/")||id.startsWith("owned/")||id.startsWith("ownedwalk/"))&&!used.contains(id)){iterator.remove();removed++;}}
         if(removed>0)changed();
     }
 
@@ -211,7 +211,11 @@ public final class TransportState {
     public boolean cancel(Actor actor, UUID id, long cycle) {
         Trip trip = trips.get(id);
         if (trip == null || !trip.actor.equals(actor) || trip.terminal() || trip.materialized || cycle < trip.lastCycle) return false;
+        Vehicle reserved=reservedOwnedVehicle(trip);
+        Route current=routes.get(trip.currentRoute());
+        if(reserved!=null&&current.mode==Mode.CAR&&trip.elapsed>0)return false;
         if (!addRefund(actor, trip.refundable)) return false;
+        if(reserved!=null)vehicles.put(reserved.id,vehicleWithTrip(reserved,null,VehicleStatus.STORED));
         trips.put(id, copy(trip, trip.leg, Status.CANCELLED, trip.departureCycle, cycle, trip.elapsed, 0, null, false, cycle));
         changed(); return true;
     }
@@ -232,10 +236,10 @@ public final class TransportState {
         if(closedRoadEdges.removeIf(id->id.startsWith(prefix))){effectiveClosures=null;changed();}
     }
 
-    /** Returns at most budget persistent trips; all work is driven by the native society cycle. */
+    /** Returns at most budget persistent trips; work follows saved game seconds in the existing society coordinator. */
     public List<UUID> work(long cycle, int budget) {
         if (cycle < 0 || budget <= 0 || trips.isEmpty()) return List.of();
-        if (workCycle != cycle) { workCycle = cycle; cursor = 0; changed(); }
+        if (workCycle != cycle) { workCycle = cycle; if(cursor>=trips.size())cursor=0; changed(); }
         List<UUID> ids = trips.keySet().stream().sorted().toList();
         if (cursor >= ids.size()) return List.of();
         int end = Math.min(ids.size(), cursor + Math.min(32, budget));
@@ -247,6 +251,7 @@ public final class TransportState {
         Trip trip = trips.get(id);
         if (trip == null || trip.terminal() || trip.materialized || trip.actor.kind == ActorKind.PLAYER && trip.purpose != Purpose.FREIGHT || cycle <= trip.lastCycle) return;
         Route route = routes.get(trip.currentRoute());
+        if(route!=null&&route.mode==Mode.CAR&&route.id.startsWith("owned/")&&reservedOwnedVehicle(trip)==null)return;
         if (!available(route)) {
             trips.put(id, copy(trip, trip.leg, Status.DISRUPTED, trip.departureCycle, cycle, trip.elapsed,
                     trip.refundable, null, false, -1)); changed(); return;
@@ -257,10 +262,50 @@ public final class TransportState {
         else { trips.put(id, copy(trip, trip.leg, Status.TRAVELLING, trip.departureCycle, cycle, elapsed, trip.refundable, null, false, -1)); changed(); }
     }
 
+    /** Observed waiting is elapsed game time, never abstract travel to credit after the observer leaves. */
+    public void holdObserved(UUID id, long cycle) {
+        Trip trip = trips.get(id);
+        if (trip == null || trip.terminal() || trip.materialized || cycle <= trip.lastCycle) return;
+        trips.put(id, copy(trip, trip.leg, trip.status, trip.departureCycle, cycle, trip.elapsed,
+                trip.refundable, null, false, -1));
+        changed();
+    }
+
+    /** A private journey reserves the original registration through its real walking approach. */
+    public boolean reserveOwnedVehicle(Actor actor,UUID tripId,UUID vehicleId){
+        Trip trip=trips.get(tripId);Vehicle vehicle=vehicles.get(vehicleId);
+        if(trip==null||vehicle==null||!trip.actor.equals(actor)||trip.terminal()||trip.materialized||vehicle.trip!=null
+                ||vehicle.status!=VehicleStatus.STORED||vehicle.renter!=null||vehicle.condition<1||ownedCarRoute(trip,vehicle)==null
+                ||vehicles.values().stream().anyMatch(v->tripId.equals(v.trip)))return false;
+        vehicles.put(vehicleId,vehicleWithTrip(vehicle,tripId,VehicleStatus.STORED));changed();return true;
+    }
+    public Vehicle reservedOwnedVehicle(Trip trip){
+        if(trip==null||trip.terminal())return null;
+        return vehicles.values().stream().filter(v->trip.id.equals(v.trip)&&validOwnedReservation(trip,v)).findFirst().orElse(null);
+    }
+    public boolean validOwnedReservation(Trip trip,Vehicle vehicle){
+        return trip!=null&&vehicle!=null&&!trip.terminal()&&trip.id.equals(vehicle.trip)&&vehicle.renter==null
+                &&(vehicle.status==VehicleStatus.STORED||vehicle.status==VehicleStatus.TRAVELLING)
+                &&ownedCarRoute(trip,vehicle)!=null;
+    }
+    private Route ownedCarRoute(Trip trip,Vehicle vehicle){
+        if(trip.actor.kind!=ActorKind.CIVILIAN&&trip.actor.kind!=ActorKind.HUNTER
+                ||!vehicle.owner.equals(trip.actor)&&!(vehicle.owner.kind==ActorKind.GUILD&&trip.actor.kind==ActorKind.HUNTER))return null;
+        Route car=routes.get(trip.routes.getLast());
+        if(car==null||car.mode!=Mode.CAR||!car.id.startsWith("owned/"+vehicle.id+"/")||car.fare!=0||car.interval!=1
+                ||!car.origin.equals(vehicle.garage)||vehicle.renter!=null)return null;
+        for(int i=0;i<trip.routes.size()-1;i++){Route prior=routes.get(trip.routes.get(i));if(prior==null||prior.mode!=Mode.WALK)return null;}
+        return car;
+    }
+
     public boolean materialize(UUID tripId, UUID vehicleId, long cycle) {
         Trip trip = trips.get(tripId); Vehicle vehicle = vehicles.get(vehicleId);
-        if (trip == null || trip.terminal() || trip.materialized || vehicle == null || vehicle.trip != null
+        if (trip == null || trip.terminal() || trip.materialized || vehicle == null || vehicle.trip != null && !validOwnedReservation(trip,vehicle)
                 || !available(routes.get(trip.currentRoute())) || cycle < trip.departureCycle) return false;
+        Route current=routes.get(trip.currentRoute());
+        if(vehicle.trip!=null&&current.mode!=Mode.CAR)return false;
+        if(current.mode==Mode.CAR&&current.id.startsWith("owned/")
+                &&(!validOwnedReservation(trip,vehicle)||!current.id.startsWith("owned/"+vehicle.id+"/")))return false;
         if (sharedRoad(vehicle)) {
             List<Trip> occupants=passengers(vehicleId);
             if(occupants.size()>=11||occupants.stream().anyMatch(t->!t.currentRoute().equals(trip.currentRoute())
@@ -277,7 +322,8 @@ public final class TransportState {
                 || !shared(vehicle) && !tripId.equals(vehicle.trip)) return false;
         trips.put(tripId, copy(trip, trip.leg, trip.status, trip.departureCycle, Math.max(trip.lastCycle, cycle), trip.elapsed,
                 trip.refundable, null, false, -1));
-        vehicles.put(vehicleId, vehicleWithTrip(vehicle, null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.STORED)); changed(); return true;
+        boolean owned=ownedCarRoute(trip,vehicle)!=null;
+        vehicles.put(vehicleId, vehicleWithTrip(vehicle, owned?tripId:null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.STORED)); changed(); return true;
     }
 
     public boolean arrivePhysical(UUID tripId, UUID vehicleId, long cycle) {
@@ -285,7 +331,8 @@ public final class TransportState {
         if (trip == null || vehicle == null || !trip.materialized || !vehicleId.equals(trip.vehicle)
                 || !shared(vehicle) && !tripId.equals(vehicle.trip) || cycle < trip.lastCycle) return false;
         Route route = routes.get(trip.currentRoute());
-        if (route == null || revenue(route.country) > MAX_MONEY - Math.min(trip.refundable, route.fare)) return false;
+        if (route == null || revenue(route.country) > MAX_MONEY - Math.min(trip.refundable, route.fare)
+                || route.equals(ownedCarRoute(trip,vehicle))&&vehicle.odometer>Long.MAX_VALUE-route.distance) return false;
         vehicles.put(vehicleId, vehicleWithTrip(vehicle, null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.PARKED));
         completeLeg(trip, route, cycle); return true;
     }
@@ -297,7 +344,8 @@ public final class TransportState {
         Map<Integer,Long> pending=new HashMap<>();
         for(Trip trip:passengers){
             Route route=routes.get(trip.currentRoute());
-            if(route==null||cycle<trip.lastCycle||!shared(vehicle)&&!trip.id.equals(vehicle.trip))return false;
+            if(route==null||cycle<trip.lastCycle||!shared(vehicle)&&!trip.id.equals(vehicle.trip)
+                    ||route.equals(ownedCarRoute(trip,vehicle))&&vehicle.odometer>Long.MAX_VALUE-route.distance)return false;
             long previous=pending.getOrDefault(route.country,revenue(route.country));
             long fare=Math.min(trip.refundable,route.fare);if(previous>MAX_MONEY-fare)return false;
             pending.put(route.country,previous+fare);
@@ -342,6 +390,16 @@ public final class TransportState {
                 t.refundable, t.vehicle, true, -1)); changed(); }
     }
 
+    /** Trusted native body observation; visible waiting is not credited as later distant travel. */
+    public boolean observeWalking(Actor actor,UUID id,long elapsed,long now){
+        Trip trip=trips.get(id);Route route=trip==null?null:routes.get(trip.currentRoute());
+        if(trip==null||!trip.actor.equals(actor)||trip.terminal()||trip.materialized||route==null||route.mode!=Mode.WALK
+                ||elapsed<0||now<trip.lastCycle||now<trip.departureCycle||!available(route))return false;
+        long next=Math.clamp(elapsed,trip.elapsed,Math.max(0,route.duration-1));
+        if(next==trip.elapsed&&now==trip.lastCycle)return true;
+        trips.put(id,copy(trip,trip.leg,Status.TRAVELLING,trip.departureCycle,now,next,trip.refundable,null,false,-1));changed();return true;
+    }
+
     public void removeIdlePublicVehicle(UUID id) {
         Vehicle v = vehicles.get(id);
         if (v != null && v.owner.kind == ActorKind.PUBLIC && v.trip == null && v.nativeData.isEmpty()&&passengers(id).isEmpty()) { vehicles.remove(id); changed(); }
@@ -360,7 +418,7 @@ public final class TransportState {
         var iterator = trips.values().iterator();
         while (iterator.hasNext() && removed < 32) {
             Trip trip = iterator.next();
-            if (trip.terminal() && trip.purpose != Purpose.FREIGHT && cycle - trip.completedCycle > 30) { iterator.remove(); removed++; }
+            if (trip.terminal() && trip.purpose != Purpose.FREIGHT && cycle - trip.completedCycle > 36_000) { iterator.remove(); removed++; }
         }
         if (removed > 0) { cursor = 0; changed(); }
     }
@@ -369,7 +427,12 @@ public final class TransportState {
         long earned = Math.min(trip.refundable, route.fare);
         long oldRevenue = revenue(route.country);
         if (oldRevenue > MAX_MONEY - earned) return; // preserve escrow rather than destroy money
+        Vehicle reserved=trip.vehicle==null?reservedOwnedVehicle(trip):vehicles.get(trip.vehicle);
+        boolean owned=reserved!=null&&route.equals(ownedCarRoute(trip,reserved));
+        if(owned&&reserved.odometer>Long.MAX_VALUE-route.distance)return;
         revenue.put(route.country, oldRevenue + earned);
+        if(owned)vehicles.put(reserved.id,new Vehicle(reserved.id,reserved.owner,reserved.model,route.destination,VehicleStatus.STORED,
+                reserved.entityId,null,null,-1,reserved.purchasePrice,reserved.locked,reserved.keys,reserved.odometer+route.distance,reserved.condition,reserved.nativeData));
         boolean finished = trip.leg + 1 == trip.routes.size();
         int leg = finished ? trip.leg : trip.leg + 1;
         Route next = finished ? route : routes.get(trip.routes.get(leg));

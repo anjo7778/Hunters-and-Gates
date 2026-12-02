@@ -49,3 +49,31 @@ acceptance. Long-frame corner trials, actual bus passengers, rendered texture
 orientation/interiors and the ordinary fresh-world journey must be checked in
 the complete pack. The existence of the model files does not establish those
 acceptance gates.
+
+## Rendered acquisition and journey gate
+
+`RenderedModernRoadJourneys` extends the ordinary fresh-world client harness.
+It searches the actual frozen road graph for a local bus journey and a taxi
+journey between countries, then uses the physical terminal and its real
+paginated buttons to select the mode, buy the exact ticket and board. It samples
+the actual passenger vehicle identity and position at intervals and places a
+separate 240-second watchdog boundary at each 256-metre checkpoint. It never
+advances a test clock or creates a substitute ticket, route or vehicle.
+
+The gallery buys all six models through the native dealership menu, collects each
+at the generated public parking facility, verifies the actual native frame,
+passenger seats, nonempty renderer and texture, captures the vehicle, and stores
+it through the same garage interface. The common world reload must preserve the
+exact vehicle records, native component/inventory SNBT, owner, keys and entity
+UUIDs. A post-reload bus recollection checks the real renderer again.
+
+Only the selected origin/destination and dealership/parking footprints are
+explicitly explored. Receipts record the exact request counts, unique chunks,
+bounded route candidates inspected and **zero route-corridor preload requests**.
+Player relocation is restricted to approaching services or positioning a gallery
+observer before/after journeys; passenger travel uses native vehicle motion and
+the production destination alighting operation.
+
+The helper passed isolated client compilation. Its rendered execution is still
+an acceptance gate, so this document does not claim that screenshots or complete
+journey receipts already exist.

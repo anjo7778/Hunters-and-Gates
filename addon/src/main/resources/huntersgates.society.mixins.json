@@ -41,7 +41,9 @@
     "CityHunterPresenceMixin",
     "CityHunterEmergencyTravelMixin",
     "CityHunterGuildTravelMixin",
-    "CityHunterIndependentTravelMixin"
+    "CityHunterIndependentTravelMixin",
+    "CityEntitySectionsAccessor",
+    "CityCivilianViewPersistenceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

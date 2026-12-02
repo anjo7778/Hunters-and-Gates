@@ -169,6 +169,9 @@ public final class ModernFacilityTemplates {
         return AIR;
     }
     private static BlockState station(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){
+        // Exterior kiosks follow the public entrance for every facing. The
+        // interior track clearance must not suppress a sideways-facing kiosk.
+        if(x<2||x>w-3||z<2||z>d-3)return forecourt(f,x,h,z,w,d);
         int track=d/2+3;
         if(z>=track-2&&z<=track+2){if(h>=1&&h<=6)return AIR;}
         if(h==1&&z>=d/2-3&&z<=d/2&&x>=2&&x<w-2)return (z==d/2?Blocks.YELLOW_CONCRETE:Blocks.SMOOTH_QUARTZ).defaultBlockState();

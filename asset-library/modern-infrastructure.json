@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "policy": "modern_furnished_v1",
+  "policy": "modern_furnished_v2",
   "provenance_notice": "licenses/Modern-Original.txt",
   "functional_verification": "InfrastructureConstructionGameTests, native vehicle trials and RenderedModernWorldSmoke are independent acceptance gates; this manifest alone is not runtime proof.",
   "facilities": [
@@ -230,7 +230,7 @@
       "floors": 0,
       "reserved_y_relative_to_ground": [
         -4,
-        12
+        48
       ],
       "rotations": [
         "NORTH",

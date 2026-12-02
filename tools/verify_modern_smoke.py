@@ -64,7 +64,7 @@ def identities(value, context):
     return {key: digest(item, context + "." + key) for key, item in value.items()}
 
 
-def validate(result, expected_source, expected_seed):
+def validate(result, expected_source, expected_seed, expected_country_size=1024):
     require(type(expected_source) is str and re.fullmatch(r"[0-9a-f]{40}", expected_source),
             "A full expected source commit is required.")
     require(result.get("schema") == 1 and type(result.get("schema")) is int
@@ -88,8 +88,21 @@ def validate(result, expected_source, expected_seed):
     require(type(world.get("seed")) is int and world["seed"] == expected_seed,
             "Rendered modern-world seed differs from the selected fixture.")
     require(all(type(world.get(key)) is int and world[key] == value
-                for key, value in {"countries": 2, "country_size": 4096, "regional_sites_per_country": 1}.items()),
+                for key, value in {"countries": 2, "country_size": expected_country_size, "regional_sites_per_country": 1}.items()),
             "Unexpected fixture country configuration.")
+    showcase = integer(world.get("showcase_country"), 0, 1, "Representative capital country")
+    admitted = world.get("admitted_sites")
+    require(type(admitted) is list and 2 <= len(admitted) <= 4, "Actual admitted sites are missing.")
+    sites = set()
+    for site in admitted:
+        site = mapping(site, "Admitted site")
+        country = integer(site.get("country"), 0, 1, "Admitted country")
+        city = integer(site.get("city"), 0, 1, "Admitted city")
+        require(type(site.get("capital")) is bool and site["capital"] == (city == 0), "Capital identity is inconsistent.")
+        require((country, city) not in sites, "Duplicate admitted site.")
+        sites.add((country, city))
+    require({country for country, _ in sites} == {0, 1} and (showcase, 0) in sites
+            and any(city > 0 for _, city in sites), "The fixture needs a natural capital, regional city and cross-border endpoints.")
     frozen = identities(world.get("identities"), "World identities")
     integer(world.get("facilities"), 50, 13824, "Planned facilities")
     integer(world.get("coastal_sites"), 0, 4, "Accepted coastal sites")
@@ -109,7 +122,7 @@ def validate(result, expected_source, expected_seed):
     require(len(facilities) == len(KINDS), "Every representative generated facility requires an actual scan.")
     found = set()
     for identity, scan in facilities.items():
-        require(re.fullmatch(r"f/0/0/[a-z_]{1,32}/[0-9]{1,2}", identity) is not None,
+        require(re.fullmatch(rf"f/{showcase}/0/[a-z_]{{1,32}}/[0-9]{{1,2}}", identity) is not None,
                 "Facility scans must come from the actual generated capital.")
         scan = mapping(scan, identity)
         kind = scan.get("kind")
@@ -174,11 +187,11 @@ def validate(result, expected_source, expected_seed):
             "identities": frozen, "native_vehicles": len(saved_fleet), "checks": len(checks)}
 
 
-def verify(evidence=EVIDENCE, expected_source=None, expected_seed=9):
+def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_country_size=1024):
     evidence = Path(evidence)
     result = json.loads(_read_file(evidence / "result.json", 64, 2_000_000),
                         object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
-    facts = validate(mapping(result, "Modern-world report"), expected_source or os.environ.get("GITHUB_SHA"), expected_seed)
+    facts = validate(mapping(result, "Modern-world report"), expected_source or os.environ.get("GITHUB_SHA"), expected_seed, expected_country_size)
     screenshots = mapping(result.get("screenshots"), "Rendered captures")
     require(set(IMAGES) <= set(screenshots) and len(screenshots) <= 128, "Required framebuffer captures are missing.")
     for name in IMAGES:
@@ -197,13 +210,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE)
     parser.add_argument("--expected-source", default=os.environ.get("GITHUB_SHA"))
-    parser.add_argument("--expected-seed", type=int, default=9)
+    parser.add_argument("--expected-seed", type=int, default=24)
+    parser.add_argument("--expected-country-size", type=int, default=1024)
     parser.add_argument("--collect-only", action="store_true")
     args = parser.parse_args()
     if args.collect_only:
         collect(args.evidence.parent, args.evidence)
     else:
-        print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed), indent=2))
+        print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))
 
 
 if __name__ == "__main__":

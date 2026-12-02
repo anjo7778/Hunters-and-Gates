@@ -9,6 +9,7 @@ The integration targets Minecraft **1.21.1**, NeoForge **21.1.259**, Java **21**
 | Road vehicle engine | `automobility-0.5.0.b+1.21.1-neoforge.jar`, 1,238,335 bytes | Official FoundationGames release `0.5.0.b+1.21.1`; source commit `3dc9e8cd01a8838811f9825c3b1d68e38cb0bec2` | `06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5` |
 | Reviewed compatibility distribution | `automobility-0.5.0.b+1.21.1-neoforge-hg1.jar`, 1,238,327 bytes | Produced only from the exact previous artifact by `tools/patch_automobility.py` | `ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e` |
 | Rail, water and aircraft simulation | `MTR-neoforge-4.1.0-beta.2+1.21.1.jar`, 110,673,298 bytes | CurseForge project 266707, file 8371973; declared native version `4.1.0-beta.2` | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
+| Player-piloted private aircraft and helicopters | `simpleplanes-1.21.1-5.3.9.jar`, 904,148 bytes | Official Modrinth project `74piZbBF`, version `tGW6Zlf9`; declared native version `5.3.9` | `7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1` |
 
 Official sources and exact downloads:
 
@@ -96,3 +97,34 @@ The attempt6 native run compiled production and all game tests and passed18 sele
 The full four-city planning case exposed real station approach conflicts. The first native-curve fitter reduced eight missing links to five; subsequent clearance work must pass the complete generated plan before railway connectivity is accepted. Core simulator fixtures do not prove that a generated city has reachable platforms, valid ticket UI, or a complete passenger journey. Those are separate combined-writer collision and rendered-world gates.
 
 The development artifact remains optional and outside active-pack promotion. Final acceptance must identify the exact tested source, clean-world results, generated road/rail/ferry/flight journeys, ordinary-runtime compatibility, persistence and bounded performance. No paragraph in this audit substitutes for that final evidence.
+
+## Private aircraft dependency and source notice
+
+Simple Planes 5.3.9 is the selected optional native engine for player-piloted
+private aircraft and helicopters. It remains an unmodified external runtime
+dependency, downloaded independently and verified against the committed size
+and SHA-256. No Simple Planes classes, models or textures are copied into the
+Hunters and Gates jar. Automobility remains the road engine; MTR remains the
+scheduled public-transit engine. All adapters use the same ownership and
+economy records.
+
+The exact official version API also publishes SHA-512
+`5b76f6a571efb051f02a9e7a738a1530e17222fd511e8961273bd815f07ee671d0303aa20587fdc3183df3b8e059cb6b8c127c8ce167d2b6917cbef8e0b4524c`.
+The jar metadata declares Minecraft `[1.21.1,1.21.2)`, NeoForge `[21.1.80,)`,
+JavaFML `[4,)`, author SappyInsane, and LGPLv3. The upstream source snapshot
+`3b1617cbdd6a88c645f9af6fb1ebad6714fbc798` declares version 5.3.9 and contains
+the reviewed native plane, helicopter, engine, cargo, fuel and pilot APIs.
+This is a source inspection identity, not a claim of a bit-reproducible rebuild
+of the published jar.
+
+- Exact official release: <https://modrinth.com/mod/simple-planes/version/tGW6Zlf9>
+- Release metadata and original hashes: <https://api.modrinth.com/v2/version/tGW6Zlf9>
+- Original artifact: <https://cdn.modrinth.com/data/74piZbBF/versions/tGW6Zlf9/simpleplanes-1.21.1-5.3.9.jar>
+- Reviewed source: <https://github.com/przemykomo/simple-planes/tree/3b1617cbdd6a88c645f9af6fb1ebad6714fbc798>
+- Source archive: <https://codeload.github.com/przemykomo/simple-planes/zip/3b1617cbdd6a88c645f9af6fb1ebad6714fbc798>
+- Upstream LGPLv3 license: <https://github.com/przemykomo/simple-planes/blob/3b1617cbdd6a88c645f9af6fb1ebad6714fbc798/LICENSE>
+- Preserved license text: [SIMPLE_PLANES-LGPL-3.0.txt](licenses/SIMPLE_PLANES-LGPL-3.0.txt)
+
+Native flight, ownership enforcement, cargo, save/reopen, recovery and exact
+full-pack compatibility still require their concrete acceptance results.
+The presence of this dependency alone does not satisfy those gates.

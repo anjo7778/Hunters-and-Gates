@@ -24,6 +24,7 @@ public final class AutomobilityAdapter {
     public static final String TRIP_TAG = "huntersgates_trip";
     private AutomobilityAdapter() {}
     private static FrontAttachmentType<CityAutopilotAttachment> DRIVER;
+    private static final String ORIGINAL_FRONT="huntersgates_original_front";
     public static synchronized void initialize() {
         if (DRIVER != null) return;
         DRIVER = new FrontAttachmentType<>(ResourceLocation.fromNamespaceAndPath("huntersgates", "city_driver"), CityAutopilotAttachment::new, FrontAttachmentType.AUTOPILOT.model());
@@ -46,7 +47,7 @@ public final class AutomobilityAdapter {
         auto.setPos(position);
         auto.setYRot(yaw);
         auto.setComponents(frameHolder, wheels, engine);
-        if (autonomous) { initialize(); auto.setFrontAttachment(DRIVER); }
+        if (autonomous) { initialize(); auto.getPersistentData().put(ORIGINAL_FRONT,auto.getFrontAttachment().toNbt()); auto.setFrontAttachment(DRIVER); }
         // Caller commits its persistent identity before addFreshEntity. Construction itself never publishes.
         return auto;
     }
@@ -90,8 +91,26 @@ public final class AutomobilityAdapter {
     /** Capture complete native components, upgrades and inventory before unloading a managed vehicle. */
     public static CompoundTag capture(AutomobileEntity auto) {
         CompoundTag result = new CompoundTag(); auto.saveWithoutId(result);
+        result.remove("Passengers"); // Actor biographies and tickets, rather than the car escrow, own passenger identity.
         if (result.toString().length() > 131_072) throw new IllegalStateException("Vehicle data exceeds bounded storage");
         return result;
+    }
+
+    /** Installs the temporary chauffeur only in an unpublished native copy; no upgrade removal callback runs. */
+    public static AutomobileEntity restoreAutonomous(ServerLevel level,UUID entityId,CompoundTag saved,Vec3 position){
+        initialize();CompoundTag copy=saved.copy();CompoundTag extension=copy.getCompound("NeoForgeData");
+        if(!extension.contains(ORIGINAL_FRONT,net.minecraft.nbt.Tag.TAG_COMPOUND))extension.put(ORIGINAL_FRONT,copy.getCompound("frontAttachment").copy());
+        copy.put("NeoForgeData",extension);CompoundTag driver=new CompoundTag();driver.putString("type","huntersgates:city_driver");driver.putInt("city_driver_schema",1);
+        copy.put("frontAttachment",driver);return restore(level,entityId,copy,position);
+    }
+
+    /** Parked escrow contains the exact original upgrade, never the temporary driving attachment. */
+    public static CompoundTag captureParked(AutomobileEntity auto){
+        CompoundTag copy=capture(auto);CompoundTag extension=copy.getCompound("NeoForgeData");
+        if(extension.contains(ORIGINAL_FRONT,net.minecraft.nbt.Tag.TAG_COMPOUND)){
+            copy.put("frontAttachment",extension.getCompound(ORIGINAL_FRONT).copy());extension.remove(ORIGINAL_FRONT);copy.put("NeoForgeData",extension);
+        }
+        return copy;
     }
 
     public static AutomobileEntity restore(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position) {

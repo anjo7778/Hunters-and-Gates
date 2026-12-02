@@ -72,16 +72,17 @@ public final class HunterCityTravel {
         else return false; // No invented origin for an unknown native citizen.
         var destination=nearest(plan,Vec3.atBottomCenterOf(target));
         if(origin==null||destination==null)return false;
+        CityVehicleDemand.considerHunter(server,profile,origin);
         long cycle=CityLifeService.cycle(server);
         HunterJourney journey=new HunterJourney(profile.hunterId,operation,kind,origin.id(),destination.id(),
                 new Position(target.getX(),target.getY(),target.getZ()),cycle);
         journey.view=view==null?profile.presenceEntityId:view.getUUID();journey.previousGroup=profile.presenceGroupId;
         journey.previousNoAi=view!=null&&view.isNoAi();
         if(position==null){position=Vec3.atBottomCenterOf(origin.entrance());anchor(profile,position,journey.previousGroup,level.getGameTime());}
-        journey.walkDueCycle=plus(cycle,walkCycles(position,Vec3.atBottomCenterOf(origin.entrance())));
+        journey.walkDueCycle=plus(TransportService.clock(server),walkSeconds(position,Vec3.atBottomCenterOf(origin.entrance())));
         if(origin.id().equals(destination.id())){
             journey.stage=JourneyStage.LAST_MILE;
-            journey.walkDueCycle=plus(cycle,walkCycles(position,Vec3.atBottomCenterOf(target)));
+            journey.walkDueCycle=plus(TransportService.clock(server),walkSeconds(position,Vec3.atBottomCenterOf(target)));
         }
         state.hunterJourneys.put(profile.hunterId,journey);profile.operationalState=HunterOperationalState.TRAVELING_TO_GATE;
         state.changed();SocietyServices.changed(server);
@@ -96,6 +97,16 @@ public final class HunterCityTravel {
             HunterJourney journey=journeys.get(state.hunterCursor++);
             if(!journey.terminal())advanceOne(server.overworld(),nativeData,state,journey,cycle);
         }
+    }
+    /** A loaded native body walks on entity ticks; distant progress still belongs to the Society cycle. */
+    public static void tickPhysical(HunterEntity hunter){
+        if(!(hunter.level() instanceof ServerLevel level)||hunter.tickCount%10!=0||hunter.isRemoved())return;
+        var nativeData=SocietyServices.nativeData(level.getServer());
+        var profile=HunterPresenceManager.profileFor(nativeData,hunter);
+        var state=CityLifeService.state(level.getServer());
+        var journey=profile==null||state==null?null:state.hunterJourney(profile.hunterId);
+        if(journey==null||journey.terminal()||view(level,profile,journey)!=hunter)return;
+        advanceOne(level,nativeData,state,journey,CityLifeService.cycle(level.getServer()));
     }
     private static void advanceOne(ServerLevel level,HunterSocietySavedData nativeData,CityLifeState state,HunterJourney j,long cycle){
         SocietyHunterProfile p=nativeData.getHunterProfile(j.hunter);
@@ -115,12 +126,31 @@ public final class HunterCityTravel {
             if(trip==null||trip.status()==TransportState.Status.CANCELLED){
                 j.trip=null;j.stage=JourneyStage.WAITING;j.nextAttemptTick=plus(level.getGameTime(),200);state.changed();return;
             }
-            if(trip.status()!=TransportState.Status.ARRIVED)return;
+            if(trip.status()!=TransportState.Status.ARRIVED){
+                var route=transport.route(trip.currentRoute());
+                if(route!=null&&route.mode()==TransportState.Mode.WALK&&!trip.materialized()){
+                    var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
+                    HunterEntity body=view(level,p,j);
+                    Vec3 current=body==null?new Vec3(p.presenceX,p.presenceY,p.presenceZ):body.position();
+                    if(body==null&&trip.elapsed()>0)current=TransportService.currentRoadPosition(level.getServer(),trip.id()).orElse(current);
+                    if(body==null&&nearPlayer(level,current,96))body=spawn(level,p,j,current);
+                    if(body!=null&&!body.isPassenger()&&destination!=null&&InfrastructureServer.isReady(level,destination.id())
+                            &&TransportService.clock(level.getServer())>=trip.departureCycle()){
+                        body.setNoAi(false);body.setTarget(null);
+                        Vec3 waypoint=CityWalking.waypoint(level,body,trip,Vec3.atBottomCenterOf(destination.entrance()));
+                        if(body.distanceToSqr(Vec3.atBottomCenterOf(destination.entrance()))<=16){
+                            body.getNavigation().stop();TransportService.completeWalk(level.getServer(),trip.actor(),trip.id());
+                        }else navigate(level,body,waypoint);
+                        CityHunterPresenceInvoker.hg$save(p,body,level.getGameTime());SocietyServices.changed(level.getServer());
+                    }
+                }
+                return;
+            }
             var destination=InfrastructureServer.facility(level,j.destination).orElse(null);if(destination==null)return;
             HunterEntity view=view(level,p,j);
             if(view==null)anchor(p,Vec3.atBottomCenterOf(destination.entrance()),j.previousGroup,level.getGameTime());
             Vec3 start=view==null?Vec3.atBottomCenterOf(destination.entrance()):view.position();
-            j.stage=JourneyStage.LAST_MILE;j.walkDueCycle=plus(cycle,walkCycles(start,target(j)));j.changedCycle=cycle;state.changed();
+            j.stage=JourneyStage.LAST_MILE;j.walkDueCycle=plus(TransportService.clock(level.getServer()),walkSeconds(start,target(j)));j.changedCycle=cycle;state.changed();
         }
         if(j.stage==JourneyStage.FIRST_MILE){
             var origin=InfrastructureServer.facility(level,j.origin).orElse(null);if(origin==null)return;
@@ -172,10 +202,10 @@ public final class HunterCityTravel {
             if(level.getGameTime()%10==0||hunter.getNavigation().isDone())navigate(level,hunter,destination);
             CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());return false;
         }
-        if(nearPlayer(level,current,96)||nearPlayer(level,destination,96)||cycle<j.walkDueCycle)return false;
+        if(nearPlayer(level,current,96)||nearPlayer(level,destination,96)||TransportService.clock(level.getServer())<j.walkDueCycle)return false;
         anchor(profile,destination,j.previousGroup,level.getGameTime());return true;
     }
-    static void navigate(ServerLevel level,HunterEntity hunter,Vec3 destination){
+    static void navigate(ServerLevel level,net.minecraft.world.entity.Mob hunter,Vec3 destination){
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,hunter.position(),destination)){
             hunter.getNavigation().stop();return;
         }
@@ -197,7 +227,8 @@ public final class HunterCityTravel {
     static HunterEntity spawn(ServerLevel level,SocietyHunterProfile profile,HunterJourney journey,Vec3 position){
         if(!level.hasChunkAt(BlockPos.containing(position))||!HunterPresenceManager.canMaterialize(profile))return null;
         if(view(level,profile,journey)!=null)return view(level,profile,journey);
-        if(journey.view!=null&&level.getEntity(journey.view)!=null)return null;
+        UUID savedView=journey.view==null?profile.presenceEntityId:journey.view;
+        if(savedView!=null&&!CityLifeService.mayPublishView(level,savedView,BlockPos.containing(position)))return null;
         int present=0;for(Entity existing:level.getAllEntities())if(existing instanceof HunterEntity&&!existing.isRemoved()&&++present>=48)return null;
         anchor(profile,position,journey.previousGroup,level.getGameTime());
         UUID previous=SPAWNING.get();SPAWNING.set(profile.hunterId);
@@ -231,7 +262,7 @@ public final class HunterCityTravel {
     }
     private static InfrastructurePlan.Facility nearest(InfrastructurePlan plan,Vec3 point){return plan.facilities().stream()
             .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->Vec3.atBottomCenterOf(f.entrance()).distanceToSqr(point)).thenComparing(InfrastructurePlan.Facility::id)).orElse(null);}
-    private static long walkCycles(Vec3 from,Vec3 to){return Math.max(1,(long)Math.ceil(from.distanceTo(to)/256));}
+    private static long walkSeconds(Vec3 from,Vec3 to){return Math.max(1,(long)Math.ceil(from.distanceTo(to)/4));}
     private static long plus(long value,long amount){return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount;}
     public static boolean pending(ServerLevel level,List<SocietyHunterProfile> profiles){
         var state=CityLifeService.state(level.getServer());return state!=null&&profiles.stream().anyMatch(p->{var j=state.hunterJourney(p.hunterId);return j!=null&&!j.terminal();});

@@ -150,8 +150,13 @@ An existing native Hunter walks to boarding and rides the actual native vehicle.
 `TransportHunterBridge` reuses that exact entity. Distant retirement invokes the
 native physical-state save and managed discard, while the attachment preserves
 the view UUID for the native factory. A visible final approach uses real native
-navigation. Distant first/final walking consumes the shared simulation cycle
-without forcing chunks. Materialization respects the native 48-Hunter budget.
+navigation. The native Society cycle is a full 24,000-tick game day; it remains
+the financial and biography clock. Short journeys use transport seconds derived
+from the existing saved Minecraft game time, under the same Society coordinator.
+Distant first/final walking uses that shared transport clock without forcing
+chunks. A loaded civilian or Hunter walking leg can complete only when its real
+body reaches the ready destination. Materialization respects the native
+48-Hunter budget.
 Native raid combat timing is deferred until arrival, then retains its original
 duration. Repeated callbacks do not charge again or create another operation.
 
@@ -182,7 +187,7 @@ cases, including discovered-boss containment and native laboratory casts. The
 remaining reconstruction assertion revealed the loose-drop/cursor issue described
 above; its fix and strengthened occupant/item regression await the next run.
 
-Additional next-run evidence is in `NativeHunterCityTravelGameTests` (actual native
+Additional next-run evidence is in `NativeTransportHunterCityTravelGameTests` (actual native
 walking/boarding/checkpoint/rematerialization/final approach and native combat
 timer) and the new existing-civilian bus-boarding regression. Pure city state tests
 also exercise conserved accounts and strict saved identity. These fixtures do

@@ -29,20 +29,23 @@ import org.mtr.core.tool.Vector;
 /** Native collision acceptance for the composed building and railway writers. Full generated networks have separate planning/journey tests. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
-public final class NativeRailInfrastructureGameTests {
+public final class NativeTransportRailInfrastructureGameTests {
     @GameTest(template="empty",timeoutTicks=1200)
-    public static void realStationAndMetroStairsReachBoardingPlatformsInEveryFacing(GameTestHelper helper)throws Exception{
-        for(var kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.METRO_STATION))for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
-            var f=facility(kind,facing,71);var facilities=facilities(f);var rail=rail(f);var world=new World();
-            for(int z=0;z<kind.depth()/16;z++)for(int x=0;x<kind.width()/16;x++){
+    public static void realStationMetroAirportAndDockAccessReachesNativeBoardingInEveryFacing(GameTestHelper helper)throws Exception{
+        for(var kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.METRO_STATION,FacilityKind.AIRPORT,FacilityKind.PORT))for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+            var f=facility(kind,facing,kind==FacilityKind.PORT?63:71);var facilities=facilities(f);var rail=rail(f);var world=new World();
+            int extra=kind==FacilityKind.PORT?1:0;
+            for(int z=-extra;z<kind.depth()/16+extra;z++)for(int x=-extra;x<kind.width()/16+extra;x++){
                 var chunk=chunk(helper,new ChunkPos(x,z),60);InfrastructureGeneration.build(chunk,facilities);RailInfrastructureGeneration.build(chunk,rail);world.chunks.put(chunk.getPos().toLong(),chunk);
             }
             var boarding=rail.stops().getFirst().boarding();
             helper.assertTrue(canStand(world,f.entrance()),"Combined station writer blocks the ground entrance: "+kind+" "+facing);
             helper.assertTrue(canStand(world,boarding),"Native boarding point has no usable floor or headroom: "+kind+" "+facing+" "+boarding);
+            helper.assertTrue(world.getBlockState(boarding.below()).getBlock() instanceof org.mtr.block.PlatformHelper,
+                    "The real native door detector requires platform material below boarding: "+kind+" "+facing);
             var reached=walk(world,f);
             helper.assertTrue(reached.contains(boarding),"Actual stairs fail to connect entrance to the native boarding point: "+kind+" "+facing+" reached="+reached.size());
-            helper.assertTrue(world.getBlockState(f.terminal()).is(Blocks.LECTERN),"Rail construction overwrites the operational terminal");
+            helper.assertTrue(world.getBlockState(f.terminal()).is(Blocks.LECTERN),"Combined construction lacks its operational terminal: "+kind+" "+facing+" "+f.terminal()+" = "+world.getBlockState(f.terminal()));
         }helper.succeed();
     }
     @GameTest(template="empty",timeoutTicks=200)
@@ -67,8 +70,10 @@ public final class NativeRailInfrastructureGameTests {
         var c=InfrastructurePlan.class.getDeclaredConstructors()[0];c.setAccessible(true);return (InfrastructurePlan)c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());
     }
     private static RailInfrastructurePlan rail(InfrastructurePlan.Facility f)throws Exception{
-        var e=f.entrance();var inward=f.facing().getOpposite();var entrance=new Position(e.getX(),f.groundY()+RailInfrastructurePlan.HEIGHT,e.getZ());var inside=entrance.offset(inward.getStepX()*28L,0,inward.getStepZ()*28L);
-        var track=MtrNativeAdapter.straight(inside,entrance,TransportMode.TRAIN,true,false);var stop=new RailInfrastructurePlan.Stop(f.id(),f,inside,entrance,track,false);var samples=new ArrayList<Vector>();
+        var e=f.entrance();var inward=f.facing().getOpposite();var entrance=new Position(e.getX(),f.groundY()+RailInfrastructurePlan.HEIGHT,e.getZ());var inside=entrance.offset(inward.getStepX()*28L,0,inward.getStepZ()*28L);TransportMode mode=TransportMode.TRAIN;
+        if(f.kind()==FacilityKind.AIRPORT){mode=TransportMode.AIRPLANE;inside=new Position(f.footprint().minX()+36,f.groundY()+1,f.footprint().minZ()+64);entrance=inside.offset(32,0,0);}
+        if(f.kind()==FacilityKind.PORT){mode=TransportMode.BOAT;var dock=WaterwayPlan.dock(f);inside=dock.platformStart();entrance=dock.platformEnd();}
+        var track=MtrNativeAdapter.straight(inside,entrance,mode,true,false);var stop=new RailInfrastructurePlan.Stop(f.id(),f,inside,entrance,track,false);var samples=new ArrayList<Vector>();
         for(double at=0;at<=track.railMath.getLength();at++)samples.add(track.railMath.getPosition(at,false));
         var c=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);c.setAccessible(true);
         return (RailInfrastructurePlan)c.newInstance("a".repeat(64),List.of(stop),List.of(),List.of(),Map.of(track.getHexId(),new RailInfrastructurePlan.Track(track,List.copyOf(samples))));
@@ -81,12 +86,13 @@ public final class NativeRailInfrastructureGameTests {
         Set<BlockPos> visited=new HashSet<>();Queue<BlockPos> pending=new ArrayDeque<>();visited.add(f.entrance());pending.add(f.entrance());
         while(!pending.isEmpty()){
             var here=pending.remove();for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST))for(int rise:new int[]{0,1,-1}){
-                var next=here.relative(direction).offset(0,rise,0);if(!f.footprint().contains(next.getX(),next.getZ())||next.getY()<f.groundY()+1||next.getY()>f.maximumY()||visited.contains(next))continue;
+                var next=here.relative(direction).offset(0,rise,0);if(!inside(f,next)||next.getY()<f.groundY()+1||next.getY()>f.maximumY()||visited.contains(next))continue;
                 if(rise!=0&&!(world.getBlockState(here.below()).getBlock() instanceof StairBlock)&&!(world.getBlockState(next.below()).getBlock() instanceof StairBlock))continue;
-                if(canStand(world,next)){visited.add(next);pending.add(next);if(visited.size()>50000)throw new IllegalStateException("Station collision BFS budget exceeded");}
+                if(canStand(world,next)){visited.add(next);pending.add(next);if(visited.size()>100000)throw new IllegalStateException("Station collision BFS budget exceeded");}
             }
         }return visited;
     }
+    private static boolean inside(InfrastructurePlan.Facility f,BlockPos p){var b=f.footprint();int extra=f.kind()==FacilityKind.PORT?10:0;return p.getX()>=b.minX()-extra&&p.getX()<=b.maxX()+extra&&p.getZ()>=b.minZ()-extra&&p.getZ()<=b.maxZ()+extra;}
     private static boolean canStand(BlockGetter world,BlockPos feet){
         var support=world.getBlockState(feet.below()).getCollisionShape(world,feet.below());if(support.toAabbs().stream().noneMatch(b->b.maxY>=.999&&b.minX<.8&&b.maxX>.2&&b.minZ<.8&&b.maxZ>.2))return false;
         var body=new AABB(feet.getX()+.2,feet.getY()+.001,feet.getZ()+.2,feet.getX()+.8,feet.getY()+1.8,feet.getZ()+.8);

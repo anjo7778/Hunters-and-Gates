@@ -28,9 +28,9 @@ public final class NativeTransportMtrGameTests {
         long before=simulator.getCurrentMillis();int[] ticks={0};
         helper.onEachTick(()->{if(++ticks[0]==10){long elapsed=simulator.getCurrentMillis()-before;helper.assertTrue(elapsed>=450&&elapsed<=550,"Native simulation follows ten 50ms game ticks: "+elapsed);helper.succeed();}});
     }
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=1800)
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=4000)
     public static void automaticNativeDepotRunsARealTrainBetweenTwoPlatforms(GameTestHelper helper){run(helper,TransportMode.TRAIN,1_210_000);}
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=1800)
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=4000)
     public static void nativeBoatFleetUsesActualBoatModeAndCompletesItsRoute(GameTestHelper helper){run(helper,TransportMode.BOAT,1_211_000);}
     @GameTest(template="empty",batch=BATCH,timeoutTicks=7000)
     public static void nativeAirplaneTakesOffFliesBetweenRunwaysAndReturnsToItsOrigin(GameTestHelper helper){run(helper,TransportMode.AIRPLANE,1_212_000);}
@@ -54,7 +54,7 @@ public final class NativeTransportMtrGameTests {
             var a=new Platform(new JsonReader(Utilities.getJsonObjectFromData(pa)),data);var b=new Platform(new JsonReader(Utilities.getJsonObjectFromData(pb)),data);a.setDwellTime(10000);b.setDwellTime(10000);
             var route=new Route(MtrNativeAdapter.identity(key+"/route",mode),data);route.setName("Native transport proof "+mode);
             route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));
-            var depot=new Depot(MtrNativeAdapter.identity("depot/"+key,mode),data);depot.setName("Native proof depot "+mode);depot.setCorners(s1.offset(-3,-3,-3),s2.offset(3,3,3));depot.getRouteIds().add(route.getId());depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(224);for(int h=0;h<24;h++)depot.setFrequency(h,48);
+            var depot=new Depot(MtrNativeAdapter.identity("depot/"+key,mode),data);depot.setName("Native proof depot "+mode);depot.setCorners(s1.offset(-3,-3,-3),s2.offset(3,3,3));depot.getRouteIds().add(route.getId());depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(384);for(int h=0;h<24;h++)depot.setFrequency(h,48);
             var config=new UpdateDataRequest(data).addPlatform(a).addPlatform(b).addSiding(siding).addRoute(route).addDepot(depot);
             MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,config,configured->{
                 var generate=new DepotOperationByIds();generate.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.GENERATE_BY_DEPOT_IDS,level.getServer(),level,generate,null,null);stage[0]=1;
@@ -62,14 +62,14 @@ public final class NativeTransportMtrGameTests {
         },UpdateDataResponse.class);
         helper.onEachTick(()->{
             ticks[0]++;var depot=simulator.depotIdMap.get(depotId);
-            if(stage[0]==1&&depot!=null&&!depot.getPath().isEmpty()){
+            if(stage[0]==1&&depot!=null&&depot.getLastGeneratedStatus().toString().equals("SUCCESSFUL")&&!depot.getPath().isEmpty()){
                 var deploy=new DepotOperationByIds();deploy.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);stage[0]=2;
             }
             if(stage[0]>=2&&depot!=null)for(var siding:depot.savedRails)siding.iterateVehicles(vehicle->{
                 if(vehicle.getIsOnRoute())departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();
                 if(vehicle.vehicleExtraData.getThisPlatformId()==lastPlatform[0]&&vehicle.vehicleExtraData.getDoorMultiplier()>0)reached[0]=true;
                 if(reached[0]&&vehicle.vehicleExtraData.getThisPlatformId()==firstPlatform[0]&&vehicle.vehicleExtraData.getDoorMultiplier()>0)returned[0]=true;
-                if(head!=null&&head.position().y()>220)airborne[0]=true;
+                if(head!=null&&head.position().y()>380)airborne[0]=true;
                 if(head!=null&&vehicle.getIsOnRoute()){min[0]=Math.min(min[0],head.position().x());max[0]=Math.max(max[0],head.position().x());}
             });
             if(departed[0]&&returned[0]&&max[0]-min[0]>180&&(mode!=TransportMode.AIRPLANE||airborne[0])){
@@ -81,7 +81,10 @@ public final class NativeTransportMtrGameTests {
                 }
                 helper.succeed();
             }
-            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:1750))helper.fail("Native "+mode+" did not traverse path: stage="+stage[0]+", depot="+(depot==null?"absent":depot.getLastGeneratedStatus()+"/"+depot.getPath().size()+"/sidings"+depot.savedRails.size())+", progress="+min[0]+".."+max[0]+", destination="+reached[0]+", returned="+returned[0]+", airborne="+airborne[0]);
+            // The boat's 576m native path at 30km/h plus three ten-second
+            // platform dwells already exceeds the former 87.5-second window.
+            // Preserve the actual timetable and observe the complete return.
+            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail("Native "+mode+" did not traverse path: stage="+stage[0]+", depot="+(depot==null?"absent":depot.getLastGeneratedStatus()+"/"+depot.getPath().size()+"/sidings"+depot.savedRails.size())+", progress="+min[0]+".."+max[0]+", destination="+reached[0]+", returned="+returned[0]+", airborne="+airborne[0]);
         });
     }
     @SuppressWarnings("unchecked")

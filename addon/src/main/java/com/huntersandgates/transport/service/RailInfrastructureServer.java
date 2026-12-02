@@ -97,6 +97,7 @@ public final class RailInfrastructureServer {
             if(depot==null||depot.getRouteIds().isEmpty()||depot.savedRails.isEmpty()){all=false;continue;}
             String generation=depot.getLastGeneratedStatus().toString();
             if(generation.contains("FAIL")||generation.contains("NOT_FOUND")){active.failure="Native depot could not connect every platform: "+stop.id()+" ("+generation+")";return;}
+            if(!generation.equals("SUCCESSFUL"))all=false;
             if(depot.getPath().isEmpty())all=false;
             int depotVehicles=0;
             for(Siding siding:depot.savedRails){
@@ -135,22 +136,23 @@ public final class RailInfrastructureServer {
                 station.setCorners(Position.getMin(a,b).offset(-5,-3,-5),Position.getMax(a,b).offset(5,7,5));request.addStation(station);
             }
         }
-        Map<String,List<Long>> routes=new TreeMap<>();
+        Map<String,List<RailInfrastructurePlan.Link>> routes=new TreeMap<>();
         for(var link:active.plan.links()){
             Platform a=platforms.get(link.from()),b=platforms.get(link.to());if(a==null||b==null)continue;
             var from=active.plan.stop(link.from()).orElseThrow();var to=active.plan.stop(link.to()).orElseThrow();
             Route route=new Route(MtrNativeAdapter.identity("route/"+link.id(),from.track().getTransportMode()),data);
             route.setName(from.facility().countryId()+"-"+from.facility().cityId()+" / "+to.facility().countryId()+"-"+to.facility().cityId());route.setColor(0x2A9FCA);route.setRouteNumber("H"+Math.floorMod(link.id().hashCode(),999));
             route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));
-            request.addRoute(route);routes.computeIfAbsent(group(from),k->new ArrayList<>()).add(route.getId());
-            if(!group(to).equals(group(from)))routes.computeIfAbsent(group(to),k->new ArrayList<>()).add(route.getId());
+            request.addRoute(route);routes.computeIfAbsent(group(from),k->new ArrayList<>()).add(link);
+            if(!group(to).equals(group(from)))routes.computeIfAbsent(group(to),k->new ArrayList<>()).add(link);
         }
         DepotOperationByIds generate=new DepotOperationByIds();
         for(var stop:active.plan.stops())if(stop.depot()){
-            List<Long> own=routes.getOrDefault(group(stop),List.of());if(own.isEmpty())continue;
+            List<RailInfrastructurePlan.Link> own=routes.getOrDefault(group(stop),List.of());if(own.isEmpty())continue;
             Depot depot=new Depot(MtrNativeAdapter.identity("depot/"+stop.id(),stop.track().getTransportMode()),data);depot.setName("City depot "+stop.facility().countryId()+"-"+stop.facility().cityId());
             depot.setCorners(Position.getMin(stop.inside(),stop.entrance()).offset(-3,-2,-3),Position.getMax(stop.inside(),stop.entrance()).offset(3,5,3));
-            depot.getRouteIds().addAll(own);depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(256);for(int h=0;h<24;h++)depot.setFrequency(h,12);
+            depot.getRouteIds().addAll(NativeServiceSequencer.order(active.plan,stop,own,platforms,data,request::addRoute));
+            depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(384);for(int h=0;h<24;h++)depot.setFrequency(h,12);
             request.addDepot(depot);generate.addDepotId(depot.getId());
         }
         active.pending=true;active.sentAt=level.getGameTime();
@@ -169,7 +171,7 @@ public final class RailInfrastructureServer {
             for(int direction=0;direction<2;direction++){
                 var from=direction==0?a:b;var to=direction==0?b:a;String id=link.id()+"/"+direction;
                 state.register(new TransportState.Route(id,from.id(),to.id(),mode,from.facility().countryId(),link.distance(),Math.max(2,link.distance()/(mode==TransportState.Mode.FLIGHT?512:2048)+2),
-                        Math.max(1,link.distance()/(mode==TransportState.Mode.FLIGHT?8192:4096)+1),2,TransportState.ServiceStatus.PROVISIONED,active.plan.fingerprint(),List.of(link.id())));
+                        Math.max(1,link.distance()/(mode==TransportState.Mode.FLIGHT?60:mode==TransportState.Mode.FERRY?8:24)+20),1,TransportState.ServiceStatus.PROVISIONED,active.plan.fingerprint(),List.of(link.id())));
             }
         }
         com.huntersandgates.society.SocietyServices.changed(level.getServer());

@@ -20,8 +20,9 @@ import zipfile
 MAX_FILE = 128 * 1024 * 1024
 HEX = re.compile(r'[a-f0-9]{64}\Z')
 CURSEFORGE_HOSTS = {'edge.forgecdn.net', 'mediafilez.forgecdn.net', 'media.forgecdn.net'}
+MODRINTH_HOSTS = {'cdn.modrinth.com'}
 FIRST_PARTY_HOSTS = {'github.com', 'release-assets.githubusercontent.com'}
-HOSTS = CURSEFORGE_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
+HOSTS = CURSEFORGE_HOSTS | MODRINTH_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
 FIRST_PARTY_REPOSITORY = 'anjo7778/Hunters-and-Gates'
 FIRST_PARTY_MOD_ID = 'huntersgates'
 # NeoForge can rewrite these exact loader files on startup. Pack overrides
@@ -126,6 +127,7 @@ def download(url, limit=MAX_FILE):
     checked_url(url)
     host = urlparse(url).hostname
     allowed_hosts = (FIRST_PARTY_HOSTS if host in FIRST_PARTY_HOSTS else
+                     MODRINTH_HOSTS if host in MODRINTH_HOSTS else
                      CURSEFORGE_HOSTS if host in CURSEFORGE_HOSTS else HOSTS)
     try:
         with build_opener(SafeRedirect(allowed_hosts)).open(Request(url, headers={'User-Agent': 'Hunters-and-Gates/0.2'}), timeout=90) as r:

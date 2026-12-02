@@ -72,6 +72,23 @@ public final class InfrastructurePlanGameTests {
         assertEquals(expected.fingerprint(),actual.fingerprint());assertEquals(expected.facilities(),actual.facilities());
         helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200) public static void inhabitedCountriesKeepAnAirportHubWithoutInventingCapitalAdmission(GameTestHelper helper){
+        long seed=24;var countries=CountryModel.generate(seed,new CountryConfig(2,4096,1));
+        var terrain=CityTerrainSurvey.survey(seed,countries,(x,z)->countries.stream().map(c->c.cities().getFirst())
+                .anyMatch(c->Math.abs(x-c.x())<=2*c.radius()&&Math.abs(z-c.z())<=2*c.radius())
+                ?new CityTerrainSurvey.Heights(50,63):new CityTerrainSurvey.Heights(72,72));
+        var cities=CitySitePlan.of(seed,terrain.countries());var roads=RoadNetworkPlan.create(seed,terrain.countries(),cities,terrain);
+        var plan=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads);
+        for(var country:countries){
+            assertFalse(terrain.admitted(country.id(),0));assertTrue(terrain.admitted(country.id(),1));
+            var airports=plan.facilities().stream().filter(f->f.countryId()==country.id()&&f.kind()==FacilityKind.AIRPORT).toList();
+            assertEquals(1,airports.size());assertEquals(1,airports.getFirst().cityId());
+            assertTrue(plan.facilities().stream().anyMatch(f->f.countryId()==country.id()&&f.cityId()==1&&f.kind()==FacilityKind.HANGAR));
+            assertTrue(plan.facilities().stream().noneMatch(f->f.countryId()==country.id()&&f.cityId()==0));
+        }
+        var repeated=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads);
+        assertEquals(plan.fingerprint(),repeated.fingerprint());assertTrue(plan.omissions().isEmpty());helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=200) public static void admittedBuildingsRequireExactFrozenRoomsAndDigest(GameTestHelper helper){
         var plan=create(5,new CountryConfig(1,4096,0));
         var restored=InfrastructurePlan.restore(plan.seed(),plan.geometryFingerprint(),plan.roadFingerprint(),plan.facilities(),plan.omissions(),plan.fingerprint());

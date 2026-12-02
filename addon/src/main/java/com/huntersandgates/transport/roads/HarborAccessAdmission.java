@@ -41,7 +41,7 @@ public final class HarborAccessAdmission {
             var facilities = InfrastructurePlan.create(seed, countries, cities, terrain, roads, candidates);
             var failed = new HashSet<SiteKey>();
             try {
-                var assessment = RoadAccessPlanner.assess(roads, streets, facilities, countries);
+                var assessment = RoadAccessPlanner.assess(roads, streets, facilities, countries, terrain);
                 for (var failure : assessment.rejected()) {
                     failed.add(failure.city()); rejected.put(failure.city(), new Rejection(failure.city(), "no_safe_access", failure.detail()));
                 }
@@ -49,8 +49,7 @@ public final class HarborAccessAdmission {
                     try {
                         // Terrain preferences cannot change fixed-pin feasibility.
                         // This preflight performs zero native height measurements.
-                        RoadConstructionPlan.create(roads, cities, terrain, assessment.access(), streets,
-                                (x, z) -> new CityTerrainSurvey.Heights(72, 72));
+                        RoadGradeAdmission.fitWithAccess(facilities, roads, cities, terrain, streets, assessment.access());
                         return new Result(candidates, new ArrayList<>(rejected.values()), pass);
                     } catch (RoadConstructionPlan.GradeConflictException conflict) {
                         for (var coast : candidates) if (conflict.accessIds().contains(id(coast.city()))) {

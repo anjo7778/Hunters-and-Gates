@@ -35,6 +35,10 @@ def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoo
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
+if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
+    throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
+}
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport') &&
@@ -54,7 +58,13 @@ if (slr == null || epicFight == null || hunterSociety == null || lostCities == n
 sourceSets {
     gameTest {
         // This separate smoke exercises the real optional-dependency contract.
-        if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
+        if (withoutSociety) {
+            java.exclude '**/NativeSociety*GameTests.java'
+            java.exclude '**/NativeTransportHunterCityTravelGameTests.java'
+            java.exclude '**/NativeTransportRecoveryGameTests.java'
+            java.exclude '**/NativeTransportAircraftGameTests.java'
+            java.exclude '**/NativeTransportOwnershipGameTests.java'
+        }
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
         if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
         compileClasspath += sourceSets.main.output
@@ -139,12 +149,28 @@ neoForge {
         }
         modernClientSmoke {
             client()
+            jvmArgument '-Xms512m'
+            jvmArgument "-Xmx${modernClientHeapMiB}m"
+            jvmArgument '-Xlog:gc:file=modern-gc.log:time,uptime,level,tags:filecount=2,filesize=4M'
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
             gameDirectory = layout.buildDirectory.dir('modern-test-world').get().asFile
             systemProperty 'huntersgates.modernSmoke', 'true'
-            systemProperty 'huntersgates.modernSeed', providers.gradleProperty('modernSeed').getOrElse('9')
+            systemProperty 'huntersgates.modernSeed', providers.gradleProperty('modernSeed').getOrElse('24')
+            systemProperty 'huntersgates.modernCountrySize', providers.gradleProperty('modernCountrySize').getOrElse('1024')
             programArguments.addAll('--username', 'HG_Modern_Test', '--width', '1280', '--height', '720')
+        }
+        modernTerrainCalibration {
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('modern-terrain-calibration').get().asFile
+            systemProperty 'huntersgates.modernTerrainCalibration', 'true'
+            systemProperty 'huntersgates.modernTerrainSeeds', providers.gradleProperty('modernTerrainSeeds').getOrElse('128')
+            systemProperty 'huntersgates.modernTerrainFirstSeed', providers.gradleProperty('modernTerrainFirstSeed').getOrElse('0')
+            systemProperty 'huntersgates.modernTerrainCountrySize', providers.gradleProperty('modernTerrainCountrySize').getOrElse('4096')
+            systemProperty 'huntersgates.modernTerrainSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
         ['forward', 'reverse'].each { direction ->
             register('cityOrderControl' + direction.capitalize()) {
@@ -308,6 +334,34 @@ def prepareModernSmokeEnvironment = tasks.register('prepareModernSmokeEnvironmen
     }
 }
 tasks.named('runModernClientSmoke').configure { dependsOn prepareModernSmokeEnvironment }
+
+def prepareModernTerrainCalibration = tasks.register('prepareModernTerrainCalibration') {
+    group = 'verification'
+    description = 'Prepares a bounded native-noise diagnostic in a disposable local server.'
+    doLast {
+        if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety)
+            throw new GradleException('Modern calibration requires the full Society, city and transport runtimes.')
+        def directory = layout.buildDirectory.dir('modern-terrain-calibration').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'eula.txt').text = 'eula=true\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=modern-terrain-calibration\nlevel-seed=0\nlevel-type=minecraft:flat\n' +
+                'generate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes calibration directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+tasks.named('runModernTerrainCalibration').configure { dependsOn prepareModernTerrainCalibration }
 
 def prepareCityTerrainAuditEnvironment = tasks.register('prepareCityTerrainAuditEnvironment') {
     group = 'verification'

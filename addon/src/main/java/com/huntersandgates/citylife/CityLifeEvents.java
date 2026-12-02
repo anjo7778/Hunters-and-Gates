@@ -114,8 +114,15 @@ public final class CityLifeEvents {
         else TrainingService.contain(event.getEntity());
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void leaving(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent event){
+        if(available()&&event.getLevel() instanceof ServerLevel level)CityLifeService.leaving(level,event.getEntity());
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void entityTick(EntityTickEvent.Post event){
-        if(available()&&!event.getEntity().level().isClientSide)TrainingService.contain(event.getEntity());
+        if(available()&&!event.getEntity().level().isClientSide){
+            TrainingService.contain(event.getEntity());CityLifeService.tickPhysical(event.getEntity());
+            if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter)HunterCityTravel.tickPhysical(hunter);
+        }
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
         if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.forget(player);if(TrainingService.active(player))TrainingService.stop(player,false,"Participant disconnected");}

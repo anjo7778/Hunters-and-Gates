@@ -28,6 +28,12 @@ public final class RailInfrastructureGeneration {
         if(chunk.hasData(RailInfrastructureServer.CHUNK_PROOF))throw new IllegalStateException("A partial rail chunk cannot be rebuilt from changed terrain");
         List<Write> writes=new ArrayList<>();BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
         for(int z=chunk.getPos().getMinBlockZ();z<=chunk.getPos().getMaxBlockZ();z++)for(int x=chunk.getPos().getMinBlockX();x<=chunk.getPos().getMaxBlockX();x++){
+            var water=plan.waterColumn(x,z);
+            if(water.isPresent()){
+                int surface=water.getAsInt();
+                for(int y=surface-4;y<surface;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.WATER.defaultBlockState()));
+                for(int y=surface;y<=surface+6;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState()));
+            }
             var column=plan.column(x,z).orElse(null);if(column==null)continue;
             if(column.y()-2<chunk.getMinBuildHeight()||column.y()+8>=chunk.getMaxBuildHeight())throw new IllegalStateException("Native railway has no bounded construction height");
             int low=column.y()-2;
@@ -46,6 +52,30 @@ public final class RailInfrastructureGeneration {
                 if(column.distance()>=3)writes.add(new Write(new BlockPos(x,column.y(),z),Blocks.IRON_BARS.defaultBlockState()));
             }
         }
+        for(var stop:plan.stops())if(!stop.depot()&&stop.track().getTransportMode()==org.mtr.core.data.TransportMode.BOAT){
+            var f=stop.facility();var dock=WaterwayPlan.dock(f);Direction outward=f.facing().getOpposite();
+            int centerX=(int)((dock.platformStart().getX()+dock.platformEnd().getX())/2)-outward.getStepX()*8;
+            int centerZ=(int)((dock.platformStart().getZ()+dock.platformEnd().getZ())/2)-outward.getStepZ()*8;
+            int sideX=outward.getAxis()==Direction.Axis.Z?1:0,sideZ=outward.getAxis()==Direction.Axis.X?1:0;
+            for(int along=0;along<=6;along++)for(int side=-2;side<=2;side++){
+                int x=centerX+outward.getStepX()*along+sideX*side,z=centerZ+outward.getStepZ()*along+sideZ*side;
+                if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z)continue;
+                writes.add(new Write(new BlockPos(x,f.groundY(),z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
+                for(int up=1;up<=4;up++)writes.add(new Write(new BlockPos(x,f.groundY()+up,z),Blocks.AIR.defaultBlockState()));
+                if(Math.abs(side)==2&&along<5)writes.add(new Write(new BlockPos(x,f.groundY()+1,z),Blocks.IRON_BARS.defaultBlockState()));
+            }
+        }
+        // The native A320 front doorway is three blocks above its rail, near
+        // fourteen blocks in front of the vehicle center. These are real stairs.
+        for(var stop:plan.stops())if(!stop.depot()&&stop.track().getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE){
+            var f=stop.facility();var b=f.footprint();
+            for(int localZ=33;localZ<=61;localZ++)for(int localX=65;localX<=67;localX++){
+                int x=b.minX()+localX,z=b.minZ()+localZ;if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z)continue;
+                int rise=Math.clamp(localZ-39,0,3),y=f.groundY()+rise;
+                BlockState surface=rise>0&&localZ<=42?Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH):localZ>=43?org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState():Blocks.SMOOTH_STONE.defaultBlockState();
+                writes.add(new Write(new BlockPos(x,y,z),surface));for(int up=1;up<=4;up++)writes.add(new Write(new BlockPos(x,y+up,z),Blocks.AIR.defaultBlockState()));
+            }
+        }
         // Passenger platforms and a genuine stair route from the ground entrance; no passenger teleporter.
         for(var stop:plan.stops())if(stop.track().getTransportMode()==org.mtr.core.data.TransportMode.TRAIN&&!stop.depot()&&stop.facility().footprint().intersectsChunk(chunk.getPos().x,chunk.getPos().z)){
             var f=stop.facility();Direction inward=f.facing().getOpposite();int sideX=inward.getAxis()==Direction.Axis.Z?1:0,sideZ=inward.getAxis()==Direction.Axis.X?1:0;
@@ -53,7 +83,7 @@ public final class RailInfrastructureGeneration {
             for(int along=1;along<=27;along++)for(int side=2;side<=5;side++){
                 int x=entry.getX()+inward.getStepX()*along+sideX*side,z=entry.getZ()+inward.getStepZ()*along+sideZ*side;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;
-                writes.add(new Write(new BlockPos(x,railY,z),Blocks.SMOOTH_STONE.defaultBlockState()));
+                writes.add(new Write(new BlockPos(x,railY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
                 for(int y=railY+1;y<=railY+4;y++)writes.add(new Write(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState()));
                 if(side==5)writes.add(new Write(new BlockPos(x,railY+1,z),Blocks.IRON_BARS.defaultBlockState()));
             }
@@ -67,7 +97,7 @@ public final class RailInfrastructureGeneration {
             for(int along=12;along<=14;along++)for(int side=3;side<=8;side++){
                 int x=entry.getX()+inward.getStepX()*along+sideX*side,z=entry.getZ()+inward.getStepZ()*along+sideZ*side;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z||!f.footprint().contains(x,z))continue;
-                writes.add(new Write(new BlockPos(x,railY,z),Blocks.SMOOTH_STONE.defaultBlockState()));
+                writes.add(new Write(new BlockPos(x,railY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
                 for(int clear=1;clear<=4;clear++)writes.add(new Write(new BlockPos(x,railY+clear,z),Blocks.AIR.defaultBlockState()));
             }
         }

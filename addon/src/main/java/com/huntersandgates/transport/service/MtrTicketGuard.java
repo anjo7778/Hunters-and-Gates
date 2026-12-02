@@ -47,9 +47,10 @@ public final class MtrTicketGuard {
             Trip trip=state.trips().stream().filter(t->!t.terminal()&&t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))&&t.purpose()!=Purpose.FREIGHT).findFirst().orElse(null);
             Route route=trip==null?null:state.route(trip.currentRoute());
             if(route==null||!TransportService.nativeMode(route.mode()))return reject(player,vehicleId,"Buy a valid ticket before entering this service.");
+            if(!PrivateAirService.mayBoard(state,trip,vehicleId,player.getUUID()))return reject(player,vehicleId,"This aircraft is reserved for its charter customer and named guests.");
             UUID recordId=UUID.nameUUIDFromBytes(("mtr:"+player.serverLevel().dimension().location()+":"+vehicleId).getBytes(StandardCharsets.UTF_8));
             if(trip.materialized())return recordId.equals(trip.vehicle())||reject(player,vehicleId,"This ticket is already aboard another vehicle.");
-            long cycle=Math.max(0,SocietyServices.nativeData(player.server).getSimulationCycle());
+            long cycle=TransportService.clock(player.server);
             var stop=plan.stop(route.origin()).orElse(null);var platform=stop==null?null:simulator.platforms.stream().filter(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())).findFirst().orElse(null);
             var target=plan.stop(route.destination()).orElse(null);var destination=target==null?null:simulator.platforms.stream().filter(p->p.containsPos(target.inside())&&p.containsPos(target.entrance())).findFirst().orElse(null);
             String link=route.roadEdges().stream().filter(r->r.startsWith("mtr/")).findFirst().orElse("");

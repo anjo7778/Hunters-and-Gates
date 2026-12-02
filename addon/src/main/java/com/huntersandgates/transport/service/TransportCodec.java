@@ -13,12 +13,13 @@ import net.minecraft.nbt.Tag;
 
 /** Bounded all-or-nothing transport codec. The outer native save retains any rejected original payload. */
 public final class TransportCodec {
-    public static final int SCHEMA = 1;
+    public static final int SCHEMA = 2;
+    public static final String CLOCK = "minecraft_game_seconds_v1";
     private TransportCodec() {}
 
     public static CompoundTag encode(TransportState state) {
         validate(state);
-        CompoundTag root = new CompoundTag(); root.putInt("schema", SCHEMA); root.putLong("changes", state.changes);
+        CompoundTag root = new CompoundTag(); root.putInt("schema", SCHEMA); root.putString("clock",CLOCK); root.putLong("changes", state.changes);
         root.putLong("cycle", state.workCycle); root.putInt("cursor", state.cursor);
         Options o = state.options; CompoundTag options = new CompoundTag(); options.putInt("density", o.trafficDensity());
         options.putBoolean("international", o.internationalTravel()); options.putBoolean("skip", o.skipTravel());
@@ -66,7 +67,8 @@ public final class TransportCodec {
 
     public static TransportState decode(CompoundTag root) {
         if (integer(root, "schema") != SCHEMA) throw new IllegalArgumentException("Unsupported transport schema");
-        exact(root, "schema", "changes", "cycle", "cursor", "options", "routes", "trips", "vehicles", "refunds", "revenue", "closed");
+        exact(root, "schema", "clock", "changes", "cycle", "cursor", "options", "routes", "trips", "vehicles", "refunds", "revenue", "closed");
+        if(!CLOCK.equals(string(root,"clock",64)))throw new IllegalArgumentException("Unsupported transport clock");
         TransportState state = new TransportState(); state.changes = number(root, "changes"); state.workCycle = number(root, "cycle"); state.cursor = integer(root, "cursor");
         CompoundTag o = compound(root, "options"); exact(o, "density", "international", "skip", "fuel", "maintenance", "licenses", "theft");
         state.options = new Options(integer(o, "density"), bool(o, "international"), bool(o, "skip"), bool(o, "fuel"), bool(o, "maintenance"), bool(o, "licenses"), bool(o, "theft"));
@@ -137,8 +139,15 @@ public final class TransportCodec {
             if (!entities.add(vehicle.entityId())) throw new IllegalArgumentException("Duplicated native vehicle");
             if (vehicle.trip() != null) {
                 Trip trip = state.trips.get(vehicle.trip());
-                if (trip == null || !trip.materialized() || !vehicle.id().equals(trip.vehicle())) throw new IllegalArgumentException("Orphan physical vehicle");
+                if(trip==null||trip.terminal()||!trip.materialized()&&!state.validOwnedReservation(trip,vehicle)
+                        ||trip.materialized()&&!vehicle.id().equals(trip.vehicle()))throw new IllegalArgumentException("Orphan physical vehicle or private reservation");
             }
+        }
+        for(Trip trip:state.trips.values())if(!trip.terminal()){
+            long reservations=state.vehicles.values().stream().filter(v->trip.id().equals(v.trip())).count();
+            boolean owned=trip.routes().stream().anyMatch(id->id.startsWith("owned/"));
+            if(reservations>1||owned&&(reservations!=1||state.reservedOwnedVehicle(trip)==null))
+                throw new IllegalArgumentException("Private ticket must retain exactly its original reserved vehicle");
         }
         state.refunds.values().forEach(TransportCodec::money);
         state.revenue.forEach((country, value) -> { if (country < 0 || country > 31) throw new IllegalArgumentException("Invalid revenue country"); money(value); });

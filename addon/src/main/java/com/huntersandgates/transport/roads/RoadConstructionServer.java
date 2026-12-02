@@ -62,7 +62,7 @@ public final class RoadConstructionServer {
         if (saved != null && !saved.healthy()) throw new IllegalStateException("Physical-road checkpoint is unreadable and preserved");
         var streets = LostCitiesStreetReservations.create(level.getSeed(), level.dimension().location().toString(),
                 LostCitiesIntegration.selectedProfile(level), geometry, terrain, graph);
-        var access = RoadAccessPlanner.create(graph, streets, infrastructure, terrain.countries());
+        var access = RoadAccessPlanner.create(graph, streets, infrastructure, terrain.countries(), terrain);
         RoadConstructionPlan plan; RoadFurniturePlan furniture; Diagnostics diagnostics;
         if (saved == null) {
             var sampler = new RoadTerrainSampler(level);

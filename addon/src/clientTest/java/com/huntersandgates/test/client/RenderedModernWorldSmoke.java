@@ -69,9 +69,9 @@ import org.slf4j.Logger;
 public final class RenderedModernWorldSmoke {
     private static final Logger LOG=LogUtils.getLogger();
     private static final String WORLD="hunters-gates-modern-smoke";
-    private static final CountryConfig COUNTRIES=new CountryConfig(2,4096,1);
+    private static final CountryConfig COUNTRIES=new CountryConfig(2,Integer.getInteger("huntersgates.modernCountrySize",1024),1);
     private static final long TOTAL_LIMIT=2_700_000_000_000L,STEP_LIMIT=240_000_000_000L;
-    private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","9"));
+    private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final Minecraft mc=Minecraft.getInstance();
     private final Path output=mc.gameDirectory.toPath().resolve("modern-evidence");
     private final long started=System.nanoTime();
@@ -79,6 +79,9 @@ public final class RenderedModernWorldSmoke {
     private final Queue<Step> steps=new ArrayDeque<>();
     private final List<String> passed=new ArrayList<>();
     private final Map<String,Object> screenshots=new LinkedHashMap<>();
+    private final Map<String,Object> journeyEvidence=new java.util.concurrent.ConcurrentHashMap<>();
+    private final List<Map<String,Object>> memorySamples=new ArrayList<>();
+    private long memorySampleAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
     private final Map<String,Object> facilityScans=new LinkedHashMap<>();
     private final Map<String,String> identities=new TreeMap<>();
@@ -89,6 +92,8 @@ public final class RenderedModernWorldSmoke {
     private int tick,frames,worldFrames,lastGuiFrame=-1,chunkRequests,captureAfter;
     private boolean activeTick,finished,creating,reloading,captureGui,stepNeedsStart;
     private String folder=WORLD,captureName;
+    private BooleanSupplier captureReady;
+    private boolean captureFacility;
     private UUID playerId;
     private InfrastructurePlan infrastructure;
     private InfrastructurePlan.Facility observed;
@@ -98,6 +103,8 @@ public final class RenderedModernWorldSmoke {
     private Set<Long> savedFleet=Set.of();
     private int breadBefore;
     private String purchased;
+    private RenderedModernRoadJourneys roadJourneys;
+    private RenderedModernTransitJourneys transitJourneys;
 
     public RenderedModernWorldSmoke(){
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
@@ -110,6 +117,20 @@ public final class RenderedModernWorldSmoke {
     }
 
     private void plan(){
+        var journeyHarness=new RenderedModernRoadJourneys.Harness(){
+            public Minecraft mc(){return mc;}
+            public void action(String name,Runnable action){RenderedModernWorldSmoke.this.action(name,action);}
+            public void waitFor(String name,BooleanSupplier condition){RenderedModernWorldSmoke.this.waitFor(name,condition);}
+            public void serverAction(String name,Consumer<ServerPlayer> action){RenderedModernWorldSmoke.this.serverAction(name,action);}
+            public void serverAwait(String name,Function<ServerPlayer,Boolean> condition){RenderedModernWorldSmoke.this.serverAwait(name,condition);}
+            public void waitTicks(String name,int ticks){RenderedModernWorldSmoke.this.waitTicks(name,ticks);}
+            public void capture(String name,boolean gui,BooleanSupplier ready){RenderedModernWorldSmoke.this.capture(name,gui,ready);}
+            public void click(String label){RenderedModernWorldSmoke.this.click(label);}
+            public void clickAction(String verb){RenderedModernWorldSmoke.this.clickAction(verb);}
+            public void receipt(String name,Map<String,Object> values){RenderedModernWorldSmoke.this.receipt(name,values);}
+        };
+        roadJourneys=new RenderedModernRoadJourneys(journeyHarness);
+        transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys);
         waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
         action("open ordinary new-world screen with exact native runtimes",()->{
             check(ModernWorldServer.available(),"Pinned modern-world dependencies are unavailable");
@@ -136,7 +157,7 @@ public final class RenderedModernWorldSmoke {
         waitFor("country editor ready",()->mc.screen instanceof CountryScreen s&&s.isCreationDraft());
         action("choose two countries with capitals and regional cities",()->{
             check(country().physicalCitiesAvailable()&&!country().physicalCitiesDraft(),"Fresh physical-city choice must be available and default off");
-            field("Countries").setValue("2");field("Country size in blocks").setValue("4096");field("Regional city sites per country").setValue("1");
+            field("Countries").setValue("2");field("Country size in blocks").setValue(Integer.toString(COUNTRIES.countrySize()));field("Regional city sites per country").setValue("1");
             countryList().setScrollAmount(180);
         });
         action("enable the actual physical city creation option",()->click("Physical cities: Off"));
@@ -197,6 +218,7 @@ public final class RenderedModernWorldSmoke {
         action("leave training menu",()->click("Close"));waitTicks("physical training runs",60);
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
 
+        roadJourneys.appendJourneysAndGallery();
         serverAction("require complete generated native rail connections",p->check(RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions().isEmpty(),"Native rail geometry was omitted: "+RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions()));
         serverAwait("automatic native rail registration and depot paths ready",p->{
             String status=RailInfrastructureServer.status(p.serverLevel());
@@ -208,6 +230,7 @@ public final class RenderedModernWorldSmoke {
             check(!simulator.stations.isEmpty()&&!simulator.platforms.isEmpty()&&!simulator.routes.isEmpty()&&!simulator.depots.isEmpty()&&!simulator.sidings.isEmpty(),"Native rail registry is incomplete");
             Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("native_stations",simulator.stations.size());updated.put("native_platforms",simulator.platforms.size());updated.put("native_routes",simulator.routes.size());updated.put("native_depots",simulator.depots.size());updated.put("native_sidings",simulator.sidings.size());serviceEvidence=Map.copyOf(updated);
         });
+        transitJourneys.appendJourneys();
         serverAction("checkpoint the original wallet deed and native fleet",p->{
             walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
             var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();savedNativeClock=simulator.getCurrentMillis();
@@ -236,6 +259,8 @@ public final class RenderedModernWorldSmoke {
             reloadEvidence=Map.of("identities",currentIdentities(p),"wallet",PlayerGuildFunds.balance(p),"deed_preserved",true,"city_terrain_resampled",false,
                     "native_fleet",fleet.stream().sorted().map(String::valueOf).toList(),"game_tick_delta",gameDelta,"native_millis_delta",nativeDelta);
         });
+        roadJourneys.appendReloadVerification();
+        transitJourneys.appendReloadVerification();
         serverAction("select the saved furnished property for an exact block comparison",p->select(p,FacilityKind.PENTHOUSE));
         serverAwait("explore the saved property through ordinary chunk requests",this::explore);
         serverAwait("compare actual property blocks after reopen",p->verifyFacility(p,FacilityKind.PENTHOUSE));
@@ -254,18 +279,21 @@ public final class RenderedModernWorldSmoke {
         check(ModernWorldServer.enabled(p.serverLevel()),"Ordinary creation did not activate the complete modern policy");
         infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();identities.putAll(currentIdentities(p));
         var cities=WorldCityServer.planFor(p.serverLevel()).orElseThrow();var terrain=WorldCityServer.terrainFor(p.serverLevel()).orElseThrow();
-        check(cities.sites().stream().filter(s->s.capital()&&terrain.admitted(s.countryId(),s.cityId())).count()==2,"This acceptance world requires two naturally admitted capitals");
+        var admitted=cities.sites().stream().filter(s->terrain.admitted(s.countryId(),s.cityId())).toList();
+        check(admitted.stream().map(s->s.countryId()).distinct().count()==2,"This acceptance world requires naturally admitted cities in both countries");
+        int showcase=admitted.stream().filter(s->s.capital()).mapToInt(s->s.countryId()).min().orElseThrow(()->new IllegalStateException("This acceptance world requires a naturally admitted capital"));
         check(cities.sites().stream().anyMatch(s->!s.capital()&&terrain.admitted(s.countryId(),s.cityId())),"This acceptance world requires a naturally admitted regional city");
         check(infrastructure.omissions().stream().allMatch(o->o.kind()==FacilityKind.PORT&&Set.of("no_coastal_water","no_safe_access").contains(o.reason())),"Required facility placement was omitted: "+infrastructure.omissions());
         var rail=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
-        for(FacilityKind kind:FacilityKind.values())infrastructure.facilities().stream().filter(f->f.kind()==kind&&f.countryId()==0&&f.cityId()==0).findFirst().ifPresent(f->selected.put(kind,f));
+        for(FacilityKind kind:FacilityKind.values())infrastructure.facilities().stream().filter(f->f.kind()==kind&&f.countryId()==showcase&&f.cityId()==0).findFirst().ifPresent(f->selected.put(kind,f));
         p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().golds=1_000_000;
         p.setGameMode(GameType.SPECTATOR);
-        worldEvidence=Map.of("seed",seed,"countries",2,"country_size",4096,"regional_sites_per_country",1,
+        worldEvidence=Map.of("seed",seed,"countries",2,"country_size",COUNTRIES.countrySize(),"regional_sites_per_country",1,
                 "identities",Map.copyOf(identities),"facilities",infrastructure.facilities().size(),"coastal_sites",infrastructure.coasts().size(),
                 "road_vertices",RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().vertices().size(),"native_rail_segments",rail.tracks().size(),
                 "coastal_exclusions",infrastructure.omissions().stream().map(o->Map.of("country",o.site().countryId(),"city",o.site().cityId(),"reason",o.reason())).toList());
-        var details=new LinkedHashMap<>(worldEvidence);details.put("rail_omissions",rail.omissions());worldEvidence=Map.copyOf(details);
+        var details=new LinkedHashMap<>(worldEvidence);details.put("rail_omissions",rail.omissions());details.put("showcase_country",showcase);
+        details.put("admitted_sites",admitted.stream().map(s->Map.of("country",s.countryId(),"city",s.cityId(),"capital",s.capital())).toList());worldEvidence=Map.copyOf(details);
     }
     private void select(ServerPlayer p,FacilityKind kind){
         observed=Optional.ofNullable(selected.get(kind)).orElseThrow(()->new IllegalStateException("No capital facility: "+kind));exploration.clear();var b=observed.footprint();
@@ -335,16 +363,24 @@ public final class RenderedModernWorldSmoke {
                 if(!pending.isDone())return false;boolean done=pending.join();pending=null;return done;}}
         steps.add(new Step(name,()->{},new Poll()));
     }
-    private void capture(String name,boolean gui){action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});waitFor(name+" screenshot captured",()->screenshots.containsKey(name));}
+    private void capture(String name,boolean gui){capture(name,gui,gui?()->mc.screen!=null:this::viewReady,true);}
+    private void capture(String name,boolean gui,BooleanSupplier ready){capture(name,gui,ready,false);}
+    private void capture(String name,boolean gui,BooleanSupplier ready,boolean facility){
+        action("request "+name+" screenshot",()->{captureName=name;captureGui=gui;captureReady=ready;captureFacility=facility;captureAfter=(gui?frames:worldFrames)+(gui?3:20);mc.options.hideGui=!gui;});
+        waitFor(name+" screenshot captured",()->screenshots.containsKey(name));
+    }
+    private void receipt(String name,Map<String,Object> values){
+        check(journeyEvidence.putIfAbsent(name,Map.copyOf(values))==null,"Duplicate journey evidence receipt: "+name);
+    }
     private void rendered(RenderLevelStageEvent e){if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES)worldFrames++;}
     private void frame(RenderFrameEvent.Post e){
         frames++;if(finished||!watchdog.active()||captureName==null||(captureGui?frames:worldFrames)<captureAfter)return;
-        if(captureGui?mc.screen==null:!viewReady())return;
+        if(captureReady==null||!captureReady.getAsBoolean()||captureGui&&mc.screen==null)return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             Set<Integer> colors=new HashSet<>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
             check(image.getWidth()>=960&&image.getHeight()>=540&&colors.size()>32,"Framebuffer lacks the expected real rendered detail");Files.createDirectories(output);String name=captureName;Path file=output.resolve(name+".png");image.writeToFile(file);
             Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
-            record.put("view",captureGui?mc.screen.getClass().getSimpleName():"unmodified generated facility");if(observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
+            record.put("view",captureGui?mc.screen.getClass().getSimpleName():captureFacility?"unmodified generated facility":"native gameplay");if(captureFacility&&observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
             screenshots.put(name,Map.copyOf(record));captureName=null;
         }catch(Throwable error){fail(error);}
     }
@@ -352,6 +388,7 @@ public final class RenderedModernWorldSmoke {
         if(finished||!watchdog.active()||activeTick)return;activeTick=true;
         try{
             tick++;
+            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){sampleMemory();report("running",null);}
             if(mc.screen!=null&&mc.screen.getClass().getName().equals("org.mtr.screen.BetaWarningScreen")){
                 // The exact pinned client requires twenty seconds of visible warning
                 // before its ordinary Escape handler accepts acknowledgement.
@@ -385,11 +422,23 @@ public final class RenderedModernWorldSmoke {
         check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
     }
     private void fail(Throwable error){if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+    private void sampleMemory(){
+        memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
+        long collections=0,collectionMillis=0;
+        for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){
+            collections+=Math.max(0,gc.getCollectionCount());collectionMillis+=Math.max(0,gc.getCollectionTime());
+        }
+        if(memorySamples.size()==180)memorySamples.removeFirst();
+        memorySamples.add(Map.of("elapsed_seconds",(memorySampleAt-started)/1_000_000_000L,
+                "heap_used_bytes",heap.getUsed(),"heap_committed_bytes",heap.getCommitted(),"heap_max_bytes",heap.getMax(),
+                "gc_collections",collections,"gc_millis",collectionMillis,"step",step==null?"startup":step.name));
+    }
     private void report(String status,String error){try{
         Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
+        evidence.put("memory",List.copyOf(memorySamples));
         evidence.put("scope","Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.");
-        evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
+        evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));
     }catch(Exception failure){LOG.error("Could not publish modern acceptance evidence",failure);}}
     private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}

@@ -43,6 +43,8 @@ public final class InfrastructureServer {
         var terrain=WorldCityServer.terrainFor(level).orElseThrow(()->new IllegalStateException("Saved city admission is unavailable"));
         var roads=RoadNetworkServer.planFor(level).orElseThrow(()->new IllegalStateException("Road plan is unavailable"));
         var countries=CountryServer.data(level.getServer());if(!countries.healthy())throw new IllegalStateException("Country records are unavailable");
+        var streets=com.huntersandgates.transport.roads.LostCitiesStreetReservations.create(level.getSeed(),level.dimension().location().toString(),
+                com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.PROFILE,cities,terrain,roads);
         var factory=new SavedData.Factory<InfrastructureSavedData>(InfrastructureSavedData::unreadableFile,InfrastructureSavedData::load,null);
         InfrastructureSavedData saved=level.getDataStorage().get(factory,InfrastructureSavedData.NAME);
         boolean exists=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(InfrastructureSavedData.NAME+".dat"));
@@ -51,17 +53,17 @@ public final class InfrastructureServer {
             if(!freshAuthorized)throw new IllegalStateException("Existing world has no authorized infrastructure checkpoint");
             var sampler=com.huntersandgates.worldgen.CityTerrainSampler.create(level);
             var coasts=CoastalSurvey.survey(countries.state().countries(),cities,terrain,roads,sampler);
-            var streets=com.huntersandgates.transport.roads.LostCitiesStreetReservations.create(level.getSeed(),level.dimension().location().toString(),
-                    com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.PROFILE,cities,terrain,roads);
             var admission=com.huntersandgates.transport.roads.HarborAccessAdmission.admit(level.getSeed(),countries.state().countries(),cities,terrain,roads,streets,coasts);
             var planned=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,admission.accepted())
                     .withCoastalRejections(admission.rejected().stream().map(com.huntersandgates.transport.roads.HarborAccessAdmission.Rejection::city).toList());
+            planned=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(planned,roads,cities,terrain,streets,countries.state().countries());
             saved=InfrastructureSavedData.create(planned);
             level.getDataStorage().set(InfrastructureSavedData.NAME,saved);
         }else{
             if(!saved.healthy())throw new IllegalStateException("Saved infrastructure is unreadable; original data is preserved");
             var expected=InfrastructurePlan.create(level.getSeed(),countries.state().countries(),cities,terrain,roads,saved.plan().coasts())
                     .withCoastalRejections(saved.plan().omissions().stream().filter(o->o.reason().equals("no_safe_access")).map(InfrastructurePlan.Omission::site).toList());
+            expected=com.huntersandgates.transport.roads.RoadGradeAdmission.fit(expected,roads,cities,terrain,streets,countries.state().countries());
             if(!expected.fingerprint().equals(saved.plan().fingerprint()))throw new IllegalStateException("Infrastructure checkpoint does not match frozen world policy");
         }
         ACTIVE.put(level,saved);

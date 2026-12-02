@@ -36,8 +36,8 @@ import net.solocraft.init.SololevelingModEntities;
 /** Actual native presence/boarding/walking proof. The bus route fixture is explicit, not a worldgen claim. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
-public final class NativeHunterCityTravelGameTests {
-    private NativeHunterCityTravelGameTests() {}
+public final class NativeTransportHunterCityTravelGameTests {
+    private NativeTransportHunterCityTravelGameTests() {}
 
     @GameTest(template="empty",batch="huntersgates_native_hunter_city_travel",timeoutTicks=500)
     public static void nativeGuildHunterWalksBoardsAndKeepsIdentityAcrossCheckpointAndFinalApproach(GameTestHelper helper)throws Exception{
@@ -81,7 +81,7 @@ public final class NativeHunterCityTravelGameTests {
         helper.assertTrue(journey!=null&&journey.trip()!=null&&journey.operation().equals(gate.getUUID())
                 &&profile.marketGold==980&&GateEntryManager.occupiedHunterIds(gate).equals(List.of(profile.hunterId)),
                 "A paid real Hunter ticket attaches to the committed native gate occupant without replacing identity or ownership");
-        UUID ticket=journey.trip();long cycle=CityLifeService.cycle(server);
+        UUID ticket=journey.trip();long cycle=CityLifeService.cycle(server),transportTime=com.huntersandgates.transport.service.TransportService.clock(server);
         helper.assertTrue(HunterCityTravel.deferGuildRaid(level,gate,fixture.data,level.getGameTime()+3_000)
                 &&gate.getPersistentData().getLong("hs_live_npc_raid_due")<level.getGameTime()+3_000,
                 "Even an expired raid timer cannot resolve combat before its native occupants arrive");
@@ -89,7 +89,7 @@ public final class NativeHunterCityTravelGameTests {
         UUID registration=UUID.randomUUID(),vehicleId=UUID.randomUUID();
         transport.registerVehicle(new TransportState.Vehicle(registration,new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1)),
                 "huntersgates:city_bus",fixture.home.id(),TransportState.VehicleStatus.STORED,vehicleId,null,null,-1,0,true,Set.of(),0,100,""));
-        helper.assertTrue(transport.materialize(ticket,registration,cycle),"The exact ticket obtains a native vehicle reservation");
+        helper.assertTrue(transport.materialize(ticket,registration,transportTime),"The exact ticket obtains a native vehicle reservation");
         var bus=AutomobilityAdapter.create(level,vehicleId,"huntersgates:city_bus",originalPoint.add(11,0,0),0,true);level.addFreshEntity(bus);
         setupCleanup.add(()->{if(!bus.isRemoved())bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);});
         helper.assertTrue(!TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus),"A distant live Hunter must walk to boarding instead of being teleported into the bus");
@@ -124,13 +124,13 @@ public final class NativeHunterCityTravelGameTests {
                             &&HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile&&profile.marketGold==980,
                             "Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter");
                     TransportHunterBridge.retirePassenger(level,rematerialized,ticket,false);
-                    var activeTransport=SocietyServices.state(server).transport();helper.assertTrue(activeTransport.dematerialize(ticket,registration,cycle),"Native vehicle retirement returns this ticket to the distant scheduler");
+                    var activeTransport=SocietyServices.state(server).transport();helper.assertTrue(activeTransport.dematerialize(ticket,registration,com.huntersandgates.transport.service.TransportService.clock(server)),"Native vehicle retirement returns this ticket to the distant scheduler");
                     bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);
                     observer.player.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()).add(0,0,-8));
                     helper.assertTrue(TransportHunterBridge.mayAdvanceOffscreen(server,ticket),"The departure actually becomes distant after the observer leaves");
-                    for(int step=1;step<=8;step++)activeTransport.advanceOffscreen(ticket,cycle+step);
+                    for(int step=1;step<=8;step++)activeTransport.advanceOffscreen(ticket,com.huntersandgates.transport.service.TransportService.clock(server)+step);
                     helper.assertTrue(activeTransport.trip(ticket).status()==TransportState.Status.ARRIVED,"The same real ticket completes its explicit distant leg");
-                    simulatedCycle[0]=cycle+8;
+                    simulatedCycle[0]=cycle;
                     HunterCityTravel.advance(server,fixture.data,CityLifeService.state(server),simulatedCycle[0],8);
                     HunterEntity finalView=(HunterEntity)level.getEntity(viewId);helper.assertTrue(finalView!=null,"The native presence factory creates the same view at the arrived entrance for the actual final walk");
                     arrivalStart[0]=finalView.position();phase[0]=1;

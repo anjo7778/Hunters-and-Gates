@@ -84,6 +84,7 @@ public final class TransportHunterBridge {
         if(profile==null)return false;
         HunterEntity view=HunterCityTravel.view(server.overworld(),profile,journey);
         Vec3 position=view==null?new Vec3(profile.presenceX,profile.presenceY,profile.presenceZ):view.position();
+        if(view==null&&trip.elapsed()>0)position=TransportService.currentRoadPosition(server,tripId).orElse(position);
         return !HunterCityTravel.nearPlayer(server.overworld(),position,96);
     }
 }

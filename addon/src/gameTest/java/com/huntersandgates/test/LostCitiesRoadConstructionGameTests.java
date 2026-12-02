@@ -16,6 +16,7 @@ import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadTerrainSampler;
 import com.huntersandgates.transport.roads.RoadFurniturePlan;
 import com.huntersandgates.transport.roads.HarborAccessAdmission;
+import com.huntersandgates.transport.roads.RoadGradeAdmission;
 import com.huntersandgates.worldgen.CitySitePlan;
 import com.huntersandgates.worldgen.CityTerrainSampler;
 import com.huntersandgates.worldgen.CityTerrainSurvey;
@@ -86,7 +87,8 @@ public final class LostCitiesRoadConstructionGameTests {
         for (var config : List.of(new CountryConfig(8, 4096, 3), new CountryConfig(32, 65536, 8))) {
             long started = System.nanoTime(); var f = fixture(23, config);
             var streets = LostCitiesStreetReservations.create(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
-            var infrastructure = InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads());
+            var infrastructure = RoadGradeAdmission.fit(InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads()),
+                    f.roads(), f.cities(), f.terrain(), streets, f.terrain().countries());
             var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
             var sampler = RoadTerrainSampler.fromGenerationInputs(generator, random, settings.value().noiseSettings().minY(), settings.value().noiseSettings().height());
             var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, sampler);
@@ -135,9 +137,10 @@ public final class LostCitiesRoadConstructionGameTests {
                     "A bounded admission records every sampled harbor, including every unavailable route");
             var replayAdmission = HarborAccessAdmission.admit(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), streets, raw.reversed());
             helper.assertTrue(admission.equals(replayAdmission), "Harbor admission is independent of candidate iteration order");
-            var infrastructure = InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), admission.accepted())
+            var infrastructure = RoadGradeAdmission.fit(InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), admission.accepted()),
+                    f.roads(), f.cities(), f.terrain(), streets, f.terrain().countries())
                     .withCoastalRejections(admission.rejected().stream().map(HarborAccessAdmission.Rejection::city).toList());
-            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
+            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries(), f.terrain());
             var physical = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, (x, z) -> new CityTerrainSurvey.Heights(48, 63));
             for (var port : infrastructure.facilities().stream().filter(p -> p.kind() == FacilityKind.PORT).toList()) helper.assertTrue(
                     physical.surface(port.entrance().getX(), port.entrance().getZ()).orElseThrow().halfY() == port.entrance().getY() * 2,
@@ -155,14 +158,80 @@ public final class LostCitiesRoadConstructionGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 600, batch = BATCH)
+    public static void denseMixedCityTiersFitBeforeSavingWithoutChangingFeasibleTiersOrSteepeningRoads(GameTestHelper helper) throws Exception {
+        for (var config : List.of(new CountryConfig(1, 1024, 8), new CountryConfig(2, 1024, 1), new CountryConfig(2, 4096, 1))) for (int high : new int[]{80, 116}) {
+            var countries = CountryModel.generate(23, config);
+            var originals = countries.stream().flatMap(country -> country.cities().stream()).toList();
+            CityTerrainSurvey.Sampler sampler = (x, z) -> {
+                var nearest = originals.stream().min(java.util.Comparator.comparingLong(city -> {
+                    long dx = (long) x - city.x(), dz = (long) z - city.z(); return dx * dx + dz * dz;
+                })).orElseThrow();
+                int y = nearest.id() % 2 == 0 ? 72 : high; return new CityTerrainSurvey.Heights(y, y);
+            };
+            var terrain = CityTerrainSurvey.survey(23, countries, sampler); var cities = CitySitePlan.of(23, terrain.countries());
+            helper.assertTrue(terrain.admittedSiteCount() == originals.size(), "The adversarial sites are individually valid, so creation must fit their connected geometry");
+            var anchors = LostCitiesRoadCandidates.candidates(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, cities, terrain);
+            var logical = RoadNetworkPlan.create(23, terrain.countries(), cities, terrain, anchors.anchors());
+            var streets = LostCitiesStreetReservations.create(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, cities, terrain, logical);
+            var original = InfrastructurePlan.create(23, terrain.countries(), cities, terrain, logical);
+            var fitted = RoadGradeAdmission.fit(original, logical, cities, terrain, streets, terrain.countries());
+            var access = RoadAccessPlanner.create(logical, streets, fitted, terrain.countries(), terrain);
+            var plan = RoadConstructionPlan.create(logical, cities, terrain, access, streets, sampler::sample);
+            for (var grade : plan.snapshot().cityGrades()) {
+                var decision = terrain.decisions().stream().filter(d -> d.countryId() == grade.city().countryId() && d.cityId() == grade.city().cityId()).findFirst().orElseThrow();
+                helper.assertTrue(grade.groundY() <= RoadConstructionPlan.initialCityGrade(decision) && Math.floorMod(grade.groundY() - 71, 6) == 0,
+                        "A dense city uses one explicit native tier shared by its saved roads and foundation hook");
+                if (config.countrySize() == 4096) helper.assertTrue(grade.groundY() == RoadConstructionPlan.initialCityGrade(decision),
+                        "The control keeps every original city tier when its geometry is already feasible");
+            }
+            for (var facility : fitted.facilities()) helper.assertTrue(
+                    plan.surface(facility.entrance().getX(), facility.entrance().getZ()).orElseThrow().halfY() == facility.entrance().getY() * 2,
+                    "Every frozen annex door agrees with the actual full-width physical surface");
+            for (var span : plan.spans()) {
+                var first = plan.vertices().get(span.from()); var second = plan.vertices().get(span.to());
+                int length = Math.abs(first.point().x() - second.point().x()) + Math.abs(first.point().z() - second.point().z());
+                helper.assertTrue(Math.abs(first.halfY() - second.halfY()) <= Math.max(0, length - 2 * RoadConstructionPlan.APRON) / 4,
+                        "Reconciliation never weakens the proven 1:8 grade or junction aprons");
+            }
+            for (var spur : access) for (int i = 1; i < spur.waypoints().size(); i++) {
+                var a = spur.waypoints().get(i - 1); var b = spur.waypoints().get(i);
+                int length = Math.abs(a.x() - b.x()) + Math.abs(a.z() - b.z()), previous = plan.surface(a.x(), a.z()).orElseThrow().halfY();
+                for (int at = 1; at <= length; at++) {
+                    int next = plan.surface(a.x() + Integer.signum(b.x() - a.x()) * at, a.z() + Integer.signum(b.z() - a.z()) * at).orElseThrow().halfY();
+                    helper.assertTrue(Math.abs(next - previous) <= 1, "Merged driveway surfaces cannot acquire a hidden step after grade fitting"); previous = next;
+                }
+            }
+            var saved = InfrastructureSavedData.create(fitted).save(new net.minecraft.nbt.CompoundTag(), helper.getLevel().registryAccess());
+            var restored = InfrastructureSavedData.load(saved, helper.getLevel().registryAccess());
+            helper.assertTrue(restored.healthy() && restored.plan().fingerprint().equals(fitted.fingerprint())
+                            && RoadGradeAdmission.fit(original, logical, cities, terrain, streets, terrain.countries()).fingerprint().equals(fitted.fingerprint())
+                            && RoadConstructionPlan.restore(plan.snapshot(), logical, cities, terrain, access, streets).snapshot().equals(plan.snapshot()),
+                    "Final annex grades and coherent city tiers replay exactly without a terrain measurement");
+            var level = helper.getLevel().getServer().overworld(); var profile = ProfileSetup.STANDARD_PROFILES.get(LostCitiesIntegration.PROFILE);
+            IDimensionInfo provider = (IDimensionInfo) Proxy.newProxyInstance(IDimensionInfo.class.getClassLoader(), new Class[]{IDimensionInfo.class}, (proxy, method, args) -> switch (method.getName()) {
+                case "getWorld" -> level;
+                case "getProfile" -> profile;
+                default -> throw new AssertionError("A frozen native city grade must not query mutable terrain");
+            });
+            try (var published = new Published(level, new Fixture(cities, terrain, logical), plan)) {
+                for (var city : cities.sites()) helper.assertTrue(BuildingInfo.computeCityLevel(new ChunkCoord(Level.OVERWORLD, city.centerX() >> 4, city.centerZ() >> 4), provider)
+                                == (plan.cityGrade(city.countryId(), city.cityId()).orElseThrow() - 71) / 6,
+                        "The actual native building foundation hook consumes the same frozen reconciled city tier");
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 300, batch = BATCH)
     public static void seaLevelPortsReceiveRealRampLengthFromLowAndHighNativeCityGrades(GameTestHelper helper) {
         for (int size : new int[]{1024, 4096}) for (int height : new int[]{72, 96, 116}) {
             var f = fixture(23, new CountryConfig(1, size, 0), height);
             var streets = LostCitiesStreetReservations.create(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
             var coasts = CoastalSurvey.survey(f.terrain().countries(), f.cities(), f.terrain(), f.roads(), (x, z) -> new CityTerrainSurvey.Heights(48, 63));
-            var infrastructure = InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), coasts);
-            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
+            var infrastructure = RoadGradeAdmission.fit(InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), coasts),
+                    f.roads(), f.cities(), f.terrain(), streets, f.terrain().countries());
+            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries(), f.terrain());
             var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, (x, z) -> new CityTerrainSurvey.Heights(48, 63));
             helper.assertTrue(coasts.size() == 1, "The controlled wet footprint admits one actual sea-level port");
             var port = infrastructure.facilities().stream().filter(facility -> facility.kind() == FacilityKind.PORT).findFirst().orElseThrow();

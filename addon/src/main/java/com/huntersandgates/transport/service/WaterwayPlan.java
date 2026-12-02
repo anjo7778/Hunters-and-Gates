@@ -121,6 +121,8 @@ public final class WaterwayPlan {
         var source=level.getChunkSource();
         if(source.getGenerator().getClass()!=net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator.class)throw new IllegalArgumentException("Water admission requires the reviewed native noise generator");
         Sampler sampler=(x,z,y)->{
+            var road=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElse(null);
+            if(road!=null&&road.surface(x,z).isPresent())return false;
             var column=source.getGenerator().getBaseColumn(x,z,level,source.randomState());
             for(int below=1;below<=4;below++)if(!column.getBlock(y-below).getFluidState().is(FluidTags.WATER))return false;
             for(int up=0;up<=6;up++)if(!column.getBlock(y+up).isAir())return false;

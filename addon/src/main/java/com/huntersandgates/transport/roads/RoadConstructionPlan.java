@@ -124,6 +124,7 @@ public final class RoadConstructionPlan {
         public List<String> accessIds() { return accessIds; }
     }
     private record Raw(Point first, Point second) {}
+    private record Split(List<Raw> sections, List<Raw> contacts) {}
     private record Link(int to, int rise, int distance) {}
     private record Visit(int index, int height) {}
     private record SampleVisit(int index, long distance, int source) {}
@@ -175,6 +176,26 @@ public final class RoadConstructionPlan {
     public static RoadConstructionPlan create(RoadNetworkPlan roads, CitySitePlan geometry,
                                              CityTerrainSurvey.Result terrain, List<AccessSpur> access,
                                              List<LocalStreet> streets, Sampler sampler) {
+        return create(roads, geometry, terrain, access, streets, sampler, null);
+    }
+
+    /** Pure pre-freeze fitting. Temporary preferences are never published as
+     * native terrain measurements or persisted construction evidence. */
+    static Map<String, Integer> fitAccessGrades(RoadNetworkPlan roads, CitySitePlan geometry,
+                                               CityTerrainSurvey.Result terrain, List<AccessSpur> access,
+                                               List<LocalStreet> streets, Set<String> fixedAccess) {
+        var fitted = create(roads, geometry, terrain, access, streets,
+                (x, z) -> new CityTerrainSurvey.Heights(72, 72), fixedAccess);
+        Map<Point, Integer> heights = new HashMap<>();
+        fitted.vertices().forEach(vertex -> heights.put(vertex.point(), vertex.halfY() / 2 - 1));
+        Map<String, Integer> result = new TreeMap<>();
+        for (var spur : access) result.put(spur.id(), heights.get(spur.entrance()));
+        return Map.copyOf(result);
+    }
+
+    private static RoadConstructionPlan create(RoadNetworkPlan roads, CitySitePlan geometry,
+                                              CityTerrainSurvey.Result terrain, List<AccessSpur> access,
+                                              List<LocalStreet> streets, Sampler sampler, Set<String> fixedAccess) {
         Objects.requireNonNull(roads); Objects.requireNonNull(geometry); Objects.requireNonNull(terrain); Objects.requireNonNull(sampler);
         if (!roads.snapshot().geometryFingerprint().equals(geometry.fingerprint())
                 || !roads.snapshot().terrainFingerprint().equals(terrain.fingerprint()))
@@ -203,7 +224,7 @@ public final class RoadConstructionPlan {
                 throw new IllegalArgumentException("Facility access must begin on an existing road of an admitted city");
             addPath(raw, spur.waypoints()); addPath(backbone, spur.waypoints());
         }
-        List<Raw> sections = split(raw);
+        var split = split(raw); List<Raw> sections = split.sections();
         TreeSet<Point> pointSet = new TreeSet<>(POINT_ORDER);
         for (Raw section : sections) { pointSet.add(section.first()); pointSet.add(section.second()); }
         if (pointSet.size() > MAX_POINTS) throw new IllegalArgumentException("Corridor survey exceeds its coordinate budget");
@@ -220,7 +241,9 @@ public final class RoadConstructionPlan {
         for (int i = 0; i < points.size(); i++) adjacent.add(new ArrayList<>());
         for (Span span : spans) {
             int distance = distance(points.get(span.from()), points.get(span.to()));
-            int rise = Math.max(0, distance - 2 * APRON) / 4; // one half-block per four horizontal blocks
+            // Junctions and doorways use a whole block surface. The stretches
+            // between them still use half-block steps at no more than 1:8.
+            int rise = 2 * (Math.max(0, distance - 2 * APRON) / 8);
             adjacent.get(span.from()).add(new Link(span.to(), rise, distance)); adjacent.get(span.to()).add(new Link(span.from(), rise, distance));
         }
         if (!points.isEmpty()) {
@@ -228,6 +251,15 @@ public final class RoadConstructionPlan {
             while (!pending.isEmpty()) for (Link next : adjacent.get(pending.remove())) if (reached.add(next.to())) pending.add(next.to());
             if (reached.size() != points.size()) throw new IllegalArgumentException("Construction contains a disconnected street or access spur");
         }
+        // Nearby strips already share a physical pavement volume. Their
+        // projected junctions must agree in height even when grid alignment
+        // leaves their mathematical centerlines one or two blocks apart.
+        // These contacts add no pavement and cannot enter a building footprint.
+        for (var contact : split.contacts()) {
+            int a = indices.get(contact.first()), b = indices.get(contact.second()), distance = distance(contact.first(), contact.second());
+            adjacent.get(a).add(new Link(b, 0, distance)); adjacent.get(b).add(new Link(a, 0, distance));
+        }
+        grades = coherentCityGrades(points, adjacent, geometry, grades);
         int[] pins = new int[points.size()]; java.util.Arrays.fill(pins, Integer.MIN_VALUE);
         for (int i = 0; i < points.size(); i++) {
             Point point = points.get(i);
@@ -237,7 +269,7 @@ public final class RoadConstructionPlan {
                 if (grade != null) pins[i] = (grade + 1) * 2;
             }
         }
-        for (var spur : orderedAccess) {
+        for (var spur : orderedAccess) if (fixedAccess == null || fixedAccess.contains(spur.id())) {
             int index = indices.get(spur.entrance()), pin = (spur.groundY() + 1) * 2;
             if (pins[index] != Integer.MIN_VALUE && pins[index] != pin) throw new IllegalArgumentException("Access grade conflicts with its city");
             pins[index] = pin;
@@ -365,7 +397,7 @@ public final class RoadConstructionPlan {
         }
     }
     public static String fingerprint(Snapshot snapshot) {
-        StringBuilder value = new StringBuilder("huntersgates:road-construction:1\n").append(snapshot.graph()).append('\n')
+        StringBuilder value = new StringBuilder("huntersgates:road-construction:1\ngrade:coherent_city_annex_v1\n").append(snapshot.graph()).append('\n')
                 .append(snapshot.geometry()).append('\n').append(snapshot.terrain()).append('\n')
                 .append("survey:").append(snapshot.surveyPolicy().interpolation()).append(':').append(snapshot.surveyPolicy().cellSize()).append('\n');
         for (var access : snapshot.access()) { value.append("access:").append(access.id()).append(':').append(access.city()).append(':').append(access.groundY()).append(':'); for (Point p : access.waypoints()) value.append(p.x()).append(',').append(p.z()).append(';'); value.append('\n'); }
@@ -378,7 +410,7 @@ public final class RoadConstructionPlan {
         catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
     }
 
-    private static List<Raw> split(List<Raw> raw) {
+    private static Split split(List<Raw> raw) {
         Map<Line, List<Raw>> lines = new TreeMap<>(); Map<Line, TreeSet<Integer>> breaks = new TreeMap<>();
         for (Raw section : raw) {
             boolean h = section.first().z() == section.second().z(); Line line = new Line(h, h ? section.first().z() : section.first().x());
@@ -398,6 +430,28 @@ public final class RoadConstructionPlan {
                 }
             }
         }
+        TreeMap<Integer, Line> horizontalLines = new TreeMap<>(), verticalLines = new TreeMap<>();
+        lines.keySet().forEach(line -> (line.horizontal() ? horizontalLines : verticalLines).put(line.fixed(), line));
+        var known = new HashSet<Point>(); var pending = new java.util.ArrayDeque<Point>(); var contacts = new HashSet<Raw>();
+        breaks.forEach((line, values) -> values.forEach(at -> { var p = point(line, at); if (known.add(p)) pending.add(p); }));
+        int padding = HALF_WIDTH + SHOULDER;
+        while (!pending.isEmpty()) {
+            Point p = pending.remove();
+            for (boolean horizontal : new boolean[]{true, false}) {
+                int fixed = horizontal ? p.z() : p.x(), varying = horizontal ? p.x() : p.z();
+                var nearby = (horizontal ? horizontalLines : verticalLines).subMap(fixed - padding, true, fixed + padding, true);
+                for (var line : nearby.values()) {
+                    if (line.fixed() == fixed || lines.get(line).stream().noneMatch(section -> varying >= Math.min(varying(line, section.first()), varying(line, section.second()))
+                            && varying <= Math.max(varying(line, section.first()), varying(line, section.second())))) continue;
+                    Point projected = point(line, varying);
+                    contacts.add(POINT_ORDER.compare(p, projected) < 0 ? new Raw(p, projected) : new Raw(projected, p));
+                    breaks.get(line).add(varying);
+                    if (known.add(projected)) pending.add(projected);
+                }
+            }
+            if (known.size() > MAX_POINTS || contacts.size() > MAX_SEGMENTS * 2)
+                throw new IllegalArgumentException("Merged road junctions exceed their fixed geometry budget");
+        }
         Set<Raw> result = new HashSet<>();
         for (var line : lines.entrySet()) for (Raw section : line.getValue()) {
             int min = Math.min(varying(line.getKey(), section.first()), varying(line.getKey(), section.second()));
@@ -409,7 +463,8 @@ public final class RoadConstructionPlan {
             }
             if (result.size() > MAX_SEGMENTS) throw new IllegalArgumentException("Road intersections exceed their budget");
         }
-        return result.stream().sorted(Comparator.comparing(Raw::first, POINT_ORDER).thenComparing(Raw::second, POINT_ORDER)).toList();
+        var order = Comparator.comparing(Raw::first, POINT_ORDER).thenComparing(Raw::second, POINT_ORDER);
+        return new Split(result.stream().sorted(order).toList(), contacts.stream().sorted(order).toList());
     }
     private static int[] envelope(int[] seeds, List<List<Link>> adjacent) {
         int[] values = seeds.clone(); PriorityQueue<Visit> queue = new PriorityQueue<>(Comparator.comparingInt(Visit::height).thenComparingInt(Visit::index));
@@ -422,6 +477,53 @@ public final class RoadConstructionPlan {
             }
         }
         return values;
+    }
+
+    /** Greatest native six-block city tiers no higher than the surveyed tiers
+     * that fit this exact connected geometry. A feasible original assignment
+     * is unchanged. Lowering propagates only through actual road constraints,
+     * including annex-created shortcuts, before any foundation is frozen.
+     * Each city can decrease at most eight times; every coordinate label is
+     * bounded to the finite 144..240 half-block native tier range. */
+    private static TreeMap<SiteKey, Integer> coherentCityGrades(List<Point> points, List<List<Link>> adjacent,
+                                                              CitySitePlan geometry, Map<SiteKey, Integer> original) {
+        var identities = List.copyOf(original.keySet()); Map<SiteKey, Integer> cityIndex = new HashMap<>();
+        List<List<Integer>> cityPoints = new ArrayList<>(); int[] owners = new int[points.size()]; java.util.Arrays.fill(owners, -1);
+        for (int i = 0; i < identities.size(); i++) { cityIndex.put(identities.get(i), i); cityPoints.add(new ArrayList<>()); }
+        for (int i = 0; i < points.size(); i++) {
+            var p = points.get(i); var city = geometry.cityAtChunk(p.x() >> 4, p.z() >> 4);
+            if (city.isPresent()) {
+                Integer owner = cityIndex.get(new SiteKey(city.get().countryId(), city.get().cityId()));
+                if (owner != null) { owners[i] = owner; cityPoints.get(owner).add(i); }
+            }
+        }
+        int count = points.size(), base = 144, maximum = 240;
+        int[] labels = new int[count + identities.size()]; java.util.Arrays.fill(labels, Integer.MAX_VALUE);
+        var queue = new PriorityQueue<Visit>(Comparator.comparingInt(Visit::height).thenComparingInt(Visit::index));
+        for (int i = 0; i < identities.size(); i++) {
+            int value = (original.get(identities.get(i)) + 1) * 2; labels[count + i] = value; queue.add(new Visit(count + i, value));
+        }
+        while (!queue.isEmpty()) {
+            var at = queue.remove(); if (at.height() != labels[at.index()]) continue;
+            if (at.index() >= count) {
+                for (int index : cityPoints.get(at.index() - count)) if (at.height() < labels[index]) {
+                    labels[index] = at.height(); queue.add(new Visit(index, at.height()));
+                }
+                continue;
+            }
+            int owner = owners[at.index()];
+            if (owner >= 0) {
+                int tier = base + Math.floorDiv(at.height() - base, 12) * 12;
+                if (tier < labels[count + owner]) { labels[count + owner] = tier; queue.add(new Visit(count + owner, tier)); }
+            }
+            for (var link : adjacent.get(at.index())) {
+                int next = at.height() + link.rise();
+                if (next <= maximum && next < labels[link.to()]) { labels[link.to()] = next; queue.add(new Visit(link.to(), next)); }
+            }
+        }
+        var result = new TreeMap<SiteKey, Integer>();
+        for (int i = 0; i < identities.size(); i++) result.put(identities.get(i), labels[count + i] / 2 - 1);
+        return result;
     }
     private static Selection selectSamples(List<Point> points, int[] pins) {
         for (int size = MIN_SURVEY_CELL; size <= 4_194_304; size *= 2) {

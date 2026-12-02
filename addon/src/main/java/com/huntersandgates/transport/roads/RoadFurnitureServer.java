@@ -1,6 +1,5 @@
 package com.huntersandgates.transport.roads;
 
-import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.country.CountryServer;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +46,7 @@ public final class RoadFurnitureServer {
         if (active != null && active.loaded.remove(ChunkPos.asLong(x, z)) != null) active.refresh();
     }
     public static void tick(ServerLevel level) {
-        CountryServer.requireThread(level.getServer()); if (!ModernWorldServer.enabled(level)) return;
+        CountryServer.requireThread(level.getServer());
         var active = ACTIVE.get(level); if (active == null || active.heads.isEmpty()) return;
         int count = Math.min(MAX_HEAD_UPDATES_PER_TICK, active.heads.size());
         for (int i = 0; i < count; i++) {
@@ -75,7 +74,7 @@ public final class RoadFurnitureServer {
     /** Stop before the marked crossing; a vehicle already committed to the
      * center clears it. Both the actual head and phase must authorize motion. */
     public static boolean shouldStop(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction) {
-        CountryServer.requireThread(level.getServer()); if (!ModernWorldServer.enabled(level)) return false;
+        CountryServer.requireThread(level.getServer());
         var active = ACTIVE.get(level); if (active == null) return false;
         boolean eastWest = Math.abs(direction.x) > Math.abs(direction.z);
         double forward = Math.signum(eastWest ? direction.x : direction.z); if (forward == 0) return false;
@@ -100,7 +99,7 @@ public final class RoadFurnitureServer {
     /** A pedestrian already crossing keeps moving through the clearance phase.
      * The all-red interval after WALK gives a complete lane-width crossing time. */
     public static boolean mayCross(ServerLevel level, Vec3 from, Vec3 target) {
-        CountryServer.requireThread(level.getServer()); if (!ModernWorldServer.enabled(level)) return true;
+        CountryServer.requireThread(level.getServer());
         var active = ACTIVE.get(level); if (active == null) return true;
         for (var signal : active.plan.near(((int) Math.floor(from.x)) >> 4, ((int) Math.floor(from.z)) >> 4)) for (var head : signal.heads()) {
             double dx = from.x - signal.junction().x() - .5, dz = from.z - signal.junction().z() - .5;

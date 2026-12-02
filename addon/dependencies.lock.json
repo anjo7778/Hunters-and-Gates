@@ -66,6 +66,22 @@
       "side": "both",
       "runtimeGroup": "transport",
       "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
+    },
+    {
+      "name": "Simple Planes",
+      "projectID": 388908,
+      "filename": "simpleplanes-1.21.1-5.3.9.jar",
+      "url": "https://cdn.modrinth.com/data/74piZbBF/versions/tGW6Zlf9/simpleplanes-1.21.1-5.3.9.jar",
+      "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1",
+      "size": 904148,
+      "side": "both",
+      "runtimeGroup": "transport",
+      "source": "https://modrinth.com/mod/simple-planes/version/tGW6Zlf9",
+      "sourceRepository": "https://github.com/przemykomo/simple-planes",
+      "sourceCommit": "3b1617cbdd6a88c645f9af6fb1ebad6714fbc798",
+      "license": "LGPL-3.0",
+      "modrinthProjectID": "74piZbBF",
+      "modrinthVersionID": "tGW6Zlf9"
     }
   ]
 }

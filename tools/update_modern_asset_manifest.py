@@ -40,7 +40,7 @@ def update():
     facilities = []
     for kind, label, width, depth, floors in kinds:
         training = kind in {"TRAINING_CENTER", "ACADEMY", "ARENA", "LABORATORY"}
-        height = 32 if kind in {"RAIL_STATION", "RAIL_DEPOT", "METRO_STATION"} else 48 if kind == "AIRPORT" else max(12, int(floors) * 5 + 8)
+        height = 32 if kind in {"RAIL_STATION", "RAIL_DEPOT", "METRO_STATION"} else 48 if kind in {"AIRPORT", "HELIPAD"} else max(12, int(floors) * 5 + 8)
         facilities.append({
             "kind": kind, "label": label, "footprint_blocks": [int(width), int(depth)], "floors": int(floors),
             "reserved_y_relative_to_ground": [-12 if training else -4, height],
@@ -62,7 +62,11 @@ def update():
                          "sha256": hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(),
                          "width_blocks": data["width"], "passenger_seats": len(data["display"].get("passenger_seats", [])),
                          "driver_seats": 1, "geometry": "addon/src/main/java/com/huntersandgates/transport/vehicle/client/CityVehicleModels.java"})
-    metadata = {"schema": 1, "policy": "modern_furnished_v1", "provenance_notice": "licenses/Modern-Original.txt",
+    plan_source = (ROOT / "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructurePlan.java").read_text()
+    policy = re.search(r'TEMPLATE_POLICY="([a-z0-9_]+)"', plan_source)
+    if policy is None:
+        raise ValueError("The native facility template policy is missing.")
+    metadata = {"schema": 1, "policy": policy.group(1), "provenance_notice": "licenses/Modern-Original.txt",
                 "functional_verification": "InfrastructureConstructionGameTests, native vehicle trials and RenderedModernWorldSmoke are independent acceptance gates; this manifest alone is not runtime proof.",
                 "facilities": facilities, "vehicles": vehicles}
     (ROOT / "asset-library/modern-infrastructure.json").write_text(json.dumps(metadata, indent=2) + "\n")

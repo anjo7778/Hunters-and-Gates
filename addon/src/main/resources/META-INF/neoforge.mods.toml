@@ -70,6 +70,9 @@ config="huntersgates.modern.mixins.json"
 [[mixins]]
 config="huntersgates.transport.mixins.json"
 
+[[mixins]]
+config="huntersgates.aircraft.mixins.json"
+
 [[dependencies.huntersgates]]
 modId="automobility"
 type="optional"
@@ -88,5 +91,12 @@ side="BOTH"
 modId="lostcities"
 type="optional"
 versionRange="[1.21-8.4.8]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.huntersgates]]
+modId="simpleplanes"
+type="optional"
+versionRange="[5.3.9]"
 ordering="AFTER"
 side="BOTH"

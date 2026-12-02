@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 /** Immutable site reservations. No world, chunk or mutable economic record is retained. */
 public final class InfrastructurePlan {
     public static final int POLICY=1, MAX_FACILITIES=288*48, MAX_CANDIDATES=2048;
-    public static final String TEMPLATE_POLICY="modern_furnished_v1";
+    public static final String TEMPLATE_POLICY="modern_furnished_v2";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -67,7 +67,7 @@ public final class InfrastructurePlan {
         /** Public-facing terminal stays accessible even when a private residence is locked. */
         public BlockPos terminal(){return entrance().offset(facing.getAxis()==Direction.Axis.Z?3:0,0,facing.getAxis()==Direction.Axis.X?3:0);}
         public int minimumY(){return groundY-(kind.training()?12:4);}
-        public int maximumY(){return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT?48:Math.max(12,kind.floors()*5+8));}
+        public int maximumY(){return groundY+(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.RAIL_DEPOT||kind==FacilityKind.METRO_STATION?32:kind==FacilityKind.AIRPORT||kind==FacilityKind.HELIPAD?48:Math.max(12,kind.floors()*5+8));}
         public UUID identity(){return UUID.nameUUIDFromBytes(("huntersgates:"+id).getBytes(StandardCharsets.UTF_8));}
         public String address(){return (1+Math.floorMod(id.hashCode(),998))+" "+kind.label()+" Way, district "+cityId();}
     }
@@ -107,6 +107,19 @@ public final class InfrastructurePlan {
     public List<Facility> facilities(){return facilities;}
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
+    /** Apply the complete, proven driveway grade assignment before this plan is
+     * frozen. Positions and identities stay fixed; room floors follow their
+     * own foundation. A waterfront may never be moved away from its water. */
+    public InfrastructurePlan withGroundGrades(Map<String,Integer> grades){
+        if(!grades.keySet().equals(byId.keySet()))throw new IllegalArgumentException("Facility grade assignment lost a reservation");
+        boolean changed=false;var adjusted=new ArrayList<Facility>();
+        for(var f:facilities){
+            int grade=grades.get(f.id());if(f.kind()==FacilityKind.PORT&&grade!=f.groundY())throw new IllegalArgumentException("A port cannot leave its surveyed water grade");
+            if(grade==f.groundY()){adjusted.add(f);continue;}
+            changed=true;adjusted.add(new Facility(f.id(),f.site(),f.kind(),f.footprint(),grade,f.facing(),f.templateId(),rooms(f.kind(),f.footprint(),grade)));
+        }
+        return changed?new InfrastructurePlan(seed,geometryFingerprint,roadFingerprint,adjusted,omissions,coasts):this;
+    }
     /** Admission exclusions are frozen with the accepted layout, without resampling on reload. */
     public InfrastructurePlan withCoastalRejections(List<SiteKey> rejected){
         if(rejected.isEmpty())return this;
@@ -137,6 +150,13 @@ public final class InfrastructurePlan {
         Map<Integer,Country> nations=new HashMap<>();for(Country c:countries)nations.put(c.id(),c);
         List<RoadSegment> roadSegments=new ArrayList<>();for(var edge:roads.edges())for(int i=1;i<edge.waypoints().size();i++)roadSegments.add(new RoadSegment(edge.waypoints().get(i-1),edge.waypoints().get(i)));
         var ordered=cities.sites().stream().sorted(Comparator.comparingInt(CitySitePlan.Site::countryId).thenComparingInt(CitySitePlan.Site::cityId)).toList();
+        // An inhabited country still needs a national airport when raw terrain
+        // rejects its logical capital. Choose its largest admitted city, with
+        // stable city identity as the tie-breaker; never invent city admission.
+        Map<Integer,Integer> airportHubs=new HashMap<>();
+        for(var country:countries)ordered.stream().filter(s->s.countryId()==country.id()&&terrain.admitted(s.countryId(),s.cityId()))
+                .sorted(Comparator.comparingInt(CitySitePlan.Site::radius).reversed().thenComparingInt(CitySitePlan.Site::cityId))
+                .findFirst().ifPresent(s->airportHubs.put(country.id(),s.cityId()));
         for(var coast:coasts){
             var city=ordered.stream().filter(s->s.countryId()==coast.city().countryId()&&s.cityId()==coast.city().cityId()).findFirst().orElseThrow(()->new IllegalArgumentException("Harbor belongs to unknown city"));
             if(!terrain.admitted(city.countryId(),city.cityId()))throw new IllegalArgumentException("Harbor city was not admitted");
@@ -163,7 +183,7 @@ public final class InfrastructurePlan {
             List<CitySitePlan.Site> nearbyCities=cities.sites().stream().filter(c->c.minChunkX()*16<=right&&c.maxChunkX()*16+15>=left&&c.minChunkZ()*16<=bottom&&c.maxChunkZ()*16+15>=top).toList();
             List<RoadSegment> nearbyRoads=roadSegments.stream().filter(r->r.intersects(left,top,right,bottom,16)).toList();
             Map<String,List<Candidate>> candidateCache=new HashMap<>();
-            List<FacilityKind> desired=desired(site.capital());Map<FacilityKind,Integer> count=new EnumMap<>(FacilityKind.class);
+            List<FacilityKind> desired=desired(site.capital(),Objects.equals(airportHubs.get(site.countryId()),site.cityId()));Map<FacilityKind,Integer> count=new EnumMap<>(FacilityKind.class);
             for(FacilityKind kind:desired){
                 int ordinal=count.merge(kind,1,Integer::sum)-1;
                 if(essential.contains(kind)!=(pass==0))continue;
@@ -185,7 +205,7 @@ public final class InfrastructurePlan {
         int[] levels=decision.samples().stream().mapToInt(s->CityTerrainSurvey.nativeLevel(s.oceanFloorHeight())).sorted().toArray();
         if(levels.length!=9)throw new IllegalArgumentException("Facility requires admitted city survey");return 71+6*levels[4];
     }
-    private static List<FacilityKind> desired(boolean capital){
+    private static List<FacilityKind> desired(boolean capital,boolean airportHub){
         var base=new ArrayList<>(List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.APARTMENT,FacilityKind.HOUSE,
                 FacilityKind.HOSPITAL,FacilityKind.ASSOCIATION,FacilityKind.TRAINING_CENTER,FacilityKind.SUPERMARKET,
                 FacilityKind.SCHOOL,FacilityKind.POLICE,FacilityKind.FIRE_STATION,FacilityKind.GOVERNMENT,
@@ -196,6 +216,7 @@ public final class InfrastructurePlan {
                 FacilityKind.UNIVERSITY,FacilityKind.PENTHOUSE,FacilityKind.MANSION,FacilityKind.HANGAR,FacilityKind.ACADEMY,
                 FacilityKind.LABORATORY,FacilityKind.BANK,FacilityKind.CINEMA,FacilityKind.AUCTION_HOUSE,
                 FacilityKind.INSURANCE,FacilityKind.NEWSROOM,FacilityKind.ARENA,FacilityKind.CONTAINMENT,FacilityKind.SERVICE_AREA));
+        else if(airportHub)base.addAll(List.of(FacilityKind.AIRPORT,FacilityKind.HANGAR));
         return List.copyOf(base);
     }
     private record Candidate(int x,int z,long score){}

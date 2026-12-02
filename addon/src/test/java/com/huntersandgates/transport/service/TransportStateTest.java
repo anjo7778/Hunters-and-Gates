@@ -22,6 +22,13 @@ final class TransportStateTest {
         s.advanceOffscreen(trip.id(),8);s.advanceOffscreen(trip.id(),6);assertEquals(1,s.trip(trip.id()).elapsed());
         s.advanceOffscreen(trip.id(),9);s.advanceOffscreen(trip.id(),10000);assertEquals(5,s.revenue(0));assertEquals(Status.ARRIVED,s.trip(trip.id()).status());
     }
+    @Test void visibleWaitingTimeCannotBecomeTravelWhenTheObserverLeaves(){
+        var s=state();var trip=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");
+        s.holdObserved(trip.id(),1000);assertEquals(0,s.trip(trip.id()).elapsed());assertEquals(1000,s.trip(trip.id()).lastCycle());
+        s.advanceOffscreen(trip.id(),1001);assertEquals(1,s.trip(trip.id()).elapsed());assertFalse(s.trip(trip.id()).terminal());
+        s.holdObserved(trip.id(),999);assertEquals(1001,s.trip(trip.id()).lastCycle());
+        s.advanceOffscreen(trip.id(),1002);assertEquals(Status.ARRIVED,s.trip(trip.id()).status());assertEquals(5,s.revenue(0));
+    }
     @Test void farePlannerFindsAffordableTransfersAndRejectsClosedCorridors(){
         var s=state();s.register(route("expensive","home","work",99,1));
         assertEquals(List.of("a","b"),s.itinerary("home","work",0,12,Set.of(Mode.BUS)).stream().map(Route::id).toList());
@@ -70,9 +77,62 @@ final class TransportStateTest {
         assertFalse(s.transferVehicle(id,stranger,ACTOR,"elsewhere"));
         var duplicate=new Vehicle(UUID.randomUUID(),v.owner(),v.model(),v.garage(),v.status(),v.entityId(),null,null,-1,10,true,Set.of(),0,100,"");assertThrows(IllegalArgumentException.class,()->s.registerVehicle(duplicate));
     }
+    @Test void ownedCarWaitsForActualApproachAndKeepsOneRegistrationAcrossNativeAndDistantHandoff(){
+        var s=new TransportState();UUID id=UUID.randomUUID(),body=UUID.randomUUID();
+        var walk=new Route("approach","home","parking",Mode.WALK,0,40,0,10,1,ServiceStatus.READY,"physical",List.of());
+        var car=new Route("owned/"+id+"/survey","parking","work",Mode.CAR,0,160,0,20,1,ServiceStatus.READY,"physical",List.of());
+        s.register(walk);s.register(car);String components="{parts:kept,cargo:kept,serial:original}";
+        s.registerVehicle(new Vehicle(id,ACTOR,"huntersgates:city_car","parking",VehicleStatus.STORED,body,null,null,-1,1200,true,Set.of(),75,91,components));
+        var trip=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(walk,car),0,"");
+        assertTrue(s.reserveOwnedVehicle(ACTOR,trip.id(),id));assertEquals(trip.id(),s.vehicle(id).trip());
+        assertFalse(s.materialize(trip.id(),id,0),"The car cannot skip the traveler's real walking approach");
+        assertFalse(s.transferVehicle(id,ACTOR,new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),"elsewhere"));
+        s.holdObserved(trip.id(),50);assertEquals("parking",s.vehicle(id).garage());assertEquals(0,s.trip(trip.id()).elapsed());
+        assertTrue(s.arriveWalking(ACTOR,trip.id(),50));assertEquals(1,s.trip(trip.id()).leg());assertEquals(trip.id(),s.vehicle(id).trip());
+        assertTrue(s.materialize(trip.id(),id,50));assertFalse(s.cancel(ACTOR,trip.id(),50));
+        s.physicalProgress(trip.id(),8);assertTrue(s.dematerialize(trip.id(),id,58));assertEquals(trip.id(),s.vehicle(id).trip());
+        assertFalse(s.cancel(ACTOR,trip.id(),58),"An in-progress car must not teleport back to the original garage on cancellation");
+        s.advanceOffscreen(trip.id(),70);var arrived=s.vehicle(id);
+        assertEquals(Status.ARRIVED,s.trip(trip.id()).status());assertEquals("work",arrived.garage());assertEquals(body,arrived.entityId());assertEquals(ACTOR,arrived.owner());
+        assertEquals(235,arrived.odometer());assertEquals(91,arrived.condition());assertEquals(components,arrived.nativeData());assertNull(arrived.trip());
+        s.advanceOffscreen(trip.id(),999);assertEquals(arrived,s.vehicle(id));assertEquals(1,s.vehicles().size());
+    }
+    @Test void cancellingTheWalkingApproachReleasesOnlyItsOwnedCar(){
+        var s=new TransportState();UUID id=UUID.randomUUID();
+        var walk=new Route("walk","home","parking",Mode.WALK,0,40,0,10,1,ServiceStatus.READY,"physical",List.of());
+        var car=new Route("owned/"+id+"/survey","parking","work",Mode.CAR,0,160,0,20,1,ServiceStatus.READY,"physical",List.of());s.register(walk);s.register(car);
+        s.registerVehicle(new Vehicle(id,ACTOR,"huntersgates:city_car","parking",VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,1200,true,Set.of(),0,100,""));
+        var trip=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(walk,car),0,"");
+        assertFalse(s.reserveOwnedVehicle(new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),trip.id(),id));assertTrue(s.reserveOwnedVehicle(ACTOR,trip.id(),id));
+        s.advanceOffscreen(trip.id(),5);assertTrue(s.cancel(ACTOR,trip.id(),5));assertNull(s.vehicle(id).trip());assertEquals("parking",s.vehicle(id).garage());assertEquals(0,s.vehicle(id).odometer());
+    }
     @Test void workBudgetIsBoundedAndDoesNotReplayWithinSameCycle(){
         var s=state();for(int i=0;i<40;i++)s.book(UUID.randomUUID(),new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),Purpose.COMMUTE,List.of(s.route("a")),0,"");
         assertEquals(32,s.work(1,999).size());assertEquals(8,s.work(1,999).size());assertTrue(s.work(1,999).isEmpty());assertEquals(3,s.work(2,3).size());
+    }
+    @Test void shortTransportClockCannotStarveTravelersBeyondTheFirstBudget(){
+        var s=state();for(int i=0;i<80;i++)s.book(UUID.randomUUID(),new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),Purpose.COMMUTE,List.of(s.route("a")),0,"");
+        Set<UUID> visited=new HashSet<>();
+        for(int second=1;second<=10;second++){var work=s.work(second,8);assertEquals(8,work.size());for(var id:work)assertTrue(visited.add(id),"The next native second continues the bounded round instead of restarting it");}
+        assertEquals(80,visited.size());assertEquals(8,s.work(11,8).size());
+    }
+    @Test void sharedCityBusHasFiniteNativeSeatsAndAtomicConservedArrival(){
+        var s=state();UUID id=UUID.randomUUID();
+        s.registerVehicle(new Vehicle(id,new Actor(ActorKind.PUBLIC,UUID.randomUUID()),"huntersgates:city_bus","garage",VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,0,true,Set.of(),0,100,""));
+        List<Trip> tickets=new ArrayList<>();
+        for(int i=0;i<12;i++)tickets.add(s.book(UUID.randomUUID(),new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),Purpose.COMMUTE,List.of(s.route("a")),0,""));
+        for(int i=0;i<11;i++)assertTrue(s.materialize(tickets.get(i).id(),id,0));
+        assertFalse(s.materialize(tickets.get(11).id(),id,0));assertEquals(11,s.passengers(id).size());assertNull(s.vehicle(id).trip());
+        s.revenue.put(0,TransportState.MAX_MONEY-50);assertFalse(s.canArriveTogether(id,2));assertEquals(11,s.passengers(id).size());
+        s.revenue.put(0,0L);assertTrue(s.canArriveTogether(id,2));
+        for(int i=0;i<11;i++)assertTrue(s.arrivePhysical(tickets.get(i).id(),id,2));
+        assertEquals(55,s.revenue(0));assertTrue(s.passengers(id).isEmpty());assertEquals(Status.WAITING,s.trip(tickets.get(11).id()).status());
+    }
+    @Test void walkingArrivalCannotCompleteAnotherActorOrAnotherMode(){
+        var s=state();s.register(new Route("walk","home","station",Mode.WALK,0,64,0,1,1,ServiceStatus.READY,"verified",List.of("cell/0/0")));
+        var t=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("walk")),0,"");
+        assertFalse(s.arriveWalking(new Actor(ActorKind.CIVILIAN,UUID.randomUUID()),t.id(),1));assertTrue(s.arriveWalking(ACTOR,t.id(),1));assertFalse(s.arriveWalking(ACTOR,t.id(),1));
+        var next=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),2,"");assertFalse(s.arriveWalking(ACTOR,next.id(),3));
     }
     private static Vehicle vehicle(UUID id,String model){return new Vehicle(id,new Actor(ActorKind.PLAYER,UUID.randomUUID()),model,"garage",VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,100,true,Set.of(),0,100,model.startsWith("mtr:")?"mtr/1/2":"");}
 }

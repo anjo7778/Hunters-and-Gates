@@ -8,7 +8,7 @@ import packlib
 import patch_automobility
 
 
-REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707})  # Native gameplay and optional city/transport compile APIs.
+REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707, 388908})  # Native gameplay and optional city/transport compile APIs.
 
 
 def dependencies(root: Path, lock: dict) -> list[dict]:

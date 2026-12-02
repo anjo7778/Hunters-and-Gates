@@ -297,7 +297,7 @@ public final class NativeSocietyCityLifeGameTests {
             CompoundTag checkpoint=fixture.data.save(new CompoundTag(),fixture.level.registryAccess());
             var restored=(SocietyServicesCarrier)(Object)load(checkpoint,fixture.level.registryAccess());fixture.carrier.hg$setServices(restored.hg$getServices());
             var recovered=SocietyServices.state(fixture.level.getServer());long cycle=CityLifeService.cycle(fixture.level.getServer());
-            recovered.transport().advanceOffscreen(tripId,cycle+2);
+            recovered.transport().advanceOffscreen(tripId,com.huntersandgates.transport.service.TransportService.clock(fixture.level.getServer())+2);
             helper.assertTrue(recovered.transport().trip(tripId).status()==TransportState.Status.ARRIVED,
                     "The existing shared scheduler completes cargo travel without teleporting its sender");
             sender.player.setPos(Vec3.atCenterOf(fixture.workshop.entrance()));
@@ -316,10 +316,10 @@ public final class NativeSocietyCityLifeGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=260)
     public static void civilianViewsKeepOneIndependentIdentityAcrossProximityAndNativeReload(GameTestHelper helper)throws Exception{
-        try(var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper)){
-            fixture.buildResidence();fixture.state.density(2);observer.player.setPos(Vec3.atCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
+        whenResidenceReady(helper,(fixture,observer)->{
+            fixture.state.density(2);
             var plan=InfrastructureServer.planFor(fixture.level).orElseThrow();
             var materialize=CityLifeService.class.getDeclaredMethod("materialize",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);materialize.setAccessible(true);
             var people=new ArrayList<>(fixture.state.civilians());helper.assertTrue(people.size()==24,"The commissioned apartment funds twelve independent two-person households");
@@ -338,7 +338,73 @@ public final class NativeSocietyCityLifeGameTests {
             observer.player.setPos(Vec3.atCenterOf(fixture.apartment.entrance()));materialize.invoke(null,fixture.level.getServer(),current,current.civilian(id),plan);
             helper.assertTrue(fixture.level.getEntity(id) instanceof net.minecraft.world.entity.npc.Villager&&fixture.level.getEntity(id)!=first
                     &&current.civilian(id).gold()==gold,"Returning restores the original person and money, with exactly one replacement view");
-        }helper.succeed();
+        });
+    }
+
+    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=260)
+    public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{
+        whenResidenceReady(helper,(fixture,observer)->{
+            fixture.state.density(1);var person=fixture.state.civilians().iterator().next();
+            var plan=InfrastructureServer.planFor(fixture.level).orElseThrow();
+            var materialize=CityLifeService.class.getDeclaredMethod("materialize",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);materialize.setAccessible(true);
+            materialize.invoke(null,fixture.level.getServer(),fixture.state,person,plan);
+            var original=(net.minecraft.world.entity.npc.Villager)fixture.level.getEntity(person.id());
+            helper.assertTrue(original!=null,"A loaded entity-ticking residence publishes one canonical civilian body");
+            original.setNoAi(true);original.setHealth(11);var position=original.blockPosition();
+            var chunk=new net.minecraft.world.level.ChunkPos(position);
+            var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)fixture.level).hg$entitySections();
+            try{
+                helper.assertTrue(original.shouldBeSaved()&&!original.saveAsPassenger(new CompoundTag()),
+                        "The native manager still selects the view for unload, while the authoritative city biography prevents a second chunk/passenger copy");
+                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);
+                helper.assertTrue(sections.isLoaded(person.id())&&fixture.level.getEntity(person.id())==null,
+                        "The real native hidden section owns the UUID even though visible lookup returns null");
+                helper.assertTrue(person.position().equals(new CityLifeState.Position(position.getX(),position.getY(),position.getZ()))&&person.health()==11,
+                        "Native visibility loss checkpoints actual position and health before the view is retired");
+                var counter=net.minecraft.world.entity.Entity.class.getDeclaredField("ENTITY_COUNTER");counter.setAccessible(true);
+                var ids=(java.util.concurrent.atomic.AtomicInteger)counter.get(null);int before=ids.get();
+                for(int repeat=0;repeat<32;repeat++)materialize.invoke(null,fixture.level.getServer(),fixture.state,person,plan);
+                helper.assertTrue(ids.get()==before&&!original.isRemoved()&&!CityLifeService.mayPublishView(fixture.level,person.id(),position),
+                        "Repeated ordinary service work makes no speculative entity allocations while the hidden UUID remains owned");
+                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);
+                materialize.invoke(null,fixture.level.getServer(),fixture.state,person,plan);
+                helper.assertTrue(fixture.level.getEntity(person.id())==original&&original.getHealth()==11,
+                        "Revealing the same native section reuses the exact body and health instead of duplicating the citizen");
+                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);
+                var unload=net.minecraft.world.level.entity.PersistentEntitySectionManager.class.getDeclaredMethod("processChunkUnload",long.class);unload.setAccessible(true);
+                helper.assertTrue((boolean)unload.invoke(sections,chunk.toLong())&&!sections.isLoaded(person.id())&&original.isRemoved(),
+                        "Native chunk retirement releases the actual UUID and does not leak an unsaved hidden body");
+            }finally{
+                if(!original.isRemoved())original.discard();
+                sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);
+            }
+        });
+    }
+
+    @FunctionalInterface private interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
+    private static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
+        var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
+        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
+        Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
+            for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
+        try{
+            fixture.buildResidence();fixture.state.density(0);
+            var bounds=fixture.apartment.footprint();
+            for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
+                for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                }
+            observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
+            helper.onEachTick(()->{
+                if(done[0])return;
+                try{
+                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
+                    if(!ready){helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status");return;}
+                    assertion.check(fixture,observer);cleanup.run();helper.succeed();
+                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
+            });
+        }catch(Exception|Error error){cleanup.run();throw error;}
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
@@ -356,7 +422,7 @@ public final class NativeSocietyCityLifeGameTests {
             var plan=InfrastructureServer.planFor(fixture.level).orElseThrow();long money=fixture.state.totalGold();
             for(int step=0;step<8;step++){
                 process.invoke(null,server,fixture.state,cycle,plan,2);
-                for(var trip:List.copyOf(transport.trips()))if(!trip.terminal())transport.advanceOffscreen(trip.id(),cycle+2);
+                for(var trip:List.copyOf(transport.trips()))if(!trip.terminal())transport.advanceOffscreen(trip.id(),com.huntersandgates.transport.service.TransportService.clock(server)+2);
             }
             var event=fixture.state.incident(incident);
             helper.assertTrue(event.workers().size()==2&&!event.affected().isEmpty()&&event.status()==CityLifeState.IncidentStatus.RESPONDING,
@@ -374,16 +440,17 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(restored.hg$getServices().cityLife().incident(incident).workers().equals(event.workers()),"Real responder identities and completed disaster outcome survive the native checkpoint");
         }helper.succeed();
     }
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    @GameTest(template="empty",batch="huntersgates_citylife_ready_passengers",timeoutTicks=260)
     public static void actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload(GameTestHelper helper)throws Exception{
-        try(var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper)){
+        whenResidenceReady(helper,(fixture,observer)->{
+            fixture.state.density(24);
             var server=fixture.level.getServer();var person=fixture.state.civilians().iterator().next();
             BlockPos origin=fixture.apartment.entrance();
             for(int dx=-5;dx<=5;dx++)for(int dz=-5;dz<=5;dz++){
                 var at=origin.offset(dx,0,dz);fixture.level.setBlock(at.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 for(int dy=0;dy<4;dy++)fixture.level.setBlock(at.above(dy),Blocks.AIR.defaultBlockState(),3);
             }
-            observer.player.setPos(Vec3.atBottomCenterOf(origin).add(-4,0,0));fixture.level.addNewPlayer(observer.player);
+            observer.player.setPos(Vec3.atBottomCenterOf(origin).add(-4,0,0));
             var original=EntityType.VILLAGER.create(fixture.level);original.setUUID(person.id());original.setPos(Vec3.atBottomCenterOf(origin));
             original.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);original.setNoAi(true);fixture.level.addFreshEntity(original);
             var transport=SocietyServices.state(server).transport();
@@ -399,7 +466,7 @@ public final class NativeSocietyCityLifeGameTests {
             UUID vehicleId=UUID.randomUUID(),entityId=UUID.randomUUID();
             transport.registerVehicle(new TransportState.Vehicle(vehicleId,new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:city_bus",fixture.apartment.id(),
                     TransportState.VehicleStatus.STORED,entityId,null,null,-1,0,true,java.util.Set.of(),0,100,""));
-            helper.assertTrue(transport.materialize(tripId,vehicleId,CityLifeService.cycle(server)),"The real transport owner reserves the exact civilian ticket");
+            helper.assertTrue(transport.materialize(tripId,vehicleId,com.huntersandgates.transport.service.TransportService.clock(server)),"The real transport owner reserves the exact civilian ticket");
             var bus=com.huntersandgates.transport.vehicle.AutomobilityAdapter.create(fixture.level,entityId,"huntersgates:city_bus",Vec3.atBottomCenterOf(origin).add(2,0,0),0,true);fixture.level.addFreshEntity(bus);
             try{
                 var board=com.huntersandgates.transport.vehicle.RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,TransportState.Trip.class,io.github.foundationgames.automobility.entity.AutomobileEntity.class);board.setAccessible(true);
@@ -416,7 +483,7 @@ public final class NativeSocietyCityLifeGameTests {
                 SocietyServices.state(server).transport().configure(new TransportState.Options(0,true,false,false,false,false,false));
                 helper.assertTrue(CityLifeService.mayAdvanceOffscreen(server,tripId),"Explicitly disabled traffic preserves the user's choice without freezing the civilian economy");
             }finally{original.stopRiding();original.discard();bus.destroyAutomobile(false,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);}
-        }helper.succeed();
+        });
     }
 
     static final class Fixture implements AutoCloseable{
@@ -424,7 +491,8 @@ public final class NativeSocietyCityLifeGameTests {
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities)throws Exception{
+        Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -436,8 +504,10 @@ public final class NativeSocietyCityLifeGameTests {
             workshop=facility(FacilityKind.WORKSHOP,x+144,z);hotel=facility(FacilityKind.HOTEL,x+208,z);
             shop=facility(FacilityKind.SHOP,x+256,z);hospital=facility(FacilityKind.HOSPITAL,x+304,z);
             apartment=facility(FacilityKind.APARTMENT,x+368,z);police=facility(FacilityKind.POLICE,x+416,z);school=facility(FacilityKind.SCHOOL,x+464,z);
+            List<InfrastructurePlan.Facility> all=new ArrayList<>(List.of(home,training,workshop,hotel,shop,hospital,apartment,police,school));
+            for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
-            var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(home,training,workshop,hotel,shop,hospital,apartment,police,school),List.of(),List.of());
+            var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),all,List.of(),List.of());
             var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());
             for(var facility:plan.facilities()){
                 for(int cx=Math.floorDiv(facility.footprint().minX(),16);cx<=Math.floorDiv(facility.footprint().maxX(),16);cx++)

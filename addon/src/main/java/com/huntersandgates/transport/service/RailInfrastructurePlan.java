@@ -17,7 +17,7 @@ import org.mtr.core.tool.Vector;
 
 /** Frozen native curves and matching construction reservation, established before any city feature runs. */
 public final class RailInfrastructurePlan {
-    public static final String POLICY = "elevated_native_rail_v1";
+    public static final String POLICY = "elevated_native_rail_v2";
     public static final int HEIGHT = 13, RADIUS = 16, SUPPORT_DEPTH = 272, MAX_RAILS = 131072, MAX_LINKS = 1024;
     public record Stop(String id, InfrastructurePlan.Facility facility, Position inside, Position entrance, Rail track, boolean depot) {
         public BlockPos boarding() {

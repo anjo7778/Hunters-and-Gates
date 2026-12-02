@@ -1,17 +1,14 @@
 package com.huntersandgates.test;
 
-import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.transport.roads.RoadConstruction;
 import com.huntersandgates.transport.roads.RoadFurnitureGeneration;
 import com.huntersandgates.transport.roads.RoadFurnitureServer;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
@@ -44,9 +41,9 @@ public final class NativeTransportSignalGameTests {
                 }
             }
         }
-        var field = ModernWorldServer.class.getDeclaredField("ACTIVE"); field.setAccessible(true);
-        @SuppressWarnings("unchecked") Map<ServerLevel, Boolean> active = (Map<ServerLevel, Boolean>) field.get(null);
-        Boolean previous = active.put(level, true);
+        // Publish only this component's immutable test registry. Activating the
+        // whole modern world would wrongly enlist unrelated queued neighbor
+        // FEATURES tasks in a generation checkpoint this fixture does not own.
         RoadFurnitureServer.initialize(level, f.road(), f.furniture());
         for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) RoadFurnitureServer.loadedChunk(level, x, z);
         var auto = AutomobilityAdapter.create(level, UUID.randomUUID(), "huntersgates:city_bus",
@@ -58,7 +55,6 @@ public final class NativeTransportSignalGameTests {
         Runnable cleanup = () -> {
             if (!auto.isRemoved()) auto.destroyAutomobile(false, Entity.RemovalReason.DISCARDED);
             if (!pedestrian.isRemoved()) pedestrian.discard(); RoadFurnitureServer.clear(level);
-            if (previous == null) active.remove(level); else active.put(level, previous);
             for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) level.setChunkForced(x, z, false);
         };
         helper.onEachTick(() -> {

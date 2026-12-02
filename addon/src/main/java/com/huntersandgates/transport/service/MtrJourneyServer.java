@@ -28,7 +28,7 @@ public final class MtrJourneyServer {
         if(level.getGameTime()%10!=0||RailInfrastructureServer.planFor(level).isEmpty())return;
         var state=TransportService.state(level.getServer());if(state==null)return;
         var simulator=MtrNativeAdapter.simulator(level).orElse(null);if(simulator==null)return;
-        var plan=RailInfrastructureServer.planFor(level).orElseThrow();long cycle=Math.max(0,SocietyServices.nativeData(level.getServer()).getSimulationCycle());
+        var plan=RailInfrastructureServer.planFor(level).orElseThrow();long cycle=TransportService.clock(level.getServer());
         Map<Long,Vehicle> vehicles=fleet(simulator,plan);long before=state.changes();
         for(ServerPlayer player:level.players()){
             Trip trip=state.trips().stream().filter(t->!t.terminal()&&t.actor().kind()==ActorKind.PLAYER&&t.actor().id().equals(player.getUUID())&&t.purpose()!=Purpose.FREIGHT).findFirst().orElse(null);
@@ -60,8 +60,9 @@ public final class MtrJourneyServer {
                 }
             }
         }
+        PrivateAirService.advance(level,state,vehicles);
         // Native fleet records are views of MTR's authoritative IDs, not a second fleet to respawn.
-        for(var v:state.vehicles())if(TransportState.shared(v)&&!vehicles.containsKey(nativeVehicleId(v.nativeData()))
+        for(var v:state.vehicles())if(v.model().startsWith("mtr:")&&!vehicles.containsKey(nativeVehicleId(v.nativeData()))
                 &&state.trips().stream().noneMatch(t->t.materialized()&&v.id().equals(t.vehicle()))){state.vehicles.remove(v.id());state.changed();}
         if(before!=state.changes())SocietyServices.changed(level.getServer());
     }

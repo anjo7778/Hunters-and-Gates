@@ -231,6 +231,9 @@ class ClientEvidenceTests(unittest.TestCase):
              "ore_face_survey":[{"definition":"slrdungeons:fixture_normal","template":"slrdungeons:fixture_room",
                  "size":[17,9,17],"status":"surveyed","anchor":[8,4,8],"palette_count":1,"protected_count":2,
                  "candidate_count":1,"faces":[{"pos":[4,3,4],"facing":"EAST"}],"placement_approved":False}],
+             "template_capacity_samples":[{"seed":81273+threat+1009*i,"rooms":2,"normal_rooms":1,
+                 "supported_rooms":1,"candidate_blocks":32,"quota":sum(client.UPPER_OUTCROP_QUOTAS[rank].values()),
+                 "sufficient":True,"live_placement":False} for i in range(4)],
              "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
              "actual_portal_entry":False,"physical_ore_placement":False}
             for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
@@ -456,6 +459,20 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result=deepcopy(original);self.result["checks"].remove("actual upper-rank Expansion gate binding and native layout survey");self.save()
         with self.assertRaisesRegex(ValueError,"behavior check"):
             client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_expansion_capacity_samples_reject_shortfall_and_fake_live_proof(self):
+        original=deepcopy(self.result)
+        for field,bad in (("seed",81273),("rooms",33),("normal_rooms",0),("supported_rooms",0),
+                          ("candidate_blocks",21),("quota",1),("sufficient",False),("live_placement",True)):
+            self.result=deepcopy(original)
+            self.result["phase6_expansion_layouts"][0]["template_capacity_samples"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        for bad in ([],[original["phase6_expansion_layouts"][0]["template_capacity_samples"][0]]*4):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"][0]["template_capacity_samples"]=bad;self.save()
+            with self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
         self.result=original;self.save()
 
     def test_expansion_ore_faces_require_bounded_normal_room_survey(self):

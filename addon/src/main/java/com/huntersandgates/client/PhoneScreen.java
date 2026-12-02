@@ -180,7 +180,12 @@ public final class PhoneScreen extends Screen {
         if(!credentialPending||credentials.token()==null||!credentials.token().equals(reply.token()))return;
         credentialPending=false;credentials=reply.credentials();scroll=0;update();
     }
-    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){finance=next;bank=updatedBank;}
+    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){
+        finance=next;bank=updatedBank;
+        // The correlated finance reply may have invalidated the server's market lease.
+        // Retain the preview for reading/search but require a new phone open to transact.
+        market=market.expired("Reopen the phone after the banking transaction.");
+    }
     void chatUpdated(PhoneChat.View next){chat=next;}
     void preferencesUpdated(PhonePreferences.View next){preferences=next;}
     private boolean busy(){return travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting;}
@@ -207,7 +212,7 @@ public final class PhoneScreen extends Screen {
     void receiveEstate(PhoneNetwork.EstateReply reply){
         if(!estatePending||estate.token()==null||!estate.token().equals(reply.token()))return;
         estatePending=false;estate=reply.estate();bank=reply.bank();
-        market=new PhoneMarket.View(market.available(),market.total(),market.rows(),null,"Reopen the phone after the property transaction.");
+        market=market.expired("Reopen the phone after the property transaction.");
         scroll=0;update();
     }
     private void actMarket() {
@@ -252,7 +257,11 @@ public final class PhoneScreen extends Screen {
     }
     void receiveMarket(PhoneNetwork.MarketReply reply) {
         if (!marketPending || market.token() == null || !market.token().equals(reply.token())) return;
-        marketPending = false; market = reply.market(); bank = reply.bank(); scroll = 0; update();
+        marketPending = false; market = reply.market(); bank = reply.bank();
+        // Market requests also invalidate finance server-side, even when the wallet
+        // total did not change (for example listing or cancelling an item).
+        finance=finance.expired();
+        scroll = 0; update();
     }
     private void collect() {
         if (travelPending || safetyPending || credentialPending || estatePending || collecting || marketPending || bank.token() == null || tab != Tab.BANK) return;

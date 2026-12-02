@@ -25,6 +25,17 @@ final class PhoneMarketTest {
                 java.util.Collections.nCopies(49,bid(100,105,105)),UUID.randomUUID(),""));
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.View(false,1,List.of(bid(100,105,105)),null,""));
     }
+    @Test void expiredMarketKeepsReadOnlySearchAndOriginalIndicesWithoutAuthorization(){
+        var first=bid(100,105,105);
+        var own=new PhoneMarket.Row("My original","minecraft:diamond_sword",1,0,1561,
+                "AUCTION",125,0,0,0,7,true,false,PhoneMarket.Action.CANCEL);
+        var live=new PhoneMarket.View(true,2,List.of(first,own),UUID.randomUUID(),"");
+        var expired=live.expired("Reopen the phone after the banking transaction.");
+        assertNull(expired.token());assertNotNull(live.token());
+        assertEquals(live.rows(),expired.rows());assertEquals(live.total(),expired.total());
+        assertEquals(List.of(1),PhoneMarket.matchingRows(expired,PhoneMarket.Category.AUCTIONS,"My original"));
+        assertFalse(PhoneMarket.unavailable("Unavailable").expired("Reopen").available());
+    }
     @Test void customBidAndListingArgumentsAreBounded(){
         var original=bid(100,105,105);
         assertTrue(PhoneMarket.sameOffer(original,original,PhoneMarket.Action.BID_CUSTOM));

@@ -57,6 +57,10 @@ public final class PhoneMarket {
                     || (token != null && rows.stream().noneMatch(r -> r.action() != Action.NONE)))
                 throw new IllegalArgumentException("Invalid marketplace view");
         }
+        /** Retain the bounded read-only preview but never reuse an invalidated server lease. */
+        public View expired(String message){
+            return new View(available,total,rows,null,PhoneInbox.clean(message,MAX_MESSAGE));
+        }
     }
     /** Presentation-only filters: the returned positions always address the original quoted view. */
     public static final int MAX_SEARCH = 64;

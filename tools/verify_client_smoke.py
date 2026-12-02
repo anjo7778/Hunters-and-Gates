@@ -51,7 +51,7 @@ REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
 PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET",
              "phone_market_search":"MARKET_SEARCH","phone_market_empty":"MARKET","phone_market_wide":"MARKET",
-             "phone_market_original":"MARKET",
+             "phone_market_original":"MARKET","phone_market_expired":"MARKET",
              "phone_news":"NEWS","phone_inbox":"INBOX","phone_people":"CONTACTS","phone_ranks":"RANKINGS",
              "phone_alerts":"ALERTS","phone_map":"MAP","phone_homes":"ESTATE","phone_identity":"IDENTITY",
              "phone_safety":"SAFETY","phone_travel":"TRAVEL","phone_map_detail":"MAP_DETAIL",
@@ -65,6 +65,7 @@ PHONE_CHECKS={"open actual smartphone through native held-item packet","authenti
               "market returns after resetting local filter","phone regional map opens",
               "phone messages screen opens","phone preference screen opens",
               "inspect phone at wide native GUI scale","restore ordinary phone GUI scale",
+              "banking invalidation disables stale auction action","fresh owned phone opens after banking",
               "positive market search retains own auction action",
               "market browsing preserves original escrow ownership and balance"}
 PHONE_CHECKS |= {"actual phone app "+page+" is non-pausing" for page in

@@ -838,6 +838,19 @@ public final class RenderedClientSmoke {
         waitFor("phone withdrawal reply received",()->phoneScreen("PhoneFinanceScreen")
                 &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
         action("back to the phone after withdrawal",()->clickWidget("Back"));
+        action("inspect the invalidated market quote after banking",()->{
+            clickWidget("Market");clickWidget("Search / filter");
+            editWidget("Item or shop search").setValue("Society escrow verification");
+            clickWidget("Category: All");clickWidget("Apply");
+        });
+        waitFor("banking invalidation disables stale auction action",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&!w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phone_market_expired");
+        action("close phone after invalidated marketplace quote",()->clickWidget("Close"));
+        waitTicks("phone refresh cooldown expires after banking",45);
+        action("refresh marketplace quote through actual held phone",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("fresh owned phone opens after banking",()->mc.screen instanceof PhoneScreen);
         action("open marketplace on smartphone",()->clickWidget("Market"));
         screenCapture("phone_market");
         action("open real market search controls",()->clickWidget("Search / filter"));

@@ -865,34 +865,83 @@ public final class CommerceService {
         }
     }
 
-    /** Begin a reviewed ordinary recipe from no owned ingredient stock.
-     * Quote both real local offers and labor before placing just the primary-material bid.
-     * The auction owner remains authoritative; the second offer is not reserved or guaranteed. */
+    /** Collect only current lawful bids for real local whole-lot supply offers. */
+    private static java.util.Map<String,List<NpcSupplyQuotes.Offer>> localSupplyOffers(
+            MinecraftServer server,HunterSocietySavedData data,CommerceState state,SocietyHunterProfile customer,
+            Owner owner,int country,long cycle,RegionalAuctionMarket market,java.util.function.Predicate<ItemStack> accepts){
+        var offers=new java.util.HashMap<String,List<NpcSupplyQuotes.Offer>>();
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle
+                    ||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
+            var item=decode(lot.stack,server);if(!accepts.test(item))continue;
+            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+            if(next<1||next>CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,item,nativeValue(item,data)),customer.greed)
+                    ||!RegionalFreightService.checkBid(server,lot,owner).allowed())continue;
+            String id=BuiltInRegistries.ITEM.getKey(item.getItem()).toString();
+            offers.computeIfAbsent(id,ignored->new ArrayList<>()).add(new NpcSupplyQuotes.Offer(lot.id,item.getCount(),next));
+        }
+        return offers;
+    }
+
+    private static boolean fundSupplyOffer(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                            Owner owner,NpcSupplyQuotes.Offer offer,long cycle){
+        if(offer==null)return false;
+        var lot=state.lots.get(offer.lot());
+        return lot!=null&&placeBid(server,data,state,lot,owner,offer.price(),cycle).ok();
+    }
+
+    /** Start or extend ordinary sword procurement; all missing ingredients and labor must be currently quotable. */
+    private static boolean bidMissingSwordSupply(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                                 SocietyHunterProfile customer,Owner owner,int country,long cycle,
+                                                 RegionalAuctionMarket market,int[] counts,int stickCount,List<SocietyHunterProfile> providers){
+        if(providers.isEmpty())return false;
+        // Every funded compatible input, including a remote purchase in transit, is already an actual commitment.
+        for(var lot:state.lots.values()){
+            if(lot.status==LotStatus.AUCTION&&owner.equals(lot.bidder)||lot.status==LotStatus.IN_TRANSIT&&owner.equals(lot.owner)){
+                if(craftSupply(decode(lot.stack,server)))return true;
+            }
+        }
+        var offers=localSupplyOffers(server,data,state,customer,owner,country,cycle,market,CommerceService::craftSupply);
+        var wood=NpcSupplyQuotes.cover(Math.max(0,NpcCraftRules.STICK_UNITS-stickCount),
+                offers.getOrDefault(NpcCraftRules.STICK,List.of()));
+        if(wood==null)return false;
+        NpcSupplyQuotes.Offer best=null;long bestTotal=Long.MAX_VALUE;NpcCraftRules.Recipe selected=null;
+        for(var recipe:NpcCraftRules.Recipe.values()){
+            if(!wantsCraftedWeapon(server,state,customer,recipe)||!roleCompatible(customer,recipeSword(recipe)))continue;
+            int need=Math.max(0,NpcCraftRules.IRON_UNITS-counts[recipe.ordinal()]);
+            if(need==0&&wood.need()==0)continue; // complete stock belongs to the actual commission path
+            var material=NpcSupplyQuotes.cover(need,offers.getOrDefault(recipe.material,List.of()));
+            if(material==null)continue;
+            var expected=assembleNpcSword(server,recipeMaterial(recipe,2),new ItemStack(net.minecraft.world.item.Items.STICK),recipe);
+            if(expected.isEmpty())continue;
+            long value=nativeValue(expected,data),fee=Long.MAX_VALUE;
+            for(var p:providers)fee=Math.min(fee,CommerceRules.workFee(value,
+                    CommerceRules.workDays(p.professionalReputation,expected.getRarity().ordinal())));
+            if(!NpcSupplyQuotes.affordable(customer.marketGold,fee,List.of(material,wood)))continue;
+            long total=material.price()+wood.price()+fee;
+            if(total<bestTotal||total==bestTotal&&selected!=null&&recipe.ordinal()>selected.ordinal()){
+                selected=recipe;bestTotal=total;best=material.need()>0?material.first():wood.first();
+            }
+        }
+        return fundSupplyOffer(server,data,state,owner,best,cycle);
+    }
+
+    /** Empty-stock path retains the same native actor and existing funded-order guards. */
     private static boolean tryStarterProcurement(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                                 SocietyHunterProfile customer,long cycle,RegionalAuctionMarket market){
         if(!state.autonomousWorkshops()||cycle<0||customer.marketGold<12
                 ||state.orders.size()>=CommerceState.MAX_ORDERS||!repairCustomer(server,data,customer)
                 ||hasRepairOrder(state,Owner.hunter(customer.hunterId)))return false;
-        var owner=Owner.hunter(customer.hunterId);
-        int country=RegionalFreightService.residence(server,owner);
+        var owner=Owner.hunter(customer.hunterId);int country=RegionalFreightService.residence(server,owner);
         if(country<0)return false;
-        var recipes=NpcCraftRules.Recipe.values();
-        boolean[] eligible=new boolean[recipes.length];
-        boolean any=false;
-        for(var recipe:recipes){
-            eligible[recipe.ordinal()]=recipe.upgrades(customer.mainWeaponId)&&roleCompatible(customer,recipeSword(recipe));
-            any|=eligible[recipe.ordinal()];
-        }
-        if(!any)return false;
-
-        // Pending funded supply is already an actual commitment. Do not start a second
-        // procurement or a competing weapon purchase while waiting for its settlement.
+        var recipes=NpcCraftRules.Recipe.values();boolean eligible=false;
+        for(var recipe:recipes)eligible|=recipe.upgrades(customer.mainWeaponId)&&roleCompatible(customer,recipeSword(recipe));
+        if(!eligible)return false;
         boolean ownedStock=false,pendingSupply=false;
         for(var lot:state.lots.values()){
             if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
             var stack=decode(lot.stack,server);
-            if(stack.isEmpty())return false; // unreadable property: no speculative order
-            if(weapon(stack)&&roleCompatible(customer,stack))return false;
+            if(stack.isEmpty()||weapon(stack)&&roleCompatible(customer,stack))return false;
             if(craftSupply(stack)){
                 if(owner.equals(lot.bidder)&&lot.status==LotStatus.AUCTION)pendingSupply=true;
                 if(owner.equals(lot.owner)){
@@ -902,33 +951,7 @@ public final class CommerceService {
             }
         }
         if(pendingSupply)return true;
-        if(ownedStock)return false; // existing lot cursor owns partial/complete stock
-
-        NpcProcurementRules.Offer sticks=null;
-        var materials=new NpcProcurementRules.Offer[recipes.length];
-        for(var lot:state.lots.values()){
-            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle
-                    ||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
-            var stack=decode(lot.stack,server);
-            if(!craftSupply(stack))continue;
-            String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
-            if(next<1||!RegionalFreightService.checkBid(server,lot,owner).allowed())continue;
-            long limit=CommerceRules.npcBidLimit(customer.marketGold,
-                    market.quote(owner,stack,nativeValue(stack,data)),customer.greed);
-            if(next>limit)continue;
-            var offer=new NpcProcurementRules.Offer(lot.id,next);
-            if(NpcCraftRules.STICK.equals(id)&&stack.getCount()>=NpcCraftRules.STICK_UNITS)
-                sticks=NpcProcurementRules.cheaper(sticks,offer);
-            for(var recipe:recipes){
-                int r=recipe.ordinal();
-                if(eligible[r]&&recipe.material.equals(id)&&stack.getCount()>=NpcCraftRules.IRON_UNITS)
-                    materials[r]=NpcProcurementRules.cheaper(materials[r],offer);
-            }
-        }
-        if(sticks==null||java.util.Arrays.stream(materials).allMatch(Objects::isNull))return false;
-
-        // Same bounded provider snapshot as the existing workshop chooser.
+        if(ownedStock)return false; // existing owned-stock cursor handles partial and complete stock
         var providers=new ArrayList<SocietyHunterProfile>();int size=state.pendingHunters.size();
         if(size>0){
             int offset=(int)Math.floorMod((long)customer.hunterId.hashCode()+Math.floorMod(cycle,size)*64L,size);
@@ -939,22 +962,7 @@ public final class CommerceService {
                     providers.add(p);
             }
         }
-        if(providers.isEmpty())return false;
-        var quotes=new ArrayList<NpcProcurementRules.Plan>();
-        for(var recipe:recipes){
-            var material=materials[recipe.ordinal()];
-            if(material==null)continue;
-            var expected=assembleNpcSword(server,recipeMaterial(recipe,2),new ItemStack(net.minecraft.world.item.Items.STICK),recipe);
-            if(expected.isEmpty())continue;
-            long value=nativeValue(expected,data),fee=Long.MAX_VALUE;
-            for(var p:providers)
-                fee=Math.min(fee,CommerceRules.workFee(value,CommerceRules.workDays(p.professionalReputation,expected.getRarity().ordinal())));
-            quotes.add(new NpcProcurementRules.Plan(recipe,material,sticks,fee));
-        }
-        var chosen=NpcProcurementRules.choose(customer.marketGold,quotes);
-        if(chosen==null)return false;
-        var lot=state.lots.get(chosen.material().lot());
-        return lot!=null&&placeBid(server,data,state,lot,owner,chosen.material().price(),cycle).ok();
+        return bidMissingSwordSupply(server,data,state,customer,owner,country,cycle,market,new int[recipes.length],0,providers);
     }
 
     private static NpcArmorRules.Tier armorMaterialTier(ItemStack item){
@@ -1147,7 +1155,9 @@ public final class CommerceService {
         }
         // Buy only ordinary iron for missing slots. Never buy speculative diamond upgrades.
         if(upgrading)return false;
-        NpcProcurementRules.Offer bestBid=null;long bestCost=Long.MAX_VALUE;
+        NpcSupplyQuotes.Offer bestBid=null;long bestCost=Long.MAX_VALUE;
+        var offers=localSupplyOffers(server,data,state,customer,owner,country,cycle,market,
+                item->armorMaterialTier(item)==NpcArmorRules.Tier.IRON).getOrDefault(NpcArmorRules.MATERIAL,List.of());
         for(var piece:NpcArmorRules.Piece.values()){
             if(!NpcArmorRules.needs(piece,reserve.occupied()))continue;
             var spec=new NpcArmorRules.Spec(piece,NpcArmorRules.Tier.IRON,NpcCraftRules.Quality.ORDINARY);
@@ -1157,22 +1167,12 @@ public final class CommerceService {
             for(var p:providers)fee=Math.min(fee,CommerceRules.workFee(value,CommerceRules.workDays(p.professionalReputation,preview.getRarity().ordinal())));
             int missing=piece.units-ownedIron;
             if(missing<=0||!NpcRepairRules.affordable(customer.marketGold,fee))continue;
-            for(var lot:state.lots.values()){
-                if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle
-                        ||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
-                var item=decode(lot.stack,server);
-                if(armorMaterialTier(item)!=NpcArmorRules.Tier.IRON||item.getCount()<missing)continue;
-                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
-                if(next<1||!RegionalFreightService.checkBid(server,lot,owner).allowed()
-                        ||next>CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,item,nativeValue(item,data)),customer.greed)
-                        ||!NpcArmorRules.affordable(customer.marketGold,next,fee))continue;
-                long cost=next+fee;
-                if(cost<bestCost||cost==bestCost&&bestBid!=null&&lot.id.compareTo(bestBid.lot())<0){
-                    bestBid=new NpcProcurementRules.Offer(lot.id,next);bestCost=cost;
-                }
-            }
+            var quote=NpcSupplyQuotes.cover(missing,offers);
+            if(quote==null||!NpcSupplyQuotes.affordable(customer.marketGold,fee,List.of(quote)))continue;
+            long cost=quote.price()+fee;
+            if(cost<bestCost){bestBid=quote.first();bestCost=cost;}
         }
-        return bestBid!=null&&placeBid(server,data,state,state.lots.get(bestBid.lot()),owner,bestBid.price(),cycle).ok();
+        return fundSupplyOffer(server,data,state,owner,bestBid,cycle);
     }
 
     public static Result commissionNpcArmor(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
@@ -1543,7 +1543,8 @@ public final class CommerceService {
         // Bow and crossbow are alternatives, not a rarity or power ranking.
         // Prefer already complete owned stock, then the lowest current total cost.
         NpcBowRules.Plan best=null;SocietyHunterProfile bestProvider=null;long bestLabor=Long.MAX_VALUE;
-        NpcProcurementRules.Offer bestBid=null;long bestTotal=Long.MAX_VALUE;
+        NpcSupplyQuotes.Offer bestBid=null;long bestTotal=Long.MAX_VALUE;
+        java.util.Map<String,List<NpcSupplyQuotes.Offer>> supply=null;
         for(var specification:NpcBowRules.Recipe.values()){
             var output=previewRanged(server,specification);
             if(output.isEmpty()||!roleCompatible(customer,output))continue;
@@ -1564,25 +1565,15 @@ public final class CommerceService {
                 any|=missing[m.ordinal()]>0;
             }
             if(!any)continue; // warehouse full; do not buy unnecessary stock
-            var offers=new NpcProcurementRules.Offer[materials.length];
-            for(var lot:state.lots.values()){
-                if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle
-                        ||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
-                var item=decode(lot.stack,server);var material=rangedMaterialId(item);
-                if(material==null||missing[material.ordinal()]==0||item.getCount()<missing[material.ordinal()])continue;
-                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
-                if(next<1||!RegionalFreightService.checkBid(server,lot,owner).allowed()
-                        ||next>CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,item,nativeValue(item,data)),customer.greed))continue;
-                int index=material.ordinal();
-                offers[index]=NpcProcurementRules.cheaper(offers[index],new NpcProcurementRules.Offer(lot.id,next));
-            }
-            var prices=new ArrayList<Long>();boolean complete=true;long total=fee;
+            if(supply==null)supply=localSupplyOffers(server,data,state,customer,owner,country,cycle,market,CommerceService::bowSupply);
+            var offers=new NpcSupplyQuotes.Offer[materials.length];
+            var quotes=new ArrayList<NpcSupplyQuotes.Quote>();boolean complete=true;long total=fee;
             for(var m:materials)if(missing[m.ordinal()]>0){
-                var offer=offers[m.ordinal()];
-                if(offer==null){complete=false;break;}
-                prices.add(offer.price());total+=offer.price();
+                var quote=NpcSupplyQuotes.cover(missing[m.ordinal()],supply.getOrDefault(m.id,List.of()));
+                if(quote==null){complete=false;break;}
+                quotes.add(quote);total+=quote.price();offers[m.ordinal()]=quote.first();
             }
-            if(!complete||!NpcBowRules.affordable(customer.marketGold,prices,fee)||total>=bestTotal)continue;
+            if(!complete||!NpcSupplyQuotes.affordable(customer.marketGold,fee,quotes)||total>=bestTotal)continue;
             // Preserve the ordinary bow path's string-first purchase and prefer missing
             // specialty components before generic wood when only one bid can be funded.
             for(var m:List.of(NpcBowRules.Material.STRING_UNITS,NpcBowRules.Material.HOOK,
@@ -1595,7 +1586,7 @@ public final class CommerceService {
             for(var m:materials)ids.put(m,best.group(m).stream().map(NpcMaterialAllocation.Take::id).toList());
             return commissionNpcRanged(server,data,state,customer.hunterId,bestProvider.hunterId,best.recipe(),ids,cycle).ok();
         }
-        return bestBid!=null&&placeBid(server,data,state,state.lots.get(bestBid.lot()),owner,bestBid.price(),cycle).ok();
+        return fundSupplyOffer(server,data,state,owner,bestBid,cycle);
     }
 
     /** Existing bow API remains an ordinary bow request. */
@@ -1879,44 +1870,9 @@ public final class CommerceService {
             if(best!=null)return commissionNpcCraft(server,data,state,customer.hunterId,smith.hunterId,
                     best.plan().primary().stream().map(NpcMaterialAllocation.Take::id).toList(),sticks.id,cycle,best.quality(),recipe).ok();
         }
-        // With partial owned stock, buy only a missing ordinary ingredient for an eligible recipe.
-        // Prefer an already-owned sufficient primary material; sticks alone use the iron baseline,
-        // or diamond for a known iron loadout. No premium stock is purchased speculatively.
-        NpcCraftRules.Recipe target=null;
-        if(sticks==null){
-            for(int r=recipes.length-1;r>=0;r--)
-                if(counts[r]>=NpcCraftRules.IRON_UNITS&&wantsCraftedWeapon(server,state,customer,recipes[r])
-                        &&roleCompatible(customer,recipeSword(recipes[r]))){target=recipes[r];break;}
-        }else{
-            for(var recipe:List.of(NpcCraftRules.Recipe.IRON_SWORD,NpcCraftRules.Recipe.DIAMOND,NpcCraftRules.Recipe.STONE))
-                if(counts[recipe.ordinal()]<NpcCraftRules.IRON_UNITS&&wantsCraftedWeapon(server,state,customer,recipe)
-                        &&roleCompatible(customer,recipeSword(recipe))){target=recipe;break;}
-        }
-        if(target==null)return false;
-        var expected=assembleNpcSword(server,recipeMaterial(target,2),new ItemStack(net.minecraft.world.item.Items.STICK),target);
-        if(expected.isEmpty())return false;
-        String missing=sticks==null?NpcCraftRules.STICK:target.material;
-        int units=sticks==null?NpcCraftRules.STICK_UNITS:NpcCraftRules.IRON_UNITS-counts[target.ordinal()];
-        long fee=Long.MAX_VALUE;
-        for(var p:providers)fee=Math.min(fee,CommerceRules.workFee(nativeValue(expected,data),
-                CommerceRules.workDays(p.professionalReputation,expected.getRarity().ordinal())));
-        if(!NpcRepairRules.affordable(customer.marketGold,fee))return false;
-        for(var lot:state.lots.values()){
-            if(lot.status!=LotStatus.AUCTION||!owner.equals(lot.bidder))continue;
-            var stack=decode(lot.stack,server);
-            if(craftSupply(stack))return lot.stockCountry==country
-                    &&missing.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())&&stack.getCount()>=units;
-        }
-        for(var lot:state.lots.values()){
-            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle||owner.equals(lot.owner))continue;
-            var stack=decode(lot.stack,server);
-            if(!craftSupply(stack)||!missing.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())||stack.getCount()<units)continue;
-            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
-            long maximum=CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,stack,nativeValue(stack,data)),customer.greed);
-            if(next<1||next>maximum||next>customer.marketGold-fee||!NpcRepairRules.affordable(customer.marketGold,next+fee))continue;
-            return placeBid(server,data,state,lot,owner,next,cycle).ok();
-        }
-        return false;
+        // Quote every missing ordinary group from the current market. Partial primary
+        // stock without sticks can now proceed when both remaining groups are affordable.
+        return bidMissingSwordSupply(server,data,state,customer,owner,country,cycle,market,counts,stickCount,providers);
     }
 
     /** Legacy callers retain ordinary quality; the autonomous chooser may request a reviewed higher quality. */

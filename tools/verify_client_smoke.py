@@ -545,11 +545,12 @@ def verify_curios_artifacts(result):
                   "equipped_copy_denied","hand_copy_denied","main_hand_preserved",
                   "aegis_equipped_activation","aegis_token_rotated","aegis_stale_copy_denied",
                   "aegis_duplicate_mint_denied","aegis_unequipped_denied","aegis_world_cooldown_denied",
+                  "aegis_frame_only_denied","aegis_core_consumed","aegis_discovery_fixture",
                   "cloak_equipped_activation","cloak_slot_validation","cloak_hand_copy_denied","cloak_unequipped_denied"):
         if proof.get(field) is not True:
             raise ValueError("Curios artifact missing native behavior: "+field)
-    if proof.get("actual_reconnect") is not False:
-        raise ValueError("Curios artifact proof cannot claim untested reconnect.")
+    if proof.get("actual_reconnect") is not False or proof.get("aegis_live_discovery") is not False:
+        raise ValueError("Curios artifact proof cannot claim untested reconnect or live discovery.")
     if "actual Curios equipped artifact activation and shared cooldown" not in result.get("checks",[]):
         raise ValueError("Curios artifact missing mandatory integrated execution step.")
 

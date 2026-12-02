@@ -72,7 +72,7 @@ public final class NativeStoryRuntime {
         if (country < 0) return false;
         UUID root = MonsterChronicleSource.rootId(incident);
         UUID region = CivicChronicleSource.countryRegion(ctx.countries().seed(), country);
-        return ctx.history().retainedEvent(root).filter(e -> e.region().equals(region) &&
+        return ctx.history().archivedEvent(root).filter(e -> e.region().equals(region) &&
                 e.kind() == WorldChronicle.Kind.MONSTER_INCIDENT_OBSERVED &&
                 e.origin() == WorldChronicle.Origin.COMMITTED && e.visibility() == WorldChronicle.Visibility.PUBLIC &&
                 e.subjects().isEmpty()).isPresent();

@@ -1,0 +1,206 @@
+package com.huntersandgates.phone;
+
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import com.huntersandgates.citylife.CityDisasterService;
+import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.TransportState;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+
+/** Does not dispatch fabricated responders, publish arbitrary incidents, move vehicles or grant credentials. */
+final class PhoneSafetyService {
+    private static final Map<ServerPlayer,PhoneSafety.Lease> LEASES=new WeakHashMap<>();
+    private static final String VEHICLE_TAG="huntersgates_vehicle",GENERATION="huntersgates_generation";
+    private static final Set<FacilityKind> CONTACTS=Set.of(FacilityKind.HOSPITAL,FacilityKind.CLINIC,FacilityKind.POLICE,
+            FacilityKind.FIRE_STATION,FacilityKind.ASSOCIATION,FacilityKind.CONTAINMENT);
+    private PhoneSafetyService(){}
+    static void invalidate(ServerPlayer player){LEASES.remove(player);}
+    private static SocietyServicesState state(ServerPlayer player){
+        var level=player.server.overworld();
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(!ModernWorldServer.enabled(level)||plan==null)return null;
+        var services=SocietyServices.state(player.server);
+        return services!=null&&plan.fingerprint().equals(services.cityLife().infrastructureFingerprint())?services:null;
+    }
+    static PhoneSafety.View open(ServerPlayer player){
+        CountryServer.requireThread(player.server);invalidate(player);
+        return snapshot(player,true,"Native contacts and authorized vehicles. Locations are snapshots, not live tracking or a promise of rescue.");
+    }
+    private static PhoneSafety.View snapshot(ServerPlayer player,boolean authorize,String message){
+        var services=state(player);
+        if(services==null)return PhoneSafety.unavailable("Modern emergency and vehicle records unavailable.");
+        var evidence=new ArrayList<PhoneSafety.Evidence>();
+        var fire=fireEvidence(player,services);
+        if(fire!=null)evidence.add(fire);
+        var level=player.server.overworld();
+        var plan=InfrastructureServer.planFor(level).orElseThrow();
+        // One closest completed public institution per kind. Never claim staff or a responder is available.
+        for(var kind:CONTACTS.stream().sorted().toList()){
+            var facility=plan.facilities().stream().filter(f->f.kind()==kind&&InfrastructureServer.isReady(level,f.id()))
+                    .filter(f->{var p=services.cityLife().property(f.id());return p!=null&&p.owner().kind()==CityLifeState.OwnerKind.PUBLIC;})
+                    .min(Comparator.comparingDouble((com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility f)->
+                            Math.hypot(f.entrance().getX()-player.getX(),f.entrance().getZ()-player.getZ())).thenComparing(f->f.id())).orElse(null);
+            if(facility==null)continue;
+            var pos=facility.entrance();
+            evidence.add(evidence(facility.id(),"public-facility",PhoneSafety.Kind.EMERGENCY_CONTACT,kind.label(),
+                    facility.address()+" · Overworld X "+pos.getX()+" Z "+pos.getZ()+" · visit the native service terminal.",PhoneSafety.Action.NONE));
+        }
+        var countries=CountryServer.data(player.server);
+        if(countries.healthy()&&player.level().dimension().equals(Level.OVERWORLD)){
+            var geography=countries.state();
+            int country=geography.countryAt(player.getX(),player.getZ());
+            if(country>=0){
+                int city=geography.closestCity(country,player.getX(),player.getZ());
+                // Same local public incident summary already available in the city terminal; no victims or hidden coordinates.
+                services.cityLife().incidents().stream().filter(i->i.country()==country&&i.city()==city
+                        &&i.status()!=CityLifeState.IncidentStatus.CLOSED)
+                        .sorted(Comparator.comparing(CityLifeState.Incident::id)).limit(8).forEach(i->
+                            evidence.add(evidence(i.id().toString(),"local-incident",PhoneSafety.Kind.INCIDENT,
+                                    i.kind().name().replace('_',' '),"Native response: "+i.status()+" · affected residents: "+i.affected().size(),
+                                    PhoneSafety.Action.NONE)));
+            }
+        }
+        var vehicles=new ArrayList<PhoneSafety.Evidence>();
+        for(var v:services.transport().vehicles()){
+            var e=vehicleEvidence(player,v);
+            if(e!=null)vehicles.add(e);
+        }
+        vehicles.sort(Comparator.comparing(PhoneSafety.Evidence::target));
+        for(var e:vehicles)if(evidence.size()<PhoneSafety.MAX_ROWS)evidence.add(e);
+        var visible=List.copyOf(evidence.subList(0,Math.min(evidence.size(),PhoneSafety.MAX_ROWS)));
+        UUID token=null;
+        if(authorize&&visible.stream().anyMatch(e->e.row().action()!=PhoneSafety.Action.NONE)){
+            token=UUID.randomUUID();
+            LEASES.put(player,new PhoneSafety.Lease(player.getUUID(),token,level.getGameTime(),visible));
+        }
+        return new PhoneSafety.View(true,visible.stream().map(PhoneSafety.Evidence::row).toList(),token,
+                PhoneInbox.clean(message,PhoneSafety.MAX_DETAIL));
+    }
+    private static PhoneSafety.Evidence evidence(String target,String identity,PhoneSafety.Kind kind,String title,String detail,PhoneSafety.Action action){
+        return new PhoneSafety.Evidence(target,identity,new PhoneSafety.Row(kind,PhoneInbox.clean(title,PhoneSafety.MAX_TITLE),
+                PhoneInbox.clean(detail,PhoneSafety.MAX_DETAIL),action));
+    }
+    /** A conservative short visual ray. Stop at the first non-air block and never request an unloaded chunk. */
+    private static BlockPos witnessedFire(ServerPlayer player){
+        if(!player.level().dimension().equals(Level.OVERWORLD))return null;
+        var level=player.serverLevel();var eye=player.getEyePosition();var look=player.getLookAngle();
+        BlockPos previous=null;
+        for(int i=0;i<=32;i++){
+            var pos=BlockPos.containing(eye.add(look.scale(i*.25)));
+            if(pos.equals(previous))continue;previous=pos;
+            if(!level.hasChunkAt(pos))return null;
+            var block=level.getBlockState(pos);
+            if(block.is(Blocks.FIRE))return pos;
+            if(!block.isAir())return null;
+        }
+        return null;
+    }
+    private static PhoneSafety.Evidence fireEvidence(ServerPlayer player,SocietyServicesState services){
+        var pos=witnessedFire(player);
+        if(pos==null)return null;
+        var level=player.serverLevel();
+        if(!level.hasChunkAt(pos.below())||level.getBlockState(pos.below()).is(Blocks.NETHERRACK)
+                ||level.getBlockState(pos.below()).is(Blocks.MAGMA_BLOCK))return null;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var facility=plan==null?null:plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);
+        if(facility==null||!InfrastructureServer.isReady(level,facility.id()))return null;
+        var property=services.cityLife().property(facility.id());
+        if(property==null||property.owner().kind()==CityLifeState.OwnerKind.PLAYER||property.renter()!=null)return null;
+        return evidence(Long.toString(pos.asLong()),facility.id()+":"+property.version(),PhoneSafety.Kind.FIRE_REPORT,
+                "Report witnessed fire",facility.address()+" · actual visible fire within 8 blocks. Submit to the existing incident service.",
+                PhoneSafety.Action.REPORT_FIRE);
+    }
+    private static Entity loadedBody(ServerPlayer player,TransportState.Vehicle vehicle){
+        var level=player.server.overworld();
+        if(vehicle.status()!=TransportState.VehicleStatus.PARKED&&vehicle.status()!=TransportState.VehicleStatus.RENTED)return null;
+        var body=level.getEntity(vehicle.entityId());
+        if(body==null||body.isRemoved()||!level.hasChunkAt(body.blockPosition()))return null;
+        var tag=body.getPersistentData();
+        if(!tag.hasUUID(VEHICLE_TAG)||!vehicle.id().equals(tag.getUUID(VEHICLE_TAG)))return null;
+        String type=BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString();
+        if(!(type.startsWith("automobility:")||type.startsWith("simpleplanes:")&&type.equals(vehicle.model())))return null;
+        // Same generation check used by the native aircraft and road owners. Do not trust a stale entity UUID alone.
+        try{
+            long generation=TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData").getLong(GENERATION);
+            if(generation<1||tag.getLong(GENERATION)!=generation)return null;
+        }catch(Exception invalid){return null;}
+        return body;
+    }
+    private static PhoneSafety.Evidence vehicleEvidence(ServerPlayer player,TransportState.Vehicle v){
+        UUID id=player.getUUID();long day=CityLifeService.cycle(player.server);
+        boolean personal=v.owner().kind()==TransportState.ActorKind.PLAYER;
+        if(!PhoneSafety.explicitVehicleTracking(id,v.owner().id(),personal,v.renter(),v.rentalUntil(),day))return null;
+        boolean own=personal&&id.equals(v.owner().id());
+        boolean rented=v.renter()!=null&&day<=v.rentalUntil();
+        boolean stored=v.status()==TransportState.VehicleStatus.STORED;
+        var body=loadedBody(player,v);
+        boolean stationary=body!=null&&v.status()==TransportState.VehicleStatus.PARKED&&body.getPassengers().isEmpty()
+                &&body.getDeltaMovement().lengthSqr()<0.0004&&body.onGround();
+        boolean manageable=PhoneSafety.mayChangeLock(own,v.trip()==null,rented,stored,stationary);
+        var action=manageable?(v.locked()?PhoneSafety.Action.UNLOCK:PhoneSafety.Action.LOCK):PhoneSafety.Action.NONE;
+        String location="Location unverified; registered storage site is not a live position.";
+        var facility=InfrastructureServer.facility(player.server.overworld(),v.garage()).orElse(null);
+        if(stored&&facility!=null&&InfrastructureServer.isReady(player.server.overworld(),v.garage())){
+            var pos=facility.entrance();location="Stored at "+facility.address()+" · X "+pos.getX()+" Z "+pos.getZ();
+        }else if(body!=null)location="Verified loaded body · X "+body.getBlockX()+" Y "+body.getBlockY()+" Z "+body.getBlockZ();
+        String identity=v.owner()+":"+v.entityId()+":"+v.garage()+":"+v.status()+":"+v.locked()+":"+v.renter()+":"+v.rentalUntil()
+                +":"+v.keys().stream().sorted().toList();
+        return evidence(v.id().toString(),identity,PhoneSafety.Kind.VEHICLE,v.model(),
+                (own?"Owner":"Current renter")+" · "+v.status()+" · "+(v.locked()?"Locked":"Unlocked")+" · "+location,action);
+    }
+    static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){
+        CountryServer.requireThread(player.server);
+        var lease=LEASES.get(player);
+        if(lease==null||!lease.token().equals(request.token()))return null;
+        invalidate(player);
+        if(!player.isAlive()||player.isSpectator()||player.isRemoved()
+                ||!(SmartphoneItem.ownedBy(player.getMainHandItem(),player)||SmartphoneItem.ownedBy(player.getOffhandItem(),player)))
+            return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Hold your own phone and return to active play."));
+        var services=state(player);
+        if(services==null)return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Native safety records unavailable."));
+        var expected=request.index()>=0&&request.index()<lease.evidence().size()?lease.evidence().get(request.index()):null;
+        PhoneSafety.Evidence current=null;
+        if(expected!=null){
+            if(expected.row().kind()==PhoneSafety.Kind.FIRE_REPORT)current=fireEvidence(player,services);
+            else if(expected.row().kind()==PhoneSafety.Kind.VEHICLE){
+                var v=services.transport().vehicle(UUID.fromString(expected.target()));
+                if(v!=null)current=vehicleEvidence(player,v);
+            }
+        }
+        String message;
+        if(!lease.permits(player.getUUID(),request.token(),player.server.overworld().getGameTime(),request.index(),request.action(),current))
+            message="Safety observation or authorization changed. Reopen the phone.";
+        else if(request.action()==PhoneSafety.Action.REPORT_FIRE){
+            var pos=BlockPos.of(Long.parseLong(expected.target()));
+            CityDisasterService.observedFire(player.serverLevel(),pos);
+            boolean recorded=services.cityLife().incidents().stream().anyMatch(i->i.kind()==CityLifeState.IncidentKind.FIRE
+                    &&!i.nativeResolved()&&i.status()!=CityLifeState.IncidentStatus.CLOSED
+                    &&Math.abs(i.position().x()-pos.getX())<=4&&Math.abs(i.position().y()-pos.getY())<=2
+                    &&Math.abs(i.position().z()-pos.getZ())<=4);
+            message=recorded?"Native fire incident recorded or already active. Response depends on actual staffing and access."
+                    :"Native incident service did not accept this observation.";
+        }else{
+            message=TransportService.vehicleKeys(player,UUID.fromString(expected.target()),request.action()==PhoneSafety.Action.LOCK,null,false).message();
+        }
+        return new PhoneNetwork.SafetyReply(request.token(),snapshot(player,false,message));
+    }
+}

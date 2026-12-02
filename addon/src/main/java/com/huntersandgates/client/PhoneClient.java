@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 public final class PhoneClient {
     private PhoneClient() {}
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
+        PhoneNetwork.setSafetyReceiver(reply->{if(Minecraft.getInstance().screen instanceof PhoneScreen phone)phone.receiveSafety(reply);});
         PhoneNetwork.setCredentialReceiver(reply->{if(Minecraft.getInstance().screen instanceof PhoneScreen phone)phone.receiveCredential(reply);});
         PhoneNetwork.setEstateReceiver(reply -> { if(Minecraft.getInstance().screen instanceof PhoneScreen phone)phone.receiveEstate(reply); });
         PhoneNetwork.setMarketReceiver(reply -> {
@@ -32,5 +33,6 @@ public final class PhoneClient {
         PhoneNetwork.setMarketReceiver(null);
         PhoneNetwork.setEstateReceiver(null);
         PhoneNetwork.setCredentialReceiver(null);
+        PhoneNetwork.setSafetyReceiver(null);
     }
 }

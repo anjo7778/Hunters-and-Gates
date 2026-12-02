@@ -5,6 +5,7 @@ import com.huntersandgates.phone.PhoneBank;
 import com.huntersandgates.phone.PhoneMarket;
 import com.huntersandgates.phone.PhoneEstate;
 import com.huntersandgates.phone.PhoneCredentials;
+import com.huntersandgates.phone.PhoneSafety;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,23 +17,25 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** Phone-specific navigation, including independently scrollable public and private record views. */
 final class PhoneScreen extends Screen {
-    private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK, MARKET, MAP, ESTATE, IDENTITY }
+    private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK, MARKET, MAP, ESTATE, IDENTITY, SAFETY }
     private record Line(FormattedCharSequence value, int color) {}
     private final PhoneNetwork.Open view;
     private PhoneBank.View bank;
     private PhoneMarket.View market;
     private PhoneEstate.View estate;
     private PhoneCredentials.View credentials;
+    private PhoneSafety.View safety;
+    private boolean safetyPending;
     private boolean credentialPending;
     private boolean estatePending;
     private boolean marketPending;
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential;
+    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction;
     private int left, top, frameWidth, frameHeight;
     private List<Line> lines = List.of();
-    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); }
+    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); }
     @Override protected void init() {
         frameWidth = Math.max(1, Math.min(290, width - 12));
         frameHeight = Math.max(1, Math.min(260, height - 12));
@@ -41,7 +44,7 @@ final class PhoneScreen extends Screen {
         for (var value : Tab.values()) {
             addRenderableWidget(Button.builder(Component.literal(switch (value) {
                 case NEWS -> "News"; case INBOX -> "Inbox"; case CONTACTS -> "People";
-                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank"; case MARKET -> "Market"; case MAP -> "Map"; case ESTATE -> "Homes"; case IDENTITY -> "ID";
+                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank"; case MARKET -> "Market"; case MAP -> "Map"; case ESTATE -> "Homes"; case IDENTITY -> "ID"; case SAFETY -> "Safety";
             }), ignored -> { tab = value; page = 0; scroll = 0; update(); })
                     .bounds(left + 8 + (value.ordinal() % columns) * (tw + 4), top + 26 + (value.ordinal() / columns) * 22, tw, 20).build());
         }
@@ -61,7 +64,7 @@ final class PhoneScreen extends Screen {
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left + frameWidth - 128, top + frameHeight - 51, 120, 20).build());
         mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
-            if (!credentialPending && !estatePending && !marketPending && !collecting && !view.map().sites().isEmpty())
+            if (!safetyPending && !credentialPending && !estatePending && !marketPending && !collecting && !view.map().sites().isEmpty())
                 minecraft.setScreen(new PhoneMapScreen(this, view.map(), page));
         }).bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
         int aw=Math.max(1,(frameWidth-24)/2);
@@ -71,10 +74,24 @@ final class PhoneScreen extends Screen {
                 .bounds(left+12+aw,top+frameHeight-51,aw,20).build());
         issueCredential=addRenderableWidget(Button.builder(Component.literal("Issue copy"),ignored->issueCredential())
                 .bounds(left+frameWidth-107,top+frameHeight-51,99,20).build());
+        safetyAction=addRenderableWidget(Button.builder(Component.literal("Safety action"),ignored->actSafety())
+                .bounds(left+frameWidth-128,top+frameHeight-51,120,20).build());
         update();
     }
+    private void actSafety(){
+        if(safetyPending||credentialPending||estatePending||marketPending||collecting||safety.token()==null
+                ||tab!=Tab.SAFETY||count()==0)return;
+        var action=safety.rows().get(page).action();
+        if(action==PhoneSafety.Action.NONE)return;
+        safetyPending=true;update();
+        PacketDistributor.sendToServer(new PhoneNetwork.SafetyRequest(safety.token(),page,action));
+    }
+    void receiveSafety(PhoneNetwork.SafetyReply reply){
+        if(!safetyPending||safety.token()==null||!safety.token().equals(reply.token()))return;
+        safetyPending=false;safety=reply.safety();scroll=0;update();
+    }
     private void issueCredential(){
-        if(credentialPending||estatePending||collecting||marketPending||credentials.token()==null||tab!=Tab.IDENTITY
+        if(safetyPending||credentialPending||estatePending||collecting||marketPending||credentials.token()==null||tab!=Tab.IDENTITY
                 ||count()==0||!credentials.rows().get(page).issueable())return;
         credentialPending=true;update();
         PacketDistributor.sendToServer(new PhoneNetwork.CredentialRequest(credentials.token(),page));
@@ -84,7 +101,7 @@ final class PhoneScreen extends Screen {
         credentialPending=false;credentials=reply.credentials();scroll=0;update();
     }
     private void actEstate(PhoneEstate.Action action){
-        if(credentialPending||estatePending||marketPending||collecting||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
+        if(safetyPending||credentialPending||estatePending||marketPending||collecting||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
         estatePending=true;update();PacketDistributor.sendToServer(new PhoneNetwork.EstateRequest(estate.token(),page,action));
     }
     void receiveEstate(PhoneNetwork.EstateReply reply){
@@ -94,7 +111,7 @@ final class PhoneScreen extends Screen {
         scroll=0;update();
     }
     private void actMarket() {
-        if (credentialPending || estatePending || marketPending || collecting || market.token() == null || tab != Tab.MARKET || count() == 0) return;
+        if (safetyPending || credentialPending || estatePending || marketPending || collecting || market.token() == null || tab != Tab.MARKET || count() == 0) return;
         var action = market.rows().get(page).action();
         if (action == PhoneMarket.Action.NONE) return;
         marketPending = true; update();
@@ -105,7 +122,7 @@ final class PhoneScreen extends Screen {
         marketPending = false; market = reply.market(); bank = reply.bank(); scroll = 0; update();
     }
     private void collect() {
-        if (credentialPending || estatePending || collecting || marketPending || bank.token() == null || tab != Tab.BANK) return;
+        if (safetyPending || credentialPending || estatePending || collecting || marketPending || bank.token() == null || tab != Tab.BANK) return;
         collecting = true;
         update();
         PacketDistributor.sendToServer(new PhoneNetwork.Collect(bank.token()));
@@ -126,6 +143,7 @@ final class PhoneScreen extends Screen {
             case MAP -> view.map().sites().size();
             case ESTATE -> estate.rows().size();
             case IDENTITY -> credentials.rows().size();
+            case SAFETY -> safety.rows().size();
         };
     }
     private int capacity() { return Math.max(1, (frameHeight - 159) / 10); }
@@ -136,28 +154,35 @@ final class PhoneScreen extends Screen {
     private void update() {
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
-        collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && bank.token() != null;
+        collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && bank.token() != null;
         mapOpen.visible = tab == Tab.MAP;
-        mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending;
+        mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending;
         marketAction.visible = tab == Tab.MARKET;
         var offered = marketAction.visible && count() > 0 ? market.rows().get(page).action() : PhoneMarket.Action.NONE;
         marketAction.setMessage(Component.literal(switch (offered) {
             case BID_MINIMUM -> "Bid minimum"; case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case NONE -> "No action";
         }));
-        marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && market.token() != null && offered != PhoneMarket.Action.NONE;
+        marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && market.token() != null && offered != PhoneMarket.Action.NONE;
         buyProperty.visible=rentProperty.visible=tab==Tab.ESTATE;
         var property=tab==Tab.ESTATE&&count()>0?estate.rows().get(page):null;
-        boolean ready=property!=null&&estate.token()!=null&&!estatePending&&!collecting&&!marketPending&&!credentialPending;
+        boolean ready=property!=null&&estate.token()!=null&&!estatePending&&!collecting&&!marketPending&&!credentialPending&&!safetyPending;
         buyProperty.active=ready&&property.buy();rentProperty.active=ready&&property.rent();
         buyProperty.setMessage(Component.literal(property!=null&&property.buy()?"Buy "+property.purchase()+"g":"Buy"));
         rentProperty.setMessage(Component.literal(property!=null&&property.rent()?"Rent "+property.cost(PhoneEstate.Action.RENT_WEEK)+"g":"Rent 7 days"));
         issueCredential.visible=tab==Tab.IDENTITY;
         issueCredential.active=issueCredential.visible&&count()>0&&credentials.rows().get(page).issueable()
-                &&credentials.token()!=null&&!credentialPending&&!estatePending&&!collecting&&!marketPending;
+                &&credentials.token()!=null&&!credentialPending&&!estatePending&&!collecting&&!marketPending&&!safetyPending;
+        safetyAction.visible=tab==Tab.SAFETY;
+        var safetyOffer=safetyAction.visible&&count()>0?safety.rows().get(page).action():PhoneSafety.Action.NONE;
+        safetyAction.setMessage(Component.literal(switch(safetyOffer){
+            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case NONE->"No action";
+        }));
+        safetyAction.active=safetyAction.visible&&safetyOffer!=PhoneSafety.Action.NONE&&safety.token()!=null
+                &&!safetyPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
-            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "HUNTER AUCTIONS"; case MAP -> "REGIONAL DIRECTORY"; case ESTATE -> "PROPERTY LISTINGS"; case IDENTITY -> "IDENTITY & ACCESS";
+            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "HUNTER AUCTIONS"; case MAP -> "REGIONAL DIRECTORY"; case ESTATE -> "PROPERTY LISTINGS"; case IDENTITY -> "IDENTITY & ACCESS"; case SAFETY -> "EMERGENCY & VEHICLE SECURITY";
         }, 0xff77d9e9);
         boolean available = switch (tab) {
             case NEWS -> view.feed().available();
@@ -169,8 +194,9 @@ final class PhoneScreen extends Screen {
             case MAP -> view.map().available();
             case ESTATE -> estate.available();
             case IDENTITY -> credentials.available();
+            case SAFETY -> safety.available();
         };
-        if (!available) add(content, tab == Tab.BANK ? bank.message() : tab == Tab.MARKET ? market.message() : tab == Tab.ESTATE ? estate.message() : tab == Tab.IDENTITY ? credentials.message() : "Records unavailable. No hidden world information is inferred.", 0xffafbed0);
+        if (!available) add(content, tab == Tab.BANK ? bank.message() : tab == Tab.MARKET ? market.message() : tab == Tab.ESTATE ? estate.message() : tab == Tab.IDENTITY ? credentials.message() : tab == Tab.SAFETY ? safety.message() : "Records unavailable. No hidden world information is inferred.", 0xffafbed0);
         else if (count() == 0) add(content, switch (tab) {
             case NEWS -> "No public reports recorded yet.";
             case INBOX -> "Recorded services, Association notices and guild updates will appear here.";
@@ -182,6 +208,7 @@ final class PhoneScreen extends Screen {
             case MAP -> "No saved regional sites.";
             case ESTATE -> estate.message()+" No ready available or owned properties.";
             case IDENTITY -> credentials.message();
+            case SAFETY -> safety.message()+" No matching ready services or authorized vehicles.";
         }, 0xffafbed0);
         else switch (tab) {
             case NEWS -> {
@@ -263,6 +290,12 @@ final class PhoneScreen extends Screen {
                 add(content,credentialPending?"Checking current native entitlement...":credentials.message(),0xffafbed0);
                 if(credentials.total()>credentials.rows().size())add(content,"Showing "+credentials.rows().size()+" of "+credentials.total()+" records.",0xffafbed0);
             }
+            case SAFETY -> {
+                var r=safety.rows().get(page);
+                add(content,r.kind().name().replace('_',' '),0xff77d9e9);add(content,r.title(),0xffe5f1ff);
+                add(content,r.detail(),0xffd2deed);
+                add(content,safetyPending?"Checking native safety record...":safety.message(),0xffafbed0);
+            }
         }
         lines = List.copyOf(content); move(0);
     }
@@ -290,7 +323,7 @@ final class PhoneScreen extends Screen {
             // Both action buttons occupy this footer; pagination is in the content controls.
         } else if (tab == Tab.BANK) {
             g.drawString(font, "Native gold", left + 8, bottom + 6, 0xffa8bdd5, false);
-        } else if (tab == Tab.MARKET || tab == Tab.MAP || tab == Tab.IDENTITY) {
+        } else if (tab == Tab.MARKET || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY) {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
         } else {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);

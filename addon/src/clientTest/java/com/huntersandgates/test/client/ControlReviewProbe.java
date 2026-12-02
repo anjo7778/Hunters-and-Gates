@@ -21,6 +21,7 @@ import java.util.*;
 
 /** Disposable actual native-widget/options proof. No physical hardware input is claimed. */
 public final class ControlReviewProbe {
+    private static final Set<String> RUN=Set.of("key.sprint","key.parcool.FastRun");
     private static final Map<String,Object> evidence=new LinkedHashMap<>();
     private static final Map<String,Object> screenshots=new LinkedHashMap<>();
     private static ControlPlan.Snapshot original;
@@ -47,14 +48,24 @@ public final class ControlReviewProbe {
         require(mc.screen.mouseClicked(button.getX()+button.getWidth()/2.0,button.getY()+button.getHeight()/2.0,0),"Native button did not accept mouse event: "+label);
         if(mc.screen!=null)mc.screen.mouseReleased(button.getX()+button.getWidth()/2.0,button.getY()+button.getHeight()/2.0,0);
     }
+    private static void requireRunningChords(ControlPlan.Snapshot current,String stage){
+        for(String id:RUN)require(current.get(id).chord().equals(original.get(id).chord()),stage+" split the shared Sprint / Fast Run input: "+id);
+    }
     public static void begin(Minecraft mc){
         require(original==null,"Control fixture already started");
         original=NativeControlReview.snapshot(mc);parent=mc.screen;oldScale=mc.options.guiScale().get();
+        var run=original.get("key.sprint").chord();
+        require(run.equals(original.get("key.parcool.FastRun").chord())&&run.modifier().equals("NONE")
+                &&original.modifierKeys().get("CONTROL").contains(run.key()),"Native fixture lost the shared control carrier");
+        require(mapping(mc,"key.parcool.FastRun").hasKeyModifierConflict(mapping(mc,"key.parcool.Enable")),
+                "Native fixture no longer exercises the Enable ParCool modifier-carrier diagnostic");
         evidence.put("original_snapshot",original);PowerSettingsClient.openWorld(parent);
     }
     public static void enter(Minecraft mc){
         click(mc,"Controls");reviewed=screen(mc).review();
         require(reviewed.changes().size()>1,"Combined native control fixture needs real overlapping actions");
+        require(reviewed.changes().stream().noneMatch(c->c.ids().stream().anyMatch(RUN::contains)),
+                "Review proposed splitting the intentional Sprint / Fast Run input");
         require(NativeControlReview.snapshot(mc).equals(original),"Opening the review changed controls");
         evidence.put("review_changes",reviewed.changes());
     }
@@ -126,6 +137,7 @@ public final class ControlReviewProbe {
         click(mc,"Apply "+reviewed.changes().size());
         require(screen(mc).receipt()!=null,"Native Apply did not create an undo receipt: "+screen(mc).status());
         var current=NativeControlReview.snapshot(mc);var expected=new HashMap<String,ControlPlan.Chord>();
+        requireRunningChords(current,"Apply");
         for(var change:reviewed.changes())for(String id:change.ids())expected.put(id,change.after());
         for(var binding:original.bindings())require(current.get(binding.id()).chord().equals(expected.getOrDefault(binding.id(),binding.chord())),"Apply modified an unrelated key or missed a selected key: "+binding.id());
         evidence.put("applied_snapshot",current);evidence.put("applied_saved_bindings",savedBindings(mc));
@@ -139,6 +151,7 @@ public final class ControlReviewProbe {
         evidence.put("after_personal_edit_snapshot",NativeControlReview.snapshot(mc));
         click(mc,"Undo");
         var current=NativeControlReview.snapshot(mc);
+        requireRunningChords(current,"Undo");
         for(var binding:original.bindings()){
             var expected=edited.equals(binding.id())?unbound:group.ids().contains(binding.id())?group.after():binding.chord();
             require(current.get(binding.id()).chord().equals(expected),"Undo lost later personal edit or changed unrelated key: "+binding.id());

@@ -62,6 +62,14 @@ public final class ControlPlan {
         return 0; // Unknown mods and vanilla are never reassigned automatically.
     }
     private static boolean intentional(String a,String b) { return SHARED.stream().anyMatch(s->s.contains(a)&&s.contains(b)); }
+    private static boolean sharedRun(Snapshot s,Chord chord) {
+        return chord.bound()&&RUN.stream().allMatch(id->s.bindings.stream()
+                .anyMatch(b->b.id.equals(id)&&b.chord.equals(chord)));
+    }
+    private static int priority(Snapshot s,Binding b) {
+        // Vanilla sprint is retained, so never split its intentionally shared Fast Run key.
+        return RUN.contains(b.id)&&sharedRun(s,b.chord)?0:priority(b.id);
+    }
     public static boolean collides(Snapshot s,Binding a,Chord ak,Binding b,Chord bk) {
         if(!ak.bound()||!bk.bound()||!s.overlaps.contains(ContextPair.of(a.context,b.context)))return false;
         if(s.modifierKeys.getOrDefault(ak.modifier,Set.of()).contains(bk.key)
@@ -70,7 +78,21 @@ public final class ControlPlan {
                 ||((s.inGame.contains(a.context)||s.inGame.contains(b.context))&&(ak.modifier.equals("NONE")||bk.modifier.equals("NONE"))));
     }
     private static boolean conflict(Snapshot s,Binding a,Chord ak,Binding b,Chord bk) {
-        return !intentional(a.id,b.id)&&collides(s,a,ak,b,bk);
+        return !intentional(a.id,b.id)&&actionableCollision(s,a,ak,b,bk);
+    }
+    private static boolean retainedRunCarrier(Snapshot s,Binding run,Chord carrier,Binding shortcut,Chord chord) {
+        // NeoForge reports modifier-carrier warnings separately from primary-key
+        // activation. ParCool deliberately uses Ctrl for Fast Run and Ctrl+P for
+        // Enable. Retain that shared sprint carrier, including if Enable's primary
+        // key is reassigned. This does not exempt Ctrl+P versus plain P, custom
+        // split sprint keys, or any other action/modifier relationship.
+        return RUN.contains(run.id)&&shortcut.id.equals("key.parcool.Enable")
+                &&carrier.modifier.equals("NONE")&&chord.modifier.equals("CONTROL")
+                &&!carrier.key.equals(chord.key)&&sharedRun(s,carrier)
+                &&s.modifierKeys.getOrDefault("CONTROL",Set.of()).contains(carrier.key);
+    }
+    private static boolean actionableCollision(Snapshot s,Binding a,Chord ak,Binding b,Chord bk) {
+        return collides(s,a,ak,b,bk)&&!retainedRunCarrier(s,a,ak,b,bk)&&!retainedRunCarrier(s,b,bk,a,ak);
     }
     private static List<Binding> group(Snapshot s,Binding b) {
         var shared=EVADE.contains(b.id)?EVADE:TRAVERSE.contains(b.id)?TRAVERSE:Set.of(b.id);
@@ -78,7 +100,7 @@ public final class ControlPlan {
     }
     public static Review suggest(Snapshot s,List<String> candidateKeys) {
         var ordered=new ArrayList<>(s.bindings);
-        ordered.sort(Comparator.comparingInt((Binding b)->priority(b.id)).thenComparing(Binding::id));
+        ordered.sort(Comparator.comparingInt((Binding b)->priority(s,b)).thenComparing(Binding::id));
         var visited=new HashSet<String>();var fixed=new ArrayList<Binding>();var changes=new ArrayList<Change>();
         int unresolved=0;
         for(var binding:ordered){
@@ -86,7 +108,7 @@ public final class ControlPlan {
             var group=group(s,binding);group.forEach(b->visited.add(b.id));
             var blockers=fixed.stream().filter(other->group.stream().anyMatch(b->conflict(s,b,b.chord,other,other.chord))).toList();
             if(!binding.chord.bound()||blockers.isEmpty()){fixed.addAll(group);continue;}
-            if(priority(binding.id)==0){unresolved++;fixed.addAll(group);continue;}
+            if(priority(s,binding)==0){unresolved++;fixed.addAll(group);continue;}
             Chord target=null;
             for(String key:candidateKeys){
                 if(RESERVED.contains(key))continue;
@@ -95,7 +117,7 @@ public final class ControlPlan {
                 // safe if another screen/mod later changes the active input context.
                 if(s.bindings.stream().anyMatch(b->b.chord.key.equals(key)))continue;
                 if(changes.stream().anyMatch(c->c.after.key.equals(key)))continue;
-                if(group.stream().anyMatch(b->s.bindings.stream().anyMatch(other->!group.contains(other)&&collides(s,b,proposed,other,other.chord))))continue;
+                if(group.stream().anyMatch(b->s.bindings.stream().anyMatch(other->!group.contains(other)&&actionableCollision(s,b,proposed,other,other.chord))))continue;
                 target=proposed;break;
             }
             if(target==null){unresolved++;fixed.addAll(group);continue;}
@@ -115,6 +137,7 @@ public final class ControlPlan {
         for(var change:selected){
             if(RESERVED.contains(change.after.key))throw new IllegalArgumentException("Reserved input.");
             for(String id:change.ids){
+                if(RUN.contains(id)&&sharedRun(now,now.get(id).chord))throw new IllegalArgumentException("Keep shared Sprint / Fast Run input.");
                 if(targets.put(id,change.after)!=null||!now.get(id).chord.equals(change.before))throw new IllegalStateException("Binding changed.");
             }
         }

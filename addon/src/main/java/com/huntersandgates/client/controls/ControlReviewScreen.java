@@ -87,7 +87,9 @@ public final class ControlReviewScreen extends Screen {
     }
     @Override public void onClose(){minecraft.setScreen(parent);}
     @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
-        renderBackground(g,mouseX,mouseY,partial);
+        // Pinned NeoForge Screen.render owns the background/blur pass.
+        // Draw descriptive text afterward so it is never blurred a second time.
+        super.render(g,mouseX,mouseY,partial);
         g.drawCenteredString(font,title,width/2,7,0xffffff);
         if(height>=230)g.drawCenteredString(font,font.plainSubstrByWidth("Review overlapping actions before changing bindings.",bodyWidth),width/2,22,0xaac9db);
         for(int row=0;review!=null&&row<visibleRows();row++){
@@ -103,6 +105,5 @@ public final class ControlReviewScreen extends Screen {
         g.drawCenteredString(font,(page+1)+" / "+pages()+((review!=null&&review.unresolved()>0)?" • "+review.unresolved()+" manual":""),width/2,pagerY+6,0xffffff);
         var lines=font.split(Component.literal(status),bodyWidth);
         for(int i=0;i<Math.min(2,lines.size());i++)g.drawString(font,lines.get(i),left,statusY+i*10,0xd5dce4);
-        super.render(g,mouseX,mouseY,partial);
     }
 }

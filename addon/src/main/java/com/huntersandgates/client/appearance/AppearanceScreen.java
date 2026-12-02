@@ -63,11 +63,11 @@ public final class AppearanceScreen extends Screen {
     @Override public void onClose(){minecraft.setScreen(parent);}
     @Override public boolean isPauseScreen(){return false;}
     @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
-        renderBackground(g,mouseX,mouseY,partial);
+        // Screen.render already renders the background in the pinned runtime.
+        super.render(g,mouseX,mouseY,partial);
         g.drawCenteredString(font,title,width/2,Math.max(3,height/2-90),0xffffff);
         String active=LocalAvatarSkins.size()==0?"Account skin":LocalAvatarSkins.size()+" x "+LocalAvatarSkins.size()+" active";
         g.drawCenteredString(font,active,width/2,Math.max(14,height/2-77),0x9dcfe4);
-        super.render(g,mouseX,mouseY,partial);
         g.drawCenteredString(font,String.format(Locale.ROOT,"Chest depth %.2f",LocalAvatarSkins.shape().chestProjection()),width/2,height/2-4,0xffffff);
         g.drawCenteredString(font,font.plainSubstrByWidth(status,Math.max(1,width-12)),width/2,height/2+66,0xffffff);
         g.drawCenteredString(font,font.plainSubstrByWidth("Shape uses the Epic Fight player mesh; armor can hide it.",Math.max(1,width-12)),width/2,height/2+78,0xaaaaaa);

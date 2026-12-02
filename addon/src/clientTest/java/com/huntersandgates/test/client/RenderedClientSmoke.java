@@ -1835,6 +1835,10 @@ public final class RenderedClientSmoke {
         action("apply reviewed native controls and verify saved options",()->ControlReviewProbe.apply(mc));
         action("undo reviewed controls while retaining later personal edit",()->ControlReviewProbe.undoWithPersonalEdit(mc));
         action("open native Key Binds and Appearance from control review",()->ControlReviewProbe.nativeLinks(mc));
+        action("open appearance panel through the actual controls link",()->AppearancePanelProbe.open(mc));
+        waitTicks("render appearance panel text after native background",3);
+        action("capture original appearance panel framebuffer",()->AppearancePanelProbe.capture(mc,output));
+        action("return from appearance panel to actual controls",()->AppearancePanelProbe.close(mc));
         action("restore all original disposable controls and GUI scale",()->ControlReviewProbe.finish(mc));
     }
 
@@ -2655,7 +2659,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
-        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
+        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2694,6 +2698,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase2_live_defense",LiveDefenseProbe.evidence());
             evidence.put("phase2_hand_lifecycle",NativeHandLifecycleProbe.evidence());
             evidence.put("phase2_controls",ControlReviewProbe.evidence());
+            evidence.put("phase2_appearance_panel",AppearancePanelProbe.evidence());
             evidence.put("phase2_render_budget",Phase2RenderBudgetProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);

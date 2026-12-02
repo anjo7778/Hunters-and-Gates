@@ -49,6 +49,95 @@ These results belong to their recorded source trees. They do not certify later
 controls, render-budget or private-profile verification changes. Read current
 Actions status and the development checkpoint before deciding what to rerun.
 
+## Tested implementation and local verification
+
+The combined implementation tested in this checkpoint is
+`157e0c2c566b0ee88dc69f3dda47adcf1ecad189`, tree
+`d463dea528490c71141900ca2d1d5970485f6f6e`. Controls corrections are being made
+after this source; read the latest branch head before continuing. Evidence-only
+commits do not change the implementation, and this result does not certify
+later corrective code. The branch development version is
+`0.5.0-phase2-dev.2`; the managed release remains alpha.5.
+
+The full build and client-test compilation passed with 344 Java tests. The
+complete Python suite passed 285 tests, including 36 focused Phase 2 evidence
+verifier tests. The exact implementation commit then passed all 440 required
+native GameTests and all 288 native tests with optional Hunter Society absent.
+Both native runs saved their worlds and shut down normally. Their separate
+XMLs contain zero failures and zero skipped cases; the result collector also
+passed the unit/native/optional coverage checks. See the
+[local checkpoint](evidence/phase2/local-157e0c2/checkpoint.json).
+
+## Rendered 157e0c2: automated pass, controls rejected
+
+Delayed checks appeared during GitHub's December 2
+[Actions/Webhooks incident](https://www.githubstatus.com/incidents/121bhnw0ptrb).
+The exact-source [push powers run 46948313681](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948313681)
+then completed build job `143702540905` and rendered-client job `143702541932`
+successfully. The client passed **2,729 automated checks and 7,588 rendered
+world frames**. Original artifact `15643198402` passed both independent
+verifiers from exact source `157e0c2` after its archive size and SHA-256 were
+checked. It contains **309 general captures and 38 Phase 2 captures**; five
+additional PNGs are synthetic fixtures, not framebuffer captures.
+
+The [rendered checkpoint](evidence/phase2/rendered-157e0c2/checkpoint.json)
+retains the archive, report, source and verifier hashes and seven byte-identical
+original captures. Read its [review summary](evidence/phase2/rendered-157e0c2/README.md)
+before treating any automated success as visual acceptance.
+
+**Controls are rejected and must not be accepted from this old evidence.**
+The actual wide, compact and paginated captures show blurred titles,
+explanations and proposal descriptions while native widget labels remain
+crisp. Rendering order/flush and the double-blur defect are being corrected.
+The original native receipt also proposes moving ParCool Fast Run from left
+Control to End because of Enable Parcool on Ctrl+P, breaking the deliberate
+Sprint/FastRun carrier relationship. The planner correction must preserve that
+running pair and review the Enable Parcool primary-key overlap with native
+Social Interactions, while retaining unrelated modifier-conflict detection.
+The passing native Apply/Undo, persistence, stale-preview and restoration
+assertions did not catch these two defects. New corrective-source native
+receipts and readable captures are required; no post-fix result is recorded.
+
+**The four render-budget captures were visually cleared for their recorded
+synthetic cases.** Native receipts show the bounded fallback, **30 subsequent
+cached torso frames**, **5 contour-off/layers-hidden frames**, and **5 frames
+of recovery** to the original selected synthetic project. Preparations and
+fallbacks stayed bounded; hidden layers submitted no outer vertices; ordinary
+connected clothing edges returned after recovery. This is assistant inspection
+of synthetic evidence, not human playtest approval or a render of private Kuro.
+
+At the last read-only poll, **19:30:24 UTC on December 2**, all four push city
+jobs remained queued. Replacement PR run `46949307695` had seed-3 independent
+city comparison running and five other jobs queued; compatibility run
+`46949308030` remained queued. Earlier PR/compatibility runs `46948497906` and
+`46948497077` were already cancelled at that poll. No
+current-source city acceptance is established here. Monitoring stopped while
+the controls fixes were prepared; query fresh exact-source statuses when
+resuming and do not create repeated events just to force the queue.
+
+## Corrective candidate after the rejected controls review
+
+The controls and Appearance screens now let the pinned native `Screen.render`
+perform its background pass once, then draw their custom text. The planner
+preserves the intentional shared Sprint/FastRun modifier carrier while still
+reviewing Enable Parcool's conflicting primary key and unrelated modifier
+relationships. Native assertions check the running pair before Apply, after
+Apply and after Undo.
+
+The combined native probe now opens the actual Appearance link, waits for
+rendering, captures its unmodified framebuffer and checks navigation back to
+the controls parent. Independent pixel checks require sharp custom text in all
+three controls captures and the compact Appearance panel. They reject all
+three original blurred `157e0c2` controls images; synthetic verifier fixtures
+are never counted as game evidence.
+
+The corrected source passed a full build and client-test compilation with
+**347 Java tests** and the complete **302-test Python suite**, with no failures
+or skipped Java cases. These are local code/verifier results. The corrective
+source still needs its own combined native client run, original screenshot
+review and remaining hosted gates. No post-fix native success is inferred
+from the historical `157e0c2` evidence.
+
 ## Private profile and local-render limitation
 
 The original user file is
@@ -72,17 +161,14 @@ captures should be called approval of the user's model in Minecraft.
 
 ## Completion gates
 
-The combined development candidate builds locally with 344 Java tests passing,
-client-test compilation and all 36 focused Phase 2 evidence-verifier tests.
-The broader Python suite passed 284 tests before the last duplicate-inventory
-negative test was added. Those local results do not replace hosted native
-Minecraft execution of the new controls and render-budget probes.
-
-1. Verify the combined controls review, bounded renderer fallback and exact
-   private-profile test support in the native client. Preserve all existing
-   runtime assertions and normal combat/parkour ownership.
-2. Review the actual rendered results for the combined source, including
-   controls at supported GUI scales and the native mesh fallback. Check both
+1. Run the implemented controls text-rendering and narrowly scoped
+   modifier-carrier corrections in the combined native client at the
+   exact corrective source with strengthened readability and proposal checks.
+   Preserve existing runtime assertions and normal combat/parkour ownership.
+2. Review new readable controls captures at supported GUI scales and on later
+   pages; verify the shared Sprint/FastRun binding stays intact. Do not reuse
+   the rejected `157e0c2` controls captures as proof of a fix. Confirm the native
+   mesh fallback/recovery remains correct in that source. Check both
    independent city-generation seeds, city-disabled control, rendered city
    save/rejoin, full native tests and optional-Society absence.
 3. Run the private model in a display-capable local Minecraft runtime. Review

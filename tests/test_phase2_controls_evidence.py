@@ -2,25 +2,17 @@
 import copy
 import hashlib
 from pathlib import Path
-import struct
 import sys
 import tempfile
 import unittest
-import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from verify_phase2_controls import verify_controls
+from test_native_gui_text import control_fixture,appearance_fixture
 
 
-def framebuffer_fixture():
-    def chunk(kind,data):
-        return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
-    pixels=b"".join(b"\0"+bytes((x*17+y*31)%256 for x in range(960*3)) for y in range(540))
-    return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",960,540,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(pixels))+chunk(b"IEND",b"")
-
-
-def binding(identifier,key):
-    return {"id":identifier,"label":identifier,"chord":{"key":key,"modifier":"NONE"},"context":"GAME"}
+def binding(identifier,key,modifier="NONE"):
+    return {"id":identifier,"label":identifier,"chord":{"key":key,"modifier":modifier},"context":"GAME"}
 
 
 def update(snapshot,identifier,chord):
@@ -40,7 +32,9 @@ class NativeControlsEvidenceTests(unittest.TestCase):
             binding("key.epicfight.switch_mode","key.keyboard.r"),binding("key.sololeveling.skill_cycle_button","key.keyboard.r"),
             binding("key.sololeveling.ability_2","key.keyboard.c"),binding("key.parcool.Crawl","key.keyboard.c"),
             binding("key.parcool.HideInBlock","key.keyboard.c"),binding("key.epicfight.dodge","key.keyboard.left.alt"),
-            binding("key.slrdungeons.power_exchange","key.keyboard.left.alt")],
+            binding("key.slrdungeons.power_exchange","key.keyboard.left.alt"),
+            binding("key.sprint","key.keyboard.left.control"),binding("key.parcool.FastRun","key.keyboard.left.control"),
+            binding("key.parcool.Enable","key.keyboard.p","CONTROL")],
             "overlaps":[{"first":"GAME","second":"GAME"}],"inGame":["GAME"],
             "modifierKeys":{"NONE":[],"SHIFT":["key.keyboard.left.shift","key.keyboard.right.shift"],
                             "CONTROL":["key.keyboard.left.control","key.keyboard.right.control"],
@@ -68,13 +62,17 @@ class NativeControlsEvidenceTests(unittest.TestCase):
                      "duplicate_inventory_restored":True,
                      "applied_saved_bindings":saved(applied),"undone_saved_bindings":saved(undone),
                      "restored_saved_bindings":saved(original),"screenshots":{}}
-        data=framebuffer_fixture()
         for name,scale,page,pages,rows in (("wide",1,0,1,4),("compact",2,0,2,2),("compact_page2",2,1,2,2)):
+            data,_=control_fixture(scale,rows)
             filename="phase2_controls_"+name+".png";(self.root/filename).write_bytes(data)
             self.report["screenshots"][name]={"file":filename,"sha256":hashlib.sha256(data).hexdigest(),
                 "gui_width":960//scale,"gui_height":540//scale,"gui_scale":scale,"page":page,"pages":pages,"visible_rows":rows,"fits":True}
         self.result={"phase2_controls":self.report,"phase2_appearance":{"key_mappings":[
             {"name":row["id"],"binding":row["chord"]["key"],"category":"key.categories.fixture"} for row in original["bindings"]]}}
+        data,measurement=appearance_fixture(scale=2)
+        (self.root/"phase2_appearance_panel.png").write_bytes(data)
+        self.result["phase2_appearance_panel"]={**measurement,"file":"phase2_appearance_panel.png",
+            "sha256":hashlib.sha256(data).hexdigest(),"title":"Hunters & Gates | Appearance"}
 
     def reject(self,mutate):
         result=copy.deepcopy(self.result);mutate(result["phase2_controls"])
@@ -83,6 +81,67 @@ class NativeControlsEvidenceTests(unittest.TestCase):
 
     def test_complete_synthetic_receipt(self):
         verify_controls(self.result,self.root)
+
+    def test_reject_blurred_custom_controls_with_valid_capture_hash(self):
+        data,_=control_fixture(1,4,blurred=("title",))
+        (self.root/"phase2_controls_wide.png").write_bytes(data)
+        self.report["screenshots"]["wide"]["sha256"]=hashlib.sha256(data).hexdigest()
+        with self.assertRaisesRegex(ValueError,"controls title text is blurred"):
+            verify_controls(self.result,self.root)
+
+    def test_reject_blurred_or_missing_native_appearance_panel(self):
+        result=copy.deepcopy(self.result);result.pop("phase2_appearance_panel")
+        with self.assertRaisesRegex(ValueError,"Appearance panel capture"):
+            verify_controls(result,self.root)
+        data,_=appearance_fixture(2,blurred=("active skin",))
+        (self.root/"phase2_appearance_panel.png").write_bytes(data)
+        self.result["phase2_appearance_panel"]["sha256"]=hashlib.sha256(data).hexdigest()
+        with self.assertRaisesRegex(ValueError,"appearance active skin text is blurred"):
+            verify_controls(self.result,self.root)
+
+    def append_suggestion(self,report,identifier,after):
+        source=next(row for row in report["original_snapshot"]["bindings"] if row["id"]==identifier)
+        report["review_changes"].append({"ids":[identifier],"label":identifier,"before":copy.deepcopy(source["chord"]),
+                                        "after":after,"reason":"Shares an actual native input"})
+        for stage in ("applied","after_personal_edit"):
+            update(report[stage+"_snapshot"],identifier,after)
+        report["applied_saved_bindings"]=saved(report["applied_snapshot"])
+        report["screenshots"]["wide"]["visible_rows"]=5
+        for name in ("compact","compact_page2"):
+            report["screenshots"][name]["pages"]=3
+
+    def add_mapping(self,result,row):
+        report=result["phase2_controls"]
+        for name,value in report.items():
+            if name.endswith("_snapshot"):value["bindings"].append(copy.deepcopy(row))
+        for stage in ("applied","undone","restored"):
+            report[stage+"_saved_bindings"]=saved(report[stage+"_snapshot"])
+        result["phase2_appearance"]["key_mappings"].append({"name":row["id"],"binding":row["chord"]["key"],"category":"key.categories.fixture"})
+
+    def test_ctrl_shortcut_can_move_for_same_primary_overlap_without_moving_run_carrier(self):
+        result=copy.deepcopy(self.result)
+        self.add_mapping(result,binding("key.socialInteractions","key.keyboard.p"))
+        self.append_suggestion(result["phase2_controls"],"key.parcool.Enable",{"key":"key.keyboard.home","modifier":"CONTROL"})
+        data,_=control_fixture(1,5)
+        (self.root/"phase2_controls_wide.png").write_bytes(data)
+        result["phase2_controls"]["screenshots"]["wide"]["sha256"]=hashlib.sha256(data).hexdigest()
+        verify_controls(result,self.root)
+        # The exception for the known running pair must not hide other carrier users.
+        self.add_mapping(result,binding("key.other.control","key.keyboard.left.control"))
+        with self.assertRaisesRegex(ValueError,"introduced a native key or modifier collision"):
+            verify_controls(result,self.root)
+
+    def test_reject_coherent_fast_run_relocation_from_modifier_carrier(self):
+        result=copy.deepcopy(self.result)
+        self.append_suggestion(result["phase2_controls"],"key.parcool.FastRun",{"key":"key.keyboard.home","modifier":"NONE"})
+        with self.assertRaisesRegex(ValueError,"Sprint / Fast Run"):
+            verify_controls(result,self.root)
+
+    def test_reject_enable_relocation_for_only_retained_run_carrier(self):
+        result=copy.deepcopy(self.result)
+        self.append_suggestion(result["phase2_controls"],"key.parcool.Enable",{"key":"key.keyboard.home","modifier":"CONTROL"})
+        with self.assertRaisesRegex(ValueError,"did not resolve an observed native input overlap"):
+            verify_controls(result,self.root)
 
     def test_reject_incomplete_duplicate_inventory_recovery(self):
         self.reject(lambda p:p.pop("duplicate_inventory_recovery"))

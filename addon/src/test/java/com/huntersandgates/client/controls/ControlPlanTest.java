@@ -47,6 +47,51 @@ final class ControlPlanTest {
                 binding("key.saveToolbarActivator","key.keyboard.c"),binding("key.sololeveling.ability_2","key.keyboard.c"));
         assertTrue(ControlPlan.suggest(original,free()).changes().isEmpty());
     }
+    private static ControlPlan.Snapshot nativeRunShortcut(ControlPlan.Binding... others){
+        var rows=new ArrayList<>(List.of(
+                binding("key.sprint","key.keyboard.left.control","NONE","IN_GAME"),
+                binding("key.parcool.FastRun","key.keyboard.left.control","NONE","UNIVERSAL"),
+                binding("key.parcool.Enable","key.keyboard.p","CONTROL","UNIVERSAL")));
+        rows.addAll(Arrays.asList(others));
+        return new ControlPlan.Snapshot(rows.stream().sorted(Comparator.comparing(ControlPlan.Binding::id)).toList(),
+                Set.of(ControlPlan.ContextPair.of("IN_GAME","IN_GAME"),ControlPlan.ContextPair.of("UNIVERSAL","UNIVERSAL"),
+                        ControlPlan.ContextPair.of("IN_GAME","UNIVERSAL")),Set.of("IN_GAME","UNIVERSAL"),
+                snapshot().modifierKeys());
+    }
+    @Test void nativeControlCarrierRetainsSharedSprintAndFastRun(){
+        var original=nativeRunShortcut();
+        // Keep the native diagnostic truthful; the planner deliberately retains
+        // this known carrier relationship instead of splitting the run action.
+        assertTrue(ControlPlan.collides(original,original.get("key.parcool.FastRun"),original.get("key.parcool.FastRun").chord(),
+                original.get("key.parcool.Enable"),original.get("key.parcool.Enable").chord()));
+        var review=ControlPlan.suggest(original,free());
+        assertTrue(review.changes().isEmpty());assertEquals(0,review.unresolved());
+    }
+    @Test void samePrimaryConflictMovesEnableShortcutAndPreservesBothRunChordsThroughUndo(){
+        var original=nativeRunShortcut(binding("key.socialInteractions","key.keyboard.p","NONE","UNIVERSAL"));
+        var review=ControlPlan.suggest(original,free());
+        assertEquals(1,review.changes().size());assertEquals(0,review.unresolved());
+        var change=review.changes().getFirst();
+        assertEquals(List.of("key.parcool.Enable"),change.ids());
+        assertEquals(new ControlPlan.Chord("key.keyboard.f6","CONTROL"),change.after());
+        assertDoesNotThrow(()->ControlPlan.validate(review,review.changes(),original));
+        var current=applied(review);
+        for(String id:List.of("key.sprint","key.parcool.FastRun"))assertEquals(original.get(id).chord(),current.get(id).chord());
+        var undo=ControlPlan.safeUndo(new ControlPlan.Receipt(original,review.changes()),current);
+        assertEquals(0,undo.skipped());assertEquals(1,undo.changes().size());
+        for(var reverted:undo.changes())for(String id:reverted.ids())current=with(current,id,reverted.after());
+        assertEquals(original,current);
+    }
+    @Test void retainedRunCarrierDoesNotExemptOtherShortcutsOrSamePrimaryActions(){
+        var ordinary=nativeRunShortcut(binding("key.other.shortcut","key.keyboard.o","CONTROL","UNIVERSAL"));
+        var review=ControlPlan.suggest(ordinary,free());
+        assertTrue(review.changes().isEmpty());assertTrue(review.unresolved()>0);
+        var primary=nativeRunShortcut(binding("key.sls.custom_action","key.keyboard.left.control","NONE","UNIVERSAL"));
+        var changes=ControlPlan.suggest(primary,free()).changes();
+        assertEquals(1,changes.size());assertEquals(List.of("key.sls.custom_action"),changes.getFirst().ids());
+        var split=with(nativeRunShortcut(),"key.parcool.FastRun",new ControlPlan.Chord("key.keyboard.left.alt","NONE"));
+        assertTrue(ControlPlan.suggest(split,free()).unresolved()>0);
+    }
     @Test void preservesActualModifierAndDistinguishesGuiContext(){
         var a=binding("key.parcool.openSetting","key.keyboard.p","CONTROL","GUI");
         var b=binding("key.parcool.Enable","key.keyboard.p","SHIFT","GUI");

@@ -59,11 +59,16 @@ import net.solocraft.entity.HunterEntity;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyTournamentGameTests {
+    // GameTestServer can advance hundreds of ticks before asynchronous chunk IO
+    // completes on hosted runners. Only preparation gets this larger budget;
+    // the real countdown and native combat observation windows stay unchanged.
+    private static final int PREPARATION_TIMEOUT_TICKS = 9_000;
+
     private NativeSocietyTournamentGameTests() {}
 
     // Each lifecycle owns a separate batch because restart tests intentionally exercise the
     // server-wide stop/load boundary. Other native Society fixtures must not be active then.
-    @GameTest(template = "empty", batch = "huntersgates_tournament_native_pair", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_native_pair", timeoutTicks = 12_000)
     public static void nativePairKnockoutKeepsLoserAliveAndProtectsBystanders(GameTestHelper helper) {
         var fixture = new Fixture(helper, 2);
         fixture.open(Kind.NATIONAL, false);
@@ -132,7 +137,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_native_ai", timeoutTicks = 800)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_native_ai", timeoutTicks = 12_000)
     public static void normalNativeAiDealsRealDamageToItsDrawnOpponent(GameTestHelper helper) {
         var fixture = new Fixture(helper, 2);
         fixture.open(Kind.TRAINING, false);
@@ -154,7 +159,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_player_hit", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_player_hit", timeoutTicks = 12_000)
     public static void playerKnockoutDoesNotBecomeAnAssaultOrDeathReward(GameTestHelper helper) {
         var fixture = new Fixture(helper, 1);
         fixture.open(Kind.TRAINING, true);
@@ -180,7 +185,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_surrender", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_surrender", timeoutTicks = 12_000)
     public static void surrenderUsesTheActiveBoutAndDoesNotRefillResources(GameTestHelper helper) {
         var fixture = new Fixture(helper, 1);
         fixture.open(Kind.NATIONAL, true);
@@ -207,7 +212,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_limiter", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_limiter", timeoutTicks = 12_000)
     public static void releasingLimiterDisqualifiesWithoutUncontestedAwards(GameTestHelper helper) {
         var fixture = new Fixture(helper, 1);
         fixture.open(Kind.NATIONAL, true);
@@ -227,7 +232,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_ring_out", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_ring_out", timeoutTicks = 12_000)
     public static void leavingThePhysicalRingRecordsTheObservedResult(GameTestHelper helper) {
         var fixture = new Fixture(helper, 2);
         fixture.open(Kind.NATIONAL, false);
@@ -243,7 +248,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_gear", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_gear", timeoutTicks = 12_000)
     public static void equipmentChangedAfterEntryIsCheckedAgainDuringTheBout(GameTestHelper helper) {
         var fixture = new Fixture(helper, 2);
         fixture.open(Kind.NATIONAL, false);
@@ -258,7 +263,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_restart", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_restart", timeoutTicks = 12_000)
     public static void restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants(GameTestHelper helper) {
         var fixture = new Fixture(helper, 2);
         fixture.open(Kind.NATIONAL, false);
@@ -290,7 +295,7 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_tournament_escrow", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "huntersgates_tournament_escrow", timeoutTicks = 12_000)
     public static void prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce(GameTestHelper helper) {
         var fixture = new Fixture(helper, 0);
         fixture.open(Kind.NATIONAL, false);
@@ -398,7 +403,7 @@ public final class NativeSocietyTournamentGameTests {
                 // section. Use the same physical preparation boundary as the population
                 // workload before native presence reconciliation can see these actors.
                 if (readyChunks() != arenaTickets.size()) {
-                    helper.assertTrue(helper.getTick() - preparationTick < 400,
+                    helper.assertTrue(helper.getTick() - preparationTick < PREPARATION_TIMEOUT_TICKS,
                             "The fixture arena becomes entity-ticking before actors are created: ready="
                                     + readyChunks() + "/" + arenaTickets.size());
                     helper.runAfterDelay(1, () -> prepareThen(continuation));

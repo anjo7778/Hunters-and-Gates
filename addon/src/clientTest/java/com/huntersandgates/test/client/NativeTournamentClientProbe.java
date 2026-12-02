@@ -103,9 +103,19 @@ public final class NativeTournamentClientProbe {
         evidence.put("pad", java.util.List.of(pad.getX(), pad.getY(), pad.getZ()));
         evidence.put("wallet_before", wallet);
         require(!player.isCreative() && !player.isSpectator() && player.isAlive(), "Tournament fixture must remain a living survival Hunter");
+        evidence.put("carried_native_effects", player.getActiveEffects().stream().map(Object::toString).toList());
+    }
+
+    public static boolean priorCombatEffectsExpired(ServerPlayer player) {
+        // The preceding real NPC squad may have applied a short native Strength
+        // buff. Let that effect finish normally; tournament admission must retain
+        // its real prohibition against carrying a precast combat effect inside.
         String issue = TournamentSuppression.equipmentIssue(player, Rank.E);
+        if (issue.equals("Wait for active potions and power effects to end before entering a tournament.")) return false;
         require(issue.isEmpty(), "Tournament fixture preflight rejected: " + issue + "; effects=" + player.getActiveEffects());
         evidence.put("entry_preflight", true);
+        evidence.put("prior_native_effects_expired", true);
+        return true;
     }
 
     public static void arenaBuilt(ServerPlayer player) {

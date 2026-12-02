@@ -745,6 +745,7 @@ public final class RenderedClientSmoke {
         serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
         screenCapture("society_association");
         serverAction("prepare disposable tournament UI arena pad", NativeTournamentClientProbe::prepare);
+        serverAwait("prior native combat effects expire before tournament entry", NativeTournamentClientProbe::priorCombatEffectsExpired);
         societyPage(SocietyView.Page.TOURNAMENTS);
         action("name tournament arena through native edit box", () -> editWidget("Amount or selection").setValue("Client Circuit"));
         action("scroll to tournament organizer controls", () -> scrollSocietyRow("tournament_setup"));

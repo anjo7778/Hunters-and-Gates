@@ -80,7 +80,7 @@ public final class EquipmentMarketValue {
         Map.entry("huntersgates:voidsteel_saber_tempered_blade",new Profile(Grade.EX,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:primordium_greatblade_blade",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:primordium_greatblade_tempered_blade",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
-        Map.entry("huntersgates:aegis_frame",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.COMPONENT)),
+        Map.entry("huntersgates:aegis_frame",new Profile(Grade.X,Rarity.MYTHICAL,Kind.COMPONENT)),
         Map.entry("huntersgates:precision_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
         Map.entry("huntersgates:protection_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
         Map.entry("huntersgates:swiftness_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE))

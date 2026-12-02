@@ -49,7 +49,7 @@ final class NativeHistoryClientProbe {
         // These are deliberately labeled test-only publications, not claims of played raids.
         for (int i=0;i<18;i++) {
             UUID source = UUID.randomUUID();
-            require(civic.publish(source,CivicState.Topic.DISCOVERY,p.getUUID(),own.country(),cycle,
+            require(civic.publish(source,CivicState.Topic.REASSESSMENT,p.getUUID(),own.country(),cycle,
                     "Disposable archive UI fixture",i%2==0), "Fixture publication rejected");
             REPORTS.add(CivicChronicleSource.reportId(source));
         }
@@ -102,7 +102,7 @@ final class NativeHistoryClientProbe {
         var h = NativeChronicleRuntime.configured(p.server).orElseThrow();
         boolean match = scoutRoot != null &&
                 StoryObjectives.status(h,p.getUUID(),scoutRoot,StoryObjectives.Type.SCOUT)==expected;
-        if (match && expected==StoryObjectives.Status.ACCEPTED) evidence.put("scout_accept_packet",true);
+        if (match && expected==StoryObjectives.Status.ACCEPTED) evidence.put("scout_accept_command",true);
         if (match && expected==StoryObjectives.Status.COMPLETED) evidence.put("scout_real_survey",true);
         return match;
     }
@@ -117,6 +117,32 @@ final class NativeHistoryClientProbe {
                 "Public history shrank across actual reopen");
         require(scoutStatus(p,StoryObjectives.Status.COMPLETED), "Private scout completion missing after actual world reopen");
         evidence.put("save_rejoin_verified", true);
+    }
+
+    static void enable(ServerPlayer p) {
+        command(p,"hunterhistory enable_existing established");
+        require(configured(p), "History initialization did not persist");
+    }
+
+    static void acceptScout(ServerPlayer p) {
+        command(p,"hunterstory field accept scout " + NativeSocietyMonsterClientProbe.incidentId() + " " + scoutEpisode);
+        require(scoutStatus(p,StoryObjectives.Status.ACCEPTED), "Native scout acceptance was not recorded");
+    }
+
+    static void surveyScout(ServerPlayer p) {
+        command(p,"hunterstory field survey scout " + NativeSocietyMonsterClientProbe.incidentId() + " " + scoutEpisode);
+        require(scoutStatus(p,StoryObjectives.Status.COMPLETED), "Real loaded native escapee was not surveyed");
+    }
+
+    static void open(ServerPlayer p) { command(p,"hunterhistory open"); }
+
+    private static void command(ServerPlayer p,String value) {
+        try {
+            require(p.server.getCommands().getDispatcher().execute(value,p.createCommandSourceStack()) == 1,
+                    "Native history command rejected: " + value);
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
+            throw new IllegalStateException("Native history command failed: " + value,failure);
+        }
     }
 
     static int publicFloor() { return publicFloor; }

@@ -24,9 +24,30 @@ public final class UniqueAegisGameTests {
             owner.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(frame));
             receiver.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(frame));
             frame.use(helper.getLevel(),owner,InteractionHand.MAIN_HAND);
+            helper.assertTrue(!ledger.discovered()&&owner.getMainHandItem().is(frame),
+                "Manufacturing a shell alone never creates an exceptional item");
+            owner.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(ArtifactContent.AEGIS_CORE.get()));
+            frame.use(helper.getLevel(),owner,InteractionHand.MAIN_HAND);
+            helper.assertTrue(!ledger.discovered()&&owner.getMainHandItem().is(frame)
+                &&owner.getOffhandItem().is(ArtifactContent.AEGIS_CORE.get()),"Unstamped core does not authenticate");
+            // The receipt fixture exercises restoration and ownership, not natural God loot.
+            var authentic=AegisGameTestDiscoveryFixture.seed(owner);
+            var found=ledger.discovery().orElseThrow();
+            var foundSaved=ledger.save(new CompoundTag(),helper.getLevel().registryAccess());
+            var foundLoaded=UniqueAegisLedger.load(foundSaved,helper.getLevel().registryAccess());
+            helper.assertTrue(foundLoaded.discovery().filter(found::equals).isPresent()&&!foundLoaded.issued()
+                &&NativeAegisDiscovery.authentic(foundLoaded.discovery().orElseThrow(),owner.getUUID(),authentic)
+                &&!NativeAegisDiscovery.authentic(found,receiver.getUUID(),authentic),"Unrestored discovery persists and belongs to original finder");
+            receiver.setItemInHand(InteractionHand.OFF_HAND,authentic.copy());
+            frame.use(helper.getLevel(),receiver,InteractionHand.MAIN_HAND);
+            helper.assertTrue(!ledger.issued()&&receiver.getMainHandItem().is(frame)
+                &&ItemStack.matches(receiver.getOffhandItem(),authentic),"Foreign copied discovered core cannot restore");
+            owner.setItemInHand(InteractionHand.OFF_HAND,authentic.copy());
+            frame.use(helper.getLevel(),owner,InteractionHand.MAIN_HAND);
             var minted=owner.getMainHandItem().copy();var first=ledger.current().orElseThrow();
-            helper.assertTrue(minted.is(ArtifactContent.ETERNAL_AEGIS.get())&&UniqueAegisService.authorized(first,owner.getUUID(),minted),
-                "Real precursor replaced by the one issued world identity");
+            helper.assertTrue(minted.is(ArtifactContent.ETERNAL_AEGIS.get())&&UniqueAegisService.authorized(first,owner.getUUID(),minted)
+                &&first.identity().equals(found.identity())&&owner.getOffhandItem().isEmpty(),
+                "Actual shell and authentic core consumed to restore exactly the discovered lineage");
             frame.use(helper.getLevel(),receiver,InteractionHand.MAIN_HAND);
             helper.assertTrue(receiver.getMainHandItem().is(frame)&&ledger.current().filter(first::equals).isPresent(),"Second actual precursor cannot mint another");
             outsider.setItemInHand(InteractionHand.MAIN_HAND,minted.copy());
@@ -61,12 +82,21 @@ public final class UniqueAegisGameTests {
             var stack=ItemStack.parse(helper.getLevel().registryAccess(),received.save(helper.getLevel().registryAccess())).orElseThrow();
             helper.assertTrue(loaded.issued()&&loaded.current().filter(transferred::equals).isPresent()
                 &&UniqueAegisService.authorized(loaded.current().orElseThrow(),receiver.getUUID(),stack),"Real serialized ledger and item agree");
+            var legacy=saved.copy();legacy.putInt("schema",1);legacy.remove("discovery");
+            var migrated=UniqueAegisLedger.load(legacy,helper.getLevel().registryAccess());
+            helper.assertTrue(migrated.healthy()&&migrated.issued()&&migrated.discovery().isEmpty()
+                &&migrated.current().filter(transferred::equals).isPresent(),
+                "Already-issued legacy relics retain exact ownership without invented history");
+            var brokenDiscovery=saved.copy();brokenDiscovery.getCompound("discovery").putUUID("identity",java.util.UUID.randomUUID());
+            helper.assertTrue(!UniqueAegisLedger.load(brokenDiscovery,helper.getLevel().registryAccess()).healthy(),
+                "Mismatched restored discovery and active claim fail closed");
             var malformed=saved.copy();malformed.remove("claim");
             var blocked=UniqueAegisLedger.load(malformed,helper.getLevel().registryAccess());
             helper.assertTrue(!blocked.healthy()&&blocked.issued()&&blocked.current().isEmpty()
                 &&blocked.save(new CompoundTag(),helper.getLevel().registryAccess()).equals(malformed),"Malformed saved ownership fails closed and remains preserved");
-            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("huntersgates:eternal_aegis")).isEmpty(),
-                "Active world-unique item has no repeatable recipe");
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("huntersgates:eternal_aegis")).isEmpty()
+                &&helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("huntersgates:aegis_core")).isEmpty(),
+                "Active world-unique item and authentic core have no repeatable recipes");
         }
         helper.succeed();
     }

@@ -457,6 +457,97 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void rankedAppraisalUsesActualNativeCrystalPricesAndSavedItemState(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var rawPrices=new java.util.HashMap<String,Long>();
+            for(String grade:List.of("e","d","c","b","a","s")){
+                var crystal=new ItemStack(registry.get(ResourceLocation.parse("sololeveling:mana_crystal_"+grade)));
+                helper.assertTrue(!crystal.isEmpty(),"Actual native crystal must exist: "+grade);
+                long price=com.nexshey.huntersociety.market.HunterMarketManager.resaleValue(crystal,f.data.hunterMarketState());
+                helper.assertTrue(price>0,"Native crystal has a positive existing resale value: "+grade+"/"+price);
+                rawPrices.put(grade,price);
+                helper.assertTrue(CommerceService.marketValue(crystal,f.data)==Math.min(price,CommerceState.MAX_PRICE),
+                    "Existing crystal pricing is not replaced");
+                com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_NATIVE_CRYSTAL_PRICE grade={} resale={}",grade,price);
+            }
+            var ids=new java.util.ArrayList<String>(com.huntersandgates.equipment.EquipmentMarketValue.components().keySet());
+            for(var profile:com.huntersandgates.equipment.GearProfiles.all())ids.add(profile.id());
+            for(String id:ids){
+                var item=new ItemStack(registry.get(ResourceLocation.parse(id)));
+                helper.assertTrue(!item.isEmpty(),"Appraisal profile refers to actual registered stack: "+id);
+                var profile=com.huntersandgates.equipment.EquipmentMarketValue.profile(item).orElseThrow();
+                long price=CommerceService.marketValue(item,f.data);
+                helper.assertTrue(profile.unique()?price==0:price>0&&price<=CommerceState.MAX_PRICE,
+                    "Reviewed item has bounded appraisal or explicit unique trade denial: "+id);
+            }
+            var sword=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:argentite_sword")));
+            long plain=CommerceService.marketValue(sword,f.data);
+            var profile=com.huntersandgates.equipment.EquipmentMarketValue.profile(sword).orElseThrow();
+            helper.assertTrue(plain==com.huntersandgates.equipment.EquipmentPriceRules.value(profile,rawPrices.get("d"),1,0,0,false,10000,false),
+                "Exact real grade anchor and native quote");
+            var worn=sword.copy();worn.setDamageValue(worn.getMaxDamage()/2);
+            helper.assertTrue(CommerceService.marketValue(worn,f.data)<plain,"Wear reduces the reviewed item's value");
+            var enhanced=sword.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA,enhanced,tag->{
+                tag.putInt(com.huntersandgates.equipment.EquipmentReinforcement.LEVEL_KEY,3);
+                tag.putInt(com.huntersandgates.equipment.EquipmentReinforcement.EVOLUTION_KEY,1);
+                tag.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"precision");
+            });
+            long premium=CommerceService.marketValue(enhanced,f.data);
+            helper.assertTrue(premium>plain&&CommerceService.marketValue(ItemStack.parseOptional(f.server.registryAccess(),
+                (CompoundTag)enhanced.save(f.server.registryAccess())),f.data)==premium,"Actual saved enhancements retain their premium");
+            var cloak=new ItemStack(com.huntersandgates.equipment.ArtifactContent.PHANTOM_CLOAK.get());
+            long fresh=CommerceService.marketValue(cloak,f.data);
+            CustomData.update(DataComponents.CUSTOM_DATA,cloak,tag->tag.putInt(com.huntersandgates.equipment.PhantomCloakItem.SPENT,3));
+            helper.assertTrue(CommerceService.marketValue(cloak,f.data)>0&&CommerceService.marketValue(cloak,f.data)<fresh,
+                "Finite artifact's remaining charges determine its value");
+            CustomData.update(DataComponents.CUSTOM_DATA,enhanced,tag->tag.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"unknown"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,enhanced);
+            helper.assertTrue(CommerceService.marketValue(enhanced,f.data)==0
+                &&!CommerceService.openAuction(seller.player,f.data,f.state,1,1).ok()
+                &&ItemStack.matches(enhanced,seller.player.getMainHandItem()),
+                "Malformed enhancements cannot receive an auction appraisal or enter escrow");
+            var aegis=new ItemStack(com.huntersandgates.equipment.ArtifactContent.ETERNAL_AEGIS.get());
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,aegis);
+            helper.assertTrue(!CommerceService.openAuction(seller.player,f.data,f.state,1,1).ok()
+                &&ItemStack.matches(aegis,seller.player.getMainHandItem()),"World-unique relics cannot bypass their ownership ledger");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void incompatibleXWeaponIsRelistedByNpcAtActualAppraisedReserve(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
+            seller.state().golds=1000;
+            var mage=f.hunter("Incompatible equipment owner",1000,"Mage");
+            var greatblade=new ItemStack(com.huntersandgates.equipment.EndgameMaterialContent.PRIMORDIUM_GREATBLADE.get());
+            long appraisal=CommerceService.marketValue(greatblade,f.data);
+            helper.assertTrue(appraisal>0&&appraisal<=CommerceState.MAX_PRICE,"Real X-grade appraisal");
+            var lot=f.sellToNpc(seller,mage,greatblade);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(mage.hunterId))&&!lot.equipped
+                &&mage.marketGold==980&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
+                "NPC owns exact incompatible gear after real funded sale");
+            for(int i=0;i<4&&lot.status!=CommerceState.LotStatus.AUCTION;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+7,1);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==appraisal
+                &&!lot.equipped&&ItemStack.matches(greatblade,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                "Existing autonomous resale uses real X-grade appraisal rather than equipping unsuitable gear");
+            var buyer=f.hunter("Funded exceptional equipment buyer",appraisal+100);
+            helper.assertTrue(!CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,appraisal-1).ok()
+                &&buyer.marketGold==appraisal+100,"Unfunded or below-reserve bid has no side effect");
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,appraisal).ok()
+                &&buyer.marketGold==100,"Actual buyer prepays the entire appraised reserve");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+10,1);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))&&mage.marketGold==980+appraisal
+                &&ItemStack.matches(greatblade,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                &&PlayerGuildFunds.balance(seller.player)+mage.marketGold+buyer.marketGold==2100+appraisal,
+                "High-grade resale transfers original stack and conserved native funds");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));
@@ -477,8 +568,9 @@ public final class NativeSocietyCommerceGameTests {
             carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);state=SocietyServices.state(server).commerce();
             SocietyServices.state(server).life().settings(false,true);cycle=Math.max(0,data.getSimulationCycle());
         }
-        SocietyHunterProfile hunter(String name,long gold) {
-            var hunter=new SocietyHunterProfile(UUID.randomUUID(),null,name,"E","Fighter");hunter.level=1;hunter.potential=50;
+        SocietyHunterProfile hunter(String name,long gold) {return hunter(name,gold,"Fighter");}
+        SocietyHunterProfile hunter(String name,long gold,String role) {
+            var hunter=new SocietyHunterProfile(UUID.randomUUID(),null,name,"E",role);hunter.level=1;hunter.potential=50;
             hunter.awakeningPower=100;hunter.powerCeiling=500;hunter.marketGold=gold;hunter.markIndependent();HunterProgressionRules.recalculatePower(hunter);
             data.putHunterProfile(hunter);profiles.add(hunter);
             var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);

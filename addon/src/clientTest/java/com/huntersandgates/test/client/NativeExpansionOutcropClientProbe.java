@@ -28,6 +28,8 @@ final class NativeExpansionOutcropClientProbe {
     private static final Map<String,BlockPos> GATE_POSITIONS=Map.of(
         "SS",new BlockPos(8,81,8),"NATIONAL",new BlockPos(-8,81,24),"GOD",new BlockPos(8,81,40));
     private static Fixture active;
+    private static long requestAt,lastProgressTick;
+    private static String lastProgress="";
     private static Exit pendingExit;
     private record Exit(Fixture fixture,Map<String,Object> row,long deadline){}
     private static volatile List<Map<String,Object>> evidence=List.of();
@@ -90,24 +92,69 @@ final class NativeExpansionOutcropClientProbe {
             active=new Fixture(pilot,home,player.position(),player.getYRot(),player.getXRot(),player.getMainHandItem().copy(),
                 gate,unbind,isBound,raid,GateDepositLedger.get(server).size(),Set.copyOf(previous),home.getGameTime()+1200);
             player.connection.teleport(gatePos.getX()+.5,gatePos.getY(),gatePos.getZ()-1.5,0,0);
-            // Actual native Society confirmation then its public Solo action.
-            // The original SLR generator wrapper must run on its own.
-            raid.request(player,gate,pilot.threat(),nativeRank,rankClass);
-            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_REQUEST rank={} gate={} generated={} bound={}",rank,gate.getUUID(),
-                DatapackDungeonGateHandler.isGenerated(gate),isBound.invoke(null,player));
+            // Allow the player's actual client movement and server ticks to
+            // settle before asking the native gate to accept a raid.
+            requestAt=home.getGameTime()+10;lastProgressTick=-1;lastProgress="";
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_GATE_OPEN rank={} gate={}",rank,gate.getUUID());
         }catch(ReflectiveOperationException|RuntimeException|Error failure){
             if(active!=null){try{abort(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}}
             else if(raid!=null)raid.restore(player);
             throw new IllegalStateException("Pinned native admission API",failure);
         }
     }
+    static boolean awaitPrompt(ServerPlayer player){
+        var f=Objects.requireNonNull(active,"Native upper entry fixture");
+        try{
+            check(f.home().getGameTime()<=f.deadline(),"Timed out reaching upper gate");
+            check(player.serverLevel()==f.home()&&!f.gate().isRemoved(),"Fresh native gate and player remain in the source level");
+            if(f.home().getGameTime()<requestAt||player.distanceToSqr(f.gate())>16)return false;
+            var rankClass=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
+            var nativeRank=rankClass.getMethod("fromNumeric",int.class).invoke(null,f.pilot().threat());
+            f.raid().prompt(player,f.gate(),f.pilot().threat(),nativeRank,rankClass);
+            requestAt=f.home().getGameTime()+5;
+            return true;
+        }catch(ReflectiveOperationException|RuntimeException|Error failure){
+            try{abort(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}
+            throw new IllegalStateException("Actual upper gate prompt",failure);
+        }
+    }
+    static boolean awaitConfirmation(ServerPlayer player){
+        var f=Objects.requireNonNull(active,"Native upper entry fixture");
+        try{
+            check(f.home().getGameTime()<=f.deadline(),"Timed out confirming upper gate");
+            check(player.serverLevel()==f.home()&&!f.gate().isRemoved(),"Original native gate remains available");
+            if(f.home().getGameTime()<requestAt||player.distanceToSqr(f.gate())>16)return false;
+            f.raid().confirm(player,f.gate(),f.pilot().threat());
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_REQUEST rank={} gate={} generated={} generating={} bound={}",
+                f.pilot().rank(),f.gate().getUUID(),DatapackDungeonGateHandler.isGenerated(f.gate()),
+                f.gate().getPersistentData().getBoolean("slr_datapack_gate_generating"),f.isBound().invoke(null,player));
+            return true;
+        }catch(ReflectiveOperationException|RuntimeException|Error failure){
+            try{abort(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}
+            throw new IllegalStateException("Actual upper gate confirmation",failure);
+        }
+    }
+    private static String entryProgress(ServerPlayer player,Fixture f){
+        var progress=com.nexshey.huntersociety.compat.DungeonExpansionCompatibility.entryProgress(player,f.gate());
+        String summary="state="+progress.state()+" generating="+progress.generating()
+            +" generated="+progress.generated()+" instance="+progress.instanceId()
+            +" playerBound="+progress.playerBoundToInstance()+" raidActive="+NativeUpperRaidFixture.hasRaid(player)
+            +" raidEntered="+NativeUpperRaidFixture.confirmed(player,f.gate())+" feedback="+progress.feedback();
+        long now=f.home().getGameTime();
+        if(!summary.equals(lastProgress)||lastProgressTick<0||now-lastProgressTick>=100){
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_PROGRESS rank={} tick={} {}",f.pilot().rank(),now,summary);
+            lastProgress=summary;lastProgressTick=now;
+        }
+        return summary;
+    }
     static boolean awaitAndMine(ServerPlayer player){
         var f=Objects.requireNonNull(active,"Native upper entry fixture");
         try{
+            String progress=entryProgress(player,f);
             check(f.home().getGameTime()<=f.deadline(),"Native gate entry timed out: "+f.pilot().rank()
-                +" generated="+DatapackDungeonGateHandler.isGenerated(f.gate())
-                +" dimension="+player.serverLevel().dimension().location()
+                +" "+progress+" dimension="+player.serverLevel().dimension().location()
                 +" binding="+player.getPersistentData().getString("slr_dungeon_instance"));
+            check(NativeUpperRaidFixture.hasRaid(player),"Native Society rejected or retired pending entry: "+progress);
             if(player.serverLevel()==f.home()||!DatapackDungeonGateHandler.isGenerated(f.gate())
                 ||!NativeUpperRaidFixture.confirmed(player,f.gate()))return false;
             var level=player.serverLevel();

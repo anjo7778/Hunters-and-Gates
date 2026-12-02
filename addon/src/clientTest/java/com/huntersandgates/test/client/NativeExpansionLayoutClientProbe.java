@@ -116,6 +116,21 @@ public final class NativeExpansionLayoutClientProbe {
                         "Native preview uses bounded rooms and connections");
                     for(var room:rooms)roomGeometry.add(geometry(room));
                     oreFaces=ExpansionOreFaceTemplateProbe.run(target,roomGeometry);
+                    // Separate template-local capacity diagnostics, independent
+                    // of whether the donor's asynchronous admission completes.
+                    int capacity=0;
+                    for(var room:roomGeometry){
+                        if(!"normal".equals(room.get("role")))continue;
+                        var structure=ResourceLocation.parse(room.get("structureId"));
+                        var snapshot=com.huntersandgates.equipment.NativeUpperRoomTemplates.read(target,pilot.dungeon(),structure).orElse(null);
+                        int count=snapshot==null?0:com.huntersandgates.equipment.UpperOreOutcropPlan.survey(
+                            snapshot.size(),snapshot.blocks(),snapshot.exclusions(),requestedSeed,n->true).size();
+                        capacity+=count;
+                        LogUtils.getLogger().info("HG_PHASE6_UPPER_TEMPLATE_CAPACITY rank={} structure={} supported={} candidates={}",
+                            pilot.rank(),structure,snapshot!=null,count);
+                    }
+                    LogUtils.getLogger().info("HG_PHASE6_UPPER_TEMPLATE_TOTAL rank={} candidates={} quota={}",
+                        pilot.rank(),capacity,com.huntersandgates.equipment.GateDepositPlan.count(pilot.threat()));
                     for(var row:oreFaces)LogUtils.getLogger().info("HG_PHASE6_EXPANSION_ORE_FACES rank={} definition={} template={} size={} status={} candidates={}",
                         pilot.rank(),row.get("definition"),row.get("template"),row.get("size"),row.get("status"),row.get("candidate_count"));
                     check(!DatapackDungeonGateHandler.isGenerated(gate),"Preview cannot mark the gate generated");

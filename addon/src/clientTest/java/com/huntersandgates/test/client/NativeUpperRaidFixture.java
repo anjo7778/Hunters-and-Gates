@@ -55,7 +55,7 @@ final class NativeUpperRaidFixture {
             fixture.restore(player);throw failure;
         }
     }
-    void request(ServerPlayer player,DatapackGateEntity gate,int threat,Object rank,Class<?> rankClass)throws ReflectiveOperationException{
+    void prompt(ServerPlayer player,DatapackGateEntity gate,int threat,Object rank,Class<?> rankClass)throws ReflectiveOperationException{
         check(!hasRaid(player)&&!DatapackDungeonGateHandler.isGenerated(gate),"Fresh actual native gate and no Society raid");
         var access=Class.forName("fr.saruki.slrdungeons.dungeon.access.RankAccess");
         var refusal=access.getMethod("check",ServerPlayer.class,rankClass,net.minecraft.world.entity.Entity.class)
@@ -75,6 +75,9 @@ final class NativeUpperRaidFixture {
         DatapackDungeonGateHandler.enter(player,gate);
         check(!DatapackDungeonGateHandler.isGenerated(gate)&&!hasRaid(player),
             "Opening the Society prompt must not generate or commit entry");
+    }
+    void confirm(ServerPlayer player,DatapackGateEntity gate,int threat){
+        check(!hasRaid(player)&&!DatapackDungeonGateHandler.isGenerated(gate),"Original native confirmation is still pending");
         GateEntryManager.handleAction(player,gate.getUUID().toString(),"solo");
         check(hasRaid(player)&&player.getPersistentData().getUUID("hs_active_gate").equals(gate.getUUID())
             &&player.getPersistentData().getInt("hs_active_gate_rank")==threat,

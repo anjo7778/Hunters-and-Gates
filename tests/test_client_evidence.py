@@ -212,7 +212,7 @@ class ClientEvidenceTests(unittest.TestCase):
              "actual_return_portal":False,"save_rejoin":False,"native_binding_cleared":True,"society_raid_finished":True}
             for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
         self.result["checks"] += ["upper native "+rank+" "+step for rank in client.UPPER_OUTCROP_QUOTAS
-            for step in ("begin gate entry","automatic outcrops and survival extraction","Society raid cleanup")]
+            for step in ("begin gate entry","native Society prompt","native Solo confirmation","automatic outcrops and survival extraction","Society raid cleanup")]
         self.result["phase6_live_ore_trial"] = {"native_generator": True, "live_native_waves": 2,
             "normal_deaths": 2, "boss_deaths": 1, "slime_materials": 2, "orc_materials": 1,
             "actual_player_block_break": True, "native_completed": True, "native_return_portal": True,

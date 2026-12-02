@@ -621,6 +621,16 @@ public final class RenderedClientSmoke {
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
+        // Native entry is an asynchronous donor transaction. Run it in the
+        // original integrated session, before the deliberate save/reopen and
+        // the later direct-generation D-S acquisition fixtures.
+        for(String rank:List.of("SS","NATIONAL","GOD")){
+            serverAction("upper native "+rank+" begin gate entry",p->NativeExpansionOutcropClientProbe.begin(p,rank));
+            serverAwait("upper native "+rank+" native Society prompt",NativeExpansionOutcropClientProbe::awaitPrompt);
+            serverAwait("upper native "+rank+" native Solo confirmation",NativeExpansionOutcropClientProbe::awaitConfirmation);
+            serverAwait("upper native "+rank+" automatic outcrops and survival extraction",NativeExpansionOutcropClientProbe::awaitAndMine);
+            serverAwait("upper native "+rank+" Society raid cleanup",NativeExpansionOutcropClientProbe::awaitRaidCleanup);
+        }
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -696,11 +706,6 @@ public final class RenderedClientSmoke {
             serverAction("ranked live "+rank+" survival mining and normal deaths", NativeOreTrialLiveProbe::mineAndDefeatNormals);
             serverAwait("ranked live "+rank+" native terminal boss", NativeOreTrialLiveProbe::awaitBoss);
             serverAwait("ranked live "+rank+" completion and return portal", NativeOreTrialLiveProbe::finishWhenPortalReady);
-        }
-        for(String rank:List.of("SS","NATIONAL","GOD")){
-            serverAction("upper native "+rank+" begin gate entry",p->NativeExpansionOutcropClientProbe.begin(p,rank));
-            serverAwait("upper native "+rank+" automatic outcrops and survival extraction",NativeExpansionOutcropClientProbe::awaitAndMine);
-            serverAwait("upper native "+rank+" Society raid cleanup",NativeExpansionOutcropClientProbe::awaitRaidCleanup);
         }
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,

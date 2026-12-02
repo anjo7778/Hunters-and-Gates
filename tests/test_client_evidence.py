@@ -247,7 +247,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "aegis_unequipped_denied":True,"aegis_world_cooldown_denied":True,
             "aegis_cooldown_ticks":3600,"back_slots":1,"cloak_charges_after":3,"cloak_cooldown_ticks":1800,
             "cloak_equipped_activation":True,"cloak_slot_validation":True,"cloak_hand_copy_denied":True,"cloak_unequipped_denied":True,
-            "aegis_frame_only_denied":True,"aegis_core_consumed":True,"aegis_discovery_fixture":True,"aegis_live_discovery":False,"actual_reconnect":False}
+            "aegis_frame_only_denied":True,"aegis_core_consumed":True,"aegis_discovery_fixture":True,"aegis_live_discovery":False,"actual_reconnect":False,
+            "mana_heart_equipped_activation":True,"mana_heart_slot_validation":True,"mana_heart_full_denied":True,
+            "mana_heart_unequipped_denied":True,"mana_heart_hand_copy_denied":True,
+            "mana_heart_charges_after":4,"mana_heart_cooldown_ticks":2400}
         self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
@@ -507,7 +510,10 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("back_slots",0),("cloak_charges_after",4),("cloak_cooldown_ticks",0),
                           ("cloak_equipped_activation",False),("cloak_slot_validation",False),("cloak_hand_copy_denied",False),("cloak_unequipped_denied",False),
                           ("aegis_frame_only_denied",False),("aegis_core_consumed",False),
-                          ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True)):
+                          ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True),
+                          ("mana_heart_equipped_activation",False),("mana_heart_slot_validation",False),("mana_heart_full_denied",False),
+                          ("mana_heart_unequipped_denied",False),("mana_heart_hand_copy_denied",False),
+                          ("mana_heart_charges_after",5),("mana_heart_cooldown_ticks",0)):
             self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
                 client.verify(self.evidence,"abc123")

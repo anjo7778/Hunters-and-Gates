@@ -34,6 +34,16 @@ class ArtifactManufacturingTests(unittest.TestCase):
         self.assertEqual(fallback["neoforge:conditions"],[{"type":"neoforge:not","value":{"type":"neoforge:mod_loaded","modid":"slrforge"}}])
         self.assertCountEqual([fallback["key"][c]["item"] for line in fallback["pattern"] for c in line if c!=" "],cloak["raw_inputs"])
         self.assertEqual(load_recipe(cloak["recipe"])["result"],fallback["result"])
+        heart=routes["huntersgates:mana_heart"]
+        self.assertCountEqual(heart["raw_inputs"],["huntersgates:aetherium_ingot"]*2+
+            ["huntersgates:abyssium_ingot"]*2+["sololeveling:mana_crystal_s"])
+        self.assertEqual(expand_route(heart,stages),(1280,1280))
+        self.assertEqual(heart["stages"],["huntersgates:forgeworks/mana_crystal_ss","huntersgates:forgeworks/mana_heart"])
+        fallback=load_recipe(heart["output"])
+        self.assertCountEqual([item["item"] for item in fallback["ingredients"]],
+            ["huntersgates:aetherium_ingot"]*2+["huntersgates:mana_crystal_ss"])
+        self.assertEqual(fallback["neoforge:conditions"],[{"type":"neoforge:not","value":{"type":"neoforge:mod_loaded","modid":"slrforge"}}])
+        self.assertEqual(load_recipe(heart["recipe"])["result"],fallback["result"])
         self.assertFalse((DATA/"recipe/divine_alloy.json").exists())
         self.assertFalse(catalog["gate_rewards_enabled"])
         self.assertTrue(catalog["unique_ownership_enabled"])

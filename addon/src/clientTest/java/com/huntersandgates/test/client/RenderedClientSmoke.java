@@ -405,14 +405,34 @@ public final class RenderedClientSmoke {
         serverAwait("Agony mapped animation executed on actual server",Phase2AppearanceProbe::serverCombo);
         waitFor("Agony mapped animation rendered with shaped torso",()->Phase2AppearanceProbe.clientCombo(mc));
         action("capture native Agony attack pose",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony"));
+        for(int chainStep=1;chainStep<4;chainStep++){
+            final int step=chainStep+1;
+            waitFor("Agony client ready for native chain "+step,()->Phase2AppearanceProbe.nextComboReady(mc,"agony"));
+            serverAwait("Agony server ready for native chain "+step,Phase2AppearanceProbe::nextComboReadyServer);
+            action("request native Agony chain "+step,()->Phase2AppearanceProbe.nextCombo(mc,"agony"));
+            serverAwait("Agony native chain "+step+" actual server animation",Phase2AppearanceProbe::serverCombo);
+            waitFor("Agony native chain "+step+" rendered native weighted mesh",()->Phase2AppearanceProbe.clientCombo(mc));
+        }
+        action("capture native Agony final chain",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony_chain"));
         waitFor("recover from native Agony combo",()->Phase2AppearanceProbe.recovered(mc));
+        action("audit native Agony innate slot and cost mapping",()->Phase2AppearanceProbe.recordInnateMapping(mc,"agony"));
         serverAction("equip actual WoM Moonless",p->Phase2AppearanceProbe.equipNativeWeapon(p,"moonless"));
         waitFor("Moonless native weapon and attack state synchronized",()->Phase2AppearanceProbe.nativeWeaponReady(mc,"moonless"));
         action("request native Moonless combo through real client skill API",()->Phase2AppearanceProbe.castCombo(mc,"moonless"));
         serverAwait("Moonless mapped animation executed on actual server",Phase2AppearanceProbe::serverCombo);
         waitFor("Moonless mapped animation rendered with shaped torso",()->Phase2AppearanceProbe.clientCombo(mc));
         action("capture native Moonless attack pose",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless"));
+        for(int chainStep=1;chainStep<3;chainStep++){
+            final int step=chainStep+1;
+            waitFor("Moonless client ready for native chain "+step,()->Phase2AppearanceProbe.nextComboReady(mc,"moonless"));
+            serverAwait("Moonless server ready for native chain "+step,Phase2AppearanceProbe::nextComboReadyServer);
+            action("request native Moonless chain "+step,()->Phase2AppearanceProbe.nextCombo(mc,"moonless"));
+            serverAwait("Moonless native chain "+step+" actual server animation",Phase2AppearanceProbe::serverCombo);
+            waitFor("Moonless native chain "+step+" rendered native weighted mesh",()->Phase2AppearanceProbe.clientCombo(mc));
+        }
+        action("capture native Moonless final chain",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless_chain"));
         waitFor("recover from native Moonless combo",()->Phase2AppearanceProbe.recovered(mc));
+        action("audit native Moonless innate slot and cost mapping",()->Phase2AppearanceProbe.recordInnateMapping(mc,"moonless"));
         serverAction("restore unarmored sword and shield for camera proof",p->{
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
             p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(net.minecraft.world.item.Items.SHIELD));

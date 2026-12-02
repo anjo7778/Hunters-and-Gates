@@ -22,6 +22,8 @@ CASES={
     "phase2_flat_front":(1024,"slim","THIRD_PERSON_FRONT"),
     "phase2_agony":(1024,"slim","THIRD_PERSON_FRONT"),
     "phase2_moonless":(1024,"slim","THIRD_PERSON_FRONT"),
+    "phase2_agony_chain":(1024,"slim","THIRD_PERSON_FRONT"),
+    "phase2_moonless_chain":(1024,"slim","THIRD_PERSON_FRONT"),
     "phase2_shaped_first":(1024,"slim","FIRST_PERSON"),
     "phase2_shaped_armor":(1024,"slim","THIRD_PERSON_BACK"),
     "phase2_rejoined":(1024,"slim","THIRD_PERSON_BACK"),
@@ -48,6 +50,11 @@ def verify(evidence=EVIDENCE,expected=None):
     for weapon in ("agony","moonless"):
         mapped=phase.get("native_"+weapon+"_mapped",[])
         check(mapped and phase.get("native_"+weapon+"_server_animation") in mapped and phase.get("native_"+weapon+"_client_animation") in mapped,"Native weapon combo not observed: "+weapon)
+        neutral=phase.get("native_"+weapon+"_neutral_mapping",[])
+        check(len(neutral)==(4 if weapon=="agony" else 3) and len(set(neutral))==len(neutral) and set(neutral).issubset(mapped),"Incomplete native neutral mapping")
+        check(phase.get("native_"+weapon+"_chain_server")==neutral and phase.get("native_"+weapon+"_chain_client")==neutral,"Native neutral combo sequence not observed on both sides")
+        innate=phase.get("native_"+weapon+"_innate_mapping",{})
+        check(innate.get("skill") and innate.get("resource") and innate.get("activation") and innate.get("class"),"Native innate slot mapping not observed")
     for name,(res,model,view) in CASES.items():
         entry=phase.get(name,{})
         check((entry.get("resolution"),entry.get("model"),entry.get("camera"))==(res,model,view),"Wrong resolution/model/camera: "+name)
@@ -63,12 +70,12 @@ def verify(evidence=EVIDENCE,expected=None):
             check(type(value) in (int,float) and math.isfinite(value) and value>=0,"Invalid "+k)
         if name=="phase2_flat_front":
             check(entry.get("contour_enabled") is False,"Flat comparison is not disabled")
-        if name.startswith("phase2_shaped") or name in ("phase2_rejoined","phase2_agony","phase2_moonless"):
+        if name.startswith("phase2_shaped") or name in ("phase2_rejoined","phase2_agony","phase2_moonless","phase2_agony_chain","phase2_moonless_chain"):
             before=phase.get(name+"_native_mesh_before",{})
             after=phase.get(name+"_native_mesh",{})
             check(all(type(before.get(k)) is int and type(after.get(k)) is int and 0<=before[k]<=after[k] for k in COUNTERS),"Missing native draw counters")
             check(after["draws"]>before["draws"] and after.get("lastVertices",0)>0,"No native geometry submitted")
-            if name in ("phase2_shaped_third","phase2_shaped_front","phase2_rejoined","phase2_agony","phase2_moonless"):
+            if name in ("phase2_shaped_third","phase2_shaped_front","phase2_rejoined","phase2_agony","phase2_moonless","phase2_agony_chain","phase2_moonless_chain"):
                 check(after["torsoDraws"]>before["torsoDraws"] and after["jacketDraws"]>before["jacketDraws"] and after["jacketEdgeDraws"]>before["jacketEdgeDraws"] and after["edgeTriangles"]>before["edgeTriangles"],"No shaped torso/clothing/edge draw")
             elif name=="phase2_shaped_first":
                 check(after["firstPersonDraws"]>before["firstPersonDraws"] and after["armDraws"]>before["armDraws"] and after["armEdgeDraws"]>before["armEdgeDraws"],"No first-person native arm/edge draw")

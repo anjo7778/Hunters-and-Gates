@@ -1,0 +1,9 @@
+name: Phase 2 weapon lifecycle audit
+on:
+  push:
+    branches: ['phase2/weapon-lifecycle']
+permissions:
+  contents: read
+jobs:
+  native-weapon-lifecycle:
+    uses: ./.github/workflows/client.yml

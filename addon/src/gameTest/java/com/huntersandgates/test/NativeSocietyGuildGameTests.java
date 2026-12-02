@@ -76,6 +76,31 @@ public final class NativeSocietyGuildGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void nativeGuildLiquidityRecoveryPreservesMembershipAndTreasury(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper)){
+            var guild=f.guild(null,"Recovery master");
+            var master=f.member(guild,"Recovery master",GuildMemberGrade.GUILD_MASTER,10);
+            master.dailySalary=100;
+            long balance=GuildTreasuryManager.balance(guild,f.data);
+            helper.assertTrue(GuildTreasuryManager.spend(guild,balance,f.data,GuildTreasuryManager.FlowKind.OPERATIONS),
+                    "Fixture drains only the real native treasury");
+            f.reconcile(guild,0);f.reconcile(guild,1);f.reconcile(guild,2);
+            var org=f.commerce.organizations().organization(guild.id);
+            helper.assertTrue(org.fiscal().freezesDiscretionarySpending()
+                            && !GuildOrganizationService.permitsDiscretionarySpending(f.server,f.data,guild,1),
+                    "Three actual observed payroll shortfalls place the guild into financial recovery");
+            helper.assertTrue(guild.hunters.size()==1&&master.slrGuildId.equals(guild.id)
+                            &&GuildTreasuryManager.balance(guild,f.data)==0,
+                    "No membership, property, salaries or money are created or deleted by financial review");
+            var before=f.commerce.toTag();f.reconcile(guild,2);
+            helper.assertTrue(before.equals(f.commerce.toTag()),"Same native day does not advance a fiscal checkpoint");
+            var restored=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            var recovered=((SocietyServicesCarrier)(Object)restored).hg$getServices().commerce().organizations().organization(guild.id);
+            helper.assertTrue(recovered.fiscal().equals(org.fiscal()),"Native save/reload retains the recovery checkpoint");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
     public static void nativeOfficerChallengeTakesTimeResolvesMemberVotesAndNeverReplacesPlayerOwner(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var player=TestHunters.unawakened(helper)){
             GuildData guild=f.guild(null,"Incumbent master");UUID synthetic=guild.ownerUUID;

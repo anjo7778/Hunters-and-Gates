@@ -32,7 +32,7 @@ public final class GuildOrganizationService {
     public static final long BRANCH_SETUP=500;
     public static final long BRANCH_DAILY=25;
     public record BranchView(int country,String name,String status,String lastRecruitment,boolean mayClose){}
-    public record OrganizationView(UUID guildId,String name,String leader,String politics,List<BranchView> branches,boolean maySponsor){}
+    public record OrganizationView(UUID guildId,String name,String leader,String politics,List<BranchView> branches,boolean maySponsor,String financialStatus){}
     private GuildOrganizationService(){}
 
     /** Exactly one queued native guild per work unit; no second daily guild simulator. */
@@ -62,11 +62,13 @@ public final class GuildOrganizationService {
         boolean sameOwner=Objects.equals(org.observedOwner,guild.ownerUUID);
         if(!sameOwner){
             org.observedOwner=guild.ownerUUID;org.leader=null;org.challenger=null;org.resolveChallenge=-1;
+            org.fiscal=GuildFiscalRecovery.initial();
         }
         List<SocietyHunterProfile> members=members(guild,data);
         if(playerOwned(server,guild,data)){
             org.leader=null;org.challenger=null;org.resolveChallenge=-1;org.outcome="Player ownership preserved";
         }else if(data.getProfile(guildId)!=null){
+            org.fiscal=org.fiscal.observe(cycle,Math.max(0,GuildTreasuryManager.balance(guild,data)),nativePayroll(guild,data));
             SocietyHunterProfile incumbent=find(members,org.leader);
             if(incumbent==null){
                 SocietyHunterProfile named=members.stream().filter(p->Objects.equals(p.name,guild.ownerName)).findFirst().orElse(null);
@@ -85,6 +87,34 @@ public final class GuildOrganizationService {
         if(sameOwner&&previousLeader!=null&&org.leader!=null&&!previousLeader.equals(org.leader))
             publishLeadership(server,guild,org,cycle);
         org.lastCycle=cycle;commerce.changed();data.setDirty();guilds.markDirty();
+    }
+
+    /** Read current native salary commitments; duplicates and an oversized native roster fail closed. */
+    private static long nativePayroll(GuildData guild,HunterSocietySavedData data){
+        if(guild.hunters.size()>50)return Long.MAX_VALUE;
+        var ids=new java.util.HashSet<UUID>();long total=0;
+        for(var member:guild.hunters){
+            if(member==null||member.id==null||!ids.add(member.id))return Long.MAX_VALUE;
+            var profile=data.getHunterProfile(member.id);
+            if(profile==null||!guild.id.equals(profile.slrGuildId))return Long.MAX_VALUE;
+            if(profile.status==HunterLifeStatus.DEAD||profile.status==HunterLifeStatus.RETIRED)continue;
+            long salary=profile.dailySalary;
+            if(salary<0||salary>Long.MAX_VALUE-total)return Long.MAX_VALUE;
+            total+=salary;
+        }
+        return total;
+    }
+
+    /** New optional extension expenses must preserve native payroll. Player ownership is unchanged. */
+    public static boolean permitsDiscretionarySpending(MinecraftServer server,HunterSocietySavedData data,GuildData guild,long amount){
+        thread(server);
+        if(guild==null||amount<0)return false;
+        if(playerOwned(server,guild,data))return true;
+        if(data.getProfile(guild.id)==null)return false;
+        var services=SocietyServices.state(server);if(services==null)return false;
+        var org=services.commerce().organizations.organization(guild.id);
+        var recovery=org==null?GuildFiscalRecovery.initial():org.fiscal;
+        return recovery.permits(GuildTreasuryManager.balance(guild,data),nativePayroll(guild,data),amount);
     }
 
     private static void publishLeadership(MinecraftServer server,GuildData guild,Organization org,long cycle){
@@ -125,6 +155,8 @@ public final class GuildOrganizationService {
         Organization org=commerce.organizations.organizations.get(guild.id);
         if(org!=null&&(org.branches.containsKey(country)||org.branches.size()>=MAX_BRANCHES))return failure("The guild already has this office or has reached its three-office limit.");
         if(org==null&&commerce.organizations.organizations.size()>=MAX_GUILDS)return failure("The regional organization registry is full.");
+        if(!permitsDiscretionarySpending(server,data,guild,BRANCH_SETUP))
+            return failure("The guild is preserving native payroll during financial recovery.");
         if(!GuildTreasuryManager.spend(guild,BRANCH_SETUP,data,GuildTreasuryManager.FlowKind.OPERATIONS))return failure("The guild treasury needs "+BRANCH_SETUP+" gold; operating each funded day costs another "+BRANCH_DAILY+".");
         if(org==null){org=new Organization(guild.id);org.observedOwner=guild.ownerUUID;commerce.organizations.organizations.put(guild.id,org);}
         org.branches.put(country,new Branch(country,cycle));commerce.changed();data.setDirty();
@@ -148,7 +180,9 @@ public final class GuildOrganizationService {
         for(Branch branch:org.branches.values())if(offer.id.equals(branch.offer)){
             var citizen=countries.citizen(offer.hunterId);GuildData guild=GuildSavedData.get(server.overworld()).getGuild(offer.guildId);
             return branch.funded&&home!=null&&guild!=null&&citizen!=null&&citizen.active()&&citizen.residence()==branch.country
-                    &&lawful(countries,home,branch.country)&&GuildTreasuryManager.canSpend(guild,BRANCH_DAILY,data);
+                    &&lawful(countries,home,branch.country)&&GuildTreasuryManager.canSpend(guild,BRANCH_DAILY,data)
+                    &&offer.signingBonus>=0&&offer.salaryOffer>=0&&offer.signingBonus<=Long.MAX_VALUE-offer.salaryOffer
+                    &&permitsDiscretionarySpending(server,data,guild,offer.signingBonus+offer.salaryOffer);
         }return false;
     }
 
@@ -160,7 +194,12 @@ public final class GuildOrganizationService {
                     countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),
                     b.funded?"OPEN":"SUSPENDED",b.outcome,Objects.equals(guild.ownerUUID,player.getUUID()))).toList();
             rows.add(new OrganizationView(guild.id,guild.name,leader==null?guild.ownerName:leader.name,
-                    org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,branches,CommerceService.canGuildSponsor(player.server,data,guild.id)));
+                    org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,branches,CommerceService.canGuildSponsor(player.server,data,guild.id),
+                    playerOwned(player.server,guild,data)?"Player-managed treasury":switch(org.fiscal.stage()){
+                        case HEALTHY -> "Ordinary native treasury operations";
+                        case WATCH -> "Treasury under review";
+                        case RESTRUCTURING -> "Financial recovery: new discretionary expenses paused";
+                    }));
         }return List.copyOf(rows);
     }
 
@@ -212,7 +251,7 @@ public final class GuildOrganizationService {
         if(profile==null||leader==null||org.branches.size()>=MAX_BRANCHES||guild.hunters.size()<8||leader.ambition<65
                 ||cycle<org.leaderSince||cycle-org.leaderSince<14||cycle%14!=Math.floorMod(guild.id.hashCode(),14)
                 ||profile.strategy!=GuildStrategy.COMPETITIVE&&profile.strategy!=GuildStrategy.ECONOMIC
-                ||GuildTreasuryManager.balance(guild,data)<25_000)return;
+                ||GuildTreasuryManager.balance(guild,data)<25_000||!permitsDiscretionarySpending(server,data,guild,BRANCH_SETUP))return;
         CountryState countries=countries(server);if(countries==null)return;Integer home=countries.guildCountry(guild.id);if(home==null)return;
         // Choose an actual recruitment opportunity, not the first lawful country.
         // The existing saved candidate queue bounds this read to 64 native people.
@@ -245,6 +284,9 @@ public final class GuildOrganizationService {
         if(home==null||!lawful(countries,home,branch.country)){
             branch.funded=false;branch.outcome="Suspended by regional travel policy";withdraw(data,branch,branch.outcome);return;
         }
+        if(!permitsDiscretionarySpending(server,data,guild,BRANCH_DAILY)){
+            branch.funded=false;branch.outcome="Suspended: preserving native payroll during recovery";withdraw(data,branch,branch.outcome);return;
+        }
         if(!GuildTreasuryManager.spend(guild,BRANCH_DAILY,data,GuildTreasuryManager.FlowKind.OPERATIONS)){
             branch.funded=false;branch.outcome="Suspended: treasury cannot cover office costs";withdraw(data,branch,branch.outcome);return;
         }
@@ -263,6 +305,7 @@ public final class GuildOrganizationService {
             long signing=Math.clamp(FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
             long salary=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,data);
             if(salary<1||salary>CommerceState.MAX_PRICE||!GuildTreasuryManager.canSpend(guild,signing,data)
+                    ||!permitsDiscretionarySpending(server,data,guild,signing+salary)
                     ||GuildEconomyRules.contractHealth(guild,data,salary)==GuildEconomyRules.ContractHealth.UNSUSTAINABLE)continue;
             UUID oldOffer=branch.offer;
             if(previous!=null&&!previous.isOpen())branch.offer=null;

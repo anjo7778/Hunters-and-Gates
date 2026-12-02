@@ -314,7 +314,7 @@ public final class SocietyPortal {
                     if (owns) guildActions.add(action("branch_open", "Open regional office", "Enter a country name. Costs 500 guild gold plus 25 gold per active day."));
                     if (organization.maySponsor()) guildActions.add(action("guild_sponsor", "Business sponsorship", "Ask this economic guild to fund a future recorded native gate clear."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
-                            List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
+                            List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),organization.financialStatus(),
                                     organization.branches().size() + " regional recruitment offices"), guildActions));
                     for (var branch : organization.branches()) result.add(row(organization.guildId() + "/" + branch.country(),
                             organization.name() + " · " + branch.name(), List.of(display(branch.status()), branch.lastRecruitment(),

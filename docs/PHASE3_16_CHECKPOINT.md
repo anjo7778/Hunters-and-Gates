@@ -373,6 +373,27 @@ The active pack remains 0.5.0-alpha.5.
 - Added JUnit coverage. The native command, guild and rendered integrations
   remain unverified at this source. Full 3.16.3/7/8/10 acceptance is not met.
 
+## Eighteenth slice: guild fiscal recovery (3.16.3)
+
+- Observe actual native treasury and member payroll once per processed native day.
+  Three consecutive observed payroll shortfalls pause new discretionary
+  extension-owned spending. Three consecutive days with two payrolls funded
+  release recovery. Missing days do not advance either condition. Current
+  spending also protects one payroll before any new optional expense.
+- Native branch funding, new regional offers and guild sponsorships respect
+  recovery; accepted native contracts, claim ownership, existing escrow, guild
+  identity and native payroll/salary processing are retained. Player-managed
+  guilds retain their previous controls. No funds are minted, no merger or
+  legal bankruptcy settlement is fabricated.
+- Persist recovery on the existing organization record, reading absent older
+  fields as the initial state. Expose financial status in the Society page.
+- Java 21 standalone test actually passed 1,048,576 daily observations, plus
+  gap, replay and overflow checks. Added matching JUnit coverage and native
+  guild fixture coverage for actual balance, membership, replay and native
+  persistence. Exact-source native tests and rendered UI remain pending.
+- This implements financial recovery safeguards, not native guild dissolution,
+  debt adjudication or mergers. Those must preserve all existing claims.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

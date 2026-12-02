@@ -366,6 +366,8 @@ public final class CommerceService {
             return fail("This guild business has already funded a recent campaign.");
         var guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);
         long funding=Math.min(5000,GuildTreasuryManager.balance(guild,data)/100);
+        if(!GuildOrganizationService.permitsDiscretionarySpending(player.server,data,guild,funding))
+            return fail("This guild is preserving its native payroll during financial recovery.");
         Contract contract=new Contract(UUID.randomUUID(),ContractKind.SPONSORSHIP,Owner.player(player.getUUID()),null,cycle,cycle+14,
                 funding,applicant.soloGateClears+applicant.partyGateClears,funding);contract.sponsorGuild=guildId;
         if(!GuildTreasuryManager.spend(guild,funding,data,GuildTreasuryManager.FlowKind.OPERATIONS))return fail("The native organization treasury cannot fund this campaign.");
@@ -376,7 +378,8 @@ public final class CommerceService {
         var guild=GuildSavedData.get(server.overworld()).getGuild(guildId);var profile=data.getProfile(guildId);
         return guild!=null&&profile!=null&&!GuildTreasuryManager.isPlayerOwned(guildId,data)
                 &&(profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.ECONOMIC||profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.COMPETITIVE)
-                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000;
+                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000
+                &&GuildOrganizationService.permitsDiscretionarySpending(server,data,guild,Math.min(5000,GuildTreasuryManager.balance(guild,data)/100));
     }
 
     /** Only existing premium money can fund one documented claim; insurance never creates gold. */

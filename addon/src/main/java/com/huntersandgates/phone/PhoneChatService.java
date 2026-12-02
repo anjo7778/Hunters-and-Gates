@@ -4,6 +4,7 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.life.LifeService;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
 
 /** Remote structured queries to known, disclosed native NPCs. No fabricated native employment or relationship effects. */
-final class PhoneChatService {
+public final class PhoneChatService {
     private record Known(UUID id,String name,long met){}
     private record Lease(UUID actor,UUID token,long issued,List<Known> contacts){}
     private static final Map<ServerPlayer,Lease> LEASES=new WeakHashMap<>();
@@ -39,12 +40,24 @@ final class PhoneChatService {
         return name.isBlank()?null:new Known(id,name,met);
     }
     static PhoneChat.Answer reply(ServerPlayer viewer,SocietyServicesState services,PhoneChat.Entry e){
-        if(known(viewer,services,e.peer())==null)
+        var contact=known(viewer,services,e.peer());
+        if(contact==null)
             return new PhoneChat.Answer(PhoneChat.Status.UNAVAILABLE,"Contact is no longer available.");
-        var p=SocietyServices.nativeData(viewer.server).getHunterProfile(e.peer());
-        // Use the same native idle/injury boundary as LifeService. Busy NPCs leave a message pending.
-        if(p.status!=HunterLifeStatus.ACTIVE||p.injuryDaysRemaining>0
-                ||p.operationalState!=null&&p.operationalState!=HunterOperationalState.IDLE)return null;
+        var data=SocietyServices.nativeData(viewer.server);
+        var p=data.getHunterProfile(e.peer());
+        // Native duties take priority over a pending request or an accepted local meeting.
+        boolean idle=p.status==HunterLifeStatus.ACTIVE&&p.injuryDaysRemaining<=0
+                &&(p.operationalState==null||p.operationalState==HunterOperationalState.IDLE);
+        if(e.status()==PhoneChat.Status.SCHEDULED)
+            return idle?null:new PhoneChat.Answer(PhoneChat.Status.CANCELLED,"Native duties or injury interrupted the meeting.");
+        if(!idle)return null;
+        if(e.topic()==PhoneChat.Topic.APPOINTMENT){
+            long cycle=Math.max(0,data.getSimulationCycle());
+            // The actual native conversation service records at most one accepted meeting per society day.
+            if(contact.met()>=cycle)return new PhoneChat.Answer(PhoneChat.Status.UNAVAILABLE,"We already spoke this society day. Request another meeting on a later day.");
+            if(!LifeService.nearbyMeetingContact(viewer,e.peer()))return null;
+            return PhoneChat.meetingAccepted(viewer.server.overworld().getGameTime(),contact.met());
+        }
         var person=services.life().person(e.peer());
         String answer=switch(e.topic()){
             case GREETING->"Hello. Thanks for checking in.";
@@ -52,7 +65,7 @@ final class PhoneChatService {
             case SERVICES->"My recorded career is "+person.career().name().replace('_',' ').toLowerCase(java.util.Locale.ROOT)
                     +". Use the native Society service to request eligible work.";
             case RECRUITMENT->"Recruitment decisions and contracts are handled through the native Guild office. No membership change is reserved here.";
-            case FOLLOW_UP->throw new IllegalStateException("Incoming follow-ups cannot be sent by a player");
+            case FOLLOW_UP,APPOINTMENT->throw new IllegalStateException("Topic must use its dedicated transition");
         };
         return new PhoneChat.Answer(PhoneChat.Status.ANSWERED,answer);
     }
@@ -80,6 +93,15 @@ final class PhoneChatService {
         if(!state.equals(before))save(viewer,state);
         return new PhoneChat.Update(state,delivered);
     }
+    /** Called only after LifeService records an accepted physical conversation. */
+    public static void recordConversation(ServerPlayer viewer,UUID peer,long cycle){
+        CountryServer.requireThread(viewer.server);
+        if(!viewer.hasData(PhoneProfiles.CHATS))return;
+        var services=SocietyServices.state(viewer.server);
+        if(services==null||known(viewer,services,peer)==null)return;
+        read(viewer).flatMap(state->PhoneChat.completeAppointment(state,peer,viewer.server.overworld().getGameTime(),cycle))
+                .ifPresent(state->save(viewer,state));
+    }
     static int poll(ServerPlayer viewer){
         var before=read(viewer);
         if(before.isEmpty())return 0;
@@ -103,7 +125,7 @@ final class PhoneChatService {
             // A stored historical response may no longer expose a concealed/revoked identity or their service details.
             messages.add(peer==null?new PhoneChat.Message("Unavailable contact",e.topic(),PhoneChat.Status.UNAVAILABLE,
                     "This contact is no longer disclosed or available.",e.sent())
-                    :new PhoneChat.Message(peer.name(),e.topic(),e.status(),e.reply(),e.sent()));
+                    :new PhoneChat.Message(peer.name(),e.topic(),e.status(),meetingText(viewer,e),e.sent()));
         }
         UUID token=null;
         if(authorize&&!contacts.isEmpty()){
@@ -112,6 +134,12 @@ final class PhoneChatService {
         }
         return new PhoneChat.View(true,contacts.stream().map(k->new PhoneChat.Contact(k.name(),"Met in person")).toList(),
                 messages,token,PhoneInbox.clean(notice,PhoneChat.MAX_TEXT));
+    }
+    private static String meetingText(ServerPlayer viewer,PhoneChat.Entry entry){
+        if(entry.appointment()==null)return entry.reply();
+        long now=viewer.server.overworld().getGameTime();
+        long remaining=Math.max(0,entry.appointment().deadline()-now);
+        return "Local meeting accepted · "+((remaining+19)/20)+" active seconds left. Speak to the Hunter in person; native duties take priority. Reopen to refresh.";
     }
     static PhoneNetwork.ChatReply send(ServerPlayer viewer,PhoneNetwork.ChatRequest request){
         CountryServer.requireThread(viewer.server);

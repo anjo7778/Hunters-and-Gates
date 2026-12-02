@@ -57,7 +57,9 @@ final class PhoneChatScreen extends Screen {
             if(history){
                 var r=view.messages().get(page);add(out,r.name()+" · "+r.status());
                 add(out,r.topic().outgoing()?"You: "+r.topic().label():"Incoming · "+r.topic().label());
-                add(out,r.status()==PhoneChat.Status.PENDING?"Waiting for an available Hunter.":r.reply());
+                add(out,r.status()==PhoneChat.Status.PENDING
+                        ?(r.topic()==PhoneChat.Topic.APPOINTMENT?"Waiting for the Hunter to be nearby and available.":"Waiting for an available Hunter.")
+                        :r.reply());
             }else{
                 var r=view.contacts().get(page);add(out,r.name());add(out,r.connection());add(out,"Selected message: "+topic.label());
             }

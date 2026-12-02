@@ -17,13 +17,13 @@ public final class PhoneChat {
     static final long DELAY=200,EXPIRY=24_000,GLOBAL_COOLDOWN=200,CONTACT_COOLDOWN=1200,LEASE_TICKS=1200;
     private static final Gson GSON=new Gson();
     public enum Topic{
-        GREETING("Say hello"),AVAILABILITY("Ask to meet"),SERVICES("Ask about services"),RECRUITMENT("Ask about recruitment"),FOLLOW_UP("Follow-up from Hunter");
+        GREETING("Say hello"),AVAILABILITY("Ask to meet"),SERVICES("Ask about services"),RECRUITMENT("Ask about recruitment"),FOLLOW_UP("Follow-up from Hunter"),APPOINTMENT("Request meeting");
         private final String label;
         Topic(String label){this.label=label;}
         public String label(){return label;}
         public boolean outgoing(){return this!=FOLLOW_UP;}
     }
-    public enum Status{PENDING,ANSWERED,UNAVAILABLE,EXPIRED}
+    public enum Status{PENDING,ANSWERED,UNAVAILABLE,EXPIRED,SCHEDULED,COMPLETED,CANCELLED}
     public record Contact(String name,String connection){
         public Contact{text(name,MAX_NAME,false);text(connection,MAX_NAME,false);}
     }
@@ -43,11 +43,25 @@ public final class PhoneChat {
                 throw new IllegalArgumentException("Invalid chat view");
         }
     }
-    record Entry(UUID id,UUID peer,Topic topic,long sent,Status status,String reply){
+    static final long MEETING_WINDOW=6000;
+    record Appointment(long accepted,long deadline,long conversationCycle){
+        Appointment{
+            if(accepted<0||deadline<accepted||deadline-accepted!=MEETING_WINDOW||conversationCycle<0)
+                throw new IllegalArgumentException("Invalid meeting window");
+        }
+    }
+    record Entry(UUID id,UUID peer,Topic topic,long sent,Status status,String reply,Appointment appointment){
+        Entry(UUID id,UUID peer,Topic topic,long sent,Status status,String reply){
+            this(id,peer,topic,sent,status,reply,null);
+        }
+        boolean active(){return status==Status.PENDING||status==Status.SCHEDULED;}
         Entry{
             Objects.requireNonNull(id);Objects.requireNonNull(peer);Objects.requireNonNull(topic);Objects.requireNonNull(status);
             text(reply,MAX_TEXT,true);
-            if(sent<0||topic==Topic.FOLLOW_UP&&status!=Status.ANSWERED||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank())
+            if(sent<0||topic==Topic.FOLLOW_UP&&status!=Status.ANSWERED||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank()
+                    ||(status==Status.SCHEDULED)!=(appointment!=null)
+                    ||(status==Status.SCHEDULED||status==Status.COMPLETED||status==Status.CANCELLED)&&topic!=Topic.APPOINTMENT
+                    ||appointment!=null&&appointment.accepted()<sent)
                 throw new IllegalArgumentException("Invalid stored message");
         }
     }
@@ -64,17 +78,39 @@ public final class PhoneChat {
                 throw new IllegalArgumentException("Invalid incoming checkpoint");
             if(schema!=1||entries.size()>MAX_HISTORY||entries.stream().map(Entry::id).distinct().count()!=entries.size()
                     ||entries.stream().anyMatch(e->e.peer().equals(owner))
-                    ||entries.stream().filter(e->e.status()==Status.PENDING).count()>MAX_PENDING
-                    ||entries.stream().filter(e->e.status()==Status.PENDING).map(Entry::peer).distinct().count()
-                    !=entries.stream().filter(e->e.status()==Status.PENDING).count())
+                    ||entries.stream().filter(Entry::active).count()>MAX_PENDING
+                    ||entries.stream().filter(Entry::active).map(Entry::peer).distinct().count()
+                    !=entries.stream().filter(Entry::active).count())
                 throw new IllegalArgumentException("Invalid message history");
         }
     }
-    record Answer(Status status,String reply){
+    record Answer(Status status,String reply,Appointment appointment){
+        Answer(Status status,String reply){this(status,reply,null);}
         Answer{
             Objects.requireNonNull(status);text(reply,MAX_TEXT,false);
-            if(status==Status.PENDING)throw new IllegalArgumentException("Pending is not an answer");
+            if(status==Status.PENDING||(status==Status.SCHEDULED)!=(appointment!=null))
+                throw new IllegalArgumentException("Invalid message answer");
         }
+    }
+    static Answer meetingAccepted(long now,long priorConversation){
+        if(now<0||now>Long.MAX_VALUE-MEETING_WINDOW||priorConversation<0)
+            throw new IllegalArgumentException("Invalid meeting time");
+        return new Answer(Status.SCHEDULED,"Meet in person within five active game minutes. Native duties retain priority.",
+                new Appointment(now,now+MEETING_WINDOW,priorConversation));
+    }
+    /** Only a successful native in-person conversation may complete a meeting. */
+    static Optional<State> completeAppointment(State state,UUID peer,long now,long conversationCycle){
+        if(peer==null||now<0||conversationCycle<0)return Optional.empty();
+        var next=new ArrayList<Entry>(state.entries().size());boolean changed=false;
+        for(var e:state.entries()){
+            var a=e.appointment();
+            if(e.peer().equals(peer)&&a!=null&&now>=a.accepted()&&now<a.deadline()
+                    &&conversationCycle>a.conversationCycle()){
+                next.add(new Entry(e.id(),e.peer(),e.topic(),e.sent(),Status.COMPLETED,"Completed through an actual in-person conversation."));
+                changed=true;
+            }else next.add(e);
+        }
+        return changed?Optional.of(new State(1,state.owner(),next,state.followups(),state.lastIncomingCycle())):Optional.empty();
     }
     record Update(State state,int answered){}
     private PhoneChat(){}
@@ -97,15 +133,15 @@ public final class PhoneChat {
     static Optional<State> send(State state,UUID peer,Topic topic,long now,UUID id){
         if(now<0||peer==null||topic==null||!topic.outgoing()||state.owner().equals(peer)||id==null
                 ||state.entries().stream().anyMatch(e->e.id().equals(id))
-                ||state.entries().stream().filter(e->e.status()==Status.PENDING).count()>=MAX_PENDING)return Optional.empty();
+                ||state.entries().stream().filter(Entry::active).count()>=MAX_PENDING)return Optional.empty();
         for(var e:state.entries()){
             if(!e.topic().outgoing())continue;
             if(now<e.sent()||now-e.sent()<GLOBAL_COOLDOWN
-                    ||peer.equals(e.peer())&&(e.status()==Status.PENDING||now-e.sent()<CONTACT_COOLDOWN))return Optional.empty();
+                    ||peer.equals(e.peer())&&(e.active()||now-e.sent()<CONTACT_COOLDOWN))return Optional.empty();
         }
         var next=new ArrayList<>(state.entries());
         if(next.size()==MAX_HISTORY){
-            var oldest=next.stream().filter(e->e.status()!=Status.PENDING)
+            var oldest=next.stream().filter(e->!e.active())
                     .min(Comparator.comparingLong(Entry::sent).thenComparing(Entry::id)).orElse(null);
             if(oldest==null)return Optional.empty();next.remove(oldest);
         }
@@ -121,11 +157,11 @@ public final class PhoneChat {
                 ||conversationCycle<=state.followups().getOrDefault(peer,-1L)
                 ||!state.followups().containsKey(peer)&&state.followups().size()>=MAX_FOLLOWUPS)return Optional.empty();
         // A queued reply from the same Hunter is already a more relevant interaction.
-        if(state.entries().stream().anyMatch(e->peer.equals(e.peer())&&(e.status()==Status.PENDING
+        if(state.entries().stream().anyMatch(e->peer.equals(e.peer())&&(e.active()
                 ||now<e.sent()||now-e.sent()<CONTACT_COOLDOWN)))return Optional.empty();
         var next=new ArrayList<>(state.entries());
         if(next.size()==MAX_HISTORY){
-            var oldest=next.stream().filter(e->e.status()!=Status.PENDING)
+            var oldest=next.stream().filter(e->!e.active())
                     .min(Comparator.comparingLong(Entry::sent).thenComparing(Entry::id)).orElse(null);
             if(oldest==null)return Optional.empty();next.remove(oldest);
         }
@@ -137,10 +173,21 @@ public final class PhoneChat {
     static Update advance(State state,long now,Function<Entry,Answer> resolver){
         var next=new ArrayList<Entry>();int answered=0;
         for(var e:state.entries()){
-            if(e.status()!=Status.PENDING||now<e.sent()||now-e.sent()<DELAY){next.add(e);continue;}
-            var answer=now-e.sent()>=EXPIRY?new Answer(Status.EXPIRED,"No reply before the request expired."):resolver.apply(e);
+            Answer answer;
+            if(e.status()==Status.SCHEDULED){
+                var a=e.appointment();
+                if(now<a.accepted())answer=new Answer(Status.CANCELLED,"Meeting clock changed; arrange another meeting.");
+                else if(now>=a.deadline())answer=new Answer(Status.EXPIRED,"The meeting window ended without a confirmed conversation.");
+                else answer=resolver.apply(e);
+                // Scheduled meetings may end here, but completion is exclusively a native conversation hook.
+                if(answer!=null&&answer.status()!=Status.CANCELLED&&answer.status()!=Status.UNAVAILABLE)
+                    throw new IllegalArgumentException("Invalid scheduled meeting transition");
+            }else{
+                if(e.status()!=Status.PENDING||now<e.sent()||now-e.sent()<DELAY){next.add(e);continue;}
+                answer=now-e.sent()>=EXPIRY?new Answer(Status.EXPIRED,"No reply before the request expired."):resolver.apply(e);
+            }
             if(answer==null){next.add(e);continue;}
-            next.add(new Entry(e.id(),e.peer(),e.topic(),e.sent(),answer.status(),answer.reply()));answered++;
+            next.add(new Entry(e.id(),e.peer(),e.topic(),e.sent(),answer.status(),answer.reply(),answer.appointment()));answered++;
         }
         return new Update(new State(1,state.owner(),next,state.followups(),state.lastIncomingCycle()),answered);
     }

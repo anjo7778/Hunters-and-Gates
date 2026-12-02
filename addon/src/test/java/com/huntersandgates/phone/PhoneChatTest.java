@@ -41,6 +41,30 @@ final class PhoneChatTest{
         assertEquals(0,PhoneCrisisCheckpoint.observe(quiet.state(),quiet.state().marks(),true).alerts());
     }
 
+    @Test void localAppointmentsRequireRealNewConversationAndExpireWithoutIt(){
+        var state=PhoneChat.send(PhoneChat.empty(OWNER),PEER,PhoneChat.Topic.APPOINTMENT,100,MSG).orElseThrow();
+        assertTrue(PhoneChat.completeAppointment(state,PEER,200,5).isEmpty());
+        assertEquals(state,PhoneChat.advance(state,300,e->null).state());
+        var accepted=PhoneChat.advance(state,400,e->PhoneChat.meetingAccepted(400,4)).state();
+        assertEquals(PhoneChat.Status.SCHEDULED,accepted.entries().getFirst().status());
+        assertEquals(accepted,PhoneChat.read(OWNER,PhoneChat.encode(accepted)).orElseThrow());
+        assertTrue(PhoneChat.send(accepted,PEER,PhoneChat.Topic.GREETING,2000,new UUID(0,9)).isEmpty());
+        assertTrue(PhoneChat.completeAppointment(accepted,new UUID(0,8),500,5).isEmpty());
+        assertTrue(PhoneChat.completeAppointment(accepted,PEER,500,4).isEmpty());
+        assertTrue(PhoneChat.completeAppointment(accepted,PEER,399,5).isEmpty());
+        assertTrue(PhoneChat.completeAppointment(accepted,PEER,6400,5).isEmpty());
+        var complete=PhoneChat.completeAppointment(accepted,PEER,6399,5).orElseThrow();
+        assertEquals(PhoneChat.Status.COMPLETED,complete.entries().getFirst().status());
+        assertTrue(PhoneChat.completeAppointment(complete,PEER,6399,5).isEmpty());
+        var cancelled=PhoneChat.advance(accepted,600,e->new PhoneChat.Answer(PhoneChat.Status.CANCELLED,"Native duties")).state();
+        assertEquals(PhoneChat.Status.CANCELLED,cancelled.entries().getFirst().status());
+        assertTrue(PhoneChat.completeAppointment(cancelled,PEER,601,5).isEmpty());
+        var expired=PhoneChat.advance(accepted,6400,e->fail("Expired window must not query contact")).state();
+        assertEquals(PhoneChat.Status.EXPIRED,expired.entries().getFirst().status());
+        assertThrows(IllegalArgumentException.class,()->PhoneChat.advance(accepted,600,
+                e->new PhoneChat.Answer(PhoneChat.Status.COMPLETED,"Fake completion")));
+    }
+
     @Test void incomingFollowupsRequireNewNativeEncounterAndDoNotReplay(){
         var state=PhoneChat.empty(OWNER);
         assertTrue(PhoneChat.incoming(state,PEER,5,5,1000,MSG).isEmpty());

@@ -24,7 +24,7 @@ import java.util.function.Predicate;
 public final class WorldChronicle {
     public static final int GENERATION_VERSION = 1;
     public static final int MAX_REGIONS = 64;
-    public static final int MAX_EVENTS = 8192;
+    public static final int MAX_EVENTS = 32_768;
     public static final int MAX_LINKS = 8;
     public static final int MAX_PENDING = 1024;
     public static final int MAX_DRAIN_BUDGET = 32;

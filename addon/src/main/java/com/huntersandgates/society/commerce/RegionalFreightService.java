@@ -69,11 +69,13 @@ final class RegionalFreightService {
         if (!regional) {
             lot.stockCountry = -1;
             lot.status = LotStatus.STORED;
+            lot.markAvailable(cycle);
             lot.lastActionCycle = -1;
             return;
         }
         int destination = residence(server, lot.owner);
         lot.status = destination >= 0 && destination == lot.stockCountry ? LotStatus.STORED : LotStatus.IN_TRANSIT;
+        if(lot.status==LotStatus.STORED)lot.markAvailable(cycle);
         lot.lastActionCycle = cycle;
     }
 
@@ -88,7 +90,7 @@ final class RegionalFreightService {
         if (lot.freight == null) {
             if (destination < 0) return;
             if (lot.stockCountry == destination) {
-                lot.status = LotStatus.STORED;
+                lot.status = LotStatus.STORED;lot.markAvailable(cycle);
                 return;
             }
             var leg = nextLeg(regions(countries), lot.stockCountry, destination, (a, b) -> permits(countries, a, b));
@@ -106,7 +108,7 @@ final class RegionalFreightService {
         if (lot.freight.arrived()) {
             lot.stockCountry = leg.to();
             lot.freight = null;
-            if (destination == lot.stockCountry) lot.status = LotStatus.STORED;
+            if (destination == lot.stockCountry){lot.status = LotStatus.STORED;lot.markAvailable(cycle);}
         }
     }
 }

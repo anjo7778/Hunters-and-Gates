@@ -1648,7 +1648,7 @@ public final class NativeSocietyCommerceGameTests {
             storage.set(com.huntersandgates.equipment.UniqueAegisLedger.NAME,ledger);
             try{
                 seller.state().golds=1000;
-                var core=com.huntersandgates.equipment.AegisGameTestDiscoveryFixture.seed(seller.player);
+                var core=com.huntersandgates.test.equipment.AegisGameTestDiscoveryFixture.seed(seller.player);
                 seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(com.huntersandgates.equipment.ArtifactContent.AEGIS_FRAME.get()));
                 seller.player.setItemSlot(EquipmentSlot.OFFHAND,core);
                 helper.assertTrue(com.huntersandgates.equipment.UniqueAegisService.awaken(seller.player,net.minecraft.world.InteractionHand.MAIN_HAND)

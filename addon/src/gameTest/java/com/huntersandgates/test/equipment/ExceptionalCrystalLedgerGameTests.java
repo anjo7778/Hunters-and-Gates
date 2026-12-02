@@ -1,4 +1,6 @@
-package com.huntersandgates.equipment;
+package com.huntersandgates.test.equipment;
+
+import com.huntersandgates.equipment.ExceptionalCrystalLedger;
 
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
@@ -26,13 +28,13 @@ public final class ExceptionalCrystalLedgerGameTests {
                 if(outcome(roll(seed,candidate))==expected){id=candidate;break;}
             }
             helper.assertTrue(id!=null,"Bounded deterministic fixture for "+expected);
-            var receipt=ledger.discover(id,seed,finder,"actual_test_encounter","marker").orElseThrow();
+            var receipt=discover(ledger,id,seed,finder,"actual_test_encounter","marker").orElseThrow();
             helper.assertTrue(receipt.outcome()==expected&&receipt.finder().equals(finder),"Exact deterministic receipt");
-            helper.assertTrue(!ledger.available(id)&&ledger.discover(id,seed+1,UUID.randomUUID(),"replacement","other").isEmpty(),
+            helper.assertTrue(!ledger.available(id)&&discover(ledger,id,seed+1,UUID.randomUUID(),"replacement","other").isEmpty(),
                 "Replacement mob, killer, or seed cannot reroll the instance");
             var restored=ExceptionalCrystalLedger.load(ledger.save(new CompoundTag(),registries),registries);
             helper.assertTrue(restored.healthy()&&restored.receipt(id).filter(receipt::equals).isPresent()
-                &&!restored.available(id)&&restored.discover(id,seed,finder,"actual_test_encounter","marker").isEmpty(),
+                &&!restored.available(id)&&discover(restored,id,seed,finder,"actual_test_encounter","marker").isEmpty(),
                 "Even empty outcomes survive native serialization and block repeated extraction");
         }
         helper.assertTrue(ledger.size()==3,"One receipt per independently authorized instance");
@@ -47,5 +49,14 @@ public final class ExceptionalCrystalLedgerGameTests {
         duplicateRows.add(duplicateRows.getCompound(0).copy());
         helper.assertTrue(!ExceptionalCrystalLedger.load(duplicate,registries).healthy(),"Duplicate receipt is quarantined");
         helper.succeed();
+    }
+    @SuppressWarnings("unchecked")
+    private static java.util.Optional<ExceptionalCrystalLedger.Receipt> discover(ExceptionalCrystalLedger ledger,UUID instance,long seed,UUID finder,
+                                                               String encounter,String marker){
+        try{
+            var method=ExceptionalCrystalLedger.class.getDeclaredMethod("discover",UUID.class,long.class,UUID.class,String.class,String.class);
+            if(!method.trySetAccessible())throw new AssertionError("Test-only receipt access unavailable");
+            return (java.util.Optional<ExceptionalCrystalLedger.Receipt>)method.invoke(ledger,instance,seed,finder,encounter,marker);
+        }catch(ReflectiveOperationException failure){throw new AssertionError("Cannot exercise native receipt reservation",failure);}
     }
 }

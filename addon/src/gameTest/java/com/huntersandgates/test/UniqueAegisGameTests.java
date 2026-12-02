@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.equipment.*;
+import com.huntersandgates.test.equipment.AegisGameTestDiscoveryFixture;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;

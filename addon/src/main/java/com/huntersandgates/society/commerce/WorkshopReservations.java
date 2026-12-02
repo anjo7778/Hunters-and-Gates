@@ -70,6 +70,27 @@ final class WorkshopReservations {
     static boolean working(CommerceState state,UUID hunter){
         return state.workshopJobs.values().stream().anyMatch(job->job.hunter().equals(hunter));
     }
+    /** Site claims are tied to the saved reservation, not a transient actor.
+     * The immediate six-sided perimeter is protected against adjacent
+     * placement and removal; this is not a native mana-network boundary.
+     */
+    static boolean protects(CommerceState state,BlockPos position,boolean perimeter){
+        if(position==null)return false;
+        int radius=perimeter?1:0;
+        for(var job:state.workshopJobs.values())
+            if(within(position,job.station(),radius)||within(position,job.pylon(),radius))return true;
+        return false;
+    }
+    private static boolean within(BlockPos a,BlockPos b,int radius){
+        return Math.abs((long)a.getX()-b.getX())+Math.abs((long)a.getY()-b.getY())
+            +Math.abs((long)a.getZ()-b.getZ())<=radius;
+    }
+    static boolean currentOriginals(CommerceState state,Job job){
+        if(job==null||!job.equals(state.workshopJobs.get(job.id()))||otherWork(state,job.hunter()))return false;
+        for(var debit:job.debits())
+            if(!unencumbered(state.lots.get(debit.lot()),job,debit,true))return false;
+        return true;
+    }
     private static boolean otherWork(CommerceState state,UUID hunter){
         return state.orders.values().stream().anyMatch(order->order.specialist.equals(hunter)&&order.status==OrderStatus.WORKING)
             ||state.lots.values().stream().anyMatch(lot->lot.owner.equals(Owner.hunter(hunter))&&lot.status==LotStatus.REFINING);

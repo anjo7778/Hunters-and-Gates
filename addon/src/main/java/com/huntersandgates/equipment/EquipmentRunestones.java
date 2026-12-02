@@ -107,6 +107,8 @@ public final class EquipmentRunestones {
         var stack=event.getItemStack();
         var rune=reagent(stack).orElse(null);
         if(rune!=null){
+            EquipmentMarketValue.profile(stack).ifPresent(p->event.getToolTip().add(
+                Component.literal("Equipment grade: "+p.grade()+" | "+p.rarity()).withStyle(ChatFormatting.AQUA)));
             event.getToolTip().add(Component.literal("Anvil: one empty compatible socket, 8+ XP levels").withStyle(ChatFormatting.GRAY));
             event.getToolTip().add(Component.literal(description(rune)).withStyle(ChatFormatting.AQUA));
             return;

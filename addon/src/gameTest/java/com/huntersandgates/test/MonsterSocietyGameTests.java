@@ -40,6 +40,23 @@ public final class MonsterSocietyGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyPersistsExceptionalGuardIdentity(GameTestHelper helper) {
+        var state = new MonsterSocietyState(0, 0);
+        state.found(new Region(0, 0), Species.INSECTOID, 0);
+        while (state.completedDay() < 120) state.advance(120, 32);
+        helper.assertTrue(state.livingElites() > 0, "Seeded mature ecology develops an exceptional guard");
+        var registries = helper.getLevel().registryAccess();
+        var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(), registries);
+        var restored = MonsterSocietySavedData.load(encoded, registries);
+        helper.assertTrue(restored.healthy(0), "Schema 3 native NBT is admitted");
+        helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Exceptional identities and assignments survive native save/load");
+        for (var colony : restored.state().colonies()) {
+            helper.assertTrue(restored.state().castes(colony.region()).total() == colony.guards(), "Specialized guards are not an extra population");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void monsterEcologyPreservesUnreadableSavedData(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var corrupt = new CompoundTag();

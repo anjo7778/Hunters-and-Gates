@@ -6,5 +6,6 @@ final class MonsterSocietyStateTest {
     @Test void ecologyAndPersistence() { MonsterSocietyAssertions.ecologyAndPersistence(); }
     @Test void speciesAndValidation() { MonsterSocietyAssertions.speciesAndValidation(); }
     @Test void futureFounderAndCap() { MonsterSocietyAssertions.futureFounderAndCap(); }
+    @Test void exceptionalMonstersAndCastes() { MonsterSocietyAssertions.exceptionalMonstersAndCastes(); }
     @Test void neighboringFactionsAndMigration() { MonsterSocietyAssertions.neighboringFactionsAndMigration(); }
 }

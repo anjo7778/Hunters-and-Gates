@@ -7,7 +7,7 @@ import java.util.*;
 /** First-party abstract ecology. No entity, item, raid, terrain or chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 256_000;
-    private static final int SCHEMA = 2, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 3, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -65,6 +65,35 @@ public final class MonsterSocietyState {
                     losses == Long.MAX_VALUE ? losses : losses + lost, day, rival);
         }
     }
+    /** Exceptional individuals occupy a real guard slot. One historical record per colony in this schema. */
+    public enum EliteTrait {
+        BROOD_SENTINEL(7), TRIBE_CHAMPION(6), WAR_CAPTAIN(7), DEATH_WARDEN(7),
+        ANCIENT_GUARDIAN(8), ADAPTIVE_MUTANT(7), ABYSSAL_VANGUARD(8), APEX_PREDATOR(6);
+        public final int combatValue;
+        EliteTrait(int combatValue) { this.combatValue = combatValue; }
+    }
+    public record Elite(UUID id, EliteTrait trait, long emerged, long fallen) {
+        public Elite {
+            Objects.requireNonNull(id); Objects.requireNonNull(trait);
+            if (emerged < 0 || fallen < -1 || (fallen != -1 && fallen < emerged))
+                throw new IllegalArgumentException("Invalid exceptional individual");
+        }
+        public boolean alive() { return fallen == -1; }
+        Elite fall(long day) { return alive() ? new Elite(id, trait, emerged, day) : this; }
+    }
+    /** Current tactical assignments partition existing guards; no extra creatures or stored duplicate roster. */
+    public record Castes(int scouts, int defenders, int strikers, int exceptional) {
+        public int total() { return scouts + defenders + strikers + exceptional; }
+    }
+    public static final int ELITE_COST = 24, ELITE_MIN_AGE = 28;
+    public static EliteTrait eliteTrait(Species species) {
+        return switch (species) {
+            case INSECTOID -> EliteTrait.BROOD_SENTINEL; case GOBLIN -> EliteTrait.TRIBE_CHAMPION;
+            case ORC -> EliteTrait.WAR_CAPTAIN; case UNDEAD -> EliteTrait.DEATH_WARDEN;
+            case DRAGON -> EliteTrait.ANCIENT_GUARDIAN; case FUNGAL -> EliteTrait.ADAPTIVE_MUTANT;
+            case DEMON -> EliteTrait.ABYSSAL_VANGUARD; case BEAST -> EliteTrait.APEX_PREDATOR;
+        };
+    }
     public enum Habitat { VERDANT, OPEN, ROCKY, ARID, BLIGHTED }
     public enum Resource { FOOD, BIOMASS, ESSENCE }
     public record Summary(int colonies, int extinct, int population, long completedDay, boolean pending) {}
@@ -73,6 +102,7 @@ public final class MonsterSocietyState {
     private Region cursor;
     private final NavigableMap<Region, Colony> colonies = new TreeMap<>();
     private final NavigableMap<Region, Strategy> strategies = new TreeMap<>();
+    private final NavigableMap<Region, Elite> elites = new TreeMap<>();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
@@ -83,6 +113,59 @@ public final class MonsterSocietyState {
     public Optional<Colony> colony(Region region) { return Optional.ofNullable(colonies.get(region)); }
     public List<Colony> colonies() { return List.copyOf(colonies.values()); }
     public Optional<Strategy> strategy(Region region) { return Optional.ofNullable(strategies.get(region)); }
+    public Optional<Elite> elite(Region region) { return Optional.ofNullable(elites.get(region)); }
+    public long livingElites() { return elites.values().stream().filter(Elite::alive).count(); }
+    public Castes castes(Region region) {
+        Colony c = Objects.requireNonNull(colonies.get(region), "Unknown colony");
+        int exceptional = activeElite(region) ? 1 : 0;
+        int ordinary = c.guards - exceptional;
+        if (ordinary < 0) throw new IllegalStateException("Exceptional guard missing from population");
+        int scoutDivisor = switch (c.species) {
+            case INSECTOID, GOBLIN, BEAST -> 3; case ORC, FUNGAL -> 4;
+            case UNDEAD, DRAGON, DEMON -> 6;
+        };
+        int scouts = ordinary / scoutDivisor;
+        int remaining = ordinary - scouts;
+        int defensivePercent = strategies.get(region).alert >= 35 ? 75 : switch (c.species) {
+            case INSECTOID, UNDEAD, FUNGAL -> 65; case GOBLIN -> 50;
+            case ORC, DRAGON, DEMON, BEAST -> 35;
+        };
+        int defenders = (remaining * defensivePercent + 99) / 100;
+        return new Castes(scouts, defenders, remaining - defenders, exceptional);
+    }
+    private boolean activeElite(Region region) {
+        Elite e = elites.get(region); return e != null && e.alive();
+    }
+    private int combatRating(Colony c, Strategy memory) {
+        Castes roles = castes(c.region);
+        int eliteValue = roles.exceptional == 0 ? 0 : elites.get(c.region).trait.combatValue;
+        return roles.scouts * 2 + roles.defenders * 3 + roles.strikers * 4 + eliteValue
+                + c.stage() * 2 + memory.alert / 20;
+    }
+    private static UUID eliteId(Colony c, long day) {
+        return UUID.nameUUIDFromBytes(("hg-elite-1:" + c.id + ":" + day).getBytes(StandardCharsets.UTF_8));
+    }
+    private void considerElite(Region region, long day) {
+        Colony c = colonies.get(region);
+        if (elites.containsKey(region) || c.extinct() || c.stage() < 3 || day - c.founded < ELITE_MIN_AGE
+                || day % 7 != 0 || c.guards < 4 || c.stock < c.population() * 2 + ELITE_COST) return;
+        // A seeded rare opportunity, only after actual development and sufficient reserves.
+        if (Math.floorMod(Long.hashCode(seed ^ c.id.getMostSignificantBits() ^ (day * 0x9E3779B97F4A7C15L)), 12) != 0) return;
+        colonies.put(region, new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
+                c.workers, c.guards, c.young, c.stock - ELITE_COST, c.habitat, c.development));
+        elites.put(region, new Elite(eliteId(c, day), eliteTrait(c.species), day, -1));
+    }
+    private void loseElite(Region region, long day) {
+        Elite e = elites.get(region);
+        if (e != null && e.alive()) elites.put(region, e.fall(day));
+    }
+    private void observeGuardLoss(Colony before, int lost, long day, UUID opponent) {
+        if (lost == 0 || !activeElite(before.region)) return;
+        // The exceptional individual is one of the guards exposed to this skirmish.
+        if (before.guards == 1 || Math.floorMod(Long.hashCode(seed ^ before.id.getMostSignificantBits()
+                ^ opponent.getLeastSignificantBits() ^ (day * 0xC2B2AE3D27D4EB4FL)), before.guards) == 0)
+            loseElite(before.region, day);
+    }
     /** Abstract seed-derived habitat, not a claim about native Minecraft biome or terrain. */
     public Habitat habitat(Region region) {
         return Habitat.values()[Math.floorMod(Long.hashCode(seed ^ ((long)region.x * 0x9E3779B97F4A7C15L) ^ ((long)region.z * 0xC2B2AE3D27D4EB4FL)), Habitat.values().length)];
@@ -134,7 +217,9 @@ public final class MonsterSocietyState {
             strategies.put(cursor, memory);
             Colony updated = step(c, day, suitability(c.region, c.species), memory.alert);
             colonies.put(cursor, updated);
+            if (updated.guards == 0) loseElite(cursor, day);
             if (day % 7 == 0) borderContacts(cursor, day);
+            considerElite(cursor, day);
             expand(colonies.get(cursor), day);
         }
         return used;
@@ -194,10 +279,12 @@ public final class MonsterSocietyState {
             boolean clash = current.guards > 0 && other.guards > 0 && current.stock >= 2 && other.stock >= 2;
             int lossA = 0, lossB = 0;
             if (clash) {
-                int strengthA = current.guards * 3 + current.stage() * 2 + a.alert / 20;
-                int strengthB = other.guards * 3 + other.stage() * 2 + b.alert / 20;
+                int strengthA = combatRating(current, a);
+                int strengthB = combatRating(other, b);
                 int roll = Math.floorMod(Long.hashCode(seed ^ current.id.getLeastSignificantBits() ^ other.id.getMostSignificantBits() ^ day), strengthA + strengthB);
                 if (roll < strengthA) lossB = 1; else lossA = 1;
+                observeGuardLoss(current, lossA, day, other.id);
+                observeGuardLoss(other, lossB, day, current.id);
                 colonies.put(region, skirmish(current, lossA));
                 colonies.put(otherRegion, skirmish(other, lossB));
             }
@@ -252,6 +339,12 @@ public final class MonsterSocietyState {
                     out.writeLong(memory.losses); out.writeLong(memory.lastContactDay);
                     out.writeBoolean(memory.lastRival != null);
                     if (memory.lastRival != null) writeUuid(out, memory.lastRival);
+                    Elite elite = elites.get(c.region);
+                    out.writeBoolean(elite != null);
+                    if (elite != null) {
+                        writeUuid(out, elite.id); out.writeUTF(elite.trait.name());
+                        out.writeLong(elite.emerged); out.writeLong(elite.fallen);
+                    }
                 }
             }
             byte[] result = bytes.toByteArray();
@@ -264,7 +357,7 @@ public final class MonsterSocietyState {
         if (bytes.length > MAX_BYTES) throw new IllegalArgumentException("Ecology checkpoint too large");
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(bytes))) {
             int schema = in.readInt();
-            if (schema != 1 && schema != SCHEMA) throw new IllegalArgumentException("Unknown ecology schema");
+            if (schema < 1 || schema > SCHEMA) throw new IllegalArgumentException("Unknown ecology schema");
             MonsterSocietyState state = new MonsterSocietyState(in.readLong(), in.readLong());
             int marker = in.readUnsignedByte(); if (marker > 1) throw new IllegalArgumentException("Invalid cursor marker");
             state.cursor = marker == 1 ? readRegion(in) : null;
@@ -279,7 +372,7 @@ public final class MonsterSocietyState {
                 if (!uuid.equals(state.id(region, s)) || c.lastDay != Math.max(c.founded, expectedDay)
                         || state.colonies.putIfAbsent(region, c) != null) throw new IllegalArgumentException("Invalid colony identity or checkpoint");
                 Strategy memory = Strategy.initial(c.id);
-                if (schema == SCHEMA) {
+                if (schema >= 2) {
                     UUID faction = readUuid(in); int alert = in.readInt(); long contacts = in.readLong();
                     long losses = in.readLong(), lastContact = in.readLong(); int rivalMarker = in.readUnsignedByte();
                     if (rivalMarker > 1) throw new IllegalArgumentException("Invalid rival marker");
@@ -288,6 +381,19 @@ public final class MonsterSocietyState {
                 if (memory.contacts > 0 && (memory.lastContactDay <= c.founded || memory.lastContactDay > c.lastDay))
                     throw new IllegalArgumentException("Invalid border contact day");
                 state.strategies.put(region, memory);
+                if (schema >= 3) {
+                    int eliteMarker = in.readUnsignedByte();
+                    if (eliteMarker > 1) throw new IllegalArgumentException("Invalid elite marker");
+                    if (eliteMarker == 1) {
+                        Elite elite = new Elite(readUuid(in), EliteTrait.valueOf(in.readUTF()), in.readLong(), in.readLong());
+                        if (elite.trait != eliteTrait(s) || !elite.id.equals(eliteId(c, elite.emerged))
+                                || elite.emerged < c.founded || elite.emerged - c.founded < ELITE_MIN_AGE
+                                || elite.emerged % 7 != 0 || elite.emerged > c.lastDay || elite.fallen > c.lastDay
+                                || c.stage() < 3 || (elite.alive() && c.guards == 0))
+                            throw new IllegalArgumentException("Invalid elite ownership or chronology");
+                        state.elites.put(region, elite);
+                    }
+                }
             }
             if (state.cursor != null && (!state.colonies.containsKey(state.cursor) || state.completedDay == Long.MAX_VALUE))
                 throw new IllegalArgumentException("Invalid cursor");

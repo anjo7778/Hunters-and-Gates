@@ -132,3 +132,54 @@ rejection. Two native GameTests are added for the Minecraft NBT adapter:
 pending-work save/load and corrupted-state quarantine; their execution and
 the changed status command still require exact-pack CI. This is not a full
 world restart/rendered client result. The active pack remains unchanged.
+
+## Revision 3 — specialized guard assignments and exceptional individuals
+
+The previous revision's branch push and draft-PR full verification and
+compatibility workflows passed (commit 9622da0). This revision builds on that
+abstract ecology without adding creature entities, spawning, or a second
+combat engine.
+
+Existing guards are partitioned into scout, defender, striker and exceptional
+assignments. Species preferences and alert determine the current ordinary
+assignment counts; the counts sum to the actual guards and are derived rather
+than stored as a second population. The assignments contribute differently to
+the existing bounded border-skirmish rating. This is not individual movement,
+targeting, scouting missions or physical combat AI.
+
+A mature stage-3 colony at least 28 days old, with four guards and a reserve
+of twice its population plus 24 resource units, has a deterministic rare
+opportunity on every seventh day. The seeded draw is one in twelve eligible
+opportunities, not a promised rate across all colonies. Promotion consumes
+24 abstract resources and marks one already-existing guard as exceptional:
+it neither creates another creature nor automatically promotes the whole
+species. A stable derived UUID and species-specific trait label identify it.
+The initial traits are brood sentinel, tribe champion, war captain, death
+warden, ancient guardian, adaptive mutant, abyssal vanguard and apex predator.
+They affect the abstract combat rating only, not actual powers, models, loot,
+or Hunter ranks. The exceptional guard remains with its colony during
+expansion and is included in its guard count. Border casualties may kill it;
+starvation that eliminates all guards kills it as well. Its historical
+identity and death day remain. This revision allows only one lifetime
+exceptional record per colony, without succession or resurrection.
+
+The inner checkpoint moves to schema 3; the native SavedData envelope stays
+schema 1. Schemas 1 and 2 remain readable; missing elite records migrate
+without fabricated histories. Validate exceptional identity, species trait,
+emergence age, chronology, development stage and living guard ownership.
+The owner-only status command shows current role counts and exceptional
+identity, emergence and death. Future schemas remain rejected.
+
+The Java 21 standalone assertions passed for the exact domain and test
+source blobs (including the prior four groups). The fifth group tests
+naturally emerging exceptional guards, different work budgets and repeated
+codec reload, resource and population conservation during promotion from
+a schema-2 fixture, specialization partitioning, unique species identities,
+starvation death, no respawn and malformed death chronology. One additional
+native GameTest covers the schema-3 NBT adapter with a real evolved abstract
+colony; it and the modified command await exact-pack CI. The 28-day minimum
+and trait ratings are provisional balance values, not evidence of physical
+monster abilities or a completed M3. The next work should address true
+individual AI, multiple generations and elite succession, persistent
+faction decisions/operations, and physical/offscreen integration. Do not
+publish or change the pack pin before the required native and rendered tests.

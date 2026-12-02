@@ -53,7 +53,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 3;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 4;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -99,7 +99,7 @@ public final class MonsterSocietyAssertions {
         var original = migrated.colony(west).orElseThrow();
         check(original.population() == 9 && original.stock() == 24 && migrated.strategy(west).orElseThrow().faction().equals(original.id()), "Legacy colony retained without invented lineage");
         check(MonsterSocietyState.decode(migrated.encode()).colony(west).orElseThrow().equals(original), "Migrated record round-trip");
-        byte[] invalid = migrated.encode(); invalid[invalid.length - 29] = 127; // alert high byte (no rival)
+        byte[] invalid = migrated.encode(); invalid[invalid.length - 30] = 127; // alert high byte (no rival)
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] legacyCheckpoint(long seed) {
@@ -119,8 +119,79 @@ public final class MonsterSocietyAssertions {
             return bytes.toByteArray();
         } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
     }
+    public static void exceptionalMonstersAndCastes() {
+        var region = new Region(0, 0);
+        var state = new MonsterSocietyState(0, 0);
+        state.found(region, Species.INSECTOID, 0);
+        var clean = MonsterSocietyState.decode(state.encode());
+        var full = run(state, 120, 32, false);
+        var resumed = run(clean, 120, 7, true);
+        check(Arrays.equals(full.encode(), resumed.encode()), "Elite draws cannot reroll on save/rejoin");
+        check(full.livingElites() > 0, "Natural rare emergence in seeded ecology");
+        var ids = new java.util.HashSet<java.util.UUID>();
+        for (var c : full.colonies()) {
+            var roles = full.castes(c.region());
+            check(roles.total() == c.guards(), "Specializations partition existing guards");
+            check(roles.scouts() >= 0 && roles.defenders() >= 0 && roles.strikers() >= 0, "Nonnegative castes");
+            full.elite(c.region()).ifPresent(e -> {
+                check(ids.add(e.id()) && e.trait() == eliteTrait(c.species()), "Unique species-specific exceptional identity");
+                check(e.emerged() >= c.founded() + ELITE_MIN_AGE && c.stage() == 3, "Earned maturity");
+                check(roles.exceptional() == (e.alive() ? 1 : 0), "Elite belongs to the real guard cohort");
+            });
+        }
+        // A mature legacy colony with no births: find a seed that permits a promotion on day 63.
+        MonsterSocietyState promoted = null;
+        for (int seed = 0; seed < 128 && promoted == null; seed++) {
+            var candidate = MonsterSocietyState.decode(eliteFixture(seed, false));
+            var old = candidate.colony(region).orElseThrow();
+            check(candidate.elite(region).isEmpty(), "Schema 2 must not invent an elite");
+            check(old.stock() == 120 && old.population() == 22, "Legacy population and stock preserved");
+            run(candidate, 63, 32, false);
+            if (candidate.elite(region).isPresent()) {
+                check(candidate.colony(region).orElseThrow().population() == old.population(), "Promotion cannot create another creature");
+                check(candidate.colony(region).orElseThrow().stock() == old.stock() - old.population() - ELITE_COST, "Promotion pays exactly the reserved cost");
+                check(candidate.castes(region).exceptional() == 1, "Promotion occupies a guard slot");
+                promoted = candidate;
+            }
+        }
+        check(promoted != null, "Eligible mature colony can promote");
+        var exhausted = MonsterSocietyState.decode(eliteFixture(42, true));
+        var original = exhausted.elite(region).orElseThrow();
+        check(original.alive() && exhausted.castes(region).exceptional() == 1, "Fixture has one exceptional guard");
+        var fallen = run(exhausted, 63, 1, true);
+        check(fallen.colony(region).orElseThrow().extinct() && fallen.livingElites() == 0, "Starvation removes the last exceptional guard");
+        check(fallen.elite(region).orElseThrow().id().equals(original.id()) && fallen.elite(region).orElseThrow().fallen() == 63, "Death keeps the historical identity");
+        var later = run(fallen, 90, 32, true);
+        check(later.elite(region).orElseThrow().equals(fallen.elite(region).orElseThrow()), "Dead exceptional monster never respawns");
+        byte[] invalid = later.encode(); invalid[invalid.length - 1] = 127;
+        rejects(() -> MonsterSocietyState.decode(invalid));
+    }
+    private static byte[] eliteFixture(long seed, boolean starving) {
+        try {
+            var state = new MonsterSocietyState(seed, 0);
+            var c = state.found(new Region(0, 0), Species.UNDEAD, 0);
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(starving ? 3 : 2); out.writeLong(seed); out.writeLong(62); out.writeBoolean(false); out.writeInt(1);
+                out.writeInt(0); out.writeInt(0); out.writeUTF(c.species().name());
+                out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
+                out.writeLong(0); out.writeLong(62); out.writeInt(1); out.writeInt(starving ? 0 : 16);
+                out.writeInt(starving ? 1 : 5); out.writeInt(0); out.writeInt(starving ? 0 : 120);
+                out.writeInt(0); out.writeInt(120);
+                out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
+                out.writeInt(0); out.writeLong(0); out.writeLong(0); out.writeLong(-1); out.writeBoolean(false);
+                if (starving) {
+                    out.writeBoolean(true);
+                    var id = java.util.UUID.nameUUIDFromBytes(("hg-elite-1:" + c.id() + ":56").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+                    out.writeUTF(EliteTrait.DEATH_WARDEN.name()); out.writeLong(56); out.writeLong(-1);
+                }
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
     public static void main(String[] args) {
-        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration();
-        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock and region cap");
+        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes();
+        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death and castes");
     }
 }

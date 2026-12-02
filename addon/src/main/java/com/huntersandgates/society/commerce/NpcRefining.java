@@ -37,11 +37,17 @@ final class NpcRefining {
             &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null
             &&(lot.stockCountry<0||lot.stockCountry==region);
     }
-    private static Lot input(MinecraftServer server,CommerceState state,Owner owner,int region,boolean raw){
+    private static boolean qualifiedRaw(MinecraftServer server,SocietyHunterProfile profile,ItemStack stack){
+        var metal=metal(stack);
+        if(metal==null)return false;
+        return NativeRefiningCommission.preview(server.overworld(),NativeRefiningCommission.recipeId(metal),stack.copyWithCount(1))
+            .filter(result->profile.professionalReputation>=result.getRarity().ordinal()*15).isPresent();
+    }
+    private static Lot input(MinecraftServer server,CommerceState state,Owner owner,int region,SocietyHunterProfile profile,boolean raw){
         for(var lot:state.lots.values()){
             if(!available(lot,owner,region))continue;
             var stack=decode(server,lot);
-            if(raw?metal(stack)!=null:stack.is(Items.COAL))return lot;
+            if(raw?qualifiedRaw(server,profile,stack):stack.is(Items.COAL))return lot;
         }
         return null;
     }
@@ -50,21 +56,20 @@ final class NpcRefining {
         if(!specialist(server,profile)||working(state,profile.hunterId)||CommerceService.activeOrders(state,profile.hunterId)>0)return false;
         var owner=Owner.hunter(profile.hunterId);int region=RegionalFreightService.residence(server,owner);
         if(region<0)return false;
-        var raw=input(server,state,owner,region,true);
-        var fuel=input(server,state,owner,region,false);
-        // Acquire only one raw lot and its real fuel; no endless resource stockpiling.
+        var raw=input(server,state,owner,region,profile,true);
+        var fuel=input(server,state,owner,region,profile,false);
+        // A valid, qualified native recipe is required before any autonomous bid.
+        // An unusable reserve does not justify buying fuel or block usable stock.
         if(offered.is(Items.COAL))return raw!=null&&fuel==null;
-        var metal=metal(offered);if(metal==null||raw!=null)return false;
-        var result=new ItemStack(BuiltInRegistries.ITEM.get(NativeRefiningCommission.recipeId(metal)));
-        return !result.isEmpty()&&profile.professionalReputation>=result.getRarity().ordinal()*15;
+        return raw==null&&qualifiedRaw(server,profile,offered);
     }
     static boolean retainOrStart(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                  SocietyHunterProfile profile,Lot lot,ItemStack item,long cycle){
         if(!isInput(item)||!CommerceService.canRepair(server,profile))return false;
         int region=RegionalFreightService.residence(server,lot.owner);
         if(region<0||!available(lot,lot.owner,region))return false;
-        var raw=input(server,state,lot.owner,region,true);
-        var fuel=input(server,state,lot.owner,region,false);
+        var raw=input(server,state,lot.owner,region,profile,true);
+        var fuel=input(server,state,lot.owner,region,profile,false);
         if(lot!=raw&&lot!=fuel)return false;
         if(raw==null||fuel==null||!specialist(server,profile)||working(state,profile.hunterId)
                 ||CommerceService.activeOrders(state,profile.hunterId)>0)return true;

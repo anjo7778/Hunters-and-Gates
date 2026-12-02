@@ -132,7 +132,37 @@ public final class CityFixtureWatchdogChecks {
         var lateStep = new CityFixtureWatchdog.Deadlines(0, 1_000, 100);
         long token = lateStep.beginStep("late step", 10);
         require(!lateStep.completeStep(token, 111), "Late step completion extended its deadline");
+        nativeClockChecks();
         System.out.println("CITY_WATCHDOG_ATOMIC_CHECKS_PASSED");
+    }
+
+    private static void nativeClockChecks(){
+        var nativeWait=new CityFixtureWatchdog.Deadlines(0,1_000,100);
+        long token=nativeWait.beginNativeStep("actual native doors",10);
+        require(nativeWait.nativeProgress(token,1_000,2_000,1_000,20),"Initial finite native clock rejected");
+        var beforeProgress=nativeWait.snapshot();
+        require(nativeWait.nativeProgress(token,1_000,2_000,1_050,90),"Actual native progress rejected");
+        require(nativeWait.expire(beforeProgress,150)==null,"Stale wall snapshot overrode new native progress");
+        require(nativeWait.nativeProgress(token,1_000,2_000,1_050,180),"Equal native observation rejected");
+        require(!nativeWait.nativeProgress(token,1_000,2_000,1_100,191),"Late clock progress revived a stalled native wait");
+        require(nativeWait.snapshot().timeout().reason().equals("native-clock-stall"),"Equal observations reset the original stall guard");
+        var schedule=new CityFixtureWatchdog.Deadlines(0,1_000,100);
+        token=schedule.beginNativeStep("native bound",1);
+        require(schedule.nativeProgress(token,1_000,1_100,1_000,2),"Native entry rejected");
+        require(!schedule.nativeProgress(token,1_000,1_100,1_150,3)&&!schedule.completeStep(token,4)&&!schedule.finish(5),
+                "Crossed native bound completed or finished successfully");
+        require(schedule.snapshot().timeout().reason().equals("native-schedule"),"Native bound did not expire");
+        var total=new CityFixtureWatchdog.Deadlines(0,100,90);
+        token=total.beginNativeStep("native progress keeps coming",1);
+        require(total.nativeProgress(token,0,10_000,0,2)&&total.nativeProgress(token,0,10_000,50,80),"Valid native clock rejected");
+        require(!total.nativeProgress(token,0,10_000,100,101),"Native progress escaped the unchanged total deadline");
+        var identity=new CityFixtureWatchdog.Deadlines(0,1_000,100);
+        token=identity.beginNativeStep("original wait",1);require(identity.nativeProgress(token,0,1_000,0,2),"Native entry missing");
+        try{identity.nativeProgress(token,0,2_000,50,3);throw new AssertionError("Native bound grew after entry");}catch(IllegalArgumentException expected){}
+        require(!identity.nativeProgress(token+1,0,1_000,50,4),"Stale token refreshed another step");
+        require(identity.nativeProgress(token,0,1_000,50,5)&&identity.completeStep(token,6),"Valid native wait failed completion");
+        long next=identity.beginStep("ordinary next step",7);
+        require(!identity.nativeProgress(token,0,1_000,100,8)&&identity.completeStep(next,9),"Old native callback changed ordinary step");
     }
 
     private static void await(CountDownLatch latch) {

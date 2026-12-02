@@ -37,19 +37,35 @@ public final class SocietyPortal {
     private SocietyPortal() {}
     private record Outcome(boolean ok, String message) {}
     private record Offer(UUID id, String verb, UUID specialist, ResourceLocation recipe, long fee, int days,
-                         long expires, String detail, ItemStack held, ItemStack material, List<ItemStack> inventory) {}
+                         long expires, String detail, ItemStack held, ItemStack material, List<ItemStack> inventory,
+                         String location) {}
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private static final Map<ServerPlayer, Integer> STANDINGS = new WeakHashMap<>();
     private static final Map<ServerPlayer, Map<Page, String>> FILTERS = new WeakHashMap<>();
 
+    /** A physical service counter narrows the existing public transactions, never replaces them. */
+    public interface Scope {
+        String id();
+        String title();
+        boolean permits(Page page, String verb, String target);
+        List<Row> project(Page page, List<Row> rows);
+    }
+
     public static Snapshot handle(ServerPlayer viewer, Request request) {
+        return handle(viewer, request, null);
+    }
+
+    public static Snapshot handle(ServerPlayer viewer, Request request, Scope scope) {
         CountryServer.requireThread(viewer.getServer());
         if (!ModList.get().isLoaded("hunter_society"))
             return unavailable(request.page(), "Hunter Society is not loaded in this world.");
         var services = SocietyServices.state(viewer.getServer());
         if (services == null) return unavailable(request.page(), "The original society records are preserved. Services are paused because their data could not be read.");
-        String status = "loaded", message = "Public Hunter records and your own services.";
-        if ("filter".equals(request.verb())) {
+        String location = scope == null ? "" : scope.id();
+        String status = "loaded", message = scope == null ? "Public Hunter records and your own services." : scope.title();
+        if (scope != null && !scope.permits(request.page(), request.verb(), request.target())) {
+            status = "denied"; message = "This facility does not provide that service. Choose one of its listed services.";
+        } else if ("filter".equals(request.verb())) {
             FILTERS.computeIfAbsent(viewer, ignored -> new EnumMap<>(Page.class)).put(request.page(), safe(request.value(), 128).toLowerCase(Locale.ROOT));
         } else if (!"read".equals(request.verb())) {
             if (!viewer.isAlive() || viewer.isRemoved()) {
@@ -58,7 +74,7 @@ public final class SocietyPortal {
                 status = "conflict"; message = "Society policies changed. The current records are now loaded; review and retry.";
             } else {
                 try {
-                    Outcome result = act(viewer, services, request);
+                    Outcome result = act(viewer, services, request, scope);
                     status = result.ok() ? "applied" : "denied"; message = result.message();
                 } catch (IllegalArgumentException | IllegalStateException invalid) {
                     status = "invalid"; message = invalid.getMessage() == null ? "That request is not valid." : invalid.getMessage();
@@ -66,7 +82,8 @@ public final class SocietyPortal {
             }
         }
         var nativeData = SocietyServices.nativeData(viewer.getServer());
-        List<Row> all = rows(viewer, nativeData, services, request.page());
+        List<Row> all = rows(viewer, nativeData, services, request.page(), location);
+        if (scope != null) all = scope.project(request.page(), all);
         String filter = FILTERS.getOrDefault(viewer, Map.of()).getOrDefault(request.page(), "");
         if (!filter.isBlank()) {
             all = all.stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))
@@ -76,10 +93,10 @@ public final class SocietyPortal {
         int offset = Math.min(Math.max(0, request.offset()), Math.max(0, (all.size() - 1) / SocietyView.PAGE_SIZE * SocietyView.PAGE_SIZE));
         List<Row> page = all.subList(offset, Math.min(all.size(), offset + SocietyView.PAGE_SIZE));
         return new Snapshot(request.page(), offset, all.size(), revision(viewer, services), Math.max(0, nativeData.getSimulationCycle()),
-                true, CountryServer.canEdit(viewer), status, safe(message, 512), page);
+                true, scope == null && CountryServer.canEdit(viewer), status, safe(message, 512), page);
     }
 
-    private static Outcome act(ServerPlayer viewer, SocietyServicesState state, Request request) {
+    private static Outcome act(ServerPlayer viewer, SocietyServicesState state, Request request, Scope scope) {
         var data = SocietyServices.nativeData(viewer.getServer());
         String verb = request.verb(), target = request.target(), value = request.value().strip();
         if (verb.startsWith("tournament_")) {
@@ -159,11 +176,11 @@ public final class SocietyPortal {
                 return new Outcome(result.ok(), result.message());
             }
             case "proceeds_claim": return outcome(CommerceService.claimProceeds(viewer, data, state.commerce()));
-            case "repair", "commission", "enchant", "brew", "manager", "insurance", "security": return offer(viewer, state, verb, target, value);
-            case "accept_offer": return acceptOffer(viewer, state, uuid(target));
+            case "repair", "commission", "enchant", "brew", "manager", "insurance", "security": return offer(viewer, state, verb, target, value, scope == null ? "" : scope.id());
+            case "accept_offer": return acceptOffer(viewer, state, uuid(target), scope);
             case "decline_offer": {
                 var current = OFFERS.get(viewer);
-                if (current != null && current.id().equals(uuid(target))) OFFERS.remove(viewer);
+                if (current != null && current.id().equals(uuid(target)) && current.location().equals(scope == null ? "" : scope.id())) OFFERS.remove(viewer);
                 return new Outcome(true, "Offer dismissed. No payment was taken.");
             }
             case "sponsor": return outcome(CommerceService.requestSponsorship(viewer, data, state.commerce(), uuid(target)));
@@ -271,7 +288,7 @@ public final class SocietyPortal {
             default -> throw new IllegalArgumentException("Unknown service.");
         };
     }
-    private static Outcome offer(ServerPlayer viewer, SocietyServicesState state, String verb, String target, String value) {
+    private static Outcome offer(ServerPlayer viewer, SocietyServicesState state, String verb, String target, String value, String location) {
         UUID specialist = verb.equals("insurance") ? null : uuid(target);
         ResourceLocation recipe = verb.equals("commission") ? recipe(viewer, value) : null;
         var quoted = quote(viewer, state, verb, specialist, recipe);
@@ -282,12 +299,16 @@ public final class SocietyPortal {
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
                 viewer.getMainHandItem().copy(), viewer.getOffhandItem().copy(),
-                viewer.getInventory().items.stream().map(ItemStack::copy).toList()));
+                viewer.getInventory().items.stream().map(ItemStack::copy).toList(), location));
         return new Outcome(true, "Review the " + quoted.fee() + " gold offer below. Payment starts only when you accept.");
     }
-    private static Outcome acceptOffer(ServerPlayer viewer, SocietyServicesState state, UUID id) {
+    private static Outcome acceptOffer(ServerPlayer viewer, SocietyServicesState state, UUID id, Scope scope) {
         Offer offered = OFFERS.get(viewer);
         if (offered == null || !offered.id().equals(id)) return new Outcome(false, "This offer is no longer available.");
+        if (!offered.location().equals(scope == null ? "" : scope.id()))
+            return new Outcome(false, "Return to the service counter that issued this offer.");
+        if (scope != null && !scope.permits(Page.SERVICES, offered.verb(), offered.specialist() == null ? "insurance" : offered.specialist().toString()))
+            return new Outcome(false, "This specialist is no longer assigned to this counter. Request a current quote.");
         OFFERS.remove(viewer);
         if (viewer.server.overworld().getGameTime() > offered.expires()) return new Outcome(false, "The offer expired. Request a current quote.");
         if (List.of("repair", "commission", "enchant", "brew").contains(offered.verb())) {
@@ -364,7 +385,7 @@ public final class SocietyPortal {
         }
     }
 
-    private static List<Row> rows(ServerPlayer viewer, HunterSocietySavedData data, SocietyServicesState state, Page page) {
+    private static List<Row> rows(ServerPlayer viewer, HunterSocietySavedData data, SocietyServicesState state, Page page, String location) {
         var result = new ArrayList<Row>();
         boolean edit = CountryServer.canEdit(viewer);
         switch (page) {
@@ -545,7 +566,7 @@ public final class SocietyPortal {
         }
         Offer offered = OFFERS.get(viewer);
         if (offered != null && viewer.server.overworld().getGameTime() > offered.expires()) { OFFERS.remove(viewer); offered = null; }
-        if (offered != null) result.addFirst(row(offered.id().toString(), "Service offer · " + offered.fee() + " gold",
+        if (offered != null && offered.location().equals(location)) result.addFirst(row(offered.id().toString(), "Service offer · " + offered.fee() + " gold",
                 List.of(offered.detail(), offered.days() + " society days · materials, if required, are additional",
                         "This quote expires after one minute of active world time."),
                 List.of(action("accept_offer", "Accept service", "Pay the quoted amount and begin this service."),

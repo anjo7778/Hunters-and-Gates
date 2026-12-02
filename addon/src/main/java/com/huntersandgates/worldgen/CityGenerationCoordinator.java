@@ -132,6 +132,7 @@ public final class CityGenerationCoordinator {
      * This runs after removeTicketsOnClosing and before its distance-manager tick.
      */
     public static void retainDrainingTickets(ServerLevel level) {
+        com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.retainDrainingTickets(level);
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
         if (coordinator == null || coordinator.stopped) return;
         coordinator.requireMain();
@@ -149,6 +150,8 @@ public final class CityGenerationCoordinator {
      * Ordinary ticks and levels without our draining session keep their budget.
      */
     public static BooleanSupplier limitUnloadPass(ServerLevel level, BooleanSupplier nativeBudget) {
+        nativeBudget = com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.limitUnloadPass(level,nativeBudget);
+        final BooleanSupplier remainingBudget = nativeBudget;
         CityGenerationCoordinator coordinator = SESSIONS.get(level);
         if (coordinator == null || !coordinator.draining || coordinator.stopped) return nativeBudget;
         coordinator.requireMain();
@@ -158,7 +161,7 @@ public final class CityGenerationCoordinator {
             @Override public boolean getAsBoolean() {
                 if (remaining == 0) return false;
                 remaining--;
-                return nativeBudget.getAsBoolean();
+                return remainingBudget.getAsBoolean();
             }
         };
     }
@@ -171,6 +174,7 @@ public final class CityGenerationCoordinator {
      * outside native unload iterators and without completing any work ourselves.
      */
     public static void pollDrainingTasks(MinecraftServer server) {
+        com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.pollDrainingTasks(server);
         for (ServerLevel level : server.getAllLevels()) {
             CityGenerationCoordinator coordinator = SESSIONS.get(level);
             if (coordinator == null || !coordinator.draining || coordinator.stopped) continue;
@@ -209,11 +213,13 @@ public final class CityGenerationCoordinator {
 
     /** Only our private cancellation marker can bypass the native fatal-error handler. */
     public static boolean isShutdownCancellation(Throwable error) {
-        return unwrap(error) instanceof ShutdownCancellation;
+        return unwrap(error) instanceof ShutdownCancellation
+                || com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.isShutdownCancellation(error);
     }
     /** Native holder cleanup is also required before propagating a real batch failure. */
     public static boolean isCoordinatorFailure(Throwable error) {
-        return unwrap(error) instanceof BatchFailure;
+        return unwrap(error) instanceof BatchFailure
+                || com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.isCoordinatorFailure(error);
     }
 
     private void admit(FeatureCall call) {

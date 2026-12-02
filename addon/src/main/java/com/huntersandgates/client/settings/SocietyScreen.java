@@ -22,6 +22,9 @@ public final class SocietyScreen extends Screen {
     private static final int DESCRIPTION_TOP = 33;
     private static final int ACTION_HEIGHT = 18;
     private final Screen parent;
+    private final String facility;
+    private final String facilityTitle;
+    private final List<Page> availablePages;
     private Page page = Page.OVERVIEW;
     private int offset;
     private long revision;
@@ -46,8 +49,13 @@ public final class SocietyScreen extends Screen {
 
     public SocietyScreen(Screen parent) { this(parent, Page.OVERVIEW); }
     public SocietyScreen(Screen parent, Page initialPage) {
-        super(Component.literal("Hunter society")); this.parent=parent; this.page=initialPage;
+        this(parent,initialPage,"","",List.of(Page.values()));
     }
+    public SocietyScreen(Screen parent,Page initialPage,String facility,String title,List<Page> pages) {
+        super(Component.literal(facility.isEmpty()?"Hunter society":title));this.parent=parent;this.page=initialPage;
+        this.facility=facility;this.facilityTitle=title;this.availablePages=List.copyOf(pages);
+    }
+    public String facility(){return facility;}
     public Page page() { return page; }
     public int offset() { return offset; }
     public long revision() { return revision; }
@@ -58,10 +66,11 @@ public final class SocietyScreen extends Screen {
     @Override protected void init() {
         layout = new CivicLayout(width,height,true,79,16,false);
         int contentWidth=layout.width,left=layout.left;
-        // Nine destinations still fit two tab rows at the smallest supported GUI scale.
-        tabs=CivicTabs.directory(left,contentWidth,Page.values().length);
-        for (Page choice : Page.values()) {
-            int navX=tabs.x(choice.ordinal()),navY=tabs.y(choice.ordinal()),navW=tabs.width(choice.ordinal());
+        // The public directory and physical counters share the same responsive layout.
+        tabs=CivicTabs.directory(left,contentWidth,availablePages.size());
+        for (int index=0;index<availablePages.size();index++) {
+            Page choice=availablePages.get(index);
+            int navX=tabs.x(index),navY=tabs.y(index),navW=tabs.width(index);
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
                 page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
             }).bounds(navX,navY,navW,CivicTabs.HEIGHT).selected(choice==page).tab().build());
@@ -108,6 +117,9 @@ public final class SocietyScreen extends Screen {
                     .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(3).build());
             auction.setTooltip(Tooltip.create(Component.literal("Enter a starting price. The item in your main hand goes into escrow.")));
             auction.active=!pending&&snapshot!=null&&snapshot.healthy();
+        } else if(!facility.isEmpty()) {
+            addRenderableWidget(CivicTheme.button(Component.literal("Back to terminal"),ignored->onClose())
+                    .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(0).build());
         } else {
             var help=addRenderableWidget(CivicTheme.button(Component.literal(directory.searchInBody?"Native Society Hub":"Native Hub"),ignored->{
                 if(minecraft!=null&&minecraft.player!=null&&net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
@@ -152,7 +164,7 @@ public final class SocietyScreen extends Screen {
         CivicTheme.background(graphics,width,height);
         String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
-        CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
+        CivicTheme.header(graphics,font,layout.left,4,layout.width,facility.isEmpty()?"HUNTER SOCIETY • HUNTERS & GATES":facilityTitle,subtitle);
         CivicTheme.tabBar(graphics,tabs);
         int top=tabs.bodyTop();
         CivicTheme.panel(graphics,layout.bodyX,top,layout.bodyWidth,layout.bottom-top,false);

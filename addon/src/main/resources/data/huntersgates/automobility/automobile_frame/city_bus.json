@@ -1,0 +1,136 @@
+{
+  "weight": 0.9,
+  "width": 2.375,
+  "hitboxes": [
+    {
+      "origin": [
+        0,
+        1.475,
+        -1.75
+      ],
+      "width": 2.125,
+      "height": 2.95
+    },
+    {
+      "origin": [
+        0,
+        1.475,
+        0
+      ],
+      "width": 2.125,
+      "height": 2.95
+    },
+    {
+      "origin": [
+        0,
+        1.475,
+        1.75
+      ],
+      "width": 2.125,
+      "height": 2.95
+    }
+  ],
+  "display": {
+    "texture": "huntersgates:textures/entity/automobile/city_palette.png",
+    "model": "huntersgates:frame/city_bus",
+    "length_pixels": 90,
+    "driver_seat": [
+      -9,
+      10,
+      38
+    ],
+    "passenger_seats": [
+      [
+        -9,
+        10,
+        27
+      ],
+      [
+        9,
+        10,
+        27
+      ],
+      [
+        -9,
+        10,
+        12
+      ],
+      [
+        9,
+        10,
+        12
+      ],
+      [
+        -9,
+        10,
+        -3
+      ],
+      [
+        9,
+        10,
+        -3
+      ],
+      [
+        -9,
+        10,
+        -18
+      ],
+      [
+        9,
+        10,
+        -18
+      ],
+      [
+        -9,
+        10,
+        -33
+      ],
+      [
+        9,
+        10,
+        -33
+      ]
+    ],
+    "engine_position": [
+      0,
+      1,
+      -20
+    ],
+    "rear_attachment_offset": 46.0,
+    "front_attachment_offset": 46.0,
+    "wheels": [
+      {
+        "forward": 30,
+        "right": -15,
+        "scale": 1.0,
+        "yaw": 0,
+        "end": "front",
+        "side": "left"
+      },
+      {
+        "forward": 30,
+        "right": 15,
+        "scale": 1.0,
+        "yaw": 180,
+        "end": "front",
+        "side": "right"
+      },
+      {
+        "forward": -30,
+        "right": -15,
+        "scale": 1.0,
+        "yaw": 0,
+        "end": "back",
+        "side": "left"
+      },
+      {
+        "forward": -30,
+        "right": 15,
+        "scale": 1.0,
+        "yaw": 180,
+        "end": "back",
+        "side": "right"
+      }
+    ]
+  }
+}

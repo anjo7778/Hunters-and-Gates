@@ -1,0 +1,342 @@
+package com.huntersandgates.transport.service;
+
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.huntersandgates.transport.service.TransportState.*;
+import com.huntersandgates.transport.vehicle.RoadTrafficServer;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
+
+/** Tickets, native gold, offscreen trips and actual boarding share one authoritative service ledger. */
+public final class TransportService {
+    public record TripResult(boolean ok, String message, UUID tripId) {}
+    public record Quote(boolean available, String message, long fare, long departure, long arrival, List<Route> legs) {}
+    public record Offer(String model, String name, long price, int seats) {}
+    public static final List<Offer> OFFERS = List.of(
+            new Offer("huntersgates:city_car", "City car", 1200, 4),
+            new Offer("huntersgates:city_taxi", "Passenger sedan", 1600, 4),
+            new Offer("huntersgates:delivery_van", "Delivery van", 2400, 2),
+            new Offer("huntersgates:freight_truck", "Freight truck", 4800, 2),
+            new Offer("huntersgates:city_bus", "City bus", 6400, 11),
+            new Offer("huntersgates:ambulance", "Medical transport", 5200, 4));
+    private record Geometry(String fingerprint, RoadVehicleRoute router, Map<String, RoadVehicleRoute.Path> paths) {}
+    private static final Map<ServerLevel, Geometry> GEOMETRY = new WeakHashMap<>();
+    private TransportService() {}
+
+    public static TransportState state(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        if (!ModList.get().isLoaded("hunter_society")) return null;
+        var services = SocietyServices.state(server); return services == null ? null : services.transport();
+    }
+    public static Trip trip(MinecraftServer server, UUID id) { var state = state(server); return state == null ? null : state.trip(id); }
+
+    public static Quote quote(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {
+        var state = state(server); if (state == null) return unavailable("Transport records are unavailable.");
+        var facilities = InfrastructureServer.planFor(server.overworld()).orElse(null);
+        if (facilities == null) return unavailable("This world has no active modern infrastructure.");
+        var from = facilities.facility(origin).orElse(null); var to = facilities.facility(destination).orElse(null);
+        if (from == null || to == null) return unavailable("Both stops must belong to the saved infrastructure plan.");
+        if (!state.options().internationalTravel() && from.countryId() != to.countryId()) return unavailable("International public travel is currently closed by the world policy.");
+        ensureRoadServices(server.overworld(), state, from, to);
+        long cycle = clock(server);
+        List<Route> routes = state.itinerary(origin, destination, cycle, Math.clamp(budget, 0, TransportState.MAX_MONEY), modes);
+        if (routes.isEmpty()) return unavailable("No verified operational service connects those entrances yet.");
+        long total = 0, arrival = cycle, departure = TransportState.departure(cycle, routes.getFirst().interval());
+        for (Route route : routes) { total = Math.addExact(total, route.fare()); arrival = TransportState.departure(arrival, route.interval()) + route.duration(); }
+        String message = routes.size() == 1 ? "Direct service" : routes.size() - 1 + " transfer(s)";
+        if (routes.stream().anyMatch(r -> r.status() == ServiceStatus.PROVISIONED)) message += "; reserved corridor continues construction as passengers approach";
+        return new Quote(true, message, total, departure, arrival, routes);
+    }
+
+    public static TripResult requestTrip(MinecraftServer server, UUID actorId, ActorKind kind,
+                                         String origin, String destination, Purpose purpose, long budget) {
+        return request(server, actorId, kind, origin, destination, purpose, budget, "", null);
+    }
+
+    public static TripResult requestFreight(ServerPlayer player, String origin, String destination, String cargoId, long maximumFare) {
+        UUID.fromString(cargoId);
+        return request(player.server, player.getUUID(), ActorKind.PLAYER, origin, destination, Purpose.FREIGHT, maximumFare, cargoId, null);
+    }
+
+    public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
+        if(modes==null||modes.isEmpty())return fail("Choose at least one passenger transport mode.");
+        Set<Mode> accepted=EnumSet.copyOf(modes);accepted.removeAll(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));
+        if(!accepted.equals(modes))return fail("Choose public passenger transport modes for this ticket.");
+        return request(player.server,player.getUUID(),ActorKind.PLAYER,origin,destination,Purpose.PERSONAL,maximumFare,"",accepted);
+    }
+
+    public static boolean retireFreight(MinecraftServer server, UUID tripId, String cargoId) {
+        var state = state(server); var trip = state == null ? null : state.trip(tripId);
+        if (trip == null || trip.purpose() != Purpose.FREIGHT || !trip.terminal() || trip.materialized() || !trip.cargo().equals(cargoId)) return false;
+        state.trips.remove(tripId); state.cursor = 0; state.changed(); SocietyServices.changed(server); return true;
+    }
+
+    private static TripResult request(MinecraftServer server, UUID actorId, ActorKind kind, String origin, String destination, Purpose purpose, long budget, String cargo, Set<Mode> requestedModes) {
+        var state = state(server); if (state == null) return fail("Transport records are unavailable.");
+        Actor actor = new Actor(kind, actorId); long available = Math.min(Math.max(0, budget), balance(server, actor));
+        if(requestedModes==null&&(kind==ActorKind.CIVILIAN||kind==ActorKind.HUNTER)){
+            var owned=NpcVehicleTrips.tryRequest(server,actor,origin,destination,purpose,available);if(owned!=null)return owned;
+        }
+        Set<Mode> allowed = purpose == Purpose.FREIGHT ? EnumSet.of(Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR)
+                : kind == ActorKind.PLAYER ? EnumSet.complementOf(EnumSet.of(Mode.WALK, Mode.CAR, Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR))
+                : EnumSet.complementOf(EnumSet.of(Mode.CAR,Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR));
+        if(requestedModes!=null)allowed=requestedModes;
+        boolean emergency = purpose == Purpose.EMERGENCY && kind != ActorKind.PLAYER;
+        Quote quote = quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
+        if (emergency && quote.available()) {
+            List<Route> rescue = new ArrayList<>();
+            for (Route route : quote.legs()) {
+                Route free = new Route("rescue/" + route.id(), route.origin(), route.destination(), route.mode(), route.country(), route.distance(),
+                        0, route.duration(), 1, route.status(), route.verification(), route.roadEdges());
+                if (state.routes.size() >= TransportState.MAX_ROUTES && state.route(free.id()) == null) return fail("Emergency dispatch capacity is full.");
+                state.register(free); rescue.add(free);
+            }
+            quote = new Quote(true, "Public emergency dispatch", 0, quote.departure(), quote.arrival(), List.copyOf(rescue));
+        }
+        if (!quote.available()) return fail(quote.message());
+        var data = SocietyServices.nativeData(server); long cycle = clock(server);
+        if (!state.canBook(actor, quote.legs(), cycle)) return fail("A traveler may have only one active trip; the bounded service registry may also be full.");
+        if (kind == ActorKind.PLAYER) {
+            ServerPlayer player = server.getPlayerList().getPlayer(actorId);
+            var entrance = InfrastructureServer.facility(server.overworld(), origin).orElseThrow().entrance();
+            if (player == null || player.serverLevel() != server.overworld() || !InfrastructureServer.isReady(server.overworld(), origin) || player.distanceToSqr(Vec3.atCenterOf(entrance)) > 24 * 24)
+                return fail("Buy the ticket at the departure facility.");
+        }
+        if (!spend(server, actor, quote.fare())) return fail("The native gold account cannot pay that fare.");
+        UUID id = UUID.randomUUID(); state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
+        return new TripResult(true, "Ticket reserved for " + quote.fare() + " gold; boarding eligibility in " + Math.max(0,quote.departure()-cycle) + " game seconds.", id);
+    }
+
+    public static TripResult cancelTrip(MinecraftServer server, UUID actorId, UUID tripId) {
+        var state = state(server); Trip trip = state == null ? null : state.trip(tripId);
+        if (trip == null || !trip.actor().id().equals(actorId)) return fail("That ticket does not belong to this traveler.");
+        long cycle = clock(server);
+        if (trip.purpose() == Purpose.FREIGHT && (trip.status() != Status.WAITING || trip.elapsed() > 0 || trip.leg() > 0))
+            return fail("Goods already dispatched must be collected at the destination.");
+        if (!state.cancel(trip.actor(), tripId, cycle)) return fail("Leave the vehicle before cancelling; an owned car already travelling must reach a safe stop first.");
+        claimRefund(server, trip.actor()); SocietyServices.changed(server);
+        return new TripResult(true, "Unused travel refunded to its original account; completed legs remain paid.", tripId);
+    }
+
+    public static TripResult board(ServerPlayer player, UUID tripId) {
+        var state = state(player.server); Trip trip = state == null ? null : state.trip(tripId);
+        if (trip == null || !trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()))) return fail("That ticket does not belong to you.");
+        Route route=state.route(trip.currentRoute());
+        if (route != null && nativeMode(route.mode())) return ModList.get().isLoaded("mtr") ? MtrJourneyServer.board(player,state,trip) : fail("The native public-transport engine is unavailable.");
+        return ModList.get().isLoaded("automobility") ? RoadTrafficServer.board(player, state, trip) : fail("The native road vehicle engine is unavailable.");
+    }
+
+    public static void advance(MinecraftServer server, HunterSocietySavedData data, long societyCycle, int budget) {
+        long cycle=clock(server);
+        var state = state(server);
+        if (state == null || InfrastructureServer.planFor(server.overworld()).isEmpty()) return;
+        long before = state.changes();
+        for (UUID id : state.work(cycle, budget)) {
+            Trip trip = state.trip(id);
+            if (trip == null || trip.terminal()) continue;
+            if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
+            Route route=state.route(trip.currentRoute());
+            if(route!=null&&nativeMode(route.mode())&&trip.purpose()!=Purpose.FREIGHT
+                    &&(trip.actor().kind()==ActorKind.HUNTER||trip.actor().kind()==ActorKind.CIVILIAN)){
+                // The same actual MTR fleet carries distant and visible NPCs.
+                // A duration estimate cannot independently finish a native ride.
+                state.holdObserved(id,cycle);continue;
+            }
+            if(trip.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.mayAdvanceOffscreen(server,trip.id())){state.holdObserved(id,cycle);continue;}
+            if(trip.actor().kind()==ActorKind.CIVILIAN&&!com.huntersandgates.citylife.CityLifeService.mayAdvanceOffscreen(server,trip.id())){state.holdObserved(id,cycle);continue;}
+            state.advanceOffscreen(id, cycle);
+        }
+        // Revenue is transferred into the same public gold account as civilian/property services.
+        for (var entry : List.copyOf(state.revenue.entrySet())) if (entry.getValue() > 0
+                && CityLifeService.creditPublic(server, entry.getKey(), entry.getValue())) {
+            state.revenue.put(entry.getKey(), 0L); state.changed();
+        }
+        if(server.overworld().getGameTime()%1200==0)state.prune(cycle);
+        if (before != state.changes()) data.setDirty();
+    }
+
+    /** Called by a native walking owner only after the exact actor reaches the real destination. */
+    /** Pauses with the saved Minecraft clock; rentals and daily salaries retain their Society-day clock. */
+    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return Math.max(0,server.overworld().getGameTime()/20);}
+
+    public static boolean completeWalk(MinecraftServer server,Actor actor,UUID tripId){
+        CountryServer.requireThread(server);var state=state(server);Trip trip=state==null?null:state.trip(tripId);
+        Route route=trip==null?null:state.route(trip.currentRoute());
+        if(trip==null||!trip.actor().equals(actor)||route==null||route.mode()!=Mode.WALK)return false;
+        var destination=InfrastructureServer.facility(server.overworld(),route.destination()).orElse(null);
+        if(destination==null||!InfrastructureServer.isReady(server.overworld(),destination.id()))return false;
+        net.minecraft.world.entity.Entity entity=null;
+        if(actor.kind()==ActorKind.PLAYER)entity=server.getPlayerList().getPlayer(actor.id());
+        else if(actor.kind()==ActorKind.CIVILIAN){var candidate=server.overworld().getEntity(actor.id());if(candidate!=null&&candidate.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))entity=candidate;}
+        else if(actor.kind()==ActorKind.HUNTER){var profile=SocietyServices.nativeData(server).getHunterProfile(actor.id());if(profile!=null&&profile.presenceEntityId!=null){var candidate=server.overworld().getEntity(profile.presenceEntityId);if(candidate instanceof net.solocraft.entity.HunterEntity)entity=candidate;}}
+        if(entity==null||entity.level()!=server.overworld()||!entity.isAlive()||entity.isPassenger()||entity.distanceToSqr(Vec3.atBottomCenterOf(destination.entrance()))>16)return false;
+        if(!state.arriveWalking(actor,tripId,clock(server)))return false;
+        SocietyServices.changed(server);return true;
+    }
+    public static java.util.Optional<Vec3> currentRoadPosition(MinecraftServer server,UUID tripId){
+        CountryServer.requireThread(server);var state=state(server);var trip=state==null?null:state.trip(tripId);
+        var route=trip==null?null:state.route(trip.currentRoute());if(route==null||nativeMode(route.mode()))return java.util.Optional.empty();
+        var path=roadPath(server.overworld(),route);if(path==null)return java.util.Optional.empty();
+        var at=path.sample(Math.min(Math.max(0,path.distance()-1),trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),2);
+        return java.util.Optional.of(new Vec3(at.x(),at.y(),at.z()));
+    }
+
+    private static void reroute(MinecraftServer server, TransportState state, Trip trip, long cycle) {
+        Route current = state.route(trip.currentRoute()); if (current == null) return;
+        List<Route> alternative = state.itinerary(current.origin(), trip.destination(), cycle, trip.refundable(), EnumSet.allOf(Mode.class));
+        if (alternative.isEmpty()) return;
+        // A disruption cannot silently debit a second fare. Cancel escrow and book a funded new itinerary.
+        if (!state.cancel(trip.actor(), trip.id(), cycle)) return;
+        claimRefund(server, trip.actor());
+        // Civilian/Hunter routine owner sees cancellation and requests the replacement using the preserved identity.
+    }
+
+    public static TripResult purchaseVehicle(ServerPlayer player, String dealership, String garage, String model) {
+        var state = state(player.server); if (state == null) return fail("Vehicle ownership records are unavailable.");
+        Offer offer = OFFERS.stream().filter(o -> o.model.equals(model)).findFirst().orElse(null);
+        var dealer = InfrastructureServer.facility(player.serverLevel(), dealership).orElse(null);
+        var storage = InfrastructureServer.facility(player.serverLevel(), garage).orElse(null);
+        if (offer == null || dealer == null || dealer.kind() != FacilityKind.DEALERSHIP || storage == null
+                || storage.kind() != FacilityKind.GARAGE && storage.kind() != FacilityKind.PARKING
+                || !InfrastructureServer.isReady(player.serverLevel(), dealership) || !InfrastructureServer.isReady(player.serverLevel(), garage)
+                || player.distanceToSqr(Vec3.atCenterOf(dealer.entrance())) > 24 * 24) return fail("Choose a completed dealership and nearby garage or parking facility.");
+        if (state.vehicles.size() >= TransportState.MAX_VEHICLES || !ModList.get().isLoaded("automobility")) return fail("The native vehicle engine or registration capacity is unavailable.");
+        if (!CityLifeService.canUseGarage(player,garage)) return fail("Choose public parking or a garage you own, rent, or have permission to use.");
+        if (state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
+        UUID id = UUID.randomUUID();
+        state.registerVehicle(new Vehicle(id, new Actor(ActorKind.PLAYER, player.getUUID()), model, garage,
+                VehicleStatus.STORED, UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8)), null, null, -1,
+                offer.price, true, Set.of(), 0, 100, ""));
+        state.revenue.merge(dealer.countryId(), offer.price, Math::addExact); state.changed(); SocietyServices.changed(player.server);
+        return new TripResult(true, "Vehicle purchased and registered. Collect it at the selected garage.", id);
+    }
+
+    public static void setIncidentRoadClosure(MinecraftServer server,UUID source,net.minecraft.core.BlockPos center,int radius,boolean closed) {
+        var state=state(server);if(state==null)return;
+        if(!closed){state.clearIncidentClosures(source);SocietyServices.changed(server);return;}
+        int bounded=Math.clamp(radius,0,256);
+        for(int z=Math.floorDiv(center.getZ()-bounded,256);z<=Math.floorDiv(center.getZ()+bounded,256);z++)
+            for(int x=Math.floorDiv(center.getX()-bounded,256);x<=Math.floorDiv(center.getX()+bounded,256);x++)state.closeRoad("incident/"+source+"/cell/"+x+"/"+z,true);
+        SocietyServices.changed(server);
+    }
+    public static TripResult configure(ServerPlayer player,int trafficDensity,boolean internationalTravel) {
+        if(!player.hasPermissions(2)&&!player.server.isSingleplayerOwner(player.getGameProfile()))return fail("Only the world owner or an operator may change transport policy.");
+        var state=state(player.server);if(state==null||trafficDensity<0||trafficDensity>64)return fail("Choose a traffic density from 0 to 64.");
+        var o=state.options();state.configure(new Options(trafficDensity,internationalTravel,o.skipTravel(),o.fuel(),o.maintenance(),o.licenses(),o.theft()));SocietyServices.changed(player.server);
+        return new TripResult(true,"Transport policy updated: traffic density "+trafficDensity+", international travel "+(internationalTravel?"open":"closed")+".",null);
+    }
+
+    public static TripResult rentVehicle(ServerPlayer player,String garage,String model,int days) { return VehicleOwnershipService.rent(player,garage,model,days); }
+    public static TripResult returnRental(ServerPlayer player,UUID vehicle) { return VehicleOwnershipService.returnRental(player,vehicle); }
+    public static TripResult vehicleKeys(ServerPlayer player,UUID vehicle,boolean locked,UUID guest,boolean grant) { return VehicleOwnershipService.keys(player,vehicle,locked,guest,grant); }
+    public static TripResult repairVehicle(ServerPlayer player,UUID vehicle) { return VehicleOwnershipService.repair(player,vehicle); }
+
+    public static boolean nativeMode(Mode mode) {
+        return switch(mode) { case METRO, REGIONAL_RAIL, INTERCITY_RAIL, INTERNATIONAL_RAIL, FERRY, FLIGHT, FREIGHT_RAIL, FREIGHT_WATER, FREIGHT_AIR -> true; default -> false; };
+    }
+
+    public static boolean claimRefund(MinecraftServer server, Actor actor) {
+        var state = state(server); if (state == null) return false;
+        long amount = state.refund(actor); if (amount <= 0 || !credit(server, actor, amount)) return false;
+        state.claimRefund(actor, amount); SocietyServices.changed(server); return true;
+    }
+
+    public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {
+        var geometry = geometry(level); if (geometry == null) return null;
+        var existing = geometry.paths.get(route.id()); if (existing != null) return existing;
+        var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
+        var to = InfrastructureServer.facility(level, route.destination()).orElse(null);
+        if (from == null || to == null) return null;
+        var result = route.roadEdges().stream().anyMatch(r -> r.startsWith("point/")) ? geometry.router.restore(route.roadEdges()).orElse(null) : geometry.router.route(point(from), point(to)).orElse(null);
+        if (result == null || !route.verification().equals(result.fingerprint())) return null;
+        if (geometry.paths.size() < TransportState.MAX_ROUTES) geometry.paths.put(route.id(), result);
+        return result;
+    }
+
+    private static void ensureRoadServices(ServerLevel level, TransportState state, InfrastructurePlan.Facility from, InfrastructurePlan.Facility to) {
+        var geometry = geometry(level); if (geometry == null) return;
+        state.trimUnusedRoadServices();
+        var path = geometry.router.route(point(from), point(to), state.closedRoadEdges()).orElse(null);
+        if (path == null || path.references().size() > 512) return;
+        List<Mode> modes = new ArrayList<>(List.of(Mode.TAXI, Mode.FREIGHT_ROAD));
+        if (path.distance() <= 192) modes.add(Mode.WALK);
+        if ((from.kind() == FacilityKind.BUS_STOP || from.kind() == FacilityKind.BUS_TERMINAL)
+                && (to.kind() == FacilityKind.BUS_STOP || to.kind() == FacilityKind.BUS_TERMINAL)) modes.add(Mode.BUS);
+        for (Mode mode : modes) {
+            if (mode != Mode.WALK && !ModList.get().isLoaded("automobility")) continue;
+            String id = "road/" + UUID.nameUUIDFromBytes((from.id() + ">" + to.id() + ":" + mode + ":" + path.fingerprint()).getBytes(StandardCharsets.UTF_8));
+            long fare = mode == Mode.WALK ? 0 : Math.max(1, 1 + path.distance() / (mode == Mode.TAXI ? 128 : 512));
+            Route route = new Route(id, from.id(), to.id(), mode, from.countryId(), path.distance(), fare,
+                    Math.max(1, (path.distance()+(mode==Mode.WALK?3:7)) / (mode == Mode.WALK ? 4 : 8))+(mode==Mode.BUS?4:0), mode == Mode.BUS ? 20 : 1,
+                    RoadConstructionServer.isReady(level, path.points()) ? ServiceStatus.READY : ServiceStatus.PROVISIONED, path.fingerprint(), path.references());
+            if (state.routes.size() >= TransportState.MAX_ROUTES && state.route(id) == null) continue;
+            state.register(route); geometry.paths.put(id, path);
+        }
+    }
+
+    private static Geometry geometry(ServerLevel level) {
+        var plan = RoadConstructionServer.planFor(level).orElse(null); if (plan == null) return null;
+        Geometry value = GEOMETRY.get(level);
+        if (value == null || !value.fingerprint.equals(plan.fingerprint())) {
+            value = new Geometry(plan.fingerprint(), new RoadVehicleRoute(plan), new HashMap<>()); GEOMETRY.put(level, value);
+        }
+        return value;
+    }
+    private static Point point(InfrastructurePlan.Facility f) { var p = f.entrance(); return new Point(p.getX(), p.getZ()); }
+    public static long balance(MinecraftServer server, Actor actor) {
+        if (actor.kind() == ActorKind.CIVILIAN) return CityLifeService.balanceCivilian(server, actor.id());
+        if (actor.kind() == ActorKind.PLAYER) { var p = server.getPlayerList().getPlayer(actor.id()); return p == null ? 0 : Math.clamp(PlayerGuildFunds.balance(p), 0, TransportState.MAX_MONEY); }
+        if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); return p == null ? 0 : Math.clamp(p.marketGold, 0, TransportState.MAX_MONEY); }
+        if(actor.kind()==ActorKind.GUILD){var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(actor.id());
+            return guild==null?0:Math.clamp(com.nexshey.huntersociety.economy.GuildTreasuryManager.balance(guild,SocietyServices.nativeData(server)),0,TransportState.MAX_MONEY);}
+        if(actor.kind()==ActorKind.PUBLIC&&actor.id().getMostSignificantBits()==0&&actor.id().getLeastSignificantBits()>=1&&actor.id().getLeastSignificantBits()<=32){
+            var city=CityLifeService.state(server);return city==null?0:city.publicBalance((int)actor.id().getLeastSignificantBits()-1);}
+        return 0;
+    }
+    public static boolean spend(MinecraftServer server, Actor actor, long amount) {
+        if (amount < 0 || amount > balance(server, actor)) return false;
+        if (actor.kind() == ActorKind.CIVILIAN) return CityLifeService.spendCivilian(server, actor.id(), amount);
+        if (actor.kind() == ActorKind.PLAYER) { var p = server.getPlayerList().getPlayer(actor.id()); return p != null && PlayerGuildFunds.spend(p, amount); }
+        if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); if (p == null || p.status != HunterLifeStatus.ACTIVE || p.marketGold < amount) return false; p.marketGold -= amount; return true; }
+        if(actor.kind()==ActorKind.GUILD){var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(actor.id());
+            return guild!=null&&com.nexshey.huntersociety.economy.GuildTreasuryManager.spend(guild,amount,SocietyServices.nativeData(server),com.nexshey.huntersociety.economy.GuildTreasuryManager.FlowKind.OPERATIONS);}
+        if(actor.kind()==ActorKind.PUBLIC&&actor.id().getMostSignificantBits()==0&&actor.id().getLeastSignificantBits()>=1&&actor.id().getLeastSignificantBits()<=32)
+            return CityLifeService.spendPublic(server,(int)actor.id().getLeastSignificantBits()-1,amount);
+        return amount == 0;
+    }
+    public static boolean credit(MinecraftServer server, Actor actor, long amount) {
+        if (amount < 0 || balance(server, actor) > TransportState.MAX_MONEY - amount) return false;
+        if (actor.kind() == ActorKind.CIVILIAN) return CityLifeService.creditCivilian(server, actor.id(), amount);
+        if (actor.kind() == ActorKind.PLAYER) { var p = server.getPlayerList().getPlayer(actor.id()); return p != null && PlayerGuildFunds.add(p, amount); }
+        if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); if (p == null) return false; p.marketGold += amount; return true; }
+        if(actor.kind()==ActorKind.GUILD){var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(actor.id());
+            return guild!=null&&com.nexshey.huntersociety.economy.GuildTreasuryManager.credit(guild,amount,SocietyServices.nativeData(server),com.nexshey.huntersociety.economy.GuildTreasuryManager.FlowKind.OTHER);}
+        if(actor.kind()==ActorKind.PUBLIC&&actor.id().getMostSignificantBits()==0&&actor.id().getLeastSignificantBits()>=1&&actor.id().getLeastSignificantBits()<=32)
+            return CityLifeService.creditPublic(server,(int)actor.id().getLeastSignificantBits()-1,amount);
+        return false;
+    }
+    public static void stopped(MinecraftServer server) { GEOMETRY.keySet().removeIf(level -> level.getServer() == server); }
+    private static Quote unavailable(String message) { return new Quote(false, message, 0, 0, 0, List.of()); }
+    private static TripResult fail(String message) { return new TripResult(false, message, null); }
+}

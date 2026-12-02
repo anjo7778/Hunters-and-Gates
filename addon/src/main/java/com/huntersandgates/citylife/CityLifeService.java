@@ -576,12 +576,19 @@ public final class CityLifeService {
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
     }
     public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
+        CountryServer.requireThread(player.server);
         CityLifeState state=state(player.server);Business shop=state==null?null:state.business(id);Good good;
+        Property property=state==null?null:state.property(id);
         try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
-        if(shop==null||!nearService(player,id)||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
-        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
-        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator()||shop==null||property==null
+                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
+                ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
+        if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
+        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
+        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||shop.totalSales>Long.MAX_VALUE-cost
+                ||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
         player.getInventory().setItem(slot,new ItemStack(item,count));shop.stock.put(good,shop.stock.get(good)-count);shop.cash+=cost;shop.totalSales+=cost;
         state.externalInflow+=cost;state.changed();SocietyServices.changed(player.server);
         return ok("Purchased "+count+" "+good.label()+" for "+cost+" native gold.",id);

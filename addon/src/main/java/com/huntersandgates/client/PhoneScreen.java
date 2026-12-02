@@ -211,6 +211,12 @@ public final class PhoneScreen extends Screen {
                     new PhoneTransactionScreen.Field("Bid gold (min "+row.nextBid()+")",row.nextBid(),PhoneMarket.MAX_PRICE,row.nextBid())),
                     v->"Escrow bid: "+v[0]+" gold. Native wallet debit: "+PhoneMarket.bidDebit(row,v[0])+" gold.",
                     v->sendMarket(PhoneMarket.Action.BID_CUSTOM,v[0],0)));
+        }else if(action==PhoneMarket.Action.BUY_SHOP){
+            var shop=row.shop();
+            minecraft.setScreen(new PhoneTransactionScreen(this,"Buy "+row.title(),List.of(
+                    new PhoneTransactionScreen.Field("Quantity",1,shop.maximum(),1)),
+                    v->shop.address()+" · "+v[0]+" item(s) for "+shop.cost(v[0])+" native gold. Actual stock and bank card rechecked.",
+                    v->sendMarket(action,v[0],0)));
         }else if(action==PhoneMarket.Action.OPEN_AUCTION){
             minecraft.setScreen(new PhoneTransactionScreen(this,"List "+row.title()+" ×"+row.quantity(),List.of(
                     new PhoneTransactionScreen.Field("Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
@@ -273,7 +279,7 @@ public final class PhoneScreen extends Screen {
         var offered = marketAction.visible && count() > 0 ? market.rows().get(page).action() : PhoneMarket.Action.NONE;
         marketAction.setMessage(Component.literal(switch (offered) {
             case BID_MINIMUM,BID_CUSTOM -> "Place bid"; case OPEN_AUCTION -> "Create auction";
-            case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case NONE -> "No action";
+            case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case BUY_SHOP -> "Review purchase"; case NONE -> "No action";
         }));
         marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && !travelPending && market.token() != null && offered != PhoneMarket.Action.NONE;
         buyProperty.visible=rentProperty.visible=tab==Tab.ESTATE;
@@ -310,7 +316,7 @@ public final class PhoneScreen extends Screen {
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
-            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "HUNTER AUCTIONS"; case MAP -> "REGIONAL DIRECTORY"; case ESTATE -> "PROPERTY LISTINGS"; case IDENTITY -> "IDENTITY & ACCESS"; case SAFETY -> "EMERGENCY & VEHICLE SECURITY"; case TRAVEL -> "NATIVE TRAVEL";
+            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "MARKET & LOCAL SHOPS"; case MAP -> "REGIONAL DIRECTORY"; case ESTATE -> "PROPERTY LISTINGS"; case IDENTITY -> "IDENTITY & ACCESS"; case SAFETY -> "EMERGENCY & VEHICLE SECURITY"; case TRAVEL -> "NATIVE TRAVEL";
         }, 0xff77d9e9);
         boolean available = switch (tab) {
             case NEWS -> view.feed().available();
@@ -388,7 +394,11 @@ public final class PhoneScreen extends Screen {
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if (r.maxDamage() > 0) add(content, "Durability " + (r.maxDamage() - r.damage()) + "/" + r.maxDamage(), 0xffa8bdd5);
-                if(r.action()==PhoneMarket.Action.OPEN_AUCTION){
+                if(r.action()==PhoneMarket.Action.BUY_SHOP){
+                    add(content,r.shop().address(),0xffa8bdd5);
+                    add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);
+                    add(content,"Purchase up to "+r.shop().maximum()+" with your native bank card. Collect here.",0xffd2deed);
+                }else if(r.action()==PhoneMarket.Action.OPEN_AUCTION){
                     add(content,"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
                 }else{
                     add(content,"Reserve "+r.reserve()+" · funded bid "+r.bid()+" gold",0xffd2deed);

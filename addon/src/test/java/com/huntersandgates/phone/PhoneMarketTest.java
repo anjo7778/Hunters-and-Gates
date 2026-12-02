@@ -36,6 +36,20 @@ final class PhoneMarketTest {
         assertFalse(PhoneMarket.validRequest(PhoneMarket.Action.BID_CUSTOM,Long.MAX_VALUE,0));
         assertFalse(PhoneMarket.validRequest(PhoneMarket.Action.CANCEL,10,0));
     }
+    @Test void fixedPriceShopCannotBecomeAuctionOrAcceptUnquotedQuantity(){
+        var shop=new PhoneMarket.Shop("Central grocery",4,6);
+        var row=new PhoneMarket.Row("Bread","minecraft:bread",9,0,0,"LOCAL SHOP",0,0,0,0,0,false,false,PhoneMarket.Action.BUY_SHOP,shop);
+        assertEquals(24,shop.cost(6));assertThrows(IllegalArgumentException.class,()->shop.cost(7));
+        assertTrue(PhoneMarket.sameOffer(row,row,PhoneMarket.Action.BUY_SHOP));
+        assertFalse(PhoneMarket.sameOffer(row,row,PhoneMarket.Action.BID_CUSTOM));
+        assertTrue(PhoneMarket.validRequest(PhoneMarket.Action.BUY_SHOP,16,0));
+        assertFalse(PhoneMarket.validRequest(PhoneMarket.Action.BUY_SHOP,17,0));
+        assertFalse(PhoneMarket.validRequest(PhoneMarket.Action.BUY_SHOP,1,1));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Bread","minecraft:bread",4,0,0,
+                "LOCAL SHOP",0,0,0,0,0,false,false,PhoneMarket.Action.BUY_SHOP,shop));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Bread","minecraft:bread",9,0,0,
+                "AUCTION",0,0,0,0,0,false,false,PhoneMarket.Action.BID_MINIMUM,shop));
+    }
     @Test void rejectOwnedBidAndForeignClaim() {
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,
                 "AUCTION",100,0,100,100,9,true,false,PhoneMarket.Action.BID_MINIMUM));

@@ -373,6 +373,46 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void phoneFixedPriceCheckoutSharesNativeStockAndRejectsStaleQuotes(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            fixture.registerPlayer(customer.player);fixture.registerPlayer(other.player);
+            customer.state().golds=1000;other.state().golds=1000;
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.terminal()));other.player.setPos(customer.player.position());
+            var field=ModernWorldServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)field.get(null);
+            Boolean previous=active.put(fixture.level,true);
+            try{
+                helper.assertTrue(com.huntersandgates.phone.PhoneShopService.offers(customer.player).isEmpty(),"No bank card, no phone checkout");
+                var card=new ItemStack(com.huntersandgates.phone.PhoneItems.BANK_CARD.get());var tag=new CompoundTag();
+                tag.putInt("credential_schema",1);tag.putUUID("holder",customer.player.getUUID());tag.putString("credential_target","wallet");
+                card.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
+                customer.player.getInventory().setItem(8,card);
+                var offer=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
+                        .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
+                var services=SocietyServices.state(fixture.level.getServer());
+                var market=com.huntersandgates.phone.PhoneMarketService.open(customer.player,services);
+                helper.assertTrue(market.rows().stream().anyMatch(r->r.action()==com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP
+                        &&r.shop().unitPrice()==4&&r.item().equals("minecraft:bread")),"Market exposes the actual local native stock");
+                int before=fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD);
+                long cash=fixture.state.business(fixture.shop.id()).cash();
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(other.player,offer,3).ok()
+                        &&!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,17).ok(),"Reject foreign and oversized checkout");
+                helper.assertTrue(com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,3).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988&&customer.player.getInventory().countItem(Items.BREAD)==3
+                        &&fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD)==before-3
+                        &&fixture.state.business(fixture.shop.id()).cash()==cash+12,"Exact native stock, wallet, items and shop proceeds settle once");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,3).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988,"A changed stock quote cannot replay");
+                var fresh=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
+                        .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
+                customer.player.getInventory().setItem(8,ItemStack.EMPTY);
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,fresh,1).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988,"Removing the actual card invalidates the quote");
+            }finally{if(previous==null)active.remove(fixture.level);else active.put(fixture.level,previous);}
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));

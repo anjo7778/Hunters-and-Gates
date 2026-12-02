@@ -6,12 +6,27 @@ import java.util.UUID;
 
 /** Bounded view of existing auction escrow. No item stacks, bidder identities or raw NPC data on the wire. */
 public final class PhoneMarket {
-    public static final int MAX_ROWS = 48, MAX_TOTAL = 513, MAX_TITLE = 160, MAX_ITEM = 256, MAX_MESSAGE = 256;
+    public static final int MAX_ROWS = 48, MAX_TOTAL = 525, MAX_TITLE = 160, MAX_ITEM = 256, MAX_MESSAGE = 256;
     public static final long MAX_PRICE = 1_000_000_000_000L, LEASE_TICKS = 1200;
-    public enum Action { NONE, BID_MINIMUM, CANCEL, CLAIM, BID_CUSTOM, OPEN_AUCTION }
+    public enum Action { NONE, BID_MINIMUM, CANCEL, CLAIM, BID_CUSTOM, OPEN_AUCTION, BUY_SHOP }
+    public record Shop(String address,long unitPrice,int maximum){
+        public Shop{
+            text(address,MAX_TITLE);
+            if(address.isBlank()||unitPrice<1||unitPrice>MAX_PRICE||maximum<1||maximum>16)
+                throw new IllegalArgumentException("Invalid fixed-price shop offer");
+        }
+        public long cost(long count){
+            if(count<1||count>maximum)throw new IllegalArgumentException("Invalid shop quantity");
+            return count*unitPrice;
+        }
+    }
     public record Row(String title, String item, int quantity, int damage, int maxDamage,
                       String status, long reserve, long bid, long nextBid, long debit,
-                      long endsCycle, boolean owned, boolean leading, Action action) {
+                      long endsCycle, boolean owned, boolean leading, Action action,Shop shop) {
+        public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
+                   long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action){
+            this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,null);
+        }
         public Row {
             Objects.requireNonNull(action); text(title, MAX_TITLE); text(item, MAX_ITEM); text(status, 40);
             if (quantity < 1 || damage < 0 || maxDamage < 0 || (maxDamage > 0 && damage > maxDamage)
@@ -20,7 +35,10 @@ public final class PhoneMarket {
                 throw new IllegalArgumentException("Invalid market row");
             if (action == Action.BID_MINIMUM && (owned || nextBid < 1 || debit < 1)
                     || action == Action.BID_CUSTOM
-                    || ((action == Action.CANCEL || action == Action.CLAIM || action == Action.OPEN_AUCTION) && !owned))
+                    || ((action == Action.CANCEL || action == Action.CLAIM || action == Action.OPEN_AUCTION) && !owned)
+                    ||(action==Action.BUY_SHOP)!=(shop!=null)
+                    ||shop!=null&&(quantity>64||shop.maximum()>quantity||owned||leading||damage!=0||maxDamage!=0
+                    ||reserve!=0||bid!=0||nextBid!=0||debit!=0||endsCycle!=0))
                 throw new IllegalArgumentException("Invalid market action");
         }
     }
@@ -48,6 +66,7 @@ public final class PhoneMarket {
         return switch(action) {
             case BID_CUSTOM -> amount>=1&&amount<=MAX_PRICE&&days==0;
             case OPEN_AUCTION -> amount>=1&&amount<=MAX_PRICE&&days>=1&&days<=7;
+            case BUY_SHOP -> amount>=1&&amount<=16&&days==0;
             case BID_MINIMUM,CANCEL,CLAIM -> amount==0&&days==0;
             case NONE -> false;
         };

@@ -22,7 +22,9 @@ import net.minecraft.world.item.ItemStack;
 
 /** The native commerce ledger remains the sole owner of lots, bids and items. */
 public final class PhoneMarketService {
-    private record Offer(UUID lot, String seller, String bidder, CompoundTag exactStack, PhoneMarket.Row row) {}
+    private record Offer(UUID lot, String seller, String bidder, CompoundTag exactStack, PhoneMarket.Row row,PhoneShopService.Quote shop) {
+        Offer(UUID lot,String seller,String bidder,CompoundTag exactStack,PhoneMarket.Row row){this(lot,seller,bidder,exactStack,row,null);}
+    }
     private record Lease(UUID token, UUID owner, long issued, List<Offer> offers) {}
     private static final Map<ServerPlayer, Lease> LEASES = new WeakHashMap<>();
     private PhoneMarketService() {}
@@ -31,7 +33,7 @@ public final class PhoneMarketService {
     public static PhoneMarket.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         invalidate(viewer);
-        return snapshot(viewer, services, true, "Native auctions. Hold an eligible item in your main hand and your phone in the offhand to list it. Inspect full properties in the native market.");
+        return snapshot(viewer, services, true, "Native auctions and nearby fixed-price shops. Carry your bank card for checkout. Hold an eligible main-hand item and offhand phone to list it.");
     }
 
     private static PhoneMarket.View snapshot(ServerPlayer viewer, SocietyServicesState services, boolean authorize, String message) {
@@ -45,6 +47,8 @@ public final class PhoneMarketService {
         var offers = new ArrayList<Offer>();
         var sale=projectSale(viewer);
         if(sale!=null)offers.add(sale);
+        var shops=PhoneShopService.offers(viewer);
+        for(var quote:shops)offers.add(projectShop(quote));
         for (var lot : lots) {
             if (offers.size() >= PhoneMarket.MAX_ROWS) break;
             var offer = project(viewer, lot, cycle);
@@ -55,8 +59,16 @@ public final class PhoneMarketService {
             token = UUID.randomUUID();
             LEASES.put(viewer, new Lease(token, viewer.getUUID(), viewer.server.overworld().getGameTime(), List.copyOf(offers)));
         }
-        return new PhoneMarket.View(true, lots.size()+(sale==null?0:1), offers.stream().map(Offer::row).toList(), token,
+        return new PhoneMarket.View(true, lots.size()+(sale==null?0:1)+shops.size(), offers.stream().map(Offer::row).toList(), token,
                 PhoneInbox.clean(message, PhoneMarket.MAX_MESSAGE));
+    }
+
+    private static Offer projectShop(PhoneShopService.Quote q){
+        var stock=q.stock();
+        var row=new PhoneMarket.Row(PhoneInbox.clean(stock.label(),PhoneMarket.MAX_TITLE),stock.item(),stock.available(),
+                0,0,"LOCAL SHOP",0,0,0,0,0,false,false,PhoneMarket.Action.BUY_SHOP,
+                new PhoneMarket.Shop(q.address(),stock.price(),q.maximum()));
+        return new Offer(null,"","",null,row,q);
     }
 
     /** The native sell API consumes the exact main-hand stack, so a listing is available only with an owned offhand phone. */
@@ -123,12 +135,16 @@ public final class PhoneMarketService {
         var expected = lease.offers().get(request.index());
         var data = SocietyServices.nativeData(viewer.getServer());
         var nativeLot = expected.lot()==null?null:services.commerce().lot(expected.lot());
-        var current = expected.lot()==null?projectSale(viewer):nativeLot==null?null:project(viewer,nativeLot,Math.max(0,data.getSimulationCycle()));
+        var current = expected.shop()!=null?PhoneShopService.offers(viewer).stream().filter(expected.shop()::equals)
+                .findFirst().map(PhoneMarketService::projectShop).orElse(null):
+                expected.lot()==null?projectSale(viewer):nativeLot==null?null:project(viewer,nativeLot,Math.max(0,data.getSimulationCycle()));
         String message;
         if (current == null || !expected.equals(current) || !PhoneMarket.sameOffer(expected.row(), current.row(), request.action())) {
             message = "Listing changed. Reopen the phone to review its new price or ownership.";
         } else if(request.action()==PhoneMarket.Action.BID_CUSTOM&&!PhoneMarket.validBid(current.row(),request.amount())){
             message="Custom bid must meet the current native minimum and maximum.";
+        } else if(request.action()==PhoneMarket.Action.BUY_SHOP){
+            message=PhoneShopService.purchase(viewer,expected.shop(),request.amount()).message();
         } else {
             // Only bounded user choices (amount and duration) travel from the client. Lot ID, owner and exact stack are server-owned.
             var result = switch (request.action()) {
@@ -142,7 +158,7 @@ public final class PhoneMarketService {
             message = result.message();
         }
         // One action per held-item open. Both apps require fresh quotes after any market request.
-        PhoneBankSessions.invalidate(viewer);
+        PhoneBankSessions.invalidate(viewer);PhoneFinanceService.invalidate(viewer);
         var bank = PhoneBank.view(PhoneBank.quote(viewer.getUUID(), PlayerGuildFunds.balance(viewer),
                 services.commerce().payments().stream().filter(p -> p.owner.equals(CommerceState.Owner.player(viewer.getUUID())))
                         .map(p -> new PhoneBank.Receipt(viewer.getUUID(), p.id, p.amount, p.reason)).toList()),

@@ -99,26 +99,23 @@ final class CityHistoryRuntime {
 
     private static CityChronicleSource.Update noPlacement() { return new CityChronicleSource.Update(false,null); }
 
+    /** All physical memorial types use the same loaded, public, unoccupied park preflight. */
+    private static boolean validPark(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility park,
+                                     WorldChronicle history,UUID region) {
+        if(!level.getServer().isSameThread()||!level.dimension().equals(Level.OVERWORLD)||
+                park.kind()!=FacilityKind.PARK||!InfrastructureServer.isReady(level,park.id())||
+                InfrastructureServer.facility(level,park.id()).filter(park::equals).isEmpty())return false;
+        var property=state.property(park.id());
+        return property!=null&&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&property.renter()==null&&
+                !property.locked()&&property.kind().equals("PARK")&&property.country()==park.countryId()&&
+                property.city()==park.cityId()&&region.equals(CivicChronicleSource.countryRegion(history.seed(),park.countryId()));
+    }
+
     /** Shared physical placement path; native callers must supply an already verified city closure. */
     static CityChronicleSource.Update placeMemorial(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility park,
             WorldChronicle history,UUID region,UUID closure,CityLifeState.IncidentKind type,long cycle) {
-        if(!level.getServer().isSameThread()||!level.dimension().equals(Level.OVERWORLD)||
-                park.kind()!=FacilityKind.PARK||!InfrastructureServer.isReady(level,park.id())||
-                InfrastructureServer.facility(level,park.id()).filter(park::equals).isEmpty())return noPlacement();
-        var property=state.property(park.id());
-        if(property==null||property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null||
-                property.locked()||!property.kind().equals("PARK")||
-                property.country()!=park.countryId()||property.city()!=park.cityId()||
-                !region.equals(CivicChronicleSource.countryRegion(history.seed(),park.countryId())))return noPlacement();
-        if(!CityChronicleSource.canCommemorate(history,park.identity(),region,closure,cycle))return noPlacement();
-        // This corner is outside the template's central cross-path, benches, trees and entrance.
-        var pos=new BlockPos(park.footprint().minX()+7,park.groundY()+1,park.footprint().minZ()+7);
-        var signPos=pos.above();
-        if(!level.hasChunkAt(pos.below())||!level.hasChunkAt(pos)||!level.hasChunkAt(signPos))return noPlacement();
-        if(!level.getWorldBorder().isWithinBounds(pos)||!level.getWorldBorder().isWithinBounds(signPos))return noPlacement();
-        if(!level.getBlockState(pos.below()).equals(ModernFacilityTemplates.block(park,pos.getX(),pos.getY()-1,pos.getZ())))return noPlacement();
-        var pedestal=Blocks.POLISHED_DEEPSLATE.defaultBlockState();
-        var sign=Blocks.OAK_SIGN.defaultBlockState();
+        if(!validPark(level,state,park,history,region)||
+                !CityChronicleSource.canCommemorate(history,park.identity(),region,closure,cycle))return noPlacement();
         String label=switch(type){
             case GATE_BREAK -> "Gate break";
             case ESCAPED_MONSTER -> "Monster escape";
@@ -134,13 +131,77 @@ final class CityHistoryRuntime {
             case ROAD_ACCIDENT -> WorldChronicle.Kind.CITY_ACCIDENT_REPORTED;
         };
         if(root.kind()!=expectedRoot)return noPlacement();
-        List<String> lines=List.of("City remembrance",label,"Response closed","Cycle "+closed.cycle());
+        return placePlaque(level,park,7,7,closure,List.of("City remembrance",label,"Response closed","Cycle "+closed.cycle()),
+                ()->CityChronicleSource.memorial(history,park.identity(),region,closure,cycle));
+    }
+
+    /** The regular bounded facility dispatcher supplies only completed parks. */
+    static void hunterMemorial(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility park,long cycle) {
+        try {
+            var ctx=context(level,park.countryId(),cycle);
+            if(ctx==null||!validPark(level,state,park,ctx.history(),ctx.region()))return;
+            var civic=SocietyServices.state(level.getServer());
+            if(civic==null)return;
+            var history=ctx.history();
+            // One candidate batch and at most one successful physical installation per visit.
+            for(var death:HunterMemorialSource.candidates(history,ctx.region())){
+                UUID id=death.subjects().getFirst();
+                var registration=civic.civic().registration(id);
+                var memorial=civic.civic().memorial(id);
+                var nativeHunter=ctx.data().getHunterProfile(id);
+                if(registration==null||registration.player()||registration.concealed()||
+                        registration.status()!=com.huntersandgates.society.civic.CivicState.LicenseStatus.DECEASED||
+                        memorial==null||memorial.country()!=park.countryId()||memorial.cycle()!=death.cycle()||
+                        !memorial.name().equals(registration.name())||nativeHunter==null||nativeHunter.canonical||
+                        nativeHunter.status!=com.nexshey.huntersociety.data.HunterLifeStatus.DEAD)continue;
+                var source=com.huntersandgates.society.civic.CivicState.derived(id,"memorial",memorial.cycle());
+                var fact=new com.huntersandgates.society.civic.CivicState.HistoryFact(source,id,
+                        memorial.country(),memorial.cycle(),com.huntersandgates.society.civic.CivicState.HistoryFactKind.DEATH,0);
+                if(!CivicHistoryFacts.event(fact,history.seed()).equals(death))continue;
+                var inscription=HunterMemorialSource.inscription(memorial.name());
+                if(inscription.isEmpty())continue;
+                for(int slot=0;slot<HunterMemorialSource.SLOTS_PER_PARK;slot++){
+                    var result=placeHunterMemorial(level,state,park,history,ctx.region(),id,death.id(),
+                            memorial.name(),slot,cycle);
+                    retain(ctx,result,cycle);
+                    if(result.changed())return;
+                }
+            }
+        } catch(RuntimeException failure) {
+            LogUtils.getLogger().warn("Hunter memorial observation failed; native city work retained",failure);
+        }
+    }
+
+    /** Package-private physical endpoint; production caller authenticates native death and public disclosure. */
+    static CityChronicleSource.Update placeHunterMemorial(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility park,
+            WorldChronicle history,UUID region,UUID hunter,UUID death,String name,int ordinal,long cycle) {
+        if(!validPark(level,state,park,history,region))return noPlacement();
+        UUID slot=HunterMemorialSource.slotId(park.identity(),ordinal);
+        if(!HunterMemorialSource.canPlace(history,hunter,slot,region,death,cycle))return noPlacement();
+        var inscription=HunterMemorialSource.inscription(name);
+        if(inscription.isEmpty())return noPlacement();
+        // Three unused corners distinct from the civic recovery memorial.
+        int dx=ordinal==1?7:park.footprint().width()-8;
+        int dz=ordinal==0?7:park.footprint().depth()-8;
+        return placePlaque(level,park,dx,dz,death,inscription.get(),
+                ()->HunterMemorialSource.installed(history,hunter,slot,region,death,cycle));
+    }
+
+    private static CityChronicleSource.Update placePlaque(ServerLevel level,InfrastructurePlan.Facility park,
+            int dx,int dz,UUID marker,List<String> lines,java.util.function.Supplier<CityChronicleSource.Update> receipt) {
+        var pos=new BlockPos(park.footprint().minX()+dx,park.groundY()+1,park.footprint().minZ()+dz);
+        var signPos=pos.above();
+        if(!level.hasChunkAt(pos.below())||!level.hasChunkAt(pos)||!level.hasChunkAt(signPos))return noPlacement();
+        if(!level.getWorldBorder().isWithinBounds(pos)||!level.getWorldBorder().isWithinBounds(signPos))return noPlacement();
+        if(!level.getBlockState(pos.below()).equals(ModernFacilityTemplates.block(park,pos.getX(),pos.getY()-1,pos.getZ())))return noPlacement();
+        var pedestal=Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+        var sign=Blocks.OAK_SIGN.defaultBlockState();
         // Replay only an exact previously placed tagged memorial, never adopt an arbitrary sign.
         if(level.getBlockState(pos).equals(pedestal)&&level.getBlockState(signPos).is(Blocks.OAK_SIGN)&&
                 level.getBlockEntity(signPos) instanceof SignBlockEntity existing&&existing.isWaxed()&&
-                existing.getPersistentData().hasUUID(MARKER)&&closure.equals(existing.getPersistentData().getUUID(MARKER))&&
+                existing.getPersistentData().hasUUID(MARKER)&&marker.equals(existing.getPersistentData().getUUID(MARKER))&&
                 exactText(existing.getFrontText(),lines)&&exactText(existing.getBackText(),lines))
-            return CityChronicleSource.memorial(history,park.identity(),region,closure,cycle);
+            return receipt.get();
         if(!level.getBlockState(pos).isAir()||!level.getBlockState(signPos).isAir()||
                 level.getBlockEntity(pos)!=null||level.getBlockEntity(signPos)!=null||
                 !ModernFacilityTemplates.block(park,pos.getX(),pos.getY(),pos.getZ()).isAir()||
@@ -155,10 +216,10 @@ final class CityHistoryRuntime {
             SignText signText=new SignText();
             for(int i=0;i<lines.size();i++)signText=signText.setMessage(i,Component.literal(lines.get(i)));
             plaque.setText(signText,true);plaque.setText(signText,false);plaque.setWaxed(true);
-            plaque.getPersistentData().putUUID(MARKER,closure);plaque.setChanged();
+            plaque.getPersistentData().putUUID(MARKER,marker);plaque.setChanged();
             level.sendBlockUpdated(signPos,sign,sign,3);
             if(!plaque.isWaxed()||!exactText(plaque.getFrontText(),lines)||!exactText(plaque.getBackText(),lines))return noPlacement();
-            var result=CityChronicleSource.memorial(history,park.identity(),region,closure,cycle);
+            var result=receipt.get();
             recorded=result.blocked()==null;
             return result;
         } finally {

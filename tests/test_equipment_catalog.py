@@ -29,6 +29,11 @@ class EquipmentCatalogTests(unittest.TestCase):
                 self.assertEqual(item["effects"][0]["charges"], 4)
             elif item["id"] == "huntersgates:mana_heart":
                 self.assertEqual(item["effects"],[{"type":"native_mana_restore","fraction_of_maximum":0.15,"maximum_restore":80,"charges":5,"cooldown_ticks":2400,"activation":"hand_or_equipped","requires_native_awakening":True,"reject_full_mana":True,"persistent_player_cooldown":True,"repairable":False}])
+            elif item["id"] in {d["id"] for d in catalog["catalog_artifact_contract"]["items"]}:
+                self.assertEqual(len(item["effects"]),1)
+                self.assertTrue(item["effects"][0]["persistent_player_cooldown"])
+                self.assertTrue(item["effects"][0]["shared_family_cooldown"])
+                self.assertFalse(item["effects"][0]["repairable"])
             elif item.get("set") in ("runefrost", "runeblaze"):
                 self.assertEqual(item["effects"], [{"type":"native_elemental_health_damage_reduction",
                     "element":"freeze" if item["set"]=="runefrost" else "fire", "per_piece":0.075,

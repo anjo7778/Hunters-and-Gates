@@ -102,7 +102,7 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.GOD).isEmpty(),
                 "Malformed reinforcement is rejected even in highest division: "+profile.id());
         }
-        helper.assertTrue(reviewed==26 && artifacts==5 && upperArmor==20 && exceptionalGear==10, "Explicitly review every new profile before expanding admission");
+        helper.assertTrue(reviewed==26 && artifacts==29 && upperArmor==20 && exceptionalGear==10, "Explicitly review every new profile before expanding admission");
         helper.succeed();
     }
 }

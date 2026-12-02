@@ -122,6 +122,54 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/primordium_warden_leggings","huntersgates:primordium_warden_leggings",List.of("huntersgates:primordium_warden_leggings_blank","huntersgates:mana_crystal_x"),null,6,960,960),
         new Stage("huntersgates:forgeworks/shaping/primordium_warden_boots_blank","huntersgates:primordium_warden_boots_blank",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_ingot"),"slrforge:boots_plate_pattern",6,960,960),
         new Stage("huntersgates:forgeworks/primordium_warden_boots","huntersgates:primordium_warden_boots",List.of("huntersgates:primordium_warden_boots_blank","huntersgates:mana_crystal_x"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/preparation/spatial_compass_focus","huntersgates:spatial_compass_focus",List.of("sololeveling:mana_crystal_a","minecraft:compass"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/spatial_compass","huntersgates:spatial_compass",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:spatial_compass_focus"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/preparation/astral_compass_focus","huntersgates:astral_compass_focus",List.of("huntersgates:mana_crystal_ss","minecraft:compass"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/astral_compass","huntersgates:astral_compass",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:astral_compass_focus"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/preparation/dimensional_ring_focus","huntersgates:dimensional_ring_focus",List.of("sololeveling:mana_crystal_s","minecraft:ender_pearl"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/dimensional_ring","huntersgates:dimensional_ring",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:dimensional_ring_focus"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/voidstep_ring_focus","huntersgates:voidstep_ring_focus",List.of("huntersgates:mana_crystal_ex","minecraft:ender_pearl"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/voidstep_ring","huntersgates:voidstep_ring",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidstep_ring_focus"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/suppression_bracelet_focus","huntersgates:suppression_bracelet_focus",List.of("sololeveling:mana_crystal_a","minecraft:fermented_spider_eye"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/suppression_bracelet","huntersgates:suppression_bracelet",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:suppression_bracelet_focus"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/preparation/nullstrike_bracelet_focus","huntersgates:nullstrike_bracelet_focus",List.of("huntersgates:mana_crystal_sss","minecraft:fermented_spider_eye"),null,6,480,480),
+        new Stage("huntersgates:forgeworks/nullstrike_bracelet","huntersgates:nullstrike_bracelet",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:nullstrike_bracelet_focus"),null,6,480,480),
+        new Stage("huntersgates:forgeworks/preparation/kinetic_gauntlet_focus","huntersgates:kinetic_gauntlet_focus",List.of("sololeveling:mana_crystal_b","minecraft:piston"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/kinetic_gauntlet","huntersgates:kinetic_gauntlet",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:kinetic_gauntlet_focus"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/titan_gauntlet_focus","huntersgates:titan_gauntlet_focus",List.of("huntersgates:mana_crystal_x","minecraft:piston"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/titan_gauntlet","huntersgates:titan_gauntlet",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:titan_gauntlet_focus"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/preparation/ember_ward_focus","huntersgates:ember_ward_focus",List.of("sololeveling:mana_crystal_b","minecraft:magma_cream"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/ember_ward","huntersgates:ember_ward",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:ember_ward_focus"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/inferno_ward_focus","huntersgates:inferno_ward_focus",List.of("sololeveling:mana_crystal_s","minecraft:magma_cream"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/inferno_ward","huntersgates:inferno_ward",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:inferno_ward_focus"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/tidal_pendant_focus","huntersgates:tidal_pendant_focus",List.of("sololeveling:mana_crystal_c","minecraft:nautilus_shell"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/tidal_pendant","huntersgates:tidal_pendant",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:tidal_pendant_focus"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/preparation/abyss_diver_pendant_focus","huntersgates:abyss_diver_pendant_focus",List.of("sololeveling:mana_crystal_a","minecraft:nautilus_shell"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/abyss_diver_pendant","huntersgates:abyss_diver_pendant",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:abyss_diver_pendant_focus"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/preparation/windstep_ring_focus","huntersgates:windstep_ring_focus",List.of("sololeveling:mana_crystal_c","minecraft:sugar"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/windstep_ring","huntersgates:windstep_ring",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:windstep_ring_focus"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/preparation/gale_strider_ring_focus","huntersgates:gale_strider_ring_focus",List.of("sololeveling:mana_crystal_s","minecraft:sugar"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/gale_strider_ring","huntersgates:gale_strider_ring",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:gale_strider_ring_focus"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/feather_charm_focus","huntersgates:feather_charm_focus",List.of("sololeveling:mana_crystal_c","minecraft:phantom_membrane"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/feather_charm","huntersgates:feather_charm",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:feather_charm_focus"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/preparation/skyfall_cloak_focus","huntersgates:skyfall_cloak_focus",List.of("huntersgates:mana_crystal_ss","minecraft:phantom_membrane"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/skyfall_cloak","huntersgates:skyfall_cloak",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:skyfall_cloak_focus"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/preparation/miners_seal_focus","huntersgates:miners_seal_focus",List.of("sololeveling:mana_crystal_b","minecraft:clock"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/miners_seal","huntersgates:miners_seal",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:miners_seal_focus"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/deepforge_seal_focus","huntersgates:deepforge_seal_focus",List.of("sololeveling:mana_crystal_a","minecraft:clock"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/deepforge_seal","huntersgates:deepforge_seal",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:deepforge_seal_focus"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/preparation/clarity_pendant_focus","huntersgates:clarity_pendant_focus",List.of("sololeveling:mana_crystal_a","minecraft:honey_bottle"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/clarity_pendant","huntersgates:clarity_pendant",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:clarity_pendant_focus"),null,5,240,240),
+        new Stage("huntersgates:forgeworks/preparation/purifying_amulet_focus","huntersgates:purifying_amulet_focus",List.of("huntersgates:mana_crystal_x","minecraft:honey_bottle"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/purifying_amulet","huntersgates:purifying_amulet",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:purifying_amulet_focus"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/preparation/mercy_pendant_focus","huntersgates:mercy_pendant_focus",List.of("sololeveling:mana_crystal_c","minecraft:glistering_melon_slice"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/mercy_pendant","huntersgates:mercy_pendant",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mercy_pendant_focus"),null,3,80,80),
+        new Stage("huntersgates:forgeworks/preparation/lifeweaver_pendant_focus","huntersgates:lifeweaver_pendant_focus",List.of("sololeveling:mana_crystal_s","minecraft:glistering_melon_slice"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/lifeweaver_pendant","huntersgates:lifeweaver_pendant",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:lifeweaver_pendant_focus"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/frost_ward_focus","huntersgates:frost_ward_focus",List.of("sololeveling:mana_crystal_b","minecraft:snowball"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/frost_ward","huntersgates:frost_ward",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:frost_ward_focus"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/winterheart_ward_focus","huntersgates:winterheart_ward_focus",List.of("huntersgates:mana_crystal_ss","minecraft:snowball"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/winterheart_ward","huntersgates:winterheart_ward",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:winterheart_ward_focus"),null,6,400,400),
         new Stage("huntersgates:forgeworks/corrupted_crystal","huntersgates:corrupted_crystal",List.of("huntersgates:resonant_a_core","huntersgates:dragon_scale_matrix"),null,5,160,160)
     );
     static ItemStack stack(GameTestHelper helper,String id){
@@ -150,7 +198,9 @@ final class NativeTwoSlotRecipeChecks {
             boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
             String output=ResourceLocation.parse(stage.output()).getPath();
             boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output);
-            boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","mana_heart","aegis_frame","corrupted_crystal").contains(output);
+            boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","mana_heart","aegis_frame","corrupted_crystal").contains(output)
+                ||com.huntersandgates.equipment.CatalogArtifactContent.isArtifactId(output)
+                ||com.huntersandgates.equipment.CatalogArtifactContent.isFocusId(output);
             boolean crystal=Set.of("mana_crystal_ss","mana_crystal_sss","mana_crystal_ex","mana_crystal_x").contains(output);
             if(group.equals("weapon")&&!weapon||group.equals("artifact")&&!artifact
                 ||group.equals("crystal")&&!crystal||group.equals("armor")&&(weapon||artifact||crystal))continue;

@@ -284,6 +284,28 @@ The active pack remains 0.5.0-alpha.5.
   until the full bootstrap can preflight all quotas and recover safely.
   No release or Test Studio update is proposed.
 
+## Fourteenth slice: deterministic population quota reconciliation proposal
+
+- Added an exact bounded quota allocator with explicit minimum/preferred/maximum
+  sizes for guilds and independent Hunters. It preserves the independent
+  preference whenever feasible, distributes changes proportionally to available
+  guild headroom, resolves integer ties by stable definition IDs and rejects
+  infeasible requests without partial allocations.
+- Java 21 standalone smoke passed 80,000 exhaustive small-domain cases and
+  five synthetic 200-guild scenarios. Verified exact totals, independent
+  preference, bounds, deterministic enumeration order and capacity rejection.
+  The synthetic examples are not native population or performance benchmarks.
+- Native preflight now produces read-only allocation proposals from pinned
+  template sizes, core roster floors and the fixed native independent target.
+  The existing activation refusal logs the proposal status and limits.
+  These are native template units; leader inclusion and actual total live
+  population remain to be measured before applying any adjusted quota.
+- Added JUnit and a native registry GameTest. No runtime guild quota or
+  independent target has changed. The latest independent scheduler,
+  canonical guard and member seeding hooks still lack exact-source CI results.
+  Last verified full addon workflow remains 727fb53. Do not enable any new
+  population preset or original-world creation yet.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

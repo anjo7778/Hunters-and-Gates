@@ -7,6 +7,7 @@ import com.nexshey.huntersociety.hunter.IndependentHunterPopulation;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.TreeMap;
 
 /** Reads the native roster targets without starting bootstrap or changing any native quota. */
 public final class NativeFoundingPopulationBudget {
@@ -30,5 +31,28 @@ public final class NativeFoundingPopulationBudget {
         return FoundingPopulationBudget.of(plan, initial, maintained,
                 IndependentHunterPopulation.TARGET_INDEPENDENT_HUNTERS,
                 Math.min(LifeState.MAX_PEOPLE, FoundingIndependentRoster.MAX_SLOTS));
+    }
+
+    /**
+     * Read-only reconciliation proposal in native template roster units.
+     * Reserve at least one unit per definition and honor native core floors.
+     * Do not expand beyond the native initial/maintained template bounds or
+     * change the fixed independent target. Whether native rosterSize includes
+     * all named leaders still needs a verified original-bootstrap fixture.
+     */
+    public static FoundingQuotaAllocation.Result propose(SocietyGenerationPlan plan,
+                                                          List<NpcGuildDefinition> definitions) {
+        var budget = inspect(plan, definitions);
+        var bounds = new TreeMap<String, FoundingQuotaAllocation.Bounds>();
+        for (var definition : definitions) {
+            int coreFloor = NpcGuildRegistry.isCoreDefinition(definition.id())
+                    ? NpcGuildRegistry.coreRosterFloor(definition.id()) : 0;
+            int minimum = Math.max(1, coreFloor);
+            int preferred = Math.max(minimum, definition.rosterSize());
+            int maximum = Math.max(preferred, definition.targetRosterSize());
+            bounds.put(definition.id(), new FoundingQuotaAllocation.Bounds(minimum, preferred, maximum));
+        }
+        return FoundingQuotaAllocation.allocate(budget.requested(), budget.recordCapacity(),
+                FoundingQuotaAllocation.Bounds.fixed(budget.nativeIndependentTarget()), bounds);
     }
 }

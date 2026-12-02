@@ -20,9 +20,13 @@ public final class NativeSocietyFoundingBridge {
         // are available for integration tests, but canonical roster/history paths
         // still need implementation before the original creation option is enabled.
         if (draft.mode() == SocietyGenerationPlan.Mode.ORIGINAL) {
-            var budget = NativeFoundingPopulationBudget.inspect(draft.resolve(level.getSeed()).plan(),
-                    List.copyOf(NpcGuildRegistry.definitionsFor(level.getSeed())));
-            LogUtils.getLogger().warn("Original society activation is not yet accepted: native quota preflight {}", budget);
+            var plan = draft.resolve(level.getSeed()).plan();
+            var definitions = List.copyOf(NpcGuildRegistry.definitionsFor(level.getSeed()));
+            var budget = NativeFoundingPopulationBudget.inspect(plan, definitions);
+            var proposal = NativeFoundingPopulationBudget.propose(plan, definitions);
+            LogUtils.getLogger().warn("Original society activation is not yet accepted: native quota preflight {}; "
+                            + "allocation proposal {}, template-unit bounds {}..{}, allocated {}",
+                    budget, proposal.decision(), proposal.minimum(), proposal.maximum(), proposal.allocated());
             return false;
         }
         var nativeData = HunterSocietySavedData.get(level);

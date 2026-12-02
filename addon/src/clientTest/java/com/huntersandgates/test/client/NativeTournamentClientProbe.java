@@ -281,6 +281,17 @@ public final class NativeTournamentClientProbe {
         previousManaRefresh = null;
     }
 
+    /** The later reconnect cast owns its own funding, after the no-refill proof is complete. */
+    public static void reconnectCombatReady(ServerPlayer player) {
+        require(Boolean.TRUE.equals(evidence.get("client_cap_packet"))
+                        && Boolean.TRUE.equals(evidence.get("client_clear_packet"))
+                        && !TournamentSuppression.limited(player) && equipment.isEmpty()
+                        && player.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(LEASE_MOVEMENT) == null
+                        && HunterMana.current(player) == SPENT_MANA,
+                "Independent reconnect combat cannot refill before the real limiter proof and its cleanup finish");
+        evidence.put("reconnect_refill_after_proof", true);
+    }
+
     private static Row eventRow(ServerPlayer player) {
         return TournamentService.rows(player).stream().filter(r -> r.id().equals(event.toString()))
                 .findFirst().orElseThrow(() -> new IllegalStateException("Actual tournament record is unavailable"));

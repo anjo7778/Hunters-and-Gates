@@ -402,6 +402,7 @@ def verify(evidence=EVIDENCE, expected=None):
 
 def verify_tournaments(tournaments, screenshots, checks):
     required = {"tournament arena packet creates actual organizer record",
+                "native rank ascension finishes before arena capture",
                 "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
                 "tournament creation packet opens actual training bracket",
                 "tournament entry packet enrolls actual player without new gold",
@@ -410,6 +411,12 @@ def verify_tournaments(tournaments, screenshots, checks):
                 "native client APIs and HUD remain limited after refresh",
                 "native tournament limiter clear reaches the real client",
                 "native client clear restores maxima without a mana refill"}
+    resource_sequence = ("native client APIs and HUD remain limited after refresh",
+                         "end isolated limiter without restoring spent native mana",
+                         "native client clear restores maxima without a mana refill",
+                         "restore isolated client limiter fixture equipment and regeneration",
+                         "refill independent reconnect combat after limiter proof")
+    required.update(resource_sequence)
     try:
         arena, event = (str(UUID(tournaments.get(key, ""))) for key in ("arena_uuid", "event_uuid"))
         UUID(tournaments.get("client_match_uuid", ""))
@@ -419,14 +426,18 @@ def verify_tournaments(tournaments, screenshots, checks):
     licensed, venue = tournaments.get("license_country"), tournaments.get("venue_country")
     if (arena == event or any(tournaments.get(flag) is not True for flag in
                              ("arena_packet", "create_packet", "enter_packet", "withdraw_packet", "entry_preflight", "physical_venue_ready",
-                              "client_cap_packet", "client_clear_packet"))
+                              "client_cap_packet", "client_clear_packet", "reconnect_refill_after_proof"))
             or type(before) is not int or type(after) is not int or before < 0 or before != after
             or type(licensed) is not int or type(venue) is not int or licensed < 0 or licensed != venue
-            or not required.issubset(checks)):
+            or not required.issubset(checks)
+            or [checks.index(step) for step in resource_sequence] != sorted(checks.index(step) for step in resource_sequence)):
         raise ValueError("Tournament UI evidence must show authenticated construction, entry and withdrawal without new money.")
     frame = screenshots.get("tournament_arena", {})
+    announcements = frame.get("native_announcement_state", {})
     if (frame.get("arena_uuid") != arena or frame.get("world_geometry_verified") is not True
-            or frame.get("camera_type") != "FIRST_PERSON" or frame.get("construct_kind") != -1):
+            or frame.get("camera_type") != "FIRST_PERSON" or frame.get("construct_kind") != -1
+            or frame.get("announcements_clear") is not True or announcements.get("active") is not False
+            or type(announcements.get("queued")) is not int or announcements["queued"] != 0):
         raise ValueError("Tournament arena evidence must show the synchronized packet-built physical venue from its unobstructed camera.")
     for stage in ("prepared_ranks", "entered_ranks"):
         ranks = tournaments.get(stage, {})

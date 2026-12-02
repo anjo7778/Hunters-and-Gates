@@ -9,10 +9,29 @@ controls, including the exact saved graded U neighborhood. Production route
 bytes are unchanged. See [the original continuation evidence](evidence/phase4-native-corner-controls-64e6a5c.json)
 and [current work continuation](../WORK_CONTINUATION.md).
 
-The unchanged complete normal-journey job is running separately as
+The unchanged complete normal-journey diagnostic
 [46921282208](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921282208)
-on `750ca6f`, whose only addition to the checkpoint is its diagnostic workflow.
-The coastal run below must still be assessed from its original artifacts.
+on `750ca6f` completed the bus, long border taxi and original vehicle gallery,
+then failed its first international-train boarding step at the unchanged
+240-second deadline. Its only addition to the checkpoint was the copied
+diagnostic workflow. The original native fleet was present and progressing;
+the longer service circuit still occupied the single-track component. An
+actual native rotation control and a separate bounded-observer proposal are
+being prepared. No longer rail boarding allowance has been applied to the
+canonical gate; the original no-timeout-weakening instruction remains in force.
+
+Coastal diagnostic
+[46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)
+passed 179 checks, nine original images, both paid rides, the deliberate pause
+and save/reopen. Its original evidence nevertheless exposed delayed final
+alighting: valid native final-platform metadata is empty while doors are open.
+The read-only correction now recognizes that exact completed native platform
+for both player and NPC arrival owners. Actual native TRAIN and BOAT controls
+fail on the old predicate and pass on the corrected one; each also rejects 15
+inconsistent states, and the existing paid civilian train/rejoin/alighting
+control passes. See [the complete terminal audit](PHASE4_NATIVE_FINAL_PLATFORM.md).
+The no-load road diagnostic regression also passes on the corrected source.
+
 Final combined-source acceptance, release and separate activation remain pending.
 The following saved handoff is retained as the original checkpoint history.
 

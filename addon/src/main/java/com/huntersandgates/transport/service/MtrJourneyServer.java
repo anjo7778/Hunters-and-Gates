@@ -48,7 +48,7 @@ public final class MtrJourneyServer {
                     state.dematerialize(trip.id(),record.id(),cycle);continue;
                 }
                 var destination=plan.stop(route.destination()).orElse(null);Platform platform=destination==null?null:platform(simulator,destination);
-                if(platform!=null&&vehicle.vehicleExtraData.getThisPlatformId()==platform.getId()&&vehicle.vehicleExtraData.getDoorMultiplier()>0
+                if(NativePlatformArrival.matches(vehicle,platform)
                         &&player.distanceToSqr(Vec3.atCenterOf(destination.boarding()))<64*64
                         &&InfrastructureServer.isReady(level,destination.id())&&MtrTicketGuard.exit(player,vehicle,destination))state.arrivePhysical(trip.id(),record.id(),cycle);
             }else{

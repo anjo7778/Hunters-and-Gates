@@ -135,8 +135,7 @@ public final class MtrNpcPassengers {
         }
         Pose pose=pose(vehicle,riding[0]);if(pose==null)return;
         var destination=plan.stop(route.destination()).orElse(null);Platform target=destination==null?null:platform(simulator,destination);
-        boolean arrival=target!=null&&vehicle.vehicleExtraData.getThisPlatformId()==target.getId()
-                &&vehicle.vehicleExtraData.getDoorMultiplier()>0&&InfrastructureServer.isReady(level,destination.id());
+        boolean arrival=NativePlatformArrival.matches(vehicle,target)&&InfrastructureServer.isReady(level,destination.id());
         if(arrival){
             Vec3 exit=Vec3.atBottomCenterOf(destination.boarding());
             if(nearby(level,exit)&&!safeExit(level,exit))return;

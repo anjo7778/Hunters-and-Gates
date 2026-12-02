@@ -11,7 +11,7 @@ continue in a new chat. Start with
 Phase 4 is **not finished, released, or activated**. Do not restart completed
 work or mistake the historical passing checks below for final-source acceptance.
 
-## Resumed continuation — local road controls completed
+## Resumed continuation — road controls and native terminal correction
 
 The saved remote checkpoint `4a43b13adf19fdc373059fe4ef432bd16c6e57f9`
 was authenticated against its complete tree
@@ -34,8 +34,35 @@ The separate normal-journey diagnostic
 uses source `750ca6faee56216090312724d22fda3fa6667682`: the checkpoint plus only
 a byte-identical copy of the canonical normal-journey job. Its original 60-minute
 job, 48-minute client limit, seed 24, journey assertions and strict verifier
-remain unchanged. It is early generated-world feedback, not the final combined
-source gate. The original coastal diagnostic is being inspected independently.
+remain unchanged. It completed 647 checks and 28 original images, including
+the actual bus, long border taxi and original vehicle gallery, then failed the
+first international-train boarding step at the unchanged 240-second deadline.
+The original server fleet was present and moving through its finite native
+service circuit. The single-track owner correctly kept the other train in its
+siding. A separate native rotation control and reviewable observer proposal
+are being prepared; no rail deadline exception has been applied to canonical
+acceptance. This is diagnostic feedback, not final combined-source acceptance.
+
+Coastal diagnostic
+[46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)
+passed 179 checks, nine original PNGs, both paid rides, a 24,001 ms pause and
+actual save/reopen. Its originals also expose a real delayed-alighting defect:
+at a finite final platform, MTR correctly opens doors while its current/next
+platform and route display IDs are zero. The former predicate missed that stop
+and retained the passenger through a depot wait. The shared read-only
+`NativePlatformArrival` correction accepts only the exact completed native
+destination path, stopping boundary, dwell and consistent native indexes.
+Player and NPC ticket ownership, proximity, safe exits, boarding, timetables and
+native physics remain unchanged. Old-predicate TRAIN and BOAT controls both
+fail at their first final stop; corrected controls both pass with 15 detached
+negative states each. The existing actual paid civilian train/rejoin/alighting
+control also passes. Original logs, reports and source receipts are retained in
+[the terminal investigation](docs/PHASE4_NATIVE_FINAL_PLATFORM.md).
+
+Road diagnostics now inspect only existing loaded chunks, including collision
+shape neighbor reads. The actual missing-neighbor regression fails on the old
+loop and passes repeated reads on the correction without changing traffic or
+loading/forcing chunks; see [the original diagnostic evidence](docs/PHASE4_ROAD_DIAGNOSTIC_NO_LOAD.md).
 
 ## Current Phase 4 checkpoint
 
@@ -160,10 +187,11 @@ mob-damage guard are saved. The guard is test-only, ends before persistence
 checks, and does not change ordinary gameplay or native transport ownership.
 The separate coastal diagnostic
 [46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)
-was still running at the save checkpoint. Its source `526235f` includes these
-diagnostics but precedes the corner correction. Check its actual final result
-on resumption; it cannot replace final-source acceptance. The next full
-canonical CI run has **not** been started.
+was still running at the original save checkpoint. Its source `526235f` includes
+these diagnostics but precedes the corner correction. Its completed result and
+the ensuing terminal correction are recorded in the resumption section above;
+it cannot replace final-source acceptance. The next full canonical CI run has
+**not** been started.
 
 ### Complete publication and activation
 

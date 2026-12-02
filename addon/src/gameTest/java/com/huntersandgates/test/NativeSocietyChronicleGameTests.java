@@ -4,6 +4,9 @@ import com.huntersandgates.history.ChronicleCarrier;
 import com.huntersandgates.history.ChronicleCodec;
 import com.huntersandgates.history.ChronicleStorage;
 import com.huntersandgates.history.CivicChronicleSource;
+import com.huntersandgates.history.CompetitionChronicleSource;
+import com.huntersandgates.history.HistoricalRelations;
+import com.huntersandgates.society.civic.CivicCompetitionState;
 import com.huntersandgates.history.WorldChronicle;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
@@ -134,6 +137,53 @@ public final class NativeSocietyChronicleGameTests {
                 CivicState.Topic.WARRANT, HUNTER, 0, 13, "Anonymous Hunter",
                 "Restricted legal detail", true, true), SEED).isEmpty(),
                 "Legal topics are withheld pending specific disclosure review");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void completedPublicChallengeBecomesHistoricalCompetition(GameTestHelper helper) throws Exception {
+        var data = new HunterSocietySavedData();
+        var services = new SocietyServicesState();
+        ((SocietyServicesCarrier) (Object) data).hg$setServices(services);
+        var state = services.civic();
+        UUID rival = new UUID(317, 90);
+        UUID challengeId = new UUID(317, 91);
+        state.observe(HUNTER, false, "First Hunter", 0, "C", CivicState.LicenseStatus.ACTIVE, 10);
+        state.observe(rival, false, "Second Hunter", 0, "C", CivicState.LicenseStatus.ACTIVE, 10);
+        state.competitions().enabled(true);
+        var challenge = new CivicCompetitionState.Challenge(challengeId, HUNTER, rival, 0,
+                10, 17, 5, 3, 4, 2, CivicCompetitionState.Status.OPEN, 0, 0, null, -1);
+        helper.assertTrue(state.competitions().start(challenge), "Existing competition ledger accepted both participants");
+        helper.assertTrue(CompetitionChronicleSource.project(state, challengeId, SEED).isEmpty(),
+                "Open challenge is not completed history");
+        var closed = state.competitions().finish(challengeId, 17, 8, 6, 6, 3, true);
+        helper.assertTrue(closed != null && closed.status() == CivicCompetitionState.Status.FINISHED &&
+                HUNTER.equals(closed.winner()), "Existing competition owner resolved supplied counters");
+        helper.assertTrue(CompetitionChronicleSource.project(state, challengeId, SEED).isEmpty(),
+                "No actor-linked historical record without verified publication");
+        UUID publication = CivicState.derived(challengeId, "competition_result", 17);
+        helper.assertTrue(state.publish(publication, CivicState.Topic.COMPETITION, HUNTER, 0, 17,
+                "Completed a voluntary challenge.", true), "Existing civic owner published verified competition");
+        var event = CompetitionChronicleSource.project(state, challengeId, SEED).orElseThrow();
+        var history = WorldChronicle.newWorld(SEED, 10, WorldChronicle.Era.FIRST_AWAKENING, List.of(REGION));
+        helper.assertTrue(history.enqueue(event) == WorldChronicle.Offer.QUEUED &&
+                history.drain(1).recorded() == 1, "Verified competition enters history exactly once");
+        carrier(data).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+        var loaded = load(data.save(new CompoundTag(), helper.getLevel().registryAccess()),
+                helper.getLevel().registryAccess());
+        var restored = carrier(loaded).hg$getChronicleSnapshot().chronicle();
+        var restoredState = ((SocietyServicesCarrier) (Object) loaded).hg$getServices().civic();
+        var view = HistoricalRelations.between(restored, REGION, HUNTER, rival, who -> true).orElseThrow();
+        helper.assertTrue(view.completedCompetitions() == 1 &&
+                view.status() == HistoricalRelations.Status.UNKNOWN &&
+                restoredState.competitions().wins(HUNTER) == 1 &&
+                restored.enqueue(event) == WorldChronicle.Offer.ALREADY_RECORDED,
+                "History preserves competition without creating a rivalry or additional winner reward");
+        restoredState.conceal(rival, true);
+        helper.assertTrue(CompetitionChronicleSource.project(restoredState, challengeId, SEED).isEmpty() &&
+                HistoricalRelations.between(restored, REGION, HUNTER, rival,
+                        who -> !restoredState.registration(who).concealed()).isEmpty(),
+                "Current concealment blocks actor-linked relationship disclosure");
         helper.succeed();
     }
 

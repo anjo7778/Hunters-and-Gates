@@ -74,6 +74,37 @@
       "legacy_id": "telepathy_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "SC-004",
+        "families": [
+          "telepathy"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Native squad warning admission through the existing society owner",
+        "baseline": "SocietyPowerAccess exposes current identity, policy, friendship, eligibility, casting and movement intent, but no reviewed warning/observation submission hook. Family code must not replace native target selection or create a squad scheduler.",
+        "inputs": [
+          "Canonical source lease",
+          "Actually observed alive hostile threat with loaded sight and an exact server observation timestamp",
+          "Current eligible consenting allies, bounded recipients/range and short expiry"
+        ],
+        "outputs": [
+          "The native owner accepts or rejects a deduplicated finite observation",
+          "Existing native tactics can use the warning while keeping personality, target rules, visibility and native fatigue/cadence",
+          "Revocation on broken link, expiry, policy, suppression or changed ally eligibility"
+        ],
+        "repro": [
+          "A real observed attack threatening a native squad member changes a permitted native reaction choice through the existing owner.",
+          "Breaking sight/range or withdrawing ally permission stops sharing; no hidden potential, private player text or remote unobserved threat is exposed.",
+          "Without the optional society dependency, the hook fails closed and player warnings can remain independently visual."
+        ],
+        "invariants": [
+          "No forced allied player actions or overwritten native combat targets",
+          "No second identity, resource pool, progression owner or NPC scheduler",
+          "Receipts represent server-observed useful warnings, not casts or client claims"
+        ]
+      }
+    ]
   }
 }

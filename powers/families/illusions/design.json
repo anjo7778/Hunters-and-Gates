@@ -5,38 +5,44 @@
     "transcendence": {
       "name": "Manifested Illusion",
       "mechanics": "Give a limited set of authored illusions temporary interaction: one can draw a projectile or provide fragile cover, but interacting reveals its nature and consumes its allocation. Preserve actual entity identity and server targeting.",
-      "status": "planned"
+      "status": "implemented_pending_native_and_rendered_verification",
+      "registered_id": "illusions_manifested_illusion"
     },
     "additional_techniques": [
       {
         "name": "Perception Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_perception_reading"
       },
       {
         "name": "Illusory Marker",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_illusory_marker"
       },
       {
         "name": "False Cover",
         "mastery": "advanced",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_false_cover"
       },
       {
         "name": "Mirage Corridor",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_mirage_corridor"
       },
       {
         "name": "Displaced Silhouette",
         "mastery": "advanced",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_displaced_silhouette"
       },
       {
         "name": "Mirror Counter",
@@ -48,13 +54,15 @@
         "name": "Theatre of Mirrors",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_theatre_of_mirrors"
       },
       {
         "name": "Manifested Illusion",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_manifested_illusion"
       }
     ],
     "weaknesses_and_limits": "Sensing, contact, area attacks and suppression reveal illusions; no fake ownership, inventory items or irreversible client deception.",
@@ -74,6 +82,111 @@
       "legacy_id": "illusions_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "SC-005",
+        "families": [
+          "soul_manipulation",
+          "divine_energy",
+          "creation",
+          "illusions"
+        ],
+        "status": "requested_from_shared_owner",
+        "depends_on": [
+          "SPAT-005"
+        ],
+        "capability": "Source-owned finite protection allocations on eligible native participants and constructs",
+        "baseline": "The existing family SPI has hit/control/teleport/upkeep but no reviewed recipient guard allocation or confirmed interception receipt. Family-specific global damage cancellation would duplicate the shared/native defense owner.",
+        "inputs": [
+          "Canonical source lease",
+          "Explicit eligible current ally/construct and reviewed observed threat category",
+          "Finite interaction/allocation budget, range, boundary and expiry",
+          "Authored weakness and allowed counter categories"
+        ],
+        "outputs": [
+          "The existing guard owner admits finite protection and returns confirmed actually prevented hostile damage/interception outcomes",
+          "Exactly one native resource/guard/progression owner handles payment, prevention and credit",
+          "Source-only cleanup preserves another ward, covenant, native effect and original identity"
+        ],
+        "repro": [
+          "A Soul ward and a Divine covenant on the same eligible participant each retain their own allocation; retiring one preserves the other.",
+          "A covenant protects one category and remains vulnerable to its explicit counter; changing category retires the prior choice.",
+          "A manifested illusion consumes its allocation on real eligible contact without multiplying a reflected chain; a Creation blueprint retires before replacement.",
+          "Suppression, cap reduction, logout, broken boundary or insufficient native reserves end the appropriate source without permanent invulnerability."
+        ],
+        "invariants": [
+          "No blanket damage-event cancellation, free immunity, resurrection or resource creation",
+          "No duplicate defense credit or recursive reflection",
+          "No overwrite of native resource, consent/friendship, ownership or progression policy"
+        ]
+      },
+      {
+        "id": "SC-008",
+        "families": [
+          "illusions"
+        ],
+        "status": "tested_shared_api_consumed_original_native_reproduction_passed",
+        "capability": "Canonical native decoys participate in the existing shared construct accounting/admission owner",
+        "baseline": "PowerOperations.decoys enforces a nearby per-owner six-image count, but does not consult PowerCombat.constructBudget. PowerCombat.activeConstructs omits state.decoys and PowerDecoyEntity.create tracks only the owner decoy set, not SHARED_CONSTRUCTS. Thus the existing regional construct budget does not account for these native ticking images. No new family-local budget map is introduced. The source audit also finds no temporary-summon marker on native decoys, while PowerMasteryEvents.temporary checks only that marker/farm tag; real damage against an image therefore appears eligible for useful-outcome mastery. An actual native farm reproduction is pending.",
+        "inputs": [
+          "Canonical DECOY source lease, exact requested count, current owner/region and existing native construct limits",
+          "Actual world admission/cancellation and native decoy lifecycle"
+        ],
+        "outputs": [
+          "The existing shared owner atomically checks and tracks actual admitted decoy bodies in owner and region counts",
+          "Canceled admission discards the unpaid image and releases only its own accounting",
+          "Source expiry/revocation/logout/realm change releases actual images without touching another source",
+          "Existing temporary-victim/farm exclusions recognize every canonical decoy, without blocking legitimate attention changes on actual hostile mobs."
+        ],
+        "repro": [
+          "Native cast Illusory Marker/False Cover/Manifested Illusion and verify actual native decoys are included in existing owner/region construct counts.",
+          "At the shared owner or regional limit, another decoy request is denied without material, image or payment duplication.",
+          "Cancel world admission and verify no ghost tracked decoy, native payment or region accounting remains; remove one source while another survives.",
+          "One real player pays for Mirror Images; a hostile awakened Soul user pays for Soul Tether and damages an image. No image hit or image kill may create mastery evidence, XP or loot; ordinary hostile attention redirected to the image may still count through the native owner."
+        ],
+        "invariants": [
+          "No independent family/global budget owner or second native resource pool",
+          "No per-image items, XP, identity, recursive replacements or unrestricted entity creation",
+          "Existing native decoy renderer, attackable collision and source policy remain authoritative"
+        ],
+        "native_reproduction": {
+          "base_source": "3bf1562e1f00e3c9502994363f5065a6fd06ed4a",
+          "case": "damaginganotherplayersnativeimagecannotproducemasteryevidence",
+          "report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "total_cases": 437,
+          "original_passing_cases": 435,
+          "intentional_regression_failures": 2,
+          "observed": "A separate actual player paid for three native Mirror Images. A hostile awakened Soul player paid for Soul Tether, killed one one-health image and incorrectly received one soul_manipulation_intermediate useful-outcome receipt against the image UUID.",
+          "isolation": "Temporary family-owned native regression sources and report are retained in lane scratch and sent to the authorized lead; removed from the normal test tree after reproducing. The earlier435/236/201 passing checkpoint remains separate."
+        },
+        "native_verification": {
+          "shared_api": "dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630",
+          "full_native": 473,
+          "without_society": 269,
+          "report_sha256": [
+            "f17d05426a9f3a187dcde6e38b8742ad3a8890e9d1d44f0431a39e5dbee2cfa4",
+            "588bedc64f0dff322ff2bfc3e0e1f27068c6f542a3a4d12b8790a00ebcc13711"
+          ],
+          "original_failed_report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "regression": "soulLaneNativeImageVictimCannotEarnFamilyProgress",
+          "limits": "The shared owner fixes native attribution/accounting. This lane adds no competing progression observer, permanent victim flag or resource owner.",
+          "observation_foundation_followup": {
+            "shared_api": "dc319f69e308323183e1562c0f0c0cdbdc7f48f1",
+            "full_native": 489,
+            "without_society": 282,
+            "report_sha256": [
+              "72c8aa5d152f144c61293e397b8747b6b64e3bd43a8d1b193147f57ad7e543f8",
+              "addadfc6fe561d4391989448ea28a82f0efb974448501ad03113584b2a39487d"
+            ],
+            "scenario": "Genuinely logged-in opposing Survival players, shared isolated PvP batch, real startup grace and exact payment/aim/cooldown for both casts; actual image dies without useful mastery."
+          }
+        }
+      }
+    ],
+    "implementation_limits": [
+      "Actual native attackable decoys supply fragile body collision; the family adds no damage cancellation, fake inventory/identity, loot or reflection loop.",
+      "Mirror Counter still awaits SC-005 admitted interception/reaction; full natural mastery, autonomous tactics, workload, save/rejoin and rendered/balance acceptance remain pending."
+    ]
   }
 }

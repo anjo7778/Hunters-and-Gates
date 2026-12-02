@@ -72,6 +72,106 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "SC-001",
+        "families": [
+          "copy",
+          "ability_theft"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Server-observed technique receipts and bounded borrowing repertoire through the canonical owner",
+        "baseline": "PowerOperations.copy selects the first borrowAllowed awakening in the target primary family; it does not establish that the target cast or earned that specific technique. ECHOES holds a single slot and PowerEngine.replay requires a canonical COPY replay step.",
+        "inputs": [
+          "Canonical FamilyExecution/StepLease",
+          "Current source typed holder, exact original ability ID and server cast receipt",
+          "Finite slot count, expiry and one-use replay policy"
+        ],
+        "outputs": [
+          "Opaque source-bound receipt after actual admitted native use",
+          "Validated capture/replace/release and replay without granting ownership",
+          "Revalidation of source/recipient live policy, earned mastery/caps, availability, uniqueness/reservation, suppression and session"
+        ],
+        "repro": [
+          "Use two native source techniques; observe the second and require replay of exactly that second observed eligible technique.",
+          "Do not capture an unearned first starter merely because its family appears on a profile.",
+          "Change source policy or NPC cap after capture and before delayed replay; deny invalid replay without donor-family mastery credit."
+        ],
+        "invariants": [
+          "No recursive borrowed receipts, Authority, System, rank, fragments, trial or identity copying",
+          "No parallel resource/cooldown/progression owner; original weakness and native accounting remain enforced",
+          "No persistent acquisition or uniqueness transfer from an echo"
+        ]
+      },
+      {
+        "id": "SC-002",
+        "families": [
+          "ability_theft",
+          "nullification"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Expression-scoped contested denial and category-selective suppression",
+        "baseline": "The shared COPY steal path applies generic suppress to the target. PowerOperations.suppressed has no expression/category selector. Family code must not replace the global casting or ownership gate.",
+        "inputs": [
+          "Canonical lease",
+          "Validated hostile observed-expression token or reviewed category enum",
+          "Finite duration, contest conditions, boundary and explicit ally exemption"
+        ],
+        "outputs": [
+          "Only the selected supported expression/category is denied while the lease and contest remain valid",
+          "Other native skills, equipment, movement and allowed expressions retain their owner",
+          "Source-owned revocation on boundary exit, cleanse, expiry, suppression, logout or cap change"
+        ],
+        "repro": [
+          "Steal an eligible hostile beam expression; another owned family remains usable.",
+          "Choose one Nullification category, change it, and verify the prior category resumes immediately.",
+          "An ally healing expression crosses the field without being stripped; hostile expression still observes finite denial."
+        ],
+        "invariants": [
+          "No deletion of learned skills, inventory or permanent owner records",
+          "Contested repeats cannot refresh permanent control",
+          "Player-exclusive/unique/Authority/source-cap restrictions apply continuously"
+        ]
+      }
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "A Single Lawful Seizure",
+        "required_server_outcomes": [
+          "Win one server-observed eligible hostile expression contest while preserving the original typed owner.",
+          "Use the one-use echo within its real native source and recipient restrictions.",
+          "Release an invalidated acquisition; the original owner recovers that expression and retains every learned skill."
+        ]
+      },
+      "complete_trial": {
+        "name": "The Empty Hand",
+        "required_server_outcomes": [
+          "Complete distinct contested encounters with two eligible sources and a real expression counter.",
+          "Reject an offered unique, exclusive or Authority expression when present policy forbids borrowing.",
+          "End with zero orphan denials or captured allocations; custody of a fragment is not a trial result."
+        ]
+      },
+      "complete_interaction_rule": "Change one explicitly authored acquisition permission only through the shared trial owner. Original identity, uniqueness, exclusivity and source mastery remain controlling.",
+      "visual_contract": "A seized expression aperture fractures on resistance, invalid provenance, expiry or lawful release.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

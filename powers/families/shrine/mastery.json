@@ -30,7 +30,8 @@
         "domain"
       ],
       "abilities": [
-        "shrine_2"
+        "shrine_2",
+        "shrine_cleave"
       ],
       "outcomes": 4,
       "targets": 3,
@@ -46,10 +47,12 @@
       "objective": "Use Hunter Dismantle for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "expert",
       "kinds": [
-        "beam"
+        "beam",
+        "domain"
       ],
       "abilities": [
-        "shrine_1"
+        "shrine_1",
+        "shrine_crosscut_lanes"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -70,7 +73,8 @@
         "domain"
       ],
       "abilities": [
-        "shrine_2"
+        "shrine_2",
+        "shrine_crosscut_lanes"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -88,10 +92,12 @@
       "objective": "Use Hunter Dismantle for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "transcendent",
       "kinds": [
-        "beam"
+        "beam",
+        "domain"
       ],
       "abilities": [
-        "shrine_1"
+        "shrine_1",
+        "shrine_world_cutting_line"
       ],
       "outcomes": 12,
       "targets": 5,

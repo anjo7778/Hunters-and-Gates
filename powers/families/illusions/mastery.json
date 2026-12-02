@@ -30,7 +30,8 @@
         "control"
       ],
       "abilities": [
-        "illusions_2"
+        "illusions_2",
+        "illusions_illusory_marker"
       ],
       "outcomes": 4,
       "targets": 3,
@@ -49,7 +50,9 @@
         "control"
       ],
       "abilities": [
-        "illusions_1"
+        "illusions_1",
+        "illusions_false_cover",
+        "illusions_mirage_corridor"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -70,7 +73,8 @@
         "control"
       ],
       "abilities": [
-        "illusions_2"
+        "illusions_2",
+        "illusions_mirage_corridor"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -91,7 +95,8 @@
         "control"
       ],
       "abilities": [
-        "illusions_1"
+        "illusions_1",
+        "illusions_theatre_of_mirrors"
       ],
       "outcomes": 12,
       "targets": 5,

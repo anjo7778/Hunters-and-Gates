@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "epic"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.mind_manipulation.CognitionModule",
+  "client_module_provider": "com.huntersandgates.families.mind_manipulation.client.CognitionClientModule",
+  "game_test_provider": "com.huntersandgates.families.mind_manipulation.gametest.CognitionNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.mind_manipulation.clienttest.CognitionClientProbe"
 }

@@ -5,62 +5,72 @@
     "transcendence": {
       "name": "Refined Cursed Expression",
       "mechanics": "Choose an authored cursed expression and coordinate timed melee, reinforcement and limited reverse recovery. A domain changes that expression's interactions within a visible boundary instead of granting every cursed technique.",
-      "status": "planned"
+      "status": "implemented_pending_native_and_rendered_verification",
+      "registered_id": "cursed_energy_refined_cursed_expression"
     },
     "additional_techniques": [
       {
         "name": "Cursed Flow",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_cursed_flow"
       },
       {
         "name": "Residual Sense",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_residual_sense"
       },
       {
         "name": "Divergent Strike",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_divergent_strike"
       },
       {
         "name": "Focused Reinforcement",
         "mastery": "advanced",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_focused_reinforcement"
       },
       {
         "name": "Binding Residue",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_binding_residue"
       },
       {
         "name": "Precision Black Flash",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_precision_black_flash"
       },
       {
         "name": "Reverse Recovery",
         "mastery": "expert",
         "role": "support",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_reverse_recovery"
       },
       {
         "name": "Personal Domain",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_personal_domain"
       },
       {
         "name": "Refined Cursed Expression",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_refined_cursed_expression"
       }
     ],
     "weaknesses_and_limits": "Timing, finite reserves, broken domains and suppression matter; no automatic Black Flash, universal healing or copying native progression systems.",
@@ -80,6 +90,133 @@
       "legacy_id": "cursed_energy_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "implementation_limits": [
+      "Prepared nodes are transient construct allocations; only original native owners charge mana/cooldowns.",
+      "No cast or observation alone awards mastery, no source is recursively copied and no Authority is granted.",
+      "Timing, NPC calibration, actual Epic Fight client melee, native counters, save/rejoin, full mastery playthrough and workload acceptance remain pending verification."
+    ],
+    "shared_api_requests": [
+      {
+        "id": "SC-006",
+        "families": [
+          "cursed_energy"
+        ],
+        "status": "tested_shared_api_consumed_original_native_reproduction_passed",
+        "capability": "Confirmed native charged-melee outcome attribution through the existing damage/mastery owner",
+        "baseline": "Source audit: PowerOperations.incoming consumes COUNTER/melee_charge and augments damage, while PowerMasteryEvents.wounded attributes active BUFF/TRANSFORMATION techniques only. No confirmed COUNTER outcome attribution was found. The Beginner Cursed milestone accepts only cursed_energy_1 HIT evidence. Native failing milestone reproduction is pending; no shared fix or completion is claimed.",
+        "inputs": [
+          "Canonical COUNTER source lease and its one actually consumed charge",
+          "Final positive native melee damage admitted against a non-temporary eligible hostile",
+          "Current native source/target/policy and exact damage attribution"
+        ],
+        "outputs": [
+          "Exactly one confirmed useful HIT outcome through the existing owner when the actual charged hit succeeds",
+          "No credit for canceled, immune, expired, suppressed or temporary-target hits",
+          "Existing native mana, cooldown, damage, XP and identity owners remain unchanged"
+        ],
+        "repro": [
+          "At independent Beginner mastery, pay for Hunter Black Flash and land three spaced actual native melee hits on distinct eligible non-temporary hostiles.",
+          "Verify the authored cursed_energy_intermediate milestone advances without inserting evidence, changing progress, rank, System, cooldown or mana.",
+          "Canceled native damage and already consumed charges cannot award a second receipt."
+        ],
+        "invariants": [
+          "No family-local mastery observer, direct progress edits or second damage owner",
+          "No extra credit for base damage, reflected recursion or unauthored source identity"
+        ],
+        "native_reproduction": {
+          "base_source": "3bf1562e1f00e3c9502994363f5065a6fd06ed4a",
+          "case": "apaidactuallyconsumednativechargeproducesusefulhitevidence",
+          "report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "total_cases": 437,
+          "original_passing_cases": 435,
+          "intentional_regression_failures": 2,
+          "observed": "An independently Beginner Cursed player paid through the original native registry, consumed Hunter Black Flash on an actual melee hit and dealt 18.408691 total health damage. Expected one useful HIT receipt; observed evidence={} and lastOutcomeTick=-1.",
+          "isolation": "Temporary family-owned native regression sources and report are retained in lane scratch and sent to the authorized lead; removed from the normal test tree after reproducing. The earlier435/236/201 passing checkpoint remains separate."
+        },
+        "native_verification": {
+          "shared_api": "dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630",
+          "full_native": 473,
+          "without_society": 269,
+          "report_sha256": [
+            "f17d05426a9f3a187dcde6e38b8742ad3a8890e9d1d44f0431a39e5dbee2cfa4",
+            "588bedc64f0dff322ff2bfc3e0e1f27068c6f542a3a4d12b8790a00ebcc13711"
+          ],
+          "original_failed_report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "regression": "soulLanePaidChargedHitHasExactlyOneUsefulOutcome",
+          "limits": "The shared owner fixes native attribution/accounting. This lane adds no competing progression observer, permanent victim flag or resource owner.",
+          "observation_foundation_followup": {
+            "shared_api": "dc319f69e308323183e1562c0f0c0cdbdc7f48f1",
+            "full_native": 489,
+            "without_society": 282,
+            "report_sha256": [
+              "72c8aa5d152f144c61293e397b8747b6b64e3bd43a8d1b193147f57ad7e543f8",
+              "addadfc6fe561d4391989448ea28a82f0efb974448501ad03113584b2a39487d"
+            ],
+            "scenario": "Unseeded managed-NPC first earned stage with actual native charges, fatigue/cadence/storage; player charge regression retained."
+          }
+        }
+      },
+      {
+        "id": "SC-007",
+        "families": [
+          "cursed_energy"
+        ],
+        "status": "tested_shared_api_consumed_family_native_reproduction_passed_twice",
+        "capability": "One bounded native encounter-setup hook before paid prerequisite preparation",
+        "baseline": "The shared probe capture hook runs only after preparation. In actual native matrix runs, an eligible managed hunter can autonomously cast the planned dependent Binding Residue during the preserved prerequisite window, committing its cooldown before capture; the runner then correctly times out after120 ticks. Setting NoAI would invalidate the native source and is not a valid workaround.",
+        "inputs": [
+          "Canonical same-family prerequisite plan and existing native probe Context",
+          "Explicit test-only placement before the first paid prerequisite, without changing skills, resources, policy, clocks, cadence or prepared state"
+        ],
+        "outputs": [
+          "Default no-op beforePreparation(Context) and beforeCast(Context) fixture hooks, each invoked once by the shared lifecycle.",
+          "beforePreparation configures the actual controlled encounter before real paid preparation. beforeCast runs after actual dependent readiness succeeds, immediately before observational capture and native cast in the same server-thread callback.",
+          "No AI tick or early close placement is introduced between beforeCast/capture/cast; current native eligibility, payment, scheduler and cadence remain authoritative."
+        ],
+        "repro": [
+          "Observe native family_npc_cursed_energy prerequisite timeout for Binding Residue with readyAt already committed and one real CONTROL outcome before capture.",
+          "Prepare Flow with the actual opponent beyond four blocks; after the native ready window, move into contact range in capture and invoke the actual paid dependent action.",
+          "No refill/reset, native actor eligibility override, fake controller or family-local cooldown/AI switch is allowed."
+        ],
+        "invariants": [
+          "Test scheduling only; no production NPC system or forced player behavior",
+          "Capture does not cast or manufacture prerequisite state",
+          "Native controllers, resources, cadence and source-specific evidence remain intact"
+        ],
+        "native_verification": {
+          "shared_api": "beda457872f5172efd45f3ff0b3fde0ff287a98b",
+          "full_native_runs": [
+            446,
+            446
+          ],
+          "without_society": 246,
+          "report_sha256": [
+            "5b53c172a0b5f1cb1d2c6ccc8a5b22cf91b7e311557c2139599c2b330d5e43c0",
+            "adec4d52212ed33a8ce32ba1dceeeb31deca5dc206b6d7aed7bd7ea2418d63c0",
+            "b74f4d3ff681ef9e1aa5ececdde43cd3700f602616cbaea0f45f8eaa0b2bdfcb"
+          ],
+          "fixture": "beforePreparation holds the actual opponent away during real paid native cadence; beforeCast restores contact only after final readiness; capture observes only. Bounded GameTest sequences replace callback bursts, with assertions rejecting duplicate preparation/pre-cast entry.",
+          "preserved_failures": "Original pre-capture autonomous cast, later owner-presence failure and the diagnostic callback-map crash remain separate receipts. The crash directly shows repeated scheduled continuation/paid Flow admissions and a fastutil iterator failure; no historical owner loss is attributed to void damage.",
+          "hosted": {
+            "worker_head": "8d6024b2dca43c813e5bd21196f639c519399637",
+            "source_commit": "445fce7b6a0ac328dbbf40866fffc4b1f0e68787",
+            "run_id": 46719026894,
+            "build_job": 142899011220,
+            "rendered_job": 142899012065,
+            "build_status": "passed",
+            "rendered_status": "passed",
+            "python_tests": 178,
+            "jvm_tests": 205,
+            "full_native": 446,
+            "without_society": 246,
+            "build_artifact": 15524573509,
+            "rendered_artifact": 15526699894,
+            "build_result_sha256": "118b837a7190e2f40dcbc4350816c169eb70229de723e173b87ec2f44d4ab11c",
+            "rendered_result_sha256": "01422e2538bee0f92fd9ea879efdad252540a083f455c8ad838473ef5d2839f7"
+          }
+        }
+      }
+    ]
   }
 }

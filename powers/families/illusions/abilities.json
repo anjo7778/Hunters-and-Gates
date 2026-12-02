@@ -6,7 +6,7 @@
       "id": "illusions_1",
       "family": "illusions",
       "name": "Hunter Mirror Images",
-      "summary": "Mirror Images \u2014 Illusions",
+      "summary": "Mirror Images — Illusions",
       "detail": "Uses native hunter mana and cooldowns. decoy.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -25,7 +25,7 @@
       "id": "illusions_2",
       "family": "illusions",
       "name": "Hunter False Horizon",
-      "summary": "False Horizon \u2014 Illusions",
+      "summary": "False Horizon — Illusions",
       "detail": "Uses native hunter mana and cooldowns. control.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -67,6 +67,186 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "illusions_perception_reading",
+      "family": "illusions",
+      "name": "Hunter Perception Reading",
+      "summary": "Perception Reading — Illusions",
+      "detail": "Observe one real hostile mob currently attending a paid Illusory Marker. This reveals only its public native combat target, never private thoughts, hidden potential or another character identity.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "illusions:mirror_arrangement",
+          "mode": "reading",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "illusions_illusory_marker",
+      "family": "illusions",
+      "name": "Hunter Illusory Marker",
+      "summary": "Illusory Marker — Illusions",
+      "detail": "Place one native attackable hunter image at real mana cost. Contact reveals and destroys this one-health image; it owns no items, skills, identity, loot, XP or authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 1,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "illusions_false_cover",
+      "family": "illusions",
+      "name": "Hunter False Cover",
+      "summary": "False Cover — Illusions",
+      "detail": "Arrange one paid attackable image between the caster and the encounter. Only an actual native projectile collision can use its fragile body as cover; it cancels no damage event and provides no blanket immunity.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 1,
+          "duration_ticks": 180
+        },
+        {
+          "type": "extension",
+          "handler": "illusions:mirror_arrangement",
+          "mode": "cover",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "illusions_mirage_corridor",
+      "family": "illusions",
+      "name": "Hunter Mirage Corridor",
+      "summary": "Mirage Corridor — Illusions",
+      "detail": "Arrange three paid images in a staggered visible corridor. Existing native decoy targeting remains the only attention owner; moving images checks real loaded standable space and creates no terrain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 180
+        },
+        {
+          "type": "extension",
+          "handler": "illusions:mirror_arrangement",
+          "mode": "corridor",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "illusions_displaced_silhouette",
+      "family": "illusions",
+      "name": "Hunter Displaced Silhouette",
+      "summary": "Displaced Silhouette — Illusions",
+      "detail": "Leave one native image at the original position while an ordinary paid native teleport moves the real caster through safe loaded space. Position, inventory, damage ownership and identity remain real; NPC movement intent is still checked by its native owner.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 1,
+          "duration_ticks": 180
+        },
+        {
+          "type": "teleport",
+          "range": 5
+        },
+        {
+          "type": "extension",
+          "handler": "illusions:mirror_arrangement",
+          "mode": "displace",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "illusions_theatre_of_mirrors",
+      "family": "illusions",
+      "name": "Hunter Theatre of Mirrors",
+      "summary": "Theatre of Mirrors — Illusions",
+      "detail": "Reposition at most three already-paid attackable images through four finite arrangements. Revealed or destroyed images are retired without replacement; movement cannot multiply images or create another targeting scheduler.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 180
+        },
+        {
+          "type": "extension",
+          "handler": "illusions:mirror_arrangement",
+          "mode": "theatre",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "illusions_manifested_illusion",
+      "family": "illusions",
+      "name": "Hunter Manifested Illusion",
+      "summary": "Manifested Illusion — Illusions",
+      "detail": "Allocate three native fragile images between dispersed distractions and close projectile body cover. Hold sneak to choose cover; native hunters choose cover only while wounded. Four arrangement attempts are conserved, destroyed images never return, and real contact reveals their nature.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 400,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 180
+        },
+        {
+          "type": "extension",
+          "handler": "illusions:mirror_arrangement",
+          "mode": "manifested",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
     }
   ]
 }

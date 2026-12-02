@@ -30,7 +30,8 @@
         "control"
       ],
       "abilities": [
-        "mind_manipulation_2"
+        "mind_manipulation_2",
+        "mind_manipulation_psychic_boundary"
       ],
       "outcomes": 4,
       "targets": 3,
@@ -49,7 +50,8 @@
         "control"
       ],
       "abilities": [
-        "mind_manipulation_1"
+        "mind_manipulation_1",
+        "mind_manipulation_conflicting_command"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -70,7 +72,8 @@
         "control"
       ],
       "abilities": [
-        "mind_manipulation_2"
+        "mind_manipulation_2",
+        "mind_manipulation_conflicting_command"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -91,7 +94,8 @@
         "control"
       ],
       "abilities": [
-        "mind_manipulation_1"
+        "mind_manipulation_1",
+        "mind_manipulation_mental_theatre"
       ],
       "outcomes": 12,
       "targets": 5,

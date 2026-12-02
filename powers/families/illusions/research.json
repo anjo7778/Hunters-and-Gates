@@ -1,12 +1,188 @@
 {
   "schema": 1,
   "family": "illusions",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Actual paid fragile images and finite arrangement marks are observed in hosted production captures; final visual quality and full family acceptance remain pending.",
+    "Capture actual native player and NPC rendering, aiming, timing, collision and crowded performance before visual acceptance.",
+    "No donor JAR, model, texture, animation or audio has been newly imported in this research pass.",
+    "Online assets are preserved approved sprites; no unsupported claim of visual superiority or completed rendered comparison is made."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "jujutsu_craft_orca",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/sorceryfight",
+      "author": "Orca_san_",
+      "source_version": "JujutsuCraft-ver51-forge-1.20.1.jar; official file 9146690",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/sorceryfight/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Candidate for readable magical boundaries, links and conceptual-effect telegraphs; official project 471288 is All Rights Reserved. No standalone art permission was established; no extraction. The separately named MIT Jujutsu Craft project is not Orca's mod.",
+      "comparison": {
+        "online_vs_mod": "Permission excludes import before a production comparison.",
+        "visible_improvement": "",
+        "technical_suitability": "Would need standalone conversion and separate asset permission. Gallery fetch unavailable; no inspection of source files or rendered quality is claimed."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "mahou_tsukai",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai",
+      "author": "stepcros",
+      "source_version": "mahoutsukai-1.21.1-v1.36.31.jar; official project 342543",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Circle, projection and boundary-effect research for displaced translucent silhouettes, contact-revealed panels and consumable cover shards. Official license reserves rights; no matching standalone art permission was found and nothing was extracted.",
+      "comparison": {
+        "online_vs_mod": "Excluded by asset permission rather than presumed inferior appearance.",
+        "visible_improvement": "",
+        "technical_suitability": "No donor dependency or copied files; actual source asset and performance inspection remains unavailable."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "tricksy_foxes_review",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/Lyinginbedmon/TricksyFoxes",
+      "author": "Lyinginbedmon",
+      "source_version": "1.20 branch; LICENSE blob 1625c1793607996fcfc46420e8aa2f3d2b7efd1e",
+      "source_files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/Lyinginbedmon/TricksyFoxes/blob/1.20/LICENSE"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Root CC0 text and template README were inspected. This does not resolve provenance or asset-specific exceptions; preserve the lead exclusion and import nothing.",
+      "comparison": {
+        "online_vs_mod": "No asset admitted from this candidate.",
+        "visible_improvement": "",
+        "technical_suitability": "Behavior-tree implementation is not a replacement for native squad scheduling or proof of reusable conceptual VFX."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_preserved_0",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; admitted original SHA-256 34de69bc3f665b23fe9bed15f388efd8e8e4dc1a99f2fc5db9ba8715c525711f",
+      "source_files": [
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Preserve the approved kenney/trace_01 sprite as a component of displaced translucent silhouettes, contact-revealed panels and consumable cover shards; existing bytes and notices are retained.",
+      "comparison": {
+        "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
+        "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
+        "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_preserved_1",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; admitted original SHA-256 caedcc5df5bcac4470244d2520d6a64b45b20c1ccf4d918da516c55e3fa365a6",
+      "source_files": [
+        "PNG (Transparent)/light_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/light_01"
+      ],
+      "reason": "Preserve the approved kenney/light_01 sprite as a component of displaced translucent silhouettes, contact-revealed panels and consumable cover shards; existing bytes and notices are retained.",
+      "comparison": {
+        "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
+        "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
+        "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_preserved_2",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; admitted original SHA-256 6443e90834abcae4c3848d7ebca99ff0d9fcad19a07f49f77ad64710a3e39b36",
+      "source_files": [
+        "PNG (Transparent)/magic_02.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_02"
+      ],
+      "reason": "Preserve the approved kenney/particles/magic_02 sprite as a component of displaced translucent silhouettes, contact-revealed panels and consumable cover shards; existing bytes and notices are retained.",
+      "comparison": {
+        "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
+        "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
+        "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "original_bounded_geometry",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates contributors",
+      "source_version": "Family-scoped Java implementation; exact native source recorded in status and Git history",
+      "source_files": [],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Original arrangement rings and public-attention marks accompany the existing native owner image renderer; no human model, texture, donor file or identity is copied into a new asset.",
+      "comparison": {
+        "online_vs_mod": "Preserve approved shared sprites and the existing renderer helpers; no reserved donor files are copied.",
+        "visible_improvement": "Six hosted production-renderer/native-cast Illusions probes pass at fdf243e6856f2e8ac99fbc834f84bb9720393738. Capture probe_illusions_mirage_corridor_mirrors.png is retained with the recorded image hash. The actual fragile images and ground arrangement marks are visible; final close-range readability, workload and human comparative quality acceptance remain pending.",
+        "technical_suitability": "One leased controller, bounded synchronized logical geometry and no custom player rig or per-node entity army."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46708894834/artifacts/15521496245",
+          "source_commit": "fdf243e6856f2e8ac99fbc834f84bb9720393738",
+          "sha256": "0f9ff61262ec2753e7e3ebefa44f4c7904e791133e40c9bc71c083812df28d86"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

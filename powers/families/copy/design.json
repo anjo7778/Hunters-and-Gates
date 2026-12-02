@@ -72,6 +72,76 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "SC-001",
+        "families": [
+          "copy",
+          "ability_theft"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Server-observed technique receipts and bounded borrowing repertoire through the canonical owner",
+        "baseline": "PowerOperations.copy selects the first borrowAllowed awakening in the target primary family; it does not establish that the target cast or earned that specific technique. ECHOES holds a single slot and PowerEngine.replay requires a canonical COPY replay step.",
+        "inputs": [
+          "Canonical FamilyExecution/StepLease",
+          "Current source typed holder, exact original ability ID and server cast receipt",
+          "Finite slot count, expiry and one-use replay policy"
+        ],
+        "outputs": [
+          "Opaque source-bound receipt after actual admitted native use",
+          "Validated capture/replace/release and replay without granting ownership",
+          "Revalidation of source/recipient live policy, earned mastery/caps, availability, uniqueness/reservation, suppression and session"
+        ],
+        "repro": [
+          "Use two native source techniques; observe the second and require replay of exactly that second observed eligible technique.",
+          "Do not capture an unearned first starter merely because its family appears on a profile.",
+          "Change source policy or NPC cap after capture and before delayed replay; deny invalid replay without donor-family mastery credit."
+        ],
+        "invariants": [
+          "No recursive borrowed receipts, Authority, System, rank, fragments, trial or identity copying",
+          "No parallel resource/cooldown/progression owner; original weakness and native accounting remain enforced",
+          "No persistent acquisition or uniqueness transfer from an echo"
+        ]
+      }
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "Faithful, Not Free",
+        "required_server_outcomes": [
+          "Observe two actual eligible native techniques from distinct server cast receipts.",
+          "Replay each original pattern faithfully, paying the real native owner and preserving wall, range and target weaknesses.",
+          "Reject a borrowed echo, Authority or forged observation without advancing source-family mastery."
+        ]
+      },
+      "complete_trial": {
+        "name": "The Unbroken Pattern",
+        "required_server_outcomes": [
+          "Reproduce a reviewed interaction rule through a bounded repertoire in separate hostile encounters.",
+          "Demonstrate an authentic counter to the replica and discard an observation invalidated by current source policy.",
+          "Finish with no duplicated ownership, fragments, mastery, resources or unresolved recursive descendants."
+        ]
+      },
+      "complete_interaction_rule": "Replicate one reviewed interaction rule rather than copying an Authority or an ownership record. One-use provenance, original weaknesses and conserved allocation persist.",
+      "visual_contract": "A mirrored pattern displays its source facet and breaks after its permitted replay; rejected facets remain visibly closed.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

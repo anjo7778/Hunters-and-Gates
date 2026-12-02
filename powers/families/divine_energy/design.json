@@ -78,6 +78,83 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "The Cost of a Covenant",
+        "required_server_outcomes": [
+          "Choose one observed supported threat category and obtain eligible participants through native ally/consent rules.",
+          "Spend finite native allocation to protect a genuinely threatened ally while leaving the covenant's explicit weakness open.",
+          "Complete a meaningful rescue or raid segment without resurrection, free rank advancement or a new resource pool."
+        ]
+      },
+      "complete_trial": {
+        "name": "Providence Under Constraint",
+        "required_server_outcomes": [
+          "Maintain one authored covenant through distinct real hostile threats without universal immunity.",
+          "Change or retire the covenant lawfully when participants, consent, range or native reserves change.",
+          "Face the exposed counter-category and finish with all native character, System and rank ownership intact."
+        ]
+      },
+      "complete_interaction_rule": "Enforce one authored covenant on eligible participants with a finite interaction budget, explicit weakness and native costs. It grants no System, automatic rank, resurrection or universal damage multiplier.",
+      "visual_contract": "Each protected participant consumes a visible covenant panel; its unprotected category remains visibly open.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    },
+    "shared_api_requests": [
+      {
+        "id": "SC-005",
+        "families": [
+          "soul_manipulation",
+          "divine_energy",
+          "creation",
+          "illusions"
+        ],
+        "status": "requested_from_shared_owner",
+        "depends_on": [
+          "SPAT-005"
+        ],
+        "capability": "Source-owned finite protection allocations on eligible native participants and constructs",
+        "baseline": "The existing family SPI has hit/control/teleport/upkeep but no reviewed recipient guard allocation or confirmed interception receipt. Family-specific global damage cancellation would duplicate the shared/native defense owner.",
+        "inputs": [
+          "Canonical source lease",
+          "Explicit eligible current ally/construct and reviewed observed threat category",
+          "Finite interaction/allocation budget, range, boundary and expiry",
+          "Authored weakness and allowed counter categories"
+        ],
+        "outputs": [
+          "The existing guard owner admits finite protection and returns confirmed actually prevented hostile damage/interception outcomes",
+          "Exactly one native resource/guard/progression owner handles payment, prevention and credit",
+          "Source-only cleanup preserves another ward, covenant, native effect and original identity"
+        ],
+        "repro": [
+          "A Soul ward and a Divine covenant on the same eligible participant each retain their own allocation; retiring one preserves the other.",
+          "A covenant protects one category and remains vulnerable to its explicit counter; changing category retires the prior choice.",
+          "A manifested illusion consumes its allocation on real eligible contact without multiplying a reflected chain; a Creation blueprint retires before replacement.",
+          "Suppression, cap reduction, logout, broken boundary or insufficient native reserves end the appropriate source without permanent invulnerability."
+        ],
+        "invariants": [
+          "No blanket damage-event cancellation, free immunity, resurrection or resource creation",
+          "No duplicate defense credit or recursive reflection",
+          "No overwrite of native resource, consent/friendship, ownership or progression policy"
+        ]
+      }
+    ]
   }
 }

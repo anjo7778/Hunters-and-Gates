@@ -49,7 +49,8 @@
         "control"
       ],
       "abilities": [
-        "soul_manipulation_1"
+        "soul_manipulation_1",
+        "soul_manipulation_soul_pin"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -91,7 +92,9 @@
         "control"
       ],
       "abilities": [
-        "soul_manipulation_1"
+        "soul_manipulation_1",
+        "soul_manipulation_soul_pin",
+        "soul_manipulation_soul_constellation"
       ],
       "outcomes": 12,
       "targets": 5,

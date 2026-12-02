@@ -96,6 +96,114 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified.",
+    "shared_api_requests": [
+      {
+        "id": "SC-003",
+        "families": [
+          "destruction",
+          "creation",
+          "soul_manipulation"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Typed counterable temporary expression/dependency interface",
+        "baseline": "LeasedFamilyController exposes source/lease/ownership but no reviewed cross-family counter operation. Arbitrary Entity.discard or scanning/deleting another family's state would bypass its lifecycle owner.",
+        "inputs": [
+          "Canonical hostile counter lease",
+          "Bounded loaded visible authored expression/dependency token",
+          "Reviewed category, finite allocation and current protection/counter rules"
+        ],
+        "outputs": [
+          "One owner-admitted sever, retire, repurpose or rejection result",
+          "Native owner performs all cleanup, allocation release and confirmed useful-outcome credit",
+          "Permanent entities, items, saves, protected participants and terrain never become counterable by accident"
+        ],
+        "repro": [
+          "Sever one eligible hostile temporary dependency while another source and a protected ally construct survive.",
+          "Creation repurposes one allocated blueprint by retiring the previous function without material or allocation duplication.",
+          "Soul boundary severs only its permitted hostile link and preserves character identity and allied consent."
+        ],
+        "invariants": [
+          "No arbitrary entity deletion, inventory writes or crafting/economy bypass",
+          "No double cleanup/reward/refund from repeated sever requests",
+          "No cross-lane implementation edits"
+        ]
+      },
+      {
+        "id": "SC-005",
+        "families": [
+          "soul_manipulation",
+          "divine_energy",
+          "creation",
+          "illusions"
+        ],
+        "status": "requested_from_shared_owner",
+        "depends_on": [
+          "SPAT-005"
+        ],
+        "capability": "Source-owned finite protection allocations on eligible native participants and constructs",
+        "baseline": "The existing family SPI has hit/control/teleport/upkeep but no reviewed recipient guard allocation or confirmed interception receipt. Family-specific global damage cancellation would duplicate the shared/native defense owner.",
+        "inputs": [
+          "Canonical source lease",
+          "Explicit eligible current ally/construct and reviewed observed threat category",
+          "Finite interaction/allocation budget, range, boundary and expiry",
+          "Authored weakness and allowed counter categories"
+        ],
+        "outputs": [
+          "The existing guard owner admits finite protection and returns confirmed actually prevented hostile damage/interception outcomes",
+          "Exactly one native resource/guard/progression owner handles payment, prevention and credit",
+          "Source-only cleanup preserves another ward, covenant, native effect and original identity"
+        ],
+        "repro": [
+          "A Soul ward and a Divine covenant on the same eligible participant each retain their own allocation; retiring one preserves the other.",
+          "A covenant protects one category and remains vulnerable to its explicit counter; changing category retires the prior choice.",
+          "A manifested illusion consumes its allocation on real eligible contact without multiplying a reflected chain; a Creation blueprint retires before replacement.",
+          "Suppression, cap reduction, logout, broken boundary or insufficient native reserves end the appropriate source without permanent invulnerability."
+        ],
+        "invariants": [
+          "No blanket damage-event cancellation, free immunity, resurrection or resource creation",
+          "No duplicate defense credit or recursive reflection",
+          "No overwrite of native resource, consent/friendship, ownership or progression policy"
+        ]
+      }
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "The Conserved Workshop",
+        "required_server_outcomes": [
+          "Allocate authored cover, utility and support functions within one finite shared construct budget.",
+          "Repurpose one active blueprint by retiring its previous function before admitting the replacement.",
+          "Repair genuinely damaged native gear without copying the item or creating a saleable material."
+        ]
+      },
+      "complete_trial": {
+        "name": "A Function Rewritten",
+        "required_server_outcomes": [
+          "Change a lawful construct function during a contested encounter while retaining explicit source ownership.",
+          "Lose or retire a construct and demonstrate that repeated retirement cannot duplicate allocation or refund paid work.",
+          "Finish with no persistent items, currency, crafting output, unpaid upkeep or surviving temporary constructs."
+        ]
+      },
+      "complete_interaction_rule": "Change an authored blueprint's lawful function with conserved allocation and ordinary native costs. The shared inventory, crafting, economy and permanent terrain owners remain authoritative.",
+      "visual_contract": "Visible blueprint slots collapse before replacement geometry assembles; retired functions have no collidable or usable duplicate.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

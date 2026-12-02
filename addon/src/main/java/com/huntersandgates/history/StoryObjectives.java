@@ -11,12 +11,14 @@ public final class StoryObjectives {
         RECOVERY(Kind.STORY_RECOVERY_ACCEPTED, Kind.STORY_RECOVERY_COMPLETED, Kind.STORY_RECOVERY_ABANDONED),
         INVESTIGATION(Kind.STORY_CASE_ACCEPTED, Kind.STORY_CASE_COMPLETED, Kind.STORY_CASE_ABANDONED),
         CIVILIAN_AID(Kind.STORY_CITY_AID_ACCEPTED, Kind.STORY_CITY_AID_COMPLETED, Kind.STORY_CITY_AID_ABANDONED),
-        RECONSTRUCTION(Kind.STORY_CITY_REPAIR_ACCEPTED, Kind.STORY_CITY_REPAIR_COMPLETED, Kind.STORY_CITY_REPAIR_ABANDONED);
+        RECONSTRUCTION(Kind.STORY_CITY_REPAIR_ACCEPTED, Kind.STORY_CITY_REPAIR_COMPLETED, Kind.STORY_CITY_REPAIR_ABANDONED),
+        CIVILIAN_RESCUE(Kind.STORY_CITY_RESCUE_ACCEPTED, Kind.STORY_CITY_RESCUE_COMPLETED, Kind.STORY_CITY_RESCUE_ABANDONED);
         final Kind accept, complete, abandon;
         Type(Kind accept, Kind complete, Kind abandon) { this.accept = accept; this.complete = complete; this.abandon = abandon; }
     }
-    public enum Status { NOT_STARTED, ACCEPTED, FUNDED, COMPLETED, ABANDONED, INCONSISTENT }
+    public enum Status { NOT_STARTED, ACCEPTED, FUNDED, COMPLETED, ABANDONED, INCONSISTENT, DISPATCHED }
     public record Entry(Type type, UUID root, long cycle, Status status) {}
+    public record RescueTicket(UUID civilian, UUID trip, UUID destination) {}
     private StoryObjectives() {}
     private static UUID id(UUID player, UUID root, Kind kind) {
         return UUID.nameUUIDFromBytes(("huntersgates:story:context:v1:" + player + ":" + root + ":" + kind)
@@ -40,7 +42,7 @@ public final class StoryObjectives {
         if(e.visibility()!=Visibility.PUBLIC||!e.subjects().isEmpty()||!e.causes().isEmpty())return false;
         return switch(type){
             case SCOUT,RECOVERY -> e.kind()==Kind.MONSTER_INCIDENT_OBSERVED;
-            case CIVILIAN_AID -> e.kind()==Kind.CITY_GATE_BREAK_REPORTED||e.kind()==Kind.CITY_ESCAPE_REPORTED||
+            case CIVILIAN_AID,CIVILIAN_RESCUE -> e.kind()==Kind.CITY_GATE_BREAK_REPORTED||e.kind()==Kind.CITY_ESCAPE_REPORTED||
                     e.kind()==Kind.CITY_FIRE_REPORTED||e.kind()==Kind.CITY_ACCIDENT_REPORTED;
             case RECONSTRUCTION -> e.kind()==Kind.CITY_REPAIR_NEEDED;
             default -> false;
@@ -62,15 +64,25 @@ public final class StoryObjectives {
         var complete = record(h, player, root, type.complete);
         var abandoned = record(h, player, root, type.abandon);
         var funded = type == Type.INVESTIGATION ? record(h, player, root, Kind.STORY_CASE_FUNDED) : Optional.<Event>empty();
-        if (accepted.isEmpty()) return complete.isEmpty() && abandoned.isEmpty() && funded.isEmpty() ? Status.NOT_STARTED : Status.INCONSISTENT;
+        var dispatched = type == Type.CIVILIAN_RESCUE ? record(h,player,root,Kind.STORY_CITY_RESCUE_DISPATCHED) : Optional.<Event>empty();
+        if (accepted.isEmpty()) return complete.isEmpty() && abandoned.isEmpty() && funded.isEmpty() && dispatched.isEmpty() ? Status.NOT_STARTED : Status.INCONSISTENT;
         var parent = root(h, player, root, type);
         if (parent.isEmpty() || !matches(accepted.get(), parent.get(), player, type.accept, false) ||
                 (complete.isPresent() && abandoned.isPresent())) return Status.INCONSISTENT;
         var a = accepted.get();
         if (funded.isPresent() && !matches(funded.get(), a, player, Kind.STORY_CASE_FUNDED, true)) return Status.INCONSISTENT;
+        if(dispatched.isPresent()){
+            var d=dispatched.get();
+            if(d.kind()!=Kind.STORY_CITY_RESCUE_DISPATCHED||d.origin()!=Origin.COMMITTED||d.visibility()!=Visibility.PRIVATE||
+                    !d.region().equals(a.region())||d.cycle()<a.cycle()||!d.causes().equals(List.of(a.id()))||
+                    d.subjects().size()!=4||!d.subjects().getFirst().equals(player))return Status.INCONSISTENT;
+        }
         if (complete.isPresent()) {
             var c = complete.get();
             if (type == Type.INVESTIGATION && (funded.isEmpty() || !c.subjects().equals(funded.get().subjects()))) return Status.INCONSISTENT;
+            if(type==Type.CIVILIAN_RESCUE)
+                return dispatched.isPresent()&&matches(c,dispatched.get(),player,type.complete,true)&&
+                        c.subjects().get(1).equals(dispatched.get().subjects().get(2))?Status.COMPLETED:Status.INCONSISTENT;
             if (type == Type.RECOVERY) {
                 return c.kind() == type.complete && c.origin() == Origin.COMMITTED && c.visibility() == Visibility.PRIVATE &&
                         c.region().equals(a.region()) && c.cycle() >= a.cycle() && c.subjects().size() == 2 &&
@@ -80,7 +92,7 @@ public final class StoryObjectives {
             return matches(c, funded.orElse(a), player, type.complete, true) ? Status.COMPLETED : Status.INCONSISTENT;
         }
         if (abandoned.isPresent()) return matches(abandoned.get(), a, player, type.abandon, false) ? Status.ABANDONED : Status.INCONSISTENT;
-        return funded.isPresent() ? Status.FUNDED : Status.ACCEPTED;
+        return dispatched.isPresent()?Status.DISPATCHED:funded.isPresent()?Status.FUNDED:Status.ACCEPTED;
     }
     public static Result accept(WorldChronicle h, UUID player, UUID root, Type type, long cycle) {
         var parent = root(h, player, root, type);
@@ -132,6 +144,31 @@ public final class StoryObjectives {
         return cityWorkReceipt(h,player,root,type,proof,cycle).map(h::observe).orElse(Result.CONFLICT);
     }
 
+    /** A native emergency trip is bound once, only after its actual booking. */
+    public static Result rescueDispatched(WorldChronicle h,UUID player,UUID root,RescueTicket ticket,long cycle){
+        Objects.requireNonNull(ticket);
+        if(status(h,player,root,Type.CIVILIAN_RESCUE)!=Status.ACCEPTED||h.archivedCount()>=MAX_EVENTS)return Result.CONFLICT;
+        var a=record(h,player,root,Type.CIVILIAN_RESCUE.accept).orElseThrow();
+        if(cycle<a.cycle())return Result.CONFLICT;
+        var subjects=List.of(player,ticket.civilian(),ticket.trip(),ticket.destination());
+        if(new HashSet<>(subjects).size()!=4)return Result.CONFLICT;
+        return h.observe(new Event(id(player,root,Kind.STORY_CITY_RESCUE_DISPATCHED),cycle,a.region(),
+                Kind.STORY_CITY_RESCUE_DISPATCHED,Origin.COMMITTED,Visibility.PRIVATE,subjects,List.of(a.id())));
+    }
+
+    public static Optional<RescueTicket> rescueTicket(WorldChronicle h,UUID player,UUID root){
+        if(status(h,player,root,Type.CIVILIAN_RESCUE)!=Status.DISPATCHED)return Optional.empty();
+        var d=record(h,player,root,Kind.STORY_CITY_RESCUE_DISPATCHED).orElseThrow();
+        return Optional.of(new RescueTicket(d.subjects().get(1),d.subjects().get(2),d.subjects().get(3)));
+    }
+
+    /** Native caller must authenticate exact ARRIVED ticket and actual living safe-destination body. */
+    public static Result rescueArrived(WorldChronicle h,UUID player,UUID root,RescueTicket actual,long cycle){
+        if(!rescueTicket(h,player,root).filter(actual::equals).isPresent())return Result.CONFLICT;
+        return action(h,player,root,record(h,player,root,Kind.STORY_CITY_RESCUE_DISPATCHED).orElseThrow(),
+                Kind.STORY_CITY_RESCUE_COMPLETED,actual.trip(),cycle);
+    }
+
     /** Called after actual native escrow is funded, not merely on clicking a UI offer. */
     public static Result funded(WorldChronicle h, UUID player, UUID caseId, UUID bounty, long cycle) {
         UUID root = caseRoot(player, caseId);
@@ -151,7 +188,7 @@ public final class StoryObjectives {
     }
     public static Result abandon(WorldChronicle h, UUID player, UUID root, Type type, long cycle) {
         var status = status(h, player, root, type);
-        if (status != Status.ACCEPTED && status != Status.FUNDED) return Result.CONFLICT;
+        if (status != Status.ACCEPTED && status != Status.FUNDED && status != Status.DISPATCHED) return Result.CONFLICT;
         return action(h, player, root, record(h, player, root, type.accept).orElseThrow(), type.abandon, null, cycle);
     }
     public static List<Entry> journal(WorldChronicle h, UUID player, int limit) {

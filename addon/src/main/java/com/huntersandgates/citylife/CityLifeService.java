@@ -218,10 +218,10 @@ public final class CityLifeService {
                 boolean paid=person.gold>=8;
                 if(paid)person.gold-=8;
                 else if(state.publicBalance(person.country)>=8){state.publicFunds.put(person.country,state.publicBalance(person.country)-8);paid=true;}
-                if(paid){clinic.cash+=8;person.health=Math.min(20,person.health+4);
-                    Entity view=server.overworld().getEntity(person.id);if(view instanceof Villager patient)patient.setHealth(person.health);
-                    person.recoveryUntil=person.health<20?safeAdd(cycle,1):-1;
-                    if(person.health==20){person.routine=Routine.HOME;person.lastRoutineSlot=-1;}state.changed();}
+                if(paid){clinic.cash+=8;
+                    Entity view=server.overworld().getEntity(person.id);
+                    applyCivilianCare(state,person,view instanceof Villager patient?patient:null,cycle,false);
+                }
             }
         }
         long slot = now / 6_000;
@@ -584,6 +584,57 @@ public final class CityLifeService {
         player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
         return ok("Medical care restored up to eight health. The treatment is recorded for this society day.",id);
     }
+    /** Ordinary civilian care and sponsored emergency care share the same health/recovery owner. */
+    private static void applyCivilianCare(CityLifeState state,Civilian person,Villager patient,long cycle,boolean sheltered) {
+        person.health=Math.min(20,person.health+4);
+        if(patient!=null)patient.setHealth(person.health);
+        person.recoveryUntil=person.health<20?safeAdd(cycle,1):-1;
+        if(person.health==20&&!sheltered){person.routine=Routine.HOME;person.lastRoutineSlot=-1;}
+        state.changed();
+    }
+
+    record AidTarget(Incident incident,Civilian person,Villager patient,Property property,Business clinic) {}
+    /** The actual living, arrived and injured patient is selected on the server, not by a supplied UUID. */
+    static AidTarget aidTarget(ServerPlayer player,CityLifeState state,Incident incident,long cycle) {
+        if(incident==null||state.incident(incident.id)!=incident||
+                incident.status==IncidentStatus.REPORTED||incident.status==IncidentStatus.CLOSED||
+                incident.hospital.isEmpty()||!nearService(player,incident.hospital))return null;
+        var level=player.serverLevel();
+        var facility=InfrastructureServer.facility(level,incident.hospital).orElse(null);
+        var property=state.property(incident.hospital);var clinic=state.business(incident.hospital);
+        if(facility==null||property==null||clinic==null||property.owner.kind()!=OwnerKind.PUBLIC||
+                property.renter!=null||property.locked||property.country!=incident.country||
+                !Set.of("HOSPITAL","CLINIC").contains(property.kind)||
+                clinic.cash>CityLifeState.MAX_MONEY-8||state.externalInflow>CityLifeState.MAX_MONEY-8)return null;
+        for(UUID id:incident.affected){
+            var person=state.civilian(id);
+            if(person==null||person.health<=0||person.health>=20||person.trip!=null||
+                    !person.destination.isEmpty()||!person.location.equals(incident.hospital)||
+                    person.routine!=Routine.SHELTERED&&person.routine!=Routine.RECOVERING||
+                    person.recoveryUntil<0||person.recoveryUntil>cycle)continue;
+            var view=level.getEntity(id);
+            if(!(view instanceof Villager patient)||!patient.isAlive()||patient.isRemoved()||
+                    !patient.getPersistentData().getBoolean(CIVILIAN_TAG)||
+                    !level.hasChunkAt(patient.blockPosition())||!facility.usableBounds().contains(patient.position())||
+                    Math.ceil(patient.getHealth())!=person.health||patient.getMaxHealth()<Math.min(20,person.health+4)||
+                    patient.distanceToSqr(player)>8*8||
+                    !com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(player,patient))continue;
+            return new AidTarget(incident,person,patient,property,clinic);
+        }
+        return null;
+    }
+
+    /** Explicit sponsor pays the ordinary eight-gold treatment fee once; no patient's or public gold is taken. */
+    static boolean sponsorCivilianCare(ServerPlayer player,CityLifeState state,AidTarget target,long cycle) {
+        var current=aidTarget(player,state,target.incident(),cycle);
+        if(!target.equals(current)||!player.isAlive()||player.isRemoved()||player.isCreative()||
+                player.isSpectator()||TrainingService.active(player)||!PlayerGuildFunds.spend(player,8))return false;
+        target.clinic().cash+=8;state.externalInflow+=8;
+        applyCivilianCare(state,target.person(),target.patient(),cycle,target.person().routine==Routine.SHELTERED);
+        SocietyServices.changed(player.server);
+        return true;
+    }
+
     private static boolean nearService(ServerPlayer player,String id){
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)

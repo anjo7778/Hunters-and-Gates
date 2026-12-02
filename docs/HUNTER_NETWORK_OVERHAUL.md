@@ -561,3 +561,37 @@ fixture to escrow an actual enchanted sword and inspect its visible
 metadata. Native API integration and rendered checks have not yet run
 for this follow-up. Revision 11 CI remains queued at the start of this
 revision; keep the active PR candidate unchanged. No merge or release.
+
+## Revision 13 follow-up — Association incident command center
+
+The Association license and real typed crisis records now open a
+dedicated read-only command center. The regional map plots the original
+reported breach coordinates of the uniquely identified crisis cards in
+the current authorized response; the selected origin is highlighted.
+The selected incident's witness view fits its real reported origin
+and bounded witnessed region centers. Previous/next incident controls
+select an existing record even when map points overlap. The report
+reader preserves phase, assessed severity, coordinates, displayed and
+total witnessed areas, confirmed monster losses, cumulative Hunter
+deployments, report day and the original public record text. No
+undisclosed or owner-only experimental debug sightings are promoted to
+crises. A missing or filtered report is not proof of no emergencies.
+This is a north-up coordinate schematic of the last received directory
+page, not a full world map, live unit positions, terrain, country borders,
+an emergency notification service or a new dispatch authority. The
+original individual incident detail and witness map remain available.
+No packet format, saved-world data or gameplay permission changes.
+
+Local OpenJDK 21 compiled the exact IncidentCommandData source (Git
+blob 884d9db0223ede1c08d51fdce40a547ac3eeadf9) and ReadingLayout (blob
+1935a7be0671262b63c94e66dd9c37859131dd6d). The standalone harness
+passed 779,962 assertions across extreme block coordinates, overlapping
+origins, duplicate and empty entries, focused/region projections and
+compact report/legend geometry. Matching JUnit test source and actual
+native rendered-client test steps retain the existing breach fixture,
+check the selected record, and capture regional, witness and report
+screens before the original confirmed-defeat check. Native compilation
+and rendered verification of this follow-up remain pending. Revision
+11 compatibility run 46975983085 succeeded; addon run 46975983145 was
+still queued when inspected. Keep the active PR unchanged until that
+run finishes. No release, merge or installed pack pin change.

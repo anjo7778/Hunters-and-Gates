@@ -665,6 +665,23 @@ public final class RenderedClientSmoke {
             action("verify incident map is open",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail
                     &&detail.showingMap()&&detail.displays(NativeSocietyMonsterClientProbe.rowId()),"Wrong incident map"));
             screenCapture("society_incident_map");
+            action("return to authorized Association page",()->mc.screen.onClose());
+            action("scroll actual crisis into view for command center",()->scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
+            waitTicks("render public incident command control",3);
+            action("open command center on actual reported breach",()->clickSocietyRowAction(NativeSocietyMonsterClientProbe.rowId(),"Command center"));
+            action("verify regional command selection",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
+                    &&command.showingRegionalMap()&&command.incidentCount()>=1
+                    &&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),"Command center lost the native reported incident"));
+            screenCapture("society_command_regional");
+            action("inspect the selected breach witness locations",()->clickWidget("Witness map"));
+            action("verify witnessed command view",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
+                    &&command.showingWitnessMap()&&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),
+                    "Command center did not retain the selected reported incident"));
+            screenCapture("society_command_witnesses");
+            action("read exact command report",()->clickWidget("Report"));
+            screenCapture("society_command_report");
+            action("return from read-only command center",()->mc.screen.onClose());
+            action("verify retained Association response",()->check(societyReady(SocietyView.Page.ASSOCIATION),"Command view changed the directory request"));
             action("close monster response page",() -> mc.setScreen(null));
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
         }
@@ -1219,6 +1236,9 @@ public final class RenderedClientSmoke {
         clickWidget(widget,label);
         if(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review)
             check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
+        else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command)
+            check(command.openedFrom(id)&&command.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
+                    "Command center opened a different snapshot or submitted a request");
         else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection)
             check(inspection.displays(id)&&inspection.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
                     "Inspection changed the selected snapshot or submitted an action");
@@ -2205,6 +2225,7 @@ public final class RenderedClientSmoke {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
@@ -2419,6 +2440,12 @@ public final class RenderedClientSmoke {
                         capture.put("notices",dashboard.showingNotices());capture.put("core_records",dashboard.hasCoreRecords());
                         capture.put("society_day",dashboard.snapshotDay());capture.put("notice_count",dashboard.noticeCount());
                         capture.put("gui_width",dashboard.width);capture.put("gui_height",dashboard.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){
+                        capture.put("screen","huntersgates_incident_command");
+                        capture.put("regional_map",command.showingRegionalMap());capture.put("witness_map",command.showingWitnessMap());
+                        capture.put("report",command.showingReport());capture.put("incident_count",command.incidentCount());
+                        capture.put("witnessed_markers",command.witnessedMarkerCount());capture.put("society_day",command.snapshotDay());
+                        capture.put("gui_width",command.width);capture.put("gui_height",command.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail){
                         capture.put("screen","huntersgates_society_details");
                         capture.put("detail",detail.getTitle().getString());capture.put("witness_map",detail.showingMap());

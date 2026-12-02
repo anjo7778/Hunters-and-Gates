@@ -147,6 +147,12 @@ public final class SocietyScreen extends Screen {
                 ||!(row.card() instanceof Plain)||!row.actions().isEmpty())return;
         minecraft.setScreen(new SocietyOverviewScreen(this,snapshot));
     }
+    private void openCommandCenter(Row row){
+        if(pending||snapshot==null||!snapshot.healthy()||snapshot.page()!=Page.ASSOCIATION
+                ||minecraft==null||!snapshot.rows().contains(row))return;
+        if(row.card() instanceof Crisis||row.id().equals("license"))
+            minecraft.setScreen(new IncidentCommandScreen(this,snapshot,row));
+    }
     private void openDetails(Row row){
         if(pending||snapshot==null||!snapshot.healthy()||minecraft==null||!snapshot.rows().contains(row))return;
         if(row.card() instanceof ItemPreview&&page==Page.MARKET){
@@ -328,6 +334,11 @@ public final class SocietyScreen extends Screen {
                 var overview=CivicTheme.button(Component.literal("Open dashboard"),ignored->openOverview(row)).bounds(0,0,104,ACTION_HEIGHT).build();
                 overview.setTooltip(Tooltip.create(Component.literal("Read the public overview and processing notices included in this response.")));
                 overview.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(overview);
+            }
+            if(page==Page.ASSOCIATION&&(row.card() instanceof Crisis||row.id().equals("license"))){
+                var command=CivicTheme.button(Component.literal("Command center"),ignored->openCommandCenter(row)).bounds(0,0,104,ACTION_HEIGHT).build();
+                command.setTooltip(Tooltip.create(Component.literal("Browse received public incident origins, witnessed regions and incident reports.")));
+                command.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(command);
             }
             if(page==Page.MARKET&&row.card() instanceof ItemPreview){
                 var inspect=CivicTheme.button(Component.literal("Inspect item"),ignored->openDetails(row)).bounds(0,0,104,ACTION_HEIGHT).build();

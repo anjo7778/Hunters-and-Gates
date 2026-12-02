@@ -144,6 +144,61 @@ public final class NpcWorkshopAdmission {
     }
 
     /**
+     * Revalidate an already locked, pre-transfer job against the actual
+     * current world. Reconstruct the native plan from the exact reserved
+     * units, never from newly discovered stock. No block or item writes.
+     */
+    static Optional<NativeStationWorkPlan.Plan> revalidate(HunterEntity actor,WorkshopReservations.Job job){
+        if(actor==null||job==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()
+                ||!actor.getUUID().equals(job.presence())||!nearby(actor,job.station())||!nearby(actor,job.pylon())
+                ||level.getGameTime()<job.observedAt())return Optional.empty();
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null||!WorkshopReservations.currentOriginals(services.commerce(),job))return Optional.empty();
+        var data=HunterSocietySavedData.get(server.overworld());
+        var profile=HunterPresenceManager.profileFor(data,actor);
+        if(!eligible(actor,profile,server)||!job.hunter().equals(profile.hunterId)
+                ||data.getHunterProfile(job.hunter())!=profile)return Optional.empty();
+        var countries=CountryServer.data(server);
+        if(!countries.healthy())return Optional.empty();
+        var citizen=countries.state().citizen(job.hunter());
+        var person=services.life().person(job.hunter());
+        if(citizen==null||citizen.residence()!=job.country()||person==null
+                ||!Set.of("BLACKSMITH","ENGINEER").contains(person.career().name()))return Optional.empty();
+        var expected=new Workplace(job.facility(),job.infrastructure(),job.deedOwner(),job.version(),job.country());
+        if(CityAccess.resolve(level,job.hunter(),job.country(),person.career().name(),actor.blockPosition(),
+                job.station(),job.pylon()).filter(expected::equals).isEmpty())return Optional.empty();
+        var recipe=ResourceLocation.parse(job.production().recipe());
+        var stage=NativeStationWorkPlan.requirements(recipe).orElse(null);
+        if(stage==null||!stage.output().equals(job.production().item()))return Optional.empty();
+        var outputId=ResourceLocation.parse(stage.output());
+        if(!BuiltInRegistries.ITEM.containsKey(outputId))return Optional.empty();
+        var output=new ItemStack(BuiltInRegistries.ITEM.get(outputId));
+        var reviewed=EquipmentMarketValue.profile(output).orElse(null);
+        if(reviewed==null||reviewed.unique()||reviewed.grade().discoveryOnly()
+                ||profile.professionalReputation<output.getRarity().ordinal()*15)return Optional.empty();
+        var quote=NativeIndustrialContext.quote(server,data,services.commerce(),profile,recipe,output);
+        if(!job.production().equals(quote.key()))return Optional.empty();
+        var exact=new ArrayList<ItemStack>();ItemStack pattern=ItemStack.EMPTY;
+        for(var debit:job.debits()){
+            var lot=services.commerce().lots.get(debit.lot());
+            var item=decode(server,lot);
+            if(item.isEmpty()||item.getCount()<debit.count()||item.getCount()>item.getMaxStackSize())
+                return Optional.empty();
+            if(debit.pattern())pattern=item.copy();else exact.add(item.copyWithCount(debit.count()));
+        }
+        var plan=NativeStationWorkPlan.plan(level,recipe,exact,pattern).orElse(null);
+        if(plan==null||plan.debits().size()!=exact.size())return Optional.empty();
+        var used=new HashSet<Integer>();
+        for(var debit:plan.debits())
+            if(!used.add(debit.stockIndex())||debit.count()!=exact.get(debit.stockIndex()).getCount())
+                return Optional.empty();
+        var site=NativeAnvilWorksite.inspect(level,job.station(),plan).orElse(null);
+        if(site==null||!site.pylon().equals(job.pylon()))return Optional.empty();
+        return Optional.of(plan);
+    }
+
+    /**
      * Exact optional city API from the Phase 4/7 integration. Missing or
      * incompatible city state fails closed; do not create a second deed owner.
      */

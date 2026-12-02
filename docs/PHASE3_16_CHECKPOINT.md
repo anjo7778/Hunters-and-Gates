@@ -428,6 +428,32 @@ The active pack remains 0.5.0-alpha.5.
   this source remains unverified. Player/guild contract negotiation beyond
   this native recruiting path and exceptional craftsmanship remain open.
 
+## Twenty-first slice: native auction cargo and lawful regional freight (3.16.4)
+
+- New geographically registered listings retain their regional stock location.
+  Located NPC purchases require a lawful adjacent-region route before accepting
+  a new funded bid. Player purchases and older unlocated listings retain the
+  existing compatibility behavior. An accepted funded sale still settles
+  exactly once even if a border closes; the buyer's exact item then waits in
+  the existing lot as cargo, not as equipment or a duplicate inventory.
+- Transit is an explicit persisted lot state. Deterministic shortest routes
+  respect adjacent country boundaries and reciprocal ordinary travel policy.
+  Each observed native day performs at most one day of work. Closed borders,
+  missing registration and replay pause progress. A changed buyer destination
+  is reconsidered at the next reached regional stop rather than teleporting
+  cargo. Existing wallets, funded bids, payment receipts and lot ownership
+  remain authoritative. Local private purchases cannot cross known countries.
+- Java 21 standalone smoke verified 3,072 directed-border route cases against
+  an independent shortest-path oracle and 49,152 travel-clock observations,
+  including blocked legs, skipped days, repeated callbacks and input order.
+  The exact first-party routing source was hash checked before the commit.
+- Added JUnit and native GameTest fixtures for real funded auctions, closed
+  borders, transit, serialization, replay and delivery. Native tests have
+  not yet executed on this source. The 4,096-block/day freight estimate is
+  provisional abstract transport balance, not a claim that a physical truck
+  or railway delivered a crate. Phase 4 physical vehicles and facilities,
+  broader procurement/production and performance acceptance remain open.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

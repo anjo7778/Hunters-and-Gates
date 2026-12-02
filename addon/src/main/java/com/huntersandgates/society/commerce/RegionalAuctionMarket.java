@@ -37,7 +37,8 @@ public final class RegionalAuctionMarket {
         var books = new HashMap<Key, Counts>();
         for (var lot : state.lots.values()) {
             if (lot.status != CommerceState.LotStatus.AUCTION || lot.endsCycle <= cycle || lot.stack.isEmpty()) continue;
-            int country = residence(countries, lot.owner);
+            int country = lot.stockCountry >= 0 ? lot.stockCountry : residence(countries, lot.owner);
+            if (country >= countries.config().countryCount()) continue;
             if (country < 0) continue;
             var item = ItemStack.parseOptional(server.registryAccess(), lot.stack);
             if (item.isEmpty()) continue;

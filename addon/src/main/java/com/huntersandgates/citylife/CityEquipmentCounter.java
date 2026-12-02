@@ -47,7 +47,7 @@ public final class CityEquipmentCounter {
         var facility=plan.facility(id).orElse(null);
         if(facility==null||!facility.kind().name().equals("WORKSHOP")||property==null||!property.kind().equals("WORKSHOP")
                 ||property.country()!=facility.countryId()||property.city()!=facility.cityId()||business==null
-                ||property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC
+                ||property.owner().kind()==CityLifeState.OwnerKind.PLAYER
                 ||!property.mayEnter(player.getUUID(),CityLifeService.cycle(player.server))
                 ||!player.serverLevel().hasChunkAt(facility.terminal())||!CityLifeService.nearService(player,id))return null;
         for(UUID employee:business.employees().stream().sorted().toList()){
@@ -82,7 +82,7 @@ public final class CityEquipmentCounter {
     public static View open(ServerPlayer player,String id){
         CountryServer.requireThread(player.server);LEASES.remove(player);
         var counter=counter(player,id);
-        if(counter==null)return new View(false,List.of(),null,"Visit a ready public workshop with a physically present on-duty employee.");
+        if(counter==null)return new View(false,List.of(),null,"Visit a ready workshop with a physically present on-duty employee.");
         var data=SocietyServices.nativeData(player.server);
         var offers=new ArrayList<Offer>();
         for(var lot:counter.services().commerce().lots().stream()

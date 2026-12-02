@@ -37,7 +37,7 @@ public final class PhoneShopService {
                 ||!p.serverLevel().hasChunkAt(f.terminal()))return false;
         var property=c.city().property(f.id());
         return property!=null&&property.kind().equals(f.kind().name())
-                &&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC
+                &&(property.owner().kind()==CityLifeState.OwnerKind.PUBLIC||property.owner().kind()==CityLifeState.OwnerKind.CIVILIAN)
                 &&property.mayEnter(p.getUUID(),CityLifeService.cycle(p.server))
                 &&(f.usableBounds().contains(p.position())||p.distanceToSqr(Vec3.atCenterOf(f.terminal()))<=16*16);
     }

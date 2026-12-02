@@ -1,6 +1,9 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.citylife.ForgePresentation;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceState.*;
@@ -861,6 +864,46 @@ public final class CommerceService {
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
     }
 
+    /** Explicit conservative recipe allowlist. Higher-tier equipment and mod-specific
+     * crafting remain with their own progression and native workstation owners. */
+    private record SmithRecipe(String id,Item output,List<String> pattern){
+        int width(){return pattern.getFirst().length();}
+        int iron(){return (int)pattern.stream().flatMapToInt(String::chars).filter(c->c=='I').count();}
+        int sticks(){return (int)pattern.stream().flatMapToInt(String::chars).filter(c->c=='S').count();}
+        CraftingInput grid(){
+            var stacks=new ArrayList<ItemStack>();
+            for(String row:pattern)for(char cell:row.toCharArray())stacks.add(switch(cell){
+                case 'I'->new ItemStack(Items.IRON_INGOT);case 'S'->new ItemStack(Items.STICK);default->ItemStack.EMPTY;
+            });
+            return CraftingInput.of(width(),pattern.size(),stacks);
+        }
+    }
+    private static final List<SmithRecipe> SMITH_RECIPES=List.of(
+            new SmithRecipe("iron_sword",Items.IRON_SWORD,List.of("I","I","S")),
+            new SmithRecipe("iron_pickaxe",Items.IRON_PICKAXE,List.of("III",".S.",".S.")),
+            new SmithRecipe("iron_axe",Items.IRON_AXE,List.of("II","IS",".S")),
+            new SmithRecipe("iron_shovel",Items.IRON_SHOVEL,List.of("I","S","S")),
+            new SmithRecipe("iron_hoe",Items.IRON_HOE,List.of("II",".S",".S")),
+            new SmithRecipe("iron_helmet",Items.IRON_HELMET,List.of("III","I.I")),
+            new SmithRecipe("iron_chestplate",Items.IRON_CHESTPLATE,List.of("I.I","III","III")),
+            new SmithRecipe("iron_leggings",Items.IRON_LEGGINGS,List.of("III","I.I","I.I")),
+            new SmithRecipe("iron_boots",Items.IRON_BOOTS,List.of("I.I","I.I")));
+    private record SmithProduct(SmithRecipe recipe,ItemStack result){}
+    private static boolean workshopProduct(ItemStack stack){
+        return SMITH_RECIPES.stream().anyMatch(recipe->stack.is(recipe.output()));
+    }
+    private static SmithProduct smithProduct(MinecraftServer server,SocietyHunterProfile smith,SmithRecipe plan){
+        var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace(plan.id()));
+        if(holder.isEmpty()||!(holder.get().value() instanceof ShapedRecipe recipe)||recipe.isSpecial()
+                ||recipe.getWidth()!=plan.width()||recipe.getHeight()!=plan.pattern().size())return null;
+        var grid=plan.grid();
+        if(!recipe.matches(grid,server.overworld()))return null;
+        var result=recipe.assemble(grid,server.registryAccess());
+        if(!result.is(plan.output())||result.getCount()!=1||!listingEligible(result,true)
+                ||!professionAllows(server,smith,result)||smith.professionalReputation<result.getRarity().ordinal()*15
+                ||recipe.getRemainingItems(grid).stream().anyMatch(s->!s.isEmpty()))return null;
+        return new SmithProduct(plan,result);
+    }
     private record SupplyUse(Lot lot,ItemStack exact,int count){}
     private static int storedSupply(MinecraftServer server,CommerceState state,Owner owner,Item item){
         int total=0;
@@ -890,29 +933,30 @@ public final class CommerceService {
                 ||cycle!=data.getSimulationCycle()||cycle<0||cycle>Long.MAX_VALUE-3
                 ||activeOrders(state,smith.hunterId)>0)return;
         Owner owner=Owner.hunter(smith.hunterId);
-        // Bound unsold stock, including returned listings, instead of creating unlimited output.
+        // Bound unsold stock, including returned listings. Prefer an absent product,
+        // keeping existing stock and the global warehouse capacity authoritative.
         int stock=0,active=0;
+        var counts=new java.util.HashMap<Item,Integer>();
         for(var lot:state.lots.values())if(owner.equals(lot.owner)&&lot.status!=LotStatus.CLAIMED){
             if(lot.status==LotStatus.AUCTION||lot.status==LotStatus.FIXED_PRICE)active++;
-            if(decode(lot.stack,server).is(Items.IRON_SWORD)&&!lot.equipped)stock++;
+            var existing=decode(lot.stack,server);
+            if(!lot.equipped&&workshopProduct(existing)){stock++;counts.merge(existing.getItem(),1,Integer::sum);}
         }
-        if(stock>=2||active>=8)return;
-        // Only this initial, explicitly supported ordinary recipe is eligible. Respect datapack
-        // removal, replacement, shape, actual matching and actual assembly before buying inputs.
-        var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("iron_sword"));
-        if(holder.isEmpty()||!(holder.get().value() instanceof ShapedRecipe recipe)
-                ||recipe.isSpecial()||recipe.getWidth()!=1||recipe.getHeight()!=3)return;
-        var grid=CraftingInput.of(1,3,List.of(new ItemStack(Items.IRON_INGOT),new ItemStack(Items.IRON_INGOT),new ItemStack(Items.STICK)));
-        if(!recipe.matches(grid,server.overworld()))return;
-        ItemStack result=recipe.assemble(grid,server.registryAccess());
-        if(!result.is(Items.IRON_SWORD)||result.getCount()!=1||!listingEligible(result,true)
-                ||!professionAllows(server,smith,result)||smith.professionalReputation<result.getRarity().ordinal()*15
-                ||recipe.getRemainingItems(grid).stream().anyMatch(s->!s.isEmpty()))return;
+        if(stock>=6||active>=8)return;
+        SmithProduct selected=null;
+        for(var plan:SMITH_RECIPES.stream().sorted(Comparator.comparingInt(p->counts.getOrDefault(p.output(),0))).toList()){
+            if(counts.getOrDefault(plan.output(),0)>=2)continue;
+            selected=smithProduct(server,smith,plan);
+            if(selected!=null)break;
+        }
+        if(selected==null)return;
+        var recipe=selected.recipe();var result=selected.result();
         long asking=nativeValue(result,data);
         int iron=storedSupply(server,state,owner,Items.IRON_INGOT),sticks=storedSupply(server,state,owner,Items.STICK);
-        if(iron<2||sticks<1){
-            Item needed=iron<2?Items.IRON_INGOT:Items.STICK;
-            // Only buy the whole advertised, component-checked material stack with actual native funds.
+        if(iron<recipe.iron()||sticks<recipe.sticks()){
+            Item needed=iron<recipe.iron()?Items.IRON_INGOT:Items.STICK;
+            int shortage=needed==Items.IRON_INGOT?recipe.iron()-iron:recipe.sticks()-sticks;
+            // Prefer an actual advertised supplier's escrow lot, using the exact price.
             for(var lot:state.lots.values()){
                 if(lot.status!=LotStatus.FIXED_PRICE||lot.owner.equals(owner)||lot.equipped
                         ||lot.reserve<1||cycle<lot.openedCycle||cycle>=lot.endsCycle)continue;
@@ -922,13 +966,27 @@ public final class CommerceService {
                 if(lot.reserve>limit)continue;
                 if(placeFixedPurchase(server,data,state,lot,owner,lot.reserve,cycle,null).ok())return;
             }
+            // Funded municipal supplier shipments are an existing city simulation
+            // abstraction. Transfer finite registered workshop stock, not free items.
+            if(state.lots.size()>=CommerceState.MAX_LOTS)prune(state);
+            if(state.lots.size()>=CommerceState.MAX_LOTS)return;
+            int count=Math.min(8,shortage);
+            var material=new ItemStack(needed,count);
+            Lot shipment=new Lot(UUID.randomUUID(),owner,encode(material,server),name(material),cycle);
+            if(state.lots.containsKey(shipment.id))return;
+            var services=SocietyServices.state(server);
+            if(services!=null&&services.commerce()==state&&CityLifeService.purchaseWorkshopSupply(server,smith.hunterId,
+                    needed==Items.IRON_INGOT?CityLifeState.Good.IRON_INGOT:CityLifeState.Good.STICK,count)){
+                shipment.lastActionCycle=cycle;state.lots.put(shipment.id,shipment);state.changed();data.setDirty();
+            }
             return;
         }
+        if(state.lots.size()>=CommerceState.MAX_LOTS)prune(state);
         if(state.lots.size()>=CommerceState.MAX_LOTS)return;
         // Construct the complete output and all exact remaining input stacks before consuming anything.
         var uses=new ArrayList<SupplyUse>();
-        selectSupply(server,state,owner,Items.IRON_INGOT,2,uses);
-        selectSupply(server,state,owner,Items.STICK,1,uses);
+        if(recipe.iron()>0)selectSupply(server,state,owner,Items.IRON_INGOT,recipe.iron(),uses);
+        if(recipe.sticks()>0)selectSupply(server,state,owner,Items.STICK,recipe.sticks(),uses);
         var remainders=new ArrayList<CompoundTag>();
         for(var use:uses){
             var rest=use.exact().copy();rest.shrink(use.count());
@@ -949,6 +1007,7 @@ public final class CommerceService {
         if(services!=null)services.life().recordProfessionalWork(smith.hunterId,cycle);
         smith.professionalReputation=Math.min(100,smith.professionalReputation+1);
         smith.addCareerEvent("Crafted and listed "+trim(finished.title,80)+" from purchased workshop materials.");
+        ForgePresentation.begin(server,data,smith);
     }
 
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
@@ -985,7 +1044,7 @@ public final class CommerceService {
         boolean smith="BLACKSMITH".equals(profession(server,hunter));
         if(smith&&productionSupply(item)&&!lot.equipped)return; // reserved native warehouse supply
         // Workshop inventory is not automatically worn or relisted as an auction.
-        if(smith&&item.is(Items.IRON_SWORD)&&!lot.equipped){
+        if(smith&&workshopProduct(item)&&!lot.equipped){
             if(canWork(server,hunter)&&cycle>=lot.createdCycle&&(lot.endsCycle==0||cycle>lot.endsCycle))
                 openHunterFixedPrice(server,data,state,hunter,lot,cycle);
             return;

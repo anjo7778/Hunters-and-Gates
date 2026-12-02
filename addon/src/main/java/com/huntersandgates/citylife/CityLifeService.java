@@ -182,7 +182,10 @@ public final class CityLifeService {
         List<Business> shops=new ArrayList<>(state.businesses.values());
         for(int i=0;i<Math.min(work,shops.size())&&(i==0||System.nanoTime()<deadline);i++){
             if(state.businessCursor>=shops.size())state.businessCursor=0;
-            state.restock(shops.get(state.businessCursor++).facility,cycle);
+            var shop=shops.get(state.businessCursor++);
+            var property=state.property(shop.facility);
+            if(property!=null&&(!property.kind.equals("WORKSHOP")||InfrastructureServer.isReady(level,shop.facility)))
+                state.restock(shop.facility,cycle);
         }
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
             CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
@@ -247,7 +250,9 @@ public final class CityLifeService {
         if (person.trip != null) updateTrip(server, state, person);
         if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
                 && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
-            person.routine = Routine.WORKING; state.payWork(person.id, cycle);
+            person.routine = Routine.WORKING;
+            if(state.payWork(person.id, cycle)&&InfrastructureServer.isReady(server.overworld(),person.workplace))
+                state.tryAcquireBusiness(person.id,person.workplace);
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
             state.purchaseNecessities(person.id,person.location,cycle);
@@ -571,6 +576,35 @@ public final class CityLifeService {
         property.version++; state.changed(); SocietyServices.changed(player.server);
         return ok("Equipment installed in the existing reserved room. Facility containment: " + property.grade + ".",id);
     }
+    /** An offscreen native specialist buys a finite amount from an actual staffed
+     * registered workshop. Cross-ledger gold is explicitly recorded as city inflow. */
+    public static boolean purchaseWorkshopSupply(MinecraftServer server,UUID smithId,Good good,int count){
+        CountryServer.requireThread(server);
+        if(good==null||!good.workshopSupply()||count<1||count>8)return false;
+        var services=SocietyServices.state(server);
+        var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
+        if(services==null||plan==null)return false;
+        var state=services.cityLife();if(!plan.fingerprint().equals(state.infrastructureFingerprint()))return false;
+        var data=SocietyServices.nativeData(server);var smith=data.getHunterProfile(smithId);var life=services.life().person(smithId);
+        if(smith==null||smith.status!=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE||smith.retirementRequested
+                ||smith.injuryDaysRemaining>0||!smith.isOperationallyIdle()||life==null||!life.active()||life.dead()
+                ||life.career()!=com.huntersandgates.society.life.LifeState.Career.BLACKSMITH||life.country()<0)return false;
+        long price=good.price()*count;
+        if(smith.marketGold<0||smith.marketGold/4<price||state.externalInflow>CityLifeState.MAX_MONEY-price)return false;
+        for(var shop:state.businesses.values()){
+            var property=state.property(shop.facility);
+            if(property==null||!property.kind.equals("WORKSHOP")||property.country!=life.country()
+                    ||property.owner.kind()==OwnerKind.PLAYER||property.locked
+                    ||!InfrastructureServer.isReady(server.overworld(),shop.facility)||plan.facility(shop.facility).isEmpty()
+                    ||shop.stock.getOrDefault(good,0)<count||shop.cash>CityLifeState.MAX_MONEY-price||shop.totalSales>Long.MAX_VALUE-price)continue;
+            boolean staffed=shop.employees.stream().map(state::civilian).anyMatch(c->c!=null&&c.health>0&&c.trip==null
+                    &&c.routine==Routine.WORKING&&shop.facility.equals(c.location)&&shop.facility.equals(c.workplace));
+            if(!staffed)continue;
+            smith.marketGold-=price;shop.cash+=price;shop.totalSales+=price;shop.stock.put(good,shop.stock.get(good)-count);
+            state.externalInflow+=price;state.changed();data.setDirty();return true;
+        }
+        return false;
+    }
     public static List<ShopOffer> shopOffers(MinecraftServer server,String id){
         CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null)return List.of();
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
@@ -581,7 +615,7 @@ public final class CityLifeService {
         Property property=state==null?null:state.property(id);
         try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
         if(!player.isAlive()||player.isRemoved()||player.isSpectator()||shop==null||property==null
-                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)||!good.admitted(property.kind)
                 ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
                 ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));

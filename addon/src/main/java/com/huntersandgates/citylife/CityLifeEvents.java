@@ -121,7 +121,9 @@ public final class CityLifeEvents {
     public static void entityTick(EntityTickEvent.Post event){
         if(available()&&!event.getEntity().level().isClientSide){
             TrainingService.contain(event.getEntity());CityLifeService.tickPhysical(event.getEntity());
-            if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter)HunterCityTravel.tickPhysical(hunter);
+            if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter){
+                HunterCityTravel.tickPhysical(hunter);ForgePresentation.tick(hunter);
+            }
         }
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
@@ -130,5 +132,5 @@ public final class CityLifeEvents {
     @SubscribeEvent public static void playerTick(PlayerTickEvent.Post event){
         if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.enforce(player);CityMedicalResponse.tick(player);}
     }
-    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available())CityLifeService.stopped(event.getServer());}
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available()){CityLifeService.stopped(event.getServer());ForgePresentation.stopped(event.getServer());}}
 }

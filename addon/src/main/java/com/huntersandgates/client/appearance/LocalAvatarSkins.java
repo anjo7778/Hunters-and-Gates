@@ -40,6 +40,14 @@ public final class LocalAvatarSkins {
     private static DynamicTexture dynamicTexture;
     private static SkinShellEdges.Mask edgeMask;
     private static long serial;
+    static {
+        PaintedEyeBridge.install((player,left)->{
+            var mc=Minecraft.getInstance();
+            if(player!=mc.player||!allowed(mc)||faceRenderer==null||texture==null||!path(mc).equals(activePath)||!faceRenderer.hasEyeMasks())
+                return new PaintedEyeBridge.Result(false,null);
+            return new PaintedEyeBridge.Result(true,faceRenderer.eyeMask(mc,texture,left));
+        });
+    }
     private LocalAvatarSkins() {}
 
     public static boolean allowed(Minecraft mc) {
@@ -180,6 +188,7 @@ public final class LocalAvatarSkins {
 
     private static void release(Minecraft mc) {
         if(net.neoforged.fml.ModList.get().isLoaded("epicfight"))NativeContourCache.clear();
+        if(faceRenderer!=null)faceRenderer.close(mc);
         if (texture != null) mc.getTextureManager().release(texture);
         texture = null;
         current = null;

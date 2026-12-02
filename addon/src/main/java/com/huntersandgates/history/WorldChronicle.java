@@ -255,9 +255,20 @@ public final class WorldChronicle {
         if (insertionOrder.size() == MAX_EVENTS) return Result.FULL;
         insertionOrder.add(event);
         byId.put(event.id(), event);
-        if (event.origin() == Origin.COMMITTED && event.visibility() == Visibility.PUBLIC)
+        if (isPublicMilestone(event))
             publicMilestones.get(event.region()).add(event.kind());
         return Result.ADDED;
+    }
+
+    /** A recognition claim is not a regional milestone without disclosed actor-linked proof. */
+    private boolean isPublicMilestone(Event event) {
+        if (event.origin() != Origin.COMMITTED || event.visibility() != Visibility.PUBLIC) return false;
+        if (event.kind() != Kind.LEGEND_RECOGNIZED) return true;
+        if (event.subjects().size() != 1) return false;
+        return event.causes().stream().map(byId::get).anyMatch(cause ->
+                cause != null && cause.origin() == Origin.COMMITTED &&
+                cause.visibility() == Visibility.PUBLIC && cause.kind() == Kind.HUNTER_ACHIEVEMENT &&
+                cause.subjects().equals(event.subjects()) && cause.cycle() <= event.cycle());
     }
 
     /** Regional recognition only; thresholds provisional, no date-based promotion. */
@@ -278,8 +289,7 @@ public final class WorldChronicle {
     public java.util.Optional<Event> milestone(UUID region, Kind kind) {
         if (!regionSet.contains(region)) throw new IllegalArgumentException("Unknown region");
         return insertionOrder.stream().filter(e -> e.region().equals(region) &&
-                e.kind() == kind && e.origin() == Origin.COMMITTED &&
-                e.visibility() == Visibility.PUBLIC).min(CHRONOLOGICAL).map(this::publicEvent);
+                e.kind() == kind && isPublicMilestone(e)).min(CHRONOLOGICAL).map(this::publicEvent);
     }
 
     /** Never serialize the internal snapshot to a client. Private causal IDs are redacted. */

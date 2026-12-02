@@ -87,15 +87,18 @@ public final class CommerceState {
 
     /** Exact ordinary iron-sword stock; no speculative output stack is saved. */
     public record NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount,
-                           NpcCraftRules.Quality quality,int baseDurability) {
+                           NpcCraftRules.Quality quality,int baseDurability,NpcCraftRules.Recipe recipe) {
         public NpcCraft {
-            Objects.requireNonNull(iron);Objects.requireNonNull(sticks);Objects.requireNonNull(quality);
+            Objects.requireNonNull(iron);Objects.requireNonNull(sticks);Objects.requireNonNull(quality);Objects.requireNonNull(recipe);
             if(iron.equals(sticks)||country<0||country>31||!NpcCraftRules.validStock(ironCount,stickCount,quality)
                     ||(quality==NpcCraftRules.Quality.ORDINARY?baseDurability!=0:quality.durability(baseDurability)==0))
                 throw new IllegalArgumentException("Invalid NPC craft reservation");
         }
+        public NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount,NpcCraftRules.Quality quality,int baseDurability){
+            this(iron,sticks,country,ironCount,stickCount,quality,baseDurability,NpcCraftRules.Recipe.IRON_SWORD);
+        }
         public NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount){
-            this(iron,sticks,country,ironCount,stickCount,NpcCraftRules.Quality.ORDINARY,0);
+            this(iron,sticks,country,ironCount,stickCount,NpcCraftRules.Quality.ORDINARY,0,NpcCraftRules.Recipe.IRON_SWORD);
         }
     }
 
@@ -251,6 +254,7 @@ public final class CommerceState {
                     reservation.putString("quality",craft.quality().name());
                     reservation.putInt("base_durability",craft.baseDurability());
                 }
+                if(craft.recipe()!=NpcCraftRules.Recipe.IRON_SWORD)reservation.putString("recipe",craft.recipe().id);
                 tag.put("npc_craft",reservation);
             }
             if(order.designStudy!=null&&order.status==OrderStatus.WORKING){
@@ -391,8 +395,10 @@ public final class CommerceState {
                         stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
                     }else{
                         var r=compound(tag,"npc_craft");
-                        boolean legacy=r.getAllKeys().equals(java.util.Set.of("iron","sticks","country","iron_count","stick_count"));
-                        if(!order.profession.equals("BLACKSMITH")||!legacy&&!r.getAllKeys().equals(
+                        var fields=new java.util.HashSet<>(r.getAllKeys());
+                        var recipe=fields.remove("recipe")?NpcCraftRules.Recipe.fromId(string(r,"recipe",96)):NpcCraftRules.Recipe.IRON_SWORD;
+                        boolean legacy=fields.equals(java.util.Set.of("iron","sticks","country","iron_count","stick_count"));
+                        if(!order.profession.equals("BLACKSMITH")||!legacy&&!fields.equals(
                                 java.util.Set.of("iron","sticks","country","iron_count","stick_count","quality","base_durability")))
                             throw new IllegalArgumentException("Invalid NPC craft");
                         var quality=legacy?NpcCraftRules.Quality.ORDINARY:NpcCraftRules.Quality.valueOf(string(r,"quality",24));
@@ -400,10 +406,10 @@ public final class CommerceState {
                         if(!legacy&&quality==NpcCraftRules.Quality.ORDINARY
                                 ||order.requiredWork<1+quality.extraDays||order.requiredWork>8+quality.extraDays
                                 ||quality==NpcCraftRules.Quality.SIGNATURE&&!state.designs.unlocked(
-                                        new MasterworkDesigns.Key(order.specialist,NpcCraftRules.RECIPE,NpcCraftRules.RECIPE)))
+                                        new MasterworkDesigns.Key(order.specialist,recipe.id,recipe.id)))
                             throw new IllegalArgumentException("Invalid NPC craft quality or learned design");
                         order.npcCraft=new NpcCraft(uuid(r,"iron"),uuid(r,"sticks"),integer(r,"country",0,31),
-                                integer(r,"iron_count",2,NpcCraftRules.MAX_STACK),integer(r,"stick_count",1,NpcCraftRules.MAX_STACK),quality,base);
+                                integer(r,"iron_count",2,NpcCraftRules.MAX_STACK),integer(r,"stick_count",1,NpcCraftRules.MAX_STACK),quality,base,recipe);
                         stock=List.of(order.npcCraft.iron(),order.npcCraft.sticks());country=order.npcCraft.country();
                     }
                     for(UUID id:stock){

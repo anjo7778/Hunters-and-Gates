@@ -25,6 +25,7 @@ public final class ArtifactCommands {
             .then(Commands.literal("guardian").executes(c->use(c.getSource(),ArtifactActivation.Kind.GUARDIAN)))
             .then(Commands.literal("regeneration").executes(c->use(c.getSource(),ArtifactActivation.Kind.REGENERATION)))
             .then(Commands.literal("phantom").executes(c->use(c.getSource(),ArtifactActivation.Kind.PHANTOM)))
+            .then(Commands.literal("manaheart").executes(c->use(c.getSource(),ArtifactActivation.Kind.MANA_HEART)))
             .then(Commands.literal("aegis").executes(c->use(c.getSource(),ArtifactActivation.Kind.AEGIS)))
             .then(Commands.literal("offer").then(Commands.argument("recipient",EntityArgument.player()).executes(c->{
                 var owner=c.getSource().getPlayerOrException();var recipient=EntityArgument.getPlayer(c,"recipient");

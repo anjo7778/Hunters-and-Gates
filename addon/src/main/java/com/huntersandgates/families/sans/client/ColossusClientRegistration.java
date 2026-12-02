@@ -14,6 +14,7 @@ public final class ColossusClientRegistration {
     private ColossusClientRegistration(){}
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(ColossusRegistration.BODY.get(),ColossusRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.families.sans.JudgmentRegistration.BOSS.get(),ColossusRenderer::new);
         event.registerEntityRenderer(SansModule.COLOSSUS_ANCHOR.get(),NoopRenderer::new);
     }
 }

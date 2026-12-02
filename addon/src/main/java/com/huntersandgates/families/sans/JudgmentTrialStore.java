@@ -27,7 +27,7 @@ public final class JudgmentTrialStore {
         return player.hasData(STATE)?JudgmentTrialProgress.decode(player.getUUID(),player.getData(STATE))
                 :Optional.of(JudgmentTrialProgress.initial(player.getUUID()));
     }
-    private static boolean jobReady(ServerPlayer player){
+    static boolean jobReady(ServerPlayer player){
         return JudgmentNativeAccess.view(player).filter(v->!v.nativeFinished()
                 &&JudgmentTrialRules.mayRequestNativeJob(v.ownsSans(),v.system(),v.vacant(),v.selectionPending(),
                     v.nativePointsMet(),v.level(),v.jobLevel(),true)).isPresent();

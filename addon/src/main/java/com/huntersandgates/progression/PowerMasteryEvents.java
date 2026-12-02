@@ -49,6 +49,7 @@ public final class PowerMasteryEvents {
         }
     }
     public static void damage(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,String source,double actual,boolean wasHostile){
+        if(actual>0&&wasHostile)com.huntersandgates.families.sans.JudgmentHall.soulOutcome(actor,target,source,true);
         if(actual<=0||!wasHostile||temporary(target))return;
         Kind kind=switch(spec.type()){
             case EXTENSION->com.huntersandgates.platform.extensions.FamilyModules.damageKind(source,spec);
@@ -58,7 +59,10 @@ public final class PowerMasteryEvents {
         outcome(actor,target,source,kind,actual,true);
     }
     public static void control(LivingEntity actor,LivingEntity target,String source,boolean changed){
-        if(changed&&NativeHunterAccess.isValidTarget(actor,target))outcome(actor,target,source,Kind.CONTROL,1,true);
+        if(changed&&NativeHunterAccess.isValidTarget(actor,target)){
+            com.huntersandgates.families.sans.JudgmentHall.soulOutcome(actor,target,source,true);
+            outcome(actor,target,source,Kind.CONTROL,1,true);
+        }
     }
     public static void teleported(LivingEntity actor,Vec3 start,Vec3 end,String source){
         if(start.distanceToSqr(end)<4)return;

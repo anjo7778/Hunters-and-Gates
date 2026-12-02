@@ -21,11 +21,12 @@ public final class SansModule implements FamilyModule {
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
         SansCastMotions.register(bus);ColossusRegistration.register(bus);ColossusRecoveryStore.register(bus);
-        JudgmentTrialStore.register(bus);
+        JudgmentTrialStore.register(bus);JudgmentReturnStore.register(bus);JudgmentRegistration.register(bus);
         bus.addListener(ColossusMenuNetwork::register);
         com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentProgressCommands.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentHall.class);
     }
     /** Native funded entry for the level-50 development candidate. */
     private static final class ColossusHandler implements Handler {

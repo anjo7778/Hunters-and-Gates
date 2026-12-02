@@ -25,7 +25,7 @@ import net.minecraft.world.phys.*;
  * Attackable, unsaved dragon body linked to a separately funded ownership anchor.
  * The eventual entity registration must be noSave/noSummon. No ability is registered here.
  */
-public final class ColossusBody extends PathfinderMob {
+public final class ColossusBody extends PathfinderMob implements ColossusVisual {
     public static final float WIDTH=3.2f,HEIGHT=3.2f;
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(ColossusBody.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<String> PALETTE=SynchedEntityData.defineId(ColossusBody.class,EntityDataSerializers.STRING);

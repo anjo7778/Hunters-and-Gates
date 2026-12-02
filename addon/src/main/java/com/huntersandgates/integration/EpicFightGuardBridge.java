@@ -53,6 +53,7 @@ public final class EpicFightGuardBridge {
                 // PowerCombat owns awakening/family checks and deduplicates native and vanilla
                 // guard notifications. The adapter never changes the native guard result.
                 PowerCombat.recordGuard(patch.getOriginal(), blockedDamage);
+                com.huntersandgates.families.sans.JudgmentHall.guard(patch.getOriginal(),event.getDamageSource().getEntity(),blockedDamage);
             }
         }
 

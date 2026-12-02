@@ -664,3 +664,103 @@ reviewed combined integration. Do not activate original-world generation,
 place monuments in player builds, or replace a published addon version to
 make this draft appear complete. Keep the current verified pack pin and
 follow RELEASING.md once the combined source passes all acceptance gates.
+
+## Remaining independent Phase 3.17 work: guild politics and contextual objectives
+
+### Autonomous guild relations (3.17.5)
+
+NPC guild politics now consume committed native evidence: cross-guild successful
+shared raids require both members' actual raid and win counters to increase;
+funded NPC-to-NPC auction settlement supplies trade cooperation; verified
+completed civic raid challenges with actual clears and two committed funded
+regional offices competing for the same eligible recruit supply nonviolent
+contest evidence. The adapter requires current native guild membership,
+existing guild profiles/organizations and active NPC guild leadership; player
+ownership and concealed individual competition/trade participants are excluded.
+No participant name, recruit identity, private power or personal contract
+amount is placed into a public guild signal.
+
+Provisional balance: within a rolling 28 native-cycle window, at least three
+distinct cooperation or contest cycles and a lead of at least two observations
+can establish an alliance or rivalry. One aggregate signal of each type per
+pair/cycle avoids amplification by repeated callbacks. Opposing evidence can
+neutralize or reverse an existing relationship. All transitions cite retained
+causal evidence and the previous decision. A deterministic pair identity uses
+the region of the ordered first guild's home. The append-only chronology is
+the durable owner; an incremental weak-key index rebuilds from the archive on
+reload. There is no forced warfare, attack, diplomatic treaty or additional
+economy. Existing national crossing and closure policy remains authoritative.
+
+A currently lawful alliance has a concrete effect: the autonomous funded
+regional-office recruitment path skips a candidate with an actual open funded
+offer from an allied NPC guild. It chooses another eligible candidate using
+its existing native contract and funding logic. Other guilds can still compete;
+player contracts, emergency response, native combat, prices, payment and
+settlement are not overridden. The News page displays recorded public guild
+relations with the current operational eligibility; historical alliances that
+are no longer lawful cannot affect recruitment. Four peer guilds per candidate
+and eight guild pairs per shared activity are the initial bounded work limits.
+These are first-pass balancing decisions, not a claim of comprehensive
+international politics or measured long-run native simulation performance.
+
+### Additional contextual story objectives (3.17.6)
+
+In addition to the existing optional defense objective, there are three
+distinct player-owned optional objectives:
+
+- Reconnaissance: accept a recorded public incident episode and use Survey
+  after observing a real living original native-tracked escapee within 32
+  blocks and verified line of sight in the overworld. No client-supplied
+  monster ID, projected body, unrelated entity or pre-acceptance completion.
+- Recovery survey: accept a recorded incident and physically visit the loaded
+  actual breach origin within 32 blocks after native clearance and recovery
+  or resolution. Completion requires the exact archived public recovery event
+  as a causal link. A visit is not a claim of reconstruction or repaired
+  buildings.
+- Investigation sponsorship: explicitly track an existing private case that
+  the authenticated player is authorized to fund. Then use the existing
+  Association Fund investigation action. The existing committed escrow funding
+  callback binds the exact bounty to the objective; only native payment for
+  actual investigator work completes it. A refund abandons tracking; the
+  outcome/verdict is not the objective. No extra debit or reward is created.
+
+Acceptance, evidence and completion are private causal records in the same
+native history carrier. Each player/episode/type is separate and cannot be
+completed twice; a private investigation context is scoped to that player.
+The News page supplies field offers and a private contextual journal with
+abandonment, even for an older recorded episode; the Association page supplies
+case tracking. Native commands are `/hunterstory field accept|survey|abandon
+<scout|recovery> <incident> <episode>`, `/hunterstory case accept|abandon
+<case>`, `/hunterstory list` and `/hunterstory journal`. The original defense
+commands remain compatible. Actual civilian rescue/physical repair objectives
+require the corresponding native Phase 4 source evidence; a recovery survey
+does not substitute for that integration.
+
+### Executed evidence and remaining verification
+
+All eight local Java 21 standalone regression programs passed after the
+new causal recovery validation. LastTwoSmoke exercises distinct-cycle
+cooperation, competition reversal, blocked diplomacy, replay, save/reload,
+scouting eligibility boundary, private actor isolation, causal recovery
+(including rejection before the public recovery evidence is archived),
+exact investigation escrow identity, no duplicate completion, and no
+private story rows in the public archive. The other seven regression programs
+were rerun, including the 32,768-record/1,024-pending full-capacity fixture.
+The exact local tested files match these committed Git blob identities:
+
+- WorldChronicle.java: 6ff1484e80168f79659628b4a724a7c80f9a055d
+- GuildPolitics.java: b287da2b1140a39700da54966a02dfb7dbdcd078
+- StoryObjectives.java: 48a38af260db969cb5a08db824a9c1cc8816ca79
+- LastTwoSmoke.java: 6a02082773f0ceff032583cf097b2039c92d5657
+
+The independent workflow includes this smoke. A new native carrier fixture
+checks guild decision and private story persistence through the real saved-data
+carrier with supplied fixture inputs; it has been authored but not executed.
+Actual guild trade/office/raid hooks, physical scouting and recovery,
+Association payment callbacks, UI and optional dependency behavior require
+native compilation and real Minecraft testing. No exact-head full addon CI
+result has been returned and the local container cannot resolve github.com
+to obtain a complete checkout/dependencies. Source-level independent
+implementations of 3.17.5 and the expanded 3.17.6 are now present; this does
+not close their native acceptance gates or the dependent 3.16, 4 and 7
+integration gates. Do not merge or publish before combined verification.

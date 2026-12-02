@@ -16,19 +16,56 @@ Standalone source-identity checks: the exact committed SkinPngRules.java and Loc
 
 Initial CI at 96e0181: 249 Python tests executed; one asset-provenance error (`en_us.json` unrecorded), 248 others without reported error. Build/native/compatibility boot skipped on that failure. Added specific original localization provenance and notice without relaxing any other asset gate; rerun required.
 
-The native/client probes are **test definitions**, not recorded passing results. The native mapping probe does not perform attacks. The framebuffer probe does not certify Epic Fight pose deformation, all weapon/armor layers, chest geometry, or camera feel. Test fixtures are original synthetic textures; no personal artwork is included in GitHub.
+The native mapping probe does not perform attacks. The framebuffer probe does not certify Epic Fight pose deformation, all weapon/armor layers, chest geometry, or camera feel. See the exact source-specific results below. Test fixtures are original synthetic textures; no personal artwork is included in GitHub.
 
 ## Dependencies
 
 Development pins retained: Minecraft 1.21.1, NeoForge 21.1.259, Epic Fight 21.17.3.1, WoM 2.0.178. WoM is not present in the managed release.
-Parkour investigation: CurseForge ParCool 3.4.3.3 NeoForge file 7760593 (project 482378), Epic ParCool 21.0.0 NeoForge file 7490217 (project 1259252). Upstream Epic ParCool branch declares Epic Fight >=21.14.4 and ParCool >=3.4.2.0, not an observed compatibility result. Obtain bytes, check embedded metadata, hashes, required/transitive dependencies, then test native/client fixture before any managed-pack promotion. Do not publish unverified pins.
+Parkour investigation: CurseForge ParCool 3.4.3.3 NeoForge file 7760593 (project 482378), Epic ParCool 21.0.0 NeoForge file 7490217 (project 1259252). Actual upstream bytes and embedded metadata were inspected on audit branch commit `74ba64755c1ba0a6bce56c5eea154d429310a8bb`. Epic ParCool declares Epic Fight >=21.14.4, ParCool >=3.4.2.0, NeoForge >=21.1.180 and Minecraft 1.21.1. ParCool contains unresolved version placeholders; actual runtime booted with these candidates. Pins are now recorded in the **development-only** addon dependency lock. Managed pack promotion is not authorized by this evidence.
 
 ## Still required before marking complete
 
 - Native input: real combo execution, guard/parry/dodge, innate costs/cooldowns, weapon and offhand switching, interruption/recovery, NPC combat, existing powers and tournament suppression. Retain native ownership.
-- Parkour: actual compatible JARs, dependency pinning, safe traversal and combat transitions, physical input conflicts including SLR/Tablet and movement keys.
-- Appearance: locate the accepted standalone torso/chest geometry and settings (not just texture relief); bind them to actual Epic Fight skeleton and slim mesh; validate armor/first-person arms, clipping, holes, attachments, high-resolution performance, reset and persistence. Blinking optional.
+- Parkour: verify the newly pinned development runtime with client traversal and combat transitions, resolve warnings and physical input conflicts including SLR/Tablet and movement keys, then promote the tested versions to the managed pack.
+- Appearance: reuse the recovered HD Skin Studio 3.1 continuous torso/chest/body deformation formulas and recover or reproduce the exact accepted settings; bind them to actual Epic Fight skeleton and slim mesh; validate armor/first-person arms, clipping, holes, attachments, high-resolution performance, reset and persistence. Blinking optional.
 - Real first/third-person gameplay including stairs, low ceilings, tight corridors, obstacles, weapon transitions and casting. Review original captures; distinguish automated assertions and human feel.
 - Run unit/native/optional/rendered/city-regression gates against reconciled source; publish only a new unused version through RELEASING.md; verify public JAR/checksum; activate only after published-pack compatibility and Windows install/update/rollback/resync/repair checks. Preserve saves, personal settings and other instance.
 
 No Phase 2 completion or publication is claimed by this checkpoint.
+
+## Observed evidence — December 2, 2026
+
+All results below are for their cited historical source snapshots, not the subsequent dependency/test changes. No human acceptance or physical keyboard guard is claimed by the rendered fixture.
+
+- PR head `d918e1eb04dfa85dd1509b820fbfc23b43de74bd`, tested synthetic merge `d7b1c3c3dab148f2f25e59715a76844d986023dc`: [compatibility run 46915792073](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46915792073), 249 Python tests passed, actual currently released pack server boot/tick/save/stop passed. This is not a released Phase 2 JAR.
+- [Powers run 46915792037](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46915792037): addon build/unit step passed; standard native job blocked by Minecraft asset CDN HTTP 304 before GameTests, optional absence not accepted; native city fixture executed 468 tests, 467 passed and the new mapping probe failed. City-disabled order control passed.
+- Rendered client job 143583507828 in the same run passed, with Epic Fight and WoM loaded, 2483 automated check entries and 6618 world frames. Artifact 15625362009, `result.json` and five original `phase2_*.png` framebuffer captures. All five recorded screenshot SHA-256 hashes matched the downloaded artifact bytes. The synthetic fixture used 960x540 client size, 30 FPS limit, software OpenGL, flat world and native item/armor fixtures. 64 classic, 1024 slim and 8192 slim textures installed, 1024 first and third person, actual new texture after disconnect/rejoin, invalid import preserves selection, account reset passed. Existing power, NPC combat and tournament checks also passed. No custom torso mesh or actual physical controls were verified.
+
+| Texture / view | Import ms | Frames sampled | Mean frame ms | P95 frame ms |
+|---|---:|---:|---:|---:|
+| 64 classic third person | 1.482 | 47 | 33.298 | 41.619 |
+| 1024 slim third person | 4.589 | 40 | 39.599 | 43.673 |
+| 1024 slim first person | same import | 47 | 33.691 | 42.279 |
+| 8192 slim third person | 370.739 | 31 | 35.013 | 41.653 |
+| 1024 slim after rejoin | not timed as rejoin | 47 | 33.136 | 40.668 |
+
+A single decoded 8192 RGBA texture is 268435456 bytes. These capped software-renderer measurements are diagnostic, not physical GPU benchmarks. The captured armor/weapon views are idle snapshots, not animation/clipping acceptance.
+
+### Parkour candidate byte evidence
+
+[Audit run 46916056185](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46916056185), job 143584219660, artifact 15625485763 (`phase2-parkour/dependency-evidence.json` and original native XML/logs):
+
+| Mod | Bytes | SHA-256 |
+|---|---:|---|
+| ParCool 3.4.3.3 | 1146864 | `023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db` |
+| Epic ParCool 21.0.0 | 387088 | `cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d` |
+
+Actual dedicated GameTest server booted with both candidates, executed 434 tests (433 passed, 1 failed) and shut down normally. The XML failure for `weaponmappingsremainnative` is "Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER". This occurs in both parkour and city-only runs. Changed the mapping test to call the typed Epic Fight API instead of enumerating reflective methods; verification of that fix remains pending. Candidate logs contain a dedicated-side client animation mixin warning and a missing optional Patchouli guide-book recipe. Investigate these before promotion. The audit did not perform parkour input.
+
+### Controls observed from the actual client
+
+Shared bindings needing context-aware testing: R (SLR cycle skill / Epic Fight mode), G (Dungeon legion / Society alliance / Epic lock-on / SLS menu visibility), H (Dungeon journal / Society hub / SLS free view), K (Dungeon status / Epic skill GUI), Y (arise / emote), F (offhand / SLS radial), left Alt (power exchange / Epic dodge), Space (jump / triple jump / mover), mouse buttons (vanilla / native skills / combat). Some are intentional context overlaps. The appearance key is unbound. Preserve existing user mappings; new defaults must not silently overwrite personal controls. This inventory excludes parkour, which was not loaded in the rendered run.
+
+### Recovered appearance reference
+
+Recovered the original standalone HD Skin Studio 3.1 source (continuous chest, waist, shoulder, hip and limb deformation and separate clothing geometry) and the SAO native weighted mesh renderer branch at the commit identified above. No user skin or appearance profile was committed. The browser geometry is not a native skeletal mesh and no accepted custom-body renderer has been integrated yet.

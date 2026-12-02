@@ -228,11 +228,12 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "retreat_lane", batch = "huntersgates_squad", timeoutTicks = 40)
     public static void retreatKeepsNativeCoverPositionWhileAllowingRangedPower(GameTestHelper helper) {
-        // The sixteen-block combat lane extends beyond the eight-block template's
-        // forced chunks. FULL terrain alone does not make a moved teammate visible
-        // to the native team query. Prepare the exact lane before creating actors.
+        // The dedicated template covers the unchanged sixteen-block combat lane.
+        // Native GameTest preparation now owns every lane chunk before its forty-
+        // tick clock starts. RetreatLanePreparationMixin also waits for actual
+        // entity IO; FULL terrain and entity-ticking status alone do not prove it.
         Map<Long, Boolean> originalTickets = new LinkedHashMap<>();
         helper.testInfo.addListener(new GameTestListener() {
             @Override public void testStructureLoaded(GameTestInfo info) { }
@@ -247,6 +248,9 @@ public final class NativeSocietySquadGameTests {
             }
         });
         BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+        helper.assertTrue(helper.testInfo.getStructureBounds().contains(Vec3.atCenterOf(origin.offset(1, 13, 0)))
+                        && helper.testInfo.getStructureBounds().contains(Vec3.atCenterOf(origin.offset(4, 18, 20))),
+                "Native GameTest preparation covers the complete original combat lane");
         ChunkPos first = new ChunkPos(origin.offset(1, 14, 0));
         ChunkPos last = new ChunkPos(origin.offset(4, 14, 20));
         try {
@@ -258,6 +262,8 @@ public final class NativeSocietySquadGameTests {
                 helper.getLevel().getChunk(x, z);
             }
             helper.assertTrue(originalTickets.size() <= 6, "Only the bounded combat lane receives fixture tickets");
+            helper.assertTrue(originalTickets.values().stream().allMatch(Boolean::booleanValue),
+                    "The native structure prepared every combat-lane ticket before the test clock started");
             long preparationTick = helper.getTick();
             boolean[] decisionStarted = {false};
             // Register once, before the native scheduler iterates its callbacks.

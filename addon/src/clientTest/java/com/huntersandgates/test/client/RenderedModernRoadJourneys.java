@@ -74,6 +74,7 @@ public final class RenderedModernRoadJourneys {
         void click(String label);
         void clickAction(String verb);
         void receipt(String name,Map<String,Object> value);
+        void ticketTransaction(String name,Map<String,Object> value);
     }
     private static final int CHECKPOINT_METRES=256,MAX_CHECKPOINTS=64,MAX_REQUESTS=1024;
     private static final long UI_INTERVAL=300_000_000L;
@@ -465,25 +466,37 @@ public final class RenderedModernRoadJourneys {
             LOG.info("HG_MODERN_TERMINAL_SERVER_WAIT name={} sample={} {}",name,serverSamples,terminalState(player,facility.get().terminal()));
         }
     }
-    void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted){h.waitFor(description,new NativeActionSearch(description,wanted));}
+    void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted){uiAction(description,wanted,ignored->{});}
+    void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
+        h.waitFor(description,new NativeActionSearch(description,wanted,received));
+    }
     /** Pages the real widgets and clicks the exact bound action, including duplicate visible labels. */
     private final class NativeActionSearch implements BooleanSupplier {
         final String description;final Predicate<CityTerminalNetwork.Action> wanted;
+        final Consumer<CityTerminalNetwork.Snapshot> received;
         CityTerminalNetwork.Snapshot pending;
+        CityTerminalNetwork.Action clickedAction;
         boolean reset=true,clicked;
         int pages;
-        NativeActionSearch(String description,Predicate<CityTerminalNetwork.Action> wanted){this.description=description;this.wanted=wanted;}
+        NativeActionSearch(String description,Predicate<CityTerminalNetwork.Action> wanted,Consumer<CityTerminalNetwork.Snapshot> received){
+            this.description=description;this.wanted=wanted;this.received=received;
+        }
         public boolean getAsBoolean(){
             require(mc.screen instanceof CityTerminalScreen,"Native terminal closed during "+description);var screen=(CityTerminalScreen)mc.screen;
             var snapshot=screen.snapshot();if(pending!=null){if(snapshot==pending)return false;pending=null;}
-            if(!terminalReady())return false;if(clicked)return true;if(System.nanoTime()<nextUiClick)return false;
+            if(!terminalReady())return false;
+            if(clicked){
+                LOG.info("HG_MODERN_TERMINAL_ACTION name={} verb={} target={} value={} reply={} gold={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.message(),snapshot.gold());
+                received.accept(snapshot);return true;
+            }
+            if(System.nanoTime()<nextUiClick)return false;
             if(reset&&snapshot.offset()>0){pending=snapshot;clickButton(button(screen,"Previous"));return false;}reset=false;
             List<Button> all=buttons(screen);int actionCount=all.size()-CityTerminalNetwork.Section.values().length-4;
             require(actionCount>=0,"Native terminal widget structure changed");int index=0;
             for(var row:snapshot.rows())for(var action:row.actions()){
                 if(index<actionCount&&wanted.test(action)){
                     var widget=all.get(CityTerminalNetwork.Section.values().length+index);require(widget.getMessage().getString().equals(action.label()),"Native action/widget ordering changed");
-                    pending=snapshot;clicked=true;clickButton(widget);return false;
+                    pending=snapshot;clickedAction=action;clicked=true;clickButton(widget);return false;
                 }index++;
             }
             var next=button(screen,"Next");require(next.active,"No visible native action for "+description+"; server message: "+snapshot.message());

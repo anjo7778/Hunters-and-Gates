@@ -30,6 +30,22 @@ public final class NativeTransportMtrGameTests {
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=4000)
     public static void automaticNativeDepotRunsARealTrainBetweenTwoPlatforms(GameTestHelper helper){run(helper,TransportMode.TRAIN,1_210_000);}
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void nativeVehicleSnapshotClockSurvivesTheActualUpdateAndClientCopyPath(GameTestHelper helper){
+        var simulator=MtrNativeAdapter.simulator(helper.getLevel()).orElseThrow();long before=simulator.getCurrentMillis();
+        var extra=new VehicleExtraData(new JsonReader(new org.mtr.libraries.com.google.gson.JsonObject()));
+        var vehicle=new Vehicle(extra,null,TransportMode.BOAT,simulator);
+        var encoded=Utilities.getJsonObjectFromData(new VehicleUpdate(vehicle,extra));
+        helper.assertTrue(encoded.getAsJsonObject("vehicle").get("huntersGatesNativeMillis").getAsLong()==before,"The original native vehicle snapshot carries its actual completed clock");
+        var decoded=new VehicleUpdate(new JsonReader(encoded));
+        var copy=new Vehicle(decoded.getVehicleExtraData(),null,new JsonReader(Utilities.getJsonObjectFromData(decoded.getVehicle())),new ClientData());
+        long stamp=((com.huntersandgates.transport.service.NativeVehicleClockSample)copy).huntersgates$nativeSnapshotMillis();
+        helper.assertTrue(stamp==before&&copy.getId()==vehicle.getId(),"The native network read and client copy preserve the exact original vehicle and timestamp");
+        var cursor=new com.huntersandgates.transport.service.NativeTransportClock.VehicleCursor(stamp);
+        helper.assertTrue(cursor.elapsed(stamp,8_000)==0&&cursor.elapsed(stamp+50,50)==50,"A fresh native snapshot consumes only time following its own position");
+        helper.assertTrue(simulator.getCurrentMillis()==before,"Clock observation and native serialization never advance the live simulator");
+        helper.succeed();
+    }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=4000)
     public static void nativeBoatFleetUsesActualBoatModeAndCompletesItsRoute(GameTestHelper helper){run(helper,TransportMode.BOAT,1_211_000);}
     @GameTest(template="empty",batch=BATCH,timeoutTicks=7000)

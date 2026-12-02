@@ -1,0 +1,101 @@
+{
+  "source_commit": "a8aaeb1428faa3bb6767b2390af3d62b901a3bad",
+  "source_tree": "df07ce3777ff98032528eff93aba54de4fd8aea3",
+  "fixture_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietySquadGameTests.java": "240c3de6dbb2300623c28282d6e2c9bea7d0a212f34c6c7a9546048d205aa7db",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/RetreatLanePreparationMixin.java": "a215688cbf57ec2d78933fe8889f86d1bd9110e09c056f5b7797be7aa6b1ea2e",
+    "addon/src/gameTest/resources/data/huntersgates/structure/retreat_lane.nbt": "3a319410442d625ecbcf0fb54bafda287d315f6b12ed1077437f34fd777dc015",
+    "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json": "fc9801df1ef238c2546fd2aef6ae862dc48435541c76ef4a7c03ef6b7c58b84c"
+  },
+  "template_check": {
+    "size": [
+      8,
+      20,
+      24
+    ],
+    "chunk_alignments": 256,
+    "maximum_template_chunks": 6,
+    "maximum_lane_chunks": 6,
+    "original_nbt_unchanged_except_size": true
+  },
+  "focused": {
+    "native_cases": 12,
+    "failures": 0,
+    "java_tests": 367,
+    "java_failures": 0,
+    "client_compile": "passed",
+    "native_xml_sha256": "a353c79cccebc60e9216b9a70f36b8cd800d062a206f903fef37057a244eb3f8",
+    "preparation_markers": [
+      "HG_RETREAT_NATIVE_PREPARATION chunks=2 loaded=0 ticking=false ready=false checks=1 waitedMillis=0",
+      "HG_RETREAT_NATIVE_PREPARATION chunks=2 loaded=2 ticking=true ready=true checks=24 waitedMillis=459",
+      "HG_RETREAT_PREPARED chunks=2 waitedTicks=0",
+      "HG_RETREAT_BEFORE origin=BlockPos{x=3418903, y=-60, z=-2798351} tick=45 hunter=(3418905.5, -46.0, -2798349.5) cover=(3418905.5, -46.0, -2798341.5) target=(3418905.5, -46.0, -2798333.5) coverVisible=true hunterLoaded=true coverLoaded=true hunterTicking=true coverTicking=true health=16.084904/80.424515 coverHealth=92.16757/92.16757 sameGroup=true intent= destination=(0.0, 0.0, 0.0) lastCommand=0 nextThink=0 intentUntil=0",
+      "HG_RETREAT_AFTER origin=BlockPos{x=3418903, y=-60, z=-2798351} tick=45 hunter=(3418905.5, -46.0, -2798349.5) cover=(3418905.5, -46.0, -2798341.5) target=(3418905.5, -46.0, -2798333.5) coverVisible=true hunterLoaded=true coverLoaded=true hunterTicking=true coverTicking=true health=16.084904/80.424515 coverHealth=92.16757/92.16757 sameGroup=true intent=RETREAT destination=(3418906.9, -46.0, -2798344.7) lastCommand=45 nextThink=67 intentUntil=74"
+    ]
+  },
+  "full_native": {
+    "native_cases": 559,
+    "failures": 0,
+    "required_cases_passed": 559,
+    "gradle_duration_seconds": 390,
+    "native_xml_sha256": "ad3fee3f4bc4a82a5ad36c7bb46bd4ff3d0b1bf8e6a24f81581d8a45a3e8ebe4",
+    "preparation_markers": [
+      "HG_RETREAT_NATIVE_PREPARATION chunks=2 loaded=1 ticking=false ready=false checks=1 waitedMillis=0",
+      "HG_RETREAT_NATIVE_PREPARATION chunks=2 loaded=2 ticking=true ready=true checks=61 waitedMillis=121",
+      "HG_RETREAT_PREPARED chunks=2 waitedTicks=0",
+      "HG_RETREAT_BEFORE origin=BlockPos{x=1620132, y=-60, z=13269686} tick=17217 hunter=(1620134.5, -46.0, 1.32696875E7) cover=(1620134.5, -46.0, 1.32696955E7) target=(1620134.5, -46.0, 1.32697035E7) coverVisible=true hunterLoaded=true coverLoaded=true hunterTicking=true coverTicking=true health=17.234903/86.174515 coverHealth=86.174515/86.174515 sameGroup=true intent= destination=(0.0, 0.0, 0.0) lastCommand=0 nextThink=0 intentUntil=0",
+      "HG_RETREAT_AFTER origin=BlockPos{x=1620132, y=-60, z=13269686} tick=17217 hunter=(1620134.5, -46.0, 1.32696875E7) cover=(1620134.5, -46.0, 1.32696955E7) target=(1620134.5, -46.0, 1.32697035E7) coverVisible=true hunterLoaded=true coverLoaded=true hunterTicking=true coverTicking=true health=17.234903/86.174515 coverHealth=86.174515/86.174515 sameGroup=true intent=RETREAT destination=(1620135.9, -46.0, 1.32696923E7) lastCommand=17217 nextThink=17239 intentUntil=17246"
+    ]
+  },
+  "schema": 1,
+  "scope": "Native retreat fixture preparation only. This exact source predates the separate ferry clock repair and does not establish final rendered or release acceptance.",
+  "prior_failure": {
+    "workflow_run": 46831511279,
+    "job": 143289469100,
+    "workflow_head_sha": "eeb523da0e06df2914b4a4a32ac2a83f8225ca80",
+    "artifact_source_commit": "f601ecdf0e4111867f8b7067bc6a93b8691e3fbc",
+    "artifact_id": 15581255583,
+    "artifact_sha256": "65c6d45311cf6ceb683cdcb98932aa981b53c0693bc25c7398679749f734e3ba",
+    "native_cases": 559,
+    "failures": 1,
+    "failed_method": "retreatkeepsnativecoverpositionwhileallowingrangedpower",
+    "test_wall_seconds": 0.092,
+    "failure": "Native combat lane entity loading/ticking was not ready before actors: 2/4",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46831511279/job/143289469100"
+  },
+  "preparation": {
+    "template": "huntersgates:retreat_lane",
+    "native_placement_warmup_ticks_unchanged": 20,
+    "original_test_timeout_ticks_unchanged": 40,
+    "original_in_test_readiness_safeguard_ticks_unchanged": 30,
+    "pre_test_stall_guard_wall_seconds": 30,
+    "native_predicate_preserved": true,
+    "actual_entity_io_required": true,
+    "native_preparation_ticket_ownership_asserted": true,
+    "failure_notification": "fail marks done and invokes the same native testFailed listeners once; returning false skips the native execution/notification block and subsequent ticks skip done tests"
+  },
+  "original_decision_and_assertion_method_unchanged_sha256": "3056c803963a436ceda4221c53d1a107f14150dbc2aecc73c226ef7b58ade39a",
+  "commands": {
+    "common": "Gradle 9.2.1 --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx768m -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true; Temurin JDK21.0.13.1+2; Minecraft heap1536MiB; ActiveProcessorCount2",
+    "focused": "test compileClientTestJava runGameTestServer with exact12 NativeSocietySquadGameTests method names as gameTestFilter",
+    "full": "--offline runGameTestServer with no gameTestFilter"
+  },
+  "artifacts": {
+    "phase4-native-retreat-preparation-focused.xml": {
+      "bytes": 1528,
+      "sha256": "a353c79cccebc60e9216b9a70f36b8cd800d062a206f903fef37057a244eb3f8"
+    },
+    "phase4-native-retreat-preparation-full.xml": {
+      "bytes": 64436,
+      "sha256": "ad3fee3f4bc4a82a5ad36c7bb46bd4ff3d0b1bf8e6a24f81581d8a45a3e8ebe4"
+    },
+    "phase4-native-retreat-preparation-focused.log.gz": {
+      "bytes": 11796,
+      "sha256": "b4f25fa22366089360ec48f0b755141180aeba0c7184c20856ae355b9f7920f8"
+    },
+    "phase4-native-retreat-preparation-full.log.gz": {
+      "bytes": 32126,
+      "sha256": "f8027879126087cd82cdc9bf060813b653817feee2e52003a794dd07a2d74f29"
+    }
+  }
+}

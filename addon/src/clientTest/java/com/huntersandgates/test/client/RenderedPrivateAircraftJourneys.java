@@ -111,8 +111,11 @@ public final class RenderedPrivateAircraftJourneys {
         h.serverAction("select an actual generated "+entry.kind,p->{
             require(activeFlight==null&&!p.isPassenger(),"Cannot move an active pilot to another facility");
             entry.owner=p.getUUID();var life=CityLifeService.state(p.server);
+            // City services register a property only after ordinary endpoint
+            // construction. An undiscovered admitted site is still eligible
+            // for this fixture's bounded exploration; an owned site is not.
             entry.facility=InfrastructureServer.planFor(p.serverLevel()).orElseThrow().facilities().stream()
-                    .filter(f->f.kind()==entry.kind&&(entry.kind==FacilityKind.AIRPORT||life.property(f.id())!=null&&life.property(f.id()).listed()))
+                    .filter(f->f.kind()==entry.kind&&(entry.kind==FacilityKind.AIRPORT||life.property(f.id())==null||life.property(f.id()).listed()))
                     .sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).findFirst().orElseThrow(()->new IllegalStateException("No actual purchasable "+entry.kind));
             require(exploration.isEmpty(),"Prior air endpoint exploration remains unfinished");var box=entry.facility.footprint();
             for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)exploration.add(new ChunkPos(x,z));
@@ -121,7 +124,11 @@ public final class RenderedPrivateAircraftJourneys {
             require(activeFlight==null,"A private flight cannot preload route chunks");var next=exploration.poll();if(next==null)return true;
             require(++endpointRequests<=MAX_ENDPOINT_CHUNKS,"Air endpoint exploration exceeded its bound");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
         });
-        h.serverAwait("verify completed native "+entry.kind,p->InfrastructureServer.isReady(p.serverLevel(),entry.facility.id()));
+        h.serverAwait("verify completed native "+entry.kind,p->{
+            if(!InfrastructureServer.isReady(p.serverLevel(),entry.facility.id()))return false;
+            var property=CityLifeService.state(p.server).property(entry.facility.id());
+            return property!=null&&(entry.kind==FacilityKind.AIRPORT||property.listed());
+        });
         if(entry.kind!=FacilityKind.AIRPORT){
             terminal.openTerminal(()->entry.facility,CityTerminalNetwork.Section.PROPERTY,entry.name+" property");
             h.serverAction("record the actual "+entry.kind+" asking price",p->{

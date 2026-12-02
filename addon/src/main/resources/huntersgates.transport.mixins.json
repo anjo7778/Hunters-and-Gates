@@ -8,6 +8,7 @@
     "MtrMainAccessor",
     "MtrSimulatorsAccessor",
     "MtrServerClockMixin",
+    "MtrVehicleSnapshotClockMixin",
     "MtrPassengerPacketMixin",
     "MtrTrainDepartureMixin"
   ],
@@ -15,6 +16,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "MtrClientClockMixin",
+    "MtrClientVehicleClockMixin",
     "MtrClientRidingAccessor"
   ]
 }

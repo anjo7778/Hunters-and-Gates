@@ -30,6 +30,8 @@ The upstream autopilot then failed real vehicle trials. After 579 native entity 
 
 MTR's public `Simulator.tick()` catches up wall time even with threaded simulation disabled. This would advance fleets after a closed-world gap. The exact-version `MtrServerClockMixin` instead invokes the existing native `tick(long)` quantum once with 50 milliseconds for each Minecraft server tick. The same native simulator, pathfinder, timetable and save remain authoritative. Threaded simulation and the web listener are disabled before MTR's server-start event. The clock behavior has its own native test.
 
+The rendered return-ferry gate later exposed client wall-time prediction continuing through a long server stall. The modern native owner now supplies read-only completed-clock samples, and the original client renderer consumes only that time plus one native quantum of interpolation. Native vehicle snapshots carry their exact time so blocked client frames cannot simulate a newly received position twice. Connection/session ownership, unmodified worlds, snapshot ordering, focused regressions and actual-render proof are documented in [PHASE4_NATIVE_CLIENT_CLOCK.md](PHASE4_NATIVE_CLIENT_CLOCK.md).
+
 ## Alternatives evaluated
 
 | Alternative exact jar | Verified metadata | Decision |

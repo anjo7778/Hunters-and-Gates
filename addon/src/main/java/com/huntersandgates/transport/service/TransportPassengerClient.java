@@ -12,6 +12,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 public final class TransportPassengerClient {
     private TransportPassengerClient(){}
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){
+        if(ModList.get().isLoaded("mtr"))TransportNativeClockNetwork.receiver(NativeTransportClientClock::receive);
         if(ModList.get().isLoaded("mtr"))TransportPassengerNetwork.receiver(id->{
             if(org.mtr.client.VehicleRidingMovement.isRiding(id)){
                 MtrClientRidingAccessor.huntersgates$stopRiding();

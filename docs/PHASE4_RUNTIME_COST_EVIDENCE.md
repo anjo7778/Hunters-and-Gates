@@ -22,6 +22,34 @@ run and the scope above. They do not establish acceptance for a later source
 commit or a full maximum-world startup. Final evidence must retain the exact
 run's JSON, source identity and runtime settings.
 
+The later exact-source [eeb523 CI checkpoint](evidence/phase4-ci-eeb523/checkpoint.json)
+retains the original native planning log lines and independently checked modern
+comparison records. Its full-profile observations are:
+
+| Actual measured operation | Work observed | Elapsed observation |
+|---|---|---|
+| Default synthetic admission: 8 countries, side 4,096, 3 regionals | 32 admitted cities, 976 facilities, 5,681 physical vertices, 5,745 spans; 203 sampled coordinates / 406 native height calls | 0.960 seconds native sampling; 3.510 seconds complete plan |
+| Maximum synthetic admission: 32 countries, side 65,536, 8 regionals | 288 admitted cities, 8,064 facilities, 111,307 vertices, 111,794 spans; 2,015 coordinates / 4,030 height calls | 9.427 seconds native sampling; 96.678 seconds complete plan |
+| Detached native terrain calibration | 1,000 coordinates / 2,000 actual native height calls, unchanged loaded-chunk count | 4.962 seconds |
+| Independent modern order seed 24 | Two fresh worlds; all 225 selected full-height chunks identical | Slowest individual FULL request: 84.144 seconds forward / 75.002 seconds reverse |
+| Independent modern order seed 29 | Two fresh worlds; all 238 selected full-height chunks identical | Slowest individual FULL request: 59.619 seconds forward / 47.097 seconds reverse |
+
+The separate Society-absence maximum plan measured 8.181 seconds of native
+sampling and 93.084 seconds total. These times belong to those specific CI runs;
+the maximum planning case does not populate or render 288 real cities. The
+independent normal-noise worlds demonstrate substantial cold-generation stalls,
+so passing deterministic construction is not a smooth-frame-rate claim. Their
+snapshot accounting records native NBT size estimates, not a measured heap
+allocation: seed 24 captures 6,952 original terrain views / 214,573,088 estimated
+attachment bytes per direction; seed 29 captures 7,537 / 239,674,842 forward and
+7,429 / 236,542,364 reverse. All required target hashes still match, and each
+completed scan has zero retained feature claims/tickets.
+
+Final modern native CI also retains the original `terrain-cost.json` and
+`coarse-survey-cost.json` from both profiles alongside its exact-source XML.
+The complete rendered journey/reopen distribution must come from its own
+successful final report; none is inferred from this planning checkpoint.
+
 ## Actual server and transportation observations
 
 `ModernRuntimeCostProbe` adds observations to the disposable `clientTest`

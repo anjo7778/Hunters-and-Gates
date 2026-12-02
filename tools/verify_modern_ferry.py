@@ -10,6 +10,7 @@ import re
 
 import verify_modern_smoke as foundation
 import verify_native_timetable
+import verify_native_clock_pause
 from verify_modern_journeys import fare, number, samples, uuid
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, finite_vector, integer, mapping, require
 
@@ -90,6 +91,9 @@ def validate(result, source, seed, countries=2, size=1024, regionals=1):
         boarding = integer(leg.get("start_tick"), start, finish, "Native ferry boarding")
         verify_native_timetable.validate(leg.get("native_wait"), leg, start, fleet)
         integer(leg.get("arrival_tick"), boarding + 1, finish, "Native ferry alighting")
+        if "native_clock_pause_probe" in leg:
+            require(name == "return_ferry", "The optional native clock pause belongs to the return ferry.")
+            verify_native_clock_pause.validate(leg["native_clock_pause_probe"], leg, ticket)
         number(leg.get("travelled_metres"), 8, 32768, "Observed ferry movement")
         door = mapping(leg.get("door"), "Native open ferry door")
         require(door.get("native_platform_validation") is True and door.get("native_model") == leg["native_model"],

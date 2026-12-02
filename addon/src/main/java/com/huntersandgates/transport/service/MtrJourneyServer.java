@@ -29,6 +29,10 @@ public final class MtrJourneyServer {
         if(RailInfrastructureServer.planFor(level).isEmpty())return;
         var state=TransportService.state(level.getServer());if(state==null)return;
         var simulator=MtrNativeAdapter.simulator(level).orElse(null);if(simulator==null)return;
+        // The native simulator remains the clock owner. Publish its last completed
+        // quantum, even when no vehicle data changed, so clients stop predicting
+        // after one quantum if the Minecraft server stalls.
+        TransportNativeClockNetwork.publish(level,simulator.getCurrentMillis());
         var plan=RailInfrastructureServer.planFor(level).orElseThrow();long cycle=TransportService.clock(level.getServer());
         Map<Long,Vehicle> vehicles=level.getGameTime()%10==0?fleet(simulator,plan):FLEET_CACHE.getOrDefault(level,Map.of());
         FLEET_CACHE.put(level,vehicles);long before=state.changes();
@@ -83,6 +87,6 @@ public final class MtrJourneyServer {
         return id;
     }
     static long nativeVehicleId(String reference){try{return Long.parseLong(reference.substring(reference.lastIndexOf('/')+1));}catch(RuntimeException invalid){return 0;}}
-    public static void stopped(net.minecraft.server.MinecraftServer server){FLEET_CACHE.keySet().removeIf(level->{if(level.getServer()!=server)return false;MtrNpcPassengers.stopped(level);return true;});}
+    public static void stopped(net.minecraft.server.MinecraftServer server){TransportNativeClockNetwork.stopped(server);FLEET_CACHE.keySet().removeIf(level->{if(level.getServer()!=server)return false;MtrNpcPassengers.stopped(level);return true;});}
     private static TransportService.TripResult fail(String message){return new TransportService.TripResult(false,message,null);}
 }

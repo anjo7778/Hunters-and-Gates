@@ -1,4 +1,66 @@
-# Phase 5 — release handoff and delivery guide
+# Phase 4 — finish acceptance, publication and activation
+
+The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
+on 2026-12-02. Continue through publication and separate Test Studio activation.
+The prior Phase 5 release history below remains valid and must be preserved.
+
+## Current Phase 4 checkpoint
+
+Canonical candidate: `feature/phase4-final-acceptance`,
+[PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52). Latest tested head
+is `eeb523da0e06df2914b4a4a32ac2a83f8225ca80`, tree
+`e606be19086f3973cb01b42d3f052697aa5a0979`. The older PR #38 contains the
+preceding bus fix and replay history; PR #52 continues it. Main at this
+checkpoint is `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`. Preserve its merged UI,
+Monster Society and Phase 5 changes. Source version is **0.6.0-alpha.1**; the
+active root manifest/lock still select **0.5.0-alpha.5 / schema 2**.
+
+[Exact CI checkpoint](docs/evidence/phase4-ci-eeb523/checkpoint.json): 367 unit,
+481 ordinary native, 310 ordinary Society-absence, 559 modern native, 375 modern
+Society-absence and 522 city native tests pass in the push run. Ordinary rendered
+acceptance passes 2,462 checks/309 original PNGs; city rendering passes 58/5.
+Independent modern seeds 24/29 pass all 225/238 full-height target chunks with
+zero differences. City seeds 3/23 and the disabled control also pass CI. These
+are source-specific checkpoints, not permission to omit final-source gates.
+
+The equal-tree PR checkout `f601ecdf0e4111867f8b7067bc6a93b8691e3fbc` passed the
+complete coastal return and save/reopen: 174 checks, nine original PNGs, two
+paid native tickets. Artifact `15580788728`, SHA-256
+`fe90bb472264be129c9fef9d6f71a8f8b4352b285352678fb51f12502a474dfd`.
+The following separate failures remain open and recorded:
+
+1. Both normal replays completed bus, border taxi and all six road models, then
+   failed the international-train purchase check. The old fixture counted all
+   actors' new trips and omitted the actual count/reply. Correct current-player
+   transaction observation and retain the authenticated response; do not invent
+   a measured historical cause. Complete every later train/metro/flight/charter,
+   private plane/helicopter and common save/reopen step in the new replay.
+2. Push coastal return failed passenger/vehicle continuity after a 23.606-second
+   server stall. Pinned native bytecode shows the client renderer advances its
+   simulation from wall time while the existing server adapter uses 50 ms per
+   Minecraft tick. Synchronize the native clock without replacing vehicle
+   physics, moving the passenger artificially or relaxing evidence thresholds.
+3. PR full native failed one of 559 cases: retreat-lane entity readiness 2/4
+   during accelerated fixture setup. Native combat assertions never started.
+   Correct bounded native preparation and retain all actual AI assertions.
+
+After reviewed fixes and all source gates pass, merge PR #52 and create
+`release/huntersgates-v0.6.0-alpha.1` at reviewed main. The existing publication
+workflow requires all native, rendered and independent-generation gates. Verify
+the published JAR's exact emitted pin, hash, size, source, tag and sole mod ID;
+do not activate a CI JAR or guessed placeholder.
+
+Then complete the inactive `docs/release-candidates/0.6.0-alpha.1/` definitions
+and promote schema 3 in a separate activation PR. Require actual installed-pack
+server compatibility and Windows alpha.5-to-new-pack upgrade/rollback/resync/
+missing-addon repair before merging. There are twelve managed artifacts: nine
+CurseForge, two reviewed external runtimes and the addon. Studio 0.5.2 is already
+published and verified; no extra Studio release is expected. Update the final
+acceptance, roadmap and user guides to actual results, including cold-generation
+latency and benchmark limits. A published pack pin does not establish that the
+user has synchronized a local installation.
+
+## Prior Phase 5 — release handoff and delivery guide
 
 ## Completed implementation and publication
 

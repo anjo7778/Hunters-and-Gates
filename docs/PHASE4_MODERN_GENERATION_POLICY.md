@@ -20,8 +20,14 @@ the policy checkpoint. It is **not a completed Phase 4 acceptance claim**.
   focused run passed five of five selected native cases; it was not the full
   native acceptance suite.
 - Fresh, independent forward/reverse modern worlds for **both seeds 24 and 29**
-  are **pending**. Their original full-height block comparison must pass on the
-  final source before this policy is accepted.
+  pass at source `eeb523da0e06df2914b4a4a32ac2a83f8225ca80`. The original
+  full-height comparisons and exact artifact hashes are retained in the
+  [CI checkpoint](evidence/phase4-ci-eeb523/checkpoint.json). Seed 24 matches
+  all 225 target chunks / 22,118,400 blocks per world; seed 29 matches all
+  238 / 23,396,352. Both have zero differences, preserve native feature
+  execution, release their work/tickets and close normally. Their validators
+  were rerun against the authenticated original archives. The final combined
+  source must still pass its own required workflow before release.
 - Focused run 14 passed both actual native light-input regressions, the
   schema-1/2/3 activation roundtrip, all three baseline cases, and the selected
   taxi/ferry cases: **8 of 8 native tests**. The real shared-light fixture

@@ -115,7 +115,10 @@ are cleaned up; pre-existing effects resume with elapsed duration deducted.
 
 ## Disasters, recovery and reconstruction
 
-The connected autonomous producer is the native gate-break lifecycle. Existing
+The connected autonomous producers are the native gate-break lifecycle,
+observed native ordinary-fire ticks, and actual native road-vehicle collision
+transitions. The latter two retain their separate presence, motion, ownership,
+funding and protected-property checks. Existing
 workers and affected residents receive real emergency trips; poverty does not
 block the zero-fare rescue service. Medical workers attend the hospital, other
 responders attend the shelter, injured residents use the medical destination,
@@ -131,11 +134,17 @@ payment. It excludes private/leased properties, inventories, fluids and changed
 replacement blocks. A living/collidable occupant postpones a block repair rather
 than permanently abandoning it. Loose drops remain intact.
 
-The exact native deadline, break, red-gate and escaped-threat implementation,
-including unverified mistaken-rank/double-dungeon cases, is recorded in
-[the ecology audit](PHASE4_GATE_ECOLOGY_NATIVE_AUDIT.md). Domain enum entries for
-fire and traffic accidents are not evidence of automatic fire suppression or
-complete accident/towing gameplay.
+The exact native deadline, break, red-gate and escaped-threat implementation is
+recorded in [the ecology audit](PHASE4_GATE_ECOLOGY_NATIVE_AUDIT.md). The
+persisted mistaken public assessment keeps native rank, payment and entry
+authoritative. The original hidden double dungeon uses two real native combat
+chambers and requires both bosses; its passage opens after the first actual boss
+death without a puzzle or duplicate completion owner. Native fire response
+requires an existing present firefighter and finite payment. Road recovery
+preserves actual passengers, refunds, native cargo and other closures, and
+returns freight only at the matching real garage after the paid recovery.
+The full native checkpoint below executed these behaviors; rendered journey
+acceptance remains a separate gate.
 
 ## Native Hunter travel
 
@@ -182,15 +191,19 @@ rejects a second claim after reload.
 completed deed transactions, physical entry/revocation/exit, actual practice
 targets/no loot, player groceries/stock/medical care, exact native freight,
 civilian view identity, emergency employee/evacuee trips and overlapping closures.
-The latest completed attempt-6 run passed **11 of the then-current 12** city-life
-cases, including discovered-boss containment and native laboratory casts. The
-remaining reconstruction assertion revealed the loose-drop/cursor issue described
-above; its fix and strengthened occupant/item regression await the next run.
+The full source-specific [CI checkpoint](evidence/phase4-ci-eeb523/checkpoint.json)
+at `eeb523da0e06df2914b4a4a32ac2a83f8225ca80` passes all 559 native tests with
+the city and transport engines, and all 375 in the separate Society-absence
+profile. Its retained original XML includes the corrected explosion
+reconstruction/occupant/item case, actual fire response, mistaken assessment,
+two-boss encounter, road collision, public-bus rescue and exact freight recovery.
+The old attempt-6 reconstruction failure is historical, not the current result.
 
-Additional next-run evidence is in `NativeTransportHunterCityTravelGameTests` (actual native
-walking/boarding/checkpoint/rematerialization/final approach and native combat
-timer) and the new existing-civilian bus-boarding regression. Pure city state tests
-also exercise conserved accounts and strict saved identity. These fixtures do
-not establish natural generation, all seed distributions, complete rendered
-transport, or performance for every configured country. Those remain the shared
-Phase 4 acceptance lanes.
+`NativeTransportHunterCityTravelGameTests` also executes actual native
+walking/boarding/checkpoint/rematerialization/final approach and combat timing;
+`NativeTransportCityLifeGameTests` keeps the existing civilian's real body through
+bus boarding and reload. Pure city state tests additionally exercise conserved
+accounts and strict saved identity. Native fixtures do not establish all natural
+seed distributions, complete rendered transport, or maximum populated-world
+performance. Those retain their separate shared Phase 4 acceptance gates, and
+the final integrated source must pass the complete workflow again.

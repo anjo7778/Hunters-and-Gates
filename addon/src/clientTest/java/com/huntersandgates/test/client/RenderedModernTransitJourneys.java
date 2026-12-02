@@ -60,6 +60,7 @@ public final class RenderedModernTransitJourneys {
         final boolean charter;
         volatile InfrastructurePlan.Facility origin,destination;
         volatile UUID ticket;
+        volatile CityTerminalNetwork.Snapshot ticketReply;
         volatile long charterAircraft;
         List<Route> routes=List.of();
         List<Leg> legs=List.of();
@@ -83,6 +84,7 @@ public final class RenderedModernTransitJourneys {
         volatile Vec3 clientExitPosition;
         volatile long clientExitTick;
         Map<String,Object> alighting=Map.of();
+        Map<String,Object> clockPause=Map.of();
         boolean arrived;
         Vec3 previous;
         long startTick,lastTick,endTick;
@@ -140,10 +142,25 @@ public final class RenderedModernTransitJourneys {
         h.serverAction("record "+ride.name+" native wallet and existing tickets",p->{
             ride.before=PlayerGuildFunds.balance(p);ride.ticketsBefore=TransportService.state(p.server).trips().stream().map(Trip::id).collect(java.util.stream.Collectors.toSet());
         });
-        ui.uiAction("buy actual "+ride.name+" ticket",a->a.verb().equals(ride.charter?"charter_buy":"ticket")&&a.target().equals(ride.destination.id()));
+        ui.uiAction("buy actual "+ride.name+" ticket",a->a.verb().equals(ride.charter?"charter_buy":"ticket")&&a.target().equals(ride.destination.id())
+                &&(ride.charter||a.value().startsWith(ride.filter+":")),reply->ride.ticketReply=reply);
         h.serverAction("verify one paid "+ride.name+" ticket",p->{
-            var state=TransportService.state(p.server);var bought=state.trips().stream().filter(t->!ride.ticketsBefore.contains(t.id())).toList();
-            require(bought.size()==1,"Native terminal did not create exactly one passenger ticket");Trip trip=bought.getFirst();
+            var state=TransportService.state(p.server);var actor=new Actor(ActorKind.PLAYER,p.getUUID());
+            var created=state.trips().stream().filter(t->!ride.ticketsBefore.contains(t.id())).toList();
+            // The city keeps serving other travelers while this real client
+            // pages and buys. The transaction belongs to this exact player.
+            var bought=created.stream().filter(t->t.actor().equals(actor)).toList();
+            var others=created.stream().filter(t->!t.actor().equals(actor)).toList();
+            Map<String,Object> transaction=new LinkedHashMap<>();transaction.put("player",p.getUUID().toString());
+            transaction.put("origin",ride.origin.id());transaction.put("destination",ride.destination.id());transaction.put("mode",ride.filter);
+            transaction.put("server_message",ride.ticketReply.message());transaction.put("client_gold",ride.ticketReply.gold());
+            transaction.put("gold_before",ride.before);transaction.put("gold_after",PlayerGuildFunds.balance(p));
+            transaction.put("new_player_tickets",bought.stream().map(t->t.id().toString()).toList());
+            transaction.put("other_actor_ticket_count",others.size());
+            transaction.put("other_actor_tickets",others.stream().limit(16).map(t->Map.of("ticket",t.id().toString(),"actor_kind",t.actor().kind().name(),"actor",t.actor().id().toString())).toList());
+            h.ticketTransaction(ride.name,Map.copyOf(transaction));LOG.info("Native ticket transaction {} {}",ride.name,new com.google.gson.Gson().toJson(transaction));
+            require(ride.ticketReply.message().startsWith(ride.charter?"Aircraft chartered for ":"Ticket reserved for "),"Native terminal rejected the passenger purchase: "+ride.ticketReply.message());
+            require(bought.size()==1,"Native terminal created "+bought.size()+" current-player passenger tickets; server message: "+ride.ticketReply.message());Trip trip=bought.getFirst();
             require(trip.actor().equals(new Actor(ActorKind.PLAYER,p.getUUID()))&&trip.origin().equals(ride.origin.id())
                     &&trip.destination().equals(ride.destination.id())&&trip.routes().size()==ride.expectedLegs,"Native ticket does not match the purchased itinerary");
             require(trip.routes().stream().allMatch(id->state.route(id)!=null&&ride.modes.contains(state.route(id).mode())),"The ticket contains an unselected transport mode");
@@ -192,6 +209,14 @@ public final class RenderedModernTransitJourneys {
         h.capture(ride.name+"_leg"+(index+1)+"_boarded",false,()->nativeScene(ride.legs.get(index)));
         h.serverAwait("observe continuous native movement for "+name,p->observe(p,ride,index,8));
         h.capture(ride.name+"_leg"+(index+1)+"_moving",false,()->nativeScene(ride.legs.get(index)));
+        if(ride==returnFerry&&Boolean.getBoolean("huntersgates.nativeClockPauseProbe")){
+            NativeClockPauseProbe[] probe={null};
+            h.action("start the optional native ferry server pause",()->probe[0]=new NativeClockPauseProbe(mc,ride.ticket,ride.legs.get(index).vehicle));
+            h.waitFor("native ferry prediction stays with the paused original vehicle",()->{
+                if(!probe[0].complete())return false;
+                ride.legs.get(index).clockPause=probe[0].receipt();return true;
+            });
+        }
         for(int i=1;i<=MAX_CHECKPOINTS;i++){
             final int distance=i*CHECKPOINT_METRES;
             h.serverAwait(name+" native movement checkpoint "+distance+"m",p->observe(p,ride,index,distance));
@@ -390,7 +415,17 @@ public final class RenderedModernTransitJourneys {
         require(vehicle!=null&&simulator.isRiding(p.getUUID(),leg.vehicle),"Passenger lost its original native fleet identity");
         var head=vehicle.getHeadPositionAndTiltAngle().position();
         double allowance=Math.max(48,vehicle.vehicleExtraData.getTotalVehicleLength()+32);
-        require(p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z()))<=allowance*allowance,"Passenger position diverged from the actual native vehicle");
+        double separation=p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z()));
+        if(separation>allowance*allowance){
+            Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("leg",index+1);
+            facts.put("native_vehicle",Long.toString(leg.vehicle));facts.put("server_tick",now);facts.put("native_millis",simulator.getCurrentMillis());
+            facts.put("server_position",point(p.position()));facts.put("native_head",List.of(head.x(),head.y(),head.z()));
+            facts.put("distance_squared",separation);facts.put("allowed_distance",allowance);facts.put("previous_position",point(leg.previous));
+            facts.put("previous_tick",leg.lastTick);facts.put("travelled_metres",leg.travelled);facts.put("samples",List.copyOf(leg.samples));
+            facts.put("ticket",ride.ticket.toString());facts.put("ticket_vehicle",trip.vehicle().toString());
+            h.receipt(ride.name+"_continuity_failure",Map.copyOf(facts));LOG.error("Native passenger continuity diagnostic {}",new com.google.gson.Gson().toJson(facts));
+        }
+        require(separation<=allowance*allowance,"Passenger position diverged from the actual native vehicle");
         double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
         require(distance<=8+12*elapsed,"Native journey contains an unexplained position jump");
         leg.travelled+=distance;leg.maxStep=Math.max(leg.maxStep,distance);leg.maxAltitude=Math.max(leg.maxAltitude,p.getY());
@@ -408,6 +443,7 @@ public final class RenderedModernTransitJourneys {
         result.put("legs",ride.legs.stream().map(l->{Map<String,Object> values=new LinkedHashMap<>();values.put("mode",l.route.mode().name());values.put("origin",l.origin.id());values.put("destination",l.destination.id());
             values.put("native_vehicle",Long.toString(l.vehicle));values.put("native_model",l.nativeModel);values.put("door",l.door);values.put("alighting",l.alighting);values.put("start_tick",l.startTick);values.put("arrival_tick",l.endTick);
             if(!l.nativeWait.isEmpty())values.put("native_wait",l.nativeWait);
+            if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);
         result.put("boarding","Ordinary player movement through real rendered native doors; native platform predicate required");

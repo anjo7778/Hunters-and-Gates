@@ -87,6 +87,7 @@ public final class RenderedModernWorldSmoke {
     private final Map<String,Object> screenshots=new LinkedHashMap<>();
     private Map<String,Object> captureDiagnostic=Map.of();
     private final Map<String,Object> journeyEvidence=new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<String,Object> ticketTransactions=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Object> nativeWaitEvidence=new java.util.concurrent.ConcurrentHashMap<>();
     private final List<Map<String,Object>> memorySamples=new ArrayList<>();
     private long memorySampleAt;
@@ -156,6 +157,9 @@ public final class RenderedModernWorldSmoke {
             public void click(String label){RenderedModernWorldSmoke.this.click(label);}
             public void clickAction(String verb){RenderedModernWorldSmoke.this.clickAction(verb);}
             public void receipt(String name,Map<String,Object> values){RenderedModernWorldSmoke.this.receipt(name,values);}
+            public void ticketTransaction(String name,Map<String,Object> values){
+                check(ticketTransactions.putIfAbsent(name,Map.copyOf(values))==null,"Duplicate ticket transaction evidence: "+name);
+            }
         };
         roadJourneys=new RenderedModernRoadJourneys(journeyHarness);
         transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys);
@@ -543,6 +547,8 @@ public final class RenderedModernWorldSmoke {
     private void report(String status,String error){try{
         Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
+        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
+        if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);

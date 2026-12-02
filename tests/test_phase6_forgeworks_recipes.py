@@ -13,7 +13,17 @@ class ForgeworksRecipePilotTests(unittest.TestCase):
             m=row["manufacturing"];route=routes[row["id"]]
             fallback=load_recipe(m["fallback"])
             self.assertEqual(fallback["neoforge:conditions"],[{"type":"neoforge:not","value":{"type":"neoforge:mod_loaded","modid":"slrforge"}}])
-            self.assertEqual(Counter(route["raw_inputs"]),Counter([m["metal"]]*m["metal_count"]+m["catalysts"]+[m["native_handle"]]))
+            expected_raw=Counter([m["metal"]]*m["metal_count"]+m["catalysts"]+[m["native_handle"]])
+            if m.get("ranked_crystal"):
+                catalyst=m["ranked_crystal"]
+                self.assertEqual(catalyst,"huntersgates:mana_crystal_"+row["grade"].lower())
+                crystal=routes[catalyst]
+                self.assertTrue(m["crystal_refinement_included"])
+                self.assertEqual(route["stages"][0],crystal["recipe"])
+                expected_raw.subtract([catalyst])
+                expected_raw.update(crystal["raw_inputs"])
+                self.assertCountEqual(m["raw_inputs"],route["raw_inputs"])
+            self.assertEqual(Counter(route["raw_inputs"]),+expected_raw)
             self.assertEqual(expand_route(route,stages),(m["mana"],m["time_ticks"]))
             self.assertEqual(stages[route["recipe"]]["inputs"],m["assembly_inputs"])
             self.assertEqual(load_recipe(route["recipe"])["result"],fallback["result"])

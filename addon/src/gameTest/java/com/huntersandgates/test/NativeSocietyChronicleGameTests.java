@@ -271,6 +271,39 @@ public final class NativeSocietyChronicleGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void guildPoliticsAndPrivateStorySurviveNativeSave(GameTestHelper helper) throws Exception {
+        var data = new HunterSocietySavedData();
+        var services = new SocietyServicesState();
+        ((SocietyServicesCarrier) (Object) data).hg$setServices(services);
+        var history = WorldChronicle.existingWorld(SEED, 10, WorldChronicle.Era.ESTABLISHED, List.of(REGION));
+        carrier(data).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+        UUID first = new UUID(317, 5001), second = new UUID(317, 5002);
+        var pair = new com.huntersandgates.history.GuildPolitics.Pair(REGION,first,second);
+        for (int n=11;n<=13;n++) helper.assertTrue(
+                com.huntersandgates.history.GuildPolitics.observe(history,pair,n,
+                        com.huntersandgates.history.GuildPolitics.Signal.COOPERATION,true).changed(),
+                "Distinct fixture cooperation observations retained");
+        UUID root = new UUID(317,5003), actor = new UUID(317,5004), proof = new UUID(317,5005);
+        history.observe(new WorldChronicle.Event(root,14,REGION,WorldChronicle.Kind.MONSTER_INCIDENT_OBSERVED,
+                WorldChronicle.Origin.COMMITTED,WorldChronicle.Visibility.PUBLIC,List.of(),List.of()));
+        var type = com.huntersandgates.history.StoryObjectives.Type.SCOUT;
+        helper.assertTrue(com.huntersandgates.history.StoryObjectives.accept(history,actor,root,type,14)
+                == WorldChronicle.Result.ADDED, "Private fixture objective accepted");
+        helper.assertTrue(com.huntersandgates.history.StoryObjectives.surveyed(history,actor,root,type,proof,15)
+                == WorldChronicle.Result.ADDED, "Fixture source verified before native checkpoint");
+        var saved = load(data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+        var restored = carrier(saved).hg$getChronicleSnapshot().chronicle();
+        helper.assertTrue(com.huntersandgates.history.GuildPolitics.current(restored,pair)
+                == com.huntersandgates.history.GuildPolitics.Relation.ALLIED, "Alliance rebuilt from persisted evidence");
+        helper.assertTrue(com.huntersandgates.history.StoryObjectives.status(restored,actor,root,type)
+                == com.huntersandgates.history.StoryObjectives.Status.COMPLETED &&
+                com.huntersandgates.history.StoryObjectives.journal(restored,HUNTER,8).isEmpty() &&
+                restored.publicPage(0,32).stream().noneMatch(e -> e.kind().name().startsWith("STORY_")),
+                "Native save preserves private objective and excludes it from public history");
+        helper.succeed();
+    }
+
     private static void checkQuarantine(GameTestHelper helper, CompoundTag saved) throws Exception {
         var loaded = load(saved, helper.getLevel().registryAccess());
         var history = carrier(loaded).hg$getChronicleSnapshot();

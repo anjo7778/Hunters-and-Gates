@@ -319,3 +319,41 @@ policy hooks, native crises/monster event producers, archival compaction and
 rendered UI remain outstanding. The native awakening-family assignment hook is
 not used as proof of a first awakening: it can adopt a pre-existing awakened
 player. Main and the managed pack remain unchanged.
+
+## Native diplomacy and professional succession checkpoint
+
+The existing country policy owner now retains up to 2,048 dated, committed
+diplomatic transitions. Owner policy edits use the initialized native clock;
+native emergency-aid cooperation uses its observed operation cycle. Rejected,
+unchanged and undated legacy changes do not invent history. A closed policy
+is not a war. The country checkpoint retains both the source journal and
+overflow counter and reads older checkpoints without creating prior events.
+
+History schema four retains the exact country revision at existing-world
+opt-in. This excludes pre-migration diplomatic changes even in the same
+native cycle, while admitting later changes in that cycle. Old migrated
+history without an exact revision uses a conservative exclusive initial-cycle
+boundary. The native history tick replays at most eight source entries
+per invocation, with deterministic country-seed/revision event IDs. A
+transient cursor resets on reload and sources remain retained for replay;
+full/conflicting history or unsupported geography stops that import rather
+than acknowledging the source. The country and native Society files remain
+separate saves: this is not a cross-file atomic commit or an unlimited
+lossless archive. Source exhaustion does not stop diplomacy, and its
+overflow count is exposed in `/hunterhistory status`.
+
+Successful native professional succession also emits a distinct public
+history event when both existing Hunter registrations are disclosed. It
+does not transfer guild leadership, create an heir, or grant progression.
+Missing or concealed identities do not emit an actor-linked event. This
+hook follows the actual LifeState succession decision, not a retrospective
+scan of biographies.
+
+Four new diplomacy unit tests cover exact migration boundaries, same-cycle
+changes, bounded replay, successful aid, older country checkpoints and
+source capacity. The history codec regression now also covers schema-three
+migration and continues checking schemas one and two. These tests have been
+authored, not verified on this exact head. A dedicated native succession
+fixture, rendered history, actual guild leadership, crises and monster
+events, Phase 3.16 founding integration, archival compaction and acceptance
+remain pending. No release or main/managed-pack changes.

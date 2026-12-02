@@ -239,7 +239,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "second_ring_charges_after":6,"pendant_charges_after":7,"regeneration_cooldown_ticks":1800,
             "guardian_cooldown_ticks":900,"native_slot_validation":True,"authenticated_player_command":True,
             "unequipped_denied":True,"equipped_copy_denied":True,"hand_copy_denied":True,
-            "main_hand_preserved":True,"actual_reconnect":False}
+            "main_hand_preserved":True,"aegis_equipped_activation":True,"aegis_token_rotated":True,
+            "aegis_stale_copy_denied":True,"aegis_duplicate_mint_denied":True,
+            "aegis_unequipped_denied":True,"aegis_world_cooldown_denied":True,
+            "aegis_cooldown_ticks":3600,"actual_reconnect":False}
         self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
@@ -478,7 +481,11 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("guardian_cooldown_ticks",0),("regeneration_cooldown_ticks",True),
                           ("native_slot_validation",False),("authenticated_player_command",False),
                           ("unequipped_denied",False),("equipped_copy_denied",False),("hand_copy_denied",False),
-                          ("main_hand_preserved",False),("actual_reconnect",True)):
+                          ("main_hand_preserved",False),("aegis_equipped_activation",False),
+                          ("aegis_token_rotated",False),("aegis_stale_copy_denied",False),
+                          ("aegis_duplicate_mint_denied",False),("aegis_unequipped_denied",False),
+                          ("aegis_world_cooldown_denied",False),("aegis_cooldown_ticks",3599),
+                          ("actual_reconnect",True)):
             self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
                 client.verify(self.evidence,"abc123")

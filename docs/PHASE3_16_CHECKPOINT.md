@@ -37,6 +37,25 @@ The active pack remains 0.5.0-alpha.5.
   The remaining upstream bootstrap/replacement audit and actual native
   verification must precede activation. No guesses at new native mixin targets.
 
+## Third slice: 3.16.1 — deterministic identity candidates
+
+- Added original person and guild name candidates plus ordinary ambitions.
+  Within one country and domain, the naming permutation provides 65,536
+  distinct person slots and 1,024 distinct guild slots without retry loops.
+  Different seeds and domains produce independent permutations, but names may
+  repeat across countries/domains. Native IDs remain authoritative; this is not
+  a roster, a canonical exclusion filter, or a population allocator.
+- Standalone Java 21 smoke passed all 65,536 person slots and 1,024 guild slots,
+  seed variation, repeatability and invalid input rejection. Added matching
+  JUnit regressions. Native GameTests and rendered gameplay remain pending.
+- Added a hash-verified native bootstrap symbol inventory tool using the
+  existing dependency downloader. It inventories bounded candidate classes,
+  descriptors and relevant symbolic references without retaining native
+  bytecode or string constants. It is not an exhaustive behavior audit:
+  nested classes, other names and capped references need follow-up review.
+- Dedicated read-only branch CI is proposed for running the inventory against
+  actual pinned dependencies; no release or gameplay activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

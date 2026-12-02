@@ -67,6 +67,7 @@ public final class CountryState {
     private long revision, completedCycle = -1, workCycle = -1, responseFloor = -1, changes;
     private List<UUID> pending = List.of();
     private int cursor;
+    private boolean initialCitySitesEligible = true;
 
     public CountryState(long seed, CountryConfig config) {
         this.seed = seed; this.config = Objects.requireNonNull(config);
@@ -141,6 +142,36 @@ public final class CountryState {
         writablePolicy(); Country next = country(countryId).withSite(site);
         if (next.equals(country(countryId))) return false;
         countries.set(countryId, next); revision++; changes++; return true;
+    }
+    /** Validates the complete initial terrain proposal before any live country is changed. */
+    public List<Country> validateInitialCitySites(List<Country> proposed) {
+        if (!initialCitySitesEligible || changes != 0 || revision != 0 || !countries.equals(CountryModel.generate(seed, config)))
+            throw new IllegalStateException("Initial city placement requires untouched new geography");
+        Objects.requireNonNull(proposed);
+        var checked = proposed.stream().sorted(Comparator.comparingInt(Country::id)).toList();
+        if (checked.size() != countries.size()) throw new IllegalArgumentException("Country count cannot change during city placement");
+        for (int id = 0; id < countries.size(); id++) {
+            Country before = countries.get(id), after = checked.get(id);
+            if (after.id() != id || !before.name().equals(after.name()) || !before.government().equals(after.government())
+                    || !before.association().equals(after.association()) || !before.bounds().equals(after.bounds())
+                    || !before.policy().equals(after.policy()) || before.cities().size() != after.cities().size())
+                throw new IllegalArgumentException("Terrain placement may change only initial city coordinates");
+            for (int cityId = 0; cityId < before.cities().size(); cityId++) {
+                City original = before.cities().get(cityId), selected = after.cities().get(cityId);
+                if (original.id() != selected.id() || !original.name().equals(selected.name())
+                        || original.radius() != selected.radius() || original.capital() != selected.capital())
+                    throw new IllegalArgumentException("Terrain placement must preserve city identity and footprint size");
+            }
+        }
+        return checked;
+    }
+    /** The lifecycle caller must additionally prove fresh file provenance and an exact-world opt-in. */
+    public boolean applyInitialCitySites(List<Country> proposed) {
+        List<Country> checked = validateInitialCitySites(proposed);
+        initialCitySitesEligible = false;
+        if (countries.equals(checked)) return false;
+        countries.clear(); countries.addAll(checked); revision++; changes++;
+        return true;
     }
     private void writablePolicy() {
         if (revision == Long.MAX_VALUE) throw new IllegalStateException("Country policy revision exhausted");
@@ -252,6 +283,7 @@ public final class CountryState {
     }
     public static CountryState restore(Saved saved) {
         Objects.requireNonNull(saved); CountryState state = new CountryState(saved.seed(), saved.config());
+        state.initialCitySitesEligible = false;
         if (saved.revision() < 0 || saved.completedCycle() < -1 || saved.workCycle() < -1 || saved.responseFloor() < -1
                 || saved.countries().size() != saved.config().countryCount() || saved.citizens().size() > MAX_CITIZENS
                 || saved.pending().size() > MAX_CITIZENS || saved.responses().size() > MAX_RESPONSES

@@ -19,6 +19,12 @@ CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/ca
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
+PROJECTILES={key for key,a in GALLERY.items() if any(s["type"]=="projectile" for s in a["operators"])}
+CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING",
+                    "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
+                    "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
+                    "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED |= {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
@@ -40,6 +46,7 @@ FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNT
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
+REQUIRED.add("gate_access_status")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -61,6 +68,103 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         text = re.sub(r"(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token)(?:[\s,=:]+))[^\s,]+", r"\1[REDACTED]", text)
         text = text.replace("\r\n", "\n").replace("\r", "\n")
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
+
+
+def verify_capture_diagnostics(result, screenshots):
+    """Check the fixed-size diagnostic counters without replacing render gates."""
+    diagnostics = result.get("capture_diagnostics")
+    if type(diagnostics) is not dict or not 0 < len(diagnostics) <= 512:
+        raise ValueError("Capture diagnostics must use the bounded 512-capture map.")
+    known_fields = {"construct_kind", "source_ability", "frames_considered", "frame_limit", "saturated", "captured",
+                    "first_rejection_counts", "last_rejection", "minimum_construct_age", "max_construct_age",
+                    "max_source_client_age", "max_source_server_age", "max_visible_source_client_age",
+                    "source_draw_frames", "source_visible_frames"}
+    ages = ("max_construct_age", "max_source_client_age", "max_source_server_age", "max_visible_source_client_age")
+    ability_ids = {ability["id"] for ability in CATALOG["abilities"]}
+    for name, record in diagnostics.items():
+        if (type(name) is not str or not re.fullmatch(r"[a-z0-9_]{1,128}", name)
+                or type(record) is not dict or set(record) - known_fields
+                or type(record.get("construct_kind")) is not int or not -4 <= record["construct_kind"] <= 4
+                or record.get("source_ability") is not None and (type(record["source_ability"]) is not str or record["source_ability"] not in ability_ids)
+                or type(record.get("frames_considered")) is not int or not 0 <= record["frames_considered"] <= 20_000
+                or type(record.get("frame_limit")) is not int or record["frame_limit"] != 20_000
+                or type(record.get("saturated")) is not bool or type(record.get("captured")) is not bool
+                or record["saturated"] and record["frames_considered"] != 20_000
+                or type(record.get("minimum_construct_age")) is not int or not 0 <= record["minimum_construct_age"] <= 20_000
+                or any(type(record.get(field)) is not int or not -1 <= record[field] <= 20_000 for field in ages)):
+            raise ValueError("Capture diagnostics contain invalid or unbounded measurements: " + str(name))
+        frames = record["frames_considered"]
+        counts = record.get("first_rejection_counts")
+        source = record.get("source_ability")
+        # Beam charge/firing follows synchronized server age; projectile capture
+        # still follows client age. Neither clock is ordered against the other.
+        # The legacy Gaster Blaster is excluded from the expanded gallery, but
+        # directional captures use its same synchronized beam age (visualAge).
+        kind = record["construct_kind"]
+        server_age = (source == "gaster_blaster" and kind == 2
+                      or source in BEAMS and kind == (2 if GALLERY[source]["family"] == "sans" else 4))
+        if (type(counts) is not dict or not set(counts).issubset(CAPTURE_BLOCKERS)
+                or any(type(value) is not int or not 1 <= value <= frames for value in counts.values())
+                or sum(counts.values()) > frames
+                or (record.get("last_rejection") not in counts if counts else record.get("last_rejection") is not None)
+                or any(type(record.get(field)) is not int or not 0 <= record[field] <= frames
+                       for field in ("source_draw_frames", "source_visible_frames"))
+                or record["max_visible_source_client_age"] > record["max_source_client_age"]
+                or not server_age and record["max_visible_source_client_age"] > record["max_construct_age"]
+                or server_age and record["max_source_server_age"] >= 0 and record["max_construct_age"] > record["max_source_server_age"]
+                or (record["source_visible_frames"] > 0) != (record["max_visible_source_client_age"] >= 0)):
+            raise ValueError("Capture diagnostic counters contradict their bounded frame observations: " + name)
+        if record["captured"] and (frames < 1 or name not in screenshots
+                or screenshots[name].get("construct_kind") != record["construct_kind"]
+                or not record["saturated"] and sum(counts.values()) != frames - 1):
+            raise ValueError("Captured diagnostic must match its PNG and completed frame accounting: " + name)
+    return diagnostics
+
+
+def verify_projectile_gallery(result, screenshots, diagnostics):
+    """Require the real target impact in addition to the existing cast/render proof."""
+    checks = result.get("checks", [])
+    if type(checks) is not list or any(type(check) is not str for check in checks):
+        raise ValueError("Projectile impact proof requires completed ordered behavior checks.")
+    target_ids = set()
+    for key in sorted(PROJECTILES):
+        gameplay = result.get("family_gameplay", {}).get(key, {})
+        raw_id = gameplay.get("projectile_target_uuid")
+        try:
+            identity = UUID(raw_id) if type(raw_id) is str else None
+        except (ValueError, TypeError, AttributeError) as error:
+            raise ValueError("Projectile target identity must be an actual canonical UUID: " + key) from error
+        if identity is None or identity.int == 0 or str(identity) != raw_id or raw_id in target_ids:
+            raise ValueError("Projectile target identity is missing, invalid or reused: " + key)
+        target_ids.add(raw_id)
+        before, after = (gameplay.get(field) for field in ("target_health_before", "target_health_after"))
+        if (any(type(value) not in (int, float) or not math.isfinite(value) for value in (before, after))
+                or not 0 <= after < before or gameplay.get("target_damaged") is not True):
+            raise ValueError("Projectile gallery lacks finite actual target-health loss: " + key)
+        distance = gameplay.get("projectile_target_distance")
+        if type(distance) not in (int, float) or not math.isfinite(distance) or distance != 16:
+            raise ValueError("Projectile impact must use its real 16-block fixture target: " + key)
+        required = [prefix + key for prefix in ("gallery native cast ", "gallery real render ",
+                                                "gallery real projectile damages target ")]
+        if any(checks.count(check) != 1 for check in required):
+            raise ValueError("Projectile impact proof lacks a unique completed cast/render/damage check: " + key)
+        positions = [checks.index(check) for check in required]
+        if positions != sorted(positions):
+            raise ValueError("Projectile impact checks do not follow the actual cast/render/damage sequence: " + key)
+        name = "family_" + key
+        capture, record = screenshots[name], diagnostics.get(name, {})
+        kind = 0 if GALLERY[key]["family"] == "sans" else 3
+        age, frame = capture.get("construct_age"), capture.get("world_frame")
+        if (type(capture.get("construct_kind")) is not int or capture["construct_kind"] != kind
+                or type(age) is not int or not 2 <= age <= 20_000
+                or type(frame) is not int or not 0 < frame <= result["world_frames"]
+                or record.get("captured") is not True or record.get("source_ability") != key
+                or record.get("construct_kind") != kind or record.get("minimum_construct_age") != 2
+                or record.get("max_construct_age", -1) < age
+                or record.get("max_visible_source_client_age", -1) < 2
+                or record.get("max_source_server_age", -1) < 0
+                or record.get("source_draw_frames", 0) < 1 or record.get("source_visible_frames", 0) < 1):
+            raise ValueError("Projectile capture lacks its matching live source, renderer or age evidence: " + key)
 
 
 def verify(evidence=EVIDENCE, expected=None):
@@ -295,7 +399,61 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
+    verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
+    diagnostics = verify_capture_diagnostics(result, screenshots)
+    verify_projectile_gallery(result, screenshots, diagnostics)
     return result
+
+
+def verify_gate_access(access, screenshots, checks):
+    flags = ("active_recognized_license", "owner_authorized", "government_configured", "government_granted",
+             "government_revoked", "public_cleared", "association_self_permit", "authenticated_commands",
+             "no_currency_change", "no_membership_change", "no_registration_change", "no_inventory_change",
+             "native_owner_unchanged", "gate_entity_reloaded", "save_rejoin_verified",
+             "status_feedback_received", "client_gate_synced", "fixture_cleaned")
+    lifecycle = ("owner gate commands prepare persisted entry permissions", "save native progress before reconnect",
+                 "save and disconnect actual singleplayer session", "world fully disconnected", "reopen saved test world",
+                 "saved singleplayer rejoins", "society services survive actual reconnect",
+                 "gate access survives actual reconnect", "show restored gate status through real command",
+                 "connected client receives restored gate status", "gate_access_status screenshot saved",
+                 "clean gate command fixture without changing native ownership")
+    if (any(access.get(flag) is not True for flag in flags) or not set(lifecycle).issubset(checks)
+            or [checks.index(step) for step in lifecycle] != sorted(checks.index(step) for step in lifecycle)
+            or type(access.get("command_permission_level")) is not int or access["command_permission_level"] != 0
+            or type(access.get("command_count")) is not int or access["command_count"] != 10
+            or type(access.get("government_duration")) is not int or access["government_duration"] != 3):
+        raise ValueError("Missing actual owner gate commands or the ordered real save/rejoin lifecycle.")
+    rule, grant = access.get("saved_rule"), access.get("saved_grant")
+    if (not isinstance(rule, dict) or not isinstance(grant, dict)
+            or rule != access.get("reconnected_rule") or grant != access.get("reconnected_grant")):
+        raise ValueError("Gate access must restore the exact saved restriction and permit without replacement.")
+    try:
+        gate, player, mandate = (str(UUID(value)) for value in
+                                 (access.get("gate_uuid", ""), access.get("player_uuid", ""), rule.get("mandate", "")))
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing real gate, owner or civic mandate identity.") from error
+    cycles = [rule.get("issued_cycle"), grant.get("issued_cycle"), grant.get("expires_cycle"), access.get("reconnected_cycle")]
+    countries = [access.get("country_id"), access.get("license_country"), rule.get("country"), grant.get("country")]
+    funds = [access.get(key) for key in ("wallet_before", "wallet_after_commands", "wallet_after_rejoin", "wallet_after_cleanup")]
+    if (len({gate, player, mandate}) != 3 or access.get("reconnected_gate_uuid") != gate
+            or access.get("gate_dimension") != "minecraft:overworld"
+            or rule.get("gate_uuid") != gate or grant.get("gate_uuid") != gate
+            or rule.get("dimension") != "minecraft:overworld" or grant.get("dimension") != "minecraft:overworld"
+            or rule.get("restriction") != "ASSOCIATION" or grant.get("authority") != "ASSOCIATION"
+            or grant.get("mode") != "BOTH" or grant.get("recipient") != player
+            or grant.get("mandate") != mandate or grant.get("issuer") != mandate
+            or any(type(value) is not int for value in cycles + countries + funds)
+            or not 0 <= cycles[0] <= cycles[1] <= cycles[3] or cycles[2] - cycles[1] != 1
+            or access.get("reconnected_permit_active") is not (cycles[1] <= cycles[3] < cycles[2])
+            or any(not 0 <= value < 32 for value in countries) or countries[0] != countries[2] or countries[0] != countries[3]
+            or funds[0] < 0 or any(value != funds[0] for value in funds[1:])):
+        raise ValueError("Gate access identity, authority, original expiry or unchanged native currency is inconsistent.")
+    frame = screenshots["gate_access_status"]
+    if (frame.get("actor") != "native_gate_command_status" or frame.get("construct_kind") != -1
+            or frame.get("gate_uuid") != gate or frame.get("client_gate_synced") is not True
+            or frame.get("status_feedback_received") is not True
+            or type(access.get("status_message_count")) is not int or not 4 <= access["status_message_count"] <= 32):
+        raise ValueError("Gate access needs the saved gate's actual connected-client status frame.")
 
 
 def verify_society_services(services, screenshots, checks):

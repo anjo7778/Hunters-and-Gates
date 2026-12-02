@@ -1,0 +1,148 @@
+name: Rendered city generation
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rendered-cities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified optional city fixture
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify optional city runtime and existing-world isolation
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runGameTestServer
+      - name: Generate physical country cities and verify real save/rejoin
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityClientSmoke
+      - name: Require current successful client evidence
+        run: python tools/verify_city_smoke.py
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_city_smoke.py --collect-only
+      - name: Retain native city regression XML
+        if: always()
+        run: |
+          mkdir -p addon/build/city-test-world/city-evidence
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/city-test-world/city-evidence/native-city-tests.xml
+          fi
+          if test -f addon/build/gametest-world/terrain-evidence/terrain-calibration.json; then
+            cp addon/build/gametest-world/terrain-evidence/terrain-calibration.json addon/build/city-test-world/city-evidence/terrain-calibration.json
+          fi
+      - name: Upload bounded client evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-rendered-cities-${{ github.sha }}
+          path: addon/build/city-test-world/city-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+
+  independent-city-orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # Seed 19 remains in native calibration and documented failed rendered
+        # evidence: snow covers its street samples. Seed 3 is retained unchanged.
+        seed: [3, 23]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified optional city fixture
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compare actual generation in two independent worlds
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PcityAuditSeed=${{ matrix.seed }} runCityTerrainAudit
+      - name: Require actual terrain and generation-order evidence
+        run: python tools/verify_city_terrain_audit.py --expected-seed ${{ matrix.seed }}
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_city_terrain_audit.py --expected-seed ${{ matrix.seed }} --collect-only
+      - name: Summarize retained generation failures without granting acceptance
+        if: always()
+        run: |
+          if test -f addon/build/city-audit-world/city-audit-evidence/result.json; then
+            python tools/summarize_city_generation_failures.py \
+              addon/build/city-audit-world/city-audit-evidence/result.json \
+              --output addon/build/city-audit-world/city-audit-evidence/generation-diagnostics.json
+          fi
+      - name: Upload independent-world evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-city-order-${{ matrix.seed }}-${{ github.sha }}
+          path: addon/build/city-audit-world/city-audit-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+
+  city-disabled-order-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the same pinned optional runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Generate forward control in an ordinary fresh city-disabled world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlForward
+      - name: Generate reverse control in a separate ordinary fresh world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlReverse
+      - name: Validate control evidence and report actual block differences
+        run: python tools/compare_city_order_control.py --expected-source "$GITHUB_SHA" --output addon/build/city-order-control-comparison.json
+      - name: Upload diagnostic evidence without overriding city acceptance
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-city-disabled-order-control-${{ github.sha }}
+          path: |
+            addon/build/city-order-control-forward/city-order-control-evidence/result.json
+            addon/build/city-order-control-reverse/city-order-control-evidence/result.json
+            addon/build/city-order-control-comparison.json
+          if-no-files-found: warn
+          retention-days: 7

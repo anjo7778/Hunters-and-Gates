@@ -131,6 +131,7 @@ public final class EquipmentMarketValue {
                 case GUARDIAN -> GuardianPendantItem.CHARGES;
                 case REGENERATION -> RegenerationRingItem.CHARGES;
                 case PHANTOM -> PhantomCloakItem.CHARGES;
+                case MANA_HEART -> ManaHeartItem.CHARGES;
                 case AEGIS -> 0;
             };
             int left=kind.remaining(stack);

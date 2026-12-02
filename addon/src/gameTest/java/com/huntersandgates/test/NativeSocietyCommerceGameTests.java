@@ -598,6 +598,50 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void nativeNpcUpgradesOwnedSwordWithoutDuplicatingOldGear(GameTestHelper helper)throws Exception {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Equipment upgrade owner",1000);
+            int level=buyer.level;double ceiling=buyer.powerCeiling;
+            var old=f.sellToNpc(seller,buyer,markedSword());
+            helper.assertTrue(old.equipped,"First paid sword is selected");
+            var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            hunter.getMainHandItem().setDamageValue(137);
+            var worn=hunter.getMainHandItem().copy();
+            var exceptional=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("huntersgates:origin_edge")));
+            exceptional.setDamageValue(107);
+            exceptional.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered upgrade"));
+            var upgraded=f.sellToNpc(seller,buyer,exceptional);
+            for(int i=0;i<8&&!upgraded.equipped;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(upgraded.equipped&&!old.equipped&&old.status==CommerceState.LotStatus.STORED
+                &&ItemStack.matches(worn,ItemStack.parseOptional(f.server.registryAccess(),old.stack)),
+                "Compatible stronger weapon captures live wear and retains one old owned lot");
+            HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(ItemStack.matches(exceptional,hunter.getMainHandItem())&&buyer.level==level&&buyer.powerCeiling==ceiling,
+                "Native draw uses actual God item without granting level or rank");
+            var weaker=new ItemStack(Items.IRON_SWORD);
+            var unused=f.sellToNpc(seller,buyer,weaker);
+            for(int i=0;i<8;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+3,8);
+            helper.assertTrue(upgraded.equipped&&!unused.equipped&&ItemStack.matches(exceptional,hunter.getMainHandItem()),
+                "An inferior purchased sword cannot displace the better owned original");
+            for(int i=0;i<8&&(old.status!=CommerceState.LotStatus.AUCTION||unused.status!=CommerceState.LotStatus.AUCTION);i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,8);
+            helper.assertTrue(old.status==CommerceState.LotStatus.AUCTION&&unused.status==CommerceState.LotStatus.AUCTION
+                &&!old.equipped&&!unused.equipped&&upgraded.equipped
+                &&ItemStack.matches(worn,ItemStack.parseOptional(f.server.registryAccess(),old.stack)),
+                "Unused gear is relisted without selling or recreating the equipped God item");
+            helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                "Upgrade and resale listing conserve original native funds");
+            var recovered=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(recovered.lot(upgraded.id).equipped&&recovered.lot(old.id).stack.equals(old.stack)
+                &&recovered.lot(old.id).status==CommerceState.LotStatus.AUCTION,
+                "Equipped choice and old item's exact sale escrow persist");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

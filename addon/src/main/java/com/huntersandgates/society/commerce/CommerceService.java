@@ -27,6 +27,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.core.Holder;
+import com.huntersandgates.equipment.GearProfiles;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
@@ -713,8 +717,11 @@ public final class CommerceService {
 
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
         if (!canWork(server, hunter) || hunter.marketGold < 4) return;
+        Owner owner = Owner.hunter(hunter.hunterId);
+        // Do not reserve several weapons at once while an earlier purchase is unsettled.
+        if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)))return;
+        Lot equipped=equippedLot(state,owner,null);
         for (Lot lot : state.lots.values()) {
-            Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
@@ -723,7 +730,12 @@ public final class CommerceService {
             if(appraisal<=0)continue;
             long maximum = CommerceRules.npcBidLimit(hunter.marketGold, appraisal, hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
-            if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
+            if(equipped!=null&&!prefersSword(item,decode(equipped.stack,server)))continue;
+            // Also wait for an already owned compatible weapon to be evaluated.
+            if(state.lots.values().stream().anyMatch(own->own.owner.equals(owner)&&own.status==LotStatus.STORED
+                    &&!own.equipped&&roleCompatible(hunter,decode(own.stack,server))
+                    &&weapon(decode(own.stack,server))&&marketValue(decode(own.stack,server),data)>0
+                    &&(equipped==null||prefersSword(decode(own.stack,server),decode(equipped.stack,server)))))continue;
             // One offer per native identity and committed cycle, in the persisted queue.
             placeBid(server, data, state, lot, owner, next, cycle); break;
         }
@@ -742,11 +754,16 @@ public final class CommerceService {
         if (appraisal<=0) return;
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
-            boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
-            if (!alreadyEquipped) {
-                lot.precedingWeapon = hunter.mainWeaponId == null ? "" : hunter.mainWeaponId;
+            Lot previous=equippedLot(state,lot.owner,lot);
+            boolean upgrade=previous!=null&&prefersSword(item,decode(previous.stack,server));
+            if(upgrade&&!prepareOwnedUpgrade(server,data,state,hunter,previous,item))return;
+            if(previous==null||upgrade) {
+                lot.precedingWeapon = previous==null?(hunter.mainWeaponId == null ? "" : hunter.mainWeaponId):previous.precedingWeapon;
+                if(previous!=null){previous.equipped=false;previous.lastActionCycle=cycle;}
                 hunter.mainWeaponId = BuiltInRegistries.ITEM.getKey(item.getItem()).toString(); hunter.weaponLoadoutAssigned = true;
-                lot.equipped = true; hunter.addCareerEvent("Bought and equipped " + trim(lot.title, 80) + " through a funded auction."); return;
+                lot.equipped = true;
+                hunter.addCareerEvent((upgrade?"Upgraded to ":"Bought and equipped ") + trim(lot.title, 80) + " through a funded auction.");
+                state.changed();data.setDirty();return;
             }
         }
         if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
@@ -944,7 +961,78 @@ public final class CommerceService {
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return path.contains("sword") || path.contains("dagger") || path.contains("spear") || path.contains("katana");
     }
-    private static boolean sameItem(Lot lot, ItemStack stack, MinecraftServer server) { return decode(lot.stack,server).is(stack.getItem()); }
+    private static Lot equippedLot(CommerceState state,Owner owner,Lot except){
+        for(Lot lot:state.lots.values())
+            if(lot!=except&&lot.equipped&&lot.status==LotStatus.STORED&&lot.owner.equals(owner))return lot;
+        return null;
+    }
+    /** Restrict the new preference rule to known native swords, not unverified weapon families. */
+    private static boolean comparableSword(ItemStack stack){
+        if(stack.isEmpty()||stack.getCount()!=1||!stack.isDamageableItem()||!(stack.getItem() instanceof SwordItem))return false;
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("minecraft")||GearProfiles.find(stack).filter(GearProfiles.Profile::weapon).isPresent();
+    }
+    private static double mainHandAttribute(ItemStack stack,Holder<Attribute> attribute,double base){
+        double value=base,baseScale=0,totalScale=1;
+        for(var entry:stack.getAttributeModifiers().modifiers()){
+            if(!entry.attribute().equals(attribute)||!entry.slot().test(EquipmentSlot.MAINHAND))continue;
+            double amount=entry.modifier().amount();
+            if(!Double.isFinite(amount))return 0;
+            switch(entry.modifier().operation()){
+                case ADD_VALUE -> value+=amount;
+                case ADD_MULTIPLIED_BASE -> baseScale+=amount;
+                case ADD_MULTIPLIED_TOTAL -> totalScale*=1+amount;
+            }
+        }
+        double result=value*(1+baseScale)*totalScale;
+        return Double.isFinite(result)?Math.clamp(result,0,1024):0;
+    }
+    /** Preference heuristic only: native melee attributes and wear, not a second combat engine. */
+    private static double swordPreference(ItemStack stack){
+        if(!comparableSword(stack))return 0;
+        double damage=mainHandAttribute(stack,Attributes.ATTACK_DAMAGE,1);
+        double speed=mainHandAttribute(stack,Attributes.ATTACK_SPEED,4);
+        double condition=Math.clamp(1D-(double)stack.getDamageValue()/stack.getMaxDamage(),0,1);
+        if(condition<=0)return 0;
+        return damage*Math.sqrt(speed)*(.5+.5*condition);
+    }
+    private static boolean prefersSword(ItemStack candidate,ItemStack current){
+        if(!comparableSword(candidate)||!comparableSword(current))return false;
+        // Unknown contextual enchantment advantages are not discarded for a guessed upgrade.
+        if(current.isEnchanted()&&!net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(current)
+                .equals(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(candidate)))return false;
+        double offered=swordPreference(candidate),owned=swordPreference(current);
+        return offered>owned*1.05&&offered>0;
+    }
+    /** Save the sole old lot and detach its loaded physical view before selecting another.
+     * An unloaded prior presence is intentionally deferred rather than duplicated on rejoin. */
+    private static boolean prepareOwnedUpgrade(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            SocietyHunterProfile profile,Lot previous,ItemStack candidate){
+        if(profile.presenceEntityId==null)return true;
+        HunterEntity hunter=null;
+        for(ServerLevel level:server.getAllLevels()){
+            Entity found=level.getEntity(profile.presenceEntityId);
+            if(found instanceof HunterEntity actual){hunter=actual;break;}
+        }
+        if(hunter==null||!hunter.isAlive()||!HunterPresenceManager.isSocietyCombatant(hunter)
+                ||HunterPresenceManager.profileFor(data,hunter)!=profile)return false;
+        var persistent=hunter.getPersistentData();
+        if(!persistent.hasUUID(OWNED_VIEW)&&!hunter.getMainHandItem().isEmpty()){
+            // The native manager may have drawn its default view before our tick.
+            applyOwnedEquipment(hunter);
+            if(!persistent.hasUUID(OWNED_VIEW))return false;
+        }
+        if(persistent.hasUUID(OWNED_VIEW)){
+            if(!previous.id.equals(persistent.getUUID(OWNED_VIEW)))return false;
+            captureOwnedEquipment(hunter,false);
+            if(previous.status!=LotStatus.STORED||!previous.equipped||!persistent.hasUUID(OWNED_VIEW)
+                    ||!prefersSword(candidate,decode(previous.stack,server)))return false;
+            captureOwnedEquipment(hunter,true);
+            hunter.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+        }
+        return previous.equipped&&previous.status==LotStatus.STORED;
+    }
+
     /** Read-only ordinary market appraisal; no stock, currency, or ownership mutation. */
     public static long marketValue(ItemStack stack,HunterSocietySavedData data){
         if(stack==null||stack.isEmpty()||data==null)return 0;

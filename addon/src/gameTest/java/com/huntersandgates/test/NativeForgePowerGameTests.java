@@ -30,12 +30,12 @@ import net.neoforged.neoforge.items.IItemHandler;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeForgePowerGameTests {
-    private static ItemStack stack(GameTestHelper helper,String id){
+    static ItemStack stack(GameTestHelper helper,String id){
         var key=ResourceLocation.parse(id);
         helper.assertTrue(BuiltInRegistries.ITEM.containsKey(key),"Native item exists: "+id);
         return new ItemStack(BuiltInRegistries.ITEM.get(key));
     }
-    private static void place(GameTestHelper helper,ServerPlayer player,BlockPos pos,String id){
+    static void place(GameTestHelper helper,ServerPlayer player,BlockPos pos,String id){
         var level=helper.getLevel();
         var item=stack(helper,id);
         helper.assertTrue(item.getItem() instanceof BlockItem,"Native block item: "+id);
@@ -51,14 +51,14 @@ public final class NativeForgePowerGameTests {
                 "Actual native BlockItem placement: "+id);
         }finally{player.setItemInHand(InteractionHand.MAIN_HAND,prior);}
     }
-    private static int integer(Object owner,String name){
+    static int integer(Object owner,String name){
         try{return ((Number)owner.getClass().getMethod(name).invoke(owner)).intValue();}
         catch(ReflectiveOperationException e){throw new IllegalStateException("Audited public native method failed: "+name,e);}
     }
-    private static IItemHandler stationInventory(BlockEntity station)throws ReflectiveOperationException{
+    static IItemHandler stationInventory(BlockEntity station)throws ReflectiveOperationException{
         return (IItemHandler)station.getClass().getMethod("getItemHandler",Direction.class).invoke(station,(Object)null);
     }
-    private static AbstractContainerMenu menu(GameTestHelper helper,ServerPlayer player,BlockPos pos,int window){
+    static AbstractContainerMenu menu(GameTestHelper helper,ServerPlayer player,BlockPos pos,int window){
         var level=helper.getLevel();
         var provider=level.getBlockState(pos).getMenuProvider(level,pos);
         if(provider==null&&level.getBlockEntity(pos) instanceof MenuProvider be)provider=be;
@@ -67,7 +67,7 @@ public final class NativeForgePowerGameTests {
         helper.assertTrue(result!=null,"Native menu created");
         return result;
     }
-    private static BooleanSupplier feedPylon(GameTestHelper helper,ServerPlayer player,BlockPos pos){
+    static BooleanSupplier feedPylon(GameTestHelper helper,ServerPlayer player,BlockPos pos){
         var level=helper.getLevel();
         var fuel=stack(helper,"sololeveling:mana_crystal_s");
         // Prefer native item capability, simulate before committing exactly once.
@@ -93,13 +93,13 @@ public final class NativeForgePowerGameTests {
         helper.assertTrue(ItemStack.matches(input.getItem(),fuel)||input.getItem().isEmpty(),"Native pylon accepts one crystal");
         return ()->input.getItem().isEmpty();
     }
-    private static void insert(GameTestHelper helper,IItemHandler inventory,int index,ItemStack item){
+    static void insert(GameTestHelper helper,IItemHandler inventory,int index,ItemStack item){
         helper.assertTrue(inventory.getStackInSlot(index).isEmpty()
             &&inventory.insertItem(index,item.copy(),true).isEmpty(),"Native station accepts exact input "+index);
         helper.assertTrue(inventory.insertItem(index,item.copy(),false).isEmpty()
             &&ItemStack.matches(inventory.getStackInSlot(index),item),"Native input inserted exactly once");
     }
-    private static void removeInput(GameTestHelper helper,IItemHandler inventory,int index,ItemStack item){
+    static void removeInput(GameTestHelper helper,IItemHandler inventory,int index,ItemStack item){
         helper.assertTrue(ItemStack.matches(inventory.extractItem(index,item.getCount(),false),item)
             &&inventory.getStackInSlot(index).isEmpty(),"Unpowered input can be removed intact");
     }

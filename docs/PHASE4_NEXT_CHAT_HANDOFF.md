@@ -1,5 +1,23 @@
 # Phase 4 — saved progress and next-chat handoff
 
+## Resumption update
+
+The checkpoint was restored and authenticated on December 2, 2026. The three
+local road checks listed as pending in the original handoff below are now
+complete: source `64e6a5c` passes 385 Java tests and all 14 combined native road
+controls, including the exact saved graded U neighborhood. Production route
+bytes are unchanged. See [the original continuation evidence](evidence/phase4-native-corner-controls-64e6a5c.json)
+and [current work continuation](../WORK_CONTINUATION.md).
+
+The unchanged complete normal-journey job is running separately as
+[46921282208](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921282208)
+on `750ca6f`, whose only addition to the checkpoint is its diagnostic workflow.
+The coastal run below must still be assessed from its original artifacts.
+Final combined-source acceptance, release and separate activation remain pending.
+The following saved handoff is retained as the original checkpoint history.
+
+## Original saved handoff
+
 Saved at the user's request on **December 2, 2026**, before changing chats.
 The task remains: **finish Hunters & Gates Phase 4.1–4.18 completely**, including
 source acceptance, the actual addon release, and separate Test Studio activation.

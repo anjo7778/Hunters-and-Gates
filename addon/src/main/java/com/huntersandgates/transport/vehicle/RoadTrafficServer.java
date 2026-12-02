@@ -617,15 +617,51 @@ public final class RoadTrafficServer {
         result.put("clearancePolicy","completed_per_column_grade");
         double width=Math.max(2.5,auto.getBbWidth()),height=Math.max(3,auto.getBbHeight());
         var clearance=new net.minecraft.world.phys.AABB(targetPos.x-width/2,targetPos.y+.1,targetPos.z-width/2,targetPos.x+width/2,targetPos.y+height,targetPos.z+width/2);
-        List<String> blocks=new java.util.ArrayList<>();
-        for(var p:BlockPos.betweenClosed(BlockPos.containing(clearance.minX,clearance.minY,clearance.minZ),BlockPos.containing(clearance.maxX,clearance.maxY,clearance.maxZ))){
-            var block=level.getBlockState(p);if(block.getCollisionShape(level,p).toAabbs().stream().anyMatch(box->box.move(p).intersects(clearance))){blocks.add(p.toShortString()+"="+block);if(blocks.size()>=8)break;}
-        }
-        result.put("rigidBoxBlocks",blocks.toString());
+        result.putAll(blockDiagnostics(level,clearance));
         result.put("clearanceEntities",level.getEntities((Entity)null,clearance).stream().limit(12).map(e->e.getClass().getSimpleName()+"/"+e.getUUID()+"@"+e.position()+(e instanceof HitboxEntity hitbox&&hitbox.automobile()!=null?" owner="+hitbox.automobile().getUUID():"")).toList().toString());
         result.put("clearanceEntityShapes",Integer.toString(level.getEntityCollisions(null,clearance).size()));
         result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle()));
         result.put("state","active");return Map.copyOf(result);
+    }
+    private static Map<String,String> blockDiagnostics(ServerLevel level,net.minecraft.world.phys.AABB clearance){
+        // Diagnostics must not turn a missing next-road chunk into a loaded one.
+        // Shapes receive the same loaded-only view for their neighboring reads;
+        // passing the live level would let those reads request terrain as well.
+        var view=new LoadedDiagnosticBlocks(level);
+        for(int x=((int)Math.floor(clearance.minX))>>4;x<=((int)Math.floor(clearance.maxX))>>4;x++)
+            for(int z=((int)Math.floor(clearance.minZ))>>4;z<=((int)Math.floor(clearance.maxZ))>>4;z++)view.chunk(x,z);
+        List<String> blocks=new java.util.ArrayList<>();
+        for(var p:BlockPos.betweenClosed(BlockPos.containing(clearance.minX,clearance.minY,clearance.minZ),BlockPos.containing(clearance.maxX,clearance.maxY,clearance.maxZ))){
+            var block=view.getBlockState(p);if(block.getCollisionShape(view,p).toAabbs().stream().anyMatch(box->box.move(p).intersects(clearance))){blocks.add(p.toShortString()+"="+block);if(blocks.size()>=8)break;}
+        }
+        return Map.of("rigidBoxBlocks",blocks.toString(),"rigidBoxBlocksAvailable",Boolean.toString(view.unavailable.isEmpty()),
+                "rigidBoxUnloadedChunks",view.unavailable.stream().limit(16).toList().toString());
+    }
+    private static final class LoadedDiagnosticBlocks implements net.minecraft.world.level.BlockGetter{
+        private final ServerLevel level;
+        private final Map<Long,net.minecraft.world.level.chunk.LevelChunk> chunks=new HashMap<>();
+        private final Set<String> unavailable=new java.util.TreeSet<>();
+        LoadedDiagnosticBlocks(ServerLevel level){this.level=level;}
+        private net.minecraft.world.level.chunk.LevelChunk chunk(int x,int z){
+            long key=net.minecraft.world.level.ChunkPos.asLong(x,z);
+            if(!chunks.containsKey(key)){
+                var chunk=level.getChunkSource().getChunkNow(x,z);chunks.put(key,chunk);
+                if(chunk==null)unavailable.add(x+","+z);
+            }
+            return chunks.get(key);
+        }
+        @Override public net.minecraft.world.level.block.state.BlockState getBlockState(BlockPos position){
+            if(level.isOutsideBuildHeight(position))return net.minecraft.world.level.block.Blocks.VOID_AIR.defaultBlockState();
+            var chunk=chunk(position.getX()>>4,position.getZ()>>4);
+            return chunk==null?net.minecraft.world.level.block.Blocks.AIR.defaultBlockState():chunk.getBlockState(position);
+        }
+        @Override public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos position){
+            var chunk=chunk(position.getX()>>4,position.getZ()>>4);
+            return chunk==null?null:chunk.getBlockEntities().get(position);
+        }
+        @Override public net.minecraft.world.level.material.FluidState getFluidState(BlockPos position){return getBlockState(position).getFluidState();}
+        @Override public int getHeight(){return level.getHeight();}
+        @Override public int getMinBuildHeight(){return level.getMinBuildHeight();}
     }
     public static boolean signalAllows(long tick, Vec3 direction) { long phase = Math.floorMod(tick, 240); return Math.abs(direction.x) > Math.abs(direction.z) ? phase >= 20 && phase < 120 : phase >= 140 && phase < 240; }
     private static boolean roadMode(Mode mode) { return mode == Mode.TAXI || mode == Mode.BUS || mode == Mode.CAR || mode == Mode.FREIGHT_ROAD; }

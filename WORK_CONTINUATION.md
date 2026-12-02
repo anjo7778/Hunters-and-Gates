@@ -11,6 +11,32 @@ continue in a new chat. Start with
 Phase 4 is **not finished, released, or activated**. Do not restart completed
 work or mistake the historical passing checks below for final-source acceptance.
 
+## Resumed continuation — local road controls completed
+
+The saved remote checkpoint `4a43b13adf19fdc373059fe4ef432bd16c6e57f9`
+was authenticated against its complete tree
+`43cffd5d4043d5e0877b32c1dd01cbcb8931cfee`, which exactly matches the retained
+local checkout. Main and the active alpha.5 pack were preserved.
+
+Source `64e6a5c` completes all three pending local road checks without changing
+the reviewed production lane sampler: **385 Java tests** and **14 combined
+native controls** pass, with no failures, errors or skips. The additional U
+control uses the exact retained 18 vertices, 17 spans and half-block grades,
+translated into a disposable native scene. Both original taxis complete in
+403 driving ticks and physically follow Y=161..164 with zero collisions.
+Bus turns, terminal parking, actual grades, opposite/diagonal traffic and a real
+occupied-lane obstacle retain their original assertions. Original reports,
+logs, source hashes and scope are in
+[the continuation record](docs/evidence/phase4-native-corner-controls-64e6a5c.json).
+
+The separate normal-journey diagnostic
+[46921282208](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921282208)
+uses source `750ca6faee56216090312724d22fda3fa6667682`: the checkpoint plus only
+a byte-identical copy of the canonical normal-journey job. Its original 60-minute
+job, 48-minute client limit, seed 24, journey assertions and strict verifier
+remain unchanged. It is early generated-world feedback, not the final combined
+source gate. The original coastal diagnostic is being inspected independently.
+
 ## Current Phase 4 checkpoint
 
 Canonical candidate: `feature/phase4-final-acceptance`,
@@ -123,10 +149,11 @@ The later corner correction keeps opposite lanes separate at bounded miter
 joins. Its exact final source, original commit `606122a`, passed three actual
 native taxi scenarios: long corner (267 ticks), saved short S-bend (155 ticks),
 and a short U with its full approach/departure (403 ticks), all with original
-vehicle identities and zero native collision counts. The short-U control uses
-translated flat pavement; the exact saved grade geometry is retained for the
-pending stronger control. Final pure continuity tests and a combined native
-bus/terminal/grade/spacing run have **not** been completed on this newest source.
+vehicle identities and zero native collision counts. At the original save, the
+short-U control used translated flat pavement. The resumed continuation above
+now adds the exact saved graded neighborhood and completes the planned pure and
+combined native controls; the complete generated journey and final acceptance
+remain separate.
 
 Read-only live train/ferry diagnostics and a scoped disposable-observer
 mob-damage guard are saved. The guard is test-only, ends before persistence

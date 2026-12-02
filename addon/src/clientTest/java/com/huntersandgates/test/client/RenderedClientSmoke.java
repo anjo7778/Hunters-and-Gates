@@ -416,6 +416,14 @@ public final class RenderedClientSmoke {
         action("capture native Agony final chain",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony_chain"));
         waitFor("recover from native Agony combo",()->Phase2AppearanceProbe.recovered(mc));
         action("audit native Agony innate slot and cost mapping",()->Phase2AppearanceProbe.recordInnateMapping(mc,"agony"));
+        serverAction("prepare one native Agony innate charge in survival fixture",p->Phase2AppearanceProbe.prepareInnate(p,"agony"));
+        waitFor("native Agony charge and grounded skill state synchronized",()->Phase2AppearanceProbe.innateReady(mc,"agony"));
+        action("request native Agony innate activation",()->Phase2AppearanceProbe.castInnate(mc,"agony"));
+        serverAwait("Agony native innate animation and resource payment",p->Phase2AppearanceProbe.serverInnate(p,"agony"));
+        waitFor("Agony matching innate animation and shaped mesh",()->Phase2AppearanceProbe.clientInnate(mc,"agony"));
+        action("capture native Agony innate frame",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony_innate"));
+        waitFor("recover from native Agony innate",()->Phase2AppearanceProbe.recovered(mc)&&mc.player.onGround());
+        serverAction("return to native arena after Agony innate",RenderedClientSmoke::resetPosition);
         serverAction("equip actual WoM Moonless",p->Phase2AppearanceProbe.equipNativeWeapon(p,"moonless"));
         waitFor("Moonless native weapon and attack state synchronized",()->Phase2AppearanceProbe.nativeWeaponReady(mc,"moonless"));
         action("request native Moonless combo through real client skill API",()->Phase2AppearanceProbe.castCombo(mc,"moonless"));
@@ -433,6 +441,14 @@ public final class RenderedClientSmoke {
         action("capture native Moonless final chain",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless_chain"));
         waitFor("recover from native Moonless combo",()->Phase2AppearanceProbe.recovered(mc));
         action("audit native Moonless innate slot and cost mapping",()->Phase2AppearanceProbe.recordInnateMapping(mc,"moonless"));
+        serverAction("prepare one native Moonless innate charge in survival fixture",p->Phase2AppearanceProbe.prepareInnate(p,"moonless"));
+        waitFor("native Moonless charge and grounded skill state synchronized",()->Phase2AppearanceProbe.innateReady(mc,"moonless"));
+        action("request native Moonless innate activation",()->Phase2AppearanceProbe.castInnate(mc,"moonless"));
+        serverAwait("Moonless native innate animation and resource payment",p->Phase2AppearanceProbe.serverInnate(p,"moonless"));
+        waitFor("Moonless matching innate animation and shaped mesh",()->Phase2AppearanceProbe.clientInnate(mc,"moonless"));
+        action("capture native Moonless innate frame",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless_innate"));
+        waitFor("recover from native Moonless innate",()->Phase2AppearanceProbe.recovered(mc)&&mc.player.onGround());
+        serverAction("return to native arena after Moonless innate",RenderedClientSmoke::resetPosition);
         serverAction("restore unarmored sword and shield for camera proof",p->{
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
             p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(net.minecraft.world.item.Items.SHIELD));

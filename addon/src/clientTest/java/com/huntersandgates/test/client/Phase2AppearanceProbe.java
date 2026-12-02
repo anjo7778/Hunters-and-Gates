@@ -349,6 +349,65 @@ final class Phase2AppearanceProbe {
         report.put("native_"+comboWeapon+"_chain_client",List.copyOf(clientChain));
         return true;
     }
+    // A disposable survival fixture supplies one native charge; execution, costs,
+    // movement, animation and recovery remain entirely owned by Epic Fight/WoM.
+    private static volatile float innateStaminaBefore;
+    private static volatile int innateStackBefore;
+    private static volatile String innateBefore,innateObserved;
+    private static volatile String innateWeapon;
+    static void prepareInnate(ServerPlayer p,String weapon){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        if(p.isCreative()||slot.getSkill()==null||!patch.isEpicFightMode())
+            throw new IllegalStateException("Native survival innate slot required");
+        String wanted=weapon.equals("agony")?"wom:agony_plunge":"wom:lunar_eclipse";
+        if(!wanted.equals(slot.getSkill().getRegistryName().toString()))
+            throw new IllegalStateException("Unexpected weapon innate: "+slot.getSkill().getRegistryName());
+        patch.setStamina(patch.getMaxStamina());
+        slot.getSkill().setStackSynchronize(slot,1);
+        innateStackBefore=slot.getStack();innateStaminaBefore=patch.getStamina();
+        if(innateStackBefore!=1)throw new IllegalStateException("Native fixture charge not installed");
+        innateWeapon=weapon;innateObserved=null;
+        innateBefore=String.valueOf(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());
+    }
+    static boolean innateReady(Minecraft mc,String weapon){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null||!nativeWeaponReady(mc,weapon)||!mc.player.onGround()||!recovered(mc))return false;
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        return slot.getSkill()!=null&&slot.getStack()==1&&patch.getEntityState().canUseSkill()
+            &&Math.abs(patch.getStamina()-innateStaminaBefore)<.01;
+    }
+    static void castInnate(Minecraft mc,String weapon){
+        if(!weapon.equals(innateWeapon)||!innateReady(mc,weapon))
+            throw new IllegalStateException("Innate not ready");
+        beginShape();
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        var cast=patch.getSkill(SkillSlots.WEAPON_INNATE).sendCastRequest(patch,ControlEngine.getInstance());
+        if(!cast.isExecutable())throw new IllegalStateException("Native innate request rejected "+weapon);
+    }
+    static boolean serverInnate(ServerPlayer p,String weapon){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        String anim=String.valueOf(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        String prefix=weapon.equals("agony")?"wom:biped/":"wom:biped/";
+        if(anim.equals(innateBefore)||!anim.startsWith(prefix)||expectedCombo.contains(anim))return false;
+        // The first Agony activation may use native stamina rather than charge.
+        float stamina=patch.getStamina();int stacks=slot.getStack();
+        if(!(stamina<innateStaminaBefore-.01||stacks<innateStackBefore))return false;
+        innateObserved=anim;
+        report.put("native_"+weapon+"_innate_execution",Map.of("animation",anim,
+            "stamina_before",innateStaminaBefore,"stamina_after",stamina,"stack_before",innateStackBefore,
+            "stack_after",stacks,"fixture_charge",true,"skill",slot.getSkill().getRegistryName().toString()));
+        return true;
+    }
+    static boolean clientInnate(Minecraft mc,String weapon){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null||innateObserved==null)return false;
+        String anim=String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        if(!innateObserved.equals(anim)||!shapedTorso())return false;
+        report.put("native_"+weapon+"_innate_client",anim);
+        return true;
+    }
     static boolean recovered(Minecraft mc){
         var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
         return patch!=null&&!patch.getEntityState().inaction()&&patch.getEntityState().canBasicAttack();

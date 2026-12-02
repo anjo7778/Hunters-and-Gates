@@ -24,6 +24,9 @@ class EquipmentCatalogTests(unittest.TestCase):
                 self.assertTrue(item["unique"])
             elif item["id"] == "huntersgates:regeneration_ring":
                 self.assertEqual(item["effects"][0]["type"], "native_regeneration")
+            elif item["id"] == "huntersgates:phantom_cloak":
+                self.assertEqual(item["effects"][0]["type"], "native_invisibility")
+                self.assertEqual(item["effects"][0]["charges"], 4)
             elif item.get("set") in ("runefrost", "runeblaze"):
                 self.assertEqual(item["effects"], [{"type":"native_elemental_health_damage_reduction",
                     "element":"freeze" if item["set"]=="runefrost" else "fire", "per_piece":0.075,

@@ -76,6 +76,31 @@ public final class NativeSocietyGuildGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void nativeGuildLiquidityRecoveryPreservesMembershipAndTreasury(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper)){
+            var guild=f.guild(null,"Recovery master");
+            var master=f.member(guild,"Recovery master",GuildMemberGrade.GUILD_MASTER,10);
+            master.dailySalary=100;
+            long balance=GuildTreasuryManager.balance(guild,f.data);
+            helper.assertTrue(GuildTreasuryManager.spend(guild,balance,f.data,GuildTreasuryManager.FlowKind.OPERATIONS),
+                    "Fixture drains only the real native treasury");
+            f.reconcile(guild,0);f.reconcile(guild,1);f.reconcile(guild,2);
+            var org=f.commerce.organizations().organization(guild.id);
+            helper.assertTrue(org.fiscal().freezesDiscretionarySpending()
+                            && !GuildOrganizationService.permitsDiscretionarySpending(f.server,f.data,guild,1),
+                    "Three actual observed payroll shortfalls place the guild into financial recovery");
+            helper.assertTrue(guild.hunters.size()==1&&master.slrGuildId.equals(guild.id)
+                            &&GuildTreasuryManager.balance(guild,f.data)==0,
+                    "No membership, property, salaries or money are created or deleted by financial review");
+            var before=f.commerce.toTag();f.reconcile(guild,2);
+            helper.assertTrue(before.equals(f.commerce.toTag()),"Same native day does not advance a fiscal checkpoint");
+            var restored=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            var recovered=((SocietyServicesCarrier)(Object)restored).hg$getServices().commerce().organizations().organization(guild.id);
+            helper.assertTrue(recovered.fiscal().equals(org.fiscal()),"Native save/reload retains the recovery checkpoint");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
     public static void nativeOfficerChallengeTakesTimeResolvesMemberVotesAndNeverReplacesPlayerOwner(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var player=TestHunters.unawakened(helper)){
             GuildData guild=f.guild(null,"Incumbent master");UUID synthetic=guild.ownerUUID;
@@ -130,6 +155,39 @@ public final class NativeSocietyGuildGameTests {
                             &&restored.getHunterRecruitmentOffer(offer.id).status==HunterRecruitmentOfferStatus.ACCEPTED
                             &&restored.getGuildEconomyAccount(guild.id).treasury==after,
                     "Real treasury, signed native offer and branch replay checkpoint share the native society save");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void availableGuildAgentNegotiatesRealRecruitmentTermsWithoutPrepaying(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var player=TestHunters.unawakened(helper)){
+            GuildData guild=f.guild(player,"Contract management guild");
+            var agent=f.member(guild,"Contract manager",GuildMemberGrade.MEMBER,10);
+            agent.reliability=100;
+            var life=SocietyServices.state(f.server).life();
+            helper.assertTrue(life.changeCareer(agent.hunterId,LifeState.Career.CIVILIAN,f.cycle),"Native member takes contract management career");
+            var candidate=f.localRecruit("Negotiated applicant");
+            candidate.ambition=100;candidate.greed=100;candidate.salarySatisfaction=0;
+            long signing=Math.clamp(com.nexshey.huntersociety.market.FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
+            long wage=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,f.data);
+            var expected=new com.huntersandgates.society.commerce.AgentRecruitmentTerms(signing,wage).propose(100,100,0,100);
+            long before=GuildTreasuryManager.balance(guild,f.data),wallet=candidate.marketGold;
+            helper.assertTrue(GuildOrganizationService.openBranch(player.player,f.data,f.commerce,guild.id,1).ok(),"Lawful branch is funded");
+            f.reconcile(guild,1);
+            var branch=f.commerce.organizations().organization(guild.id).branches().getFirst();
+            var offer=f.data.getHunterRecruitmentOffer(branch.offerId());
+            helper.assertTrue(offer!=null&&candidate.hunterId.equals(offer.hunterId)
+                            &&offer.status==HunterRecruitmentOfferStatus.THINKING
+                            &&offer.signingBonus==expected.signingBonus()&&offer.salaryOffer==expected.salaryOffer(),
+                    "The actual native offer contains the affordable negotiated terms");
+            helper.assertTrue(candidate.slrGuildId==null&&candidate.marketGold==wallet
+                            &&GuildTreasuryManager.balance(guild,f.data)==before-525,
+                    "No signing payment or employment is manufactured before the native decision");
+            helper.assertTrue(!life.canRecordProfessionalWork(agent.hunterId,f.cycle+1),
+                    "The actual negotiation consumes the agent's professional work for that native day");
+            f.reconcile(guild,1);
+            helper.assertTrue(branch.offerId().equals(offer.id)&&GuildTreasuryManager.balance(guild,f.data)==before-525,
+                    "A repeated reconciliation cannot generate a new offer or duplicate its cost");
         }helper.succeed();
     }
 

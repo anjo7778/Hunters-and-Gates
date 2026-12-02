@@ -76,6 +76,7 @@ public final class CommerceService {
         long cycle = data.getSimulationCycle();
         if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
+        lot.stockCountry = RegionalFreightService.residence(player.server, lot.owner);
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
@@ -366,6 +367,8 @@ public final class CommerceService {
             return fail("This guild business has already funded a recent campaign.");
         var guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);
         long funding=Math.min(5000,GuildTreasuryManager.balance(guild,data)/100);
+        if(!GuildOrganizationService.permitsDiscretionarySpending(player.server,data,guild,funding))
+            return fail("This guild is preserving its native payroll during financial recovery.");
         Contract contract=new Contract(UUID.randomUUID(),ContractKind.SPONSORSHIP,Owner.player(player.getUUID()),null,cycle,cycle+14,
                 funding,applicant.soloGateClears+applicant.partyGateClears,funding);contract.sponsorGuild=guildId;
         if(!GuildTreasuryManager.spend(guild,funding,data,GuildTreasuryManager.FlowKind.OPERATIONS))return fail("The native organization treasury cannot fund this campaign.");
@@ -376,7 +379,8 @@ public final class CommerceService {
         var guild=GuildSavedData.get(server.overworld()).getGuild(guildId);var profile=data.getProfile(guildId);
         return guild!=null&&profile!=null&&!GuildTreasuryManager.isPlayerOwned(guildId,data)
                 &&(profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.ECONOMIC||profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.COMPETITIVE)
-                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000;
+                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000
+                &&GuildOrganizationService.permitsDiscretionarySpending(server,data,guild,Math.min(5000,GuildTreasuryManager.balance(guild,data)/100));
     }
 
     /** Only existing premium money can fund one documented claim; insurance never creates gold. */
@@ -450,11 +454,16 @@ public final class CommerceService {
         thread(server);Lot lot=state.lots.get(lotId);
         if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
+        int buyerCountry=RegionalFreightService.residence(server,Owner.hunter(buyer));
+        int sellerCountry=RegionalFreightService.residence(server,Owner.hunter(seller));
+        if(buyerCountry>=0&&sellerCountry>=0&&buyerCountry!=sellerCountry)
+            return fail("A local private purchase requires both Hunters in the same region.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
         if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
         payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);lot.lastActionCycle=-1;
+        lot.stockCountry=buyerCountry;
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
         state.changed();data.setDirty();return ok("The original item and real payment changed owners.",lotId);
@@ -473,12 +482,14 @@ public final class CommerceService {
         }
         List<Lot> lots = List.copyOf(state.lots.values()); List<Order> orders = List.copyOf(state.orders.values());
         List<Contract> contracts = List.copyOf(state.contracts.values());
+        var market = RegionalAuctionMarket.capture(server, state, cycle);
         for (int work = 0; work < limit && (work == 0 || System.nanoTime() < deadline); work++) {
             if (!lots.isEmpty()) {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
-                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot);
-                else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
+                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot, cycle);
+                else if (lot.status == LotStatus.IN_TRANSIT) RegionalFreightService.advance(server, state, lot, cycle);
+                else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle, market);
             }
             if (!orders.isEmpty()) {
                 Order order = orders.get(state.orderCursor++ % orders.size()); if (state.orderCursor >= orders.size()) state.orderCursor = 0;
@@ -491,7 +502,7 @@ public final class CommerceService {
             GuildOrganizationService.advanceOne(server,data,state,cycle);
             if (state.hunterCursor < state.pendingHunters.size()) {
                 SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
-                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle);
+                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle, market);
                 state.changed();
             }
         }
@@ -658,16 +669,19 @@ public final class CommerceService {
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
+        var freightCheck = RegionalFreightService.checkBid(server, lot, bidder);
+        if (!freightCheck.allowed()) return fail("No lawful regional freight route is available for this purchase.");
         long debit = bidder.equals(lot.bidder) ? amount - lot.bid : amount;
         boolean funded=presentPlayer!=null&&bidder.equals(Owner.player(presentPlayer.getUUID()))
                 ? PlayerGuildFunds.balance(presentPlayer)<=MAX_WALLET&&PlayerGuildFunds.spend(presentPlayer,debit):spend(server,data,bidder,debit);
         if (!funded) return fail("Insufficient available native funds for that bid.");
         if (lot.bidder != null && !bidder.equals(lot.bidder)) payment(state, lot.bidder, lot.bid, "Auction outbid refund");
-        lot.bidder = bidder; lot.bid = amount; lot.bids++; state.changed(); data.setDirty();
+        lot.bidder = bidder; lot.bid = amount; lot.bids++; lot.regionalBid = freightCheck.regional();
+        state.changed(); data.setDirty();
         return ok("Bid funded and held in escrow.", lot.id);
     }
 
-    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot) {
+    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         UUID sellerBefore = lot.bidder == null ? null : lot.owner.id();
         UUID guildTradeBuyer = lot.bidder != null && lot.owner.kind() == Kind.HUNTER && lot.bidder.kind() == Kind.HUNTER
@@ -679,15 +693,19 @@ public final class CommerceService {
             lot.owner = lot.bidder;
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
+            RegionalFreightService.receive(server, lot, lot.regionalBid, cycle);
+        } else {
+            lot.status = LotStatus.STORED; lot.lastActionCycle = -1;
         }
-        lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
+        state.changed(); data.setDirty();
         if (sellerBefore != null) com.huntersandgates.history.NativeChronicleRuntime.observeMarketSale(server, data,
                 sellerBefore, data.getSimulationCycle());
         if (guildTradeBuyer != null) com.huntersandgates.history.NativeGuildPolitics.trade(server,data,
                 sellerBefore,guildTradeBuyer,data.getSimulationCycle());
     }
 
-    private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
+    private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle,
+                                      RegionalAuctionMarket market) {
         if (!canWork(server, hunter) || hunter.marketGold < 4) return;
         for (Lot lot : state.lots.values()) {
             Owner owner = Owner.hunter(hunter.hunterId);
@@ -695,7 +713,8 @@ public final class CommerceService {
             ItemStack item = decode(lot.stack, server);
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
-            long maximum = CommerceRules.npcBidLimit(hunter.marketGold, nativeValue(item, data), hunter.greed);
+            long regionalValue = market.quote(owner, item, nativeValue(item, data));
+            long maximum = CommerceRules.npcBidLimit(hunter.marketGold, regionalValue, hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
             if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
             // One offer per native identity and committed cycle, in the persisted queue.
@@ -703,7 +722,8 @@ public final class CommerceService {
         }
     }
 
-    private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
+    private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle,
+                                        RegionalAuctionMarket market) {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
@@ -720,7 +740,8 @@ public final class CommerceService {
             }
         }
         if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
-            long reserve = Math.max(1, Math.min(CommerceState.MAX_PRICE, nativeValue(item, data)));
+            long reserve = market.quote(lot.owner, item, nativeValue(item, data));
+            lot.stockCountry = RegionalFreightService.residence(server, lot.owner);
             startAuction(lot, reserve, 3, cycle); state.changed();
         }
     }
@@ -802,6 +823,7 @@ public final class CommerceService {
     private static void startAuction(Lot lot, long reserve, int days, long cycle) {
         lot.status = LotStatus.AUCTION; lot.reserve = reserve; lot.openedCycle = cycle; lot.endsCycle = cycle + days;
         lot.bid = 0; lot.bidder = null; lot.bids = 0; lot.equipped = false;
+        lot.regionalBid = false; lot.freight = null;
     }
     private static HunterEntity nearbyGuard(ServerPlayer player,SocietyHunterProfile profile) {
         if(profile==null||profile.presenceEntityId==null)return null;

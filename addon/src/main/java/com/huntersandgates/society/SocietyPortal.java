@@ -191,6 +191,14 @@ public final class SocietyPortal {
         }
         if (!CountryServer.canEdit(viewer)) return new Outcome(false, "Only this world's owner may change society policies.");
         if (revision(viewer, state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
+        if (verb.equals("tactics_toggle")) {
+            state.autonomousTactics(!state.autonomousTactics()); data.setDirty();
+            return new Outcome(true,"Autonomous tactical preparation and combat priorities updated. Existing deployments remain native.");
+        }
+        if (verb.equals("summits_toggle")) {
+            state.autonomousSummits(!state.autonomousSummits()); data.setDirty();
+            return new Outcome(true, "Autonomous Association summits updated. Existing agreements and explicit decisions remain.");
+        }
         if (verb.equals("competitions_toggle")) {
             state.civic().competitions(state.civic().revision(), !state.civic().competitions().enabled()); data.setDirty();
             return new Outcome(true, "Voluntary raid challenge policy updated.");
@@ -389,6 +397,13 @@ public final class SocietyPortal {
                 if (state.civic().untrackedPopulation() > 0) result.add(row("registry-capacity", "Association registry capacity", List.of(
                         state.civic().untrackedPopulation() + " additional native identities await registry capacity.",
                         "Existing licenses, history and active services continue to be processed."), List.of()));
+                for(var debrief:com.huntersandgates.society.raid.NativeRaidDebriefs.views(viewer,data,state))
+                    result.add(row("debrief-"+debrief.hunter(),"Raid debrief · "+safe(debrief.name(),120),List.of(
+                            display(debrief.outcome())+" · native threat "+debrief.threat()+" · day "+debrief.cycle(),
+                            "Recorded condition: "+display(debrief.condition()),
+                            debrief.resting()?"Rest preferred through day "+(debrief.restUntil()-1)
+                                    :"No additional tactical rest restriction",
+                            "Current guild roster only; observed native result, not a second settlement."),List.of()));
                 for (var organization : GuildOrganizationService.views(viewer, data, state.commerce())) {
                     var nativeGuild = GuildSavedData.get(viewer.server.overworld()).getGuild(organization.guildId());
                     boolean owns = nativeGuild != null && viewer.getUUID().equals(nativeGuild.ownerUUID);
@@ -396,7 +411,7 @@ public final class SocietyPortal {
                     if (owns) guildActions.add(action("branch_open", "Open regional office", "Enter a country name. Costs 500 guild gold plus 25 gold per active day."));
                     if (organization.maySponsor()) guildActions.add(action("guild_sponsor", "Business sponsorship", "Ask this economic guild to fund a future recorded native gate clear."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
-                            List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
+                            List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),organization.financialStatus(),
                                     organization.branches().size() + " regional recruitment offices"), guildActions));
                     for (var branch : organization.branches()) result.add(row(organization.guildId() + "/" + branch.country(),
                             organization.name() + " · " + branch.name(), List.of(display(branch.status()), branch.lastRecruitment(),
@@ -420,6 +435,9 @@ public final class SocietyPortal {
                     String rank = NativeSocietyPresentationBridge.publicStatus(viewer.getServer(), profile.hunterId)
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
+                    var biographyRecord = state.life().person(profile.hunterId);
+                    if (registration != null && biographyRecord != null && biographyRecord.credential() != null)
+                        career += " · " + biographyRecord.credential().tier().label;
                     var guild = profile.slrGuildId == null ? null : GuildSavedData.get(viewer.getServer().overworld()).getGuild(profile.slrGuildId);
                     var details = new ArrayList<>(List.of(career, guild == null ? "Independent Hunter" : "Guild: " + safe(guild.name, 160),
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
@@ -433,17 +451,26 @@ public final class SocietyPortal {
                             details.add("Owner view · partner: " + (partner == null ? "Recorded in family history" : safe(partner.name, 160)));
                         }
                     }
-                    result.add(row(profile.hunterId.toString(), "[" + rank + "] " + safe(profile.name, 160), details, actions));
+                    var national = state.civic().nationalAward(profile.hunterId);
+                    String distinction = national != null && registration != null && !registration.concealed()
+                            ? " • NATIONAL" : "";
+                    result.add(row(profile.hunterId.toString(), "[" + rank + distinction + "] " + safe(profile.name, 160), details, actions));
                 }
             }
             case ACADEMY -> {
                 for (var academy : LifeService.academyViews(viewer.getServer())) result.add(row(Integer.toString(academy.country()), academy.name(),
                         List.of(countryName(viewer, academy.country()), "Instructors: " + (academy.instructors().isEmpty() ? "No available instructors" : String.join(", ", academy.instructors())),
-                                academy.students() + " students · " + academy.completedLessons() + " completed lessons"), List.of()));
+                                academy.students() + " students · " + academy.completedLessons() + " completed lessons",
+                                academy.graduates() + " disclosed qualifications · " + academy.advancedGraduates() + " advanced graduates"), List.of()));
                 if (result.isEmpty()) result.add(row("academy", "Academy formation", List.of(
                         "Experienced Hunters can choose instruction, or the world owner can assign that career.",
                         "Students need a compatible specialty and residence, and funds for tuition.",
                         "Lessons consume time, native fatigue and real payment."), List.of()));
+                result.add(row("academy-programs", "Earned academy qualifications", List.of(
+                        "Foundations: 8 paid lessons.",
+                        "Field qualification: 20 paid lessons, 5 raids and 2 victories.",
+                        "Advanced specialization: 40 paid lessons, 12 raids and 6 victories.",
+                        "Assessments follow actual paid training; graduation grants no extra rank, XP or gold."), List.of()));
             }
             case MARKET, SERVICES -> commerceRows(viewer, data, state, page, result);
             case ASSOCIATION -> {
@@ -464,6 +491,14 @@ public final class SocietyPortal {
                         List.of(display(warrant.offense()) + " · " + countryName(viewer, warrant.country()), "Valid through society day " + warrant.until()),
                         edit ? List.of(action("case_resolve", "Resolve case", "Record that this case has been resolved."),
                                 action("case_dismiss", "Dismiss case", "Exonerate the subject and close the case.")) : List.of()));
+                for (var award : state.civic().nationalAwards()) {
+                    var person = state.civic().registration(award.hunter());
+                    if (person == null || person.concealed()) continue;
+                    result.add(row("national-"+award.hunter(),"National-level recognition · "+safe(person.name(),120),
+                            List.of(countryName(viewer,award.country())+" · awarded on day "+award.cycle(),
+                                    award.clears()+" recorded clears · "+award.rescues()+" verified rescues",
+                                    "Civic distinction, separate from the registered Hunter rank."),List.of()));
+                }
                 for (var council : civic.councils()) result.add(row("council-" + council.country(), countryName(viewer, council.country()) + " elite council",
                         List.of(String.join(", ", council.members()), "Elected on society day " + council.electedCycle()), List.of()));
                 for (var decision : CivicService.councilDecisions(state.civic())) result.add(row("decision-" + decision.country(),
@@ -559,6 +594,27 @@ public final class SocietyPortal {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
                     "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
+            var regional = com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(
+                    viewer.getServer(), state.commerce(), data.getSimulationCycle());
+            int marketCountry = regional.residence(com.huntersandgates.society.commerce.CommerceState.Owner.player(viewer.getUUID()));
+            if (marketCountry >= 0) for (var entry : regional.entries(marketCountry, 12)) {
+                var itemId = net.minecraft.resources.ResourceLocation.tryParse(entry.itemId());
+                var item = itemId == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
+                String label = item == null ? entry.itemId() : item.getDescription().getString();
+                result.add(row("regional-" + entry.itemId(), "Regional market · " + safe(label, 120), List.of(
+                        entry.units() + " listed units · " + entry.pressure().listedLots() + " active lots",
+                        entry.pressure().fundedLots() + " lots with funded bids · NPC price signal " + entry.pressure().percent() + "%",
+                        "Observed local listings. Located NPC purchases use lawful regional freight."), List.of()));
+            }
+            if (marketCountry >= 0) {
+                long awaiting = state.commerce().lots().stream().filter(l -> l.status ==
+                        com.huntersandgates.society.commerce.CommerceState.LotStatus.IN_TRANSIT
+                        && l.stockCountry == marketCountry).count();
+                if (awaiting > 0) result.add(row("regional-freight","Regional freight",List.of(
+                        awaiting + " owned auction lots awaiting or undergoing regional transport.",
+                        "Cargo remains in the existing warehouse until lawful travel is completed.",
+                        "No goods or wallet balances are generated by delivery."),List.of()));
+            }
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));
@@ -591,8 +647,18 @@ public final class SocietyPortal {
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
-                result.add(row(specialist.id().toString(), specialist.name(), List.of(specialist.profession(),
-                        "Services use native gold, real materials and available working time."), actions));
+                var biography = state.life().person(specialist.id());
+                var provider = data.getHunterProfile(specialist.id());
+                var work = new ArrayList<>(List.of(specialist.profession(),
+                        "Services use native gold, real materials and available working time."));
+                if (biography != null && provider != null && biography.career().specialist()) {
+                    int days = biography.workDays();
+                    String distinction = days >= 60 && provider.professionalReputation >= 85 ? "Master specialist"
+                            : days >= 20 && provider.professionalReputation >= 60 ? "Established specialist"
+                            : "Practicing specialist";
+                    work.add(distinction + " · " + days + " recorded professional work days");
+                }
+                result.add(row(specialist.id().toString(), specialist.name(), work, actions));
             }
             if (result.isEmpty()) result.add(row("services", "Specialist services", List.of("Available specialists appear here as their careers develop."), List.of()));
         }
@@ -614,6 +680,16 @@ public final class SocietyPortal {
                 "No participation means cancellation; no XP or currency is generated."), edit ? List.of(
                 action("competitions_toggle", "Toggle challenges", "Enable or pause voluntary raid competitions."),
                 action("competition_start", "Propose challenge", "Enter two full Hunter names separated by /; both must meet native eligibility.")) : List.of()));
+        result.add(row("raid-tactics","Autonomous raid tactics",List.of(
+                "Contextual preparation and power priorities: "+on(state.autonomousTactics()),
+                "Existing squads assess readiness, may defer unsafe raids and choose safer threats.",
+                "Native admission, combat resources, active deployment and settlement rules are unchanged."),
+                edit?List.of(action("tactics_toggle","Toggle tactics","Enable or pause the new autonomous tactical choices.")):List.of()));
+        result.add(row("summits", "Association recognition summits", List.of(
+                "Autonomous agreements: " + on(state.autonomousSummits()),
+                "Available councils may approve reciprocal recognition after verified mutual aid.",
+                "Explicit recognition decisions, closed borders and native raid requirements are preserved."),
+                edit ? List.of(action("summits_toggle", "Toggle summits", "Enable or pause future autonomous agreements.")) : List.of()));
         var saved = CountryServer.data(viewer.getServer());
         if (!saved.healthy()) return;
         for (var country : saved.state().countries()) {

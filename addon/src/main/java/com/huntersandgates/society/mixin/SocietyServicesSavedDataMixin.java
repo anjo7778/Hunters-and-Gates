@@ -3,6 +3,14 @@ package com.huntersandgates.society.mixin;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.SocietyServicesStorage;
+import com.huntersandgates.society.generation.SocietyGenerationCarrier;
+import com.huntersandgates.society.generation.SocietyGenerationStorage;
+import com.huntersandgates.society.generation.SocietyGenerationSettings;
+import com.huntersandgates.society.generation.FoundingGuildManifest;
+import com.huntersandgates.society.generation.FoundingIndependentRoster;
+import com.huntersandgates.society.generation.FoundingGuildMemberRoster;
+import com.huntersandgates.society.generation.FoundingEliteIdentity;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -17,9 +25,68 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Wallets, native identities, escrow and service checkpoints save together. */
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.data.HunterSocietySavedData", remap = false)
-public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCarrier {
+public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCarrier, SocietyGenerationCarrier {
     @Unique private SocietyServicesState huntersgates$services;
     @Unique private Tag huntersgates$quarantinedServices;
+    @Unique private SocietyGenerationStorage.Snapshot huntersgates$generation;
+    @Unique private boolean huntersgates$nativeLoaded;
+
+    @Override public SocietyGenerationStorage.Snapshot hg$getGenerationSnapshot() {
+        return huntersgates$generation == null ? SocietyGenerationStorage.Snapshot.absent() : huntersgates$generation;
+    }
+
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings) {
+        return hg$initializeGeneration(settings, null);
+    }
+
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds) {
+        return hg$initializeGeneration(settings, guilds, null);
+    }
+
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+                                                      FoundingIndependentRoster roster) {
+        return hg$initializeGeneration(settings, guilds, roster, null);
+    }
+
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+            FoundingIndependentRoster roster, FoundingGuildMemberRoster members) {
+        var data = (HunterSocietySavedData) (Object) this;
+        if (settings == null || huntersgates$nativeLoaded
+                || hg$getGenerationSnapshot().status() != SocietyGenerationStorage.Status.ABSENT
+                || data.isWorldAgeInitialized() || data.getSimulationCycle() != 0
+                || !data.allProfiles().isEmpty() || !data.allHunterProfiles().isEmpty()
+                || !data.allPlayerProfiles().isEmpty() || huntersgates$services != null
+                || huntersgates$quarantinedServices != null) return false;
+        if (guilds != null && !guilds.matches(settings.plan())) return false;
+        if (roster != null && (guilds == null || !roster.matches(settings.plan())
+                || settings.plan().population().target() > FoundingIndependentRoster.MAX_SLOTS)) return false;
+        if (roster != null) SocietyGenerationStorage.validateNames(guilds, roster);
+        if (members != null) members.validateAgainst(settings.plan(), guilds, roster);
+        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings, guilds,
+                roster == null ? null : new FoundingIndependentRoster.Progress(roster, 0), members);
+        data.setDirty();
+        return true;
+    }
+
+    @Override public void hg$commitIndependentSlot(int slot, SocietyHunterProfile profile) {
+        var data = (HunterSocietySavedData) (Object) this;
+        var snapshot = hg$getGenerationSnapshot();
+        var progress = snapshot.independents();
+        if (data.isWorldAgeInitialized() || data.getSimulationCycle() != 0 || progress == null
+                || progress.cursor() != slot || progress.remaining() == 0 || profile == null
+                || !FoundingEliteIdentity.id(snapshot.settings().plan(), slot).equals(profile.hunterId)
+                || !progress.nextName().equals(profile.name) || data.getHunterProfile(profile.hunterId) != profile)
+            throw new IllegalStateException("Native founding slot was not registered");
+        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(snapshot.settings(), snapshot.guilds(), progress.commit(slot), snapshot.guildMembers());
+        data.setDirty();
+    }
+
+    @Override public void hg$restoreGenerationSnapshot(SocietyGenerationStorage.Snapshot snapshot) {
+        if (huntersgates$nativeLoaded || huntersgates$generation != null)
+            throw new IllegalStateException("Native generation snapshot already initialized");
+        huntersgates$nativeLoaded = true;
+        huntersgates$generation = java.util.Objects.requireNonNull(snapshot);
+    }
 
     public SocietyServicesState hg$getServices() { return huntersgates$services; }
     public void hg$setServices(SocietyServicesState state) { huntersgates$services = state; }
@@ -29,13 +96,19 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
     @Inject(method = "save(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
     private void huntersgates$saveServices(CompoundTag tag, HolderLookup.Provider registries,
             CallbackInfoReturnable<CompoundTag> callback) {
-        if (callback.getReturnValue() != null) SocietyServicesStorage.write(this, callback.getReturnValue());
+        if (callback.getReturnValue() != null) {
+            SocietyServicesStorage.write(this, callback.getReturnValue());
+            SocietyGenerationStorage.write(hg$getGenerationSnapshot(), callback.getReturnValue());
+        }
     }
 
     @Inject(method = "load(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)Lcom/nexshey/huntersociety/data/HunterSocietySavedData;", at = @At("RETURN"))
     private static void huntersgates$loadServices(CompoundTag tag, HolderLookup.Provider registries,
             CallbackInfoReturnable<HunterSocietySavedData> callback) {
-        if (callback.getReturnValue() != null)
-            SocietyServicesStorage.read((SocietyServicesCarrier) (Object) callback.getReturnValue(), tag);
+        if (callback.getReturnValue() != null) {
+            Object loaded = callback.getReturnValue();
+            SocietyServicesStorage.read((SocietyServicesCarrier) loaded, tag);
+            ((SocietyGenerationCarrier) loaded).hg$restoreGenerationSnapshot(SocietyGenerationStorage.read(tag));
+        }
     }
 }

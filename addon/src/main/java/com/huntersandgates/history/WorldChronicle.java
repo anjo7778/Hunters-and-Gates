@@ -111,7 +111,13 @@ public final class WorldChronicle {
                 UUID id = UUID.nameUUIDFromBytes(("huntersgates:history:backstory:" +
                         GENERATION_VERSION + ":" + seed + ":" + region + ":" + kind.name())
                         .getBytes(StandardCharsets.UTF_8));
-                long distance = (era.ordinal() - i) * 365L + Math.floorMod(id.getLeastSignificantBits(), 90);
+                long years = switch (era) {
+                    case FIRST_AWAKENING -> throw new IllegalStateException("No pre-world history");
+                    case DEVELOPING -> 1;
+                    case ESTABLISHED -> i == 0 ? 8 : 3;
+                    case VETERAN -> i == 0 ? 30 : i == 1 ? 18 : 6;
+                };
+                long distance = years * 365L + Math.floorMod(id.getLeastSignificantBits(), 90);
                 var event = new Event(id, startCycle - distance, region, kind, Origin.BACKSTORY,
                         Visibility.PUBLIC, List.of(), previous == null ? List.of() : List.of(previous));
                 if (result.insert(event) != Result.ADDED) throw new IllegalStateException("Backstory identity collision");
@@ -178,8 +184,7 @@ public final class WorldChronicle {
         if (era == Era.FIRST_AWAKENING && milestones.containsAll(Set.of(
                 Kind.AWAKENING, Kind.GUILD_FORMED, Kind.ASSOCIATION_FORMED))) era = Era.DEVELOPING;
         if (era == Era.DEVELOPING && milestones.containsAll(Set.of(
-                Kind.GUILD_FORMED, Kind.ASSOCIATION_FORMED, Kind.ACADEMY_OPENED,
-                Kind.MARKET_ESTABLISHED))) era = Era.ESTABLISHED;
+                Kind.ACADEMY_OPENED, Kind.MARKET_ESTABLISHED))) era = Era.ESTABLISHED;
         if (era == Era.ESTABLISHED && milestones.containsAll(Set.of(
                 Kind.SUCCESSION, Kind.LEGEND_RECOGNIZED, Kind.CRISIS_RECOVERED))) era = Era.VETERAN;
         return era;

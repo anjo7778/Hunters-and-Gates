@@ -1,0 +1,145 @@
+{
+  "status": "partial_premerge_verification_passed_not_release_acceptance",
+  "candidate": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+  "tree": "a110b4498ace7e8ddfbbf5cefd08014e619ceb81",
+  "base": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "version": "0.5.0-alpha.6",
+  "pr": 54,
+  "reviewed_implementation": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "native_build": {
+    "run": 46980349426,
+    "job": 143819373528,
+    "actual_checkout": "6556b7aa277d95c0ee65f638ae933ab5156aee6f",
+    "actual_checkout_tree": "a110b4498ace7e8ddfbbf5cefd08014e619ceb81",
+    "python": 302,
+    "java": 347,
+    "required_native": 440,
+    "optional_absence": 288,
+    "package_receipt_from_job_log": {
+      "filename": "huntersgates-0.5.0-alpha.6.jar",
+      "size": 2793472,
+      "sha256": "c7b14ec2ff89cc6a7e700d83887e47ec7fc97f83f16e6057c6181311eff186a2"
+    },
+    "archive": {
+      "id": 15660652519,
+      "size": 2685029,
+      "sha256": "0355bfc5c0b5a9291b8484c44806c6a6b2656acc72de9a33bd61e5f1db7a085d"
+    },
+    "test_report_archive": {
+      "id": 15661012247,
+      "size": 118581,
+      "sha256": "3d08e7485a41b5f688c6f8deee2d37f347e34ce15169760a3a0226af0daed9b4"
+    }
+  },
+  "rendered_client": {
+    "run": 46980337280,
+    "job": 143819335914,
+    "source": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+    "native_checks": 2733,
+    "general_screenshots": 309,
+    "client_verifier": "success",
+    "appearance_verifier": "success",
+    "archive": {
+      "id": 15660623865,
+      "size": 60323519,
+      "sha256": "33148ad643c3cc23d5daf94b41c8715feb47a103c7c4978ce90dd768deb97356"
+    }
+  },
+  "runs": [
+    {
+      "id": 46980337280,
+      "jobs": [
+        {
+          "id": 143819335259,
+          "name": "build-and-test",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819335782,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819335914,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819335926,
+          "name": "city-smoke / rendered-cities",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819336059,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819336130,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": 46980349426,
+      "jobs": [
+        {
+          "id": 143819373528,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374059,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374121,
+          "name": "city-smoke / rendered-cities",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374130,
+          "name": "client-smoke / rendered-client",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374231,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374275,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": 46980349403,
+      "jobs": [
+        {
+          "id": 143819373677,
+          "name": "compatibility",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "scope": "Original job logs, successful step receipts, Git tree identities and artifact metadata inspected. Archives not independently downloaded in this continuation. The package receipt is a premerge build, not published bytes; do not use it as an activation pin.",
+  "managed_pack_unchanged": true
+}

@@ -11,6 +11,8 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
+import com.huntersandgates.transport.service.VehicleRecoveryService;
+import net.neoforged.fml.ModList;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -77,6 +79,22 @@ final class PhoneSafetyService {
                             evidence.add(evidence(i.id().toString(),"local-incident",PhoneSafety.Kind.INCIDENT,
                                     i.kind().name().replace('_',' '),"Native response: "+i.status()+" · affected residents: "+i.affected().size(),
                                     PhoneSafety.Action.NONE)));
+            }
+        }
+        // At most four expensive native route quotes per phone open. Recovery remains a local,
+        // funded roadside service, not an arbitrary remote recall or offscreen teleport.
+        if(player.level().dimension().equals(Level.OVERWORLD)&&ModList.get().isLoaded("automobility")){
+            for(var v:VehicleRecoveryService.recoveries(player).stream().filter(v->tracks(player,v)).limit(4).toList()){
+                var status=VehicleRecoveryService.status(player,v.id());
+                String destination=plan.facility(status.destination()).map(f->f.address()).orElse("Registered garage");
+                evidence.add(evidence(v.id().toString(),"recovery-status",PhoneSafety.Kind.RECOVERY,
+                        "Recovery · "+v.model(),status.message()+" · "+destination+" · "+status.elapsed()+"/"+status.duration()+" game seconds",PhoneSafety.Action.NONE));
+            }
+            if(authorize)for(var v:VehicleRecoveryService.nearby(player).stream().filter(v->tracks(player,v)).limit(2).toList()){
+                for(var destination:VehicleRecoveryService.destinations(player,v.id()).stream().limit(2).toList()){
+                    var recovery=recoveryEvidence(player,v,destination.id());
+                    if(recovery!=null)evidence.add(recovery);
+                }
             }
         }
         var vehicles=new ArrayList<PhoneSafety.Evidence>();
@@ -167,6 +185,22 @@ final class PhoneSafetyService {
         return evidence(v.id().toString(),identity,PhoneSafety.Kind.VEHICLE,v.model(),
                 (own?"Owner":"Current renter")+" · "+v.status()+" · "+(v.locked()?"Locked":"Unlocked")+" · "+location,action);
     }
+    private static boolean tracks(ServerPlayer player,TransportState.Vehicle vehicle){
+        return PhoneSafety.explicitVehicleTracking(player.getUUID(),vehicle.owner().id(),
+                vehicle.owner().kind()==TransportState.ActorKind.PLAYER,vehicle.renter(),vehicle.rentalUntil(),CityLifeService.cycle(player.server));
+    }
+    private static PhoneSafety.Evidence recoveryEvidence(ServerPlayer player,TransportState.Vehicle vehicle,String destination){
+        if(!ModList.get().isLoaded("automobility")||!player.level().dimension().equals(Level.OVERWORLD)
+                ||!tracks(player,vehicle))return null;
+        var q=VehicleRecoveryService.quote(player,vehicle.id(),destination);
+        var facility=InfrastructureServer.facility(player.serverLevel(),destination).orElse(null);
+        if(!q.available()||facility==null||q.fare()<1||q.seconds()<1||q.generation()<1||q.routeFingerprint().isBlank())return null;
+        String identity=vehicle.owner()+":"+vehicle.renter()+":"+vehicle.rentalUntil()+":"+vehicle.entityId()
+                +":"+vehicle.status()+":"+q.generation()+":"+q.routeFingerprint()+":"+q.fare()+":"+q.seconds();
+        return evidence(vehicle.id()+"|"+destination,identity,PhoneSafety.Kind.RECOVERY,"Recover · "+vehicle.model(),
+                "To "+facility.address()+" · "+q.fare()+" gold · "+q.seconds()+" game seconds estimate. Vehicle and cargo stay together; collect at garage.",
+                PhoneSafety.Action.RECOVER);
+    }
     static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){
         CountryServer.requireThread(player.server);
         var lease=LEASES.get(player);
@@ -185,6 +219,12 @@ final class PhoneSafetyService {
             else if(expected.row().kind()==PhoneSafety.Kind.VEHICLE){
                 var v=services.transport().vehicle(UUID.fromString(expected.target()));
                 if(v!=null)current=vehicleEvidence(player,v);
+            }else if(expected.row().kind()==PhoneSafety.Kind.RECOVERY&&request.action()==PhoneSafety.Action.RECOVER){
+                int separator=expected.target().indexOf('|');
+                if(separator>0){
+                    var v=services.transport().vehicle(UUID.fromString(expected.target().substring(0,separator)));
+                    if(v!=null)current=recoveryEvidence(player,v,expected.target().substring(separator+1));
+                }
             }
         }
         String message;
@@ -199,6 +239,19 @@ final class PhoneSafetyService {
                     &&Math.abs(i.position().z()-pos.getZ())<=4);
             message=recorded?"Native fire incident recorded or already active. Response depends on actual staffing and access."
                     :"Native incident service did not accept this observation.";
+        }else if(request.action()==PhoneSafety.Action.RECOVER){
+            int separator=expected.target().indexOf('|');
+            UUID vehicle=UUID.fromString(expected.target().substring(0,separator));
+            String destination=expected.target().substring(separator+1);
+            // Requote immediately and check the complete displayed proof before the native atomic pickup.
+            var q=VehicleRecoveryService.quote(player,vehicle,destination);
+            var live=services.transport().vehicle(vehicle);
+            var fresh=live==null?null:recoveryEvidence(player,live,destination);
+            if(!q.available()||!expected.equals(fresh))message="Recovery route or price changed. Reopen to review.";
+            else message=VehicleRecoveryService.request(player,vehicle,destination,q.fare()).message();
+            PhoneBankSessions.invalidate(player);
+            return new PhoneNetwork.SafetyReply(request.token(),snapshot(player,false,message),
+                    PhoneBankService.refreshed(player,services,"Reopen your phone for a new banking quote."));
         }else{
             message=TransportService.vehicleKeys(player,UUID.fromString(expected.target()),request.action()==PhoneSafety.Action.LOCK,null,false).message();
         }

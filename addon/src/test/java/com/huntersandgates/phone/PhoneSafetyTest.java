@@ -33,4 +33,15 @@ final class PhoneSafetyTest{
         assertFalse(lease.permits(OWNER,TOKEN,100,0,PhoneSafety.Action.LOCK,new PhoneSafety.Evidence("car","changed-owner",row)));
         assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.EMERGENCY_CONTACT,"Hospital","Visit",PhoneSafety.Action.REPORT_FIRE));
     }
+
+    @Test void recoveryOnlyAuthorizesItsOwnExactRow(){
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.RECOVERY,"Recovery","40 gold",PhoneSafety.Action.RECOVER);
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.VEHICLE,"Car","40 gold",PhoneSafety.Action.RECOVER));
+        var actor=UUID.randomUUID();var token=UUID.randomUUID();
+        var quote=new PhoneSafety.Evidence("car|garage","owner:generation:route:40",row);
+        var lease=new PhoneSafety.Lease(actor,token,10,List.of(quote));
+        assertTrue(lease.permits(actor,token,11,0,PhoneSafety.Action.RECOVER,quote));
+        assertFalse(lease.permits(actor,token,11,0,PhoneSafety.Action.RECOVER,new PhoneSafety.Evidence("car|garage","owner:generation:changed:40",row)));
+        assertFalse(lease.permits(UUID.randomUUID(),token,11,0,PhoneSafety.Action.RECOVER,quote));
+    }
 }

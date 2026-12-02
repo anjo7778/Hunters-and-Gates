@@ -117,12 +117,20 @@ final class PhoneScreen extends Screen {
                 ||tab!=Tab.SAFETY||count()==0)return;
         var action=safety.rows().get(page).action();
         if(action==PhoneSafety.Action.NONE)return;
+        if(action==PhoneSafety.Action.RECOVER){
+            var row=safety.rows().get(page);
+            minecraft.setScreen(new PhoneTransactionScreen(this,"Confirm roadside recovery",List.of(),
+                    v->row.detail(),v->sendSafety(action)));
+        }else sendSafety(action);
+    }
+    private void sendSafety(PhoneSafety.Action action){
+        if(busy()||safety.token()==null||tab!=Tab.SAFETY||count()==0||safety.rows().get(page).action()!=action)return;
         safetyPending=true;update();
         PacketDistributor.sendToServer(new PhoneNetwork.SafetyRequest(safety.token(),page,action));
     }
     void receiveSafety(PhoneNetwork.SafetyReply reply){
         if(!safetyPending||safety.token()==null||!safety.token().equals(reply.token()))return;
-        safetyPending=false;safety=reply.safety();scroll=0;update();
+        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();scroll=0;update();
     }
     private void issueCredential(){
         if(travelPending||safetyPending||credentialPending||estatePending||collecting||marketPending||credentials.token()==null||tab!=Tab.IDENTITY
@@ -247,7 +255,7 @@ final class PhoneScreen extends Screen {
         safetyAction.visible=tab==Tab.SAFETY;
         var safetyOffer=safetyAction.visible&&count()>0?safety.rows().get(page).action():PhoneSafety.Action.NONE;
         safetyAction.setMessage(Component.literal(switch(safetyOffer){
-            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case NONE->"No action";
+            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case NONE->"No action";
         }));
         safetyAction.active=safetyAction.visible&&safetyOffer!=PhoneSafety.Action.NONE&&safety.token()!=null
                 &&!safetyPending&&!travelPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;

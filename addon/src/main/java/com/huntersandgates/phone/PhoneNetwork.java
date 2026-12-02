@@ -435,11 +435,12 @@ public final class PhoneNetwork {
         };
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
-    public record SafetyReply(UUID token,PhoneSafety.View safety) implements CustomPacketPayload{
-        public static final Type<SafetyReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_safety_reply"));
+    public record SafetyReply(UUID token,PhoneSafety.View safety,PhoneBank.View bank) implements CustomPacketPayload{
+        public SafetyReply(UUID token,PhoneSafety.View safety){this(token,safety,PhoneBank.unavailable("No wallet update."));}
+        public static final Type<SafetyReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_safety_reply_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,SafetyReply> CODEC=new StreamCodec<>(){
-            public SafetyReply decode(RegistryFriendlyByteBuf b){return new SafetyReply(b.readUUID(),readSafety(b));}
-            public void encode(RegistryFriendlyByteBuf b,SafetyReply p){b.writeUUID(p.token());writeSafety(b,p.safety());}
+            public SafetyReply decode(RegistryFriendlyByteBuf b){return new SafetyReply(b.readUUID(),readSafety(b),readBank(b));}
+            public void encode(RegistryFriendlyByteBuf b,SafetyReply p){b.writeUUID(p.token());writeSafety(b,p.safety());writeBank(b,p.bank());}
         };
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }

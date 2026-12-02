@@ -96,12 +96,38 @@ public final class CityStoryWork {
                     status==Status.ACCEPTED&&allowed&&CityLifeService.aidTarget(player,ctx.city(),incident,ctx.cycle())!=null,8));
             if(result.size()>=4)break;
         }
+        int rescueOffers=0;
+        for(var incident:ctx.city().incidents()){
+            if(rescueOffers>=4)break;
+            if(!publicIncident(ctx,incident))continue;
+            UUID root=incidentRoot(incident);
+            Status status=StoryObjectives.status(ctx.history(),player.getUUID(),root,Type.CIVILIAN_RESCUE);
+            if(status!=Status.NOT_STARTED&&status!=Status.ACCEPTED&&status!=Status.DISPATCHED)continue;
+            boolean allowed=eligible(player,ctx,incident.country());
+            boolean actionable=false;String address;
+            if(status==Status.DISPATCHED){
+                var claim=StoryObjectives.rescueTicket(ctx.history(),player.getUUID(),root).orElseThrow();
+                var trip=com.huntersandgates.transport.service.TransportService.trip(player.server,claim.trip());
+                var property=trip==null?null:ctx.city().property(trip.destination());
+                address=property==null?"Retained emergency journey":property.address();
+                actionable=allowed&&CityLifeService.rescueArrival(player,ctx.city(),incident,claim);
+            }else{
+                if(incident.status()!=CityLifeState.IncidentStatus.EVACUATING||incident.nativeResolved()||incident.affected().isEmpty())continue;
+                var pos=incident.position();
+                address="Public incident origin "+pos.x()+", "+pos.y()+", "+pos.z();
+                actionable=status==Status.ACCEPTED&&allowed&&CityLifeService.rescueTarget(player,ctx.city(),incident)!=null;
+            }
+            result.add(new Offer(incident.id(),Type.CIVILIAN_RESCUE,"Emergency civilian evacuation",address,status,
+                    status==Status.NOT_STARTED&&allowed&&ctx.history().archivedCount()<WorldChronicle.MAX_EVENTS-2,actionable,0));
+            rescueOffers++;
+        }
         // Only inspect a bounded set of nearby candidate jobs; no read loads remote chunks.
         var nearby=ctx.city().repairs().stream().filter(j->!j.complete())
                 .sorted(Comparator.comparingDouble(j->{
                     var pos=j.blocks().get(j.cursor()).position();
                     return player.distanceToSqr(pos.x()+.5,pos.y()+.5,pos.z()+.5);
                 })).limit(32).toList();
+        int repairOffers=0;
         for(var job:nearby){
             var target=CityReconstruction.sponsorTarget(player.serverLevel(),ctx.city(),job,ctx.cycle());
             if(target==null)continue;
@@ -112,13 +138,14 @@ public final class CityStoryWork {
             result.add(new Offer(job.id(),Type.RECONSTRUCTION,"Public reconstruction",target.property().address()+" · "+pos.getX()+", "+pos.getY()+", "+pos.getZ(),
                     status,status==Status.NOT_STARTED&&allowed&&ctx.history().archivedCount()<WorldChronicle.MAX_EVENTS-2,
                     status==Status.ACCEPTED&&allowed&&player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos))<=8*8,1));
-            if(result.size()>=8)break;
+            if(++repairOffers>=4)break;
         }
         return List.copyOf(result);
     }
 
     public static NativeStoryRuntime.Result act(ServerPlayer player,Type type,UUID source,String action){
         var ctx=context(player);if(ctx==null)return fail("Readable city and world history records are required.");
+        if(type==Type.CIVILIAN_RESCUE)return rescue(player,ctx,source,action);
         if(type!=Type.CIVILIAN_AID&&type!=Type.RECONSTRUCTION)return fail("Choose a listed city objective.");
         UUID root;
         int country;
@@ -187,6 +214,48 @@ public final class CityStoryWork {
         return new NativeStoryRuntime.Result(true,type==Type.CIVILIAN_AID?
                 "Verified civilian aid completed: 8 gold paid to the existing hospital, actual injury treated. No extra rescue reward.":
                 "Verified reconstruction contribution completed: 1 gold paid to the existing workshop, original block restored. No extra reward.");
+    }
+
+    private static NativeStoryRuntime.Result rescue(ServerPlayer player,Context ctx,UUID source,String action){
+        var incident=ctx.city().incident(source);
+        if(incident==null||!publicIncident(ctx,incident))return fail("This public city incident is unavailable. Use the journal for old tracking.");
+        UUID actor=player.getUUID(),root=incidentRoot(incident);
+        Type type=Type.CIVILIAN_RESCUE;
+        if("abandon".equals(action))return save(ctx,StoryObjectives.abandon(ctx.history(),actor,root,type,ctx.cycle()),
+                "Stopped tracking the rescue. Any native emergency trip continues normally.");
+        if(!eligible(player,ctx,incident.country()))return fail("Active awakened Hunter and lawful civic authorization required.");
+        Status status=StoryObjectives.status(ctx.history(),actor,root,type);
+        if("accept".equals(action)){
+            if(status!=Status.NOT_STARTED||incident.status()!=CityLifeState.IncidentStatus.EVACUATING||
+                    incident.nativeResolved()||incident.affected().isEmpty()||
+                    ctx.history().archivedCount()>=WorldChronicle.MAX_EVENTS-2)return fail("No eligible evacuation remains.");
+            return save(ctx,StoryObjectives.accept(ctx.history(),actor,root,type,ctx.cycle()),
+                    "Accepted: approach an affected civilian within eight blocks at the incident scene and dispatch emergency transport.");
+        }
+        if(!"work".equals(action))return fail("Choose an available rescue action.");
+        if(status==Status.ACCEPTED){
+            if(ctx.history().archivedCount()>=WorldChronicle.MAX_EVENTS-1)return fail("Archive capacity unavailable.");
+            var target=CityLifeService.rescueTarget(player,ctx.city(),incident);
+            if(target==null)return fail("Approach a living, visible, unbooked evacuee near this active incident.");
+            var trip=CityLifeService.dispatchRescue(player,ctx.city(),target);
+            if(trip==null)return fail("No new native emergency journey was booked. Existing city response continues.");
+            var claim=new StoryObjectives.RescueTicket(target.person().id(),trip.id(),StoryObjectives.rescueDestination(trip.destination()));
+            var result=StoryObjectives.rescueDispatched(ctx.history(),actor,root,claim,ctx.cycle());
+            if(result!=WorldChronicle.Result.ADDED){
+                ctx.history().noteCaptureFailure(trip.id(),ctx.cycle());ctx.data().setDirty();
+                return new NativeStoryRuntime.Result(true,"Native emergency journey booked, but the personal tracking receipt could not be retained.");
+            }
+            ctx.data().setDirty();
+            return new NativeStoryRuntime.Result(true,"Emergency transport dispatched. Visit the actual assigned destination and confirm this civilian's safe arrival.");
+        }
+        if(status==Status.DISPATCHED){
+            var claim=StoryObjectives.rescueTicket(ctx.history(),actor,root).orElseThrow();
+            if(!CityLifeService.rescueArrival(player,ctx.city(),incident,claim))
+                return fail("Wait for the exact native journey to arrive. Confirm beside the actual living civilian at the assigned safe facility.");
+            return save(ctx,StoryObjectives.rescueArrived(ctx.history(),actor,root,claim,ctx.cycle()),
+                    "Verified evacuation contribution completed. Actual native arrival and living civilian confirmed; no extra reward.");
+        }
+        return fail("Accept the exact rescue objective before dispatching.");
     }
 
     private static NativeStoryRuntime.Result save(Context ctx,WorldChronicle.Result result,String message){

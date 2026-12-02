@@ -826,7 +826,7 @@ public final class CommerceService {
                 state.changed();data.setDirty();return;
             }
         }
-        if(!lot.equipped&&NpcArtifactUse.retainReserve(server,state,lot))return;
+        if(!lot.equipped&&NpcArtifactUse.retainReserve(server,data,state,hunter,lot))return;
         long heldSince=Math.max(lot.ownedSinceCycle,lot.endsCycle);
         if (!lot.equipped && canWork(server, hunter) && cycle>=heldSince && cycle-heldSince>=7 && cycle <= Long.MAX_VALUE - 3) {
             long reserve = appraisal;

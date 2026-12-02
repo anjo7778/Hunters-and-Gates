@@ -399,5 +399,5 @@ public final class CommerceState {
             throw new IllegalArgumentException("Invalid bounded list: " + key);
         return list;
     }
-    private static <T> void uniquePut(Map<UUID,T> map, UUID id, T value) { if (map.putIfAbsent(id, value) != null) throw new IllegalArgumentException("Duplicate commerce identity"); }
+    private static <K,T> void uniquePut(Map<K,T> map, K id, T value) { if (map.putIfAbsent(id, value) != null) throw new IllegalArgumentException("Duplicate commerce identity"); }
 }

@@ -1341,6 +1341,66 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void knownIncompatibleGodCrownIsResoldWithoutChangingOwnershipUntilSettlement(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var hunter=f.hunter("Known non-summoner",1000,"Fighter");
+            var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)hunter;
+            carrier.hg$setGrowth(com.huntersandgates.society.NativeGrowthState.enroll(hunter.hunterId,
+                com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,100,500,50,0,0,0,0));
+            var catalog=com.huntersandgates.platform.PowerCatalog.get();
+            String family=catalog.families().keySet().stream().sorted().filter(id->
+                catalog.abilities().values().stream().anyMatch(a->a.family().equals(id))
+                    &&catalog.abilities().values().stream().noneMatch(a->a.family().equals(id)
+                        &&a.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.SUMMON)))
+                .findFirst().orElseThrow();
+            carrier.hg$setPowers(new com.huntersandgates.society.NativePowerState(hunter.hunterId,family,0,java.util.Map.of()));
+            var crown=com.huntersandgates.equipment.CatalogArtifactContent.find("monarchs_crown").orElseThrow();
+            var original=new ItemStack(crown.item());
+            original.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered God relic"));
+            var lot=f.sellToNpc(seller,hunter,original);
+            long appraisal=CommerceService.marketValue(original,f.data),wallet=hunter.marketGold;
+            helper.assertTrue(appraisal>0&&lot.ownedSinceCycle==f.cycle+1,"Actual paid discovery-only item ownership");
+            for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+7,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED,"No premature resale before seven held days");
+            for(int i=0;i<16&&lot.status==CommerceState.LotStatus.STORED;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION
+                &&lot.reserve==appraisal&&lot.owner.equals(CommerceState.Owner.hunter(hunter.hunterId))
+                &&lot.bidder==null&&hunter.marketGold==wallet
+                &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                "Known unusable God artifact is relisted as the same original, not paid until another buyer settles");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcArtifactDeadlineKeysPreserveIndependentFamiliesAndRejectDuplicates(GameTestHelper helper){
+        var root=new CommerceState().toTag();var rows=root.getList("npc_artifact_deadlines",Tag.TAG_COMPOUND);
+        UUID hunter=UUID.randomUUID();UUID other=UUID.randomUUID();
+        for(var family:List.of("guardian_pendant","catalog_spatial_compass")){
+            var row=new CompoundTag();row.putUUID("hunter",hunter);
+            row.putString("family",family);row.putLong("ready_at",1200);
+            rows.add(row);
+        }
+        var independent=rows.getCompound(0).copy();independent.putUUID("hunter",other);independent.putLong("ready_at",2400);rows.add(independent);
+        var loaded=CommerceState.fromTag(root);
+        helper.assertTrue(loaded.npcArtifactReadyAt(hunter,"guardian_pendant")==1200
+            &&loaded.npcArtifactReadyAt(hunter,"catalog_spatial_compass")==1200
+            &&loaded.npcArtifactReadyAt(other,"guardian_pendant")==2400,
+            "Compound identity is character plus artifact family, not just a UUID");
+        var duplicate=root.copy();var duplicateRows=duplicate.getList("npc_artifact_deadlines",Tag.TAG_COMPOUND);
+        duplicateRows.add(duplicateRows.getCompound(0).copy());
+        boolean rejected=false;
+        try{CommerceState.fromTag(duplicate);}catch(IllegalArgumentException expected){rejected=true;}
+        helper.assertTrue(rejected,"Duplicate compound family deadline is rejected");
+        var invalid=root.copy();invalid.getList("npc_artifact_deadlines",Tag.TAG_COMPOUND).getCompound(0).putString("family","unreviewed_fake_family");
+        rejected=false;
+        try{CommerceState.fromTag(invalid);}catch(IllegalArgumentException expected){rejected=true;}
+        helper.assertTrue(rejected,"Unsupported artifact deadline remains quarantinable");
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));
@@ -1375,8 +1435,16 @@ public final class NativeSocietyCommerceGameTests {
         CommerceState.Lot sellToNpc(TestHunters seller,SocietyHunterProfile buyer,ItemStack item) {
             seller.player.setItemSlot(EquipmentSlot.MAINHAND,item.copy());var opened=CommerceService.openAuction(seller.player,data,state,20,1);
             helper.assertTrue(opened.ok()&&CommerceService.bidHunter(server,data,state,buyer.hunterId,opened.id(),20).ok(),"Fixture uses funded auction through production API");
-            CommerceService.advance(server,data,state,cycle+1,8);CommerceService.advance(server,data,state,cycle+1,8);
-            return state.lot(opened.id());
+            var lot=state.lot(opened.id());
+            // Production maintenance has a one-millisecond work budget.
+            // Do not assume exactly two passes will settle and evaluate this
+            // fixture's own paid lot when other native profiles exist.
+            for(int attempt=0;attempt<64&&(lot.status==CommerceState.LotStatus.AUCTION||lot.lastActionCycle<cycle+1);attempt++)
+                CommerceService.advance(server,data,state,cycle+1,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED
+                &&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                &&lot.lastActionCycle==cycle+1,"Paid fixture settlement and owned-lot evaluation completed");
+            return lot;
         }
         HunterEntity materialize(SocietyHunterProfile profile) {
             var hunter=(HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());

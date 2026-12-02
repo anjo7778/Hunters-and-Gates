@@ -10,6 +10,10 @@ import net.minecraft.world.phys.Vec3;
 import com.huntersandgates.equipment.CatalogArtifactEffects;
 import com.huntersandgates.platform.PowerOperations;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.NativeSocietyPowerBridge;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerRuntime;
 import com.huntersandgates.tournament.TournamentService;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -114,12 +118,46 @@ public final class NpcArtifactUse {
         double perCharge=effect.ticks()>0?effect.ticks()*(effect.amplifier()+1D):effect.amount();
         return d.remaining(stack)*perCharge;
     }
-    /** Keep one best finite reserve per supported family, not every purchased duplicate. */
-    static boolean retainReserve(MinecraftServer server,CommerceState state,Lot lot){
+    /**
+     * Missing/quarantined or not yet assigned power data never proves that an
+     * owner lacks compatible abilities. Return false only for a known
+     * registered family with no reviewed summon operator at any stage.
+     */
+    private static boolean potentiallySummoner(SocietyHunterProfile profile){
+        if(!((Object)profile instanceof NativeGrowthCarrier carrier)
+                ||carrier.hg$getQuarantinedGrowth()!=null||carrier.hg$getQuarantinedPowers()!=null
+                ||carrier.hg$getPendingPowers()!=null)return true;
+        var powers=carrier.hg$getPowers();
+        if(powers==null||!profile.hunterId.equals(powers.hunterId()))return true;
+        var catalog=PowerCatalog.get();
+        if(!catalog.families().containsKey(powers.familyId()))return true;
+        return catalog.abilities().values().stream().anyMatch(a->a.family().equals(powers.familyId())
+            &&a.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON));
+    }
+    private static HunterEntity loadedOwner(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile profile){
+        if(profile==null||profile.presenceEntityId==null)return null;
+        for(var level:server.getAllLevels()){
+            var found=level.getEntity(profile.presenceEntityId);
+            if(found instanceof HunterEntity h&&eligible(h)&&HunterPresenceManager.profileFor(data,h)==profile)return h;
+        }
+        return null;
+    }
+    private static boolean summonReserveUseful(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile profile){
+        if(potentiallySummoner(profile))return true;
+        var actor=loadedOwner(server,data,profile);
+        // A recorded but unresolved presence may still have a live lease.
+        if(actor==null&&profile.presenceEntityId!=null)return true;
+        return actor!=null&&!PowerRuntime.liveOwnedSummons(actor).isEmpty();
+    }
+    /** Keep one best compatible finite reserve per supported family, not every purchased duplicate. */
+    static boolean retainReserve(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                 SocietyHunterProfile profile,Lot lot){
         if(!stored(lot,lot.owner)||lot.owner.kind()!=Kind.HUNTER)return false;
         if(!lot.accessorySlot.isEmpty())return true;
         var stack=decode(server,lot);var d=supported(stack);
         if(d==null)return false;
+        if(d.effect().mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY
+                &&!summonReserveUseful(server,data,profile))return false;
         double value=reserveValue(d,stack);
         for(var other:state.lots.values()){
             if(other==lot||!stored(other,lot.owner))continue;
@@ -138,19 +176,18 @@ public final class NpcArtifactUse {
         var d=supported(offered);
         if(d==null||profile==null||profile.presenceEntityId==null||profile.status!=HunterLifeStatus.ACTIVE
                 ||profile.retirementRequested||CommerceService.marketValue(offered,data)<=0)return false;
-        HunterEntity actor=null;
-        for(var level:server.getAllLevels()){
-            var found=level.getEntity(profile.presenceEntityId);
-            if(found instanceof HunterEntity h){actor=h;break;}
-        }
-        if(!eligible(actor)||HunterPresenceManager.profileFor(data,actor)!=profile)return false;
+        HunterEntity actor=loadedOwner(server,data,profile);
+        if(actor==null)return false;
         String role=profile.hunterClass==null?"":profile.hunterClass.toLowerCase(java.util.Locale.ROOT);
         var e=d.effect();
         // Stock universal survival effects or role-appropriate support/combat
         // artifacts, rather than treating every catalog accessory as useful.
         boolean useful=switch(e.mode()){
             case HEAL,CLEANSE,THAW,FIRE_REDUCE,AIR_RESTORE,SOUL_WARD,BLINK -> true;
-            case SUMMON_RALLY -> !com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(actor).isEmpty();
+            case SUMMON_RALLY -> !PowerRuntime.liveOwnedSummons(actor).isEmpty()
+                ||PowerCatalog.get().abilities().values().stream().anyMatch(a->
+                    a.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON)
+                        &&NativeSocietyPowerBridge.canUseAbility(actor,a));
             case GATE_SCAN -> NpcArtifactScout.canScout(actor,profile);
             case ALLY_HEAL,ALLY_CLEANSE,ALLY_STATUS -> role.contains("heal")||role.contains("support");
             case TARGET_STATUS,TARGET_FREEZE,TARGET_IGNITE,KNOCKBACK,DISPEL -> !role.contains("heal");

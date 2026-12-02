@@ -140,6 +140,10 @@ public final class SocietyPortal {
                 var registration = state.civic().registration(viewer.getUUID());
                 return new Outcome(registration != null && registration.status() == CivicState.LicenseStatus.ACTIVE, result);
             }
+            case "license_card": {
+                var result = com.huntersandgates.immersion.HunterLicenseService.issue(viewer);
+                return new Outcome(result.ok(), result.message());
+            }
             case "disclosure": {
                 var own = state.civic().registration(viewer.getUUID());
                 if (own == null) return new Outcome(false, "Register with the Association first.");
@@ -371,11 +375,17 @@ public final class SocietyPortal {
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var license = civic.ownLicense();
                 boolean registered = license != null && license.status() != CivicState.LicenseStatus.UNREGISTERED;
+                var licenseActions = new ArrayList<Action>();
+                if (!registered) licenseActions.add(action("register", "Register", "Register your native Hunter identity."));
+                else {
+                    licenseActions.add(action("disclosure", license.concealed() ? "Disclose record" : "Conceal record", "Change disclosure of your public achievements."));
+                    if (license.status() == CivicState.LicenseStatus.ACTIVE)
+                        licenseActions.add(action("license_card", "Collect license", "Receive your physical license in an empty inventory slot. Right-click to read the current registration."));
+                }
                 result.add(row("license", "Your Hunter license", List.of(!registered ? "Not registered" :
                         "Registered " + license.rank() + " · " + countryName(viewer, license.country()),
                         license == null ? "Complete your native awakening before registering." : "Status: " + display(license.status()),
-                        "Guild membership is optional."), !registered ? List.of(action("register", "Register", "Register your native Hunter identity."))
-                        : List.of(action("disclosure", license.concealed() ? "Disclose record" : "Conceal record", "Change disclosure of your public achievements."))));
+                        "Guild membership is optional."), licenseActions));
                 monsterCrisisRows(viewer,result);
                 for (var office : civic.departments()) result.add(row("office-" + office.country() + "-" + office.department(),
                         countryName(viewer, office.country()) + " · " + display(office.department()),

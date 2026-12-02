@@ -639,6 +639,45 @@
         "Aspect-preserving fit to 256x64 and indexed PNG compression"
       ],
       "purpose": "Higher-resolution shared decorative panorama, with no baked statistics or controls."
+    },
+    {
+      "id": "huntersgates/immersion/models/item/hunter_license.json",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_license.json",
+      "sha256": "51030f399774eb32aa6a12e04e1b6db6e98a67abc65e3257b503965db776a396",
+      "modifications": [],
+      "purpose": "Native item model referring to the original license icon."
+    },
+    {
+      "id": "huntersgates/immersion/lang/en_us.json",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "8c0a3e61454b335191b40918df80641219ba475ca62d0ae5fd6e66d63a0fe61f",
+      "modifications": [],
+      "purpose": "English name of the new native item."
+    },
+    {
+      "id": "huntersgates/immersion/textures/item/hunter_license.png",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/hunter_license.png",
+      "sha256": "4c606e460e2562a039122ea76ed5b57c8ac379f86adaaa0b84acfb29e04d530b",
+      "modifications": [],
+      "purpose": "Original 16x16 physical Hunter license icon; no real credentials or private data in texture."
     }
   ]
 }

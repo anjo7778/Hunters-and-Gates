@@ -76,6 +76,32 @@ public final class NativeSocietyCivicGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void physicalLicenseReadsCurrentRegistrationAndNeverGrantsRights(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper); var actor = TestHunters.awakened(helper);
+             var other = TestHunters.awakened(helper)) {
+            var player = actor.player;
+            helper.assertTrue(!com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(),
+                    "An awakened but unregistered character cannot collect a card");
+            actor.state().ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
+            f.enrollPlayer(actor);
+            CivicService.registerPlayer(player);
+            var id = player.getUUID();
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(), "Active license issues a physical item");
+            var card = player.getInventory().items.stream()
+                    .filter(stack -> id.equals(com.huntersandgates.immersion.HunterLicenseCard.holder(stack)))
+                    .findFirst().orElseThrow();
+            helper.assertTrue(!com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(), "Duplicate carried card is refused");
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.inspect(player, card).contains("Registered E"), "Card reads the current registered rank");
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.inspect(other.player, card).equals("This card is not issued to you."), "Another holder cannot use the card to inspect the owner");
+            f.state.observe(id,true,"HG_Test",0,"E",CivicState.LicenseStatus.SUSPENDED,f.cycle);
+            helper.assertTrue(com.huntersandgates.immersion.HunterLicenseService.inspect(player, card).contains("SUSPENDED")
+                            && !com.huntersandgates.immersion.HunterLicenseService.issue(player).ok(),
+                    "A stored card neither overrides suspension nor grants a replacement");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void unawakenedRegistrationCannotCreateOrUpgradeANativeHunterLicense(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var actor=TestHunters.unawakened(helper)){
             CivicService.registerPlayer(actor.player);

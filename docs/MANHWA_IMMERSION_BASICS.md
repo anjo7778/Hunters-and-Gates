@@ -112,3 +112,31 @@ ordinary civilian generation and era-dependent service availability require
 coordination with the ongoing Phase 4 and original-world branches. Do not claim
 that these roles already perform mining, policing, military dispatch or medicine.
 The food lane and active pack remain untouched.
+
+## Fourth development batch: physical license and wardrobe prototypes
+
+- A registered physical Hunter License item with an original small ID-card icon,
+  native item model and name. The Association page offers Collect license only
+  for active records. Issuance rechecks native awakening, current saved
+  registration, identity, live state and inventory space. The owner-bound item
+  cannot grant authorization, clear a suspension, disclose another person's
+  record or change rank; right-click looks up the holder's current record rather
+  than trusting item text. Copies/lost cards do not create additional civic rights.
+  A carried duplicate is refused; replacement is allowed if no bound card is
+  carried. This is not a new license registry or economy. The optional Society
+  access remains guarded; source and native fixture added, not executed.
+- Eight first-pass wearable role palettes (Association, police, military,
+  miners, collectors, porters, medics and press) use the existing dyed leather
+  models as prototypes, not finished modern clothing assets. Creative world
+  owners can collect a complete kit through /hunterimmersion uniform <role>.
+  There is no survival issuance, NPC item overwrite, auto-equipping, armor
+  owner change, gear reward or claim of Epic Fight/custom-body compatibility.
+  Native item component tests check the actual stacks, distinct jacket colors
+  and no shared mutable stacks. Finish dedicated cosmetic assets, NPC wardrobe
+  presentation and physical-duty integration against the selected renderer
+  before accepting uniforms. The original license artwork is tracked in the
+  restricted asset manifest with an explicit original notice and SHA-256.
+
+The first three development commits have no reported Actions runs at the time
+of this batch. Compilation, native and rendered tests, actual NPC equipment and
+all publication gates remain pending. No Phase 4 or active pack changes.

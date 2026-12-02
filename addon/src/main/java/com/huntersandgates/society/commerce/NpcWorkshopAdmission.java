@@ -144,6 +144,35 @@ public final class NpcWorkshopAdmission {
     }
 
     /**
+     * Future scheduler entry point for a pre-transfer-only reservation.
+     * No live callers until the physical workshop is protected against
+     * existing menus, capability handlers and external network consumers.
+     */
+    static Optional<WorkshopReservations.Job> reserveBeforeTransfer(HunterEntity actor,BlockPos station,ResourceLocation recipe){
+        var job=candidate(actor,station,recipe).orElse(null);
+        if(job==null||!(actor.level() instanceof ServerLevel level))return Optional.empty();
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null)return Optional.empty();
+        var state=services.commerce();
+        if(!WorkshopReservations.reserve(state,job))return Optional.empty();
+        SocietyServices.changed(server);
+        if(revalidate(actor,job).isPresent())return Optional.of(job);
+        // No material has moved. Failure leaves the exact originals locked
+        // if their custody is inconsistent, rather than creating a refund.
+        cancelBeforeTransfer(server,job.id());
+        return Optional.empty();
+    }
+
+    /** Never call after the first physical insertion; reserved lots still own
+     * their complete original contents in this checkpoint. */
+    static boolean cancelBeforeTransfer(MinecraftServer server,UUID id){
+        if(server==null||id==null||!server.isSameThread())return false;
+        var services=SocietyServices.state(server);
+        if(services==null||!WorkshopReservations.release(services.commerce(),id))return false;
+        SocietyServices.changed(server);return true;
+    }
+
+    /**
      * Revalidate an already locked, pre-transfer job against the actual
      * current world. Reconstruct the native plan from the exact reserved
      * units, never from newly discovered stock. No block or item writes.

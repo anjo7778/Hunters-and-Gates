@@ -1,0 +1,647 @@
+# Phase 3.16 development checkpoint
+
+Status: **started; not playable, integrated, released or accepted.**
+Base: `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`.
+The accepted scope is [ROADMAP.md](ROADMAP.md), including 3.16.10.
+The active pack remains 0.5.0-alpha.5.
+
+## First slice: 3.16.1 / 3.16.9
+
+- Added an immutable versioned generation plan and deterministic, domain-separated
+  field draws keyed by a stable native founding slot. Explicit seed overrides
+  include zero; legacy plans reject generation. The population values are design
+  targets, not supported runtime capacities.
+- Added standalone unit regression tests, including frozen seed vectors and
+  order independence. Java 21 standalone smoke of the generation class passed;
+  the repository Gradle/native/rendered-client gates have not been run locally.
+- No native roster, save, settings, identities, powers, rewards, ranks, or
+  organization records are modified by this slice. It is not a second population
+  ledger and no runtime hook invokes it yet.
+
+## Second slice: 3.16.9 — founding settings persistence
+
+- Added a fixed-size (25-byte), versioned generation settings codec with explicit
+  stable field IDs. It includes the resolved seed, era, population target,
+  original/legacy mode, growth/death/guild/awakening switches and event intensity.
+  These are founding inputs, not an alternate mutable policy owner.
+- Added an independent native saved-data tag through the existing
+  SocietyServicesSavedDataMixin. Missing settings remain absent (not proof of a
+  new world); unknown or corrupt data is isolated, retained on save and exposes
+  no valid configuration. Native services continue to load independently.
+- Java 21 standalone smoke passed all 10,240 valid combinations of settings and
+  extreme seeds, a frozen binary vector and malformed/unknown input rejection.
+  Added JUnit regression coverage and three native GameTests for round-trip,
+  legacy preservation and quarantine isolation; the native tests are not yet
+  executed. No new-world settings screen or actual roster generator is enabled.
+- Pinned SLHS binary could not be retrieved in this execution environment.
+  The remaining upstream bootstrap/replacement audit and actual native
+  verification must precede activation. No guesses at new native mixin targets.
+
+## Third slice: 3.16.1 — deterministic identity candidates
+
+- Added original person and guild name candidates plus ordinary ambitions.
+  Within one country and domain, the naming permutation provides 65,536
+  distinct person slots and 1,024 distinct guild slots without retry loops.
+  Different seeds and domains produce independent permutations, but names may
+  repeat across countries/domains. Native IDs remain authoritative; this is not
+  a roster, a canonical exclusion filter, or a population allocator.
+- Standalone Java 21 smoke passed all 65,536 person slots and 1,024 guild slots,
+  seed variation, repeatability and invalid input rejection. Added matching
+  JUnit regressions. Native GameTests and rendered gameplay remain pending.
+- Added a hash-verified native bootstrap symbol inventory tool using the
+  existing dependency downloader. It inventories bounded candidate classes,
+  descriptors and relevant symbolic references without retaining native
+  bytecode or string constants. It is not an exhaustive behavior audit:
+  nested classes, other names and capped references need follow-up review.
+- Dedicated read-only branch CI is proposed for running the inventory against
+  actual pinned dependencies; no release or gameplay activation.
+
+## Fourth slice: 3.16.9 — guarded native founding handoff
+
+- Native bootstrap inventory passed on d832e0f; see
+  [PHASE3_16_NATIVE_FOUNDING_AUDIT.md](PHASE3_16_NATIVE_FOUNDING_AUDIT.md).
+  Canonical seeding occurs during initialization and finalization. Periodic
+  guild repairs and replacement factories are separate; no canon suppression
+  or roster mutation is enabled.
+- Added a one-shot world/owner-bound creation draft, seed resolution at the
+  authoritative level, and an optional-dependency guarded fresh-level listener.
+  Existing/populated/loaded native save owners reject founding initialization.
+  Quarantined and previously configured data cannot be overwritten.
+- Added handoff unit tests and expanded native GameTests. Full addon and
+  rendered-client verification remain pending. No creation UI stages drafts,
+  so current gameplay and current managed pack are unchanged.
+
+## Fifth slice: 3.16.2 — human growth and awakening controls
+
+- Existing NativeGrowthState now separates the permission to earn human rank
+  progress from permission to unlock new capacity through rare reawakening.
+  Disabled outcomes are consumed once; re-enabling the setting cannot replay
+  them. Existing absolute potential, delayed public evaluation and native XP
+  ownership remain unchanged.
+- The existing native award and bounded reconciliation hooks read valid,
+  original-world founding settings only for the registered native identity.
+  Existing/legacy/quarantined settings preserve the published growth behavior.
+  These switches govern the addon rank extension only; native XP, ordinary
+  skill mastery and native economy progression are not yet disabled by them.
+- Added deterministic regression tests for disabling growth and exceptional
+  awakenings independently. Full Gradle/native/client tests remain pending.
+- Expanded the pinned-native audit to include nested classes, definition/name
+  generators and constant-pool reference candidates outside obvious class names.
+  The scan is bounded and emits symbolic names only; it is not proof of actual
+  call flow or canonical exclusion. The expanded inventory must be run in CI.
+
+## Sixth slice: 3.16.1 — native guild definition identity projection
+
+- Expanded native symbol inventory passed for affe20b
+  ([run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46921693459)).
+  It selected 56 SLHS and 35 SLR classes including nested definitions and
+  nonobvious callers. The native operator revival path also invokes canonical
+  registration; changing only bootstrap would miss it.
+- Added worldwide unique, bounded founding guild and leader names allocated
+  against a fixed set of native definition IDs, excluding supplied reserved
+  names and old template names. Java 21 standalone smoke passed 1,024 unique
+  guild/leader slots, shuffled enumeration, seed variation, exclusions,
+  invalid inputs and exhaustion. The native record adapter retains the
+  pinned constructor's IDs, country, ranks, classes, levels, historical
+  counters, treasury, strategy and roster fields without modifying the input.
+- Added JUnit coverage and a GameTest against the actual pinned native
+  definition registry. The adapter is not connected to bootstrap yet; no
+  native characters, histories or organizations are created or renamed.
+  Complete canonical exclusions, stable persisted identity mapping for
+  future repairs, original starting history and creation-path integration
+  are still required. Full Gradle/native/client tests remain outstanding.
+- Full addon workflows for intermediate commits were cancelled by subsequent
+  pushes. This checkpoint is not a release or a claim of gameplay acceptance.
+
+## Seventh slice: persisted guild identities and native creation/repair hook
+
+- Added a bounded, immutable, versioned founding guild manifest. Names are
+  allocated once against the complete native definition set and saved with
+  the matching generation seed/version. Java 21 standalone smoke exercised
+  1,024 identities, byte-stable save/reload, input order, different seed/mode,
+  truncated/invalid data, duplicate names and unknown definition IDs.
+- Extended the native generation envelope to retain the manifest without
+  changing the previous settings-only format. Invalid envelopes are
+  quarantined without replacing existing services. Manifest allocation cannot
+  overwrite a loaded, populated or already configured native owner.
+- The audited native NpcGuildBootstrap.ensureDefinition method now projects
+  names from a persisted manifest before native creation or repair, retaining
+  the existing definition ID and non-name fields. Unconfigured/legacy saves
+  and settings-only drafts retain native behavior. Added a GameTest exercising
+  actual native creation, save/reload, repeat repair and quarantine on a
+  detached native owner; this native test and mixin compilation have not yet
+  been executed in this environment.
+- The original-world client handoff deliberately rejects original activation
+  until canonical roster, replacement, history and role integration is ready.
+  This prevents a partially original world from becoming a playable default.
+  The manifest-backed hook is exercised by the dedicated test, not the current
+  player-facing creation flow. Full native and rendered acceptance pending.
+
+## Eighth slice: native canon-name exclusions and original elite founding candidates
+
+- Full addon workflow passed for 052b4c4
+  ([run 46922776517](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46922776517)).
+  This covers the earlier native guild-definition projection, not the later
+  manifest-backed creation/repair hook.
+- Added a native canonical-name reader from CanonicalHunterRegistry.definitions().
+  Original guild allocation automatically excludes the native canonical people
+  and guild names in addition to existing definition names.
+- Added original elite founding candidates allocated within the planned population
+  slots, not an additional roster. Native origins are selected from the actual
+  definition/registry set, and names exclude founding guild leaders and canon.
+  No profile, rank, national title, reward or progression is granted by planning.
+- Provisional balance per million founding slots: 8,000 S, 1,500 SS, 400 SSS,
+  90 EX and 10 X candidates; 990,000 slots remain ordinary. Era-specific
+  distribution and native power assignment remain to be balanced and verified.
+- Standalone Java 21 smoke passed all million rank buckets and produced 529
+  candidates in 50,000 planning slots for a fixed test seed. Verified repeatability,
+  seed variation, origin enumeration independence, exclusions and slot bounds.
+  This is not a live 50,000-Hunter capacity benchmark.
+- Added JUnit and native GameTest coverage. The exact-source native integration
+  is pending. The original-world handoff still rejects activation; canonical
+  registration is not yet replaced, and no elite is materialized in game.
+
+## Ninth slice: native elite founding-vacancy factory
+
+- Added deterministic founding UUIDs and provisional innate power bands using
+  the existing human S/SS/SSS/EX/X boundaries; native mastery headroom is
+  retained. Java 21 standalone smoke passed 50,000 distinct stable UUIDs,
+  250,000 rank-band/headroom checks and invalid input/overflow guards.
+  This is not a live population benchmark.
+- Added an experimental adapter to the audited native independent profile
+  factory. A caller-authorized founding slot can register a native profile
+  once, with an existing native class selection, clean raid/training history,
+  the actual native save owner and the existing NativeGrowthState extension.
+  No second XP system, national title or extra roster scheduler is introduced.
+- The narrow factory scope prevents the existing family-adoption hook from
+  replacing the explicit founding recruit; ordinary replacement behavior is
+  untouched. Duplicate slots, occupied names, started worlds and unsupported
+  population targets are refused.
+- Added a native GameTest for factory registration, replay and actual native
+  save/reload plus unit regressions. These are committed tests, not yet a
+  verified full runtime result. The new factory is not called by the normal
+  population scheduler; a complete native vacancy budget, canonical role
+  substitution and history integration are still required before activation.
+
+## Tenth slice: persisted independent founding slots and actual native batch hook
+
+- The complete addon workflow passed for ac8d90e
+  ([run 46923441594](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46923441594)),
+  including the native guild creation/repair test, optional-dependency run,
+  rendered client and city checks. Later elite factory commits still require
+  their own verification.
+- Added immutable independent founding names and a monotonic committed-slot
+  cursor inside the native society save. Java 21 standalone smoke passed 9,998
+  unique reserved names, cursor interruption/reload, wrong-seed checks, invalid
+  records and bounds. The explicit budget is not a new population owner.
+- The audited native IndependentHunterPopulation.ensureBatch path is now
+  adapted for an explicit founding roster. It creates unregistered profiles
+  through its own native factory, preserves native class/origin and ordinary
+  rank selection, applies a planned elite band where appropriate and advances
+  the cursor only after the existing native putHunterProfile succeeds. Legacy
+  owners and ordinary post-founding replacements keep native behavior.
+- Added JUnit and a native GameTest that invokes the actual scheduler in a
+  detached native owner, interrupts after three of eight slots, reloads, checks
+  the planned SS slot and verifies exhaustion and corrupt cursor preservation.
+  These native tests are not yet run at this source commit.
+- The player-facing original-world handoff still rejects activation. Native
+  target reconciliation, guild member slots, full canonical role/history
+  substitution, ordinary replacement name exclusion and real new-world
+  reproducibility remain necessary. A too-small founding budget can leave the
+  native bootstrap target unmet; no unsupported population preset is enabled.
+
+## Eleventh slice: canonical creation guard and native population budget preflight
+
+- Verified prior full addon workflow ac8d90e: native runtime logged 200 managed
+  guilds, 2,811 Hunter profiles and 420 independent Hunters. That historical
+  observed bootstrap is not a universal population target.
+- Added an original-world canonical registration guard at the audited common
+  native registry entry point (initialize, finalize, operator revival). It
+  activates only for the complete experimental independent founding manifest
+  or quarantined founding metadata. Legacy worlds are unchanged. This is
+  exclusion protection, not yet replacement of functional canonical roles.
+- Unknown guild definitions and quarantined founding metadata cannot initiate
+  new guild creation through ensureDefinition. Quarantined founding metadata
+  also stops independent seeding, preserving existing profile/service data.
+- Added native quota preflight reading pinned initial/target guild roster
+  sizes, core floors and independent target against current storage capacity.
+  Standalone Java 21 smoke passed 134,736 budget combinations, bounds,
+  arithmetic and exact/mismatched targets. Native definition totals are
+  estimates until actual original bootstrap is verified. Original-world
+  activation still refuses all drafts, with the preflight logged.
+- Expanded the audit with dedicated per-method budgets for late guild seeding,
+  independent batches and history-related methods. Added native GameTests
+  for canonical registry, quarantine and budget inspection; the new code's
+  native build and runtime checks remain pending.
+- Remaining: actual guild-member naming, original functional role substitutes,
+  native quota reconciliation, replacement paths and founding history. Do not
+  turn on original worlds until these are tested together.
+
+## Twelfth slice: persistent founding guild-member names
+
+- Added an immutable, globally unique member-name reservation, allocated against
+  explicit non-leader vacancy counts and existing leader/independent names.
+  The combined reservation cannot exceed the planned population. Java 21
+  standalone smoke passed 8,000 member names, 200 leaders and 420 independent
+  names with byte-stable reload, reversed definition order, seed validation
+  and malformed-data rejection.
+- Added native generation envelope schema 3 with backward-compatible reads
+  of prior settings-only and manifest formats; cursor commits preserve the
+  guild-member reservation. Malformed envelopes quarantine rather than reroll.
+- Added a guarded pre-registration adapter using native GuildHunter entries.
+  It requires a matching founding guild, exact non-leader vacancy count and
+  exactly one named leader, rejects registered identities and occupied names
+  before mutation, and changes only names. No profile or guild is created by it.
+- Added JUnit regression and a detached native fixture GameTest for projection,
+  unchanged UUID/rank/class, no partial mutation when a member is registered,
+  native serialization and quarantine. These native tests are not yet run.
+- No automatic seedNewGuild hook has been added: the prior inventory omitted
+  that method's late references, and the targeted audit result is still
+  unavailable. Actual native member enumeration, leader inclusion and the
+  name-bookkeeping/registration order must be confirmed before wiring it in.
+  Original-world activation remains disabled and the active pack is unchanged.
+
+## Thirteenth slice: native founding guild-member hook
+
+- Two full addon workflows passed for 727fb53
+  ([run 46926901262](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46926901262),
+  [run 46926136091](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46926136091)).
+  Those runs cover the earlier elite-vacancy factory. The later independent
+  scheduler, guard and member manifest commits are not yet verified.
+- Added a return hook at the audited native seedNewGuild signature. It uses
+  the existing pre-registration projection only for experimental full-manifest
+  founding worlds, rejects mismatched or already-registered rosters before
+  subsequent native registration, and reserves projected names in the native
+  used-name set. It does not alter legacy/post-founding seeding.
+- Added a native GameTest that measures a real guild-only control's member
+  count (rather than assuming rosterSize semantics), then runs the actual
+  ensureDefinition path with the complete experimental roster, verifies native
+  profile and guild identities, name bookkeeping and repeat repair after save.
+  This is authored coverage, not executed evidence. The exact ordering and
+  normalization behavior still require the native test and targeted audit.
+- A rejected experimental seed may leave a partially created native guild;
+  that is not a supported world state. The activation guard remains in place
+  until the full bootstrap can preflight all quotas and recover safely.
+  No release or Test Studio update is proposed.
+
+## Fourteenth slice: deterministic population quota reconciliation proposal
+
+- Added an exact bounded quota allocator with explicit minimum/preferred/maximum
+  sizes for guilds and independent Hunters. It preserves the independent
+  preference whenever feasible, distributes changes proportionally to available
+  guild headroom, resolves integer ties by stable definition IDs and rejects
+  infeasible requests without partial allocations.
+- Java 21 standalone smoke passed 80,000 exhaustive small-domain cases and
+  five synthetic 200-guild scenarios. Verified exact totals, independent
+  preference, bounds, deterministic enumeration order and capacity rejection.
+  The synthetic examples are not native population or performance benchmarks.
+- Native preflight now produces read-only allocation proposals from pinned
+  template sizes, core roster floors and the fixed native independent target.
+  The existing activation refusal logs the proposal status and limits.
+  These are native template units; leader inclusion and actual total live
+  population remain to be measured before applying any adjusted quota.
+- Added JUnit and a native registry GameTest. No runtime guild quota or
+  independent target has changed. The latest independent scheduler,
+  canonical guard and member seeding hooks still lack exact-source CI results.
+  Last verified full addon workflow remains 727fb53. Do not enable any new
+  population preset or original-world creation yet.
+
+## Fifteenth slice: academy qualifications (3.16.5)
+
+- Implemented provisional Foundations, Field and Advanced course qualifications
+  in the existing paid academy lesson transaction. Assess only after the real
+  native lesson commits; later tiers require earned native raid/win records.
+  No qualification grants extra gold, XP, Hunter rank or a gate license.
+- Persist the latest earned credential and its evidence on the same biography;
+  old saves without credentials do not receive automatic retroactive awards.
+  Prevent replay and require valid saved instructor/academy references. Advanced
+  graduation frees the mentor slot and prevents automatic reenrollment.
+- Expose disclosed qualifications in the existing Hunters and Academies pages,
+  including aggregate graduation counts and requirements. Concealed people
+  are excluded from the public credential counts.
+- Java 21 standalone smoke of AcademyQualifications passed 11,781 cases.
+  Added JUnit coverage for the pure rubric and life-state progression/reload,
+  plus an assertion against the existing native first-lesson transaction.
+  Full native integration and rendered academy checks have not yet run.
+- Remaining academy work: curriculum and specialty-specific examinations,
+  career placement, physical facilities and full acceptance. The proposed
+  qualification requirements are provisional balance choices.
+  No original-world activation, release or Test Studio update.
+
+## Sixteenth slice: observed regional auction markets and specialist distinctions (3.16.4 / 3.16.6)
+
+- Added regional price pressure derived only from actual active escrow listings
+  and funded bids. Java 21 standalone smoke passed all 131,841 valid books
+  up to the existing 512-lot cap and checked monotonicity and price bounds.
+- Existing NPC auction bids and automatic resale reserves now use a bounded
+  local quote anchored to the native item value. Existing funds, item ownership,
+  explicit player bids/reserves, settlement and claims remain authoritative.
+  Unknown residence/no local data preserves the native quote. No synthetic
+  inventory, money, trade route or physical transport is introduced.
+- Market page exposes aggregate local listed units and funded lots only.
+  Services page shows earned specialist distinctions from the existing
+  professional work history and native reputation. These are provisional
+  display thresholds, not new equipment inventions or a new reward system.
+- Added JUnit and native GameTest coverage for real escrow and funded price
+  pressure; only the standalone quote calculation was executed locally.
+  Supply chains, procurement, cross-region physical deliveries, profession
+  discovery and agent contract negotiations are not complete. Original-world
+  generation remains disabled; no release or Test Studio activation.
+
+## Seventeenth slice: guild recruitment strategy, verified governance news and raid planning (3.16.3 / 3.16.7–8 / 3.16.10b)
+
+- NPC regional-office expansion now samples a bounded portion of the actual
+  native free-agent queue and prefers lawful regions with available recruits
+  relative to funded competing offices. Existing treasury and recruitment
+  acceptance rules still own every transaction. No automatic hostility or
+  merger, insolvency or monopoly settlement is introduced.
+- Verified guild leadership changes and actual council investigation directives
+  now produce public civic reports via the existing event receipt/history
+  owner. Initial guild reconciliation is not news. Reports disclose neither
+  private motives nor investigation evidence and do not assert convictions.
+- Added a provisional tactical planning rubric over actual native power,
+  class, availability and fatigue, with separate offensive, endurance and
+  reach axes and explicit unknown-intelligence cautions. Java 21 standalone
+  smoke passed 74,235 scenarios including fatigue monotonicity, role
+  matchups, capable solo and duplicate-participant rejection.
+- Guild masters may use /huntergates raidplan <1-9> for their current native
+  NPC roster. The server checks actual native ownership; outputs omit
+  individual private values. The roster is not a committed team, and the
+  native threat power is only a planning anchor. No admission rule, enemy
+  mechanics, action scheduler, physical/abstract handoff or reward
+  settlement is changed. Actual content-aware tactics are still required.
+- Added JUnit coverage. The native command, guild and rendered integrations
+  remain unverified at this source. Full 3.16.3/7/8/10 acceptance is not met.
+
+## Eighteenth slice: guild fiscal recovery (3.16.3)
+
+- Observe actual native treasury and member payroll once per processed native day.
+  Three consecutive observed payroll shortfalls pause new discretionary
+  extension-owned spending. Three consecutive days with two payrolls funded
+  release recovery. Missing days do not advance either condition. Current
+  spending also protects one payroll before any new optional expense.
+- Native branch funding, new regional offers and guild sponsorships respect
+  recovery; accepted native contracts, claim ownership, existing escrow, guild
+  identity and native payroll/salary processing are retained. Player-managed
+  guilds retain their previous controls. No funds are minted, no merger or
+  legal bankruptcy settlement is fabricated.
+- Persist recovery on the existing organization record, reading absent older
+  fields as the initial state. Expose financial status in the Society page.
+- Java 21 standalone test actually passed 1,048,576 daily observations, plus
+  gap, replay and overflow checks. Added matching JUnit coverage and native
+  guild fixture coverage for actual balance, membership, replay and native
+  persistence. Exact-source native tests and rendered UI remain pending.
+- This implements financial recovery safeguards, not native guild dissolution,
+  debt adjudication or mergers. Those must preserve all existing claims.
+
+## Nineteenth slice: autonomous bilateral recognition (3.16.7)
+
+- Owner-opt-in Association summits are integrated with the existing civic
+  work cycle and Policies page. Every 14 committed native days, at most
+  one bilateral agenda is chosen from recent verified successful emergency
+  operations, requiring reciprocal aid, current cooperation, mutual aid
+  policies, and a majority of each council (at least two available members).
+- The actual civic recognition owner records both directions together and a
+  verified public decision. Existing explicit recognition decisions are
+  never overwritten; closed borders, warrants and native raid admission
+  still prevail. No physical summit, transport, new money or combat outcome
+  is invented. The toggle defaults off for preexisting saves.
+- Standalone Java 21 test passed 23,328 eligibility/cadence cases plus
+  deterministic selection and duplicate checks. Added unit coverage for
+  actual civic/country owners, explicit refusals, replay and reload. Native
+  integration and rendered settings testing remain pending.
+
+## Twentieth slice: native agent-assisted recruitment (3.16.6)
+
+- Available affiliated civilian/researcher contract managers may propose a
+  bounded premium on native signing and salary terms, using the applicant's
+  native preferences and the manager's reliability. Native affordability,
+  salary health and the existing payroll protection must approve the actual
+  proposal; otherwise the funded native baseline is retained.
+- Only the registered native offer consumes the agent's professional work
+  checkpoint. Existing contract acceptance, gold transfer, membership and
+  payroll remain the native manager's responsibility. No additional agent
+  wallet, invented staff, immediate acceptance or duplicate award.
+- Java 21 standalone smoke passed 1,028,196 cases including cap, extreme
+  preference, stable proposal and arithmetic checks. Added JUnit coverage
+  and an actual native regional-offer GameTest; full native execution of
+  this source remains unverified. Player/guild contract negotiation beyond
+  this native recruiting path and exceptional craftsmanship remain open.
+
+## Twenty-first slice: native auction cargo and lawful regional freight (3.16.4)
+
+- New geographically registered listings retain their regional stock location.
+  Located NPC purchases require a lawful adjacent-region route before accepting
+  a new funded bid. Player purchases and older unlocated listings retain the
+  existing compatibility behavior. An accepted funded sale still settles
+  exactly once even if a border closes; the buyer's exact item then waits in
+  the existing lot as cargo, not as equipment or a duplicate inventory.
+- Transit is an explicit persisted lot state. Deterministic shortest routes
+  respect adjacent country boundaries and reciprocal ordinary travel policy.
+  Each observed native day performs at most one day of work. Closed borders,
+  missing registration and replay pause progress. A changed buyer destination
+  is reconsidered at the next reached regional stop rather than teleporting
+  cargo. Existing wallets, funded bids, payment receipts and lot ownership
+  remain authoritative. Local private purchases cannot cross known countries.
+- Java 21 standalone smoke verified 3,072 directed-border route cases against
+  an independent shortest-path oracle and 49,152 travel-clock observations,
+  including blocked legs, skipped days, repeated callbacks and input order.
+  The exact first-party routing source was hash checked before the commit.
+- Added JUnit and native GameTest fixtures for real funded auctions, closed
+  borders, transit, serialization, replay and delivery. Native tests have
+  not yet executed on this source. The 4,096-block/day freight estimate is
+  provisional abstract transport balance, not a claim that a physical truck
+  or railway delivered a crate. Phase 4 physical vehicles and facilities,
+  broader procurement/production and performance acceptance remain open.
+
+## Twenty-second slice: applied founding quotas and pre-team original identity assignment (3.16.1 / 3.16.9)
+
+- Targeted pinned audit [46930224201](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46930224201) completed
+  against a14d295. The actual seedNewGuild method constructs its native roster
+  before organizeNpcTeamsUnchecked, then ensureDefinition registers profiles.
+  The independent target is 420 and native registry targets 200 guilds.
+- Apply the exact persisted full-manifest member count (including one leader)
+  to both native initial and target guild roster fields. Core floors and a
+  50-member cap constrain the deterministic preflight. Full coordination
+  refuses incomplete catalogs, missing leaders, infeasible population targets
+  and mismatched total reservations before installing the native save extension.
+- Move original member projection to before native team organization.
+  Deterministic member UUIDs are assigned only to unregistered founding
+  vacancies; existing leader/native guild ownership identities are retained.
+  Java 21 standalone smoke passed 9,800 distinct deterministic member UUIDs.
+  Added native assertions for real roster quotas, team membership references,
+  exact catalog preparation and no partial activation.
+- Added an explicit disposable-world creation editor behind JVM property
+  -Dhuntersgates.test.originalSociety=true. The exact-world/owner handoff installs
+  the prepared original manifest before bootstrap, with no quiet canon fallback
+  if the selected experimental configuration is rejected. Legacy default and
+  production activation remain unchanged. Only seed, feasible population
+  proposals and extension growth/reawakening controls are exposed. Other world
+  settings, canonical functional roles, identity replacement/history and actual
+  full bootstrap recovery still need implementation/verification. Do not enable
+  the test property for an existing or important world.
+- Native and rendered-client tests for the new code have not yet run. The
+  targeted audit is not proof of full native startup, correct initial roster
+  count after native migrations, or deterministic native guild IDs/classes.
+  Massive remains unsupported; actual accepted presets require runtime checks.
+
+## Twenty-third slice: earned national-level recognition and graduate career placement (3.16.1 / 3.16.5 / 3.16.7–8)
+
+- Native civic review may grant at most one new national service distinction
+  per country per scheduled 14-day review. Provisional eligibility requires
+  S–X registration, 28 days of service, 40 disclosed successful raids, eight
+  disclosed rescues, native public reputation, active residence, no applicable
+  warrant and an available majority of the actual council excluding the recipient.
+  This is a civic title, not native canonical nationalLevel, a vessel role,
+  additional power, a gate license or a System award. No canonical roles or
+  legacy native national flags are rewritten.
+- Persist frozen evidence and council voters in civic schema 3; exact prior
+  schemas 1 and 2 migrate with no fabricated awards. Validate saved recipient,
+  counters, voters and per-review uniqueness. Public Hunters, Association
+  and standings expose only the disclosed title/evidence; no individual
+  voter identity or hidden power is sent by the new rows.
+- Java 21 standalone smoke passed 10,260 eligibility/cadence cases and stable
+  priority/invalid award checks. Authored JUnit tests for the actual civic
+  owner, save migration, replay and concealment. Native cycle and rendered
+  integration remain unverified.
+- Advanced academy graduates can pursue a compatible independent instructor
+  placement when local staffing is scarce, or a suitable Association or
+  professional career based on native preferences. Existing commitments,
+  native staff and affiliation overrides prevent forced career changes.
+  Graduates cannot enroll again in the completed program or be charged for
+  another completed-program lesson. Specialty-specific exams and physical
+  campus/business placement still need development and verification.
+
+## Twenty-fourth slice: native pre-commit tactical decisions and loaded action selection (3.16.10)
+
+- The existing native raidStartChance method now receives the actual
+  formed squad's readiness when the owner enables the tactical policy.
+  New critically unsafe raids are deferred; high-risk minimum threats
+  reduce willingness. Native startRaidPreparation selects a safer threat
+  at or below its own proposal. It never changes an active deployment,
+  makes a second random roll, bypasses financial/admission rules or
+  forces a required class. The existing independent native team selector
+  may decline its critically unsafe selected party without replacing IDs.
+- Loaded managed Hunters' admitted custom power action windows now use
+  real health, current target health/range, bounded nearby hostile samples
+  and native fatigue. Prioritize protection/recovery under pressure,
+  useful area attacks against nearby enemies and resource conservation
+  against nearly defeated targets; equal utility retains native custom
+  least-recently-used ordering. All actual casting, eligibility, target,
+  movement, cooldown, guard energy and single fatigue commits stay in
+  the existing native power bridge. Native support/escape priorities
+  are not replaced.
+- Added owner-controlled persistent Autonomous raid tactics policy;
+  absent legacy data defaults off. The actual runtime hooks operate
+  when enabled, not just a GUI risk estimate. Java 21 standalone smoke
+  passed 54,243 native preparation cases and 148,176 action observations.
+  Added JUnit and real native GameTest fixtures for transformed preparation,
+  capable solo, contextual cast selection and unchanged native resources.
+  Latest exact-source native execution is still pending.
+- Expanded the locked binary inventory to include the remaining abstract
+  resolution/retreat/physical deployment paths. The currently verified
+  native symbols show resolveRaid selects a native team and pays through
+  recordRaid. Do not override the result after that commit or introduce a
+  second settlement. Multi-stage encounter resolution, rescue, retreat
+  execution and physical/offscreen authority handoff remain unfinished.
+  No production release or Test Studio activation is proposed.
+
+## Twenty-fifth slice: committed native debriefs and recovery-aware preparation (3.16.10)
+
+- With the existing opt-in tactics policy enabled, observe the actual native
+  recordRaidProfiles transaction once, before and after its original invocation.
+  Record only an exact one-raid increase with the matching one-win or one-loss
+  increase. Preserve the actual native post-raid condition, fatigue, injury
+  days, threat, affiliation and day. No synthetic outcomes, injury roll,
+  mastery, payment, completion or presence is produced by the observer.
+- The bounded latest-record ledger persists alongside the native society
+  services. A duplicate/stale counter cannot extend recovery. Old saves
+  without the optional ledger load empty; malformed records quarantine the
+  original services envelope. At 16,384 records the encoded size is 1,048,588
+  bytes. Additional new identities beyond the cap retain native behavior.
+- Future autonomous guild preparation and the independent party-selection
+  policy treat recently unsuccessful, fatigued or injured Hunters as resting
+  for a bounded number of native days. Provisional policy is through the
+  next day after failure/high fatigue and through two next days after injury
+  or severe fatigue. Native injury and availability rules remain in force.
+  No current deployment, native recovery timer, NPC salary or status is
+  rewritten. A changed native raid counter supersedes stale recovery evidence.
+- Current authorized guild operators can see the most recent twelve disclosed
+  current-roster debriefs in the existing Society overview. No individual
+  raw fatigue, power, hidden identity, departed-member record or private
+  injury duration is exported.
+- Java 21 smoke passed 29,088 outcome/condition/fatigue/threat combinations,
+  a full 16,384-record capacity encode/decode, malformed data, replay and
+  saturated-clock checks. Added matching JUnit and native transaction
+  save/reload GameTest coverage. The exact native integration has not run.
+- The expanded native raid lifecycle audit result remains unavailable.
+  Direct pinned JAR retrieval failed because the local sandbox cannot
+  resolve the dependency CDN. Retreat/extraction and rescue execution,
+  multi-stage tactical encounters and physical/offscreen authority still
+  require verified native contracts. Do not create a fabricated retreat or
+  second settlement path.
+
+## Twenty-sixth slice: native emergency responder readiness (3.16.10)
+
+- Extend the existing tested country emergency selection path, rather than
+  create another rescue scheduler. An invocation-scoped context captures the
+  actual native open incident and gate threat. The native resolver is called
+  once, and the context is cleared even if its invocation throws.
+- With the opt-in tactical policy active, review the actual saved squads of
+  already-lawful responder candidates. If at least one reviewed, fully ready
+  and compatible squad has a guarded-or-better assessment, exclude reviewed
+  high-risk or unavailable candidates from this dispatch's selection. Existing
+  unreviewed/player/active-deployment/financially distressed/native-recovery
+  candidates retain native eligibility. If there is no reviewed ready
+  alternative, retain the original lawful candidate list, because emergency
+  response is not ordinary optional raid preparation. The native chooser still
+  applies all its own eligibility, composition, costs and outcome rules.
+- Native emergency operation ownership, existing international response
+  attribution, rescue mastery and payments are unchanged. No fabricated
+  incident, second random roll, refund or second completion is introduced.
+- Java 21 standalone smoke passed 87,381 exhaustive ordered candidate-list
+  cases, the 512-candidate cap and duplicate rejection. Exact helper source
+  hash verified. Added matching JUnit and a real native emergency fixture
+  covering a recently failed strongest guild, rested lawful alternative,
+  real settlement, debrief and replay. The native integration has not run.
+- This is a provisional preference: native admission may still reject the
+  preferred list; fallback applies when there is no reviewed ready alternative
+  before native selection, not a second native dispatch after a failure.
+  Native fixture acceptance and long-run emergency balance remain mandatory.
+  Extraction, reinforcements inside an ongoing encounter, multi-stage
+  simulation and physical/offscreen handoff are not implemented by this slice.
+  Latest confirmed full addon CI remains 82b8813 (46934708230); subsequent
+  builds have been cancelled or are not yet visible. No production release.
+
+## Next integration gate
+
+Audit pinned SLHS-1.0.11.jar (SHA-256
+`f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd`)
+and native SLR bootstrap and replacement bytecode before adding any new mixin.
+Existing source shows that SocietyServices.tick waits for NpcGuildBootstrap
+completion and native world age initialization; a post-bootstrap rename sweep
+would be too late to prevent initial canon identity/story creation. The existing
+LifeFamilyFactoryMixin targets IndependentHunterPopulation.createProfile and must
+remain compatible with native replacement and adopted child identity.
+
+1. Identify canonical roster, history, native staff, guild and special vessel
+   creation and every replacement path; inventory hard-coded identity consumers.
+2. Define a pre-bootstrap new-world-only configuration handoff and versioned
+   persistence using native society save ownership. Missing config on an existing
+   world must not enable regeneration. Quarantine invalid/future schemas without
+   rewriting native records.
+3. Establish stable native founding slots and map generated original candidates
+   into the native factories before registration, retaining native UUIDs and
+   functional roles. Verify replacement, migration and save/rejoin before
+   enabling original-world mode.
+4. Reuse Phase 3.17's era/history contract; Phase 4 owns physical organization
+   placement, Phase 5 owns tournaments, Phase 6 owns equipment and content.
+   Current LifeState.MAX_PEOPLE is 16,384, so the 50,000 target cannot be enabled
+   without capacity redesign and measured performance acceptance.
+5. Complete ordinary-Hunter presentation/progression (3.16.2), then deepen guilds,
+   economy, academies, specialist work, government, news and tactical raids.
+   Preserve all existing native authorities; don't bypass raid admission or
+   activate alternate settlement until 3.16.10 passes its own tests.
+
+Do not merge or activate unfinished gameplay. Coordinate version bumps with the
+other development lanes; no dependency lock or published pack change is proposed.

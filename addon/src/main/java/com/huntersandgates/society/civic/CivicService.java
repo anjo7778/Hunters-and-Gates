@@ -103,6 +103,28 @@ public final class CivicService {
                     if (person.status == HunterLifeStatus.ACTIVE && person.isOperationallyIdle() && person.injuryDaysRemaining <= 0) present.add(candidate);
                 }
                 state.deliberate(country.id(),present,workers,workCycle);
+                if (services != null && services.civic() == state && workCycle >= NationalRecognitionRules.MIN_SERVICE_DAYS
+                        && workCycle % NationalRecognitionRules.REVIEW_PERIOD == 0) {
+                    Set<UUID> eligible = new LinkedHashSet<>();
+                    for (UUID id : candidates) {
+                        var person = nativeData.getHunterProfile(id);
+                        if (person != null && person.status == HunterLifeStatus.ACTIVE && !person.canonical
+                                && !person.nationalLevel && !person.retirementRequested && person.publicReputation >= 50)
+                            eligible.add(id);
+                    }
+                    state.recognizeNationalService(countries,country.id(),eligible,present,workCycle);
+                }
+            }
+            if (services != null && services.civic() == state && services.autonomousSummits()
+                    && workCycle > 0 && workCycle % RecognitionSummitRules.PERIOD == 0
+                    && services.policyRevision() < Long.MAX_VALUE - state.revision()) {
+                Set<UUID> delegates = new LinkedHashSet<>();
+                for (Council council : state.councils()) for (UUID id : council.members()) {
+                    var person = nativeData.getHunterProfile(id);
+                    if (person != null && person.status == HunterLifeStatus.ACTIVE && !person.retirementRequested
+                            && person.isOperationallyIdle() && person.injuryDaysRemaining <= 0) delegates.add(id);
+                }
+                state.holdRecognitionSummit(countries, delegates, workCycle);
             }
             state.investigate(workCycle, workers, Math.min(32, budget));
             if (services != null) for (Investigation reviewed : state.investigations())

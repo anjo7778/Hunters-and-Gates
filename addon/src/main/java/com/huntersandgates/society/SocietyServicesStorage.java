@@ -3,6 +3,7 @@ package com.huntersandgates.society;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.raid.RaidDebriefLedger;
 import com.mojang.logging.LogUtils;
 import java.nio.ByteBuffer;
 import java.nio.charset.CodingErrorAction;
@@ -30,7 +31,17 @@ public final class SocietyServicesStorage {
             LifeState life = LifeState.fromJson(readJson(tag, "life"));
             CivicState civic = CivicState.fromJson(readJson(tag, "civic"));
             CommerceState commerce = CommerceState.fromTag(tag.getCompound("commerce"));
-            owner.hg$setServices(new SocietyServicesState(life, commerce, civic, tag.getLong("policy_revision")));
+            if (tag.contains("autonomous_summits") && (!tag.contains("autonomous_summits", Tag.TAG_BYTE)
+                    || tag.getByte("autonomous_summits") != 0 && tag.getByte("autonomous_summits") != 1))
+                throw new IllegalArgumentException("Invalid autonomous summit policy");
+            if (tag.contains("autonomous_tactics") && (!tag.contains("autonomous_tactics", Tag.TAG_BYTE)
+                    || tag.getByte("autonomous_tactics") != 0 && tag.getByte("autonomous_tactics") != 1))
+                throw new IllegalArgumentException("Invalid autonomous tactics policy");
+            if(tag.contains("raid_debriefs")&&!tag.contains("raid_debriefs",Tag.TAG_BYTE_ARRAY))
+                throw new IllegalArgumentException("Invalid native raid debrief record");
+            var debriefs=tag.contains("raid_debriefs")?RaidDebriefLedger.decode(tag.getByteArray("raid_debriefs")):new RaidDebriefLedger();
+            owner.hg$setServices(new SocietyServicesState(life, commerce, civic, tag.getLong("policy_revision"),
+                    tag.getBoolean("autonomous_summits"),tag.getBoolean("autonomous_tactics"),debriefs));
         } catch (RuntimeException invalid) {
             owner.hg$setQuarantinedServices(original.copy());
             LogUtils.getLogger().error("Hunters & Gates preserved unreadable society services: {}", invalid.getMessage());
@@ -47,6 +58,9 @@ public final class SocietyServicesStorage {
         CompoundTag tag = new CompoundTag();
         tag.putInt("schema", 1);
         tag.putLong("policy_revision", state.policyRevision());
+        if (state.autonomousSummits()) tag.putBoolean("autonomous_summits", true);
+        if (state.autonomousTactics()) tag.putBoolean("autonomous_tactics",true);
+        if (state.raidDebriefs().size()>0) tag.putByteArray("raid_debriefs",state.raidDebriefs().encode());
         writeJson(tag, "life", state.life().toJson());
         writeJson(tag, "civic", state.civic().toJson());
         tag.put("commerce", state.commerce().toTag());

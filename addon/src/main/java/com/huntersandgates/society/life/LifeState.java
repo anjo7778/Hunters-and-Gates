@@ -66,6 +66,7 @@ public final class LifeState {
         private long lessonCycle = -1;
         private long supportCycle = -1;
         private int lessons;
+        private AcademyQualifications.Credential credential;
         private int workDays;
         private long lastWorkCycle = -1;
         private boolean active = true;
@@ -102,6 +103,7 @@ public final class LifeState {
         public long observedRaids() { return observedRaids; }
         public long lessonCycle() { return lessonCycle; }
         public int lessons() { return lessons; }
+        public AcademyQualifications.Credential credential() { return credential; }
         public int workDays() { return workDays; }
         public UUID mentor() { return mentor; }
         public UUID partner() { return partner; }
@@ -152,8 +154,9 @@ public final class LifeState {
     /** Conservative UTF-8 bound for every simultaneously valid logical record; never allocates a maximum-sized save. */
     public static long maximumValidJsonBytes() {
         // Printable narrative text uses at most 3 UTF-8 bytes per UTF-16 character; metadata is ASCII.
-        // 2,560 bytes cover all biography scalar fields and all sixteen player-conversation checkpoints.
-        long biographies = (long) MAX_PEOPLE * (2_560 + MAX_MEMORIES * 736L);
+        // 3,072 bytes cover all biography scalar fields, the frozen academy evidence
+        // and all sixteen player-conversation checkpoints.
+        long biographies = (long) MAX_PEOPLE * (3_072 + MAX_MEMORIES * 736L);
         long bonds = (long) MAX_RELATIONSHIPS * (256 + 12 * (96 + 32L));
         // A historical instructor may appear in every academy; do not assume each name is listed once.
         long schools = (long) MAX_ACADEMIES * (512 + MAX_PEOPLE * 40L);
@@ -275,9 +278,13 @@ public final class LifeState {
         p.routine = p.career == Career.INSTRUCTOR ? Routine.INSTRUCTING : Routine.WORKING; changes++;
     }
     /** Called after actual native/commission/department work, never merely for an idle day. */
-    public boolean recordProfessionalWork(UUID id, long cycle) {
+    public boolean canRecordProfessionalWork(UUID id, long cycle) {
         Person p = people.get(id);
-        if (p == null || !p.active || p.career.combat() || cycle <= p.lastWorkCycle) return false;
+        return p != null && p.active && !p.career.combat() && cycle > p.lastWorkCycle;
+    }
+    public boolean recordProfessionalWork(UUID id, long cycle) {
+        if (!canRecordProfessionalWork(id, cycle)) return false;
+        Person p = people.get(id);
         p.lastWorkCycle = cycle;
         if (p.workDays < Integer.MAX_VALUE) p.workDays++;
         changes++; return true;
@@ -287,6 +294,7 @@ public final class LifeState {
         if (pupil == null || teacher == null || !pupil.active || !teacher.active || student.equals(instructor)
                 || teacher.career != Career.INSTRUCTOR || pupil.specialty != teacher.specialty
                 || pupil.country < 0 || pupil.country != teacher.country || pupil.mentor != null
+                || AcademyQualifications.next(pupil.credential) == null
                 || pupilCounts.getOrDefault(instructor, 0) >= MAX_PUPILS) return false;
         pupil.mentor = instructor;
         pupilCounts.merge(instructor, 1, Integer::sum);
@@ -304,7 +312,8 @@ public final class LifeState {
         Person p = people.get(student), t = people.get(teacher);
         return p != null && t != null && p.active && t.active && teacher.equals(p.mentor)
                 && t.career == Career.INSTRUCTOR && p.country >= 0 && p.country == t.country
-                && p.specialty == t.specialty && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
+                && p.specialty == t.specialty && AcademyQualifications.next(p.credential) != null
+                && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
     }
     /** Call only after one native training transaction has actually completed. */
     public boolean completeLesson(UUID student, UUID teacher, long cycle, long nativeTrainingCount) {
@@ -321,6 +330,29 @@ public final class LifeState {
         relationshipEvent(student, teacher, Activity.TRAINING, cycle, "academy:" + student, nativeTrainingCount);
         changes++; return true;
     }
+    /**
+     * Assess only a committed paid lesson on the same native cycle. The native
+     * adapter supplies its actual cumulative raid counters. No credential
+     * creates a raid result, native rank, mastery XP, license or reward.
+     */
+    public AcademyQualifications.Credential assessPaidLesson(UUID student, UUID teacher, long cycle,
+            long nativeTraining, long nativeRaids, long nativeWins) {
+        Person p = people.get(student), t = people.get(teacher);
+        if (p == null || t == null || !p.active || !t.active || p.mentor == null || !p.mentor.equals(teacher)
+                || p.lessonCycle != cycle || cycle < p.enrolledCycle || p.observedTraining != nativeTraining
+                || nativeTraining < p.lessons || nativeRaids < p.observedRaids || nativeWins < 0 || nativeWins > nativeRaids
+                || p.country < 0 || p.country != t.country || t.career != Career.INSTRUCTOR || p.specialty != t.specialty
+                || p.credential != null && p.credential.cycle() >= cycle) return null;
+        var assessed = AcademyQualifications.assess(p.credential, cycle, teacher, p.country, p.lessons,
+                nativeTraining, nativeRaids, nativeWins);
+        if (assessed == p.credential) return null;
+        p.credential = assessed;
+        remember(p, cycle, "ACADEMY_CERTIFICATE", null, "Earned " + assessed.tier().label
+                + " in " + display(p.specialty) + " after a paid academy assessment.", true);
+        changes++;
+        return assessed;
+    }
+
     public void recordNativeTraining(UUID id, long cycle, long counter) {
         Person p = people.get(id);
         if (p != null && counter >= p.observedTraining && cycle >= p.nativeTrainingCycle
@@ -521,6 +553,15 @@ public final class LifeState {
             person.lessonCycle = number(p, "lessonCycle", -1, Long.MAX_VALUE);
             person.supportCycle = number(p, "supportCycle", -1, Long.MAX_VALUE);
             person.lessons = (int) number(p, "lessons", 0, Integer.MAX_VALUE); person.workDays = (int) number(p, "workDays", 0, Integer.MAX_VALUE);
+            if (p.has("credential")) {
+                JsonObject c = p.getAsJsonObject("credential");
+                person.credential = new AcademyQualifications.Credential(
+                        AcademyQualifications.Tier.valueOf(string(c, "tier", 32)),
+                        number(c, "cycle", enrolled, person.lessonCycle), uuid(c, "instructor", false),
+                        (int) number(c, "country", 0, 63), (int) number(c, "paidLessons", 1, person.lessons),
+                        number(c, "nativeTraining", 0, Long.MAX_VALUE), number(c, "nativeRaids", 0, Long.MAX_VALUE),
+                        number(c, "nativeWins", 0, Long.MAX_VALUE));
+            }
             person.lastWorkCycle = number(p, "lastWorkCycle", -1, Long.MAX_VALUE);
             person.active = bool(p, "active"); person.dead = bool(p, "dead");
             if (person.active && person.dead) throw new IllegalArgumentException("Dead active biography");
@@ -572,6 +613,10 @@ public final class LifeState {
             if (state.relationCount(p.id) > MAX_RELATIONS_PER_PERSON) throw new IllegalArgumentException("Too many relationships");
             for (UUID reference : new UUID[]{p.mentor, p.partner, p.predecessor, p.successor})
                 if (reference != null && (reference.equals(p.id) || !state.people.containsKey(reference))) throw new IllegalArgumentException("Invalid life reference");
+            if (p.credential != null && (p.id.equals(p.credential.instructor())
+                    || !state.people.containsKey(p.credential.instructor())
+                    || !state.academies.containsKey(p.credential.country())))
+                throw new IllegalArgumentException("Invalid saved academy credential reference");
             if (p.partner != null && !p.id.equals(state.people.get(p.partner).partner)) throw new IllegalArgumentException("Nonmutual partnership");
             if (p.partner == null && p.partnershipCycle != -1 || p.partner != null && (p.partnershipCycle < 0
                     || p.partnershipCycle != state.people.get(p.partner).partnershipCycle

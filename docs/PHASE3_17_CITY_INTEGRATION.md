@@ -85,3 +85,59 @@ separate. Native city history hooks, real generated-park placement,
 rendered memorial readability, paid reconstruction/reload and combined
 release testing still require verification. No main merge, version
 change, publication or managed-pack activation is proposed.
+
+## Individual Hunter memorials (additional implementation)
+
+The ready-facility dispatcher now also admits a limited number of individual
+Hunter monuments in completed public parks. Three distinct unused park
+corners are reserved for these plaques; the existing crisis remembrance uses
+its original separate corner. Nothing is added to the city-generation template
+or to unready facilities. The native runtime requires all of the following:
+
+- An archived, publicly disclosed, committed HUNTER_DECEASED event; the
+  event must equal the projection of the civic owner's exact derived death
+  receipt for the retained memorial, Hunter, country and death cycle.
+- The current native profile exists, is genuinely deceased and noncanonical;
+  the civic registration is deceased, nonplayer and nonconcealed. The retained
+  memorial name must equal the currently disclosed civic name.
+- Healthy same-seed region and actual ready public park ownership, no rental
+  or lock, loaded/template-matching ground and empty physical space.
+- No existing receipt for this Hunter or this physical park slot. Only the
+  actual waxed sign installation/readback supplies the new receipt.
+
+Public names fitting the bounded literal two-line inscription are preserved.
+Names that cannot fit the initial ASCII inscription policy (including long,
+non-ASCII, anonymous and multiline names) are deferred rather than truncated
+or replaced with invented identities. This policy is a provisional display
+limit, not a restriction on native character names. The monuments are
+historical records of a death, not a guarantee of perpetual NPC status.
+Player characters, canonical identities, removed native profiles and
+currently concealed people are not commemorated by this implementation.
+Do not expose later concealed player information through permanent signs.
+
+An append-only, weak-key derived index consumes at most 128 archived events
+per scan; candidate reads are capped at eight deaths and the native
+dispatcher can attempt three slots per candidate and install at most one
+individual monument per visit. The index is reconstructed after reload and
+no new placement occurs until all prior slot receipts are known. Each
+successful receipt has a deterministic Hunter identity, exact slot identity
+and direct causal link to the archived death. It is anonymous in the public
+archive projection; the physical name comes only from the current public
+civic record. The same protected plaque placement/readback path is reused
+for both city and individual memorials. Failed physical admissions do not
+mint receipts; removal of a historical plaque is not automatic permission
+to reuse a commemorated slot or recreate a monument.
+
+Added HunterMemorialSmoke to the independent Java 21 workflow and a native
+city fixture exercising the real civic death publication with explicit
+fixture identities, physical named plaque and readback on both waxed faces,
+anonymous-name rejection, concealed-death exclusion, separate city corner,
+duplicate rejection and serialized receipt. This is an authored fixture,
+not a played native NPC death or rendered monument result. The new rules
+and native tests are not yet executed. The local environment cannot resolve
+github.com for a complete checkout. The preceding queued city candidate's
+runs were cancelled after updating this branch; verify only the final head.
+Still required: actual autonomous native death-to-park integration and
+generated-city/rendered readability, city response and repair acceptance,
+optional native player rescue/repair attribution, combined-source release
+verification. Production version and pack pins remain unchanged.

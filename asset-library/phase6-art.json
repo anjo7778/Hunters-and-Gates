@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "85cec9f6a33f585d98517511c68fa6f84ca7579e7c1ee5d980a50a9357115c4b",
+      "sha256": "f5ef56947aa3e40cbb1ae0422d8587426b0010b8c0b93746856c257ef78c413c",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -2031,6 +2031,12 @@
       "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
       "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
       "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_heart.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Mana Heart inventory model"
     }
   ]
 }

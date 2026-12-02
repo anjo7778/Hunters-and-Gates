@@ -181,7 +181,7 @@ public final class TransportState {
                                  java.util.function.Predicate<Route> admitted,int maximumLegs){
         identifier(origin); identifier(destination);
         if(admitted==null||maximumLegs<1||maximumLegs>MAX_LEGS)return List.of();
-        if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || origin.equals(destination)) return List.of();
+        if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || allowed==null||origin.equals(destination)) return List.of();
         record Label(String stop, long arrival, long fare, List<Route> path) {}
         Comparator<Label> order = Comparator.comparingLong(Label::arrival).thenComparingLong(Label::fare)
                 .thenComparing(l -> l.path.stream().map(Route::id).reduce("", (a,b) -> a + "/" + b));
@@ -201,12 +201,19 @@ public final class TransportState {
                 if (current.path.stream().anyMatch(r -> r.origin.equals(route.destination))) continue;
                 long cost = current.fare + route.fare;
                 if (cost < 0 || cost > budget) continue;
+                if(current.arrival>Long.MAX_VALUE-route.interval-route.duration)continue;
                 long departure = departure(current.arrival, route.interval);
                 long arrival = departure + route.duration;
                 if (arrival < 0) continue;
                 var existing = labels.computeIfAbsent(route.destination, x -> new ArrayList<>());
-                if (existing.stream().anyMatch(l -> l.arrival <= arrival && l.fare <= cost)) continue;
-                existing.removeIf(l -> l.arrival >= arrival && l.fare >= cost);
+                // With an explicit smaller leg cap, a cheaper/faster path
+                // that has already used more legs cannot dominate a shorter
+                // path that still has enough transfers to reach the goal.
+                int used=current.path.size()+1;
+                if (existing.stream().anyMatch(l -> l.arrival <= arrival && l.fare <= cost
+                        &&(maximumLegs==MAX_LEGS||l.path.size()<=used))) continue;
+                existing.removeIf(l -> l.arrival >= arrival && l.fare >= cost
+                        &&(maximumLegs==MAX_LEGS||l.path.size()>=used));
                 if (existing.size() >= 16) continue;
                 var path = new ArrayList<>(current.path); path.add(route);
                 Label next = new Label(route.destination, arrival, cost, List.copyOf(path));

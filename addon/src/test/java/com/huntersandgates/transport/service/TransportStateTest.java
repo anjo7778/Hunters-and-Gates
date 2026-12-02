@@ -62,6 +62,16 @@ final class TransportStateTest {
         assertEquals(7,s.trip(ticket.id()).refundable());assertEquals(5,s.revenue(0));
         assertTrue(s.cancel(player,ticket.id(),15));assertEquals(7,s.refund(player));
     }
+    @Test void explicitTransferLimitRetainsSlowerPathWithEnoughRemainingLegs(){
+        var s=new TransportState();
+        s.register(new Route("road/a","home","short-hop",Mode.TAXI,0,8,1,1,1,ServiceStatus.READY,"proof",List.of()));
+        s.register(new Route("road/b","short-hop","hub",Mode.TAXI,0,8,1,1,1,ServiceStatus.READY,"proof",List.of()));
+        var direct=new Route("road/c","home","hub",Mode.TAXI,0,80,3,10,1,ServiceStatus.READY,"proof",List.of());
+        var connection=new Route("road/d","hub","work",Mode.BUS,0,80,1,10,1,ServiceStatus.READY,"proof",List.of());
+        s.register(direct);s.register(connection);
+        assertEquals(List.of(direct,connection),s.itinerary("home","work",0,10,Set.of(Mode.TAXI,Mode.BUS),TransportState::publicPassengerRoute,2),
+                "A fast two-leg arrival at the hub cannot prune the only itinerary with one remaining leg");
+    }
     @Test void oneAuthoritativeTravelerCannotBookTwoActiveTickets(){
         var s=state();s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");assertFalse(s.canBook(ACTOR,List.of(s.route("b")),0));
         assertThrows(IllegalStateException.class,()->s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,""));

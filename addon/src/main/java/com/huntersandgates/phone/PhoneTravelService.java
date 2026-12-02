@@ -129,7 +129,7 @@ final class PhoneTravelService {
         return List.copyOf(result);
     }
     private static Offer charter(ServerPlayer viewer,SocietyServicesState services,InfrastructurePlan plan,String origin,String destination){
-        if(!ModList.get().isLoaded("mtr")||viewer.isPassenger())return null;
+        if(!ModList.get().isLoaded("mtr")||!viewer.isAlive()||viewer.isSpectator()||viewer.isRemoved()||viewer.isPassenger())return null;
         var from=plan.facility(origin).orElse(null);var to=plan.facility(destination).orElse(null);
         if(from==null||to==null||from.kind()!=FacilityKind.AIRPORT||to.kind()!=FacilityKind.AIRPORT
                 ||!near(viewer,from)||!TransportService.publicPassengerStop(viewer,from)||!TransportService.publicPassengerStop(viewer,to))return null;
@@ -180,7 +180,7 @@ final class PhoneTravelService {
             if(!t.materialized()||t.dispatching())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
         }
         if(viewer.level().dimension().equals(Level.OVERWORLD)){
-            for(var vehicle:PhoneVehicleService.offers(viewer).stream().limit(16).toList())
+            for(var vehicle:PhoneVehicleService.offers(viewer).stream().limit(12).toList())
                 offers.add(new Offer(vehicle.row(),"","",null,null,vehicle));
             // Limit the vehicle section so the public timetable and transfers
             // cannot be crowded out by dealership catalogue rows.
@@ -189,7 +189,7 @@ final class PhoneTravelService {
                     .sorted(Comparator.comparing(TransportState.Route::id)).toList();
             offers.addAll(transfers(viewer,services,plan,routes));
             routes.stream().filter(r->r.mode()==TransportState.Mode.FLIGHT&&near(viewer,plan.facility(r.origin()).orElseThrow()))
-                    .map(r->charter(viewer,services,plan,r.origin(),r.destination())).filter(java.util.Objects::nonNull)
+                    .limit(6).map(r->charter(viewer,services,plan,r.origin(),r.destination())).filter(java.util.Objects::nonNull)
                     .distinct().limit(2).forEach(offers::add);
             routes.stream().filter(r->near(viewer,plan.facility(r.origin()).orElseThrow()))
                     .map(r->journey(viewer,plan,List.of(r))).filter(java.util.Objects::nonNull)

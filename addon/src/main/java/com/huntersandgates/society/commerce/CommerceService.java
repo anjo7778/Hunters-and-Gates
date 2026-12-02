@@ -814,6 +814,7 @@ public final class CommerceService {
         if (item.isEmpty()) return;
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if(!lot.equipped&&tryAutonomousRepair(server,data,state,hunter,lot,item,cycle,market))return;
+        if(state.autonomousWorkshops()&&!lot.equipped&&repairSupply(item)&&neededRepairSupply(server,state,hunter,lot,item))return;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
             if (!alreadyEquipped) {
@@ -834,6 +835,20 @@ public final class CommerceService {
                 &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem()));
     }
 
+    /** Material stock stays available for an actual worn spare instead of being relisted before its turn. */
+    private static boolean neededRepairSupply(MinecraftServer server,CommerceState state,SocietyHunterProfile customer,Lot material,ItemStack supply){
+        int country=RegionalFreightService.residence(server,material.owner);
+        if(!workshopStock(material,material.owner,country))return false;
+        for(var lot:state.lots.values()){
+            if(lot==material||!workshopStock(lot,material.owner,country))continue;
+            var item=decode(lot.stack,server);
+            if(!item.isEmpty()&&item.getCount()==1&&weapon(item)&&roleCompatible(customer,item)
+                    &&NpcRepairRules.needsRepair(item.getMaxDamage(),item.getDamageValue())
+                    &&item.getItem().isValidRepairItem(item,supply))return true;
+        }
+        return false;
+    }
+
     private static boolean repairCustomer(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile p){
         return workshopActor(server,data,p)&&"HUNTER".equals(profession(server,p));
     }
@@ -842,7 +857,7 @@ public final class CommerceService {
         if(!canWork(server,p)||p.canonical||!p.isIndependent()||p.slrGuildId!=null
                 ||p.hasIndependentWorldActivity()||p.hasActivePublicContractReservation(server.overworld().getGameTime())
                 ||p.operatorAffiliationOverride||p.careerAffiliationOverride
-                ||data.getHunterProfile(p.hunterId)!=p)return false;
+                ||data.getHunterProfile(p.hunterId)!=p||data.getPlayerProfile(p.hunterId)!=null)return false;
         // An offscreen workshop must not modify a physically present participant's current equipment.
         if(p.presenceEntityId!=null)for(var level:server.getAllLevels())
             if(level.getEntity(p.presenceEntityId)!=null)return false;
@@ -962,11 +977,15 @@ public final class CommerceService {
         var equipment=state.lots.get(repair.equipment());var material=state.lots.get(repair.material());
         if(!reservedFor(equipment,order,repair.country())||!reservedFor(material,order,repair.country()))return;
         var customer=data.getHunterProfile(order.customer.id());var provider=data.getHunterProfile(order.specialist);
+        // An unreadable/missing regional record is not evidence of migration.
+        int customerCountry=RegionalFreightService.residence(server,order.customer);
+        int providerCountry=RegionalFreightService.residence(server,Owner.hunter(order.specialist));
         boolean cancel=gone(customer)||gone(provider)||!order.profession.equals(profession(server,provider))
-                ||RegionalFreightService.residence(server,order.customer)!=repair.country()
-                ||RegionalFreightService.residence(server,Owner.hunter(order.specialist))!=repair.country()
+                ||customerCountry>=0&&customerCountry!=repair.country()
+                ||providerCountry>=0&&providerCountry!=repair.country()
                 ||!customer.isIndependent()||!provider.isIndependent()||customer.slrGuildId!=null||provider.slrGuildId!=null
                 ||!"HUNTER".equals(profession(server,customer));
+        if(!cancel&&(customerCountry<0||providerCountry<0))return;
         if(cancel){
             payment(state,order.customer,order.fee,"Cancelled NPC workshop refund");
             releaseRepairLot(server,equipment,cycle);releaseRepairLot(server,material,cycle);
@@ -975,7 +994,9 @@ public final class CommerceService {
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!canRepair(server,provider))return;
         // Validate current registry/components and exact reservation before doing any work.
-        ItemStack item=decode(equipment.stack,server),supply=decode(material.stack,server);
+        ItemStack item,supply;
+        try{item=decode(equipment.stack,server);supply=decode(material.stack,server);}
+        catch(RuntimeException unreadable){return;} // Preserve the actual reserved item and fee.
         if(item.isEmpty()||item.getCount()!=1||!weapon(item)||!repairSupply(supply)
                 ||!item.getItem().isValidRepairItem(item,supply)||supply.getCount()<repair.units()
                 ||item.getMaxDamage()!=repair.maxDamage()||item.getDamageValue()!=repair.fromDamage())return;

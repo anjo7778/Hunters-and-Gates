@@ -31,7 +31,9 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -79,7 +81,7 @@ public final class CommerceService {
                 && (l.status == LotStatus.AUCTION||l.status==LotStatus.FIXED_PRICE)).count() >= 8)
             return fail("You already have eight open marketplace listings.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
+        if (!listingEligible(held,fixed)) return fail("Hold an item eligible for the native Hunter market or an accepted fixed-price workshop supply.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -91,6 +93,17 @@ public final class CommerceService {
         if(fixed)lot.status=LotStatus.FIXED_PRICE;
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok((fixed?"Fixed-price listing opened.":"Auction opened.")+" The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
+    }
+
+    /** Only ordinary, unmodified supply stacks are added to fixed-price listings.
+     * Native Hunter market eligibility remains authoritative for all other items. */
+    public static boolean listingEligible(ItemStack stack,boolean fixed){
+        return !stack.isEmpty()&&(HunterMarketManager.isPersonalMarketSellable(stack)||fixed&&productionSupply(stack));
+    }
+    private static boolean productionSupply(ItemStack stack){
+        return !stack.isEmpty()&&(stack.is(Items.IRON_INGOT)||stack.is(Items.STICK))
+                &&stack.getCount()<=stack.getMaxStackSize()
+                &&ItemStack.isSameItemSameComponents(stack,new ItemStack(stack.getItem()));
     }
 
     /** Purchase the entire original escrowed stack at its exact advertised
@@ -178,7 +191,7 @@ public final class CommerceService {
             return fail("The Hunter already has eight active marketplace listings.");
         ItemStack original;
         try{original=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable.");}
-        if(original.isEmpty()||!HunterMarketManager.isPersonalMarketSellable(original))
+        if(!listingEligible(original,true))
             return fail("The native item is not eligible for the marketplace.");
         startAuction(lot,nativeValue(original,data),3,cycle);lot.status=LotStatus.FIXED_PRICE;
         lot.lastActionCycle=cycle;state.changed();data.setDirty();
@@ -654,7 +667,12 @@ public final class CommerceService {
             GuildOrganizationService.advanceOne(server,data,state,cycle);
             if (state.hunterCursor < state.pendingHunters.size()) {
                 SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
-                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle);
+                if (hunter != null) {
+                    if(profession(server,hunter).equals("BLACKSMITH")){
+                        // An old pending queue is not permission to do today's production work twice.
+                        if(state.pendingCycle==data.getSimulationCycle()) autonomousBlacksmith(server,data,state,hunter,state.pendingCycle);
+                    }else autonomousBid(server, data, state, hunter, state.pendingCycle);
+                }
                 state.changed();
             }
         }
@@ -843,6 +861,96 @@ public final class CommerceService {
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
     }
 
+    private record SupplyUse(Lot lot,ItemStack exact,int count){}
+    private static int storedSupply(MinecraftServer server,CommerceState state,Owner owner,Item item){
+        int total=0;
+        for(var lot:state.lots.values()){
+            if(!lot.owner.equals(owner)||lot.status!=LotStatus.STORED||lot.equipped||lot.bidder!=null||lot.bid!=0)continue;
+            ItemStack stack=decode(lot.stack,server);
+            if(productionSupply(stack)&&stack.is(item))total+=stack.getCount();
+        }
+        return total;
+    }
+    private static void selectSupply(MinecraftServer server,CommerceState state,Owner owner,Item item,int needed,List<SupplyUse> out){
+        for(var lot:state.lots.values()){
+            if(needed==0)return;
+            if(!lot.owner.equals(owner)||lot.status!=LotStatus.STORED||lot.equipped||lot.bidder!=null||lot.bid!=0)continue;
+            var stack=decode(lot.stack,server);
+            if(!productionSupply(stack)||!stack.is(item))continue;
+            int take=Math.min(needed,stack.getCount());
+            out.add(new SupplyUse(lot,stack,take));needed-=take;
+        }
+        if(needed!=0)throw new IllegalStateException("Supply changed on the native server thread");
+    }
+    /** One bounded procurement or completed work decision per committed NPC queue entry.
+     * No material creation, separate wallet, simulated player or fabricated modded recipe. */
+    private static void autonomousBlacksmith(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                             SocietyHunterProfile smith,long cycle){
+        if(!canWork(server,smith)||!"BLACKSMITH".equals(profession(server,smith))
+                ||cycle!=data.getSimulationCycle()||cycle<0||cycle>Long.MAX_VALUE-3
+                ||activeOrders(state,smith.hunterId)>0)return;
+        Owner owner=Owner.hunter(smith.hunterId);
+        // Bound unsold stock, including returned listings, instead of creating unlimited output.
+        int stock=0,active=0;
+        for(var lot:state.lots.values())if(owner.equals(lot.owner)&&lot.status!=LotStatus.CLAIMED){
+            if(lot.status==LotStatus.AUCTION||lot.status==LotStatus.FIXED_PRICE)active++;
+            if(decode(lot.stack,server).is(Items.IRON_SWORD)&&!lot.equipped)stock++;
+        }
+        if(stock>=2||active>=8)return;
+        // Only this initial, explicitly supported ordinary recipe is eligible. Respect datapack
+        // removal, replacement, shape, actual matching and actual assembly before buying inputs.
+        var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("iron_sword"));
+        if(holder.isEmpty()||!(holder.get().value() instanceof ShapedRecipe recipe)
+                ||recipe.isSpecial()||recipe.getWidth()!=1||recipe.getHeight()!=3)return;
+        var grid=CraftingInput.of(1,3,List.of(new ItemStack(Items.IRON_INGOT),new ItemStack(Items.IRON_INGOT),new ItemStack(Items.STICK)));
+        if(!recipe.matches(grid,server.overworld()))return;
+        ItemStack result=recipe.assemble(grid,server.registryAccess());
+        if(!result.is(Items.IRON_SWORD)||result.getCount()!=1||!listingEligible(result,true)
+                ||!professionAllows(server,smith,result)||smith.professionalReputation<result.getRarity().ordinal()*15
+                ||recipe.getRemainingItems(grid).stream().anyMatch(s->!s.isEmpty()))return;
+        long asking=nativeValue(result,data);
+        int iron=storedSupply(server,state,owner,Items.IRON_INGOT),sticks=storedSupply(server,state,owner,Items.STICK);
+        if(iron<2||sticks<1){
+            Item needed=iron<2?Items.IRON_INGOT:Items.STICK;
+            // Only buy the whole advertised, component-checked material stack with actual native funds.
+            for(var lot:state.lots.values()){
+                if(lot.status!=LotStatus.FIXED_PRICE||lot.owner.equals(owner)||lot.equipped
+                        ||lot.reserve<1||cycle<lot.openedCycle||cycle>=lot.endsCycle)continue;
+                var material=decode(lot.stack,server);
+                if(!material.is(needed)||!productionSupply(material))continue;
+                long limit=CommerceRules.npcBidLimit(smith.marketGold,nativeValue(material,data),smith.greed);
+                if(lot.reserve>limit)continue;
+                if(placeFixedPurchase(server,data,state,lot,owner,lot.reserve,cycle,null).ok())return;
+            }
+            return;
+        }
+        if(state.lots.size()>=CommerceState.MAX_LOTS)return;
+        // Construct the complete output and all exact remaining input stacks before consuming anything.
+        var uses=new ArrayList<SupplyUse>();
+        selectSupply(server,state,owner,Items.IRON_INGOT,2,uses);
+        selectSupply(server,state,owner,Items.STICK,1,uses);
+        var remainders=new ArrayList<CompoundTag>();
+        for(var use:uses){
+            var rest=use.exact().copy();rest.shrink(use.count());
+            remainders.add(rest.isEmpty()?new CompoundTag():encode(rest,server));
+        }
+        CompoundTag output=encode(result,server);
+        if(output.toString().length()>65_536)return;
+        Lot finished=new Lot(UUID.randomUUID(),owner,output,name(result),cycle);
+        if(state.lots.containsKey(finished.id))return;
+        startAuction(finished,asking,3,cycle);finished.status=LotStatus.FIXED_PRICE;finished.lastActionCycle=cycle;
+        for(int i=0;i<uses.size();i++){
+            var input=uses.get(i).lot();input.stack=remainders.get(i);
+            if(input.stack.isEmpty())input.status=LotStatus.CLAIMED;
+            input.lastActionCycle=cycle;
+        }
+        state.lots.put(finished.id,finished);state.changed();data.setDirty();
+        var services=SocietyServices.state(server);
+        if(services!=null)services.life().recordProfessionalWork(smith.hunterId,cycle);
+        smith.professionalReputation=Math.min(100,smith.professionalReputation+1);
+        smith.addCareerEvent("Crafted and listed "+trim(finished.title,80)+" from purchased workshop materials.");
+    }
+
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
         if (!canWork(server, hunter) || hunter.marketGold < 4) return;
         for (Lot lot : state.lots.values()) {
@@ -874,6 +982,14 @@ public final class CommerceService {
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
+        boolean smith="BLACKSMITH".equals(profession(server,hunter));
+        if(smith&&productionSupply(item)&&!lot.equipped)return; // reserved native warehouse supply
+        // Workshop inventory is not automatically worn or relisted as an auction.
+        if(smith&&item.is(Items.IRON_SWORD)&&!lot.equipped){
+            if(canWork(server,hunter)&&cycle>=lot.createdCycle&&(lot.endsCycle==0||cycle>lot.endsCycle))
+                openHunterFixedPrice(server,data,state,hunter,lot,cycle);
+            return;
+        }
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
             if (!alreadyEquipped) {
@@ -886,7 +1002,7 @@ public final class CommerceService {
                 && cycle <= Long.MAX_VALUE - 3 && (lot.endsCycle==0||cycle>lot.endsCycle)) {
             // Keep the existing auction lane. Less price-seeking Hunters prefer a direct sale at native value.
             // A returned listing gets at least one society-day of rest; never immediately re-open an expired offer.
-            if(hunter.greed<50){
+            if(hunter.greed<50||productionSupply(item)){
                 openHunterFixedPrice(server,data,state,hunter,lot,cycle);
             }else{
                 long reserve = Math.max(1, Math.min(CommerceState.MAX_PRICE, nativeValue(item, data)));

@@ -157,6 +157,67 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void blacksmithProductionConsumesPaidNativeMaterialsAndListsActualRecipeResult(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var supplier=TestHunters.unawakened(helper);var customer=TestHunters.unawakened(helper)){
+            supplier.state().golds=100;customer.state().golds=1_000_000_000_000L;
+            var smith=f.hunter("Workshop supply smith",1000);
+            helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"An existing Hunter adopts the native specialist profession");
+            long cycle=f.data.getSimulationCycle();
+            supplier.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT,2));
+            var iron=CommerceService.openFixedPrice(supplier.player,f.data,f.state,1,7);
+            supplier.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STICK,1));
+            var stick=CommerceService.openFixedPrice(supplier.player,f.data,f.state,1,7);
+            helper.assertTrue(iron.ok()&&stick.ok()&&supplier.player.getMainHandItem().isEmpty(),"Both actual held supply stacks enter the same native escrow");
+            // Scope the disposable persisted daily queue to the original specialist, then use the actual coordinator.
+            var pending=CommerceState.class.getDeclaredField("pendingHunters");pending.setAccessible(true);
+            @SuppressWarnings("unchecked") var queue=(List<UUID>)pending.get(f.state);queue.clear();queue.add(smith.hunterId);
+            var pendingCycle=CommerceState.class.getDeclaredField("pendingCycle");pendingCycle.setAccessible(true);pendingCycle.setLong(f.state,cycle);
+            var cursor=CommerceState.class.getDeclaredField("hunterCursor");cursor.setAccessible(true);cursor.setInt(f.state,0);
+            CommerceService.advance(f.server,f.data,f.state,cycle,1);
+            helper.assertTrue(smith.marketGold==999&&f.state.lot(iron.id()).owner.equals(CommerceState.Owner.hunter(smith.hunterId))
+                    &&f.state.lot(stick.id()).owner.equals(CommerceState.Owner.player(supplier.player.getUUID())),
+                    "First actual daily decision funds one needed supply from the existing native wallet");
+            CommerceService.advance(f.server,f.data,f.state,cycle,1);
+            helper.assertTrue(smith.marketGold==999&&f.state.lot(stick.id()).status==CommerceState.LotStatus.FIXED_PRICE,
+                    "Revisiting the committed queue on the same society day cannot repeat procurement");
+            // Exercise later individual decisions directly at the real recipe/escrow boundary without
+            // changing the global native clock; this is not a multi-day scheduler timing test.
+            var step=CommerceService.class.getDeclaredMethod("autonomousBlacksmith",MinecraftServer.class,HunterSocietySavedData.class,
+                    CommerceState.class,SocietyHunterProfile.class,long.class);step.setAccessible(true);
+            step.invoke(null,f.server,f.data,f.state,smith,cycle);
+            helper.assertTrue(smith.marketGold==998&&f.state.payments().size()==2
+                    &&f.state.lot(stick.id()).owner.equals(CommerceState.Owner.hunter(smith.hunterId)),
+                    "The next decision purchases the remaining real supply with a funded seller payable");
+            var saved=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            var recovered=((SocietyServicesCarrier)(Object)saved).hg$getServices().commerce();
+            helper.assertTrue(recovered.lot(iron.id()).owner.equals(CommerceState.Owner.hunter(smith.hunterId))
+                    &&recovered.lot(iron.id()).stack.equals(f.state.lot(iron.id()).stack)&&recovered.payments().size()==2,
+                    "Purchased inputs and funded obligations survive the native checkpoint");
+            int reputation=smith.professionalReputation;
+            step.invoke(null,f.server,f.data,f.state,smith,cycle);
+            helper.assertTrue(f.state.lot(iron.id()).status==CommerceState.LotStatus.CLAIMED&&f.state.lot(iron.id()).stack.isEmpty()
+                    &&f.state.lot(stick.id()).status==CommerceState.LotStatus.CLAIMED&&f.state.lot(stick.id()).stack.isEmpty(),
+                    "Production consumes both ingots and the stick exactly once");
+            var output=f.state.lots().stream().filter(l->l.status==CommerceState.LotStatus.FIXED_PRICE).findFirst().orElseThrow();
+            var sword=ItemStack.parseOptional(f.server.registryAccess(),output.stack);
+            helper.assertTrue(output.owner.equals(CommerceState.Owner.hunter(smith.hunterId))&&sword.is(Items.IRON_SWORD)
+                    &&sword.getCount()==1&&output.reserve>0&&smith.professionalReputation==Math.min(100,reputation+1)
+                    &&smith.marketGold==998,"Actual registered recipe output is listed by its original maker without minting money");
+            step.invoke(null,f.server,f.data,f.state,smith,cycle);
+            helper.assertTrue(f.state.lots().stream().filter(l->l.status==CommerceState.LotStatus.FIXED_PRICE).count()==1,
+                    "No second sword appears without fresh supply");
+            helper.assertTrue(CommerceService.claimProceeds(supplier.player,f.data,f.state).ok()&&PlayerGuildFunds.balance(supplier.player)==102,
+                    "Actual material supplier receives both funded proceeds");
+            long total=PlayerGuildFunds.balance(customer.player)+smith.marketGold;
+            helper.assertTrue(CommerceService.buyFixedPrice(customer.player,f.data,f.state,output.id,output.reserve).ok()
+                    &&CommerceService.claimLot(customer.player,f.data,f.state,output.id).ok()&&ItemStack.matches(sword,customer.player.getMainHandItem()),
+                    "The existing marketplace sells and delivers the crafted original without copying it");
+            CommerceService.advance(f.server,f.data,f.state,cycle,1);
+            helper.assertTrue(PlayerGuildFunds.balance(customer.player)+smith.marketGold==total&&f.state.payments().isEmpty(),"Final sale conserves the native wallets");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fixedPriceCancellationAndExpiryReturnOriginalWithoutCharge(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)){
             seller.state().golds=500;stranger.state().golds=500;

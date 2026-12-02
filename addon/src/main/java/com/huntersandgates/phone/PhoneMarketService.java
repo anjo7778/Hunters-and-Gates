@@ -7,7 +7,6 @@ import com.huntersandgates.society.commerce.CommerceRules;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.CommerceState;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
-import com.nexshey.huntersociety.market.HunterMarketManager;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -78,7 +77,7 @@ public final class PhoneMarketService {
         if(action!=PhoneMarket.Action.OPEN_AUCTION&&action!=PhoneMarket.Action.OPEN_FIXED_PRICE)return null;
         if(!SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer))return null;
         var held=viewer.getMainHandItem();
-        if(held.isEmpty()||!HunterMarketManager.isPersonalMarketSellable(held))return null;
+        if(!CommerceService.listingEligible(held,action==PhoneMarket.Action.OPEN_FIXED_PRICE))return null;
         var exact=(CompoundTag)held.save(viewer.server.registryAccess());
         if(exact.toString().length()>65_536)return null;
         var row=new PhoneMarket.Row(PhoneInbox.clean(held.getHoverName().getString(),PhoneMarket.MAX_TITLE),

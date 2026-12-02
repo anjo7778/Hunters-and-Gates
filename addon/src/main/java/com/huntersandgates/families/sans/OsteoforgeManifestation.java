@@ -29,6 +29,7 @@ import static com.huntersandgates.families.sans.OsteoforgeSkillRules.*;
 /** One funded, owner-bound native equipment controller. No weapon is issued by its commands. */
 public final class OsteoforgeManifestation extends LeasedFamilyController {
     private static final EntityDataAccessor<CompoundTag> VISUAL=SynchedEntityData.defineId(OsteoforgeManifestation.class,EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<CompoundTag> HELD_VISUAL=SynchedEntityData.defineId(OsteoforgeManifestation.class,EntityDataSerializers.COMPOUND_TAG);
     private static final Map<ServerPlayer,OsteoforgeManifestation> OWNERS=new IdentityHashMap<>();
     public record Request(UUID owner,UUID source,long generation,OsteoforgeNativeForms.Form form){}
     private FamilyExecution execution;
@@ -45,8 +46,28 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
 
     public OsteoforgeManifestation(EntityType<? extends LeasedFamilyController> type,Level level){super(type,level);}
     @Override protected boolean sustainedLifetime(){return true;}
-    @Override protected void defineFamilyData(SynchedEntityData.Builder builder){builder.define(VISUAL,new CompoundTag());}
+    @Override protected void defineFamilyData(SynchedEntityData.Builder builder){
+        builder.define(VISUAL,new CompoundTag());
+        builder.define(HELD_VISUAL,new CompoundTag());
+    }
     public CompoundTag visualFrame(){return entityData.get(VISUAL).copy();}
+    /** Read-only synchronized appearance. Never authorizes gameplay or equipment. */
+    public CompoundTag heldVisualFrame(){return entityData.get(HELD_VISUAL).copy();}
+    public boolean presentsHeld(Request request){
+        if(request==null||!renderAdmitted()||!getUUID().equals(request.source()))return false;
+        var frame=entityData.get(HELD_VISUAL);
+        return frame.hasUUID("owner")&&frame.getUUID("owner").equals(request.owner())
+                &&frame.getLong("generation")>0&&frame.getLong("generation")==request.generation()
+                &&frame.getString("form").equals(request.form().name());
+    }
+    private void publishHeldVisual(){
+        if(!manifested()){entityData.set(HELD_VISUAL,new CompoundTag());return;}
+        var frame=new CompoundTag();
+        frame.putUUID("owner",owner.getUUID());frame.putLong("generation",ledger.generation());
+        frame.putString("form",nativeForm(ledger.active()).name());
+        frame.putString("palette",AppearanceProfiles.snapshotForCast(owner).encode());
+        entityData.set(HELD_VISUAL,frame);
+    }
     private static boolean thread(ServerPlayer p){return p!=null&&p.getServer()!=null&&p.getServer().isSameThread();}
     public static Optional<OsteoforgeManifestation> current(ServerPlayer p){
         if(!thread(p))return Optional.empty();var source=OWNERS.get(p);
@@ -158,7 +179,7 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
             if(age>=SUMMON){
                 try{if(!handoff()){discard();return;}}
                 catch(RuntimeException failure){discard();return;}
-                entityData.set(VISUAL,new CompoundTag());
+                entityData.set(VISUAL,new CompoundTag());publishHeldVisual();
                 owner.displayClientMessage(Component.literal("Osteoforge: Bone Spear manifested"),true);
             }
             return;
@@ -171,6 +192,7 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
                 var result=ledger.cycle(owner.getUUID(),getUUID(),ledger.generation(),level().getGameTime(),new NativePort());
                 entityData.set(VISUAL,new CompoundTag());
                 if(result==OsteoforgeSwitchLedger.Result.RETIRE_REQUIRED){discard();return;}
+                publishHeldVisual();
                 owner.displayClientMessage(Component.literal(result==OsteoforgeSwitchLedger.Result.SWITCHED
                         ?"Osteoforge: "+nativeForm(ledger.active()).displayName()
                         :"Osteoforge: native state not safely transferable; previous form retained"),true);
@@ -264,7 +286,7 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
         source.discard();return Optional.of(source.recovery);
     }
     @Override protected void cleanup(FamilyExecution e){
-        closing=true;entityData.set(VISUAL,new CompoundTag());
+        closing=true;entityData.set(VISUAL,new CompoundTag());entityData.set(HELD_VISUAL,new CompoundTag());
         if(ledger!=null&&!ledger.retired())ledger.retire();
         if(owner!=null&&OWNERS.remove(owner,this)){
             if(owner.hasData(OsteoforgeEquipmentEscrow.STATE)){

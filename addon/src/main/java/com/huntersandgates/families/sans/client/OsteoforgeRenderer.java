@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
-/** Original transient bone geometry; the held combat item remains the original native WoM weapon. */
+/** Original transition and held bone geometry; native weapon items are never replaced for combat. */
 public final class OsteoforgeRenderer extends EntityRenderer<OsteoforgeManifestation>{
     public OsteoforgeRenderer(EntityRendererProvider.Context context){super(context);}
     @Override public ResourceLocation getTextureLocation(OsteoforgeManifestation e){return TextureAtlas.LOCATION_BLOCKS;}
@@ -40,7 +40,7 @@ public final class OsteoforgeRenderer extends EntityRenderer<OsteoforgeManifesta
         int bone=palette.rgb(SansAppearance.Channel.BONE),glow=palette.rgb(SansAppearance.Channel.BONE_GLOW);
         if(!morph){
             pose.pushPose();pose.translate(floor.x,floor.y,floor.z);
-            PowerGeometry.ring(pose,buffers,.2+.65*Math.min(1,time/8),.015,glow,.85f,0,Math.PI*2);
+            PowerGeometry.ring(pose,buffers,.2+.65*Math.max(0,Math.min(1,time/8)),.015,glow,.85f,0,Math.PI*2);
             pose.popPose();
         }
         if(morph||time>=8){
@@ -55,6 +55,16 @@ public final class OsteoforgeRenderer extends EntityRenderer<OsteoforgeManifesta
             pose.popPose();
         }
         FamilyRenderAudit.drawn(OsteoforgeSkillRules.ID,"sans",morph?"osteoforge_morph":"osteoforge_summon");
+    }
+    /** Called in the native held-item pose, after its authored display transform.
+     * The grip remains at the native model origin; no arm pose, collider or hit timing is changed.
+     */
+    static void drawHeld(PoseStack pose,MultiBufferSource buffers,int form,SansAppearance palette){
+        pose.pushPose();
+        try{
+            draw(pose,buffers,form,palette.rgb(SansAppearance.Channel.BONE),
+                    palette.rgb(SansAppearance.Channel.BONE_GLOW),1);
+        }finally{pose.popPose();}
     }
     private static void draw(PoseStack pose,MultiBufferSource buffers,int form,int bone,int glow,double factor){
         if(factor<.025)return;

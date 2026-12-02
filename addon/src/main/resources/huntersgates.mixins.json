@@ -4,6 +4,6 @@
   "package": "com.huntersandgates.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["PlayerPhaseMixin", "ContributedCastCommitMixin", "ChargedDamageCommitMixin", "OsteoforgeMenuCustodyMixin", "OsteoforgeEquipmentUpdateAccessor", "OsteoforgeHandPacketMixin"],
-  "client": ["client.HumanoidCastPoseMixin"],
+  "client": ["client.HumanoidCastPoseMixin", "client.OsteoforgeHeldItemMixin"],
   "injectors": {"defaultRequire": 1}
 }

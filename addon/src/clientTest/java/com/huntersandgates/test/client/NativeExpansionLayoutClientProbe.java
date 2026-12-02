@@ -87,6 +87,7 @@ public final class NativeExpansionLayoutClientProbe {
                 for(var gate:source.getEntitiesOfClass(DatapackGateEntity.class,search))prior.add(gate.getUUID());
                 UUID gateId;
                 List<Map<String,String>> roomGeometry=new ArrayList<>();
+                List<Map<String,Object>> oreFaces;
                 int roomCount,connectionCount;
                 long requestedSeed=SEED+pilot.threat();
                 try{
@@ -114,6 +115,9 @@ public final class NativeExpansionLayoutClientProbe {
                     check(roomCount>0&&roomCount<=MAX_ROOMS&&connectionCount<=MAX_CONNECTIONS,
                         "Native preview uses bounded rooms and connections");
                     for(var room:rooms)roomGeometry.add(geometry(room));
+                    oreFaces=ExpansionOreFaceTemplateProbe.run(target,roomGeometry);
+                    for(var row:oreFaces)LogUtils.getLogger().info("HG_PHASE6_EXPANSION_ORE_FACES rank={} definition={} template={} size={} status={} candidates={}",
+                        pilot.rank(),row.get("definition"),row.get("template"),row.get("size"),row.get("status"),row.get("candidate_count"));
                     check(!DatapackDungeonGateHandler.isGenerated(gate),"Preview cannot mark the gate generated");
                     check(instances.size()==beforeInstances&&ledger.size()==beforeReceipts,
                         "Native preview cannot allocate an instance or ore receipt");
@@ -138,7 +142,8 @@ public final class NativeExpansionLayoutClientProbe {
                     Map.entry("gate_uuid",gateId.toString()),Map.entry("requested_seed",requestedSeed),
                     Map.entry("native_gate_binding",true),Map.entry("destination_loaded",true),
                     Map.entry("native_preview",true),Map.entry("room_count",roomCount),Map.entry("connection_count",connectionCount),
-                    Map.entry("room_geometry",List.copyOf(roomGeometry)),Map.entry("instances_unchanged",true),
+                    Map.entry("room_geometry",List.copyOf(roomGeometry)),Map.entry("ore_face_survey",oreFaces),
+                    Map.entry("instances_unchanged",true),
                     Map.entry("receipts_unchanged",true),Map.entry("gate_removed",true),
                     Map.entry("actual_portal_entry",false),Map.entry("physical_ore_placement",false)));
             }

@@ -192,8 +192,11 @@ class ClientEvidenceTests(unittest.TestCase):
              "gate_uuid":f"00000000-0000-4000-8000-{threat:012d}","requested_seed":81273+threat,
              "native_gate_binding":True,"destination_loaded":True,"native_preview":True,
              "room_count":2,"connection_count":1,
-             "room_geometry":[{"structureId":"slrdungeons:fixture_room","origin":"BlockPos{x=1, y=2, z=3}"},
-                              {"structureId":"slrdungeons:fixture_room","origin":"BlockPos{x=4, y=2, z=3}"}],
+             "room_geometry":[{"structureId":"slrdungeons:fixture_room","definitionId":"slrdungeons:fixture_normal","role":"normal"},
+                              {"structureId":"slrdungeons:fixture_boss","definitionId":"slrdungeons:fixture_boss","role":"boss"}],
+             "ore_face_survey":[{"definition":"slrdungeons:fixture_normal","template":"slrdungeons:fixture_room",
+                 "size":[17,9,17],"status":"surveyed","anchor":[8,4,8],"palette_count":1,"protected_count":2,
+                 "candidate_count":1,"faces":[{"pos":[4,3,4],"facing":"EAST"}],"placement_approved":False}],
              "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
              "actual_portal_entry":False,"physical_ore_placement":False}
             for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
@@ -321,6 +324,23 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence,"abc123")
         self.result=deepcopy(original);self.result["checks"].remove("actual upper-rank Expansion gate binding and native layout survey");self.save()
         with self.assertRaisesRegex(ValueError,"behavior check"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_expansion_ore_faces_require_bounded_normal_room_survey(self):
+        original=deepcopy(self.result)
+        for field,bad in (("definition","slrdungeons:fixture_boss"),("template","slrdungeons:wrong"),
+                          ("placement_approved",True),("candidate_count",True),("candidate_count",2),
+                          ("status","unsupported_socket"),("anchor",[0,0,0]),("palette_count",17),
+                          ("protected_count",2049),("faces",[{"pos":[0,3,4],"facing":"EAST"}]),
+                          ("faces",[{"pos":[4,3,4],"facing":"UP"}])):
+            self.result=deepcopy(original)
+            self.result["phase6_expansion_layouts"][0]["ore_face_survey"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion ore survey"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original)
+        self.result["phase6_expansion_layouts"][0]["ore_face_survey"]=[];self.save()
+        with self.assertRaisesRegex(ValueError,"Expansion ore survey"):
             client.verify(self.evidence,"abc123")
         self.result=original;self.save()
 

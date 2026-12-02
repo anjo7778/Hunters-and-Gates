@@ -254,6 +254,62 @@ def verify_expansion_layouts(result):
                            or not isinstance(v, str) or not 1 <= len(v) <= 240 for k, v in room.items())):
                 raise ValueError("Expansion layout has invalid bounded room geometry: " + rank)
 
+        normal_rooms = {}
+        for room in geometry:
+            if room.get("role") == "normal":
+                definition, template = room.get("definitionId"), room.get("structureId")
+                if (not isinstance(definition, str) or not re.fullmatch(r"slrdungeons:[a-z0-9_./-]+", definition)
+                        or not isinstance(template, str) or not re.fullmatch(r"slrdungeons:[a-z0-9_./-]+", template)
+                        or (definition in normal_rooms and normal_rooms[definition] != template)):
+                    raise ValueError("Expansion ore survey has inconsistent normal room identity.")
+                normal_rooms[definition] = template
+        survey = row.get("ore_face_survey")
+        if not normal_rooms or not isinstance(survey, list) or len(survey) != len(normal_rooms) or len(survey) > 64:
+            raise ValueError("Expansion ore survey must cover every distinct native normal room.")
+        surveyed = set()
+        for room in survey:
+            if not isinstance(room, dict):
+                raise ValueError("Expansion ore survey record missing.")
+            definition = room.get("definition")
+            if (not isinstance(definition, str) or definition not in normal_rooms or definition in surveyed
+                    or room.get("template") != normal_rooms[definition] or room.get("placement_approved") is not False):
+                raise ValueError("Expansion ore survey identity or authorization mismatch.")
+            surveyed.add(definition)
+            size, faces, count = room.get("size"), room.get("faces"), room.get("candidate_count")
+            if (not isinstance(size, list) or len(size) != 3 or any(type(v) is not int or v < 1 for v in size)
+                    or type(count) is not int or not 0 <= count <= 256
+                    or not isinstance(faces, list) or len(faces) != count):
+                raise ValueError("Expansion ore survey invalid bounded geometry.")
+            status = room.get("status")
+            if status != "surveyed":
+                if status not in ("unsupported_volume", "unsupported_origin_or_size", "unsupported_socket",
+                                  "unsupported_protection_count") or count != 0:
+                    raise ValueError("Expansion ore survey unsupported room cannot approve candidates.")
+                continue
+            if (any(v > 128 for v in size) or size[0] * size[1] * size[2] > 262144
+                    or type(room.get("palette_count")) is not int or not 1 <= room["palette_count"] <= 16
+                    or type(room.get("protected_count")) is not int or not 0 <= room["protected_count"] <= 2048
+                    or room.get("anchor") != [v // 2 for v in size]
+                    or any(type(v) is not int for v in room["anchor"])):
+                raise ValueError("Expansion ore survey invalid template limits.")
+            directions = {"NORTH": (0, -1), "EAST": (1, 0), "SOUTH": (0, 1), "WEST": (-1, 0)}
+            ore, supports = set(), set()
+            for face in faces:
+                if not isinstance(face, dict) or not isinstance(face.get("facing"), str) or face["facing"] not in directions:
+                    raise ValueError("Expansion ore survey invalid face direction.")
+                pos = face.get("pos")
+                if (not isinstance(pos, list) or len(pos) != 3 or any(type(v) is not int for v in pos)
+                        or any(not 0 < p < n - 1 or abs(p - a) > 32 for p, n, a in zip(pos, size, room["anchor"]))):
+                    raise ValueError("Expansion ore survey face outside bounded room interior.")
+                x, y, z = pos
+                dx, dz = directions[face["facing"]]
+                required = {(x-dx,y,z-dz), (x+dx,y,z+dz), (x+dx,y+1,z+dz), (x+dx,y-1,z+dz)}
+                if tuple(pos) in ore or any(any(not 0 <= p < n for p,n in zip(q,size)) for q in required):
+                    raise ValueError("Expansion ore survey duplicate face or out-of-bounds support.")
+                ore.add(tuple(pos)); supports.update(required)
+            if ore & supports:
+                raise ValueError("Expansion ore survey proposes mining a required support.")
+
 
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")

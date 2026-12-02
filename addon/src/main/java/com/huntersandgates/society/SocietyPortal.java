@@ -481,7 +481,7 @@ public final class SocietyPortal {
                 if (specialist.profession().equalsIgnoreCase("ENCHANTER")) actions.add(action("enchant", "Enchant quote", "Hold compatible equipment and an enchanted book. Review actual material and gold costs."));
                 if (specialist.profession().equalsIgnoreCase("ALCHEMIST")) actions.add(action("brew", "Brewing quote", "Hold a native brewing input, reagent in your off hand, and blaze powder in inventory."));
                 if (specialist.canRepair()) actions.add(action("repair", "Repair quote", "Hold a damaged item and its repair material in your off hand."));
-                if (specialist.canCraft()) actions.add(action("commission", "Commission quote", "Enter the output item's name. Bring the recipe ingredients."));
+                if (specialist.canCraft()) actions.add(action("commission", "Commission quote", "Enter the output item's name. Bring its actual ingredients; refining also needs coal."));
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
@@ -532,11 +532,13 @@ public final class SocietyPortal {
     }
 
     private static ResourceLocation recipe(ServerPlayer player, String query) {
-        if (query.isBlank()) throw new IllegalArgumentException("Enter the item you want made, such as Iron Sword.");
+        if (query.isBlank()) throw new IllegalArgumentException("Enter the item you want made, such as Iron Sword or Mithril Ingot.");
+        var refining=com.huntersandgates.equipment.NativeRefiningCommission.find(player,query);
+        if(refining.isPresent())return refining.orElseThrow();
         var matches = player.server.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING).stream()
                 .filter(holder -> holder.value().getResultItem(player.registryAccess()).getHoverName().getString().equalsIgnoreCase(query)
                         || holder.id().toString().equals(query)).toList();
-        if (matches.isEmpty()) throw new IllegalArgumentException("No crafting recipe matches that item name.");
+        if (matches.isEmpty()) throw new IllegalArgumentException("No supported crafting or metal-refining recipe matches that item name.");
         return matches.stream().sorted(Comparator.comparing(holder -> holder.id().toString())).findFirst().orElseThrow().id();
     }
     private static int chosenCountry(ServerPlayer viewer, String selection) {

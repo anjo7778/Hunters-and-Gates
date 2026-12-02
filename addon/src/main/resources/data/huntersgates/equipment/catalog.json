@@ -3746,5 +3746,30 @@
     "ordinary_auction_enabled": false,
     "npc_transfer_enabled": false,
     "loss_allows_reissue": false
+  },
+  "specialist_refining_contract": {
+    "status": "native_recipe_offscreen_commissions_pending_verification",
+    "recipes": [
+      "huntersgates:argentite_ingot",
+      "huntersgates:mithril_ingot",
+      "huntersgates:adamantite_ingot",
+      "huntersgates:orichalcum_ingot",
+      "huntersgates:aetherium_ingot",
+      "huntersgates:abyssium_ingot",
+      "huntersgates:astralite_ingot",
+      "huntersgates:voidsteel_ingot",
+      "huntersgates:primordium_ingot"
+    ],
+    "raw_per_order": 1,
+    "coal_per_order": 1,
+    "output_per_order": 1,
+    "professions": [
+      "BLACKSMITH",
+      "ENGINEER"
+    ],
+    "economy_owner": "existing_society_commission_escrow",
+    "physical_station_simulated": false,
+    "forgeworks_commissions_enabled": false,
+    "autonomous_mining_enabled": false
   }
 }

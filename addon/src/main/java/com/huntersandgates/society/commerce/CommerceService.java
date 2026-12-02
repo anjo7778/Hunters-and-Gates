@@ -1,6 +1,7 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.equipment.NativeRefiningCommission;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -178,6 +179,19 @@ public final class CommerceService {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
         if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return craftFailure("This workshop's commission queue is full.");
+        if(NativeRefiningCommission.approved(recipeId)){
+            if(!canRepair(player.server,specialist))return craftFailure("Choose an available blacksmith or equipment engineer for metal refining.");
+            var plan=NativeRefiningCommission.prepare(player,recipeId).orElse(null);
+            if(plan==null)return craftFailure("Bring one exact raw mineral and one coal; the native smelting recipe must be available.");
+            var result=plan.output();int rarity=result.getRarity().ordinal();
+            if(rarity>0&&specialist.professionalReputation<rarity*15)
+                return craftFailure("This specialist needs more earned professional reputation for that metal.");
+            int days=CommerceRules.workDays(specialist.professionalReputation,rarity);
+            long fee=CommerceRules.workFee(nativeValue(result,data),days);
+            var inputs=plan.inputs().stream().map(stack->encode(stack,player.server)).toList();
+            return new PreparedCraft(new Quote(true,"Refining one actual raw mineral with one coal, plus labor. Native smelting: "+plan.cookingTicks()+" ticks; offscreen work uses normal society days.",
+                fee,days),trim("Refine "+name(result),160),inputs,List.of(encode(result,player.server)),plan.used());
+        }
         var holder = player.server.getRecipeManager().byKey(recipeId);
         if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe) || recipe.isSpecial())
             return craftFailure("Choose an ordinary registered crafting recipe; special and unsupported recipe types stay with their native workstations.");

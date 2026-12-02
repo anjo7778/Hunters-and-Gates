@@ -19,6 +19,8 @@ final class NativeHistoryClientProbe {
     private static WorldChronicle.Event privateEvent;
     private static int publicFloor;
     private static long startCycle;
+    private static UUID scoutRoot;
+    private static int scoutEpisode;
     private NativeHistoryClientProbe() {}
 
     static void absent(ServerPlayer p) {
@@ -52,7 +54,7 @@ final class NativeHistoryClientProbe {
             REPORTS.add(CivicChronicleSource.reportId(source));
         }
         UUID region = CivicChronicleSource.countryRegion(country.seed(),own.country());
-        privateEvent = new WorldChronicle.Event(PRIVATE,cycle,region,WorldChronicle.Kind.HUNTER_DISCOVERY,
+        privateEvent = new WorldChronicle.Event(PRIVATE,cycle,region,WorldChronicle.Kind.AWAKENING_WITNESSED_PRIVATE,
                 WorldChronicle.Origin.COMMITTED,WorldChronicle.Visibility.PRIVATE,List.of(p.getUUID()),List.of());
         require(h.observe(privateEvent) == WorldChronicle.Result.ADDED, "Private fixture admission");
         data.setDirty();
@@ -73,13 +75,37 @@ final class NativeHistoryClientProbe {
         int count = (int)snapshot.events().stream().filter(e -> e.visibility()==WorldChronicle.Visibility.PUBLIC).count();
         require(view.total()==count && view.ceiling()==count && count>=18, "Private record leaked into public count");
         require(h.retainedEvent(PRIVATE).orElseThrow().equals(privateEvent), "Private source lost");
-        require(view.rows().stream().noneMatch(row -> row.title().equals("Hunter discovery")), "Private fixture leaked into page");
+        require(view.rows().stream().noneMatch(row -> row.title().equals("Awakening witnessed private")), "Private fixture leaked into page");
         publicFloor = count;
         evidence.put("publications_archived", REPORTS.size());
         evidence.put("private_excluded", true);
         return true;
     }
 
+    static boolean scoutReady(ServerPlayer p) {
+        var incidentId = NativeSocietyMonsterClientProbe.incidentId();
+        var offered = NativeStoryObjectives.offers(p).stream().filter(o -> o.incident().equals(incidentId) &&
+                o.type()==StoryObjectives.Type.SCOUT && o.available()).findFirst();
+        if (offered.isEmpty()) return false;
+        var saved = com.huntersandgates.monster.MonsterSocietyServer.existingData(p.server);
+        var incident = saved.state().disasters().incident(incidentId).orElseThrow();
+        var h = NativeChronicleRuntime.configured(p.server).orElseThrow();
+        UUID root = MonsterChronicleSource.rootId(incident);
+        if (h.snapshot().events().stream().noneMatch(e -> e.id().equals(root))) return false;
+        scoutRoot = root;
+        scoutEpisode = offered.get().episode();
+        evidence.put("native_incident_archived", true);
+        return true;
+    }
+    static int scoutEpisode() { return scoutEpisode; }
+    static boolean scoutStatus(ServerPlayer p, StoryObjectives.Status expected) {
+        var h = NativeChronicleRuntime.configured(p.server).orElseThrow();
+        boolean match = scoutRoot != null &&
+                StoryObjectives.status(h,p.getUUID(),scoutRoot,StoryObjectives.Type.SCOUT)==expected;
+        if (match && expected==StoryObjectives.Status.ACCEPTED) evidence.put("scout_accept_packet",true);
+        if (match && expected==StoryObjectives.Status.COMPLETED) evidence.put("scout_real_survey",true);
+        return match;
+    }
     static void rejoined(ServerPlayer p) {
         require(configured(p), "History opt-in lost on actual world reopen");
         var h = NativeChronicleRuntime.configured(p.server).orElseThrow();
@@ -89,6 +115,7 @@ final class NativeHistoryClientProbe {
                 "Original publication missing or duplicated after world reopen");
         require(HistoryArchiveService.read(p,HistoryArchiveView.Query.initial()).total()>=publicFloor,
                 "Public history shrank across actual reopen");
+        require(scoutStatus(p,StoryObjectives.Status.COMPLETED), "Private scout completion missing after actual world reopen");
         evidence.put("save_rejoin_verified", true);
     }
 

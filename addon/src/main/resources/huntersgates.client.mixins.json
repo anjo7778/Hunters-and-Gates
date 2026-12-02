@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "CreateWorldScreenMixin",
-    "NativeHubThemeMixin"
+    "NativeHubThemeMixin",
+    "MedicalPatientRendererMixin",
+    "MedicalPatientModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -17,11 +17,13 @@ def update():
     manifest["assets"] = [record for record in manifest["assets"] if record.get("source") != SOURCE]
     files = [PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json" for name in NAMES]
     files.append(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
+    files.append(PREFIX + "assets/huntersgates/sounds/medical/ambulance_siren.ogg")
     for relative in files:
         manifest["assets"].append({
             "id": "huntersgates/modern/" + Path(relative).name,
             "source": SOURCE,
-            "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+            "source_path": ("Original synthesized 1.6-second mono frequency sweep; no donor recording."
+                            if relative.endswith(".ogg") else "Original CityVehicleModels.java geometry and its matching native frame/model definition"),
             "author": "Hunters & Gates project",
             "license": "PROJECT-ORIGINAL",
             "license_verified": True,
@@ -29,7 +31,8 @@ def update():
             "path": relative,
             "sha256": hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(),
             "modifications": [],
-            "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+            "purpose": ("Spatial emergency warning for actual player medical road journeys."
+                        if relative.endswith(".ogg") else "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling.")
         })
     path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     notice = ROOT / "asset-library/licenses/Modern-Original.txt"

@@ -23,18 +23,19 @@ public final class MedicalStretcherRenderer extends EntityRenderer<MedicalStretc
     public MedicalStretcherRenderer(EntityRendererProvider.Context context){
         super(context);shadowRadius=.55f;
         MeshDefinition mesh=new MeshDefinition();var root=mesh.getRoot();
-        box(root,"frame",7,-7,-7,-13,14,2,26);
-        box(root,"mattress",8,-6,-10,-12,12,3,24);
-        box(root,"headrest",0,-6,-12,-12,12,2,5);
+        // Full-length mattress supports the actual reclined vanilla player rig.
+        box(root,"frame",7,-8,-7,-17,16,2,34);
+        box(root,"mattress",8,-7,-10,-16,14,3,32);
+        box(root,"headrest",0,-7,-12,-16,14,2,6);
         for(int side:new int[]{-1,1}){
-            int x=side<0?-7:6;
-            box(root,"rail_"+side,7,x,-14,-10,1,5,20);
-            box(root,"leg_a_"+side,7,x,-5,-9,1,5,1);
-            box(root,"leg_b_"+side,7,x,-5,8,1,5,1);
-            box(root,"wheel_a_"+side,1,x-1,-3,-10,3,3,3);
-            box(root,"wheel_b_"+side,1,x-1,-3,7,3,3,3);
+            int x=side<0?-8:7;
+            box(root,"rail_"+side,7,x,-14,-12,1,5,24);
+            box(root,"leg_a_"+side,7,x,-5,-12,1,5,1);
+            box(root,"leg_b_"+side,7,x,-5,11,1,5,1);
+            box(root,"wheel_a_"+side,1,x-1,-3,-13,3,3,3);
+            box(root,"wheel_b_"+side,1,x-1,-3,10,3,3,3);
         }
-        box(root,"push_handle",7,-6,-13,12,12,1,2);
+        box(root,"push_handle",7,-6,-13,-18,12,1,2);
         box(root,"medical_bag",11,-4,-5,1,8,3,7);
         body=LayerDefinition.create(mesh,256,2048).bakeRoot();
     }

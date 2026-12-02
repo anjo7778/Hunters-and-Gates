@@ -27,6 +27,20 @@ class AssetTests(unittest.TestCase):
             manifest.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
 
+    def test_medical_siren_is_original_tracked_vorbis_with_subtitle(self):
+        relative = "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg"
+        data = (ROOT / relative).read_bytes()
+        self.assertTrue(data.startswith(b"OggS"))
+        self.assertIn(b"\x01vorbis", data[:128])
+        manifest = json.loads((ROOT / "asset-library/manifest.json").read_text())
+        records = [entry for entry in manifest["assets"] if entry["path"] == relative]
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["license"], "PROJECT-ORIGINAL")
+        base = ROOT / "addon/src/main/resources/assets/huntersgates"
+        sound = json.loads((base / "sounds.json").read_text())["ambulance_siren"]
+        self.assertEqual(sound["sounds"], ["huntersgates:medical/ambulance_siren"])
+        self.assertIn(sound["subtitle"], json.loads((base / "lang/en_us.json").read_text()))
+
     def test_weapon_meshes_are_reproducible(self):
         for i,name in enumerate(("sword_golden","claymore","sword_2")):
             source=ROOT/"asset-library/sources/quaternius"

@@ -29,7 +29,8 @@ public final class MedicalStretcherEntity extends Entity {
     }
     public static boolean start(ServerPlayer patient,TransportState.Trip ticket,Vec3 target){
         var level=patient.serverLevel();
-        if(patient.isPassenger()||target==null||ticket.clinician()==null||!patient.getUUID().equals(ticket.actor().id()))return false;
+        if(patient.isPassenger()||target==null||ticket==null||ticket.clinician()==null
+                ||!patient.getUUID().equals(ticket.actor().id())||!CityMedicalResponse.stretcherSpace(patient,ticket,patient.position(),null))return false;
         var e=new MedicalStretcherEntity(PowerEntities.STRETCHER.get(),level);
         e.patientId=patient.getUUID();e.ticketId=ticket.id();e.clinicianId=ticket.clinician();e.target=target;
         e.setPos(patient.position());e.setYRot(patient.getYRot());
@@ -83,10 +84,11 @@ public final class MedicalStretcherEntity extends Entity {
         var level=patient.serverLevel();
         var transit=TransportService.state(level.getServer());var ticket=transit==null?null:transit.trip(ticketId);
         Vec3 exit=position();
-        // Dismount at the actual local stretcher; never move to the hospital or
-        // force a transfer through an obstructed boarding lane.
+        // Keep vanilla local dismount as the fallback. A blocked space cannot
+        // authorize a forced teleport, nor auto-boarding after failed dismount.
         boolean safe=CityMedicalResponse.stretcherSpace(patient,ticket,exit,this);
         patient.stopRiding();
+        if(patient.isPassenger())return;
         if(safe&&patient.distanceToSqr(exit)<=16)patient.teleportTo(level,exit.x,exit.y,exit.z,patient.getYRot(),patient.getXRot());
         discard();
         patient.sendSystemMessage(Component.literal(notice));

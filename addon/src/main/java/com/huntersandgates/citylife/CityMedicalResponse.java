@@ -406,12 +406,14 @@ public final class CityMedicalResponse {
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(city==null||plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint())
                 ||Math.abs(position.y-Math.floor(position.y))>.05)return false;
-        var box=new net.minecraft.world.phys.AABB(position.x-.86,position.y+.01,position.z-.86,
-                position.x+.86,position.y+2.45,position.z+.86);
-        for(double dx:new double[]{-.8,0,.8})for(double dz:new double[]{-.8,0,.8}){
+        // A square clearance envelope conservatively covers the full turning
+        // length of the cot and the unmodified upright player collision body.
+        var box=new net.minecraft.world.phys.AABB(position.x-1.16,position.y+.01,position.z-1.16,
+                position.x+1.16,position.y+2.45,position.z+1.16);
+        for(double dx:new double[]{-1.15,0,1.15})for(double dz:new double[]{-1.15,0,1.15}){
             var feet=BlockPos.containing(position.add(dx,0,dz));
             if(!level.hasChunkAt(feet)||!level.isPositionEntityTicking(feet)||!level.getWorldBorder().isWithinBounds(feet)
-                    ||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))return false;
+                    ||!level.hasChunkAt(feet.below())||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))return false;
             var facility=plan.at(feet.getX(),feet.getY(),feet.getZ()).orElse(null);
             if(facility!=null&&!publicFacility(patient,city,facility))return false;
         }

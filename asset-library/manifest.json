@@ -740,9 +740,9 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "2e9c1727d68ccfb8a6b64855ba1f94fa330b73291130071f3269ee9f2377edea",
+      "sha256": "930a5c6e5a8076593f148d0a0ec359ae58019ea843a9a6d4a14bc27ffe26390a",
       "modifications": [],
-      "purpose": "English names for smartphone, credential and device items."
+      "purpose": "English device and medical stretcher names and emergency audio subtitle."
     },
     {
       "id": "huntersgates/phone/smartphone.json",
@@ -847,6 +847,19 @@
       "sha256": "cd337fa785d3ef97059de3e608764290f0ebf7eec1ba43e9e0e1cbd2dfa6eeb4",
       "modifications": [],
       "purpose": "Development device item model referencing a vanilla item texture identifier only."
+    },
+    {
+      "id": "huntersgates/modern/ambulance_siren.ogg",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original synthesized 1.6-second mono frequency sweep (780–1040 Hz); generated for this project, encoded to Ogg Vorbis.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original synthesized audio, no sampled recording or third-party sound incorporated.",
+      "path": "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg",
+      "sha256": "64461ec571c3f3a1faee29c4aaac793dd30bd29a499765c8ce30d643b616c2e1",
+      "modifications": [],
+      "purpose": "Spatial emergency warning for actual player medical road journeys."
     }
   ]
 }

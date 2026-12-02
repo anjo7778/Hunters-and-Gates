@@ -16,6 +16,7 @@ MODERN_SOURCE = "Hunters & Gates original modern transport"
 MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
                 for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
+MODERN_PATHS.add(PREFIX + "assets/huntersgates/sounds/medical/ambulance_siren.ogg")
 PHONE_SOURCE = "Hunters & Gates original smartphone resources"
 PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
                PREFIX + "assets/huntersgates/models/item/smartphone.json"}

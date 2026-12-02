@@ -331,18 +331,22 @@ public final class RoadTrafficServer {
         return null;
     }
 
-    /** Bounded native warning cues: colored roof particles and a quiet alternating
-     * chime. Not a lighting-engine change, custom siren asset or right-of-way grant. */
+    /** Bounded roof warning particles and the original synthesized siren.
+     * Neither effect changes light blocks, collisions or traffic priority. */
     private static void medicalWarning(ServerLevel level,AutomobileEntity auto){
         long now=level.getGameTime();
         if(now%10!=0)return;
         boolean red=(now/10)%2==0;
         var tint=new net.minecraft.core.particles.DustParticleOptions(
                 red?new org.joml.Vector3f(1f,.16f,.12f):new org.joml.Vector3f(.12f,.35f,1f),.8f);
-        var side=auto.getLookAngle().cross(new Vec3(0,1,0)).normalize().scale(red?.35:-.35);
-        level.sendParticles(tint,auto.getX()+side.x,auto.getY()+auto.getBbHeight()+.15,auto.getZ()+side.z,2,.07,.03,.07,0);
-        if(now%20==0)level.playSound(null,auto.blockPosition(),net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
-                net.minecraft.sounds.SoundSource.NEUTRAL,.4f,(now/20)%2==0?1.15f:.85f);
+        Vec3 forward=auto.getLookAngle();
+        var side=forward.cross(new Vec3(0,1,0)).normalize().scale(red?.48:-.48);
+        var light=auto.position().add(forward.scale(.75)).add(side).add(0,auto.getBbHeight()+.1,0);
+        level.sendParticles(tint,light.x,light.y,light.z,2,.06,.025,.06,0);
+        // 1.6-second mono clip; a 40-tick interval prevents deliberate
+        // overlapping loops. It ends naturally if the ambulance stops.
+        if(now%40==0)level.playSound(null,auto.blockPosition(),com.huntersandgates.entity.PowerSounds.AMBULANCE_SIREN.get(),
+                net.minecraft.sounds.SoundSource.NEUTRAL,.75f,1f);
     }
 
     /** A crew dismount never moves a body beyond a checked local exit or discards an occupant. */

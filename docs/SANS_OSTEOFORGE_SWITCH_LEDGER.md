@@ -46,3 +46,16 @@ https://github.com/Antikythera-Studios/epicfight/tree/1.21.1
 The exact pinned binary still needs to compile and execute this candidate.
 This is not a verified capture result, native state restore, or a playable
 weapon manifestation. The previous standalone switch policy is unchanged.
+
+## First native execution and follow-up
+
+The pinned Java build and 242 JVM tests passed in
+[hosted build 46970033997](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46970033997).
+The native GameTest stopped on the first original Agony item because its
+capture returned empty. The earlier probe discarded the reason and used an
+AssertionError, which aborted the server run rather than reporting a normal
+GameTest assertion. The follow-up adds precise read-only inspection reasons
+and drives the ordinary ServerPlayer update after equipping the fixture item;
+it does not initialize or grant native skills directly. The same identity,
+original capability, native slot, codec and snapshot acceptance checks remain.
+A fresh native run is required to establish the cause and verify the correction.

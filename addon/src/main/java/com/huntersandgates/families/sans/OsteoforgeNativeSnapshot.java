@@ -40,35 +40,48 @@ public final class OsteoforgeNativeSnapshot {
             passiveKeys=List.copyOf(passiveKeys);
         }
     }
+    /** Structured, read-only failure reason for the native verification probe. */
+    public record Inspection(Optional<Readout> readout,String reason) {}
+    private static Inspection denied(String reason){return new Inspection(Optional.empty(),reason);}
     public static Optional<Readout> capture(ServerPlayer player,OsteoforgeNativeForms.Form form){
-        if(player==null||form==null||player.getServer()==null||!player.getServer().isSameThread()
-                ||!player.isAlive()||player.isRemoved()||player.isSpectator()
-                ||!PowerCombat.eligible(player,PowerFamily.SANS)
-                ||!ModList.get().isLoaded("epicfight")||!ModList.get().isLoaded("wom"))return Optional.empty();
+        return inspect(player,form).readout();
+    }
+    public static Inspection inspect(ServerPlayer player,OsteoforgeNativeForms.Form form){
+        if(player==null||form==null||player.getServer()==null||!player.getServer().isSameThread())
+            return denied("server-thread player/form required");
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator())return denied("player unavailable");
+        if(!PowerCombat.eligible(player,PowerFamily.SANS))return denied("Sans eligibility missing");
+        if(!ModList.get().isLoaded("epicfight")||!ModList.get().isLoaded("wom"))return denied("native mods missing");
         var item=OsteoforgeNativeForms.resolve(form);
-        if(item.isEmpty()||!player.getMainHandItem().is(item.get())||player.getMainHandItem().getCount()!=1)return Optional.empty();
+        if(item.isEmpty())return denied("native item missing");
+        if(!player.getMainHandItem().is(item.get())||player.getMainHandItem().getCount()!=1)return denied("held form mismatch");
         try{return Loaded.capture(player,form);}
-        catch(RuntimeException|IOException invalid){return Optional.empty();}
+        catch(IOException invalid){return denied("snapshot encoding: "+invalid.getMessage());}
+        catch(RuntimeException invalid){return denied("native API exception: "+invalid.getClass().getSimpleName());}
     }
     private static final class Loaded {
-        static Optional<Readout> capture(ServerPlayer player,OsteoforgeNativeForms.Form form)throws IOException{
+        static Inspection capture(ServerPlayer player,OsteoforgeNativeForms.Form form)throws IOException{
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);
-            if(patch==null)return Optional.empty();
+            if(patch==null)return denied("native server player patch missing");
             var stack=player.getMainHandItem();
             var cap=EpicFightCapabilities.getItemStackCapability(stack);
-            if(!(cap instanceof WeaponCapability)||cap.isEmpty())return Optional.empty();
+            if(cap==null)return denied("native item capability missing");
+            if(!(cap instanceof WeaponCapability)||cap.isEmpty())return denied("native capability: "+cap.getClass().getSimpleName()+", empty="+cap.isEmpty());
             var innate=cap.getInnateSkill(patch,stack);
             var passive=cap.getPassiveSkill(patch);
             var combos=cap.getAutoAttackMotion(patch);
-            if(!original(innate)||passive!=null&&!original(passive)
-                    ||form==OsteoforgeNativeForms.Form.ECLIPSE&&passive==null
-                    ||combos==null||combos.isEmpty()||combos.size()>64||combos.stream().anyMatch(java.util.Objects::isNull))
-                return Optional.empty();
+            if(!original(innate))return denied("expected original innate, got "+skillName(innate));
+            if(passive!=null&&!original(passive))return denied("expected original passive, got "+skillName(passive));
+            if(form==OsteoforgeNativeForms.Form.ECLIPSE&&passive==null)return denied("Moonless passive missing");
+            if(combos==null||combos.isEmpty()||combos.size()>64||combos.stream().anyMatch(java.util.Objects::isNull))
+                return denied("invalid native combo list");
             var innateContainer=patch.getSkill(SkillSlots.WEAPON_INNATE);
             var passiveContainer=patch.getSkill(SkillSlots.WEAPON_PASSIVE);
-            if(innateContainer==null||passiveContainer==null||innateContainer.getSkill()!=innate
-                    ||innateContainer.isDisabled()||passiveContainer.getSkill()!=passive
-                    ||passive!=null&&passiveContainer.isDisabled())return Optional.empty();
+            if(innateContainer==null||passiveContainer==null)return denied("native skill container missing");
+            if(innateContainer.getSkill()!=innate)return denied("innate container mismatch: expected "+skillName(innate)+", installed "+skillName(innateContainer.getSkill()));
+            if(innateContainer.isDisabled())return denied("innate container disabled");
+            if(passiveContainer.getSkill()!=passive)return denied("passive container mismatch: expected "+skillName(passive)+", installed "+skillName(passiveContainer.getSkill()));
+            if(passive!=null&&passiveContainer.isDisabled())return denied("passive container disabled");
             var bytes=new ByteArrayOutputStream();
             var innateKeys=new ArrayList<ResourceLocation>();
             var passiveKeys=new ArrayList<ResourceLocation>();
@@ -78,12 +91,13 @@ public final class OsteoforgeNativeSnapshot {
                 writeSlot(out,player,innateContainer,innate,innateKeys);
                 writeSlot(out,player,passiveContainer,passive,passiveKeys);
             }
-            if(bytes.size()>MAX_SNAPSHOT)return Optional.empty();
+            if(bytes.size()>MAX_SNAPSHOT)return denied("native snapshot size limit");
             var snapshot=new OsteoforgeSwitchLedger.Snapshot(OsteoforgeSwitchLedger.Form.valueOf(form.name()),
                     form.itemId().toString(),player.serverLevel().getGameTime(),bytes.toByteArray());
-            return Optional.of(new Readout(snapshot,innate.getRegistryName(),
-                    Optional.ofNullable(passive).map(Skill::getRegistryName),combos.size(),innateKeys,passiveKeys));
+            return new Inspection(Optional.of(new Readout(snapshot,innate.getRegistryName(),
+                    Optional.ofNullable(passive).map(Skill::getRegistryName),combos.size(),innateKeys,passiveKeys)),"ready");
         }
+        private static String skillName(Skill skill){return skill==null?"absent":String.valueOf(skill.getRegistryName());}
         private static boolean original(Skill skill){
             return skill!=null&&skill.getRegistryName()!=null&&skill.getRegistryName().getNamespace().equals("wom");
         }
@@ -110,7 +124,9 @@ public final class OsteoforgeNativeSnapshot {
             for(var key:keys){
                 ResourceLocation name=id(key);
                 if(!unique.add(name))throw new IOException("Duplicate native key");
-                byte[] data=encode(player,key,manager.getRawDataValue(key));
+                byte[] data;
+                try{data=encode(player,key,manager.getRawDataValue(key));}
+                catch(RuntimeException|IOException invalid){throw new IOException("native codec failed for "+name+" ("+invalid.getClass().getSimpleName()+")",invalid);}
                 out.writeUTF(name.toString());out.writeInt(data.length);out.write(data);
                 observed.add(name);
                 if(out.size()>MAX_SNAPSHOT)throw new IOException("Native snapshot limit");

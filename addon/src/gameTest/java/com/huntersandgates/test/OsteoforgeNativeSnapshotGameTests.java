@@ -23,8 +23,9 @@ public final class OsteoforgeNativeSnapshotGameTests {
         var player=f.player;
         try{
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
-            h.assertTrue(OsteoforgeNativeSnapshot.capture(player,OsteoforgeNativeForms.Form.SPEAR).isEmpty(),
-                    "Ordinary equipment cannot be read as an Osteoforge native form");
+            var wrong=OsteoforgeNativeSnapshot.inspect(player,OsteoforgeNativeForms.Form.SPEAR);
+            h.assertTrue(wrong.readout().isEmpty()&&wrong.reason().equals("held form mismatch"),
+                    "Ordinary equipment cannot be read as an Osteoforge native form: "+wrong.reason());
             inspect(h,f,0,new HashSet<ResourceLocation>());
         }catch(RuntimeException|Error failure){close(f);throw failure;}
     }
@@ -38,11 +39,17 @@ public final class OsteoforgeNativeSnapshotGameTests {
         var item=OsteoforgeNativeForms.resolve(form).orElseThrow();
         // Test fixture only. The production ability does not grant or equip items.
         player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item));
+        // A mock transport does not drive the normal connection-owned player
+        // update. Run the actual player update rather than assigning skills
+        // directly or calling the weapon's initializer ourselves.
+        player.doTick();
         h.runAfterDelay(8,()->{
             try{
                 var before=player.getMainHandItem().copy();
-                var read=OsteoforgeNativeSnapshot.capture(player,form).orElseThrow(()->new AssertionError(
-                        "Missing initialized original capability and codec snapshot for "+form.itemId()));
+                var inspection=OsteoforgeNativeSnapshot.inspect(player,form);
+                h.assertTrue(inspection.readout().isPresent(),
+                        "Missing initialized original capability and codec snapshot for "+form.itemId()+": "+inspection.reason());
+                var read=inspection.readout().orElseThrow();
                 h.assertTrue(read.innate().getNamespace().equals("wom")&&read.comboCount()>0&&innates.add(read.innate()),
                         "Actual original WoM skill and nonempty combo must exist for "+form.itemId());
                 h.assertTrue(ItemStack.matches(before,player.getMainHandItem()),"Read-only snapshot must preserve held equipment/components");

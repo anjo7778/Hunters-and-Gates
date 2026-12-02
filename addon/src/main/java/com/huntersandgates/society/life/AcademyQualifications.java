@@ -42,11 +42,12 @@ public final class AcademyQualifications {
             return new Specialization(track,field.cycle(),field.paidLessons(),field.nativeTraining(),field.nativeRaids(),field.nativeWins());
         }
         boolean fieldReady(long raids,long wins){
-            return raids>=fieldRaids&&wins>=fieldWins&&raids-fieldRaids>=track.raids&&wins-fieldWins>=track.wins;
+            return raids>=fieldRaids&&wins>=fieldWins&&wins-fieldWins<=raids-fieldRaids
+                    &&raids-fieldRaids>=track.raids&&wins-fieldWins>=track.wins;
         }
         boolean meets(long cycle,int lessons,long training,long raids,long wins){
             return cycle>fieldCycle&&lessons>=fieldLessons&&training>=fieldTraining
-                    &&lessons-fieldLessons>=track.lessons&&training-fieldTraining>=track.lessons&&fieldReady(raids,wins);
+                    &&lessons-fieldLessons>=track.lessons&&training-fieldTraining>=lessons-fieldLessons&&fieldReady(raids,wins);
         }
     }
 
@@ -88,7 +89,9 @@ public final class AcademyQualifications {
             throw new IllegalArgumentException("Invalid academy assessment evidence");
         if (previous != null && (cycle <= previous.cycle() || paidLessons <= previous.paidLessons()
                 || nativeTraining <= previous.nativeTraining() || nativeRaids < previous.nativeRaids()
-                || nativeWins < previous.nativeWins())) return previous;
+                || nativeWins < previous.nativeWins()
+                || nativeTraining-previous.nativeTraining()<paidLessons-previous.paidLessons()
+                || nativeWins-previous.nativeWins()>nativeRaids-previous.nativeRaids())) return previous;
         Tier target = next(previous);
         if (target == null || !target.meets(paidLessons, nativeTraining, nativeRaids, nativeWins)) return previous;
         Specialization spec=target==Tier.ADVANCED?Specialization.from(track,previous):null;
@@ -102,7 +105,9 @@ public final class AcademyQualifications {
         Objects.requireNonNull(track);
         if(!valid(lessons,training,raids,wins)||lessons==Integer.MAX_VALUE||training==Long.MAX_VALUE
                 ||previous!=null&&(lessons<previous.paidLessons()||training<previous.nativeTraining()
-                ||raids<previous.nativeRaids()||wins<previous.nativeWins()))return true;
+                ||raids<previous.nativeRaids()||wins<previous.nativeWins()
+                ||training-previous.nativeTraining()<lessons-previous.paidLessons()
+                ||wins-previous.nativeWins()>raids-previous.nativeRaids()))return true;
         Tier target=next(previous);if(target==null)return true;
         if(target==Tier.FOUNDATIONS)return false;
         long requiredLessons=target.lessons,requiredTraining=target.training;

@@ -627,9 +627,9 @@ public final class SocietyPortal {
                 action("competition_start", "Propose challenge", "Enter two full Hunter names separated by /; both must meet native eligibility.")) : List.of()));
         result.add(row("npc-workshops","Autonomous local workshops",List.of(
                 "New independent NPC repairs, crafting and supply auctions: "+on(state.commerce().autonomousWorkshops()),
-                "Severely worn spare equipment can fund local repairs; eligible Hunters with basic loadouts can commission an ordinary iron sword.",
-                "Crafting requires real locally owned iron ingots, sticks, an available blacksmith and native gold.",
-                "Qualified smiths can produce affordable masterwork or learned signature variants from extra owned iron.",
+                "Severely worn spare equipment can fund local repairs; eligible Hunters can commission a reviewed sword upgrade.",
+                "Stone, iron and diamond swords require actual compatible materials, sticks, a local blacksmith and native gold.",
+                "Qualified smiths can produce affordable masterwork or learned signature variants from extra owned compatible material.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
                 edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));
         result.add(row("raid-tactics","Autonomous raid tactics",List.of(

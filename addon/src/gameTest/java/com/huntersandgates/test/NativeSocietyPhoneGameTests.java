@@ -177,7 +177,7 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
-    public static void currencyCandidateReadOnlyNeverChangesNativeWallet(GameTestHelper helper){
+    public static void currencyCandidateReadOnlyNeverChangesNativeWallet(GameTestHelper helper)throws Exception{
         try(var player=TestHunters.unawakened(helper)){
             player.state().golds=1234;
             var initial=PhoneCurrencyService.snapshot(player.player);
@@ -190,12 +190,27 @@ public final class NativeSocietyPhoneGameTests {
                 var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("lightmanscurrency","coin_copper");
                 var coin=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
                 helper.assertTrue(coin!=Items.AIR,"The pinned LC candidate exposes its registered copper coin");
-                player.player.getInventory().setItem(5,new ItemStack(coin,11));
-                var after=PhoneCurrencyService.snapshot(player.player);
-                helper.assertTrue(after.status()==PhoneCurrency.Status.READ_ONLY&&!after.holdings().isEmpty()
-                                &&after.holdings().stream().anyMatch(v->v.units()>=11)
-                                &&player.player.getInventory().getItem(5).getCount()==11,
-                        "Actual native LC holdings are visible without consuming the coin stack");
+                // LC 2.3.0.6 reads the equipped wallet, not loose inventory coins.
+                // Fixture-only setup via the exact installed mod; production never mutates it.
+                var walletItem=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("lightmanscurrency","wallet_copper"));
+                helper.assertTrue(walletItem!=Items.AIR,"The pinned candidate exposes its actual copper wallet");
+                var loader=PhoneCurrencyService.class.getClassLoader();
+                Class<?> handler=Class.forName("io.github.lightman314.lightmanscurrency.common.attachments.WalletHandler",true,loader);
+                Object wallet=handler.getMethod("get",net.minecraft.world.entity.LivingEntity.class).invoke(null,player.player);
+                var get=handler.getMethod("getWallet");var set=handler.getMethod("setWallet",ItemStack.class);
+                ItemStack original=((ItemStack)get.invoke(wallet)).copy();
+                try{
+                    set.invoke(wallet,new ItemStack(walletItem));
+                    ItemStack remainder=(ItemStack)handler.getMethod("PickupCoins",ItemStack.class).invoke(wallet,new ItemStack(coin,11));
+                    helper.assertTrue(remainder.isEmpty(),"The native equipped wallet accepts the fixture's eleven coins");
+                    ItemStack before=((ItemStack)get.invoke(wallet)).copy();
+                    var after=PhoneCurrencyService.snapshot(player.player);
+                    helper.assertTrue(after.status()==PhoneCurrency.Status.READ_ONLY&&!after.holdings().isEmpty()
+                                    &&after.holdings().stream().anyMatch(v->v.units()>=11)
+                                    &&ItemStack.isSameItemSameComponents(before,(ItemStack)get.invoke(wallet)),
+                            "Actual equipped LC wallet holdings are visible without changing the native wallet");
+                }finally{set.invoke(wallet,original);}
             }
             helper.assertTrue(PlayerGuildFunds.balance(player.player)==1234,"Optional money projection cannot mint or debit native gold");
         }helper.succeed();

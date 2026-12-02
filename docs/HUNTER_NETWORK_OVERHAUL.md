@@ -425,3 +425,36 @@ assertions respectively. These are not native compilation or rendered
 gameplay. Add JUnit regression tests and preserve the previous acceptance
 checks. Revision 6 CI was still queued when checked; keep that candidate
 unchanged. Follow-up branch only, no merge, release or pack pin change.
+
+## Revision 9 follow-up — dedicated public dashboard and processing notices
+
+Open a read-only dashboard from the native "society" summary row. The
+Overview tab reads only the public summary rows in the last authorized
+response, with six count tiles when all expected counts and enough
+logical pixels are available. Compact layouts retain the complete wrapped
+source text. Aggregate native identities are not a list of disclosed
+Hunter profiles. Notices show the actual public work backlog and any
+registry-capacity notice in the same snapshot. Absent or filtered records
+are unavailable, not evidence of zero incidents or zero unread messages.
+This is not a live emergency feed, personal inbox or new background
+notification engine. Existing Association and News remain authoritative
+for incident reports and recorded events. Duplicate or unexpected summary
+records do not produce invented count tiles. Closing the screen sends no
+request; return to the directory and refresh for current data.
+
+Add source-level JUnit coverage and actual rendered-client test steps for
+the received dashboard and its processing notices, verifying read-only
+navigation and retaining existing transaction acceptance checks. No
+network packet, server permission, saved-world or release changes.
+
+Independent local OpenJDK 21 harness actually compiled SocietyOverviewData
+(blob 8c88aa71d6df57f5e5cfd1477fa748918e660309) and ReadingLayout
+(blob 1935a7be0671262b63c94e66dd9c37859131dd6d), passing 1,493,228
+assertions on selection, exact counts, missing records and pagination.
+The same harness independently compiled the exact saved Revision 7 and 8
+layout blobs, passing 2,288,047 academy, 63,536 transaction review and
+4,340,814 guild layout assertions. These are standalone source checks,
+not native client/server builds or screenshots. Revision 6 compatibility
+run 46958856390 completed successfully; full addon run 46958856282
+remains queued at the time of this check. Keep the follow-up branch
+separate until verification can proceed. No merge or Test Studio update.

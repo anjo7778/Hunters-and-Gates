@@ -141,6 +141,12 @@ public final class SocietyScreen extends Screen {
         if (!requested) { requested = true; browse(); }
     }
 
+    private void openOverview(Row row){
+        if(pending||snapshot==null||!snapshot.healthy()||snapshot.page()!=Page.OVERVIEW
+                ||minecraft==null||!snapshot.rows().contains(row)||!row.id().equals("society")
+                ||!(row.card() instanceof Plain)||!row.actions().isEmpty())return;
+        minecraft.setScreen(new SocietyOverviewScreen(this,snapshot));
+    }
     private void openDetails(Row row){
         if(pending||snapshot==null||!snapshot.healthy()||minecraft==null||!snapshot.rows().contains(row))return;
         if(row.card() instanceof Bracket bracket)minecraft.setScreen(new TournamentBracketScreen(this,row,bracket));
@@ -314,6 +320,11 @@ public final class SocietyScreen extends Screen {
                         .bounds(0, 0, 104, ACTION_HEIGHT).build();
                 if (!action.valueHint().isBlank()) button.setTooltip(Tooltip.create(Component.literal(action.valueHint())));
                 button.active = !pending && snapshot!=null && snapshot.healthy(); actions.add(button);
+            }
+            if(page==Page.OVERVIEW&&row.id().equals("society")&&row.card() instanceof Plain&&row.actions().isEmpty()){
+                var overview=CivicTheme.button(Component.literal("Open dashboard"),ignored->openOverview(row)).bounds(0,0,104,ACTION_HEIGHT).build();
+                overview.setTooltip(Tooltip.create(Component.literal("Read the public overview and processing notices included in this response.")));
+                overview.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(overview);
             }
             if(row.card() instanceof Dossier||row.card() instanceof Crisis||row.card() instanceof Bracket||row.card() instanceof GuildPanel
                     ||row.card() instanceof AcademyPanel||row.card() instanceof NewsArticle){

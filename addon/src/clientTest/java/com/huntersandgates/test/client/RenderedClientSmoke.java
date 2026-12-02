@@ -806,6 +806,18 @@ public final class RenderedClientSmoke {
         });
         screenCapture("society_overview_wide");
         action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+        action("scroll actual public overview record into view",()->scrollSocietyRow("society"));
+        waitTicks("render public dashboard control",3);
+        action("open dedicated dashboard from actual overview record",()->clickSocietyRowAction("society","Open dashboard"));
+        action("verify real public core records",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard
+                &&dashboard.hasCoreRecords()&&dashboard.displays("society")&&!dashboard.showingNotices(),"Dashboard did not show the received public summaries"));
+        screenCapture("society_dashboard");
+        action("read included processing notices",()->clickWidget("Notices"));
+        action("verify actual processing record",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard
+                &&dashboard.showingNotices()&&dashboard.displays("work")&&dashboard.noticeCount()>=1,"Processing notices are missing the public work record"));
+        screenCapture("society_dashboard_notices");
+        action("return without sending a dashboard action",()->mc.screen.onClose());
+        action("verify retained public overview response",()->check(societyReady(SocietyView.Page.OVERVIEW),"Read-only dashboard changed the directory request"));
         for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
             if(page==SocietyView.Page.ACADEMY)serverAction("prepare actual local academy NPCs",NativeSocietyServicesClientProbe::prepareAcademy);
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
@@ -1160,6 +1172,8 @@ public final class RenderedClientSmoke {
         clickWidget(widget,label);
         if(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review)
             check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
+        else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard)
+            check(dashboard.displays(id)&&dashboard.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),"Dashboard changed the selected snapshot or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail)
             check(detail.displays(id)&&!origin.pending(),"Read-only details changed the wrong record or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket)
@@ -2141,6 +2155,7 @@ public final class RenderedClientSmoke {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen
@@ -2343,6 +2358,11 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_society_review");
                         capture.put("action",review.getTitle().getString());
                         capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard){
+                        capture.put("screen","huntersgates_society_dashboard");
+                        capture.put("notices",dashboard.showingNotices());capture.put("core_records",dashboard.hasCoreRecords());
+                        capture.put("society_day",dashboard.snapshotDay());capture.put("notice_count",dashboard.noticeCount());
+                        capture.put("gui_width",dashboard.width);capture.put("gui_height",dashboard.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail){
                         capture.put("screen","huntersgates_society_details");
                         capture.put("detail",detail.getTitle().getString());capture.put("witness_map",detail.showingMap());

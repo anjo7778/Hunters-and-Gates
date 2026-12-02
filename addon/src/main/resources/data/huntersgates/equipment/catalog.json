@@ -2158,7 +2158,7 @@
     {
       "id": "huntersgates:aegis_frame",
       "kind": "component",
-      "grade": "OMEGA",
+      "grade": "X",
       "rarity": "MYTHICAL",
       "status": "prototype_registered",
       "effects": [],
@@ -3965,7 +3965,9 @@
         "attribute": "minecraft:generic.attack_damage",
         "operation": "add_value",
         "amount": 1,
-        "catalyst": "minecraft:arrow"
+        "catalyst": "minecraft:arrow",
+        "grade": "C",
+        "rarity": "RARE"
       },
       {
         "id": "huntersgates:protection_runestone",
@@ -3973,7 +3975,9 @@
         "attribute": "minecraft:generic.armor_toughness",
         "operation": "add_value",
         "amount": 0.5,
-        "catalyst": "huntersgates:mithril_ingot"
+        "catalyst": "huntersgates:mithril_ingot",
+        "grade": "C",
+        "rarity": "RARE"
       },
       {
         "id": "huntersgates:swiftness_runestone",
@@ -3981,12 +3985,80 @@
         "attribute": "minecraft:generic.movement_speed",
         "operation": "add_multiplied_base",
         "amount": 0.025,
-        "catalyst": "minecraft:feather"
+        "catalyst": "minecraft:feather",
+        "grade": "C",
+        "rarity": "RARE"
       }
     ],
     "shared_inputs": [
       "huntersgates:resonance_crystal",
       "sololeveling:mana_crystal_c"
     ]
+  },
+  "market_contract": {
+    "status": "ordinary_auction_appraisal_candidate_pending_native_verification",
+    "currency": "native_hunter_society_gold",
+    "native_crystal_pricing_unchanged": true,
+    "native_anchor": "one native mana crystal resale value at grade E–S; S reference for upper grades",
+    "upper_grade_multipliers": {
+      "SS": 3,
+      "SSS": 8,
+      "EX": 20,
+      "X": 50,
+      "OMEGA": 150,
+      "GOD": 500
+    },
+    "kind_percent": {
+      "ORE": 25,
+      "RAW": 25,
+      "INGOT": 45,
+      "COMPONENT": 75,
+      "RUNESTONE": 150,
+      "WEAPON": 400,
+      "ARMOR": 250,
+      "ARTIFACT": 500
+    },
+    "rarity_percent": {
+      "COMMON": 100,
+      "UNCOMMON": 130,
+      "RARE": 200,
+      "EPIC": 350,
+      "LEGENDARY": 600,
+      "MYTHICAL": 1000,
+      "UNIQUE": 2500,
+      "DIVINE": 5000
+    },
+    "reinforcement_percent_per_level": 15,
+    "evolution_percent": [
+      100,
+      125,
+      160,
+      220,
+      350
+    ],
+    "filled_socket_percent": 120,
+    "ordinary_gear_salvage_floor_percent": 30,
+    "finite_artifact_value_by_remaining_charge": true,
+    "maximum_gold": 1000000000000,
+    "unique_ordinary_auction_enabled": false,
+    "regional_stock_pricing_enabled": false,
+    "era_discovery_pricing_enabled": false,
+    "native_direct_shop_override_enabled": false,
+    "commission_labor_repricing_enabled": false
+  },
+  "acquisition_policy": {
+    "status": "accepted_policy_partial_enforcement",
+    "highest_craftable_finished_equipment_grade": "X",
+    "discovery_only_finished_equipment_grades": [
+      "OMEGA",
+      "GOD"
+    ],
+    "npc_equipment_grade_independent_from_hunter_rank": true,
+    "npc_exceptional_relic_ownership_target": true,
+    "ordinary_specialist_discovery_only_output_denial": true,
+    "unique_requires_authoritative_world_identity": true,
+    "unique_npc_auction_and_inheritance_enabled": false,
+    "eternal_aegis_discovery_core_enforced": false,
+    "era_availability_enabled": false
   }
 }

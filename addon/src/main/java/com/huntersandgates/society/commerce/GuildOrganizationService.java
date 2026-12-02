@@ -223,6 +223,7 @@ public final class GuildOrganizationService {
         // Inspect only the already committed funded regional-office offers, not private native
         // negotiations or hypothetical candidates. No extra money or contract is created.
         var competing = new java.util.HashMap<UUID,java.util.List<UUID>>();
+        var alliedPeers = new java.util.HashMap<UUID,Boolean>();
         if (com.huntersandgates.history.NativeChronicleRuntime.configured(server).isPresent())
             for (UUID owned : commerce.organizations.ownedOffers) {
                 var offer = data.getHunterRecruitmentOffer(owned);
@@ -239,7 +240,8 @@ public final class GuildOrganizationService {
             var citizen=countries.citizen(candidate.hunterId);
             if(citizen==null||!citizen.active()||citizen.residence()!=branch.country||data.findOpenRecruitmentOffer(guild.id,candidate.hunterId)!=null)continue;
             var rivals = competing.getOrDefault(candidate.hunterId, java.util.List.of());
-            if (rivals.stream().anyMatch(other -> com.huntersandgates.history.NativeGuildPolitics.allied(server,data,guild.id,other))) continue;
+            if (rivals.stream().anyMatch(other -> alliedPeers.computeIfAbsent(other,
+                    id -> com.huntersandgates.history.NativeGuildPolitics.allied(server,data,guild.id,id)))) continue;
             long signing=Math.clamp(FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
             long salary=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,data);
             if(salary<1||salary>CommerceState.MAX_PRICE||!GuildTreasuryManager.canSpend(guild,signing,data)

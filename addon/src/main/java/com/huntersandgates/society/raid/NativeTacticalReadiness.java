@@ -133,7 +133,7 @@ public final class NativeTacticalReadiness {
         return new Member(profile.hunterId,role(profile.hunterClass),Math.max(0L,profile.power),fatigue,ready);
     }
 
-    private static Role role(String raw) {
+    static Role role(String raw) {
         if (raw == null || raw.isBlank()) return Role.UNKNOWN;
         return switch (raw.toUpperCase(Locale.ROOT)) {
             case "FIGHTER" -> Role.FIGHTER;

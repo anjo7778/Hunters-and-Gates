@@ -211,6 +211,70 @@ public final class NativeSocietyEncounterGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    @SuppressWarnings("unchecked")
+    public static void nativeAbstractGuildOccupationUsesContextAndCannotResumeAfterObservation(GameTestHelper helper)throws Exception {
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            var level=helper.getLevel();
+            var gate=SololevelingModEntities.PORTAL_1.get().create(level);
+            helper.assertTrue(gate!=null,"Native portal factory is available");
+            var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+            gate.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);gate.setNoGravity(true);
+            if(gate instanceof net.minecraft.world.entity.Mob mob)mob.setNoAi(true);
+            helper.assertTrue(level.addFreshEntity(gate),"Actual native gate is loaded");
+            try{
+                services.autonomousTactics(true);
+                f.guild.level=10;
+                int rank=DungeonExpansionCompatibility.gateRank(gate);
+                String label=new String[]{"E","D","C","B","A","S"}[Math.clamp(rank,1,6)-1];
+                for(String role:new String[]{"Fighter","Tanker","Mage","Ranger","Assassin","Healer","Fighter","Tanker"}){
+                    var p=f.add(label,role,Math.max(100,HunterProgressionRules.gateTeamPower(rank)/2),30);
+                    p.discipline=80;p.reliability=80;
+                }
+                // Limit the actual native chooser to this fixture's live guild.
+                // No native occupation or result tags are forged.
+                var isolated=new GuildSavedData();
+                var field=GuildSavedData.class.getDeclaredField("guilds");field.setAccessible(true);
+                ((java.util.Map<UUID,GuildData>)field.get(isolated)).put(f.guild.id,f.guild);
+                var start=com.nexshey.huntersociety.gate.GateWorldRuntime.class.getDeclaredMethod("tryStartNpcRaid",
+                        net.minecraft.server.level.ServerLevel.class,net.minecraft.world.entity.Entity.class,
+                        GuildSavedData.class,HunterSocietySavedData.class,long.class,Random.class);
+                start.setAccessible(true);
+                helper.assertTrue((Boolean)start.invoke(null,level,gate,isolated,f.society,level.getGameTime(),new Random(316)),
+                        "Real native admission and paid start create an eligible occupation");
+                var tags=gate.getPersistentData();
+                long due=tags.getLong("hs_live_npc_raid_due");
+                helper.assertTrue(tags.contains("huntersgates_abstract_guild_raid",net.minecraft.nbt.Tag.TAG_COMPOUND),
+                        "Actual successful native start creates the occupation token");
+                long base=HunterProgressionRules.gateTeamPower(rank);
+                var occupied=com.nexshey.huntersociety.gate.GateEntryManager.occupiedHunterIds(gate);
+                long healthy=com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(level,gate,isolated,f.society,rank,due,base,false);
+                for(UUID id:occupied)f.society.getHunterProfile(id).combatFatigue=100;
+                var before=f.hunters.stream().map(SocietyHunterProfile::save).toList();
+                long tired=com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(level,gate,isolated,f.society,rank,due,base,false);
+                helper.assertTrue(tired>=healthy&&tired>base&&before.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList()),
+                        "The exact native occupied party produces context-dependent pressure without changing its saved resources");
+                var observer=UUID.randomUUID();
+                com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,true);
+                com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,false);
+                helper.assertTrue(!tags.contains("huntersgates_abstract_guild_raid")
+                                &&com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due,base,false)==base,
+                        "A real native observer transition permanently returns the occupation to its native calculation");
+            }finally{
+                com.nexshey.huntersociety.gate.GateWorldRuntime.clearGateRuntime(gate);
+                com.nexshey.huntersociety.gate.GateEntryManager.clearRaidOccupancy(gate);
+                net.solocraft.guild.GuildGateHelper.clearReservation(gate);
+                gate.discard();owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void committedNativeRaidDebriefPersistsAndDefersNewRisk(GameTestHelper helper)throws Exception{
         try(var f=fixture(helper)){

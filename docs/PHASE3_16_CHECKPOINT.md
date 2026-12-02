@@ -644,6 +644,41 @@ The active pack remains 0.5.0-alpha.5.
   advance PR #55 and cancel its exact-source verification. Fast-forward only
   after checking the base head/results; no main/release/Test Studio change.
 
+## Twenty-eighth slice: contextual native abstract guild encounter pressure (3.16.10)
+
+- Expanded pinned inventory [46946445578](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46946445578)
+  passed for c5134a9. It confirms the distinct GateWorldRuntime.tryStartNpcRaid,
+  resolveNpcRaid, setObservedByPlayer, clearGateRuntime and observed-completion
+  methods, and the gateTeamPower call in the abstract resolver before native
+  recordRaidProfiles and guild settlement. IndependentHunterWorldRuntime has a
+  separate resolver. These are symbolic references, not a completed native
+  control-flow or runtime test.
+- Add a three-stage approach/attrition/objective calculation over the actual
+  occupied native NPC guild roster, current role, power, fatigue, injury,
+  discipline, reliability and native red-gate flag. Forecast exertion is
+  local computation, not another fatigue or cooldown ledger. It adjusts the
+  native abstract resolver's team-power requirement within a provisional
+  80–160% band. The original random comparison, operating costs, recorded
+  casualties, progression, guild money and gate cleanup remain authoritative.
+- Only a successfully started native raid while tactics are enabled receives
+  the persisted exact gate/guild/start/rank/roster token. An actual native
+  observer-entry callback or native runtime clear invalidates it. Existing
+  occupations, a stale token, a changed roster, a loaded participant body,
+  an active observer or unsupported/malformed data keep native behavior.
+  No existing physical outcome or physical boss state is modified.
+- Java 21 standalone smoke passed 54,541 scenarios for role/threat/power,
+  monotonic fatigue and injury, red-gate pressure, deterministic shuffled
+  rosters and duplicate rejection. Exact helper source hash verified. Added
+  JUnit and actual native start/observer fixture coverage; these integration
+  tests are not executed evidence.
+- This applies actual contextual pressure to native unobserved guild outcomes.
+  It is not a persistent per-encounter battle engine, and does not yet add
+  special power casts, scouting, voluntary mid-raid extraction, independent
+  abstract outcome integration or mid-raid reinforcement. Forecast pressure
+  is not a report of defeated enemies. Both physical/offscreen acceptance and
+  native integration remain pending. The dependent checkpoint branch protects
+  the queued a659ae1 native CI from another premature cancellation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

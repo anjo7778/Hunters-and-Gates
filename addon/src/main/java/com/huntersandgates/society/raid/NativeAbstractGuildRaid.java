@@ -1,0 +1,114 @@
+package com.huntersandgates.society.raid;
+
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.economy.GuildTreasuryManager;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.gate.GateWorldRuntime;
+import java.util.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.solocraft.guild.GuildSavedData;
+
+/** Exact native guild occupancy token; legacy and physically observed operations remain native. */
+public final class NativeAbstractGuildRaid {
+    private static final String TOKEN="huntersgates_abstract_guild_raid";
+    private static final String STARTED="hs_live_npc_raid_started";
+    private static final String RANK="hs_live_npc_raid_rank";
+    private static final String RED="hs_live_npc_raid_red_gate";
+    private static final String DUE="hs_live_npc_raid_due";
+    private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red) {}
+    private NativeAbstractGuildRaid() {}
+
+    /** Called after the actual native successful start. Never create or reserve a raid here. */
+    public static void started(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data,
+                               boolean observed) {
+        clear(gate);
+        if(observed)return;
+        var current=capture(level,gate,guilds,data);
+        if(current!=null)gate.getPersistentData().put(TOKEN,current.token());
+    }
+
+    /** Once any physical observer enters, the current occupation loses abstract eligibility permanently. */
+    public static void observed(Entity gate,boolean observing) {
+        if(observing)clear(gate);
+    }
+
+    public static void clear(Entity gate) {
+        if(gate!=null&&gate.level() instanceof ServerLevel level&&level.getServer().isSameThread())
+            gate.getPersistentData().remove(TOKEN);
+    }
+
+    /**
+     * Called only at the native unobserved resolver's gateTeamPower input.
+     * Keep the original requirement if a native body exists in any loaded
+     * dimension, an observer has entered, the occupation is stale or untrusted,
+     * or the policy is disabled. Never touch the native outcome comparison.
+     */
+    public static long requiredPower(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data,
+                                     int rank,long now,long nativeRequirement,boolean observed) {
+        if(observed||gate==null||nativeRequirement<1||nativeRequirement>AbstractRaidPressure.MAX_NATIVE_POWER
+                ||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return nativeRequirement;
+        var current=capture(level,gate,guilds,data);
+        if(current==null||rank!=current.rank()||now<gate.getPersistentData().getLong(DUE)
+                ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return nativeRequirement;
+        var roster=new ArrayList<AbstractRaidPressure.Member>();
+        for(var profile:current.profiles()){
+            // Looking up an existing entity UUID does not load a chunk. Even
+            // an ambiguous or stale loaded UUID makes the extension defer.
+            if(profile.presenceEntityId!=null)for(var dimension:level.getServer().getAllLevels())
+                if(dimension.getEntity(profile.presenceEntityId)!=null)return nativeRequirement;
+            var role=NativeTacticalReadiness.role(profile.hunterClass);
+            if(role==TacticalRaidAssessment.Role.UNKNOWN||profile.power<0
+                    ||profile.power>AbstractRaidPressure.MAX_NATIVE_POWER||profile.combatFatigue<0||profile.combatFatigue>100
+                    ||profile.discipline<0||profile.discipline>100||profile.reliability<0||profile.reliability>100
+                    ||profile.injuryDaysRemaining<0)return nativeRequirement;
+            roster.add(new AbstractRaidPressure.Member(profile.hunterId,profile.power,role.offense,role.endurance,role.reach,
+                    profile.combatFatigue,profile.discipline,profile.reliability,
+                    profile.status==HunterLifeStatus.INJURED||profile.injuryDaysRemaining>0));
+        }
+        return AbstractRaidPressure.assess(roster,nativeRequirement,current.red()).adjustedRequirement();
+    }
+
+    private static Occupation capture(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data) {
+        if(level==null||gate==null||gate.level()!=level||gate.isRemoved()||guilds==null
+                ||!NativeTacticalReadiness.enabled(level.getServer(),data)||!GateWorldRuntime.isLiveNpcRaid(gate))return null;
+        var tags=gate.getPersistentData();
+        if(!tags.contains(STARTED,Tag.TAG_LONG)||!tags.contains(RANK,Tag.TAG_INT)||!tags.contains(DUE,Tag.TAG_LONG)
+                ||tags.contains(RED)&&!tags.contains(RED,Tag.TAG_BYTE))return null;
+        long started=tags.getLong(STARTED),due=tags.getLong(DUE);int rank=tags.getInt(RANK);
+        if(started<0||due<started||rank<1||rank>9)return null;
+        UUID guildId=GateEntryManager.occupiedGuildId(gate);
+        if(guildId==null)return null;
+        var guild=guilds.getGuild(guildId);
+        if(guild==null||guild.ownerUUID==null||data.getProfile(guildId)==null
+                ||GuildSavedData.get(level.getServer().overworld()).getGuild(guildId)!=guild
+                ||GuildTreasuryManager.isPlayerOwned(guildId,data)||data.getPlayerProfile(guild.ownerUUID)!=null
+                ||level.getServer().getPlayerList().getPlayer(guild.ownerUUID)!=null||!guild.deployments.isEmpty())return null;
+        var ids=GateEntryManager.occupiedHunterIds(gate);
+        if(ids==null||ids.isEmpty()||ids.size()>AbstractRaidPressure.MAX_MEMBERS)return null;
+        var sorted=new TreeSet<UUID>();var profiles=new ArrayList<SocietyHunterProfile>();
+        for(UUID id:ids)if(id==null||!sorted.add(id))return null;
+        for(UUID id:sorted){
+            var profile=data.getHunterProfile(id);
+            if(profile==null||!id.equals(profile.hunterId)||!guildId.equals(profile.slrGuildId)
+                    ||guild.getHunter(id)==null||profile.retirementRequested||profile.status==null
+                    ||profile.status!=HunterLifeStatus.ACTIVE&&profile.status!=HunterLifeStatus.INJURED
+                    ||profile.operationalState!=HunterOperationalState.RAIDING
+                    ||profile.hasIndependentWorldActivity())return null;
+            profiles.add(profile);
+        }
+        boolean red=tags.getBoolean(RED);
+        var token=new CompoundTag();token.putInt("schema",1);token.putUUID("gate",gate.getUUID());
+        token.putUUID("guild",guildId);token.putLong("started",started);token.putInt("rank",rank);token.putBoolean("red",red);
+        var members=new ListTag();
+        for(UUID id:sorted){var row=new CompoundTag();row.putUUID("id",id);members.add(row);}
+        token.put("members",members);
+        return new Occupation(token,List.copyOf(profiles),rank,red);
+    }
+}

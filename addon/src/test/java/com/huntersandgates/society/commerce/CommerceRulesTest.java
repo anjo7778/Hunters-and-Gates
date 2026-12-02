@@ -4,6 +4,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class CommerceRulesTest {
+    @Test void resaleUsesActualAvailabilityAndNeverWrapsTheClock(){
+        assertFalse(CommerceRules.mayRelist(0,1));
+        assertFalse(CommerceRules.mayRelist(106,100));
+        assertTrue(CommerceRules.mayRelist(107,100));
+        assertFalse(CommerceRules.mayRelist(Long.MAX_VALUE,Long.MAX_VALUE-6));
+        assertTrue(CommerceRules.mayRelist(Long.MAX_VALUE,Long.MAX_VALUE-7));
+        assertFalse(CommerceRules.mayRelist(Long.MAX_VALUE,-1));
+        assertFalse(CommerceRules.mayRelist(Long.MIN_VALUE,0));
+        assertTrue(CommerceRules.mayRelist(Long.MAX_VALUE,0));
+    }
     @Test void fundedAuctionIncrementCannotWrapAtMoneyLimit() {
         assertEquals(100,CommerceRules.nextBid(100,0));
         assertEquals(105,CommerceRules.nextBid(100,100));

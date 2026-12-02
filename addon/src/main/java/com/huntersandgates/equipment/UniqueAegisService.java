@@ -24,7 +24,7 @@ public final class UniqueAegisService {
     private record Offer(UUID owner,UUID recipient,UUID token,long expires){}
     private static final Map<MinecraftServer,Offer> OFFERS=new WeakHashMap<>();
 
-    private static boolean survival(ServerPlayer p){
+    static boolean survival(ServerPlayer p){
         return p!=null&&p.getServer()!=null&&p.getServer().isSameThread()&&p.isAlive()
             &&!p.isSpectator()&&!p.getAbilities().instabuild
             &&!com.huntersandgates.tournament.TournamentSuppression.limited(p)
@@ -62,15 +62,22 @@ public final class UniqueAegisService {
         var frame=player.getItemInHand(hand).copy();
         if(!frame.is(ArtifactContent.AEGIS_FRAME.get())||frame.getCount()!=1)return Result.INELIGIBLE;
         var ledger=UniqueAegisLedger.get(player.getServer());
-        var claim=ledger.issue(player.getUUID()).orElse(null);
+        if(ledger.issued())return Result.UNAVAILABLE;
+        var other=hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
+        var core=player.getItemInHand(other).copy();
+        var discovery=ledger.discovery().orElse(null);
+        if(!NativeAegisDiscovery.authentic(discovery,player.getUUID(),core))return Result.INELIGIBLE;
+        var claim=ledger.issue(player.getUUID(),discovery).orElse(null);
         if(claim==null)return Result.UNAVAILABLE;
         try{
-            if(!ItemStack.matches(player.getItemInHand(hand),frame)){
+            if(!ItemStack.matches(player.getItemInHand(hand),frame)||!ItemStack.matches(player.getItemInHand(other),core)){
                 ledger.rollbackIssue(claim);return Result.SLOT_CHANGED;
             }
             var output=stamp(new ItemStack(ArtifactContent.ETERNAL_AEGIS.get()),claim);
+            player.setItemInHand(other,ItemStack.EMPTY);
             player.setItemInHand(hand,output);
-            return ItemStack.matches(player.getItemInHand(hand),output)?Result.ACTIVATED:Result.SLOT_CHANGED;
+            return ItemStack.matches(player.getItemInHand(hand),output)&&player.getItemInHand(other).isEmpty()
+                ?Result.ACTIVATED:Result.SLOT_CHANGED;
         }catch(RuntimeException failure){
             LogUtils.getLogger().error("Unique Aegis issuance failed; retaining reserved world identity",failure);
             return Result.UNAVAILABLE;

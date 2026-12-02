@@ -142,11 +142,12 @@ public final class SocietyScreen extends Screen {
     }
 
     private void openDetails(Row row){
-        if(!pending&&snapshot!=null&&snapshot.healthy()&&minecraft!=null
-                &&snapshot.rows().contains(row)&&(row.card() instanceof Dossier||row.card() instanceof Crisis))
-            minecraft.setScreen(new SocietyDetailScreen(this,row));
+        if(pending||snapshot==null||!snapshot.healthy()||minecraft==null||!snapshot.rows().contains(row))return;
+        if(row.card() instanceof Bracket bracket)minecraft.setScreen(new TournamentBracketScreen(this,row,bracket));
+        else if(row.card() instanceof GuildPanel guild)minecraft.setScreen(new GuildManagementScreen(this,row,guild));
+        else if(row.card() instanceof Dossier||row.card() instanceof Crisis)minecraft.setScreen(new SocietyDetailScreen(this,row));
     }
-    private void openAction(Action action,String target,String title,List<String> details,Card card) {
+    void openAction(Action action,String target,String title,List<String> details,Card card) {
         if(pending||snapshot==null||!snapshot.healthy()||minecraft==null)return;
         var form=SocietyActionForm.of(action.verb());
         if(form.kind()==SocietyActionForm.Kind.DIRECT) SocietyClient.request(this,action.verb(),target,"");
@@ -312,8 +313,9 @@ public final class SocietyScreen extends Screen {
                 if (!action.valueHint().isBlank()) button.setTooltip(Tooltip.create(Component.literal(action.valueHint())));
                 button.active = !pending && snapshot!=null && snapshot.healthy(); actions.add(button);
             }
-            if(row.card() instanceof Dossier||row.card() instanceof Crisis){
-                String label=row.card() instanceof Dossier?"Open dossier":"Incident details";
+            if(row.card() instanceof Dossier||row.card() instanceof Crisis||row.card() instanceof Bracket||row.card() instanceof GuildPanel){
+                String label=row.card() instanceof Bracket?"Open bracket":row.card() instanceof GuildPanel?"Open guild":
+                        row.card() instanceof Dossier?"Open dossier":"Incident details";
                 var detail=CivicTheme.button(Component.literal(label),ignored->openDetails(row)).bounds(0,0,104,ACTION_HEIGHT).build();
                 detail.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(detail);
             }

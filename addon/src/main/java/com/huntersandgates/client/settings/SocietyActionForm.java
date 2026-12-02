@@ -20,6 +20,7 @@ record SocietyActionForm(Kind kind,String prompt) {
             case "tournament_create" -> new SocietyActionForm(Kind.TEXT,"Tournament rules");
             case "tournament_enroll" -> new SocietyActionForm(Kind.TEXT,"Hunter UUID");
             case "accept_offer" -> new SocietyActionForm(Kind.CONFIRM,"Review this exact server quote before payment.");
+            case "branch_close" -> new SocietyActionForm(Kind.CONFIRM,"Close this regional office and withdraw unaccepted recruitment offers?");
             default -> new SocietyActionForm(Kind.DIRECT,"");
         };
     }

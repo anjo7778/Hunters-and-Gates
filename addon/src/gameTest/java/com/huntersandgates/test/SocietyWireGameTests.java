@@ -151,7 +151,13 @@ public final class SocietyWireGameTests {
                 new QuotePreview(210,3,sword,null,true),new Provider("BLACKSMITH"),
                 new Dossier("B",true,"Country","ACTIVE","Registered Hunter",4,2,1),
                 new Dossier("E",false,"","","",0,0,0),
-                new Crisis(CrisisPhase.DISASTER,4,-1024,256,2,3,4,16,List.of(new WitnessRegion(-4,1),new WitnessRegion(-3,1))));
+                new Crisis(CrisisPhase.DISASTER,4,-1024,256,2,3,4,16,List.of(new WitnessRegion(-4,1),new WitnessRegion(-3,1))),
+                new Bracket(BracketStatus.FINISHED,"E",2,List.of("Anonymous Hunter","Anonymous Hunter"),
+                        List.of(new BracketBout(0,0,"Anonymous Hunter","Anonymous Hunter",2,BoutResult.KNOCKOUT,true)),"Anonymous Hunter"),
+                new GuildPanel("Leader","Recorded politics",false,-1,List.of(new GuildMember("Member","C","")),
+                        List.of(new GuildOffice(1,"Region",true,"Recruiting",false))),
+                new GuildPanel("Owner","Owner leadership",true,1000000,List.of(new GuildMember("Officer","B","VICE_MASTER")),
+                        List.of(new GuildOffice(1,"Region",true,"Recruiting",true))));
         var rows=new ArrayList<Row>();
         for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
         var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));

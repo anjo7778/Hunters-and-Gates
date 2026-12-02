@@ -87,6 +87,13 @@ public final class SocietyPortal {
                 return preview==null?record:record.withCard(preview);
             }catch(IllegalArgumentException invalid){return record;}
         }).toList();
+        if(request.page()==Page.OVERVIEW)page=page.stream().map(record->{
+            if(!(record.card() instanceof Plain))return record;
+            try{
+                var dashboard=GuildOrganizationService.dashboard(viewer,nativeData,services.commerce(),services.civic(),UUID.fromString(record.id()));
+                return dashboard==null?record:record.withCard(dashboard);
+            }catch(IllegalArgumentException invalid){return record;}
+        }).toList();
         return new Snapshot(request.page(), offset, all.size(), revision(viewer, services), Math.max(0, nativeData.getSimulationCycle()),
                 true, CountryServer.canEdit(viewer), status, safe(message, 512), page);
     }

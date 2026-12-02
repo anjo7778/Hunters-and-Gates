@@ -242,3 +242,67 @@ exact-source verification remains required. Portraits, complete public
 career histories, dedicated guild administration, actual tournament
 brackets, advanced academy and service flows, terrain-map integration,
 remaining device fonts and rendered polish remain open.
+
+## Revision 5 — tournament brackets and guild management
+
+Tournament event rows now carry the bounded public view of their actual
+native event: enrollment status, effective rank ceiling, entered names,
+recorded round/slot positions, actual winner side, observed outcome and
+contested flag, and champion if declared. Use the existing public-name
+disclosure seam for each participant. Anonymous labels cannot change the
+winning side. No concealed entrant UUIDs, true ranks, hidden abilities,
+or new rewards are transmitted. Enrollment shows the actual entrants
+without generating a bracket. After the server starts an event, the
+viewer shows only recorded matches; a future position is explicitly
+waiting for the prior round, or undrawn if cancelled. It does not invent
+a draw, simulate a bout, change tournament state or bypass native entry
+requirements. Finished draws have no invented champion; byes and
+uncontested results remain distinguished.
+
+The dedicated event screen supports entrant browsing, round navigation,
+and paging. On wide displays a pair of feeder bouts connects to the next
+round's recorded or undrawn slot; compact displays show a single round.
+The snapshot is the last authorized directory response, not a streaming
+live scoreboard; refresh the directory for updated results. The
+ordinary native entry, organizer, spectator and settlement actions
+remain on the event card.
+
+Guild rows are enriched only after authorization and pagination. A
+dedicated Overview / Personnel / Regional offices screen presents
+recorded leadership, political outcome, disclosed active registered NPC
+members and funded/suspended offices. Actual native guild ownership
+(not world-owner privilege alone) controls the treasury projection,
+management grade fields and office-close control. Concealed members do
+not appear even in the new guild view. The public roster is explicitly
+not an exhaustive private or unregistered membership list. The ordinary
+guild directory no longer emits an explicitly concealed leader name.
+Owner office creation/closure and eligible business sponsorship reuse
+the existing native authenticated actions; closing an office has a
+separate confirmation. No new treasury, hire, dismissal, promotion,
+salary, procurement or officer-assignment authority is created.
+The existing native Hub retains its operational controls.
+
+The bounded row protocol advances to 4. All existing page ordinals and
+request shapes stay unchanged; install matching client/server builds.
+Test sources add guild owner versus stranger checks using the real native
+treasury and a paid office; comparison of the projected champion and
+winner side with a real native knockout; concealment of the winning
+identity; full typed codec round trips; and rendered navigation to the
+actual enrollment list. The rendered capture harness accepts the new
+screens while retaining the original server-side mutation checks.
+Completed and multi-round rendered gameplay evidence is still required.
+
+Local OpenJDK 21 compiled the exact candidate SocietyView.java blob
+891f2633fcc3dcb33c3990176166d61b0346cb20 and TournamentBracketLayout.java
+blob 3778d358167e9b72b64eea32fd84a1d73b9314fc. A standalone harness passed
+517,573 assertions over sizes 2–32, recorded advancement, identical
+anonymous labels, draws, malformed rounds, immutable snapshots,
+owner-only field constraints, and layout slices from 120 x 160 through
+1000 x 720 logical pixels. This is model/layout verification, not native
+Minecraft compilation or rendered verification. The previous revision 3
+run was superseded; revision 4 CI was queued/pending when inspected.
+Do not weaken the native or rendered checks or change the active pack
+pin merely to avoid the queue. Dedicated academy enrollment/exams,
+articles/archives, deeper authorized guild administration, remaining
+device typography, full visual acceptance and other open milestones
+still require work.

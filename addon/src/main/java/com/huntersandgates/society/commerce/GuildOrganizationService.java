@@ -3,6 +3,8 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.mixin.GuildOffersAccessor;
 import com.nexshey.huntersociety.data.GuildMemberGrade;
 import com.nexshey.huntersociety.data.GuildStrategy;
@@ -140,11 +142,49 @@ public final class GuildOrganizationService {
             List<BranchView> branches=org.branches.values().stream().map(b->new BranchView(b.country,
                     countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),
                     b.funded?"OPEN":"SUSPENDED",b.outcome,Objects.equals(guild.ownerUUID,player.getUUID()))).toList();
-            rows.add(new OrganizationView(guild.id,guild.name,leader==null?guild.ownerName:leader.name,
+            rows.add(new OrganizationView(guild.id,guild.name,publicLeader(player,guild,org,leader),
                     org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,branches,CommerceService.canGuildSponsor(player.server,data,guild.id)));
         }return List.copyOf(rows);
     }
 
+    private static String publicLeader(ServerPlayer viewer,GuildData guild,Organization org,SocietyHunterProfile leader){
+        var services=SocietyServices.state(viewer.server);
+        UUID id=org.leader!=null?org.leader:guild.ownerUUID;
+        var registration=services==null||id==null?null:services.civic().registration(id);
+        if(registration!=null&&registration.concealed())return "Undisclosed leader";
+        if(registration!=null)return safeCardText(registration.name(),160);
+        if(leader!=null)return safeCardText(leader.name,160);
+        if(Objects.equals(guild.ownerUUID,viewer.getUUID()))return safeCardText(guild.ownerName,160);
+        return "Leadership recorded; identity not published";
+    }
+
+    /** Only used for already authorized paginated guild records; never returns hidden member wallets or potential. */
+    public static SocietyView.GuildPanel dashboard(ServerPlayer viewer,HunterSocietySavedData data,CommerceState commerce,CivicState civic,UUID guildId){
+        thread(viewer.server);
+        GuildData guild=GuildSavedData.get(viewer.server.overworld()).getGuild(guildId);
+        Organization org=commerce.organizations.organization(guildId);
+        if(guild==null||org==null)return null;
+        boolean owner=Objects.equals(guild.ownerUUID,viewer.getUUID());
+        var countries=countries(viewer.server);
+        var roster=new ArrayList<SocietyView.GuildMember>();
+        for(var member:members(guild,data)){
+            var disclosed=civic.publicProfile(member.hunterId).orElse(null);
+            if(disclosed==null)continue;
+            roster.add(new SocietyView.GuildMember(safeCardText(disclosed.name(),80),safeCardText(disclosed.rank(),16),
+                    owner&&member.guildGrade!=null?member.guildGrade.name():""));
+        }
+        var offices=org.branches.values().stream().map(b->new SocietyView.GuildOffice(b.country,
+                safeCardText(countries!=null&&b.country<countries.countries().size()?countries.country(b.country).name():"Region "+(b.country+1),128),
+                b.funded,safeCardText(b.outcome,256),owner)).toList();
+        return new SocietyView.GuildPanel(publicLeader(viewer,guild,org,org.leader==null?null:data.getHunterProfile(org.leader)),
+                safeCardText(org.challenger==null?org.outcome:"Leadership vote scheduled for day "+org.resolveChallenge,256),
+                owner,owner?Math.max(0,GuildTreasuryManager.balance(guild,data)):-1,roster,offices);
+    }
+    private static String safeCardText(String value,int max){
+        if(value==null)return "";
+        String text=value.replaceAll("[\\p{Cntrl}§]"," ").strip();
+        return text.substring(0,Math.min(max,text.length()));
+    }
     private static void politics(GuildData guild,Organization org,List<SocietyHunterProfile> members,SocietyHunterProfile incumbent,long cycle){
         if(org.challenger!=null){
             if(cycle<org.resolveChallenge)return;SocietyHunterProfile challenger=find(members,org.challenger);

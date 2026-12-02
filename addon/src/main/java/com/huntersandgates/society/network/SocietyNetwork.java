@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("3");
+        var registrar = event.registrar("4");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -116,6 +116,8 @@ public final class SocietyNetwork {
                 case 5 -> new Dossier(b.readUtf(16),b.readBoolean(),b.readUtf(128),b.readUtf(32),b.readUtf(80),
                         b.readVarLong(),b.readVarLong(),b.readVarLong());
                 case 6 -> readCrisis(b);
+                case 7 -> readBracket(b);
+                case 8 -> readGuild(b);
                 default -> throw new DecoderException("Unknown society card");
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
@@ -135,6 +137,26 @@ public final class SocietyNetwork {
                 b.writeUtf(dossier.license(),32);b.writeUtf(dossier.title(),80);
                 b.writeVarLong(dossier.raids());b.writeVarLong(dossier.rescues());b.writeVarLong(dossier.discoveries());
             }
+            case Bracket bracket -> {
+                b.writeByte(7);b.writeByte(bracket.status().ordinal());b.writeUtf(bracket.cap(),16);b.writeByte(bracket.capacity());
+                b.writeVarInt(bracket.entrants().size());for(String name:bracket.entrants())b.writeUtf(name,64);
+                b.writeVarInt(bracket.bouts().size());
+                for(var bout:bracket.bouts()){
+                    b.writeByte(bout.round());b.writeByte(bout.slot());b.writeUtf(bout.first(),64);b.writeUtf(bout.second(),64);
+                    b.writeByte(bout.winner());b.writeByte(bout.result().ordinal());b.writeBoolean(bout.contested());
+                }
+                b.writeUtf(bracket.champion(),64);
+            }
+            case GuildPanel guild -> {
+                b.writeByte(8);b.writeUtf(guild.leader(),160);b.writeUtf(guild.politics(),256);b.writeBoolean(guild.owner());b.writeLong(guild.treasury());
+                b.writeVarInt(guild.members().size());
+                for(var member:guild.members()){b.writeUtf(member.name(),80);b.writeUtf(member.rank(),16);b.writeUtf(member.grade(),32);}
+                b.writeVarInt(guild.offices().size());
+                for(var office:guild.offices()){
+                    b.writeByte(office.country());b.writeUtf(office.name(),128);b.writeBoolean(office.funded());
+                    b.writeUtf(office.lastRecruitment(),256);b.writeBoolean(office.mayClose());
+                }
+            }
             case Crisis crisis -> {
                 b.writeByte(6);b.writeByte(crisis.phase().ordinal());b.writeByte(crisis.severity());
                 b.writeInt(crisis.originX());b.writeInt(crisis.originZ());b.writeVarInt(crisis.witnessedAreas());
@@ -143,6 +165,24 @@ public final class SocietyNetwork {
                 for(var marker:crisis.markers()){b.writeInt(marker.x());b.writeInt(marker.z());}
             }
         }
+    }
+    private static Bracket readBracket(RegistryFriendlyByteBuf b){
+        var status=BracketStatus.values()[bounded(b.readUnsignedByte(),0,BracketStatus.values().length-1)];
+        String cap=b.readUtf(16);int capacity=bounded(b.readUnsignedByte(),2,32);
+        int entries=bounded(b.readVarInt(),0,capacity);var names=new ArrayList<String>(entries);
+        for(int i=0;i<entries;i++)names.add(b.readUtf(64));
+        int count=bounded(b.readVarInt(),0,31);var bouts=new ArrayList<BracketBout>(count);
+        for(int i=0;i<count;i++)bouts.add(new BracketBout(b.readUnsignedByte(),b.readUnsignedByte(),b.readUtf(64),b.readUtf(64),
+                b.readUnsignedByte(),BoutResult.values()[bounded(b.readUnsignedByte(),0,BoutResult.values().length-1)],b.readBoolean()));
+        return new Bracket(status,cap,capacity,names,bouts,b.readUtf(64));
+    }
+    private static GuildPanel readGuild(RegistryFriendlyByteBuf b){
+        String leader=b.readUtf(160),politics=b.readUtf(256);boolean owner=b.readBoolean();long treasury=b.readLong();
+        int count=bounded(b.readVarInt(),0,50);var members=new ArrayList<GuildMember>(count);
+        for(int i=0;i<count;i++)members.add(new GuildMember(b.readUtf(80),b.readUtf(16),b.readUtf(32)));
+        int officesCount=bounded(b.readVarInt(),0,3);var offices=new ArrayList<GuildOffice>(officesCount);
+        for(int i=0;i<officesCount;i++)offices.add(new GuildOffice(b.readUnsignedByte(),b.readUtf(128),b.readBoolean(),b.readUtf(256),b.readBoolean()));
+        return new GuildPanel(leader,politics,owner,treasury,members,offices);
     }
     private static Crisis readCrisis(RegistryFriendlyByteBuf b){
         var phase=CrisisPhase.values()[bounded(b.readUnsignedByte(),0,CrisisPhase.values().length-1)];

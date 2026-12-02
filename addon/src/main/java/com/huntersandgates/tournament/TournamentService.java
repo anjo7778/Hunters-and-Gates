@@ -635,7 +635,7 @@ public final class TournamentService {
                     "Entrants " + event.entrants().size() + "/" + event.rules().capacity() + " · " + title(event.rules().format().name()) + " · country " + event.rules().country(),
                     "Prize escrow: " + event.prizePool() + " gold · season " + (event.season() + 1),
                     "Venue " + event.arena().x() + ", " + event.arena().y() + ", " + event.arena().z(),
-                    event.champion() == null ? "No champion declared." : "Champion: " + publicName(player.server, event, event.champion())), actions));
+                    event.champion() == null ? "No champion declared." : "Champion: " + publicName(player.server, event, event.champion())), actions).withCard(bracketView(player.server,event)));
             rows.section(Section.ORGANIZER);
             if (event.active() && CountryServer.canEdit(player)) rows.add(row("enroll_" + event.id(), "NPC entry · " + event.name(),
                     List.of("Use /huntertournament enroll " + event.id() + " <Hunter UUID> for a willing local Hunter.",
@@ -654,6 +654,21 @@ public final class TournamentService {
         for (GuildStanding standing : state.guildStandings().stream().limit(20).toList()) rows.add(row("guild_" + standing.guild(), "Guild championship standings",
                 List.of(standing.guild().toString(), standing.wins() + " wins · " + standing.titles() + " titles · " + standing.points() + " points")));
         return rows;
+    }
+    /** Actual native event results, with the same public-name disclosure as the existing bout rows. */
+    static SocietyView.Bracket bracketView(MinecraftServer server,Event event){
+        var names=event.entrants().stream().map(entry->bracketName(server,event,entry.id())).toList();
+        var bouts=event.matches().stream().map(match->new SocietyView.BracketBout(match.round(),match.slot(),
+                bracketName(server,event,match.first()),bracketName(server,event,match.second()),
+                match.winner()==null?0:match.winner().equals(match.first())?1:2,
+                match.resolved()?SocietyView.BoutResult.valueOf(match.outcome().name()):SocietyView.BoutResult.PENDING,match.contested())).toList();
+        return new SocietyView.Bracket(SocietyView.BracketStatus.valueOf(event.status().name()),event.rules().cap().name(),
+                event.rules().capacity(),names,bouts,bracketName(server,event,event.champion()));
+    }
+    private static String bracketName(MinecraftServer server,Event event,UUID id){
+        if(id==null)return "";
+        String value=publicName(server,event,id).replaceAll("[\\p{Cntrl}§]"," ").strip();
+        return value.isEmpty()?"Unnamed Hunter":value.substring(0,Math.min(64,value.length()));
     }
     private static String name(Event event, UUID id) { return id == null ? "Bye" : event.entrant(id).name(); }
     private static String publicName(MinecraftServer server, Event event, UUID id) {

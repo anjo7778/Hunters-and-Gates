@@ -861,6 +861,11 @@ public final class RenderedClientSmoke {
         action("inspect entered tournament record", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
         waitTicks("render enrolled tournament record", 3);
         screenCapture("society_tournaments");
+        action("open actual entrant list for tournament",()->clickSocietyRowAction(NativeTournamentClientProbe.eventId().toString(),"Open bracket"));
+        action("unstarted event does not fabricate bracket results",()->check(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen view
+                &&!view.showingBracket()&&view.displays(NativeTournamentClientProbe.eventId().toString()),"Enrollment should show real entrants, not an invented draw"));
+        screenCapture("society_tournament_entrants");
+        action("return to actual tournament directory",()->clickWidget("Back to directory"));
         action("resize tournaments to desktop layout", () -> {
             mc.options.guiScale().set(1); mc.resizeDisplay();
             check(societyScreen().hasDesktopSidebar(), "Tournament desktop record inspector did not open");
@@ -1088,6 +1093,10 @@ public final class RenderedClientSmoke {
             check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
         else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail)
             check(detail.displays(id)&&!origin.pending(),"Read-only details changed the wrong record or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket)
+            check(bracket.displays(id)&&!origin.pending(),"Bracket opened wrong event or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild)
+            check(guild.displays(id)&&!origin.pending(),"Guild details opened wrong organization or submitted an action");
         else check(mc.screen==origin&&origin.pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
@@ -2058,7 +2067,9 @@ public final class RenderedClientSmoke {
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
-                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2261,6 +2272,12 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_society_details");
                         capture.put("detail",detail.getTitle().getString());capture.put("witness_map",detail.showingMap());
                         capture.put("gui_width",detail.width);capture.put("gui_height",detail.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket){
+                        capture.put("screen","huntersgates_tournament_bracket");capture.put("drawn_bracket",bracket.showingBracket());
+                        capture.put("gui_width",bracket.width);capture.put("gui_height",bracket.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild){
+                        capture.put("screen","huntersgates_guild_management");
+                        capture.put("gui_width",guild.width);capture.put("gui_height",guild.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

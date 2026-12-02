@@ -15,7 +15,7 @@ public final class SocietyView {
     }
     public record Action(String verb, String label, String valueHint) {}
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
-    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis {}
+    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel {}
     public record Plain() implements Card {}
     public record ItemPreview(String itemId,int count,int damage,int maxDamage) implements Card {
         public ItemPreview {
@@ -70,6 +70,79 @@ public final class SocietyView {
                     ||markers.size()!=Math.min(witnessedAreas,MAX_WITNESSED_MARKERS)
                     ||new java.util.HashSet<>(markers).size()!=markers.size())
                 throw new IllegalArgumentException("Invalid public crisis report");
+        }
+    }
+    public enum BracketStatus { ENROLLMENT, RUNNING, FINISHED, CANCELLED }
+    public enum BoutResult { PENDING, KNOCKOUT, SURRENDER, RING_OUT, TIMEOUT, DISQUALIFICATION, BYE }
+    /** Winner is a side (0 none, 1 first, 2 second), not a comparison of possibly anonymous names. */
+    public record BracketBout(int round,int slot,String first,String second,int winner,BoutResult result,boolean contested) {
+        public BracketBout {
+            boundedText(first,64);boundedText(second,64);java.util.Objects.requireNonNull(result);
+            boolean a=!first.isEmpty(),b=!second.isEmpty();
+            if(round<0||round>4||slot<0||slot>=(16>>round)||winner<0||winner>2
+                    ||winner==1&&!a||winner==2&&!b
+                    ||result==BoutResult.PENDING&&(!a||!b||winner!=0||contested)
+                    ||result==BoutResult.BYE&&(a&&b||contested||winner!=(a?1:b?2:0))
+                    ||result!=BoutResult.PENDING&&result!=BoutResult.BYE&&(!a||!b)
+                    ||winner==0&&result!=BoutResult.PENDING&&result!=BoutResult.BYE&&result!=BoutResult.TIMEOUT&&result!=BoutResult.DISQUALIFICATION)
+                throw new IllegalArgumentException("Invalid public bout");
+        }
+        public String winnerName(){return winner==1?first:winner==2?second:"";}
+        public boolean resolved(){return result!=BoutResult.PENDING;}
+    }
+    /** Actual server-created bouts only. Future rounds have no invented entrants or winners. */
+    public record Bracket(BracketStatus status,String cap,int capacity,List<String> entrants,List<BracketBout> bouts,String champion) implements Card {
+        public Bracket {
+            java.util.Objects.requireNonNull(status);boundedText(cap,16);boundedText(champion,64);
+            entrants=List.copyOf(entrants);bouts=List.copyOf(bouts);
+            if(capacity<2||capacity>32||entrants.size()>capacity||bouts.size()>31
+                    ||status==BracketStatus.ENROLLMENT&&!bouts.isEmpty()
+                    ||(status==BracketStatus.RUNNING||status==BracketStatus.FINISHED)&&bouts.isEmpty()
+                    ||status!=BracketStatus.FINISHED&&!champion.isEmpty())throw new IllegalArgumentException("Invalid public bracket");
+            for(String name:entrants){boundedText(name,64);if(name.isEmpty())throw new IllegalArgumentException("Missing entrant name");}
+            if(!bouts.isEmpty()){
+                if(entrants.size()<2)throw new IllegalArgumentException("No bracket participants");
+                int slots=Integer.highestOneBit(entrants.size()-1),rounds=Integer.numberOfTrailingZeros(slots)+1;
+                var indexed=new java.util.HashMap<Integer,BracketBout>();
+                for(var bout:bouts){
+                    if(bout.round()>=rounds||bout.slot()>=(slots>>bout.round())||indexed.putIfAbsent(bout.round()*16+bout.slot(),bout)!=null)
+                        throw new IllegalArgumentException("Duplicate or invalid bracket position");
+                }
+                int last=-1;
+                for(int r=0;r<rounds;r++){
+                    int count=0;for(int i=0;i<(slots>>r);i++)if(indexed.containsKey(r*16+i))count++;
+                    if(count==0){if(r==0)throw new IllegalArgumentException("Missing first round");continue;}
+                    if(r!=last+1||count!=(slots>>r))throw new IllegalArgumentException("Incomplete bracket round");
+                    if(r>0)for(int i=0;i<count;i++){
+                        var a=indexed.get((r-1)*16+i*2);var b=indexed.get((r-1)*16+i*2+1);var next=indexed.get(r*16+i);
+                        if(!a.resolved()||!b.resolved()||!next.first().equals(a.winnerName())||!next.second().equals(b.winnerName()))
+                            throw new IllegalArgumentException("Bracket advancement contradicts recorded result");
+                    }
+                    last=r;
+                }
+                if(status==BracketStatus.FINISHED){
+                    var finalBout=indexed.get((rounds-1)*16);
+                    if(finalBout==null||!finalBout.resolved()||!champion.equals(finalBout.winnerName()))throw new IllegalArgumentException("Invalid final result");
+                }
+            }else if(!champion.isEmpty())throw new IllegalArgumentException("Champion without bracket");
+        }
+        public int rounds(){return bouts.isEmpty()?0:Integer.numberOfTrailingZeros(Integer.highestOneBit(entrants.size()-1))+1;}
+        public int slots(int round){return round<0||round>=rounds()?0:Integer.highestOneBit(entrants.size()-1)>>round;}
+        public BracketBout bout(int round,int slot){return bouts.stream().filter(b->b.round()==round&&b.slot()==slot).findFirst().orElse(null);}
+    }
+    public record GuildMember(String name,String rank,String grade) {
+        public GuildMember {boundedText(name,80);boundedText(rank,16);boundedText(grade,32);}
+    }
+    public record GuildOffice(int country,String name,boolean funded,String lastRecruitment,boolean mayClose) {
+        public GuildOffice {boundedText(name,128);boundedText(lastRecruitment,256);if(country<0||country>31)throw new IllegalArgumentException("Invalid office country");}
+    }
+    /** Treasury and management grades are exclusively projected to the actual native guild owner. */
+    public record GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices) implements Card {
+        public GuildPanel {
+            boundedText(leader,160);boundedText(politics,256);members=List.copyOf(members);offices=List.copyOf(offices);
+            if(members.size()>50||offices.size()>3||(owner?treasury<0:treasury!=-1)
+                    ||!owner&&(members.stream().anyMatch(m->!m.grade().isEmpty())||offices.stream().anyMatch(GuildOffice::mayClose))
+                    ||offices.stream().map(GuildOffice::country).distinct().count()!=offices.size())throw new IllegalArgumentException("Invalid guild view");
         }
     }
     private static void boundedText(String value,int max){

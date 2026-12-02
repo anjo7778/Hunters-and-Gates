@@ -183,6 +183,19 @@ public final class NativeSocietyTournamentGameTests {
                             && match.winner().equals(fixture.profile(0).hunterId)
                             && fixture.event().status() == Status.FINISHED,
                     "Observed native damage, rather than an injected result, resolves the actual bracket");
+            var publicRow=TournamentService.rows(spectator).stream().filter(row->row.id().equals(fixture.eventId.toString())).findFirst().orElseThrow();
+            helper.assertTrue(publicRow.card() instanceof com.huntersandgates.society.network.SocietyView.Bracket view
+                    &&view.status()==com.huntersandgates.society.network.SocietyView.BracketStatus.FINISHED
+                    &&view.bouts().size()==1&&view.bouts().getFirst().winner()==(match.winner().equals(match.first())?1:2)
+                    &&view.bouts().getFirst().contested()&&view.champion().equals(view.bouts().getFirst().winnerName()),
+                    "The public bracket shows the actual physically resolved winning side and result");
+            fixture.services.civic().conceal(fixture.profile(0).hunterId,true);
+            var concealed=TournamentService.rows(spectator).stream().filter(row->row.id().equals(fixture.eventId.toString())).findFirst().orElseThrow();
+            helper.assertTrue(concealed.card() instanceof com.huntersandgates.society.network.SocietyView.Bracket view
+                    &&view.champion().equals("Anonymous Hunter")&&!view.toString().contains(fixture.profile(0).name)
+                    &&view.bouts().getFirst().winner()==(match.winner().equals(match.first())?1:2),
+                    "Concealing the champion redacts its name without erasing the actual bracket winner");
+            fixture.services.civic().conceal(fixture.profile(0).hunterId,false);
             helper.assertTrue(second.isAlive() && second.getHealth() >= 1 && !second.isRemoved()
                             && fixture.profile(1).status == HunterLifeStatus.ACTIVE
                             && fixture.profile(1).injuryDaysRemaining == 0

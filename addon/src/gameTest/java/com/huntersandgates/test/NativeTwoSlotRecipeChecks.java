@@ -8,14 +8,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 
 /** Test all actual serializers with two physical input stacks, not one slot per ingredient. */
 final class NativeTwoSlotRecipeChecks {
     record Stage(String recipe,String output,List<String> inputs,String pattern,int tier,int mana,int time){}
     static final List<Stage> STAGES=List.of(
-        new Stage("huntersgates:forgeworks/argentite_sword","huntersgates:argentite_sword",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot","slrforge:handle_d"),null,2,20,100),
-        new Stage("huntersgates:forgeworks/argentite_dagger","huntersgates:argentite_dagger",List.of("huntersgates:argentite_ingot","slrforge:handle_d"),null,2,12,70),
+        new Stage("huntersgates:forgeworks/shaping/argentite_sword_blade","huntersgates:argentite_sword_blade",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot"),"slrforge:sword_blade_pattern",2,50,50),
+        new Stage("huntersgates:forgeworks/argentite_sword","huntersgates:argentite_sword",List.of("huntersgates:argentite_sword_blade","slrforge:handle_d"),null,2,50,50),
+        new Stage("huntersgates:forgeworks/shaping/argentite_dagger_blade","huntersgates:argentite_dagger_blade",List.of("huntersgates:argentite_ingot"),"slrforge:dagger_blade_pattern",2,35,35),
+        new Stage("huntersgates:forgeworks/argentite_dagger","huntersgates:argentite_dagger",List.of("huntersgates:argentite_dagger_blade","slrforge:handle_d"),null,2,35,35),
         new Stage("huntersgates:forgeworks/mithril_sword","huntersgates:mithril_sword",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","slrforge:handle_c"),null,3,160,160),
         new Stage("huntersgates:forgeworks/adamantite_greatsword","huntersgates:adamantite_greatsword",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","slrforge:handle_b"),null,4,320,320),
         new Stage("huntersgates:forgeworks/preparation/orichalcum_runeblade_core","huntersgates:orichalcum_runeblade_core",List.of("slrforge:handle_a","huntersgates:resonance_crystal"),null,5,320,320),
@@ -112,6 +116,15 @@ final class NativeTwoSlotRecipeChecks {
             var pattern=stage.pattern()==null?ItemStack.EMPTY:stack(helper,stage.pattern());
             var input=(RecipeInput)ctor.newInstance(inputs,pattern);
             helper.assertTrue(recipe.matches(input,helper.getLevel()),"Native two physical stacks match: "+stage.recipe());
+            // The donor selects the first matching recipe, not the most specific.
+            // Require an unambiguous candidate across its real cache, including donor recipes.
+            var cache=(List<?>)Class.forName("net.slrforge.util.StationRecipes")
+                .getMethod("of",Level.class,RecipeType.class).invoke(null,helper.getLevel(),recipe.getType());
+            var matching=new ArrayList<Object>();
+            for(var candidate:cache)if(((Recipe<RecipeInput>)candidate).matches(input,helper.getLevel()))matching.add(candidate);
+            helper.assertTrue(matching.size()==1&&matching.getFirst()==recipe,
+                "Exactly one physical native recipe matches "+stage.recipe()+": "+matching.stream()
+                    .map(candidate->((Recipe<?>)candidate).getResultItem(helper.getLevel().registryAccess()).toString()).toList());
             helper.assertTrue(ItemStack.matches(recipe.assemble(input,helper.getLevel().registryAccess()),stack(helper,stage.output())),
                 "Native exact single output");
             for(int i=0;i<2;i++)if(!inputs.get(i).isEmpty()){

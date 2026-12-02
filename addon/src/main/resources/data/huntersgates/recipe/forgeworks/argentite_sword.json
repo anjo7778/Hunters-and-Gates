@@ -12,18 +12,15 @@
   "type": "slrforge:assembly",
   "ingredients": [
     {
-      "item": "huntersgates:argentite_ingot"
-    },
-    {
-      "item": "huntersgates:argentite_ingot"
+      "item": "huntersgates:argentite_sword_blade"
     },
     {
       "item": "slrforge:handle_d"
     }
   ],
   "tier": 2,
-  "mana": 20,
-  "time": 100,
+  "mana": 50,
+  "time": 50,
   "result": {
     "id": "huntersgates:argentite_sword",
     "count": 1

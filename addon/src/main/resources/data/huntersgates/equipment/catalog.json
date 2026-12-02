@@ -261,18 +261,20 @@
         "requires_mod": "slrforge",
         "native_handle": "slrforge:handle_d",
         "tier": 2,
-        "mana": 20,
+        "mana": 100,
         "time_ticks": 100,
         "metal_count": 2,
         "metal": "huntersgates:argentite_ingot",
         "catalysts": [],
         "station": "slrforge:mana_anvil",
-        "preparation": [],
+        "preparation": [
+          "huntersgates:forgeworks/shaping/argentite_sword_blade"
+        ],
         "assembly_inputs": [
-          "huntersgates:argentite_ingot",
-          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_sword_blade",
           "slrforge:handle_d"
-        ]
+        ],
+        "pattern": "slrforge:sword_blade_pattern"
       }
     },
     {
@@ -298,17 +300,20 @@
         "requires_mod": "slrforge",
         "native_handle": "slrforge:handle_d",
         "tier": 2,
-        "mana": 12,
+        "mana": 70,
         "time_ticks": 70,
         "metal_count": 1,
         "metal": "huntersgates:argentite_ingot",
         "catalysts": [],
         "station": "slrforge:mana_anvil",
-        "preparation": [],
+        "preparation": [
+          "huntersgates:forgeworks/shaping/argentite_dagger_blade"
+        ],
         "assembly_inputs": [
-          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_dagger_blade",
           "slrforge:handle_d"
-        ]
+        ],
+        "pattern": "slrforge:dagger_blade_pattern"
       }
     },
     {
@@ -1822,6 +1827,49 @@
         "mana": 160,
         "time_ticks": 160
       }
+    },
+    {
+      "id": "huntersgates:argentite_sword_blade",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/argentite_sword_blade",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot"
+        ],
+        "pattern": "slrforge:sword_blade_pattern",
+        "tier": 2,
+        "mana": 50,
+        "time_ticks": 50
+      }
+    },
+    {
+      "id": "huntersgates:argentite_dagger_blade",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/argentite_dagger_blade",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:argentite_ingot"
+        ],
+        "pattern": "slrforge:dagger_blade_pattern",
+        "tier": 2,
+        "mana": 35,
+        "time_ticks": 35
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -1980,29 +2028,51 @@
     "pattern_is_separate": true,
     "recipes": [
       {
+        "recipe": "huntersgates:forgeworks/shaping/argentite_sword_blade",
+        "output": "huntersgates:argentite_sword_blade",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot"
+        ],
+        "pattern": "slrforge:sword_blade_pattern",
+        "tier": 2,
+        "mana": 50,
+        "time_ticks": 50
+      },
+      {
         "recipe": "huntersgates:forgeworks/argentite_sword",
         "output": "huntersgates:argentite_sword",
         "inputs": [
-          "huntersgates:argentite_ingot",
-          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_sword_blade",
           "slrforge:handle_d"
         ],
         "pattern": null,
         "tier": 2,
-        "mana": 20,
-        "time_ticks": 100
+        "mana": 50,
+        "time_ticks": 50
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/argentite_dagger_blade",
+        "output": "huntersgates:argentite_dagger_blade",
+        "inputs": [
+          "huntersgates:argentite_ingot"
+        ],
+        "pattern": "slrforge:dagger_blade_pattern",
+        "tier": 2,
+        "mana": 35,
+        "time_ticks": 35
       },
       {
         "recipe": "huntersgates:forgeworks/argentite_dagger",
         "output": "huntersgates:argentite_dagger",
         "inputs": [
-          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_dagger_blade",
           "slrforge:handle_d"
         ],
         "pattern": null,
         "tier": 2,
-        "mana": 12,
-        "time_ticks": 70
+        "mana": 35,
+        "time_ticks": 35
       },
       {
         "recipe": "huntersgates:forgeworks/mithril_sword",
@@ -2660,9 +2730,10 @@
           "huntersgates:argentite_ingot",
           "slrforge:handle_d"
         ],
-        "mana": 20,
+        "mana": 100,
         "time_ticks": 100,
         "stages": [
+          "huntersgates:forgeworks/shaping/argentite_sword_blade",
           "huntersgates:forgeworks/argentite_sword"
         ]
       },
@@ -2674,9 +2745,10 @@
           "huntersgates:argentite_ingot",
           "slrforge:handle_d"
         ],
-        "mana": 12,
+        "mana": 70,
         "time_ticks": 70,
         "stages": [
+          "huntersgates:forgeworks/shaping/argentite_dagger_blade",
           "huntersgates:forgeworks/argentite_dagger"
         ]
       },

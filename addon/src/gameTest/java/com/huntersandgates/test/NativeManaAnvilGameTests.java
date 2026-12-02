@@ -31,7 +31,10 @@ import static com.huntersandgates.test.NativeForgePowerGameTests.*;
 @PrefixGameTestTemplate(false)
 public final class NativeManaAnvilGameTests {
     private static final List<String> RECIPE_ORDER=List.of(
+        "huntersgates:forgeworks/shaping/argentite_sword_blade",
         "huntersgates:forgeworks/argentite_sword",
+        "huntersgates:forgeworks/shaping/argentite_dagger_blade",
+        "huntersgates:forgeworks/argentite_dagger",
         "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
         "huntersgates:forgeworks/preparation/runefrost_lining",
         "huntersgates:forgeworks/runefrost_chestplate");
@@ -249,7 +252,7 @@ public final class NativeManaAnvilGameTests {
         if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
         var stages=RECIPE_ORDER.stream().map(id->NativeTwoSlotRecipeChecks.STAGES.stream()
             .filter(s->s.recipe().equals(id)).findFirst().orElseThrow()).toList();
-        runRoute(helper,stages,Set.of("huntersgates:argentite_sword","huntersgates:runefrost_chestplate"));
+        runRoute(helper,stages,Set.of("huntersgates:argentite_sword","huntersgates:argentite_dagger","huntersgates:runefrost_chestplate"));
     }
 
     // Controls intentionally keep the original addon test mandatory. They

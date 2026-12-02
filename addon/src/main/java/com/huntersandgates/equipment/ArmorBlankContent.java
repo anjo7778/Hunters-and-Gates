@@ -22,7 +22,7 @@ public final class ArmorBlankContent {
         for(String metal:List.of("mithril","adamantite","orichalcum"))
             for(String slot:List.of("helmet","chestplate","leggings","boots"))
                 result.add(ITEMS.register(metal+"_"+slot+"_blank",()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON))));
-        for(String component:List.of("orichalcum_runeblade_core","aetherium_blade_focus","aetherium_blade_core","abyssium_reaver_focus","abyssium_reaver_core","astralite_edge_focus","astralite_edge_core","runefrost_lining","runeblaze_lining","adamantite_guardian_lining","orichalcum_arcanist_lining","resonant_a_core","dragon_scale_matrix"))
+        for(String component:List.of("argentite_sword_blade","argentite_dagger_blade","orichalcum_runeblade_core","aetherium_blade_focus","aetherium_blade_core","abyssium_reaver_focus","abyssium_reaver_core","astralite_edge_focus","astralite_edge_core","runefrost_lining","runeblaze_lining","adamantite_guardian_lining","orichalcum_arcanist_lining","resonant_a_core","dragon_scale_matrix"))
             result.add(ITEMS.register(component,()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON))));
         return List.copyOf(result);
     }

@@ -202,3 +202,32 @@ branch remain unchanged.
   SHA-256 values. Full addon build/gameplay and optional-mod integration have
   not been executed here: the local runner cannot resolve github.com and the
   previous branch head had no reported Actions run. No activation or merge.
+
+## Seventh development batch: local public emergency alerts and security information
+
+- Reuses the existing detected Gate-break disaster ledger; does not create or
+  resolve any incident, add hidden colony information, or change the city relay.
+  A public alert is eligible only while a detected incident has actual tracked
+  threats and is not in reclamation/recovery/resolved. The origin and occupied,
+  previously witnessed territories are the only alert areas.
+- Delivers one text advisory and a native bell placeholder to each eligible
+  nearby player, including arrivals after the original breach, within the
+  previous 512-block advisory radius. Session receipts prevent repeating the
+  same incident/phase/episode, including movement between witnessed areas.
+  Escalations and renewed episodes can warn again. The receipt map is bounded by
+  the existing incident cap and online Overworld players and is pruned; no new
+  persisted simulation state, sound assets or chunk tickets. A custom physical
+  siren system and rendered/audio acceptance remain pending.
+- A publicly registered police officer, soldier, or actually assigned
+  Association emergency responder can relay local public emergency information
+  through the existing nearby professional interaction. Checks current native
+  body, duty, residence, distance, availability, concealment and existing public
+  report. No known local incident gives an explicit uncertain answer, not a
+  false all-clear. No weapons, tactical AI, patrol movement, invented dispatch
+  or evacuation acknowledgements are added in this batch.
+- Adds regression tests for hidden/cleared incidents, range, late arrivals,
+  duplicate receipts, changed phases/episodes, witnessed areas and current
+  security job eligibility. Both previously committed PNGs were independently
+  decoded and SHA-256 checked again locally, together with scanner JSON hashes.
+  Full addon compilation, CI and actual native sound/gameplay tests remain
+  pending. No active pack, other branches or food changes.

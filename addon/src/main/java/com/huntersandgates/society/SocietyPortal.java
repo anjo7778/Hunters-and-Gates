@@ -340,6 +340,7 @@ public final class SocietyPortal {
                     switch (com.huntersandgates.immersion.ProfessionDutyService.publicDuty(state, profile.hunterId)) {
                         case GATE_INSPECTION -> actions.add(action("profession_duty", "Ask Gate assessment", "Meet this inspector near a visible local Gate."));
                         case PUBLIC_NEWS -> actions.add(action("profession_duty", "Ask local news", "Meet this reporter to hear an existing verified local headline."));
+                        case SECURITY_ADVISORY -> actions.add(action("profession_duty", "Ask safety advisory", "Meet this available officer, soldier or Association responder for current local public emergency information."));
                         default -> {}
                     }
                     if (edit && publicLife != null && publicLife.active() && !profile.canonical) {

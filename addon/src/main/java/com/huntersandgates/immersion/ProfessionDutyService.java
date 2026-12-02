@@ -1,6 +1,8 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.monster.GateEmergencyAdvisory;
+import com.huntersandgates.monster.MonsterSocietyServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
@@ -20,7 +22,7 @@ import net.solocraft.entity.HunterEntity;
 
 /** Native Society only. No second staff roster, economy, job scheduler or Gate lifecycle. */
 public final class ProfessionDutyService {
-    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS }
+    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY }
     public record Result(boolean ok, String message) {}
     private ProfessionDutyService() {}
 
@@ -33,6 +35,10 @@ public final class ProfessionDutyService {
         if (p.career() == LifeState.Career.ASSOCIATION
                 && services.civic().publicStaffDepartment(id) == CivicState.Department.GATES)
             return Duty.GATE_INSPECTION;
+        if (p.career() == LifeState.Career.POLICE_OFFICER || p.career() == LifeState.Career.SOLDIER
+                || p.career() == LifeState.Career.ASSOCIATION
+                    && services.civic().publicStaffDepartment(id) == CivicState.Department.EMERGENCY_RESPONSE)
+            return Duty.SECURITY_ADVISORY;
         return p.career() == LifeState.Career.REPORTER ? Duty.PUBLIC_NEWS : Duty.NONE;
     }
 
@@ -99,6 +105,14 @@ public final class ProfessionDutyService {
             var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), registration.country());
             if (reading == null) return no("The inspector has no visible, measurable Gate nearby.");
             message = reading.reading() + " This is a provisional assessment, not entry permission.";
+        } else if (duty == Duty.SECURITY_ADVISORY) {
+            var saved = MonsterSocietyServer.existingData(server);
+            if (saved == null) return no("The emergency advisory records are unavailable.");
+            var report = GateEmergencyAdvisory.nearest(GateEmergencyAdvisory.activeReports(saved.state()),
+                    body.getX(),body.getZ(),GateEmergencyAdvisory.RADIUS);
+            if (report.isEmpty()) return new Result(true,
+                    "No active emergency advisory is recorded nearby. That does not establish that the area is safe.");
+            message = report.get().message() + " Conventional weapons do not defeat magical beasts.";
         } else {
             message = verifiedLocalHeadline(services.civic(), registration.country(), cycle);
             if (message == null) return no("The reporter has no verified local news yet.");

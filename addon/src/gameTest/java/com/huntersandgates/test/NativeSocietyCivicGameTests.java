@@ -76,6 +76,33 @@ public final class NativeSocietyCivicGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void securityAdvisoriesRequireTheExistingPublicProfession(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var officer = f.hunter("Local security officer", 10, false);
+            var services = SocietyServices.state(f.server);
+            var no = com.huntersandgates.immersion.ProfessionDutyService.Duty.NONE;
+            var yes = com.huntersandgates.immersion.ProfessionDutyService.Duty.SECURITY_ADVISORY;
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==no,
+                    "An ordinary independent Hunter has no extra security authority");
+            for (var career : List.of(LifeState.Career.POLICE_OFFICER,LifeState.Career.SOLDIER,LifeState.Career.ASSOCIATION)) {
+                helper.assertTrue(LifeService.changeCareer(f.server,officer.hunterId,career),"Existing identity changes job");
+                if (career==LifeState.Career.ASSOCIATION)
+                    helper.assertTrue(f.state.assignStaff(0,CivicState.Department.EMERGENCY_RESPONSE,officer.hunterId),"Actual response office");
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==yes,
+                        "Publicly recorded eligible role can provide safety information");
+            }
+            f.state.removeStaff(officer.hunterId);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==no,
+                    "Unassigned staff do not claim response authority");
+            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.POLICE_OFFICER);
+            f.state.conceal(officer.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,officer.hunterId)==no,
+                    "Concealed identity is not exposed as a public security worker");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void professionNewsUsesOnlyVerifiedLocalRecordsAndCurrentPublicIdentity(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var reporter = f.hunter("Local reporter", 10, false);

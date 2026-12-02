@@ -23,16 +23,19 @@ public final class ArtifactClientKeys {
         InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,CATEGORY);
     private static final KeyMapping AEGIS=new KeyMapping("key.huntersgates.artifact.aegis",
         InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,CATEGORY);
+    private static final KeyMapping PHANTOM=new KeyMapping("key.huntersgates.artifact.phantom",
+        InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,CATEGORY);
     @SubscribeEvent public static void register(RegisterKeyMappingsEvent event){
         if(!ModList.get().isLoaded("curios"))return;
-        event.register(GUARDIAN);event.register(REGENERATION);event.register(AEGIS);
+        event.register(GUARDIAN);event.register(REGENERATION);event.register(AEGIS);event.register(PHANTOM);
         NeoForge.EVENT_BUS.addListener(ArtifactClientKeys::tick);
     }
     private static void tick(ClientTickEvent.Post event){
-        boolean guard=false,heal=false,aegis=false;
+        boolean guard=false,heal=false,aegis=false,phantom=false;
         while(GUARDIAN.consumeClick())guard=true;
         while(REGENERATION.consumeClick())heal=true;
         while(AEGIS.consumeClick())aegis=true;
+        while(PHANTOM.consumeClick())phantom=true;
         var mc=Minecraft.getInstance();
         if(mc.screen!=null||mc.player==null||mc.getConnection()==null)return;
         // At most one native command per tick; no client item ID, quantity,
@@ -40,6 +43,7 @@ public final class ArtifactClientKeys {
         if(guard)mc.getConnection().sendCommand("hgartifact guardian");
         else if(heal)mc.getConnection().sendCommand("hgartifact regeneration");
         else if(aegis)mc.getConnection().sendCommand("hgartifact aegis");
+        else if(phantom)mc.getConnection().sendCommand("hgartifact phantom");
     }
     private ArtifactClientKeys(){}
 }

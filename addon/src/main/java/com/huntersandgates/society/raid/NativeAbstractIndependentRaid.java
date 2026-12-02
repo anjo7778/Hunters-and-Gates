@@ -22,6 +22,8 @@ public final class NativeAbstractIndependentRaid {
     private static final class Scope {
         final ServerLevel level;
         final Set<Entity> candidates=Collections.newSetFromMap(new IdentityHashMap<>());
+        final Set<Entity> invalidated=Collections.newSetFromMap(new IdentityHashMap<>());
+        boolean invalid;
         Scope(ServerLevel level){this.level=level;}
     }
     private record Occupation(CompoundTag token,List<AbstractRaidPressure.Member> members,int rank,long due) {}
@@ -29,28 +31,32 @@ public final class NativeAbstractIndependentRaid {
 
     /** Record only the gate candidates actually checked by this native invocation. */
     public static boolean begin(ServerLevel level,HunterSocietySavedData data){
-        if(level==null||SCOPE.get()!=null||!NativeTacticalReadiness.enabled(level.getServer(),data))return false;
+        var existing=SCOPE.get();
+        if(existing!=null){existing.invalid=true;existing.candidates.clear();return false;}
+        if(level==null||!NativeTacticalReadiness.enabled(level.getServer(),data))return false;
         SCOPE.set(new Scope(level));return true;
     }
 
     public static void eligible(Entity gate,boolean observed){
         var scope=SCOPE.get();
-        if(scope==null||gate==null||gate.level()!=scope.level||gate.isRemoved()
+        if(scope==null||scope.invalid||gate==null||gate.level()!=scope.level||gate.isRemoved()||scope.invalidated.contains(gate)
                 ||observed||IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
-                ||scope.candidates.size()>=MAX_CANDIDATES)return;
+                ||scope.candidates.size()+scope.invalidated.size()>=MAX_CANDIDATES)return;
         scope.candidates.add(gate);
     }
 
     public static List<Entity> candidates(){
-        var scope=SCOPE.get();return scope==null?List.of():List.copyOf(scope.candidates);
+        var scope=SCOPE.get();return scope==null||scope.invalid?List.of():List.copyOf(scope.candidates);
     }
 
     public static void end(){SCOPE.remove();}
 
     /** Called only after the native advance pass returns and actually owns a new live raid. */
     public static void started(ServerLevel level,Entity gate,HunterSocietySavedData data,boolean observed){
-        if(gate==null||!IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return;
-        clear(gate);
+        var scope=SCOPE.get();
+        if(scope==null||scope.invalid||scope.level!=level||gate==null||!scope.candidates.remove(gate)
+                ||!IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return;
+        gate.getPersistentData().remove(TOKEN);
         if(observed)return;
         var current=capture(level,gate,data);
         if(current!=null)gate.getPersistentData().put(TOKEN,current.token());
@@ -60,7 +66,8 @@ public final class NativeAbstractIndependentRaid {
 
     public static void clear(Entity gate){
         if(gate==null||!(gate.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
-        var scope=SCOPE.get();if(scope!=null)scope.candidates.remove(gate);
+        var scope=SCOPE.get();
+        if(scope!=null&&scope.candidates.remove(gate))scope.invalidated.add(gate);
         gate.getPersistentData().remove(TOKEN);
     }
 

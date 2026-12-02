@@ -14,8 +14,14 @@ real change to the allowed test wait and must not be described as preserving
 that fixed deadline. It changes only test observation and independent evidence
 validation; ordinary gameplay does not use these test source sets.
 
-**Status:** isolated proposal under compilation and independent review. It has
-not been applied to the canonical acceptance gate. This document does not grant
+**Status:** independently reviewed isolated proposal, awaiting the explicit
+deadline exception requested from the user. Source
+`cb068b6e6beec7178f125643fe75ea2dfc86d3fd` passes 385 Java tests, fresh client
+compilation, all five watchdog child-JVM checks, and all 320 Python tests.
+The original successful coastal artifact also passes the proposed verifier.
+[Original validation reports](evidence/phase4-rail-wait-proposal-cb068b6/validation.json)
+retain the exact source, hashes and earlier validation mistakes. The observer
+has not been applied to canonical acceptance. This document does not grant
 acceptance or imply that the remaining rendered journeys have passed.
 
 ## Evidence supporting the proposal

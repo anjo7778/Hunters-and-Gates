@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.test.NativeTimetableBound;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -197,7 +198,7 @@ public final class RenderedModernTransitJourneys {
                     &&ride.legs.stream().anyMatch(l->l.countries.contains(ride.destination.countryId())),"Passenger did not physically enter both countries");
             if(ride.filter.equals("FLIGHT")||ride.charter)require(ride.legs.getFirst().maxAltitude>320,"Native aircraft never reached its clear cruise altitude");
             ride.saved=trip;ride.endTick=p.serverLevel().getGameTime();inJourney=false;completed.add(ride);h.receipt(ride.name+"_journey",receipt(ride));
-            if(ride.filter.equals("FERRY"))h.nativeWaitEvidence(ride.name,Map.of());
+            if(boundedNativeWait(ride))h.nativeWaitEvidence(ride.name,Map.of());
         });
         h.action("restore normal camera after "+ride.name,()->{stopWalking();mc.options.hideGui=false;mc.options.setCameraType(CameraType.FIRST_PERSON);});
     }
@@ -207,7 +208,7 @@ public final class RenderedModernTransitJourneys {
         h.serverAwait("wait for the paid "+name+" departure",p->{var trip=TransportService.trip(p.server,ride.ticket);return trip!=null&&trip.leg()==index&&TransportService.clock(p.server)>=trip.departureCycle();});
         String boardingStep="walk through the actual native open doors for "+name;
         java.util.function.BooleanSupplier board=()->{var leg=ride.legs.get(index);leg.boardingStep=boardingStep;return walkIntoVehicle(ride,leg);};
-        if(ride.filter.equals("FERRY"))h.nativeWaitFor(boardingStep,board);
+        if(boundedNativeWait(ride))h.nativeWaitFor(boardingStep,board);
         else h.waitFor(boardingStep,board);
         h.serverAwait("verify authenticated native boarding for "+name,p->{
             var leg=ride.legs.get(index);var trip=TransportService.trip(p.server,ride.ticket);var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
@@ -293,7 +294,7 @@ public final class RenderedModernTransitJourneys {
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         if(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))observeRailBoarding(ride,leg);
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
-        boolean bounded=ride.filter.equals("FERRY");
+        boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
             stopWalking();
@@ -375,8 +376,8 @@ public final class RenderedModernTransitJourneys {
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
         return false;
     }
-    /** Diagnostic only: keeps the existing rail watchdog and every original
-     * fare/door/boarding assertion. No clock, timetable, admission or vehicle
+    /** Diagnostic only: the separate native_wait receipt governs boarding.
+     * Every original fare/door/boarding assertion remains. No clock, timetable, admission or vehicle
      * operation is invoked by this bounded server-thread observation. */
     private void observeRailBoarding(Ride ride,Leg leg){
         if(leg.railPending!=null&&leg.railPending.isDone()){
@@ -398,8 +399,9 @@ public final class RenderedModernTransitJourneys {
             try{serialized=new com.google.gson.Gson().toJson(safe);}
             catch(RuntimeException invalid){safe=Map.of("sample",leg.railSamples,"observation_error","Native rail diagnostic contains non-finite data","error_class",invalid.getClass().getName());serialized=new com.google.gson.Gson().toJson(safe);}
             if(leg.railHistory.size()==8)leg.railHistory.removeFirst();leg.railHistory.addLast(safe);
-            var receipt=Map.<String,Object>of("policy","read_only_native_rail_boarding_v1","watchdog_unchanged",true,
+            var receipt=Map.<String,Object>of("policy","read_only_native_rail_boarding_v2","watchdog_unchanged",false,
                     "native_transport_mode","TRAIN","computed_timetable_deadline_is_diagnostic_only",true,
+                    "boarding_wait_policy",NativeTimetableBound.TRAIN_POLICY,
                     "maximum_samples",25,"history_limit",8,"entry",leg.railEntry,"history",List.copyOf(leg.railHistory));
             h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding",receipt);
             LOG.info("Native rail boarding diagnostic {} {}",ride.name,serialized);
@@ -420,9 +422,9 @@ public final class RenderedModernTransitJourneys {
             long entryTick=((Number)reading.entry().get("entry_server_tick")).longValue();
             long elapsed=reading.nativeMillis()-reading.bound().entryMillis();
             require(elapsed>=0&&elapsed%50==0&&Math.abs(elapsed-Math.multiplyExact(reading.serverTick()-entryTick,50))<=50,
-                    "Native ferry clock is not the actual50ms server-tick simulation");
-            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),"Native ferry observation moved backwards");
-            require(leg.nativeProgress.size()<4096,"Native ferry wait observation bound exceeded");
+                    "Native surface clock is not the actual 50ms server-tick simulation");
+            if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),"Native surface observation moved backwards");
+            require(leg.nativeProgress.size()<4096,"Native surface wait observation bound exceeded");
             if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();
             leg.nativeProgress.add(Map.of("server_tick",reading.serverTick(),"native_millis",reading.nativeMillis(),
                     "wall_elapsed_millis",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L,"riding_native_vehicle",reading.ridingVehicle()));
@@ -441,16 +443,21 @@ public final class RenderedModernTransitJourneys {
         if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;
         long now=System.nanoTime();
         if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=2_000_000_000L)){
-            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Native ferry wait lost its actual server/player");
+            var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Native surface wait lost its actual server/player");
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
             leg.nativePending=server.submit(()->{
-                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native ferry passenger left during wait");
-                if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
+                var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
+                if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,
+                        ride.filter.equals("FERRY")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);
                 return leg.nativeObserver.read(player,requested);
             });
         }
         return leg.nativeReading!=null;
     }
+    /** Test-only proposal: scheduled TRAIN/BOAT waits use the frozen native
+     * deadline and the existing 240s guard without native-clock advance.
+     * This permits a progressing scheduled wait to exceed 240s wall time. */
+    private static boolean boundedNativeWait(Ride ride){return ride.filter.equals("FERRY")||ride.filter.equals("RAIL")||ride.filter.equals("METRO");}
     private void stopWalking(){mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);}
     private boolean nativeScene(Leg leg){return mc.player!=null&&mc.level!=null&&mc.screen==null&&leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)
             &&MinecraftClientData.getInstance().vehicles.stream().anyMatch(v->v.getId()==leg.vehicle);}
@@ -613,6 +620,10 @@ public final class RenderedModernTransitJourneys {
         result.put("legs",ride.legs.stream().map(l->{Map<String,Object> values=new LinkedHashMap<>();values.put("mode",l.route.mode().name());values.put("origin",l.origin.id());values.put("destination",l.destination.id());
             values.put("native_vehicle",Long.toString(l.vehicle));values.put("native_model",l.nativeModel);values.put("door",l.door);values.put("alighting",l.alighting);values.put("start_tick",l.startTick);values.put("arrival_tick",l.endTick);
             if(!l.nativeWait.isEmpty())values.put("native_wait",l.nativeWait);
+            if(ride.filter.equals("RAIL")||ride.filter.equals("METRO")){
+                values.put("origin_platform",Long.toString(l.originPlatform));values.put("destination_platform",Long.toString(l.destinationPlatform));
+                values.put("native_route",Long.toString(l.nativeRoute));
+            }
             if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);

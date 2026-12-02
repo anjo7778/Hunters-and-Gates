@@ -13,6 +13,31 @@ def identity(index):
     return str(UUID(int=index))
 
 
+def rail_wait(boarding=200, elapsed=1000, origin="11", destination="12"):
+    """Synthetic validator input only; never used as native runtime evidence."""
+    entry_tick, entry = boarding - elapsed // 50, 1_000_000
+    schedule = {"siding": "10", "vehicle": "123", "depot": "20", "circuit_millis": 400_000,
+        "repeat_millis": 600_000, "departures": [0], "maximum_gap_millis": 600_000,
+        "active_at_entry": True, "serves_itinerary": True, "manual": False, "max_vehicles": 1,
+        "repeat_infinitely": False, "use_real_time": False, "path_sections": 12,
+        "routes": [{"route": "71", "platforms": [origin, destination, origin]}]}
+    final = deepcopy(schedule); final["active_at_capture"] = final.pop("active_at_entry")
+    offsets = [*range(0, elapsed, 120_000), elapsed]
+    return {"schema": 1, "policy": "finite_native_train_rotation_v1", "native_transport_mode": "TRAIN",
+        "quantum_millis": 50, "stop_grace_millis": 10_000, "stall_wall_limit_millis": 240_000,
+        "fixture_total_limit_millis": 2_700_000, "origin_platform": origin, "destination_platform": destination,
+        "native_route": "71", "entry_server_tick": entry_tick, "entry_native_millis": entry,
+        "component_section_count": 32, "schedules": [schedule], "final_schedules": [final],
+        "rotation_millis": 1_010_050, "residual_millis": 410_050, "budget_millis": 1_420_100,
+        "budget_ticks": 28_402, "deadline_native_millis": entry + 1_420_100,
+        "entry_fleet": [{"vehicle": "123", "siding": "10", "on_route": True, "head": [10, 72, 20],
+            "current_platform": origin, "next_platform": destination, "current_route": "71", "next_route": "71", "door_multiplier": -1}],
+        "progress": [{"server_tick": entry_tick + offset // 50, "native_millis": entry + offset,
+            "wall_elapsed_millis": offset, "riding_native_vehicle": "123" if offset == elapsed else ""}
+            for offset in offsets], "schedule_revalidations": len(offsets), "boarded_native_vehicle": "123",
+        "boarded_server_tick": boarding, "boarded_native_millis": entry + elapsed}
+
+
 def synthetic():
     journeys = {}
     for index, (name, mode) in enumerate((("bus", "BUS"), ("border_taxi", "TAXI")), 1):
@@ -70,6 +95,11 @@ def synthetic():
                          "native_door_box": [0, 0, 0, 1, 2, 1], "world_target": [0, 72, 0]},
                 "samples": [{"tick": start, "position": [0, 72, 0], "native_vehicle": "123", "arrived": False},
                             {"tick": end, "position": [100, 72, 0], "native_vehicle": "123", "arrived": True}]})
+            if mode in ("INTERNATIONAL_RAIL", "METRO"):
+                platforms = ("12", "11") if name == "return_train" else (str(21 + leg_index), str(22 + leg_index)) if mode == "METRO" else ("11", "12")
+                legs[-1].update(origin_platform=platforms[0], destination_platform=platforms[1], native_route="71",
+                    native_wait=rail_wait(start, origin=platforms[0], destination=platforms[1]),
+                    alighting={"native_vehicle": "123", "destination_platform": platforms[1]})
         journeys[name + "_journey"] = {"ticket": ticket, "origin": origin, "destination": destination,
             "paid": 100, "gold_before": 800000, "gold_after": 799900, "start_tick": 100, "arrival_tick": 1000,
             "route_preload_requests": 0, "endpoint_chunk_requests": 10, "legs": legs,
@@ -117,6 +147,21 @@ def synthetic():
 
 
 class ModernJourneyGateTests(unittest.TestCase):
+    def test_every_paid_rail_leg_requires_its_bound_train_wait(self):
+        changes = [lambda leg: leg.pop("native_wait"),
+            lambda leg: leg["native_wait"].pop("native_transport_mode"),
+            lambda leg: leg["native_wait"].update(native_transport_mode="BOAT"),
+            lambda leg: leg["native_wait"].update(policy="finite_native_ferry_rotation_v1"),
+            lambda leg: leg.update(origin_platform="99"),
+            lambda leg: leg.update(destination_platform="99"),
+            lambda leg: leg.update(native_route="99")]
+        for name in ("international_train", "return_train", "metro_transfer"):
+            for index in range(gate.NATIVE[name][1]):
+                for change in changes:
+                    with self.subTest(journey=name, leg=index, change=change):
+                        result = synthetic(); change(result["journeys"][name + "_journey"]["legs"][index])
+                        with self.assertRaises(ValueError): gate.validate_journeys(result)
+
     def test_synthetic_metadata_only_exercises_contract(self):
         result = gate.validate_journeys(synthetic())
         self.assertEqual(result["passenger_journeys"], 7)
@@ -208,6 +253,79 @@ class ModernJourneyGateTests(unittest.TestCase):
             with self.subTest(change=change):
                 result=synthetic();change(result["journeys"])
                 with self.assertRaises(ValueError):gate.validate_journeys(result)
+
+
+class NativeTrainWaitContractTests(unittest.TestCase):
+    """Synthetic negative controls only; the real rotation proof is separate."""
+
+    @staticmethod
+    def validate(wait, mode="INTERNATIONAL_RAIL", boarding=200):
+        leg = {"mode": mode, "native_vehicle": "123", "start_tick": boarding,
+            "origin_platform": "11", "destination_platform": "12", "native_route": "71",
+            "alighting": {"native_vehicle": "123", "destination_platform": "12"}}
+        return gate.verify_native_timetable.validate(wait, leg, 0, {"123"}, expected_mode="TRAIN")
+
+    def test_train_and_metro_use_the_same_finite_mode_bound(self):
+        for mode in ("INTERNATIONAL_RAIL", "METRO"):
+            with self.subTest(mode=mode):
+                self.assertEqual(self.validate(rail_wait(), mode)["budget_millis"], 1_420_100)
+
+    def test_scheduled_wait_may_exceed_240_seconds_with_native_clock_progress(self):
+        wait = rail_wait(boarding=9000, elapsed=418_800)
+        self.assertEqual(self.validate(wait, boarding=9000)["progress_samples"], 5)
+        self.assertGreater(wait["progress"][-1]["wall_elapsed_millis"], 240_000)
+
+    def test_stalled_clock_and_late_clock_revival_are_rejected(self):
+        for stalled in (False, True):
+            with self.subTest(stalled=stalled):
+                wait = rail_wait()
+                wait["progress"][-1]["wall_elapsed_millis"] = 240_001
+                if stalled:
+                    wait["progress"][-1].update(server_tick=180, native_millis=1_000_000)
+                    wait.update(boarded_server_tick=180, boarded_native_millis=1_000_000)
+                with self.assertRaises(ValueError): self.validate(wait)
+
+    def test_malformed_or_mutated_native_schedules_cannot_increase_wait(self):
+        changes = [lambda w: w["schedules"][0].update(departures=[]),
+            lambda w: w["schedules"][0].update(departures=[0, 0]),
+            lambda w: w["schedules"][0].update(departures=[0, 600_000]),
+            lambda w: w["schedules"][0].update(circuit_millis=0),
+            lambda w: w["schedules"][0].update(repeat_millis=0),
+            lambda w: w["schedules"][0].update(manual=True),
+            lambda w: w["schedules"][0].update(use_real_time=True),
+            lambda w: w["schedules"][0].update(repeat_infinitely=True),
+            lambda w: w["schedules"][0].update(maximum_gap_millis=600_001),
+            lambda w: w["final_schedules"][0].update(vehicle="456"),
+            lambda w: w["final_schedules"][0].update(circuit_millis=400_001),
+            lambda w: w["final_schedules"][0]["routes"][0].update(platforms=["11", "99", "11"]),
+            lambda w: w.update(budget_millis=1_420_150),
+            lambda w: w.update(deadline_native_millis=2_420_150)]
+        for change in changes:
+            with self.subTest(change=change):
+                wait = rail_wait(); change(wait)
+                with self.assertRaises(ValueError): self.validate(wait)
+
+    def test_mode_identity_progress_and_original_total_bounds_are_required(self):
+        changes = [lambda w: w.update(native_transport_mode="BOAT"),
+            lambda w: w.update(policy="finite_native_ferry_rotation_v1"),
+            lambda w: w.pop("native_transport_mode"),
+            lambda w: w.update(origin_platform="99"),
+            lambda w: w.update(destination_platform="99"),
+            lambda w: w.update(native_route="99"),
+            lambda w: w.update(stall_wall_limit_millis=240_001),
+            lambda w: w.update(fixture_total_limit_millis=2_700_001),
+            lambda w: w.update(schedule_revalidations=1),
+            lambda w: w["progress"][-1].update(native_millis=999_950),
+            lambda w: w["progress"][-1].update(native_millis=1_001_001),
+            lambda w: w["progress"][-1].update(native_millis=2_420_150),
+            lambda w: w["progress"][-1].update(wall_elapsed_millis=2_700_001),
+            lambda w: w["progress"][-1].update(riding_native_vehicle="456"),
+            lambda w: w["progress"][0].update(riding_native_vehicle="123")]
+        for change in changes:
+            with self.subTest(change=change):
+                wait = rail_wait(); change(wait)
+                with self.assertRaises(ValueError): self.validate(wait)
+        with self.assertRaises(ValueError): self.validate(rail_wait(), mode="FERRY")
 
 
 if __name__ == "__main__":unittest.main()

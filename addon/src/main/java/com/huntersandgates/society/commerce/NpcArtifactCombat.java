@@ -24,7 +24,7 @@ final class NpcArtifactCombat {
         var foe=hunter.getTarget();
         return validTarget(hunter,foe)?foe:null;
     }
-    private static boolean validTarget(HunterEntity hunter,LivingEntity foe){
+    static boolean validTarget(HunterEntity hunter,LivingEntity foe){
         // Initial hostile accessories deliberately target only actual hostile monsters,
         // not players, other Hunters, NPC bystanders or passive animals.
         return !hunter.isNoAi()&&foe!=null&&foe instanceof Enemy&&foe!=hunter
@@ -44,6 +44,14 @@ final class NpcArtifactCombat {
     static double urgency(HunterEntity hunter,CatalogArtifactEffects.Effect effect,LivingEntity foe){
         var mode=effect.mode();
         var status=effect.status();
+        if(mode==CatalogArtifactEffects.Mode.TARGET_FREEZE||mode==CatalogArtifactEffects.Mode.TARGET_IGNITE){
+            if(foe==null||!validTarget(hunter,foe)||!CatalogArtifactEffects.elementalAvailable(foe,effect))return 0;
+            // Prefer an actual meaningful improvement, not repeatedly extending one tick.
+            double benefit=mode==CatalogArtifactEffects.Mode.TARGET_FREEZE
+                ?Math.min(effect.amount(),foe.getTicksRequiredToFreeze()-foe.getTicksFrozen())
+                :effect.amount()-foe.getRemainingFireTicks();
+            return benefit>=20?24+benefit/1000D:0;
+        }
         if(status==null)return 0;
         double score=0;
         if(mode==CatalogArtifactEffects.Mode.SELF_STATUS){
@@ -63,6 +71,7 @@ final class NpcArtifactCombat {
             double distance=foe.distanceToSqr(hunter);
             if(status.equals(MobEffects.WEAKNESS)&&distance<=16)score=36;
             else if(status.equals(MobEffects.MOVEMENT_SLOWDOWN)&&distance>=9)score=28;
+            else if(status.equals(MobEffects.GLOWING)&&distance>=9)score=19;
         }
         // A slightly stronger/longer variant wins within the same urgency;
         // these weights are preference only, never damage or cooldown changes.
@@ -70,6 +79,8 @@ final class NpcArtifactCombat {
     }
     static boolean apply(HunterEntity hunter,CatalogArtifactEffects.Effect effect,LivingEntity foe){
         if(urgency(hunter,effect,foe)<=0)return false;
+        if(effect.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||effect.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE)
+            return CatalogArtifactEffects.applyElemental(foe,effect);
         return CatalogArtifactEffects.applyStatus(effect.mode()==CatalogArtifactEffects.Mode.SELF_STATUS?hunter:foe,effect);
     }
     private NpcArtifactCombat(){}

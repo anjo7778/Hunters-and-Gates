@@ -20,7 +20,7 @@ import static com.huntersandgates.society.commerce.CommerceState.*;
 
 /** NPC accessory decisions use real stored paid reserves; no player Curios inventory or invented mana. */
 public final class NpcArtifactUse {
-    private record Choice(Lot lot,CatalogArtifactContent.Definition definition,ItemStack stack,double score){}
+    private record Choice(Lot lot,CatalogArtifactContent.Definition definition,ItemStack stack,LivingEntity recipient,double score){}
     private static boolean stored(Lot lot,Owner owner){
         return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&!lot.equipped
             &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null&&!lot.stack.isEmpty();
@@ -51,9 +51,13 @@ public final class NpcArtifactUse {
         }
         return true;
     }
+    private static boolean combatMode(CatalogArtifactEffects.Effect e){
+        return e.mode()==CatalogArtifactEffects.Mode.SELF_STATUS||e.mode()==CatalogArtifactEffects.Mode.TARGET_STATUS
+            ||e.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||e.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE;
+    }
     private static double urgency(HunterEntity actor,CatalogArtifactEffects.Effect e,LivingEntity target){
-        if(e.mode()==CatalogArtifactEffects.Mode.SELF_STATUS||e.mode()==CatalogArtifactEffects.Mode.TARGET_STATUS)
-            return NpcArtifactCombat.urgency(actor,e,target);
+        if(NpcArtifactSupport.supports(e))return NpcArtifactSupport.urgency(actor,e,target);
+        if(combatMode(e))return NpcArtifactCombat.urgency(actor,e,target);
         if(!CatalogArtifactEffects.recoveryAvailable(actor,e))return 0;
         return switch(e.mode()){
             case HEAL -> {
@@ -78,11 +82,12 @@ public final class NpcArtifactUse {
     /** Called at most once per second by the existing native entity tick. */
     public static boolean tick(HunterEntity hunter){
         if(!eligible(hunter)||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
-        // Avoid scanning the warehouse for a safe idle actor.
-        if(hunter.getHealth()>hunter.getMaxHealth()*.8&&hunter.getActiveEffects().stream().noneMatch(x->!x.getEffect().value().isBeneficial())
+        // Safe actors can still aid allies, but skip personal and hostile decisions.
+        boolean safeIdle=hunter.getHealth()>hunter.getMaxHealth()*.8
+                &&hunter.getActiveEffects().stream().noneMatch(x->!x.getEffect().value().isBeneficial())
                 &&hunter.getTicksFrozen()<40&&hunter.getRemainingFireTicks()<40
                 &&hunter.getAirSupply()>Math.max(0,hunter.getMaxAirSupply()/2)
-                &&!hunter.isUnderWater()&&hunter.fallDistance<3F&&hunter.getTarget()==null)return false;
+                &&!hunter.isUnderWater()&&hunter.fallDistance<3F&&hunter.getTarget()==null;
         var server=level.getServer();var services=SocietyServices.state(server);
         if(services==null)return false;
         var data=HunterSocietySavedData.get(server.overworld());
@@ -94,22 +99,29 @@ public final class NpcArtifactUse {
         try{
             long now=server.overworld().getGameTime();
             if(now<0)return false;
-            LivingEntity target=NpcArtifactCombat.target(hunter);
+            LivingEntity target=safeIdle?null:NpcArtifactCombat.target(hunter);
+            java.util.List<HunterEntity> nearby=null;
             Choice choice=null;
             for(var lot:state.lots.values()){
                 if(!stored(lot,owner))continue;
                 var stack=decode(server,lot);var definition=supported(stack);
                 if(definition==null||state.npcArtifactReadyAt(profile.hunterId,definition.key())>now
                         ||CommerceService.marketValue(stack,data)<=0)continue;
-                double score=urgency(hunter,definition.effect(),target);
+                var effect=definition.effect();
+                LivingEntity recipient=target;
+                if(NpcArtifactSupport.supports(effect)){
+                    if(nearby==null)nearby=NpcArtifactSupport.nearby(hunter);
+                    recipient=NpcArtifactSupport.choose(hunter,effect,nearby);
+                }else if(safeIdle)continue;
+                double score=urgency(hunter,effect,recipient);
                 if(score<=0)continue;
                 if(choice==null||score>choice.score||score==choice.score&&lot.id.compareTo(choice.lot.id)<0)
-                    choice=new Choice(lot,definition,stack,score);
+                    choice=new Choice(lot,definition,stack,recipient,score);
             }
             if(choice==null||!eligible(hunter))return false;
-            var lot=choice.lot;var d=choice.definition;var expected=choice.stack;
+            var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
-                    ||urgency(hunter,d.effect(),target)<=0||d.cooldown()<1||d.cooldown()>3600
+                    ||urgency(hunter,d.effect(),recipient)<=0||d.cooldown()<1||d.cooldown()>3600
                     ||now>Long.MAX_VALUE-d.cooldown())return false;
             var key=new ArtifactDeadline(profile.hunterId,d.key());
             if(state.npcArtifactDeadlines.getOrDefault(key,0L)>now)return false;
@@ -128,9 +140,9 @@ public final class NpcArtifactUse {
             // Debit the exact original and reserve the shared family deadline
             // before a native effect can invoke other callbacks.
             var effect=d.effect();
-            boolean applied=eligible(hunter)&&urgency(hunter,effect,target)>0
-                &&(effect.mode()==CatalogArtifactEffects.Mode.SELF_STATUS||effect.mode()==CatalogArtifactEffects.Mode.TARGET_STATUS
-                    ?NpcArtifactCombat.apply(hunter,effect,target):CatalogArtifactEffects.applyRecovery(hunter,effect));
+            boolean applied=eligible(hunter)&&urgency(hunter,effect,recipient)>0
+                &&(NpcArtifactSupport.supports(effect)?NpcArtifactSupport.apply(hunter,effect,recipient)
+                    :combatMode(effect)?NpcArtifactCombat.apply(hunter,effect,recipient):CatalogArtifactEffects.applyRecovery(hunter,effect));
             if(!applied){
                 if(state.lots.get(lot.id)==lot&&lot.owner.equals(owner)&&!lot.equipped
                         &&lot.status==(next.isEmpty()?LotStatus.CLAIMED:LotStatus.STORED)

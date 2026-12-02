@@ -125,20 +125,7 @@ public final class CatalogArtifactEffects {
                 var ally=nearestUnbuffedAlly(player,e).orElse(null);
                 yield ally!=null&&ally.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
             }
-            case TARGET_FREEZE -> {
-                var foe=elementalTarget(player,e);
-                if(foe==null)yield false;
-                int before=foe.getTicksFrozen();
-                foe.setTicksFrozen((int)Math.min((long)foe.getTicksRequiredToFreeze(),(long)before+(int)e.amount()));
-                yield foe.getTicksFrozen()>before;
-            }
-            case TARGET_IGNITE -> {
-                var foe=elementalTarget(player,e);
-                if(foe==null)yield false;
-                int before=foe.getRemainingFireTicks();
-                foe.setRemainingFireTicks((int)e.amount());
-                yield foe.getRemainingFireTicks()>before;
-            }
+            case TARGET_FREEZE,TARGET_IGNITE -> applyElemental(elementalTarget(player,e),e);
             case SOUL_WARD -> SoulAnchorWard.arm(player,e.ticks());
             case SUMMON_RALLY -> {
                 boolean changed=false;
@@ -258,12 +245,29 @@ public final class CatalogArtifactEffects {
     private static LivingEntity elementalTarget(ServerPlayer player,Effect e){
         var foe=PowerTargets.aimed(player,8);
         if(!validHostile(player,foe))return null;
+        return elementalAvailable(foe,e)?foe:null;
+    }
+    /** Caller authenticates the actual hostile recipient before this native effect. */
+    public static boolean elementalAvailable(LivingEntity foe,Effect e){
+        if(foe==null||e==null||!foe.isAlive()||foe.isRemoved())return false;
         return switch(e.mode()){
-            case TARGET_FREEZE -> foe.canFreeze()&&foe.getTicksFrozen()<foe.getTicksRequiredToFreeze()?foe:null;
+            case TARGET_FREEZE -> foe.canFreeze()&&foe.getTicksFrozen()<foe.getTicksRequiredToFreeze();
             case TARGET_IGNITE -> !foe.fireImmune()&&!foe.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)
-                &&foe.getRemainingFireTicks()<e.amount()?foe:null;
-            default -> null;
+                &&foe.getRemainingFireTicks()<e.amount();
+            default -> false;
         };
+    }
+    public static boolean applyElemental(LivingEntity foe,Effect e){
+        if(!elementalAvailable(foe,e)||foe.level().isClientSide||foe.getServer()==null
+                ||!foe.getServer().isSameThread())return false;
+        if(e.mode()==Mode.TARGET_FREEZE){
+            int before=foe.getTicksFrozen();
+            foe.setTicksFrozen((int)Math.min((long)foe.getTicksRequiredToFreeze(),(long)before+(int)e.amount()));
+            return foe.getTicksFrozen()>before;
+        }
+        int before=foe.getRemainingFireTicks();
+        foe.setRemainingFireTicks((int)e.amount());
+        return foe.getRemainingFireTicks()>before;
     }
     private static Optional<LivingEntity> nearestUnbuffedAlly(ServerPlayer player,Effect e){
         return player.serverLevel().getEntitiesOfClass(LivingEntity.class,player.getBoundingBox().inflate(8),

@@ -980,6 +980,66 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcSupportArtifactHealsOnlyAuthenticatedAlliedHunter(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var medic=f.hunter("Artifact support owner",1000,"Healer");
+            var friend=f.hunter("Registered party ally",1000,"Fighter");
+            var outsider=f.hunter("Unrelated Hunter",1000,"Fighter");
+            UUID group=UUID.randomUUID();medic.presenceGroupId=group;
+            var definition=com.huntersandgates.equipment.CatalogArtifactContent.find("field_medic_charm").orElseThrow();
+            var lot=f.sellToNpc(seller,medic,new ItemStack(definition.item()));
+            var actor=f.materialize(medic);var ally=f.materialize(friend);var stranger=f.materialize(outsider);
+            actor.setNoAi(false);
+            ally.setPos(actor.getX(),actor.getY(),actor.getZ()+3);
+            stranger.setPos(actor.getX()+1,actor.getY(),actor.getZ()+1);
+            actor.setHealth(actor.getMaxHealth());
+            ally.setHealth(1);stranger.setHealth(1);
+            float original=ally.getHealth(),unrelated=stranger.getHealth(),self=actor.getHealth();
+            var before=lot.stack.copy();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(actor)&&lot.stack.equals(before),
+                "Unrelated injured hunters do not authorize spending");
+            friend.presenceGroupId=group;
+            HunterPresenceManager.syncIdentity(friend,ally,helper.getLevel().getGameTime());
+            friend.presenceEntityId=ally.getUUID();
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allied(actor,ally),"Actual persisted native party relation");
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(actor)
+                &&ally.getHealth()>original&&ally.getHealth()<=original+4.001F&&stranger.getHealth()==unrelated&&actor.getHealth()==self
+                &&definition.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==definition.charges()-1,
+                "Only actual allied recipient receives the exact paid heal");
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(actor),"Shared support cooldown prevents immediate repeat");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcElementalArtifactUsesRealNativeTargetAndFiniteCharge(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Elemental accessory owner",1000,"Fighter");
+            var definition=com.huntersandgates.equipment.CatalogArtifactContent.find("frostbind_sigil").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(definition.item()));
+            var hunter=f.materialize(buyer);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Native monster exists");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Actual loaded target");
+                hunter.setNoAi(false);hunter.setTarget(foe);
+                foe.setTicksFrozen(foe.getTicksRequiredToFreeze());
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
+                    "Already fully frozen target receives no paid effect");
+                foe.setTicksFrozen(0);
+                helper.assertTrue(foe.canFreeze()&&com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&foe.getTicksFrozen()==Math.min(60,foe.getTicksRequiredToFreeze())
+                    &&definition.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==definition.charges()-1,
+                    "Native frozen ticks change by exact bounded amount after charge debit");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Elemental deadline denies repeated activation");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

@@ -538,7 +538,8 @@ def verify_curios_artifacts(result):
     for field,want in (("ring_slots",2),("necklace_slots",1),("ring_charges_after",5),
                        ("second_ring_charges_after",6),("pendant_charges_after",7),
                        ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900),
-                       ("aegis_cooldown_ticks",3600),("back_slots",1),("cloak_charges_after",3),("cloak_cooldown_ticks",1800)):
+                       ("aegis_cooldown_ticks",3600),("back_slots",1),("cloak_charges_after",3),("cloak_cooldown_ticks",1800),
+                       ("catalog_slot_validated_count",24),("catalog_charges_after",7),("catalog_cooldown_ticks",900)):
         if type(proof.get(field)) is not int or proof[field]!=want:
             raise ValueError("Curios artifact incorrect finite inventory or cooldown: "+field)
     for field in ("native_slot_validation","authenticated_player_command","unequipped_denied",
@@ -547,7 +548,8 @@ def verify_curios_artifacts(result):
                   "aegis_duplicate_mint_denied","aegis_unequipped_denied","aegis_world_cooldown_denied",
                   "aegis_frame_only_denied","aegis_core_consumed","aegis_discovery_fixture",
                   "cloak_equipped_activation","cloak_slot_validation","cloak_hand_copy_denied","cloak_unequipped_denied", "mana_heart_equipped_activation", "mana_heart_slot_validation",
-                     "mana_heart_full_denied", "mana_heart_unequipped_denied", "mana_heart_hand_copy_denied"):
+                     "mana_heart_full_denied", "mana_heart_unequipped_denied", "mana_heart_hand_copy_denied",
+                  "catalog_equipped_activation","catalog_unequipped_denied","catalog_variant_cooldown_denied"):
         if proof.get(field) is not True:
             raise ValueError("Curios artifact missing native behavior: "+field)
     for key,value in (("mana_heart_charges_after",4),("mana_heart_cooldown_ticks",2400)):

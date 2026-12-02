@@ -45,6 +45,9 @@ final class CuriosArtifactClientProbe {
         var hand=player.getMainHandItem().copy();var off=player.getOffhandItem().copy();float health=player.getHealth();
         var nativeState=player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
         double originalMana=nativeState.MP;
+        var priorSpeed=player.getEffect(MobEffects.MOVEMENT_SPEED);
+        var originalSpeed=priorSpeed==null?null:new net.minecraft.world.effect.MobEffectInstance(priorSpeed);
+        boolean catalogSpeedTouched=false;
         Slots rings=null,necklace=null,back=null;boolean wrote=false;
         try{
             rings=slots(player,"ring");necklace=slots(player,"necklace");back=slots(player,"back");
@@ -182,7 +185,41 @@ final class CuriosArtifactClientProbe {
             heart.getItem().use(player.level(),player,InteractionHand.OFF_HAND);
             check(nativeState.MP==prior&&ManaHeartItem.remaining(player.getOffhandItem())==5,
                 "Held copy cannot bypass equipped Mana Heart cooldown");
+            // All catalogue items use the actual pinned Curios tag validators.
+            int reviewedCatalogSlots=0;
+            for(var d:CatalogArtifactContent.all()){
+                var item=new ItemStack(d.item());
+                check(rings.items().isItemValid(0,item)==d.slot().equals("ring")
+                    &&necklace.items().isItemValid(0,item)==d.slot().equals("necklace")
+                    &&back.items().isItemValid(0,item)==d.slot().equals("back"),
+                    "Exact native Curios slot validation: "+d.id());
+                reviewedCatalogSlots++;
+            }
+            check(reviewedCatalogSlots==24,"Actual slot validation for all catalogue accessories");
+            var wind=CatalogArtifactContent.find("windstep_ring").orElseThrow();
+            var gale=CatalogArtifactContent.find("gale_strider_ring").orElseThrow();
+            rings.items().setStackInSlot(0,ItemStack.EMPTY);rings.items().setStackInSlot(1,ItemStack.EMPTY);
+            var windStack=new ItemStack(wind.item());
+            player.setItemInHand(InteractionHand.OFF_HAND,windStack.copy());
+            check(CuriosArtifactAccess.activate(player,wind)==ArtifactActivation.Result.NOT_EQUIPPED,
+                "Held catalog accessory cannot substitute for actual equipped item");
+            player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            check(rings.items().insertItem(0,windStack.copy(),false).isEmpty()
+                &&rings.items().insertItem(1,new ItemStack(gale.item()),false).isEmpty(),"Actual two native Curios ring slots");
+            catalogSpeedTouched=true;player.removeEffect(MobEffects.MOVEMENT_SPEED);
+            check(CuriosArtifactAccess.activate(player,wind)==ArtifactActivation.Result.ACTIVATED
+                &&player.hasEffect(MobEffects.MOVEMENT_SPEED)&&player.getEffect(MobEffects.MOVEMENT_SPEED).getDuration()==160
+                &&wind.remaining(rings.items().getStackInSlot(0))==7
+                &&ArtifactCooldowns.remaining(player,wind.key())==900&&player.getMainHandItem().is(Items.IRON_SWORD),
+                "Actual equipped catalog effect pays exactly one charge");
+            player.removeEffect(MobEffects.MOVEMENT_SPEED);player.getCooldowns().removeCooldown(wind.item());
+            check(CuriosArtifactAccess.activate(player,gale)==ArtifactActivation.Result.COOLDOWN
+                &&gale.remaining(rings.items().getStackInSlot(1))==6&&!player.hasEffect(MobEffects.MOVEMENT_SPEED),
+                "A different-grade equipped variant cannot bypass shared family cooldown");
             evidence=Map.ofEntries(
+                Map.entry("catalog_slot_validated_count",reviewedCatalogSlots),Map.entry("catalog_equipped_activation",true),
+                Map.entry("catalog_unequipped_denied",true),Map.entry("catalog_variant_cooldown_denied",true),
+                Map.entry("catalog_charges_after",7),Map.entry("catalog_cooldown_ticks",900),
                 Map.entry("mana_heart_equipped_activation",true),Map.entry("mana_heart_slot_validation",true),
                 Map.entry("mana_heart_full_denied",true),Map.entry("mana_heart_unequipped_denied",true),
                 Map.entry("mana_heart_hand_copy_denied",true),Map.entry("mana_heart_charges_after",4),
@@ -213,6 +250,10 @@ final class CuriosArtifactClientProbe {
                 if(back!=null)back.items().setStackInSlot(0,ItemStack.EMPTY);
                 player.removeEffect(MobEffects.INVISIBILITY);
                 player.removeEffect(MobEffects.REGENERATION);player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
+            }
+            if(catalogSpeedTouched){
+                player.removeEffect(MobEffects.MOVEMENT_SPEED);
+                if(originalSpeed!=null)player.addEffect(originalSpeed);
             }
             nativeState.MP=originalMana;nativeState.syncPlayerVariables(player);
             player.setItemInHand(InteractionHand.MAIN_HAND,hand);player.setItemInHand(InteractionHand.OFF_HAND,off);

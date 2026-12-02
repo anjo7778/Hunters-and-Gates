@@ -250,7 +250,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "aegis_frame_only_denied":True,"aegis_core_consumed":True,"aegis_discovery_fixture":True,"aegis_live_discovery":False,"actual_reconnect":False,
             "mana_heart_equipped_activation":True,"mana_heart_slot_validation":True,"mana_heart_full_denied":True,
             "mana_heart_unequipped_denied":True,"mana_heart_hand_copy_denied":True,
-            "mana_heart_charges_after":4,"mana_heart_cooldown_ticks":2400}
+            "mana_heart_charges_after":4,"mana_heart_cooldown_ticks":2400,
+            "catalog_slot_validated_count":24,"catalog_equipped_activation":True,"catalog_unequipped_denied":True,
+            "catalog_variant_cooldown_denied":True,"catalog_charges_after":7,"catalog_cooldown_ticks":900}
         self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
@@ -513,7 +515,10 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True),
                           ("mana_heart_equipped_activation",False),("mana_heart_slot_validation",False),("mana_heart_full_denied",False),
                           ("mana_heart_unequipped_denied",False),("mana_heart_hand_copy_denied",False),
-                          ("mana_heart_charges_after",5),("mana_heart_cooldown_ticks",0)):
+                          ("mana_heart_charges_after",5),("mana_heart_cooldown_ticks",0),
+                          ("catalog_slot_validated_count",23),("catalog_equipped_activation",False),
+                          ("catalog_unequipped_denied",False),("catalog_variant_cooldown_denied",False),
+                          ("catalog_charges_after",8),("catalog_cooldown_ticks",0)):
             self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
                 client.verify(self.evidence,"abc123")

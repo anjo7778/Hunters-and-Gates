@@ -123,6 +123,10 @@ public final class LifeService {
                 active, dead, country, routine(profile, person));
         if (!active) return;
         state.registerInstructor(profile.hunterId);
+        if (country >= 0 && person.career() == Career.INSTRUCTOR &&
+                state.academies().stream().anyMatch(a -> a.country() == country && a.instructors().contains(profile.hunterId)))
+            com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, data, country, cycle,
+                    com.huntersandgates.history.WorldChronicle.Kind.ACADEMY_STAFFED_OBSERVED);
         if (person.mentor() != null) {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());
             Person biography = state.person(person.mentor());

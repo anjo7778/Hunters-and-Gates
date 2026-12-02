@@ -605,6 +605,107 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @SuppressWarnings("unchecked")
+    public static void npcMasterworkCommissionsCanEarnAndUseSignatureDesign(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var smith=f.hunter("NPC signature smith",50);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Actual native workshop profession");
+                var life=SocietyServices.state(f.server).life();
+                smith.professionalReputation=85;
+                for(int day=0;day<60;day++)
+                    helper.assertTrue(life.recordProfessionalWork(smith.hunterId,f.cycle+day),"Controlled historical work-day evidence");
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                countries.enroll(smith.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                var key=new com.huntersandgates.society.commerce.MasterworkDesigns.Key(
+                        smith.hunterId,"minecraft:iron_sword","minecraft:iron_sword");
+                long day=f.cycle+60;
+                long smithGold=smith.marketGold;
+                for(int n=1;n<=4;n++){
+                    var customer=f.hunter("NPC quality customer "+n,10_000_000);
+                    customer.mainWeaponId="minecraft:wooden_sword";customer.weaponLoadoutAssigned=true;
+                    countries.enroll(customer.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                    f.state.autonomousWorkshops(true);
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT,6));
+                    var metalSale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STICK,2));
+                    var woodSale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    helper.assertTrue(metalSale.ok()&&woodSale.ok()
+                                    &&CommerceService.bidHunter(f.server,f.data,f.state,customer.hunterId,metalSale.id(),20).ok()
+                                    &&CommerceService.bidHunter(f.server,f.data,f.state,customer.hunterId,woodSale.id(),20).ok(),
+                            "Actual native gold purchases two finite material lots");
+                    f.state.autonomousWorkshops(false);
+                    for(int pass=0;pass<=f.state.lots().size();pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                    var metal=f.state.lot(metalSale.id());var wood=f.state.lot(woodSale.id());
+                    helper.assertTrue(metal.status==CommerceState.LotStatus.STORED&&wood.status==CommerceState.LotStatus.STORED
+                                    &&customer.marketGold==9_999_960,"Actual purchased stocks arrive in local custody");
+                    f.state.autonomousWorkshops(true);
+                    var master=com.huntersandgates.society.commerce.NpcCraftRules.Quality.MASTERWORK;
+                    var signature=com.huntersandgates.society.commerce.NpcCraftRules.Quality.SIGNATURE;
+                    if(n<4)helper.assertTrue(!CommerceService.commissionNpcCraft(f.server,f.data,f.state,customer.hunterId,
+                                    smith.hunterId,metal.id,wood.id,day,signature).ok()
+                                    &&customer.marketGold==9_999_960&&metal.status==CommerceState.LotStatus.STORED,
+                            "Undiscovered signature cannot reserve funds or materials");
+                    if(n==1){
+                        smith.professionalReputation=84;
+                        helper.assertTrue(!CommerceService.commissionNpcCraft(f.server,f.data,f.state,customer.hunterId,
+                                        smith.hunterId,metal.id,wood.id,day,master).ok(),"Masterwork requires current earned qualification");
+                        smith.professionalReputation=85;
+                    }
+                    var chosen=n==4?signature:master;
+                    var placed=CommerceService.commissionNpcCraft(f.server,f.data,f.state,customer.hunterId,
+                            smith.hunterId,metal.id,wood.id,day,chosen);
+                    helper.assertTrue(placed.ok(),"Actual higher-quality commission reserves funded stock");
+                    var order=f.state.order(placed.id());long funded=customer.marketGold;
+                    helper.assertTrue(order.npcCraft().quality()==chosen&&order.requiredWork==1+chosen.extraDays
+                                    &&funded==9_999_960-order.fee&&order.outputs.isEmpty(),
+                            "Frozen quality and extra labor use the existing order rather than an owned preview");
+                    var saved=f.state.toTag();
+                    helper.assertTrue(saved.equals(CommerceState.fromTag(saved).toTag()),"Quality, design evidence and exact custody persist");
+                    f.state.autonomousWorkshops(false);
+                    for(int work=1;work<=order.requiredWork;work++){
+                        for(int pass=0;pass<=f.state.orders().size();pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                        if(work<order.requiredWork)helper.assertTrue(order.status==CommerceState.OrderStatus.WORKING
+                                        &&ItemStack.parseOptional(f.server.registryAccess(),metal.stack).getCount()==6
+                                        &&ItemStack.parseOptional(f.server.registryAccess(),wood.stack).getCount()==2,
+                                "Intermediate work cannot consume ingredients or deliver equipment");
+                    }
+                    day+=order.requiredWork;
+                    var products=f.state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.hunter(customer.hunterId))
+                            &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
+                            &&ItemStack.parseOptional(f.server.registryAccess(),l.stack).is(Items.IRON_SWORD)).toList();
+                    int base=new ItemStack(Items.IRON_SWORD).getMaxDamage();
+                    var product=ItemStack.parseOptional(f.server.registryAccess(),products.getFirst().stack);
+                    int remaining=6-chosen.ironUnits();
+                    smithGold+=order.fee;
+                    helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&products.size()==1
+                                    &&product.getMaxDamage()==chosen.durability(base)
+                                    &&product.getHoverName().getString().contains(n==4?"Signature Masterwork":"Masterwork")
+                                    &&(remaining==0?f.state.lot(metal.id)==null:
+                                        ItemStack.parseOptional(f.server.registryAccess(),metal.stack).getCount()==remaining)
+                                    &&ItemStack.parseOptional(f.server.registryAccess(),wood.stack).getCount()==1
+                                    &&customer.marketGold==funded&&smith.marketGold==smithGold&&smith.xp==0,
+                            "Only the agreed materials and labor produce one enhanced item and one payment");
+                    var book=com.huntersandgates.society.commerce.MasterworkDesigns.load(f.state.toTag().getByteArray("masterwork_designs"));
+                    helper.assertTrue(book.evidence(key).completions()==Math.min(n,3)&&book.unlocked(key)==(n>=3),
+                            "Actual NPC masterwork delivery advances the shared study once, never signature deliveries");
+                    for(int pass=0;pass<4;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                    helper.assertTrue(smith.marketGold==smithGold&&f.state.lot(products.getFirst().id)!=null,
+                            "Same-day replay cannot create another product or payment");
+                    day++;
+                }
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

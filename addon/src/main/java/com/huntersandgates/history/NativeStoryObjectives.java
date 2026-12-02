@@ -26,7 +26,7 @@ import static com.huntersandgates.history.WorldChronicle.Result;
 public final class NativeStoryObjectives {
     public record FieldOffer(UUID incident, int episode, Type type, String name, String country,
                              int x, int z, Status status, boolean available, boolean surveyable) {}
-    public record JournalLine(Type type, String name, long cycle, Status status) {}
+    public record JournalLine(UUID root, Type type, String name, long cycle, Status status) {}
     private record CivicContext(HunterSocietySavedData data, WorldChronicle history, CountryState countries,
                                 CivicState civic, long cycle) {}
     private NativeStoryObjectives() {}
@@ -50,9 +50,7 @@ public final class NativeStoryObjectives {
     }
     private static boolean fieldAvailable(NativeStoryRuntime.Context ctx, MonsterDisasters.Incident incident, Type type) {
         return type == Type.SCOUT ? NativeStoryRuntime.hasTarget(incident) :
-                type == Type.RECOVERY && (NativeStoryRuntime.hasTarget(incident) ||
-                        ctx.monsters().disasters().reportedPhase(incident.id()) == MonsterDisasters.Phase.RECLAMATION ||
-                        recoveryReady(ctx,incident));
+                type == Type.RECOVERY && incident.detected();
     }
 
     public static List<FieldOffer> offers(ServerPlayer player) {
@@ -197,9 +195,21 @@ public final class NativeStoryObjectives {
                         MonsterChronicleSource.rootId(i).equals(entry.root())).findFirst().orElse(null);
                 if (incident != null) name = incident.name();
             }
-            rows.add(new JournalLine(entry.type(),name,entry.cycle(),entry.status()));
+            rows.add(new JournalLine(entry.root(),entry.type(),name,entry.cycle(),entry.status()));
         }
         return List.copyOf(rows);
+    }
+
+    /** Abandon an owned retained record even if the original incident or case has disappeared. */
+    public static NativeStoryRuntime.Result abandonJournal(ServerPlayer player, UUID root, Type type) {
+        var server = player.getServer();
+        if (server == null || !server.isSameThread() || !net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
+            return fail("History unavailable.");
+        var found = NativeChronicleRuntime.configured(server);
+        if (found.isEmpty()) return fail("History unavailable.");
+        var data = SocietyServices.nativeData(server);
+        return save(data,StoryObjectives.abandon(found.get(),player.getUUID(),root,type,data.getSimulationCycle()),
+                "Story tracking abandoned. Existing native activities and escrow are unchanged.");
     }
 
     private static NativeStoryRuntime.Result save(HunterSocietySavedData data, Result result, String success) {

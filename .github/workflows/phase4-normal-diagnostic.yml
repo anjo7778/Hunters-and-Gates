@@ -37,13 +37,15 @@ jobs:
       - name: Prove native asynchronous endpoint lifecycle
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=lostcitiesendpointdiscoverygametests runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=nativeEndpoint runGameTestServer
+          python -c 'import xml.etree.ElementTree as E; r=E.parse("build/gametest-world/gametest-results.xml"); c=r.findall(".//testcase"); assert len(c)==4 and len({x.get("name") for x in c})==4 and all(x.get("name", "").startswith("nativeendpoint") for x in c); assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")'
           mkdir -p build/endpoint-diagnostic/full
           cp build/gametest-world/gametest-results.xml build/endpoint-diagnostic/full/
       - name: Prove endpoint discovery without Hunter Society
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=lostcitiesendpointdiscoverygametests runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=nativeEndpoint runGameTestServer
+          python -c 'import xml.etree.ElementTree as E; r=E.parse("build/gametest-without-society/gametest-results.xml"); c=r.findall(".//testcase"); assert len(c)==4 and len({x.get("name") for x in c})==4 and all(x.get("name", "").startswith("nativeendpoint") for x in c); assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")'
           mkdir -p build/endpoint-diagnostic/absent
           cp build/gametest-without-society/gametest-results.xml build/endpoint-diagnostic/absent/
       - name: Exercise original public flight, reverse charter, private aircraft and native save/reopen

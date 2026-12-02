@@ -628,8 +628,8 @@ public final class SocietyPortal {
         result.add(row("npc-workshops","Autonomous local workshops",List.of(
                 "New independent NPC repairs, crafting and supply auctions: "+on(state.commerce().autonomousWorkshops()),
                 "Severely worn spare equipment can fund local repairs; eligible Hunters can commission a reviewed sword upgrade.",
-                "Hunters can begin with no owned supplies when both ordinary ingredients and labor are currently affordable; purchases settle separately.",
-                "Smiths combine owned material lots for reviewed sword variants, ordinary bows or crossbows for ranged Hunters.",
+                "Hunters can begin with no owned supplies when all missing ordinary ingredients and labor are affordable; purchases settle separately.",
+                "Smiths combine owned material lots for reviewed swords, bows, crossbows and finite ordinary arrow batches.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
                 edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));
         result.add(row("raid-tactics","Autonomous raid tactics",List.of(

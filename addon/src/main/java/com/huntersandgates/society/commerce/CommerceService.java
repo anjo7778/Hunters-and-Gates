@@ -821,7 +821,7 @@ public final class CommerceService {
             if (!alreadyEquipped) {
                 lot.precedingWeapon = hunter.mainWeaponId == null ? "" : hunter.mainWeaponId;
                 hunter.mainWeaponId = BuiltInRegistries.ITEM.getKey(item.getItem()).toString(); hunter.weaponLoadoutAssigned = true;
-                lot.equipped = true; hunter.addCareerEvent("Bought and equipped " + trim(lot.title, 80) + " through a funded auction."); return;
+                lot.equipped = true; hunter.addCareerEvent("Equipped owned equipment: " + trim(lot.title, 80)); return;
             }
         }
         if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
@@ -908,15 +908,29 @@ public final class CommerceService {
         int country=RegionalFreightService.residence(server,owner);
         if(!workshopStock(trigger,owner,country)||hasRepairOrder(state,owner)||!wantsFirstCraftedWeapon(server,state,customer)
                 ||!roleCompatible(customer,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD)))return false;
-        Lot iron=null,sticks=null;
+        // Select one real lot per quality, preferring the smallest sufficient stack.
+        // This can reuse an exactly exhausted slot in a full warehouse rather than
+        // overlooking available higher-quality materials behind the first ordinary lot.
+        var qualities=NpcCraftRules.Quality.values();
+        Lot[] metals=new Lot[qualities.length];int[] metalCounts=new int[qualities.length];
+        Lot sticks=null;int stickCount=0;
         for(var lot:state.lots.values()){
             if(!workshopStock(lot,owner,country))continue;
             var stack=decode(lot.stack,server);
             if(!craftSupply(stack))continue;
-            if(iron==null&&stack.is(net.minecraft.world.item.Items.IRON_INGOT)&&stack.getCount()>=NpcCraftRules.IRON_UNITS)iron=lot;
-            if(sticks==null&&stack.is(net.minecraft.world.item.Items.STICK))sticks=lot;
-            if(iron!=null&&sticks!=null)break;
+            int count=stack.getCount();
+            if(stack.is(net.minecraft.world.item.Items.IRON_INGOT)){
+                for(var quality:qualities){
+                    int index=quality.ordinal();
+                    if(count>=quality.ironUnits()&&(metals[index]==null||count<metalCounts[index])){
+                        metals[index]=lot;metalCounts[index]=count;
+                    }
+                }
+            }else if(stack.is(net.minecraft.world.item.Items.STICK)&&(sticks==null||count<stickCount)){
+                sticks=lot;stickCount=count;
+            }
         }
+        Lot iron=metals[NpcCraftRules.Quality.ORDINARY.ordinal()];
         // Begin with an actual sufficient ingredient lot; do not stockpile an unbounded number of partial lots.
         if(iron==null&&sticks==null)return false;
         ItemStack metal=iron==null?ItemStack.EMPTY:decode(iron.stack,server);
@@ -926,7 +940,8 @@ public final class CommerceService {
                 assembleNpcSword(server,new ItemStack(net.minecraft.world.item.Items.IRON_INGOT,2),
                         new ItemStack(net.minecraft.world.item.Items.STICK));
         if(expected.isEmpty())return false;
-        SocietyHunterProfile provider=null;NpcCraftRules.Quote best=null;int size=state.pendingHunters.size();
+        SocietyHunterProfile provider=null;NpcCraftRules.Quote best=null;Lot bestIron=null;
+        int size=state.pendingHunters.size();
         if(size>0){
             int start=(int)Math.floorMod((long)customer.hunterId.hashCode()+Math.floorMod(cycle,size)*64L,size);
             for(int i=0;i<Math.min(size,64);i++){
@@ -935,17 +950,28 @@ public final class CommerceService {
                         ||!"BLACKSMITH".equals(profession(server,candidate))||activeOrders(state,candidate.hunterId)>=3
                         ||RegionalFreightService.residence(server,Owner.hunter(candidate.hunterId))!=country)continue;
                 if(!stocked){provider=candidate;break;}
-                var quote=npcCraftQuote(server,data,state,customer,candidate,expected,metal,wood,null);
-                if(quote==null)continue;
-                if(best==null||quote.quality().ordinal()>best.quality().ordinal()
-                        ||quote.quality()==best.quality()&&quote.fee()<best.fee()){
-                    best=quote;provider=candidate;
+                // The recipe and prices use the same ordinary native output for all variants.
+                boolean master=masterworkQualified(server,candidate)&&expected.getItem().isValidRepairItem(expected,metal);
+                boolean learned=master&&state.designs.unlocked(npcSwordDesign(candidate.hunterId));
+                int days=CommerceRules.workDays(candidate.professionalReputation,expected.getRarity().ordinal());
+                long value=nativeValue(expected,data);
+                for(int index=qualities.length-1;index>=0;index--){
+                    if(metals[index]==null)continue;
+                    var quote=NpcCraftRules.quote(qualities[index],master,learned,expected.getMaxDamage(),
+                            metalCounts[index],stickCount,state.lots.size(),CommerceState.MAX_LOTS,days,value,customer.marketGold);
+                    if(quote==null)continue;
+                    if(best==null||quote.quality().ordinal()>best.quality().ordinal()
+                            ||quote.quality()==best.quality()&&quote.fee()<best.fee()){
+                        best=quote;provider=candidate;bestIron=metals[index];
+                    }
+                    break;
                 }
             }
         }
         if(provider==null)return false;
         if(stocked)
-            return commissionNpcCraft(server,data,state,customer.hunterId,provider.hunterId,iron.id,sticks.id,cycle,best.quality()).ok();
+            return best!=null&&bestIron!=null&&commissionNpcCraft(server,data,state,customer.hunterId,
+                    provider.hunterId,bestIron.id,sticks.id,cycle,best.quality()).ok();
         var missing=iron==null?net.minecraft.world.item.Items.IRON_INGOT:net.minecraft.world.item.Items.STICK;
         int units=iron==null?NpcCraftRules.IRON_UNITS:NpcCraftRules.STICK_UNITS;
         // Procure only the missing ordinary ingredient; extra quality is a choice over actual stock.

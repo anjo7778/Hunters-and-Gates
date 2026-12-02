@@ -6,6 +6,7 @@ import com.huntersandgates.history.ChronicleStorage;
 import com.huntersandgates.history.CivicChronicleSource;
 import com.huntersandgates.history.CompetitionChronicleSource;
 import com.huntersandgates.history.HistoricalRelations;
+import com.huntersandgates.history.NativeChronicleRuntime;
 import com.huntersandgates.society.civic.CivicCompetitionState;
 import com.huntersandgates.history.WorldChronicle;
 import com.huntersandgates.society.SocietyServicesCarrier;
@@ -184,6 +185,36 @@ public final class NativeSocietyChronicleGameTests {
                 HistoricalRelations.between(restored, REGION, HUNTER, rival,
                         who -> !restoredState.registration(who).concealed()).isEmpty(),
                 "Current concealment blocks actor-linked relationship disclosure");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void civicPublicationCaptureSurvivesRollingNewsEviction(GameTestHelper helper) throws Exception {
+        var data = new HunterSocietySavedData();
+        var services = new SocietyServicesState();
+        ((SocietyServicesCarrier) (Object) data).hg$setServices(services);
+        var civic = services.civic();
+        civic.observe(HUNTER, false, "Archive Hunter", 0, "C", CivicState.LicenseStatus.ACTIVE, 10);
+        var history = WorldChronicle.existingWorld(SEED, 10, WorldChronicle.Era.ESTABLISHED, List.of(REGION));
+        carrier(data).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+        // Exercise the actual CivicState publication callback and native-save
+        // capture primitive without installing fixture state in the live server.
+        civic.bindHistoryPublisher(report -> CivicChronicleSource.project(report, SEED)
+                .ifPresent(event -> NativeChronicleRuntime.capture(data, history, event)));
+        for (int n = 0; n <= CivicState.MAX_NEWS; n++) {
+            UUID source = new UUID(317, 1000 + n);
+            helper.assertTrue(civic.publish(source, CivicState.Topic.COMPETITION, HUNTER, 0, 11 + n,
+                    "Verified public report", true), "Native ledger accepted each distinct publication");
+        }
+        helper.assertTrue(civic.news().size() == CivicState.MAX_NEWS &&
+                history.pendingCount() == CivicState.MAX_NEWS + 1 &&
+                history.captureGap().count() == 0, "History retains publication before rolling news eviction");
+        var loaded = load(data.save(new CompoundTag(), helper.getLevel().registryAccess()),
+                helper.getLevel().registryAccess());
+        var restored = carrier(loaded).hg$getChronicleSnapshot().chronicle();
+        helper.assertTrue(restored.pendingCount() == CivicState.MAX_NEWS + 1 &&
+                restored.drain(WorldChronicle.MAX_DRAIN_BUDGET).recorded() == WorldChronicle.MAX_DRAIN_BUDGET,
+                "Native save retains undrained source records");
         helper.succeed();
     }
 

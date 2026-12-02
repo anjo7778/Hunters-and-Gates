@@ -1,0 +1,95 @@
+{
+  "status": "phase2_source_merged_release_branch_created_publication_pending",
+  "pr": 54,
+  "version": "0.5.0-alpha.6",
+  "accepted_windows_source": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "reviewed_head": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+  "premerge_base": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "premerge_pr_checkout": "6556b7aa277d95c0ee65f638ae933ab5156aee6f",
+  "reviewed_tree": "a110b4498ace7e8ddfbbf5cefd08014e619ceb81",
+  "main_merge": "b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5",
+  "verified_same_tree": true,
+  "required_premerge_gates": [
+    {
+      "gate": "build and native",
+      "passed_jobs": [
+        143819335259,
+        143819373528
+      ]
+    },
+    {
+      "gate": "rendered client",
+      "passed_jobs": [
+        143819335914,
+        143819374130
+      ]
+    },
+    {
+      "gate": "rendered cities",
+      "passed_jobs": [
+        143819335926
+      ]
+    },
+    {
+      "gate": "independent city orders seed 3",
+      "passed_jobs": [
+        143819374231
+      ],
+      "checks": 467,
+      "matching_chunks": 98,
+      "full_requests": 196,
+      "artifact_id": 15665207598
+    },
+    {
+      "gate": "independent city orders seed 23",
+      "passed_jobs": [
+        143819336059
+      ],
+      "checks": 467,
+      "matching_chunks": 98,
+      "full_requests": 196,
+      "artifact_id": 15666960931
+    },
+    {
+      "gate": "city-disabled diagnostic",
+      "passed_jobs": [
+        143819374059
+      ],
+      "city_audit_acceptance": false
+    }
+  ],
+  "remaining_duplicate_jobs_at_merge": [
+    143819335782,
+    143819336130,
+    143819374121,
+    143819374275
+  ],
+  "premerge_decision": "All distinct gates passed on identical reviewed trees. No failed jobs, required protected branch contexts or unresolved reviews at the gate; merge authorized using expected head. Remaining duplicates do not establish additional coverage. Full exact release source workflow is independently required.",
+  "release_branch": "release/huntersgates-v0.5.0-alpha.6",
+  "release_source": "b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5",
+  "release_workflow": {
+    "id": 46994059629,
+    "status": "queued"
+  },
+  "main_workflows": [
+    {
+      "id": 46994043021,
+      "status": "queued",
+      "scope": "existing alpha.5 compatibility"
+    },
+    {
+      "id": 46994043024,
+      "status": "queued",
+      "scope": "merged main development verification"
+    }
+  ],
+  "active_pack": "0.5.0-alpha.5",
+  "published": false,
+  "delivery_verified": false,
+  "activation": false,
+  "limitations": [
+    "Seed evidence read from successful original CI logs and strict hosted verifier; seed archives not downloaded for a second verifier run in this turn.",
+    "No new private material requested or published. Physical playtest feedback was informal.",
+    "Keep main tree matching the release source until publication; report concurrent changes. No overwrite or bypass of immutable publication guard. Actual Windows Test Studio synchronization is a separate local step."
+  ]
+}

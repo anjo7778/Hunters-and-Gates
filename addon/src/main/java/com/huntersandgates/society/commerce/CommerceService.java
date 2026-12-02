@@ -69,7 +69,7 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)||bowSupply(held)||arrowMaterialId(held)!=null))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
+        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)||bowSupply(held)||arrowMaterialId(held)!=null||ordinaryArrowStock(held)))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -935,6 +935,11 @@ public final class CommerceService {
         if(chosen==null)return false;
         var lot=state.lots.get(chosen.material().lot());
         return lot!=null&&placeBid(server,data,state,lot,owner,chosen.material().price(),cycle).ok();
+    }
+
+    private static boolean ordinaryArrowStock(ItemStack item){
+        return item.is(net.minecraft.world.item.Items.ARROW)&&item.getCount()>0&&item.getCount()<=NpcCraftRules.MAX_STACK
+                &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem()));
     }
 
     private static NpcArrowRules.Material arrowMaterialId(ItemStack item){

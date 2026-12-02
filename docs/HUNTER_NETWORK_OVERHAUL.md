@@ -826,3 +826,21 @@ exactly-once settlement/release GameTest source. Full native
 compilation, rendered recall controls, persistence and release gates
 are still mandatory. This checkpoint is stacked on combined PR #109
 and does not alter its active exact-source candidate or the pack pin.
+
+### Revision 18 local checks and rendered acceptance
+
+Actual OpenJDK 21 compilation of the exact pure model blobs
+43290753e12d2df2ce16d2542258ee8ebb438b6a (EmergencyDispatchQueue),
+3707209c279c2495ce5cde37017e84164c3cdc40 (WithdrawalReservation) and
+17dd3187ab506fc5aed80dd17b09165e3e194cbf (IncidentOperationsView,
+against the minimal Card interface) passed 379,033 assertions.
+Capture native combat runtime before the original managed-presence
+release as verified in the pinned native method signatures.
+The rendered fixture retains the earlier populated dispatch receipt,
+then submits a separate actual owner recall through its confirmation
+controls. The native callback must withdraw a positive number of
+living responders and preserve their debrief holds with the incident
+still unresolved; the client must receive the matching native
+withdrawal receipt. Extend the strict evidence verifier and synthetic
+rejection tests with both new captures and owner/debrief proof.
+These added tests are not claimed to have executed in Minecraft yet.

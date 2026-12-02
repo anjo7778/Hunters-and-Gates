@@ -77,6 +77,7 @@ public final class NativeWithdrawalService {
             if(hunter==null)continue;
             // Match the native responderHealthRatio calculation before its body is released.
             remember(profile,new WithdrawalReservation(id,hunter.getHealth()/hunter.getMaxHealth()));
+            com.nexshey.huntersociety.combat.HunterCombatAIManager.captureRuntime(profile,hunter);
             hunter.setTarget(null);hunter.getNavigation().stop();hunter.setAggressive(false);
             HunterPresenceManager.clearProfile(server,profile); // native managed-entity cleanup + existing addon equipment hooks
             if(profile.presenceAnchored||profile.presenceEntityId!=null||profile.presenceGroupId!=null)

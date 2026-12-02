@@ -620,6 +620,7 @@ public final class RenderedClientSmoke {
         });
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
+        serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -1933,6 +1934,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_native_ore_trial", NativeOreTrialClientProbe.evidence());
             evidence.put("phase6_live_ore_trial", NativeOreTrialLiveProbe.evidence());
             evidence.put("phase6_ranked_live_trials", NativeOreTrialLiveProbe.rankedEvidence());
+            evidence.put("phase6_expansion_layouts", NativeExpansionLayoutClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

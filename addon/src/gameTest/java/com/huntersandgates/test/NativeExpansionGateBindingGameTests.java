@@ -91,16 +91,22 @@ public final class NativeExpansionGateBindingGameTests {
         helper.assertTrue(DatapackDungeonGateHandler.rank(gate).filter(r->r==ProceduralDungeonRank.S).isPresent(),
             "SLR carrier is S, not a fabricated SS/National/God enum");
         helper.assertTrue(!DatapackDungeonGateHandler.isGenerated(gate),"Opening alone does not generate the dungeon");
+        var identity=NativeExpansionDepositContext.identify(gate);
         var eligibility=NativeExpansionDepositContext.resolve(gate);
         if(name(expected.rank()).equals("S")){
-            helper.assertTrue(eligibility.isEmpty(),"Ordinary S carrier is not an upper-rank ore pilot");
+            helper.assertTrue(identity.isEmpty()&&eligibility.isEmpty(),"Ordinary S carrier is not an upper-rank ore pilot");
         }else{
-            var approved=eligibility.orElseThrow(()->new AssertionError("Exact upper native gate eligibility: "+expected.dungeon()));
+            var approved=identity.orElseThrow(()->new AssertionError("Exact upper native gate identity: "+expected.dungeon()));
             helper.assertTrue(approved.gateId().equals(gate.getUUID())
                 &&approved.pilot().dungeon().equals(expected.dungeon())
                 &&approved.pilot().rank().equals(name(expected.rank()))
                 &&approved.destination().location().equals(ResourceLocation.parse("sololeveling:dungeon_dimension_s")),
-                "Rank, native gate identity and existing S destination all agree");
+                "Rank, native gate identity and donor-declared S destination all agree");
+            boolean loaded=((ServerLevel)gate.level()).getServer().getLevel(approved.destination())!=null;
+            helper.assertTrue(loaded?eligibility.filter(approved::equals).isPresent():eligibility.isEmpty(),
+                "A genuine upper-rank identity cannot bypass the loaded-destination requirement");
+            LogUtils.getLogger().info("HG_PHASE6_EXPANSION_ELIGIBILITY rank={} dimensionLoaded={} eligible={}",
+                name(expected.rank()),loaded,eligibility.isPresent());
         }
     }
 

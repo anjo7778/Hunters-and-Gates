@@ -186,6 +186,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["phase6_native_ore_trial"] = {**trials[0], "ranked_trials": trials,
             "all_five_ranked_trials_generated": True}
         self.result["checks"].append("actual SLR generators allocate exact D-S ore budgets without refill")
+        self.result["checks"].append("actual upper-rank Expansion gate binding and native layout survey")
+        self.result["phase6_expansion_layouts"] = [
+            {"rank":rank,"threat":threat,"dungeon":dungeon,"dimension":"sololeveling:dungeon_dimension_s",
+             "gate_uuid":f"00000000-0000-4000-8000-{threat:012d}","requested_seed":81273+threat,
+             "native_gate_binding":True,"destination_loaded":True,"native_preview":True,
+             "room_count":2,"connection_count":1,
+             "room_geometry":[{"structureId":"slrdungeons:fixture_room","origin":"BlockPos{x=1, y=2, z=3}"},
+                              {"structureId":"slrdungeons:fixture_room","origin":"BlockPos{x=4, y=2, z=3}"}],
+             "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
+             "actual_portal_entry":False,"physical_ore_placement":False}
+            for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
         self.result["phase6_live_ore_trial"] = {"native_generator": True, "live_native_waves": 2,
             "normal_deaths": 2, "boss_deaths": 1, "slime_materials": 2, "orc_materials": 1,
             "actual_player_block_break": True, "native_completed": True, "native_return_portal": True,
@@ -290,6 +301,28 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_expansion_layouts_require_actual_distinct_bounded_proof(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_expansion_layouts"]
+        for bad in (None, [], rows[:-1], rows[:-1]+rows[:1], rows+[rows[0]]):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        for field,bad in (("rank","S"),("threat",True),("dungeon","slrdungeons:unapproved"),
+                          ("dimension","minecraft:overworld"),("gate_uuid",rows[1]["gate_uuid"]),
+                          ("requested_seed",0),("native_gate_binding",False),("destination_loaded",False),
+                          ("native_preview",1),("instances_unchanged",False),("receipts_unchanged",False),
+                          ("gate_removed",False),("actual_portal_entry",True),("physical_ore_placement",True),
+                          ("room_count",True),("connection_count",1025),("room_geometry",[]),
+                          ("room_geometry",[{},{}])):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original);self.result["checks"].remove("actual upper-rank Expansion gate binding and native layout survey");self.save()
+        with self.assertRaisesRegex(ValueError,"behavior check"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
 
     def test_ranked_live_requires_exact_rows_and_materials(self):
         original=deepcopy(self.result)

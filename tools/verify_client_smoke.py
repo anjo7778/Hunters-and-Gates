@@ -204,6 +204,57 @@ def verify_ranked_live_trials(result):
                     or any(type(count) is not int for count in actual.values())):
                 raise ValueError("Ranked live acquisition has incorrect finite material evidence: "+rank+"/"+key)
 
+UPPER_EXPANSION_PILOTS = {
+    "SS": (7, "slrdungeons:demon_kingdoms_deep"),
+    "NATIONAL": (8, "slrdungeons:kamishs_ember"),
+    "GOD": (9, "slrdungeons:the_absolute_being"),
+}
+
+
+def verify_expansion_layouts(result):
+    """Require real gate/destination/planner evidence, not a placement claim."""
+    rows = result.get("phase6_expansion_layouts")
+    if not isinstance(rows, list) or len(rows) != len(UPPER_EXPANSION_PILOTS):
+        raise ValueError("Expansion layout evidence must contain all three upper ranks.")
+    observed, identities = set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Expansion layout record is missing.")
+        rank = row.get("rank")
+        if not isinstance(rank, str) or rank not in UPPER_EXPANSION_PILOTS or rank in observed:
+            raise ValueError("Expansion layout rank is unknown or duplicated.")
+        observed.add(rank)
+        threat, dungeon = UPPER_EXPANSION_PILOTS[rank]
+        if (row.get("dungeon") != dungeon or row.get("dimension") != "sololeveling:dungeon_dimension_s"
+                or type(row.get("threat")) is not int or row["threat"] != threat
+                or type(row.get("requested_seed")) is not int or row["requested_seed"] != 81273 + threat):
+            raise ValueError("Expansion layout identity, dimension or seed mismatch: " + rank)
+        identity = row.get("gate_uuid")
+        if (not isinstance(identity, str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", identity)
+                or identity in identities):
+            raise ValueError("Expansion layout missing distinct real gate identity: " + rank)
+        identities.add(identity)
+        for field in ("native_gate_binding", "destination_loaded", "native_preview", "instances_unchanged",
+                      "receipts_unchanged", "gate_removed"):
+            if row.get(field) is not True:
+                raise ValueError("Expansion layout missing required behavior: " + rank + "/" + field)
+        for field in ("actual_portal_entry", "physical_ore_placement"):
+            if row.get(field) is not False:
+                raise ValueError("Expansion layout falsely claims untested behavior: " + rank + "/" + field)
+        rooms, connections = row.get("room_count"), row.get("connection_count")
+        if (type(rooms) is not int or not 1 <= rooms <= 512
+                or type(connections) is not int or not 0 <= connections <= 1024):
+            raise ValueError("Expansion layout counts out of bounds: " + rank)
+        geometry = row.get("room_geometry")
+        if not isinstance(geometry, list) or len(geometry) != rooms:
+            raise ValueError("Expansion layout missing actual room geometry: " + rank)
+        for room in geometry:
+            if (not isinstance(room, dict) or not 1 <= len(room) <= 32
+                    or any(not isinstance(k, str) or not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]{0,63}", k)
+                           or not isinstance(v, str) or not 1 <= len(v) <= 240 for k, v in room.items())):
+                raise ValueError("Expansion layout has invalid bounded room geometry: " + rank)
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -214,6 +265,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)
     verify_ranked_live_trials(result)
+    verify_expansion_layouts(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})
@@ -311,6 +363,7 @@ def verify(evidence=EVIDENCE, expected=None):
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
         "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
         "actual SLR generators allocate exact D-S ore budgets without refill",
+        "actual upper-rank Expansion gate binding and native layout survey",
         "enter generated native ore-trial fixture in survival",
         "native trigger independently spawns two slimes before boss",
         "real survival-player ore break and native first-wave deaths",

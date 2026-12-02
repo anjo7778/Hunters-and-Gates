@@ -59,8 +59,11 @@ public final class NativeExpansionDepositContext {
         }
     }
 
-    /** Read only. Does not grant access, create an instance or allocate ores. */
-    public static Optional<Binding> resolve(DatapackGateEntity gate){
+    /**
+     * Read-only identity and donor routing declaration. A declaration is not
+     * placement eligibility: a dedicated test server may not load that level.
+     */
+    public static Optional<Binding> identify(DatapackGateEntity gate){
         if(gate==null||gate.isRemoved()||!(gate.level() instanceof ServerLevel source)
             ||!source.getServer().isSameThread()||!ModList.get().isLoaded("slrdungeons"))return Optional.empty();
         var dungeon=DatapackDungeonGateHandler.binding(gate).orElse(null);
@@ -84,9 +87,18 @@ public final class NativeExpansionDepositContext {
             var dimension=(String)api.dimension.invoke(null,rank);
             if(!CARRIER.location().getPath().equals(dimension)&&!CARRIER.location().toString().equals(dimension))
                 return Optional.empty();
-            if(source.getServer().getLevel(CARRIER)==null)return Optional.empty();
             return Optional.of(new Binding(gate.getUUID(),pilot,CARRIER));
         }catch(ReflectiveOperationException|LinkageError|RuntimeException failure){return Optional.empty();}
+    }
+    /**
+     * Require the real destination to exist on this same server in addition
+     * to identity. Do not load a missing level, fabricate a dimension or
+     * let a valid rank alone authorize placement.
+     */
+    public static Optional<Binding> resolve(DatapackGateEntity gate){
+        var identity=identify(gate);
+        if(identity.isEmpty()||!(gate.level() instanceof ServerLevel source))return Optional.empty();
+        return identity.filter(binding->source.getServer().getLevel(binding.destination())!=null);
     }
     private NativeExpansionDepositContext(){}
 }

@@ -51,8 +51,23 @@ public final class SansPlayerEyeLayer extends RenderLayer<AbstractClientPlayer,P
             // Anchor to the animated head, not camera-facing world coordinates.
             // The inflated skin overlay or custom hair can occlude the mask.
             getParentModel().head.translateAndRotate(pose);
-            renderEye(pose,buffers,cue,partialTick,ClientVisualSettings.quality());
+            renderEyeForPlayer(player,pose,buffers,cue,partialTick,ClientVisualSettings.quality());
         }finally{pose.popPose();}
+    }
+
+    /** Authored masks share the base front-head UV plane and normal depth testing.
+     * Ordinary skins retain the legacy flare; closed authored eyes never fall back.
+     */
+    public static int renderEyeForPlayer(AbstractClientPlayer player,PoseStack pose,MultiBufferSource buffers,
+                                         SansEyePulse.Cue cue,double partialTick,VisualQuality quality){
+        double opacity=SansEyePulse.opacity(cue,partialTick);
+        if(opacity<=0||quality==null)return 0;
+        var mask=PaintedEyeBridge.query(player,cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.LEFT);
+        if(!mask.handled())return renderEye(pose,buffers,cue,partialTick,quality);
+        if(mask.texture()==null)return 0;
+        return WorldPowerEffects.billboard(pose,buffers,mask.texture(),
+                new Vec3(0,-4.0/16,-4.04/16),RIGHT,UP,4.0/16,4.0/16,
+                EffectMotion.opacity(cue.argb(),opacity),true,LightTexture.FULL_BRIGHT);
     }
 
     /** Reusable head-local renderer; caller supplies the actual animated head transform. */

@@ -363,8 +363,11 @@ public final class TournamentSuppression {
             // admit an active artifact. Native attribute/enchantment checks still apply.
             if (profile == null || !REVIEWED_PHASE6_GEAR.contains(profile.id()) || !profile.reinforceable())
                 return stack.getHoverName().getString() + " is not reviewed for tournament use.";
-            if (EquipmentReinforcement.level(stack) < 0)
-                return stack.getHoverName().getString() + " has invalid reinforcement data.";
+            int evolution = EquipmentReinforcement.evolution(stack);
+            if (EquipmentReinforcement.level(stack) < 0 || evolution < 0)
+                return stack.getHoverName().getString() + " has invalid enhancement data.";
+            if (evolution > 0)
+                return stack.getHoverName().getString() + " is evolved gear pending tournament balance review.";
             try { needed = Rank.valueOf(profile.grade()); }
             catch (IllegalArgumentException invalid) {
                 return stack.getHoverName().getString() + " has no supported tournament division.";

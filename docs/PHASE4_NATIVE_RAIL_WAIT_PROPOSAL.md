@@ -72,3 +72,15 @@ movement guard.
 Final acceptance still requires all canonical jobs on the combined source and
 independent review of their original artifacts. The original failed normal
 journey remains failed; approving the observer does not relabel it successful.
+
+
+## Later complete-journey duration approval
+
+On December 2, 2026 the user explicitly approved the separate
+[complete-travel budget](PHASE4_COMPLETE_TRAVEL_BUDGET.md): 75 minutes for the
+complete normal-world fixture, 78 for its process and 90 for its CI job.
+This supersedes only those three rows for that complete test. Ferry-only,
+generation/order and component budgets, the 240-second ordinary step and
+clock-stall guards, and the 45-minute maximum frozen native per-wait budget
+remain as before. Approval changes the test contract; it grants no gameplay,
+journey, release or activation acceptance.

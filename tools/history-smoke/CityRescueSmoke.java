@@ -39,6 +39,19 @@ public final class CityRescueSmoke {
         check(StoryObjectives.status(h,player,root,type)==Status.COMPLETED&&StoryObjectives.status(h,other,root,type)==Status.ABANDONED,
                 "Final journal states survive reload");
         check(h.publicPage(0,128).stream().noneMatch(e->e.kind().name().startsWith("STORY_")),"Private trip identities are not public");
+        var capacity=WorldChronicle.existingWorld(42,10,Era.ESTABLISHED,List.of(region));
+        CityChronicleSource.incident(capacity,incident,region,CityChronicleSource.IncidentType.GATE_BREAK,
+                CityChronicleSource.Stage.EVACUATING,false,11);
+        check(StoryObjectives.accept(capacity,player,root,type,11)==Result.ADDED,"Accept before capacity fills");
+        for(int i=0;capacity.archivedCount()<MAX_EVENTS-1;i++){
+            check(capacity.observe(new Event(new UUID(31800,i),12,region,Kind.MONSTER_CONTAINMENT_OBSERVED,
+                    Origin.COMMITTED,Visibility.PUBLIC,List.of(),List.of()))==Result.ADDED,"Fill remaining archive");
+        }
+        check(hasArchiveSpace(capacity,1)&&!hasArchiveSpace(capacity,2),"Only one record remains");
+        check(StoryObjectives.rescueDispatched(capacity,player,root,claim,12)==Result.CONFLICT,"Refuse dispatch without arrival capacity");
+        check(StoryObjectives.status(capacity,player,root,type)==Status.ACCEPTED,"No dispatch recorded");
+        check(StoryObjectives.abandon(capacity,player,root,type,12)==Result.ADDED,"Last record can abandon tracking");
+        check(!hasArchiveSpace(capacity,1),"Full archive remains bounded");
         System.out.println("City rescue smoke passed: acceptance, exact ticket binding, arrival, abandonment and replay");
     }
 }

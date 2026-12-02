@@ -30,14 +30,15 @@ public final class FoundingHistoryBridge {
         if (server.isDedicatedServer() || server.getSingleplayerProfile() == null ||
                 server.getSingleplayerProfile().getId() == null ||
                 generationVersion != WorldChronicle.GENERATION_VERSION ||
-                !countries.healthy() || data.isWorldAgeInitialized() || !data.allHunterProfiles().isEmpty() ||
+                !countries.healthy() || data.isWorldAgeInitialized() || data.getSimulationCycle() != 0 ||
+                !data.allProfiles().isEmpty() || !data.allHunterProfiles().isEmpty() || !data.allPlayerProfiles().isEmpty() ||
                 ((ChronicleCarrier)(Object)data).hg$getChronicleSnapshot().status() != ChronicleStorage.Status.ABSENT)
             return Optional.empty();
         var geography = countries.state();
         long seed = geography.seed();
         var regions = IntStream.range(0, geography.config().countryCount())
                 .mapToObj(id -> CivicChronicleSource.countryRegion(seed, id)).toList();
-        return Optional.of(WorldChronicle.newWorld(seed, societySeed, Math.max(0, data.getSimulationCycle()), era, regions));
+        return Optional.of(WorldChronicle.newWorld(seed, societySeed, 0, era, regions));
     }
 
     /**

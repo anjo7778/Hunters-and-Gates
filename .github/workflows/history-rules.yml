@@ -50,3 +50,5 @@ jobs:
           java -cp "$out" HistoryIntegrationSmoke
           javac --release 21 -cp "$out" -d "$out" tools/history-smoke/RegionalEraSmoke.java
           java -cp "$out" RegionalEraSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/GuildPolitics.java" "$src/StoryObjectives.java" tools/history-smoke/LastTwoSmoke.java
+          java -cp "$out" LastTwoSmoke

@@ -508,3 +508,69 @@ bounded hot indexes and durable overflow without losing provenance.
 New-world founding, actual awakening/guild leadership hooks, optional
 story objectives and Tablet/phone integration remain separate unfinished
 work. Main, release version and active pack are unchanged.
+
+## Optional story participation: native crisis defense
+
+The first playable objective implementation is an optional, player-owned
+defense assignment for an existing publicly detected Monster Society civil
+episode. It is offered only after the episode has a retained public
+history root and an original native-tracked escaped monster. Acceptance
+requires an awakened, active registered Hunter, healthy native data,
+existing regional citizenship and the current emergency authorization.
+Creative/spectator players are excluded. Acceptance, abandonment and
+completion are private causal records in the existing native history
+save; no second quest progression, XP, money, items, clearance or civic
+achievement is granted. One acceptance per player and episode is allowed.
+A reopened native episode gets its own root; stale offers cannot accept
+or abandon a different episode.
+
+The existing native gate bridge captures a transient claim at the actual
+lethal event only when an authenticated ServerPlayer is the damage source,
+is in the same overworld level and already accepted that exact episode's
+objective. The existing pending-death processor still checks final
+cancellation and actual death before invoking the native recorder.
+The story callback then requires both the exact committed MonsterDisasters
+loss receipt and the original member's DEAD status in the same episode.
+Transfer, unload, unrelated monsters, cancelled deaths, prior kills,
+other players' kills and duplicate callbacks do not qualify. First-party
+colony projections and indirect unattributed deaths are intentionally
+not included in this first objective. This observer does not modify
+monster population, spawn encounters or override native combat.
+
+The player can use `/hunterstory list`, `/hunterstory accept <incident> <episode>`,
+`/hunterstory abandon <incident> <episode>` and `/hunterstory journal`.
+The existing Society News page also offers Accept defense / Abandon defense
+actions and the viewer's private journal. All mutations revalidate the
+episode and player on the server. The personal journal reads up to eight
+recent accepted assignments, distinguishes verified completion from lack
+of a current eligible target, and does not expose creature or actor UUIDs
+to other players. The public archive excludes private quest rows and
+their counts. The save event constructor rejects malformed/public
+personal-story kinds, and no completion command exists.
+
+### Verification and limits
+
+Local Java 21 StoryDefenseSmoke passed using exact committed source blobs:
+WorldChronicle.java 7142f112c04d5df154855352df66eda4a10c865a,
+StoryDefense.java 895aa77e1bad1945c24a27664c7401a35b888937,
+StoryDefenseSmoke.java 02348aae2c3ecb2d0e5bd5dc330cfeb425879827.
+It exercises pending root rejection, no pre-acceptance credit, player
+isolation, completion replay, save/reload, abandonment, episode separation
+and malformed public record rejection. Block, capacity (32,768 archived /
+1,024 pending), legacy migration and archive paging smokes were rerun
+successfully with the updated event validation. The independent workflow
+now includes StoryDefenseSmoke. Two additional JUnit fixtures cover real
+native model casualty receipts, transferred escapes and reopened episodes;
+they remain unexecuted on the current candidate.
+
+Live native event ordering, civic authorization, UI layout/action dispatch,
+optional-dependency compatibility and game-world save/rejoin have not been
+verified. The transient claim is deliberately not replayed after a server
+crash; the monster and Society saves are distinct owners, so this does
+not claim cross-file atomicity or complete durable attribution. A missed
+or unsupported kill does not create fake credit. The finite archive and
+source caps remain; if the history cannot retain completion the runtime
+reports a capture gap. Broader investigation/reconstruction objectives,
+guild leadership and awakening provenance, monuments, the shared
+Phase 3.16 founding handoff and smartphone history integration remain
+unfinished. Keep the PR draft; main and managed-pack activation unchanged.

@@ -67,6 +67,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "tablet receives authenticated home records", "refresh tablet home through native control",
                 "tablet refresh receives authenticated home records",
                 "compact tablet shows authenticated national identity",
+                "open tournaments from actual Hunter Tablet app", "tablet tournament page receives authoritative records",
+                "return from tournaments to tablet home", "tournament navigation preserves tablet home",
+                "society Tournaments snapshot arrives", "resize tournaments to desktop layout",
                 "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
                 "native tablet shell renders the actual roster",
                 "native tablet full-size control retains the original screen",
@@ -147,6 +150,15 @@ class ClientEvidenceTests(unittest.TestCase):
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
             "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+        self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
+            "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
+            "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
+            "arena_uuid": "41111111-1111-4111-8111-111111111111", "event_uuid": "42222222-2222-4222-8222-222222222222"}
+        self.result["checks"] += ["tournament arena packet creates actual organizer record",
+            "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
+            "tournament creation packet opens actual training bracket",
+            "tournament entry packet enrolls actual player without new gold",
+            "tournament withdrawal releases entry without minting prizes"]
         self.result["checks"] += ["Association packet registers actual native player", "auction packet preserves original item in escrow",
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
@@ -170,6 +182,8 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
                 "result_status": "conflict" if name == "society_conflict" else "applied"})
+        self.result["screenshots"]["tournament_arena"].update({"arena_uuid": self.result["tournaments"]["arena_uuid"],
+            "camera_type": "FIRST_PERSON", "world_geometry_verified": True, "construct_kind": -1})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -189,6 +203,7 @@ class ClientEvidenceTests(unittest.TestCase):
                     else "applied" if name == "countries_policy" else "loaded"})
         for name, flag in (("countries_overview_wide", "desktop_directory"),
                            ("society_overview_wide", "desktop_sidebar"),
+                           ("society_tournaments_wide", "desktop_sidebar"),
                            ("hunter_tablet_home_wide", "desktop_apps")):
             self.result["screenshots"][name].update({flag: True, "gui_width": 960, "gui_height": 540})
         self.result["screenshots"]["countries_overview_wide"]["national_dashboard"] = True
@@ -263,6 +278,32 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
+
+    def test_tournament_evidence_requires_real_entry_and_no_training_money(self):
+        good = deepcopy(self.result)
+        for field, bad in (("enter_packet", False), ("withdraw_packet", False), ("wallet_after", 10001),
+                           ("venue_country", 4), ("physical_venue_ready", False),
+                           ("event_uuid", good["tournaments"]["arena_uuid"])):
+            self.result = deepcopy(good)
+            self.result["tournaments"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["checks"].remove("tournament creation packet opens actual training bracket")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
+
+    def test_tournament_arena_requires_its_actual_world_frame(self):
+        good = deepcopy(self.result)
+        for field, bad in (("arena_uuid", good["tournaments"]["event_uuid"]), ("world_geometry_verified", False),
+                           ("camera_type", "THIRD_PERSON_BACK"), ("construct_kind", -2)):
+            self.result = deepcopy(good)
+            self.result["screenshots"]["tournament_arena"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):

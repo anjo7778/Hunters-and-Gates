@@ -19,6 +19,35 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class SocietyWireGameTests {
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tournamentPagePreservesLegacyIdsAndAuthenticatedChoices(GameTestHelper helper) {
+        helper.assertTrue(Page.OVERVIEW.ordinal() == 0 && Page.HUNTERS.ordinal() == 1
+                        && Page.ACADEMY.ordinal() == 2 && Page.MARKET.ordinal() == 3
+                        && Page.SERVICES.ordinal() == 4 && Page.ASSOCIATION.ordinal() == 5
+                        && Page.NEWS.ordinal() == 6 && Page.SETTINGS.ordinal() == 7
+                        && Page.TOURNAMENTS.ordinal() == 8,
+                "Existing page identifiers stay stable when tournaments are appended");
+        var expected = new SocietyNetwork.Request(31, 9, Page.TOURNAMENTS, 0,
+                "tournament_enter", "00000000-0000-0000-0000-000000000001", "");
+        var request = buffer(helper);
+        try {
+            SocietyNetwork.Request.CODEC.encode(request, expected);
+            helper.assertTrue(expected.equals(SocietyNetwork.Request.CODEC.decode(request))
+                    && request.readableBytes() == 0, "Tournament choice retains its record and revision without a client-supplied actor");
+        } finally { request.release(); }
+        var result = new SocietyNetwork.Reply(31, new Snapshot(Page.TOURNAMENTS, 0, 1, 10, 12,
+                true, false, "loaded", "Entry rules are checked by the organizer.", List.of(new Row(
+                        expected.target(), "National open · E ceiling", List.of("Registration open", "Independent Hunters may enter"),
+                        List.of(new Action("tournament_enter", "Enter", "Enforce the published power ceiling."))))));
+        var reply = buffer(helper);
+        try {
+            SocietyNetwork.Reply.CODEC.encode(reply, result);
+            helper.assertTrue(result.equals(SocietyNetwork.Reply.CODEC.decode(reply)) && reply.readableBytes() == 0,
+                    "Tournament rules and action explanations survive the actual network codec");
+        } finally { reply.release(); }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void boundedSocietyPagesPreserveFullActionExplanations(GameTestHelper helper) {
         var rows = new ArrayList<Row>();
         for (int i = 0; i < 20; i++) rows.add(new Row("r" + i, "N".repeat(192),

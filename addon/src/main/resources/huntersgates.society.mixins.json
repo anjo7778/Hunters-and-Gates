@@ -31,7 +31,13 @@
     "HunterPresentationMixin",
     "HunterSocietyHubPresentationMixin",
     "HunterCountryOperationMixin",
-    "HunterCountryEmergencyMixin"
+    "HunterCountryEmergencyMixin",
+    "TournamentReservationMixin",
+    "TournamentThreatMixin",
+    "TournamentHunterTargetMixin",
+    "TournamentSocietyEventsMixin",
+    "TournamentRelationMixin",
+    "TournamentNpcSkillsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -97,6 +97,7 @@ public final class PowerCombat {
 
     /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
     public static boolean canUseAbility(LivingEntity actor, String abilityId) {
+        if (!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, abilityId)) return false;
         if (!(actor instanceof HunterEntity hunter)) return true;
         if (!(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
         var ability = abilityId == null ? null : PowerCatalog.get().abilities().get(abilityId);
@@ -111,6 +112,7 @@ public final class PowerCombat {
 
     /** Only an already-issued REVIVE lease uses this during the native lethal-damage event. */
     public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
+        if(com.huntersandgates.tournament.TournamentSuppression.limited(actor))return false;
         if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
                 ||!level.getServer().isSameThread())return false;
         var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
@@ -128,6 +130,12 @@ public final class PowerCombat {
 
     /** Public operation helpers cannot attach an unrelated operation to a permitted low-stage ability. */
     public static boolean canUseStep(LivingEntity actor, String abilityId, PowerCatalog.Step step) {
+        if (!com.huntersandgates.tournament.TournamentSuppression.allowsStep(actor, step)) return false;
+        if (com.huntersandgates.tournament.TournamentSuppression.limited(actor)) {
+            String parent = com.huntersandgates.platform.PowerEngine.authorizationId(actor, abilityId, step);
+            if (!com.huntersandgates.platform.PowerEngine.definesStep(actor, parent, step)
+                    || !com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, parent)) return false;
+        }
         if (!(actor instanceof HunterEntity)) return true;
         String parent=com.huntersandgates.platform.PowerEngine.authorizationId(actor,abilityId,step);
         return com.huntersandgates.platform.PowerEngine.definesStep(actor,parent,step)
@@ -148,7 +156,8 @@ public final class PowerCombat {
 
     public static float damage(ServerPlayer player, float base) {
         // Uses SLR's effective stats, including its temporary stat adjustments.
-        return (float) Math.min(1024.0, base + Math.sqrt(NativeHunterAccess.intelligence(player)) * 0.65);
+        return com.huntersandgates.tournament.TournamentSuppression.limitDamage(player,
+                (float) Math.min(1024.0, base + Math.sqrt(NativeHunterAccess.intelligence(player)) * 0.65));
     }
 
     /** NPC constructs follow their validated combat target; player constructs retain live look aim. */
@@ -274,12 +283,14 @@ public final class PowerCombat {
         lightningMantle(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("lightning_mantle").steps().getFirst());
     }
     public static void lightningMantle(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
+        if(!canUseStep(player,"lightning_mantle",spec))return;
         clearMantle(player);
         player.getAttribute(Attributes.MOVEMENT_SPEED).addTransientModifier(
                 new AttributeModifier(MANTLE, spec.number("movement_speed",.15), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         player.getAttribute(Attributes.ATTACK_DAMAGE).addTransientModifier(
                 new AttributeModifier(MANTLE, spec.number("attack_damage",.20), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         state(player).mantleUntil = player.level().getGameTime() + spec.integer("duration_ticks",160);
+        com.huntersandgates.tournament.TournamentSuppression.maintain(player);
         sound(player, SoundEvents.LIGHTNING_BOLT_IMPACT, .45f);
     }
 
@@ -287,6 +298,7 @@ public final class PowerCombat {
         return arcLightning(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("arc_lightning").steps().getFirst());
     }
     public static boolean arcLightning(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
+        if(!canUseStep(player,"arc_lightning",spec))return false;
         LivingEntity first = targetAlongLook(player, spec.number("range",18));
         if (first == null) return false;
         LivingEntity current = first;

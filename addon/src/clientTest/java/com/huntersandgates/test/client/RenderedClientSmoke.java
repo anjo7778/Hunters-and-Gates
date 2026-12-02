@@ -143,6 +143,8 @@ public final class RenderedClientSmoke {
     private int frameLootCount;
     private double frameLootCameraDistance, frameLootPlayerDistance, frameLootCenterDot;
     private CameraType cameraBeforeLootCapture;
+    private CameraType cameraBeforeArenaCapture;
+    private boolean hudBeforeArenaCapture;
     private Vec3 lootViewPosition;
     private int captureAfterFrames;
     private String captureName;
@@ -489,6 +491,13 @@ public final class RenderedClientSmoke {
             });
             screenCapture("hunter_tablet_home_wide");
             action("restore ordinary tablet GUI scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+            action("open tournaments from actual Hunter Tablet app", () -> clickWidget("Tournaments"));
+            waitFor("tablet tournament page receives authoritative records", () -> societyReady(SocietyView.Page.TOURNAMENTS)
+                    && !societyScreen().snapshot().rows().isEmpty());
+            screenCapture("society_tournaments_tablet");
+            action("return from tournaments to tablet home", () -> mc.screen.onClose());
+            waitFor("tournament navigation preserves tablet home", () -> mc.screen instanceof HunterTabletScreen tablet
+                    && tablet.hasFramedAppGrid() && tablet.hasLiveHomeRecords());
             action("open authorized native guild roster through tablet app", () -> clickWidget("Guild roster"));
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
@@ -735,6 +744,56 @@ public final class RenderedClientSmoke {
         societyApplied("registration");
         serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
         screenCapture("society_association");
+        serverAction("prepare disposable tournament UI arena pad", NativeTournamentClientProbe::prepare);
+        societyPage(SocietyView.Page.TOURNAMENTS);
+        action("name tournament arena through native edit box", () -> editWidget("Amount or selection").setValue("Client Circuit"));
+        action("scroll to tournament organizer controls", () -> scrollSocietyRow("tournament_setup"));
+        waitTicks("render arena construction button", 3);
+        action("build tournament arena through authenticated widget", () -> clickSocietyRowAction("tournament_setup", "Build arena"));
+        societyApplied("arena construction");
+        serverAction("tournament arena packet creates actual organizer record", NativeTournamentClientProbe::arenaBuilt);
+        action("close tournament panel to view actual arena", () -> mc.setScreen(null));
+        serverAction("view packet-built arena from supported observation platform", NativeTournamentClientProbe::viewArena);
+        action("use unobstructed first-person arena camera", () -> {
+            cameraBeforeArenaCapture = mc.options.getCameraType(); hudBeforeArenaCapture = mc.options.hideGui;
+            mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true;
+        });
+        waitFor("physical tournament arena geometry reaches the client", this::arenaGeometryReady);
+        waitTicks("settle actual arena world frame", 8);
+        screenshot("tournament_arena", -1);
+        action("restore ordinary camera after arena inspection", this::restoreArenaCamera);
+        serverAction("return from temporary arena observation platform", NativeTournamentClientProbe::returnFromArenaView);
+        openSocietyPlan("after arena inspection");
+        societyPage(SocietyView.Page.TOURNAMENTS);
+        action("choose training event rules through native edit box", () -> editWidget("Amount or selection").setValue("training open E"));
+        action("scroll to constructed tournament arena", () -> scrollSocietyRow(NativeTournamentClientProbe.arenaId().toString()));
+        waitTicks("render tournament event creation button", 3);
+        action("create training tournament through authenticated widget", () -> clickSocietyRowAction(NativeTournamentClientProbe.arenaId().toString(), "Create event"));
+        societyApplied("event creation");
+        serverAction("tournament creation packet opens actual training bracket", NativeTournamentClientProbe::created);
+        action("scroll to open tournament entry", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
+        waitTicks("render tournament entry button", 3);
+        action("enter tournament through authenticated widget", () -> clickSocietyRowAction(NativeTournamentClientProbe.eventId().toString(), "Enter"));
+        societyApplied("tournament entry");
+        serverAction("tournament entry packet enrolls actual player without new gold", NativeTournamentClientProbe::entered);
+        action("inspect entered tournament record", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
+        waitTicks("render enrolled tournament record", 3);
+        screenCapture("society_tournaments");
+        action("resize tournaments to desktop layout", () -> {
+            mc.options.guiScale().set(1); mc.resizeDisplay();
+            check(societyScreen().hasDesktopSidebar(), "Tournament desktop record inspector did not open");
+        });
+        screenCapture("society_tournaments_wide");
+        action("restore ordinary tournament GUI scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+        action("scroll to enrolled tournament withdrawal", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
+        waitTicks("render tournament withdrawal button", 3);
+        action("withdraw tournament through authenticated widget", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r -> r.id().equals(NativeTournamentClientProbe.eventId().toString())).findFirst().orElseThrow();
+            String label=row.actions().stream().filter(a -> a.verb().equals("tournament_withdraw")).findFirst().orElseThrow().label();
+            clickSocietyRowAction(row.id(), label);
+        });
+        societyApplied("tournament withdrawal");
+        serverAction("tournament withdrawal releases entry without minting prizes", NativeTournamentClientProbe::withdrawn);
         societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
         societyPage(SocietyView.Page.MARKET);
         action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
@@ -754,11 +813,13 @@ public final class RenderedClientSmoke {
         waitTicks("render purchased service row", 3);
         screenCapture("society_services");
         societyPage(SocietyView.Page.SETTINGS);
+        action("scroll to native career policy", () -> scrollSocietyRow("life"));
         action("owner changes career policy through native widget", () -> clickWidget("Toggle careers"));
         societyApplied("owner policy");
         serverAction("society owner packet changes actual policy", NativeSocietyServicesClientProbe::careersChanged);
         screenCapture("society_settings");
         serverAction("concurrent society policy edit advances server revision", NativeSocietyServicesClientProbe::concurrentPolicyChange);
+        action("keep career choice visible for stale policy check", () -> scrollSocietyRow("life"));
         action("send stale society policy choice", () -> clickWidget("Toggle careers"));
         waitFor("stale society choice receives conflict", () -> societyReady(SocietyView.Page.SETTINGS)
                 && societyScreen().snapshot().status().equals("conflict"));
@@ -796,8 +857,31 @@ public final class RenderedClientSmoke {
         waitFor("society " + page.label() + " snapshot arrives", () -> societyReady(page));
     }
     private void societyApplied(String action) {
-        waitFor("society " + action + " accepted", () -> mc.screen instanceof SocietyScreen screen && !screen.pending()
-                && screen.snapshot() != null && screen.snapshot().status().equals("applied"));
+        waitFor("society " + action + " accepted", () -> {
+            if (!(mc.screen instanceof SocietyScreen screen) || screen.pending() || screen.snapshot() == null) return false;
+            var snapshot = screen.snapshot();
+            if (Set.of("denied", "invalid", "conflict", "unavailable").contains(snapshot.status()))
+                throw new IllegalStateException("Society " + action + " " + snapshot.status() + ": " + snapshot.message());
+            return snapshot.status().equals("applied");
+        });
+    }
+
+    private boolean arenaGeometryReady() {
+        if (mc.level == null || mc.player == null || NativeTournamentClientProbe.pad() == null
+                || NativeTournamentClientProbe.observation() == null
+                || mc.player.position().distanceToSqr(NativeTournamentClientProbe.observation()) > .01) return false;
+        var center = NativeTournamentClientProbe.pad();
+        return mc.level.getBlockState(center.offset(-8, -1, 0)).is(Blocks.QUARTZ_BLOCK)
+                && mc.level.getBlockState(center.offset(0, -1, 11)).is(Blocks.RED_CONCRETE)
+                && mc.level.getBlockState(center.offset(11, 0, 2)).is(Blocks.STONE_BRICK_STAIRS)
+                && mc.level.getBlockState(center.offset(13, 3, 13)).is(Blocks.SEA_LANTERN);
+    }
+
+    private void restoreArenaCamera() {
+        if (cameraBeforeArenaCapture != null) {
+            mc.options.setCameraType(cameraBeforeArenaCapture); mc.options.hideGui = hudBeforeArenaCapture;
+            cameraBeforeArenaCapture = null;
+        }
     }
     private boolean societyReady(SocietyView.Page page) {
         return mc.screen instanceof SocietyScreen screen && screen.page() == page && !screen.pending()
@@ -1429,7 +1513,7 @@ public final class RenderedClientSmoke {
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
-        } else mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else mc.options.setCameraType(name.equals("tournament_arena") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
         captureKind = kind;
@@ -1828,6 +1912,14 @@ public final class RenderedClientSmoke {
                         ? "test-only close first-person item view; reward unchanged"
                         : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureSource != null
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
+                if (name.equals("tournament_arena")) {
+                    check(arenaGeometryReady() && mc.options.getCameraType() == CameraType.FIRST_PERSON,
+                            "Physical arena capture lost its synchronized geometry or unobstructed camera");
+                    capture.put("viewpoint", "supported first-person observation platform outside the actual packet-built arena");
+                    capture.put("arena_uuid", NativeTournamentClientProbe.arenaId().toString());
+                    capture.put("camera_type", CameraType.FIRST_PERSON.name());
+                    capture.put("world_geometry_verified", true);
+                }
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (isNpcBeamCapture(name)) {
                     capture.put("actor", "managed_native_npc");
@@ -1970,7 +2062,14 @@ public final class RenderedClientSmoke {
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
+        try {
+            Files.createDirectories(output);
+            try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                image.writeToFile(output.resolve("failure-frame.png"));
+            }
+        } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
+        restoreArenaCamera();
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2005,10 +2104,13 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
+            if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)
+                evidence.put("last_society_response", Map.of("status", society.snapshot().status(), "message", society.snapshot().message()));
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
                 evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());

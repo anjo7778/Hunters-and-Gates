@@ -1,0 +1,602 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.platform.HumanPotential.Rank;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.society.NativeSocietyPowerBridge;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.tournament.TournamentArena;
+import com.huntersandgates.tournament.TournamentSavedData;
+import com.huntersandgates.tournament.TournamentService;
+import com.huntersandgates.tournament.TournamentState;
+import com.huntersandgates.tournament.TournamentState.*;
+import com.huntersandgates.tournament.TournamentSuppression;
+import com.nexshey.huntersociety.combat.HunterThreatRules;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.solocraft.entity.HunterEntity;
+
+/** Real arena actors, native target/damage dispatch, and the authoritative tournament lifecycle. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyTournamentGameTests {
+    private NativeSocietyTournamentGameTests() {}
+
+    // Each lifecycle owns a separate batch because restart tests intentionally exercise the
+    // server-wide stop/load boundary. Other native Society fixtures must not be active then.
+    @GameTest(template = "empty", batch = "huntersgates_tournament_native_pair", timeoutTicks = 600)
+    public static void nativePairKnockoutKeepsLoserAliveAndProtectsBystanders(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.open(Kind.NATIONAL, false);
+        fixture.afterStart(() -> {
+            HunterEntity first = fixture.hunter(0), second = fixture.hunter(1);
+            first.setNoAi(false); second.setNoAi(false);
+            helper.assertTrue(HunterThreatRules.isHostile(first, second),
+                    "The native hostility rule admits the exact drawn pair" + fixture.diagnostics());
+            helper.assertTrue(HunterThreatRules.mayTargetSocietyHunter(first, second),
+                    "The native managed-Hunter target rule admits the exact drawn pair" + fixture.diagnostics());
+            helper.assertTrue(first.getTarget() == second && second.getTarget() == first,
+                    "Normal native decisions retain each drawn opponent as the actual target" + fixture.diagnostics());
+            helper.assertTrue(NativeSocietyPowerBridge.eligible(first),
+                    "The active native contestant remains eligible for its existing family" + fixture.diagnostics());
+            helper.assertTrue(NativeSocietyPowerBridge.validTarget(first, second),
+                    "The contributed power target seam admits the visible drawn opponent; visible="
+                            + first.hasLineOfSight(second) + fixture.diagnostics());
+            first.setNoAi(true); second.setNoAi(true);
+            var spectator = fixture.player.player;
+            var spectate = TournamentService.action(spectator, "tournament_spectate", fixture.eventId.toString(), "");
+            helper.assertTrue(spectate.ok() && TournamentService.protectedEntity(spectator),
+                    "The real spectator action enters a protected gallery: " + spectate.message());
+            float firstHealth = first.getHealth(), spectatorHealth = spectator.getHealth();
+            first.hurt(first.damageSources().playerAttack(spectator), 100);
+            spectator.hurt(spectator.damageSources().mobAttack(first), 100);
+            first.hurt(first.damageSources().generic(), 100);
+            helper.assertTrue(first.getHealth() == firstHealth && spectator.getHealth() == spectatorHealth
+                            && !TournamentService.opponents(first, spectator),
+                    "Spectator attacks, contestant attacks on a spectator and world damage cannot alter the bout");
+            var bystander = EntityType.SHEEP.create(fixture.level);
+            helper.assertTrue(bystander != null, "A physical bystander fixture exists");
+            bystander.setPos(fixture.arena.x() + .5, fixture.arena.y(), fixture.arena.z() + 6.5);
+            bystander.setNoAi(true); bystander.setNoGravity(true);
+            fixture.level.addFreshEntity(bystander);
+            try {
+                float health = bystander.getHealth();
+                bystander.hurt(bystander.damageSources().mobAttack(first), 100);
+                helper.assertTrue(bystander.getHealth() == health && TournamentService.protectedEntity(bystander),
+                        "Unregistered people and animals inside the arena are protected too");
+            } finally { bystander.discard(); }
+            long firstXp = fixture.profile(0).xp, secondXp = fixture.profile(1).xp;
+            long gold = fixture.profile(0).marketGold + fixture.profile(1).marketGold;
+            int orbs = fixture.orbs();
+            fixture.knockout(first, second);
+            Match match = fixture.match();
+            helper.assertTrue(match.outcome() == Outcome.KNOCKOUT && match.contested()
+                            && match.winner().equals(fixture.profile(0).hunterId)
+                            && fixture.event().status() == Status.FINISHED,
+                    "Observed native damage, rather than an injected result, resolves the actual bracket");
+            helper.assertTrue(second.isAlive() && second.getHealth() >= 1 && !second.isRemoved()
+                            && fixture.profile(1).status == HunterLifeStatus.ACTIVE
+                            && fixture.profile(1).injuryDaysRemaining == 0
+                            && fixture.profile(0).xp == firstXp && fixture.profile(1).xp == secondXp
+                            && fixture.profile(0).marketGold + fixture.profile(1).marketGold == gold
+                            && fixture.orbs() == orbs,
+                    "A knockout creates no native death, injury, XP drop, progression or unfunded gold");
+            helper.assertTrue(!TournamentSuppression.limited(first) && !TournamentSuppression.limited(second)
+                            && first.getTarget() == null && second.getTarget() == null
+                            && !HunterThreatRules.isHostile(first, second)
+                            && TournamentService.protectedEntity(second)
+                            && TournamentService.reserved(fixture.profile(1).hunterId)
+                            && !fixture.profile(1).isAvailable(),
+                    "The pair's combat authority ends immediately and the living loser enters protected medical recovery");
+            helper.assertTrue(fixture.state.standing(fixture.profile(0).hunterId).wins() == 1,
+                    "One real official knockout enters the standings once");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_native_ai", timeoutTicks = 800)
+    public static void normalNativeAiDealsRealDamageToItsDrawnOpponent(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.open(Kind.TRAINING, false);
+        fixture.whenStarted(() -> {
+            fixture.aiDamage = event -> {
+                var source = TournamentService.damageOwner(event.getSource().getEntity());
+                if (source == null) source = TournamentService.damageOwner(event.getSource().getDirectEntity());
+                if (event.getNewDamage() > 0 && (event.getEntity() == fixture.first && source == fixture.second
+                        || event.getEntity() == fixture.second && source == fixture.first)) fixture.observedAiDamage = true;
+            };
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, fixture.aiDamage);
+            for (int i = 0; i < 2; i++) {
+                var hunter = fixture.hunter(i);
+                hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0);
+                hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, fixture.level.getGameTime() - 20);
+                hunter.setNoAi(false);
+            }
+            fixture.observeNativeAttack(160);
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_player_hit", timeoutTicks = 600)
+    public static void playerKnockoutDoesNotBecomeAnAssaultOrDeathReward(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 1);
+        fixture.open(Kind.TRAINING, true);
+        fixture.afterStart(() -> {
+            var player = fixture.player.player;
+            var reputation = fixture.nativeData.getOrCreatePlayerProfile(player.getUUID());
+            long assaults = reputation.hunterAssaults, kills = reputation.hunterKills, lost = reputation.reputationLost;
+            int reputationScore = reputation.publicReputation, cases = fixture.services.civic().investigations().size();
+            double xp = fixture.player.state().Xp, gold = fixture.player.state().golds;
+            int vanillaXp = player.totalExperience, orbs = fixture.orbs();
+            fixture.knockout(player, fixture.hunter(0));
+            helper.assertTrue(fixture.match().outcome() == Outcome.KNOCKOUT && fixture.match().contested()
+                            && fixture.match().winner().equals(player.getUUID()) && fixture.hunter(0).isAlive(),
+                    "A registered survival player's real native hits can end the sanctioned bout nonlethally");
+            helper.assertTrue(reputation.hunterAssaults == assaults && reputation.hunterKills == kills
+                            && reputation.reputationLost == lost && reputation.publicReputation == reputationScore
+                            && fixture.services.civic().investigations().size() == cases,
+                    "Sanctioned hits do not create native assault counters, lost reputation or civic criminal cases");
+            helper.assertTrue(fixture.player.state().Xp == xp && fixture.player.state().golds == gold
+                            && player.totalExperience == vanillaXp && fixture.orbs() == orbs
+                            && fixture.state.standings().isEmpty(),
+                    "Training neither invokes native kill rewards nor mints official ranking points");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_surrender", timeoutTicks = 600)
+    public static void surrenderUsesTheActiveBoutAndDoesNotRefillResources(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 1);
+        fixture.open(Kind.NATIONAL, true);
+        fixture.afterStart(() -> {
+            var player = fixture.player.player;
+            fixture.hit(player, fixture.hunter(0), 1);
+            helper.assertTrue(fixture.hunter(0).getHealth() < fixture.hunter(0).getMaxHealth(),
+                    "The surrender follows an actual contested exchange");
+            float health = player.getHealth();
+            double mana = NativeHunterAccess.mana(player);
+            var result = TournamentService.action(player, "tournament_surrender", "", "");
+            helper.assertTrue(result.ok() && fixture.match().outcome() == Outcome.SURRENDER
+                            && fixture.match().winner().equals(fixture.profile(0).hunterId)
+                            && fixture.match().contested(),
+                    "Authenticated surrender resolves only the caller's current bout: " + result.message());
+            helper.assertTrue(player.isAlive() && !TournamentService.participating(player)
+                            && !TournamentSuppression.limited(player) && player.getHealth() <= health
+                            && NativeHunterAccess.mana(player) <= mana,
+                    "Surrender clears its limiter and effects without restoring health or mana");
+            long revision = fixture.state.revision();
+            helper.assertTrue(!TournamentService.action(player, "tournament_surrender", "", "").ok()
+                            && fixture.state.revision() == revision,
+                    "Replayed surrender cannot create another result");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_limiter", timeoutTicks = 600)
+    public static void releasingLimiterDisqualifiesWithoutUncontestedAwards(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 1);
+        fixture.open(Kind.NATIONAL, true);
+        fixture.afterStart(() -> {
+            var player = fixture.player.player;
+            float health = player.getHealth(); double mana = NativeHunterAccess.mana(player);
+            var result = TournamentService.action(player, "tournament_limiter_release", "", "");
+            helper.assertTrue(result.ok() && fixture.match().outcome() == Outcome.DISQUALIFICATION
+                            && !fixture.match().contested()
+                            && fixture.state.prizeEntitlement(fixture.eventId, fixture.profile(0).hunterId) == 0
+                            && fixture.state.standings().isEmpty(),
+                    "Releasing a limiter forfeits the bout without manufacturing a contested title: " + result.message());
+            helper.assertTrue(!TournamentSuppression.limited(player) && !TournamentSuppression.limited(fixture.hunter(0))
+                            && !TournamentService.participating(player) && player.getHealth() <= health
+                            && NativeHunterAccess.mana(player) <= mana,
+                    "Release removes both bout leases without refilling native resources");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_ring_out", timeoutTicks = 600)
+    public static void leavingThePhysicalRingRecordsTheObservedResult(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.open(Kind.NATIONAL, false);
+        fixture.afterStart(() -> {
+            fixture.hit(fixture.hunter(0), fixture.hunter(1), 1);
+            fixture.hunter(1).setPos(fixture.arena.x() + fixture.arena.radius() + 1.5,
+                    fixture.arena.y(), fixture.arena.z() + .5);
+            TournamentService.tick(fixture.server);
+            helper.assertTrue(fixture.match().outcome() == Outcome.RING_OUT && fixture.match().contested()
+                            && fixture.match().winner().equals(fixture.profile(0).hunterId)
+                            && fixture.hunter(1).isAlive() && !TournamentService.participating(fixture.hunter(1)),
+                    "The server observes a real boundary crossing after damage and ends the bout safely");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_gear", timeoutTicks = 600)
+    public static void equipmentChangedAfterEntryIsCheckedAgainDuringTheBout(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.open(Kind.NATIONAL, false);
+        fixture.afterStart(() -> {
+            fixture.hunter(0).setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));
+            TournamentService.tick(fixture.server);
+            helper.assertTrue(fixture.match().outcome() == Outcome.DISQUALIFICATION
+                            && fixture.match().winner().equals(fixture.profile(1).hunterId)
+                            && !fixture.match().contested() && fixture.state.standings().isEmpty()
+                            && fixture.hunter(0).isAlive() && !TournamentSuppression.limited(fixture.hunter(0)),
+                    "An over-ceiling weapon swapped in after the draw causes a live disqualification without free standings");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_restart", timeoutTicks = 600)
+    public static void restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.open(Kind.NATIONAL, false);
+        fixture.afterStart(() -> {
+            CompoundTag checkpoint = TournamentService.data(fixture.server).save(new CompoundTag(), fixture.server.registryAccess());
+            CompoundTag actorMarker = fixture.hunter(0).getPersistentData().getCompound(TournamentSuppression.MARKER).copy();
+            helper.assertTrue(!actorMarker.isEmpty() && fixture.event().status() == Status.RUNNING,
+                    "The checkpoint contains a genuinely running bout and an attached actor lease");
+            TournamentService.stopped(fixture.server);
+            helper.assertTrue(!TournamentService.participating(fixture.hunter(0))
+                            && !TournamentSuppression.limited(fixture.hunter(0))
+                            && !TournamentSuppression.limited(fixture.hunter(1))
+                            && fixture.hunter(0).getTarget() == null && fixture.hunter(1).getTarget() == null,
+                    "The actual server stop boundary clears live targets and temporary suppression");
+            var restored = TournamentSavedData.load(checkpoint, fixture.server.registryAccess());
+            helper.assertTrue(restored.healthy() && restored.state().event(fixture.eventId).status() == Status.RUNNING,
+                    "The real SavedData codec retains the unfinished bracket until runtime recovery");
+            fixture.level.getDataStorage().set(TournamentSavedData.NAME, restored);
+            var recovered = TournamentService.data(fixture.server).state();
+            helper.assertTrue(recovered.event(fixture.eventId).status() == Status.CANCELLED
+                            && recovered.event(fixture.eventId).champion() == null && recovered.standings().isEmpty(),
+                    "Startup cancels a saved unfinished bout instead of guessing a winner or awarding progress");
+            fixture.hunter(0).getPersistentData().put(TournamentSuppression.MARKER, actorMarker);
+            TournamentService.joined(fixture.hunter(0));
+            helper.assertTrue(!TournamentSuppression.limited(fixture.hunter(0))
+                            && !fixture.hunter(0).getPersistentData().contains(TournamentSuppression.MARKER)
+                            && fixture.hunter(0).isAlive(),
+                    "A later entity load removes its stale persisted limiter safely");
+        });
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_escrow", timeoutTicks = 600)
+    public static void prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 0);
+        fixture.open(Kind.NATIONAL, false);
+        fixture.afterPrepared(() -> {
+            var sponsor = fixture.player.player;
+            fixture.player.state().golds = 500;
+            long balance = PlayerGuildFunds.balance(sponsor);
+            var funded = TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "125");
+            helper.assertTrue(funded.ok() && PlayerGuildFunds.balance(sponsor) == balance - 125
+                            && fixture.event().prizePool() == 125 && fixture.event().sponsor().equals(sponsor.getUUID()),
+                    "Funding transfers existing native gold into the real event ledger: " + funded.message());
+            var toppedUp = TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "75");
+            helper.assertTrue(toppedUp.ok() && PlayerGuildFunds.balance(sponsor) == balance - 200
+                            && fixture.event().prizePool() == 200,
+                    "An explicitly authorized top-up conserves the same sponsor's native balance plus escrow");
+            helper.assertTrue(!TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "-1").ok()
+                            && !TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "501").ok()
+                            && PlayerGuildFunds.balance(sponsor) == balance - 200 && fixture.event().prizePool() == 200,
+                    "Invalid or unfunded additional deposits cannot alter either native funds or escrow");
+            TournamentService.cancel(fixture.server, fixture.eventId);
+            var refund = TournamentService.action(sponsor, "tournament_claim", fixture.eventId.toString(), "");
+            helper.assertTrue(refund.ok() && PlayerGuildFunds.balance(sponsor) == balance
+                            && fixture.event().refundClaimed() && fixture.state.standings().isEmpty(),
+                    "Cancelling an unplayed event returns only its finite escrow: " + refund.message());
+            helper.assertTrue(!TournamentService.action(sponsor, "tournament_claim", fixture.eventId.toString(), "").ok()
+                            && PlayerGuildFunds.balance(sponsor) == balance,
+                    "Replayed refund claims cannot mint native currency");
+            fixture.open(Kind.TRAINING, false);
+            helper.assertTrue(!TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "125").ok()
+                            && PlayerGuildFunds.balance(sponsor) == balance && fixture.event().prizePool() == 0,
+                    "Training refuses prize escrow and preserves the sponsor wallet");
+        });
+    }
+
+    private static final class Fixture implements AutoCloseable {
+        final GameTestHelper helper;
+        final MinecraftServer server;
+        final ServerLevel level;
+        final HunterSocietySavedData nativeData;
+        final SocietyServicesCarrier carrier;
+        final SocietyServicesState priorServices;
+        final Tag priorQuarantine;
+        final TournamentSavedData priorTournaments;
+        final SocietyServicesState services = new SocietyServicesState();
+        final TournamentState state = new TournamentState();
+        final List<NativeSocietyCombatGameTests.Fixture> hunters = new ArrayList<>();
+        final Set<Long> originalForced = new HashSet<>(), arenaTickets = new HashSet<>();
+        final Arena arena;
+        final int count;
+        final long preparationTick;
+        TestHunters player;
+        UUID eventId;
+        LivingEntity first, second;
+        Kind queuedKind;
+        boolean queuedPlayerBout, populated, closed;
+        Consumer<LivingDamageEvent.Post> aiDamage;
+        boolean observedAiDamage;
+
+        Fixture(GameTestHelper helper, int count) {
+            this.helper = helper; this.count = count; level = helper.getLevel(); server = level.getServer();
+            preparationTick = helper.getTick();
+            nativeData = HunterSocietySavedData.get(server.overworld());
+            carrier = (SocietyServicesCarrier) (Object) nativeData;
+            priorServices = carrier.hg$getServices(); priorQuarantine = carrier.hg$getQuarantinedServices();
+            priorTournaments = TournamentService.data(server);
+            TournamentService.stopped(server);
+            server.overworld().getDataStorage().set(TournamentSavedData.NAME, new TournamentSavedData(state));
+            carrier.hg$setServices(services); carrier.hg$setQuarantinedServices(null);
+            services.life().settings(false, true);
+            BlockPos center = helper.absolutePos(new BlockPos(0, 2, 48));
+            arena = new Arena(level.dimension().location().toString(), center.getX(), center.getY(), center.getZ(), 8);
+            try {
+                for (long chunk : level.getForcedChunks()) originalForced.add(chunk);
+                for (int x = (arena.x() - 14) >> 4; x <= (arena.x() + 14) >> 4; x++)
+                    for (int z = (arena.z() - 14) >> 4; z <= (arena.z() + 14) >> 4; z++) {
+                        arenaTickets.add(ChunkPos.asLong(x, z)); level.getChunk(x, z); level.setChunkForced(x, z, true);
+                    }
+                for (int x = -13; x <= 13; x++) for (int z = -13; z <= 13; z++) {
+                    BlockPos floor = new BlockPos(arena.x() + x, arena.y() - 1, arena.z() + z);
+                    level.setBlock(floor, Blocks.SMOOTH_STONE.defaultBlockState(), 3);
+                    for (int y = 1; y <= 7; y++) level.setBlock(floor.above(y), Blocks.AIR.defaultBlockState(), 3);
+                }
+                TournamentArena.build(level, arena);
+                helper.assertTrue(state.registerArena(new ArenaSite(UUID.randomUUID(), "Native test arena", arena))
+                                && TournamentArena.ready(level, arena),
+                        "A real loaded arena has its ring, floor and safe headroom");
+                state.configure(true, 365);
+                state.recordOffer(Math.max(0, nativeData.getSimulationCycle()));
+            } catch (Throwable failure) { close(); throw failure; }
+        }
+
+        int readyChunks() {
+            int ready = 0;
+            for (long chunk : arenaTickets) {
+                BlockPos center = new BlockPos((ChunkPos.getX(chunk) << 4) + 8, arena.y(), (ChunkPos.getZ(chunk) << 4) + 8);
+                if (level.areEntitiesLoaded(chunk) && level.isPositionEntityTicking(center)) ready++;
+            }
+            return ready;
+        }
+
+        void prepareThen(Runnable continuation) {
+            if (closed) return;
+            try {
+                // A generated FULL block chunk is not necessarily an accessible entity
+                // section. Use the same physical preparation boundary as the population
+                // workload before native presence reconciliation can see these actors.
+                if (readyChunks() != arenaTickets.size()) {
+                    helper.assertTrue(helper.getTick() - preparationTick < 400,
+                            "The fixture arena becomes entity-ticking before actors are created: ready="
+                                    + readyChunks() + "/" + arenaTickets.size());
+                    helper.runAfterDelay(1, () -> prepareThen(continuation));
+                    return;
+                }
+                if (!populated) {
+                    populate(); populated = true;
+                    if (queuedKind != null) open(queuedKind, queuedPlayerBout);
+                }
+                continuation.run();
+            } catch (Throwable failure) { close(); throw failure; }
+        }
+
+        void populate() {
+                player = TestHunters.awakened(helper);
+                var actor = player.player;
+                var initial = CommonListenerCookie.createInitial(actor.getGameProfile(), false);
+                var cookie = new CommonListenerCookie(actor.getGameProfile(), 0, initial.clientInformation(), false, ConnectionType.NEOFORGE);
+                server.getPlayerList().placeNewPlayer(actor.connection.getConnection(), actor, cookie);
+                actor.setGameMode(GameType.SURVIVAL); actor.getAbilities().instabuild = false; actor.getAbilities().invulnerable = false;
+                actor.setNoGravity(true);
+                actor.connection.teleport(arena.x() + .5, arena.y(), arena.z() + 11.5, 0, 0);
+                clearEquipment(actor); PowerCombat.clear(actor);
+                if (queuedPlayerBout) {
+                    var tablet = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("hunter_society", "hunter_tablet"));
+                    helper.assertTrue(tablet != Items.AIR, "The pinned native Hunter tablet exists");
+                    actor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(tablet));
+                    helper.assertTrue(TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty(),
+                            "A held native Hunter tablet passes real entry and active-bout equipment checks");
+                }
+                player.state().ranking = "E"; player.state().Level = 1;
+                helper.assertTrue(server.getPlayerList().getPlayer(actor.getUUID()) == actor && !actor.isCreative(),
+                        "The survival fixture is registered through the real PlayerList connection path");
+                for (int i = 0; i < count; i++) {
+                    var npc = NativeSocietyCombatGameTests.fixture(helper, PowerFamily.SANS);
+                    hunters.add(npc); npc.target().discard();
+                    var profile = npc.profile(); profile.ambition = 80; profile.discipline = 80;
+                    profile.status = HunterLifeStatus.ACTIVE; profile.operationalState = HunterOperationalState.IDLE;
+                    profile.presenceEntityId = npc.hunter().getUUID();
+                    var body = npc.hunter(); body.setNoAi(true); body.setTarget(null);
+                    // The pinned native baseTick calls its custom tactical AI even with
+                    // vanilla NoAI enabled. Keep its normal decision deadline closed while
+                    // tests arrange a specific observed outcome; the AI test releases it.
+                    body.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
+                    body.setPos(arena.x() + (i == 0 ? -2.5 : 2.5), arena.y(), arena.z() + 4.5);
+                    profile.presenceAnchored = true; profile.presenceAmbient = false;
+                    profile.presenceGroupId = UUID.randomUUID(); profile.presenceExpiresTick = 0;
+                    profile.presenceX = body.getX(); profile.presenceY = body.getY(); profile.presenceZ = body.getZ();
+                    profile.presenceLastSeenTick = level.getGameTime();
+                    clearEquipment(body); body.removeAllEffects(); PowerCombat.clear(body);
+                    helper.assertTrue(level.getEntity(body.getUUID()) == body,
+                            "A native actor is query-visible at its loaded venue before enrollment");
+                    register(profile.hunterId, false, profile.name);
+                }
+                register(actor.getUUID(), true, actor.getGameProfile().getName());
+                state.configure(true, 365);
+                state.recordOffer(Math.max(0, nativeData.getSimulationCycle()));
+        }
+
+        void register(UUID id, boolean isPlayer, String name) {
+            services.civic().observe(id, isPlayer, name, 0, "E", CivicState.LicenseStatus.ACTIVE,
+                    Math.max(0, nativeData.getSimulationCycle()));
+        }
+
+        void open(Kind kind, boolean playerBout) {
+            if (!populated) { queuedKind = kind; queuedPlayerBout = playerBout; return; }
+            eventId = UUID.randomUUID();
+            Event created = state.create(eventId, "Native observed bout", new Rules(kind, Division.OPEN_SUPPRESSED,
+                    Format.INDIVIDUAL, Rank.E, 0, 2, 2400, 200), arena,
+                    Math.max(0, nativeData.getSimulationCycle()), 41, 0);
+            helper.assertTrue(created != null, "The server opens registration at the real registered venue");
+            int wanted = playerBout ? 1 : Math.min(2, hunters.size());
+            for (int i = 0; i < wanted; i++) {
+                var profile = profile(i);
+                helper.assertTrue(state.enroll(eventId, new Entrant(profile.hunterId, false, profile.name,
+                                0, null, Rank.E, Rank.E, true, true)),
+                        "The native identity is enrolled in fixture setup before any outcome exists");
+            }
+            if (playerBout) {
+                var entered = TournamentService.action(player.player, "tournament_enter", eventId.toString(), "");
+                helper.assertTrue(entered.ok(), "The real licensed player passes public entry validation: " + entered.message());
+                first = player.player; second = hunter(0);
+            } else if (wanted == 2) {
+                first = hunter(0); second = hunter(1);
+                helper.assertTrue(!HunterThreatRules.isHostile(hunter(0), hunter(1)),
+                        "Managed hunters remain neutral before a physical bout begins");
+            }
+        }
+
+        void afterPrepared(Runnable checks) {
+            prepareThen(() -> {
+                try (this) { checks.run(); helper.succeed(); }
+            });
+        }
+
+        void afterStart(Runnable checks) {
+            whenStarted(() -> {
+                try (this) { checks.run(); helper.succeed(); }
+            });
+        }
+
+        void whenStarted(Runnable checks) {
+            prepareThen(() -> {
+                var started = TournamentService.start(server, eventId);
+                helper.assertTrue(started.ok(), "The authoritative start validates all loaded actors: " + started.message() + diagnostics());
+                helper.runAfterDelay(81, () -> {
+                    try {
+                        helper.assertTrue(TournamentService.participating(first) && TournamentService.opponents(first, second)
+                                        && TournamentSuppression.limited(first) && TournamentSuppression.limited(second),
+                                "Normal server ticks start the drawn physical bout after its real countdown" + diagnostics());
+                        checks.run();
+                    } catch (Throwable failure) { close(); throw failure; }
+                });
+            });
+        }
+
+        void observeNativeAttack(int ticksLeft) {
+            if (closed) return;
+            try {
+                helper.assertTrue(first.isAlive() && second.isAlive(),
+                        "Normal native AI keeps both contestants alive while exchanging sanctioned attacks" + diagnostics());
+                if (observedAiDamage) {
+                    // This test never calls hurt, score, resolve or a selected skill.
+                    // A positive native Post event proves normal AI produced damage.
+                    close(); helper.succeed(); return;
+                }
+                helper.assertTrue(ticksLeft > 0,
+                        "Normal ticking native AI must produce actual attributed damage, beyond target assignment" + diagnostics());
+                helper.runAfterDelay(1, () -> observeNativeAttack(ticksLeft - 1));
+            } catch (Throwable failure) { close(); throw failure; }
+        }
+
+        void hit(LivingEntity attacker, LivingEntity target, float amount) {
+            target.invulnerableTime = 0;
+            // Keep the fixture's deterministic native defense cooldown; damage still goes
+            // through LivingEntity.hurt, every installed event observer and its real armor.
+            target.getPersistentData().putInt("slr_hunter_defense_cd", 20);
+            DamageSource source = attacker instanceof ServerPlayer serverPlayer
+                    ? target.damageSources().playerAttack(serverPlayer) : target.damageSources().mobAttack(attacker);
+            target.hurt(source, amount);
+        }
+
+        void knockout(LivingEntity attacker, LivingEntity target) {
+            float health = target.getHealth();
+            for (int i = 0; i < 128 && TournamentService.participating(target); i++) hit(attacker, target, 100);
+            helper.assertTrue(target.getHealth() < health && !TournamentService.participating(target),
+                    "Real rank-capped native hits reach the nonlethal knockout threshold");
+        }
+
+        HunterEntity hunter(int index) { return hunters.get(index).hunter(); }
+        SocietyHunterProfile profile(int index) { return hunters.get(index).profile(); }
+        Event event() { return state.event(eventId); }
+        Match match() { return event().matches().stream().filter(m -> m.outcome() != Outcome.BYE).findFirst().orElseThrow(); }
+        int orbs() { return level.getEntitiesOfClass(ExperienceOrb.class, TournamentArena.bounds(arena).inflate(8)).size(); }
+        String diagnostics() {
+            var detail = new StringBuilder("; event=").append(event() == null ? "missing" : event().status())
+                    .append("; matches=").append(event() == null ? List.of() : event().matches().stream()
+                            .map(match -> match.outcome() == null ? "pending" : match.outcome() + "/" + match.contested()).toList())
+                    .append("; ticking=").append(readyChunks()).append('/').append(arenaTickets.size());
+            for (var fixture : hunters) {
+                var actor = fixture.hunter(); var profile = fixture.profile();
+                var license = services.civic().registration(profile.hunterId);
+                detail.append("; NPC ").append(profile.hunterId.toString(), 0, 8).append(" alive=").append(actor.isAlive())
+                        .append(" removed=").append(actor.isRemoved()).append(" profileStatus=").append(profile.status)
+                        .append(" presenceMatches=").append(actor.getUUID().equals(profile.presenceEntityId))
+                        .append(" anchored=").append(profile.presenceAnchored)
+                        .append(" sameLoadedBody=").append(level.getEntity(actor.getUUID()) == actor)
+                        .append(" position=").append(actor.position()).append(" health=").append(actor.getHealth())
+                        .append(" license=").append(license == null ? "none" : license.status())
+                        .append(" equipment=").append(TournamentSuppression.equipmentIssue(actor, Rank.E));
+            }
+            if (player != null) detail.append("; playerPosition=").append(player.player.position())
+                    .append(" playerEquipment=").append(TournamentSuppression.equipmentIssue(player.player, Rank.E));
+            // The native test reporter stores assertions in a 1,024-character book page.
+            return detail.length() > 820 ? detail.substring(0, 817) + "..." : detail.toString();
+        }
+        static void clearEquipment(LivingEntity actor) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND,
+                    EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET))
+                actor.setItemSlot(slot, ItemStack.EMPTY);
+        }
+
+        @Override public void close() {
+            if (closed) return; closed = true;
+            if (aiDamage != null) NeoForge.EVENT_BUS.unregister(aiDamage);
+            TournamentService.stopped(server);
+            for (var hunter : hunters) hunter.close();
+            if (player != null) {
+                var profile = nativeData.getPlayerProfile(player.player.getUUID());
+                if (server.getPlayerList().getPlayer(player.player.getUUID()) == player.player) server.getPlayerList().remove(player.player);
+                player.close();
+                if (profile != null) nativeData.allPlayerProfiles().remove(profile);
+            }
+            carrier.hg$setServices(priorServices); carrier.hg$setQuarantinedServices(priorQuarantine);
+            server.overworld().getDataStorage().set(TournamentSavedData.NAME, priorTournaments);
+            for (long chunk : arenaTickets) if (!originalForced.contains(chunk))
+                level.setChunkForced(ChunkPos.getX(chunk), ChunkPos.getZ(chunk), false);
+            nativeData.setDirty();
+        }
+    }
+}

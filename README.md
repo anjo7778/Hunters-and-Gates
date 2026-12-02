@@ -4,6 +4,16 @@ The **0.5.0-alpha.1 release** implements the expanded **Phase 3.1–3.15 Hunter 
 
 The repository's [manifest](manifest.json) and [lock](pack.lock.json) select **0.5.0-alpha.3** for managed installation, retaining the 0.5 society release and redesigned settings screen, with redesigned Countries, Hunter Society and Hunter Tablet interfaces. See [civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and the historical [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the current pin.
 
+## Phase 5 tournament source
+
+The **0.5.0-alpha.5 source** implements physical tournaments, temporary rank
+suppression, protected arenas and recovery, recorded standings, and finite funded
+prizes and sponsorship eligibility. The [Phase 5 guide](docs/PHASE5_TOURNAMENTS.md)
+describes entry rules, commands, native integration and the acceptance matrix.
+**Final source-specific native, rendered-client and release acceptance is pending.**
+The managed pack remains **0.5.0-alpha.3** until the alpha.5 release is verified,
+published and activated through a separate pack update.
+
 ## Managed hunter powers alpha
 
 The gameplay addon source is in [`addon/`](addon/), in the verified **0.5.0-alpha.3 release** for the exact

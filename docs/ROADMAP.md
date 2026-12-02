@@ -2,7 +2,7 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.1` society release.
+The repository manifest/lock pin the verified `0.5.0-alpha.3` society release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
 and Story) are accepted future work, not implemented;
@@ -1378,7 +1378,14 @@ that a new world provides usable facilities and services without manual
 construction or configuration. Mod declarations, downloaded schematics,
 algorithm tests and server boot alone do not pass these gates.
 
-## 5. Tournaments and suppression — planned
+## 5. Tournaments and suppression — implemented in source; final acceptance pending
+
+Implemented for source version `0.5.0-alpha.5`. The
+[Phase 5 guide and acceptance matrix](PHASE5_TOURNAMENTS.md) describe the physical
+bout lifecycle, verified entry, suppression, tournament interface, finite funded
+prizes and sponsorship integration. Final source-specific native, rendered-client
+and release acceptance remains pending; the managed pack still selects
+`0.5.0-alpha.3` until separate release publication and activation.
 
 Official tournaments use knockout/surrender/ring-out rules and effect cleanup.
 Separate genuine newcomer events from rank-limited open events. A powerful player

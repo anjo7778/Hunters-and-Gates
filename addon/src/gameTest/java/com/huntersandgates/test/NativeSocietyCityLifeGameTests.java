@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityFreightService;
 import com.huntersandgates.citylife.CityLifeService;
@@ -387,20 +388,51 @@ public final class NativeSocietyCityLifeGameTests {
                 tag.putInt("credential_schema",1);tag.putUUID("holder",customer.player.getUUID());tag.putString("credential_target","wallet");
                 card.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
                 customer.player.getInventory().setItem(8,card);
+                // Bind a disposable test device without opening unrelated apps.
+                var phone=new ItemStack(com.huntersandgates.phone.PhoneItems.SMARTPHONE.get());
+                var phoneTag=new CompoundTag();phoneTag.putUUID("hg_phone_owner",customer.player.getUUID());
+                phone.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(phoneTag));
+                customer.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,phone);
+                helper.assertTrue(com.huntersandgates.phone.SmartphoneItem.ownedBy(customer.player.getMainHandItem(),customer.player),
+                        "The checkout fixture holds its owner-bound device");
                 var offer=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
                         .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
                 var services=SocietyServices.state(fixture.level.getServer());
                 var market=com.huntersandgates.phone.PhoneMarketService.open(customer.player,services);
-                helper.assertTrue(market.rows().stream().anyMatch(r->r.action()==com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP
-                        &&r.shop().unitPrice()==4&&r.item().equals("minecraft:bread")),"Market exposes the actual local native stock");
+                int marketIndex=-1;
+                for(int i=0;i<market.rows().size();i++){
+                    var row=market.rows().get(i);
+                    if(row.action()==com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP
+                            &&row.shop().unitPrice()==4&&row.item().equals("minecraft:bread")){marketIndex=i;break;}
+                }
+                var banking=com.huntersandgates.phone.PhoneFinanceService.open(customer.player);
+                int bankingIndex=-1;
+                for(int i=0;i<banking.rows().size();i++){
+                    var row=banking.rows().get(i);
+                    if(row.action()==com.huntersandgates.phone.PhoneFinance.Action.BUY_GOODS
+                            &&row.title().equals("Buy Bread")&&row.unitPrice()==4){bankingIndex=i;break;}
+                }
+                helper.assertTrue(marketIndex>=0&&bankingIndex>=0&&market.token()!=null&&banking.token()!=null,
+                        "Both phone apps expose the same actual local native stock");
+                var request=new com.huntersandgates.phone.PhoneNetwork.MarketRequest(market.token(),marketIndex,
+                        com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP,3,0);
+                var staleBank=new com.huntersandgates.phone.PhoneNetwork.FinanceRequest(banking.token(),bankingIndex,
+                        com.huntersandgates.phone.PhoneFinance.Action.BUY_GOODS,1);
                 int before=fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD);
                 long cash=fixture.state.business(fixture.shop.id()).cash();
                 helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(other.player,offer,3).ok()
                         &&!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,17).ok(),"Reject foreign and oversized checkout");
-                helper.assertTrue(com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,3).ok()
+                helper.assertTrue(!com.huntersandgates.phone.PhoneMarketService.act(other.player,request).market().available(),
+                        "A foreign actor cannot consume the owner's phone checkout lease");
+                var reply=com.huntersandgates.phone.PhoneMarketService.act(customer.player,request);
+                helper.assertTrue(reply.market().message().startsWith("Purchased")
                         &&PlayerGuildFunds.balance(customer.player)==988&&customer.player.getInventory().countItem(Items.BREAD)==3
                         &&fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD)==before-3
-                        &&fixture.state.business(fixture.shop.id()).cash()==cash+12,"Exact native stock, wallet, items and shop proceeds settle once");
+                        &&fixture.state.business(fixture.shop.id()).cash()==cash+12,"Exact native stock, wallet, items and shop proceeds settle once through Market");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneMarketService.act(customer.player,request).market().available()
+                        &&!com.huntersandgates.phone.PhoneFinanceService.act(customer.player,staleBank).finance().available()
+                        &&PlayerGuildFunds.balance(customer.player)==988,
+                        "The consumed market token and the older banking token cannot settle a second purchase");
                 helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,3).ok()
                         &&PlayerGuildFunds.balance(customer.player)==988,"A changed stock quote cannot replay");
                 var fresh=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()

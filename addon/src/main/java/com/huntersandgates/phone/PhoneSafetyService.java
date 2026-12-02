@@ -49,6 +49,29 @@ final class PhoneSafetyService {
         CountryServer.requireThread(player.server);invalidate(player);
         return snapshot(player,true,"Native contacts and authorized vehicles. Locations are snapshots, not live tracking or a promise of rescue.");
     }
+    /** Standalone controller never exposes other vehicles, contacts or unrelated services. */
+    static PhoneSafety.View openKey(ServerPlayer player,UUID registration){
+        CountryServer.requireThread(player.server);invalidate(player);
+        var services=state(player);
+        if(services==null)return PhoneSafety.unavailable("Native vehicle registry unavailable.");
+        var v=services.transport().vehicle(registration);
+        if(v==null)return PhoneSafety.unavailable("Vehicle no longer registered.");
+        var row=vehicleEvidence(player,v);
+        if(row==null)return PhoneSafety.unavailable("Vehicle tracking requires current personal ownership or rental.");
+        UUID token=null;
+        if(row.row().action()!=PhoneSafety.Action.NONE){
+            token=UUID.randomUUID();
+            LEASES.put(player,new PhoneSafety.Lease(player.getUUID(),token,player.server.overworld().getGameTime(),List.of(row)));
+        }
+        return new PhoneSafety.View(true,List.of(row.row()),token,"Vehicle key controller · current native registration only.");
+    }
+    private static boolean heldKeyFor(ServerPlayer player,PhoneSafety.Evidence expected){
+        if(expected==null||expected.row().kind()!=PhoneSafety.Kind.VEHICLE
+                ||expected.row().action()!=PhoneSafety.Action.LOCK&&expected.row().action()!=PhoneSafety.Action.UNLOCK)return false;
+        UUID id=UUID.fromString(expected.target());
+        return id.equals(PhoneCredentialService.verifiedVehicleKey(player,player.getMainHandItem()))
+                ||id.equals(PhoneCredentialService.verifiedVehicleKey(player,player.getOffhandItem()));
+    }
     private static PhoneSafety.View snapshot(ServerPlayer player,boolean authorize,String message){
         var services=state(player);
         if(services==null)return PhoneSafety.unavailable("Modern emergency and vehicle records unavailable.");
@@ -236,12 +259,12 @@ final class PhoneSafetyService {
         if(lease==null||!lease.token().equals(request.token()))
             return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Safety quote expired or already used. Reopen the phone."));
         invalidate(player);
-        if(!player.isAlive()||player.isSpectator()||player.isRemoved()
-                ||!(SmartphoneItem.ownedBy(player.getMainHandItem(),player)||SmartphoneItem.ownedBy(player.getOffhandItem(),player)))
-            return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Hold your own phone and return to active play."));
+        var expected=request.index()>=0&&request.index()<lease.evidence().size()?lease.evidence().get(request.index()):null;
+        boolean phone=SmartphoneItem.ownedBy(player.getMainHandItem(),player)||SmartphoneItem.ownedBy(player.getOffhandItem(),player);
+        if(!player.isAlive()||player.isSpectator()||player.isRemoved()||!phone&&!heldKeyFor(player,expected))
+            return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Hold your own phone or current matching vehicle key."));
         var services=state(player);
         if(services==null)return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Native safety records unavailable."));
-        var expected=request.index()>=0&&request.index()<lease.evidence().size()?lease.evidence().get(request.index()):null;
         PhoneSafety.Evidence current=null;
         if(expected!=null){
             if(expected.row().kind()==PhoneSafety.Kind.FIRE_REPORT)current=fireEvidence(player,services);
@@ -290,6 +313,12 @@ final class PhoneSafetyService {
                     PhoneBankService.refreshed(player,services,"Reopen your phone for a new banking quote."));
         }else{
             message=TransportService.vehicleKeys(player,UUID.fromString(expected.target()),request.action()==PhoneSafety.Action.LOCK,null,false).message();
+        }
+        if(!phone){
+            var v=services.transport().vehicle(UUID.fromString(expected.target()));
+            var row=v==null?null:vehicleEvidence(player,v);
+            return new PhoneNetwork.SafetyReply(request.token(),row==null?PhoneSafety.unavailable(message):
+                    new PhoneSafety.View(true,List.of(row.row()),null,PhoneInbox.clean(message,PhoneSafety.MAX_DETAIL)));
         }
         return new PhoneNetwork.SafetyReply(request.token(),snapshot(player,false,message));
     }

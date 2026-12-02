@@ -19,6 +19,19 @@ final class CredentialItem extends Item {
         if(player.isSpectator()||!player.isAlive()||player.getCooldowns().isOnCooldown(this))
             return InteractionResultHolder.fail(stack);
         if(player instanceof ServerPlayer viewer){
+            // The issued vehicle key doubles as its own restricted locator/controller.
+            if(kind==PhoneCredentials.Kind.VEHICLE_KEY&&viewer.isShiftKeyDown()
+                    &&ModList.get().isLoaded("hunter_society")&&PhoneNetwork.connected(viewer)){
+                var registration=PhoneCredentialService.verifiedVehicleKey(viewer,stack);
+                if(registration!=null){
+                    var view=PhoneSafetyService.openKey(viewer,registration);
+                    PhoneNetwork.open(viewer,new PhoneNetwork.Open(PhoneFeed.unavailable(),PhoneInbox.unavailable(false)).withSafety(view));
+                    viewer.getCooldowns().addCooldown(this,40);
+                    return InteractionResultHolder.sidedSuccess(stack,false);
+                }
+                viewer.displayClientMessage(Component.literal("Vehicle key is no longer authorized."),true);
+                return InteractionResultHolder.fail(stack);
+            }
             String message=ModList.get().isLoaded("hunter_society")?PhoneCredentialService.inspect(viewer,kind,stack)
                     :"Native credential service unavailable.";
             viewer.displayClientMessage(Component.literal(message),false);

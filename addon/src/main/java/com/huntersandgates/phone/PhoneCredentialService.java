@@ -177,6 +177,22 @@ final class PhoneCredentialService {
         }
         return false;
     }
+    /** A key's metadata is just a selector. Resolve the actual current native authorization again. */
+    static UUID verifiedVehicleKey(ServerPlayer viewer,ItemStack stack){
+        CountryServer.requireThread(viewer.server);
+        if(!stack.is(PhoneItems.VEHICLE_KEY.get()))return null;
+        var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+        if(tag.getInt("credential_schema")!=1||!tag.hasUUID("holder")
+                ||!viewer.getUUID().equals(tag.getUUID("holder")))return null;
+        String target=tag.getString("credential_target");
+        if(target.length()!=36)return null;
+        UUID id;
+        try{id=UUID.fromString(target);}catch(IllegalArgumentException invalid){return null;}
+        if(!id.toString().equals(target))return null;
+        var services=SocietyServices.state(viewer.server);
+        var current=services==null?null:resolve(viewer,services,PhoneCredentials.Kind.VEHICLE_KEY,target);
+        return current!=null&&current.row().issueable()?id:null;
+    }
     static String inspect(ServerPlayer viewer,PhoneCredentials.Kind kind,ItemStack stack){
         CountryServer.requireThread(viewer.getServer());
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();

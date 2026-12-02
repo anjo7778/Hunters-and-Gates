@@ -151,6 +151,39 @@ public final class OwnedArmor {
         hunter.setItemSlot(slot,view);hunter.getPersistentData().putUUID(marker(slot),lot.id);hunter.setDropChance(slot,0F);
         dirty(a);return true;
     }
+    /** Read-only demand check used by the existing persisted autonomous bid queue.
+     * Unloaded or ambiguous armor cannot justify spending an NPC's native money. */
+    static boolean wantsPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                 SocietyHunterProfile profile,ItemStack offered){
+        if(profile.presenceEntityId==null||hasViewToken(offered)||!(offered.getItem() instanceof ArmorItem armor))return false;
+        var slot=armor.getEquipmentSlot();
+        if(!NpcArmorPreference.reviewedCandidate(offered,slot))return false;
+        HunterEntity hunter=null;
+        for(var level:server.getAllLevels()){
+            var found=level.getEntity(profile.presenceEntityId);
+            if(found instanceof HunterEntity h){hunter=h;break;}
+        }
+        if(hunter==null)return false;
+        var a=access(hunter);
+        if(a==null||a.data!=data||a.state!=state||a.profile!=profile||!permitted(a,hunter))return false;
+        var worn=hunter.getItemBySlot(slot);
+        var selected=selected(a,slot);
+        if(selected!=null){
+            // An unpaid duplicate or unresolved/sheathed lease is not evidence
+            // of demand. Wait for the original physical armor to be restored.
+            if(!lease(a,hunter,slot,selected)||!selected.id.equals(token(worn)))return false;
+            var original=decode(selected,a);
+            if(original.isEmpty()||!worn.is(original.getItem())||worn.getCount()!=1)return false;
+        }else if(hasViewToken(worn)||hunter.getPersistentData().contains(marker(slot)))return false;
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(offered.getItem()).toString();
+        if(com.nexshey.huntersociety.equipment.HunterEquipmentManager.isNaturallyBlocked(id)
+                ||com.nexshey.huntersociety.equipment.HunterEquipmentManager.isRenderUnsafe(id)
+                ||!NpcArmorPreference.prefers(offered,worn,slot)||CommerceService.marketValue(offered,data)<=0)return false;
+        // The owner should try its existing suitable purchase before spending
+        // again, even if the offered piece would score still higher.
+        return CommerceService.preferredStoredArmor(hunter,slot).isEmpty();
+    }
+
     /** One bounded owned-lot maintenance operation from the existing society scheduler. */
     static boolean maintain(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                             SocietyHunterProfile profile,Lot lot,long cycle){

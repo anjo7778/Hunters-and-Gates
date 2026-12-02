@@ -809,6 +809,73 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void autonomousArmorBidsRespectActualSlotDemandAndNativeFunds(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Autonomous armor buyer",1000,"Mage");
+            var hunter=f.materialize(buyer);
+            hunter.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            hunter.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var chest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+            chest.setDamageValue(42);
+            chest.set(DataComponents.CUSTOM_NAME,Component.literal("Actual discovered armor"));
+            var head=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_helmet")));
+            // Invoke the same single-actor decision called by the persisted
+            // queue. No synthetic money or alternate transaction path.
+            var decision=CommerceService.class.getDeclaredMethod("autonomousBid",MinecraftServer.class,
+                HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class);
+            decision.setAccessible(true);
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,chest.copy());
+            var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(opened.ok(),"Actual armor escrow");
+            var lot=f.state.lot(opened.id());
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,head.copy());
+            var extra=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(extra.ok(),"Actual separate armor auction");
+            var pending=f.state.lot(extra.id());
+            var originalPresence=buyer.presenceEntityId;
+            buyer.presenceEntityId=UUID.randomUUID();
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(lot.bidder==null&&pending.bidder==null&&buyer.marketGold==1000,
+                "Unloaded/unresolved actor does not buy unseen armor");
+            buyer.presenceEntityId=originalPresence;
+            buyer.marketGold=60;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(lot.bidder==null&&pending.bidder==null&&buyer.marketGold==60,
+                "Real quarter-wallet spending ceiling denies unaffordable purchases");
+            buyer.marketGold=1000;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(CommerceState.Owner.hunter(buyer.hunterId).equals(lot.bidder)
+                &&lot.bid==20&&buyer.marketGold==980&&pending.bidder==null,
+                "Compatible actual same-slot improvement receives one real funded bid");
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(pending.bidder==null&&buyer.marketGold==980,
+                "Outstanding funded purchase blocks another autonomous reservation");
+            helper.assertTrue(CommerceService.cancelAuction(seller.player,f.data,f.state,pending.id).ok(),"Unfunded helmet offer withdrawn normally");
+            for(int i=0;i<8&&!lot.equipped;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(lot.equipped&&lot.armorSlot.equals("CHEST")&&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                &&hunter.getItemBySlot(EquipmentSlot.CHEST).is(chest.getItem())
+                &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
+                "Existing settlement and owned armor maintenance equip the original paid piece");
+            helper.assertTrue(PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                "Native gold conserved across purchase and settlement");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,chest.copy());
+            var duplicate=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(duplicate.ok(),"Second distinct offered stack");
+            // Only the new chest offer is eligible for a decision; the
+            // unrelated helmet was cancelled using the real seller API.
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(f.state.lot(duplicate.id()).bidder==null&&buyer.marketGold==980,
+                "Already equipped identical armor is not an improvement");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.lot(lot.id).owner.equals(lot.owner)&&restored.lot(lot.id).equipped,
+                "Paid armor ownership survives commerce persistence");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

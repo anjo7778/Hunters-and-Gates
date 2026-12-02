@@ -750,24 +750,30 @@ public final class CommerceService {
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
         if (!canWork(server, hunter) || hunter.marketGold < 4) return;
         Owner owner = Owner.hunter(hunter.hunterId);
-        // Do not reserve several weapons at once while an earlier purchase is unsettled.
+        // Do not reserve several equipment purchases while an earlier bid is unsettled.
         if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)))return;
         Lot equipped=equippedLot(state,owner,null);
         for (Lot lot : state.lots.values()) {
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
-            if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
+            if(item.isEmpty())continue;
+            boolean armorCandidate=item.getItem() instanceof ArmorItem;
+            if(armorCandidate){
+                if(!OwnedArmor.wantsPurchase(server,data,state,hunter,item))continue;
+            }else if(!weapon(item)||!roleCompatible(hunter,item))continue;
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
             long appraisal=marketValue(item,data);
             if(appraisal<=0)continue;
             long maximum = CommerceRules.npcBidLimit(hunter.marketGold, appraisal, hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
-            if(equipped!=null&&!prefersSword(item,decode(equipped.stack,server)))continue;
-            // Also wait for an already owned compatible weapon to be evaluated.
-            if(state.lots.values().stream().anyMatch(own->own.owner.equals(owner)&&own.status==LotStatus.STORED
-                    &&!own.equipped&&roleCompatible(hunter,decode(own.stack,server))
-                    &&weapon(decode(own.stack,server))&&marketValue(decode(own.stack,server),data)>0
-                    &&(equipped==null||prefersSword(decode(own.stack,server),decode(equipped.stack,server)))))continue;
+            if(!armorCandidate){
+                if(equipped!=null&&!prefersSword(item,decode(equipped.stack,server)))continue;
+                // Wait for an already owned compatible weapon to be evaluated.
+                if(state.lots.values().stream().anyMatch(own->own.owner.equals(owner)&&own.status==LotStatus.STORED
+                        &&!own.equipped&&roleCompatible(hunter,decode(own.stack,server))
+                        &&weapon(decode(own.stack,server))&&marketValue(decode(own.stack,server),data)>0
+                        &&(equipped==null||prefersSword(decode(own.stack,server),decode(equipped.stack,server)))))continue;
+            }
             // One offer per native identity and committed cycle, in the persisted queue.
             placeBid(server, data, state, lot, owner, next, cycle); break;
         }

@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** One native scheduler per owner cast session, including ordinary dismissal/replacement. */
 @EventBusSubscriber(modid=HuntersGates.ID)
-final class ColossusSessions {
+public final class ColossusSessions {
     private static final Map<ServerPlayer,Session> ACTIVE=new IdentityHashMap<>();
     private static final class Session {
         final UUID generation;

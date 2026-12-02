@@ -115,8 +115,15 @@ public final class ColossusBody extends PathfinderMob {
     private void travelToward(Vec3 goal,boolean flying){
         if(goal==null||!Double.isFinite(goal.lengthSqr()))return;
         Vec3 delta=goal.subtract(position());
-        var step=ColossusMotion.choose(new ColossusMotion.Step(delta.x,delta.y,delta.z),flying?.28:.20,flying,this::clearMove);
-        if(step.length()>0){Vec3 motion=new Vec3(step.x(),step.y(),step.z());face(motion);move(MoverType.SELF,motion);publish(flying?"fly":"walk",-1,null);}
+        var desired=new ColossusMotion.Step(delta.x,delta.y,delta.z);
+        // Prefer grounded steps when both current and next feet are supported;
+        // climb or fly only when the grounded route is unavailable.
+        boolean grounded=Math.abs(delta.y)<=1&&PowerTargets.standable(this,position());
+        var step=grounded?ColossusMotion.choose(desired,.20,false,s->clearMove(s)
+                &&PowerTargets.standable(this,position().add(s.x(),s.y(),s.z()))):ColossusMotion.Step.ZERO;
+        boolean airborne=!grounded||step.length()==0;
+        if(airborne&&flying)step=ColossusMotion.choose(desired,.28,true,this::clearMove);
+        if(step.length()>0){Vec3 motion=new Vec3(step.x(),step.y(),step.z());face(motion);move(MoverType.SELF,motion);publish(airborne?"fly":"walk",-1,null);}
         else publish("idle",-1,null);
     }
     private Vec3 followGoal(){
@@ -166,14 +173,16 @@ public final class ColossusBody extends PathfinderMob {
         }
         double distance=distanceToSqr(target);face(target.getBoundingBox().getCenter().subtract(position().add(0,1.8,0)));
         if(distance<=5*5){
+            boolean inReach=false;
             for(var candidate:List.of(ColossusCombatController.Attack.CLAW,ColossusCombatController.Attack.BITE,
                     ColossusCombatController.Attack.TAIL_SWEEP,ColossusCombatController.Attack.GROUND_SLAM)){
                 if(candidate==ColossusCombatController.Attack.GROUND_SLAM&&!PowerTargets.standable(this,position()))continue;
                 if(!physicalReach(target,candidate))continue;
+                inReach=true;
                 var ticket=runtime.begin(sourceId,candidate,false);
                 if(ticket.isPresent()){attack=ticket.get();publish(candidate.name().toLowerCase(Locale.ROOT),attack.strikeTick,null);return;}
             }
-            publish("idle",-1,null);return;
+            if(inReach){publish("idle",-1,null);return;}
         }
         if(distance<=28*28&&PowerCombat.hasLoadedLineOfSight(this,target)){
             var plan=ColossusBeamGeometry.aim(vec(mouth()),vec(target.getBoundingBox().getCenter()),32).map(this::clipped).orElse(null);

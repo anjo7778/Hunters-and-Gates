@@ -78,7 +78,8 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
         closing=true;
         if(e.actor() instanceof ServerPlayer owner){
             if(body!=null){
-                ColossusSessions.rememberHealth(owner,body.isAlive()?body.getHealth()/body.getMaxHealth():0);
+                // A body removed because its owner moved or logged out is not necessarily defeated.
+                ColossusSessions.rememberHealth(owner,body.getHealth()/Math.max(1,body.getMaxHealth()));
                 if(!body.isRemoved())body.discard();
             }
             ColossusSessions.release(owner,this);

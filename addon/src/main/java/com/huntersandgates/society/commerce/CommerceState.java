@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD }
-    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, IN_WORKSHOP }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }
@@ -74,9 +74,21 @@ public final class CommerceState {
         }
     }
 
+    /** Actual lot custody stays with the original customer while the paid order reserves both stacks. */
+    public record NpcRepair(UUID equipment,UUID material,int country,int maxDamage,int fromDamage,int toDamage,int units) {
+        public NpcRepair {
+            Objects.requireNonNull(equipment);Objects.requireNonNull(material);
+            var plan=NpcRepairRules.plan(maxDamage,fromDamage,units);
+            if(equipment.equals(material)||country<0||country>31||plan==null
+                    ||plan.units()!=units||plan.damageAfter()!=toDamage)
+                throw new IllegalArgumentException("Invalid NPC repair reservation");
+        }
+    }
+
     public static final class Order {
         public final UUID id;
         public final UUID player;
+        public final Owner customer;
         public final UUID specialist;
         public final String description;
         public final List<CompoundTag> inputs;
@@ -85,13 +97,20 @@ public final class CommerceState {
         public final int requiredWork;
         public String profession="";
         MasterworkDesigns.Key designStudy;
+        NpcRepair npcRepair;
+        public NpcRepair npcRepair(){return npcRepair;}
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
         public Order(UUID id, UUID player, UUID specialist, String description,
                      List<CompoundTag> inputs, List<CompoundTag> outputs, long fee,
                      int requiredWork, long cycle) {
-            this.id = Objects.requireNonNull(id); this.player = Objects.requireNonNull(player);
+            this(id,Owner.player(player),specialist,description,inputs,outputs,fee,requiredWork,cycle);
+        }
+        public Order(UUID id,Owner customer,UUID specialist,String description,
+                     List<CompoundTag> inputs,List<CompoundTag> outputs,long fee,int requiredWork,long cycle){
+            this.id=Objects.requireNonNull(id);this.customer=Objects.requireNonNull(customer);this.player=customer.id();
+            if(customer.kind()==Kind.GUILD)throw new IllegalArgumentException("Unsupported commission customer");
             this.specialist = Objects.requireNonNull(specialist); this.description = bounded(description, 160);
             this.inputs = copyStacks(inputs); this.outputs = copyStacks(outputs); this.fee = price(fee);
             if (requiredWork < 1 || requiredWork > 30) throw new IllegalArgumentException("Invalid commission duration");
@@ -132,6 +151,7 @@ public final class CommerceState {
     final LinkedHashMap<UUID, Contract> contracts = new LinkedHashMap<>();
     OrganizationsState organizations = new OrganizationsState();
     MasterworkDesigns designs = new MasterworkDesigns();
+    boolean autonomousWorkshops;
     final ArrayList<UUID> pendingHunters = new ArrayList<>();
     long pendingCycle = -1;
     int hunterCursor;
@@ -148,6 +168,8 @@ public final class CommerceState {
     public List<Contract> contracts() { return List.copyOf(contracts.values()); }
     public List<Payment> payments() { return List.copyOf(payments.values()); }
     public OrganizationsState organizations() { return organizations; }
+    public boolean autonomousWorkshops(){return autonomousWorkshops;}
+    public void autonomousWorkshops(boolean enabled){if(autonomousWorkshops!=enabled){autonomousWorkshops=enabled;changed();}}
     public List<MasterworkDesigns.Evidence> learnedDesigns(UUID smith) { return designs.learned(smith); }
     public Lot lot(UUID id) { return lots.get(id); }
     public Order order(UUID id) { return orders.get(id); }
@@ -157,6 +179,7 @@ public final class CommerceState {
 
     public CompoundTag toTag() {
         CompoundTag root = new CompoundTag(); root.putInt("schema", 1);
+        if(autonomousWorkshops)root.putBoolean("autonomous_workshops",true);
         root.putLong("insurance_reserve", insuranceReserve); root.putLong("pending_cycle", pendingCycle);
         root.putInt("hunter_cursor", hunterCursor); root.putInt("lot_cursor", lotCursor);
         root.putInt("order_cursor", orderCursor); root.putInt("contract_cursor", contractCursor);
@@ -192,6 +215,14 @@ public final class CommerceState {
         for (Order order : orders.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", order.id); tag.putUUID("player", order.player);
             tag.putUUID("specialist", order.specialist); tag.putString("description", order.description);
+            if(order.customer.kind()==Kind.HUNTER)tag.putString("customer_kind","HUNTER");
+            if(order.npcRepair!=null){
+                var r=order.npcRepair;var repair=new CompoundTag();
+                repair.putUUID("equipment",r.equipment());repair.putUUID("material",r.material());
+                repair.putInt("country",r.country());repair.putInt("max_damage",r.maxDamage());
+                repair.putInt("from_damage",r.fromDamage());repair.putInt("to_damage",r.toDamage());
+                repair.putInt("units",r.units());tag.put("npc_repair",repair);
+            }
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
@@ -222,6 +253,7 @@ public final class CommerceState {
     public static CommerceState fromTag(CompoundTag root) {
         if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1) throw new IllegalArgumentException("Unknown commerce schema");
         CommerceState state = new CommerceState();
+        if(root.contains("autonomous_workshops"))state.autonomousWorkshops=flag(root,"autonomous_workshops");
         if(root.contains("masterwork_designs")){
             if(!root.contains("masterwork_designs",Tag.TAG_BYTE_ARRAY))throw new IllegalArgumentException("Invalid design book");
             state.designs=MasterworkDesigns.load(root.getByteArray("masterwork_designs"));
@@ -272,6 +304,9 @@ public final class CommerceState {
             if (lot.freight != null && (lot.status != LotStatus.IN_TRANSIT || lot.freight.arrived()
                     || lot.freight.leg().from() != lot.stockCountry || lot.freight.lastCycle() > lot.lastActionCycle))
                 throw new IllegalArgumentException("Invalid regional freight checkpoint");
+            if(lot.status==LotStatus.IN_WORKSHOP&&(lot.owner.kind()!=Kind.HUNTER||lot.equipped
+                    ||lot.stockCountry<0||lot.regionalBid||lot.freight!=null||lot.bidder!=null||lot.lastActionCycle<0))
+                throw new IllegalArgumentException("Invalid workshop lot custody");
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
             if (lot.status != LotStatus.AUCTION && lot.bidder != null) throw new IllegalArgumentException("Closed auction retains escrow");
@@ -284,9 +319,16 @@ public final class CommerceState {
             Payment payment = new Payment(uuid(tag, "id"), owner(tag, "owner"), number(tag, "amount", 1, MAX_PRICE), string(tag, "reason", 96));
             uniquePut(state.payments, payment.id, payment);
         }
+        var reservedLots=new java.util.HashSet<UUID>();
+        var repairCustomers=new java.util.HashSet<UUID>();
         for (Tag entry : list(root, "orders", MAX_ORDERS)) {
             CompoundTag tag = (CompoundTag) entry;
-            Order order = new Order(uuid(tag, "id"), uuid(tag, "player"), uuid(tag, "specialist"), string(tag, "description", 160),
+            Owner customer=Owner.player(uuid(tag,"player"));
+            if(tag.contains("customer_kind")){
+                if(!"HUNTER".equals(string(tag,"customer_kind",16)))throw new IllegalArgumentException("Invalid customer kind");
+                customer=Owner.hunter(customer.id());
+            }
+            Order order = new Order(uuid(tag, "id"), customer, uuid(tag, "specialist"), string(tag, "description", 160),
                     readStacks(tag, "inputs"), readStacks(tag, "outputs"), number(tag, "fee", 1, MAX_PRICE),
                     integer(tag, "required", 1, 30), number(tag, "last_work", 0, Long.MAX_VALUE));
             order.completedWork = integer(tag, "completed", 0, order.requiredWork);
@@ -300,6 +342,29 @@ public final class CommerceState {
                 order.designStudy=new MasterworkDesigns.Key(order.specialist,string(study,"recipe",MasterworkDesigns.MAX_ID),
                         string(study,"item",MasterworkDesigns.MAX_ID));
             }
+            if(order.customer.kind()==Kind.HUNTER){
+                if(order.requiredWork!=1||!order.inputs.isEmpty()||!order.outputs.isEmpty()||order.designStudy!=null
+                        ||order.customer.id().equals(order.specialist)
+                        ||!(order.profession.equals("BLACKSMITH")||order.profession.equals("ENGINEER")))
+                    throw new IllegalArgumentException("Invalid NPC workshop order");
+                if(order.status==OrderStatus.WORKING){
+                    var r=compound(tag,"npc_repair");
+                    if(!r.getAllKeys().equals(java.util.Set.of("equipment","material","country","max_damage","from_damage","to_damage","units"))
+                            ||order.completedWork!=0||!repairCustomers.add(order.customer.id()))
+                        throw new IllegalArgumentException("Invalid or duplicate NPC repair");
+                    order.npcRepair=new NpcRepair(uuid(r,"equipment"),uuid(r,"material"),integer(r,"country",0,31),
+                            integer(r,"max_damage",4,NpcRepairRules.MAX_DURABILITY),
+                            integer(r,"from_damage",1,NpcRepairRules.MAX_DURABILITY),
+                            integer(r,"to_damage",0,NpcRepairRules.MAX_DURABILITY),integer(r,"units",1,NpcRepairRules.MAX_UNITS));
+                    for(UUID id:List.of(order.npcRepair.equipment(),order.npcRepair.material())){
+                        var lot=state.lots.get(id);
+                        if(lot==null||lot.status!=LotStatus.IN_WORKSHOP||!lot.owner.equals(order.customer)
+                                ||lot.stockCountry!=order.npcRepair.country()||!reservedLots.add(id))
+                            throw new IllegalArgumentException("Missing or multiply reserved workshop lot");
+                    }
+                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair"))
+                    throw new IllegalArgumentException("Invalid finished NPC order");
+            }else if(tag.contains("npc_repair"))throw new IllegalArgumentException("Player order contains NPC repair");
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
             if (order.status == OrderStatus.READY && (!order.inputs.isEmpty() || order.completedWork != order.requiredWork))
@@ -307,6 +372,8 @@ public final class CommerceState {
             if (order.status == OrderStatus.CANCELLED && !order.outputs.isEmpty()) throw new IllegalArgumentException("Cancelled order retains products");
             uniquePut(state.orders, order.id, order);
         }
+        if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.IN_WORKSHOP&&!reservedLots.contains(l.id)))
+            throw new IllegalArgumentException("Orphaned workshop lot");
         for (Tag entry : list(root, "contracts", MAX_CONTRACTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Contract contract = new Contract(uuid(tag, "id"), ContractKind.valueOf(string(tag, "kind", 24)), owner(tag, "customer"),

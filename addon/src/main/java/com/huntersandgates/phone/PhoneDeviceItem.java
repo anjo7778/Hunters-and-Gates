@@ -73,8 +73,9 @@ final class PhoneDeviceItem extends Item {
         if(survey)return DeviceReadings.surveySignal(gate.getX()-viewer.getX(),gate.getY()-viewer.getY(),gate.getZ()-viewer.getZ())
                 .map(s->"Survey · "+s.distanceBand()+" blocks · "+s.direction()+" · "+s.strength()+" signal")
                 .orElse("Survey · Signal outside range.");
+        String rank=ModList.get().isLoaded("hunter_society")?DeviceSociety.publicGateEstimate(viewer,gate):"rank unmeasured";
         return DeviceReadings.gateSignal(gate.getX()-viewer.getX(),gate.getY()-viewer.getY(),gate.getZ()-viewer.getZ())
-                .map(s->"Gate detector · "+s.strength()+" signal · "+s.distance()+" blocks "+s.direction()+" · rank unmeasured")
+                .map(s->"Gate detector · "+s.strength()+" signal · "+s.distance()+" blocks "+s.direction()+" · "+rank)
                 .orElse("Gate detector · Signal outside range.");
     }
 }

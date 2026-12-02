@@ -91,7 +91,7 @@ public final class HistoryArchiveScreen extends Screen {
         move(0);
     }
 
-    private void request(Query query) {
+    void request(Query query) {
         if (pending != null || minecraft == null || minecraft.getConnection() == null) return;
         pending = UUID.randomUUID();
         waitingTicks = 0;

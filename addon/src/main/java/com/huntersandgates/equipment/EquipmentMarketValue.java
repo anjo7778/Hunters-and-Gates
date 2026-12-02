@@ -90,7 +90,54 @@ public final class EquipmentMarketValue {
         Map.entry("huntersgates:aegis_frame",new Profile(Grade.X,Rarity.MYTHICAL,Kind.COMPONENT)),
         Map.entry("huntersgates:precision_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
         Map.entry("huntersgates:protection_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
-        Map.entry("huntersgates:swiftness_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE))
+        Map.entry("huntersgates:swiftness_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:precision_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:precision_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:precision_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:precision_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:protection_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:protection_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:protection_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:protection_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:swiftness_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:swiftness_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:swiftness_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:swiftness_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:fury_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:fury_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:fury_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:fury_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:fury_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:impact_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:impact_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:impact_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:impact_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:impact_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:bulwark_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:bulwark_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:bulwark_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:bulwark_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:bulwark_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:vitality_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:vitality_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:vitality_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:vitality_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:vitality_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:tenacity_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:tenacity_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:tenacity_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:tenacity_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:tenacity_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:featherfall_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:featherfall_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:featherfall_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:featherfall_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:featherfall_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:leap_runestone",new Profile(Grade.C,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:leap_b_runestone",new Profile(Grade.B,Rarity.RARE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:leap_a_runestone",new Profile(Grade.A,Rarity.EPIC,Kind.RUNESTONE)),
+        Map.entry("huntersgates:leap_s_runestone",new Profile(Grade.S,Rarity.LEGENDARY,Kind.RUNESTONE)),
+        Map.entry("huntersgates:leap_x_runestone",new Profile(Grade.X,Rarity.MYTHICAL,Kind.RUNESTONE))
     );
     public static Optional<Profile> profile(ItemStack stack){
         if(stack==null||stack.isEmpty())return Optional.empty();
@@ -112,7 +159,7 @@ public final class EquipmentMarketValue {
         var anchor=BuiltInRegistries.ITEM.get(ResourceLocation.parse("sololeveling:mana_crystal_"+p.grade().nativeAnchor()));
         if(anchor==Items.AIR||nativePrice==null)return OptionalLong.of(0);
         int reinforcement=0,evolution=0,condition=10000;
-        boolean socketed=false,finite=false;
+        int socketCount=0;boolean finite=false;
         if(p.kind()==Kind.WEAPON||p.kind()==Kind.ARMOR){
             if(stack.getCount()!=1||!stack.isDamageableItem())return OptionalLong.of(0);
             int damage=stack.getDamageValue(),max=stack.getMaxDamage();
@@ -122,7 +169,7 @@ public final class EquipmentMarketValue {
             evolution=EquipmentReinforcement.evolution(stack);
             var socket=EquipmentRunestones.socket(stack);
             if(!socket.valid())return OptionalLong.of(0);
-            socketed=socket.rune()!=null;
+            socketCount=socket.runes().size();
         }else if(p.kind()==Kind.ARTIFACT){
             if(stack.getCount()!=1)return OptionalLong.of(0);
             var kind=java.util.Arrays.stream(ArtifactActivation.Kind.values()).filter(k->stack.is(k.item())).findFirst().orElse(null);
@@ -139,7 +186,7 @@ public final class EquipmentMarketValue {
             condition=left*10000/total;finite=true;
         }
         return OptionalLong.of(value(p,nativePrice.applyAsLong(new ItemStack(anchor)),stack.getCount(),
-            reinforcement,evolution,socketed,condition,finite));
+            reinforcement,evolution,socketCount,condition,finite));
     }
     private EquipmentMarketValue(){}
 }

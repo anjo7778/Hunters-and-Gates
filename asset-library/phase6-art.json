@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "f5ef56947aa3e40cbb1ae0422d8587426b0010b8c0b93746856c257ef78c413c",
+      "sha256": "bb05535171961c472bb2a1384146660551f95e77627ac20fb817c082d39d6245",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -2037,6 +2037,288 @@
       "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
       "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
       "purpose": "Mana Heart inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_b_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_a_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_s_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_x_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_b_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_a_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_s_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_x_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_b_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_a_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_s_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_x_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_b_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_a_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_s_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_x_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_b_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_a_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_s_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_x_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_b_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_a_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_s_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_x_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_b_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_a_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_s_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_x_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_b_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_a_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_s_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_x_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_b_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_a_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_s_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_x_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_b_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_a_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_s_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_x_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
     }
   ]
 }

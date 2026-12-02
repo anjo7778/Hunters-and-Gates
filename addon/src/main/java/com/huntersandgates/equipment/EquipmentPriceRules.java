@@ -40,16 +40,21 @@ public final class EquipmentPriceRules {
      */
     public static long value(Profile profile,long anchor,int count,int reinforcement,int evolution,boolean socketed,
                              int conditionBasisPoints,boolean finiteCharges){
+        return value(profile,anchor,count,reinforcement,evolution,socketed?1:0,conditionBasisPoints,finiteCharges);
+    }
+    public static long value(Profile profile,long anchor,int count,int reinforcement,int evolution,int socketCount,
+                             int conditionBasisPoints,boolean finiteCharges){
+        if(socketCount<0||socketCount>4)return 0;
         if(profile==null||anchor<=0||count<1||count>99||reinforcement<0||reinforcement>3||evolution<0||evolution>4
             ||(evolution>0&&reinforcement!=3)||conditionBasisPoints<0||conditionBasisPoints>10000)return 0;
         boolean gear=profile.kind()==Kind.WEAPON||profile.kind()==Kind.ARMOR;
-        if((!gear&&(reinforcement!=0||evolution!=0||socketed))||(finiteCharges&&profile.kind()!=Kind.ARTIFACT))return 0;
+        if((!gear&&(reinforcement!=0||evolution!=0||socketCount!=0))||(finiteCharges&&profile.kind()!=Kind.ARTIFACT))return 0;
         long result=scale(Math.min(anchor,MAX_PRICE),profile.grade().anchorMultiplier,1);
         result=Math.max(1,scale(result,profile.kind().percent,100));
         result=scale(result,profile.rarity().percent,100);
         result=scale(result,100+15*reinforcement,100);
         result=scale(result,EVOLUTION[evolution],100);
-        if(socketed)result=scale(result,120,100);
+        if(socketCount>0)result=scale(result,100+20*socketCount,100);
         int condition=finiteCharges?conditionBasisPoints:gear?3000+7*conditionBasisPoints/10:10000;
         result=scale(result,condition,10000);
         if(result==0&&condition>0)result=1;

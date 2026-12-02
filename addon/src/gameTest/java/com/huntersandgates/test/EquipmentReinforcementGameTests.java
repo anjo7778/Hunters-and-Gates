@@ -197,14 +197,10 @@ public final class EquipmentReinforcementGameTests {
         try(var actor=TestHunters.awakened(helper)){
             var player=actor.player;
             var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
-            for(var rune:EquipmentRunestones.Rune.values()){
+            for(var rune:List.of(EquipmentRunestones.Rune.PRECISION,EquipmentRunestones.Rune.PROTECTION,EquipmentRunestones.Rune.SWIFTNESS)){
                 String id=rune==EquipmentRunestones.Rune.PRECISION?"huntersgates:argentite_sword":
                     "huntersgates:adamantite_guardian_chestplate";
-                String catalyst=switch(rune){
-                    case PRECISION -> "minecraft:arrow";
-                    case PROTECTION -> "huntersgates:mithril_ingot";
-                    case SWIFTNESS -> "minecraft:feather";
-                };
+                String catalyst=rune.catalyst();
                 var recipeId=ResourceLocation.parse("huntersgates:"+rune.id()+"_runestone");
                 var holder=helper.getLevel().getRecipeManager().byKey(recipeId).orElseThrow();
                 helper.assertTrue(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe,"Ordinary native runestone recipe");
@@ -247,11 +243,7 @@ public final class EquipmentReinforcementGameTests {
                     "Serialized exact gear retains all unrelated components and enhancement states");
                 var mods=result.getAttributeModifiers().modifiers().stream()
                     .filter(e->e.modifier().id().equals(EquipmentRunestones.modifierId(profile))).toList();
-                var attribute=switch(rune){
-                    case PRECISION -> Attributes.ATTACK_DAMAGE;
-                    case PROTECTION -> Attributes.ARMOR_TOUGHNESS;
-                    case SWIFTNESS -> Attributes.MOVEMENT_SPEED;
-                };
+                var attribute=rune.attribute();
                 var slot=profile.weapon()?EquipmentSlot.MAINHAND:((ArmorItem)result.getItem()).getEquipmentSlot();
                 helper.assertTrue(mods.size()==1&&mods.getFirst().slot().test(slot)
                     &&mods.getFirst().attribute().equals(attribute)&&mods.getFirst().modifier().amount()==rune.bonus(),
@@ -276,6 +268,73 @@ public final class EquipmentReinforcementGameTests {
                 helper.assertTrue(unpaid.getCarried().isEmpty()&&!unpaid.getSlot(0).getItem().isEmpty()
                     &&unpaid.getSlot(1).getItem().getCount()==1,"No free socket without XP");
             }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=160)
+    public static void allRankedRunestoneRecipesAndRaritySocketsPreserveActualState(GameTestHelper helper){
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;player.giveExperienceLevels(100);
+            var distinct=new HashSet<String>();
+            for(var rune:EquipmentRunestones.Rune.values()){
+                var recipeId=ResourceLocation.parse("huntersgates:"+rune.id()+"_runestone");
+                helper.assertTrue(distinct.add(recipeId.toString()),"Unique registered rune identity");
+                var recipe=(net.minecraft.world.item.crafting.CraftingRecipe)helper.getLevel().getRecipeManager().byKey(recipeId).orElseThrow().value();
+                var input=net.minecraft.world.item.crafting.CraftingInput.of(3,1,List.of(
+                    stack("huntersgates:resonance_crystal"),stack(rune.catalyst()),stack(rune.crystal())));
+                helper.assertTrue(recipe.matches(input,helper.getLevel()),"Native paid ranked rune recipe: "+rune.id());
+                var assembled=recipe.assemble(input,helper.getLevel().registryAccess());
+                helper.assertTrue(rune.isItem(assembled)&&assembled.getCount()==1,"Exact registered rune output");
+                helper.assertTrue(!recipe.matches(net.minecraft.world.item.crafting.CraftingInput.of(2,1,List.of(
+                    stack(rune.catalyst()),stack(rune.crystal()))),helper.getLevel()),"Missing actual catalyst input denied");
+            }
+            helper.assertTrue(distinct.size()==50,"Ten effects across five real grades");
+            var armor=stack("huntersgates:adamantite_guardian_chestplate");
+            var profile=GearProfiles.find(armor).orElseThrow();
+            helper.assertTrue(EquipmentRunestones.capacity(profile)==2,"Rare armor permits two distinct families");
+            CustomData.update(DataComponents.CUSTOM_DATA,armor,tag->{tag.putString(EquipmentRunestones.SOCKET_KEY,"protection");tag.putString("unrelated","retain");});
+            var legacy=EquipmentRunestones.socket(armor);
+            helper.assertTrue(legacy.valid()&&legacy.runes().size()==1,"Existing single-string socket is compatible");
+            var second=EquipmentRunestones.Rune.VITALITY;
+            var m=menu(helper,player,armor,new ItemStack(second.item()));
+            var preview=m.getSlot(2).getItem().copy();int xp=player.experienceLevel,cost=m.getCost();
+            helper.assertTrue(cost==second.xp()&&EquipmentRunestones.socket(preview).runes().equals(List.of(EquipmentRunestones.Rune.PROTECTION,second))
+                &&EquipmentRunestones.socket(armor).runes().size()==1,"Second preview is a copy of legacy data");
+            m.clicked(2,0,ClickType.PICKUP,player);
+            var paid=m.getCarried().copy();m.setCarried(ItemStack.EMPTY);
+            helper.assertTrue(ItemStack.matches(paid,preview)&&player.experienceLevel==xp-cost&&m.getSlot(1).getItem().isEmpty(),"Exact real second socket payment");
+            var restored=ItemStack.parse(helper.getLevel().registryAccess(),paid.save(helper.getLevel().registryAccess())).orElseThrow();
+            helper.assertTrue(EquipmentRunestones.socket(restored).runes().equals(List.of(EquipmentRunestones.Rune.PROTECTION,second))
+                &&restored.get(DataComponents.CUSTOM_DATA).copyTag().getString("unrelated").equals("retain"),
+                "Multi-socket list and unrelated data survive native stack serialization");
+            for(int i=0;i<2;i++){
+                var rune=EquipmentRunestones.socket(restored).runes().get(i);
+                var mods=restored.getAttributeModifiers().modifiers().stream().filter(e->e.modifier().id().equals(
+                    EquipmentRunestones.modifierId(profile,rune,EquipmentRunestones.socket(restored).runes().indexOf(rune)))).toList();
+                helper.assertTrue(mods.size()==1&&mods.getFirst().attribute().equals(rune.attribute())
+                    &&mods.getFirst().slot().test(EquipmentSlot.CHEST)&&mods.getFirst().modifier().amount()==rune.bonus(),
+                    "Each distinct modifier is native and correct-slot only");
+            }
+            helper.assertTrue(menu(helper,player,restored,new ItemStack(EquipmentRunestones.Rune.SWIFTNESS.item())).getSlot(2).getItem().isEmpty(),
+                "Third socket on Rare gear denied");
+            helper.assertTrue(menu(helper,player,armor,new ItemStack(EquipmentRunestones.Rune.PROTECTION_B.item())).getSlot(2).getItem().isEmpty(),
+                "Same family cannot be stacked even with a different grade");
+            helper.assertTrue(menu(helper,player,armor,new ItemStack(EquipmentRunestones.Rune.VITALITY_X.item())).getSlot(2).getItem().isEmpty(),
+                "Higher-grade rune cannot bypass gear grade");
+            helper.assertTrue(menu(helper,player,armor,new ItemStack(EquipmentRunestones.Rune.LEAP.item())).getSlot(2).getItem().isEmpty(),
+                "Boot-only rune cannot be put on chest armor");
+            var malformed=restored.copy();CustomData.update(DataComponents.CUSTOM_DATA,malformed,t->t.putString(EquipmentRunestones.SOCKET_KEY,"protection"));
+            helper.assertTrue(!EquipmentRunestones.socket(malformed).valid(),"Mixed legacy and new fields fail closed");
+            var sword=stack("huntersgates:primordium_greatblade");
+            helper.assertTrue(EquipmentRunestones.capacity(GearProfiles.find(sword).orElseThrow())==3,"Mythical X weapon has three sockets");
+            for(var rune:List.of(EquipmentRunestones.Rune.PRECISION_X,EquipmentRunestones.Rune.FURY_X,EquipmentRunestones.Rune.IMPACT_X)){
+                var anvil=menu(helper,player,sword,new ItemStack(rune.item()));int old=player.experienceLevel,fee=anvil.getCost();
+                helper.assertTrue(fee==rune.xp(),"Exact grade-dependent XP");
+                anvil.clicked(2,0,ClickType.PICKUP,player);sword=anvil.getCarried().copy();anvil.setCarried(ItemStack.EMPTY);
+                helper.assertTrue(!sword.isEmpty()&&player.experienceLevel==old-fee,"Real paid high-grade rune pickup");
+            }
+            helper.assertTrue(EquipmentRunestones.socket(sword).runes().size()==3,"All three distinct weapon families installed");
         }
         helper.succeed();
     }

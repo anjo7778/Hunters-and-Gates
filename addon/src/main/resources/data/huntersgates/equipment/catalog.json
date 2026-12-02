@@ -4361,8 +4361,8 @@
     "tournament_enabled": false
   },
   "runestone_contract": {
-    "status": "native_socket_candidate_pending_verification",
-    "max_sockets_per_reviewed_item": 1,
+    "status": "ranked_multi_socket_candidate_pending_native_verification",
+    "max_sockets_per_reviewed_item": 4,
     "base_xp_levels": 8,
     "permanent": true,
     "eligible_kinds": [
@@ -4374,39 +4374,1030 @@
     "items": [
       {
         "id": "huntersgates:precision_runestone",
+        "family": "precision",
         "eligible_kind": "weapon",
+        "slot_requirement": null,
         "attribute": "minecraft:generic.attack_damage",
         "operation": "add_value",
         "amount": 1,
         "catalyst": "minecraft:arrow",
+        "crystal": "sololeveling:mana_crystal_c",
         "grade": "C",
-        "rarity": "RARE"
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:arrow"
+        ]
+      },
+      {
+        "id": "huntersgates:precision_b_runestone",
+        "family": "precision",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_value",
+        "amount": 1.5,
+        "catalyst": "minecraft:arrow",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:arrow"
+        ]
+      },
+      {
+        "id": "huntersgates:precision_a_runestone",
+        "family": "precision",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_value",
+        "amount": 2,
+        "catalyst": "minecraft:arrow",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:arrow"
+        ]
+      },
+      {
+        "id": "huntersgates:precision_s_runestone",
+        "family": "precision",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_value",
+        "amount": 2.5,
+        "catalyst": "minecraft:arrow",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:arrow"
+        ]
+      },
+      {
+        "id": "huntersgates:precision_x_runestone",
+        "family": "precision",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_value",
+        "amount": 3,
+        "catalyst": "minecraft:arrow",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:arrow"
+        ]
       },
       {
         "id": "huntersgates:protection_runestone",
+        "family": "protection",
         "eligible_kind": "armor",
+        "slot_requirement": null,
         "attribute": "minecraft:generic.armor_toughness",
         "operation": "add_value",
         "amount": 0.5,
         "catalyst": "huntersgates:mithril_ingot",
+        "crystal": "sololeveling:mana_crystal_c",
         "grade": "C",
-        "rarity": "RARE"
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "huntersgates:mithril_ingot"
+        ]
+      },
+      {
+        "id": "huntersgates:protection_b_runestone",
+        "family": "protection",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": 0.75,
+        "catalyst": "huntersgates:mithril_ingot",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "huntersgates:mithril_ingot"
+        ]
+      },
+      {
+        "id": "huntersgates:protection_a_runestone",
+        "family": "protection",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": 1,
+        "catalyst": "huntersgates:mithril_ingot",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "huntersgates:mithril_ingot"
+        ]
+      },
+      {
+        "id": "huntersgates:protection_s_runestone",
+        "family": "protection",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": 1.25,
+        "catalyst": "huntersgates:mithril_ingot",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:mithril_ingot"
+        ]
+      },
+      {
+        "id": "huntersgates:protection_x_runestone",
+        "family": "protection",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": 1.5,
+        "catalyst": "huntersgates:mithril_ingot",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "huntersgates:mithril_ingot"
+        ]
       },
       {
         "id": "huntersgates:swiftness_runestone",
+        "family": "swiftness",
         "eligible_kind": "armor",
+        "slot_requirement": null,
         "attribute": "minecraft:generic.movement_speed",
         "operation": "add_multiplied_base",
         "amount": 0.025,
         "catalyst": "minecraft:feather",
+        "crystal": "sololeveling:mana_crystal_c",
         "grade": "C",
-        "rarity": "RARE"
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:feather"
+        ]
+      },
+      {
+        "id": "huntersgates:swiftness_b_runestone",
+        "family": "swiftness",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "amount": 0.0375,
+        "catalyst": "minecraft:feather",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:feather"
+        ]
+      },
+      {
+        "id": "huntersgates:swiftness_a_runestone",
+        "family": "swiftness",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "amount": 0.05,
+        "catalyst": "minecraft:feather",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:feather"
+        ]
+      },
+      {
+        "id": "huntersgates:swiftness_s_runestone",
+        "family": "swiftness",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "amount": 0.0625,
+        "catalyst": "minecraft:feather",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:feather"
+        ]
+      },
+      {
+        "id": "huntersgates:swiftness_x_runestone",
+        "family": "swiftness",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "amount": 0.075,
+        "catalyst": "minecraft:feather",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:feather"
+        ]
+      },
+      {
+        "id": "huntersgates:fury_runestone",
+        "family": "fury",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_speed",
+        "operation": "add_value",
+        "amount": 0.08,
+        "catalyst": "minecraft:blaze_rod",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:blaze_rod"
+        ]
+      },
+      {
+        "id": "huntersgates:fury_b_runestone",
+        "family": "fury",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_speed",
+        "operation": "add_value",
+        "amount": 0.12,
+        "catalyst": "minecraft:blaze_rod",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:blaze_rod"
+        ]
+      },
+      {
+        "id": "huntersgates:fury_a_runestone",
+        "family": "fury",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_speed",
+        "operation": "add_value",
+        "amount": 0.16,
+        "catalyst": "minecraft:blaze_rod",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:blaze_rod"
+        ]
+      },
+      {
+        "id": "huntersgates:fury_s_runestone",
+        "family": "fury",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_speed",
+        "operation": "add_value",
+        "amount": 0.2,
+        "catalyst": "minecraft:blaze_rod",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:blaze_rod"
+        ]
+      },
+      {
+        "id": "huntersgates:fury_x_runestone",
+        "family": "fury",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_speed",
+        "operation": "add_value",
+        "amount": 0.24,
+        "catalyst": "minecraft:blaze_rod",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:blaze_rod"
+        ]
+      },
+      {
+        "id": "huntersgates:impact_runestone",
+        "family": "impact",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_knockback",
+        "operation": "add_value",
+        "amount": 0.15,
+        "catalyst": "minecraft:piston",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:piston"
+        ]
+      },
+      {
+        "id": "huntersgates:impact_b_runestone",
+        "family": "impact",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_knockback",
+        "operation": "add_value",
+        "amount": 0.225,
+        "catalyst": "minecraft:piston",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:piston"
+        ]
+      },
+      {
+        "id": "huntersgates:impact_a_runestone",
+        "family": "impact",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_knockback",
+        "operation": "add_value",
+        "amount": 0.3,
+        "catalyst": "minecraft:piston",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:piston"
+        ]
+      },
+      {
+        "id": "huntersgates:impact_s_runestone",
+        "family": "impact",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_knockback",
+        "operation": "add_value",
+        "amount": 0.375,
+        "catalyst": "minecraft:piston",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:piston"
+        ]
+      },
+      {
+        "id": "huntersgates:impact_x_runestone",
+        "family": "impact",
+        "eligible_kind": "weapon",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.attack_knockback",
+        "operation": "add_value",
+        "amount": 0.45,
+        "catalyst": "minecraft:piston",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:piston"
+        ]
+      },
+      {
+        "id": "huntersgates:bulwark_runestone",
+        "family": "bulwark",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor",
+        "operation": "add_value",
+        "amount": 0.5,
+        "catalyst": "minecraft:iron_block",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:iron_block"
+        ]
+      },
+      {
+        "id": "huntersgates:bulwark_b_runestone",
+        "family": "bulwark",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor",
+        "operation": "add_value",
+        "amount": 0.75,
+        "catalyst": "minecraft:iron_block",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:iron_block"
+        ]
+      },
+      {
+        "id": "huntersgates:bulwark_a_runestone",
+        "family": "bulwark",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor",
+        "operation": "add_value",
+        "amount": 1,
+        "catalyst": "minecraft:iron_block",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:iron_block"
+        ]
+      },
+      {
+        "id": "huntersgates:bulwark_s_runestone",
+        "family": "bulwark",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor",
+        "operation": "add_value",
+        "amount": 1.25,
+        "catalyst": "minecraft:iron_block",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:iron_block"
+        ]
+      },
+      {
+        "id": "huntersgates:bulwark_x_runestone",
+        "family": "bulwark",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.armor",
+        "operation": "add_value",
+        "amount": 1.5,
+        "catalyst": "minecraft:iron_block",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:iron_block"
+        ]
+      },
+      {
+        "id": "huntersgates:vitality_runestone",
+        "family": "vitality",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "amount": 1,
+        "catalyst": "minecraft:golden_apple",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:golden_apple"
+        ]
+      },
+      {
+        "id": "huntersgates:vitality_b_runestone",
+        "family": "vitality",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "amount": 1.5,
+        "catalyst": "minecraft:golden_apple",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:golden_apple"
+        ]
+      },
+      {
+        "id": "huntersgates:vitality_a_runestone",
+        "family": "vitality",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "amount": 2,
+        "catalyst": "minecraft:golden_apple",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:golden_apple"
+        ]
+      },
+      {
+        "id": "huntersgates:vitality_s_runestone",
+        "family": "vitality",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "amount": 2.5,
+        "catalyst": "minecraft:golden_apple",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:golden_apple"
+        ]
+      },
+      {
+        "id": "huntersgates:vitality_x_runestone",
+        "family": "vitality",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "amount": 3,
+        "catalyst": "minecraft:golden_apple",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:golden_apple"
+        ]
+      },
+      {
+        "id": "huntersgates:tenacity_runestone",
+        "family": "tenacity",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "amount": 0.025,
+        "catalyst": "minecraft:obsidian",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:obsidian"
+        ]
+      },
+      {
+        "id": "huntersgates:tenacity_b_runestone",
+        "family": "tenacity",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "amount": 0.0375,
+        "catalyst": "minecraft:obsidian",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:obsidian"
+        ]
+      },
+      {
+        "id": "huntersgates:tenacity_a_runestone",
+        "family": "tenacity",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "amount": 0.05,
+        "catalyst": "minecraft:obsidian",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:obsidian"
+        ]
+      },
+      {
+        "id": "huntersgates:tenacity_s_runestone",
+        "family": "tenacity",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "amount": 0.0625,
+        "catalyst": "minecraft:obsidian",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:obsidian"
+        ]
+      },
+      {
+        "id": "huntersgates:tenacity_x_runestone",
+        "family": "tenacity",
+        "eligible_kind": "armor",
+        "slot_requirement": null,
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "add_value",
+        "amount": 0.075,
+        "catalyst": "minecraft:obsidian",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:obsidian"
+        ]
+      },
+      {
+        "id": "huntersgates:featherfall_runestone",
+        "family": "featherfall",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.safe_fall_distance",
+        "operation": "add_value",
+        "amount": 0.6,
+        "catalyst": "minecraft:phantom_membrane",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:phantom_membrane"
+        ]
+      },
+      {
+        "id": "huntersgates:featherfall_b_runestone",
+        "family": "featherfall",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.safe_fall_distance",
+        "operation": "add_value",
+        "amount": 0.9,
+        "catalyst": "minecraft:phantom_membrane",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:phantom_membrane"
+        ]
+      },
+      {
+        "id": "huntersgates:featherfall_a_runestone",
+        "family": "featherfall",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.safe_fall_distance",
+        "operation": "add_value",
+        "amount": 1.2,
+        "catalyst": "minecraft:phantom_membrane",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:phantom_membrane"
+        ]
+      },
+      {
+        "id": "huntersgates:featherfall_s_runestone",
+        "family": "featherfall",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.safe_fall_distance",
+        "operation": "add_value",
+        "amount": 1.5,
+        "catalyst": "minecraft:phantom_membrane",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:phantom_membrane"
+        ]
+      },
+      {
+        "id": "huntersgates:featherfall_x_runestone",
+        "family": "featherfall",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.safe_fall_distance",
+        "operation": "add_value",
+        "amount": 1.8,
+        "catalyst": "minecraft:phantom_membrane",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:phantom_membrane"
+        ]
+      },
+      {
+        "id": "huntersgates:leap_runestone",
+        "family": "leap",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.jump_strength",
+        "operation": "add_value",
+        "amount": 0.02,
+        "catalyst": "minecraft:rabbit_foot",
+        "crystal": "sololeveling:mana_crystal_c",
+        "grade": "C",
+        "rarity": "RARE",
+        "base_xp_levels": 8,
+        "minimum_gear_grade": "E",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_c",
+          "minecraft:rabbit_foot"
+        ]
+      },
+      {
+        "id": "huntersgates:leap_b_runestone",
+        "family": "leap",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.jump_strength",
+        "operation": "add_value",
+        "amount": 0.03,
+        "catalyst": "minecraft:rabbit_foot",
+        "crystal": "sololeveling:mana_crystal_b",
+        "grade": "B",
+        "rarity": "RARE",
+        "base_xp_levels": 10,
+        "minimum_gear_grade": "B",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_b",
+          "minecraft:rabbit_foot"
+        ]
+      },
+      {
+        "id": "huntersgates:leap_a_runestone",
+        "family": "leap",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.jump_strength",
+        "operation": "add_value",
+        "amount": 0.04,
+        "catalyst": "minecraft:rabbit_foot",
+        "crystal": "sololeveling:mana_crystal_a",
+        "grade": "A",
+        "rarity": "EPIC",
+        "base_xp_levels": 14,
+        "minimum_gear_grade": "A",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a",
+          "minecraft:rabbit_foot"
+        ]
+      },
+      {
+        "id": "huntersgates:leap_s_runestone",
+        "family": "leap",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.jump_strength",
+        "operation": "add_value",
+        "amount": 0.05,
+        "catalyst": "minecraft:rabbit_foot",
+        "crystal": "sololeveling:mana_crystal_s",
+        "grade": "S",
+        "rarity": "LEGENDARY",
+        "base_xp_levels": 18,
+        "minimum_gear_grade": "S",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s",
+          "minecraft:rabbit_foot"
+        ]
+      },
+      {
+        "id": "huntersgates:leap_x_runestone",
+        "family": "leap",
+        "eligible_kind": "armor",
+        "slot_requirement": "feet",
+        "attribute": "minecraft:generic.jump_strength",
+        "operation": "add_value",
+        "amount": 0.06,
+        "catalyst": "minecraft:rabbit_foot",
+        "crystal": "huntersgates:mana_crystal_x",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "base_xp_levels": 24,
+        "minimum_gear_grade": "X",
+        "recipe_inputs": [
+          "huntersgates:resonance_crystal",
+          "huntersgates:mana_crystal_x",
+          "minecraft:rabbit_foot"
+        ]
       }
     ],
     "shared_inputs": [
       "huntersgates:resonance_crystal",
       "sololeveling:mana_crystal_c"
-    ]
+    ],
+    "capacity_by_rarity": {
+      "COMMON": 1,
+      "UNCOMMON": 1,
+      "RARE": 2,
+      "EPIC": 2,
+      "LEGENDARY": 3,
+      "MYTHICAL": 3,
+      "UNIQUE": 4,
+      "DIVINE": 4
+    },
+    "family_limit_per_item": 1,
+    "ordinary_target": 50,
+    "ordinary_effect_families": 10,
+    "ordinary_grades": [
+      "C",
+      "B",
+      "A",
+      "S",
+      "X"
+    ],
+    "legacy_single_socket_preserved": true
   },
   "market_contract": {
     "status": "ordinary_auction_appraisal_candidate_pending_native_verification",
@@ -4457,7 +5448,9 @@
     "regional_stock_pricing_enabled": false,
     "era_discovery_pricing_enabled": false,
     "native_direct_shop_override_enabled": false,
-    "commission_labor_repricing_enabled": false
+    "commission_labor_repricing_enabled": false,
+    "socket_premium_percent_per_filled_socket": 20,
+    "max_socket_premium_percent": 80
   },
   "acquisition_policy": {
     "status": "accepted_policy_partial_enforcement",

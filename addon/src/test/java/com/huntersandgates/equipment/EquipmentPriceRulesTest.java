@@ -29,6 +29,9 @@ final class EquipmentPriceRulesTest {
         assertEquals(580,value(p,100,1,3,0,false,10000,false));
         assertEquals(2030,value(p,100,1,3,4,false,10000,false));
         assertEquals(2436,value(p,100,1,3,4,true,10000,false));
+        assertEquals(2842,value(p,100,1,3,4,2,10000,false));
+        assertEquals(3654,value(p,100,1,3,4,4,10000,false));
+        assertEquals(0,value(p,100,1,0,0,5,10000,false));
         var artifact=new Profile(Grade.S,Rarity.RARE,Kind.ARTIFACT);
         assertEquals(1000,value(artifact,100,1,0,0,false,10000,true));
         assertEquals(250,value(artifact,100,1,0,0,false,2500,true));

@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD }
-    public enum LotStatus { STORED, AUCTION, CLAIMED }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }
@@ -59,6 +59,10 @@ public final class CommerceState {
         public long accessorySelectedAt=-1;
         public String precedingWeapon = "";
         public long lastActionCycle = -1;
+        /** Frozen stock location from the Phase 3.16 regional custody owner. */
+        public int stockCountry = -1;
+        public boolean regionalBid;
+        public RegionalFreightRouting.Transit freight;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
@@ -221,7 +225,15 @@ public final class CommerceState {
             if(lot.armorViewEntity!=null)tag.putUUID("armor_view_entity",lot.armorViewEntity);
             tag.putString("accessory_slot",lot.accessorySlot);
             tag.putLong("accessory_selected_at",lot.accessorySelectedAt);
-            tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
+            tag.putLong("last_action", lot.lastActionCycle);
+            tag.putInt("stock_country", lot.stockCountry); tag.putBoolean("regional_bid", lot.regionalBid);
+            if (lot.freight != null) {
+                var transit = lot.freight; CompoundTag freight = new CompoundTag();
+                freight.putInt("from", transit.leg().from()); freight.putInt("to", transit.leg().to());
+                freight.putInt("days", transit.leg().days()); freight.putInt("worked", transit.workedDays());
+                freight.putLong("last_cycle", transit.lastCycle()); tag.put("freight", freight);
+            }
+            lotTags.add(tag);
         }
         root.put("lots", lotTags);
         ListTag paymentTags = new ListTag();
@@ -326,6 +338,28 @@ public final class CommerceState {
                     throw new IllegalArgumentException("Invalid or duplicate NPC accessory slot");
             }else if(lot.accessorySelectedAt!=-1)throw new IllegalArgumentException("Accessory selection clock without slot");
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
+            if (tag.contains("stock_country")) lot.stockCountry = integer(tag, "stock_country", -1, 31);
+            if (tag.contains("regional_bid")) lot.regionalBid = flag(tag, "regional_bid");
+            if (tag.contains("freight")) {
+                var freight = compound(tag, "freight");
+                if (!freight.getAllKeys().equals(java.util.Set.of("from","to","days","worked","last_cycle")))
+                    throw new IllegalArgumentException("Invalid freight record");
+                var leg = new RegionalFreightRouting.Leg(integer(freight,"from",0,31), integer(freight,"to",0,31),
+                        integer(freight,"days",1,RegionalFreightRouting.MAX_LEG_DAYS));
+                lot.freight = new RegionalFreightRouting.Transit(leg, integer(freight,"worked",0,leg.days()),
+                        number(freight,"last_cycle",0,Long.MAX_VALUE));
+            }
+            if (lot.regionalBid && (lot.status != LotStatus.AUCTION || lot.bidder == null
+                    || lot.bidder.kind() != Kind.HUNTER || lot.stockCountry < 0))
+                throw new IllegalArgumentException("Invalid funded regional bid");
+            if (lot.status == LotStatus.IN_TRANSIT && (lot.owner.kind() != Kind.HUNTER || lot.stockCountry < 0
+                    || lot.equipped || lot.lastActionCycle < 0))
+                throw new IllegalArgumentException("Invalid regional cargo custody");
+            if (lot.freight != null && (lot.status != LotStatus.IN_TRANSIT || lot.freight.arrived()
+                    || lot.freight.leg().from() != lot.stockCountry || lot.freight.lastCycle() > lot.lastActionCycle))
+                throw new IllegalArgumentException("Invalid regional freight checkpoint");
+            if(lot.status==LotStatus.IN_TRANSIT&&(!lot.accessorySlot.isEmpty()||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null))
+                throw new IllegalArgumentException("Undelivered item cannot have a physical or logical equipment slot");
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
             if (lot.status != LotStatus.AUCTION && lot.bidder != null) throw new IllegalArgumentException("Closed auction retains escrow");

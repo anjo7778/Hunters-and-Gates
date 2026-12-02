@@ -1401,6 +1401,146 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    @SuppressWarnings("unchecked")
+    public static void fundedRegionalAuctionCargoWaitsForLawfulTravelAndSurvivesReload(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var a=countries.country(0).cities().getFirst();var b=countries.country(1).cities().getFirst();
+                var buyer=f.hunter("Regional cargo buyer",1000);
+                countries.enroll(seller.player.getUUID(),true,"",a.x(),a.z(),true,null,f.cycle);
+                countries.enroll(buyer.hunterId,false,"Test",b.x(),b.z(),true,null,f.cycle);
+                var exact=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,exact.copy());
+                var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok(),"Actual lot is placed in regional custody");
+                var lot=f.state.lot(opened.id());
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.CLOSED);
+                helper.assertTrue(lot.stockCountry==0&&!CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,20).ok()
+                        &&buyer.marketGold==1000,"Closed route cannot fund a new NPC purchase");
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.COOPERATIVE);
+                helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,20).ok()
+                        &&buyer.marketGold==980,"Existing native bid funds the lawful purchase");
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.CLOSED);
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+                helper.assertTrue(lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                        &&!lot.equipped&&lot.stockCountry==0&&lot.bid==0&&lot.freight==null
+                        &&ItemStack.matches(exact,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                        "Existing funded sale settles once but the closed route retains the sole exact cargo");
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+5,8);
+                helper.assertTrue(lot.status==CommerceState.LotStatus.IN_TRANSIT&&lot.freight==null&&lot.stockCountry==0,
+                        "A closed border and elapsed days do not teleport the cargo");
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.COOPERATIVE);
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+6,8);
+                helper.assertTrue(lot.freight!=null&&lot.freight.workedDays()==1&&lot.status==CommerceState.LotStatus.IN_TRANSIT,
+                        "One actual observed travel day advances the long route without equipping cargo");
+                CompoundTag saved=f.state.toTag();
+                var restored=CommerceState.fromTag(saved);
+                helper.assertTrue(restored.lot(lot.id).freight.equals(lot.freight)&&saved.equals(restored.toTag()),
+                        "The same cargo and exact partially completed leg survive serialization");
+                var checkpoint=lot.freight;
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+6,8);
+                helper.assertTrue(checkpoint.equals(lot.freight),"Repeating the native day cannot advance transit twice");
+                for(long cycle=f.cycle+7;cycle<=f.cycle+12&&lot.status==CommerceState.LotStatus.IN_TRANSIT;cycle++)
+                    CommerceService.advance(f.server,f.data,f.state,cycle,8);
+                helper.assertTrue(lot.status==CommerceState.LotStatus.STORED&&lot.stockCountry==1&&lot.freight==null
+                        &&buyer.marketGold==980&&ItemStack.matches(exact,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                        "Lawful arrival releases the purchased stack without charging or creating another item");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void regionalMarketUsesOnlyRealActiveFundedAuctionLots(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
+            var countries = com.huntersandgates.country.CountryServer.data(f.server).state();
+            var citizen = countries.enroll(seller.player.getUUID(), true, "", seller.player.getX(), seller.player.getZ(),
+                    true, null, f.cycle);
+            int region = citizen.residence();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, markedSword());
+            var opened = CommerceService.openAuction(seller.player, f.data, f.state, 20, 2);
+            helper.assertTrue(opened.ok(), "Actual item enters native escrow");
+            var book = com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server, f.state, f.cycle);
+            var entry = book.entries(region, 12).getFirst();
+            helper.assertTrue(entry.units()==1 && entry.pressure().listedLots()==1 && entry.pressure().fundedLots()==0
+                    && entry.pressure().percent()==100, "Real unbid lot supplies one item without invented demand");
+            var bidder=f.hunter("Regional funded bidder",1000);
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,bidder.hunterId,opened.id(),20).ok(),
+                    "Actual native money funds the bid");
+            var funded=com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,f.cycle)
+                    .entries(region,12).getFirst();
+            helper.assertTrue(funded.pressure().fundedLots()==1 && funded.pressure().percent()==130 && bidder.marketGold==980,
+                    "Only a funded native bid raises observed pressure");
+            helper.assertTrue(com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,f.cycle+2)
+                    .entries(region,12).isEmpty(), "Expired offers are not counted as available supply");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    @SuppressWarnings("unchecked")
+    public static void regionalEquipmentAppraisalAndArtifactCargoRemainAuthoritative(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var a=countries.country(0).cities().getFirst();var b=countries.country(1).cities().getFirst();
+                var buyer=f.hunter("Regional artifact recipient",1000);
+                countries.enroll(seller.player.getUUID(),true,"",a.x(),a.z(),true,null,f.cycle);
+                countries.enroll(buyer.hunterId,false,"Test",b.x(),b.z(),true,null,f.cycle);
+                var d=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+                var exact=d.spent(new ItemStack(d.item()));exact.set(DataComponents.CUSTOM_NAME,Component.literal("Imported pendant"));
+                long appraisal=CommerceService.marketValue(exact,f.data);
+                helper.assertTrue(appraisal>0&&appraisal<CommerceService.marketValue(new ItemStack(d.item()),f.data),"Charge-aware base appraisal");
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,exact.copy());
+                var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok(),"Exact artifact in native escrow");
+                var lot=f.state.lot(opened.id());
+                var owner=CommerceState.Owner.player(seller.player.getUUID());
+                helper.assertTrue(lot.stockCountry==0&&CommerceService.regionalMarketValue(f.server,f.data,f.state,owner,exact,f.cycle)==appraisal,
+                    "Unbid local listing begins at the existing charge-adjusted value");
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.COOPERATIVE);
+                helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,20).ok(),"Funded lawful remote purchase");
+                helper.assertTrue(CommerceService.regionalMarketValue(f.server,f.data,f.state,owner,exact,f.cycle)==Math.min(CommerceState.MAX_PRICE,appraisal*130/100),
+                    "Actual funded local demand adjusts the base exactly once");
+                helper.assertTrue(CommerceService.regionalMarketValue(f.server,f.data,f.state,CommerceState.Owner.hunter(buyer.hunterId),exact,f.cycle)==appraisal,
+                    "Remote residence has its own local book");
+                var unique=new ItemStack(com.huntersandgates.equipment.ArtifactActivation.Kind.AEGIS.item());
+                helper.assertTrue(CommerceService.regionalMarketValue(f.server,f.data,f.state,owner,unique,f.cycle)==0,
+                    "Demand cannot revive a forbidden unique quote");
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.CLOSED);
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+                var hunter=f.materialize(buyer);hunter.setHealth(1);
+                helper.assertTrue(lot.status==CommerceState.LotStatus.IN_TRANSIT&&buyer.marketGold==980
+                    &&!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&ItemStack.matches(exact,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                    "Undelivered original cannot grant an artifact effect");
+                var restored=CommerceState.fromTag(f.state.toTag());
+                helper.assertTrue(restored.lot(lot.id).status==CommerceState.LotStatus.IN_TRANSIT
+                    &&restored.lot(lot.id).stack.equals(lot.stack),"Exact cargo persists");
+                countries.diplomacy(0,1,com.huntersandgates.country.CountryModel.Relation.COOPERATIVE);
+                for(long day=f.cycle+2;day<=f.cycle+12&&lot.status==CommerceState.LotStatus.IN_TRANSIT;day++)
+                    CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(lot.status==CommerceState.LotStatus.STORED&&lot.stockCountry==1
+                    &&lot.ownedSinceCycle>=f.cycle+2&&com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.remaining(exact)-1,
+                    "Only lawful arrival permits using the original; resale age starts at access");
+                helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                    &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,"Conserved native gold");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

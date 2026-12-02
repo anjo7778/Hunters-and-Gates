@@ -4142,7 +4142,7 @@
       "enchantability": 28,
       "role": "exceptional_sword",
       "repair": "huntersgates:mana_crystal_omega",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_icon"
@@ -4161,7 +4161,7 @@
       "enchantability": 35,
       "role": "exceptional_sword",
       "repair": "huntersgates:mana_crystal_god",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_icon"
@@ -4182,7 +4182,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_omega",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4203,7 +4203,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_omega",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4224,7 +4224,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_omega",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4245,7 +4245,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_omega",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4266,7 +4266,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_god",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4287,7 +4287,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_god",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4308,7 +4308,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_god",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -4329,7 +4329,7 @@
       "role": "exceptional_defense",
       "effects": [],
       "repair": "huntersgates:mana_crystal_god",
-      "acquisition": "exceptional_discovery_source_pending",
+      "acquisition": "native_god_boss_room_discovery_pending_verification",
       "discovery_only": true,
       "tournament_enabled": false,
       "model_status": "temporary_native_armor_layers"
@@ -10893,7 +10893,7 @@
     ]
   },
   "exceptional_gear_contract": {
-    "status": "registered_discovery_source_pending",
+    "status": "native_discovery_candidate_pending_live_verification",
     "count": 10,
     "craftable": false,
     "tournament_enabled": false,
@@ -10912,7 +10912,7 @@
     ]
   },
   "exceptional_runestone_contract": {
-    "status": "all_registered_discovery_source_pending",
+    "status": "native_discovery_candidate_pending_live_verification",
     "count": 15,
     "skill_count": 10,
     "equipment_count": 5,
@@ -11167,5 +11167,172 @@
       }
     ],
     "skill_technique_families": 5
+  },
+  "exceptional_treasure_contract": {
+    "status": "native_god_boss_room_candidate_pending_live_verification",
+    "schema": 1,
+    "dungeon": "slrdungeons:the_absolute_being",
+    "room": "slrdungeons:the_absolute_being_lair",
+    "native_threat": 9,
+    "ordinary_recipes_enabled": false,
+    "live_discovery_verified": false,
+    "npc_discovery_enabled": false,
+    "roll_basis": 10000,
+    "maximum_items_per_instance": 1,
+    "empty_outcome_persisted": true,
+    "gear_count": 10,
+    "runestone_count": 15,
+    "items": [
+      {
+        "id": "huntersgates:sovereign_blade",
+        "grade": "OMEGA",
+        "kind": "gear",
+        "weight": 80
+      },
+      {
+        "id": "huntersgates:origin_edge",
+        "grade": "GOD",
+        "kind": "gear",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:celestial_guard_helmet",
+        "grade": "OMEGA",
+        "kind": "gear",
+        "weight": 80
+      },
+      {
+        "id": "huntersgates:celestial_guard_chestplate",
+        "grade": "OMEGA",
+        "kind": "gear",
+        "weight": 80
+      },
+      {
+        "id": "huntersgates:celestial_guard_leggings",
+        "grade": "OMEGA",
+        "kind": "gear",
+        "weight": 80
+      },
+      {
+        "id": "huntersgates:celestial_guard_boots",
+        "grade": "OMEGA",
+        "kind": "gear",
+        "weight": 80
+      },
+      {
+        "id": "huntersgates:origin_regalia_helmet",
+        "grade": "GOD",
+        "kind": "gear",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:origin_regalia_chestplate",
+        "grade": "GOD",
+        "kind": "gear",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:origin_regalia_leggings",
+        "grade": "GOD",
+        "kind": "gear",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:origin_regalia_boots",
+        "grade": "GOD",
+        "kind": "gear",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:precision_omega_runestone",
+        "grade": "OMEGA",
+        "kind": "equipment_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:fury_omega_runestone",
+        "grade": "OMEGA",
+        "kind": "equipment_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:protection_omega_runestone",
+        "grade": "OMEGA",
+        "kind": "equipment_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:vitality_god_runestone",
+        "grade": "GOD",
+        "kind": "equipment_runestone",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:swiftness_god_runestone",
+        "grade": "GOD",
+        "kind": "equipment_runestone",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:skill_runestone_blink_omega",
+        "grade": "OMEGA",
+        "kind": "skill_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:skill_runestone_blink_god",
+        "grade": "GOD",
+        "kind": "skill_runestone",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:skill_runestone_sanctuary_omega",
+        "grade": "OMEGA",
+        "kind": "skill_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:skill_runestone_sanctuary_god",
+        "grade": "GOD",
+        "kind": "skill_runestone",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:skill_runestone_cleansing_wave_omega",
+        "grade": "OMEGA",
+        "kind": "skill_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:skill_runestone_cleansing_wave_god",
+        "grade": "GOD",
+        "kind": "skill_runestone",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:skill_runestone_shield_pulse_omega",
+        "grade": "OMEGA",
+        "kind": "skill_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:skill_runestone_shield_pulse_god",
+        "grade": "GOD",
+        "kind": "skill_runestone",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:skill_runestone_stasis_field_omega",
+        "grade": "OMEGA",
+        "kind": "skill_runestone",
+        "weight": 50
+      },
+      {
+        "id": "huntersgates:skill_runestone_stasis_field_god",
+        "grade": "GOD",
+        "kind": "skill_runestone",
+        "weight": 10
+      }
+    ]
   }
 }

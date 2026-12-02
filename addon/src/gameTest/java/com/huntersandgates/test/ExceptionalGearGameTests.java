@@ -35,4 +35,21 @@ public final class ExceptionalGearGameTests{
         }
         helper.succeed();
     }
+
+    @GameTest(template="empty",batch="equipment_content",timeoutTicks=60)
+    public static void everyTreasureEntryIsRegisteredTradeableAndDiscoveryOnly(GameTestHelper helper){
+        helper.assertTrue(ExceptionalTreasureRules.table().size()==25,"Ten gear and fifteen runestone entries");
+        for(var entry:ExceptionalTreasureRules.table()){
+            var id=ResourceLocation.parse(entry.id());
+            helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id),"Actual registered treasure");
+            var stack=new ItemStack(BuiltInRegistries.ITEM.get(id));
+            var p=EquipmentMarketValue.profile(stack).orElseThrow();
+            helper.assertTrue(p.grade().name().equals(entry.grade())&&p.discoveryOnly()&&!p.unique(),
+                "Exact nonunique discovery-only profile");
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isEmpty()&&helper.getLevel().getRecipeManager()
+                .byKey(ResourceLocation.fromNamespaceAndPath("huntersgates","forgeworks/"+id.getPath())).isEmpty(),
+                "No ordinary manufacturing route");
+        }
+        helper.succeed();
+    }
 }

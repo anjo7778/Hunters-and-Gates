@@ -34,6 +34,8 @@ public final class UniqueAegisGameTests {
             // must not establish exceptional provenance or consume the world claim.
             var crystalLedger=ExceptionalCrystalLedger.get(owner.getServer());
             int previousCrystalReceipts=crystalLedger.size();
+            var treasureLedger=ExceptionalTreasureLedger.get(owner.getServer());
+            int previousTreasureReceipts=treasureLedger.size();
             var ordinary=net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
             helper.assertTrue(ordinary!=null,"Actual ordinary mob fixture");
             var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
@@ -46,10 +48,12 @@ public final class UniqueAegisGameTests {
             try{
                 ordinary.setHealth(.25F);
                 ordinary.hurt(helper.getLevel().damageSources().playerAttack(owner),1000F);
-                helper.assertTrue(!ordinary.isAlive()&&!ledger.discovered()&&crystalLedger.size()==previousCrystalReceipts
+                helper.assertTrue(!ordinary.isAlive()&&!ledger.discovered()&&crystalLedger.size()==previousCrystalReceipts&&treasureLedger.size()==previousTreasureReceipts
                     &&helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                         new net.minecraft.world.phys.AABB(pos).inflate(4),e->e.getItem().is(ArtifactContent.AEGIS_CORE.get())
-                            ||e.getItem().is(RankedCrystalContent.OMEGA.item().get())||e.getItem().is(RankedCrystalContent.GOD.item().get())).isEmpty(),
+                            ||e.getItem().is(RankedCrystalContent.OMEGA.item().get())||e.getItem().is(RankedCrystalContent.GOD.item().get())
+                            ||ExceptionalTreasureRules.table().stream().anyMatch(row->row.id().equals(
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItem().getItem()).toString()))).isEmpty(),
                     "Ordinary or forged-looking mob death has no authentic core or exceptional crystal payout");
             }finally{ordinary.discard();}
             // The receipt fixture exercises restoration and ownership, not natural God loot.

@@ -42,7 +42,8 @@ public final class NativeAegisDiscovery {
         catch(IllegalArgumentException invalid){return null;}
         if(!id.toString().equals(killer.getPersistentData().getString("slr_dungeon_instance")))return null;
         var ledger=UniqueAegisLedger.get(level.getServer());
-        if(ledger.discovered()&&!ExceptionalCrystalLedger.get(level.getServer()).available(id))return null;
+        if(ledger.discovered()&&!ExceptionalCrystalLedger.get(level.getServer()).available(id)
+            &&!ExceptionalTreasureLedger.get(level.getServer()).available(id))return null;
         var deposits=GateDepositLedger.get(level.getServer());
         if(!deposits.healthy()||deposits.receipt(id).filter(r->r.nativeThreat()==9
             &&r.dimension().equals(CARRIER)&&r.plannedBlocks()==GateDepositPlan.count(9)).isEmpty())return null;
@@ -88,13 +89,23 @@ public final class NativeAegisDiscovery {
         // Even a NONE outcome is permanently recorded for the native instance.
         var receipt=ExceptionalCrystalLedger.get(level.getServer()).discover(approved.instance(),approved.seed(),
             approved.finder(),approved.encounter(),approved.marker()).orElse(null);
-        if(receipt==null)return;
-        var crystal=switch(receipt.outcome()){
-            case NONE -> ItemStack.EMPTY;
-            case OMEGA -> new ItemStack(RankedCrystalContent.OMEGA.item().get());
-            case GOD -> new ItemStack(RankedCrystalContent.GOD.item().get());
-        };
-        if(!crystal.isEmpty())addDrop(event,level,mob,crystal);
+        if(receipt!=null){
+            var crystal=switch(receipt.outcome()){
+                case NONE -> ItemStack.EMPTY;
+                case OMEGA -> new ItemStack(RankedCrystalContent.OMEGA.item().get());
+                case GOD -> new ItemStack(RankedCrystalContent.GOD.item().get());
+            };
+            if(!crystal.isEmpty())addDrop(event,level,mob,crystal);
+        }
+        // Separate bounded nonunique treasure roll. Empty results are saved as
+        // permanently as successful drops; native recovery cannot reroll it.
+        var treasure=ExceptionalTreasureLedger.get(level.getServer()).discover(approved.instance(),approved.seed(),
+            approved.finder(),approved.encounter(),approved.marker()).orElse(null);
+        if(treasure!=null&&!treasure.outcome().isBlank()){
+            var key=ResourceLocation.parse(treasure.outcome());
+            if(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key))
+                addDrop(event,level,mob,new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(key)));
+        }
     }
     private static void addDrop(LivingDropsEvent event,ServerLevel level,LivingEntity mob,ItemStack stack){
         var drop=new ItemEntity(level,mob.getX(),mob.getY()+.2,mob.getZ(),stack);

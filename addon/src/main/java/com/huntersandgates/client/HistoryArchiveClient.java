@@ -21,9 +21,13 @@ public final class HistoryArchiveClient {
             client.execute(() -> {
                 if (client.player == null || client.level == null || !client.player.isAlive()) return;
                 if (reply.open()) {
-                    if (client.screen == null || client.screen instanceof ChatScreen ||
-                            client.screen instanceof HistoryArchiveScreen)
-                        client.setScreen(new HistoryArchiveScreen(reply.view()));
+                    if (client.screen instanceof HistoryArchiveScreen archive) {
+                        archive.replace(reply.view());
+                    } else if (client.screen == null || client.screen instanceof ChatScreen ||
+                            client.screen.getClass().getName().startsWith("com.huntersandgates.")) {
+                        var parent = client.screen instanceof ChatScreen ? null : client.screen;
+                        client.setScreen(new HistoryArchiveScreen(reply.view(), parent));
+                    }
                 } else if (client.screen instanceof HistoryArchiveScreen archive) {
                     archive.receive(reply);
                 }

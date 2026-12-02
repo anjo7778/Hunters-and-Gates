@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /** Phone-specific navigation, including independently scrollable public and private record views. */
-final class PhoneScreen extends Screen {
+public final class PhoneScreen extends Screen {
     private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK, MARKET, MAP, ESTATE, IDENTITY, SAFETY, TRAVEL }
     private record Line(FormattedCharSequence value, int color) {}
     private final PhoneNetwork.Open view;
@@ -43,6 +43,7 @@ final class PhoneScreen extends Screen {
     private int left, top, frameWidth, frameHeight, contentTop, contentBottom;
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
+    public String activePage(){return tab.name();}
     @Override protected void init() {
         up=null;down=null;
         frameWidth = Math.max(1, Math.min(310, width - 12));

@@ -49,6 +49,11 @@ MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
+PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET"}
+REQUIRED |= PHONE_PAGES.keys()
+PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
+              "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
+              "restore held item and verify no money created"}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -406,6 +411,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
+    verify_phone(screenshots,result.get("checks",[]))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
     return result
@@ -473,6 +479,18 @@ def verify_tournaments(tournaments, screenshots, checks):
             or not math.isclose(restored["effective_intelligence"], tournaments["uncapped_intelligence"], abs_tol=.001)
             or restored["speed"] <= .12):
         raise ValueError("Tournament native client and HUD limits must apply and clear without refilling spent mana.")
+
+
+def verify_phone(screenshots, checks):
+    if not PHONE_CHECKS.issubset(checks):
+        raise ValueError("Missing native smartphone use or gold conservation evidence.")
+    for name,page in PHONE_PAGES.items():
+        frame=screenshots[name]
+        if (frame.get("screen")!="huntersgates_phone" or frame.get("page")!=page
+                or frame.get("construct_kind")!=-2
+                or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
+                or frame["gui_width"]<238 or frame["gui_height"]<120):
+            raise ValueError("Missing actual rendered smartphone page: "+name)
 
 
 def verify_gate_access(access, screenshots, checks):

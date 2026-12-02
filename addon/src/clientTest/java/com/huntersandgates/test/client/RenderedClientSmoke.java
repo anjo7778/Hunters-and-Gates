@@ -5,6 +5,10 @@ import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
+import com.huntersandgates.client.PhoneScreen;
+import com.huntersandgates.phone.PhoneItems;
+import com.huntersandgates.phone.PhoneProfiles;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
@@ -638,7 +642,7 @@ public final class RenderedClientSmoke {
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
-        if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
         for (var species : com.huntersandgates.monster.MonsterSocietyState.Species.values()) {
             serverAction("prepare monster species gallery " + species.name(),p -> MonsterClientProbe.prepareSpecies(p,species));
             waitFor("monster species synchronized " + species.name(),MonsterClientProbe::clientReady);
@@ -783,6 +787,65 @@ public final class RenderedClientSmoke {
         check(PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), savedPolicy).status().equals("applied")
                 && PowerPolicyServer.snapshot(player).policy().equals(savedPolicy),
                 "Unique acquisition fixture did not restore the exact saved UI policy");
+    }
+
+    private long phoneWalletBefore;
+    private ItemStack phoneHeldBefore=ItemStack.EMPTY;
+    private boolean phoneScreen(String simple){
+        return mc.screen!=null&&mc.screen.getClass().getName().equals("com.huntersandgates.client."+simple);
+    }
+    private void phonePlan(){
+        serverAction("equip real smartphone in disposable native fixture",p->{
+            phoneWalletBefore=PlayerGuildFunds.balance(p);
+            check(phoneWalletBefore>=100&&!p.hasData(PhoneProfiles.SAVINGS),"Phone fixture requires native funds and no prior savings");
+            phoneHeldBefore=p.getMainHandItem().copy();
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(PhoneItems.SMARTPHONE.get()));
+            p.containerMenu.broadcastChanges();
+        });
+        waitFor("actual smartphone inventory synchronizes",()->mc.player!=null&&mc.player.getMainHandItem().is(PhoneItems.SMARTPHONE.get()));
+        action("open actual smartphone through native held-item packet",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("authenticated smartphone screen opens",()->mc.screen instanceof PhoneScreen);
+        action("select native bank phone application",()->clickWidget("Bank"));
+        waitFor("phone bank page selected",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("BANK"));
+        screenCapture("phone_bank");
+        action("open payments on phone",()->clickWidget("Payments"));
+        waitFor("native payment review choices loaded",()->phoneScreen("PhoneFinanceScreen"));
+        action("review real savings deposit",()->clickWidget("Review"));
+        waitFor("phone deposit confirmation rendered",()->phoneScreen("PhoneTransactionScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Confirm")));
+        screenCapture("phone_payment_confirm");
+        action("confirm real native savings deposit",()->clickWidget("Confirm"));
+        serverAwait("phone deposit debits original native wallet",p->PlayerGuildFunds.balance(p)==phoneWalletBefore-100
+                &&p.hasData(PhoneProfiles.SAVINGS)&&p.getData(PhoneProfiles.SAVINGS).equals("1:"+p.getUUID()+":100"));
+        waitFor("phone deposit reply received",()->phoneScreen("PhoneFinanceScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
+        screenCapture("phone_payment_result");
+        action("return from payments",()->clickWidget("Back"));
+        action("close phone to refresh native quotes",()->clickWidget("Close"));
+        waitTicks("native phone use cooldown expires",45);
+        action("reopen native phone for withdrawal",()->mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND));
+        waitFor("reopened owned smartphone",()->mc.screen instanceof PhoneScreen);
+        action("open bank again",()->clickWidget("Bank"));
+        action("open refreshed payments",()->clickWidget("Payments"));
+        waitFor("refreshed savings choices",()->phoneScreen("PhoneFinanceScreen"));
+        action("select withdrawal choice",()->clickWidget("Next"));
+        action("review native withdrawal",()->clickWidget("Review"));
+        waitFor("withdrawal confirmation ready",()->phoneScreen("PhoneTransactionScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Confirm")));
+        action("confirm native savings withdrawal",()->clickWidget("Confirm"));
+        serverAwait("phone withdrawal restores exactly the original native wallet",p->PlayerGuildFunds.balance(p)==phoneWalletBefore
+                &&p.getData(PhoneProfiles.SAVINGS).equals("1:"+p.getUUID()+":0"));
+        waitFor("phone withdrawal reply received",()->phoneScreen("PhoneFinanceScreen")
+                &&widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Back")));
+        action("back to the phone after withdrawal",()->clickWidget("Back"));
+        action("open marketplace on smartphone",()->clickWidget("Market"));
+        screenCapture("phone_market");
+        action("close the actual phone after verification",()->clickWidget("Close"));
+        serverAction("restore held item and verify no money created",p->{
+            check(PlayerGuildFunds.balance(p)==phoneWalletBefore,"Phone acceptance fixture changed native wealth");
+            p.setItemInHand(InteractionHand.MAIN_HAND,phoneHeldBefore.copy());
+            p.containerMenu.broadcastChanges();
+        });
     }
 
     private void societyPlan() {
@@ -1995,7 +2058,8 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
+                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2190,6 +2254,14 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                    } else if(mc.screen instanceof PhoneScreen phone){
+                        capture.put("screen","huntersgates_phone");
+                        capture.put("page",phone.activePage());
+                        capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
+                    } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")){
+                        capture.put("screen","huntersgates_phone");
+                        capture.put("page",phoneScreen("PhoneFinanceScreen")?"PAYMENTS":"CONFIRM");
+                        capture.put("gui_width",mc.screen.width);capture.put("gui_height",mc.screen.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

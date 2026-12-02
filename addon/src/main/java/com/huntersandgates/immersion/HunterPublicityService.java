@@ -134,7 +134,7 @@ public final class HunterPublicityService {
                 }+". Materials consumed; historical souvenir only.");
     }
 
-    static boolean canVisitReporter(ServerPlayer viewer) {
+    public static boolean canVisitReporter(ServerPlayer viewer) {
         return viewer!=null&&viewer.getServer()!=null&&viewer.getServer().isSameThread()
                 &&viewer.isAlive()&&!viewer.isRemoved()&&!viewer.isSpectator()
                 &&viewer.level().dimension().equals(Level.OVERWORLD)&&viewer.getLastDamageSource()==null
@@ -142,7 +142,7 @@ public final class HunterPublicityService {
     }
 
     /** Shared daily work and physical presence check for all native print editions. */
-    static SocietyHunterProfile availableReporter(ServerPlayer viewer,HunterSocietySavedData data,
+    public static SocietyHunterProfile availableReporter(ServerPlayer viewer,HunterSocietySavedData data,
             SocietyServicesState services,int country,long cycle) {
         if(!canVisitReporter(viewer)||services==null||country<0)return null;
         var server=viewer.getServer();
@@ -159,6 +159,14 @@ public final class HunterPublicityService {
                     return body!=null&&body.getLastDamageSource()==null&&!body.isOnFire()
                             &&viewer.distanceToSqr(body)<=64&&viewer.hasLineOfSight(body);})
                 .min(Comparator.comparing(p->p.hunterId)).orElse(null);
+    }
+
+    /** Called by the native commerce work queue after the subject is revalidated. */
+    public static ItemStack createCommissionEdition(Feature feature,long cycle,PublicityOrder.Edition edition) {
+        return create(feature,cycle,switch(edition){
+            case MAGAZINE -> Edition.MAGAZINE;
+            case CARD -> Edition.CARD;
+        });
     }
 
     private static ItemStack create(Feature feature,long cycle,Edition edition) {

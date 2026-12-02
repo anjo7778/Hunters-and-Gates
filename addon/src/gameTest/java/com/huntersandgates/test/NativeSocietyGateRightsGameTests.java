@@ -396,6 +396,50 @@ public final class NativeSocietyGateRightsGameTests {
                 helper.assertTrue(noticeMap!=null&&noticeMap.locked&&!noticeId.equals(mapId)
                                 &&viewer.getOffhandItem().isEmpty()&&life.person(reporter.hunterId).workDays()==4,
                         "A new locked native map has distinct ID and consumes exactly one actual map and ink");
+                f.cycle(f.cycle()+1);
+                var commerce=services.commerce();
+                var commissionEdition=com.huntersandgates.immersion.PublicityOrder.Edition.MAGAZINE;
+                long buyerBefore=PlayerGuildFunds.balance(viewer),reporterBefore=reporter.marketGold;
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                var paid=com.huntersandgates.society.commerce.CommerceService.commissionPublicity(viewer,subject.hunterId,commissionEdition);
+                helper.assertTrue(paid.ok()&&viewer.getMainHandItem().isEmpty()&&viewer.getOffhandItem().isEmpty()
+                                &&PlayerGuildFunds.balance(viewer)==buyerBefore-10,"Real materials and labor move into existing escrow");
+                var pending=commerce.order(paid.id());
+                helper.assertTrue(pending.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.WORKING
+                                &&pending.inputs.size()==2&&pending.outputs.isEmpty(),"No manufactured output before work");
+                var restoredCommerce=com.huntersandgates.society.commerce.CommerceState.fromTag(commerce.toTag());
+                helper.assertTrue(pending.publicity.equals(restoredCommerce.order(paid.id()).publicity),
+                        "Additive print metadata survives the existing commerce save");
+                com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,commerce,f.cycle(),8);
+                helper.assertTrue(pending.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.WORKING,"No same-day print");
+                f.cycle(f.cycle()+1);
+                f.state.conceal(subject.hunterId,true);
+                com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,commerce,f.cycle(),8);
+                helper.assertTrue(pending.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.CANCELLED
+                                &&pending.inputs.size()==2&&pending.outputs.isEmpty(),"Concealment cancels before named output is produced");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimProceeds(viewer,f.data,commerce).ok()
+                                &&PlayerGuildFunds.balance(viewer)==buyerBefore&&reporter.marketGold==reporterBefore,
+                        "Unperformed work refunds the whole native payment");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,paid.id()).ok()
+                                &&!com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,paid.id()).ok(),
+                        "Original materials may be recovered once");
+                f.state.conceal(subject.hunterId,false);
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                var next=com.huntersandgates.society.commerce.CommerceService.commissionPublicity(viewer,subject.hunterId,commissionEdition);
+                helper.assertTrue(next.ok(),"Disclosed subject accepts a funded print order");
+                f.cycle(f.cycle()+1);
+                com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,commerce,f.cycle(),8);
+                var finished=commerce.order(next.id());
+                helper.assertTrue(finished.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.READY
+                                &&finished.inputs.isEmpty()&&finished.outputs.size()==1
+                                &&ItemStack.parseOptional(f.server.registryAccess(),finished.outputs.getFirst()).is(Items.WRITTEN_BOOK)
+                                &&PlayerGuildFunds.balance(viewer)==buyerBefore-10&&reporter.marketGold==reporterBefore+10,
+                        "Daily work produces one magazine and pays the reporter from existing escrow");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,next.id()).ok()
+                                &&!com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,next.id()).ok(),
+                        "Completed print can be claimed exactly once");
             }finally{
                 if(body!=null)body.discard();
                 f.data.allHunterProfiles().remove(subject);

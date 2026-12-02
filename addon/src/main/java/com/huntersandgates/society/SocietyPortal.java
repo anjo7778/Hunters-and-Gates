@@ -87,6 +87,13 @@ public final class SocietyPortal {
                 var result = com.huntersandgates.immersion.ProfessionDutyService.interact(viewer, uuid(target));
                 return new Outcome(result.ok(), result.message());
             }
+            case "commission_magazine", "commission_card": {
+                if(!target.startsWith("press-"))throw new IllegalArgumentException("Choose a current merchandise listing.");
+                var edition=verb.equals("commission_magazine")
+                        ?com.huntersandgates.immersion.PublicityOrder.Edition.MAGAZINE
+                        :com.huntersandgates.immersion.PublicityOrder.Edition.CARD;
+                return outcome(CommerceService.commissionPublicity(viewer,uuid(target.substring(6)),edition));
+            }
             case "print_spotlight", "print_hunter_card", "print_hunter_poster": {
                 if(!target.startsWith("spotlight-"))throw new IllegalArgumentException("Choose a current public spotlight.");
                 var edition=switch(verb){
@@ -537,6 +544,13 @@ public final class SocietyPortal {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
                     "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
+            for(var feature:com.huntersandgates.immersion.HunterPublicityService.localFeatures(viewer,data,state.civic()))
+                result.add(row("press-"+feature.subject(),"Press commission · "+feature.name(),
+                        List.of("Current public rank: "+feature.rank(),feature.counts().summary(),
+                                com.huntersandgates.immersion.PublicityOrder.LABOR_GOLD+" gold labor + actual materials. Collect completed orders in Services.",
+                                "Subject must still qualify when printed; canceled orders return materials and labor."),
+                        List.of(action("commission_magazine","Order magazine","One plain book + ink sac. Meet a reporter; 10 gold prepaid."),
+                                action("commission_card","Order collector card","One plain paper + ink sac. Meet a reporter; 10 gold prepaid."))));
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));

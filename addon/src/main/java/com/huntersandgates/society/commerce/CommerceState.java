@@ -1,5 +1,6 @@
 package com.huntersandgates.society.commerce;
 
+import com.huntersandgates.immersion.PublicityOrder;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -80,6 +81,8 @@ public final class CommerceState {
         public final long fee;
         public final int requiredWork;
         public String profession="";
+        // Additive metadata. Legacy orders have no print specification.
+        public PublicityOrder publicity;
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -180,6 +183,13 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.publicity!=null){
+                CompoundTag print=new CompoundTag();
+                print.putUUID("subject",order.publicity.subject());
+                print.putInt("country",order.publicity.country());
+                print.putString("edition",order.publicity.edition().name());
+                tag.put("publicity",print);
+            }
             tag.putLong("last_work", order.lastWorkCycle); tag.putString("status", order.status.name()); orderTags.add(tag);
         }
         root.put("orders", orderTags);
@@ -248,6 +258,14 @@ public final class CommerceState {
             order.completedWork = integer(tag, "completed", 0, order.requiredWork);
             order.profession=tag.contains("profession")?string(tag,"profession",32):"";
             order.status = OrderStatus.valueOf(string(tag, "status", 24));
+            if(tag.contains("publicity")){
+                CompoundTag print=compound(tag,"publicity");
+                order.publicity=new PublicityOrder(uuid(print,"subject"),integer(print,"country",0,31),
+                        PublicityOrder.Edition.valueOf(string(print,"edition",16)));
+                if(!"REPORTER".equals(order.profession)||!PublicityOrder.validEscrow(order.status.name(),
+                        order.completedWork,order.requiredWork,order.inputs.size(),order.outputs.size()))
+                    throw new IllegalArgumentException("Invalid print commission escrow");
+            }
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
             if (order.status == OrderStatus.READY && (!order.inputs.isEmpty() || order.completedWork != order.requiredWork))

@@ -664,3 +664,30 @@ assertions. These are code changes and test fixtures, not verified native result
   contract changes. Prior head had a running compatibility workflow and pending
   addon workflows when inspected; no passing result is claimed. No food,
   Phase 4 or live pack changes.
+
+## Twenty-third development batch: paid merchandise commissions
+
+- Adds local press listings in the existing Market page. Players may order a
+  magazine or collector card from an available real nearby reporter with one
+  actual plain book/paper and ink sac. Initial labor is 10 native gold, one
+  later society work day, at most three pending orders per reporter. Existing
+  commerce order/payment capacity, wallet and material escrow are authoritative.
+  The Services page handles collection/cancellation; Market handles refunds.
+  Immediate material-only printing remains available through News.
+- Additive validated print specification stores subject, local country and
+  edition in the existing order record. Legacy orders retain prior behavior.
+  The normal bounded commerce cursor performs later work even if the customer
+  is elsewhere/offline, provided the original reporter remains eligible.
+  Reuses the same persisted daily professional work receipt as immediate
+  printing. Rechecks current spotlight, residency and profession before one
+  native item is produced; lost eligibility cancels with original inputs and
+  whole unused labor refundable. Busy reporters defer. No premature product,
+  new map ID, money creation, or independently stocked merchandise warehouse.
+- Compiled exact PublicityOrder policy with Java 21; 1,721 standalone checks
+  passed over bounds, dates and escrow states. Added JUnit tests and extended
+  the native fixture for real payment/material escrow, save roundtrip,
+  same-day rejection, concealment cancellation, refund and one-time claim.
+  Native build and GameTests remain unexecuted here; prior CI was queued or
+  pending. Prices are provisional. This is automatic completion of funded
+  commissions, not autonomous shops, NPC purchasing or automatic billboards.
+  Those require a real supply and shop owner. No active pack or Phase 4 change.

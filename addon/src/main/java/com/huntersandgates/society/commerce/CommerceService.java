@@ -1,6 +1,10 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.immersion.HunterPublicityService;
+import com.huntersandgates.immersion.ProfessionDutyService;
+import com.huntersandgates.immersion.PublicityOrder;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -30,6 +34,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -276,6 +281,49 @@ public final class CommerceService {
         player.getMainHandItem().shrink(1);player.getOffhandItem().shrink(1);
         if(prepared.fuelSlot>=0)player.getInventory().getItem(prepared.fuelSlot).shrink(1);
         state.orders.put(order.id,order);state.changed();data.setDirty();return ok("Materials and labor reserved. Collect the native result after the specialist completes the required work.",order.id);
+    }
+
+    /** A funded print order uses the ordinary material, payment and claim escrow.
+     * No output is authored until the later work day and current disclosure check. */
+    public static Result commissionPublicity(ServerPlayer player,UUID subject,PublicityOrder.Edition edition) {
+        if(subject==null||edition==null||!HunterPublicityService.canVisitReporter(player))
+            return fail("Visit a local reporter outside combat and protected events.");
+        var server=player.getServer();
+        var data=SocietyServices.nativeData(server);
+        var services=SocietyServices.state(server);
+        if(services==null)return fail("Public society records are unavailable.");
+        var countries=CountryServer.data(server);
+        if(!countries.healthy())return fail("Regional records are unavailable.");
+        int country=countries.state().countryAt(player.getX(),player.getZ());
+        long cycle=data.getSimulationCycle();
+        if(country<0||cycle<0||cycle==Long.MAX_VALUE)return fail("No available local printing work day.");
+        if(HunterPublicityService.features(data,services.civic(),country,cycle).stream()
+                .noneMatch(feature->feature.subject().equals(subject)))
+            return fail("That Hunter is not currently featured in local public records.");
+        var material=edition==PublicityOrder.Edition.MAGAZINE?Items.BOOK:Items.PAPER;
+        var held=player.getMainHandItem();
+        var ink=player.getOffhandItem();
+        if(!ItemStack.matches(held,new ItemStack(material))||ink.isEmpty()
+                ||!ItemStack.matches(ink.copyWithCount(1),new ItemStack(Items.INK_SAC)))
+            return fail("Hold one plain "+(edition==PublicityOrder.Edition.MAGAZINE?"book":"paper")+" and a plain ink sac in the off hand.");
+        var reporter=HunterPublicityService.availableReporter(player,data,services,country,cycle);
+        if(reporter==null)return fail("Meet an available local reporter with an unused work appointment.");
+        var state=services.commerce();
+        prune(state);
+        if(state.orders.size()>=CommerceState.MAX_ORDERS
+                ||activeOrders(state,reporter.hunterId)>=PublicityOrder.MAX_PENDING_PER_REPORTER)
+            return fail("The printing commission queue is full.");
+        var spec=new PublicityOrder(subject,country,edition);
+        var order=new Order(UUID.randomUUID(),player.getUUID(),reporter.hunterId,spec.title(),
+                List.of(encode(held.copy(),server),encode(ink.copyWithCount(1),server)),List.of(),
+                PublicityOrder.LABOR_GOLD,PublicityOrder.WORK_DAYS,cycle);
+        order.profession="REPORTER";
+        order.publicity=spec;
+        if(PlayerGuildFunds.balance(player)>MAX_WALLET||!PlayerGuildFunds.spend(player,order.fee))
+            return fail("Printing labor costs "+order.fee+" gold.");
+        held.shrink(1);ink.shrink(1);player.getInventory().setChanged();
+        state.orders.put(order.id,order);state.changed();data.setDirty();
+        return ok("Print order funded. Collect it through Services after the reporter completes a later society work day.",order.id);
     }
 
     public static Quote quoteRepair(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId) {
@@ -720,6 +768,7 @@ public final class CommerceService {
 
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
         if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if(order.publicity!=null){workPublicity(server,data,state,order,cycle);return;}
         SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
         if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
             payment(state, Owner.player(order.player), order.fee, "Cancelled commission labor refund");
@@ -735,6 +784,45 @@ public final class CommerceService {
             provider.addCareerEvent("Completed paid commission: " + trim(order.description, 80));
         }
         state.changed();
+    }
+
+    /** Shared daily receipt prevents immediate and queued printing from double-crediting a reporter. */
+    private static void workPublicity(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
+        var spec=order.publicity;
+        if(!PublicityOrder.due(order.lastWorkCycle,cycle))return;
+        var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state)return;
+        var saved=CountryServer.data(server);
+        if(!saved.healthy())return;
+        var provider=data.getHunterProfile(order.specialist);
+        var registration=services.civic().registration(order.specialist);
+        var citizen=saved.state().citizen(order.specialist);
+        var feature=HunterPublicityService.features(data,services.civic(),spec.country(),cycle).stream()
+                .filter(f->f.subject().equals(spec.subject())).findFirst().orElse(null);
+        if(provider==null||provider.status==HunterLifeStatus.DEAD||provider.status==HunterLifeStatus.RETIRED
+                ||provider.retirementRequested||registration==null||registration.country()!=spec.country()
+                ||citizen==null||!citizen.active()||citizen.residence()!=spec.country()
+                ||ProfessionDutyService.publicDuty(services,order.specialist)!=ProfessionDutyService.Duty.PUBLIC_NEWS
+                ||feature==null){
+            payment(state,Owner.player(order.player),order.fee,"Cancelled print labor refund");
+            order.outputs.clear();order.status=OrderStatus.CANCELLED;order.lastWorkCycle=cycle;
+            state.changed();data.setDirty();return;
+        }
+        if(!canWork(server,provider)||provider.hasIndependentWorldActivity()
+                ||provider.hasActivePublicContractReservation(server.overworld().getGameTime())
+                ||securityReserved(provider.hunterId)
+                ||!services.life().canRecordProfessionalWork(provider.hunterId,cycle))return;
+        if(!PublicityOrder.validEscrow(order.status.name(),order.completedWork,order.requiredWork,
+                order.inputs.size(),order.outputs.size()))return;
+        var material=spec.edition()==PublicityOrder.Edition.MAGAZINE?Items.BOOK:Items.PAPER;
+        if(!ItemStack.matches(decode(order.inputs.get(0),server),new ItemStack(material))
+                ||!ItemStack.matches(decode(order.inputs.get(1),server),new ItemStack(Items.INK_SAC)))return;
+        CompoundTag output=encode(HunterPublicityService.createCommissionEdition(feature,cycle,spec.edition()),server);
+        if(output.isEmpty()||!services.life().recordProfessionalWork(provider.hunterId,cycle))return;
+        order.inputs.clear();order.outputs.add(output);order.completedWork=PublicityOrder.WORK_DAYS;
+        order.lastWorkCycle=cycle;order.status=OrderStatus.READY;
+        payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed print commission");
+        state.changed();data.setDirty();
     }
 
     private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {

@@ -618,6 +618,13 @@ public final class CityLifeService {
         if(player.distanceToSqr(Vec3.atCenterOf(scene))>64*64)return null;
         var transport=com.huntersandgates.transport.service.TransportService.state(player.server);
         if(transport==null)return null;
+        var occupiedTravelers=new java.util.HashSet<UUID>();
+        for(var trip:transport.trips())if(!trip.terminal()&&trip.actor().kind()==
+                com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN)occupiedTravelers.add(trip.actor().id());
+        var otherIncidentPeople=new java.util.HashSet<UUID>();
+        for(var other:state.incidents.values())if(other!=incident&&other.status!=IncidentStatus.CLOSED){
+            otherIncidentPeople.addAll(other.affected);otherIncidentPeople.addAll(other.workers);
+        }
         for(UUID id:incident.affected){
             var person=state.civilian(id);
             if(person==null||person.health<=0||person.trip!=null||person.routine==Routine.SHELTERED||
@@ -626,10 +633,7 @@ public final class CityLifeService {
             String destination=evacuationDestination(incident,person);
             if(destination.equals(person.location)||!safeEvacuationDestination(level,state,incident,destination))continue;
             // Do not commandeer a person whose native trip already exists or who belongs to another active evacuation.
-            if(transport.trips().stream().anyMatch(t->!t.terminal()&&t.actor().kind()==
-                    com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&t.actor().id().equals(id)))continue;
-            if(state.incidents.values().stream().anyMatch(i->i!=incident&&i.status!=IncidentStatus.CLOSED&&
-                    (i.affected.contains(id)||i.workers.contains(id))))continue;
+            if(occupiedTravelers.contains(id)||otherIncidentPeople.contains(id))continue;
             var origin=InfrastructureServer.facility(level,person.location).orElse(null);
             if(origin==null||!InfrastructureServer.isReady(level,origin.id()))continue;
             var view=level.getEntity(id);

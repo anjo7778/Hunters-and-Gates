@@ -266,6 +266,23 @@ def verify_expansion_layouts(result):
                            or not isinstance(v, str) or not 1 <= len(v) <= 240 for k, v in room.items())):
                 raise ValueError("Expansion layout has invalid bounded room geometry: " + rank)
 
+        samples = row.get("template_capacity_samples")
+        quota = sum(UPPER_OUTCROP_QUOTAS[rank].values())
+        if not isinstance(samples, list) or len(samples) != 4:
+            raise ValueError("Expansion layout requires four bounded native capacity samples: " + rank)
+        for index, sample in enumerate(samples):
+            if not isinstance(sample, dict):
+                raise ValueError("Expansion layout invalid native capacity sample: " + rank)
+            counts = [sample.get(k) for k in ("seed", "rooms", "normal_rooms", "supported_rooms", "candidate_blocks", "quota")]
+            if any(type(v) is not int for v in counts):
+                raise ValueError("Expansion layout invalid capacity sample counts: " + rank)
+            seed, nrooms, normal, supported, capacity, sampled_quota = counts
+            if (seed != row["requested_seed"] + 1009 * index or not 1 <= supported <= normal <= nrooms <= 32
+                    or (index == 0 and nrooms != rooms) or sampled_quota != quota
+                    or not quota <= capacity <= supported * 8 * 4
+                    or sample.get("sufficient") is not True or sample.get("live_placement") is not False):
+                raise ValueError("Expansion layout capacity shortfall or invalid template-only evidence: " + rank)
+
         normal_rooms = {}
         for room in geometry:
             if room.get("role") == "normal":

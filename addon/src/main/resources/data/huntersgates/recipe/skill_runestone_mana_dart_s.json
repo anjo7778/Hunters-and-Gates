@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "sololeveling:mana_crystal_s"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:skill_runestone_mana_dart_s",
+    "count": 1
+  }
+}

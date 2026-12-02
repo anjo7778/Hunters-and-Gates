@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "9455a9b76339586481bb493c766c5d0bc398d4f857b39c36522530082b20c368",
+      "sha256": "5f5c408925d669bc211dc1ee6e0f9f12653bf7f5f941b07b9739ef59ed6fe32b",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -2559,6 +2559,606 @@
       "sha256": "f9214549891e68fdb9de082eb30ad145068bfebf64f2b945e49bceb649c84698",
       "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
       "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_c.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_b.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_a.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_s.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_x.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_c.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_b.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_a.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_s.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_x.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_c.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_b.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_a.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_s.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_x.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_c.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_b.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_a.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_s.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_x.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_c.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_b.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_a.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_s.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_x.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_c.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_b.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_a.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_s.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_x.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_c.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_b.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_a.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_s.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_x.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_c.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_b.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_a.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_s.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_x.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_c.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_b.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_a.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_s.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_x.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_c.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_b.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_a.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_s.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_x.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_c.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_b.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_a.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_s.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_x.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_c.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_b.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_a.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_s.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_x.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_c.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_b.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_a.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_s.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_x.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_c.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_b.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_a.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_s.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_x.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_c.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_b.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_a.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_s.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_x.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_c.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_b.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_a.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_s.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_x.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_c.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_b.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_a.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_s.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_x.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_c.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_b.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_a.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_s.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_x.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_c.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_b.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_a.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_s.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_x.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_c.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_b.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_a.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_s.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_x.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
     }
   ]
 }

@@ -15,7 +15,7 @@ class EquipmentRunestoneContractTests(unittest.TestCase):
         self.assertTrue(contract["permanent"])
         self.assertTrue(contract["legacy_single_socket_preserved"])
         self.assertFalse(contract["tournament_enabled"])
-        self.assertFalse(contract["skill_learning_enabled"])
+        self.assertTrue(contract["skill_learning_enabled"])
         self.assertEqual(contract["capacity_by_rarity"],{"COMMON":1,"UNCOMMON":1,"RARE":2,"EPIC":2,
             "LEGENDARY":3,"MYTHICAL":3,"UNIQUE":4,"DIVINE":4})
         self.assertEqual(contract["family_limit_per_item"],1)

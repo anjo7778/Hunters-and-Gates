@@ -29,6 +29,7 @@ public final class HuntersGates {
         com.huntersandgates.equipment.ArtifactContent.register(modBus);
         com.huntersandgates.equipment.RankedCrystalContent.register(modBus);
         com.huntersandgates.equipment.RankedArmorContent.register(modBus);
+        com.huntersandgates.equipment.SkillRunestoneContent.register(modBus);
         com.huntersandgates.equipment.MonsterMaterialContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
@@ -46,6 +47,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.ArtifactCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.command.SkillRunestoneCommands.class);
         if (ModList.get().isLoaded("hunter_society")) {
             NeoForge.EVENT_BUS.register(com.huntersandgates.command.GateCommands.class);
         }
@@ -58,6 +60,7 @@ public final class HuntersGates {
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             PowerAbilities.register();
+            com.huntersandgates.equipment.SkillRunestoneContent.registerAbilities();
             if (ModList.get().isLoaded("epicfight")) {
                 EpicFightGuardBridge.register();
             }

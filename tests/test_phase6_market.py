@@ -22,9 +22,11 @@ class Phase6MarketContractTests(unittest.TestCase):
                         for item in catalog["items"] if item["kind"]=="component")
         expected.extend((rune["id"],rune["grade"],rune["rarity"],"RUNESTONE")
                         for rune in catalog["runestone_contract"]["items"])
+        expected.extend((rune["id"],rune["grade"],rune["rarity"],"RUNESTONE")
+                        for rune in catalog["skill_runestone_contract"]["items"])
         self.assertCountEqual(rows,expected)
         self.assertEqual(len(rows),len({row[0] for row in rows}))
-        self.assertEqual(len(rows)+sum(i["kind"] in ("weapon","armor","artifact") for i in catalog["items"]),195)
+        self.assertEqual(len(rows)+sum(i["kind"] in ("weapon","armor","artifact") for i in catalog["items"]),295)
         market=catalog["market_contract"]
         self.assertEqual(market["currency"],"native_hunter_society_gold")
         self.assertTrue(market["native_crystal_pricing_unchanged"])

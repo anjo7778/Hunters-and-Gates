@@ -1,0 +1,22 @@
+package com.huntersandgates.society.generation;
+
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import net.minecraft.server.level.ServerLevel;
+import net.solocraft.guild.GuildSavedData;
+
+/** Called only after a fresh, matching local creation handoff; no roster mutations. */
+public final class NativeSocietyFoundingBridge {
+    private NativeSocietyFoundingBridge() {}
+
+    static boolean initialize(ServerLevel level, SocietyGenerationDraft draft) {
+        var server = level.getServer();
+        if (!server.isSameThread() || server.isDedicatedServer() || server.getSingleplayerProfile() == null
+                || server.getSingleplayerProfile().getId() == null
+                || !GuildSavedData.get(level).allGuilds().isEmpty()) return false;
+        var nativeData = HunterSocietySavedData.get(level);
+        var carrier = (SocietyGenerationCarrier) (Object) nativeData;
+        if (!carrier.hg$initializeGeneration(draft.resolve(level.getSeed()))) return false;
+        nativeData.setDirty();
+        return true;
+    }
+}

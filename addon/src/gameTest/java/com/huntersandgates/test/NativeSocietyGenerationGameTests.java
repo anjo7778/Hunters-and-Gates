@@ -26,11 +26,13 @@ public final class NativeSocietyGenerationGameTests {
         var data = new HunterSocietySavedData();
         UUID id = new UUID(316, 1);
         var hunter = new SocietyHunterProfile(id, null, "Preserved identity", "C", "Tank");
-        hunter.marketGold = 2468; data.putHunterProfile(hunter);
+        hunter.marketGold = 2468;
         var settings = new SocietyGenerationSettings(SocietyGenerationPlan.original(21L, 0L,
                 SocietyGenerationPlan.Era.DEVELOPING, SocietyGenerationPlan.Population.SMALL),
                 true, true, false, SocietyGenerationSettings.EventIntensity.LOW, false);
-        generation(data).hg$setGenerationSnapshot(Snapshot.configured(settings));
+        helper.assertTrue(generation(data).hg$initializeGeneration(settings), "Fresh native owner accepts founding settings once");
+        helper.assertTrue(!generation(data).hg$initializeGeneration(settings), "Founding settings cannot be overwritten");
+        data.putHunterProfile(hunter);
         var saved = data.save(new CompoundTag(), helper.getLevel().registryAccess());
         var loaded = load(saved, helper.getLevel().registryAccess());
         helper.assertTrue(settings.equals(generation(loaded).hg$getGenerationSnapshot().settings())
@@ -46,6 +48,7 @@ public final class NativeSocietyGenerationGameTests {
         var data = new HunterSocietySavedData();
         var saved = data.save(new CompoundTag(), helper.getLevel().registryAccess());
         var loaded = load(saved, helper.getLevel().registryAccess());
+        helper.assertTrue(!generation(loaded).hg$initializeGeneration(sampleSettings()), "Even an empty loaded native save is not new");
         helper.assertTrue(generation(loaded).hg$getGenerationSnapshot().status() == Status.ABSENT
                         && !loaded.save(new CompoundTag(), helper.getLevel().registryAccess()).contains(TAG_KEY),
                 "Missing founding metadata remains absent, not an implicit new-world request");
@@ -66,6 +69,22 @@ public final class NativeSocietyGenerationGameTests {
         saved.putByteArray(TAG_KEY, future);
         assertQuarantined(helper, saved, load(saved, helper.getLevel().registryAccess()));
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void populatedNativeOwnerCannotBeReinitialized(GameTestHelper helper) {
+        var data = new HunterSocietySavedData();
+        data.putHunterProfile(new SocietyHunterProfile(new UUID(316, 2), null, "Prior identity", "D", "Tank"));
+        helper.assertTrue(!generation(data).hg$initializeGeneration(sampleSettings())
+                        && generation(data).hg$getGenerationSnapshot().status() == Status.ABSENT,
+                "Existing population blocks generation setup");
+        helper.succeed();
+    }
+
+    private static SocietyGenerationSettings sampleSettings() {
+        return new SocietyGenerationSettings(SocietyGenerationPlan.original(21L, null,
+                SocietyGenerationPlan.Era.DEVELOPING, SocietyGenerationPlan.Population.SMALL),
+                true, true, true, SocietyGenerationSettings.EventIntensity.LOW, true);
     }
 
     private static void assertQuarantined(GameTestHelper helper, CompoundTag saved, HunterSocietySavedData loaded) {

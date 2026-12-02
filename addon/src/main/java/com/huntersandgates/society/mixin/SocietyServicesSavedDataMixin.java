@@ -5,6 +5,7 @@ import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.SocietyServicesStorage;
 import com.huntersandgates.society.generation.SocietyGenerationCarrier;
 import com.huntersandgates.society.generation.SocietyGenerationStorage;
+import com.huntersandgates.society.generation.SocietyGenerationSettings;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -23,12 +24,28 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
     @Unique private SocietyServicesState huntersgates$services;
     @Unique private Tag huntersgates$quarantinedServices;
     @Unique private SocietyGenerationStorage.Snapshot huntersgates$generation;
+    @Unique private boolean huntersgates$nativeLoaded;
 
     @Override public SocietyGenerationStorage.Snapshot hg$getGenerationSnapshot() {
         return huntersgates$generation == null ? SocietyGenerationStorage.Snapshot.absent() : huntersgates$generation;
     }
 
-    @Override public void hg$setGenerationSnapshot(SocietyGenerationStorage.Snapshot snapshot) {
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings) {
+        var data = (HunterSocietySavedData) (Object) this;
+        if (settings == null || huntersgates$nativeLoaded
+                || hg$getGenerationSnapshot().status() != SocietyGenerationStorage.Status.ABSENT
+                || data.isWorldAgeInitialized() || data.getSimulationCycle() != 0
+                || !data.allProfiles().isEmpty() || !data.allHunterProfiles().isEmpty()
+                || !data.allPlayerProfiles().isEmpty() || huntersgates$services != null
+                || huntersgates$quarantinedServices != null) return false;
+        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings);
+        return true;
+    }
+
+    @Override public void hg$restoreGenerationSnapshot(SocietyGenerationStorage.Snapshot snapshot) {
+        if (huntersgates$nativeLoaded || huntersgates$generation != null)
+            throw new IllegalStateException("Native generation snapshot already initialized");
+        huntersgates$nativeLoaded = true;
         huntersgates$generation = java.util.Objects.requireNonNull(snapshot);
     }
 
@@ -52,7 +69,7 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
         if (callback.getReturnValue() != null) {
             Object loaded = callback.getReturnValue();
             SocietyServicesStorage.read((SocietyServicesCarrier) loaded, tag);
-            ((SocietyGenerationCarrier) loaded).hg$setGenerationSnapshot(SocietyGenerationStorage.read(tag));
+            ((SocietyGenerationCarrier) loaded).hg$restoreGenerationSnapshot(SocietyGenerationStorage.read(tag));
         }
     }
 }

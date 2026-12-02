@@ -56,6 +56,21 @@ The active pack remains 0.5.0-alpha.5.
 - Dedicated read-only branch CI is proposed for running the inventory against
   actual pinned dependencies; no release or gameplay activation.
 
+## Fourth slice: 3.16.9 — guarded native founding handoff
+
+- Native bootstrap inventory passed on d832e0f; see
+  [PHASE3_16_NATIVE_FOUNDING_AUDIT.md](PHASE3_16_NATIVE_FOUNDING_AUDIT.md).
+  Canonical seeding occurs during initialization and finalization. Periodic
+  guild repairs and replacement factories are separate; no canon suppression
+  or roster mutation is enabled.
+- Added a one-shot world/owner-bound creation draft, seed resolution at the
+  authoritative level, and an optional-dependency guarded fresh-level listener.
+  Existing/populated/loaded native save owners reject founding initialization.
+  Quarantined and previously configured data cannot be overwritten.
+- Added handoff unit tests and expanded native GameTests. Full addon and
+  rendered-client verification remain pending. No creation UI stages drafts,
+  so current gameplay and current managed pack are unchanged.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

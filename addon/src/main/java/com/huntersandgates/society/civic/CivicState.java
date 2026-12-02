@@ -158,7 +158,7 @@ public final class CivicState {
                  List<Memorial> memorials, List<Council> councils, List<EventReceipt> events, long eventFloor,
                  long completedCycle, long workCycle, List<UUID> pending, int cursor, int untrackedPopulation, CivicCrimeState.Saved underground,
                  CivicContractsState.Saved contracts, List<CouncilDirective> directives, CivicCompetitionState.Saved competitions,
-                 GateRightsState.Saved gateRights) {}
+                 GateRightsState.Saved gateRights, List<NationalRecognitionRules.Award> nationalAwards) {}
 
     private final Map<Integer, Law> laws = new LinkedHashMap<>();
     private final Map<UUID, Registration> people = new LinkedHashMap<>();
@@ -168,6 +168,7 @@ public final class CivicState {
     private final Map<UUID, Memorial> memorials = new LinkedHashMap<>();
     private final Map<Integer, Council> councils = new LinkedHashMap<>();
     private final Map<Integer, CouncilDirective> directives = new LinkedHashMap<>();
+    private final Map<UUID, NationalRecognitionRules.Award> nationalAwards = new LinkedHashMap<>();
     private final Map<UUID, EventReceipt> events = new LinkedHashMap<>();
     private final List<News> news = new ArrayList<>();
     private long revision, changes, eventFloor = -1, completedCycle = -1, workCycle = -1;
@@ -188,7 +189,7 @@ public final class CivicState {
         long privateRecords=CivicCrimeState.MAX_CELLS*434L+CivicCrimeState.MAX_TRANSFERS*350L+CivicCrimeState.MAX_DOSSIERS*1202L;
         long contracts=CivicContractsState.MAX_BOUNTIES*303L+CivicContractsState.MAX_BRIBES*574L+32L*297;
         long competitions=CivicCompetitionState.MAX_CHALLENGES*524L+MAX_PEOPLE*73L;
-        return civil+privateRecords+contracts+competitions+GateRightsState.maximumValidJsonBytes()+4096; // root and nested wrapper fields, delimiters and scalar checkpoints
+        return civil+privateRecords+contracts+competitions+GateRightsState.maximumValidJsonBytes()+4096+MAX_PEOPLE*512L+256; // root and nested wrapper fields, delimiters and scalar checkpoints
     }
     public CivicCrimeState underground() { return underground; }
     public CivicContractsState contracts() { return contracts; }
@@ -215,6 +216,8 @@ public final class CivicState {
     public List<Memorial> memorials() { return List.copyOf(memorials.values()); }
     public Memorial memorial(UUID subject) { return memorials.get(subject); }
     public List<Council> councils() { return List.copyOf(councils.values()); }
+    public NationalRecognitionRules.Award nationalAward(UUID id) { return nationalAwards.get(id); }
+    public List<NationalRecognitionRules.Award> nationalAwards() { return List.copyOf(nationalAwards.values()); }
     public List<CouncilDirective> directives() { return List.copyOf(directives.values()); }
     public List<News> news() { return List.copyOf(news); }
     public List<Law> laws() { return List.copyOf(laws.values()); }
@@ -475,7 +478,8 @@ public final class CivicState {
                 .sorted(Comparator.comparingLong(Registration::rescues).reversed().thenComparing(Registration::name).thenComparing(Registration::id))
                 .limit(limit).map(p -> new PublicProfile(p.id(), p.name(), p.country(), p.rank(), p.status(), title(p), p.raids(), p.rescues(), p.discoveries())).toList();
     }
-    public String title(Registration person) { return person.rescues() >= 10 ? "Rescue Vanguard" : competitions.wins(person.id()) >= 3 ? "Raid Circuit Champion"
+    public String title(Registration person) { return !person.concealed() && nationalAwards.containsKey(person.id()) ? "National-level recognized Hunter"
+            : person.rescues() >= 10 ? "Rescue Vanguard" : competitions.wins(person.id()) >= 3 ? "Raid Circuit Champion"
             : competitions.wins(person.id()) > 0 ? "Raid Circuit Winner" : person.discoveries() >= 3 ? "Verified Explorer"
             : person.raids() >= 25 ? "Veteran Hunter" : person.status() == LicenseStatus.RETIRED ? "Retired Hunter" : "Registered Hunter"; }
     public boolean electCouncil(int country, List<UUID> eligibleCandidates, long cycle) {
@@ -488,6 +492,100 @@ public final class CivicState {
         if (previous != null && (cycle < previous.electedCycle() || previous.members().equals(members))) return false;
         councils.put(country, new Council(country, members, cycle)); changes++; return true;
     }
+    /** A real national council grants one persistent civic distinction after an earned public service record. */
+    public boolean recognizeNationalService(CountryState countries, int country, Set<UUID> nativeEligible,
+                                           Set<UUID> availableCouncil, long cycle) {
+        Objects.requireNonNull(countries); Objects.requireNonNull(nativeEligible); Objects.requireNonNull(availableCouncil);
+        validCountry(country);
+        if (country >= countries.config().countryCount() || cycle < NationalRecognitionRules.MIN_SERVICE_DAYS
+                || cycle % NationalRecognitionRules.REVIEW_PERIOD != 0 || cycle <= completedCycle
+                || nationalAwards.values().stream().anyMatch(a -> a.country() == country && a.cycle() >= cycle)) return false;
+        var council = councils.get(country);
+        if (council == null || council.electedCycle() > cycle) return false;
+        var present = council.members().stream().filter(availableCouncil::contains).filter(id -> {
+            var person = people.get(id); var citizen = countries.citizen(id);
+            return person != null && !person.player() && !person.concealed()
+                    && person.status() == LicenseStatus.ACTIVE && person.country() == country
+                    && rankIndex(person.rank()) >= 5 && citizen != null && citizen.active()
+                    && citizen.residence() == country && !wanted(id,country,countries,cycle);
+        }).toList();
+        if (present.size() < 2 || present.size() <= council.members().size()/2) return false;
+        var candidates = new ArrayList<NationalRecognitionRules.Candidate>();
+        for (UUID id : nativeEligible) {
+            var person = people.get(id); var citizen = countries.citizen(id);
+            if (person == null || person.player() || person.concealed() || person.country() != country
+                    || person.status() != LicenseStatus.ACTIVE || nationalAwards.containsKey(id)
+                    || rankIndex(person.rank()) < 5 || "GOD".equals(person.rank())
+                    || citizen == null || !citizen.active() || citizen.residence() != country
+                    || wanted(id,country,countries,cycle)) continue;
+            long voterCount = present.stream().filter(voter -> !voter.equals(id)).count();
+            if (voterCount < 2 || voterCount <= council.members().size()/2) continue;
+            candidates.add(new NationalRecognitionRules.Candidate(id,person.rank(),person.registeredCycle(),
+                    person.raids(),person.rescues(),true));
+        }
+        var selected = NationalRecognitionRules.select(cycle,candidates).orElse(null);
+        if (selected == null || nationalAwards.size() >= MAX_PEOPLE) return false;
+        var voters = present.stream().filter(id -> !id.equals(selected.hunter())).toList();
+        var award = new NationalRecognitionRules.Award(selected.hunter(),country,cycle,selected.rank(),
+                selected.clears(),selected.rescues(),voters);
+        var event = derived(selected.hunter(),"national_service",cycle);
+        if (!publish(event,Topic.COUNCIL,selected.hunter(),country,cycle,
+                "Association granted national-level recognition for verified public Hunter service.",true)) return false;
+        nationalAwards.put(award.hunter(),award); changes++; return true;
+    }
+
+    /**
+     * One abstract bilateral policy summit on each scheduled day. No physical travel,
+     * money, raid permission or government border changes are manufactured by it.
+     * An existing explicit decision in either direction always wins.
+     */
+    public boolean holdRecognitionSummit(CountryState countries, Set<UUID> availableCouncil, long cycle) {
+        Objects.requireNonNull(countries); Objects.requireNonNull(availableCouncil);
+        if (cycle <= 0 || cycle % RecognitionSummitRules.PERIOD != 0
+                || cycle <= completedCycle || revision == Long.MAX_VALUE) return false;
+        int count = countries.config().countryCount();
+        int[][] evidence = new int[count][count];
+        long earliest = Math.max(0, cycle - RecognitionSummitRules.EVIDENCE_WINDOW);
+        for (var response : countries.recentResponses())
+            if (response.success() && response.from() != response.to() && response.cycle() >= earliest && response.cycle() <= cycle)
+                evidence[response.from()][response.to()]++;
+        int[] delegates = new int[count];
+        for (int country = 0; country < count; country++) {
+            Council council = councils.get(country);
+            if (council == null || council.electedCycle() > cycle) continue;
+            int present = 0;
+            for (UUID id : council.members()) {
+                Registration member = people.get(id);
+                var citizen = countries.citizen(id);
+                if (availableCouncil.contains(id) && member != null && !member.player() && !member.concealed()
+                        && member.country() == country && member.status() == LicenseStatus.ACTIVE
+                        && rankIndex(member.rank()) >= 5 && citizen != null && citizen.active()
+                        && citizen.residence() == country && !wanted(id, country, countries, cycle)) present++;
+            }
+            if (present >= 2 && present > council.members().size() / 2) delegates[country] = present;
+        }
+        var agenda = new ArrayList<RecognitionSummitRules.Candidate>();
+        for (int a = 0; a < count; a++) for (int b = a + 1; b < count; b++)
+            agenda.add(new RecognitionSummitRules.Candidate(a, b, evidence[a][b], evidence[b][a],
+                    delegates[a], delegates[b], countries.relation(a, b) == CountryModel.Relation.COOPERATIVE,
+                    countries.allowsCrossing(a, b, true) && countries.allowsCrossing(b, a, true),
+                    recognition.containsKey(a * 32 + b) || recognition.containsKey(b * 32 + a)));
+        var choice = RecognitionSummitRules.choose(cycle, agenda).orElse(null);
+        if (choice == null) return false;
+        int a = choice.first(), b = choice.second();
+        UUID forum = UUID.nameUUIDFromBytes("huntersgates:recognition-summit".getBytes(StandardCharsets.UTF_8));
+        UUID event = derived(forum, "bilateral_agreement", cycle);
+        var headline = new News(event, Topic.COUNCIL, forum, a, cycle, "Association license summit",
+                "Regions " + (a + 1) + " and " + (b + 1) + " approved reciprocal license recognition after verified mutual aid. Existing border and raid rules remain.",
+                false, true);
+        // Receipt is global to the scheduled day, not to the selected pair.
+        // It prevents a repeated callback from negotiating another agreement.
+        if (!receipt(event, cycle)) return false;
+        recognition.put(a * 32 + b, new Recognition(a, b, true));
+        recognition.put(b * 32 + a, new Recognition(b, a, true));
+        revision++; changes++; appendNews(headline); return true;
+    }
+
     /** Councils allocate one existing investigation slot to serious actual reported harm; laws and budgets are unchanged. */
     public boolean deliberate(int country, Set<UUID> availableCouncil, Set<UUID> availableStaff, long cycle) {
         if (crimeIntensity == 0 || cycle < 0) return false;
@@ -503,7 +601,14 @@ public final class CivicState {
         if (pending == null) return false;
         List<UUID> voters = council.members().stream().filter(availableCouncil::contains).filter(id -> !id.equals(pending.subject())).toList();
         if (voters.size() < 2) return false;
-        directives.put(country,new CouncilDirective(country,cycle,pending.id(),voters)); changes++; return true;
+        directives.put(country,new CouncilDirective(country,cycle,pending.id(),voters)); changes++;
+        // Report only the actual decision, not the case identity, witnesses,
+        // secret evidence or a claim that a conviction/paid outcome occurred.
+        UUID councilId=UUID.nameUUIDFromBytes(("huntersgates:association-council:"+country).getBytes(StandardCharsets.UTF_8));
+        UUID event=derived(councilId,"recorded_directive",cycle);
+        if(receipt(event,cycle))appendNews(new News(event,Topic.COUNCIL,councilId,country,cycle,
+                "Hunter Association "+(country+1),"Council voted to prioritize an existing investigation with available staff. No finding of guilt was issued.",false,true));
+        return true;
     }
     public boolean beginCycle(long cycle, List<UUID> currentIds) {
         if (cycle < 0 || workCycle >= 0 || cycle <= completedCycle) return false;
@@ -538,16 +643,16 @@ public final class CivicState {
         events.put(id, new EventReceipt(id, cycle)); changes++; return true;
     }
     public String toJson() {
-        String json = JSON.toJson(new Saved(2, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
+        String json = JSON.toJson(new Saved(3, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
                 List.copyOf(recognition.values()), List.copyOf(cases.values()), List.copyOf(news), List.copyOf(offices.values()),
                 List.copyOf(memorials.values()), List.copyOf(councils.values()), List.copyOf(events.values()), eventFloor,
-                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved()));
+                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved(),List.copyOf(nationalAwards.values())));
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Society civil checkpoint too large");
         return json;
     }
     public static CivicState fromJson(String json) { return CivicCodec.read(json); }
     static CivicState restore(Saved saved) {
-        if (saved.schema() != 2 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
+        if (saved.schema() != 3 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
                 || saved.eventFloor() < -1 || saved.completedCycle() < -1 || saved.workCycle() < -1
                 || saved.cursor() < 0 || saved.cursor() > saved.pending().size() || saved.untrackedPopulation() < 0
                 || saved.workCycle() < 0 && (!saved.pending().isEmpty() || saved.cursor() != 0)
@@ -573,6 +678,16 @@ public final class CivicState {
         result.contracts = CivicContractsState.restore(saved.contracts(),result.people.keySet(),result.cases);
         result.competitions=CivicCompetitionState.restore(saved.competitions(),result.people.keySet());
         result.gateRights=GateRightsState.restore(saved.gateRights());
+        var nationalDates = new java.util.HashSet<String>();
+        for (var award : saved.nationalAwards()) {
+            var person = result.people.get(award.hunter());
+            if (person == null || person.player() || award.cycle() < person.registeredCycle()
+                    || award.cycle() - person.registeredCycle() < NationalRecognitionRules.MIN_SERVICE_DAYS
+                    || award.clears() > person.raids() || award.rescues() > person.rescues()
+                    || award.voters().stream().anyMatch(id -> !result.people.containsKey(id))
+                    || !nationalDates.add(award.country()+":"+award.cycle())) invalid("Invalid saved national recognition evidence");
+            unique(result.nationalAwards,award.hunter(),award);
+        }
         for (CouncilDirective value : saved.directives()) {
             for (UUID voter : value.voters()) if (!result.people.containsKey(voter)) invalid("Unknown council voter");
             unique(result.directives,value.country(),value);

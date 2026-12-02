@@ -1,6 +1,7 @@
 package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.client.PhoneScreen;
 import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.client.HistoryArchiveScreen;
 import com.huntersandgates.history.HistoryArchiveView;
@@ -699,6 +700,7 @@ public final class RenderedClientSmoke {
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
+        phoneBeforeSave();
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -706,6 +708,7 @@ public final class RenderedClientSmoke {
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
+        phoneAfterReconnect();
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
@@ -1449,6 +1452,70 @@ public final class RenderedClientSmoke {
         return result;
     }
 
+    private void phoneBeforeSave() {
+        serverAction("prepare blank smartphone on real connected owner",PhoneClientProbe::prepare);
+        serverAwait("native phone cooldown permits initial use",PhoneClientProbe::ready);
+        serverAction("registered smartphone main-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.MAIN_HAND));
+        waitFor("phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
+        action("phone reads native wallet and public map",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("open actual phone News tab",()->clickWidget("News"));
+        screenCapture("phone_news");
+        if (ModList.get().isLoaded("hunter_society")) phoneHistoryPlan("first");
+        action("open actual phone Bank tab",()->clickWidget("Bank"));
+        screenCapture("phone_bank");
+        action("open actual phone Market tab",()->clickWidget("Market"));
+        screenCapture("phone_market");
+        action("open actual phone Map tab",()->clickWidget("Map"));
+        screenCapture("phone_map");
+        action("resize actual phone to automatic GUI scale",()->{
+            mc.options.guiScale().set(0);mc.resizeDisplay();
+            check(mc.screen instanceof PhoneScreen phone&&phone.activeTab().equals("MAP"),"Phone scale change lost the selected tab");
+        });
+        screenCapture("phone_map_auto");
+        action("restore ordinary phone scale and close",()->{
+            mc.options.guiScale().set(2);mc.resizeDisplay();clickWidget("Close");
+        });
+        serverAwait("native phone cooldown expires without bypass",PhoneClientProbe::ready);
+        serverAction("real item use rejects foreign and malformed phone owners",PhoneClientProbe::invalidOwners);
+        action("denied phone use never opens a screen",()->check(mc.screen==null,"A denied device opened a screen"));
+    }
+
+    private void phoneHistoryPlan(String stage) {
+        var parent = new PhoneScreen[1];
+        action("open World History from actual phone " + stage, () -> {
+            check(mc.screen instanceof PhoneScreen phone && phone.activeTab().equals("NEWS"),
+                    "History must open from the original phone News tab");
+            parent[0] = (PhoneScreen)mc.screen;
+            clickWidget("World History");
+        });
+        waitFor("phone receives authoritative archive " + stage,
+                () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                        !archive.pending() && archive.parentScreen() == parent[0] &&
+                        archive.snapshot().status() == HistoryArchiveView.Status.READY &&
+                        archive.snapshot().filter() == HistoryArchiveView.Filter.ALL &&
+                        archive.snapshot().page() == 0 && archive.snapshot().rows().size() == 8 &&
+                        archive.snapshot().total() >= NativeHistoryClientProbe.publicFloor());
+        screenCapture("history_archive_phone_" + stage);
+        action("close archive to original phone " + stage, () -> {
+            clickWidget("Close");
+            check(mc.screen == parent[0] && parent[0].activeTab().equals("NEWS"),
+                    "Closing history must restore the same authenticated phone and News tab");
+        });
+    }
+
+    private void phoneAfterReconnect() {
+        serverAction("original bound phone survives actual reconnect",PhoneClientProbe::rejoined);
+        serverAwait("native phone cooldown permits off-hand use",PhoneClientProbe::ready);
+        serverAction("registered smartphone off-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.OFF_HAND));
+        waitFor("rejoined phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
+        action("rejoined phone reads the authoritative records",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("open rejoined phone News tab",()->clickWidget("News"));
+        screenCapture("phone_rejoined");
+        if (ModList.get().isLoaded("hunter_society")) phoneHistoryPlan("rejoined");
+        action("close rejoined phone",()->clickWidget("Close"));
+        serverAction("restore original hand items after phone proof",PhoneClientProbe::cleanup);
+    }
+
     private void clickWidget(String message) {
         var widget = widgets(mc.screen.children()).stream()
                 .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
@@ -2047,7 +2114,7 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || mc.screen instanceof PhoneScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2253,6 +2320,12 @@ public final class RenderedClientSmoke {
                         capture.put("rows", view.rows().size());
                         capture.put("gui_width", archive.width);
                         capture.put("gui_height", archive.height);
+                    } else if (mc.screen instanceof PhoneScreen phone) {
+                        capture.put("screen", "huntersgates_phone");
+                        capture.put("page", phone.activeTab());
+                        capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
+                        capture.put("gui_scale",mc.options.guiScale().get());
+                        capture.put("non_pausing",!phone.isPauseScreen());
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");
@@ -2428,6 +2501,7 @@ public final class RenderedClientSmoke {
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
             evidence.put("monster_society",MonsterClientProbe.evidence());
+            evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());

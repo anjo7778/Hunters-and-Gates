@@ -209,6 +209,16 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar({"META-INF/licenses/Unverified-Donor.txt": b"Unverified"}), VERSION)
 
+    def test_archive_accepts_exact_smartphone_provenance_notice_only(self):
+        name = "META-INF/licenses/Smartphone-Original.txt"
+        notice = Path(__file__).resolve().parents[1] / "asset-library/licenses/Smartphone-Original.txt"
+        release.inspect_jar(make_jar({name: notice.read_bytes()}), VERSION)
+        for unknown in ("META-INF/licenses/Smartphone-Unreviewed.txt",
+                        "META-INF/licenses/Smartphone-Original.jar",
+                        "META-INF/licenses/unverified.txt"):
+            with self.subTest(name=unknown), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unknown: notice.read_bytes()}), VERSION)
+
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),
                          METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),

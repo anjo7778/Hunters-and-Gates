@@ -108,6 +108,8 @@ public final class CountryState {
     public Map<UUID, Integer> guildCountries() { return Map.copyOf(guildCountries); }
     public long aidSent(int country) { validCountry(country); return aidSent[country]; }
     public long aidReceived(int country) { validCountry(country); return aidReceived[country]; }
+    /** Bounded native-operation evidence without copying the citizen ledger. */
+    public List<Response> recentResponses() { return List.copyOf(responses.values()); }
     public int countryAt(double x, double z) {
         for (Country country : countries) if (country.bounds().contains(x, z)) return country.id();
         return -1;

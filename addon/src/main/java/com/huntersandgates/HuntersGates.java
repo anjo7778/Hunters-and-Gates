@@ -19,6 +19,10 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
+        com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
+        com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);
+        modBus.addListener(com.huntersandgates.phone.PhoneNetwork::register);
         com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
         com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);

@@ -87,8 +87,9 @@ public final class TournamentSuppressionGameTests {
                     "Actual native attributes must obey the division, including preexisting external multipliers");
             helper.assertTrue(TemporaryStatBonusManager.effectiveIntelligence(actor) <= 5
                             && TemporaryStatBonusManager.effectiveStrength(actor) <= 5
-                            && HunterMana.maximum(actor) <= 1000 && HunterMana.current(actor) <= 1000,
-                    "The native maximum, current mana and effective stats must be capped through the real API");
+                            && HunterMana.maximum(actor) <= 1000 && HunterMana.current(actor) <= 1000
+                            && nativeState.Mana == HunterMana.maximum(actor),
+                    "The native maximum, HUD cache, current mana and effective stats must obey the real API cap");
             helper.assertTrue(nativeState.Intelligence == 20_000 && nativeState.Strength == 20_000
                             && nativeState.Level == 1000 && nativeState.Player,
                     "Suppression cannot rewrite permanent progression or System access");
@@ -98,8 +99,9 @@ public final class TournamentSuppressionGameTests {
             helper.assertTrue(actor.getHealth() == 7 && nativeState.MP == 123, "Repeated admission cannot heal or refill mana");
             TournamentSuppression.end(actor);
             helper.assertTrue(actor.getHealth() == 7 && nativeState.MP == 123
-                            && actor.getMaxHealth() == 1000 && TemporaryStatBonusManager.effectiveIntelligence(actor) == 20_000,
-                    "Leaving restores native maxima and effective stats while retaining spent resources");
+                            && actor.getMaxHealth() == 1000 && TemporaryStatBonusManager.effectiveIntelligence(actor) == 20_000
+                            && nativeState.Mana == HunterMana.maximum(actor) && nativeState.Mana > 1000,
+                    "Leaving restores native maxima, HUD cache and effective stats while retaining spent resources");
             helper.assertTrue(actor.getAttribute(Attributes.ATTACK_DAMAGE).getModifier(foreign) != null,
                     "Cleanup must preserve another source's attribute modifier");
         }

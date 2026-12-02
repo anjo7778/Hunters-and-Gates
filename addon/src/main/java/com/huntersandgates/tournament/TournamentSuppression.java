@@ -3,6 +3,7 @@ package com.huntersandgates.tournament;
 import com.huntersandgates.platform.HumanPotential.Rank;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.tournament.network.TournamentNetwork;
 import java.util.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -91,6 +92,7 @@ public final class TournamentSuppression {
         if (limited(actor)) {
             if (!match.equals(matchId(actor)) || rank != cap(actor)) return false;
             maintain(actor);
+            TournamentNetwork.sync(actor);
             return equipmentIssue(actor, rank).isEmpty();
         }
         String issue = equipmentIssue(actor, rank);
@@ -105,6 +107,7 @@ public final class TournamentSuppression {
         marker.putString("cap", rank.name());
         actor.getPersistentData().put(MARKER, marker);
         maintain(actor);
+        TournamentNetwork.sync(actor);
         return true;
     }
 
@@ -171,6 +174,14 @@ public final class TournamentSuppression {
         // No resource snapshot is restored. A wounded participant remains wounded.
         if (Float.isFinite(health) && actor.getHealth() > health) actor.setHealth(health);
         if (Float.isFinite(absorption) && actor.getAbsorptionAmount() > absorption) actor.setAbsorptionAmount(absorption);
+        if (owned && actor instanceof ServerPlayer) {
+            var nativeState = actor.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null);
+            if (nativeState != null) nativeState.ifPresent(state -> {
+                state.Mana = net.solocraft.api.HunterMana.maximum(actor);
+                state.syncPlayerVariables(actor);
+            });
+        }
+        TournamentNetwork.sync(actor);
     }
 
     /** The match service calls this when a saved actor has no live match after login/restart. */
@@ -195,8 +206,9 @@ public final class TournamentSuppression {
         var nativeState = optional.get();
         double max = limitManaMaximum(actor, net.solocraft.api.HunterMana.maximum(actor));
         double next = finiteClamp(nativeState.MP, max);
-        if (Double.compare(next, nativeState.MP) != 0) {
+        if (Double.compare(next, nativeState.MP) != 0 || Double.compare(max, nativeState.Mana) != 0) {
             nativeState.MP = next;
+            nativeState.Mana = max;
             nativeState.syncPlayerVariables(actor);
         }
     }

@@ -298,15 +298,21 @@ def verify_tournaments(tournaments, screenshots, checks):
                 "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
                 "tournament creation packet opens actual training bracket",
                 "tournament entry packet enrolls actual player without new gold",
-                "tournament withdrawal releases entry without minting prizes"}
+                "tournament withdrawal releases entry without minting prizes",
+                "native tournament limiter reaches the real client",
+                "native client APIs and HUD remain limited after refresh",
+                "native tournament limiter clear reaches the real client",
+                "native client clear restores maxima without a mana refill"}
     try:
         arena, event = (str(UUID(tournaments.get(key, ""))) for key in ("arena_uuid", "event_uuid"))
+        UUID(tournaments.get("client_match_uuid", ""))
     except (ValueError, TypeError, AttributeError) as error:
         raise ValueError("Tournament UI evidence needs actual arena and event identities.") from error
     before, after = tournaments.get("wallet_before"), tournaments.get("wallet_after")
     licensed, venue = tournaments.get("license_country"), tournaments.get("venue_country")
     if (arena == event or any(tournaments.get(flag) is not True for flag in
-                             ("arena_packet", "create_packet", "enter_packet", "withdraw_packet", "entry_preflight", "physical_venue_ready"))
+                             ("arena_packet", "create_packet", "enter_packet", "withdraw_packet", "entry_preflight", "physical_venue_ready",
+                              "client_cap_packet", "client_clear_packet"))
             or type(before) is not int or type(after) is not int or before < 0 or before != after
             or type(licensed) is not int or type(venue) is not int or licensed < 0 or licensed != venue
             or not required.issubset(checks)):
@@ -315,6 +321,21 @@ def verify_tournaments(tournaments, screenshots, checks):
     if (frame.get("arena_uuid") != arena or frame.get("world_geometry_verified") is not True
             or frame.get("camera_type") != "FIRST_PERSON" or frame.get("construct_kind") != -1):
         raise ValueError("Tournament arena evidence must show the synchronized packet-built physical venue from its unobstructed camera.")
+    limited, restored = tournaments.get("limited_client", {}), tournaments.get("restored_client", {})
+    numbers = [tournaments.get(key) for key in ("uncapped_mana", "uncapped_intelligence", "spent_mana")]
+    fields = ("maximum_mana", "effective_intelligence", "hud_mana", "mana", "speed")
+    numbers += [sample.get(key) for sample in (limited, restored) for key in fields]
+    if any(type(value) not in (int, float) or not math.isfinite(value) for value in numbers):
+        raise ValueError("Tournament native client limits need finite API and HUD observations.")
+    if (tournaments["uncapped_mana"] <= 1000 or tournaments["uncapped_intelligence"] <= 5 or tournaments["spent_mana"] <= 0
+            or not 0 < limited["maximum_mana"] <= 1000 or not 0 <= limited["effective_intelligence"] <= 5
+            or not 0 < limited["hud_mana"] <= 1000 or not 0 < limited["speed"] <= .12001
+            or limited["mana"] != tournaments["spent_mana"] or restored["mana"] != tournaments["spent_mana"]
+            or not math.isclose(restored["maximum_mana"], tournaments["uncapped_mana"], abs_tol=.001)
+            or not math.isclose(restored["hud_mana"], tournaments["uncapped_mana"], abs_tol=.001)
+            or not math.isclose(restored["effective_intelligence"], tournaments["uncapped_intelligence"], abs_tol=.001)
+            or restored["speed"] <= .12):
+        raise ValueError("Tournament native client and HUD limits must apply and clear without refilling spent mana.")
 
 
 def verify_society_services(services, screenshots, checks):

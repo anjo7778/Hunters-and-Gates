@@ -153,12 +153,21 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
             "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
             "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
+            "client_cap_packet": True, "client_clear_packet": True,
+            "client_match_uuid": "43333333-3333-4333-8333-333333333333",
+            "uncapped_mana": 11000, "uncapped_intelligence": 100, "spent_mana": 275,
+            "limited_client": {"maximum_mana": 1000, "effective_intelligence": 5, "hud_mana": 1000, "mana": 275, "speed": .12},
+            "restored_client": {"maximum_mana": 11000, "effective_intelligence": 100, "hud_mana": 11000, "mana": 275, "speed": .6},
             "arena_uuid": "41111111-1111-4111-8111-111111111111", "event_uuid": "42222222-2222-4222-8222-222222222222"}
         self.result["checks"] += ["tournament arena packet creates actual organizer record",
             "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
             "tournament creation packet opens actual training bracket",
             "tournament entry packet enrolls actual player without new gold",
-            "tournament withdrawal releases entry without minting prizes"]
+            "tournament withdrawal releases entry without minting prizes",
+            "native tournament limiter reaches the real client",
+            "native client APIs and HUD remain limited after refresh",
+            "native tournament limiter clear reaches the real client",
+            "native client clear restores maxima without a mana refill"]
         self.result["checks"] += ["Association packet registers actual native player", "auction packet preserves original item in escrow",
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
@@ -283,6 +292,7 @@ class ClientEvidenceTests(unittest.TestCase):
         good = deepcopy(self.result)
         for field, bad in (("enter_packet", False), ("withdraw_packet", False), ("wallet_after", 10001),
                            ("venue_country", 4), ("physical_venue_ready", False),
+                           ("client_cap_packet", False), ("client_clear_packet", False),
                            ("event_uuid", good["tournaments"]["arena_uuid"])):
             self.result = deepcopy(good)
             self.result["tournaments"][field] = bad
@@ -301,6 +311,18 @@ class ClientEvidenceTests(unittest.TestCase):
                            ("camera_type", "THIRD_PERSON_BACK"), ("construct_kind", -2)):
             self.result = deepcopy(good)
             self.result["screenshots"]["tournament_arena"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+
+    def test_tournament_native_client_limits_require_real_cap_and_clear_observations(self):
+        good = deepcopy(self.result)
+        for sample, key, bad in (("limited_client", "effective_intelligence", 100),
+                                 ("limited_client", "hud_mana", 11000), ("limited_client", "speed", .6),
+                                 ("restored_client", "hud_mana", 1000), ("restored_client", "mana", 11000),
+                                 ("restored_client", "maximum_mana", float("nan"))):
+            self.result = deepcopy(good)
+            self.result["tournaments"][sample][key] = bad
             self.save()
             with self.assertRaisesRegex(ValueError, "Tournament"):
                 client.verify(self.evidence, "abc123")

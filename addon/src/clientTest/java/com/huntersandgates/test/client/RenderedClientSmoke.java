@@ -794,6 +794,34 @@ public final class RenderedClientSmoke {
         });
         societyApplied("tournament withdrawal");
         serverAction("tournament withdrawal releases entry without minting prizes", NativeTournamentClientProbe::withdrawn);
+        serverAction("issue isolated E limiter through real server network", NativeTournamentClientProbe::beginClientLease);
+        waitFor("native tournament limiter reaches the real client", () -> mc.player != null && clientVars() != null
+                && com.huntersandgates.tournament.TournamentSuppression.cap(mc.player) == com.huntersandgates.platform.HumanPotential.Rank.E
+                && NativeTournamentClientProbe.clientLease().equals(com.huntersandgates.tournament.TournamentSuppression.matchId(mc.player))
+                && HunterMana.maximum(mc.player) <= 1000
+                && net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player) <= 5
+                && HunterMana.current(mc.player) == NativeTournamentClientProbe.spentMana()
+                && mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED) <= .12001);
+        waitTicks("native client recalculates the limited HUD denominator", 25);
+        action("native client APIs and HUD remain limited after refresh", () -> {
+            check(com.huntersandgates.tournament.TournamentSuppression.limited(mc.player), "The real client lease disappeared before its server clear");
+            NativeTournamentClientProbe.clientLeaseApplied(HunterMana.maximum(mc.player),
+                    net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player), clientVars().Mana,
+                    HunterMana.current(mc.player), mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED));
+        });
+        serverAction("end isolated limiter without restoring spent native mana", NativeTournamentClientProbe::endClientLease);
+        waitFor("native tournament limiter clear reaches the real client", () -> mc.player != null
+                && !com.huntersandgates.tournament.TournamentSuppression.limited(mc.player)
+                && Math.abs(HunterMana.maximum(mc.player) - NativeTournamentClientProbe.uncappedMana()) < .001
+                && Math.abs(net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player)
+                    - NativeTournamentClientProbe.uncappedIntelligence()) < .001
+                && mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED) > .12);
+        waitTicks("native client recalculates the restored HUD denominator", 25);
+        action("native client clear restores maxima without a mana refill", () ->
+                NativeTournamentClientProbe.clientLeaseCleared(HunterMana.maximum(mc.player),
+                        net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player), clientVars().Mana,
+                        HunterMana.current(mc.player), mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED)));
+        serverAction("restore isolated client limiter fixture equipment and regeneration", NativeTournamentClientProbe::finishClientLeaseProbe);
         societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
         societyPage(SocietyView.Page.MARKET);
         action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));

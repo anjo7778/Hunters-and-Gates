@@ -16,13 +16,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.solocraft.api.HunterMana;
+import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.util.TemporaryStatBonusManager;
 
 /** Disposable flat-world pad; arena construction and entry still use authenticated client buttons. */
 public final class NativeTournamentClientProbe {
@@ -36,12 +43,21 @@ public final class NativeTournamentClientProbe {
     private static UUID arena, event;
     private static BlockPos pad, observationPlatform;
     private static Vec3 observation;
+    private static UUID clientLease;
+    private static double uncappedMana, uncappedIntelligence;
+    private static Tag previousManaRefresh;
+    private static final double SPENT_MANA = 275;
+    private static final ResourceLocation LEASE_MOVEMENT = ResourceLocation.fromNamespaceAndPath("huntersgates_test", "client_lease_movement");
 
     private NativeTournamentClientProbe() {}
     public static UUID arenaId() { return arena; }
     public static UUID eventId() { return event; }
     public static BlockPos pad() { return pad; }
     public static Vec3 observation() { return observation; }
+    public static UUID clientLease() { return clientLease; }
+    public static double uncappedMana() { return uncappedMana; }
+    public static double uncappedIntelligence() { return uncappedIntelligence; }
+    public static double spentMana() { return SPENT_MANA; }
     public static Map<String, Object> evidence() { return Map.copyOf(evidence); }
 
     public static void prepare(ServerPlayer player) {
@@ -165,6 +181,69 @@ public final class NativeTournamentClientProbe {
         equipment.clear();
         player.connection.teleport(previous.x, previous.y, previous.z, yaw, pitch);
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+    }
+
+    /** A separate packet probe; bout outcomes are exercised by the native server suite. */
+    public static void beginClientLease(ServerPlayer player) {
+        require(equipment.isEmpty() && !TournamentSuppression.limited(player), "The UI walkthrough must finish before the isolated lease probe");
+        uncappedMana = HunterMana.maximum(player);
+        uncappedIntelligence = TemporaryStatBonusManager.effectiveIntelligence(player);
+        require(uncappedMana > 1000 && uncappedIntelligence > 5, "The client lease fixture needs its existing above-cap native stats");
+        for (var slot : SLOTS) {
+            equipment.put(slot, player.getItemBySlot(slot).copy());
+            player.setItemSlot(slot, ItemStack.EMPTY);
+        }
+        player.setItemSlot(EquipmentSlot.MAINHAND,
+                new ItemStack(com.nexshey.huntersociety.registry.HunterSocietyItems.HUNTER_TABLET.get()));
+        var movement = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        require(movement.getModifier(LEASE_MOVEMENT) == null, "The isolated movement fixture must not replace another modifier");
+        movement.addTransientModifier(new AttributeModifier(LEASE_MOVEMENT, .5, AttributeModifier.Operation.ADD_VALUE));
+        var stored = player.getPersistentData().get("cd_mana_refresh");
+        previousManaRefresh = stored == null ? null : stored.copy();
+        player.getPersistentData().putLong("cd_mana_refresh", player.level().getGameTime() + 1200);
+        var nativeState = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
+        nativeState.MP = SPENT_MANA; nativeState.syncPlayerVariables(player);
+        clientLease = UUID.randomUUID();
+        require(TournamentSuppression.begin(player, Rank.E, clientLease), "The actual server must admit the isolated E lease");
+        require(HunterMana.current(player) == SPENT_MANA, "Applying the client synchronization probe cannot restore spent mana");
+        evidence.put("client_lease_fixture", "Actual server begin/end with real network packets; native regeneration deadline temporarily paused; no direct client state assignment.");
+        evidence.put("client_match_uuid", clientLease.toString());
+        evidence.put("uncapped_mana", uncappedMana); evidence.put("uncapped_intelligence", uncappedIntelligence);
+        evidence.put("spent_mana", SPENT_MANA);
+    }
+
+    public static void clientLeaseApplied(double maximum, double intelligence, double hudMaximum, double mana, double speed) {
+        require(maximum <= 1000 && intelligence <= 5 && hudMaximum <= 1000 && mana == SPENT_MANA && speed <= .12001,
+                "Real client native APIs, HUD capacity and synchronized speed must retain the E division after a native refresh interval");
+        evidence.put("client_cap_packet", true);
+        evidence.put("limited_client", Map.of("maximum_mana", maximum, "effective_intelligence", intelligence,
+                "hud_mana", hudMaximum, "mana", mana, "speed", speed));
+    }
+
+    public static void endClientLease(ServerPlayer player) {
+        require(clientLease.equals(TournamentSuppression.matchId(player)), "The same server-owned client probe lease must end");
+        TournamentSuppression.end(player);
+        require(HunterMana.current(player) == SPENT_MANA, "Ending the server lease must not refill native mana");
+    }
+
+    public static void clientLeaseCleared(double maximum, double intelligence, double hudMaximum, double mana, double speed) {
+        require(Math.abs(maximum - uncappedMana) < .001 && Math.abs(intelligence - uncappedIntelligence) < .001
+                        && Math.abs(hudMaximum - uncappedMana) < .001 && mana == SPENT_MANA && speed > .12,
+                "Clearing the real client lease must restore native maxima and stats without refilling spent mana");
+        evidence.put("client_clear_packet", true);
+        evidence.put("restored_client", Map.of("maximum_mana", maximum, "effective_intelligence", intelligence,
+                "hud_mana", hudMaximum, "mana", mana, "speed", speed));
+    }
+
+    public static void finishClientLeaseProbe(ServerPlayer player) {
+        require(!TournamentSuppression.limited(player) && HunterMana.current(player) == SPENT_MANA,
+                "Client probe cleanup must leave the real server lease cleared and spent mana unchanged");
+        player.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(LEASE_MOVEMENT);
+        for (var slot : SLOTS) player.setItemSlot(slot, equipment.get(slot).copy());
+        equipment.clear();
+        if (previousManaRefresh == null) player.getPersistentData().remove("cd_mana_refresh");
+        else player.getPersistentData().put("cd_mana_refresh", previousManaRefresh);
+        previousManaRefresh = null;
     }
 
     private static Row eventRow(ServerPlayer player) {

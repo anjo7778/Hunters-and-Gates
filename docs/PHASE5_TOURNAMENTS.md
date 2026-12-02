@@ -158,6 +158,13 @@ transient attribute modifiers and native effective-stat/mana hooks apply the
 ceilings. Permanent rank, level, base statistics and learned skills retain their
 native owners.
 
+The server sends the participant's temporary division and match identity to that
+participant's client. This keeps native effective-stat calculations, maximum
+mana and the native HUD's periodically refreshed mana cache consistent with the
+server. The notification has no serverbound handler and cannot issue a server
+lease. Ending the bout or disconnecting clears the client mirror; neither side
+restores spent mana.
+
 | Division | Maximum health | Damage per hit | Maximum mana | Effective native stat |
 | --- | ---: | ---: | ---: | ---: |
 | E | 40 | 6 | 1,000 | 5 |

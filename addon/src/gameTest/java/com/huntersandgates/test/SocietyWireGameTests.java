@@ -3,10 +3,14 @@ package com.huntersandgates.test;
 import com.huntersandgates.society.SocietyPortal;
 import com.huntersandgates.society.network.SocietyNetwork;
 import com.huntersandgates.society.network.SocietyView.*;
+import com.huntersandgates.platform.HumanPotential.Rank;
+import com.huntersandgates.tournament.TournamentSuppression;
+import com.huntersandgates.tournament.network.TournamentNetwork;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.DecoderException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -18,6 +22,76 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class SocietyWireGameTests {
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tournamentLimitLeaseUsesBoundedClientOnlyCodec(GameTestHelper helper) {
+        UUID match = UUID.randomUUID();
+        for (Rank cap : Rank.values()) {
+            var expected = new TournamentNetwork.Lease(cap, match);
+            var b = buffer(helper);
+            try {
+                TournamentNetwork.Lease.CODEC.encode(b, expected);
+                helper.assertTrue(b.writerIndex() == 18 && expected.equals(TournamentNetwork.Lease.CODEC.decode(b))
+                                && b.readableBytes() == 0,
+                        "Every division limit carries only the public cap and match in a fixed-size packet");
+            } finally { b.release(); }
+        }
+        var b = buffer(helper);
+        try {
+            var clear = new TournamentNetwork.Lease(null, null);
+            TournamentNetwork.Lease.CODEC.encode(b, clear);
+            helper.assertTrue(b.writerIndex() == 1 && clear.equals(TournamentNetwork.Lease.CODEC.decode(b))
+                            && b.readableBytes() == 0,
+                    "Clear notifications cannot retain an old division or match");
+        } finally { b.release(); }
+        try (var actor = TestHunters.unawakened(helper)) {
+            TournamentNetwork.applyClient(actor.player, new TournamentNetwork.Lease(Rank.E, match));
+            helper.assertTrue(!TournamentSuppression.limited(actor.player),
+                    "Even a direct invocation of the client receiver cannot issue a server suppression lease");
+            helper.assertTrue(TournamentSuppression.begin(actor.player, Rank.E, match), "Server can issue the authentic lease");
+            try {
+                TournamentNetwork.clearClient(actor.player);
+                helper.assertTrue(TournamentSuppression.limited(actor.player)
+                                && match.equals(TournamentSuppression.matchId(actor.player)),
+                        "A client clear notification cannot remove a server-owned limit");
+            } finally { TournamentSuppression.end(actor.player); }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void malformedTournamentLimitsFailBeforeClientMutation(GameTestHelper helper) {
+        for (int state : new int[] {2, 255}) {
+            var b = buffer(helper);
+            try {
+                b.writeByte(state);
+                rejects(helper, () -> TournamentNetwork.Lease.CODEC.decode(b), "Unknown lease states are rejected");
+            } finally { b.release(); }
+        }
+        for (int rank : new int[] {Rank.values().length, 255}) {
+            var b = buffer(helper);
+            try {
+                b.writeByte(1); b.writeByte(rank);
+                rejects(helper, () -> TournamentNetwork.Lease.CODEC.decode(b), "Unknown rank values are rejected");
+            } finally { b.release(); }
+        }
+        for (int bytes : new int[] {0, 1, 2, 17}) {
+            var b = buffer(helper);
+            try {
+                if (bytes > 0) b.writeByte(1);
+                if (bytes > 1) b.writeByte(Rank.E.ordinal());
+                if (bytes > 2) b.writeZero(bytes - 2);
+                rejects(helper, () -> TournamentNetwork.Lease.CODEC.decode(b), "Truncated active leases fail decoding");
+            } finally { b.release(); }
+        }
+        boolean rejected = false;
+        try { new TournamentNetwork.Lease(Rank.E, null); } catch (IllegalArgumentException expected) { rejected = true; }
+        helper.assertTrue(rejected, "An outbound active limit must include its match");
+        rejected = false;
+        try { new TournamentNetwork.Lease(null, UUID.randomUUID()); } catch (IllegalArgumentException expected) { rejected = true; }
+        helper.assertTrue(rejected, "An outbound clear cannot carry an active match");
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void tournamentPagePreservesLegacyIdsAndAuthenticatedChoices(GameTestHelper helper) {
         helper.assertTrue(Page.OVERVIEW.ordinal() == 0 && Page.HUNTERS.ordinal() == 1

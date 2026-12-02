@@ -629,6 +629,7 @@ public final class SocietyPortal {
                 "New independent NPC repairs, crafting and supply auctions: "+on(state.commerce().autonomousWorkshops()),
                 "Severely worn spare equipment can fund local repairs; eligible Hunters with basic loadouts can commission an ordinary iron sword.",
                 "Crafting requires real locally owned iron ingots, sticks, an available blacksmith and native gold.",
+                "Qualified smiths can produce affordable masterwork or learned signature variants from extra owned iron.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
                 edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));
         result.add(row("raid-tactics","Autonomous raid tactics",List.of(

@@ -201,8 +201,9 @@ public final class LifeService {
                 || teacher.combatFatigue > 85 || teacher.level < pupil.level + 5
                 || country < 0 || residence(server, teacher.hunterId) != country
                 || pupil.trainingSessions == Long.MAX_VALUE
-                || specialty(pupil.hunterClass) != biography.specialty()
-                || specialty(teacher.hunterClass) != biography.specialty()
+                || biography.specialty() != Specialty.GENERAL
+                    && (specialty(pupil.hunterClass) != biography.specialty()
+                    || specialty(teacher.hunterClass) != biography.specialty())
                 || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle)
                 || AcademyQualifications.deferTuition(biography.credential(),
                     AcademyQualifications.Track.valueOf(biography.specialty().name()), biography.lessons(),
@@ -399,7 +400,7 @@ public final class LifeService {
     private static Specialty specialty(String value) {
         if (value == null) return Specialty.GENERAL;
         return switch (value.toUpperCase(Locale.ROOT)) { case "FIGHTER", "WARRIOR" -> Specialty.FRONTLINE;
-            case "TANK" -> Specialty.PROTECTION; case "RANGER", "ARCHER" -> Specialty.MARKSMAN;
+            case "TANK", "TANKER" -> Specialty.PROTECTION; case "RANGER", "ARCHER" -> Specialty.MARKSMAN;
             case "MAGE" -> Specialty.ARCANE; case "HEALER" -> Specialty.MEDIC; case "ASSASSIN" -> Specialty.SCOUT;
             default -> Specialty.GENERAL; };
     }

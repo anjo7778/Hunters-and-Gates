@@ -55,3 +55,7 @@ Connect to the single Phase 3.17 persisted history authority. Per-item/per-regio
 Previous head 0ebfa72e869ac3f534a759406d04507bca292718 passed 307 Python and 482 full / 329 optional-Society-absent native tests (run 46916814401). All twelve real native template capacity samples passed: SS 79–121 vs 22, National 117–166 vs 26, God 144–224 vs 20. Actual SS generation placed all 22 and completed native survival extraction and cleanup; National native callback stopped before its generator. These are not all-rank live verification. The new appraisal candidate and discovery policy still require fresh CI; no merge, release, or Test Studio activation.
 
 The new Aegis provenance and restoration contract is described in [PHASE6_UNIQUE_AEGIS.md](PHASE6_UNIQUE_AEGIS.md). The existing pricing candidate still requires its own CI; do not treat fixture-based core restoration as live dungeon acquisition.
+
+## Ranked crystal continuation
+
+[PHASE6_RANKED_CRYSTALS.md](PHASE6_RANKED_CRYSTALS.md) specifies the six new upper-grade mana catalyst IDs, paid native SS–X refinement, and discovery-only Omega/God constraints. Ordinary native E–S crystal values and rewards stay unchanged. The exceptional sources and downstream advanced recipes are not implemented yet. The appraisal catalogue expands to 107 reviewed types.

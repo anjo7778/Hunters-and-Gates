@@ -3869,5 +3869,47 @@
     "changes_hunter_rank": false,
     "changes_equipment_grade": false,
     "tournament_enabled": false
+  },
+  "runestone_contract": {
+    "status": "native_socket_candidate_pending_verification",
+    "max_sockets_per_reviewed_item": 1,
+    "base_xp_levels": 8,
+    "permanent": true,
+    "eligible_kinds": [
+      "weapon",
+      "armor"
+    ],
+    "skill_learning_enabled": false,
+    "tournament_enabled": false,
+    "items": [
+      {
+        "id": "huntersgates:precision_runestone",
+        "eligible_kind": "weapon",
+        "attribute": "minecraft:generic.attack_damage",
+        "operation": "add_value",
+        "amount": 1,
+        "catalyst": "minecraft:arrow"
+      },
+      {
+        "id": "huntersgates:protection_runestone",
+        "eligible_kind": "armor",
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": 0.5,
+        "catalyst": "huntersgates:mithril_ingot"
+      },
+      {
+        "id": "huntersgates:swiftness_runestone",
+        "eligible_kind": "armor",
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "add_multiplied_base",
+        "amount": 0.025,
+        "catalyst": "minecraft:feather"
+      }
+    ],
+    "shared_inputs": [
+      "huntersgates:resonance_crystal",
+      "sololeveling:mana_crystal_c"
+    ]
   }
 }

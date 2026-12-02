@@ -35,6 +35,20 @@ public final class CityWorkSmoke {
                 StoryObjectives.status(h,player,repair,Type.RECONSTRUCTION)==Status.ABANDONED,"Private states persist");
         check(h.publicPage(0,128).stream().noneMatch(e->e.kind().name().startsWith("STORY_")),"Private work not public");
         check(StoryObjectives.journal(h,other,8).size()==1&&StoryObjectives.journal(h,player,8).size()==2,"Personal journal isolation");
+        // Exactly two free records suffice for acceptance and one completion.
+        var capacity=WorldChronicle.existingWorld(42,10,Era.ESTABLISHED,List.of(region));
+        CityChronicleSource.incident(capacity,incident,region,CityChronicleSource.IncidentType.FIRE,
+                CityChronicleSource.Stage.EVACUATING,false,11);
+        for(int i=0;capacity.archivedCount()<MAX_EVENTS-2;i++){
+            check(capacity.observe(new Event(new UUID(31790,i),12,region,Kind.MONSTER_CONTAINMENT_OBSERVED,
+                    Origin.COMMITTED,Visibility.PUBLIC,List.of(),List.of()))==Result.ADDED,"Fill remaining archive");
+        }
+        check(hasArchiveSpace(capacity,2)&&!hasArchiveSpace(capacity,3),"Exact two-record budget");
+        check(StoryObjectives.accept(capacity,player,root,Type.CIVILIAN_AID,12)==Result.ADDED,"Last viable aid acceptance");
+        check(hasArchiveSpace(capacity,1)&&!hasArchiveSpace(capacity,2),"One completion slot");
+        check(StoryObjectives.cityWorked(capacity,player,root,Type.CIVILIAN_AID,proof,12)==Result.ADDED,"Last viable contribution");
+        check(!hasArchiveSpace(capacity,1),"No more records");
+        check(StoryObjectives.cityWorkReceipt(capacity,player,root,Type.CIVILIAN_AID,proof,12).isEmpty(),"Full archive denies work preflight");
         System.out.println("City work smoke passed: actual source kinds, explicit acceptance, no early credit, private replay and reload");
     }
 }

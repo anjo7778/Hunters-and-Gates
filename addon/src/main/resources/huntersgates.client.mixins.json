@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "CreateWorldScreenMixin",
-    "NativeHubThemeMixin"
+    "NativeHubThemeMixin",
+    "LocalAvatarSkinMixin"
   ],
   "injectors": {
     "defaultRequire": 1

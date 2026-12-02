@@ -309,13 +309,7 @@ public final class EquipmentMarketValue {
             if(stack.getCount()!=1)return OptionalLong.of(0);
             var kind=java.util.Arrays.stream(ArtifactActivation.Kind.values()).filter(k->stack.is(k.item())).findFirst().orElse(null);
             if(kind==null||kind==ArtifactActivation.Kind.AEGIS)return OptionalLong.of(0);
-            int total=switch(kind){
-                case GUARDIAN -> GuardianPendantItem.CHARGES;
-                case REGENERATION -> RegenerationRingItem.CHARGES;
-                case PHANTOM -> PhantomCloakItem.CHARGES;
-                case MANA_HEART -> ManaHeartItem.CHARGES;
-                case AEGIS -> 0;
-            };
+            int total=kind.charges();
             int left=kind.remaining(stack);
             if(total<=0||left<=0||left>total)return OptionalLong.of(0);
             condition=left*10000/total;finite=true;

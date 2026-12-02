@@ -1,0 +1,132 @@
+package com.huntersandgates.equipment;
+
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.platform.PowerOperations;
+import com.huntersandgates.platform.PowerTargets;
+import java.util.Comparator;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import net.solocraft.dungeon.DatapackDungeonGateHandler;
+import net.solocraft.dungeon.data.DungeonDataManager;
+import net.solocraft.entity.DatapackGateEntity;
+
+/** Finite native artifact effects. Read-only preparation never spends charges or creates entities. */
+public final class CatalogArtifactEffects {
+    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW }
+    public record Effect(Mode mode,Holder<MobEffect> status,int ticks,int amplifier,double amount){
+        public Effect{
+            if(mode==null||!Double.isFinite(amount)||amount<0||amount>128||ticks<0||ticks>1200||amplifier<0||amplifier>2)
+                throw new IllegalArgumentException("Invalid finite artifact effect");
+            if((mode==Mode.SELF_STATUS||mode==Mode.TARGET_STATUS)!=(status!=null))
+                throw new IllegalArgumentException("Missing or extraneous native status");
+            if(status!=null&&ticks<1)throw new IllegalArgumentException("Status needs a real duration");
+        }
+    }
+    private static boolean eligible(ServerPlayer player){
+        return UniqueAegisService.survival(player)&&NativeHunterAccess.isAwakened(player)
+            &&!PowerOperations.suppressed(player)&&!PowerOperations.phasing(player)
+            &&!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player);
+    }
+    public static boolean available(ServerPlayer player,Effect e){
+        if(!eligible(player)||e==null)return false;
+        return switch(e.mode()){
+            case GATE_SCAN -> nearestGate(player,e.amount()).isPresent();
+            case BLINK -> destination(player,e.amount()).isPresent();
+            case TARGET_STATUS -> {
+                var target=PowerTargets.aimed(player,8);
+                yield target!=null&&!target.hasEffect(e.status());
+            }
+            case KNOCKBACK -> PowerTargets.aimed(player,6)!=null;
+            case SELF_STATUS -> !player.hasEffect(e.status());
+            case CLEANSE -> player.getActiveEffects().stream().anyMatch(x->!x.getEffect().value().isBeneficial());
+            case HEAL -> player.getHealth()<player.getMaxHealth();
+            case THAW -> player.getTicksFrozen()>0;
+        };
+    }
+    public static boolean apply(ServerPlayer player,Effect e){
+        if(!eligible(player)||e==null)return false;
+        return switch(e.mode()){
+            case GATE_SCAN -> {
+                var target=nearestGate(player,e.amount()).orElse(null);
+                if(target==null)yield false;
+                var id=DatapackDungeonGateHandler.binding(target).orElseThrow();
+                var rank=NativeExpansionDepositContext.identify(target).map(x->x.pilot().rank()).orElseGet(
+                    ()->DatapackDungeonGateHandler.rank(target).map(x->"native carrier "+x.name()).orElse("unrated"));
+                BlockPos pos=target.blockPosition();
+                player.displayClientMessage(Component.literal("Nearest loaded bound gate: "+id+" ["+rank+"] at "
+                    +pos.getX()+", "+pos.getY()+", "+pos.getZ()+" ("+Math.round(player.distanceTo(target))+" blocks)"),false);
+                yield true;
+            }
+            case BLINK -> {
+                var dest=destination(player,e.amount()).orElse(null);
+                yield dest!=null&&PowerTargets.safeTeleport(player,dest);
+            }
+            case TARGET_STATUS -> {
+                var target=PowerTargets.aimed(player,8);
+                yield target!=null&&!target.hasEffect(e.status())&&target.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
+            }
+            case KNOCKBACK -> {
+                var target=PowerTargets.aimed(player,6);
+                if(target==null)yield false;
+                Vec3 before=target.getDeltaMovement();
+                target.knockback(e.amount(),player.getX()-target.getX(),player.getZ()-target.getZ());
+                yield target.getDeltaMovement().distanceToSqr(before)>1e-8;
+            }
+            case SELF_STATUS -> !player.hasEffect(e.status())&&player.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
+            case CLEANSE -> {
+                int removed=0;
+                for(var effect:player.getActiveEffects().stream().filter(x->!x.getEffect().value().isBeneficial())
+                    .sorted(Comparator.comparingInt(MobEffectInstance::getDuration).reversed()).toList()){
+                    if(removed>=(int)e.amount())break;
+                    if(player.removeEffect(effect.getEffect()))removed++;
+                }
+                yield removed>0;
+            }
+            case HEAL -> {
+                float before=player.getHealth();
+                if(before>=player.getMaxHealth())yield false;
+                player.heal((float)e.amount());
+                yield player.getHealth()>before;
+            }
+            case THAW -> {
+                int before=player.getTicksFrozen();
+                if(before<=0)yield false;
+                player.setTicksFrozen(Math.max(0,before-(int)e.amount()));
+                yield player.getTicksFrozen()<before;
+            }
+        };
+    }
+    /** Only native bound datapack gates currently present in this dimension's entity index. */
+    public static Optional<DatapackGateEntity> nearestGate(ServerPlayer player,double range){
+        if(player==null||!Double.isFinite(range)||range<1||range>128||player.getServer()==null||!player.getServer().isSameThread())return Optional.empty();
+        return player.serverLevel().getEntitiesOfClass(DatapackGateEntity.class,player.getBoundingBox().inflate(range),
+            gate->!gate.isRemoved()&&gate.distanceToSqr(player)<=range*range
+                &&DatapackDungeonGateHandler.rank(gate).isPresent()
+                &&DatapackDungeonGateHandler.binding(gate).filter(id->DungeonDataManager.snapshot().dungeon(id).isPresent()).isPresent())
+            .stream().min(Comparator.comparingDouble((DatapackGateEntity gate)->player.distanceToSqr(gate)).thenComparing(DatapackGateEntity::getUUID));
+    }
+    /** Swept-body, same-level movement; no collision bypass, loaded-chunk generation, or vehicle teleport. */
+    public static Optional<Vec3> destination(ServerPlayer player,double distance){
+        if(player==null||!Double.isFinite(distance)||distance<1||distance>6||player.isPassenger()
+            ||player.getServer()==null||!player.getServer().isSameThread())return Optional.empty();
+        var direction=player.getLookAngle().multiply(1,0,1);
+        if(direction.lengthSqr()<.001)return Optional.empty();
+        direction=direction.normalize();
+        int steps=(int)Math.ceil(distance/.25);
+        for(int i=1;i<=steps;i++){
+            var body=player.getBoundingBox().move(direction.scale(Math.min(distance,i*.25)));
+            if(!PowerCombat.isLoadedAndUnobstructed(player.serverLevel(),player,body.deflate(.01)))return Optional.empty();
+        }
+        Vec3 target=player.position().add(direction.scale(distance));
+        return PowerTargets.standable(player,target)?Optional.of(target):Optional.empty();
+    }
+    private CatalogArtifactEffects(){}
+}

@@ -69,7 +69,8 @@ public final class NpcWorkshopAdmission {
         var profile=HunterPresenceManager.profileFor(data,actor);
         if(!eligible(actor,profile,server)||data.getHunterProfile(profile.hunterId)!=profile)return Optional.empty();
         var state=services.commerce();
-        if(CommerceService.activeOrders(state,profile.hunterId)>0||NpcRefining.working(state,profile.hunterId))return Optional.empty();
+        if(CommerceService.activeOrders(state,profile.hunterId)>0||NpcRefining.working(state,profile.hunterId)
+                ||WorkshopReservations.working(state,profile.hunterId))return Optional.empty();
         var countries=CountryServer.data(server);
         if(!countries.healthy())return Optional.empty();
         var citizen=countries.state().citizen(profile.hunterId);
@@ -113,6 +114,33 @@ public final class NpcWorkshopAdmission {
         var reusable=patternLot==null?null:new Material(patternLot.id,1,pattern);
         return Optional.of(new Prepared(profile.hunterId,actor.getUUID(),workplace,site,plan,debits,reusable,
             industry.key(),level.getGameTime()));
+    }
+
+    /**
+     * Convert a freshly authenticated plan to a pre-transfer reservation using
+     * the current original serialized lots, never the copied plan as ownership.
+     * This is not a scheduler or permission to operate a physical station.
+     */
+    static Optional<WorkshopReservations.Job> candidate(HunterEntity actor,BlockPos station,ResourceLocation recipe){
+        var prepared=prepare(actor,station,recipe).orElse(null);
+        if(prepared==null)return Optional.empty();
+        var server=actor.level().getServer();
+        var services=SocietyServices.state(server);if(services==null)return Optional.empty();
+        var state=services.commerce();var owner=Owner.hunter(prepared.hunter());
+        var debits=new ArrayList<WorkshopReservations.Debit>();
+        var materials=new ArrayList<Material>(prepared.materials());
+        if(prepared.pattern()!=null)materials.add(prepared.pattern());
+        for(var material:materials){
+            var lot=state.lots.get(material.lot());
+            if(lot==null||!available(lot,owner,prepared.workplace().country())
+                    ||!ItemStack.matches(decode(server,lot),material.original()))return Optional.empty();
+            boolean pattern=prepared.pattern()!=null&&material.lot().equals(prepared.pattern().lot());
+            debits.add(new WorkshopReservations.Debit(lot.id,material.count(),pattern,lot.stack));
+        }
+        var site=prepared.site();var place=prepared.workplace();
+        return Optional.of(new WorkshopReservations.Job(UUID.randomUUID(),prepared.hunter(),prepared.presence(),
+            place.facility(),place.infrastructure(),place.deedOwner(),place.version(),place.country(),site.station(),site.pylon(),
+            prepared.production(),prepared.observedAt(),debits));
     }
 
     /**

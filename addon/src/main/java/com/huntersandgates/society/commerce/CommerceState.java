@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD }
-    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING, WORKSHOP_RESERVED }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }
@@ -65,6 +65,7 @@ public final class CommerceState {
         public RegionalFreightRouting.Transit freight;
         public RefiningJob refining;
         public UUID refiningFor;
+        UUID workshopFor;
         /** Explicit ledger-backed unique custody; ordinary appraisal stays unavailable. */
         public boolean uniqueAegis;
         public long uniqueLastPaid;
@@ -188,6 +189,7 @@ public final class CommerceState {
         var reserved=new java.util.HashSet<IndustrialKnowledge.Key>(production.keySet());
         for(var order:orders.values())if(order.status==OrderStatus.WORKING&&order.production!=null)reserved.add(order.production);
         for(var lot:lots.values())if(lot.refining!=null)reserved.add(lot.refining.production());
+        for(var job:workshopJobs.values())reserved.add(job.production());
         return reserved.contains(key)||reserved.size()<MAX_PRODUCTION_KEYS;
     }
     boolean recordProduction(IndustrialKnowledge.Key key,long cycle){
@@ -205,6 +207,7 @@ public final class CommerceState {
         return new IndustrialKnowledge.Key(number(tag,"seed",Long.MIN_VALUE,Long.MAX_VALUE),integer(tag,"country",0,31),
             string(tag,"recipe",192),string(tag,"item",192));
     }
+    final LinkedHashMap<UUID, WorkshopReservations.Job> workshopJobs = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
@@ -263,6 +266,7 @@ public final class CommerceState {
             productionTags.add(tag);
         }
         root.put("regional_production",productionTags);
+        if(!workshopJobs.isEmpty())root.put("workshop_jobs",WorkshopReservations.save(this));
         ListTag lotTags = new ListTag();
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
@@ -289,6 +293,7 @@ public final class CommerceState {
                 tag.put("refining",work);
             }
             if(lot.refiningFor!=null)tag.putUUID("refining_for",lot.refiningFor);
+            if(lot.workshopFor!=null)tag.putUUID("workshop_for",lot.workshopFor);
             if(lot.uniqueAegis){tag.putBoolean("unique_aegis",true);tag.putLong("unique_last_paid",lot.uniqueLastPaid);}
             lotTags.add(tag);
         }
@@ -432,6 +437,7 @@ public final class CommerceState {
                 lot.refining=new RefiningJob(uuid(work,"fuel"),productionKey(work),integer(work,"required",1,30),integer(work,"completed",0,29));
             }
             if(tag.contains("refining_for"))lot.refiningFor=uuid(tag,"refining_for");
+            if(tag.contains("workshop_for"))lot.workshopFor=uuid(tag,"workshop_for");
             if(lot.status==LotStatus.REFINING){
                 if(lot.owner.kind()!=Kind.HUNTER||lot.stockCountry<0||lot.equipped||!lot.accessorySlot.isEmpty()
                         ||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null||lot.lastActionCycle<0
@@ -517,6 +523,7 @@ public final class CommerceState {
             if(contract.sponsorGuild!=null&&(contract.kind!=ContractKind.SPONSORSHIP||contract.specialist!=null))throw new IllegalArgumentException("Invalid organization sponsor");
             uniquePut(state.contracts, contract.id, contract);
         }
+        WorkshopReservations.load(state,root);
         return state;
     }
 

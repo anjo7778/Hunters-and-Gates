@@ -53,7 +53,7 @@ final class NpcRefining {
     }
     static boolean wantsPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                  SocietyHunterProfile profile,ItemStack offered){
-        if(!specialist(server,profile)||working(state,profile.hunterId)||CommerceService.activeOrders(state,profile.hunterId)>0)return false;
+        if(!specialist(server,profile)||(working(state,profile.hunterId)||WorkshopReservations.working(state,profile.hunterId))||CommerceService.activeOrders(state,profile.hunterId)>0)return false;
         var owner=Owner.hunter(profile.hunterId);int region=RegionalFreightService.residence(server,owner);
         if(region<0)return false;
         var raw=input(server,state,owner,region,profile,true);
@@ -71,7 +71,7 @@ final class NpcRefining {
         var raw=input(server,state,lot.owner,region,profile,true);
         var fuel=input(server,state,lot.owner,region,profile,false);
         if(lot!=raw&&lot!=fuel)return false;
-        if(raw==null||fuel==null||!specialist(server,profile)||working(state,profile.hunterId)
+        if(raw==null||fuel==null||!specialist(server,profile)||(working(state,profile.hunterId)||WorkshopReservations.working(state,profile.hunterId))
                 ||CommerceService.activeOrders(state,profile.hunterId)>0)return true;
         var original=decode(server,raw);var coal=decode(server,fuel);
         var metal=metal(original);if(metal==null)return false;

@@ -697,6 +697,10 @@ public final class RenderedClientSmoke {
             serverAwait("ranked live "+rank+" native terminal boss", NativeOreTrialLiveProbe::awaitBoss);
             serverAwait("ranked live "+rank+" completion and return portal", NativeOreTrialLiveProbe::finishWhenPortalReady);
         }
+        for(String rank:List.of("SS","NATIONAL","GOD")){
+            serverAction("upper native "+rank+" begin gate entry",p->NativeExpansionOutcropClientProbe.begin(p,rank));
+            serverAwait("upper native "+rank+" automatic outcrops and survival extraction",NativeExpansionOutcropClientProbe::awaitAndMine);
+        }
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
                             PowerConstructEntity.SPELL, PowerConstructEntity.SPELL_BEAM)),
@@ -1935,6 +1939,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_live_ore_trial", NativeOreTrialLiveProbe.evidence());
             evidence.put("phase6_ranked_live_trials", NativeOreTrialLiveProbe.rankedEvidence());
             evidence.put("phase6_expansion_layouts", NativeExpansionLayoutClientProbe.evidence());
+            evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

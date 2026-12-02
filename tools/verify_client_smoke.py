@@ -311,6 +311,59 @@ def verify_expansion_layouts(result):
                 raise ValueError("Expansion ore survey proposes mining a required support.")
 
 
+UPPER_OUTCROP_QUOTAS = {
+    "SS": {"aetherium":10,"abyssium":12},
+    "NATIONAL": {"abyssium":12,"astralite":14},
+    "GOD": {"astralite":12,"voidsteel":6,"primordium":2},
+}
+
+
+def verify_upper_outcrops(result):
+    """Actual native entry and finite survival mining, not return/rejoin."""
+    rows = result.get("phase6_upper_outcrops")
+    if not isinstance(rows, list) or len(rows) != 3:
+        raise ValueError("Upper outcrop evidence must include all three ranks.")
+    ranks, gates, instances = set(), set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Upper outcrop record missing.")
+        rank = row.get("rank")
+        if not isinstance(rank, str) or rank not in UPPER_OUTCROP_QUOTAS or rank in ranks:
+            raise ValueError("Upper outcrop rank missing or repeated.")
+        ranks.add(rank)
+        threat, dungeon = UPPER_EXPANSION_PILOTS[rank]
+        quota = UPPER_OUTCROP_QUOTAS[rank]
+        if (row.get("dungeon") != dungeon or row.get("dimension") != "sololeveling:dungeon_dimension_s"
+                or type(row.get("native_threat")) is not int or row["native_threat"] != threat
+                or type(row.get("automatic_blocks")) is not int or row["automatic_blocks"] != sum(quota.values())):
+            raise ValueError("Upper outcrop identity or quota mismatch: "+rank)
+        for key, seen in (("gate_uuid",gates),("instance_uuid",instances)):
+            value=row.get(key)
+            if not isinstance(value,str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",value) or value in seen:
+                raise ValueError("Upper outcrop native identity invalid: "+rank)
+            seen.add(value)
+        if gates & instances:
+            raise ValueError("Upper outcrop gate and instance identities conflated.")
+        for field in ("native_entry","physical_outcrops","one_receipt","native_completion_unchanged","survival_break"):
+            if row.get(field) is not True:
+                raise ValueError("Upper outcrop missing behavior: "+rank+"/"+field)
+        for field in ("actual_return_portal","save_rejoin"):
+            if row.get(field) is not False:
+                raise ValueError("Upper outcrop claims untested behavior: "+rank+"/"+field)
+        expected={
+            "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
+            "raw_mined":{"huntersgates:raw_"+m:1 for m in quota},
+            "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
+        }
+        for field,wanted in expected.items():
+            actual=row.get(field)
+            if not isinstance(actual,dict) or actual!=wanted or any(type(n) is not int for n in actual.values()):
+                raise ValueError("Upper outcrop exact material mismatch: "+rank+"/"+field)
+        for step in ("begin gate entry","automatic outcrops and survival extraction"):
+            if "upper native "+rank+" "+step not in result.get("checks",[]):
+                raise ValueError("Upper outcrop missing execution step: "+rank+"/"+step)
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -322,6 +375,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_live_ore_trial(result)
     verify_ranked_live_trials(result)
     verify_expansion_layouts(result)
+    verify_upper_outcrops(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})

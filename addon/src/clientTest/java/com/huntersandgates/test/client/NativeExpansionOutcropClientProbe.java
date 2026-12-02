@@ -1,0 +1,147 @@
+package com.huntersandgates.test.client;
+
+import com.huntersandgates.equipment.*;
+import java.lang.reflect.Method;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.solocraft.dungeon.DatapackDungeonGateHandler;
+import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
+import net.solocraft.entity.DatapackGateEntity;
+
+/** Exact real native gate admission, finite ore counts and survival mining, disposable world only. */
+final class NativeExpansionOutcropClientProbe {
+    private static final BlockPos GATE_POS=new BlockPos(8,81,8);
+    private static Fixture active;
+    private static volatile List<Map<String,Object>> evidence=List.of();
+    static List<Map<String,Object>> evidence(){return evidence;}
+    private record Fixture(NativeExpansionDepositContext.Pilot pilot,ServerLevel home,Vec3 position,float yaw,float pitch,
+                           ItemStack held,DatapackGateEntity gate,Method unbind,int priorReceipts,Set<UUID> priorInstances,long deadline){}
+    static void begin(ServerPlayer player,String rank){
+        var server=player.getServer();
+        check(server!=null&&server.isSameThread()&&Boolean.getBoolean("huntersgates.clientSmoke")
+            &&"hunters-gates-client-smoke".equals(server.getWorldData().getLevelName()),"Upper outcrop disposable test only");
+        check(active==null&&player.serverLevel()==server.overworld()&&player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Unbound survival entrant");
+        var pilot=NativeExpansionDepositContext.pilots().stream().filter(p->p.rank().equals(rank)).findFirst().orElseThrow();
+        check(evidence.stream().noneMatch(r->rank.equals(r.get("rank"))),"Rank tested once");
+        var home=player.serverLevel();var area=new AABB(GATE_POS).inflate(4);
+        var prior=new HashSet<UUID>();for(var gate:home.getEntitiesOfClass(DatapackGateEntity.class,area))prior.add(gate.getUUID());
+        try{
+            var rankClass=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
+            var nativeRank=rankClass.getMethod("fromNumeric",int.class).invoke(null,pilot.threat());
+            var opener=Class.forName("fr.saruki.slrdungeons.compat.solocraft.GateOpener");
+            var compat=Class.forName("fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat");
+            var unbind=compat.getMethod("unbindFromDungeon",ServerPlayer.class);
+            check(!(Boolean)compat.getMethod("isDungeonBound",ServerPlayer.class).invoke(null,player),"Native entrant not already bound");
+            check((Boolean)opener.getMethod("openAt",ServerLevel.class,BlockPos.class,float.class,ResourceLocation.class,rankClass)
+                .invoke(null,home,GATE_POS,0F,pilot.dungeon(),nativeRank),"Native gate opens");
+            var gates=home.getEntitiesOfClass(DatapackGateEntity.class,area).stream().filter(g->!prior.contains(g.getUUID())).toList();
+            check(gates.size()==1,"One new native gate");
+            var gate=gates.getFirst();
+            check(NativeExpansionDepositContext.resolve(gate).filter(b->b.pilot().equals(pilot)).isPresent(),"Real eligible gate");
+            var previous=new HashSet<UUID>();for(var view:DungeonInstanceSavedData.get(server).views())previous.add(view.id());
+            active=new Fixture(pilot,home,player.position(),player.getYRot(),player.getXRot(),player.getMainHandItem().copy(),
+                gate,unbind,GateDepositLedger.get(server).size(),Set.copyOf(previous),home.getGameTime()+1200);
+            player.connection.teleport(GATE_POS.getX()+.5,GATE_POS.getY(),GATE_POS.getZ()-1.5,0,0);
+            // Native public admission, not a direct generator invocation or
+            // test-only rank write. The exact wrapper must run on its own.
+            DatapackDungeonGateHandler.enter(player,gate);
+        }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned native admission API",e);}
+    }
+    static boolean awaitAndMine(ServerPlayer player){
+        var f=Objects.requireNonNull(active,"Native upper entry fixture");
+        try{
+            check(f.home().getGameTime()<=f.deadline(),"Native gate entry timed out: "+f.pilot().rank());
+            if(player.serverLevel()==f.home()||!DatapackDungeonGateHandler.isGenerated(f.gate()))return false;
+            var level=player.serverLevel();
+            check(level.dimension().location().equals(ResourceLocation.parse("sololeveling:dungeon_dimension_s")),"Native entry reached S carrier");
+            var id=UUID.fromString(player.getPersistentData().getString("slr_dungeon_instance"));
+            check(!f.priorInstances().contains(id)&&id.toString().equals(f.gate().getPersistentData().getString("slr_datapack_gate_instance")),
+                "Exact fresh native gate/instance binding");
+            var instance=DungeonInstanceSavedData.get(level).getInstance(id).orElseThrow();
+            check(instance.dungeonId().equals(f.pilot().dungeon())&&instance.participants().contains(player.getUUID())&&!instance.completed(),
+                "Native participant and instance identity");
+            var ledger=GateDepositLedger.get(level.getServer());
+            var receipt=ledger.receipt(id).orElseThrow(()->new IllegalStateException("Missing automatic upper ore receipt: "+f.pilot().rank()));
+            check(ledger.size()==f.priorReceipts()+1&&receipt.nativeThreat()==f.pilot().threat()
+                &&receipt.plannedBlocks()==GateDepositPlan.count(f.pilot().threat())&&receipt.dimension().equals(level.dimension().location().toString()),
+                "Exactly one automatic finite native allocation");
+            var ores=new EnumMap<GateDepositPlan.Metal,List<BlockPos>>(GateDepositPlan.Metal.class);
+            var byBlock=new HashMap<Block,GateDepositPlan.Metal>();
+            for(var m:GateDepositPlan.Metal.values()){ores.put(m,new ArrayList<>());byBlock.put(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(m.oreId())),m);}
+            // After entry, test-only reads may load native room chunks; the production hook never requests chunks.
+            for(var room:instance.rooms()){
+                var b=room.bounds();check(b.sizeX()*b.sizeY()*b.sizeZ()<=UpperOreFaceSurvey.MAX_VOLUME,"Bounded native test inspection");
+                for(var mutable:BlockPos.betweenClosed(b.min(),b.max())){
+                    var p=mutable.immutable();var metal=byBlock.get(level.getBlockState(p).getBlock());
+                    if(metal!=null){
+                        check(NativeUpperRoomTemplates.approvedDefinition(instance.dungeonId(),room.structureId()).isPresent(),"Ore only in approved normal rooms");
+                        ores.get(metal).add(p);
+                    }
+                }
+            }
+            var expected=new EnumMap<GateDepositPlan.Metal,Integer>(GateDepositPlan.Metal.class);
+            for(var q:GateDepositPlan.quotas(f.pilot().threat()))expected.put(q.metal(),q.count());
+            var counts=new LinkedHashMap<String,Integer>();var mined=new LinkedHashMap<String,Integer>();var remaining=new LinkedHashMap<String,Integer>();
+            for(var metal:GateDepositPlan.Metal.values()){
+                var positions=ores.get(metal);int count=expected.getOrDefault(metal,0);
+                check(positions.size()==count,"Exact upper ore quota "+metal+" expected "+count+" got "+positions.size());
+                if(count==0)continue;
+                counts.put(metal.oreId(),count);var p=positions.getFirst();BlockPos approach=null;
+                for(var side:Direction.Plane.HORIZONTAL){
+                    var candidate=p.relative(side);
+                    if(level.getBlockState(candidate).isAir()&&level.getBlockState(candidate.above()).isAir()
+                        &&!level.getBlockState(candidate.below()).isAir()){approach=candidate;break;}
+                }
+                check(approach!=null,"Actual mining approach");
+                player.teleportTo(level,approach.getX()+.5,approach.getY(),approach.getZ()+.5,0,0);
+                player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.DIAMOND_PICKAXE));
+                var raw=BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId()));var area=new AABB(p).inflate(3);
+                int before=player.getInventory().countItem(raw);var priorDrops=new HashSet<UUID>();
+                for(var drop:level.getEntitiesOfClass(ItemEntity.class,area))priorDrops.add(drop.getUUID());
+                check(player.gameMode.destroyBlock(p)&&level.getBlockState(p).isAir(),"Real survival ore extraction "+metal);
+                int collected=player.getInventory().countItem(raw)-before+level.getEntitiesOfClass(ItemEntity.class,area,
+                    d->!priorDrops.contains(d.getUUID())&&d.getItem().is(raw)).stream().mapToInt(d->d.getItem().getCount()).sum();
+                check(collected==1,"Exactly one native raw mineral "+metal);
+                check(positions.stream().skip(1).allMatch(q->level.getBlockState(q).is(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(metal.oreId())))),
+                    "Remaining finite ores intact");
+                mined.put(metal.rawId(),collected);remaining.put(metal.oreId(),count-1);
+                for(var drop:level.getEntitiesOfClass(ItemEntity.class,area,d->!priorDrops.contains(d.getUUID())&&d.getItem().is(raw)))drop.discard();
+            }
+            check(!instance.completed()&&ledger.receipt(id).filter(receipt::equals).isPresent()&&ledger.size()==f.priorReceipts()+1,
+                "Mining does not mutate completion or recreate receipt");
+            var row=Map.<String,Object>ofEntries(
+                Map.entry("rank",f.pilot().rank()),Map.entry("dungeon",instance.dungeonId().toString()),
+                Map.entry("dimension",level.dimension().location().toString()),Map.entry("native_threat",f.pilot().threat()),
+                Map.entry("gate_uuid",f.gate().getUUID().toString()),Map.entry("instance_uuid",id.toString()),
+                Map.entry("native_entry",true),Map.entry("physical_outcrops",true),Map.entry("automatic_blocks",receipt.plannedBlocks()),
+                Map.entry("ore_counts",Map.copyOf(counts)),Map.entry("raw_mined",Map.copyOf(mined)),Map.entry("remaining_ores",Map.copyOf(remaining)),
+                Map.entry("one_receipt",true),Map.entry("native_completion_unchanged",true),Map.entry("survival_break",true),
+                Map.entry("actual_return_portal",false),Map.entry("save_rejoin",false));
+            leave(player);var rows=new ArrayList<>(evidence);rows.add(row);evidence=List.copyOf(rows);return true;
+        }catch(RuntimeException|Error failure){try{leave(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}throw failure;}
+    }
+    private static void leave(ServerPlayer player){
+        var f=active;active=null;if(f==null)return;
+        try{
+            f.unbind().invoke(null,player);
+            player.teleportTo(f.home(),f.position().x,f.position().y,f.position().z,f.yaw(),f.pitch());
+            player.setItemInHand(InteractionHand.MAIN_HAND,f.held());
+            // Leave native instance/site ownership untouched in the disposable world.
+        }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned native unbinding API",e);}
+    }
+    private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    private NativeExpansionOutcropClientProbe(){}
+}

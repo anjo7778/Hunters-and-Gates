@@ -200,6 +200,19 @@ class ClientEvidenceTests(unittest.TestCase):
              "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
              "actual_portal_entry":False,"physical_ore_placement":False}
             for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
+        self.result["phase6_upper_outcrops"] = [
+            {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
+             "dimension":"sololeveling:dungeon_dimension_s","native_threat":client.UPPER_EXPANSION_PILOTS[rank][0],
+             "gate_uuid":f"10000000-0000-4000-8000-{i:012d}","instance_uuid":f"20000000-0000-4000-8000-{i:012d}",
+             "native_entry":True,"physical_outcrops":True,"automatic_blocks":sum(quota.values()),
+             "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
+             "raw_mined":{"huntersgates:raw_"+m:1 for m in quota},
+             "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
+             "one_receipt":True,"native_completion_unchanged":True,"survival_break":True,
+             "actual_return_portal":False,"save_rejoin":False}
+            for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
+        self.result["checks"] += ["upper native "+rank+" "+step for rank in client.UPPER_OUTCROP_QUOTAS
+            for step in ("begin gate entry","automatic outcrops and survival extraction")]
         self.result["phase6_live_ore_trial"] = {"native_generator": True, "live_native_waves": 2,
             "normal_deaths": 2, "boss_deaths": 1, "slime_materials": 2, "orc_materials": 1,
             "actual_player_block_break": True, "native_completed": True, "native_return_portal": True,
@@ -341,6 +354,27 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result=deepcopy(original)
         self.result["phase6_expansion_layouts"][0]["ore_face_survey"]=[];self.save()
         with self.assertRaisesRegex(ValueError,"Expansion ore survey"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_upper_outcrops_require_real_entry_and_exact_finite_mining(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_upper_outcrops"]
+        for bad in (None, [], rows[:-1], rows[:-1]+rows[:1]):
+            self.result=deepcopy(original);self.result["phase6_upper_outcrops"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Upper outcrop"):
+                client.verify(self.evidence,"abc123")
+        for field,bad in (("native_entry",False),("physical_outcrops",1),("automatic_blocks",21),
+                          ("native_threat",True),("instance_uuid",rows[1]["instance_uuid"]),("gate_uuid",rows[0]["instance_uuid"]),
+                          ("raw_mined",{}),("remaining_ores",{}),("ore_counts",{"huntersgates:abyssium_ore":22}),
+                          ("one_receipt",False),("native_completion_unchanged",False),("actual_return_portal",True),
+                          ("save_rejoin",True),("survival_break",False)):
+            self.result=deepcopy(original);self.result["phase6_upper_outcrops"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Upper outcrop"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original)
+        self.result["checks"].remove("upper native SS automatic outcrops and survival extraction");self.save()
+        with self.assertRaisesRegex(ValueError,"Upper outcrop"):
             client.verify(self.evidence,"abc123")
         self.result=original;self.save()
 

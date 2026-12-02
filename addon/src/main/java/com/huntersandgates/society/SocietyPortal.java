@@ -84,6 +84,11 @@ public final class SocietyPortal {
             return new Outcome(outcome.ok(), outcome.message());
         }
         switch (verb) {
+            case "history_open": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Open World History from News.");
+                boolean opened = com.huntersandgates.history.HistoryArchiveNetwork.open(viewer);
+                return new Outcome(opened, opened ? "Public archive opened." : "Archive is unavailable or busy.");
+            }
             case "story_accept", "story_abandon": {
                 if (request.page() != Page.NEWS) return new Outcome(false, "Read the current optional story offers in News.");
                 String[] key = target.split("/", -1);
@@ -448,6 +453,10 @@ public final class SocietyPortal {
                 }
             }
             case NEWS -> {
+                result.add(row("world-history", "World History", List.of(
+                        "Browse public regional history, earlier eras, Hunter achievements and crisis records.",
+                        "Public chronology is read-only; private story records stay in your own journal."),
+                        List.of(action("history_open", "Open archive", "Read the public chronological archive."))));
                 storyRows(viewer, result);
                 monsterCrisisRows(viewer,result);
                 var civic = CivicService.snapshot(viewer, state.civic());

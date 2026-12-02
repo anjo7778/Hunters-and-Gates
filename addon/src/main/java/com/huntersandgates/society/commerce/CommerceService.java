@@ -69,7 +69,7 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
+        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&repairSupply(held))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -119,7 +119,7 @@ public final class CommerceService {
 
     public static Result claimOrder(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
         thread(player.server); Order order = state.orders.get(id);
-        if (order == null || !order.player.equals(player.getUUID())) return fail("That commission does not belong to you.");
+        if (order == null || !order.customer.equals(Owner.player(player.getUUID()))) return fail("That commission does not belong to you.");
         if (order.status != OrderStatus.READY && order.status != OrderStatus.CANCELLED) return fail("This commission is not ready to claim.");
         List<CompoundTag> source = order.status == OrderStatus.READY ? order.outputs : order.inputs;
         List<ItemStack> stacks = new ArrayList<>();
@@ -136,7 +136,7 @@ public final class CommerceService {
 
     public static Result cancelOrder(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID id) {
         thread(player.server);Order order=state.orders.get(id);
-        if(order==null||!order.player.equals(player.getUUID())||order.status!=OrderStatus.WORKING)return fail("That working commission does not belong to you.");
+        if(order==null||!order.customer.equals(Owner.player(player.getUUID()))||order.status!=OrderStatus.WORKING)return fail("That working commission does not belong to you.");
         if(state.payments.size()>=CommerceState.MAX_PAYMENTS-3)return fail("Collect existing payments first.");
         long earned=order.fee*order.completedWork/order.requiredWork;
         payment(state,Owner.hunter(order.specialist),earned,"Completed commission work before cancellation");
@@ -563,6 +563,7 @@ public final class CommerceService {
         long before = state.changes(); long deadline = System.nanoTime() + 1_000_000L;
         int limit = Math.min(32, budget);
         if (state.hunterCursor >= state.pendingHunters.size() && cycle > state.pendingCycle) {
+            prune(state);
             state.pendingHunters.clear();
             data.allHunterProfiles().stream().map(p -> p.hunterId).filter(Objects::nonNull).sorted()
                     .limit(CommerceState.MAX_ACTORS).forEach(state.pendingHunters::add);
@@ -611,7 +612,7 @@ public final class CommerceService {
                     lot.owner.equals(viewer), !lot.owner.equals(viewer) && cycle < lot.endsCycle));
             if (lot.owner.equals(viewer) && lot.status != LotStatus.CLAIMED) lots.add(new LotView(lot.id, lot.title, lot.status.name(), lot.status == LotStatus.STORED, lot.equipped));
         }
-        for (Order order : state.orders.values()) if (order.player.equals(player.getUUID()) && order.status != OrderStatus.CLAIMED)
+        for (Order order : state.orders.values()) if (order.customer.equals(Owner.player(player.getUUID())) && order.status != OrderStatus.CLAIMED)
             orders.add(new OrderView(order.id, order.description, order.status.name(), order.completedWork, order.requiredWork,
                     order.status == OrderStatus.READY || order.status == OrderStatus.CANCELLED));
         List<SpecialistView> specialists = data.allHunterProfiles().stream().filter(p -> canWork(player.server, p))
@@ -812,6 +813,7 @@ public final class CommerceService {
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
+        if(!lot.equipped&&tryAutonomousRepair(server,data,state,hunter,lot,item,cycle,market))return;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
             if (!alreadyEquipped) {
@@ -827,11 +829,179 @@ public final class CommerceService {
         }
     }
 
+    private static boolean repairSupply(ItemStack item){
+        return !item.isEmpty()&&NpcRepairRules.supply(BuiltInRegistries.ITEM.getKey(item.getItem()).toString())
+                &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem()));
+    }
+
+    private static boolean repairCustomer(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile p){
+        return workshopActor(server,data,p)&&"HUNTER".equals(profession(server,p));
+    }
+
+    private static boolean workshopActor(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile p){
+        if(!canWork(server,p)||p.canonical||!p.isIndependent()||p.slrGuildId!=null
+                ||p.hasIndependentWorldActivity()||p.hasActivePublicContractReservation(server.overworld().getGameTime())
+                ||p.operatorAffiliationOverride||p.careerAffiliationOverride
+                ||data.getHunterProfile(p.hunterId)!=p)return false;
+        // An offscreen workshop must not modify a physically present participant's current equipment.
+        if(p.presenceEntityId!=null)for(var level:server.getAllLevels())
+            if(level.getEntity(p.presenceEntityId)!=null)return false;
+        var services=SocietyServices.state(server);
+        var life=services==null?null:services.life().person(p.hunterId);
+        return life!=null&&life.active();
+    }
+
+    private static boolean workshopStock(Lot lot,Owner owner,int country){
+        return lot!=null&&country>=0&&lot.stockCountry==country&&lot.status==LotStatus.STORED
+                &&lot.owner.equals(owner)&&!lot.equipped&&lot.bidder==null&&lot.freight==null&&!lot.regionalBid;
+    }
+
+    private static boolean hasRepairOrder(CommerceState state,Owner owner){
+        return state.orders.values().stream().anyMatch(o->o.customer.equals(owner)&&o.status==OrderStatus.WORKING);
+    }
+
+    /** Called by the real lot cursor. Search only existing stock and a bounded window of native identities. */
+    private static boolean tryAutonomousRepair(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                               SocietyHunterProfile customer,Lot equipment,ItemStack item,long cycle,
+                                               RegionalAuctionMarket market){
+        if(!state.autonomousWorkshops()||!repairCustomer(server,data,customer)||cycle<0
+                ||!weapon(item)||!roleCompatible(customer,item)||item.getCount()!=1
+                ||!NpcRepairRules.needsRepair(item.getMaxDamage(),item.getDamageValue())
+                ||state.orders.size()>=CommerceState.MAX_ORDERS)return false;
+        var owner=Owner.hunter(customer.hunterId);
+        int country=RegionalFreightService.residence(server,owner);
+        if(!workshopStock(equipment,owner,country)||hasRepairOrder(state,owner))return false;
+        long fee=CommerceRules.workFee(nativeValue(item,data),1);
+        if(!NpcRepairRules.affordable(customer.marketGold,fee))return false;
+        // Work with the existing bounded actor snapshot; rotate the sampled window by native day.
+        SocietyHunterProfile provider=null;int size=state.pendingHunters.size();
+        if(size>0){
+            int start=(int)Math.floorMod((long)equipment.id.hashCode()+Math.floorMod(cycle,size)*64L,size);
+            for(int i=0;i<Math.min(size,64);i++){
+                var p=data.getHunterProfile(state.pendingHunters.get((start+i)%size));
+                if(p==null||p==customer||!workshopActor(server,data,p)||!canRepair(server,p)
+                        ||activeOrders(state,p.hunterId)>=3||RegionalFreightService.residence(server,Owner.hunter(p.hunterId))!=country)continue;
+                provider=p;break;
+            }
+        }
+        if(provider==null)return false;
+        for(var material:state.lots.values()){
+            if(material==equipment||!workshopStock(material,owner,country))continue;
+            ItemStack supply=decode(material.stack,server);
+            if(repairSupply(supply)&&item.getItem().isValidRepairItem(item,supply))
+                return commissionNpcRepair(server,data,state,customer.hunterId,provider.hunterId,equipment.id,material.id,cycle).ok();
+        }
+        // A real funded local supply bid reserves money through the existing auction owner.
+        // Do not equip/resell this worn spare while a compatible local bid is outstanding.
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||!owner.equals(lot.bidder))continue;
+            ItemStack supply=decode(lot.stack,server);
+            if(repairSupply(supply))return lot.stockCountry==country&&item.getItem().isValidRepairItem(item,supply);
+        }
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle||owner.equals(lot.owner))continue;
+            ItemStack supply=decode(lot.stack,server);
+            if(!repairSupply(supply)||!item.getItem().isValidRepairItem(item,supply))continue;
+            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+            long maximum=CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,supply,nativeValue(supply,data)),customer.greed);
+            if(next<1||next>maximum||next>customer.marketGold-fee||!NpcRepairRules.affordable(customer.marketGold,next+fee))continue;
+            return placeBid(server,data,state,lot,owner,next,cycle).ok();
+        }
+        return false;
+    }
+
+    /** Reserve two real owned lots without copying them into a new inventory. Server-internal only. */
+    public static Result commissionNpcRepair(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                             UUID customerId,UUID providerId,UUID equipmentId,UUID materialId,long cycle){
+        thread(server);var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state||data!=HunterSocietySavedData.get(server.overworld())
+                ||!state.autonomousWorkshops()||cycle<0||customerId==null||providerId==null||customerId.equals(providerId)
+                ||equipmentId==null||materialId==null||equipmentId.equals(materialId))return fail("NPC workshop is unavailable.");
+        var customer=data.getHunterProfile(customerId);var provider=data.getHunterProfile(providerId);
+        var owner=Owner.hunter(customerId);
+        int country=RegionalFreightService.residence(server,owner);
+        if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!canRepair(server,provider)
+                ||country<0||RegionalFreightService.residence(server,Owner.hunter(providerId))!=country
+                ||hasRepairOrder(state,owner)||state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,providerId)>=3)
+            return fail("A local independent customer or workshop is not available.");
+        var equipment=state.lots.get(equipmentId);var material=state.lots.get(materialId);
+        if(!workshopStock(equipment,owner,country)||!workshopStock(material,owner,country))
+            return fail("Both exact unequipped lots must already belong to the customer in this region.");
+        ItemStack item=decode(equipment.stack,server),supply=decode(material.stack,server);
+        if(item.isEmpty()||item.getCount()!=1||!weapon(item)||!roleCompatible(customer,item)||!repairSupply(supply)
+                ||!item.getItem().isValidRepairItem(item,supply))return fail("Unsupported equipment or native repair material.");
+        var plan=NpcRepairRules.plan(item.getMaxDamage(),item.getDamageValue(),supply.getCount());
+        if(plan==null)return fail("This equipment does not need an affordable material repair.");
+        long fee=CommerceRules.workFee(nativeValue(item,data),1);
+        if(!NpcRepairRules.affordable(customer.marketGold,fee))return fail("Native repair budget is insufficient.");
+        var repair=new NpcRepair(equipmentId,materialId,country,item.getMaxDamage(),item.getDamageValue(),plan.damageAfter(),plan.units());
+        var order=new Order(UUID.randomUUID(),owner,providerId,trim("NPC repair "+name(item),160),List.of(),List.of(),fee,1,cycle);
+        order.profession=profession(server,provider);order.npcRepair=repair;
+        if(!spend(server,data,owner,fee))return fail("Native repair fee could not be reserved.");
+        equipment.status=LotStatus.IN_WORKSHOP;material.status=LotStatus.IN_WORKSHOP;
+        equipment.lastActionCycle=cycle;material.lastActionCycle=cycle;
+        state.orders.put(order.id,order);state.changed();data.setDirty();
+        return ok("NPC repair funded with exact owned material and equipment lots.",order.id);
+    }
+
+    private static boolean reservedFor(Lot lot,Order order,int country){
+        return lot!=null&&lot.status==LotStatus.IN_WORKSHOP&&lot.owner.equals(order.customer)&&!lot.equipped
+                &&lot.stockCountry==country&&lot.bidder==null&&lot.freight==null&&!lot.regionalBid;
+    }
+
+    private static boolean gone(SocietyHunterProfile p){
+        return p==null||p.status==HunterLifeStatus.DEAD||p.status==HunterLifeStatus.RETIRED||p.retirementRequested;
+    }
+
+    private static void releaseRepairLot(MinecraftServer server,Lot lot,long cycle){
+        RegionalFreightService.receive(server,lot,true,cycle);
+    }
+
+    private static void workNpcRepair(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
+        var repair=order.npcRepair;if(repair==null)return;
+        var equipment=state.lots.get(repair.equipment());var material=state.lots.get(repair.material());
+        if(!reservedFor(equipment,order,repair.country())||!reservedFor(material,order,repair.country()))return;
+        var customer=data.getHunterProfile(order.customer.id());var provider=data.getHunterProfile(order.specialist);
+        boolean cancel=gone(customer)||gone(provider)||!order.profession.equals(profession(server,provider))
+                ||RegionalFreightService.residence(server,order.customer)!=repair.country()
+                ||RegionalFreightService.residence(server,Owner.hunter(order.specialist))!=repair.country()
+                ||!customer.isIndependent()||!provider.isIndependent()||customer.slrGuildId!=null||provider.slrGuildId!=null
+                ||!"HUNTER".equals(profession(server,customer));
+        if(cancel){
+            payment(state,order.customer,order.fee,"Cancelled NPC workshop refund");
+            releaseRepairLot(server,equipment,cycle);releaseRepairLot(server,material,cycle);
+            order.npcRepair=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
+            state.changed();return;
+        }
+        if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!canRepair(server,provider))return;
+        // Validate current registry/components and exact reservation before doing any work.
+        ItemStack item=decode(equipment.stack,server),supply=decode(material.stack,server);
+        if(item.isEmpty()||item.getCount()!=1||!weapon(item)||!repairSupply(supply)
+                ||!item.getItem().isValidRepairItem(item,supply)||supply.getCount()<repair.units()
+                ||item.getMaxDamage()!=repair.maxDamage()||item.getDamageValue()!=repair.fromDamage())return;
+        var plan=NpcRepairRules.plan(item.getMaxDamage(),item.getDamageValue(),repair.units());
+        if(plan==null||plan.units()!=repair.units()||plan.damageAfter()!=repair.toDamage())return;
+        var repaired=item.copy();repaired.setDamageValue(plan.damageAfter());
+        var remainder=supply.copy();remainder.shrink(plan.units());
+        CompoundTag exact=encode(repaired,server),left=remainder.isEmpty()?new CompoundTag():encode(remainder,server);
+        payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed NPC repair labor");
+        equipment.stack=exact;material.stack=left;
+        releaseRepairLot(server,equipment,cycle);
+        if(remainder.isEmpty()){material.status=LotStatus.CLAIMED;material.lastActionCycle=cycle;}
+        else releaseRepairLot(server,material,cycle);
+        order.npcRepair=null;order.completedWork=1;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
+        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+        provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
+        provider.addCareerEvent("Completed a funded NPC equipment repair.");
+        state.changed();
+    }
+
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
         if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if(order.customer.kind()==Kind.HUNTER){workNpcRepair(server,data,state,order,cycle);return;}
         SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
         if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
-            payment(state, Owner.player(order.player), order.fee, "Cancelled commission labor refund");
+            payment(state, order.customer, order.fee, "Cancelled commission labor refund");
             order.outputs.clear(); order.designStudy=null; order.status = OrderStatus.CANCELLED; order.lastWorkCycle = cycle; state.changed(); return;
         }
         if (!canWork(server, provider) || !specialist(server, provider)||!order.profession.isEmpty()&&!order.profession.equals(profession(server,provider))) return;

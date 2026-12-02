@@ -48,8 +48,10 @@ public final class NativeFoundingPopulationBudget {
             int coreFloor = NpcGuildRegistry.isCoreDefinition(definition.id())
                     ? NpcGuildRegistry.coreRosterFloor(definition.id()) : 0;
             int minimum = Math.max(1, coreFloor);
-            int preferred = Math.max(minimum, definition.rosterSize());
-            int maximum = Math.max(preferred, definition.targetRosterSize());
+            if (minimum > FoundingGuildMemberIdentity.MAX_ROSTER)
+                throw new IllegalArgumentException("Native core roster floor exceeds supported guild size");
+            int preferred = Math.min(FoundingGuildMemberIdentity.MAX_ROSTER, Math.max(minimum, definition.rosterSize()));
+            int maximum = Math.min(FoundingGuildMemberIdentity.MAX_ROSTER, Math.max(preferred, definition.targetRosterSize()));
             bounds.put(definition.id(), new FoundingQuotaAllocation.Bounds(minimum, preferred, maximum));
         }
         return FoundingQuotaAllocation.allocate(budget.requested(), budget.recordCapacity(),

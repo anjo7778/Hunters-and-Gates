@@ -454,6 +454,37 @@ The active pack remains 0.5.0-alpha.5.
   or railway delivered a crate. Phase 4 physical vehicles and facilities,
   broader procurement/production and performance acceptance remain open.
 
+## Twenty-second slice: applied founding quotas and pre-team original identity assignment (3.16.1 / 3.16.9)
+
+- Targeted pinned audit [46930224201](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46930224201) completed
+  against a14d295. The actual seedNewGuild method constructs its native roster
+  before organizeNpcTeamsUnchecked, then ensureDefinition registers profiles.
+  The independent target is 420 and native registry targets 200 guilds.
+- Apply the exact persisted full-manifest member count (including one leader)
+  to both native initial and target guild roster fields. Core floors and a
+  50-member cap constrain the deterministic preflight. Full coordination
+  refuses incomplete catalogs, missing leaders, infeasible population targets
+  and mismatched total reservations before installing the native save extension.
+- Move original member projection to before native team organization.
+  Deterministic member UUIDs are assigned only to unregistered founding
+  vacancies; existing leader/native guild ownership identities are retained.
+  Java 21 standalone smoke passed 9,800 distinct deterministic member UUIDs.
+  Added native assertions for real roster quotas, team membership references,
+  exact catalog preparation and no partial activation.
+- Added an explicit disposable-world creation editor behind JVM property
+  -Dhuntersgates.test.originalSociety=true. The exact-world/owner handoff installs
+  the prepared original manifest before bootstrap, with no quiet canon fallback
+  if the selected experimental configuration is rejected. Legacy default and
+  production activation remain unchanged. Only seed, feasible population
+  proposals and extension growth/reawakening controls are exposed. Other world
+  settings, canonical functional roles, identity replacement/history and actual
+  full bootstrap recovery still need implementation/verification. Do not enable
+  the test property for an existing or important world.
+- Native and rendered-client tests for the new code have not yet run. The
+  targeted audit is not proof of full native startup, correct initial roster
+  count after native migrations, or deterministic native guild IDs/classes.
+  Massive remains unsupported; actual accepted presets require runtime checks.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

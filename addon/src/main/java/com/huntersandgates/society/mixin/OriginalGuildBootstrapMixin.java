@@ -44,17 +44,18 @@ public abstract class OriginalGuildBootstrapMixin {
     }
 
     /**
-     * Actual native first-seeding boundary, before ensureDefinition calls
-     * ensureGuildProfiles. The full-manifest adapter refuses a roster that
-     * already contains registered profiles. Exact-source GameTests must prove
-     * the ordering and native name bookkeeping before original mode is enabled.
+     * Targeted pinned audit 46930224201 confirms the actual seeding method
+     * constructs its roster before organizeNpcTeamsUnchecked and the caller
+     * then registers profiles. Assign deterministic member IDs before either
+     * downstream native consumer can capture the temporary recruit IDs.
      */
     @Inject(method = "seedNewGuild(Lnet/solocraft/guild/GuildData;"
             + "Lcom/nexshey/huntersociety/guild/NpcGuildDefinition;"
             + "Lcom/nexshey/huntersociety/data/HunterSocietySavedData;JLjava/util/Set;)V",
-            at = @At("RETURN"))
+            at = @At(value = "INVOKE", target = "Lcom/nexshey/huntersociety/guild/NpcGuildBootstrap;organizeNpcTeamsUnchecked(Lnet/solocraft/guild/GuildData;)V",
+                    shift = At.Shift.BEFORE))
     private static void huntersgates$projectSeededMembers(GuildData guild, NpcGuildDefinition definition,
             HunterSocietySavedData owner, long seed, Set<String> usedNames, CallbackInfo callback) {
-        NativeOriginalGuildMembers.afterNativeSeed(owner, guild, definition.id(), usedNames);
+        NativeOriginalGuildMembers.beforeNativeTeams(owner, guild, definition.id(), usedNames);
     }
 }

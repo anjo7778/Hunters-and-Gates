@@ -1,9 +1,7 @@
 package com.huntersandgates.society.generation;
 
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
-import com.nexshey.huntersociety.guild.NpcGuildRegistry;
 import com.mojang.logging.LogUtils;
-import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.solocraft.guild.GuildSavedData;
 
@@ -16,20 +14,18 @@ public final class NativeSocietyFoundingBridge {
         if (!server.isSameThread() || server.isDedicatedServer() || server.getSingleplayerProfile() == null
                 || server.getSingleplayerProfile().getId() == null
                 || !GuildSavedData.get(level).allGuilds().isEmpty()) return false;
-        // Never commit a partially original world. The manifest and native guild hook
-        // are available for integration tests, but canonical roster/history paths
-        // still need implementation before the original creation option is enabled.
-        if (draft.mode() == SocietyGenerationPlan.Mode.ORIGINAL) {
-            var plan = draft.resolve(level.getSeed()).plan();
-            var definitions = List.copyOf(NpcGuildRegistry.definitionsFor(level.getSeed()));
-            var budget = NativeFoundingPopulationBudget.inspect(plan, definitions);
-            var proposal = NativeFoundingPopulationBudget.propose(plan, definitions);
-            LogUtils.getLogger().warn("Original society activation is not yet accepted: native quota preflight {}; "
-                            + "allocation proposal {}, template-unit bounds {}..{}, allocated {}",
-                    budget, proposal.decision(), proposal.minimum(), proposal.maximum(), proposal.allocated());
-            return false;
-        }
         var nativeData = HunterSocietySavedData.get(level);
+        if (draft.mode() == SocietyGenerationPlan.Mode.ORIGINAL) {
+            if (!OriginalSocietyExperimental.enabled()) return false;
+            // Explicit disposable-world testing only. Reject infeasible or
+            // inconsistent full manifests rather than quietly spawning canon.
+            var prepared = NativeOriginalFoundingCoordinator.prepare(draft.resolve(level.getSeed()), level.getSeed());
+            if (!prepared.install(nativeData))
+                throw new IllegalStateException("Original founding data cannot be installed on a non-fresh native owner");
+            LogUtils.getLogger().warn("Experimental original society initialized with {} reserved Hunters; native gameplay acceptance pending.",
+                    prepared.settings().plan().population().target());
+            return true;
+        }
         var carrier = (SocietyGenerationCarrier) (Object) nativeData;
         if (!carrier.hg$initializeGeneration(draft.resolve(level.getSeed()))) return false;
         nativeData.setDirty();

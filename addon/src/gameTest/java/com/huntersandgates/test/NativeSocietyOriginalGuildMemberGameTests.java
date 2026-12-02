@@ -117,13 +117,24 @@ public final class NativeSocietyOriginalGuildMemberGameTests {
         var expected = new HashSet<>(members.require(definition.id()));
         expected.add(identity.leader());
         var actual = new HashSet<String>();
+        int memberSlot = 0;
         for (var hunter : guild.hunters) {
+            if (!identity.leader().equals(hunter.name)) {
+                helper.assertTrue(FoundingGuildMemberIdentity.id(plan, definition.id(), memberSlot++).equals(hunter.id),
+                        "Founding member UUID is assigned before native teams and profiles capture it");
+            }
             var profile = owner.getHunterProfile(hunter.id);
             helper.assertTrue(actual.add(hunter.name) && profile != null
                             && hunter.name.equals(profile.name) && hunter.rank.equals(profile.rank)
                             && hunter.hunterClass.equals(profile.hunterClass) && guild.id.equals(profile.slrGuildId),
                     "Real native profile creation registers each projected name on the matching native identity");
         }
+        var projected = NativeOriginalGuildDefinitions.projectSaved(owner, definition);
+        helper.assertTrue(projected.rosterSize() == ordinarySlots + 1 && projected.targetRosterSize() == ordinarySlots + 1,
+                "The saved member reservation supplies the actual native initial and target quotas");
+        var rosterIds = guild.hunters.stream().map(h -> h.id).collect(java.util.stream.Collectors.toSet());
+        helper.assertTrue(guild.teams.stream().flatMap(team -> team.memberIds.stream()).allMatch(rosterIds::contains),
+                "Native team references contain only registered founding IDs, not temporary IDs");
         helper.assertTrue(expected.equals(actual) && owner.allHunterProfiles().size() == guild.hunters.size(),
                 "Native seeding uses precisely the original reserved roster without extra people");
         helper.assertTrue(used.containsAll(HunterNameGenerator.usedNames(owner)),

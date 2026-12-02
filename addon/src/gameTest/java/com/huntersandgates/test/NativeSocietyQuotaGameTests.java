@@ -38,8 +38,8 @@ public final class NativeSocietyQuotaGameTests {
                             ? NpcGuildRegistry.coreRosterFloor(definition.id()) : 0;
                     int units = result.guildSlots().get(definition.id());
                     helper.assertTrue(units >= Math.max(1, floor)
-                                    && units <= Math.max(Math.max(1, floor),
-                                        Math.max(definition.rosterSize(), definition.targetRosterSize())),
+                                    && units <= Math.min(50, Math.max(Math.max(1, floor),
+                                        Math.max(definition.rosterSize(), definition.targetRosterSize()))),
                             "Proposed template units preserve core floor and maximum native target");
                 }
             } else helper.assertTrue(result.guildSlots().isEmpty() && result.allocated() == 0,

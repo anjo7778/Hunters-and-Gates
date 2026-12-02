@@ -58,7 +58,18 @@ public final class NativeOriginalGuildDefinitions {
         // All published worlds and settings-only drafts remain native. No implicit allocation.
         if (snapshot.guilds() == null || NativeOriginalPopulationGuard.blockGuildDefinition(owner, definition.id()))
             return definition; // The native entry hook cancels blocked creation before any mutation.
-        return projectDefinition(snapshot.guilds(), definition);
+        var named = projectDefinition(snapshot.guilds(), definition);
+        if (snapshot.guildMembers() == null) return named;
+        int size = snapshot.guildMembers().require(definition.id()).size() + 1;
+        if (size < 1 || size > FoundingGuildMemberIdentity.MAX_ROSTER)
+            throw new IllegalStateException("Invalid reserved native guild size: " + definition.id());
+        // The saved founding manifest is the source of both initialization and
+        // repair quota metadata. No independently recalculated target can
+        // silently add initial members after a save/rejoin.
+        return new NpcGuildDefinition(named.id(), named.name(), named.country(),
+                named.guildMaster(), named.masterRank(), named.masterClass(), named.initialLevel(), named.initialXp(),
+                named.initialClears(), size, size, named.initialTreasury(), named.initialReputation(),
+                named.strategy(), named.official(), named.generationSlot());
     }
 
     public static NpcGuildDefinition projectDefinition(FoundingGuildManifest manifest, NpcGuildDefinition definition) {

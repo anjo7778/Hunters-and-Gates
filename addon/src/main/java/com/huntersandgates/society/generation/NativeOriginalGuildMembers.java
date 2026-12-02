@@ -25,6 +25,11 @@ public final class NativeOriginalGuildMembers {
      * The caller owns used-name bookkeeping and the subsequent native registration.
      */
     public static boolean projectUnregistered(HunterSocietySavedData owner, GuildData guild, String definitionId) {
+        return projectUnregistered(owner, guild, definitionId, false);
+    }
+
+    private static boolean projectUnregistered(HunterSocietySavedData owner, GuildData guild, String definitionId,
+                                               boolean deterministicIds) {
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server == null || !server.isSameThread()) throw new IllegalStateException("Founding roster requires server thread");
         var snapshot = ((SocietyGenerationCarrier) (Object) owner).hg$getGenerationSnapshot();
@@ -35,10 +40,11 @@ public final class NativeOriginalGuildMembers {
         var members = new ArrayList<GuildHunter>();
         var ids = new HashSet<UUID>();
         int leaders = 0;
+        UUID leaderId = null;
         for (var recruit : guild.hunters) {
             if (recruit == null || recruit.id == null || !ids.add(recruit.id)
                     || owner.getHunterProfile(recruit.id) != null) return false;
-            if (identity.leader().equals(recruit.name)) leaders++;
+            if (identity.leader().equals(recruit.name)) { leaders++; leaderId = recruit.id; }
             else members.add(recruit);
         }
         if (leaders != 1 || members.size() != names.size()) return false;
@@ -48,24 +54,39 @@ public final class NativeOriginalGuildMembers {
         }
         if (occupied.contains(normalize(identity.leader()))
                 || names.stream().anyMatch(name -> occupied.contains(normalize(name)))) return false;
-        for (int i = 0; i < members.size(); i++) members.get(i).name = names.get(i);
+        var nextIds = new ArrayList<UUID>();
+        if (deterministicIds) {
+            if (members.size() >= FoundingGuildMemberIdentity.MAX_ROSTER) return false;
+            var proposed = new HashSet<UUID>();
+            proposed.add(leaderId);
+            for (int i = 0; i < members.size(); i++) {
+                UUID id = FoundingGuildMemberIdentity.id(snapshot.settings().plan(), definitionId, i);
+                if (!proposed.add(id) || owner.getHunterProfile(id) != null
+                        || ids.contains(id) && !id.equals(members.get(i).id)) return false;
+                nextIds.add(id);
+            }
+        }
+        for (int i = 0; i < members.size(); i++) {
+            members.get(i).name = names.get(i);
+            if (deterministicIds) members.get(i).id = nextIds.get(i);
+        }
         return true;
     }
 
     /**
-     * Native seedNewGuild return boundary. Only experimental full-manifest
+     * Native seedNewGuild boundary before native team construction. Only experimental full-manifest
      * founding saves opt in. Reject an unsuitable roster before subsequent
      * registration rather than silently registering the native template names.
      * Keep prior native reservations (including temporary names); the native
      * used-name set must also know the projected names before the next guild.
      */
-    public static void afterNativeSeed(HunterSocietySavedData owner, GuildData guild,
-                                       String definitionId, Set<String> usedNames) {
+    public static void beforeNativeTeams(HunterSocietySavedData owner, GuildData guild,
+                                         String definitionId, Set<String> usedNames) {
         var snapshot = ((SocietyGenerationCarrier) (Object) owner).hg$getGenerationSnapshot();
         if (snapshot.guildMembers() == null || owner.isWorldAgeInitialized()
                 || owner.getSimulationCycle() != 0) return;
         Objects.requireNonNull(usedNames);
-        if (!projectUnregistered(owner, guild, definitionId))
+        if (!projectUnregistered(owner, guild, definitionId, true))
             throw new IllegalStateException("Original guild seed did not match its reserved unregistered roster: " + definitionId);
         // The native registry may use normalized strings. Retain both forms,
         // and never remove another native reservation on this experimental path.

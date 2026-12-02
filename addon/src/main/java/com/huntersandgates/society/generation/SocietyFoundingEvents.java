@@ -28,7 +28,10 @@ public final class SocietyFoundingEvents {
         var draft = NewWorldSocietyHandoff.consume(server.getWorldPath(LevelResource.ROOT), owner.getId(),
                 !((ServerLevelData) level.getLevelData()).isInitialized());
         if (draft.isEmpty()) return;
-        if (!ModList.get().isLoaded("hunter_society") || !NativeSocietyFoundingBridge.initialize(level, draft.get()))
+        if (!ModList.get().isLoaded("hunter_society") || !NativeSocietyFoundingBridge.initialize(level, draft.get())) {
+            if (draft.get().mode() == SocietyGenerationPlan.Mode.ORIGINAL && OriginalSocietyExperimental.enabled())
+                throw new IllegalStateException("Experimental original creation was rejected; native canon fallback is not allowed.");
             LogUtils.getLogger().warn("Hunters & Gates ignored a society founding request without an empty, fresh native society.");
+        }
     }
 }

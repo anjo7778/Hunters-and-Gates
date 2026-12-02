@@ -126,7 +126,10 @@ public final class GearProfiles {
         new Profile("huntersgates:frostbind_sigil","artifact","B","RARE",null),
         new Profile("huntersgates:winters_grasp","artifact","SSS","LEGENDARY",null),
         new Profile("huntersgates:emberfang_seal","artifact","B","RARE",null),
-        new Profile("huntersgates:dragonfire_signet","artifact","SS","EPIC",null)
+        new Profile("huntersgates:dragonfire_signet","artifact","SS","EPIC",null),
+        new Profile("huntersgates:soul_anchor","artifact","X","MYTHICAL",null),
+        new Profile("huntersgates:monarchs_crown","artifact","GOD","DIVINE",null),
+        new Profile("huntersgates:nullstone_relic","artifact","OMEGA","MYTHICAL",null)
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

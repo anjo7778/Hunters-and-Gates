@@ -539,7 +539,7 @@ def verify_curios_artifacts(result):
                        ("second_ring_charges_after",6),("pendant_charges_after",7),
                        ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900),
                        ("aegis_cooldown_ticks",3600),("back_slots",1),("cloak_charges_after",3),("cloak_cooldown_ticks",1800),
-                       ("catalog_slot_validated_count",24),("catalog_charges_after",7),("catalog_cooldown_ticks",900)):
+                       ("catalog_slot_validated_count",55),("catalog_charges_after",7),("catalog_cooldown_ticks",900)):
         if type(proof.get(field)) is not int or proof[field]!=want:
             raise ValueError("Curios artifact incorrect finite inventory or cooldown: "+field)
     for field in ("native_slot_validation","authenticated_player_command","unequipped_denied",

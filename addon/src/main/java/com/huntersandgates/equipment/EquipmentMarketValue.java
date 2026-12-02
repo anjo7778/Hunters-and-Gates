@@ -14,6 +14,7 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:soul_anchor_focus",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:scouts_beacon_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:pathfinder_standard_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:iron_covenant_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),

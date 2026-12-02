@@ -224,6 +224,8 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/emberfang_seal","huntersgates:emberfang_seal",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:emberfang_seal_focus"),null,4,160,160),
         new Stage("huntersgates:forgeworks/preparation/dragonfire_signet_focus","huntersgates:dragonfire_signet_focus",List.of("huntersgates:mana_crystal_ss","minecraft:fire_charge"),null,6,400,400),
         new Stage("huntersgates:forgeworks/dragonfire_signet","huntersgates:dragonfire_signet",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:dragonfire_signet_focus"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/preparation/soul_anchor_focus","huntersgates:soul_anchor_focus",List.of("huntersgates:mana_crystal_x","minecraft:echo_shard"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/soul_anchor","huntersgates:soul_anchor",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:soul_anchor_focus"),null,6,960,960),
         new Stage("huntersgates:forgeworks/preparation/winterheart_ward_focus","huntersgates:winterheart_ward_focus",List.of("huntersgates:mana_crystal_ss","minecraft:snowball"),null,6,400,400),
         new Stage("huntersgates:forgeworks/winterheart_ward","huntersgates:winterheart_ward",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:winterheart_ward_focus"),null,6,400,400),
         new Stage("huntersgates:forgeworks/corrupted_crystal","huntersgates:corrupted_crystal",List.of("huntersgates:resonant_a_core","huntersgates:dragon_scale_matrix"),null,5,160,160)

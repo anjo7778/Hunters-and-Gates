@@ -31,6 +31,7 @@ public final class CatalogArtifactContent {
         int charges,int cooldown,CatalogArtifactEffects.Effect effect,String detail,String focus,String metal,String crystal,String catalyst)
         implements ArtifactActivation.Spec {
         public String key(){return "catalog_"+family;}
+        public boolean discoveryOnly(){return grade.equals("OMEGA")||grade.equals("GOD");}
         public Item item(){return ITEMS_BY_ID.get(id).get();}
         public int remaining(ItemStack stack){
             if(stack==null||!stack.is(item())||stack.getCount()!=1)return 0;
@@ -106,7 +107,10 @@ public final class CatalogArtifactContent {
         new Definition("frostbind_sigil","frostbind_sigil","Frostbind Sigil","ring","B","RARE",6,1000,new CatalogArtifactEffects.Effect(Mode.TARGET_FREEZE,null,0,0,60),"Raise one visible hostile's native frozen ticks by up to sixty, capped at its native threshold; not a stun.","frostbind_sigil_focus","huntersgates:adamantite_ingot","sololeveling:mana_crystal_b","minecraft:packed_ice"),
         new Definition("winters_grasp","frostbind_sigil","Winter's Grasp","ring","SSS","LEGENDARY",5,1800,new CatalogArtifactEffects.Effect(Mode.TARGET_FREEZE,null,0,0,140),"Raise one visible hostile's native frozen ticks by up to 140, capped at its native threshold; not a stun.","winters_grasp_focus","huntersgates:astralite_ingot","huntersgates:mana_crystal_sss","minecraft:packed_ice"),
         new Definition("emberfang_seal","emberfang_seal","Emberfang Seal","ring","B","RARE",6,1200,new CatalogArtifactEffects.Effect(Mode.TARGET_IGNITE,null,0,0,60),"Ignite one visible fire-susceptible hostile for up to three seconds; never shorten an existing fire duration.","emberfang_seal_focus","huntersgates:adamantite_ingot","sololeveling:mana_crystal_b","minecraft:fire_charge"),
-        new Definition("dragonfire_signet","emberfang_seal","Dragonfire Signet","ring","SS","EPIC",5,2000,new CatalogArtifactEffects.Effect(Mode.TARGET_IGNITE,null,0,0,120),"Ignite one visible fire-susceptible hostile for up to six seconds; never shorten an existing fire duration.","dragonfire_signet_focus","huntersgates:abyssium_ingot","huntersgates:mana_crystal_ss","minecraft:fire_charge")
+        new Definition("dragonfire_signet","emberfang_seal","Dragonfire Signet","ring","SS","EPIC",5,2000,new CatalogArtifactEffects.Effect(Mode.TARGET_IGNITE,null,0,0,120),"Ignite one visible fire-susceptible hostile for up to six seconds; never shorten an existing fire duration.","dragonfire_signet_focus","huntersgates:abyssium_ingot","huntersgates:mana_crystal_ss","minecraft:fire_charge"),
+        new Definition("soul_anchor","soul_anchor","Soul Anchor","necklace","X","MYTHICAL",2,3600,new CatalogArtifactEffects.Effect(Mode.SOUL_WARD,null,300,0,0),"Arm a fifteen-second ward against one otherwise fatal eligible native health-damage hit; consumes a charge when armed. Does not stop bypass-invulnerability damage.","soul_anchor_focus","huntersgates:primordium_ingot","huntersgates:mana_crystal_x","minecraft:echo_shard"),
+        new Definition("monarchs_crown","monarchs_crown","Monarch's Crown","necklace","GOD","DIVINE",3,3600,new CatalogArtifactEffects.Effect(Mode.SUMMON_RALLY,null,0,0,8),"Restore up to eight missing health to each of up to four nearby visible summons owned by your live native power-runtime leases; no new summons, resurrection, Authority or extra lifetime.",null,null,null,null),
+        new Definition("nullstone_relic","nullstone_relic","Nullstone Relic","ring","OMEGA","MYTHICAL",3,2400,new CatalogArtifactEffects.Effect(Mode.DISPEL,null,0,0,2),"Remove up to two reviewed temporary native combat buffs from one aimed visible hostile; no removal of innate powers or Authorities.",null,null,null,null)
     );
     private static final Map<String,Definition> BY_ID=DEFINITIONS.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(Definition::id,d->d));
     private static final Map<String,DeferredHolder<Item,Item>> FOCI=new LinkedHashMap<>();
@@ -115,7 +119,7 @@ public final class CatalogArtifactContent {
         for(var d:DEFINITIONS){
             var rarity=Set.of("C","B","A","S").contains(d.grade())?Rarity.RARE:Rarity.EPIC;
             ITEMS_BY_ID.put(d.id(),ITEMS.register(d.id(),()->new AccessoryItem(d,new Item.Properties().rarity(rarity).stacksTo(1))));
-            FOCI.put(d.focus(),ITEMS.register(d.focus(),()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON))));
+            if(!d.discoveryOnly())FOCI.put(d.focus(),ITEMS.register(d.focus(),()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON))));
         }
     }
     public static List<Definition> all(){return DEFINITIONS;}
@@ -130,7 +134,7 @@ public final class CatalogArtifactContent {
     public static boolean isFocusId(String id){return FOCI.containsKey(id);}
     public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(CatalogArtifactContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
-        if(event.getTabKey().equals(CreativeModeTabs.COMBAT))DEFINITIONS.forEach(d->event.accept(d.item()));
+        if(event.getTabKey().equals(CreativeModeTabs.COMBAT))DEFINITIONS.stream().filter(d->!d.discoveryOnly()).forEach(d->event.accept(d.item()));
         if(ModList.get().isLoaded("slrforge")&&event.getTabKey().equals(CreativeModeTabs.INGREDIENTS))
             FOCI.values().forEach(h->event.accept(h.get()));
     }

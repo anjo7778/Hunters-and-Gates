@@ -25,7 +25,7 @@ public final class CatalogArtifactGameTests {
     private static CatalogArtifactContent.Definition artifact(String id){return CatalogArtifactContent.find(id).orElseThrow();}
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=120)
     public static void allCatalogArtifactsHaveRegisteredItemsExclusiveRecipesAndFiniteCharges(GameTestHelper helper)throws Exception{
-        helper.assertTrue(CatalogArtifactContent.all().size()==52,"All actual accessory types");
+        helper.assertTrue(CatalogArtifactContent.all().size()==55,"All actual accessory types");
         var manager=helper.getLevel().getRecipeManager();
         for(var d:CatalogArtifactContent.all()){
             var stack=new ItemStack(d.item());var p=EquipmentMarketValue.profile(stack).orElseThrow();
@@ -35,8 +35,9 @@ public final class CatalogArtifactGameTests {
             helper.assertTrue(!d.item().isValidRepairItem(stack,new ItemStack(Items.IRON_INGOT)),"No free charge refill");
             var id=ResourceLocation.fromNamespaceAndPath("huntersgates",d.id());
             var fallback=manager.byKey(id);
-            helper.assertTrue(fallback.isPresent()!=manager.byKey(ResourceLocation.fromNamespaceAndPath("huntersgates","forgeworks/"+d.id())).isPresent(),
-                "One exclusive actual manufacturing path");
+            boolean nativeRecipe=manager.byKey(ResourceLocation.fromNamespaceAndPath("huntersgates","forgeworks/"+d.id())).isPresent();
+            if(d.discoveryOnly())helper.assertTrue(fallback.isEmpty()&&!nativeRecipe&&p.discoveryOnly()&&!p.unique(),"Discovery-only exceptional accessory has no recipe");
+            else helper.assertTrue(fallback.isPresent()!=nativeRecipe,"One exclusive actual manufacturing path");
             if(fallback.isPresent()){
                 var recipe=(CraftingRecipe)fallback.orElseThrow().value();
                 var metal=NativeTwoSlotRecipeChecks.stack(helper,d.metal());

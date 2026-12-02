@@ -45,6 +45,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.bestiary.NativeMonsterMaterialDrops.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.equipment.NativeAegisDiscovery.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.equipment.SoulAnchorWard.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.ArtifactCommands.class);

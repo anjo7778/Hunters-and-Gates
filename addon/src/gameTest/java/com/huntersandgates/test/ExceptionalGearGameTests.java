@@ -38,7 +38,7 @@ public final class ExceptionalGearGameTests{
 
     @GameTest(template="empty",batch="equipment_content",timeoutTicks=60)
     public static void everyTreasureEntryIsRegisteredTradeableAndDiscoveryOnly(GameTestHelper helper){
-        helper.assertTrue(ExceptionalTreasureRules.table().size()==25,"Ten gear and fifteen runestone entries");
+        helper.assertTrue(ExceptionalTreasureRules.table().size()==27,"Ten gear, fifteen runestones and two exceptional artifacts");
         for(var entry:ExceptionalTreasureRules.table()){
             var id=ResourceLocation.parse(entry.id());
             helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id),"Actual registered treasure");

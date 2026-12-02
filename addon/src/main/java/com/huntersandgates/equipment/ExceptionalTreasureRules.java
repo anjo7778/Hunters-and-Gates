@@ -2,11 +2,12 @@ package com.huntersandgates.equipment;
 
 import java.util.*;
 
-/** Stable version-one discovery table; preserve its order and weights for saved receipts. */
+/** Versioned discovery tables; preserve the original order, weights and empty results for old receipts. */
 public final class ExceptionalTreasureRules {
     public static final int BASIS=10_000;
     public record Entry(String id,String grade,String kind,int weight){}
-    private static final List<Entry> TABLE=List.of(
+    public static final int CURRENT_VERSION=2;
+    private static final List<Entry> TABLE_V1=List.of(
         new Entry("huntersgates:sovereign_blade","OMEGA","gear",80),
         new Entry("huntersgates:origin_edge","GOD","gear",10),
         new Entry("huntersgates:celestial_guard_helmet","OMEGA","gear",80),
@@ -33,11 +34,19 @@ public final class ExceptionalTreasureRules {
         new Entry("huntersgates:skill_runestone_stasis_field_omega","OMEGA","skill_runestone",50),
         new Entry("huntersgates:skill_runestone_stasis_field_god","GOD","skill_runestone",10)
     );
-    public static List<Entry> table(){return TABLE;}
-    public static String outcome(int roll){
+    private static final List<Entry> TABLE_V2=java.util.stream.Stream.concat(TABLE_V1.stream(),List.of(
+        new Entry("huntersgates:monarchs_crown","GOD","artifact",10),
+        new Entry("huntersgates:nullstone_relic","OMEGA","artifact",50)
+    ).stream()).toList();
+    public static List<Entry> table(int version){
+        return switch(version){case 1->TABLE_V1;case 2->TABLE_V2;default->throw new IllegalArgumentException("Unknown treasure table version");};
+    }
+    public static List<Entry> table(){return table(CURRENT_VERSION);}
+    public static String outcome(int roll){return outcome(CURRENT_VERSION,roll);}
+    public static String outcome(int version,int roll){
         if(roll<0||roll>=BASIS)throw new IllegalArgumentException("Invalid treasure roll");
         int cumulative=0;
-        for(var entry:TABLE){cumulative+=entry.weight();if(roll<cumulative)return entry.id();}
+        for(var entry:table(version)){cumulative+=entry.weight();if(roll<cumulative)return entry.id();}
         return "";
     }
     private static long mix(long n){

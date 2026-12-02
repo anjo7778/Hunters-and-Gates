@@ -8440,6 +8440,143 @@
         "mana": 400,
         "time_ticks": 400
       }
+    },
+    {
+      "id": "huntersgates:soul_anchor",
+      "kind": "artifact",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "catalog_soul_ward",
+          "family": "soul_anchor",
+          "description": "Arm a fifteen-second ward against one otherwise fatal eligible native health-damage hit; consumes a charge when armed. Does not stop bypass-invulnerability damage.",
+          "status": null,
+          "duration_ticks": 300,
+          "amplifier": 0,
+          "amount": 0,
+          "charges": 2,
+          "cooldown_ticks": 3600,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/soul_anchor",
+        "fallback": "huntersgates:soul_anchor",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 3840,
+        "time_ticks": 3840,
+        "ingredients": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:mana_crystal_x",
+          "minecraft:echo_shard"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:soul_anchor_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "minecraft:echo_shard"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/soul_anchor_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:soul_anchor_focus",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/soul_anchor_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:echo_shard"
+        ],
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      }
+    },
+    {
+      "id": "huntersgates:monarchs_crown",
+      "kind": "artifact",
+      "grade": "GOD",
+      "rarity": "DIVINE",
+      "status": "prototype_registered",
+      "acquisition": "native_god_boss_room_exceptional_treasure_pending_verification",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "catalog_summon_rally",
+          "family": "monarchs_crown",
+          "description": "Restore up to eight missing health to each of up to four nearby visible summons owned by your live native power-runtime leases; no new summons, resurrection, Authority or extra lifetime.",
+          "status": null,
+          "duration_ticks": 0,
+          "amplifier": 0,
+          "amount": 8,
+          "charges": 3,
+          "cooldown_ticks": 3600,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "discovery_only": true
+    },
+    {
+      "id": "huntersgates:nullstone_relic",
+      "kind": "artifact",
+      "grade": "OMEGA",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "acquisition": "native_god_boss_room_exceptional_treasure_pending_verification",
+      "curios_slot": "ring",
+      "effects": [
+        {
+          "type": "catalog_dispel",
+          "family": "nullstone_relic",
+          "description": "Remove up to two reviewed temporary native combat buffs from one aimed visible hostile; no removal of innate powers or Authorities.",
+          "status": null,
+          "duration_ticks": 0,
+          "amplifier": 0,
+          "amount": 2,
+          "charges": 3,
+          "cooldown_ticks": 2400,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "discovery_only": true
     }
   ],
   "worldgen_enabled": false,
@@ -11325,6 +11462,31 @@
         "tier": 6,
         "mana": 400,
         "time_ticks": 400
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/soul_anchor_focus",
+        "output": "huntersgates:soul_anchor_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:echo_shard"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/soul_anchor",
+        "output": "huntersgates:soul_anchor",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:soul_anchor_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
       }
     ],
     "routes": [
@@ -13411,6 +13573,26 @@
           "huntersgates:forgeworks/mana_crystal_ss",
           "huntersgates:forgeworks/preparation/dragonfire_signet_focus",
           "huntersgates:forgeworks/dragonfire_signet"
+        ]
+      },
+      {
+        "output": "huntersgates:soul_anchor",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/soul_anchor",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "minecraft:echo_shard"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/soul_anchor_focus",
+          "huntersgates:forgeworks/soul_anchor"
         ]
       }
     ],
@@ -17512,7 +17694,7 @@
   },
   "exceptional_treasure_contract": {
     "status": "native_god_boss_room_candidate_pending_live_verification",
-    "schema": 1,
+    "schema": 2,
     "dungeon": "slrdungeons:the_absolute_being",
     "room": "slrdungeons:the_absolute_being_lair",
     "native_threat": 9,
@@ -17674,13 +17856,27 @@
         "grade": "GOD",
         "kind": "skill_runestone",
         "weight": 10
+      },
+      {
+        "id": "huntersgates:monarchs_crown",
+        "grade": "GOD",
+        "kind": "artifact",
+        "weight": 10
+      },
+      {
+        "id": "huntersgates:nullstone_relic",
+        "grade": "OMEGA",
+        "kind": "artifact",
+        "weight": 50
       }
-    ]
+    ],
+    "legacy_table_version": 1,
+    "artifact_count": 2
   },
   "catalog_artifact_contract": {
     "status": "registered_native_effect_candidates_pending_verification",
-    "count": 52,
-    "distinct_effect_families": 26,
+    "count": 55,
+    "distinct_effect_families": 29,
     "slots_reused": [
       "ring",
       "necklace",
@@ -18676,7 +18872,68 @@
         "crystal": "huntersgates:mana_crystal_ss",
         "catalyst": "minecraft:fire_charge",
         "tier": 6
+      },
+      {
+        "id": "huntersgates:soul_anchor",
+        "focus": "huntersgates:soul_anchor_focus",
+        "family": "soul_anchor",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "slot": "necklace",
+        "mode": "SOUL_WARD",
+        "status": null,
+        "ticks": 300,
+        "amplifier": 0,
+        "amount": 0,
+        "charges": 2,
+        "cooldown": 3600,
+        "metal": "huntersgates:primordium_ingot",
+        "crystal": "huntersgates:mana_crystal_x",
+        "catalyst": "minecraft:echo_shard",
+        "tier": 6
+      },
+      {
+        "id": "huntersgates:monarchs_crown",
+        "focus": null,
+        "family": "monarchs_crown",
+        "grade": "GOD",
+        "rarity": "DIVINE",
+        "slot": "necklace",
+        "mode": "SUMMON_RALLY",
+        "status": null,
+        "ticks": 0,
+        "amplifier": 0,
+        "amount": 8,
+        "charges": 3,
+        "cooldown": 3600,
+        "metal": null,
+        "crystal": null,
+        "catalyst": null,
+        "tier": null,
+        "discovery_only": true
+      },
+      {
+        "id": "huntersgates:nullstone_relic",
+        "focus": null,
+        "family": "nullstone_relic",
+        "grade": "OMEGA",
+        "rarity": "MYTHICAL",
+        "slot": "ring",
+        "mode": "DISPEL",
+        "status": null,
+        "ticks": 0,
+        "amplifier": 0,
+        "amount": 2,
+        "charges": 3,
+        "cooldown": 2400,
+        "metal": null,
+        "crystal": null,
+        "catalyst": null,
+        "tier": null,
+        "discovery_only": true
       }
-    ]
+    ],
+    "manufacturable_count": 53,
+    "discovery_only_count": 2
   }
 }

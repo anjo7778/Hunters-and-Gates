@@ -20,7 +20,7 @@ import net.solocraft.entity.DatapackGateEntity;
 
 /** Finite native artifact effects. Read-only preparation never spends charges or creates entities. */
 public final class CatalogArtifactEffects {
-    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE, ALLY_HEAL, ALLY_CLEANSE, ALLY_STATUS, TARGET_FREEZE, TARGET_IGNITE }
+    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE, ALLY_HEAL, ALLY_CLEANSE, ALLY_STATUS, TARGET_FREEZE, TARGET_IGNITE, SOUL_WARD, SUMMON_RALLY, DISPEL }
     public record Effect(Mode mode,Holder<MobEffect> status,int ticks,int amplifier,double amount){
         public Effect{
             if(mode==null||!Double.isFinite(amount)||amount<0||amount>1200||ticks<0||ticks>1200||amplifier<0||amplifier>2)
@@ -40,6 +40,9 @@ public final class CatalogArtifactEffects {
                 case ALLY_CLEANSE -> ticks==0&&amplifier==0&&amount>=1&&amount<=3&&amount==Math.floor(amount);
                 case THAW,FIRE_REDUCE -> ticks==0&&amplifier==0&&amount>=1&&amount<=400&&amount==Math.floor(amount);
                 case AIR_RESTORE -> ticks==0&&amplifier==0&&amount>=1&&amount<=300&&amount==Math.floor(amount);
+                case SOUL_WARD -> ticks>=20&&ticks<=300&&amplifier==0&&amount==0;
+                case SUMMON_RALLY -> ticks==0&&amplifier==0&&amount>0&&amount<=8;
+                case DISPEL -> ticks==0&&amplifier==0&&amount>=1&&amount<=2&&amount==Math.floor(amount);
             };
             if(!valid)throw new IllegalArgumentException("Invalid effect magnitude for "+mode);
         }
@@ -68,6 +71,9 @@ public final class CatalogArtifactEffects {
             case ALLY_HEAL,ALLY_CLEANSE -> nearestAfflictedAlly(player,e.mode()).isPresent();
             case ALLY_STATUS -> nearestUnbuffedAlly(player,e).isPresent();
             case TARGET_FREEZE,TARGET_IGNITE -> elementalTarget(player,e)!=null;
+            case SOUL_WARD -> SoulAnchorWard.canArm(player);
+            case SUMMON_RALLY -> !woundedSummons(player).isEmpty();
+            case DISPEL -> dispelTarget(player)!=null;
         };
     }
     public static boolean apply(ServerPlayer player,Effect e){
@@ -169,12 +175,62 @@ public final class CatalogArtifactEffects {
                 foe.setRemainingFireTicks((int)e.amount());
                 yield foe.getRemainingFireTicks()>before;
             }
+            case SOUL_WARD -> SoulAnchorWard.arm(player,e.ticks());
+            case SUMMON_RALLY -> {
+                boolean changed=false;
+                for(var summon:woundedSummons(player)){
+                    if(!eligible(player)||!com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(player).contains(summon)
+                        ||!validAlly(player,summon))continue;
+                    float before=summon.getHealth();
+                    float missing=summon.getMaxHealth()-before;
+                    if(!Float.isFinite(missing)||missing<=0)continue;
+                    summon.heal((float)Math.min(e.amount(),missing));
+                    changed|=summon.getHealth()>before;
+                }
+                yield changed;
+            }
+            case DISPEL -> {
+                var foe=dispelTarget(player);
+                if(foe==null)yield false;
+                int removed=0;
+                for(var effect:dispellable(foe)){
+                    if(removed>=(int)e.amount()||!eligible(player)||!validHostile(player,foe))break;
+                    var current=foe.getEffect(effect.getEffect());
+                    if(current==effect&&foe.removeEffect(effect.getEffect()))removed++;
+                }
+                yield removed>0;
+            }
         };
+    }
+    private static boolean validHostile(ServerPlayer player,LivingEntity foe){
+        return foe!=null&&foe.isAlive()&&!foe.isRemoved()&&foe.level()==player.level()
+            &&foe.distanceToSqr(player)<=64&&NativeHunterAccess.isValidTarget(player,foe)
+            &&!PowerTargets.ally(player,foe)&&!com.huntersandgates.tournament.TournamentService.protectedEntity(foe)
+            &&PowerCombat.hasLoadedLineOfSight(player,foe);
+    }
+    private static java.util.List<LivingEntity> woundedSummons(ServerPlayer player){
+        return com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(player).stream()
+            .filter(s->validAlly(player,s)&&Float.isFinite(s.getHealth())&&Float.isFinite(s.getMaxHealth())&&s.getHealth()<s.getMaxHealth())
+            .sorted(Comparator.comparingDouble((LivingEntity s)->s.distanceToSqr(player)).thenComparing(LivingEntity::getUUID))
+            .limit(4).toList();
+    }
+    /** Only reviewed finite vanilla combat buffs. No arbitrary innate, persistent or custom power state. */
+    private static java.util.List<MobEffectInstance> dispellable(LivingEntity foe){
+        var allowed=java.util.Set.of(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,
+            net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,
+            net.minecraft.world.effect.MobEffects.REGENERATION,net.minecraft.world.effect.MobEffects.ABSORPTION);
+        return foe.getActiveEffects().stream().filter(e->allowed.contains(e.getEffect())&&e.getDuration()>0&&e.getDuration()<=1200)
+            .sorted(Comparator.comparingInt(MobEffectInstance::getDuration).reversed()
+                .thenComparing(e->net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(e.getEffect().value()).toString()))
+            .toList();
+    }
+    private static LivingEntity dispelTarget(ServerPlayer player){
+        var foe=PowerTargets.aimed(player,8);
+        return validHostile(player,foe)&&!dispellable(foe).isEmpty()?foe:null;
     }
     private static LivingEntity elementalTarget(ServerPlayer player,Effect e){
         var foe=PowerTargets.aimed(player,8);
-        if(foe==null||PowerTargets.ally(player,foe)
-            ||com.huntersandgates.tournament.TournamentService.protectedEntity(foe))return null;
+        if(!validHostile(player,foe))return null;
         return switch(e.mode()){
             case TARGET_FREEZE -> foe.canFreeze()&&foe.getTicksFrozen()<foe.getTicksRequiredToFreeze()?foe:null;
             case TARGET_IGNITE -> !foe.fireImmune()&&!foe.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)

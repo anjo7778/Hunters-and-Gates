@@ -68,6 +68,7 @@ public final class PrivateAirService {
         if(!offer.available())return fail(offer.message());
         if(offer.aircraft()!=aircraftId||offer.fare()>maximumFare)return fail("The available aircraft or fare changed. Refresh the departure list.");
         var state=TransportService.state(player.server);Actor actor=new Actor(ActorKind.PLAYER,player.getUUID());
+        if(!TravelBorder.permits(player,state,state.route(offer.route())))return fail(TravelBorder.denial());
         if(state.routes().size()>=TransportState.MAX_ROUTES)return fail("The bounded departure registry is full.");
         UUID ticket=UUID.randomUUID();var source=state.route(offer.route());
         var route=new Route(PREFIX+aircraftId+"/"+ticket,origin,destination,Mode.FLIGHT,source.country(),source.distance(),

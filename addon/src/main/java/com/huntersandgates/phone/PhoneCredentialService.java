@@ -153,7 +153,7 @@ public final class PhoneCredentialService {
                 var stack=inventory.getItem(i);
                 if(!stack.is(credential))continue;
                 var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
-                if(tag.hasUUID("holder")&&viewer.getUUID().equals(tag.getUUID("holder"))
+                if(tag.getInt("credential_schema")==1&&tag.hasUUID("holder")&&viewer.getUUID().equals(tag.getUUID("holder"))
                         &&current.target().equals(tag.getString("credential_target"))){already=true;break;}
             }
             if(already)message="You already carry this credential.";
@@ -165,6 +165,22 @@ public final class PhoneCredentialService {
             }
         }
         return new PhoneNetwork.CredentialReply(request.token(),snapshot(viewer,false,message));
+    }
+    /** Current physical passport must belong to this active native citizen and current nationality. */
+    public static boolean carriesPassport(ServerPlayer viewer){
+        CountryServer.requireThread(viewer.server);
+        var saved=CountryServer.data(viewer.server);
+        if(!saved.healthy())return false;
+        var c=saved.state().citizen(viewer.getUUID());
+        if(c==null||c.nationality()>=saved.state().countries().size())return false;
+        for(int i=0;i<viewer.getInventory().getContainerSize();i++){
+            var stack=viewer.getInventory().getItem(i);
+            if(!stack.is(PhoneItems.PASSPORT.get()))continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.getInt("credential_schema")==1&&tag.hasUUID("holder")
+                    &&PhoneCredentials.passportMatches(viewer.getUUID(),tag.getUUID("holder"),c.active(),c.player(),c.nationality(),tag.getString("credential_target")))return true;
+        }
+        return false;
     }
     /** A card is only a linked identity check; actual native wallet and merchant rules still authorize each debit. */
     static boolean carriesBankCard(ServerPlayer viewer){

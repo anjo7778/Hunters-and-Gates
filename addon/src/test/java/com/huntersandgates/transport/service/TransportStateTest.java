@@ -9,6 +9,17 @@ final class TransportStateTest {
     private static final Actor ACTOR=new Actor(ActorKind.CIVILIAN,UUID.fromString("00000000-0000-0000-0000-000000000001"));
     private static Route route(String id,String from,String to,long price,long duration){return new Route(id,from,to,Mode.BUS,0,100,price,duration,1,ServiceStatus.READY,"verified",List.of("cell/0/0"));}
     private static TransportState state(){var s=new TransportState();s.register(route("a","home","station",5,2));s.register(route("b","station","work",7,3));return s;}
+    @Test void domesticAndInternationalPassportPolicyAreIndependent(){
+        var s=new TransportState();
+        assertFalse(s.passportChecks());s.configurePassportChecks(true);assertTrue(s.passportChecks());
+        s.configure(Options.defaults());assertTrue(s.passportChecks());
+        assertTrue(TransportState.borderAdmission(false,true,0,0,false));
+        assertFalse(TransportState.borderAdmission(false,true,0,1,true));
+        assertFalse(TransportState.borderAdmission(true,true,0,1,false));
+        assertTrue(TransportState.borderAdmission(true,true,0,1,true));
+        assertTrue(TransportState.borderAdmission(true,false,0,1,false));
+        assertFalse(TransportState.borderAdmission(true,false,-1,1,true));
+    }
     @Test void multiLegFareEscrowIsConservedAcrossArrivalAndCancellation(){
         var s=state();var trip=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a"),s.route("b")),0,"");
         assertEquals(12,trip.paid());s.advanceOffscreen(trip.id(),2);assertEquals(Status.TRANSFER,s.trip(trip.id()).status());

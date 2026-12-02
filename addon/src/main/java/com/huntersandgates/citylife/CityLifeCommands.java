@@ -59,7 +59,19 @@ public final class CityLifeCommands {
         freight.then(Commands.literal("send").then(facility().then(Commands.argument("destination",StringArgumentType.string()).then(Commands.argument("recipient",UuidArgument.uuid()).then(fare)))));
         root.then(freight);
         root.then(Commands.literal("density").then(Commands.argument("count",IntegerArgumentType.integer(0,64)).executes(ctx->{var player=ctx.getSource().getPlayerOrException();if(!CountryServer.canEdit(player)){ctx.getSource().sendFailure(Component.literal("Only this world's owner can set civilian density."));return 0;}var state=CityLifeService.state(player.server);if(state==null)return 0;state.density(IntegerArgumentType.getInteger(ctx,"count"));SocietyServices.changed(player.server);ctx.getSource().sendSuccess(()->Component.literal("Civilian physical density: "+state.density()),false);return 1;})));
+        root.then(Commands.literal("passports").executes(ctx->passportPolicy(ctx.getSource(),null))
+                .then(Commands.argument("enabled",BoolArgumentType.bool()).executes(ctx->passportPolicy(ctx.getSource(),BoolArgumentType.getBool(ctx,"enabled")))));
         event.getDispatcher().register(root);
+    }
+    private static int passportPolicy(CommandSourceStack source,Boolean enabled)throws com.mojang.brigadier.exceptions.CommandSyntaxException{
+        var player=source.getPlayerOrException();var state=com.huntersandgates.transport.service.TransportService.state(player.server);
+        if(state==null)return 0;
+        if(enabled!=null){
+            if(!CountryServer.canEdit(player)){source.sendFailure(Component.literal("Only the world owner may change passport policy."));return 0;}
+            state.configurePassportChecks(enabled);SocietyServices.changed(player.server);
+        }
+        source.sendSuccess(()->Component.literal("International public passenger passport checks: "+(state.passportChecks()?"enabled":"disabled")),false);
+        return 1;
     }
     private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack,String> facility(){return Commands.argument("facility",StringArgumentType.string()).suggests((ctx,b)->{var state=CityLifeService.state(ctx.getSource().getServer());return SharedSuggestionProvider.suggest(state==null?java.util.List.<String>of():state.properties().stream().map(p->quote(p.id())).toList(),b);});}
     private static String id(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx){return StringArgumentType.getString(ctx,"facility");}

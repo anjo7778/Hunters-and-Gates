@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityDisasterService;
+import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
@@ -27,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 /** Does not dispatch fabricated responders, publish arbitrary incidents, move vehicles or grant credentials. */
 final class PhoneSafetyService {
@@ -96,6 +98,15 @@ final class PhoneSafetyService {
                     if(recovery!=null)evidence.add(recovery);
                 }
             }
+        }
+        // Commissioned native terminals already implement property guest/key management, dealership
+        // purchases and professional services. Open only a currently accessible real terminal.
+        if(authorize&&player.level().dimension().equals(Level.OVERWORLD)){
+            plan.facilities().stream().filter(f->nearTerminal(player,services,f.id()))
+                    .sorted(Comparator.comparingDouble((com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility f)->
+                            player.distanceToSqr(Vec3.atCenterOf(f.terminal()))).thenComparing(f->f.id()))
+                    .limit(4).map(f->terminalEvidence(player,services,f.id()))
+                    .filter(java.util.Objects::nonNull).forEach(evidence::add);
         }
         var vehicles=new ArrayList<PhoneSafety.Evidence>();
         for(var v:services.transport().vehicles()){
@@ -185,6 +196,24 @@ final class PhoneSafetyService {
         return evidence(v.id().toString(),identity,PhoneSafety.Kind.VEHICLE,v.model(),
                 (own?"Owner":"Current renter")+" · "+v.status()+" · "+(v.locked()?"Locked":"Unlocked")+" · "+location,action);
     }
+    private static boolean nearTerminal(ServerPlayer player,SocietyServicesState services,String id){
+        if(!player.level().dimension().equals(Level.OVERWORLD))return false;
+        var level=player.serverLevel();
+        var facility=InfrastructureServer.facility(level,id).orElse(null);
+        if(facility==null||!InfrastructureServer.isReady(level,id)||!level.hasChunkAt(facility.terminal())
+                ||!level.getBlockState(facility.terminal()).is(Blocks.LECTERN)
+                ||player.blockPosition().distSqr(facility.terminal())>24*24)return false;
+        var property=services.cityLife().property(id);
+        return property!=null&&property.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));
+    }
+    private static PhoneSafety.Evidence terminalEvidence(ServerPlayer player,SocietyServicesState services,String id){
+        if(!nearTerminal(player,services,id))return null;
+        var f=InfrastructureServer.facility(player.serverLevel(),id).orElseThrow();
+        var p=services.cityLife().property(id);
+        return evidence(id,"terminal:"+p.version(),PhoneSafety.Kind.TERMINAL,
+                "Local terminal · "+f.kind().label(),f.address()+" · Open the original native facility controls. Purchases and access still follow native rules.",
+                PhoneSafety.Action.OPEN_TERMINAL);
+    }
     private static boolean tracks(ServerPlayer player,TransportState.Vehicle vehicle){
         return PhoneSafety.explicitVehicleTracking(player.getUUID(),vehicle.owner().id(),
                 vehicle.owner().kind()==TransportState.ActorKind.PLAYER,vehicle.renter(),vehicle.rentalUntil(),CityLifeService.cycle(player.server));
@@ -219,6 +248,8 @@ final class PhoneSafetyService {
             else if(expected.row().kind()==PhoneSafety.Kind.VEHICLE){
                 var v=services.transport().vehicle(UUID.fromString(expected.target()));
                 if(v!=null)current=vehicleEvidence(player,v);
+            }else if(expected.row().kind()==PhoneSafety.Kind.TERMINAL){
+                current=terminalEvidence(player,services,expected.target());
             }else if(expected.row().kind()==PhoneSafety.Kind.RECOVERY&&request.action()==PhoneSafety.Action.RECOVER){
                 int separator=expected.target().indexOf('|');
                 if(separator>0){
@@ -230,6 +261,11 @@ final class PhoneSafetyService {
         String message;
         if(!lease.permits(player.getUUID(),request.token(),player.server.overworld().getGameTime(),request.index(),request.action(),current))
             message="Safety observation or authorization changed. Reopen the phone.";
+        else if(request.action()==PhoneSafety.Action.OPEN_TERMINAL){
+            // Native network rechecks its own facility and range; no crafted terminal requests.
+            CityTerminalNetwork.open(player,expected.target());
+            message="Opened the native facility terminal.";
+        }
         else if(request.action()==PhoneSafety.Action.REPORT_FIRE){
             var pos=BlockPos.of(Long.parseLong(expected.target()));
             CityDisasterService.observedFire(player.serverLevel(),pos);

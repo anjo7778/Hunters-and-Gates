@@ -40,20 +40,32 @@ final class PhoneScreen extends Screen {
     private Tab tab = Tab.INBOX;
     private int page, scroll;
     private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages;
-    private int left, top, frameWidth, frameHeight;
+    private int left, top, frameWidth, frameHeight, contentTop, contentBottom;
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); }
     @Override protected void init() {
-        frameWidth = Math.max(1, Math.min(290, width - 12));
+        up=null;down=null;
+        frameWidth = Math.max(1, Math.min(310, width - 12));
         frameHeight = Math.max(1, Math.min(260, height - 12));
         left = (width - frameWidth) / 2; top = (height - frameHeight) / 2;
-        int columns = 4, tw = Math.max(1, (frameWidth - 16 - 4 * (columns - 1)) / columns);
+        int columns=frameWidth>=238?6:4;
+        int tabHeight=frameHeight<190?16:20,tabStep=tabHeight+2;
+        int tw=Math.max(1,(frameWidth-16-3*(columns-1))/columns);
+        int rows=(Tab.values().length+columns-1)/columns;
+        contentTop=top+26+rows*tabStep+3;
+        contentBottom=top+frameHeight-54;
+        // An extremely small GUI cannot safely display prices and controls. Never expose overlapping actions.
+        if(contentBottom-contentTop<10){
+            addRenderableWidget(Button.builder(Component.literal("Close"),b->onClose())
+                    .bounds(left+8,top+frameHeight-24,Math.max(1,frameWidth-16),20).build());
+            return;
+        }
         for (var value : Tab.values()) {
             addRenderableWidget(Button.builder(Component.literal(switch (value) {
                 case NEWS -> "News"; case INBOX -> "Inbox"; case CONTACTS -> "People";
                 case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank"; case MARKET -> "Market"; case MAP -> "Map"; case ESTATE -> "Homes"; case IDENTITY -> "ID"; case SAFETY -> "Safety"; case TRAVEL -> "Travel";
             }), ignored -> { tab = value; page = 0; scroll = 0; update(); })
-                    .bounds(left + 8 + (value.ordinal() % columns) * (tw + 4), top + 26 + (value.ordinal() / columns) * 22, tw, 20).build());
+                    .bounds(left + 8 + (value.ordinal() % columns) * (tw + 3), top + 26 + (value.ordinal() / columns) * tabStep, tw, tabHeight).build());
         }
         int w = Math.max(1, (frameWidth - 24) / 3), y = top + frameHeight - 27;
         previous = addRenderableWidget(Button.builder(Component.literal("Previous"), ignored -> { page--; scroll=0; update(); })
@@ -63,9 +75,9 @@ final class PhoneScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Close"), ignored -> onClose())
                 .bounds(left + 16 + 2 * w, y, w, 20).build());
         up = addRenderableWidget(Button.builder(Component.literal("^"), ignored -> move(-1))
-                .bounds(left + frameWidth - 23, top + 97, 16, 16).build());
+                .bounds(left + frameWidth - 23, contentTop, 16, Math.max(8,Math.min(16,(contentBottom-contentTop)/2))).build());
         down = addRenderableWidget(Button.builder(Component.literal("v"), ignored -> move(1))
-                .bounds(left + frameWidth - 23, top + 115, 16, 16).build());
+                .bounds(left + frameWidth - 23, contentTop+Math.max(8,Math.min(16,(contentBottom-contentTop)/2)), 16, Math.max(8,Math.min(16,(contentBottom-contentTop)/2))).build());
         int bankW=Math.max(1,(frameWidth-24)/2);
         collect = addRenderableWidget(Button.builder(Component.literal("Collect proceeds"), ignored -> collect())
                 .bounds(left+8,top+frameHeight-51,bankW,20).build());
@@ -223,12 +235,13 @@ final class PhoneScreen extends Screen {
             case TRAVEL -> travel.rows().size();
         };
     }
-    private int capacity() { return Math.max(1, (frameHeight - 159) / 10); }
+    private int capacity() { return Math.max(1,(contentBottom-contentTop)/10); }
     private void move(int amount) {
         scroll = Math.max(0, Math.min(scroll + amount, Math.max(0, lines.size() - capacity())));
         up.active = scroll > 0; down.active = scroll + capacity() < lines.size();
     }
     private void update() {
+        if(up==null)return;
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
@@ -255,7 +268,7 @@ final class PhoneScreen extends Screen {
         safetyAction.visible=tab==Tab.SAFETY;
         var safetyOffer=safetyAction.visible&&count()>0?safety.rows().get(page).action():PhoneSafety.Action.NONE;
         safetyAction.setMessage(Component.literal(switch(safetyOffer){
-            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case NONE->"No action";
+            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case NONE->"No action";
         }));
         safetyAction.active=safetyAction.visible&&safetyOffer!=PhoneSafety.Action.NONE&&safety.token()!=null
                 &&!safetyPending&&!travelPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;
@@ -365,7 +378,7 @@ final class PhoneScreen extends Screen {
                 add(content, site.countryName(), 0xff77d9e9);
                 add(content, "Overworld X " + site.x() + " · Z " + site.z(), 0xffa8bdd5);
                 add(content, "Saved city site; physical development is not confirmed.", 0xffd2deed);
-                add(content, "Open map for live straight-line direction. Roads and tickets require modern transport integration.", 0xffafbed0);
+                add(content, "Open map for straight-line direction; use Travel for native road GPS and tickets.", 0xffafbed0);
             }
             case ESTATE -> {
                 var r=estate.rows().get(page);
@@ -407,7 +420,7 @@ final class PhoneScreen extends Screen {
         for (var line : font.split(Component.literal(text), Math.max(1, frameWidth - 40))) out.add(new Line(line, color));
     }
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (mouseX >= left && mouseX < left + frameWidth && mouseY >= top + 90 && mouseY < top + frameHeight - 52 && scrollY != 0) {
+        if (mouseX >= left && mouseX < left + frameWidth && up!=null&&mouseY >= contentTop && mouseY < contentBottom && scrollY != 0) {
             move(scrollY > 0 ? -1 : 1); return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
@@ -417,7 +430,11 @@ final class PhoneScreen extends Screen {
         g.fill(left, top, left + frameWidth, top + frameHeight, 0xff0b1524);
         g.fill(left + 2, top + 2, left + frameWidth - 2, top + 23, 0xff18364d);
         g.drawString(font, "H&G  /  SMARTPHONE", left + 8, top + 8, 0xffdceeff, false);
-        int y = top + 98;
+        if(up==null){
+            g.drawString(font,font.plainSubstrByWidth("GUI too small. Lower GUI scale.",Math.max(1,frameWidth-16)),left+8,top+27,0xffffca85,false);
+            return;
+        }
+        int y=contentTop;
         for (int i = scroll; i < Math.min(lines.size(), scroll + capacity()); i++) {
             var line = lines.get(i);
             g.drawString(font, line.value(), left + 8, y, line.color(), false); y += 10;

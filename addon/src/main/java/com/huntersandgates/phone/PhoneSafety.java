@@ -8,15 +8,16 @@ import java.util.UUID;
 public final class PhoneSafety {
     public static final int MAX_ROWS=48,MAX_TITLE=96,MAX_DETAIL=240;
     public static final long LEASE_TICKS=1200;
-    public enum Kind { EMERGENCY_CONTACT, INCIDENT, FIRE_REPORT, VEHICLE, RECOVERY }
-    public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER }
+    public enum Kind { EMERGENCY_CONTACT, INCIDENT, FIRE_REPORT, VEHICLE, RECOVERY, TERMINAL }
+    public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER, OPEN_TERMINAL }
     public record Row(Kind kind,String title,String detail,Action action){
         public Row {
             Objects.requireNonNull(kind);Objects.requireNonNull(action);
             text(title,MAX_TITLE);text(detail,MAX_DETAIL);
             if(action==Action.REPORT_FIRE&&kind!=Kind.FIRE_REPORT
                     ||(action==Action.LOCK||action==Action.UNLOCK)&&kind!=Kind.VEHICLE
-                    ||action==Action.RECOVER&&kind!=Kind.RECOVERY)
+                    ||action==Action.RECOVER&&kind!=Kind.RECOVERY
+                    ||action==Action.OPEN_TERMINAL&&kind!=Kind.TERMINAL)
                 throw new IllegalArgumentException("Invalid safety action");
         }
     }

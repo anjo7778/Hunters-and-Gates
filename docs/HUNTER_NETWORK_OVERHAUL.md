@@ -780,3 +780,67 @@ alpha.6 source version is retained for this development candidate
 only; a fresh coordinated version is required before publication.
 Both parent histories are retained. Full combined build, native,
 rendered, city and compatibility verification is mandatory.
+
+## Revision 18 checkpoint — active native responder withdrawal
+
+Inspect the user's previously uploaded exact pinned dependency
+SLHS-1.0.11.jar: SHA-256
+f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd
+matches pack.lock.json. JDK 21 javap confirmed the actual native
+GateBreakResponseManager releaseResponders method, historical roster,
+responderHealthRatio and resolveIncident contracts, the 240-tick
+native resolution linger, and HunterPresenceManager.clearProfile,
+canMaterialize and isAmbientEligible. No donor bytecode is copied
+into this repository. The native release method applies only after
+clearance, so active withdrawal is a separate extension using the
+actual presence owner and native settlement.
+
+The integrated owner can confirm Recall team. The server freezes
+only currently loaded, living, historically recorded response
+identities, checking native profile, matching incident tags and
+actual presence. On a native callback, revalidate each identity,
+retain its exact measured native health ratio in the original
+profile's additive NBT field, stop its combat target and release
+the body through the actual HunterPresenceManager.clearProfile.
+Remove only active membership; historical participation is retained.
+No kill, injury, reward or clearance is fabricated by recall.
+Unloaded or unverified profiles are not withdrawn. Automatic native
+replacement teams remain possible.
+
+Held Hunters remain reserved for debrief, not new assignments or
+physical rematerialization. The native profile save/load extension
+persists the hold; invalid markers remain quarantined and unavailable.
+Reconstruct only held historical participants proved by the persistent
+ecology ledger. At actual native clearance, supply measured health
+to the original native injury and outcome calculation; let the
+native delayed release end the hold. After a restart, a hold can also
+end if persistent genuine native clearance exists and the original
+native transient incident is absent. No early victory or double
+settlement. The recall queue uses a separate short cooldown and
+freezes exact identities; no new arrivals substitute for them.
+Protocol 10 adds recallable and withdrawn counts and terminal statuses.
+
+Add pure bounded queue/reservation tests and native actual-body,
+authorization, recall, save/load, reconstruction, actual injury and
+exactly-once settlement/release GameTest source. Full native
+compilation, rendered recall controls, persistence and release gates
+are still mandatory. This checkpoint is stacked on combined PR #109
+and does not alter its active exact-source candidate or the pack pin.
+
+### Revision 18 local checks and rendered acceptance
+
+Actual OpenJDK 21 compilation of the exact pure model blobs
+43290753e12d2df2ce16d2542258ee8ebb438b6a (EmergencyDispatchQueue),
+3707209c279c2495ce5cde37017e84164c3cdc40 (WithdrawalReservation) and
+17dd3187ab506fc5aed80dd17b09165e3e194cbf (IncidentOperationsView,
+against the minimal Card interface) passed 379,033 assertions.
+Capture native combat runtime before the original managed-presence
+release as verified in the pinned native method signatures.
+The rendered fixture retains the earlier populated dispatch receipt,
+then submits a separate actual owner recall through its confirmation
+controls. The native callback must withdraw a positive number of
+living responders and preserve their debrief holds with the incident
+still unresolved; the client must receive the matching native
+withdrawal receipt. Extend the strict evidence verifier and synthetic
+rejection tests with both new captures and owner/debrief proof.
+These added tests are not claimed to have executed in Minecraft yet.

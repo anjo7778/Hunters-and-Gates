@@ -49,6 +49,8 @@ OPERATIONS_PAGES = {
     "society_command_dispatch_review": (False, True),
     "society_command_dispatch_receipt": (False, False),
     "society_command_live_details": (True, False),
+    "society_command_recall_review": (False, True),
+    "society_command_recall_receipt": (False, False),
 }
 OPERATIONS_CHECKS = {
     "actual loaded incident terrain received",
@@ -61,6 +63,11 @@ OPERATIONS_CHECKS = {
     "native responder positions visible on the live terrain map",
     "actual native response settles before ending fixture protection",
     "resolved response actors leave the independent survivor test area",
+    "recall review remains local until confirmed",
+    "submit owner-confirmed native withdrawal request",
+    "client receives authenticated withdrawal command status",
+    "native callback consumes owner recall and holds actual identities",
+    "client receives actual native withdrawal receipt",
 }
 FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
@@ -189,13 +196,16 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
 
 def verify_incident_operations(response, screenshots, checks):
     """Require actual owner packet, native consumption and matching live-screen evidence."""
-    flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated")
+    flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
+             "owner_recall_packet", "withdrawal_held_for_debrief")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
+    withdrawn = response.get("withdrawn_hunters")
     if (any(response.get(flag) is not True for flag in flags)
             or not OPERATIONS_CHECKS.issubset(checks)
             or type(assigned) is not int or not 0 <= assigned <= 24
             or type(physical) is not int or not 1 <= physical <= 32
+            or type(withdrawn) is not int or not 1 <= withdrawn <= 32
             or outcome not in ("DISPATCHED", "NO_ADDITIONAL_TEAM")
             or (assigned > 0) != (outcome == "DISPATCHED")):
         raise ValueError("Missing authenticated emergency dispatch and actual native response evidence.")
@@ -206,6 +216,7 @@ def verify_incident_operations(response, screenshots, checks):
         if (frame.get("screen") != "huntersgates_incident_live_operations"
                 or frame.get("construct_kind") != -2 or frame.get("details") is not details
                 or frame.get("confirming_dispatch") is not confirming
+                or frame.get("confirming_recall") is not (name == "society_command_recall_review")
                 or type(samples) is not int or not 1 <= samples <= 121
                 or type(tracked) is not int or not 0 <= tracked <= 32
                 or type(on_map) is not int or not 0 <= on_map <= tracked
@@ -219,6 +230,10 @@ def verify_incident_operations(response, screenshots, checks):
             or type(receipt.get("assigned_hunters")) is not int or receipt["assigned_hunters"] != assigned
             or ticks != sorted(ticks)):
         raise ValueError("Emergency dispatch receipt contradicts the native command or sample chronology.")
+    recall = screenshots["society_command_recall_receipt"]
+    if (recall.get("dispatch_status") != "WITHDRAWN"
+            or type(recall.get("withdrawn_hunters")) is not int or recall["withdrawn_hunters"] != withdrawn):
+        raise ValueError("Emergency recall receipt contradicts the actual native withdrawal.")
 
 
 def verify(evidence=EVIDENCE, expected=None):

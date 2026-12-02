@@ -49,7 +49,7 @@ public final class IncidentOperationsService {
         var ledger=saved.state().disasters();
         boolean active=!incident.nativeResolved()&&incident.rank()>=1&&incident.rank()<=9&&!ledger.canResolve(saved.state(),id);
         String status="loaded",message="Current loaded terrain and physical native response positions.";
-        if(request.verb().equals("incident_dispatch")||request.verb().equals("incident_cancel")){
+        if(request.verb().equals("incident_dispatch")||request.verb().equals("incident_cancel")||request.verb().equals("incident_recall")){
             if(!viewer.isAlive()||viewer.isRemoved()){status="denied";message="Respawn before changing an emergency response.";}
             else if(request.revision()!=revision){status="conflict";message="Society policies changed; review current conditions before requesting again.";}
             else if(request.verb().equals("incident_cancel")){
@@ -58,6 +58,10 @@ public final class IncidentOperationsService {
                 }else{
                     status="denied";message="No unconsumed request remains. This action cannot recall Hunters already assigned.";
                 }
+            }else if(request.verb().equals("incident_recall")){
+                if(active&&NativeMonsterGateBridge.requestWithdrawal(server,id)){
+                    status="applied";message="Withdrawal queued for the exact currently loaded responders. Their participation and health remain reserved for native debrief.";
+                }else{status="denied";message="No currently eligible physical response members, or another command is pending.";}
             }else if(!active||!NativeMonsterGateBridge.requestReinforcement(server,id,selected)){
                 status="denied";message=selected==null?"No current native response can accept another reinforcement request, or a request is pending or cooling down.":
                         "The selected Hunter is no longer eligible, or the response is unavailable. No substitute has been requested.";
@@ -73,12 +77,15 @@ public final class IncidentOperationsService {
         Set<MonsterSocietyState.Region> known=new HashSet<>(ledger.knownTerritories(id));known.add(incident.anchor().region());
         boolean mayRequest=active&&response.canRequest()&&viewer.isAlive()&&!viewer.isRemoved();
         var choices=mayRequest?NativeMonsterGateBridge.reinforcementChoices(server,incident):List.<Candidate>of();
+        var data=HunterSocietySavedData.get(level);
+        var observed=response.active()&&active?loadedResponders(level,data,id,response.roster()):List.<Responder>of();
+        int recallable=active&&response.canRecall()&&viewer.isAlive()&&!viewer.isRemoved()?
+                Math.min(observed.size(),NativeWithdrawalService.recallable(server,id,response.roster()).size()):0;
         var live=new IncidentOperationsView(level.getGameTime(),cx,cz,focus,witness.size()+1,
                 response.active()&&active?response.roster().size():-1,
-                sampleTerrain(level,cx,cz,known),response.active()&&active?
-                loadedResponders(level,HunterSocietySavedData.get(level),id,response.roster()):List.of(),
+                sampleTerrain(level,cx,cz,known),observed,
                 active?Dispatch.valueOf(response.status().name()):Dispatch.UNAVAILABLE,
-                mayRequest,active?response.added():0,choices);
+                mayRequest,active?response.added():0,choices,recallable,active?response.withdrawn():0);
         return new Snapshot(Page.ASSOCIATION,0,1,revision,day,true,true,status,message,
                 List.of(new Row(request.target(),"Live incident operations",List.of(),List.of(),live)));
     }

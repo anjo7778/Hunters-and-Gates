@@ -45,7 +45,7 @@ public final class SocietyPortal {
             return unavailable(request.page(), "Hunter Society is not loaded in this world.");
         var services = SocietyServices.state(viewer.getServer());
         if (services == null) return unavailable(request.page(), "The original society records are preserved. Services are paused because their data could not be read.");
-        if(request.verb().equals("incident_live")||request.verb().equals("incident_dispatch")||request.verb().equals("incident_cancel"))
+        if(request.verb().equals("incident_live")||request.verb().equals("incident_dispatch")||request.verb().equals("incident_cancel")||request.verb().equals("incident_recall"))
             return com.huntersandgates.monster.IncidentOperationsService.handle(viewer,request,revision(viewer,services),
                     Math.max(0,SocietyServices.nativeData(viewer.getServer()).getSimulationCycle()));
         String status = "loaded", message = "Public Hunter records and your own services.";

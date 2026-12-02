@@ -828,6 +828,21 @@ public final class RenderedClientSmoke {
             action("verify live report details",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.showingDetails()&&operations.received(),"Live operations detail lost the server observation"));
             screenCapture("society_command_live_details");
+            action("return to live map for withdrawal",()->clickWidget("Map"));
+            waitFor("owner can recall current physical native response",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.recallAvailable()&&!operations.pending());
+            action("review actual native team recall",()->clickWidget("Recall team"));
+            action("recall review remains local until confirmed",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.confirmingRecall()&&!operations.pending(),"Recall review must not submit a mutation"));
+            screenCapture("society_command_recall_review");
+            action("submit owner-confirmed native withdrawal request",()->clickWidget("Confirm recall"));
+            waitFor("client receives authenticated withdrawal command status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&!operations.pending()
+                    &&java.util.Set.of("QUEUED","WITHDRAWN","NO_WITHDRAWAL").contains(operations.dispatchStatus()));
+            serverAwait("native callback consumes owner recall and holds actual identities",NativeSocietyMonsterClientProbe::consumeOwnerRecall);
+            waitFor("client receives actual native withdrawal receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&!operations.pending()&&operations.dispatchStatus().equals("WITHDRAWN")&&operations.withdrawnCount()>0);
+            screenCapture("society_command_recall_receipt");
             action("return to the same incident command view",()->mc.screen.onClose());
             action("verify retained regional command selection",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
                     &&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),"Live view changed the selected incident"));
@@ -2825,7 +2840,8 @@ public final class RenderedClientSmoke {
                         capture.put("physical_responders",operations.responderCount());capture.put("on_map_responders",operations.onMapResponderCount());
                         capture.put("dispatch_status",operations.dispatchStatus());
                         capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
-                        capture.put("confirming_dispatch",operations.confirmingDispatch());
+                        capture.put("confirming_dispatch",operations.confirmingDispatch());capture.put("confirming_recall",operations.confirmingRecall());
+                        capture.put("withdrawn_hunters",operations.withdrawnCount());
                         capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){
                         capture.put("screen","huntersgates_incident_command");

@@ -313,6 +313,75 @@ public final class NativeSocietyMonsterGateGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void nativeRecallPreservesActualInjuryAndHistoricalSettlement(GameTestHelper helper){
+        traceFailures(helper);
+        withRegionalTerrain(helper,()->{
+            try(var f=new Fixture(helper,true);var observer=TestHunters.unawakened(helper)){
+                f.floor();
+                int country=CountryServer.data(f.server).state().countryAt(f.origin.getX(),f.origin.getZ());
+                helper.assertTrue(country>=0,"Real regional policy is available");
+                var team=f.team(country,7,10_000);
+                observer.player.moveTo(f.origin.getX()+2.5,f.origin.getY(),f.origin.getZ()+2.5,0,0);
+                f.level.addNewPlayer(observer.player);
+                UUID id=UUID.randomUUID();var mob=f.mob();tag(mob,id,7,f.origin);
+                var ledger=f.saved.state().disasters();ledger.witness(id,f.level.getGameTime()/24_000L);
+                var nativeIncident=incident(id,f.origin,7,f.level.getGameTime());var view=(NativeMonsterIncident)nativeIncident;
+                invoke("ensureResponse",new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,nativeIncident.getClass(),long.class},
+                        f.server,f.society,nativeIncident,f.level.getGameTime());
+                invoke("ensureOperationRecord",new Class<?>[]{HunterSocietySavedData.class,nativeIncident.getClass()},f.society,nativeIncident);
+                var eligible=com.huntersandgates.monster.NativeWithdrawalService.recallable(f.server,id,
+                        NativeMonsterGateBridge.responseView(f.server,id).roster());
+                var wounded=team.getFirst();
+                helper.assertTrue(eligible.contains(wounded.hunterId)&&!eligible.isEmpty(),"Actual native roster has loaded responders to withdraw");
+                var body=(net.solocraft.entity.HunterEntity)f.level.getEntity(wounded.presenceEntityId);
+                helper.assertTrue(body!=null&&body.isAlive(),"Recall target is a real living native body");
+                body.setHealth(body.getMaxHealth()*.5f);UUID bodyId=body.getUUID();
+                var forged=new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                        com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_recall","outbreak-"+id,"0");
+                helper.assertTrue(com.huntersandgates.monster.IncidentOperationsService.handle(observer.player,forged,0,0).status().equals("denied"),
+                        "A non-owner cannot withdraw a native response");
+                helper.assertTrue(NativeMonsterGateBridge.requestWithdrawal(f.server,id)&&!NativeMonsterGateBridge.requestWithdrawal(f.server,id),
+                        "One actual frozen withdrawal request is accepted, duplicate is refused");
+                invoke("driveCombat",new Class<?>[]{MinecraftServer.class,ServerLevel.class,HunterSocietySavedData.class,nativeIncident.getClass(),List.class},
+                        f.server,f.level,f.society,nativeIncident,List.of(mob));
+                var receipt=NativeMonsterGateBridge.responseView(f.server,id);
+                var held=com.huntersandgates.monster.NativeWithdrawalService.reservation(wounded);
+                helper.assertTrue(receipt.status()==com.huntersandgates.monster.EmergencyDispatchQueue.Status.WITHDRAWN
+                        &&receipt.withdrawn()==eligible.size()&&held!=null&&held.incident().equals(id)&&Math.abs(held.healthRatio()-.5)<.001
+                        &&f.level.getEntity(bodyId)==null&&!wounded.isAvailable()&&!wounded.isOperationallyIdle()
+                        &&!HunterPresenceManager.canMaterialize(wounded)&&wounded.presenceGroupId==null
+                        &&!view.hg$monsterResponders().contains(wounded.hunterId)
+                        &&view.hg$monsterHistoricalResponders().contains(wounded.hunterId)&&wounded.wins==0&&wounded.raids==0,
+                        "Recall releases the physical body through the native owner while conserving injury evidence and historical participation");
+                var decoded=SocietyHunterProfile.load(wounded.save());
+                helper.assertTrue(held.equals(com.huntersandgates.monster.NativeWithdrawalService.reservation(decoded))
+                        &&!decoded.isAvailable()&&!HunterPresenceManager.canMaterialize(decoded),
+                        "Native profile save/load retains withdrawal and prevents an early new assignment");
+                var rebuilt=(NativeMonsterIncident)incident(id,f.origin,7,f.level.getGameTime());
+                com.huntersandgates.monster.NativeWithdrawalService.restoreHistory(f.server,f.society,rebuilt);
+                helper.assertTrue(rebuilt.hg$monsterHistoricalResponders().contains(wounded.hunterId)
+                        &&!rebuilt.hg$monsterResponders().contains(wounded.hunterId),
+                        "Reconstructed incident retains held historical identity without redeploying it");
+                resolve(f,nativeIncident);
+                helper.assertTrue(!view.hg$monsterResolved()&&wounded.wins==0,"Recall is not clearance and does not award victory");
+                mob.kill();NativeMonsterGateBridge.tick(f.server);
+                resolve(f,nativeIncident);resolve(f,nativeIncident);
+                helper.assertTrue(view.hg$monsterResolved()&&wounded.wins==1&&wounded.raids==1
+                        &&wounded.status==HunterLifeStatus.INJURED&&wounded.injuryDaysRemaining>0
+                        &&com.huntersandgates.monster.NativeWithdrawalService.held(wounded),
+                        "Actual native clearance settles recalled Hunter's measured wound and participation exactly once");
+                invoke("releaseResponders",new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,nativeIncident.getClass()},
+                        f.server,f.society,nativeIncident);
+                helper.assertTrue(!com.huntersandgates.monster.NativeWithdrawalService.held(wounded)
+                        &&wounded.status==HunterLifeStatus.INJURED&&wounded.injuryDaysRemaining>0
+                        &&wounded.operationalState==HunterOperationalState.RECOVERING&&wounded.wins==1,
+                        "The native release lifecycle ends the hold without healing the wound or paying again");
+            }
+            helper.succeed();
+        });
+    }
+
     private static void nativeSsResponseAfterLoaded(GameTestHelper helper) {
         try (var f = new Fixture(helper,true)) {
             var countries = CountryServer.data(f.server).state(); int origin = countries.countryAt(f.origin.getX(),f.origin.getZ());

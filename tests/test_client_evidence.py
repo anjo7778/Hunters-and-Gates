@@ -33,7 +33,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True,
                 "dispatch_review_dismissed": True, "owner_dispatch_packet": True, "native_request_consumed": True,
                 "dispatch_outcome": "DISPATCHED", "additional_hunters": 2, "physical_responders": 2,
-                "response_scene_isolated": True},
+                "response_scene_isolated": True, "owner_recall_packet": True,
+                "withdrawal_held_for_debrief": True, "withdrawn_hunters": 2},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
                 "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
@@ -222,12 +223,14 @@ class ClientEvidenceTests(unittest.TestCase):
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
         # Synthetic verifier inputs only, never actual Minecraft evidence.
         for index, (name, (details, confirming)) in enumerate(client.OPERATIONS_PAGES.items()):
-            settled = name in {"society_command_dispatch_receipt", "society_command_live_details"}
+            settled = name in {"society_command_dispatch_receipt", "society_command_live_details", "society_command_recall_review"}
+            withdrawn = name == "society_command_recall_receipt"
             self.result["screenshots"][name].update({"screen": "huntersgates_incident_live_operations",
                 "construct_kind": -2, "details": details, "confirming_dispatch": confirming,
+                "confirming_recall": name == "society_command_recall_review",
                 "terrain_samples": 50, "physical_responders": 2 if settled else 0, "on_map_responders": 2 if settled else 0,
-                "sampled_tick": 100 + index, "dispatch_status": "DISPATCHED" if settled else "READY",
-                "assigned_hunters": 2 if settled else 0})
+                "sampled_tick": 100 + index, "dispatch_status": "WITHDRAWN" if withdrawn else "DISPATCHED" if settled else "READY",
+                "assigned_hunters": 2 if settled else 0, "withdrawn_hunters": 2 if withdrawn else 0})
         self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
             "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
@@ -374,6 +377,19 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         self.result = good
         self.save()
+
+    def test_recall_evidence_requires_actual_owner_and_retained_debrief(self):
+        good = deepcopy(self.result)
+        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0)):
+            self.result = deepcopy(good); self.result["monster_response"][key] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "emergency dispatch"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["society_command_recall_receipt"]["withdrawn_hunters"] = 3
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Emergency recall"):
+            client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_society_requires_actual_money_item_and_rejoin_evidence(self):
         good = deepcopy(self.result)

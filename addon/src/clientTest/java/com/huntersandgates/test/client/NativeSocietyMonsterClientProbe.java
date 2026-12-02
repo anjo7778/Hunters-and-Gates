@@ -21,17 +21,19 @@ public final class NativeSocietyMonsterClientProbe {
     private static boolean reported,shown,reviewDismissed,ownerRequestObserved,nativeRequestConsumed;
     private static Object nativeIncident;
     private static boolean droveFixtureResponse, responseSceneActive, responseSceneIsolated;
-    private static int assigned,physical;
+    private static int assigned,physical,withdrawn;
+    private static boolean ownerRecallObserved,withdrawalHeld;
     private static String outcome="";
     private static final int RANK=5;
     private NativeSocietyMonsterClientProbe() {}
     public static String rowId() { return "outbreak-" + incident; }
-    public static Map<String,Object> evidence() { return Map.of(
-            "native_escape_observed",reported,"public_association_card_rendered",shown,
-            "dispatch_review_dismissed",reviewDismissed,"owner_dispatch_packet",ownerRequestObserved,
-            "native_request_consumed",nativeRequestConsumed,"dispatch_outcome",outcome,
-            "additional_hunters",assigned,"physical_responders",physical,
-            "response_scene_isolated",responseSceneIsolated); }
+    public static Map<String,Object> evidence() { return Map.ofEntries(
+            Map.entry("native_escape_observed",reported),Map.entry("public_association_card_rendered",shown),
+            Map.entry("dispatch_review_dismissed",reviewDismissed),Map.entry("owner_dispatch_packet",ownerRequestObserved),
+            Map.entry("native_request_consumed",nativeRequestConsumed),Map.entry("dispatch_outcome",outcome),
+            Map.entry("additional_hunters",assigned),Map.entry("physical_responders",physical),
+            Map.entry("response_scene_isolated",responseSceneIsolated),Map.entry("owner_recall_packet",ownerRecallObserved),
+            Map.entry("withdrawal_held_for_debrief",withdrawalHeld),Map.entry("withdrawn_hunters",withdrawn)); }
     public static void prepare(ServerPlayer player) {
         incident=UUID.randomUUID();responseSceneActive=true;responseSceneIsolated=false;
         escapee=SololevelingModEntities.GOBLIN_CLUB.get().create(player.serverLevel());
@@ -134,6 +136,42 @@ public final class NativeSocietyMonsterClientProbe {
         require((assigned>0)==(after.status()==EmergencyDispatchQueue.Status.DISPATCHED),
                 "Dispatch receipt must reflect the actual additional roster assignments");
         require(physical>0,"The native command scene must contain actual loaded responder bodies for visual tracking");
+    }
+    /** The real client packet is the only source of the recall request.
+     * If the earlier scene used the explicit native fixture, invoke that same
+     * native callback; otherwise the actual scheduler owns consumption. */
+    public static boolean consumeOwnerRecall(ServerPlayer player){
+        require(com.huntersandgates.country.CountryServer.canEdit(player),"Only the integrated owner may recall");
+        var current=response(player);
+        if(current.status()==EmergencyDispatchQueue.Status.QUEUED&&droveFixtureResponse){
+            try{
+                var manager=Class.forName("com.nexshey.huntersociety.gate.GateBreakResponseManager");
+                Method drive=manager.getDeclaredMethod("driveCombat",net.minecraft.server.MinecraftServer.class,
+                        net.minecraft.server.level.ServerLevel.class,HunterSocietySavedData.class,nativeIncident.getClass(),java.util.List.class);
+                drive.setAccessible(true);drive.invoke(null,player.server,player.server.overworld(),
+                        HunterSocietySavedData.get(player.server.overworld()),nativeIncident,java.util.List.of(escapee));
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native withdrawal callback changed",failure);}
+            current=response(player);
+        }
+        if(current.status()==EmergencyDispatchQueue.Status.QUEUED)return false;
+        require(current.status()==EmergencyDispatchQueue.Status.WITHDRAWN&&current.withdrawn()>0,
+                "The actual owner recall must withdraw at least one physical native responder");
+        var saved=MonsterSocietyServer.existingData(player.server);
+        require(saved!=null,"Native withdrawal requires the persistent incident");
+        var record=saved.state().disasters().incident(incident).orElseThrow();
+        var data=HunterSocietySavedData.get(player.server.overworld());
+        int held=0;
+        for(UUID id:record.responders()){
+            var profile=data.getHunterProfile(id);
+            var reservation=com.huntersandgates.monster.NativeWithdrawalService.reservation(profile);
+            if(reservation==null||!incident.equals(reservation.incident()))continue;
+            require(profile.presenceEntityId==null&&profile.presenceGroupId==null&&!profile.isAvailable()
+                            &&!com.nexshey.huntersociety.presence.HunterPresenceManager.canMaterialize(profile),
+                    "Withdrawn native identity must remain unavailable without a physical deployment");
+            held++;
+        }
+        require(held==current.withdrawn()&&!record.nativeResolved(),"Recall must retain debrief participants without falsely clearing the breach");
+        ownerRecallObserved=true;withdrawalHeld=true;withdrawn=held;return true;
     }
     public static void cleanup(ServerPlayer player) {
         if(escapee!=null) {

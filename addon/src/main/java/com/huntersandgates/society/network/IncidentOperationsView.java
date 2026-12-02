@@ -6,7 +6,13 @@ import java.util.Objects;
 /** Bounded live observations around a reported in-game incident; not a terrain generator or dispatch entitlement. */
 public record IncidentOperationsView(long sampledTick,int centerX,int centerZ,int focus,int focusCount,
                                      int activeRoster,List<Terrain> terrain,List<Responder> responders,
-                                     Dispatch status,boolean mayRequest,int added,List<Candidate> candidates) implements SocietyView.Card {
+                                     Dispatch status,boolean mayRequest,int added,List<Candidate> candidates,
+                                     int recallable,int withdrawn) implements SocietyView.Card {
+    public IncidentOperationsView(long sampledTick,int centerX,int centerZ,int focus,int focusCount,
+                                  int activeRoster,List<Terrain> terrain,List<Responder> responders,
+                                  Dispatch status,boolean mayRequest,int added,List<Candidate> candidates){
+        this(sampledTick,centerX,centerZ,focus,focusCount,activeRoster,terrain,responders,status,mayRequest,added,candidates,0,0);
+    }
     public IncidentOperationsView(long sampledTick,int centerX,int centerZ,int focus,int focusCount,
                                   int activeRoster,List<Terrain> terrain,List<Responder> responders,
                                   Dispatch status,boolean mayRequest,int added){
@@ -24,7 +30,7 @@ public record IncidentOperationsView(long sampledTick,int centerX,int centerZ,in
     }
     public static final int GRID=11,STEP=16,MAX_TERRAIN=GRID*GRID,MAX_RESPONDERS=32,MAX_FOCUS=65;
     public enum Surface { LAND, WATER, LAVA, VEGETATION, ROCK, SAND }
-    public enum Dispatch { UNAVAILABLE, READY, QUEUED, DISPATCHED, NO_ADDITIONAL_TEAM, EXPIRED, CANCELLED }
+    public enum Dispatch { UNAVAILABLE, READY, QUEUED, DISPATCHED, NO_ADDITIONAL_TEAM, EXPIRED, CANCELLED, WITHDRAWN, NO_WITHDRAWAL }
     public record Terrain(int index,int height,Surface surface){
         public Terrain {Objects.requireNonNull(surface);if(index<0||index>=MAX_TERRAIN||height< -4096||height>4096)throw new IllegalArgumentException("Invalid terrain sample");}
     }
@@ -38,6 +44,9 @@ public record IncidentOperationsView(long sampledTick,int centerX,int centerZ,in
                 ||terrain.size()>MAX_TERRAIN||terrain.stream().map(Terrain::index).distinct().count()!=terrain.size()
                 ||responders.size()>Math.max(0,activeRoster)||added<0||added>MAX_RESPONDERS
                 ||status==Dispatch.DISPATCHED!=(added>0)||mayRequest&&(activeRoster<0||status==Dispatch.QUEUED||status==Dispatch.UNAVAILABLE)
+                ||recallable<0||recallable>responders.size()||withdrawn<0||withdrawn>MAX_RESPONDERS
+                ||(status==Dispatch.WITHDRAWN)!=(withdrawn>0)
+                ||recallable>0&&(activeRoster<0||status==Dispatch.QUEUED||status==Dispatch.UNAVAILABLE)
                 ||candidates.size()>MAX_CANDIDATES||!mayRequest&&!candidates.isEmpty()
                 ||candidates.stream().map(Candidate::id).distinct().count()!=candidates.size())
             throw new IllegalArgumentException("Invalid incident operations projection");

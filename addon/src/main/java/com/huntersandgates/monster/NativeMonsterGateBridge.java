@@ -273,12 +273,20 @@ public final class NativeMonsterGateBridge {
         }
         return total;
     }
+    /** Request withdrawal of the exact currently loaded, recorded response members. */
+    public static boolean requestWithdrawal(MinecraftServer server,UUID id){
+        if(server==null||id==null||!server.isSameThread())return false;
+        var queue=dispatches(server);long now=server.overworld().getGameTime();var response=queue.view(id,now);
+        if(!response.canRecall())return false;
+        return queue.requestRecall(id,now,NativeWithdrawalService.recallable(server,id,response.roster()));
+    }
     /** Cancel a request before its native callback consumes it. Never touch an existing native roster. */
     public static boolean cancelReinforcement(MinecraftServer server,UUID id){
         if(server==null||id==null||!server.isSameThread())return false;
         return dispatches(server).cancel(id,server.overworld().getGameTime());
     }
     public static void beginResponse(MinecraftServer server, NativeMonsterIncident incident) {
+        NativeWithdrawalService.restoreHistory(server,HunterSocietySavedData.get(server.overworld()),incident);
         observeDispatch(server,incident);
         CONTEXT.get().push(new Context(server, incident));
     }
@@ -317,7 +325,7 @@ public final class NativeMonsterGateBridge {
         return saved.healthy() && saved.state().countryAt(origin.getX(), origin.getZ()) >= 0;
     }
     public static boolean mayAnchor(MinecraftServer server, SocietyHunterProfile profile, BlockPos target, UUID incident) {
-        if (profile == null || target == null || incident == null || !policyAvailable(server, target)) return false;
+        if (profile == null || target == null || incident == null || NativeWithdrawalService.held(profile) || !policyAvailable(server, target)) return false;
         // A continuing response retains the same native identity; readiness only gates new assignments.
         if (profile.status == HunterLifeStatus.DEAD || profile.status == HunterLifeStatus.RETIRED
                 || (!profile.isAvailable() && !incident.equals(profile.presenceGroupId))) return false;
@@ -343,6 +351,12 @@ public final class NativeMonsterGateBridge {
         var dispatch=dispatches(server);UUID id=incident.hg$monsterId();
         boolean requested=dispatch.pending(id,now);
         if(incident.hg$monsterResolved()){observeDispatch(server,incident);return;}
+        var recall=dispatch.recallTargets(id,now);
+        if(!recall.isEmpty()){
+            int withdrawn=NativeWithdrawalService.consume(server,data,incident,recall);
+            dispatch.completeRecall(id,now,withdrawn);responseObserved(server,incident,false);
+            return; // automatic reinforcement can run independently on subsequent native cycles
+        }
         if(!requested&&incident.hg$monsterRank()<7)return;
         if(requested){
             var saved=MonsterSocietyServer.existingData(server);

@@ -59,6 +59,38 @@ final class EmergencyOperationsTest {
         assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),IncidentOperationsView.Dispatch.READY,true,0,List.of(candidate,candidate)));
         assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView.Candidate(UUID.randomUUID(),"Bad\nname","A"));
     }
+    @Test void recallFreezesCurrentIdentitiesAndCannotUndoAnAssignmentReceipt(){
+        var q=new EmergencyDispatchQueue();var id=UUID.randomUUID();var a=UUID.randomUUID();
+        var b=UUID.randomUUID();var later=UUID.randomUUID();
+        q.observe(id,0,false,List.of(a,b));
+        assertTrue(q.request(id,0));assertTrue(q.complete(id,1,1));
+        assertTrue(q.view(id,1).canRecall());assertFalse(q.view(id,1).canRequest());
+        assertFalse(q.requestRecall(id,1,List.of(later)));assertFalse(q.requestRecall(id,1,List.of(a,a)));
+        var chosen=new ArrayList<>(List.of(a,b));
+        assertTrue(q.requestRecall(id,1,chosen));chosen.clear();
+        q.observe(id,2,false,List.of(a,b,later));
+        assertEquals(List.of(a,b),q.recallTargets(id,2));
+        assertFalse(q.complete(id,2,1));
+        assertThrows(IllegalArgumentException.class,()->q.completeRecall(id,2,3));
+        assertTrue(q.completeRecall(id,2,1));assertFalse(q.completeRecall(id,2,1));
+        assertEquals(WITHDRAWN,q.view(id,2).status());assertEquals(1,q.view(id,2).withdrawn());
+        assertFalse(q.requestRecall(id,100,List.of(later)));assertTrue(q.requestRecall(id,101,List.of(later)));
+        assertTrue(q.cancel(id,102));assertTrue(q.recallTargets(id,102).isEmpty());
+        assertEquals(CANCELLED,q.view(id,102).status());
+    }
+    @Test void withdrawnHealthAndReceiptBoundsAreExplicit(){
+        var id=UUID.randomUUID();var r=new WithdrawalReservation(id,.5);
+        assertEquals(id,r.incident());assertEquals(.5,r.healthRatio());
+        for(double invalid:new double[]{0,-1,1.01,Double.NaN,Double.POSITIVE_INFINITY})
+            assertThrows(IllegalArgumentException.class,()->new WithdrawalReservation(id,invalid));
+        var view=new IncidentOperationsView(0,8,8,0,1,1,List.of(),
+                List.of(new IncidentOperationsView.Responder(0,0)),IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),1,2);
+        assertEquals(1,view.recallable());assertEquals(2,view.withdrawn());
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),
+                IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),0,0));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),
+                IncidentOperationsView.Dispatch.READY,true,0,List.of(),1,0));
+    }
     @Test void staleAndOverCapacityResponseObservationsFailClosed(){
         var q=new EmergencyDispatchQueue();var ids=new ArrayList<UUID>();
         for(int i=0;i<EmergencyDispatchQueue.MAX_INCIDENTS;i++){

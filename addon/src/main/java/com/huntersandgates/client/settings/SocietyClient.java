@@ -41,7 +41,7 @@ public final class SocietyClient {
         PacketDistributor.sendToServer(new SocietyNetwork.Request(id, screen.revision(), screen.page(), screen.offset(), verb, target, value));
     }
     static void requestOperations(IncidentOperationsScreen screen,String verb){
-        if(!java.util.Set.of("incident_live","incident_dispatch","incident_cancel").contains(verb))
+        if(!java.util.Set.of("incident_live","incident_dispatch","incident_cancel","incident_recall").contains(verb))
             throw new IllegalArgumentException("Unknown operations request");
         bindReplies();
         long id=REQUESTS.incrementAndGet();

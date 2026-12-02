@@ -30,7 +30,7 @@ public final class StoryDefense {
                 .getBytes(StandardCharsets.UTF_8));
     }
     private static Optional<Event> root(WorldChronicle history, UUID id) {
-        return history.retainedEvent(id).filter(e -> e.kind() == Kind.MONSTER_INCIDENT_OBSERVED &&
+        return history.archivedEvent(id).filter(e -> e.kind() == Kind.MONSTER_INCIDENT_OBSERVED &&
                 e.origin() == Origin.COMMITTED && e.visibility() == Visibility.PUBLIC && e.subjects().isEmpty());
     }
     private static Optional<Event> record(WorldChronicle history, UUID player, UUID root, Kind kind) {

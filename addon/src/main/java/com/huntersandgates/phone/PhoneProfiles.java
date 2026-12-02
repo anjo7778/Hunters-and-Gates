@@ -27,6 +27,8 @@ public final class PhoneProfiles {
             ()->AttachmentType.builder(()->"").serialize(Codec.STRING).copyOnDeath().build());
     public static final Supplier<AttachmentType<Boolean>> WATCH_HUD=ATTACHMENTS.register("watch_hud",
             ()->AttachmentType.builder(()->false).serialize(Codec.BOOL).copyOnDeath().build());
+    public static final Supplier<AttachmentType<Integer>> PREFERENCES=ATTACHMENTS.register("phone_preferences",
+            ()->AttachmentType.builder(()->PhonePreferences.DEFAULT_MASK).serialize(Codec.INT).copyOnDeath().build());
     private PhoneProfiles() {}
     static Optional<PhoneInbox.State> read(ServerPlayer player) {
         return PhoneProfileCodec.read(player.hasData(HISTORY) ? player.getData(HISTORY) : "");
@@ -51,14 +53,16 @@ public final class PhoneProfiles {
         if(player.tickCount%20==0)PhoneWatch.tick(player);
         if(!player.isAlive()||player.isSpectator()||player.tickCount%200!=0||!ModList.get().isLoaded("hunter_society"))return;
         var state=read(player);
-        boolean notify=state.map(PhoneInbox.State::alerts).orElse(false);
+        var preferences=PhonePreferencesService.read(player).orElse(new PhonePreferences.Settings(false,0));
         var inventory=player.getInventory();
         for(int i=0;i<inventory.getContainerSize();i++){
             if(!SmartphoneItem.ownedBy(inventory.getItem(i),player))continue;
             int service=state.isPresent()?PhoneSociety.poll(player,state.get()):0;
             int messages=PhoneChatService.poll(player);
-            int crises=PhoneCrisisAlerts.poll(player,notify);
-            if(notify&&(service+messages+crises)>0)
+            int crises=PhoneCrisisAlerts.poll(player,preferences.notification(PhonePreferences.GATES));
+            if(!preferences.notification(PhonePreferences.SERVICES))service=0;
+            if(!preferences.notification(PhonePreferences.MESSAGES))messages=0;
+            if(service+messages+crises>0)
                 player.displayClientMessage(Component.literal("Phone · "+service+" service / "+messages+" message / "+crises+" public crisis update(s)"),true);
             return;
         }

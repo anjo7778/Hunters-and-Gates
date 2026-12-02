@@ -50,7 +50,7 @@ public final class SmartphoneItem extends Item {
             view=view.withEstate(PhoneEstateService.open(owner)).withCredentials(PhoneCredentialService.open(owner)).withSafety(PhoneSafetyService.open(owner))
                     .withTravel(PhoneTravelService.open(owner)).withFinance(PhoneFinanceService.open(owner)).withChat(PhoneChatService.open(owner));
         }
-        PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)));
+        PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)).withPreferences(PhonePreferencesService.open(owner)));
         return InteractionResultHolder.sidedSuccess(stack, false);
     }
 }

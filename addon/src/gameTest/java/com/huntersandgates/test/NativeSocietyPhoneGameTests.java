@@ -169,6 +169,28 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void phonePreferencesAreOwnerBoundAndPreserveUnknownData(GameTestHelper helper){
+        try(var owner=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            bind(helper,owner);
+            var view=PhonePreferencesService.open(owner.player);
+            helper.assertTrue(view.available()&&view.token()!=null&&!view.settings().master()&&!view.settings().sharesMana(),
+                    "Default owner phone keeps alerts and mana disclosure off");
+            var request=new PhoneNetwork.PreferencesRequest(view.token(),true,PhonePreferences.GATES|PhonePreferences.SHARE_MANA);
+            helper.assertTrue(!PhonePreferencesService.apply(other.player,request).preferences().available(),"Another actor cannot alter this phone's settings");
+            var result=PhonePreferencesService.apply(owner.player,request).preferences();
+            helper.assertTrue(result.available()&&result.settings().notification(PhonePreferences.GATES)
+                    &&!result.settings().notification(PhonePreferences.MESSAGES)&&result.settings().sharesMana()
+                    &&owner.player.getData(PhoneProfiles.PREFERENCES)==(PhonePreferences.GATES|PhonePreferences.SHARE_MANA),
+                    "Selected categories and explicit disclosure are saved on the actual player");
+            helper.assertTrue(!PhonePreferencesService.apply(owner.player,request).preferences().available(),"One-use preferences request cannot replay");
+            owner.player.setData(PhoneProfiles.PREFERENCES,128);
+            helper.assertTrue(!PhonePreferencesService.open(owner.player).available()&&owner.player.getData(PhoneProfiles.PREFERENCES)==128,
+                    "Unknown preference schema fails closed without replacing saved data");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void phoneCredentialCannotOverrideForeignOrSuspendedLicense(GameTestHelper helper){
         var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
         var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();

@@ -9,6 +9,7 @@ import com.huntersandgates.phone.PhoneSafety;
 import com.huntersandgates.phone.PhoneTravel;
 import com.huntersandgates.phone.PhoneFinance;
 import com.huntersandgates.phone.PhoneChat;
+import com.huntersandgates.phone.PhonePreferences;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +27,7 @@ public final class PhoneScreen extends Screen {
     private PhoneBank.View bank;
     private PhoneFinance.View finance;
     private PhoneChat.View chat;
+    private PhonePreferences.View preferences;
     private PhoneMarket.View market;
     private PhoneEstate.View estate;
     private PhoneCredentials.View credentials;
@@ -39,10 +41,10 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages;
+    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings;
     private int left, top, frameWidth, frameHeight, contentTop, contentBottom;
     private List<Line> lines = List.of();
-    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
+    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
     public String activePage(){return tab.name();}
     @Override protected void init() {
         up=null;down=null;
@@ -92,6 +94,9 @@ public final class PhoneScreen extends Screen {
         messages=addRenderableWidget(Button.builder(Component.literal("Messages"),ignored->{
             if(!busy())minecraft.setScreen(new PhoneChatScreen(this,chat));
         }).bounds(left+frameWidth-107,top+frameHeight-51,99,20).build());
+        settings=addRenderableWidget(Button.builder(Component.literal("Preferences"),ignored->{
+            if(!busy())minecraft.setScreen(new PhonePreferencesScreen(this,preferences));
+        }).bounds(left+frameWidth-112,top+frameHeight-51,104,20).build());
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left + frameWidth - 128, top + frameHeight - 51, 120, 20).build());
         mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
@@ -157,6 +162,7 @@ public final class PhoneScreen extends Screen {
     }
     void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){finance=next;bank=updatedBank;}
     void chatUpdated(PhoneChat.View next){chat=next;}
+    void preferencesUpdated(PhonePreferences.View next){preferences=next;}
     private boolean busy(){return travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting;}
     private void actEstate(PhoneEstate.Action action){
         if(busy()||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
@@ -248,6 +254,7 @@ public final class PhoneScreen extends Screen {
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
         payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
         messages.visible=tab==Tab.CONTACTS||tab==Tab.INBOX;messages.active=messages.visible&&!busy();
+        settings.visible=tab==Tab.ALERTS&&preferences.available();settings.active=settings.visible&&!busy();
         mapOpen.visible = tab == Tab.MAP;
         mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending;
         marketAction.visible = tab == Tab.MARKET;
@@ -445,11 +452,11 @@ public final class PhoneScreen extends Screen {
             // Both action buttons occupy this footer; pagination is in the content controls.
         } else if (tab == Tab.BANK) {
             // The two native banking actions occupy this footer.
-        } else if (tab == Tab.MARKET || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS) {
+        } else if (tab == Tab.MARKET || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS || tab == Tab.ALERTS) {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
         } else {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);
-            g.drawString(font, font.plainSubstrByWidth("Service alerts " + (view.inbox().alerts() ? "ON" : "OFF") + " · Sneak + use",
+            g.drawString(font, font.plainSubstrByWidth("Service alerts " + (preferences.available()&&preferences.settings().master() ? "ON" : "OFF") + " · Sneak + use",
                     Math.max(1, frameWidth - 16)), left + 8, bottom + 12, 0xffa8bdd5, false);
         }
     }

@@ -41,6 +41,15 @@ public final class DeviceReadings {
         return Optional.of(new SurveySignal(range<=16?"0–16":range<=32?"17–32":"33–64",
                 direction,range<=16?"Strong":range<=32?"Moderate":"Weak"));
     }
+    /** A deliberately coarse intensity, calibrated only to the disclosed rank's published instrument limit. */
+    public enum ManaIntensity { FAINT, LOW, MODERATE, STRONG, SATURATED }
+    public static Optional<ManaIntensity> manaIntensity(boolean permitted,double current,double effectiveMaximum,double publicCalibration){
+        if(!permitted||!Double.isFinite(current)||!Double.isFinite(effectiveMaximum)||!Double.isFinite(publicCalibration)
+                ||current<0||effectiveMaximum<=0||publicCalibration<=0)return Optional.empty();
+        double ratio=Math.min(Math.min(current,effectiveMaximum),publicCalibration)/publicCalibration;
+        return Optional.of(ratio<=0.05?ManaIntensity.FAINT:ratio<0.25?ManaIntensity.LOW:
+                ratio<0.60?ManaIntensity.MODERATE:ratio<0.95?ManaIntensity.STRONG:ManaIntensity.SATURATED);
+    }
     public static int percent(double current,double maximum){
         if(!Double.isFinite(current)||!Double.isFinite(maximum)||maximum<=0)return 0;
         return (int)Math.round(Math.max(0,Math.min(1,current/maximum))*100);

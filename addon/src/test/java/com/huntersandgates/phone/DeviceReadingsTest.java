@@ -39,4 +39,13 @@ final class DeviceReadingsTest{
         assertTrue(DeviceReadings.surveySignal(64,1,0).isEmpty());
         assertTrue(DeviceReadings.surveySignal(Double.NaN,0,0).isEmpty());
     }
+
+    @Test void coarseManaNeverExceedsDisclosedOrSuppressedCalibration(){
+        assertTrue(DeviceReadings.manaIntensity(false,100,100,100).isEmpty());
+        assertEquals(DeviceReadings.ManaIntensity.FAINT,DeviceReadings.manaIntensity(true,0,1000,1000).orElseThrow());
+        assertEquals(DeviceReadings.ManaIntensity.LOW,DeviceReadings.manaIntensity(true,100000,100,1000).orElseThrow());
+        assertEquals(DeviceReadings.ManaIntensity.SATURATED,DeviceReadings.manaIntensity(true,1e12,1e12,1000).orElseThrow());
+        assertEquals(DeviceReadings.manaIntensity(true,1000,1000,1000),DeviceReadings.manaIntensity(true,1e12,1e12,1000));
+        assertTrue(DeviceReadings.manaIntensity(true,Double.NaN,1000,1000).isEmpty());
+    }
 }

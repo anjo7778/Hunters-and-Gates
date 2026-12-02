@@ -26,6 +26,7 @@ public final class PhoneNetwork {
     private static volatile Consumer<FinanceReply> financeReceiver=ignored->{};
     private static volatile Consumer<ChatReply> chatReceiver=ignored->{};
     private static volatile Consumer<WatchUpdate> watchReceiver=ignored->{};
+    private static volatile Consumer<PreferencesReply> preferencesReceiver=ignored->{};
     private PhoneNetwork() {}
     public static void setClientReceiver(Consumer<Open> value) { receiver = value == null ? ignored -> {} : value; }
     public static void setBankReceiver(Consumer<BankReply> value) { bankReceiver = value == null ? ignored -> {} : value; }
@@ -37,6 +38,7 @@ public final class PhoneNetwork {
     public static void setFinanceReceiver(Consumer<FinanceReply> value){financeReceiver=value==null?ignored->{}:value;}
     public static void setChatReceiver(Consumer<ChatReply> value){chatReceiver=value==null?ignored->{}:value;}
     public static void setWatchReceiver(Consumer<WatchUpdate> value){watchReceiver=value==null?ignored->{}:value;}
+    public static void setPreferencesReceiver(Consumer<PreferencesReply> value){preferencesReceiver=value==null?ignored->{}:value;}
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
@@ -86,6 +88,11 @@ public final class PhoneNetwork {
             if(!(context.player() instanceof ServerPlayer player)||!connected(player)||!ModList.get().isLoaded("hunter_society"))return;
             context.reply(PhoneChatService.send(player,payload));
         });
+        registrar.playToClient(PreferencesReply.TYPE,PreferencesReply.CODEC,(payload,context)->preferencesReceiver.accept(payload));
+        registrar.playToServer(PreferencesRequest.TYPE,PreferencesRequest.CODEC,(payload,context)->{
+            if(!(context.player() instanceof ServerPlayer player)||!connected(player))return;
+            context.reply(PhonePreferencesService.apply(player,payload));
+        });
     }
     public static boolean connected(ServerPlayer player) {
         return player.connection != null && player.connection.getConnection().channel() != null
@@ -105,38 +112,45 @@ public final class PhoneNetwork {
         return n;
     }
     public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
-                       PhoneBank.View bank, PhoneMarket.View market, PhoneMap.View map, PhoneEstate.View estate, PhoneCredentials.View credentials, PhoneSafety.View safety, PhoneTravel.View travel, PhoneFinance.View finance,PhoneChat.View chat) implements CustomPacketPayload {
+                       PhoneBank.View bank, PhoneMarket.View market, PhoneMap.View map, PhoneEstate.View estate, PhoneCredentials.View credentials, PhoneSafety.View safety, PhoneTravel.View travel, PhoneFinance.View finance,PhoneChat.View chat,PhonePreferences.View preferences) implements CustomPacketPayload {
         public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) {
             this(feed, inbox, PhonePublic.unavailable(), PhoneBank.unavailable("Native economy is unavailable."),
-                    PhoneMarket.unavailable("Native marketplace is unavailable."), PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."), PhoneSafety.unavailable("Modern safety records unavailable."),PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."));
+                    PhoneMarket.unavailable("Native marketplace is unavailable."), PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."), PhoneSafety.unavailable("Modern safety records unavailable."),PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."),PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
         public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
                     PhoneBank.View bank, PhoneMarket.View market) {
-            this(feed, inbox, publicView, bank, market, PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."), PhoneSafety.unavailable("Modern safety records unavailable."),PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."));
+            this(feed, inbox, publicView, bank, market, PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."), PhoneSafety.unavailable("Modern safety records unavailable."),PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."),PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
-        Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map, estate, credentials, safety, travel, finance, chat); }
-        Open withEstate(PhoneEstate.View estate){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat);}
-        Open withCredentials(PhoneCredentials.View credentials){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat);}
-        Open withSafety(PhoneSafety.View safety){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat);}
+        Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map, estate, credentials, safety, travel, finance, chat, preferences); }
+        Open withEstate(PhoneEstate.View estate){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
+        Open withCredentials(PhoneCredentials.View credentials){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
+        Open withSafety(PhoneSafety.View safety){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
         public Open(PhoneFeed.Snapshot feed,PhoneInbox.View inbox,PhonePublic.Snapshot publicView,
                 PhoneBank.View bank,PhoneMarket.View market,PhoneMap.View map,PhoneEstate.View estate,
                 PhoneCredentials.View credentials,PhoneSafety.View safety){
-            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."));
+            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,PhoneTravel.unavailable("Modern transport registry unavailable."),PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."),PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
-        Open withTravel(PhoneTravel.View travel){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat);}
+        Open withTravel(PhoneTravel.View travel){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
         public Open(PhoneFeed.Snapshot feed,PhoneInbox.View inbox,PhonePublic.Snapshot publicView,
                 PhoneBank.View bank,PhoneMarket.View market,PhoneMap.View map,PhoneEstate.View estate,
                 PhoneCredentials.View credentials,PhoneSafety.View safety,PhoneTravel.View travel){
-            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."));
+            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,PhoneFinance.unavailable("Native banking records unavailable."),PhoneChat.unavailable("Native message records unavailable."),PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
-        Open withFinance(PhoneFinance.View finance){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat);}
+        Open withFinance(PhoneFinance.View finance){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
         public Open(PhoneFeed.Snapshot feed,PhoneInbox.View inbox,PhonePublic.Snapshot publicView,
                 PhoneBank.View bank,PhoneMarket.View market,PhoneMap.View map,PhoneEstate.View estate,
                 PhoneCredentials.View credentials,PhoneSafety.View safety,PhoneTravel.View travel,PhoneFinance.View finance){
-            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,PhoneChat.unavailable("Native message records unavailable."));
+            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,PhoneChat.unavailable("Native message records unavailable."),PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
-        Open withChat(PhoneChat.View chat){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v12"));
+        Open withChat(PhoneChat.View chat){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
+        public Open(PhoneFeed.Snapshot feed,PhoneInbox.View inbox,PhonePublic.Snapshot publicView,
+                PhoneBank.View bank,PhoneMarket.View market,PhoneMap.View map,PhoneEstate.View estate,
+                PhoneCredentials.View credentials,PhoneSafety.View safety,PhoneTravel.View travel,PhoneFinance.View finance,PhoneChat.View chat){
+            this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,
+                    PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
+        }
+        Open withPreferences(PhonePreferences.View preferences){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v13"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -174,7 +188,7 @@ public final class PhoneNetwork {
                         b.readUtf(PhonePublic.MAX_LABEL), b.readUtf(PhonePublic.MAX_LABEL), cycle(b), b.readUtf(PhonePublic.MAX_DETAIL)));
                 return new Open(new PhoneFeed.Snapshot(available, reports),
                         new PhoneInbox.View(communications, alerts, contacts, messages),
-                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b), readMap(b), readEstate(b), readCredentials(b), readSafety(b), readTravel(b), readFinance(b),readChat(b));
+                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b), readMap(b), readEstate(b), readCredentials(b), readSafety(b), readTravel(b), readFinance(b),readChat(b),readPreferences(b));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
@@ -214,6 +228,7 @@ public final class PhoneNetwork {
                 writeTravel(b,payload.travel());
                 writeFinance(b,payload.finance());
                 writeChat(b,payload.chat());
+                writePreferences(b,payload.preferences());
             }
         };
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -585,6 +600,36 @@ public final class PhoneNetwork {
             public void encode(RegistryFriendlyByteBuf b,WatchUpdate p){
                 b.writeBoolean(p.vitals().enabled());b.writeByte(p.vitals().health());b.writeByte(p.vitals().food());b.writeByte(p.vitals().mana());
             }
+        };
+        public Type<? extends CustomPacketPayload> type(){return TYPE;}
+    }
+
+    private static int preferenceMask(RegistryFriendlyByteBuf b){
+        int mask=b.readUnsignedByte();if(!PhonePreferences.valid(mask))throw new DecoderException("Invalid preference mask");return mask;
+    }
+    private static PhonePreferences.View readPreferences(RegistryFriendlyByteBuf b){
+        boolean available=b.readBoolean(),master=b.readBoolean();int mask=preferenceMask(b);
+        UUID token=b.readBoolean()?b.readUUID():null;
+        try{return new PhonePreferences.View(available,new PhonePreferences.Settings(master,mask),token,b.readUtf(PhonePreferences.MAX_MESSAGE));}
+        catch(IllegalArgumentException invalid){throw new DecoderException("Invalid preferences view",invalid);}
+    }
+    private static void writePreferences(RegistryFriendlyByteBuf b,PhonePreferences.View view){
+        b.writeBoolean(view.available());b.writeBoolean(view.settings().master());b.writeByte(view.settings().mask());
+        b.writeBoolean(view.token()!=null);if(view.token()!=null)b.writeUUID(view.token());b.writeUtf(view.message(),PhonePreferences.MAX_MESSAGE);
+    }
+    public record PreferencesRequest(UUID token,boolean master,int mask) implements CustomPacketPayload{
+        public static final Type<PreferencesRequest> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_preferences_apply"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,PreferencesRequest> CODEC=new StreamCodec<>(){
+            public PreferencesRequest decode(RegistryFriendlyByteBuf b){return new PreferencesRequest(b.readUUID(),b.readBoolean(),preferenceMask(b));}
+            public void encode(RegistryFriendlyByteBuf b,PreferencesRequest p){b.writeUUID(p.token());b.writeBoolean(p.master());b.writeByte(p.mask());}
+        };
+        public Type<? extends CustomPacketPayload> type(){return TYPE;}
+    }
+    public record PreferencesReply(UUID token,PhonePreferences.View preferences) implements CustomPacketPayload{
+        public static final Type<PreferencesReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_preferences_reply"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,PreferencesReply> CODEC=new StreamCodec<>(){
+            public PreferencesReply decode(RegistryFriendlyByteBuf b){return new PreferencesReply(b.readUUID(),readPreferences(b));}
+            public void encode(RegistryFriendlyByteBuf b,PreferencesReply p){b.writeUUID(p.token());writePreferences(b,p.preferences());}
         };
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }

@@ -529,8 +529,11 @@ public final class NativeSocietyCommerceGameTests {
             helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(mage.hunterId))&&!lot.equipped
                 &&mage.marketGold==980&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
                 "NPC owns exact incompatible gear after real funded sale");
+            helper.assertTrue(lot.ownedSinceCycle==f.cycle+1,"The holding clock starts at actual settlement");
+            for(int i=0;i<4;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+7,1);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED,"Do not relist before seven days of actual ownership");
             for(int i=0;i<4&&lot.status!=CommerceState.LotStatus.AUCTION;i++)
-                CommerceService.advance(f.server,f.data,f.state,f.cycle+7,1);
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,1);
             helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==appraisal
                 &&!lot.equipped&&ItemStack.matches(greatblade,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
                 "Existing autonomous resale uses real X-grade appraisal rather than equipping unsuitable gear");
@@ -539,7 +542,7 @@ public final class NativeSocietyCommerceGameTests {
                 &&buyer.marketGold==appraisal+100,"Unfunded or below-reserve bid has no side effect");
             helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,appraisal).ok()
                 &&buyer.marketGold==100,"Actual buyer prepays the entire appraised reserve");
-            CommerceService.advance(f.server,f.data,f.state,f.cycle+10,1);
+            CommerceService.advance(f.server,f.data,f.state,lot.endsCycle,1);
             helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))&&mage.marketGold==980+appraisal
                 &&ItemStack.matches(greatblade,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
                 &&PlayerGuildFunds.balance(seller.player)+mage.marketGold+buyer.marketGold==2100+appraisal,
@@ -568,7 +571,7 @@ public final class NativeSocietyCommerceGameTests {
                 &&mage.marketGold==980&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
                 "Incompatible NPC acquires the actual item and does not equip it");
             for(int i=0;i<8&&lot.status!=CommerceState.LotStatus.AUCTION;i++)
-                CommerceService.advance(f.server,f.data,f.state,f.cycle+7,8);
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,8);
             helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==value&&!lot.equipped,
                 "Incompatible NPC relists God equipment at actual appraisal");
             var buyer=f.hunter("Compatible God sword owner",value+100,"Fighter");
@@ -642,6 +645,53 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void storedGodGearPassesToSoleRegisteredAdultHeirWithoutMinting(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var parent=f.hunter("Estate parent",1000,"Mage");
+            var other=f.hunter("Estate co-parent",1000,"Mage");
+            var life=SocietyServices.state(f.server).life();
+            life.families().configure(true,8);
+            // Controlled existing-family fixture; native registration identity must match.
+            var child=life.families().welcome(parent.hunterId,other.hunterId,f.cycle,"Estate heir",0,"fixture",true);
+            helper.assertTrue(child!=null,"Saved dependent exists before the estate");
+            var relic=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("huntersgates:origin_edge")));
+            relic.setDamageValue(117);relic.set(DataComponents.CUSTOM_NAME,Component.literal("Family Origin Edge"));
+            CustomData.update(DataComponents.CUSTOM_DATA,relic,t->t.putString("serial","inherited_original"));
+            var lot=f.sellToNpc(seller,parent,relic);
+            helper.assertTrue(!lot.equipped&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),"Original is stored and paid");
+            com.nexshey.huntersociety.hunter.HunterStateManager.markDead(parent,f.cycle+2,0,"fixture","fixture","fixture","fixture");
+            for(int i=0;i<4;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(parent.hunterId))&&lot.status==CommerceState.LotStatus.STORED,
+                "No minor or civilian receives an invented Hunter inventory");
+            var heir=f.hunter(child.id(),child.name(),1000,"Fighter",child.adulthoodCycle());
+            helper.assertTrue(life.families().confirmNativeRegistration(heir.hunterId,child.adulthoodCycle()),"Exact existing adult identity registered");
+            long when=child.adulthoodCycle();
+            for(int i=0;i<4;i++)CommerceService.advance(f.server,f.data,f.state,when,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(parent.hunterId)),"Living co-parent retains unresolved estate");
+            helper.assertTrue(!CommerceService.purchasePrivateLot(f.server,f.data,f.state,heir.hunterId,parent.hunterId,lot.id,20).ok(),
+                "Private broker cannot sell deceased person's estate");
+            com.nexshey.huntersociety.hunter.HunterStateManager.markDead(other,when+1,0,"fixture","fixture","fixture","fixture");
+            int rankLevel=heir.level;double ceiling=heir.powerCeiling;long gold=heir.marketGold;long xp=heir.xp;
+            for(int i=0;i<8&&!lot.owner.equals(CommerceState.Owner.hunter(heir.hunterId));i++)
+                CommerceService.advance(f.server,f.data,f.state,when+1,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(heir.hunterId))
+                &&lot.ownedSinceCycle==when+1&&ItemStack.matches(relic,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                &&heir.marketGold==gold&&heir.level==rankLevel&&heir.powerCeiling==ceiling&&heir.xp==xp,
+                "Inheritance transfers one original with no money, XP, power or rank grant");
+            for(int i=0;i<8&&!lot.equipped;i++)CommerceService.advance(f.server,f.data,f.state,when+2,8);
+            helper.assertTrue(lot.equipped&&f.state.lots().size()==1,"The eligible heir can select the same single item");
+            var hunter=f.materialize(heir);HunterEquipmentManager.setRaidReady(hunter,heir);
+            helper.assertTrue(ItemStack.matches(relic,hunter.getMainHandItem()),"Native equipment draw uses inherited original");
+            var saved=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(saved.lot(lot.id).owner.equals(lot.owner)&&saved.lot(lot.id).ownedSinceCycle==when+1
+                &&saved.lot(lot.id).stack.equals(lot.stack)&&saved.lots().size()==1,
+                "Same owner, exact original and acquisition clock survive save/load without replay");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));
@@ -664,11 +714,14 @@ public final class NativeSocietyCommerceGameTests {
         }
         SocietyHunterProfile hunter(String name,long gold) {return hunter(name,gold,"Fighter");}
         SocietyHunterProfile hunter(String name,long gold,String role) {
-            var hunter=new SocietyHunterProfile(UUID.randomUUID(),null,name,"E",role);hunter.level=1;hunter.potential=50;
+            return hunter(UUID.randomUUID(),name,gold,role,cycle);
+        }
+        SocietyHunterProfile hunter(UUID id,String name,long gold,String role,long enrolled) {
+            var hunter=new SocietyHunterProfile(id,null,name,"E",role);hunter.level=1;hunter.potential=50;
             hunter.awakeningPower=100;hunter.powerCeiling=500;hunter.marketGold=gold;hunter.markIndependent();HunterProgressionRules.recalculatePower(hunter);
             data.putHunterProfile(hunter);profiles.add(hunter);
-            var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);
-            life.observe(hunter.hunterId,cycle,0,0,true,false,0,LifeState.Routine.AVAILABLE);return hunter;
+            var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,enrolled,0,0);
+            life.observe(hunter.hunterId,enrolled,0,0,true,false,0,LifeState.Routine.AVAILABLE);return hunter;
         }
         CommerceState.Lot sellToNpc(TestHunters seller,SocietyHunterProfile buyer,ItemStack item) {
             seller.player.setItemSlot(EquipmentSlot.MAINHAND,item.copy());var opened=CommerceService.openAuction(seller.player,data,state,20,1);

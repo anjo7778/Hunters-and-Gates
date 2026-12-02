@@ -42,6 +42,7 @@ public final class CommerceState {
         public String title;
         public LotStatus status = LotStatus.STORED;
         public long createdCycle;
+        public long ownedSinceCycle;
         public long openedCycle;
         public long endsCycle;
         public long reserve;
@@ -54,7 +55,7 @@ public final class CommerceState {
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
-            this.createdCycle = nonnegative(cycle);
+            this.createdCycle = nonnegative(cycle); this.ownedSinceCycle=this.createdCycle;
         }
     }
 
@@ -160,7 +161,7 @@ public final class CommerceState {
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
             tag.put("stack", lot.stack.copy()); tag.putString("title", lot.title); tag.putString("status", lot.status.name());
-            tag.putLong("created", lot.createdCycle); tag.putLong("opened", lot.openedCycle); tag.putLong("ends", lot.endsCycle);
+            tag.putLong("created", lot.createdCycle); tag.putLong("owned_since",lot.ownedSinceCycle); tag.putLong("opened", lot.openedCycle); tag.putLong("ends", lot.endsCycle);
             tag.putLong("reserve", lot.reserve); tag.putLong("bid", lot.bid); tag.putInt("bids", lot.bids);
             if (lot.bidder != null) tag.put("bidder", ownerTag(lot.bidder));
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
@@ -223,6 +224,10 @@ public final class CommerceState {
             lot.status = LotStatus.valueOf(string(tag, "status", 24));
             if(lot.owner.kind()==Kind.GUILD)throw new IllegalArgumentException("Unsupported item owner");
             lot.openedCycle = number(tag, "opened", 0, Long.MAX_VALUE); lot.endsCycle = number(tag, "ends", 0, Long.MAX_VALUE);
+            // Legacy stored lots use their latest closed auction as a conservative
+            // lower bound for ownership age; never invent an earlier acquisition.
+            lot.ownedSinceCycle=tag.contains("owned_since")?number(tag,"owned_since",lot.createdCycle,Long.MAX_VALUE):
+                    lot.status==LotStatus.STORED?Math.max(lot.createdCycle,lot.endsCycle):lot.createdCycle;
             lot.reserve = number(tag, "reserve", 0, MAX_PRICE); lot.bid = number(tag, "bid", 0, MAX_PRICE);
             lot.bids = integer(tag, "bids", 0, 1_000_000); lot.bidder = tag.contains("bidder") ? owner(tag, "bidder") : null;
             if ((lot.bidder == null) != (lot.bid == 0) || lot.owner.equals(lot.bidder)) throw new IllegalArgumentException("Invalid auction escrow");

@@ -460,13 +460,30 @@ public final class CommerceService {
         Owner victim=null;
         if(entity instanceof ServerPlayer player) victim=Owner.player(player.getUUID());
         else if(entity instanceof HunterEntity hunter) {
+            var profile=HunterPresenceManager.profileFor(data,hunter);
             captureOwnedEquipment(hunter,false);
+            Lot detached=null;
             if(hunter.getPersistentData().hasUUID(OWNED_VIEW)) {
+                detached=state.lots.get(hunter.getPersistentData().getUUID(OWNED_VIEW));
                 // Escrow retains the original estate item. Remove the physical view
                 // before vanilla/native equipment drops can create another copy.
                 hunter.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);hunter.getPersistentData().remove(OWNED_VIEW);
+            } else if(profile!=null&&hunter.getMainHandItem().isEmpty()) {
+                Lot sheathed=equippedLot(state,Owner.hunter(profile.hunterId),null);
+                if(sheathed!=null){
+                    var original=decode(sheathed.stack,level.getServer());
+                    if(!original.isEmpty()&&BuiltInRegistries.ITEM.getKey(original.getItem()).toString().equals(profile.mainWeaponId))
+                        detached=sheathed;
+                }
             }
-            var profile=HunterPresenceManager.profileFor(data,hunter);if(profile!=null)victim=Owner.hunter(profile.hunterId);
+            if(profile!=null){
+                victim=Owner.hunter(profile.hunterId);
+                if(detached!=null&&detached.status==LotStatus.STORED&&detached.equipped&&detached.owner.equals(victim)){
+                    detached.equipped=false;profile.mainWeaponId="";
+                    hunter.getPersistentData().remove(com.nexshey.huntersociety.equipment.HunterEquipmentManager.TAG_WEAPON_MAIN);
+                    state.changed();data.setDirty();
+                }
+            }
         }
         if(victim==null)return;long cycle=data.getSimulationCycle();
         for(Contract contract:state.contracts.values()) if(contract.kind==ContractKind.INSURANCE&&contract.status==ContractStatus.ACTIVE
@@ -479,14 +496,17 @@ public final class CommerceService {
     public static Result purchasePrivateLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              UUID buyer,UUID seller,UUID lotId,long amount) {
         thread(server);Lot lot=state.lots.get(lotId);
-        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+        var sellingHunter=data.getHunterProfile(seller);
+        if(sellingHunter==null||sellingHunter.status!=HunterLifeStatus.ACTIVE
+                ||lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         long appraisal=marketValue(item,data);
         if(appraisal<=0||amount<Math.max(1,appraisal/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
         if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
-        payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);lot.lastActionCycle=-1;
+        payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);
+        lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,data.getSimulationCycle());lot.lastActionCycle=-1;
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
         state.changed();data.setDirty();return ok("The original item and real payment changed owners.",lotId);
@@ -509,7 +529,7 @@ public final class CommerceService {
             if (!lots.isEmpty()) {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
-                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot);
+                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot, cycle);
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
             }
             if (!orders.isEmpty()) {
@@ -618,6 +638,13 @@ public final class CommerceService {
         var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
         Lot lot=services.commerce().lots.get(hunter.getPersistentData().getUUID(OWNED_VIEW));
         if(profile==null||lot==null||!lot.equipped||lot.status!=LotStatus.STORED||!lot.owner.equals(Owner.hunter(profile.hunterId))) {
+            // A stale marked copy after transfer must not remain a second
+            // physical item. Leave unrelated replacement items alone.
+            if(lot!=null&&!lot.stack.isEmpty()){
+                var original=decode(lot.stack,level.getServer());
+                if(!original.isEmpty()&&hunter.getMainHandItem().is(original.getItem()))
+                    hunter.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+            }
             hunter.getPersistentData().remove(OWNED_VIEW);return;
         }
         ItemStack actual=hunter.getMainHandItem(),original=decode(lot.stack,level.getServer());
@@ -702,13 +729,14 @@ public final class CommerceService {
         return ok("Bid funded and held in escrow.", lot.id);
     }
 
-    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot) {
+    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if (lot.bidder != null) {
             payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
             if (lot.owner.kind() == Kind.HUNTER) { var seller = data.getHunterProfile(lot.owner.id()); if (seller != null) seller.marketSales++; }
             else { var seller = data.getOrCreatePlayerProfile(lot.owner.id()); seller.marketSales++; seller.marketEarnings = cappedAdd(seller.marketEarnings, lot.bid); }
             lot.owner = lot.bidder;
+            lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
         }
@@ -745,7 +773,13 @@ public final class CommerceService {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
-        if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
+        if(hunter.status==HunterLifeStatus.DEAD){
+            // Unknown physical equipment is retained, never automatically released
+            // from an unresolved unloaded presence by a calendar-only death.
+            if(!lot.equipped)inheritStoredLot(server,data,state,lot,hunter,cycle);
+            return;
+        }
+        if(hunter.status==HunterLifeStatus.RETIRED)return;
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
         // Never auto-equip or relist an unauthenticated unique or malformed
@@ -766,10 +800,54 @@ public final class CommerceService {
                 state.changed();data.setDirty();return;
             }
         }
-        if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
+        long heldSince=Math.max(lot.ownedSinceCycle,lot.endsCycle);
+        if (!lot.equipped && canWork(server, hunter) && cycle>=heldSince && cycle-heldSince>=7 && cycle <= Long.MAX_VALUE - 3) {
             long reserve = appraisal;
             startAuction(lot, reserve, 3, cycle); state.changed();
         }
+    }
+
+    /** Conservative single-heir settlement of exact ordinary gear in the existing warehouse.
+     * No invented civilian wallet, no split stack, no unique relic transfer or XP inheritance. */
+    private static void inheritStoredLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            Lot lot,SocietyHunterProfile deceased,long cycle){
+        if(lot.equipped||lot.status!=LotStatus.STORED||lot.bidder!=null
+                ||!lot.owner.equals(Owner.hunter(deceased.hunterId))||deceased.status!=HunterLifeStatus.DEAD)return;
+        // Do not transfer against a surviving or unresolved physical presence.
+        if(deceased.presenceEntityId!=null){
+            Entity presence=null;
+            for(ServerLevel level:server.getAllLevels()){
+                var found=level.getEntity(deceased.presenceEntityId);
+                if(found!=null){presence=found;break;}
+            }
+            if(presence==null||presence.isAlive()||presence.getPersistentData().hasUUID(OWNED_VIEW))return;
+        }
+        var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state)return;
+        var life=services.life();
+        var children=life.families().children(deceased.hunterId);
+        // Hold ambiguous estates (siblings, living co-parent, unregistered
+        // civilians or minors) until a broader estate policy exists.
+        if(children.size()!=1)return;
+        var child=children.getFirst();
+        if(!child.hunterRegistered()||child.age(cycle)<18)return;
+        UUID coParent=child.firstParent().equals(deceased.hunterId)?child.secondParent():child.firstParent();
+        var other=data.getHunterProfile(coParent);
+        if(other==null||other.status!=HunterLifeStatus.DEAD)return;
+        var biography=life.person(deceased.hunterId);
+        if(biography==null||biography.partner()!=null)return;
+        var heir=data.getHunterProfile(child.id());
+        if(heir==null||heir.status!=HunterLifeStatus.ACTIVE||life.person(heir.hunterId)==null)return;
+        var item=decode(lot.stack,server);
+        var reviewed=EquipmentMarketValue.profile(item).orElse(null);
+        if(reviewed==null||reviewed.unique()||!reviewed.finishedEquipment()||marketValue(item,data)<=0)return;
+        lot.owner=Owner.hunter(heir.hunterId);
+        lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
+        lot.precedingWeapon="";lot.lastActionCycle=cycle;
+        heir.addCareerEvent("Inherited "+trim(lot.title,80)+" from "+trim(safeName(deceased),48)+".");
+        life.familyMemory(heir.hunterId,cycle,"INHERITANCE",deceased.hunterId,
+                "Received an original equipment item from a deceased parent's estate.");
+        state.changed();data.setDirty();
     }
 
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {

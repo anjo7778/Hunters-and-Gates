@@ -6,6 +6,7 @@ import com.huntersandgates.society.SocietyServicesStorage;
 import com.huntersandgates.society.generation.SocietyGenerationCarrier;
 import com.huntersandgates.society.generation.SocietyGenerationStorage;
 import com.huntersandgates.society.generation.SocietyGenerationSettings;
+import com.huntersandgates.society.generation.FoundingGuildManifest;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -31,6 +32,10 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
     }
 
     @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings) {
+        return hg$initializeGeneration(settings, null);
+    }
+
+    @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds) {
         var data = (HunterSocietySavedData) (Object) this;
         if (settings == null || huntersgates$nativeLoaded
                 || hg$getGenerationSnapshot().status() != SocietyGenerationStorage.Status.ABSENT
@@ -38,7 +43,9 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
                 || !data.allProfiles().isEmpty() || !data.allHunterProfiles().isEmpty()
                 || !data.allPlayerProfiles().isEmpty() || huntersgates$services != null
                 || huntersgates$quarantinedServices != null) return false;
-        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings);
+        if (guilds != null && !guilds.matches(settings.plan())) return false;
+        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings, guilds);
+        data.setDirty();
         return true;
     }
 

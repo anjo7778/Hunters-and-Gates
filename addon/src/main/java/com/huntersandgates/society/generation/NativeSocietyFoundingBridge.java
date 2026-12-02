@@ -13,6 +13,10 @@ public final class NativeSocietyFoundingBridge {
         if (!server.isSameThread() || server.isDedicatedServer() || server.getSingleplayerProfile() == null
                 || server.getSingleplayerProfile().getId() == null
                 || !GuildSavedData.get(level).allGuilds().isEmpty()) return false;
+        // Never commit a partially original world. The manifest and native guild hook
+        // are available for integration tests, but canonical roster/history paths
+        // still need implementation before the original creation option is enabled.
+        if (draft.mode() == SocietyGenerationPlan.Mode.ORIGINAL) return false;
         var nativeData = HunterSocietySavedData.get(level);
         var carrier = (SocietyGenerationCarrier) (Object) nativeData;
         if (!carrier.hg$initializeGeneration(draft.resolve(level.getSeed()))) return false;

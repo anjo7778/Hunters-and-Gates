@@ -7,6 +7,7 @@
     "SocietyHunterProfileMixin",
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",
+    "OriginalGuildBootstrapMixin",
     "LifeCareerMixin",
     "LifeOutcomeMixin",
     "LifePartyMixin",

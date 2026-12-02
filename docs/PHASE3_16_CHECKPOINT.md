@@ -113,6 +113,30 @@ The active pack remains 0.5.0-alpha.5.
 - Full addon workflows for intermediate commits were cancelled by subsequent
   pushes. This checkpoint is not a release or a claim of gameplay acceptance.
 
+## Seventh slice: persisted guild identities and native creation/repair hook
+
+- Added a bounded, immutable, versioned founding guild manifest. Names are
+  allocated once against the complete native definition set and saved with
+  the matching generation seed/version. Java 21 standalone smoke exercised
+  1,024 identities, byte-stable save/reload, input order, different seed/mode,
+  truncated/invalid data, duplicate names and unknown definition IDs.
+- Extended the native generation envelope to retain the manifest without
+  changing the previous settings-only format. Invalid envelopes are
+  quarantined without replacing existing services. Manifest allocation cannot
+  overwrite a loaded, populated or already configured native owner.
+- The audited native NpcGuildBootstrap.ensureDefinition method now projects
+  names from a persisted manifest before native creation or repair, retaining
+  the existing definition ID and non-name fields. Unconfigured/legacy saves
+  and settings-only drafts retain native behavior. Added a GameTest exercising
+  actual native creation, save/reload, repeat repair and quarantine on a
+  detached native owner; this native test and mixin compilation have not yet
+  been executed in this environment.
+- The original-world client handoff deliberately rejects original activation
+  until canonical roster, replacement, history and role integration is ready.
+  This prevents a partially original world from becoming a playable default.
+  The manifest-backed hook is exercised by the dedicated test, not the current
+  player-facing creation flow. Full native and rendered acceptance pending.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

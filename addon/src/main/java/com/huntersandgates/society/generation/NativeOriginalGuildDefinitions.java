@@ -1,6 +1,7 @@
 package com.huntersandgates.society.generation;
 
 import com.nexshey.huntersociety.guild.NpcGuildDefinition;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -26,8 +27,17 @@ public final class NativeOriginalGuildDefinitions {
         Objects.requireNonNull(definitions);
         Objects.requireNonNull(reservedPeople);
         if (plan.mode() == SocietyGenerationPlan.Mode.LEGACY) return List.copyOf(definitions);
+        var manifest = prepare(plan, definitions, List.of(), reservedPeople);
+        return definitions.stream().map(definition -> projectDefinition(manifest, definition)).toList();
+    }
+
+    /** Founding-only allocation against the complete original definition set. */
+    public static FoundingGuildManifest prepare(SocietyGenerationPlan plan, List<NpcGuildDefinition> definitions,
+                                                Collection<String> reservedGuilds, Collection<String> reservedPeople) {
+        Objects.requireNonNull(plan);
+        Objects.requireNonNull(definitions);
         var ids = new ArrayList<String>();
-        var oldGuildNames = new ArrayList<String>();
+        var oldGuildNames = new ArrayList<>(reservedGuilds);
         var oldPeople = new ArrayList<>(reservedPeople);
         for (var definition : definitions) {
             Objects.requireNonNull(definition);
@@ -35,20 +45,29 @@ public final class NativeOriginalGuildDefinitions {
             oldGuildNames.add(definition.name());
             oldPeople.add(definition.guildMaster());
         }
-        var names = FoundingGuildNames.allocate(plan, ids, oldGuildNames, oldPeople);
-        var result = new ArrayList<NpcGuildDefinition>(definitions.size());
-        for (var definition : definitions) {
-            var candidate = names.get(definition.id());
-            String master = definition.guildMaster();
-            // Do not manufacture a leadership role when the native template has none.
-            if (master != null && !master.isBlank()) master = candidate.leader();
-            result.add(new NpcGuildDefinition(definition.id(), candidate.guild(), definition.country(),
-                    master, definition.masterRank(), definition.masterClass(),
-                    definition.initialLevel(), definition.initialXp(), definition.initialClears(),
-                    definition.rosterSize(), definition.targetRosterSize(), definition.initialTreasury(),
-                    definition.initialReputation(), definition.strategy(), definition.official(),
-                    definition.generationSlot()));
-        }
-        return List.copyOf(result);
+        return FoundingGuildManifest.from(plan, FoundingGuildNames.allocate(plan, ids, oldGuildNames, oldPeople));
+    }
+
+    /** Used by the native ensureDefinition path for both first creation and repair. */
+    public static NpcGuildDefinition projectSaved(HunterSocietySavedData owner, NpcGuildDefinition definition) {
+        Objects.requireNonNull(owner);
+        Objects.requireNonNull(definition);
+        var snapshot = ((SocietyGenerationCarrier) (Object) owner).hg$getGenerationSnapshot();
+        // All published worlds and settings-only drafts remain native. No implicit allocation.
+        if (snapshot.guilds() == null) return definition;
+        return projectDefinition(snapshot.guilds(), definition);
+    }
+
+    public static NpcGuildDefinition projectDefinition(FoundingGuildManifest manifest, NpcGuildDefinition definition) {
+        var candidate = manifest.require(definition.id());
+        String master = definition.guildMaster();
+        // Do not manufacture a leadership role when the native template has none.
+        if (master != null && !master.isBlank()) master = candidate.leader();
+        return new NpcGuildDefinition(definition.id(), candidate.guild(), definition.country(),
+                master, definition.masterRank(), definition.masterClass(),
+                definition.initialLevel(), definition.initialXp(), definition.initialClears(),
+                definition.rosterSize(), definition.targetRosterSize(), definition.initialTreasury(),
+                definition.initialReputation(), definition.strategy(), definition.official(),
+                definition.generationSlot());
     }
 }

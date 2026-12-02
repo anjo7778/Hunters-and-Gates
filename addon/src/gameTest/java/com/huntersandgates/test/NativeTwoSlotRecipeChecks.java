@@ -74,6 +74,7 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/preparation/resonant_a_core","huntersgates:resonant_a_core",List.of("huntersgates:resonance_crystal","sololeveling:mana_crystal_a"),null,5,320,320),
         new Stage("huntersgates:forgeworks/preparation/dragon_scale_matrix","huntersgates:dragon_scale_matrix",List.of("huntersgates:young_dragon_scale","huntersgates:orichalcum_ingot"),null,5,160,160),
         new Stage("huntersgates:forgeworks/aegis_frame","huntersgates:aegis_frame",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:resonant_a_core"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/phantom_cloak","huntersgates:phantom_cloak",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:resonant_a_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/regeneration_ring","huntersgates:regeneration_ring",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:resonant_a_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/guardian_pendant","huntersgates:guardian_pendant",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:resonant_a_core"),null,5,320,320),
         new Stage("huntersgates:forgeworks/corrupted_crystal","huntersgates:corrupted_crystal",List.of("huntersgates:resonant_a_core","huntersgates:dragon_scale_matrix"),null,5,160,160)
@@ -104,7 +105,7 @@ final class NativeTwoSlotRecipeChecks {
             boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
             String output=ResourceLocation.parse(stage.output()).getPath();
             boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output);
-            boolean artifact=Set.of("guardian_pendant","regeneration_ring","aegis_frame","corrupted_crystal").contains(output);
+            boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","aegis_frame","corrupted_crystal").contains(output);
             if(group.equals("weapon")&&!weapon||group.equals("artifact")&&!artifact
                 ||group.equals("armor")&&(weapon||artifact))continue;
             var holder=manager.byKey(ResourceLocation.parse(stage.recipe()));

@@ -19,6 +19,7 @@ import java.util.UUID;
 public final class CivicState {
     public static final int MAX_PEOPLE = 16_384, MAX_EVENTS = 8192, MAX_CASES = 2048, MAX_NEWS = 512;
     public static final int MAX_BYTES = 64 * 1024 * 1024;
+    private static final List<String> RANKS = List.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
     static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
     public enum LicenseStatus { UNREGISTERED, ACTIVE, SUSPENDED, RETIRED, DECEASED }
     public enum PublicUse { ALLOWED, LICENSED, EMERGENCY_ONLY }
@@ -41,6 +42,7 @@ public final class CivicState {
                                long lastObservedCycle) {
         public Registration {
             Objects.requireNonNull(id); name = text(name, 80); validCountry(country); rank = validRank(rank);
+            if (!player && "GOD".equals(rank)) invalid("An NPC Hunter cannot exceed the human rank ceiling");
             Objects.requireNonNull(status);
             if (registeredCycle < 0 || evaluatedCycle < registeredCycle || raids < 0 || rescues < 0
                     || discoveries < 0 || lastObservedCycle < registeredCycle) invalid("Invalid registration");
@@ -523,8 +525,8 @@ public final class CivicState {
     private static <K,V> void unique(Map<K,V> map, K key, V value) { if (map.putIfAbsent(key, value) != null) invalid("Duplicate civic identity"); }
     static int officeKey(int country, Department department) { return country * Department.values().length + department.ordinal(); }
     static void validCountry(int country) { if (country < 0 || country > 31) invalid("Invalid country identity"); }
-    static String validRank(String rank) { if (!List.of("E","D","C","B","A","S","SS","SSS","EX","X").contains(rank)) invalid("Invalid public Hunter rank"); return rank; }
-    static int rankIndex(String rank) { return List.of("E","D","C","B","A","S","SS","SSS","EX","X").indexOf(rank); }
+    static String validRank(String rank) { if (!RANKS.contains(rank)) invalid("Invalid public Hunter rank"); return rank; }
+    static int rankIndex(String rank) { return RANKS.indexOf(rank); }
     static String text(String value, int max) { if (value == null || value.isBlank() || value.length() > max || value.codePoints().anyMatch(c -> Character.isISOControl(c) || c == 0xa7)) invalid("Invalid civil text"); return value; }
     static void invalid(String reason) { throw new IllegalArgumentException(reason); }
     public static UUID derived(UUID source, String kind, long cycle) { return UUID.nameUUIDFromBytes((source + ":" + kind + ":" + cycle).getBytes(StandardCharsets.UTF_8)); }

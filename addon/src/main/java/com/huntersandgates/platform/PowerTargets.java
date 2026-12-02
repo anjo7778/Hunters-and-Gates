@@ -36,7 +36,11 @@ public final class PowerTargets {
                 .min(Comparator.comparingDouble(t->1-t.getEyePosition().subtract(actor.getEyePosition()).normalize().dot(aim)+actor.distanceTo(t)*.001)).orElse(null);
     }
     public static boolean ally(LivingEntity actor,LivingEntity target){
+        if(com.huntersandgates.tournament.TournamentService.opponents(actor,target))return false;
         if(actor==null||target==null||actor.level()!=target.level())return false;
+        if(com.huntersandgates.tournament.TournamentSuppression.limited(actor))
+            return actor==target||actor.getUUID().toString().equals(target.getPersistentData().getString("huntersgates_summoner"));
+        if(com.huntersandgates.tournament.TournamentService.protectedEntity(target)&&actor!=target)return false;
         if(actor instanceof net.solocraft.entity.HunterEntity hunter&&com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
                 &&com.huntersandgates.society.SocietyPowerAccess.allied(hunter,target))return true;
         if(target instanceof net.solocraft.entity.HunterEntity hunter&&com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)

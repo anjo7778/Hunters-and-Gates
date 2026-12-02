@@ -122,8 +122,12 @@ public final class CivicService {
             if (countries.changes() != before) CountryServer.data(server).setDirty();
         }
         var citizen = countries.citizen(profile.hunterId); if (citizen == null) return;
-        String rank = NativeSocietyPresentationBridge.publicStatus(server, profile.hunterId)
-                .map(value -> value.registeredRank().name()).orElseGet(() -> normalizeRank(profile.rank));
+        String rank;
+        try {
+            rank = canonicalRank(NativeSocietyPresentationBridge.publicStatus(server, profile.hunterId)
+                    .map(value -> value.registeredRank().name()).orElse(profile.rank));
+        } catch (IllegalArgumentException unassessed) { return; }
+        if ("GOD".equals(rank)) return; // Extended GOD ranks belong only to players.
         LicenseStatus status = profile.status == HunterLifeStatus.DEAD ? LicenseStatus.DECEASED
                 : profile.status == HunterLifeStatus.RETIRED || profile.retirementRequested ? LicenseStatus.RETIRED : LicenseStatus.ACTIVE;
         state.observe(profile.hunterId, false, safeName(profile.name), citizen.residence(), rank, status, cycle);
@@ -154,6 +158,9 @@ public final class CivicService {
         MinecraftServer server = player.getServer(); requireThread(server);
         if (!player.isAlive() || player.isRemoved()) return "Return to active play before registering a Hunter license.";
         if (!NativeHunterAccess.isAwakened(player)) return "Only a natively awakened Hunter can register a Hunter license.";
+        String rank;
+        try { rank = canonicalRank(HunterProgress.rank(player)); }
+        catch (IllegalArgumentException unassessed) { return unassessed.getMessage(); }
         var services = SocietyServices.state(server); var countries = countries(server);
         if (services == null || countries == null) return "Association records are unavailable; preserved save data has not been changed.";
         Registration current = services.civic().registration(player.getUUID());
@@ -166,7 +173,7 @@ public final class CivicService {
         if (countries.changes() != before) saved.setDirty();
         long cycle = Math.max(0, SocietyServices.nativeData(server).getSimulationCycle());
         services.civic().observe(player.getUUID(), true, safeName(player.getGameProfile().getName()), citizen.residence(),
-                normalizeRank(HunterProgress.rank(player)), LicenseStatus.ACTIVE, cycle);
+                rank, LicenseStatus.ACTIVE, cycle);
         SocietyServices.changed(server); return "Hunter license registered. Your native rank and independent career are preserved.";
     }
     public static Permit authorizePlayerGate(ServerPlayer player, Entity gate) {
@@ -436,7 +443,7 @@ public final class CivicService {
                 }
                 // A witnessed incident needs an identity; it is not consent to registration, rank publication or a license.
                 state.observe(id, true, safeName(player.getGameProfile().getName()), citizen.residence(),
-                        normalizeRank(HunterProgress.rank(player)), LicenseStatus.UNREGISTERED, cycle);
+                        incidentRank(HunterProgress.rank(player)), LicenseStatus.UNREGISTERED, cycle);
             }
         }
     }
@@ -444,10 +451,21 @@ public final class CivicService {
         return id != null && (data.getHunterProfile(id) != null || server.getPlayerList().getPlayer(id) != null);
     }
     private static CountryState countries(MinecraftServer server) { var saved = CountryServer.data(server); return saved.healthy() ? saved.state() : null; }
-    private static String normalizeRank(String rank) {
-        if (rank != null) { String value = rank.strip().toUpperCase(Locale.ROOT).replace("-RANK", "").replace(" RANK", "");
-            if (List.of("E","D","C","B","A","S","SS","SSS","EX","X").contains(value)) return value; }
-        return "E";
+    /** Canonicalizes an assessed native label; it never invents a rank for an unassessed Hunter. */
+    public static String canonicalRank(String rank) {
+        String value = rank == null ? "" : rank.strip().toUpperCase(Locale.ROOT);
+        if (value.endsWith("-RANK")) value = value.substring(0, value.length() - 5);
+        else if (value.endsWith(" RANK")) value = value.substring(0, value.length() - 5);
+        try { return CivicState.validRank(value); }
+        catch (IllegalArgumentException unassessed) {
+            throw new IllegalArgumentException("Complete a native rank assessment before registering a Hunter license or entering a tournament.");
+        }
+    }
+    private static String incidentRank(String rank) {
+        try { return canonicalRank(rank); }
+        // The legacy private incident row requires a rank slot. Its placeholder
+        // never grants a license, publishes an assessment or authorizes entry.
+        catch (IllegalArgumentException unassessed) { return "E"; }
     }
     private static String safeName(String name) {
         if (name == null || name.isBlank()) return "Unknown Hunter";

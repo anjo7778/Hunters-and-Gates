@@ -42,6 +42,7 @@ public final class GearProfiles {
         new Profile("huntersgates:regeneration_ring","artifact","S","RARE",null),
         new Profile("huntersgates:phantom_cloak","artifact","SS","RARE",null),
         new Profile("huntersgates:eternal_aegis","artifact","OMEGA","UNIQUE",null),
+        new Profile("huntersgates:mana_heart","artifact","SS","EPIC",null),
         new Profile("huntersgates:voidsteel_saber","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
         new Profile("huntersgates:primordium_greatblade","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
     );

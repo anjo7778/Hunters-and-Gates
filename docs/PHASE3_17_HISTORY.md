@@ -228,3 +228,52 @@ exactly-once archival and concealment. It does not execute physical raids.
 Legend recognition, diplomacy, succession, crisis, and Monster Society
 authoritative event producers and optional native objectives still need real
 gameplay wiring and verification. No test result is asserted for this head.
+
+## Opt-in runtime and native publication capture checkpoint
+
+An initialized existing singleplayer world can now explicitly opt into
+history through the owner-only development command
+`/hunterhistory enable_existing <baseline>` (first_awakening, developing,
+established, veteran). This is a migration baseline, not a new-world era
+selector or a rewrite of native world age, people, properties or past
+events. It requires initialized native Society and healthy country and
+service data; existing configured or quarantined history cannot be
+replaced. The shared Phase 3.16 new-world founding handoff is still needed.
+
+The existing SocietyServices state accessor binds a runtime-only observer
+to its native civic ledger when history is configured. Actual new civic
+publications are copied into the same native save at append, before future
+rolling news eviction; deserializing old news does not publish it again.
+Completed public raid challenges are captured at the existing competition
+publication boundary. The observer never alters native activity, receipts,
+progression, rewards or diplomacy. The existing SocietyServices tick drains
+at most eight records per 20 server ticks, not a separate simulation clock.
+Absent or quarantined history is not automatically initialized.
+
+The public command `/hunterhistory status` reports archive and inbox capacity
+and capture warnings; `/hunterhistory archive [page]` lists up to eight
+anonymous public records with cycle and provenance. There is no arbitrary
+event insertion command and no private subject identity, source text or
+internal snapshot exposed by this command. The command registration checks
+the optional Society dependency. The graphical archive and smartphone
+integration remain future work.
+
+Schema three retains capture-gap diagnostics and reads schemas one and two.
+A full inbox may use remaining direct archive capacity for independent
+records. If both are full, an eligible publication cannot be durably retained:
+the native transaction still completes, and the history retains a failure
+count and first source/cycle diagnostic instead of silently claiming complete
+coverage. These are failed capture attempts, not a proven count of lost events.
+This is explicitly a bounded experimental opt-in; lossless long-term
+producer outbox/archival compaction, reconciliation, and capacity acceptance
+remain necessary before default enablement. The rolling source ledger may
+eventually evict a publication that could not be captured.
+
+Two additional pure-model tests exercise schema-two migration, direct
+overflow and persisted gaps. A seventh native GameTest fixture exercises the
+actual CivicState append callback, with 513 distinct test publications (past
+the rolling 512-news window), native save/reload, and subsequent inbox drain.
+This fixture binds the capture primitive to fixture data; actual owner command,
+integrated scheduler, game-produced event and rendered archive acceptance
+still require a real game run. No production release or managed pack
+activation has been made.

@@ -131,13 +131,28 @@ public final class RoadFurnitureServer {
                     && active.road.surface(pedestrian.getBlockX(), pedestrian.getBlockZ()).filter(c -> !c.shoulder()).isPresent());
             if (details != null) {
                 details.put("signalPedestrianCount", Integer.toString(pedestrians.size()));
-                details.put("signalPedestrians", pedestrians.stream().limit(8).map(pedestrian -> pedestrian.getClass().getSimpleName()
-                        + "/" + pedestrian.getUUID() + "@" + pedestrian.position() + "/alive=" + pedestrian.isAlive()
-                        + "/ticks=" + pedestrian.tickCount + "/motion=" + pedestrian.getDeltaMovement()).toList().toString());
+                details.put("signalPedestrians", pedestrians.stream().limit(8).map(RoadFurnitureServer::pedestrianDiagnostic).toList().toString());
             }
             if (!pedestrians.isEmpty()) return decided(details, "pedestrian_in_crossing", true);
         }
         return decided(details, "clear", false);
+    }
+
+    /** Read-only facts about the same bounded bodies used by the real decision.
+     * Never changes native targets, navigation, flags or crossing admission. */
+    private static String pedestrianDiagnostic(LivingEntity pedestrian) {
+        String value = pedestrian.getClass().getSimpleName() + "/" + pedestrian.getUUID() + "@" + pedestrian.position()
+                + "/alive=" + pedestrian.isAlive() + "/ticks=" + pedestrian.tickCount
+                + "/motion=" + pedestrian.getDeltaMovement() + "/bounds=" + pedestrian.getBoundingBox();
+        if (pedestrian instanceof net.minecraft.world.entity.Mob mob) {
+            var target = mob.getTarget();
+            var navigation = mob.getNavigation();
+            value += "/noAi=" + mob.isNoAi() + "/navigationDone=" + navigation.isDone()
+                    + "/navigationTarget=" + navigation.getTargetPos()
+                    + "/nativeTarget=" + (target == null ? "none" : target.getClass().getSimpleName() + "/"
+                    + target.getUUID() + "@" + target.position() + "/alive=" + target.isAlive());
+        }
+        return value;
     }
 
     private static boolean decided(Map<String, String> details, String reason, boolean stop) {

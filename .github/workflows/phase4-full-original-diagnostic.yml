@@ -1,9 +1,9 @@
-name: Phase 4 unchanged complete journey replay
+name: Phase 4 original road crossing context diagnostic
 
 on:
   workflow_dispatch:
   push:
-    branches: ['diagnostic/phase4-full-original-codex']
+    branches: ['diagnostic/phase4-road-context-codex']
 
 permissions:
   contents: read

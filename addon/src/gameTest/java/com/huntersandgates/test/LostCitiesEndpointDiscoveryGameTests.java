@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class LostCitiesEndpointDiscoveryGameTests {
     @GameTest(template="empty",timeoutTicks=1_000_000,batch="huntersgates_endpoint_async")
-    public static void endpointAsyncCompletesExactFootprintsOneTicketAtATime(GameTestHelper h){
+    public static void nativeEndpointAsyncCompletesExactFootprintsOneTicketAtATime(GameTestHelper h){
         var first=cold(h,0);var second=cold(h,20);
         var discovery=new NativeEndpointDiscovery(h.getLevel(),List.of(first,second),2);
         var scope=new Scope(h,discovery);
@@ -37,7 +37,7 @@ public final class LostCitiesEndpointDiscoveryGameTests {
     }
 
     @GameTest(template="empty",timeoutTicks=1_000_000,batch="huntersgates_endpoint_async")
-    public static void closingOneEndpointObserverCannotCancelAnotherNativeRequest(GameTestHelper h){
+    public static void nativeEndpointClosingOneObserverCannotCancelAnotherNativeRequest(GameTestHelper h){
         var target=cold(h,40);
         var first=new NativeEndpointDiscovery(h.getLevel(),List.of(target),1);
         var second=new NativeEndpointDiscovery(h.getLevel(),List.of(target),1);
@@ -55,7 +55,7 @@ public final class LostCitiesEndpointDiscoveryGameTests {
     }
 
     @GameTest(template="empty",timeoutTicks=1_000_000,batch="huntersgates_endpoint_async")
-    public static void endpointDiscoveryRejectsOffThreadMutationBeforeNativeAdmission(GameTestHelper h){
+    public static void nativeEndpointDiscoveryRejectsOffThreadMutationBeforeNativeAdmission(GameTestHelper h){
         var target=cold(h,60);var discovery=new NativeEndpointDiscovery(h.getLevel(),List.of(target),1);
         var scope=new Scope(h,discovery);
         var rejected=CompletableFuture.supplyAsync(()->{
@@ -69,7 +69,7 @@ public final class LostCitiesEndpointDiscoveryGameTests {
     }
 
     @GameTest(template="empty",timeoutTicks=1_000_000,batch="huntersgates_endpoint_async")
-    public static void endpointBudgetAndDuplicateVetoLeaveNativeDiscoveryUsable(GameTestHelper h){
+    public static void nativeEndpointBudgetAndDuplicateVetoLeaveNativeDiscoveryUsable(GameTestHelper h){
         var target=cold(h,80);var other=cold(h,100);
         try{new NativeEndpointDiscovery(h.getLevel(),List.of(target,other),1);h.fail("An oversized endpoint plan was accepted");}
         catch(IllegalArgumentException expected){}

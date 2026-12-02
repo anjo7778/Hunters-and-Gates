@@ -763,7 +763,7 @@ Remaining high-level implementation and acceptance obligations include:
 | 3.16.3 | Actual lawful guild consolidation/dissolution, claim preservation, configurable political and economic competition |
 | 3.16.4 | Broader finite procurement/production and regional stocks; coordinate Phase 6 content and Phase 4 transport |
 | 3.16.5 | Validate new specialty curricula, add actual skill-performance evidence where supported, verify qualification-to-career integration |
-| 3.16.6 | Actual exceptional craft/commission and discovery paths; broader authorized agent contract negotiation |
+| 3.16.6 | Validate masterwork commissions; add original design discovery, modded equipment production and broader authorized agent negotiation |
 | 3.16.7 | Remaining governance decisions and Phase 5 tournament integration |
 | 3.16.8 | Detailed verified news, interviews, archive/history integration, disclosure acceptance |
 | 3.16.9 | Remaining creation settings, safe migration, owner authorization, rendered pages, measured population presets and long-run workloads |
@@ -812,6 +812,44 @@ justify it.
   the native runtime supports it, curriculum balance, advanced graduate
   career placement and rendered/native acceptance. Physical academies
   remain Phase 4. No changes to main, the open PR head or the active pack.
+
+## Thirty-second slice: exceptional blacksmith masterwork commissions (3.16.6)
+
+- Extend the existing paid native-recipe commission transaction with an
+  explicitly selected Masterwork quote. An available blacksmith must have
+  at least 60 recorded professional work days and 85 native professional
+  reputation; concealed providers are not offered through this path.
+- The first supported technique is intentionally narrow: ordinary unmodified
+  vanilla damageable equipment from a registered vanilla crafting recipe,
+  with native maximum durability between 100 and 5,000. It requires all
+  original recipe ingredients and two additional ordinary native repair
+  materials, plus two extra paid work days. The output has a visible
+  Masterwork name and 15% additional maximum durability rounded down.
+  These are provisional balance decisions. Modded Phase 6 equipment, X,
+  Omega and God-rank rules, attack attributes, armor, rarity and enchantments
+  are not changed. The technique is not a unique invented equipment design.
+- Quote acceptance retains the existing authenticated inventory snapshot and
+  price/duration recheck. Actual inputs and native gold enter the existing
+  escrow; cancellation, completion, native pay and claim use the same
+  existing order owner. Prepared output components survive order saves.
+  No second wallet, free ingredient source, extra XP, unique item owner or
+  automatic NPC reward is introduced.
+- Java 21 standalone smoke passed 43,939 qualification, durability, duration
+  and boundary cases plus extreme integer checks. The exact committed rules
+  blob `6bd547f63a3c971e65877b46edd356ac0142ee57` matches the tested source.
+  Added equivalent JUnit coverage and a native fixture for insufficient
+  reputation/work, missing ingredients, payment, cancellation, saved output
+  components, finite labor and one-time claiming. The native fixture seeds
+  historical work-day inputs rather than claiming to simulate 60 real days.
+  Full addon compilation, actual native tests and rendered quote acceptance
+  have not been run on this source.
+- Still required: original equipment design discoveries and finite specialist
+  invention/commission integration with the actual Phase 6 material/recipe
+  registry, broader autonomous NPC procurement and production, actual
+  profession-specific work evidence (the existing work-day counter spans
+  careers), durability compatibility and balance testing. Do not treat a
+  masterwork name as a Unique/X/Omega/God rarity or claim full 3.16.6 closure.
+  No change to main, the open PR head, published release or active pack.
 
 ## Next integration gate
 

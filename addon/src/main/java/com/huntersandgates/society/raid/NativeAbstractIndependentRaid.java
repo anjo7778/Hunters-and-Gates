@@ -39,8 +39,9 @@ public final class NativeAbstractIndependentRaid {
 
     public static void eligible(Entity gate,boolean observed){
         var scope=SCOPE.get();
-        if(scope==null||scope.invalid||gate==null||gate.level()!=scope.level||gate.isRemoved()||scope.invalidated.contains(gate)
-                ||observed||IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
+        if(scope==null||scope.invalid||gate==null||gate.level()!=scope.level||gate.isRemoved())return;
+        if(observed){observed(gate,true);return;}
+        if(scope.invalidated.contains(gate)||IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
                 ||scope.candidates.size()+scope.invalidated.size()>=MAX_CANDIDATES)return;
         scope.candidates.add(gate);
     }
@@ -62,7 +63,19 @@ public final class NativeAbstractIndependentRaid {
         if(current!=null)gate.getPersistentData().put(TOKEN,current.token());
     }
 
-    public static void observed(Entity gate,boolean observing){if(observing)clear(gate);}
+    public static void observed(Entity gate,boolean observing){
+        if(!observing||gate==null||!(gate.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+        var scope=SCOPE.get();
+        if(scope!=null&&scope.level==level&&!scope.invalid){
+            // Observation can precede the admission callback. Remember that
+            // fact for this invocation, rather than adopting the gate later.
+            scope.candidates.remove(gate);
+            if(!scope.invalidated.contains(gate)&&scope.candidates.size()+scope.invalidated.size()>=MAX_CANDIDATES){
+                scope.invalid=true;scope.candidates.clear();scope.invalidated.clear();
+            }else scope.invalidated.add(gate);
+        }
+        clear(gate);
+    }
 
     public static void clear(Entity gate){
         if(gate==null||!(gate.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;

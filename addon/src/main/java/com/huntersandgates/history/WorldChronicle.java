@@ -34,7 +34,11 @@ public final class WorldChronicle {
         ACADEMY_OPENED, MARKET_ESTABLISHED, CRAFT_DISCOVERY, RAID_FAILED,
         RAID_CLEARED, GATE_DISASTER, SUCCESSION, ALLIANCE, RIVALRY,
         LEGEND_RECOGNIZED, CRISIS_RECOVERED, TOURNAMENT_RESULT,
-        MONSTER_THREAT, MONSTER_CONFLICT, MONSTER_RECOVERY
+        MONSTER_THREAT, MONSTER_CONFLICT, MONSTER_RECOVERY,
+        REGISTRATION_REPORTED, REASSESSMENT_REPORTED, OPERATION_SUCCESS_REPORTED,
+        OPERATION_FAILURE_REPORTED, RESCUE_REPORTED, DISCOVERY_REPORTED,
+        RETIREMENT_REPORTED, MEMORIAL_RECORDED, MIGRATION_REPORTED,
+        GUILD_LEADERSHIP_REPORTED, COMPETITION_REPORTED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     private static final Comparator<Event> CHRONOLOGICAL =
@@ -146,6 +150,9 @@ public final class WorldChronicle {
     public Snapshot snapshot() {
         return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder);
     }
+
+    public long startCycle() { return startCycle; }
+    public boolean containsRegion(UUID region) { return regionSet.contains(region); }
 
     /** Not a network or command endpoint. The caller must authenticate the source first. */
     public Result observe(Event event) {

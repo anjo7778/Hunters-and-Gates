@@ -4,6 +4,8 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.history.ChronicleStorage;
 import com.huntersandgates.history.HistoricalLegacy;
+import com.huntersandgates.history.HistoricalArcs;
+import com.huntersandgates.history.CivicChronicleSource;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.history.NativeChronicleRuntime;
@@ -40,6 +42,15 @@ public final class HistoryCommands {
                         .then(Commands.argument("page", IntegerArgumentType.integer(1,
                                 (WorldChronicle.MAX_EVENTS + ROWS - 1) / ROWS))
                                 .executes(context -> archive(context.getSource(), IntegerArgumentType.getInteger(context, "page")))))
+                .then(Commands.literal("crises")
+                        .then(Commands.argument("country", IntegerArgumentType.integer(0, 31))
+                                .executes(context -> crises(context.getSource(),
+                                        IntegerArgumentType.getInteger(context, "country"), 1))
+                                .then(Commands.argument("page", IntegerArgumentType.integer(1,
+                                        (WorldChronicle.MAX_EVENTS + ROWS - 1) / ROWS))
+                                        .executes(context -> crises(context.getSource(),
+                                                IntegerArgumentType.getInteger(context, "country"),
+                                                IntegerArgumentType.getInteger(context, "page"))))))
                 .then(Commands.literal("legacy")
                         .executes(context -> legacy(context.getSource(), null))
                         .then(Commands.argument("hunter", StringArgumentType.greedyString())
@@ -91,7 +102,9 @@ public final class HistoryCommands {
         if (countries.healthy() && countries.state().diplomaticHistoryOverflow() > 0)
             say(source, "WARNING: Country diplomatic journal reached capacity; " +
                     countries.state().diplomaticHistoryOverflow() + " policy changes were not retained in that journal.");
-        say(source, "Read /hunterhistory archive [page] or /hunterhistory legacy [public Hunter name].");
+        if (NativeChronicleRuntime.monsterImportBlocked(history))
+            say(source, "WARNING: Some public monster observations could not be retained this session.");
+        say(source, "Read /hunterhistory archive [page], /hunterhistory crises <country index> [page], or /hunterhistory legacy [public Hunter name].");
         return 1;
     }
 
@@ -115,6 +128,31 @@ public final class HistoryCommands {
             say(source, "Cycle " + record.cycle() + " | " + provenance + " | " +
                     record.kind().name().toLowerCase(Locale.ROOT).replace('_', ' '));
         }
+        return 1;
+    }
+
+    private static int crises(CommandSourceStack source, int country, int page) {
+        var found = NativeChronicleRuntime.configured(source.getServer());
+        var countries = CountryServer.data(source.getServer());
+        if (found.isEmpty() || !countries.healthy() || country >= countries.state().config().countryCount()) {
+            say(source, "No readable public crisis archive for that country index.");
+            return 0;
+        }
+        var history = found.get();
+        var state = countries.state();
+        var region = CivicChronicleSource.countryRegion(state.seed(), country);
+        if (!history.containsRegion(region)) {
+            say(source, "This country is outside the configured chronology.");
+            return 0;
+        }
+        var arcs = HistoricalArcs.crises(history, region, (page - 1) * ROWS, ROWS, who -> false);
+        say(source, state.country(country).name() + " | recorded public crisis episodes | page " + page);
+        say(source, "Highest observed milestone, not current danger, exact occurrence date or proof of reconstruction.");
+        if (arcs.isEmpty()) say(source, "No retained anonymous crisis episodes on this page.");
+        for (var arc : arcs)
+            say(source, "First recorded cycle " + arc.started() + " | " +
+                    arc.cause().name().toLowerCase(Locale.ROOT).replace('_', ' ') + " | " +
+                    arc.stage().name().toLowerCase(Locale.ROOT) + " | " + arc.chapterCount() + " chapter(s)");
         return 1;
     }
 

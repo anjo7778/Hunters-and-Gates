@@ -26,4 +26,17 @@ final class DeviceReadingsTest{
         assertEquals(0,DeviceReadings.percent(20,0));
         assertEquals(0,DeviceReadings.percent(Double.NaN,20));
     }
+
+    @Test void watchAndSurveyBounds(){
+        assertEquals(new WatchVitals(false,0,0,-1),WatchVitals.off());
+        assertThrows(IllegalArgumentException.class,()->new WatchVitals(false,20,10,30));
+        assertThrows(IllegalArgumentException.class,()->new WatchVitals(true,101,20,100));
+        assertThrows(IllegalArgumentException.class,()->new WatchVitals(true,100,21,0));
+        assertThrows(IllegalArgumentException.class,()->new WatchVitals(true,100,20,-2));
+        assertEquals("33–64",DeviceReadings.surveySignal(64,0,0).orElseThrow().distanceBand());
+        assertEquals("E",DeviceReadings.surveySignal(64,0,0).orElseThrow().direction());
+        assertEquals("Above",DeviceReadings.surveySignal(0,10,0).orElseThrow().direction());
+        assertTrue(DeviceReadings.surveySignal(64,1,0).isEmpty());
+        assertTrue(DeviceReadings.surveySignal(Double.NaN,0,0).isEmpty());
+    }
 }

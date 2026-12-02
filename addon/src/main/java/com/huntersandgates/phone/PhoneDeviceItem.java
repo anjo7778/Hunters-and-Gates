@@ -1,6 +1,5 @@
 package com.huntersandgates.phone;
 
-import com.huntersandgates.integration.NativeHunterAccess;
 import java.util.Comparator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +25,11 @@ final class PhoneDeviceItem extends Item {
         ItemStack stack=player.getItemInHand(hand);
         if(!player.isAlive()||player.isSpectator()||player.getCooldowns().isOnCooldown(this))return InteractionResultHolder.fail(stack);
         if(player instanceof ServerPlayer viewer){
+            if(kind==Kind.WATCH&&viewer.isShiftKeyDown()){
+                PhoneWatch.toggle(viewer);
+                viewer.getCooldowns().addCooldown(this,20);
+                return InteractionResultHolder.sidedSuccess(stack,false);
+            }
             String message=switch(kind){
                 case WATCH->watch(viewer);
                 case HUNTER_SCANNER->scan(viewer);
@@ -37,12 +41,7 @@ final class PhoneDeviceItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);
     }
     private static String watch(ServerPlayer viewer){
-        String result="Watch · HP "+DeviceReadings.percent(viewer.getHealth(),viewer.getMaxHealth())+"% · Food "+viewer.getFoodData().getFoodLevel()+"/20";
-        if(NativeHunterAccess.isAwakened(viewer)){
-            double max=NativeHunterAccess.maxMana(viewer);
-            if(max>0)result+=" · Mana "+DeviceReadings.percent(NativeHunterAccess.mana(viewer),max)+"%";
-        }
-        return result;
+        return PhoneWatch.read(viewer).summary()+" · Sneak-use to toggle HUD";
     }
     private static String scan(ServerPlayer viewer){
         // Select the first actual visible living body along the look ray, including non-Hunters as obstructions.
@@ -64,11 +63,16 @@ final class PhoneDeviceItem extends Item {
     private static String gate(ServerPlayer viewer){
         if(!viewer.level().dimension().equals(Level.OVERWORLD))
             return "Gate detector · Overworld gate signals only.";
-        var gate=viewer.serverLevel().getEntitiesOfClass(Entity.class,viewer.getBoundingBox().inflate(DeviceReadings.GATE_RANGE),
+        boolean survey=viewer.isShiftKeyDown();
+        int range=survey?DeviceReadings.SURVEY_RANGE:DeviceReadings.GATE_RANGE;
+        var gate=viewer.serverLevel().getEntitiesOfClass(Entity.class,viewer.getBoundingBox().inflate(range),
                 e->!e.isRemoved()&&GuildGateHelper.isDeployableGate(e)
-                        &&viewer.distanceToSqr(e)<=DeviceReadings.GATE_RANGE*DeviceReadings.GATE_RANGE&&viewer.hasLineOfSight(e))
+                        &&viewer.distanceToSqr(e)<=range*range&&(survey||viewer.hasLineOfSight(e)))
                 .stream().min(Comparator.comparingDouble((Entity e)->viewer.distanceToSqr(e)).thenComparing(Entity::getUUID)).orElse(null);
-        if(gate==null)return "Gate detector · No visible deployable gate within 32 blocks.";
+        if(gate==null)return survey?"Survey · No loaded deployable gate signal within 64 blocks.":"Gate detector · No visible deployable gate within 32 blocks.";
+        if(survey)return DeviceReadings.surveySignal(gate.getX()-viewer.getX(),gate.getY()-viewer.getY(),gate.getZ()-viewer.getZ())
+                .map(s->"Survey · "+s.distanceBand()+" blocks · "+s.direction()+" · "+s.strength()+" signal")
+                .orElse("Survey · Signal outside range.");
         return DeviceReadings.gateSignal(gate.getX()-viewer.getX(),gate.getY()-viewer.getY(),gate.getZ()-viewer.getZ())
                 .map(s->"Gate detector · "+s.strength()+" signal · "+s.distance()+" blocks "+s.direction()+" · rank unmeasured")
                 .orElse("Gate detector · Signal outside range.");

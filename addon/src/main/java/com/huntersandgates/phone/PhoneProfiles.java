@@ -25,6 +25,8 @@ public final class PhoneProfiles {
             ()->AttachmentType.builder(()->"").serialize(Codec.STRING).copyOnDeath().build());
     public static final Supplier<AttachmentType<String>> CRISES=ATTACHMENTS.register("phone_crisis_checkpoint",
             ()->AttachmentType.builder(()->"").serialize(Codec.STRING).copyOnDeath().build());
+    public static final Supplier<AttachmentType<Boolean>> WATCH_HUD=ATTACHMENTS.register("watch_hud",
+            ()->AttachmentType.builder(()->false).serialize(Codec.BOOL).copyOnDeath().build());
     private PhoneProfiles() {}
     static Optional<PhoneInbox.State> read(ServerPlayer player) {
         return PhoneProfileCodec.read(player.hasData(HISTORY) ? player.getData(HISTORY) : "");
@@ -45,8 +47,9 @@ public final class PhoneProfiles {
 
     /** Poll only carried owned phones on actual active player ticks; opt-in controls popups, not delivery. */
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive() || player.isSpectator()
-                || player.tickCount % 200 != 0 || !ModList.get().isLoaded("hunter_society")) return;
+        if(!(event.getEntity() instanceof ServerPlayer player))return;
+        if(player.tickCount%20==0)PhoneWatch.tick(player);
+        if(!player.isAlive()||player.isSpectator()||player.tickCount%200!=0||!ModList.get().isLoaded("hunter_society"))return;
         var state=read(player);
         boolean notify=state.map(PhoneInbox.State::alerts).orElse(false);
         var inventory=player.getInventory();

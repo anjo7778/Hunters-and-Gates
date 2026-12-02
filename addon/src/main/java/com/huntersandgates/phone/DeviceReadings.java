@@ -5,7 +5,7 @@ import java.util.Set;
 
 /** Deliberately separates a public registration from a physical power measurement. */
 public final class DeviceReadings {
-    public static final int HUNTER_RANGE=12, GATE_RANGE=32;
+    public static final int HUNTER_RANGE=12, GATE_RANGE=32, SURVEY_RANGE=64;
     private static final Set<String> RANKS=Set.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
     public record Registration(String name,String rank,String status){}
     public record GateSignal(int distance,String direction,String strength){}
@@ -26,6 +26,20 @@ public final class DeviceReadings {
             direction=new String[]{"N","NE","E","SE","S","SW","W","NW"}[sector];
         }
         return Optional.of(new GateSignal(distance,direction,range<=8?"Strong":range<=20?"Moderate":"Weak"));
+    }
+    public record SurveySignal(String distanceBand,String direction,String strength){}
+    /** Broad local detection reports a coarse band and bearing, never a gate identity or rank. */
+    public static Optional<SurveySignal> surveySignal(double dx,double dy,double dz){
+        double range=Math.hypot(Math.hypot(dx,dz),dy);
+        if(!Double.isFinite(range)||range>SURVEY_RANGE)return Optional.empty();
+        String direction;
+        if(Math.hypot(dx,dz)<0.5)direction=dy>0.5?"Above":dy< -0.5?"Below":"Here";
+        else{
+            int sector=Math.floorMod((int)Math.round(Math.toDegrees(Math.atan2(dx,-dz))/45.0),8);
+            direction=new String[]{"N","NE","E","SE","S","SW","W","NW"}[sector];
+        }
+        return Optional.of(new SurveySignal(range<=16?"0–16":range<=32?"17–32":"33–64",
+                direction,range<=16?"Strong":range<=32?"Moderate":"Weak"));
     }
     public static int percent(double current,double maximum){
         if(!Double.isFinite(current)||!Double.isFinite(maximum)||maximum<=0)return 0;

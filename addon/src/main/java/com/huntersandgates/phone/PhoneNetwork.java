@@ -25,6 +25,7 @@ public final class PhoneNetwork {
     private static volatile Consumer<TravelReply> travelReceiver=ignored->{};
     private static volatile Consumer<FinanceReply> financeReceiver=ignored->{};
     private static volatile Consumer<ChatReply> chatReceiver=ignored->{};
+    private static volatile Consumer<WatchUpdate> watchReceiver=ignored->{};
     private PhoneNetwork() {}
     public static void setClientReceiver(Consumer<Open> value) { receiver = value == null ? ignored -> {} : value; }
     public static void setBankReceiver(Consumer<BankReply> value) { bankReceiver = value == null ? ignored -> {} : value; }
@@ -35,9 +36,11 @@ public final class PhoneNetwork {
     public static void setTravelReceiver(Consumer<TravelReply> value){travelReceiver=value==null?ignored->{}:value;}
     public static void setFinanceReceiver(Consumer<FinanceReply> value){financeReceiver=value==null?ignored->{}:value;}
     public static void setChatReceiver(Consumer<ChatReply> value){chatReceiver=value==null?ignored->{}:value;}
+    public static void setWatchReceiver(Consumer<WatchUpdate> value){watchReceiver=value==null?ignored->{}:value;}
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
+        registrar.playToClient(WatchUpdate.TYPE,WatchUpdate.CODEC,(payload,context)->watchReceiver.accept(payload));
         registrar.playToClient(BankReply.TYPE, BankReply.CODEC, (payload, context) -> bankReceiver.accept(payload));
         registrar.playToServer(Collect.TYPE, Collect.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player) || !connected(player)) return;
@@ -565,6 +568,22 @@ public final class PhoneNetwork {
         public static final StreamCodec<RegistryFriendlyByteBuf,ChatReply> CODEC=new StreamCodec<>(){
             public ChatReply decode(RegistryFriendlyByteBuf b){return new ChatReply(b.readUUID(),readChat(b));}
             public void encode(RegistryFriendlyByteBuf b,ChatReply p){b.writeUUID(p.token());writeChat(b,p.chat());}
+        };
+        public Type<? extends CustomPacketPayload> type(){return TYPE;}
+    }
+
+    public record WatchUpdate(WatchVitals vitals) implements CustomPacketPayload{
+        public static final Type<WatchUpdate> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"watch_vitals"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,WatchUpdate> CODEC=new StreamCodec<>(){
+            public WatchUpdate decode(RegistryFriendlyByteBuf b){
+                boolean enabled=b.readBoolean();
+                int health=b.readUnsignedByte(),food=b.readUnsignedByte(),mana=b.readByte();
+                try{return new WatchUpdate(new WatchVitals(enabled,health,food,mana));}
+                catch(IllegalArgumentException invalid){throw new DecoderException("Invalid watch reading",invalid);}
+            }
+            public void encode(RegistryFriendlyByteBuf b,WatchUpdate p){
+                b.writeBoolean(p.vitals().enabled());b.writeByte(p.vitals().health());b.writeByte(p.vitals().food());b.writeByte(p.vitals().mana());
+            }
         };
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }

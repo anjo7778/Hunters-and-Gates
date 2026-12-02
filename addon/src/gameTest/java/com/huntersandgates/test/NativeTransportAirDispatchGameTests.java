@@ -55,10 +55,12 @@ public final class NativeTransportAirDispatchGameTests {
                         var head=vehicle.getHeadPositionAndTiltAngle().position();
                         track.minX=Math.min(track.minX,head.x());track.maxX=Math.max(track.maxX,head.x());track.maxY=Math.max(track.maxY,head.y());
                         var extra=vehicle.vehicleExtraData;
-                        if(vehicle.getIsOnRoute()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0&&extra.getThisRouteId()==fixture.publicRoute) {
+                        if(vehicle.getIsOnRoute()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0) {
                             long platform=extra.getThisPlatformId();
-                            if(track.stage==0&&platform==origin.getId())track.stage=1;
-                            else if(track.stage==1&&platform==destination.getId())track.stage=2;
+                            // The native connector can expose the public service as nextRoute at its first open origin.
+                            boolean publicBoarding=extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute;
+                            if(track.stage==0&&platform==origin.getId()&&publicBoarding)track.stage=1;
+                            else if(track.stage==1&&platform==destination.getId()&&extra.getThisRouteId()==fixture.publicRoute)track.stage=2;
                             else if(track.stage==2&&platform==origin.getId())track.stage=3;
                         }
                         if(track.stage==3) {

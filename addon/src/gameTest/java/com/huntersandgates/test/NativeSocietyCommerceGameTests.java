@@ -1342,6 +1342,114 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    @SuppressWarnings("unchecked")
+    public static void npcArmorReserveUsesAllFourNativeRecipesWithoutEquipping(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var buyer=f.hunter("Armor reserve customer",10_000_000);
+                buyer.mainWeaponId="minecraft:iron_sword";buyer.weaponLoadoutAssigned=true;
+                var smith=f.hunter("Armor workshop smith",50);
+                var replacement=f.hunter("Armor workshop replacement",50);
+                for(var p:List.of(smith,replacement)){
+                    helper.assertTrue(LifeService.changeCareer(f.server,p.hunterId,LifeState.Career.BLACKSMITH),"Native workshop career");
+                    p.professionalReputation=0;
+                }
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                for(var p:List.of(buyer,smith,replacement))
+                    countries.enroll(p.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                f.state.autonomousWorkshops(true);
+                var ids=new ArrayList<UUID>();
+                for(int amount:new int[]{3,26}){
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT,amount));
+                    var sale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    helper.assertTrue(sale.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,sale.id(),20).ok(),
+                            "Real local iron stock is acquired through native funded auctions");
+                    ids.add(sale.id());
+                }
+                f.state.autonomousWorkshops(false);long day=f.cycle+1;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                var materialLots=ids.stream().map(f.state::lot).toList();
+                var initial=materialLots.stream().map(l->l.stack.copy()).toList();
+                helper.assertTrue(materialLots.stream().allMatch(l->l.status==CommerceState.LotStatus.STORED
+                                &&l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId)))&&buyer.marketGold==9_999_960,
+                        "Actual original material stacks have one native owner");
+                var chest=com.huntersandgates.society.commerce.NpcArmorRules.Piece.CHEST;
+                f.state.autonomousWorkshops(true);
+                helper.assertTrue(!CommerceService.commissionNpcArmor(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
+                                chest,List.of(ids.getFirst(),ids.getFirst()),day).ok()&&buyer.marketGold==9_999_960,
+                        "Duplicated material identities cannot fund a reserve order");
+                var booked=CommerceService.commissionNpcArmor(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,chest,ids,day);
+                helper.assertTrue(booked.ok(),"A native chestplate order reserves split owned material");
+                var cancelled=f.state.order(booked.id());var saved=f.state.toTag();
+                helper.assertTrue(cancelled.npcArmor().plan().takes().size()==2
+                                &&cancelled.inputs.isEmpty()&&cancelled.outputs.isEmpty()
+                                &&materialLots.stream().allMatch(l->l.status==CommerceState.LotStatus.IN_WORKSHOP)
+                                &&saved.equals(CommerceState.fromTag(saved).toTag())
+                                &&CommerceState.fromTag(saved).order(cancelled.id).npcArmor().equals(cancelled.npcArmor()),
+                        "Exact split reservations and the original paid armor recipe survive save decoding");
+                var corrupt=saved.copy();
+                for(Tag part:corrupt.getList("orders",Tag.TAG_COMPOUND)){
+                    var tag=(CompoundTag)part;if(tag.getUUID("id").equals(cancelled.id))
+                        tag.getCompound("npc_armor").putString("recipe","minecraft:diamond_chestplate");
+                }
+                boolean rejected=false;
+                try{CommerceState.fromTag(corrupt);}catch(IllegalArgumentException expected){rejected=true;}
+                helper.assertTrue(rejected,"An unsupported saved armor recipe cannot reinterpret reserved iron");
+                smith.status=HunterLifeStatus.RETIRED;f.state.autonomousWorkshops(false);day++;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(cancelled.status==CommerceState.OrderStatus.CLAIMED
+                                &&buyer.marketGold==9_999_960&&smith.marketGold==50
+                                &&materialLots.stream().allMatch(l->l.status==CommerceState.LotStatus.STORED)
+                                &&materialLots.stream().map(l->l.stack).toList().equals(initial),
+                        "Retirement cancels and refunds the entire unconsumed reservation");
+
+                int remaining=29;long earned=50;
+                for(var piece:com.huntersandgates.society.commerce.NpcArmorRules.Piece.values()){
+                    f.state.autonomousWorkshops(true);
+                    var stock=ids.stream().filter(id->f.state.lot(id)!=null).toList();
+                    var placed=CommerceService.commissionNpcArmor(f.server,f.data,f.state,buyer.hunterId,replacement.hunterId,piece,stock,day);
+                    helper.assertTrue(placed.ok(),"Native registered iron armor recipe accepts actual owned iron: "+piece.id);
+                    var order=f.state.order(placed.id());long funded=buyer.marketGold;
+                    f.state.autonomousWorkshops(false);
+                    for(int work=1;work<=order.requiredWork;work++)
+                        for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                    day+=order.requiredWork;remaining-=piece.units;earned+=order.fee;
+                    var expected=new ItemStack(switch(piece){
+                        case CHEST -> Items.IRON_CHESTPLATE;case LEGS -> Items.IRON_LEGGINGS;
+                        case HEAD -> Items.IRON_HELMET;case FEET -> Items.IRON_BOOTS;
+                    });
+                    var products=f.state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                            &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
+                            &&ItemStack.matches(ItemStack.parseOptional(f.server.registryAccess(),l.stack),expected)).toList();
+                    helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&products.size()==1
+                                    &&!products.getFirst().equipped&&buyer.mainWeaponId.equals("minecraft:iron_sword")
+                                    &&buyer.marketGold==funded&&replacement.marketGold==earned,
+                            "Exactly one ordinary armor reserve piece is delivered without changing native equipment");
+                    helper.assertTrue(ids.stream().filter(id->f.state.lot(id)!=null)
+                                    .mapToInt(id->ItemStack.parseOptional(f.server.registryAccess(),f.state.lot(id).stack).getCount()).sum()==remaining,
+                            "Only the registered armor material quantity is consumed");
+                    f.state.autonomousWorkshops(true);
+                    helper.assertTrue(!CommerceService.commissionNpcArmor(f.server,f.data,f.state,buyer.hunterId,replacement.hunterId,
+                                    piece,ids.stream().filter(id->f.state.lot(id)!=null).toList(),day).ok()
+                                    &&buyer.marketGold==funded,
+                            "Existing owned armor in the same slot refuses another reserve order");
+                    f.state.autonomousWorkshops(false);
+                }
+                helper.assertTrue(remaining==5&&replacement.xp==0,"Complete ordinary iron reserve costs exactly 24 original ingots");
+                var finalSave=f.state.toTag();
+                helper.assertTrue(finalSave.equals(CommerceState.fromTag(finalSave).toTag()),"All owned finished armor survives the same commerce save");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

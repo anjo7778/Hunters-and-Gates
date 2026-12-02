@@ -197,6 +197,47 @@ public final class NativeChronicleRuntime {
         }
     }
 
+    /** Private evidence from the continuous native observer; not the addon family's assignment. */
+    public static void witnessAwakening(ServerPlayer player) {
+        var server = player.getServer();
+        try {
+            CountryServer.requireThread(server);
+            var data = SocietyServices.nativeData(server);
+            var archive = carrier(data).hg$getChronicleSnapshot();
+            if (archive.status() != ChronicleStorage.Status.CONFIGURED || !data.isWorldAgeInitialized()) return;
+            var history = archive.chronicle();
+            long cycle = data.getSimulationCycle();
+            if (cycle < history.startCycle()) return;
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || !player.level().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) return;
+            int country = countries.state().countryAt(player.getX(), player.getZ());
+            if (country < 0) return;
+            var event = AwakeningHistorySource.witnessed(player.getUUID(),
+                    CivicChronicleSource.countryRegion(countries.state().seed(), country), cycle);
+            if (history.retainedEvent(event.id()).isEmpty()) capture(data, history, event);
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().warn("Could not capture native awakening observation", failure);
+        }
+    }
+
+    /** A successful native license registration may disclose an already witnessed awakening. */
+    public static void registeredAwakening(ServerPlayer player, CivicState civic) {
+        try {
+            var server = player.getServer();
+            CountryServer.requireThread(server);
+            var data = SocietyServices.nativeData(server);
+            var archive = carrier(data).hg$getChronicleSnapshot();
+            if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+            var person = civic.registration(player.getUUID());
+            if (person == null || person.concealed() || person.status() != CivicState.LicenseStatus.ACTIVE) return;
+            var history = archive.chronicle();
+            AwakeningHistorySource.disclose(history, player.getUUID(), data.getSimulationCycle(), true)
+                    .ifPresent(event -> capture(data, history, event));
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().warn("Could not disclose witnessed awakening; native license retained", failure);
+        }
+    }
+
     /** Actual succession in the committed guild organization transaction, never bootstrap adoption. */
     public static void guildSuccession(MinecraftServer server, HunterSocietySavedData data,
                                        UUID guild, UUID former, UUID successor, long cycle) {

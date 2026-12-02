@@ -2,6 +2,7 @@ package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.equipment.NativeRefiningCommission;
+import com.huntersandgates.equipment.EquipmentMarketValue;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -70,9 +71,15 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if(held.is(com.huntersandgates.equipment.ArtifactContent.ETERNAL_AEGIS.get()))
-            return fail("The world-unique Eternal Aegis requires the explicit owner/recipient transfer until audited auction settlement is supported.");
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
+        if (held.isEmpty()) return fail("Hold an item eligible for the Hunter market.");
+        var reviewed=EquipmentMarketValue.profile(held).orElse(null);
+        if(reviewed!=null&&reviewed.unique())
+            return fail("World-unique relics require explicit ownership transfer until audited auction settlement is supported.");
+        // Exact first-party reviewed stacks may be auctioned even if the
+        // native market does not yet list them. No other foreign whitelist
+        // or direct native buyback behavior is changed.
+        if(reviewed!=null?marketValue(held,data)<=0:!HunterMarketManager.isPersonalMarketSellable(held))
+            return fail("This item has no valid ordinary market appraisal.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -81,7 +88,8 @@ public final class CommerceService {
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
-        return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
+        return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged."
+            +(reviewed!=null?" Suggested appraisal: "+marketValue(stack,data)+" gold (not a guaranteed sale).":""), lot.id);
     }
 
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
@@ -216,6 +224,8 @@ public final class CommerceService {
         if (!recipe.matches(input, player.serverLevel())) return craftFailure("The selected ingredients do not satisfy the native recipe.");
         ItemStack result = recipe.assemble(input, player.registryAccess());
         if (result.isEmpty() || result.getCount() > result.getMaxStackSize()) return craftFailure("The native recipe did not produce a supported stack.");
+        if(EquipmentMarketValue.profile(result).filter(p->p.discoveryOnly()||p.unique()).isPresent())
+            return craftFailure("Omega/God equipment and world-unique relics must be discovered, not manufactured by an ordinary specialist.");
         if (!professionAllows(player.server, specialist, result)) return craftFailure("That recipe belongs to another specialist profession.");
         int rarity = result.getRarity().ordinal();
         if (rarity > 0 && specialist.professionalReputation < rarity * 15) return craftFailure("This specialist needs more earned professional reputation for that item.");
@@ -467,7 +477,8 @@ public final class CommerceService {
         if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
-        if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
+        long appraisal=marketValue(item,data);
+        if(appraisal<=0||amount<Math.max(1,appraisal/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
         if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
         payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);lot.lastActionCycle=-1;
@@ -671,6 +682,9 @@ public final class CommerceService {
                            Lot lot, Owner bidder, long amount, long cycle,ServerPlayer presentPlayer) {
         if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
+        var item=decode(lot.stack,server);
+        if(item.isEmpty()||EquipmentMarketValue.profile(item).isPresent()&&marketValue(item,data)<=0)
+            return fail("The lot has no valid ordinary market appraisal.");
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
@@ -704,7 +718,9 @@ public final class CommerceService {
             ItemStack item = decode(lot.stack, server);
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
-            long maximum = CommerceRules.npcBidLimit(hunter.marketGold, nativeValue(item, data), hunter.greed);
+            long appraisal=marketValue(item,data);
+            if(appraisal<=0)continue;
+            long maximum = CommerceRules.npcBidLimit(hunter.marketGold, appraisal, hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
             if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
             // One offer per native identity and committed cycle, in the persisted queue.
@@ -719,6 +735,10 @@ public final class CommerceService {
         if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
+        // Never auto-equip or relist an unauthenticated unique or malformed
+        // reviewed item through this ordinary ownership path.
+        long appraisal=marketValue(item,data);
+        if (appraisal<=0) return;
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
@@ -729,7 +749,7 @@ public final class CommerceService {
             }
         }
         if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
-            long reserve = Math.max(1, Math.min(CommerceState.MAX_PRICE, nativeValue(item, data)));
+            long reserve = appraisal;
             startAuction(lot, reserve, 3, cycle); state.changed();
         }
     }
@@ -917,6 +937,12 @@ public final class CommerceService {
         return path.contains("sword") || path.contains("dagger") || path.contains("spear") || path.contains("katana");
     }
     private static boolean sameItem(Lot lot, ItemStack stack, MinecraftServer server) { return decode(lot.stack,server).is(stack.getItem()); }
+    /** Read-only ordinary market appraisal; no stock, currency, or ownership mutation. */
+    public static long marketValue(ItemStack stack,HunterSocietySavedData data){
+        if(stack==null||stack.isEmpty()||data==null)return 0;
+        var reviewed=EquipmentMarketValue.appraisal(stack,anchor->HunterMarketManager.resaleValue(anchor,data.hunterMarketState()));
+        return reviewed.isPresent()?reviewed.getAsLong():nativeValue(stack,data);
+    }
     private static long nativeValue(ItemStack stack, HunterSocietySavedData data) { return Math.clamp(HunterMarketManager.resaleValue(stack, data.hunterMarketState()), 1, CommerceState.MAX_PRICE); }
     private static CompoundTag encode(ItemStack stack, MinecraftServer server) { return (CompoundTag) stack.save(server.registryAccess()); }
     private static ItemStack decode(CompoundTag tag, MinecraftServer server) { return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.parseOptional(server.registryAccess(), tag); }

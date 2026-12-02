@@ -24,11 +24,12 @@ final class PhoneSociety {
                 n.country(), n.cycle(), n.anonymous(), n.verified())).toList());
         var publicView = PhonePublicService.snapshot(viewer, services);
         var bank = PhoneBankService.open(viewer, services);
-        if (profile.isEmpty()) return new PhoneNetwork.Open(feed, PhoneInbox.unavailable(false), publicView, bank);
+        var market = PhoneMarketService.open(viewer, services);
+        if (profile.isEmpty()) return new PhoneNetwork.Open(feed, PhoneInbox.unavailable(false), publicView, bank, market);
         var before = profile.get();
         var update = observe(viewer, before, services);
         PhoneProfiles.apply(viewer, before, update);
-        return new PhoneNetwork.Open(feed, view(viewer, services, update.state()), publicView, bank);
+        return new PhoneNetwork.Open(feed, view(viewer, services, update.state()), publicView, bank, market);
     }
     static void poll(ServerPlayer viewer, PhoneInbox.State before) {
         var services = SocietyServices.state(viewer.server);

@@ -18,9 +18,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class PhoneNetwork {
     private static volatile Consumer<Open> receiver = ignored -> {};
     private static volatile Consumer<BankReply> bankReceiver = ignored -> {};
+    private static volatile Consumer<MarketReply> marketReceiver = ignored -> {};
     private PhoneNetwork() {}
     public static void setClientReceiver(Consumer<Open> value) { receiver = value == null ? ignored -> {} : value; }
     public static void setBankReceiver(Consumer<BankReply> value) { bankReceiver = value == null ? ignored -> {} : value; }
+    public static void setMarketReceiver(Consumer<MarketReply> value) { marketReceiver = value == null ? ignored -> {} : value; }
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
@@ -31,6 +33,13 @@ public final class PhoneNetwork {
                     ? PhoneBankService.collect(player, payload.token())
                     : PhoneBank.unavailable("Native economy is unavailable.");
             context.reply(new BankReply(payload.token(), bank));
+        });
+        registrar.playToClient(MarketReply.TYPE, MarketReply.CODEC, (payload, context) -> marketReceiver.accept(payload));
+        registrar.playToServer(MarketRequest.TYPE, MarketRequest.CODEC, (payload, context) -> {
+            if (!(context.player() instanceof ServerPlayer player) || !connected(player)
+                    || !ModList.get().isLoaded("hunter_society")) return;
+            var reply = PhoneMarketService.act(player, payload);
+            if (reply != null) context.reply(reply);
         });
     }
     public static boolean connected(ServerPlayer player) {
@@ -51,11 +60,12 @@ public final class PhoneNetwork {
         return n;
     }
     public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
-                       PhoneBank.View bank) implements CustomPacketPayload {
+                       PhoneBank.View bank, PhoneMarket.View market) implements CustomPacketPayload {
         public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) {
-            this(feed, inbox, PhonePublic.unavailable(), PhoneBank.unavailable("Native economy is unavailable."));
+            this(feed, inbox, PhonePublic.unavailable(), PhoneBank.unavailable("Native economy is unavailable."),
+                    PhoneMarket.unavailable("Native marketplace is unavailable."));
         }
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v3"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v4"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -93,7 +103,7 @@ public final class PhoneNetwork {
                         b.readUtf(PhonePublic.MAX_LABEL), b.readUtf(PhonePublic.MAX_LABEL), cycle(b), b.readUtf(PhonePublic.MAX_DETAIL)));
                 return new Open(new PhoneFeed.Snapshot(available, reports),
                         new PhoneInbox.View(communications, alerts, contacts, messages),
-                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b));
+                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
@@ -125,6 +135,7 @@ public final class PhoneNetwork {
                     b.writeUtf(crisis.advisory(), PhonePublic.MAX_DETAIL);
                 }
                 writeBank(b, payload.bank());
+                writeMarket(b, payload.market());
             }
         };
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -161,6 +172,58 @@ public final class PhoneNetwork {
         public static final StreamCodec<RegistryFriendlyByteBuf, BankReply> CODEC = new StreamCodec<>() {
             public BankReply decode(RegistryFriendlyByteBuf b) { return new BankReply(b.readUUID(), readBank(b)); }
             public void encode(RegistryFriendlyByteBuf b, BankReply p) { b.writeUUID(p.token()); writeBank(b, p.bank()); }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    private static PhoneMarket.Action marketAction(RegistryFriendlyByteBuf b) {
+        int action = b.readUnsignedByte();
+        if (action >= PhoneMarket.Action.values().length) throw new DecoderException("Invalid market action");
+        return PhoneMarket.Action.values()[action];
+    }
+    private static PhoneMarket.View readMarket(RegistryFriendlyByteBuf b) {
+        boolean available = b.readBoolean();
+        int total = count(b, PhoneMarket.MAX_TOTAL, available), n = count(b, PhoneMarket.MAX_ROWS, available);
+        var rows = new ArrayList<PhoneMarket.Row>(n);
+        for (int i = 0; i < n; i++) rows.add(new PhoneMarket.Row(b.readUtf(PhoneMarket.MAX_TITLE), b.readUtf(PhoneMarket.MAX_ITEM),
+                b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readUtf(40), b.readVarLong(), b.readVarLong(),
+                b.readVarLong(), b.readVarLong(), cycle(b), b.readBoolean(), b.readBoolean(), marketAction(b)));
+        UUID token = b.readBoolean() ? b.readUUID() : null;
+        return new PhoneMarket.View(available, total, rows, token, b.readUtf(PhoneMarket.MAX_MESSAGE));
+    }
+    private static void writeMarket(RegistryFriendlyByteBuf b, PhoneMarket.View view) {
+        b.writeBoolean(view.available()); b.writeVarInt(view.total()); b.writeVarInt(view.rows().size());
+        for (var r : view.rows()) {
+            b.writeUtf(r.title(), PhoneMarket.MAX_TITLE); b.writeUtf(r.item(), PhoneMarket.MAX_ITEM);
+            b.writeVarInt(r.quantity()); b.writeVarInt(r.damage()); b.writeVarInt(r.maxDamage()); b.writeUtf(r.status(), 40);
+            b.writeVarLong(r.reserve()); b.writeVarLong(r.bid()); b.writeVarLong(r.nextBid()); b.writeVarLong(r.debit());
+            b.writeVarLong(r.endsCycle()); b.writeBoolean(r.owned()); b.writeBoolean(r.leading()); b.writeByte(r.action().ordinal());
+        }
+        b.writeBoolean(view.token() != null); if (view.token() != null) b.writeUUID(view.token());
+        b.writeUtf(view.message(), PhoneMarket.MAX_MESSAGE);
+    }
+    public record MarketRequest(UUID token, int index, PhoneMarket.Action action) implements CustomPacketPayload {
+        public static final Type<MarketRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_action"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, MarketRequest> CODEC = new StreamCodec<>() {
+            public MarketRequest decode(RegistryFriendlyByteBuf b) {
+                UUID token = b.readUUID(); int index = b.readVarInt(); var action = marketAction(b);
+                if (index < 0 || index >= PhoneMarket.MAX_ROWS || action == PhoneMarket.Action.NONE)
+                    throw new DecoderException("Invalid market request");
+                return new MarketRequest(token, index, action);
+            }
+            public void encode(RegistryFriendlyByteBuf b, MarketRequest p) {
+                b.writeUUID(p.token()); b.writeVarInt(p.index()); b.writeByte(p.action().ordinal());
+            }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+    public record MarketReply(UUID token, PhoneMarket.View market, PhoneBank.View bank) implements CustomPacketPayload {
+        public static final Type<MarketReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_reply"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, MarketReply> CODEC = new StreamCodec<>() {
+            public MarketReply decode(RegistryFriendlyByteBuf b) { return new MarketReply(b.readUUID(), readMarket(b), readBank(b)); }
+            public void encode(RegistryFriendlyByteBuf b, MarketReply p) {
+                b.writeUUID(p.token()); writeMarket(b, p.market()); writeBank(b, p.bank());
+            }
         };
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }

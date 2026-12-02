@@ -78,7 +78,7 @@ public final class EquipmentRunestones {
         var output=left.copy();
         CustomData.update(DataComponents.CUSTOM_DATA,output,tag->tag.putString(SOCKET_KEY,rune.id()));
         event.setOutput(output);
-        event.setCost(prior+BASE_XP);
+        event.setCost((int)prior+BASE_XP);
         event.setMaterialCost(1);
     }
     public static ResourceLocation modifierId(GearProfiles.Profile profile){

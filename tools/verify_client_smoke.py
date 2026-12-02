@@ -553,7 +553,8 @@ def verify_curios_artifacts(result):
         if proof.get(field) is not True:
             raise ValueError("Curios artifact missing native behavior: "+field)
     for key,value in (("mana_heart_charges_after",4),("mana_heart_cooldown_ticks",2400)):
-        if proof.get(key)!=value: raise ValueError("Mana Heart native charge/cooldown evidence mismatch: "+key)
+        if type(proof.get(key)) is not int or proof.get(key) != value:
+            raise ValueError("Curios artifact Mana Heart native charge/cooldown evidence mismatch: "+key)
     if proof.get("actual_reconnect") is not False or proof.get("aegis_live_discovery") is not False:
         raise ValueError("Curios artifact proof cannot claim untested reconnect or live discovery.")
     if "actual Curios equipped artifact activation and shared cooldown" not in result.get("checks",[]):

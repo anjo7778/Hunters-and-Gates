@@ -515,7 +515,8 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True),
                           ("mana_heart_equipped_activation",False),("mana_heart_slot_validation",False),("mana_heart_full_denied",False),
                           ("mana_heart_unequipped_denied",False),("mana_heart_hand_copy_denied",False),
-                          ("mana_heart_charges_after",5),("mana_heart_cooldown_ticks",0),
+                          ("mana_heart_charges_after",5),("mana_heart_charges_after",4.0),
+                          ("mana_heart_cooldown_ticks",0),("mana_heart_cooldown_ticks",2400.0),
                           ("catalog_slot_validated_count",24),("catalog_slot_validated_count",54),("catalog_slot_validated_count",56),("catalog_equipped_activation",False),
                           ("catalog_unequipped_denied",False),("catalog_variant_cooldown_denied",False),
                           ("catalog_charges_after",8),("catalog_cooldown_ticks",0)):

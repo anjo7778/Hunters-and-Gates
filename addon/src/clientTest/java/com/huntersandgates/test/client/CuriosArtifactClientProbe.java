@@ -91,8 +91,15 @@ final class CuriosArtifactClientProbe {
             var ledger=UniqueAegisLedger.get(player.getServer());
             check(ledger.healthy()&&!ledger.issued(),"Fresh disposable world has no unique Aegis");
             player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(ArtifactContent.AEGIS_FRAME.get()));
-            check(UniqueAegisService.awaken(player,InteractionHand.OFF_HAND)==ArtifactActivation.Result.ACTIVATED,
-                "Real survival attunement of the unique precursor");
+            check(UniqueAegisService.awaken(player,InteractionHand.OFF_HAND)==ArtifactActivation.Result.INELIGIBLE
+                &&!ledger.discovered(),"Real survival frame alone is not a relic");
+            // Controlled receipt fixture: this is equipped restoration/activation
+            // acceptance, not evidence of an authentic live boss-room discovery.
+            var core=AegisClientTestDiscoveryFixture.seed(player);
+            player.setItemInHand(InteractionHand.MAIN_HAND,core);
+            check(UniqueAegisService.awaken(player,InteractionHand.OFF_HAND)==ArtifactActivation.Result.ACTIVATED
+                &&player.getMainHandItem().isEmpty(),"Real survival restoration consumes authenticated fixture core and shell");
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
             var originalClaim=ledger.current().orElseThrow();
             var relic=player.getOffhandItem().copy();
             check(UniqueAegisService.authorized(originalClaim,player.getUUID(),relic)
@@ -159,7 +166,9 @@ final class CuriosArtifactClientProbe {
                 Map.entry("aegis_equipped_activation",true),Map.entry("aegis_token_rotated",true),
                 Map.entry("aegis_stale_copy_denied",true),Map.entry("aegis_duplicate_mint_denied",true),
                 Map.entry("aegis_unequipped_denied",true),Map.entry("aegis_world_cooldown_denied",true),
-                Map.entry("aegis_cooldown_ticks",UniqueAegisService.COOLDOWN),Map.entry("actual_reconnect",false));
+                Map.entry("aegis_cooldown_ticks",UniqueAegisService.COOLDOWN),
+                Map.entry("aegis_frame_only_denied",true),Map.entry("aegis_core_consumed",true),
+                Map.entry("aegis_discovery_fixture",true),Map.entry("aegis_live_discovery",false),Map.entry("actual_reconnect",false));
             LogUtils.getLogger().info("HG_CURIOS_ARTIFACTS_PASS {}",evidence);
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native Curios API",failure);}
         finally{

@@ -53,14 +53,14 @@ final class PhoneScreen extends Screen {
         g.drawString(font, "H&G  /  SMARTPHONE", left + 8, top + 8, 0xffdceeff, false);
         int y = top + 54, bottom = top + frameHeight - 56, max = Math.max(1, frameWidth - 16);
         y = wrap(g, switch (tab) {
-            case NEWS -> "PUBLIC NEWS"; case INBOX -> "SERVICE INBOX"; case CONTACTS -> "SERVICE CONTACTS";
+            case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
         }, y, bottom, max, 0xff77d9e9) + 5;
         boolean available = tab == Tab.NEWS ? view.feed().available() : view.inbox().available();
         if (!available) wrap(g, "Records unavailable. Saved history is retained.", y, bottom, max, 0xffafbed0);
         else if (count() == 0) wrap(g, switch (tab) {
             case NEWS -> "No public reports recorded yet.";
-            case INBOX -> "Your real commissions and contracts will appear here.";
-            case CONTACTS -> "Contacts appear after using registered Hunter services.";
+            case INBOX -> "Your recorded services, Association notices and guild updates will appear here.";
+            case CONTACTS -> "Meet a registered Hunter or use their services to establish a contact.";
         }, y, bottom, max, 0xffafbed0);
         else switch (tab) {
             case NEWS -> {
@@ -80,7 +80,7 @@ final class PhoneScreen extends Screen {
             case CONTACTS -> {
                 var c = view.inbox().contacts().get(page);
                 y = wrap(g, c.name(), y, bottom, max, 0xffe5f1ff) + 4;
-                wrap(g, "Previous service: " + c.service(), y, bottom, max, 0xffa8bdd5);
+                wrap(g, "Known from: " + c.service(), y, bottom, max, 0xffa8bdd5);
             }
         }
         if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 1, 0xffa8bdd5, false);

@@ -10,8 +10,8 @@ import java.util.UUID;
 /** The phone owns only notification history; native commerce still owns all orders, money and contracts. */
 public final class PhoneInbox {
     public static final int MAX_HISTORY = 64, MAX_VISIBLE = 24, MAX_CONTACTS = 24, MAX_TEXT = 160, MAX_NAME = 80;
-    public enum Kind { COMMISSION, MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
-    public enum Status { WORKING, READY, CANCELLED, CLAIMED, ACTIVE, COMPLETED, EXPIRED }
+    public enum Kind { COMMISSION, MANAGER, SPONSORSHIP, INSURANCE, SECURITY, ASSOCIATION, RECRUITMENT }
+    public enum Status { WORKING, READY, CANCELLED, CLAIMED, ACTIVE, COMPLETED, EXPIRED, RECORDED, PENDING, ACCEPTED, CLOSED }
     public record Notice(UUID id, UUID specialist, Kind kind, Status status, long cycle, String title) {
         public Notice {
             Objects.requireNonNull(id); Objects.requireNonNull(kind); Objects.requireNonNull(status);
@@ -66,10 +66,12 @@ public final class PhoneInbox {
             Notice old = latest.get(next.id());
             if (old != null) {
                 if (old.kind() != next.kind() || !Objects.equals(old.specialist(), next.specialist())
-                        || next.cycle() < old.cycle() || !transition(old.status(), next.status())) continue;
+                        || next.cycle() < old.cycle() || (!transition(old.status(), next.status())
+                        && !(old.status() == Status.PENDING && next.status() == Status.PENDING && next.cycle() > old.cycle()))) continue;
                 // Only a real transition in an already observed transaction is eligible for a popup.
                 if (before.alerts() && (next.status() == Status.READY || next.status() == Status.CANCELLED
-                        || next.status() == Status.COMPLETED || next.status() == Status.EXPIRED)
+                        || next.status() == Status.COMPLETED || next.status() == Status.EXPIRED
+                        || next.status() == Status.ACCEPTED || next.status() == Status.CLOSED)
                         && before.history().stream().anyMatch(n -> n.id().equals(next.id()))) changed.add(next.id());
             }
             latest.put(next.id(), next);
@@ -79,15 +81,19 @@ public final class PhoneInbox {
         return new Update(new State(1, before.alerts(), kept), alerts);
     }
     private static boolean valid(Kind kind, Status status) {
-        return kind == Kind.COMMISSION
-                ? status == Status.WORKING || status == Status.READY || status == Status.CANCELLED || status == Status.CLAIMED
-                : status == Status.ACTIVE || status == Status.COMPLETED || status == Status.EXPIRED;
+        return switch (kind) {
+            case COMMISSION -> status == Status.WORKING || status == Status.READY || status == Status.CANCELLED || status == Status.CLAIMED;
+            case ASSOCIATION -> status == Status.RECORDED;
+            case RECRUITMENT -> status == Status.PENDING || status == Status.ACCEPTED || status == Status.CLOSED;
+            default -> status == Status.ACTIVE || status == Status.COMPLETED || status == Status.EXPIRED;
+        };
     }
     private static boolean transition(Status old, Status next) {
         return switch (old) {
             case WORKING -> next == Status.READY || next == Status.CANCELLED || next == Status.CLAIMED;
             case READY, CANCELLED -> next == Status.CLAIMED;
             case ACTIVE -> next == Status.COMPLETED || next == Status.EXPIRED;
+            case PENDING -> next == Status.ACCEPTED || next == Status.CLOSED;
             default -> false;
         };
     }

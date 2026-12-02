@@ -35,7 +35,7 @@ public final class PhoneProfiles {
     static void apply(ServerPlayer player, PhoneInbox.State before, PhoneInbox.Update update) {
         if (!before.equals(update.state())) save(player, update.state());
         if (update.alerts() > 0) player.displayClientMessage(Component.literal(
-                "Smartphone: " + update.alerts() + " service update(s). Open your inbox."), true);
+                "Smartphone: " + update.alerts() + " update(s). Open your inbox."), true);
     }
 
     /** Opt-in only; no whole-world enumeration, no forced loading, no offline progression. */

@@ -24,7 +24,9 @@
         "name": "Gyo Strike",
         "mastery": "intermediate",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "native_and_rendered_component_verified",
+        "runtime_id": "nen_gyo_strike",
+        "mechanics": "One paid 80-tick next-hit aura augments a real native-valid melee event; no automatic counterattack, parallel aura pool or replacement weapon animation. Native scheduler and weapon combat own NPC contact. Misses and disengagement can waste the commitment."
       },
       {
         "name": "Ken",
@@ -84,7 +86,8 @@
     "registered_ids": [
       "nen_1",
       "nen_2",
-      "nen_authority"
+      "nen_authority",
+      "nen_gyo_strike"
     ],
     "authority_eligible": false,
     "fusion_paths": [],
@@ -92,6 +95,64 @@
       "legacy_id": "nen_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "PHY-003",
+        "families": [
+          "adaptation",
+          "ultra_instinct",
+          "super_strength",
+          "nen",
+          "absorption"
+        ],
+        "title": "Source-owned confirmed reactions through native guard/damage admission",
+        "boundary": "The READY contract explicitly leaves general interception/redirection receipts pending (SPAT-005); family SPI currently exposes damage/control/movement but no reviewed defensive transaction.",
+        "inputs": "Real hostile incoming event with direct source, lineage, prevented/remaining amount, canonical lease, native intent and bounded reaction allowance.",
+        "outputs": "Finite native-admitted mitigation/evasion/counter and exactly-once native player/NPC payment/outcome attribution; native Epic Fight/WoM actions remain authoritative.",
+        "acceptance": "Overlapping attacks, exhaustion, narrow terrain, bypass damage, suppression and policy revocation defeat defenses; no immunity, reflection recursion, fake guard credit or duplicate spending."
+      },
+      {
+        "id": "PHY-004",
+        "families": [
+          "ki",
+          "chakra",
+          "bloodcraft",
+          "nen"
+        ],
+        "title": "Source-specific barrier/status channel replacement",
+        "boundary": "Exact canonical control release already exists in PowerOperations.releaseControl/releaseControls. Reviewed barrier/status effect cancellation and paid channel replacement remain a shared-owner request.",
+        "inputs": "Existing canonical source lease plus owned effect handle, reason, and any permitted paid channel replacement.",
+        "outputs": "Immediate source-specific cleanup while unrelated status contributions, skills, mastery and native cooldowns remain intact.",
+        "acceptance": "Severable Chakra and Sanguine controls must reuse existing exact-lease release. Switching Ki attack/screen/movement retires only the superseded allocation without erasing unrelated state, duplicating payment or refunding spent energy.",
+        "status": "partially_satisfied_by_existing_control_release",
+        "resolution": "Family-local Chakra strands use existing releaseControl/releaseControls immediately; barrier/status channel replacement remains lead-owned and pending."
+      },
+      {
+        "id": "PHY-009",
+        "families": [
+          "kinetic",
+          "adaptation",
+          "bloodcraft",
+          "poison",
+          "predator",
+          "super_speed",
+          "super_strength",
+          "ultra_instinct",
+          "absorption",
+          "chakra",
+          "ki",
+          "nen"
+        ],
+        "title": "Shared research fixture must accept honest worker research",
+        "boundary": "Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.",
+        "inputs": "A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.",
+        "outputs": "Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.",
+        "acceptance": "Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.",
+        "status": "resolved_by_lead",
+        "resolution_commit": "516617f44f3dc761f81119239452f297c2bb5a1c",
+        "resolution": "Consumed the lead-authored test correction unchanged; full repository rerun is recorded in lane verification."
+      }
+    ]
   }
 }

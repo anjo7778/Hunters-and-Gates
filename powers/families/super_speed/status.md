@@ -15,3 +15,81 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Physical and energy lane — first contribution
+
+Branch point: `09715a8d83e702d53210b8a11a768352b99ec642` (verified READY).
+Branch: `power/physical-energy`; PR target: `feature/complete-power-families`.
+
+Family asset research is **in progress**, recorded in `research.json`. Matching mod candidates, permission exclusions, retained licensed sprites and missing visual components are explicit. No new donor assets or gameplay dependency were imported. In-game visual completion is not claimed.
+
+No new executable techniques are claimed in this preparation wave. All three inherited native skills, saved IDs/names and five mastery challenge IDs are preserved. Complete moveset, unique Transcendence and family-native/rendered acceptance remain pending.
+
+### Concrete shared-interface requests
+
+**PHY-007: Native movement intent, braking and eligible allied rescue.** Existing DASH/teleport primitives move the casting actor; there is no reviewed family hook for cancellable steered intervals, ballistic footing or willing-ally rescue.
+
+Input: Canonical source lease, current native intent, bounded swept route/braking destination, collision/loaded policy and optional willing allied participant.
+
+Expected result: Finite native movement preserving gravity, collision, action locks, target protections and explicit outcome attribution.
+
+Acceptance: Corners/walls/unloaded cells/unsafe footing stop movement; a changed target cancels the chase; no packet bypass, unauthorized ally relocation or permanent velocity/flight.
+
+**PHY-009: Shared research fixture must accept honest worker research.** Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.
+
+Input: A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.
+
+Expected result: Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.
+
+Acceptance: Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.
+
+These requests are content contracts for lead review, not independently implemented shared engine replacements. Family code must not fabricate guard/trial receipts, mutate native resources directly, grant Authority, or introduce a second persistent character owner.
+
+### PHY-009 resolved by the lead
+
+The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contribution PR. This lane has now consumed that exact correction together with the READY attestation. It tests fresh scaffolds separately from valid real research progress. No worker-authored shared test or engine change was made. The earlier failing run remains historical evidence; a full repository rerun follows.
+
+## Preparation verification receipt
+
+The first contribution's repository rerun passes: 175 collected cases, zero failures and one Windows skip. Generation, inherited IDs/names, asset hashes and packaged notices pass. This validates the authored research/contracts and retained source; no new executable family techniques, complete mastery, Transcendence, Authority runtime or family visual acceptance are claimed here. Ki's separate native/rendered component receipt is in its own status file.
+
+## Continued native progression verification
+
+The family-owned `SuperSpeedMasteryGameTests` entry point now exercises all five
+existing stable milestone IDs from Beginner through Transcendent. The lane's
+test-only `families.ki.gametest.NativeMasteryJourney` invokes the native skill
+registry and actual attributed hostile damage, control, guard, recovery,
+movement or evasion as appropriate. Separate real encounter waits, distinct
+targets and useful outcome thresholds remain intact. Native skill projection
+learns only techniques admitted by mastery already earned in the journey.
+
+Fixture resource/deadline preparation and stabilization are explicit test setup.
+No production resource refill, injected evidence, seeded mastery, world-clock
+change, native System grant or rank/level mutation is used. Every earned stage
+must survive the existing save codec. Native player journey verification is in
+progress; it does not certify a complete expanded moveset, NPC mastery journey,
+unique Transcendence mechanic, true Authority or final combat balance.
+
+At the user's explicit request, the missing shared framework contracts were
+sent to the lead Codex. The lead acknowledged PHY-001 through PHY-008, confirmed
+reuse of existing source-specific control release, and prioritized attributed
+recovery/status cleanup followed by confirmed reactions/interception and
+reversible channel owners. Exact delivery commits remain pending; research or
+an acknowledgement is not executable shared support.
+
+## Verified native player milestone paths at 84384f0
+
+The [exact-source hosted run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647) passes 196 JVM, 430 full native
+and 231 absent-Society native tests. Authored source `84384f061830eb7fd6dea75ca67f89ab20cf6c47`;
+tested combined source `94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba`. All twelve lane-specific player journeys
+pass in both XML reports, earning the five stable milestones in order from real
+native outcomes and preserving save-codec/rank/System invariants. Thresholds
+are unchanged. This verifies the authored milestone path, including Chakra's
+new technique references; full expanded moveset/Transcendence, earned NPC
+journeys and final balance are separate outstanding acceptance work.
+
+The rendered job passes 3,405 checks with 422 captured frames. Those global
+counts are component evidence; the 12 inherited formation cases are not a
+dedicated workload acceptance for this family. New Chakra/Poison probe frames
+were inspected and are linked through their research records. No complete
+family, physical keyboard/guard or release-promotion claim is made.

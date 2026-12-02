@@ -1,12 +1,190 @@
 {
   "schema": 1,
   "family": "chakra",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Native and rendered acceptance of Thread Net, Chakra Lattice, Spiral Palm, Chakra Sense and Chakra Guard is in progress.",
+    "Chakra Control, Surface Step, Targeted Chakra Care, Thread Reversal and Inner Path Harmony remain pending implementation/shared contracts.",
+    "Dedicated crowded balance, save/rejoin/suppression and six-stage useful-outcome mastery evidence must be recorded before full acceptance."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "naruto_sekwah",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/sekwah41/Naruto-Mod",
+      "author": "Sekwah41 and contributors",
+      "source_version": "v1.8.1 / a16147a, Minecraft 1.20",
+      "source_files": [
+        "README.md",
+        "CHANGELOG.md"
+      ],
+      "license": "No asset reuse permission established",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/sekwah41/Naruto-Mod"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Chakra charging, substitution and movement are relevant. The repository/release pages do not establish permission to redistribute selected art; public source is insufficient. No files imported.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "naruto_ahznb",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/AHZNB/naruto_mod/blob/main/README.md",
+      "author": "AHZNB",
+      "source_version": "main README reviewed 2026-12-01; no archive acquired",
+      "source_files": [
+        "README.md"
+      ],
+      "license": "All rights reserved / custom terms",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/AHZNB/naruto_mod/blob/main/README.md"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Chakra techniques are relevant, but the README explicitly reserves assets and compiled content and does not supply MIT/CC0 permission. No files imported.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_selection",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; existing repository hash-pinned selections",
+      "source_files": [
+        "PNG (Transparent)/magic_02.png",
+        "PNG (Transparent)/twirl_01.png",
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_02",
+        "assets:kenney/twirl_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already admitted sprites; no new download, duplicate asset copy, or third-party runtime dependency. Independently readable finite thread channels, spiral-palm helix and native-appearance utility clone; channel interruption visibly severs only that link.",
+      "comparison": {
+        "online_vs_mod": "The inspected matching mod candidates have restrictive, unresolved or outside-policy asset permission. No suitable permission-cleared matching mod asset was established; no unsupported claim of visual superiority is made.",
+        "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
+        "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_clone_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "3b8d99d2984050778cff4ac0ee0d7eb8501303af67b9c018082ca5330466217a"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_thread_net_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "a9d145b5865f1503ff9173ce13598f4eaed955852f5f331289e965fa2abd67fc"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_lattice_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "506d3a625155999e464536a1a3b1d3155b0c539ea3f755d31aaa9075f116062d"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_spiral_palm_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "44d71e875b633680ddcac2961c6e33dc38356d57a689e39a2e28e3de49879941"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-99d630a/probe_chakra_thread_net_close.png",
+          "source_commit": "99d630ad5e10dc104a201d9156ec0a3aac364ab5",
+          "sha256": "48812bfb6d4a7c8c6b75ec53fb6670563c9501930d7cb0c30b106bbc3a5701b3"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-57809cc/probe_chakra_thread_net_close.png",
+          "source_commit": "57809cc62f12121a2f73be6bfaa4ac49022706a6",
+          "sha256": "a8f77660ce50ea0e05990a06d4ddc7bba46a13a591d454538795c90d85f4563f"
+        }
+      ]
+    },
+    {
+      "id": "original_chakra_weave",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba (successful hosted render source)",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/chakra/client/ChakraWeaveRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Matching Sekwah/AHZNB Naruto art was not admitted by the recorded permission review. Use original paired target-aligned strands, lattice knots and rotating palm curves; retain existing approved sprites and native player animation paths. No donor files copied. Captures are exact unchanged mirrors of https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647/artifacts/15518849158; status and research preserve source/hash association.",
+      "comparison": {
+        "online_vs_mod": "No suitable matching mod art with admitted asset-specific permissions was established in the recorded search.",
+        "visible_improvement": "Actual native-world frames verify these source effects; five new keyframes were inspected. Wider framing leaves detailed close-view quality and full-family visual acceptance pending.",
+        "technical_suitability": "One leased entity, at most four target nodes, fixed segment loops, no custom player rig. Severed nodes stop drawing after server synchronization."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_lattice_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "c867d9988626bdeda3691635a4ead29da5458b4d67384d024d90b1ec6ff320ec"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_spiral_palm_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "4e0560b1e1885f96205156a7055fbdb7e3475e26cba24f8ae0dd702088d918e8"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_thread_net_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "00e2e538c6cd2c336c3d8aecd258078a5b25f15daaf88905990072df320863bd"
+        }
+      ]
+    },
+    {
+      "id": "existing_native_clone_reference",
+      "source_type": "native",
+      "source_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/addon/src/main/java/com/huntersandgates/client/PowerDecoyRenderer.java",
+      "author": "Native owner renderer and Hunters and Gates integration contributors",
+      "source_version": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba (successful hosted render source)",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/client/PowerDecoyRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "native_reference",
+      "asset_refs": [],
+      "reason": "Reference the already integrated runtime renderer of the actual player or native hunter. No native skin, skeleton, animation or donor art files are copied or redistributed. Captures are exact unchanged mirrors of https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647/artifacts/15518849158; status and research preserve source/hash association.",
+      "comparison": {
+        "online_vs_mod": "Recorded Naruto donor art was not admitted. The actual actor renderer preserves native appearance and rig integration without extraction.",
+        "visible_improvement": "Actual native-world frames verify these source effects; five new keyframes were inspected. Wider framing leaves detailed close-view quality and full-family visual acceptance pending.",
+        "technical_suitability": "One finite shared decoy entity delegates to the existing native owner renderer and source audit; no new skeleton or animation dependency."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_clone_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "88cf9c1cc60d934bf931a00f9f676ce6a111ae6efd4324b02f8ae1cea121208d"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

@@ -80,6 +80,50 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "poison_corrosive_spit",
+      "family": "poison",
+      "name": "Hunter Corrosive Spit",
+      "summary": "Launch a falling corrosive glob that bursts on the first exposed body or wall; dodge or terrain can defeat delivery.",
+      "detail": "One native-paid ballistic glob, at most three actual hostile impact hits, no permanent armor or terrain damage. Native SLR costs and progression remain authoritative.",
+      "color": "GREEN",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "poison:corrosive_spit",
+          "node_count": 1,
+          "range": 18,
+          "damage": 5,
+          "duration_ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "poison_adhesive_venom",
+      "family": "poison",
+      "name": "Hunter Adhesive Venom",
+      "summary": "Deliver a physical adhesive glob that binds one grounded hostile for a short, severable interval.",
+      "detail": "A swept ballistic pellet stops at terrain or the first body, including protected bodies. A grounded, nonresistant hostile can acquire one finite native root. Jumping, water, separation, cover, suppression or source loss severs it. Existing bindings, very large or highly resistant bodies cannot be stolen or pinned. Native SLR resources and combat remain authoritative; no damage, permanent terrain change or separate venom pool.",
+      "color": "GREEN",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "poison:adhesive_venom",
+          "range": 18,
+          "duration_ticks": 80,
+          "hold_ticks": 40,
+          "node_count": 1
+        }
+      ]
     }
   ]
 }

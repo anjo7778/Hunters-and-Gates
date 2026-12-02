@@ -73,6 +73,133 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "chakra_sense",
+      "family": "chakra",
+      "name": "Hunter Chakra Sense",
+      "summary": "Read visible hostile chakra nearby; walls, allies and concealment retain native targeting rules.",
+      "detail": "Read visible hostile chakra nearby; walls, allies and concealment retain native targeting rules. Native SLR costs, cooldowns and progression apply.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 12,
+          "radius": 12,
+          "duration_ticks": 60,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "chakra_guard",
+      "family": "chakra",
+      "name": "Hunter Chakra Guard",
+      "summary": "Concentrate a finite short chakra guard; it cannot absorb an unlimited volley.",
+      "detail": "Concentrate a finite short chakra guard; it cannot absorb an unlimited volley. Native SLR costs, cooldowns and progression apply.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "chakra_thread_net",
+      "family": "chakra",
+      "name": "Hunter Thread Net",
+      "summary": "Bind at most three exposed threats in the forward arc. Separation, a new wall, loss of the owned control or suppression severs each strand independently.",
+      "detail": "Bind at most three exposed threats in the forward arc. Separation, a new wall, loss of the owned control or suppression severs each strand independently. Native SLR costs, cooldowns and progression apply.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "chakra:weave",
+          "mode": "net",
+          "node_count": 3,
+          "range": 12,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "chakra_spiral_palm",
+      "family": "chakra",
+      "name": "Hunter Spiral Palm",
+      "summary": "Compress a rotating chakra palm into one close target after a brief windup. Turning away, retreat or cover defeats contact.",
+      "detail": "Compress a rotating chakra palm into one close target after a brief windup. Turning away, retreat or cover defeats contact. Native SLR costs, cooldowns and progression apply.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "chakra:weave",
+          "mode": "palm",
+          "node_count": 1,
+          "range": 3.5,
+          "damage": 9,
+          "duration_ticks": 40
+        }
+      ]
+    },
+    {
+      "id": "chakra_lattice",
+      "family": "chakra",
+      "name": "Hunter Chakra Lattice",
+      "summary": "Allocate four independent chakra strands around the caster. Cut strands release their targets immediately and never reacquire them for free.",
+      "detail": "Allocate four independent chakra strands around the caster. Cut strands release their targets immediately and never reacquire them for free. Native SLR costs, cooldowns and progression apply.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "chakra:weave",
+          "mode": "lattice",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "chakra_clone",
+      "family": "chakra",
+      "name": "Hunter Chakra Clone",
+      "summary": "Create one short-lived, attackable native-appearance clone to divert eligible threats. It deals no damage, grants no loot or XP, and cannot acquire powers or Authority.",
+      "detail": "Create one short-lived, attackable native-appearance clone to divert eligible threats. It deals no damage, grants no loot or XP, and cannot acquire powers or Authority. Native SLR costs, cooldowns and progression apply.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 1,
+          "duration_ticks": 100
+        }
+      ]
     }
   ]
 }

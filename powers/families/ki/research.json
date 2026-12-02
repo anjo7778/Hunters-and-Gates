@@ -1,12 +1,137 @@
 {
   "schema": 1,
   "family": "ki",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Energy Circulation, Wave Clash, Ki Bastion and Perfect Circulation need reviewed native reaction/channel/recovery contracts.",
+    "Complete six-stage useful-outcome playthrough, realistic counter/balance and dedicated crowded Ki profiling remain pending.",
+    "The optional Ki Focus and additional appearance controls remain design-only; no complete-family or Authority execution claim."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "dragon_block_c",
+      "source_type": "minecraft_mod",
+      "source_url": "https://dl.jingames.net/",
+      "author": "JinRyuu / JinGames",
+      "source_version": "Dragon Block C 1.4.85, Minecraft 1.7.10",
+      "source_files": [],
+      "license": "Custom restrictive terms",
+      "license_verified": false,
+      "license_evidence": [
+        "https://dl.jingames.net/"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Ki beams, aura and transformation art are relevant. The original download page prohibits modification and rehosting and requires specific modpack permission. No donor download, extraction or code reuse.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "academycraft_origin",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/LambdaInnovation/AcademyCraft",
+      "author": "Lambda Innovation",
+      "source_version": "Origin repository dev branch reviewed 2026-12-01; no archive acquired",
+      "source_files": [],
+      "license": "GPLv3 with additional restrictions",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/LambdaInnovation/AcademyCraft"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Energy trajectories and vector/impact effects match this lane. The origin README includes additional restrictions and revocation language; it is outside the reviewed MIT/CC0 admission policy. Preserve the earlier unresolved fork exclusion; no files imported.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_selection",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; existing repository hash-pinned selections",
+      "source_files": [
+        "PNG (Transparent)/twirl_01.png",
+        "PNG (Transparent)/light_01.png",
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/twirl_01",
+        "assets:kenney/light_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already admitted sprites; no new download, duplicate asset copy, or third-party runtime dependency. Focused lance charge/firing/impact phases, twin-helix Spiral Wave, protective screen and channel exchange cues with native combat movement.",
+      "comparison": {
+        "online_vs_mod": "The inspected matching mod candidates have restrictive, unresolved or outside-policy asset permission. No suitable permission-cleared matching mod asset was established; no unsupported claim of visual superiority is made.",
+        "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
+        "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_pressure_ring_impact.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "9446631d1765c2cfbe524d659df29d71466dd0b07d94f79f8f804527627daab7"
+        }
+      ]
+    },
+    {
+      "id": "original_ki_trajectories",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "2670ad1901b324f15b1f6d92d90ff81c2981f551 (successful hosted render source)",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/ki/client/KiWaveRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Original mathematical needle, charge loop and travelling double helix. No donor rig, copied bitmap or third-party game asset. Exact captured frames are mirrored unchanged from https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46687938811/artifacts/15510944300; status.md maps the relative evidence paths to their original artifact filenames.",
+      "comparison": {
+        "online_vs_mod": "Matching Dragon Block C and AcademyCraft assets were not admitted. The existing Kenney sprites remain shared, while trajectory geometry is authored to match server clipping.",
+        "visible_improvement": "Actual captures show a separate charge loop, thin released lance and travelling double helix. No claim of superiority to permission-restricted mod art or full-family visual completion.",
+        "technical_suitability": "One leased server entity, at most 24 logical helix segments, no custom player animation or skeleton, finite charge and firing phases."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_focused_lance_charge.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "de9f9c0a4de6be28008ecd485eb043552f5753e036b5ab724da5a569b225bfdd"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_focused_lance_release.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "a15e9a5213b34a59112b8c727162c532f6362f14989817709668c415848dd843"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_spiral_wave_charge.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "d14cd9e72acadf29f5e5c450e14533d5d1b60d06e00b76676dedb29ebb2ece9f"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_spiral_wave_release.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "6ab07ed8ebec0cd6d7905789289df3db5ed004f9a5bbeeec9b5b950b7dea0f70"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

@@ -1,12 +1,94 @@
 {
   "schema": 1,
   "family": "kinetic",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Implement and render: Confirmed-impact arcs, directional discharge fan, shared-brace link and conserved impulse markers; existing Kinetic icon remains unchanged.",
+    "Capture actual signature charge, active and impact phases for player and NPC; verify collision, ally safety, camera readability, native animations and crowded performance.",
+    "No new donor art selected. Additional donor files may only be admitted after exact-version asset-specific permission and original/derived hash verification."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "academycraft_origin",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/LambdaInnovation/AcademyCraft",
+      "author": "Lambda Innovation",
+      "source_version": "Origin repository dev branch reviewed 2026-12-01; no archive acquired",
+      "source_files": [],
+      "license": "GPLv3 with additional restrictions",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/LambdaInnovation/AcademyCraft"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Energy trajectories and vector/impact effects match this lane. The origin README includes additional restrictions and revocation language; it is outside the reviewed MIT/CC0 admission policy. Preserve the earlier unresolved fork exclusion; no files imported.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "lucraft_core",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/lucraft-core",
+      "author": "Lucraft and credited contributors",
+      "source_version": "LucraftCore-1.12.2-2.4.17.jar",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/lucraft-core"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Physical superpowers, Speedforce support and impact directions are relevant. Modpack allowance does not authorize extracting assets; no files acquired.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_selection",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; existing repository hash-pinned selections",
+      "source_files": [
+        "PNG (Transparent)/slash_01.png",
+        "PNG (Transparent)/light_01.png",
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/slash_01",
+        "assets:kenney/light_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already admitted sprites; no new download, duplicate asset copy, or third-party runtime dependency. Confirmed-impact arcs, directional discharge fan, shared-brace link and conserved impulse markers; existing Kinetic icon remains unchanged.",
+      "comparison": {
+        "online_vs_mod": "The inspected matching mod candidates have restrictive, unresolved or outside-policy asset permission. No suitable permission-cleared matching mod asset was established; no unsupported claim of visual superiority is made.",
+        "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
+        "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-065cc64/npc_kinetic_release.png",
+          "source_commit": "065cc64c2fa8df668c937846837d457ae77886e1",
+          "sha256": "8b8bc99dbdfc823de5c1f9dba4c4b9160d27fdafd2f14ad191192abc8b472da8"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

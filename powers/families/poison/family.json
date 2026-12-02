@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "uncommon"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.poison.PoisonModule",
+  "client_module_provider": "com.huntersandgates.families.poison.client.PoisonClientModule",
+  "game_test_provider": "com.huntersandgates.families.poison.gametest.PoisonNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.poison.clienttest.PoisonClientProbe"
 }

@@ -80,6 +80,59 @@
       "legacy_id": "kinetic_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "PHY-001",
+        "families": [
+          "kinetic"
+        ],
+        "title": "Conserved native Kinetic withdrawal and guard provenance",
+        "boundary": "PowerCombat exposes confirmed total charge and full discharge, but no leased partial withdrawal or guard source/lineage receipt.",
+        "inputs": "Canonical ability StepLease, positive finite requested impulse, confirmed hostile guard receipt and cast lineage.",
+        "outputs": "Atomic bounded withdrawal from the existing transient KineticCharge; no parallel pool, no self-release reabsorption, one confirmed defense outcome.",
+        "acceptance": "Reject fake/duplicate/ally guards and own-release lineage; preserve decay/cap; spend exactly once; failed loaded movement does not lose the reserved impulse."
+      },
+      {
+        "id": "PHY-005",
+        "families": [
+          "absorption",
+          "kinetic",
+          "bloodcraft",
+          "ki",
+          "chakra"
+        ],
+        "title": "Native attributed resource/recovery transfer transaction",
+        "boundary": "Current family SPI supports native upkeep, but has no canonical ally transfer or confirmed-wound conversion transaction across player mana and managed-NPC fatigue owners.",
+        "inputs": "Hostile source receipt, finite actually-paid input, conversion loss/cap, eligible consenting ally, source lease and native reserve policy.",
+        "outputs": "Native-owner-approved transfer or recent-wound recovery without directly writing MP/fatigue/HP ledgers or introducing another energy pool.",
+        "acceptance": "Self/ally/own-reflected input cannot refill; transfers cannot form positive cycles; at-cap output wastes/declines rather than creates energy; NPCs need no fabricated player mana."
+      },
+      {
+        "id": "PHY-009",
+        "families": [
+          "kinetic",
+          "adaptation",
+          "bloodcraft",
+          "poison",
+          "predator",
+          "super_speed",
+          "super_strength",
+          "ultra_instinct",
+          "absorption",
+          "chakra",
+          "ki",
+          "nen"
+        ],
+        "title": "Shared research fixture must accept honest worker research",
+        "boundary": "Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.",
+        "inputs": "A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.",
+        "outputs": "Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.",
+        "acceptance": "Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.",
+        "status": "resolved_by_lead",
+        "resolution_commit": "516617f44f3dc761f81119239452f297c2bb5a1c",
+        "resolution": "Consumed the lead-authored test correction unchanged; full repository rerun is recorded in lane verification."
+      }
+    ]
   }
 }

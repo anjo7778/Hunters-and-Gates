@@ -43,13 +43,15 @@
     {
       "id": "poison_expert",
       "name": "Moving Prey",
-      "objective": "Use Hunter Venom Fang for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Use Hunter Venom Fang or an actual Adhesive Venom restraint for 6 useful outcomes across at least 3 distinct targets and 3 separate encounters while eligible hostiles threaten the encounter.",
       "unlocks": "expert",
       "kinds": [
-        "hit"
+        "hit",
+        "control"
       ],
       "abilities": [
-        "poison_1"
+        "poison_1",
+        "poison_adhesive_venom"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -64,13 +66,15 @@
     {
       "id": "poison_master",
       "name": "Fang and Field",
-      "objective": "Use Hunter Toxic Miasma for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Combine Hunter Toxic Miasma with another owned Poison technique, or deliver Corrosive Spit after a useful domain pulse, for 8 useful outcomes across at least 4 distinct targets and 4 separate encounters.",
       "unlocks": "master",
       "kinds": [
-        "domain"
+        "domain",
+        "hit"
       ],
       "abilities": [
-        "poison_2"
+        "poison_2",
+        "poison_corrosive_spit"
       ],
       "outcomes": 8,
       "targets": 4,

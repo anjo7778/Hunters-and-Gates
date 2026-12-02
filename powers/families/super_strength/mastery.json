@@ -42,14 +42,14 @@
     },
     {
       "id": "super_strength_expert",
-      "name": "Threatened Footing",
-      "objective": "Use Hunter Seismic Blow for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Contact and Footing",
+      "objective": "Establish useful grounded grapples on distinct eligible hostiles across real encounters under hostile pressure. Airborne, resistant or already controlled targets do not count.",
       "unlocks": "expert",
       "kinds": [
-        "hit"
+        "control"
       ],
       "abilities": [
-        "super_strength_1"
+        "super_strength_ground_grapple"
       ],
       "outcomes": 6,
       "targets": 3,

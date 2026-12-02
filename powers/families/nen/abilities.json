@@ -82,6 +82,25 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "nen_gyo_strike",
+      "family": "nen",
+      "name": "Hunter Gyo Strike",
+      "summary": "Concentrate aura for one actual native melee contact within four seconds.",
+      "detail": "Prepare one native weapon hit; Gyo never attacks automatically or replaces the Epic Fight/Weapons of Miracles weapon animation. An admitted hostile melee contact consumes the concentrated aura once. Retreat, native guard, spacing or waiting out the four-second preparation wastes the paid commitment. Native SLR mana, cooldowns and mastery remain authoritative.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "counter",
+          "damage": 4,
+          "duration_ticks": 80
+        }
+      ]
     }
   ]
 }

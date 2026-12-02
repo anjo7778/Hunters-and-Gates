@@ -1,12 +1,136 @@
 {
   "schema": 1,
   "family": "poison",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Implement and render: Profile-specific droplets and low miasma cells with a readable ally corridor, replacement cue and cleansing collapse; no permanent terrain changes.",
+    "Capture actual signature charge, active and impact phases for player and NPC; verify collision, ally safety, camera readability, native animations and crowded performance.",
+    "No new donor art selected. Additional donor files may only be admitted after exact-version asset-specific permission and original/derived hash verification.",
+    "Verify original Adhesive Venom flight/floor-bond geometry, protected-body collision, actual native control/counters and player/NPC rendering. No new third-party bytes or copied animations; the finite mesh uses existing admitted rendering materials and native slime impact audio. Full family and general interception acceptance remain pending."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "hexerei",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/hexerei",
+      "author": "JoeFoxe and contributors",
+      "source_version": "hexerei-0.5.0.3.jar / Minecraft 1.21.1",
+      "source_files": [],
+      "license": "GPLv3 project label; individual art scope unverified",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/hexerei"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Miasma, herb and potion effects are relevant, but project metadata does not establish selected asset-level MIT/CC0 clearance. No files acquired.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "blood_magic",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/WayofTime/BloodMagic",
+      "author": "WayofTime and contributors",
+      "source_version": "Repository README reviewed 2026-12-01; no archive acquired",
+      "source_files": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "license": "CC-BY-4.0",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/WayofTime/BloodMagic"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Blood ritual and sanguine effects are relevant, but this license requires a lead-reviewed policy change beyond current MIT/CC0 admission. No import and no claim that CC-BY itself prohibits reuse.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_selection",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; existing repository hash-pinned selections",
+      "source_files": [
+        "PNG (Transparent)/magic_02.png",
+        "PNG (Transparent)/circle_03.png",
+        "PNG (Transparent)/smoke_07.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_02",
+        "assets:kenney/particles/circle_03",
+        "assets:kenney/smoke_07"
+      ],
+      "reason": "Reuse already admitted sprites; no new download, duplicate asset copy, or third-party runtime dependency. Profile-specific droplets and low miasma cells with a readable ally corridor, replacement cue and cleansing collapse; no permanent terrain changes.",
+      "comparison": {
+        "online_vs_mod": "The inspected matching mod candidates have restrictive, unresolved or outside-policy asset permission. No suitable permission-cleared matching mod asset was established; no unsupported claim of visual superiority is made.",
+        "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
+        "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_poison_corrosive_spit_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "4704b87e1eef571fe06adc42522ba840ff7e0e32800022c346b09323ed4ba40b"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-065cc64/probe_poison_adhesive_venom_close.png",
+          "source_commit": "065cc64c2fa8df668c937846837d457ae77886e1",
+          "sha256": "854c3784089bfc74e04cd4e9c9f1206fbbd791c4ac139715a80ec6764aa13041"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-065cc64/probe_poison_adhesive_venom_bond.png",
+          "source_commit": "065cc64c2fa8df668c937846837d457ae77886e1",
+          "sha256": "0896196f1bd22b6ac4bb740c2b7a6ee0f00f47e493487a00725766da673b0dbd"
+        }
+      ]
+    },
+    {
+      "id": "original_corrosive_glob",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba (successful hosted render source)",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/poison/client/CorrosiveGlobRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Recorded Hexerei/Blood Magic candidates did not establish asset-specific permission admitted by current policy. Original droplet and impact geometry avoids donor extraction; existing approved sprites remain preserved. Captures are exact unchanged mirrors of https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647/artifacts/15518849158; status and research preserve source/hash association.",
+      "comparison": {
+        "online_vs_mod": "No suitable permission-cleared matching mod asset was established by the recorded research.",
+        "visible_improvement": "Actual native-world frames verify these source effects; five new keyframes were inspected. Wider framing leaves detailed close-view quality and full-family visual acceptance pending.",
+        "technical_suitability": "One unsaved leased entity, one logical node, fixed 36-segment irregular cage and finite 12-tick impact presentation. No separate animation rig or donor dependency."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_poison_corrosive_spit_impact.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "d77d0e02c9b99b56138ed0b13954b4d4406f8d9ccb5c2280d905aae80d1d3aee"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

@@ -1,0 +1,217 @@
+package com.huntersandgates.history;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.UUID;
+
+/**
+ * Server-thread chronology model. Observes committed outcomes; never creates
+ * NPCs, grants rewards, advances the native clock or resolves encounters.
+ * The native adapter must supply authoritative, stable source identities.
+ */
+public final class WorldChronicle {
+    public static final int GENERATION_VERSION = 1;
+    public static final int MAX_REGIONS = 64;
+    public static final int MAX_EVENTS = 8192;
+    public static final int MAX_LINKS = 8;
+    public static final int PAGE_SIZE = 128;
+    public enum Era { FIRST_AWAKENING, DEVELOPING, ESTABLISHED, VETERAN }
+    public enum Origin { BACKSTORY, COMMITTED, RUMOR }
+    public enum Visibility { PUBLIC, PRIVATE }
+    public enum Kind {
+        EARLY_GATE_ACCOUNTS, INSTITUTIONAL_HISTORY, PAST_GENERATIONS,
+        AWAKENING, RANK_ASSESSMENT, GUILD_FORMED, ASSOCIATION_FORMED,
+        ACADEMY_OPENED, MARKET_ESTABLISHED, CRAFT_DISCOVERY, RAID_FAILED,
+        RAID_CLEARED, GATE_DISASTER, SUCCESSION, ALLIANCE, RIVALRY,
+        LEGEND_RECOGNIZED, CRISIS_RECOVERED, TOURNAMENT_RESULT,
+        MONSTER_THREAT, MONSTER_CONFLICT, MONSTER_RECOVERY
+    }
+    public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
+    private static final Comparator<Event> CHRONOLOGICAL =
+            Comparator.comparingLong(Event::cycle).thenComparing(Event::id);
+
+    public record Event(UUID id, long cycle, UUID region, Kind kind, Origin origin,
+                        Visibility visibility, List<UUID> subjects, List<UUID> causes) {
+        public Event {
+            Objects.requireNonNull(id); Objects.requireNonNull(region);
+            Objects.requireNonNull(kind); Objects.requireNonNull(origin);
+            Objects.requireNonNull(visibility);
+            subjects = checkedLinks(subjects);
+            causes = checkedLinks(causes);
+            if (causes.contains(id)) throw new IllegalArgumentException("Self cause");
+            boolean historicalTopic = kind.ordinal() <= Kind.PAST_GENERATIONS.ordinal();
+            if ((origin == Origin.BACKSTORY) != historicalTopic)
+                throw new IllegalArgumentException("Backstory topic/origin mismatch");
+            if (origin == Origin.BACKSTORY &&
+                    (!subjects.isEmpty() || visibility != Visibility.PUBLIC))
+                throw new IllegalArgumentException("Backstory cannot assert live actors or private facts");
+        }
+    }
+
+    public record Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
+                           boolean migrated, List<UUID> regions, List<Event> events) {
+        public Snapshot {
+            Objects.requireNonNull(initialEra);
+            regions = List.copyOf(regions);
+            events = List.copyOf(events);
+            if (generationVersion != GENERATION_VERSION || startCycle < 0 ||
+                    regions.isEmpty() || regions.size() > MAX_REGIONS || events.size() > MAX_EVENTS)
+                throw new IllegalArgumentException("Unsupported or oversized chronology");
+        }
+    }
+
+    private final int version;
+    private final long seed;
+    private final long startCycle;
+    private final Era initialEra;
+    private final boolean migrated;
+    private final List<UUID> regions;
+    private final Set<UUID> regionSet;
+    private final Map<UUID, Event> byId = new HashMap<>();
+    private final List<Event> insertionOrder = new ArrayList<>();
+    private final Map<UUID, EnumSet<Kind>> publicMilestones = new HashMap<>();
+
+    private WorldChronicle(int version, long seed, long startCycle, Era era,
+                           boolean migrated, Collection<UUID> regions) {
+        if (version != GENERATION_VERSION || startCycle < 0 ||
+                regions.isEmpty() || regions.size() > MAX_REGIONS)
+            throw new IllegalArgumentException("Invalid chronology initialization");
+        this.version = version;
+        this.seed = seed;
+        this.startCycle = startCycle;
+        this.initialEra = Objects.requireNonNull(era);
+        this.migrated = migrated;
+        var ordered = new TreeSet<>(regions);
+        if (ordered.size() != regions.size()) throw new IllegalArgumentException("Duplicate region");
+        this.regions = List.copyOf(ordered);
+        this.regionSet = Set.copyOf(ordered);
+        for (UUID region : ordered) publicMilestones.put(region, EnumSet.noneOf(Kind.class));
+    }
+
+    /** Call only after the shared owner-authorized new-world contract is frozen. */
+    public static WorldChronicle newWorld(long seed, long startCycle, Era era,
+                                          Collection<UUID> regions) {
+        var result = new WorldChronicle(GENERATION_VERSION, seed, startCycle, era, false, regions);
+        // Contextual archive topics, not fabricated raids, people, loot or native facts.
+        // Retain the generated records in saves; never reroll them on rejoin.
+        for (UUID region : result.regions) {
+            UUID previous = null;
+            for (int i = 0; i < era.ordinal(); i++) {
+                Kind kind = Kind.values()[i];
+                UUID id = UUID.nameUUIDFromBytes(("huntersgates:history:backstory:" +
+                        GENERATION_VERSION + ":" + seed + ":" + region + ":" + kind.name())
+                        .getBytes(StandardCharsets.UTF_8));
+                long distance = (era.ordinal() - i) * 365L + Math.floorMod(id.getLeastSignificantBits(), 90);
+                var event = new Event(id, startCycle - distance, region, kind, Origin.BACKSTORY,
+                        Visibility.PUBLIC, List.of(), previous == null ? List.of() : List.of(previous));
+                if (result.insert(event) != Result.ADDED) throw new IllegalStateException("Backstory identity collision");
+                previous = id;
+            }
+        }
+        return result;
+    }
+
+    /** Existing saves are opt-in, preserve native state and invent no pre-world outcomes. */
+    public static WorldChronicle existingWorld(long seed, long nativeCycle, Era confirmedEra,
+                                               Collection<UUID> regions) {
+        return new WorldChronicle(GENERATION_VERSION, seed, nativeCycle, confirmedEra, true, regions);
+    }
+
+    public static WorldChronicle restore(Snapshot saved) {
+        var result = new WorldChronicle(saved.generationVersion(), saved.seed(), saved.startCycle(),
+                saved.initialEra(), saved.migrated(), saved.regions());
+        for (Event event : saved.events()) {
+            if (result.insert(event) != Result.ADDED)
+                throw new IllegalArgumentException("Invalid saved chronology");
+        }
+        return result;
+    }
+
+    public Snapshot snapshot() {
+        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder);
+    }
+
+    /** Not a network or command endpoint. The caller must authenticate the source first. */
+    public Result observe(Event event) {
+        if (event.origin() == Origin.BACKSTORY)
+            throw new IllegalArgumentException("Backstory can only be initialized");
+        return insert(event);
+    }
+
+    private Result insert(Event event) {
+        if (!regionSet.contains(event.region())) throw new IllegalArgumentException("Unknown region");
+        if (event.origin() == Origin.BACKSTORY ?
+                (migrated || event.cycle() >= startCycle) : event.cycle() < startCycle)
+            throw new IllegalArgumentException("Event outside its chronology");
+        Event existing = byId.get(event.id());
+        if (existing != null) return existing.equals(event) ? Result.DUPLICATE : Result.CONFLICT;
+        for (UUID cause : event.causes()) {
+            Event prior = byId.get(cause);
+            if (prior == null) return Result.MISSING_CAUSE;
+            if (prior.cycle() > event.cycle() ||
+                    (event.origin() == Origin.COMMITTED && prior.origin() == Origin.RUMOR))
+                throw new IllegalArgumentException("Invalid causal order or provenance");
+        }
+        if (insertionOrder.size() == MAX_EVENTS) return Result.FULL;
+        insertionOrder.add(event);
+        byId.put(event.id(), event);
+        if (event.origin() == Origin.COMMITTED && event.visibility() == Visibility.PUBLIC)
+            publicMilestones.get(event.region()).add(event.kind());
+        return Result.ADDED;
+    }
+
+    /** Regional recognition only; thresholds provisional, no date-based promotion. */
+    public Era recognizedEra(UUID region) {
+        EnumSet<Kind> milestones = publicMilestones.get(region);
+        if (milestones == null) throw new IllegalArgumentException("Unknown region");
+        Era era = initialEra;
+        if (era == Era.FIRST_AWAKENING && milestones.containsAll(Set.of(
+                Kind.AWAKENING, Kind.GUILD_FORMED, Kind.ASSOCIATION_FORMED))) era = Era.DEVELOPING;
+        if (era == Era.DEVELOPING && milestones.containsAll(Set.of(
+                Kind.GUILD_FORMED, Kind.ASSOCIATION_FORMED, Kind.ACADEMY_OPENED,
+                Kind.MARKET_ESTABLISHED))) era = Era.ESTABLISHED;
+        if (era == Era.ESTABLISHED && milestones.containsAll(Set.of(
+                Kind.SUCCESSION, Kind.LEGEND_RECOGNIZED, Kind.CRISIS_RECOVERED))) era = Era.VETERAN;
+        return era;
+    }
+
+    /** First verified public event for a regional milestone; no second fabricated event. */
+    public java.util.Optional<Event> milestone(UUID region, Kind kind) {
+        if (!regionSet.contains(region)) throw new IllegalArgumentException("Unknown region");
+        return insertionOrder.stream().filter(e -> e.region().equals(region) &&
+                e.kind() == kind && e.origin() == Origin.COMMITTED &&
+                e.visibility() == Visibility.PUBLIC).min(CHRONOLOGICAL).map(this::publicEvent);
+    }
+
+    /** Never serialize the internal snapshot to a client. Private causal IDs are redacted. */
+    public List<Event> publicPage(int offset, int limit) {
+        if (offset < 0 || offset > MAX_EVENTS || limit < 1 || limit > PAGE_SIZE)
+            throw new IllegalArgumentException("Invalid archive page");
+        return insertionOrder.stream().filter(e -> e.visibility() == Visibility.PUBLIC)
+                .sorted(CHRONOLOGICAL).skip(offset).limit(limit).map(this::publicEvent).toList();
+    }
+
+    private Event publicEvent(Event event) {
+        var visibleCauses = event.causes().stream()
+                .filter(id -> byId.get(id).visibility() == Visibility.PUBLIC).toList();
+        return new Event(event.id(), event.cycle(), event.region(), event.kind(), event.origin(),
+                event.visibility(), event.subjects(), visibleCauses);
+    }
+
+    private static List<UUID> checkedLinks(List<UUID> links) {
+        links = List.copyOf(links);
+        if (links.size() > MAX_LINKS || new HashSet<>(links).size() != links.size())
+            throw new IllegalArgumentException("Too many or duplicate links");
+        return links;
+    }
+}

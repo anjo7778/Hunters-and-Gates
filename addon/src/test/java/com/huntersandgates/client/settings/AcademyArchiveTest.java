@@ -59,6 +59,48 @@ final class AcademyArchiveTest {
         }
         assertThrows(IllegalArgumentException.class,()->new AcademyInstructorLayout(119));
     }
+    @Test void transactionReviewHasNoOverlappingTermsOrActions(){
+        for(int w=1;w<=1000;w+=13)for(int h=1;h<=900;h+=11)for(boolean input:new boolean[]{false,true}){
+            var r=new SocietyReviewLayout(w,h,input);
+            assertTrue(r.x>=0&&r.y>=0&&r.x+r.w<=w&&r.y+r.h<=h);
+            if(r.ready){
+                assertTrue(r.w>=176&&r.visibleLines>0);
+                assertTrue(SocietyReviewLayout.BODY_TOP+r.visibleLines*SocietyReviewLayout.LINE_PITCH<=r.pagerY);
+                assertTrue(r.footer+20<=r.h);
+                if(input){
+                    assertTrue(r.pagerY+18<=r.promptY);assertTrue(r.promptY+11<=r.inputY);assertTrue(r.inputY+20<=r.footer);
+                }else assertTrue(r.pagerY+18<=r.footer);
+            }else{
+                assertEquals(0,r.visibleLines);
+                if(r.cancelWidth>0){
+                    assertTrue(r.cancelX>=0&&r.cancelX+r.cancelWidth<=r.w);
+                    assertTrue(r.cancelY>=0&&r.cancelY+18<=r.h);
+                }
+            }
+        }
+        assertFalse(new SocietyReviewLayout(199,600,true).ready);
+        assertFalse(new SocietyReviewLayout(600,177,true).ready);
+        assertTrue(new SocietyReviewLayout(200,178,true).ready);
+        assertFalse(new SocietyReviewLayout(600,137,false).ready);
+        assertTrue(new SocietyReviewLayout(200,138,false).ready);
+    }
+    @Test void guildRecordsPageWithoutCrossingManagementControls(){
+        for(int w=120;w<=680;w+=4)for(int h=160;h<=1080;h+=17){
+            var g=new GuildPanelLayout(w);
+            assertTrue(g.overviewActionY+18<=g.overviewTextY);
+            assertTrue(g.officeActionY+18<=g.officeTextY);
+            for(int[] mode:new int[][]{{g.overviewTextY,11},{64,g.memberPitch},{g.officeTextY,11}})
+                for(int count:new int[]{0,1,5,32,128}){
+                    var first=new ReadingLayout(h,mode[0],mode[1],count,0);int seen=0;
+                    for(int p=0;p<first.pages;p++){
+                        var r=new ReadingLayout(h,mode[0],mode[1],count,p);
+                        assertEquals(seen,r.first);
+                        for(int i=r.first;i<r.end;i++){assertTrue(r.y(i)+mode[1]<=r.footer);seen++;}
+                    }
+                    assertEquals(count,seen);
+                }
+        }
+    }
     @Test void readingPagesKeepEveryRecordAboveTheControls(){
         for(int h=184;h<=1080;h+=7)for(int[] mode:new int[][]{{64,48},{108,11},{64,11}})
             for(int count:new int[]{0,1,2,3,16,32,128,512}){

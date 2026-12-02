@@ -396,3 +396,32 @@ specialty separation. Matching JUnit coverage is included. Actual
 NeoForge compilation, font metrics, tooltips, native transactions and
 rendered screenshots still require verification; do not count this as
 full UI.13 or release the candidate based on these checks.
+
+## Revision 8 follow-up — review safety and complete guild record reading
+
+The transaction modal now derives all controls from a bounded logical-pixel
+layout. If the viewport cannot contain the review terms and controls it is
+cancel-only (or Escape at extremely small sizes). A direct submit also
+checks the ready layout; it cannot use the hidden stale input while too
+small. The unsubmitted value survives reinitialization and the full record
+title and input prompt are available in paged review text. No change to
+server authority, fees, quote expiry or network fields. Extend actual
+rendered client test source to resize auction drafts and insurance reviews,
+preserving the exact unsubmitted amount and zero-charge server assertion.
+
+Guild Overview, Personnel and Regional offices use the shared reading
+paginator with fixed control areas. Narrow views show wrapped statistics
+and separate member rank and grade. The offices tab has explicit office
+selection independent of detail pagination, preserving the full native
+office name, funding state and recruitment text. Existing authorized
+actions and ownership boundaries remain unchanged.
+
+OpenJDK 21 locally compiled the exact Revision 7 AcademyInstructorLayout
+and ReadingLayout blobs and repeated 3,954,217 standalone assertions.
+The new SocietyReviewLayout (a2a719b106449767b6cb6e9466f1fa4d09a49b1b)
+and GuildPanelLayout (15fe61e769196e23eae76d3b9b29bc93449239bc) passed
+1,020,759 and 5,717,441 additional standalone geometry and pagination
+assertions respectively. These are not native compilation or rendered
+gameplay. Add JUnit regression tests and preserve the previous acceptance
+checks. Revision 6 CI was still queued when checked; keep that candidate
+unchanged. Follow-up branch only, no merge, release or pack pin change.

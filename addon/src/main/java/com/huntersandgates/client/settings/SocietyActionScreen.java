@@ -29,6 +29,7 @@ public final class SocietyActionScreen extends Screen {
     private Button confirm,previous,next;
     private List<FormattedCharSequence> lines=List.of();
     private int x,y,w,h,visibleLines,detailPage;
+    private SocietyReviewLayout geometry;
     SocietyActionScreen(SocietyScreen parent,Action action,String target,String title,List<String> details,SocietyActionForm form,Card card){
         super(Component.literal(action.label()));
         this.parent=parent;this.action=action;this.target=target;this.title=title;
@@ -36,25 +37,29 @@ public final class SocietyActionScreen extends Screen {
     }
     @Override protected void init(){
         font=CivicTypography.body();
-        w=Math.min(430,width-24);h=Math.min(232,height-18);
-        x=(width-w)/2;y=(height-h)/2;
+        geometry=new SocietyReviewLayout(width,height,form.hasInput());
+        x=geometry.x;y=geometry.y;w=geometry.w;h=geometry.h;
         input=null;confirm=null;previous=null;next=null;
-        int footer=y+h-29;
-        int inputY=footer-28;
-        int pagerY=(form.hasInput()?inputY-35:footer-23);
-        visibleLines=Math.max(1,(pagerY-y-62)/11);
+        visibleLines=geometry.visibleLines;
+        if(!geometry.ready){
+            if(geometry.cancelWidth>0)
+                addRenderableWidget(CivicTheme.button(Component.literal("Cancel"),b->onClose())
+                        .bounds(x+geometry.cancelX,y+geometry.cancelY,geometry.cancelWidth,18).build());
+            return;
+        }
+        int footer=y+geometry.footer,inputY=y+geometry.inputY,pagerY=y+geometry.pagerY;
         var wrapped=new ArrayList<FormattedCharSequence>();
+        wrapped.addAll(font.split(Component.literal("Record: "+title),w-22));
         if(form.kind()==SocietyActionForm.Kind.CONFIRM||card instanceof ItemPreview)
             for(String line:details)wrapped.addAll(font.split(Component.literal(line),w-22));
         for(String line:SocietyCardPresentation.lines(card))
             wrapped.addAll(font.split(Component.literal(line),w-22));
         if(!action.valueHint().isBlank())wrapped.addAll(font.split(Component.literal(action.valueHint()),w-22));
+        if(form.hasInput())wrapped.addAll(font.split(Component.literal("Input: "+form.prompt()),w-22));
         lines=List.copyOf(wrapped);
         detailPage=Math.min(detailPage,maxPage());
-        previous=addRenderableWidget(CivicTheme.button(Component.literal("Previous details"),b->{detailPage--;update();})
-                .bounds(x+10,pagerY,(w-26)/2,18).build());
-        next=addRenderableWidget(CivicTheme.button(Component.literal("More details"),b->{detailPage++;update();})
-                .bounds(x+16+(w-26)/2,pagerY,(w-26)/2,18).build());
+        previous=reviewButton("Previous details","Previous",x+10,pagerY,(w-26)/2,18,()->{detailPage--;update();});
+        next=reviewButton("More details","More",x+16+(w-26)/2,pagerY,(w-26)/2,18,()->{detailPage++;update();});
         if(form.hasInput()){
             input=new CivicEditBox(font,x+10,inputY,w-20,20,Component.literal("Amount or selection"));
             input.setMaxLength(128);input.setHint(Component.literal(form.prompt()));
@@ -62,9 +67,15 @@ public final class SocietyActionScreen extends Screen {
             setInitialFocus(input);
         }
         int half=(w-26)/2;
-        confirm=addRenderableWidget(CivicTheme.button(Component.literal("Confirm action"),b->submit()).bounds(x+10,footer,half,20).build());
+        confirm=reviewButton("Confirm action","Confirm",x+10,footer,half,20,this::submit);
         addRenderableWidget(CivicTheme.button(Component.literal("Cancel"),b->onClose()).bounds(x+16+half,footer,half,20).build());
         update();
+    }
+    private Button reviewButton(String label,String compact,int xx,int yy,int ww,int hh,Runnable run){
+        String visible=font.width(label)>ww-8?compact:label;
+        var button=addRenderableWidget(CivicTheme.button(Component.literal(visible),ignored->run.run()).bounds(xx,yy,ww,hh).build());
+        if(!visible.equals(label))button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(label)));
+        return button;
     }
     private int maxPage(){return Math.max(0,(lines.size()+visibleLines-1)/visibleLines-1);}
     private void update(){
@@ -73,12 +84,19 @@ public final class SocietyActionScreen extends Screen {
         if(next!=null){next.visible=maxPage()>0;next.active=detailPage<maxPage();}
     }
     private void submit(){
-        if(minecraft==null||!form.valid(value))return;
+        if(minecraft==null||geometry==null||!geometry.ready||!form.valid(value))return;
         var client=minecraft;client.setScreen(parent);
         parent.submitAction(action,target,form.hasInput()?value.strip():"");
     }
     @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float partialTick){
         CivicTheme.background(g,width,height);CivicTheme.panel(g,x,y,w,h,false);
+        if(!geometry.ready){
+            if(h>=48&&w>=32){
+                CivicTheme.line(g,font,"Review unavailable",x+8,y+6,w-16,CivicTheme.GOLD);
+                CivicTheme.wrap(g,font,"Increase window size or lower GUI scale. No action submitted.",x+8,y+18,w-16,Math.max(0,(h-44)/11),CivicTheme.MUTED);
+            }
+            return;
+        }
         CivicTheme.heading(g,font,action.label(),x+10,y+10,w-40,1f,CivicTheme.TEXT);
         boolean icon=SocietyCardPresentation.icon(g,card,x+w-28,y+8);
         CivicTheme.line(g,font,title,x+10,y+27,w-(icon?40:20),CivicTheme.BLUE);
@@ -88,9 +106,9 @@ public final class SocietyActionScreen extends Screen {
         CivicTheme.line(g,font,heading,x+10,y+43,w-20,card instanceof QuotePreview?CivicTheme.GOLD:CivicTheme.MUTED);
         int start=detailPage*visibleLines;
         for(int i=start;i<Math.min(lines.size(),start+visibleLines);i++)
-            g.drawString(font,lines.get(i),x+10,y+57+(i-start)*11,CivicTheme.TEXT,false);
+            g.drawString(font,lines.get(i),x+10,y+SocietyReviewLayout.BODY_TOP+(i-start)*SocietyReviewLayout.LINE_PITCH,CivicTheme.TEXT,false);
         if(form.hasInput())
-            CivicTheme.line(g,font,form.prompt(),x+10,y+h-69,w-20,CivicTheme.BLUE);
+            CivicTheme.line(g,font,form.prompt(),x+10,y+geometry.promptY,w-20,CivicTheme.BLUE);
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void onClose(){if(minecraft!=null)minecraft.setScreen(parent);}

@@ -959,6 +959,18 @@ public final class RenderedClientSmoke {
         societyPage(SocietyView.Page.MARKET);
         action("open dedicated auction form", () -> clickWidget("Auction held item"));
         action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
+        action("resize an unsubmitted auction review to desktop scale",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==review&&editWidget("Amount or selection").getValue().equals("1000000000"),
+                    "Resizing an action review lost its exact unsubmitted amount");
+        });
+        action("restore ordinary auction review scale",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(2);mc.resizeDisplay();
+            check(mc.screen==review&&editWidget("Amount or selection").getValue().equals("1000000000"),
+                    "Restoring review scale changed the exact unsubmitted amount");
+        });
         action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
@@ -990,6 +1002,17 @@ public final class RenderedClientSmoke {
         });
         serverAction("contract review still leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_contract_review");
+        action("resize an unsubmitted insurance review",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==review,"Resizing the contract review changed its target screen");
+        });
+        serverAction("resized contract review still leaves native gold untouched",NativeSocietyServicesClientProbe::quoteReviewed);
+        action("restore ordinary insurance review scale",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(2);mc.resizeDisplay();
+            check(mc.screen==review,"Restoring scale changed the contract review");
+        });
         action("cancel review without submitting",()->clickWidget("Cancel"));
         action("reopen exact insurance quote",()->clickWidget("Accept service"));
         serverAction("cancelled and reopened review still leaves gold untouched",NativeSocietyServicesClientProbe::quoteReviewed);

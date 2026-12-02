@@ -37,6 +37,7 @@ public final class HistoryCommands {
                 .requires(source -> source.getEntity() instanceof ServerPlayer)
                 .executes(context -> status(context.getSource()))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(Commands.literal("eras").executes(context -> eras(context.getSource())))
                 .then(Commands.literal("open").executes(context -> {
                     var player = context.getSource().getPlayerOrException();
                     if (!com.huntersandgates.history.HistoryArchiveNetwork.open(player)) {
@@ -113,6 +114,24 @@ public final class HistoryCommands {
         if (NativeChronicleRuntime.monsterImportBlocked(history))
             say(source, "WARNING: Some public monster observations could not be retained this session.");
         say(source, "Open /hunterhistory open, read /hunterhistory archive [page], /hunterhistory crises <country index> [page], or /hunterhistory legacy [public Hunter name].");
+        return 1;
+    }
+
+    private static int eras(CommandSourceStack source) {
+        var found = NativeChronicleRuntime.configured(source.getServer());
+        var countries = CountryServer.data(source.getServer());
+        if (found.isEmpty() || !countries.healthy() || countries.state().seed() != found.get().seed()) {
+            say(source, "No readable regional history is configured.");
+            return 0;
+        }
+        var history = found.get();
+        say(source, "Regional historical maturity | starting baseline " + history.initialEra());
+        for (var country : countries.state().countries()) {
+            var region = CivicChronicleSource.countryRegion(history.seed(), country.id());
+            if (history.containsRegion(region))
+                say(source, country.name() + " | " + history.recognizedEra(region));
+        }
+        say(source, "Recognition follows recorded evidence; it does not change rank, time or infrastructure.");
         return 1;
     }
 

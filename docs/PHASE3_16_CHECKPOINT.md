@@ -71,6 +71,25 @@ The active pack remains 0.5.0-alpha.5.
   rendered-client verification remain pending. No creation UI stages drafts,
   so current gameplay and current managed pack are unchanged.
 
+## Fifth slice: 3.16.2 — human growth and awakening controls
+
+- Existing NativeGrowthState now separates the permission to earn human rank
+  progress from permission to unlock new capacity through rare reawakening.
+  Disabled outcomes are consumed once; re-enabling the setting cannot replay
+  them. Existing absolute potential, delayed public evaluation and native XP
+  ownership remain unchanged.
+- The existing native award and bounded reconciliation hooks read valid,
+  original-world founding settings only for the registered native identity.
+  Existing/legacy/quarantined settings preserve the published growth behavior.
+  These switches govern the addon rank extension only; native XP, ordinary
+  skill mastery and native economy progression are not yet disabled by them.
+- Added deterministic regression tests for disabling growth and exceptional
+  awakenings independently. Full Gradle/native/client tests remain pending.
+- Expanded the pinned-native audit to include nested classes, definition/name
+  generators and constant-pool reference candidates outside obvious class names.
+  The scan is bounded and emits symbolic names only; it is not proof of actual
+  call flow or canonical exclusion. The expanded inventory must be run in CI.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

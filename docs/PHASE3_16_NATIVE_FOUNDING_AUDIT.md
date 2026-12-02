@@ -31,3 +31,11 @@ history generation and vessel/contact consumers. Inspect detailed call flows
 before changing behavior. Confirm actual ordering of LevelEvent.Load and native
 bootstrap during client creation, not just source signatures. Existing worlds,
 including empty loaded native saves, must never be initialized from a new draft.
+
+## Follow-up inventory
+
+The next inventory includes nested definitions and classes whose classfile symbols
+refer to known founding paths, even if their class names do not match bootstrap
+keywords. These are candidate references, not proof of runtime invocation. The
+bounded disassembly and candidate caps are reported explicitly. No canonical
+registry suppression or replacement is activated on this branch.

@@ -103,10 +103,12 @@ final class CityHistoryRuntime {
     static CityChronicleSource.Update placeMemorial(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility park,
             WorldChronicle history,UUID region,UUID closure,CityLifeState.IncidentKind type,long cycle) {
         if(!level.getServer().isSameThread()||!level.dimension().equals(Level.OVERWORLD)||
-                park.kind()!=FacilityKind.PARK||!InfrastructureServer.isReady(level,park.id()))return noPlacement();
+                park.kind()!=FacilityKind.PARK||!InfrastructureServer.isReady(level,park.id())||
+                InfrastructureServer.facility(level,park.id()).filter(park::equals).isEmpty())return noPlacement();
         var property=state.property(park.id());
         if(property==null||property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null||
                 property.locked()||!property.kind().equals("PARK")||
+                property.country()!=park.countryId()||property.city()!=park.cityId()||
                 !region.equals(CivicChronicleSource.countryRegion(history.seed(),park.countryId())))return noPlacement();
         if(!CityChronicleSource.canCommemorate(history,park.identity(),region,closure,cycle))return noPlacement();
         // This corner is outside the template's central cross-path, benches, trees and entrance.

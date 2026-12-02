@@ -10,7 +10,7 @@ public final class ColossusMenuProtocol {
     private ColossusMenuProtocol(){}
     public enum Action {
         REFRESH, SAVE, FOLLOW, GUARD, ATTACK, HOLD, RIDE, LAND, DISMISS,
-        CLAW, BITE, TAIL_SWEEP, GROUND_SLAM, GASTER_BEAM;
+        CLAW, BITE, TAIL_SWEEP, GROUND_SLAM, GASTER_BEAM, SELECT_NEXT;
         public static Optional<Action> parse(String raw){
             if(raw==null||raw.length()>ACTION_LIMIT)return Optional.empty();
             try{return Optional.of(valueOf(raw));}catch(IllegalArgumentException invalid){return Optional.empty();}
@@ -19,6 +19,14 @@ public final class ColossusMenuProtocol {
     public static boolean validFields(Action action,String baseline,String draft){
         if(action==null||baseline==null||draft==null||baseline.length()>SETTINGS_LIMIT||draft.length()>SETTINGS_LIMIT)return false;
         return action==Action.SAVE?!baseline.isEmpty()&&!draft.isEmpty():baseline.isEmpty()&&draft.isEmpty();
+    }
+    public static boolean requiresSource(Action action){
+        return action!=null&&action!=Action.REFRESH&&action!=Action.SAVE;
+    }
+    /** A stale menu may never issue an order to a newly selected or replacement body. */
+    public static boolean validSource(Action action,UUID requested,UUID selected){
+        if(action==null)return false;
+        return requiresSource(action)?requested!=null&&requested.equals(selected):requested==null;
     }
     public enum Admission { ACCEPT, WRONG_TOKEN, EXPIRED, REPLAY, RATE_LIMIT }
     public static final class Gate {

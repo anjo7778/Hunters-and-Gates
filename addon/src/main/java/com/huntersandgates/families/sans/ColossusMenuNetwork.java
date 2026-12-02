@@ -27,37 +27,41 @@ public final class ColossusMenuNetwork {
     private static final WeakHashMap<ServerPlayer,Session> MENUS=new WeakHashMap<>();
     private static Consumer<State> receiver=state->{};
     private ColossusMenuNetwork(){}
-    public record Request(UUID token,int sequence,String action,String baseline,String draft) implements CustomPacketPayload {
-        public static final Type<Request> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"colossus_menu_request"));
+    public record Request(UUID token,int sequence,String action,String baseline,String draft,UUID source) implements CustomPacketPayload {
+        public static final Type<Request> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"colossus_menu_request_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Request> CODEC=new StreamCodec<>(){
             public Request decode(RegistryFriendlyByteBuf b){
-                return new Request(b.readUUID(),b.readVarInt(),b.readUtf(ACTION_LIMIT),b.readUtf(SETTINGS_LIMIT),b.readUtf(SETTINGS_LIMIT));
+                return new Request(b.readUUID(),b.readVarInt(),b.readUtf(ACTION_LIMIT),b.readUtf(SETTINGS_LIMIT),b.readUtf(SETTINGS_LIMIT),b.readBoolean()?b.readUUID():null);
             }
             public void encode(RegistryFriendlyByteBuf b,Request r){
                 b.writeUUID(r.token());b.writeVarInt(r.sequence());b.writeUtf(r.action(),ACTION_LIMIT);
                 b.writeUtf(r.baseline(),SETTINGS_LIMIT);b.writeUtf(r.draft(),SETTINGS_LIMIT);
+                b.writeBoolean(r.source()!=null);if(r.source()!=null)b.writeUUID(r.source());
             }
         };
         public Type<Request> type(){return TYPE;}
     }
     public record State(UUID token,int sequence,boolean open,boolean success,String encoded,
-                        String phase,int healthBps,int manaBps,boolean orders,boolean dismiss,String message) implements CustomPacketPayload {
-        public static final Type<State> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"colossus_menu_state"));
+                        String phase,int healthBps,int manaBps,boolean orders,boolean dismiss,String message,
+                        UUID source,boolean nextSlot) implements CustomPacketPayload {
+        public static final Type<State> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"colossus_menu_state_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,State> CODEC=new StreamCodec<>(){
             public State decode(RegistryFriendlyByteBuf b){
                 return new State(b.readUUID(),b.readVarInt(),b.readBoolean(),b.readBoolean(),b.readUtf(SETTINGS_LIMIT),
-                        b.readUtf(64),b.readInt(),b.readInt(),b.readBoolean(),b.readBoolean(),b.readUtf(MESSAGE_LIMIT));
+                        b.readUtf(64),b.readInt(),b.readInt(),b.readBoolean(),b.readBoolean(),b.readUtf(MESSAGE_LIMIT),
+                        b.readBoolean()?b.readUUID():null,b.readBoolean());
             }
             public void encode(RegistryFriendlyByteBuf b,State s){
                 b.writeUUID(s.token());b.writeVarInt(s.sequence());b.writeBoolean(s.open());b.writeBoolean(s.success());
                 b.writeUtf(s.encoded(),SETTINGS_LIMIT);b.writeUtf(s.phase(),64);b.writeInt(s.healthBps());b.writeInt(s.manaBps());
                 b.writeBoolean(s.orders());b.writeBoolean(s.dismiss());b.writeUtf(s.message(),MESSAGE_LIMIT);
+                b.writeBoolean(s.source()!=null);if(s.source()!=null)b.writeUUID(s.source());b.writeBoolean(s.nextSlot());
             }
         };
         public Type<State> type(){return TYPE;}
     }
     public static void register(RegisterPayloadHandlersEvent event){
-        var r=event.registrar("colossus-menu-1").optional();
+        var r=event.registrar("colossus-menu-2").optional();
         r.playToServer(Request.TYPE,Request.CODEC,ColossusMenuNetwork::handle);
         r.playToClient(State.TYPE,State.CODEC,(payload,context)->receiver.accept(payload));
     }
@@ -69,7 +73,7 @@ public final class ColossusMenuNetwork {
     }
     public static boolean open(ServerPlayer player){
         if(!eligible(player)||!player.connection.hasChannel(Request.TYPE.id())
-                ||ColossusRecoveryStore.settings(player).isEmpty()||ColossusRecoveryStore.read(player).isEmpty())return false;
+                ||ColossusRecoveryStore.settings(player).isEmpty()||ColossusRecoveryStore.roster(player).isEmpty())return false;
         long now=player.serverLevel().getGameTime();
         var previous=MENUS.get(player);
         if(previous!=null&&previous.level()==player.serverLevel()&&now>=previous.opened()&&now-previous.opened()<REQUEST_INTERVAL)return false;
@@ -82,14 +86,17 @@ public final class ColossusMenuNetwork {
         return (int)Math.round(Math.min(1,value/maximum)*10000);
     }
     private static void send(ServerPlayer p,UUID token,int sequence,boolean open,boolean success,String message){
-        var options=ColossusRecoveryStore.settings(p);var health=ColossusRecoveryStore.read(p);
+        var options=ColossusRecoveryStore.settings(p);
         var active=ColossusSessions.current(p).orElse(null);
+        var health=ColossusRecoveryStore.read(p,active==null?0:active.slot());
+        int limit=ColossusSessions.earnedLimit(p);
         boolean unlocked=PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ColossusSkillRules.ID));
-        String phase=active!=null?active.menuPhase():!unlocked?"Locked: level 50 / Advanced":
-                health.isEmpty()?"Unknown saved health":health.get().defeated()?"Destroyed / paid recast":"Dormant";
+        String phase=active!=null?"Slot "+(active.slot()+1)+"/"+limit+" | "+active.menuPhase():!unlocked?"Locked: level 50 / Advanced":
+                health.isEmpty()?"Unknown saved health":health.get().defeated()?"Slot 1 destroyed / paid recast":"Slot 1 dormant";
         boolean orders=active!=null&&active.menuOrdersAvailable();
         PacketDistributor.sendToPlayer(p,new State(token,sequence,open,success,options.map(ColossusRenewal.Settings::encode).orElse(""),
-                phase,health.map(h->basis(h.health(),1)).orElse(-1),basis(HunterMana.current(p),HunterMana.maximum(p)),orders,active!=null,message));
+                phase,health.map(h->basis(h.health(),1)).orElse(-1),basis(HunterMana.current(p),HunterMana.maximum(p)),orders,active!=null,message,
+                active==null?null:active.getUUID(),ColossusSessions.activeCount(p)>1));
     }
     private static void handle(Request request,IPayloadContext context){
         if(!(context.player() instanceof ServerPlayer p)||!eligible(p)){return;}
@@ -98,7 +105,7 @@ public final class ColossusMenuNetwork {
         long now=p.serverLevel().getGameTime();
         if(menu.level()!=p.serverLevel()||!menu.gate().live(now)){
             MENUS.remove(p);
-            PacketDistributor.sendToPlayer(p,new State(request.token(),request.sequence(),false,false,"","Expired",-1,-1,false,false,"Menu expired. Reopen with /huntercolossus menu."));
+            PacketDistributor.sendToPlayer(p,new State(request.token(),request.sequence(),false,false,"","Expired",-1,-1,false,false,"Menu expired. Reopen with /huntercolossus menu.",null,false));
             return;
         }
         Admission admitted=menu.gate().admit(request.token(),request.sequence(),now);
@@ -109,8 +116,12 @@ public final class ColossusMenuNetwork {
         if(!validFields(action,request.baseline(),request.draft())){
             send(p,request.token(),request.sequence(),false,false,"Invalid menu request.");return;
         }
-        if(ColossusRecoveryStore.settings(p).isEmpty()||ColossusRecoveryStore.read(p).isEmpty()){
+        if(ColossusRecoveryStore.settings(p).isEmpty()||ColossusRecoveryStore.roster(p).isEmpty()){
             send(p,request.token(),request.sequence(),false,false,"Unknown save version. Original data preserved.");return;
+        }
+        var selected=ColossusSessions.current(p).orElse(null);
+        if(!validSource(action,request.source(),selected==null?null:selected.getUUID())){
+            send(p,request.token(),request.sequence(),false,false,"Selected Colossus changed. Review the refreshed status.");return;
         }
         boolean success=false;String message="Order refused: no ready summon, valid target, safe movement or available attack.";
         if(action==Action.REFRESH){success=true;message="Refreshed.";}
@@ -121,7 +132,7 @@ public final class ColossusMenuNetwork {
             else if(draft.isEmpty())message="Invalid recovery settings.";
             else{success=ColossusRecoveryStore.configure(p,old->draft.get());message=success?"Recovery preferences saved.":"Settings not saved.";}
         }else{
-            var active=ColossusSessions.current(p).orElse(null);
+            var active=selected;
             if(active!=null){
                 success=switch(action){
                     case FOLLOW,GUARD,ATTACK,HOLD,RIDE,LAND -> {
@@ -130,6 +141,7 @@ public final class ColossusMenuNetwork {
                         yield active.command(p,next,target,p.position());
                     }
                     case DISMISS -> active.dismiss(p);
+                    case SELECT_NEXT -> ColossusSessions.selectNext(p,request.source());
                     case CLAW,BITE,TAIL_SWEEP,GROUND_SLAM,GASTER_BEAM ->
                         active.strike(p,ColossusCombatController.Attack.valueOf(action.name()),PowerTargets.aimed(p,36));
                     default -> false;

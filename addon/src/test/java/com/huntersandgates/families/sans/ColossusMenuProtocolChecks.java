@@ -28,6 +28,19 @@ public final class ColossusMenuProtocolChecks {
             check(validFields(action,"old","new")== (action==Action.SAVE),"Only save accepts settings");
             check(validFields(action,"","")== (action!=Action.SAVE),"Other actions carry no arbitrary arguments");
         }
+        UUID live=new UUID(7,8),replacement=new UUID(9,10);
+        for(var action:Action.values()){
+            if(requiresSource(action)){
+                check(validSource(action,live,live),"Owner order binds selected source");
+                check(!validSource(action,live,replacement),"Old source cannot command replacement");
+                check(!validSource(action,null,live),"Targetless order refused");
+                check(!validSource(action,live,null),"Retired source refused");
+            }else{
+                check(validSource(action,null,live),"Global settings and refresh remain source independent");
+                check(!validSource(action,live,live),"Unexpected source refused for global request");
+            }
+        }
+        check(!validSource(null,live,live),"Unknown action never authorizes a source");
         check(Action.parse("hunterpowers grant").isEmpty(),"No arbitrary command");
         check(Action.parse("x".repeat(100)).isEmpty(),"Action length bounded");
         check(Action.parse(null).isEmpty(),"Null rejected");

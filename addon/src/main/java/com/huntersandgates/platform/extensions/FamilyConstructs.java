@@ -46,7 +46,14 @@ public final class FamilyConstructs {
         var id=BuiltInRegistries.ENTITY_TYPE.getKey(controller.getType());
         if(!id.getNamespace().equals(HuntersGates.ID)||!id.getPath().startsWith("families/"+execution.family()+"/"))return false;
         var owned=OWNED.computeIfAbsent(execution.actor(),key->Collections.newSetFromMap(new WeakHashMap<>()));owned.removeIf(Entity::isRemoved);
-        if(owned.stream().filter(c->c.sourceAbility().equals(execution.abilityId())).count()>=execution.limits().controllers()
+        int limit=execution.limits().controllers();
+        // One paid controller per cast remains the funded shape; only the reviewed Colossus
+        // can accumulate multiple independently paid bodies across casts, within the global caps.
+        if(token!=null&&controller instanceof com.huntersandgates.families.sans.ColossusLeaseAnchor
+                &&com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(execution.abilityId())
+                &&execution.actor() instanceof net.minecraft.server.level.ServerPlayer player)
+            limit=com.huntersandgates.families.sans.ColossusSessions.earnedLimit(player);
+        if(owned.stream().filter(c->c.sourceAbility().equals(execution.abilityId())).count()>=limit
                 ||!PowerCombat.constructBudget(execution.actor(),1))return false;
         controller.setPos(execution.actor().position());
         // Reserve before any initialization/join callback can reenter admission.

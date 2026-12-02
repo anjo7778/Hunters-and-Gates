@@ -48,7 +48,8 @@ public final class ColossusMenuScreen extends Screen {
             action("Hold",Action.HOLD,x,top+98,third);
             action("Ride",Action.RIDE,x+third+4,top+98,third);
             action("Land",Action.LAND,x+2*(third+4),top+98,third);
-            action("Dismiss Colossus",Action.DISMISS,x,top+119,w);
+            action("Dismiss Colossus",Action.DISMISS,x,top+119,half);
+            action("Next active slot",Action.SELECT_NEXT,x+half+4,top+119,half);
         }else if(page==Page.ATTACKS){
             action("Claw",Action.CLAW,x,top+77,half);
             action("Bite",Action.BITE,x+half+4,top+77,half);
@@ -80,7 +81,7 @@ public final class ColossusMenuScreen extends Screen {
     private boolean available(){return !stale&&pending==0&&since>=4;}
     private void update(){
         if(compact)return;boolean available=available();
-        orders.forEach((action,b)->b.active=available&&(action==Action.DISMISS?state.dismiss():state.orders())
+        orders.forEach((action,b)->b.active=available&&(action==Action.SELECT_NEXT?state.nextSlot():action==Action.DISMISS?state.dismiss():state.orders())
                 &&(action!=Action.GASTER_BEAM||baseline.permitsBeam(true)));
         if(refresh!=null)refresh.active=available;
         if(revert!=null)revert.active=available&&!draft.equals(baseline);
@@ -101,7 +102,8 @@ public final class ColossusMenuScreen extends Screen {
         update();
         try{
             PacketDistributor.sendToServer(new ColossusMenuNetwork.Request(state.token(),pending,action.name(),
-                    action==Action.SAVE?baseline.encode():"",action==Action.SAVE?draft.encode():""));
+                    action==Action.SAVE?baseline.encode():"",action==Action.SAVE?draft.encode():"",
+                    com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource(action)?state.source():null));
         }catch(RuntimeException disconnected){
             pending=0;stale=true;status="Connection unavailable. Reopen menu.";update();
         }

@@ -32,9 +32,11 @@ jobs:
           src=addon/src/main/java/com/huntersandgates/history
           out="$(mktemp -d)"
           javac --release 21 -d "$out" \
-            "$src/WorldChronicle.java" "$src/ChronicleCodec.java" \
+            "$src/WorldChronicle.java" "$src/ChronicleCodec.java" "$src/ChronicleBlockCodec.java" \
             "$src/HistoricalLegacy.java" "$src/HistoricalRelations.java" "$src/HistoricalArcs.java" \
             tools/history-smoke/HistoryRulesSmoke.java
           java -cp "$out" HistoryRulesSmoke
-          javac --release 21 -d "$out" "$src/HistoryArchiveView.java" tools/history-smoke/HistoryArchiveSmoke.java
+          javac --release 21 -cp "$out" -d "$out" "$src/HistoryArchiveView.java" tools/history-smoke/HistoryArchiveSmoke.java
           java -cp "$out" HistoryArchiveSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleBlockSmoke.java
+          java -cp "$out" ChronicleBlockSmoke

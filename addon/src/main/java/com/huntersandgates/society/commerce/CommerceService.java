@@ -69,7 +69,7 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)||bowSupply(held)||arrowMaterialId(held)!=null||ordinaryArrowStock(held)))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
+        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)||bowSupply(held)||arrowMaterialId(held)!=null||ordinaryArrowStock(held)||ordinaryArmorStock(held)))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -967,6 +967,11 @@ public final class CommerceService {
     private static NpcArmorRules.Piece knownArmor(ItemStack item){
         return item.getItem() instanceof ArmorItem
                 ?NpcArmorRules.Piece.knownArmor(BuiltInRegistries.ITEM.getKey(item.getItem()).toString()):null;
+    }
+
+    private static boolean ordinaryArmorStock(ItemStack item){
+        return item.getCount()==1&&knownArmor(item)!=null
+                &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem()));
     }
 
     /** This is actual stored/funded property, not the native entity's worn armor. */

@@ -316,6 +316,14 @@ public final class NativeSocietyEncounterGameTests {
                         "Scope cleanup cannot change an unowned native requirement");
                 helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
                         "A later native invocation can start a fresh scope");
+                com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime.setObservedByPlayer(gate,observer,true);
+                com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime.setObservedByPlayer(gate,observer,false);
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),
+                        "Observation before the first admission callback cannot become abstract later in this pass");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
+                        "A separate invocation opens a fresh scope after the observed pass");
                 com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
                 helper.assertTrue(!com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society)
                                 &&com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),

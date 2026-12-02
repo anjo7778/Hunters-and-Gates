@@ -82,12 +82,44 @@ class ChronicleInboxTest {
         h.observe(event(1, 11, Kind.RAID_CLEARED, List.of()));
         // Version one used the exact same archived-record prefix, without a pending count.
         var current = ChronicleCodec.encode(h);
-        var legacy = Arrays.copyOf(current, current.length - Integer.BYTES);
+        var legacy = Arrays.copyOf(current, current.length - Integer.BYTES - Long.BYTES);
         legacy[7] = 1;
         var restored = ChronicleCodec.decode(legacy);
         assertEquals(h.snapshot(), restored.snapshot());
         assertEquals(0, restored.pendingCount());
         assertArrayEquals(current, ChronicleCodec.encode(restored));
+    }
+
+    @Test void schemaTwoRetainsPendingRecordsAndMigratesGapStatus() {
+        var h = history();
+        h.enqueue(event(1, 11, Kind.RAID_CLEARED, List.of()));
+        var current = ChronicleCodec.encode(h);
+        var legacy = Arrays.copyOf(current, current.length - Long.BYTES);
+        legacy[7] = 2;
+        assertEquals(h.snapshot(), ChronicleCodec.decode(legacy).snapshot());
+    }
+
+    @Test void captureOverflowUsesArchiveSpaceBeforeReportingFailure() {
+        var h = history();
+        for (int i = 1; i <= MAX_PENDING; i++)
+            h.enqueue(event(i, 11, Kind.RAID_FAILED, List.of()));
+        var overflow = event(MAX_PENDING + 1, 12, Kind.RAID_FAILED, List.of());
+        assertEquals(Offer.ALREADY_RECORDED, h.capture(overflow));
+        assertEquals(1, h.archivedCount());
+        assertEquals(MAX_PENDING, h.pendingCount());
+        assertEquals(Offer.ALREADY_RECORDED, h.capture(overflow));
+        assertEquals(1, h.archivedCount());
+        for (int i = MAX_PENDING + 2; i <= MAX_PENDING + MAX_EVENTS; i++)
+            assertEquals(Result.ADDED, h.observe(event(i, 12, Kind.RAID_CLEARED, List.of())));
+        var failed = event(MAX_PENDING + MAX_EVENTS + 1, 13, Kind.RAID_FAILED, List.of());
+        assertEquals(Offer.FULL, h.capture(failed));
+        h.noteCaptureFailure(failed.id(), failed.cycle());
+        h.noteCaptureFailure(id(99999), 14);
+        var restored = ChronicleCodec.decode(ChronicleCodec.encode(h));
+        assertEquals(new CaptureGap(2, failed.id(), 13), restored.captureGap());
+        assertEquals(MAX_EVENTS, restored.archivedCount());
+        assertEquals(MAX_PENDING, restored.pendingCount());
+        assertThrows(IllegalArgumentException.class, () -> restored.noteCaptureFailure(id(10), 9));
     }
 
     @Test void rejectsDuplicatePendingRecordsInSnapshot() {

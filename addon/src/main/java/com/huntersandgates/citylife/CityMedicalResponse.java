@@ -7,6 +7,9 @@ import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.huntersandgates.transport.roads.RoadFurnitureServer;
+import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.TransportState;
+import net.neoforged.fml.ModList;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -32,6 +35,10 @@ public final class CityMedicalResponse {
     private static final int MAX_ACTIVE=32,RANGE=24;
     public record Quote(String facility,UUID medic,long propertyVersion,long fare,String address){}
     public record Pending(UUID id,String facility,long started,long expires){}
+    /** A local facility-to-facility ticket, not a promise of roadside pickup or medical treatment. */
+    public record AmbulanceQuote(TransportState.Route route,long originVersion,long hospitalVersion,UUID clinician,
+                                 String originAddress,String hospitalAddress){}
+    private static final int AMBULANCE_RADIUS=2048;
     private record Request(UUID id,ServerPlayer patient,Quote quote,long start,BlockPos anchor){}
     private static final Map<MinecraftServer,Map<UUID,Request>> ACTIVE=new WeakHashMap<>();
     private CityMedicalResponse(){}
@@ -74,7 +81,7 @@ public final class CityMedicalResponse {
     public static Quote quote(ServerPlayer patient){
         CountryServer.requireThread(patient.server);
         var state=CityLifeService.state(patient.server);
-        if(state==null||!readyPatient(patient,state)||requests(patient.server).containsKey(patient.getUUID())
+        if(state==null||!readyPatient(patient,state)||activeAmbulance(patient)||requests(patient.server).containsKey(patient.getUUID())
                 ||requests(patient.server).size()>=MAX_ACTIVE)return null;
         var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
         if(plan==null||!plan.fingerprint().equals(state.infrastructureFingerprint()))return null;
@@ -92,6 +99,73 @@ public final class CityMedicalResponse {
                     var q=new Quote(facility.id(),person.id(),p.version(),FARE,facility.address());
                     return body(patient,state,q)!=null?q:null;
                 }).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+    }
+    private static boolean activeAmbulance(ServerPlayer patient){
+        var state=TransportService.state(patient.server);
+        return state!=null&&state.trips().stream().anyMatch(t->t.actor().kind()==TransportState.ActorKind.PLAYER
+                &&t.actor().id().equals(patient.getUUID())&&t.purpose()==TransportState.Purpose.EMERGENCY&&!t.terminal());
+    }
+    private static boolean publicFacility(ServerPlayer patient,CityLifeState state,InfrastructurePlan.Facility facility){
+        if(facility==null||facility.kind()==FacilityKind.ISLAND_ESTATE||!InfrastructureServer.isReady(patient.serverLevel(),facility.id()))return false;
+        var property=state.property(facility.id());
+        return property!=null&&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC
+                &&property.mayEnter(patient.getUUID(),CityLifeService.cycle(patient.server));
+    }
+    private static boolean hospital(InfrastructurePlan.Facility facility){
+        return facility!=null&&(facility.kind()==FacilityKind.HOSPITAL||facility.kind()==FacilityKind.CLINIC);
+    }
+    private static UUID onDutyClinician(CityLifeState state,String facility){
+        var business=state.business(facility);
+        return business==null?null:business.employees().stream().sorted()
+                .filter(id->medicAvailable(state,state.civilian(id),facility)).findFirst().orElse(null);
+    }
+    /** Read-only bounded survey; no generation, no new ticket/vehicle and no fee on phone open. */
+    public static AmbulanceQuote ambulanceQuote(ServerPlayer patient){
+        CountryServer.requireThread(patient.server);
+        var city=CityLifeService.state(patient.server);var transit=TransportService.state(patient.server);
+        if(city==null||transit==null||!ModList.get().isLoaded("automobility")||!readyPatient(patient,city)
+                ||requests(patient.server).containsKey(patient.getUUID())
+                ||transit.trips().stream().anyMatch(t->t.actor().kind()==TransportState.ActorKind.PLAYER
+                        &&t.actor().id().equals(patient.getUUID())&&!t.terminal()))return null;
+        var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
+        if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return null;
+        var origin=plan.facilities().stream().filter(f->patient.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=24*24
+                        &&patient.distanceToSqr(Vec3.atCenterOf(f.terminal()))<=24*24&&patient.serverLevel().hasChunkAt(f.entrance())
+                        &&publicFacility(patient,city,f))
+                .min(Comparator.comparingDouble((InfrastructurePlan.Facility f)->patient.distanceToSqr(Vec3.atCenterOf(f.entrance())))
+                        .thenComparing(InfrastructurePlan.Facility::id)).orElse(null);
+        if(origin==null||hospital(origin))return null;
+        // Limit path searches to the two nearest commissioned staffed local destinations.
+        var destinations=plan.bySite(origin.site()).stream().filter(f->hospital(f)&&!f.id().equals(origin.id())
+                        &&patient.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=(long)AMBULANCE_RADIUS*AMBULANCE_RADIUS
+                        &&publicFacility(patient,city,f)&&onDutyClinician(city,f.id())!=null)
+                .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->patient.distanceToSqr(Vec3.atCenterOf(f.entrance())))
+                        .thenComparing(InfrastructurePlan.Facility::id)).limit(2).toList();
+        for(var destination:destinations){
+            var route=TransportService.previewMedicalRoad(patient.serverLevel(),origin,destination);
+            if(route==null||PlayerGuildFunds.balance(patient)<route.fare()+FARE)continue;
+            return new AmbulanceQuote(route,city.property(origin.id()).version(),city.property(destination.id()).version(),
+                    onDutyClinician(city,destination.id()),origin.address(),destination.address());
+        }
+        return null;
+    }
+    /** Before first boarding, recheck the actual patient's condition, local departure and staffed destination. */
+    public static boolean canBoardAmbulance(ServerPlayer patient,TransportState.Trip ticket,TransportState.Route route){
+        CountryServer.requireThread(patient.server);
+        var city=CityLifeService.state(patient.server);
+        if(city==null||!readyPatient(patient,city)||ticket==null||route==null
+                ||ticket.purpose()!=TransportState.Purpose.EMERGENCY
+                ||ticket.actor().kind()!=TransportState.ActorKind.PLAYER||!ticket.actor().id().equals(patient.getUUID())
+                ||ticket.routes().size()!=1||!ticket.currentRoute().equals(route.id())
+                ||route.mode()!=TransportState.Mode.TAXI||route.status()!=TransportState.ServiceStatus.READY
+                ||!route.id().startsWith("road/")||requests(patient.server).containsKey(patient.getUUID()))return false;
+        var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
+        if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return false;
+        var from=plan.facility(route.origin()).orElse(null);var to=plan.facility(route.destination()).orElse(null);
+        return publicFacility(patient,city,from)&&hospital(to)&&publicFacility(patient,city,to)&&from.site().equals(to.site())
+                &&onDutyClinician(city,to.id())!=null&&patient.distanceToSqr(Vec3.atCenterOf(from.entrance()))<=24*24
+                &&patient.serverLevel().hasChunkAt(from.entrance())
+                &&route.equals(TransportService.previewMedicalRoad(patient.serverLevel(),from,to));
     }
     public static Pending pending(ServerPlayer patient){
         CountryServer.requireThread(patient.server);

@@ -287,6 +287,24 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void ambulanceAdmissionRejectsHealthyAndUnverifiedRequestsWithoutCharging(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var patient=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();patient.state().golds=1000;
+            patient.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));patient.player.setHealth(patient.player.getMaxHealth());
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.ambulanceQuote(patient.player)==null,
+                    "A healthy player is not offered medical transportation");
+            patient.player.setHealth(5);
+            var result=com.huntersandgates.transport.service.TransportService.requestMedicalTransport(patient.player,null);
+            helper.assertTrue(!result.ok()&&PlayerGuildFunds.balance(patient.player)==1000
+                    &&SocietyServices.state(server).transport().trips().isEmpty(),"No authenticated route quote means no ticket or fare");
+            var generic=com.huntersandgates.transport.service.TransportService.requestTrip(server,patient.player.getUUID(),
+                    TransportState.ActorKind.PLAYER,fixture.shop.id(),fixture.hospital.id(),TransportState.Purpose.EMERGENCY,1000);
+            helper.assertTrue(!generic.ok()&&PlayerGuildFunds.balance(patient.player)==1000&&patient.player.getHealth()==5,
+                    "A generic player emergency request cannot bypass the medical admission or heal a patient");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));

@@ -310,7 +310,7 @@ public final class RoadTrafficServer {
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
         auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
-        auto.setCustomName(Component.literal(route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
+        auto.setCustomName(Component.literal(trip.purpose()==Purpose.EMERGENCY&&route.mode()==Mode.TAXI?"Medical ambulance":route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
         long cycle = TransportService.clock(level.getServer());
         if (!state.materialize(trip.id(), vehicleId, cycle)) { auto.hitboxes.forEach(Entity::discard); return null; }
         state.captureVehicle(vehicleId, AutomobilityAdapter.capture(auto).toString(), registration.odometer(), registration.condition(), VehicleStatus.TRAVELLING);
@@ -334,7 +334,12 @@ public final class RoadTrafficServer {
             Trip ticket=ticketForPassenger(level,tickets,passenger);
             passenger.stopRiding();
             if(ticket==null)continue;
-            if(passenger instanceof ServerPlayer player)player.teleportTo(level,exit.x,exit.y,exit.z,player.getYRot(),player.getXRot());
+            if(passenger instanceof ServerPlayer player){
+                // Original native local dismount at the physically reached entrance.
+                player.teleportTo(level,exit.x,exit.y,exit.z,player.getYRot(),player.getXRot());
+                if(ticket.purpose()==Purpose.EMERGENCY)player.sendSystemMessage(Component.literal(
+                        "Medical transport arrived. Visit the clinic terminal or request a local medic; treatment is separate."));
+            }
             else if(ticket.actor().kind()==ActorKind.HUNTER&&passenger instanceof net.solocraft.entity.HunterEntity)com.huntersandgates.citylife.TransportHunterBridge.retirePassenger(level,passenger,ticket.id(),true);
             else if(passenger.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))passenger.discard();
         }

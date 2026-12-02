@@ -49,6 +49,23 @@ final class TransportStateTest {
         var cargo=s.book(UUID.randomUUID(),player,Purpose.FREIGHT,List.of(s.route("a")),100,"parcel");s.advanceOffscreen(cargo.id(),102);assertEquals(Status.ARRIVED,s.trip(cargo.id()).status());
         s.prune(1000);assertNotNull(s.trip(cargo.id()),"Cargo outcome remains until the escrow owner acknowledges collection");
     }
+    @Test void patientAmbulanceTicketCannotCompleteAbstractlyOrRefundTwice(){
+        var s=new TransportState();
+        var road=new Route("road/medical-test","public-departure","hospital",Mode.TAXI,0,256,3,32,1,
+                ServiceStatus.READY,"verified",List.of("cell/0/0"));
+        s.register(road);
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var t=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(road),0,"");
+        s.advanceOffscreen(t.id(),10000);
+        assertEquals(Status.WAITING,s.trip(t.id()).status());
+        assertEquals(0,s.revenue(0));
+        assertFalse(s.canBook(patient,List.of(road),1));
+        assertFalse(s.cancel(ACTOR,t.id(),10000));
+        assertTrue(s.cancel(patient,t.id(),10000));
+        assertEquals(3,s.refund(patient));
+        assertTrue(s.claimRefund(patient,3));
+        assertFalse(s.claimRefund(patient,3));
+    }
     @Test void physicalAndOffscreenRepresentationsCannotBothAdvance(){
         var s=state();var t=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");UUID id=UUID.randomUUID();
         s.registerVehicle(vehicle(id,"automobility:standard_white"));assertTrue(s.materialize(t.id(),id,0));assertFalse(s.materialize(t.id(),id,0));

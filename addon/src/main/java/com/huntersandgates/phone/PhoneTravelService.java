@@ -85,13 +85,15 @@ final class PhoneTravelService {
         var offers=new ArrayList<Offer>();
         if(CityNavigationService.active(viewer))offers.add(new Offer(row("Active road navigation","Stop current native road guidance.",0,-1,-1,
                 PhoneTravel.Action.STOP_NAVIGATION),"","",null,null));
-        for(var t:state.trips().stream().filter(t->actor.equals(t.actor())&&!t.terminal()&&t.purpose()==TransportState.Purpose.PERSONAL)
+        for(var t:state.trips().stream().filter(t->actor.equals(t.actor())&&!t.terminal()&&(t.purpose()==TransportState.Purpose.PERSONAL||t.purpose()==TransportState.Purpose.EMERGENCY))
                 .sorted(Comparator.comparing(TransportState.Trip::id)).limit(4).toList()){
             String destination=plan.facility(t.destination()).map(InfrastructurePlan.Facility::address).orElse("Registered destination");
-            String detail=t.status()+" · paid "+t.paid()+" gold · unused fare "+t.refundable()+" gold.";
+            boolean medical=t.purpose()==TransportState.Purpose.EMERGENCY;
+            String detail=t.status()+" · paid "+t.paid()+" gold · unused fare "+t.refundable()+" gold."
+                    +(medical?" Medical transport only; treatment is separate.":"");
             var boardAction=t.status()==TransportState.Status.WAITING||t.status()==TransportState.Status.BOARDING||t.status()==TransportState.Status.TRANSFER
                     ?PhoneTravel.Action.BOARD:PhoneTravel.Action.NONE;
-            offers.add(new Offer(row("Your ticket · "+destination,detail,t.paid(),-1,-1,boardAction),"","",null,t));
+            offers.add(new Offer(row((medical?"Ambulance · ":"Your ticket · ")+destination,detail,t.paid(),-1,-1,boardAction),"","",null,t));
             if(!t.materialized())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
         }
         if(viewer.level().dimension().equals(Level.OVERWORLD)){
@@ -151,7 +153,8 @@ final class PhoneTravelService {
             case BOARD,CANCEL -> {
                 var current=state.trip(offer.trip().id());
                 var actor=new TransportState.Actor(TransportState.ActorKind.PLAYER,viewer.getUUID());
-                if(current==null||!actor.equals(current.actor())||current.terminal()||current.purpose()!=TransportState.Purpose.PERSONAL
+                if(current==null||!actor.equals(current.actor())||current.terminal()||current.purpose()!=offer.trip().purpose()
+                        ||current.purpose()!=TransportState.Purpose.PERSONAL&&current.purpose()!=TransportState.Purpose.EMERGENCY
                         ||current.status()!=offer.trip().status()||current.leg()!=offer.trip().leg()
                         ||current.materialized()!=offer.trip().materialized())
                     message="Ticket state changed; reopen the phone.";

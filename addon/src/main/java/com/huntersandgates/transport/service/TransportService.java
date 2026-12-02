@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
@@ -69,8 +70,44 @@ public final class TransportService {
         return new Quote(true, message, total, departure, arrival, routes);
     }
 
+    /** Preview an ordinary direct road route without registering services or constructing chunks. */
+    public static Route previewMedicalRoad(ServerLevel level,InfrastructurePlan.Facility from,InfrastructurePlan.Facility to){
+        CountryServer.requireThread(level.getServer());
+        if(from==null||to==null||from.id().equals(to.id())||!from.site().equals(to.site())||!ModList.get().isLoaded("automobility"))return null;
+        var state=state(level.getServer());var geometry=geometry(level);
+        if(state==null||geometry==null)return null;
+        var path=geometry.router.route(point(from),point(to),state.closedRoadEdges()).orElse(null);
+        if(path==null||path.distance()<1||path.distance()>4096||path.references().size()>512
+                ||!RoadConstructionServer.isReady(level,path.points()))return null;
+        String id="road/"+UUID.nameUUIDFromBytes((from.id()+">"+to.id()+":"+Mode.TAXI+":"+path.fingerprint()).getBytes(StandardCharsets.UTF_8));
+        Route candidate=new Route(id,from.id(),to.id(),Mode.TAXI,from.countryId(),path.distance(),Math.max(1,1+path.distance()/128),
+                Math.max(1,(path.distance()+7)/8),1,ServiceStatus.READY,path.fingerprint(),path.references());
+        var old=state.route(id);
+        if(old!=null&&!old.equals(candidate)&&!(old.status()==ServiceStatus.PROVISIONED&&old.withStatus(ServiceStatus.READY,old.verification()).equals(candidate)))return null;
+        return state.available(candidate)?candidate:null;
+    }
+    /** Exactly one native ticket; the original wallet and native transport escrow remain authoritative. */
+    public static TripResult requestMedicalTransport(ServerPlayer player,CityMedicalResponse.AmbulanceQuote expected){
+        CountryServer.requireThread(player.server);
+        if(expected==null||player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated medical transport request.");
+        var current=CityMedicalResponse.ambulanceQuote(player);
+        if(current==null||!current.equals(expected))return fail("The patient, route or staffed hospital changed. No fare taken.");
+        var state=state(player.server);var route=current.route();var actor=new Actor(ActorKind.PLAYER,player.getUUID());
+        if(state==null||state.trips().size()>=TransportState.MAX_TRIPS
+                ||state.route(route.id())==null&&state.routes().size()>=TransportState.MAX_ROUTES)return fail("Native transport capacity is full.");
+        long cycle=clock(player.server);
+        state.register(route);SocietyServices.changed(player.server);
+        UUID id=UUID.randomUUID();
+        if(state.trip(id)!=null||!state.canBook(actor,List.of(route),cycle)||!PlayerGuildFunds.spend(player,route.fare()))
+            return fail("A medical ticket could not be funded. No additional fare taken.");
+        state.book(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"");
+        SocietyServices.changed(player.server);
+        return new TripResult(true,"Ambulance ticket reserved for "+route.fare()+" gold. Reopen Travel to board at the departure entrance. Treatment costs 40 separately.",id);
+    }
+
     public static TripResult requestTrip(MinecraftServer server, UUID actorId, ActorKind kind,
                                          String origin, String destination, Purpose purpose, long budget) {
+        if(kind==ActorKind.PLAYER&&purpose==Purpose.EMERGENCY)return fail("Use the authenticated medical transport service.");
         return request(server, actorId, kind, origin, destination, purpose, budget, "", null);
     }
 
@@ -143,6 +180,8 @@ public final class TransportService {
         var state = state(player.server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()))) return fail("That ticket does not belong to you.");
         Route route=state.route(trip.currentRoute());
+        if(trip.purpose()==Purpose.EMERGENCY&&!trip.materialized()&&trip.elapsed()==0
+                &&!CityMedicalResponse.canBoardAmbulance(player,trip,route))return fail("Medical boarding is no longer eligible. Cancel the unused ticket to recover its fare.");
         if (route != null && nativeMode(route.mode())) return ModList.get().isLoaded("mtr") ? MtrJourneyServer.board(player,state,trip) : fail("The native public-transport engine is unavailable.");
         return ModList.get().isLoaded("automobility") ? RoadTrafficServer.board(player, state, trip) : fail("The native road vehicle engine is unavailable.");
     }

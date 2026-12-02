@@ -57,6 +57,18 @@ final class PhoneSafetyTest{
         assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.INCIDENT,"Fire","Response",PhoneSafety.Action.REQUEST_MEDIC));
     }
 
+    @Test void ambulanceFareRequiresExactHospitalAndRoadProof(){
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"Medical ambulance","12 gold fare; treatment separate",PhoneSafety.Action.REQUEST_AMBULANCE);
+        var evidence=new PhoneSafety.Evidence("road/id","route:fare:property:staff",row);
+        var lease=new PhoneSafety.Lease(OWNER,TOKEN,20,List.of(evidence));
+        assertTrue(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.REQUEST_AMBULANCE,evidence));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.REQUEST_MEDIC,evidence));
+        assertFalse(lease.permits(OTHER,TOKEN,21,0,PhoneSafety.Action.REQUEST_AMBULANCE,evidence));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.REQUEST_AMBULANCE,
+                new PhoneSafety.Evidence("road/id","route:fare:property:changed-staff",row)));
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Clinic","12 gold",PhoneSafety.Action.REQUEST_AMBULANCE));
+    }
+
     @Test void hunterRescueRequiresExactIncidentAndThreatEvidence(){
         var actor=UUID.randomUUID();var token=UUID.randomUUID();
         var row=new PhoneSafety.Row(PhoneSafety.Kind.HUNTER_SOS,"Hunter SOS","Actual witnessed threat",PhoneSafety.Action.REQUEST_HUNTER);

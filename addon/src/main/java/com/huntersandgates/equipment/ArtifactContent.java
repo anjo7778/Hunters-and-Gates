@@ -17,6 +17,8 @@ public final class ArtifactContent {
         ()->new RegenerationRingItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item,PhantomCloakItem> PHANTOM_CLOAK=ITEMS.register("phantom_cloak",
         ()->new PhantomCloakItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item,ManaHeartItem> MANA_HEART=ITEMS.register("mana_heart",
+        ()->new ManaHeartItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item,AegisFrameItem> AEGIS_FRAME=ITEMS.register("aegis_frame",
         ()->new AegisFrameItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item,Item> AEGIS_CORE=ITEMS.register("aegis_core",
@@ -26,7 +28,7 @@ public final class ArtifactContent {
     public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(ArtifactContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
         if(event.getTabKey().equals(CreativeModeTabs.COMBAT)){
-            event.accept(GUARDIAN_PENDANT.get());event.accept(REGENERATION_RING.get());event.accept(PHANTOM_CLOAK.get());
+            event.accept(GUARDIAN_PENDANT.get());event.accept(REGENERATION_RING.get());event.accept(PHANTOM_CLOAK.get());event.accept(MANA_HEART.get());
             event.accept(AEGIS_FRAME.get()); // The world-unique active relic has no creative entry.
         }
     }

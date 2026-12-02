@@ -7,6 +7,9 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Collections;
+import java.util.WeakHashMap;
 import java.util.UUID;
 
 /**
@@ -23,6 +26,10 @@ public final class ChronicleCodec {
     public static final int MAX_BYTES = ((WorldChronicle.MAX_EVENTS + BLOCK_EVENTS - 1) / BLOCK_EVENTS +
             (WorldChronicle.MAX_PENDING + BLOCK_EVENTS - 1) / BLOCK_EVENTS) *
             (ChronicleBlockCodec.MAX_RAW_BYTES + ChronicleBlockCodec.HEADER_BYTES) + 4096;
+    // Only immutable full archive blocks are cached. No key is retained by its value.
+    // The cache is not a save owner; reloading reconstructs it from validated records.
+    private static final Map<WorldChronicle, List<byte[]>> SEALED =
+            Collections.synchronizedMap(new WeakHashMap<>());
     private ChronicleCodec() {}
 
     public static byte[] encode(WorldChronicle chronicle) {
@@ -39,7 +46,7 @@ public final class ChronicleCodec {
                 out.writeByte(saved.migrated() ? 1 : 0);
                 out.writeInt(saved.regions().size());
                 for (UUID region : saved.regions()) writeUuid(out, region);
-                writeBlocks(out, saved.events());
+                writeArchivedBlocks(out, chronicle, saved.events());
                 writeBlocks(out, saved.pending());
                 out.writeLong(saved.captureGap().count());
                 if (saved.captureGap().count() > 0) {
@@ -93,16 +100,42 @@ public final class ChronicleCodec {
         }
     }
 
+    private static void writeArchivedBlocks(DataOutputStream out, WorldChronicle history,
+                                            List<WorldChronicle.Event> events) throws IOException {
+        out.writeInt(events.size());
+        if (events.size() < BLOCK_EVENTS) {
+            if (!events.isEmpty()) out.write(encodeBlock(events, 0, events.size()));
+            return;
+        }
+        List<byte[]> sealed = SEALED.computeIfAbsent(history, ignored -> new ArrayList<>());
+        int complete = events.size() / BLOCK_EVENTS;
+        synchronized (sealed) {
+            while (sealed.size() < complete) {
+                int start = sealed.size() * BLOCK_EVENTS;
+                sealed.add(encodeBlock(events, start, start + BLOCK_EVENTS));
+            }
+            for (int index = 0; index < complete; index++) out.write(sealed.get(index));
+        }
+        int tail = complete * BLOCK_EVENTS;
+        if (tail < events.size()) out.write(encodeBlock(events, tail, events.size()));
+    }
+
     private static void writeBlocks(DataOutputStream out, List<WorldChronicle.Event> events) throws IOException {
         out.writeInt(events.size());
-        for (int start = 0; start < events.size(); start += BLOCK_EVENTS) {
-            var raw = new ByteArrayOutputStream();
-            try (var block = new DataOutputStream(raw)) {
-                int end = Math.min(events.size(), start + BLOCK_EVENTS);
-                for (int i = start; i < end; i++) writeEvent(block, events.get(i));
-            }
-            ChronicleBlockCodec.write(out, raw.toByteArray());
+        for (int start = 0; start < events.size(); start += BLOCK_EVENTS)
+            out.write(encodeBlock(events, start, Math.min(events.size(), start + BLOCK_EVENTS)));
+    }
+
+    private static byte[] encodeBlock(List<WorldChronicle.Event> events, int start, int end) throws IOException {
+        var raw = new ByteArrayOutputStream();
+        try (var block = new DataOutputStream(raw)) {
+            for (int i = start; i < end; i++) writeEvent(block, events.get(i));
         }
+        var framed = new ByteArrayOutputStream();
+        try (var block = new DataOutputStream(framed)) {
+            ChronicleBlockCodec.write(block, raw.toByteArray());
+        }
+        return framed.toByteArray();
     }
 
     private static List<WorldChronicle.Event> readRecords(DataInputStream in, int count, int schema) throws IOException {

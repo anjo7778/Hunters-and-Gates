@@ -407,7 +407,15 @@
       "defense": 2,
       "durability": 264,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "freeze",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -446,7 +454,15 @@
       "defense": 6,
       "durability": 384,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "freeze",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -485,7 +501,15 @@
       "defense": 5,
       "durability": 360,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "freeze",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -524,7 +548,15 @@
       "defense": 2,
       "durability": 312,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "freeze",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -563,7 +595,15 @@
       "defense": 2,
       "durability": 264,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "fire",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -602,7 +642,15 @@
       "defense": 6,
       "durability": 384,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "fire",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -641,7 +689,15 @@
       "defense": 5,
       "durability": 360,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "fire",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {
@@ -680,7 +736,15 @@
       "defense": 2,
       "durability": 312,
       "toughness": 1,
-      "effects": [],
+      "effects": [
+        {
+          "type": "native_elemental_health_damage_reduction",
+          "element": "fire",
+          "per_piece": 0.075,
+          "max_matching_pieces": 4,
+          "tournament_enabled": false
+        }
+      ],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot",
       "manufacturing": {

@@ -1,0 +1,185 @@
+package com.huntersandgates.society.commerce;
+
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.equipment.NativeAnvilWorksite;
+import com.huntersandgates.equipment.NativeStationWorkPlan;
+import com.huntersandgates.equipment.EquipmentMarketValue;
+import com.huntersandgates.platform.PowerOperations;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.tournament.TournamentService;
+import com.huntersandgates.tournament.TournamentSuppression;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.lang.reflect.Method;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.solocraft.entity.HunterEntity;
+import static com.huntersandgates.society.commerce.CommerceState.*;
+
+/**
+ * Read-only admission to a real assigned public workshop. Existing city deed,
+ * native staff identity, commerce originals, and Forgeworks retain authority.
+ * An admission is not a persistent lease and authorizes no physical transfer.
+ */
+public final class NpcWorkshopAdmission {
+    public record Workplace(String facility,String infrastructure,UUID deedOwner,long version,int country){}
+    public record Material(UUID lot,int count,ItemStack original){
+        public Material{Objects.requireNonNull(lot);original=original.copy();}
+        @Override public ItemStack original(){return original.copy();}
+    }
+    public record Prepared(UUID hunter,UUID presence,Workplace workplace,NativeAnvilWorksite.Observation site,
+                           NativeStationWorkPlan.Plan plan,List<Material> materials,Material pattern,
+                           IndustrialKnowledge.Key production,long observedAt){
+        public Prepared{materials=List.copyOf(materials);}
+    }
+    private static boolean available(Lot lot,Owner owner,int country){
+        return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&lot.stockCountry==country
+            &&!lot.uniqueAegis&&!lot.equipped&&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null
+            &&lot.accessorySlot.isEmpty()&&lot.bidder==null&&lot.freight==null&&lot.refining==null&&lot.refiningFor==null;
+    }
+    private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
+    private static boolean nearby(HunterEntity actor,BlockPos position){
+        return actor.distanceToSqr(position.getX()+.5,position.getY()+.5,position.getZ()+.5)<=36D;
+    }
+    private static boolean eligible(HunterEntity actor,SocietyHunterProfile profile,MinecraftServer server){
+        return profile!=null&&CommerceService.canWork(server,profile)&&CommerceService.canRepair(server,profile)
+            &&actor.isAlive()&&!actor.isRemoved()&&!actor.isNoAi()&&actor.getTarget()==null&&!actor.isPassenger()
+            &&actor.getUUID().equals(profile.presenceEntityId)&&!TournamentService.protectedEntity(actor)
+            &&!TournamentSuppression.limited(actor)&&!PowerOperations.suppressed(actor)&&!PowerOperations.phasing(actor);
+    }
+    /**
+     * The caller chooses a reviewed stage and a nearby actual controller. No
+     * scan of the world, forced chunk load, gold or stock mutation, synthetic
+     * city deed, fake player, or fallback manufacturing is performed.
+     */
+    public static Optional<Prepared> prepare(HunterEntity actor,BlockPos station,ResourceLocation recipe){
+        if(actor==null||station==null||recipe==null||!(actor.level() instanceof ServerLevel level)
+                ||!level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread()||!nearby(actor,station))
+            return Optional.empty();
+        var server=level.getServer();
+        var services=SocietyServices.state(server);if(services==null)return Optional.empty();
+        var data=HunterSocietySavedData.get(server.overworld());
+        var profile=HunterPresenceManager.profileFor(data,actor);
+        if(!eligible(actor,profile,server)||data.getHunterProfile(profile.hunterId)!=profile)return Optional.empty();
+        var state=services.commerce();
+        if(CommerceService.activeOrders(state,profile.hunterId)>0||NpcRefining.working(state,profile.hunterId))return Optional.empty();
+        var countries=CountryServer.data(server);
+        if(!countries.healthy())return Optional.empty();
+        var citizen=countries.state().citizen(profile.hunterId);
+        var person=services.life().person(profile.hunterId);
+        if(citizen==null||person==null)return Optional.empty();
+        int country=citizen.residence();
+        if(country<0||country>=countries.state().config().countryCount())return Optional.empty();
+        String profession=person.career().name();
+        if(!Set.of("BLACKSMITH","ENGINEER").contains(profession))return Optional.empty();
+        var workplace=CityAccess.resolve(level,profile.hunterId,country,profession,actor.blockPosition(),station,station).orElse(null);
+        if(workplace==null)return Optional.empty();
+        var stage=NativeStationWorkPlan.requirements(recipe).orElse(null);if(stage==null)return Optional.empty();
+        var result=new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(stage.output())));
+        var reviewed=EquipmentMarketValue.profile(result).orElse(null);
+        if(reviewed==null||reviewed.unique()||reviewed.grade().discoveryOnly()
+                ||profile.professionalReputation<result.getRarity().ordinal()*15)return Optional.empty();
+        var owner=Owner.hunter(profile.hunterId);
+        var stock=new ArrayList<Lot>();var items=new ArrayList<ItemStack>();
+        Lot patternLot=null;ItemStack pattern=ItemStack.EMPTY;
+        for(var lot:state.lots.values()){
+            if(!available(lot,owner,country))continue;
+            var item=decode(server,lot);if(item.isEmpty())continue;
+            var id=BuiltInRegistries.ITEM.getKey(item.getItem()).toString();
+            if(patternLot==null&&stage.pattern()!=null&&stage.pattern().equals(id)&&item.getCount()==1
+                    &&ItemStack.matches(item,new ItemStack(item.getItem()))){patternLot=lot;pattern=item;continue;}
+            if(!stage.inputs().contains(id))continue;
+            if(stock.size()>=NativeStationWorkPlan.MAX_STOCK_LOTS)return Optional.empty();
+            stock.add(lot);items.add(item);
+        }
+        var plan=NativeStationWorkPlan.plan(level,recipe,items,pattern).orElse(null);
+        if(plan==null)return Optional.empty();
+        var site=NativeAnvilWorksite.inspect(level,station,plan).orElse(null);
+        if(site==null||!nearby(actor,site.pylon()))return Optional.empty();
+        // Recheck both physical locations against the same existing property.
+        if(!CityAccess.resolve(level,profile.hunterId,country,profession,actor.blockPosition(),station,site.pylon())
+                .filter(workplace::equals).isPresent())return Optional.empty();
+        var industry=NativeIndustrialContext.quote(server,data,state,profile,recipe,result);
+        if(industry.key()==null||!state.canReserveProduction(industry.key()))return Optional.empty();
+        var debits=new ArrayList<Material>();
+        for(var debit:plan.debits())debits.add(new Material(stock.get(debit.stockIndex()).id,debit.count(),items.get(debit.stockIndex())));
+        var reusable=patternLot==null?null:new Material(patternLot.id,1,pattern);
+        return Optional.of(new Prepared(profile.hunterId,actor.getUUID(),workplace,site,plan,debits,reusable,
+            industry.key(),level.getGameTime()));
+    }
+
+    /**
+     * Exact optional city API from the Phase 4/7 integration. Missing or
+     * incompatible city state fails closed; do not create a second deed owner.
+     */
+    private static final class CityAccess{
+        private record Api(Method plan,Method ready,Method assigned,Method at,Method fingerprint,
+                           Method facilityId,Method kind,Method country,Method passage,
+                           Method city,Method cityFingerprint,Method property,Method propertyKind,
+                           Method propertyCountry,Method owner,Method ownerKind,Method ownerId,
+                           Method locked,Method listed,Method renter,Method version){}
+        private static final Api API=load();
+        private static Api load(){
+            try{
+                var infra=Class.forName("com.huntersandgates.city.infrastructure.InfrastructureServer");
+                var plan=Class.forName("com.huntersandgates.city.infrastructure.InfrastructurePlan");
+                var facility=Class.forName("com.huntersandgates.city.infrastructure.InfrastructurePlan$Facility");
+                var institution=Class.forName("com.huntersandgates.city.ui.CityInstitutionService");
+                var city=Class.forName("com.huntersandgates.citylife.CityLifeService");
+                var state=Class.forName("com.huntersandgates.citylife.CityLifeState");
+                var property=Class.forName("com.huntersandgates.citylife.CityLifeState$Property");
+                var owner=Class.forName("com.huntersandgates.citylife.CityLifeState$Owner");
+                return new Api(infra.getMethod("planFor",ServerLevel.class),infra.getMethod("isReady",ServerLevel.class,String.class),
+                    institution.getMethod("workplace",plan,UUID.class,int.class,String.class),
+                    plan.getMethod("at",int.class,int.class,int.class),plan.getMethod("fingerprint"),
+                    facility.getMethod("id"),facility.getMethod("kind"),facility.getMethod("countryId"),facility.getMethod("publicPassage",BlockPos.class),
+                    city.getMethod("state",MinecraftServer.class),state.getMethod("infrastructureFingerprint"),state.getMethod("property",String.class),
+                    property.getMethod("kind"),property.getMethod("country"),property.getMethod("owner"),owner.getMethod("kind"),owner.getMethod("id"),
+                    property.getMethod("locked"),property.getMethod("listed"),property.getMethod("renter"),property.getMethod("version"));
+            }catch(ReflectiveOperationException|LinkageError|RuntimeException missing){return null;}
+        }
+        private static Object at(Object plan,BlockPos pos)throws ReflectiveOperationException{
+            return ((Optional<?>)API.at.invoke(plan,pos.getX(),pos.getY(),pos.getZ())).orElse(null);
+        }
+        private static boolean sameFacility(Object plan,Object expected,BlockPos pos)throws ReflectiveOperationException{
+            var found=at(plan,pos);
+            return found!=null&&API.facilityId.invoke(expected).equals(API.facilityId.invoke(found));
+        }
+        static Optional<Workplace> resolve(ServerLevel level,UUID hunter,int country,String profession,
+                                           BlockPos actor,BlockPos station,BlockPos pylon){
+            if(API==null)return Optional.empty();
+            try{
+                var plan=((Optional<?>)API.plan.invoke(null,level)).orElse(null);
+                if(plan==null)return Optional.empty();
+                var facility=((Optional<?>)API.assigned.invoke(null,plan,hunter,country,profession)).orElse(null);
+                if(facility==null||!((Enum<?>)API.kind.invoke(facility)).name().equals("WORKSHOP")
+                        ||((Number)API.country.invoke(facility)).intValue()!=country)return Optional.empty();
+                String id=(String)API.facilityId.invoke(facility);
+                if(!Boolean.TRUE.equals(API.ready.invoke(null,level,id))||!sameFacility(plan,facility,actor)
+                        ||!sameFacility(plan,facility,station)||!sameFacility(plan,facility,pylon)
+                        ||Boolean.TRUE.equals(API.passage.invoke(facility,station))
+                        ||Boolean.TRUE.equals(API.passage.invoke(facility,pylon)))return Optional.empty();
+                var state=API.city.invoke(null,level.getServer());
+                String fingerprint=(String)API.fingerprint.invoke(plan);
+                if(state==null||!fingerprint.equals(API.cityFingerprint.invoke(state)))return Optional.empty();
+                var property=API.property.invoke(state,id);
+                if(property==null||!"WORKSHOP".equals(API.propertyKind.invoke(property))
+                        ||((Number)API.propertyCountry.invoke(property)).intValue()!=country
+                        ||Boolean.TRUE.equals(API.locked.invoke(property))||Boolean.TRUE.equals(API.listed.invoke(property))
+                        ||API.renter.invoke(property)!=null)return Optional.empty();
+                var owner=API.owner.invoke(property);
+                if(owner==null||!((Enum<?>)API.ownerKind.invoke(owner)).name().equals("PUBLIC"))return Optional.empty();
+                return Optional.of(new Workplace(id,fingerprint,(UUID)API.ownerId.invoke(owner),
+                    ((Number)API.version.invoke(property)).longValue(),country));
+            }catch(ReflectiveOperationException|LinkageError|RuntimeException incompatible){return Optional.empty();}
+        }
+    }
+    private NpcWorkshopAdmission(){}
+}

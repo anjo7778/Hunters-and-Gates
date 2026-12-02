@@ -438,3 +438,12 @@ branch remain unchanged.
   concealment, active raid rejection and untouched armor. Full addon build
   and in-game testing remain unverified. Previous guild-crest head had three
   pending/queued runs at inspection. No pack activation or Phase 4 changes.
+
+### Wardrobe follow-up review
+
+First tracking now establishes the initial advertised wardrobe checkpoint if none
+exists, while a later single-recipient update cannot replace the prior broadcast
+checkpoint. This closes the case in which a newly tracked clothed actor becomes
+ineligible before the first periodic check. New professions take precedence over
+stale Association assignments during civic reconciliation. Added two role-priority
+assertions. These are code changes and test fixtures, not verified native results.

@@ -11,6 +11,8 @@ final class WardrobeLookTest {
         assertEquals(WardrobeLook.Role.NONE,WardrobeLook.profession(Career.ASSOCIATION,false,false));
         assertEquals(WardrobeLook.Role.ASSOCIATION,WardrobeLook.profession(Career.ASSOCIATION,true,false));
         assertEquals(WardrobeLook.Role.MEDICAL,WardrobeLook.profession(Career.ALCHEMIST,true,true));
+        assertEquals(WardrobeLook.Role.POLICE,WardrobeLook.profession(Career.POLICE_OFFICER,true,true));
+        assertEquals(WardrobeLook.Role.NONE,WardrobeLook.profession(Career.HUNTER,true,true));
         assertEquals(WardrobeLook.NONE,WardrobeLook.of(WardrobeLook.Role.NONE,-1));
         assertEquals(WardrobeLook.Role.GUILD,WardrobeLook.of(WardrobeLook.Role.NONE,0x123456).role());
         var police=WardrobeLook.of(WardrobeLook.Role.POLICE,0xABCDEF);

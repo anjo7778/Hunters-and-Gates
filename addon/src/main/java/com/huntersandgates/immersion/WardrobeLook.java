@@ -32,8 +32,12 @@ public record WardrobeLook(Role role, int guildColor) {
     }
 
     public static Role profession(Career career, boolean assignedAssociation, boolean medicalDepartment) {
-        if (medicalDepartment) return Role.MEDICAL;
-        if (assignedAssociation) return Role.ASSOCIATION;
+        // A stale office assignment cannot override a changed career before civic
+        // reconciliation removes the old assignment. Explicit new roles win.
+        if (medicalDepartment && (career==Career.ALCHEMIST || career==Career.ASSOCIATION
+                || career==Career.MEDICAL_WORKER)) return Role.MEDICAL;
+        if (assignedAssociation && (career==Career.ASSOCIATION || career==Career.INSTRUCTOR
+                || career==Career.RESEARCHER || career==Career.ALCHEMIST)) return Role.ASSOCIATION;
         if (career==null) return Role.NONE;
         return switch(career) {
             case POLICE_OFFICER -> Role.POLICE;

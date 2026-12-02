@@ -28,7 +28,9 @@ public final class WardrobeEvents {
                 ||!(event.getTarget() instanceof HunterEntity h)
                 ||!(h.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
         var look=NativeWardrobeProjection.look(h);
-        // Do not alter the shared broadcast checkpoint on a single recipient's join.
+        // Establish the first advertised look, but never replace an existing
+        // broadcast checkpoint merely because another client begins tracking.
+        LAST.putIfAbsent(h,look);
         PacketDistributor.sendToPlayer(viewer,update(h,look));
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event){

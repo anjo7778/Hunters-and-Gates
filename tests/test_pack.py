@@ -49,7 +49,8 @@ class PackTests(unittest.TestCase):
         # Inspect the Git source set so a normal local build remains testable.
         if (source/'.git').exists():
             result=subprocess.run(['git','-C',str(source),'ls-files','--cached','--others',
-                                   '--exclude-standard','-z'],check=True,capture_output=True,text=True)
+                                   '--exclude-standard','-z'],capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,'Git source inspection failed: '+result.stderr[:2000])
             jars={name for name in result.stdout.split('\0') if name.endswith('.jar')}
         else:
             # Source archives have no Git index. Exclude only generated addon

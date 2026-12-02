@@ -374,6 +374,13 @@ public final class WorldChronicle {
     /** A recognition claim is not a regional milestone without disclosed actor-linked proof. */
     private boolean isPublicMilestone(Event event) {
         if (event.origin() != Origin.COMMITTED || event.visibility() != Visibility.PUBLIC) return false;
+        if (event.kind() == Kind.MONSTER_RESOLUTION_OBSERVED) {
+            if (event.causes().size() != 1 || !event.subjects().isEmpty()) return false;
+            Event root = byId.get(event.causes().getFirst());
+            return root != null && root.kind() == Kind.MONSTER_INCIDENT_OBSERVED &&
+                    root.origin() == Origin.COMMITTED && root.visibility() == Visibility.PUBLIC &&
+                    root.region().equals(event.region()) && root.subjects().isEmpty();
+        }
         if (event.kind() != Kind.LEGEND_RECOGNIZED) return true;
         if (event.subjects().size() != 1) return false;
         return event.causes().stream().map(byId::get).anyMatch(cause ->

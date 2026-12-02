@@ -50,6 +50,10 @@ public final class CommerceState {
         public Owner bidder;
         public int bids;
         public boolean equipped;
+        // Empty denotes the original main-hand path. Armor has a separate slot
+        // and a lease on exactly one physical entity.
+        public String armorSlot="";
+        public UUID armorViewEntity;
         public String precedingWeapon = "";
         public long lastActionCycle = -1;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
@@ -165,6 +169,8 @@ public final class CommerceState {
             tag.putLong("reserve", lot.reserve); tag.putLong("bid", lot.bid); tag.putInt("bids", lot.bids);
             if (lot.bidder != null) tag.put("bidder", ownerTag(lot.bidder));
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
+            tag.putString("armor_slot",lot.armorSlot);
+            if(lot.armorViewEntity!=null)tag.putUUID("armor_view_entity",lot.armorViewEntity);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -217,6 +223,7 @@ public final class CommerceState {
         state.lotCursor = integer(root, "lot_cursor", 0, MAX_LOTS);
         state.orderCursor = integer(root, "order_cursor", 0, MAX_ORDERS);
         state.contractCursor = integer(root, "contract_cursor", 0, MAX_CONTRACTS);
+        var armorSlots=new java.util.HashSet<String>();
         for (Tag entry : list(root, "lots", MAX_LOTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
@@ -232,6 +239,14 @@ public final class CommerceState {
             lot.bids = integer(tag, "bids", 0, 1_000_000); lot.bidder = tag.contains("bidder") ? owner(tag, "bidder") : null;
             if ((lot.bidder == null) != (lot.bid == 0) || lot.owner.equals(lot.bidder)) throw new IllegalArgumentException("Invalid auction escrow");
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
+            lot.armorSlot=tag.contains("armor_slot")?string(tag,"armor_slot",16):"";
+            lot.armorViewEntity=tag.contains("armor_view_entity")?uuid(tag,"armor_view_entity"):null;
+            if(!lot.armorSlot.isEmpty()){
+                if(!List.of("HEAD","CHEST","LEGS","FEET").contains(lot.armorSlot)
+                        ||!lot.equipped||lot.status!=LotStatus.STORED||lot.owner.kind()!=Kind.HUNTER
+                        ||!armorSlots.add(lot.owner.id()+"/"+lot.armorSlot))
+                    throw new IllegalArgumentException("Invalid or duplicate owned armor slot");
+            }else if(lot.armorViewEntity!=null)throw new IllegalArgumentException("Armor lease without slot");
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");

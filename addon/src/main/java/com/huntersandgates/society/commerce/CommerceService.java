@@ -75,7 +75,7 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty()) return fail("Hold an item eligible for the Hunter market.");
+        if (held.isEmpty()||OwnedArmor.hasViewToken(held)) return fail("Hold an independently owned item eligible for the Hunter market.");
         var reviewed=EquipmentMarketValue.profile(held).orElse(null);
         if(reviewed!=null&&reviewed.unique())
             return fail("World-unique relics require explicit ownership transfer until audited auction settlement is supported.");
@@ -461,6 +461,7 @@ public final class CommerceService {
         if(entity instanceof ServerPlayer player) victim=Owner.player(player.getUUID());
         else if(entity instanceof HunterEntity hunter) {
             var profile=HunterPresenceManager.profileFor(data,hunter);
+            OwnedArmor.detach(hunter,true);
             captureOwnedEquipment(hunter,false);
             Lot detached=null;
             if(hunter.getPersistentData().hasUUID(OWNED_VIEW)) {
@@ -588,9 +589,10 @@ public final class CommerceService {
         var data = HunterSocietySavedData.get(level.getServer().overworld());
         SocietyHunterProfile profile = HunterPresenceManager.profileFor(data, hunter);
         if (profile == null || profile.status == HunterLifeStatus.DEAD) return;
+        OwnedArmor.captureAll(hunter);
         if(hunter.getPersistentData().hasUUID(OWNED_VIEW)) { captureOwnedEquipment(hunter,false); return; }
         for (Lot lot : services.commerce().lots.values()) {
-            if (!lot.equipped || lot.status != LotStatus.STORED || !lot.owner.equals(Owner.hunter(profile.hunterId))) continue;
+            if (!lot.equipped || !lot.armorSlot.isEmpty() || lot.status != LotStatus.STORED || !lot.owner.equals(Owner.hunter(profile.hunterId))) continue;
             ItemStack exact = decode(lot.stack, level.getServer());
             if (exact.isEmpty() || !BuiltInRegistries.ITEM.getKey(exact.getItem()).toString().equals(profile.mainWeaponId)) continue;
             ItemStack hand = hunter.getMainHandItem();
@@ -604,6 +606,8 @@ public final class CommerceService {
 
     /** Native equipIfDifferent hook: reconstruction uses the original lot, not a default stack of its item ID. */
     public static boolean equipOwned(HunterEntity hunter,EquipmentSlot slot,String itemId) {
+        if(com.huntersandgates.equipment.NpcArmorPreference.supportedSlot(slot))
+            return OwnedArmor.interceptNative(hunter,slot);
         if(slot!=EquipmentSlot.MAINHAND||!(hunter.level() instanceof ServerLevel level)||!HunterPresenceManager.isSocietyCombatant(hunter))return false;
         var services=SocietyServices.state(level.getServer());if(services==null)return false;
         var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
@@ -622,7 +626,7 @@ public final class CommerceService {
             }
         }
         for(Lot lot:services.commerce().lots.values()) {
-            if(!lot.equipped||lot.status!=LotStatus.STORED||!lot.owner.equals(Owner.hunter(profile.hunterId)))continue;
+            if(!lot.equipped||!lot.armorSlot.isEmpty()||lot.status!=LotStatus.STORED||!lot.owner.equals(Owner.hunter(profile.hunterId)))continue;
             ItemStack exact=decode(lot.stack,level.getServer());
             if(exact.isEmpty()||!BuiltInRegistries.ITEM.getKey(exact.getItem()).toString().equals(itemId))return false;
             if(!hunter.getPersistentData().hasUUID(OWNED_VIEW))hunter.setItemSlot(EquipmentSlot.MAINHAND,exact.copy());
@@ -786,6 +790,12 @@ public final class CommerceService {
         // reviewed item through this ordinary ownership path.
         long appraisal=marketValue(item,data);
         if (appraisal<=0) return;
+        if(!lot.armorSlot.isEmpty()){
+            if(canWork(server,hunter))OwnedArmor.maintain(server,data,state,hunter,lot,cycle);
+            return;
+        }
+        if(!lot.equipped&&item.getItem() instanceof ArmorItem&&canWork(server,hunter)
+                &&OwnedArmor.maintain(server,data,state,hunter,lot,cycle))return;
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             Lot previous=equippedLot(state,lot.owner,lot);
@@ -820,7 +830,8 @@ public final class CommerceService {
                 var found=level.getEntity(deceased.presenceEntityId);
                 if(found!=null){presence=found;break;}
             }
-            if(presence==null||presence.isAlive()||presence.getPersistentData().hasUUID(OWNED_VIEW))return;
+            if(presence==null||presence.isAlive()||presence.getPersistentData().hasUUID(OWNED_VIEW)
+                    ||presence instanceof HunterEntity h&&OwnedArmor.hasMarkedViews(h))return;
         }
         var services=SocietyServices.state(server);
         if(services==null||services.commerce()!=state)return;
@@ -1061,7 +1072,7 @@ public final class CommerceService {
         Owner owner=Owner.hunter(profile.hunterId);
         Lot preferred=null;double best=0;
         for(Lot lot:services.commerce().lots.values()){
-            if(lot.equipped||lot.status!=LotStatus.STORED||!lot.owner.equals(owner))continue;
+            if(lot.equipped||lot.armorViewEntity!=null||lot.status!=LotStatus.STORED||!lot.owner.equals(owner))continue;
             ItemStack candidate=decode(lot.stack,level.getServer());
             if(!com.huntersandgates.equipment.NpcArmorPreference.prefers(candidate,current,slot))continue;
             var id=BuiltInRegistries.ITEM.getKey(candidate.getItem()).toString();
@@ -1077,7 +1088,7 @@ public final class CommerceService {
 
     private static Lot equippedLot(CommerceState state,Owner owner,Lot except){
         for(Lot lot:state.lots.values())
-            if(lot!=except&&lot.equipped&&lot.status==LotStatus.STORED&&lot.owner.equals(owner))return lot;
+            if(lot!=except&&lot.equipped&&lot.armorSlot.isEmpty()&&lot.status==LotStatus.STORED&&lot.owner.equals(owner))return lot;
         return null;
     }
     /** Restrict the new preference rule to known native swords, not unverified weapon families. */
@@ -1149,7 +1160,7 @@ public final class CommerceService {
 
     /** Read-only ordinary market appraisal; no stock, currency, or ownership mutation. */
     public static long marketValue(ItemStack stack,HunterSocietySavedData data){
-        if(stack==null||stack.isEmpty()||data==null)return 0;
+        if(stack==null||stack.isEmpty()||data==null||OwnedArmor.hasViewToken(stack))return 0;
         var reviewed=EquipmentMarketValue.appraisal(stack,anchor->HunterMarketManager.resaleValue(anchor,data.hunterMarketState()));
         return reviewed.isPresent()?reviewed.getAsLong():nativeValue(stack,data);
     }

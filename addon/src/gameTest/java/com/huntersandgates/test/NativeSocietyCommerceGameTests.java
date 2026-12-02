@@ -752,6 +752,63 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void purchasedNativeArmorUsesIndependentExactSlotLease(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Owned armor test",1000,"Fighter");
+            var weapon=f.sellToNpc(seller,buyer,markedSword());
+            var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            hunter.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            hunter.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var chest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+            chest.setDamageValue(73);chest.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered chest"));
+            var helmet=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_helmet")));
+            helmet.setDamageValue(31);
+            var chestLot=f.sellToNpc(seller,buyer,chest);
+            var headLot=f.sellToNpc(seller,buyer,helmet);
+            for(int i=0;i<8&&(!chestLot.equipped||!headLot.equipped);i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(weapon.equipped&&chestLot.equipped&&headLot.equipped
+                &&chestLot.armorSlot.equals("CHEST")&&headLot.armorSlot.equals("HEAD")
+                &&hunter.getUUID().equals(chestLot.armorViewEntity)&&hunter.getUUID().equals(headLot.armorViewEntity),
+                "Independent paid weapon, chest and helmet slots");
+            helper.assertTrue(hunter.getItemBySlot(EquipmentSlot.CHEST).is(chest.getItem())
+                &&hunter.getItemBySlot(EquipmentSlot.HEAD).is(helmet.getItem())
+                &&com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(hunter.getItemBySlot(EquipmentSlot.CHEST)),
+                "Actual native armor slots contain leased physical gear");
+            HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(hunter.getItemBySlot(EquipmentSlot.CHEST).is(chest.getItem())
+                &&hunter.getItemBySlot(EquipmentSlot.HEAD).is(helmet.getItem()),"Native equipment refresh retains original armor");
+            hunter.getItemBySlot(EquipmentSlot.CHEST).setDamageValue(91);
+            com.huntersandgates.society.commerce.OwnedArmor.captureAll(hunter);
+            var saved=ItemStack.parseOptional(f.server.registryAccess(),chestLot.stack);
+            chest.setDamageValue(91);
+            helper.assertTrue(ItemStack.matches(saved,chest)&&!com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(saved),
+                "Saved original retains wear and components without physical-view metadata");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.lot(chestLot.id).armorViewEntity.equals(hunter.getUUID())
+                &&restored.lot(chestLot.id).stack.equals(chestLot.stack),"Exact armor lease and wear persist");
+            // Exercise the same detach routine used by the native discard hook.
+            com.huntersandgates.society.commerce.OwnedArmor.detach(hunter,false);
+            helper.assertTrue(chestLot.equipped&&chestLot.armorViewEntity==null&&hunter.getItemBySlot(EquipmentSlot.CHEST).isEmpty(),
+                "Controlled presence detach stores original and releases physical lease");
+            hunter.discard();
+            var rejoined=f.materialize(buyer);
+            rejoined.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            rejoined.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+            for(int i=0;i<8&&chestLot.armorViewEntity==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+3,8);
+            helper.assertTrue(rejoined.getUUID().equals(chestLot.armorViewEntity)
+                &&rejoined.getItemBySlot(EquipmentSlot.CHEST).getDamageValue()==91,"Rebind only after explicit lease release");
+            rejoined.setItemSlot(EquipmentSlot.CHEST,ItemStack.EMPTY);
+            com.huntersandgates.society.commerce.OwnedArmor.captureAll(rejoined);
+            helper.assertTrue(chestLot.status==CommerceState.LotStatus.CLAIMED&&chestLot.stack.isEmpty()
+                &&!chestLot.equipped&&chestLot.armorViewEntity==null,"Broken or missing original cannot regenerate");
+            helper.assertTrue(headLot.equipped&&weapon.equipped,"Lost chest does not consume independent armor or weapon");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

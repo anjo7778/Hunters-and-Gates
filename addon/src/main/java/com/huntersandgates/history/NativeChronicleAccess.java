@@ -74,6 +74,36 @@ public final class NativeChronicleAccess {
             case MISSING_CAUSE -> ImportStatus.MISSING_CAUSE;
         };
     }
+    /** Read a retained completed competition and its matching public report from native Society. */
+    public static ImportStatus queueCompletedCompetition(MinecraftServer server, UUID challengeId) {
+        CountryServer.requireThread(server);
+        var data = SocietyServices.nativeData(server);
+        var archive = ((ChronicleCarrier) (Object) data).hg$getChronicleSnapshot();
+        if (archive.status() == ChronicleStorage.Status.ABSENT) return ImportStatus.UNCONFIGURED;
+        if (archive.status() == ChronicleStorage.Status.QUARANTINED) return ImportStatus.UNHEALTHY;
+        var services = (SocietyServicesCarrier) (Object) data;
+        if (services.hg$getQuarantinedServices() != null || services.hg$getServices() == null)
+            return ImportStatus.UNHEALTHY;
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return ImportStatus.UNHEALTHY;
+        var event = CompetitionChronicleSource.project(services.hg$getServices().civic(), challengeId,
+                countries.state().seed()).orElse(null);
+        if (event == null) return ImportStatus.NOT_FOUND;
+        var history = archive.chronicle();
+        if (event.cycle() < history.startCycle()) return ImportStatus.BEFORE_START;
+        if (event.cycle() > data.getSimulationCycle()) return ImportStatus.FUTURE_CYCLE;
+        if (!history.containsRegion(event.region())) return ImportStatus.UNKNOWN_REGION;
+        var offer = history.enqueue(event);
+        if (offer == WorldChronicle.Offer.QUEUED) data.setDirty();
+        return switch (offer) {
+            case QUEUED -> ImportStatus.QUEUED;
+            case ALREADY_QUEUED -> ImportStatus.ALREADY_QUEUED;
+            case ALREADY_RECORDED -> ImportStatus.DUPLICATE;
+            case CONFLICT -> ImportStatus.CONFLICT;
+            case FULL -> ImportStatus.FULL;
+        };
+    }
+
     /** Explicit budgeted server-thread drain; no implicit world initialization or tick registration. */
     public static Optional<WorldChronicle.Drain> drainPending(MinecraftServer server, int budget) {
         CountryServer.requireThread(server);

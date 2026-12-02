@@ -21,6 +21,11 @@ public final class MonsterChronicleSource {
                 .getBytes(StandardCharsets.UTF_8));
     }
 
+    /** Identity of the exact public civil episode, shared by optional story participation. */
+    public static UUID rootId(MonsterDisasters.Incident incident) {
+        return id(incident, Kind.MONSTER_INCIDENT_OBSERVED);
+    }
+
     /** The owner’s public report, rather than its concealed ecology phase, determines the milestone. */
     private static Kind reportedMilestone(MonsterSocietyState state, MonsterDisasters.Incident incident) {
         var ledger = state.disasters();
@@ -66,7 +71,7 @@ public final class MonsterChronicleSource {
         if (country < 0) return false; // No invented regional affiliation.
         UUID region = CivicChronicleSource.countryRegion(countries.seed(), country);
         if (!history.containsRegion(region)) return false;
-        UUID root = id(incident, Kind.MONSTER_INCIDENT_OBSERVED);
+        UUID root = rootId(incident);
         if (!retain(history, new Event(root, cycle, region, Kind.MONSTER_INCIDENT_OBSERVED,
                 Origin.COMMITTED, Visibility.PUBLIC, List.of(), List.of()))) return false;
 

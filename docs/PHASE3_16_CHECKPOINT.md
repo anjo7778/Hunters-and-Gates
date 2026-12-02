@@ -1738,6 +1738,48 @@ justify it.
   reinforcement/extraction, physical handoff and full acceptance remain
   required. No change to main, PR #55, release or active Test Studio pack.
 
+## Fifty-first slice: persisted native gate encounter forecasts (3.16.10)
+
+- New successfully admitted opt-in native guild and independent raids may
+  create a bounded unscouted encounter forecast directly on the gate's
+  existing persisted entity data. Initial capability units derive from
+  the actual native threat requirement, occupied Hunter IDs, native
+  power/role, discipline, reliability, fatigue and injury. The three
+  generic objectives are provisional workload hypotheses, not claims
+  about real dungeon rooms, enemies or individual power executions.
+- The pinned inventory 46946445578 confirms both native loadedGates
+  method descriptors, guild 400-tick and independent 100-tick runtime
+  intervals, and the independent resolver's loadedGates invocation.
+  Observe only the existing native loaded-gates lists, with at most
+  three guild or five independent forecasts per enumeration. Advance
+  at most one forecast turn per elapsed cadence; no offline catch-up,
+  additional random draw, global chunk scan or chunk ticket. Native
+  entity save data retains the exact occupation token and strict
+  serialized forecast. Legacy occupations are not adopted on reload.
+- Native observer entry/clear removes the forecast and its block marker.
+  A changed occupation, invalid roster, loaded Hunter body, disabled
+  policy, clock rollback or invalid schema blocks further progress.
+  Malformed forecast bytes remain intact until native cleanup. The
+  forecast never adjusts native required power, marks a gate cleared,
+  changes native health/injury/fatigue/XP, or grants a reward. Native
+  outcome and physical combat remain authoritative. Forecast objectives
+  may finish before or disagree with the actual native raid result.
+- Actual standalone Java 21 run: 10,000 randomized scenarios, 256,254
+  participant normalization checks against a BigInteger oracle,
+  176,808 replay/save/restore steps and 9,293 terminal trajectories.
+  Exact compiled helper blob `76de62d5099f6ff133abbaf16cda796748d69c17`
+  and existing ExpeditionProgress and AbstractRaidPressure blobs match
+  the committed model inputs. Added JUnit and extended the actual guild
+  admission fixture for persisted forecast creation, one controlled
+  observation, replay, malformed preservation, and native observer cleanup.
+  Native compilation, transformed loaded-list invocation, actual entity
+  save/rejoin and positive independent forecast admission remain unverified.
+- Checkpoint 50 CI 46996934547 was queued at latest inspection. Keep its
+  job isolated. This is the persistent **forecast** integration, not
+  authoritative multi-stage combat, individual ability execution, scouting,
+  reinforcements, extraction, or physical state transfer. The new work
+  remains on a separate checkpoint; no main merge or active pack change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

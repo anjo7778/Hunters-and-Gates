@@ -17,6 +17,7 @@ public final class NativeAbstractIndependentRaid {
     private static final String GROUP="hs_live_independent_group";
     private static final String DUE="hs_live_independent_due";
     private static final String RANK="hs_live_independent_rank";
+    private static final int FORECAST_INTERVAL=100;
     private static final ThreadLocal<Scope> SCOPE=new ThreadLocal<>();
     private static final class Scope {
         final ServerLevel level;
@@ -54,9 +55,14 @@ public final class NativeAbstractIndependentRaid {
         if(scope==null||scope.level!=level||gate==null||!scope.evidence.take(gate)
                 ||!IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return;
         gate.getPersistentData().remove(TOKEN);
+        NativeRaidForecast.clear(gate,NativeRaidForecast.INDEPENDENT);
         if(observed)return;
         var current=capture(level,gate,data);
-        if(current!=null)gate.getPersistentData().put(TOKEN,current.token());
+        if(current!=null){
+            gate.getPersistentData().put(TOKEN,current.token());
+            NativeRaidForecast.begin(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
+                    current.due(),current.rank(),false,FORECAST_INTERVAL);
+        }
     }
 
     public static void observed(Entity gate,boolean observing){
@@ -71,6 +77,20 @@ public final class NativeAbstractIndependentRaid {
         // eligibility callback. Do not adopt this gate later in the same pass.
         if(scope!=null&&scope.level==level)scope.evidence.invalidate(gate);
         gate.getPersistentData().remove(TOKEN);
+        NativeRaidForecast.clear(gate,NativeRaidForecast.INDEPENDENT);
+    }
+
+    public static boolean tracksForecast(Entity gate){return NativeRaidForecast.tracked(gate,NativeRaidForecast.INDEPENDENT);}
+
+    public static void observeForecast(ServerLevel level,Entity gate,HunterSocietySavedData data,long now,boolean observed){
+        if(!tracksForecast(gate))return;
+        if(observed){clear(gate);return;}
+        var current=capture(level,gate,data);
+        if(current==null||!current.token().equals(gate.getPersistentData().getCompound(TOKEN))){
+            NativeRaidForecast.block(gate,NativeRaidForecast.INDEPENDENT);return;
+        }
+        NativeRaidForecast.observe(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
+                current.due(),current.rank(),false,FORECAST_INTERVAL,now);
     }
 
     /** Change only the original resolver's required power, never its success roll or settlement. */

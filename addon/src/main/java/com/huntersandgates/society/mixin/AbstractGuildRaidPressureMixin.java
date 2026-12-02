@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
@@ -38,6 +39,19 @@ public abstract class AbstractGuildRaidPressureMixin {
     @Inject(method="clearGateRuntime(Lnet/minecraft/world/entity/Entity;)V",at=@At("TAIL"))
     private static void huntersgates$releaseOccupation(Entity gate,CallbackInfo callback){
         NativeAbstractGuildRaid.clear(gate);
+    }
+
+    // Observe only gates the pinned native runtime already enumerates. No chunk scan.
+    @Inject(method="loadedGates(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/List;",at=@At("RETURN"),require=1)
+    private static void hg$advanceForecasts(ServerLevel level,CallbackInfoReturnable<List<Entity>> callback){
+        if(!level.getServer().isSameThread())return;
+        int budget=3;
+        for(var gate:callback.getReturnValue()){
+            if(!NativeAbstractGuildRaid.tracksForecast(gate))continue;
+            if(budget--<=0)break;
+            NativeAbstractGuildRaid.observeForecast(level,gate,GuildSavedData.get(level.getServer().overworld()),
+                    HunterSocietySavedData.get(level.getServer().overworld()),level.getGameTime(),hasActiveObservers(gate));
+        }
     }
 
     @WrapOperation(method="resolveNpcRaid(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;"

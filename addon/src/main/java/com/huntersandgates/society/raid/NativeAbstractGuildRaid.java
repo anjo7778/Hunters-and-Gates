@@ -22,6 +22,7 @@ public final class NativeAbstractGuildRaid {
     private static final String RANK="hs_live_npc_raid_rank";
     private static final String RED="hs_live_npc_raid_red_gate";
     private static final String DUE="hs_live_npc_raid_due";
+    private static final int FORECAST_INTERVAL=400;
     private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red,long due) {}
     private NativeAbstractGuildRaid() {}
 
@@ -31,7 +32,11 @@ public final class NativeAbstractGuildRaid {
         clear(gate);
         if(observed)return;
         var current=capture(level,gate,guilds,data);
-        if(current!=null)gate.getPersistentData().put(TOKEN,current.token());
+        if(current!=null){
+            gate.getPersistentData().put(TOKEN,current.token());
+            NativeRaidForecast.begin(level,gate,NativeRaidForecast.GUILD,current.token(),roster(level,current),
+                    current.due(),current.rank(),current.red(),FORECAST_INTERVAL);
+        }
     }
 
     /** Once any physical observer enters, the current occupation loses abstract eligibility permanently. */
@@ -40,8 +45,10 @@ public final class NativeAbstractGuildRaid {
     }
 
     public static void clear(Entity gate) {
-        if(gate!=null&&gate.level() instanceof ServerLevel level&&level.getServer().isSameThread())
+        if(gate!=null&&gate.level() instanceof ServerLevel level&&level.getServer().isSameThread()){
             gate.getPersistentData().remove(TOKEN);
+            NativeRaidForecast.clear(gate,NativeRaidForecast.GUILD);
+        }
     }
 
     /**
@@ -57,22 +64,44 @@ public final class NativeAbstractGuildRaid {
         var current=capture(level,gate,guilds,data);
         if(current==null||rank!=current.rank()||now<current.due()
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return nativeRequirement;
+        var roster=roster(level,current);
+        return roster==null?nativeRequirement:AbstractRaidPressure.assess(roster,nativeRequirement,current.red()).adjustedRequirement();
+    }
+
+    public static boolean tracksForecast(Entity gate){return NativeRaidForecast.tracked(gate,NativeRaidForecast.GUILD);}
+
+    /** Called on the native loaded-gates observation only; forecasts never settle an operation. */
+    public static void observeForecast(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data,
+                                       long now,boolean observed){
+        if(!tracksForecast(gate))return;
+        if(observed){clear(gate);return;}
+        var current=capture(level,gate,guilds,data);
+        if(current==null||!current.token().equals(gate.getPersistentData().getCompound(TOKEN))){
+            NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);return;
+        }
+        var roster=roster(level,current);
+        if(roster==null){NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);return;}
+        NativeRaidForecast.observe(level,gate,NativeRaidForecast.GUILD,current.token(),roster,current.due(),
+                current.rank(),current.red(),FORECAST_INTERVAL,now);
+    }
+
+    private static List<AbstractRaidPressure.Member> roster(ServerLevel level,Occupation current){
         var roster=new ArrayList<AbstractRaidPressure.Member>();
         for(var profile:current.profiles()){
             // Looking up an existing entity UUID does not load a chunk. Even
             // an ambiguous or stale loaded UUID makes the extension defer.
             if(profile.presenceEntityId!=null)for(var dimension:level.getServer().getAllLevels())
-                if(dimension.getEntity(profile.presenceEntityId)!=null)return nativeRequirement;
+                if(dimension.getEntity(profile.presenceEntityId)!=null)return null;
             var role=NativeTacticalReadiness.role(profile.hunterClass);
             if(role==TacticalRaidAssessment.Role.UNKNOWN||profile.power<0
                     ||profile.power>AbstractRaidPressure.MAX_NATIVE_POWER||profile.combatFatigue<0||profile.combatFatigue>100
                     ||profile.discipline<0||profile.discipline>100||profile.reliability<0||profile.reliability>100
-                    ||profile.injuryDaysRemaining<0)return nativeRequirement;
+                    ||profile.injuryDaysRemaining<0)return null;
             roster.add(new AbstractRaidPressure.Member(profile.hunterId,profile.power,role.offense,role.endurance,role.reach,
                     profile.combatFatigue,profile.discipline,profile.reliability,
                     profile.status==HunterLifeStatus.INJURED||profile.injuryDaysRemaining>0));
         }
-        return AbstractRaidPressure.assess(roster,nativeRequirement,current.red()).adjustedRequirement();
+        return List.copyOf(roster);
     }
 
     private static Occupation capture(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data) {

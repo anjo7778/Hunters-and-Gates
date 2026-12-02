@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
@@ -18,6 +19,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Pinned independent-world runtime symbols from audit 46946445578. Native execution still needs acceptance. */
 @Pseudo
@@ -57,6 +59,19 @@ public abstract class AbstractIndependentRaidPressureMixin {
     @Inject(method="clearGateRuntime(Lnet/minecraft/world/entity/Entity;)V",at=@At("TAIL"))
     private static void hg$clearOccupation(Entity gate,CallbackInfo callback){
         NativeAbstractIndependentRaid.clear(gate);
+    }
+
+    // The pinned resolveLiveRaids method obtains this actual native gate list.
+    @Inject(method="loadedGates(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/List;",at=@At("RETURN"),require=1)
+    private static void hg$advanceForecasts(ServerLevel level,CallbackInfoReturnable<List<Entity>> callback){
+        if(!level.getServer().isSameThread())return;
+        int budget=5;
+        for(var gate:callback.getReturnValue()){
+            if(!NativeAbstractIndependentRaid.tracksForecast(gate))continue;
+            if(budget--<=0)break;
+            NativeAbstractIndependentRaid.observeForecast(level,gate,HunterSocietySavedData.get(level.getServer().overworld()),
+                    level.getGameTime(),hasActiveObservers(gate));
+        }
     }
 
     @WrapOperation(method="resolveLiveRaids(Lnet/minecraft/server/level/ServerLevel;"

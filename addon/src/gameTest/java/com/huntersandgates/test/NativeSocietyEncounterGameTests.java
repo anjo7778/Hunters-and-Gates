@@ -252,6 +252,32 @@ public final class NativeSocietyEncounterGameTests {
                         "Actual successful native start creates the occupation token");
                 long base=HunterProgressionRules.gateTeamPower(rank);
                 var occupied=com.nexshey.huntersociety.gate.GateEntryManager.occupiedHunterIds(gate);
+                String forecastKey="huntersgates_guild_raid_forecast";
+                if(due-level.getGameTime()>400){
+                    helper.assertTrue(tags.contains(forecastKey,net.minecraft.nbt.Tag.TAG_COMPOUND),
+                            "Actual admitted, unobserved native gate owns a persistent forecast");
+                    var envelope=tags.getCompound(forecastKey);
+                    var initial=com.huntersandgates.society.raid.ExpeditionProgress.load(envelope.getByteArray("state"));
+                    var forecastBefore=f.hunters.stream().map(SocietyHunterProfile::save).toList();
+                    long stepTick=initial.tick()+initial.plan().cadence();
+                    com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(
+                            level,gate,isolated,f.society,stepTick,false);
+                    var advanced=com.huntersandgates.society.raid.ExpeditionProgress.load(envelope.getByteArray("state"));
+                    helper.assertTrue(advanced.turn()==1&&advanced.tick()==stepTick
+                                    &&forecastBefore.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList()),
+                            "Controlled native observation advances one forecast turn, no real Hunter resources");
+                    byte[] saved=envelope.getByteArray("state").clone();
+                    com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(
+                            level,gate,isolated,f.society,stepTick,false);
+                    helper.assertTrue(java.util.Arrays.equals(saved,envelope.getByteArray("state")),
+                            "Repeated native observation cannot replay forecast progress");
+                    envelope.putByteArray("state",new byte[]{1,2,3});
+                    com.huntersandgates.society.raid.NativeAbstractGuildRaid.observeForecast(
+                            level,gate,isolated,f.society,stepTick+1,false);
+                    helper.assertTrue(tags.contains(forecastKey+"_blocked")
+                                    &&java.util.Arrays.equals(new byte[]{1,2,3},envelope.getByteArray("state")),
+                            "Unreadable forecast is blocked and its bytes are retained until native cleanup");
+                }
                 long healthy=com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(level,gate,isolated,f.society,rank,due,base,false);
                 for(UUID id:occupied)f.society.getHunterProfile(id).combatFatigue=100;
                 var before=f.hunters.stream().map(SocietyHunterProfile::save).toList();
@@ -281,6 +307,8 @@ public final class NativeSocietyEncounterGameTests {
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,true);
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,false);
                 helper.assertTrue(!tags.contains("huntersgates_abstract_guild_raid")
+                                &&!tags.contains("huntersgates_guild_raid_forecast")
+                                &&!tags.contains("huntersgates_guild_raid_forecast_blocked")
                                 &&com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
                                     level,gate,isolated,f.society,rank,due,base,false)==base,
                         "A real native observer transition permanently returns the occupation to its native calculation");

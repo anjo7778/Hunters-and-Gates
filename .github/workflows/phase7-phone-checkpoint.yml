@@ -1,0 +1,17 @@
+name: Phase 7 phone checkpoint diagnostic
+
+on:
+  push:
+    branches: ['checkpoint/phase7-rendered-phone-20261202']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase7-phone-checkpoint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phone-rendered-diagnostic:
+    uses: ./.github/workflows/client.yml

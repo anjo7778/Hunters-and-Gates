@@ -866,6 +866,28 @@ public final class RenderedClientSmoke {
             clickWidget("Apply");
         });
         waitFor("market returns after resetting local filter",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("MARKET"));
+        // Find the existing original from the earlier real native Society auction packet.
+        // Do not cancel it here: the existing reconnect fixture still owns that assertion.
+        action("open filter for original native auction",()->clickWidget("Search / filter"));
+        action("search exact previously escrowed auction",()->{
+            editWidget("Item or shop search").setValue("Society escrow verification");
+            clickWidget("Category: All");clickWidget("Apply");
+        });
+        waitFor("positive market search retains own auction action",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phone_market_original");
+        action("reset successful original auction search",()->{
+            clickWidget("Search / filter");clickWidget("Reset");clickWidget("Apply");
+        });
+        serverAction("market browsing preserves original escrow ownership and balance",p->{
+            var state=com.huntersandgates.society.SocietyServices.state(p.server);
+            var original=state.commerce().lot(NativeSocietyServicesClientProbe.auctionId());
+            check(original!=null&&original.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.AUCTION
+                    &&original.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.player(p.getUUID()))
+                    &&original.bidder==null&&PlayerGuildFunds.balance(p)==phoneWalletBefore,
+                    "Local search or category navigation changed native escrow or wallet");
+        });
         // Inspect every remaining top-level app through ordinary native widget navigation.
         // Unavailable/empty service views are legitimate in this ordinary (non-modern) world.
         String[][] pages={{"News","NEWS","phone_news"},{"Inbox","INBOX","phone_inbox"},

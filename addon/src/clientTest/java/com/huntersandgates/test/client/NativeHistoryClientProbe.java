@@ -21,6 +21,8 @@ final class NativeHistoryClientProbe {
     private static long startCycle;
     private static UUID scoutRoot;
     private static int scoutEpisode;
+    private static UUID defenseTarget;
+    private static UUID defenseReceipt;
     private NativeHistoryClientProbe() {}
 
     static void absent(ServerPlayer p) {
@@ -106,6 +108,51 @@ final class NativeHistoryClientProbe {
         if (match && expected==StoryObjectives.Status.COMPLETED) evidence.put("scout_real_survey",true);
         return match;
     }
+    static boolean defenseReady(ServerPlayer p) {
+        return NativeStoryRuntime.offers(p).stream().anyMatch(o -> o.incident().equals(NativeSocietyMonsterClientProbe.incidentId()) &&
+                o.episode()==scoutEpisode && o.available() && o.liveTarget());
+    }
+
+    static void acceptDefense(ServerPlayer p) {
+        command(p,"hunterstory accept " + NativeSocietyMonsterClientProbe.incidentId() + " " + scoutEpisode);
+        var h=NativeChronicleRuntime.configured(p.server).orElseThrow();
+        require(StoryDefense.status(h,p.getUUID(),scoutRoot)==StoryDefense.Status.ACCEPTED,
+                "Native defense acceptance was not recorded");
+        evidence.put("defense_accept_command",true);
+    }
+
+    static void defeatDefense(ServerPlayer p) {
+        var h=NativeChronicleRuntime.configured(p.server).orElseThrow();
+        require(StoryDefense.status(h,p.getUUID(),scoutRoot)==StoryDefense.Status.ACCEPTED,
+                "Defense must be accepted before damage");
+        defenseTarget=NativeSocietyMonsterClientProbe.defeatForStory(p);
+        evidence.put("defense_player_attributed_damage",true);
+    }
+
+    static boolean defenseRecorded(ServerPlayer p) {
+        var h=NativeChronicleRuntime.configured(p.server).orElseThrow();
+        var saved=com.huntersandgates.monster.MonsterSocietyServer.existingData(p.server);
+        var incident=saved.state().disasters().incident(NativeSocietyMonsterClientProbe.incidentId()).orElseThrow();
+        if(!MonsterChronicleSource.confirmedEscape(incident,defenseTarget,scoutEpisode))return false;
+        if(StoryDefense.status(h,p.getUUID(),scoutRoot)!=StoryDefense.Status.COMPLETED)return false;
+        var events=h.snapshot().events();
+        var completed=events.stream().filter(e -> e.kind()==WorldChronicle.Kind.STORY_DEFENSE_COMPLETED &&
+                e.subjects().equals(List.of(p.getUUID(),defenseTarget))).toList();
+        if(completed.isEmpty())return false; // Wait for the normal durable history drain.
+        require(completed.size()==1,"Duplicate defense completion for the actual creature");
+        var receipt=completed.getFirst();
+        require(receipt.visibility()==WorldChronicle.Visibility.PRIVATE && receipt.origin()==WorldChronicle.Origin.COMMITTED &&
+                receipt.causes().size()==1,"Defense completion must be a committed private causal record");
+        var accepted=h.archivedEvent(receipt.causes().getFirst()).orElseThrow();
+        require(accepted.kind()==WorldChronicle.Kind.STORY_DEFENSE_ACCEPTED &&
+                accepted.subjects().equals(List.of(p.getUUID())) && accepted.causes().equals(List.of(scoutRoot)),
+                "Defense receipt must identify the exact accepted incident and actor");
+        defenseReceipt=receipt.id();
+        evidence.put("defense_native_loss_confirmed",true);
+        evidence.put("defense_private_archived_once",true);
+        return true;
+    }
+
     static void rejoined(ServerPlayer p) {
         require(configured(p), "History opt-in lost on actual world reopen");
         var h = NativeChronicleRuntime.configured(p.server).orElseThrow();
@@ -116,6 +163,13 @@ final class NativeHistoryClientProbe {
         require(HistoryArchiveService.read(p,HistoryArchiveView.Query.initial()).total()>=publicFloor,
                 "Public history shrank across actual reopen");
         require(scoutStatus(p,StoryObjectives.Status.COMPLETED), "Private scout completion missing after actual world reopen");
+        require(defenseReceipt!=null && StoryDefense.status(h,p.getUUID(),scoutRoot)==StoryDefense.Status.COMPLETED &&
+                h.archivedEvent(defenseReceipt).filter(e -> e.visibility()==WorldChronicle.Visibility.PRIVATE &&
+                        e.subjects().equals(List.of(p.getUUID(),defenseTarget))).isPresent() &&
+                h.snapshot().events().stream().filter(e -> e.kind()==WorldChronicle.Kind.STORY_DEFENSE_COMPLETED &&
+                        e.subjects().equals(List.of(p.getUUID(),defenseTarget))).count()==1,
+                "Exact private native defense receipt must survive the actual world reopen without duplication");
+        evidence.put("defense_rejoin_verified",true);
         evidence.put("save_rejoin_verified", true);
     }
 

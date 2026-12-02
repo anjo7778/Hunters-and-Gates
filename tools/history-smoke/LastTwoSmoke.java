@@ -22,7 +22,10 @@ public class LastTwoSmoke {
         h=ChronicleCodec.decode(ChronicleCodec.encode(h));
         check(GuildPolitics.current(h,pair)==GuildPolitics.Relation.NEUTRAL,"neutral transition reload");
         var root=id(10); var player=id(11); var other=id(12); var creature=id(13); var recovery=id(14); var caseId=id(15); var bounty=id(16);
-        h.observe(new Event(root,16,id(1),Kind.MONSTER_INCIDENT_OBSERVED,Origin.COMMITTED,Visibility.PUBLIC,List.of(),List.of()));
+        check(h.enqueue(new Event(root,16,id(1),Kind.MONSTER_INCIDENT_OBSERVED,Origin.COMMITTED,Visibility.PUBLIC,List.of(),List.of()))==Offer.QUEUED,"Public incident queued");
+        check(h.retainedEvent(root).isPresent()&&h.archivedEvent(root).isEmpty(),"Pending incident is not archived");
+        check(StoryObjectives.accept(h,player,root,StoryObjectives.Type.SCOUT,17)==Result.MISSING_CAUSE,"No scouting before the incident is archived");
+        check(h.drain(1).recorded()==1&&h.archivedEvent(root).isPresent(),"Incident now archived");
         check(StoryObjectives.surveyed(h,player,root,StoryObjectives.Type.SCOUT,creature,17)==Result.CONFLICT,"no unaccepted credit");
         check(StoryObjectives.accept(h,player,root,StoryObjectives.Type.SCOUT,17)==Result.ADDED,"accept scout");
         check(StoryObjectives.surveyed(h,other,root,StoryObjectives.Type.SCOUT,creature,18)==Result.CONFLICT,"actor isolation");

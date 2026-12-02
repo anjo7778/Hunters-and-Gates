@@ -87,8 +87,8 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fundedRegionalAuctionCargoWaitsForLawfulTravelAndSurvivesReload(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);

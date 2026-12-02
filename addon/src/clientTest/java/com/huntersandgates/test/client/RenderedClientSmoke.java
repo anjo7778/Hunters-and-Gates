@@ -670,6 +670,10 @@ public final class RenderedClientSmoke {
             serverAwait("actual native incident offers eligible scout objective", NativeHistoryClientProbe::scoutReady);
             serverAction("accept exact native incident reconnaissance", NativeHistoryClientProbe::acceptScout);
             serverAction("survey the real living escaped monster", NativeHistoryClientProbe::surveyScout);
+            serverAwait("actual native incident offers eligible defense objective",NativeHistoryClientProbe::defenseReady);
+            serverAction("accept defense through the real command",NativeHistoryClientProbe::acceptDefense);
+            serverAction("defeat the original escapee with player attributed damage",NativeHistoryClientProbe::defeatDefense);
+            serverAwait("native casualty and private defense receipt are committed once",NativeHistoryClientProbe::defenseRecorded);
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
             historyArchivePlan();
         }

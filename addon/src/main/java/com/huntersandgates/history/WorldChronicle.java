@@ -270,6 +270,11 @@ public final class WorldChronicle {
     public long countryRevisionFloor() { return countryRevisionFloor; }
     public boolean containsRegion(UUID region) { return regionSet.contains(region); }
 
+    /** Actual archived evidence only. Pending source records are not causal parents yet. */
+    public java.util.Optional<Event> archivedEvent(UUID id) {
+        return java.util.Optional.ofNullable(byId.get(id));
+    }
+
     /** Server-only source reconciliation; a repeated observation keeps its first retained date. */
     public java.util.Optional<Event> retainedEvent(UUID id) {
         Event event = byId.get(id);

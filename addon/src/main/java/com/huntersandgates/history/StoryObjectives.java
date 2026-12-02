@@ -55,7 +55,7 @@ public final class StoryObjectives {
         };
     }
     private static Optional<Event> root(WorldChronicle h, UUID player, UUID root, Type type) {
-        return h.retainedEvent(root).filter(e -> validRoot(e, player, type));
+        return h.archivedEvent(root).filter(e -> validRoot(e, player, type));
     }
     private static Optional<Event> record(WorldChronicle h, UUID player, UUID root, Kind kind) {
         return h.retainedEvent(id(player, root, kind));
@@ -118,7 +118,7 @@ public final class StoryObjectives {
         if ((type != Type.SCOUT && type != Type.RECOVERY) || status(h, player, root, type) != Status.ACCEPTED) return Result.CONFLICT;
         var a = record(h, player, root, type.accept).orElseThrow();
         if (type == Type.RECOVERY) {
-            if (h.retainedEvent(proof).isEmpty()) return Result.MISSING_CAUSE;
+            if (h.archivedEvent(proof).isEmpty()) return Result.MISSING_CAUSE;
             if (!validRecovery(h, a, root, proof, cycle) || cycle < a.cycle() || player.equals(proof) || a.id().equals(proof))
                 return Result.CONFLICT;
             return h.observe(new Event(id(player, root, type.complete), cycle, a.region(), type.complete,
@@ -127,7 +127,7 @@ public final class StoryObjectives {
         return action(h, player, root, a, type.complete, proof, cycle);
     }
     private static boolean validRecovery(WorldChronicle h, Event accepted, UUID root, UUID proof, long cycle) {
-        return h.retainedEvent(proof).filter(e -> (e.kind() == Kind.MONSTER_RECOVERY_OBSERVED || e.kind() == Kind.MONSTER_RESOLUTION_OBSERVED) &&
+        return h.archivedEvent(proof).filter(e -> (e.kind() == Kind.MONSTER_RECOVERY_OBSERVED || e.kind() == Kind.MONSTER_RESOLUTION_OBSERVED) &&
                 e.origin() == Origin.COMMITTED && e.visibility() == Visibility.PUBLIC && e.region().equals(accepted.region()) &&
                 e.subjects().isEmpty() && e.causes().equals(List.of(root)) && e.cycle() <= cycle).isPresent();
     }

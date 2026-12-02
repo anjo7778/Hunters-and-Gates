@@ -203,6 +203,38 @@ public final class AppearanceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void eyePreferencesAreOwnedAndPersistWithoutChangingProgress(GameTestHelper helper) throws CommandSyntaxException {
+        try(var original=TestHunters.awakened(helper);var other=TestHunters.awakened(helper);
+            var restored=TestHunters.unawakened(helper);var respawn=TestHunters.unawakened(helper)){
+            var player=original.player;
+            PowerProfiles.assignForTest(player,PowerFamily.SANS);
+            PowerProfiles.assignForTest(other.player,PowerFamily.LIGHTNING);
+            var source=player.createCommandSourceStack().withPermission(0);
+            var learned=NativeHunterAccess.learned(player);
+            double mana=NativeHunterAccess.mana(player);
+            helper.assertTrue(!player.hasData(AppearanceProfiles.SANS_EYE)
+                    &&AppearanceProfiles.eyeSettings(player).equals(com.huntersandgates.appearance.SansEyeSettings.DEFAULT),
+                    "Awakened Sans has a default cast glow preference without a write");
+            helper.assertTrue(run(source,"hunterappearance eye mode always_on")==1
+                    &&run(source,"hunterappearance eye side right")==1,"Survival eye preferences apply");
+            var saved=AppearanceProfiles.eyeSettings(player);
+            helper.assertTrue(saved.encode().equals("1:always_on:right"),"Both preferences are stored");
+            helper.assertTrue(run(other.player.createCommandSourceStack().withPermission(0),"hunterappearance eye mode always_on")==0,
+                    "Foreign family cannot change Sans eye settings");
+            restored.player.load(player.saveWithoutId(new CompoundTag()));
+            EventHooks.onPlayerClone(respawn.player,player,true);
+            helper.assertTrue(saved.equals(AppearanceProfiles.eyeSettings(restored.player))
+                    &&saved.equals(AppearanceProfiles.eyeSettings(respawn.player)),"Eye preferences survive load and death clone");
+            player.setData(AppearanceProfiles.SANS_EYE,"9:future_eye");
+            helper.assertTrue(run(source,"hunterappearance eye mode off")==0
+                    &&player.getData(AppearanceProfiles.SANS_EYE).equals("9:future_eye"),"Unknown data remains intact");
+            helper.assertTrue(NativeHunterAccess.learned(player).equals(learned)&&NativeHunterAccess.mana(player)==mana
+                    &&!player.hasData(AppearanceProfiles.SANS),"Eye preference is separate from progression, mana and palette");
+        }
+        helper.succeed();
+    }
+
     private static int run(CommandSourceStack source, String command) throws CommandSyntaxException {
         return source.getServer().getCommands().getDispatcher().execute(command, source);
     }

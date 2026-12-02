@@ -988,6 +988,7 @@ public final class RenderedClientSmoke {
         });
         societyApplied("tournament withdrawal");
         serverAction("tournament withdrawal releases entry without minting prizes", NativeTournamentClientProbe::withdrawn);
+        serverAction("prepare isolated limiter neutral gear and retain original loadout",NativeTournamentClientProbe::prepareClientLease);
         serverAwait("independent limiter fixture waits for prior native combat effects to expire",NativeTournamentClientProbe::leaseEffectsSettled);
         serverAction("issue isolated E limiter through real server network", NativeTournamentClientProbe::beginClientLease);
         waitFor("native tournament limiter reaches the real client", () -> mc.player != null && clientVars() != null

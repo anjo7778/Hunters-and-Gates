@@ -5,6 +5,7 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.monster.GateEmergencyAdvisory;
 import com.huntersandgates.monster.MonsterSocietyServer;
+import com.huntersandgates.monster.MonsterCivilDefense;
 import com.huntersandgates.monster.MonsterTerrain;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.SocietyServicesState;
@@ -14,6 +15,8 @@ import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.tournament.TournamentService;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -28,14 +31,17 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.solocraft.entity.HunterEntity;
 
-/** Native loaded NPC navigation only. No spawn, teleport, combat dispatch, or chunk ticket owner. */
+/** Native local patrol and noncombat emergency assembly. No spawn, teleport, combat dispatch or chunk tickets. */
 public final class NativeLocalPatrol {
     private record Context(HunterSocietySavedData data,SocietyServicesState services,
-                           UUID id,int country,CountryState countries,City city) {}
+                           UUID id,int country,CountryState countries,City city,
+                           List<GateEmergencyAdvisory.Report> reports) {}
     private static final class Route {
         final UUID id;
         final int country,city;
         final BlockPos anchor;
+        final List<EmergencyStagingPolicy.Site> hazards;
+        boolean staged;
         int cursor;
         long next;
         Path ownedPath;
@@ -44,8 +50,10 @@ public final class NativeLocalPatrol {
         long started;
         Route(Context c,HunterEntity body) {
             id=c.id();country=c.country();city=c.city().id();anchor=body.blockPosition();
+            hazards=nearbyReportedSites(c.reports(),anchor);
             cursor=Math.floorMod(id.hashCode(),8);
         }
+        boolean emergency(){return !hazards.isEmpty();}
     }
     private static final class Budget {
         long tick=Long.MIN_VALUE;
@@ -96,9 +104,45 @@ public final class NativeLocalPatrol {
                 .findFirst().orElse(null);
         if(city==null)return null;
         var monsters=MonsterSocietyServer.existingData(server);
-        if(monsters!=null&&GateEmergencyAdvisory.nearest(GateEmergencyAdvisory.activeReports(monsters.state()),
-                body.getX(),body.getZ(),GateEmergencyAdvisory.RADIUS).isPresent())return null;
-        return new Context(data,services,profile.hunterId,country,countries,city);
+        List<GateEmergencyAdvisory.Report> reports=List.of();
+        if(monsters!=null){
+            var snapshot=MonsterCivilDefense.currentPublicReports(server);
+            // During initialization or an unavailable advisory tick, do not
+            // mistake a missing public snapshot for a confirmed all-clear.
+            if(snapshot.isEmpty())return null;
+            reports=snapshot.get();
+        }
+        return new Context(data,services,profile.hunterId,country,countries,city,reports);
+    }
+
+    /** Only the public witnessed footprint, with a margin covering local route motion. */
+    private static List<EmergencyStagingPolicy.Site> nearbyReportedSites(
+            List<GateEmergencyAdvisory.Report> reports,BlockPos anchor) {
+        double radius=GateEmergencyAdvisory.RADIUS+2*LocalPatrolPolicy.RADIUS;
+        return reports.stream().flatMap(report->report.observedAreas().stream())
+                .filter(site->{
+                    double dx=anchor.getX()+.5-site.x(),dz=anchor.getZ()+.5-site.z();
+                    return dx*dx+dz*dz<=radius*radius;
+                }).map(site->new EmergencyStagingPolicy.Site(site.x(),site.z()))
+                .distinct().sorted(Comparator.comparingInt(EmergencyStagingPolicy.Site::x)
+                        .thenComparingInt(EmergencyStagingPolicy.Site::z)).toList();
+    }
+
+    private static boolean atStage(HunterEntity body,Route route) {
+        return route!=null&&route.staged&&route.goal!=null
+                &&body.getNavigation().isDone()
+                &&body.distanceToSqr(route.goal.getX()+.5,route.goal.getY(),route.goal.getZ()+.5)<=2.25;
+    }
+
+    /** Nearby duty interaction may describe an actual reached assembly point, never a certified shelter. */
+    public static boolean assembled(HunterEntity body) {
+        if(!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        Route route=ROUTES.get(body);
+        if(!atStage(body,route)||!route.emergency())return false;
+        Context c=context(body,level);
+        return c!=null&&route.id.equals(c.id())&&route.country==c.country()
+                &&route.city==c.city().id()&&route.hazards.equals(nearbyReportedSites(c.reports(),route.anchor))
+                &&safe(c,route,level,body,route.goal);
     }
 
     /** Stop only the path this adapter actually owns, never a replacement native path. */
@@ -129,8 +173,15 @@ public final class NativeLocalPatrol {
     private static boolean safePath(Context c,Route route,ServerLevel level,HunterEntity body,Path path) {
         if(path==null||!path.canReach()||path.getNodeCount()==0||path.getNodeCount()>LocalPatrolPolicy.MAX_PATH_NODES)
             return false;
-        for(int i=Math.max(0,path.getNextNodeIndex());i<path.getNodeCount();i++)
-            if(!safe(c,route,level,body,path.getNodePos(i)))return false;
+        double fromX=body.getX(),fromZ=body.getZ();
+        for(int i=Math.max(0,path.getNextNodeIndex());i<path.getNodeCount();i++){
+            BlockPos node=path.getNodePos(i);
+            if(!safe(c,route,level,body,node))return false;
+            double toX=node.getX()+.5,toZ=node.getZ()+.5;
+            if(route.emergency()&&!EmergencyStagingPolicy.segmentAllowed(route.startX,route.startZ,
+                    fromX,fromZ,toX,toZ,route.hazards))return false;
+            fromX=toX;fromZ=toZ;
+        }
         return true;
     }
 
@@ -141,11 +192,19 @@ public final class NativeLocalPatrol {
         if(c==null){release(body,route);return;}
         long now=level.getGameTime();
         if(route!=null&&(!route.id.equals(c.id())||route.country!=c.country()||route.city!=c.city().id()
-                ||!local(c,route,body.blockPosition()))){
+                ||!local(c,route,body.blockPosition())
+                ||!route.hazards.equals(nearbyReportedSites(c.reports(),route.anchor)))){
             release(body,route);route=null;
         }
         if(route==null){route=new Route(c,body);ROUTES.put(body,route);}
         var navigation=body.getNavigation();
+        // Once physically assembled, do not wander toward danger or issue a
+        // second path just for work credit. Native movement remains in control.
+        if(route.staged){
+            if(atStage(body,route)&&safe(c,route,level,body,route.goal))return;
+            route.staged=false;
+            route.next=now+LocalPatrolPolicy.REST_TICKS;
+        }
         if(route.ownedPath!=null){
             if(navigation.getPath()!=route.ownedPath){
                 // Native navigation took over. Do not stop or credit that path.
@@ -153,7 +212,11 @@ public final class NativeLocalPatrol {
             }
             if(navigation.isDone()){
                 if(LocalPatrolPolicy.completed(route.startX,route.startZ,body.getX(),body.getY(),body.getZ(),
-                        route.goal.getX(),route.goal.getY(),route.goal.getZ(),true)){
+                        route.goal.getX(),route.goal.getY(),route.goal.getZ(),true)
+                        &&(!route.emergency()||EmergencyStagingPolicy.improves(route.startX,route.startZ,
+                                body.getX(),body.getZ(),route.hazards))
+                        &&safe(c,route,level,body,route.goal)){
+                    route.staged=route.emergency();
                     long cycle=Math.max(0,c.data().getSimulationCycle());
                     if(c.services().life().recordProfessionalWork(c.id(),cycle))c.data().setDirty();
                 }
@@ -175,10 +238,13 @@ public final class NativeLocalPatrol {
                 ||!MonsterTerrain.loadedArea(level,body.blockPosition(),(int)Math.ceil(follow)+16)
                 ||!BUDGETS.computeIfAbsent(level.getServer(),ignored->new Budget()).take(now))return;
         var offset=LocalPatrolPolicy.waypoint(route.cursor++);
+        route.startX=body.getX();route.startZ=body.getZ();
         BlockPos goal=null;
         for(int dy:new int[]{0,1,-1}){
             var candidate=route.anchor.offset(offset.x(),dy,offset.z());
             if(body.distanceToSqr(candidate.getX()+.5,candidate.getY(),candidate.getZ()+.5)>=16
+                    &&(!route.emergency()||EmergencyStagingPolicy.improves(route.startX,route.startZ,
+                            candidate.getX()+.5,candidate.getZ()+.5,route.hazards))
                     &&safe(c,route,level,body,candidate)){goal=candidate;break;}
         }
         if(goal==null)return;
@@ -188,7 +254,6 @@ public final class NativeLocalPatrol {
         // navigation path, and no work credit just for issuing a command.
         if(navigation.getPath()!=path)return;
         route.ownedPath=path;route.goal=goal;route.started=now;
-        route.startX=body.getX();route.startZ=body.getZ();
     }
     static void stopped(MinecraftServer server){
         ROUTES.keySet().removeIf(body->body.getServer()==server);

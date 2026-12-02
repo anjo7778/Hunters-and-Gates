@@ -547,3 +547,34 @@ assertions. These are code changes and test fixtures, not verified native result
   deployment, or a change to the existing city evacuation relay. Physical
   emergency personnel response still needs the actual city-life and native
   incident owners. No active-pack, Phase 4 or food changes.
+
+## Nineteenth development batch: local emergency assembly
+
+- Extends the existing noncombat walking controller rather than creating a
+  second NPC movement owner. Eligible police, soldiers and assigned emergency
+  responders suspend ordinary patrol when public incident geometry is nearby
+  (512-block advisory radius plus a conservative local-route margin). They may
+  instead attempt a bounded, reachable assembly waypoint farther from the
+  reported areas. Uses the existing country/city, loaded terrain, native path,
+  equipment, duty and contract safeguards. No tactical dispatch or firearms.
+- Reuses the public report projection already produced by MonsterCivilDefense
+  every 20 ticks. Unavailable/stale snapshots with an existing healthy ecology
+  record defer movement; no per-officer full disaster-ledger traversal. Only
+  publicly witnessed affected areas qualify. Every planned segment must stay
+  at least as far from each included reported site as the route start, with
+  at least two blocks of improvement from the nearest site at the destination.
+  Conflicting reports or inaccessible routes may prevent any assembly.
+- At a verified physical arrival, an eligible worker may hold its local
+  assembly position. Native paths, combat, invalid terrain and changes to the
+  nearby witnessed footprint take precedence. The public nearby duty interaction
+  can report that the worker reached such a point, explicitly not a certified
+  shelter. Only completed real walking can use the existing daily work receipt.
+  No simulated rescued civilians, invented safety certification, raid entry,
+  new response roster, attack targets, or incident-resolution writes. Ordinary
+  city civilians and actual hospital/evacuation destinations belong to the
+  parallel city-life owner and remain to be integrated.
+- Added JUnit geometry regressions and ran 419 standalone Java 21 geometry
+  checks against the exact authored EmergencyStagingPolicy source. Full addon
+  compilation, real in-game walking, interruption, emergency assistance and
+  city-life integration remain unverified. Previous-head workflows were queued
+  or pending at inspection. No active-pack, Phase 4 or food changes.

@@ -20,6 +20,8 @@ public final class MonsterCivilDefense {
         final Map<UUID,MonsterCivilRelay.Progress> progress = new HashMap<>();
         final GateEmergencyAdvisory.History alerts = new GateEmergencyAdvisory.History();
         final GateWarningAudio warningAudio = new GateWarningAudio();
+        List<GateEmergencyAdvisory.Report> publicReports = List.of();
+        long reportedTick = -1;
     }
     private static final Map<MinecraftServer,Session> SESSIONS = new WeakHashMap<>();
     private static Method observe, resolve, cityState, cityIncident, nativeResolved;
@@ -43,6 +45,19 @@ public final class MonsterCivilDefense {
         }
         return observe != null && resolve != null && cityState != null && cityIncident != null && nativeResolved != null;
     }
+    /**
+     * Share the existing bounded public advisory projection with local responders.
+     * Missing/stale snapshots are not evidence that an incident is resolved.
+     */
+    public static Optional<List<GateEmergencyAdvisory.Report>> currentPublicReports(MinecraftServer server) {
+        if (server == null || !server.isSameThread() || server.overworld() == null) return Optional.empty();
+        Session session = SESSIONS.get(server);
+        long now = server.overworld().getGameTime();
+        if (session == null || session.reportedTick < 0 || now < session.reportedTick
+                || now - session.reportedTick > 40) return Optional.empty();
+        return Optional.of(session.publicReports);
+    }
+
     public static void tick(MinecraftServer server, MonsterSocietyState state) {
         if (!server.isSameThread()) throw new IllegalStateException("Civil defense requires server thread");
         Session session = SESSIONS.computeIfAbsent(server,ignored -> new Session());
@@ -61,6 +76,8 @@ public final class MonsterCivilDefense {
         // Keep the city relay and its existing incident IDs untouched. Only the
         // public notification channel changes; recipients who arrive later are included.
         var reports = GateEmergencyAdvisory.activeReports(state);
+        session.publicReports = reports;
+        session.reportedTick = server.overworld().getGameTime();
         var online = new HashSet<UUID>();
         for (var player : server.overworld().players()) online.add(player.getUUID());
         session.alerts.prune(online,reports);

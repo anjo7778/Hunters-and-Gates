@@ -150,6 +150,8 @@ public final class ProfessionDutyService {
             if (report.isEmpty()) return new Result(true,
                     "No active emergency advisory is recorded nearby. That does not establish that the area is safe.");
             message = report.get().message() + " Conventional weapons do not defeat magical beasts.";
+            if(NativeLocalPatrol.assembled(body))
+                message += " This responder has reached a temporary assembly point away from reported danger. It is not a verified shelter.";
         } else {
             message = verifiedLocalHeadline(services.civic(), registration.country(), cycle);
             if (message == null) return no("The reporter has no verified local news yet.");

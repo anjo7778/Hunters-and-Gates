@@ -1780,6 +1780,56 @@ justify it.
   reinforcements, extraction, or physical state transfer. The new work
   remains on a separate checkpoint; no main merge or active pack change.
 
+## Fifty-second slice: individual reviewed power techniques in persistent encounters (3.16.10)
+
+- On a newly admitted native raid, snapshot at most one offensive and one
+  protective technique per exact occupied Hunter from the existing power
+  catalog, already-bound character record, effective earned mastery and
+  actual current native cooldown/fatigue checks. Use the same cost-band,
+  native global delay and ability cooldown helpers as loaded combat.
+  Only reviewed pure projectile/formation, beam, chain, area attack or
+  barrier compositions are included. Unknown, unassigned, pending,
+  quarantined, injured, exhausted, non-NPC or unavailable power records
+  receive no extra technique. Player-only Authorities, guard-energy,
+  movement, healing, summons and conditional/mixed unsupported powers
+  are excluded, rather than fabricating their successful execution.
+- Freeze a deterministic single choice per kind from actual ability IDs,
+  range, affordability and cooldown. During admitted forecast turns,
+  an attack may use its offensive technique and cover may use protection.
+  The provisional forecast grants 25% extra attack work plus reviewed
+  reach or additional one-third guard on cover, with exact snapshotted
+  local fatigue cost and persistent separate individual/global readiness.
+  No technique use during withdrawal or incapacitation. The chosen ID is
+  carried in the local decision. These are approximate, local predicted
+  actions, not actual Minecraft cast events, native damage, injury,
+  mana, mastery, kills or loot. The real native profile is never charged.
+- Forecast schema 2 adds bounded loadouts and simulated deadlines;
+  schema 1 without techniques is retained and written in its original
+  format. At most 50 Hunters, two 80-character IDs per Hunter and a
+  16 KiB total bound; legacy 8 KiB bound retained. Existing forecasts
+  do not receive retroactive techniques. The maximal tested encoded
+  two-technique roster uses 11,479 bytes. Frozen snapshots are not
+  reevaluated as live power use; a native occupation change or physical
+  observation still blocks/cleans the whole forecast as before.
+- Actual Java 21 smoke: 10,000 randomized technique encounters,
+  323,568 replay/reload steps, 8,344,120 individual decisions, 64,290
+  predicted technique uses and 2,721,829 blocked opportunities checked
+  against an independent ready/cost oracle. Rejected all 11,479
+  truncated maximum-roster checkpoints and trailing/future/duplicate
+  data. Reran all 10,000 previous generic scenarios, 256,254 member
+  normalizations and 176,808 replay steps successfully. Tested core
+  blob `45d9c81cb25391a1c2e2bc27943c1cfd7e0bd172` and technique
+  blob `6e427db5eac200e41084de1b4fd1929e4d507bb6`.
+  Added JUnit regressions and a native saved-profile fixture for actual
+  Beginner Sans, cooldown, mastery, exhaustion and read-only ownership.
+  Native catalog adapter, game launch and actual save/rejoin are still
+  unverified at this source.
+- Checkpoint 51 server run 46998115548 was queued at inspection.
+  Actual enemy intelligence, authoritative battle resolution, healing,
+  reconnaissance, reinforcement, extraction and native physical handoff
+  remain open; no live offscreen cast or outcome replacement is claimed.
+  No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

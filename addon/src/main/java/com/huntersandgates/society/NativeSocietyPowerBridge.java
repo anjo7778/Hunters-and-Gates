@@ -8,6 +8,7 @@ import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.society.raid.NativeTacticalReadiness;
+import com.huntersandgates.society.raid.ForecastTechnique;
 import com.huntersandgates.society.raid.TacticalActionPriority;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
 import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
@@ -135,6 +136,66 @@ public final class NativeSocietyPowerBridge {
                     &&com.nexshey.huntersociety.combat.HunterCombatRelationManager.isGameplayAlly(player,hunter);
         }
         return false;
+    }
+
+    /**
+     * Read-only snapshot of up to two currently ready, reviewed NPC starter
+     * techniques. The forecast cannot cast on the native character; its
+     * simulated cooldown and fatigue are separate local planning values.
+     */
+    public static ForecastTechnique.Loadout raidForecastLoadout(net.minecraft.server.MinecraftServer server,
+                                                                 SocietyHunterProfile profile){
+        var empty=ForecastTechnique.Loadout.EMPTY;
+        if(server==null||!server.isSameThread()||server.overworld()==null||profile==null
+                ||profile.hunterId==null||profile.status!=HunterLifeStatus.ACTIVE||profile.retirementRequested
+                ||profile.injuryDaysRemaining!=0||profile.combatFatigue<0||profile.combatFatigue>100
+                ||HunterSocietySavedData.get(server.overworld()).getHunterProfile(profile.hunterId)!=profile)return empty;
+        if(!((Object)profile instanceof NativeGrowthCarrier owner))return empty;
+        var state=owner.hg$getPowers();var growth=owner.hg$getGrowth();
+        if(state==null||growth==null||owner.hg$getPendingPowers()!=null||owner.hg$getQuarantinedPowers()!=null
+                ||owner.hg$getQuarantinedGrowth()!=null||!profile.hunterId.equals(state.hunterId())
+                ||!profile.hunterId.equals(growth.hunterId())||!PowerPolicyServer.healthy(server))return empty;
+        var family=PowerCatalog.get().families().get(state.familyId());
+        if(family==null||!family.enabled()||!family.npcUse())return empty;
+        var mastery=PowerPolicyServer.policy(server).npcMasteryFor(state.familyId())
+                .effective(state.earnedMastery(),growth.nativeMasteryPotential());
+        long now=server.overworld().getGameTime();
+        var selected=new java.util.EnumMap<ForecastTechnique.Kind,ForecastTechnique>(ForecastTechnique.Kind.class);
+        var preference=Comparator.comparingInt(ForecastTechnique::reach).reversed()
+                .thenComparingInt(ForecastTechnique::cost).thenComparingInt(ForecastTechnique::cooldown)
+                .thenComparing(ForecastTechnique::id);
+        for(var ability:ABILITIES.getOrDefault(state.familyId(),List.of())){
+            if(!ability.tier().equals("awakening")||mastery.ordinal()<ability.requiredMastery().ordinal()
+                    ||!state.ready(ability.id(),now))continue;
+            int cost=fatigueCost(profile,ability.cost());
+            if(cost<2||cost>100-profile.combatFatigue)continue;
+            ForecastTechnique.Kind kind=null;
+            double range=32;
+            boolean supported=true;
+            for(var step:ability.steps()){
+                ForecastTechnique.Kind stepKind;
+                double stepRange;
+                switch(step.type()){
+                    case PROJECTILE,FORMATION -> {stepKind=ForecastTechnique.Kind.ATTACK;
+                        stepRange=step.number("speed",1)*step.number("lifetime",60);}
+                    case BEAM -> {stepKind=ForecastTechnique.Kind.ATTACK;stepRange=step.number("range",24);}
+                    case CHAIN -> {stepKind=ForecastTechnique.Kind.ATTACK;stepRange=step.number("range",18);}
+                    case AREA_ATTACK -> {stepKind=ForecastTechnique.Kind.ATTACK;stepRange=step.number("radius",5);}
+                    case BARRIER -> {stepKind=ForecastTechnique.Kind.PROTECTION;stepRange=0;}
+                    default -> {supported=false;stepKind=null;stepRange=0;}
+                }
+                if(!supported||kind!=null&&kind!=stepKind){supported=false;break;}
+                kind=stepKind;range=Math.min(range,stepRange);
+            }
+            // Do not approximate guard energy, movement, healing, summons,
+            // conditional control or player-only Authorities as guaranteed casts.
+            if(!supported||kind==null||!Double.isFinite(range)||range<0)continue;
+            int reach=kind==ForecastTechnique.Kind.PROTECTION?0:(int)Math.round(Math.clamp(range,1,32)*100/32);
+            var candidate=new ForecastTechnique(ability.id(),kind,cost,cooldown(ability),reach,0);
+            var existing=selected.get(kind);
+            if(existing==null||preference.compare(candidate,existing)<0)selected.put(kind,candidate);
+        }
+        return ForecastTechnique.Loadout.of(List.copyOf(selected.values()),globalDelay(profile));
     }
 
     /** A persisted checkpoint of native progress, never an award or another XP balance. */

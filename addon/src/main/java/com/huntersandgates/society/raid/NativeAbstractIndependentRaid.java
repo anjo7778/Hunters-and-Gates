@@ -60,7 +60,7 @@ public final class NativeAbstractIndependentRaid {
         var current=capture(level,gate,data);
         if(current!=null){
             gate.getPersistentData().put(TOKEN,current.token());
-            NativeRaidForecast.begin(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
+            NativeRaidForecast.begin(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),data,current.members(),
                     current.due(),current.rank(),false,FORECAST_INTERVAL);
         }
     }

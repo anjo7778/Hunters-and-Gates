@@ -34,7 +34,7 @@ public final class NativeAbstractGuildRaid {
         var current=capture(level,gate,guilds,data);
         if(current!=null){
             gate.getPersistentData().put(TOKEN,current.token());
-            NativeRaidForecast.begin(level,gate,NativeRaidForecast.GUILD,current.token(),roster(level,current),
+            NativeRaidForecast.begin(level,gate,NativeRaidForecast.GUILD,current.token(),data,roster(level,current),
                     current.due(),current.rank(),current.red(),FORECAST_INTERVAL);
         }
     }

@@ -1,5 +1,7 @@
 package com.huntersandgates.society.raid;
 
+import com.huntersandgates.society.NativeSocietyPowerBridge;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
@@ -29,7 +31,7 @@ final class NativeRaidForecast {
         if(gate.getPersistentData().contains(key))gate.getPersistentData().putBoolean(key+"_blocked",true);
     }
 
-    static void begin(ServerLevel level,Entity gate,String key,CompoundTag token,
+    static void begin(ServerLevel level,Entity gate,String key,CompoundTag token,HunterSocietySavedData data,
             List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval){
         if(roster==null||!level.getServer().isSameThread())return;
         // Only invoked by the successful native admission callback, not by a load or tick.
@@ -37,6 +39,12 @@ final class NativeRaidForecast {
         try{
             var state=RaidEncounterForecast.begin(gate.getUUID(),level.getSeed(),level.getGameTime(),due,rank,
                     HunterProgressionRules.gateTeamPower(rank),red,interval,roster);
+            // Snapshot only actual already-bound native powers. Never enroll,
+            // pay, cast or alter cooldowns on a native Hunter here.
+            var members=state.members().stream().map(m->new ExpeditionProgress.Member(m.id(),m.offense(),m.guard(),
+                    m.reach(),m.condition(),m.fatigue(),NativeSocietyPowerBridge.raidForecastLoadout(
+                            level.getServer(),data.getHunterProfile(m.id())))).toList();
+            state=ExpeditionProgress.start(state.plan(),members);
             var envelope=new CompoundTag();envelope.putInt("schema",1);
             envelope.put("occupation",token.copy());envelope.putByteArray("state",ExpeditionProgress.save(state));
             gate.getPersistentData().put(key,envelope);

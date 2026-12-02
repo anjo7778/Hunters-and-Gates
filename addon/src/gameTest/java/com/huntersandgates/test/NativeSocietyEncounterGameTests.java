@@ -124,6 +124,42 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void offscreenForecastTechniquesRespectNativeSavedPowerAndCooldown(GameTestHelper helper){
+        try(var f=fixture(helper)){
+            var p=f.add("S","Fighter",12000,1);
+            p.status=HunterLifeStatus.ACTIVE;p.injuryDaysRemaining=0;p.combatFatigue=0;
+            var owner=carrier(p);
+            var prior=owner.hg$getPowers();
+            var pending=owner.hg$getPendingPowers();
+            var quarantine=owner.hg$getQuarantinedPowers();
+            var server=helper.getLevel().getServer();long now=server.overworld().getGameTime();
+            try{
+                owner.hg$setPendingPowers(null);owner.hg$setQuarantinedPowers(null);
+                owner.hg$setPowers(new com.huntersandgates.society.NativePowerState(p.hunterId,"sans",0,java.util.Map.of()));
+                var before=p.save();
+                var kit=com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,p);
+                helper.assertTrue(kit.skills().size()==1&&kit.skills().getFirst().id().equals("bone_barrage")
+                                &&p.save().equals(before),
+                        "Actual saved Beginner Sans contributes only the reviewed ready starter without spending native resources");
+                owner.hg$setPowers(new com.huntersandgates.society.NativePowerState(p.hunterId,"sans",now+1000,java.util.Map.of()));
+                helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,p).skills().isEmpty(),
+                        "Native global cooldown excludes the technique snapshot");
+                owner.hg$setPowers(new com.huntersandgates.society.NativePowerState(p.hunterId,"sans",0,
+                        java.util.Map.of("bone_barrage",now+1000)));
+                helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,p).skills().isEmpty(),
+                        "Native individual cooldown, mastery and unreviewed teleport cannot be bypassed");
+                owner.hg$setPowers(new com.huntersandgates.society.NativePowerState(p.hunterId,"sans",0,java.util.Map.of()));
+                p.combatFatigue=100;
+                helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,p).skills().isEmpty(),
+                        "Native exhausted Hunter cannot supply a forecast technique");
+            }finally{
+                owner.hg$setPowers(prior);owner.hg$setPendingPowers(pending);owner.hg$setQuarantinedPowers(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeHighThreatTeamSelectionUsesAllMembersAndEarnedNumericPower(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             String[] roles = {"Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin", "Tanker", "Fighter", "Mage"};

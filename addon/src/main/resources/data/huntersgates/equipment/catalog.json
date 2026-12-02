@@ -10932,6 +10932,902 @@
         "mana": 1350,
         "time_ticks": 1350
       }
+    },
+    {
+      "id": "huntersgates:argentite_mace",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "mace",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:axe",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 7,
+      "attack_speed": 1.05,
+      "knockback_bonus": 0.3,
+      "durability": 360,
+      "enchantability": 16,
+      "role": "one_handed_blunt",
+      "repair": "huntersgates:argentite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_mace",
+        "fallback": "huntersgates:argentite_mace",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 240,
+        "time_ticks": 240,
+        "metal_count": 3,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/argentite_mace_impact_core",
+          "huntersgates:forgeworks/preparation/argentite_mace_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_mace_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_d"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:argentite_mace_impact_core",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_mace_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 2,
+        "mana": 80,
+        "time_ticks": 80
+      }
+    },
+    {
+      "id": "huntersgates:argentite_mace_balanced_haft",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_mace_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_mace_impact_core"
+        ],
+        "tier": 2,
+        "mana": 80,
+        "time_ticks": 80
+      }
+    },
+    {
+      "id": "huntersgates:mithril_warhammer",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "warhammer",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:greatsword",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 10,
+      "attack_speed": 0.75,
+      "knockback_bonus": 0.6,
+      "durability": 780,
+      "enchantability": 18,
+      "role": "heavy_two_handed_blunt",
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/mithril_warhammer",
+        "fallback": "huntersgates:mithril_warhammer",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_c",
+        "tier": 3,
+        "mana": 360,
+        "time_ticks": 360,
+        "metal_count": 4,
+        "metal": "huntersgates:mithril_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/mithril_warhammer_impact_core",
+          "huntersgates:forgeworks/preparation/mithril_warhammer_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_warhammer_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_c"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mithril_warhammer_impact_core",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_warhammer_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 3,
+        "mana": 120,
+        "time_ticks": 120
+      }
+    },
+    {
+      "id": "huntersgates:mithril_warhammer_balanced_haft",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_warhammer_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_warhammer_impact_core"
+        ],
+        "tier": 3,
+        "mana": 120,
+        "time_ticks": 120
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_maul",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "warhammer",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:greatsword",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 13,
+      "attack_speed": 0.7,
+      "knockback_bonus": 0.65,
+      "durability": 1080,
+      "enchantability": 18,
+      "role": "heavy_two_handed_blunt",
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_maul",
+        "fallback": "huntersgates:adamantite_maul",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_b",
+        "tier": 4,
+        "mana": 660,
+        "time_ticks": 660,
+        "metal_count": 4,
+        "metal": "huntersgates:adamantite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_maul_impact_core",
+          "huntersgates:forgeworks/preparation/adamantite_maul_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_maul_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_b"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_maul_impact_core",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_maul_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 4,
+        "mana": 220,
+        "time_ticks": 220
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_maul_balanced_haft",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_maul_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_maul_impact_core"
+        ],
+        "tier": 4,
+        "mana": 220,
+        "time_ticks": 220
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_sun_mace",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "mace",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:axe",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 12,
+      "attack_speed": 1.1,
+      "knockback_bonus": 0.4,
+      "durability": 1220,
+      "enchantability": 20,
+      "role": "one_handed_blunt",
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_sun_mace",
+        "fallback": "huntersgates:orichalcum_sun_mace",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_a",
+        "tier": 5,
+        "mana": 1080,
+        "time_ticks": 1080,
+        "metal_count": 3,
+        "metal": "huntersgates:orichalcum_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_sun_mace_impact_core",
+          "huntersgates:forgeworks/preparation/orichalcum_sun_mace_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_sun_mace_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_sun_mace_impact_core",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_sun_mace_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 5,
+        "mana": 360,
+        "time_ticks": 360
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_sun_mace_balanced_haft",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_sun_mace_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_sun_mace_impact_core"
+        ],
+        "tier": 5,
+        "mana": 360,
+        "time_ticks": 360
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_thunderhammer",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "warhammer",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:greatsword",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 16,
+      "attack_speed": 0.75,
+      "knockback_bonus": 0.7,
+      "durability": 1450,
+      "enchantability": 20,
+      "role": "heavy_two_handed_blunt",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_thunderhammer",
+        "fallback": "huntersgates:aetherium_thunderhammer",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 2100,
+        "time_ticks": 2100,
+        "metal_count": 4,
+        "metal": "huntersgates:aetherium_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/aetherium_thunderhammer_impact_core",
+          "huntersgates:forgeworks/preparation/aetherium_thunderhammer_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_thunderhammer_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_thunderhammer_impact_core",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_thunderhammer_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 6,
+        "mana": 700,
+        "time_ticks": 700
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_thunderhammer_balanced_haft",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_thunderhammer_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_thunderhammer_impact_core"
+        ],
+        "tier": 6,
+        "mana": 700,
+        "time_ticks": 700
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_gravity_maul",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "warhammer",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:greatsword",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 18,
+      "attack_speed": 0.7,
+      "knockback_bonus": 0.75,
+      "durability": 1650,
+      "enchantability": 22,
+      "role": "heavy_two_handed_blunt",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_gravity_maul",
+        "fallback": "huntersgates:abyssium_gravity_maul",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 3040,
+        "time_ticks": 3040,
+        "metal_count": 4,
+        "metal": "huntersgates:abyssium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_gravity_maul_impact_core",
+          "huntersgates:forgeworks/preparation/abyssium_gravity_maul_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_gravity_maul_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_gravity_maul_impact_core",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_gravity_maul_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_gravity_maul_balanced_haft",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_gravity_maul_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_gravity_maul_impact_core"
+        ],
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      }
+    },
+    {
+      "id": "huntersgates:astralite_comet_mace",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "mace",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:axe",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 18,
+      "attack_speed": 1,
+      "knockback_bonus": 0.5,
+      "durability": 1850,
+      "enchantability": 24,
+      "role": "one_handed_blunt",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_comet_mace",
+        "fallback": "huntersgates:astralite_comet_mace",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 3900,
+        "time_ticks": 3900,
+        "metal_count": 3,
+        "metal": "huntersgates:astralite_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_comet_mace_impact_core",
+          "huntersgates:forgeworks/preparation/astralite_comet_mace_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_comet_mace_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_sss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:astralite_comet_mace_impact_core",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_comet_mace_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 6,
+        "mana": 980,
+        "time_ticks": 980
+      }
+    },
+    {
+      "id": "huntersgates:astralite_comet_mace_balanced_haft",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_comet_mace_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_comet_mace_impact_core"
+        ],
+        "tier": 6,
+        "mana": 980,
+        "time_ticks": 980
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_dreadhammer",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "warhammer",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "moveset": "epicfight:greatsword",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 22,
+      "attack_speed": 0.7,
+      "knockback_bonus": 0.85,
+      "durability": 2100,
+      "enchantability": 24,
+      "role": "heavy_two_handed_blunt",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_dreadhammer",
+        "fallback": "huntersgates:voidsteel_dreadhammer",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 5030,
+        "time_ticks": 5030,
+        "metal_count": 4,
+        "metal": "huntersgates:voidsteel_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_impact_core",
+          "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_dreadhammer_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ex",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_dreadhammer_impact_core",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 6,
+        "mana": 1250,
+        "time_ticks": 1250
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_dreadhammer_balanced_haft",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_dreadhammer_impact_core"
+        ],
+        "tier": 6,
+        "mana": 1250,
+        "time_ticks": 1250
+      }
+    },
+    {
+      "id": "huntersgates:primordium_earthshaker",
+      "kind": "weapon",
+      "weapon_family": "blunt",
+      "weapon_form": "warhammer",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "moveset": "epicfight:greatsword",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 25,
+      "attack_speed": 0.65,
+      "knockback_bonus": 0.9,
+      "durability": 2600,
+      "enchantability": 26,
+      "role": "heavy_two_handed_blunt",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_earthshaker",
+        "fallback": "huntersgates:primordium_earthshaker",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 6420,
+        "time_ticks": 6420,
+        "metal_count": 4,
+        "metal": "huntersgates:primordium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:iron_nugget"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_earthshaker_impact_core",
+          "huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_earthshaker_balanced_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_x",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:primordium_earthshaker_impact_core",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_earthshaker_impact_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:iron_nugget"
+        ],
+        "tier": 6,
+        "mana": 1500,
+        "time_ticks": 1500
+      }
+    },
+    {
+      "id": "huntersgates:primordium_earthshaker_balanced_haft",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_earthshaker_impact_core"
+        ],
+        "tier": 6,
+        "mana": 1500,
+        "time_ticks": 1500
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -14742,6 +15638,354 @@
         "tier": 6,
         "mana": 1350,
         "time_ticks": 1350
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_mace_impact_core",
+        "output": "huntersgates:argentite_mace_impact_core",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_mace_balanced_haft",
+        "output": "huntersgates:argentite_mace_balanced_haft",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_mace_impact_core"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/argentite_mace",
+        "output": "huntersgates:argentite_mace",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_mace_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_warhammer_impact_core",
+        "output": "huntersgates:mithril_warhammer_impact_core",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 120,
+        "time_ticks": 120
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_warhammer_balanced_haft",
+        "output": "huntersgates:mithril_warhammer_balanced_haft",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_warhammer_impact_core"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 120,
+        "time_ticks": 120
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mithril_warhammer",
+        "output": "huntersgates:mithril_warhammer",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_warhammer_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 120,
+        "time_ticks": 120
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_maul_impact_core",
+        "output": "huntersgates:adamantite_maul_impact_core",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 220,
+        "time_ticks": 220
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_maul_balanced_haft",
+        "output": "huntersgates:adamantite_maul_balanced_haft",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_maul_impact_core"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 220,
+        "time_ticks": 220
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_maul",
+        "output": "huntersgates:adamantite_maul",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_maul_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 220,
+        "time_ticks": 220
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_sun_mace_impact_core",
+        "output": "huntersgates:orichalcum_sun_mace_impact_core",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 360,
+        "time_ticks": 360
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_sun_mace_balanced_haft",
+        "output": "huntersgates:orichalcum_sun_mace_balanced_haft",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_sun_mace_impact_core"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 360,
+        "time_ticks": 360
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_sun_mace",
+        "output": "huntersgates:orichalcum_sun_mace",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_sun_mace_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 360,
+        "time_ticks": 360
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_thunderhammer_impact_core",
+        "output": "huntersgates:aetherium_thunderhammer_impact_core",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 700,
+        "time_ticks": 700
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_thunderhammer_balanced_haft",
+        "output": "huntersgates:aetherium_thunderhammer_balanced_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_thunderhammer_impact_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 700,
+        "time_ticks": 700
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_thunderhammer",
+        "output": "huntersgates:aetherium_thunderhammer",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_thunderhammer_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 700,
+        "time_ticks": 700
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_gravity_maul_impact_core",
+        "output": "huntersgates:abyssium_gravity_maul_impact_core",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_gravity_maul_balanced_haft",
+        "output": "huntersgates:abyssium_gravity_maul_balanced_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_gravity_maul_impact_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_gravity_maul",
+        "output": "huntersgates:abyssium_gravity_maul",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_gravity_maul_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_comet_mace_impact_core",
+        "output": "huntersgates:astralite_comet_mace_impact_core",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 980,
+        "time_ticks": 980
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_comet_mace_balanced_haft",
+        "output": "huntersgates:astralite_comet_mace_balanced_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_comet_mace_impact_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 980,
+        "time_ticks": 980
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_comet_mace",
+        "output": "huntersgates:astralite_comet_mace",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_comet_mace_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 980,
+        "time_ticks": 980
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_impact_core",
+        "output": "huntersgates:voidsteel_dreadhammer_impact_core",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1250,
+        "time_ticks": 1250
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_balanced_haft",
+        "output": "huntersgates:voidsteel_dreadhammer_balanced_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_dreadhammer_impact_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1250,
+        "time_ticks": 1250
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_dreadhammer",
+        "output": "huntersgates:voidsteel_dreadhammer",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_dreadhammer_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1250,
+        "time_ticks": 1250
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_earthshaker_impact_core",
+        "output": "huntersgates:primordium_earthshaker_impact_core",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:iron_nugget"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1500,
+        "time_ticks": 1500
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft",
+        "output": "huntersgates:primordium_earthshaker_balanced_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_earthshaker_impact_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1500,
+        "time_ticks": 1500
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_earthshaker",
+        "output": "huntersgates:primordium_earthshaker",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_earthshaker_balanced_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1500,
+        "time_ticks": 1500
       }
     ],
     "routes": [
@@ -17389,6 +18633,204 @@
           "huntersgates:forgeworks/preparation/primordium_heavens_edge_wrapped_grip",
           "huntersgates:forgeworks/primordium_heavens_edge"
         ]
+      },
+      {
+        "output": "huntersgates:argentite_mace",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_mace",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_d"
+        ],
+        "mana": 240,
+        "time_ticks": 240,
+        "stages": [
+          "huntersgates:forgeworks/preparation/argentite_mace_impact_core",
+          "huntersgates:forgeworks/preparation/argentite_mace_balanced_haft",
+          "huntersgates:forgeworks/argentite_mace"
+        ]
+      },
+      {
+        "output": "huntersgates:mithril_warhammer",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/mithril_warhammer",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_c"
+        ],
+        "mana": 360,
+        "time_ticks": 360,
+        "stages": [
+          "huntersgates:forgeworks/preparation/mithril_warhammer_impact_core",
+          "huntersgates:forgeworks/preparation/mithril_warhammer_balanced_haft",
+          "huntersgates:forgeworks/mithril_warhammer"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_maul",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/adamantite_maul",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_b"
+        ],
+        "mana": 660,
+        "time_ticks": 660,
+        "stages": [
+          "huntersgates:forgeworks/preparation/adamantite_maul_impact_core",
+          "huntersgates:forgeworks/preparation/adamantite_maul_balanced_haft",
+          "huntersgates:forgeworks/adamantite_maul"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_sun_mace",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/orichalcum_sun_mace",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 1080,
+        "time_ticks": 1080,
+        "stages": [
+          "huntersgates:forgeworks/preparation/orichalcum_sun_mace_impact_core",
+          "huntersgates:forgeworks/preparation/orichalcum_sun_mace_balanced_haft",
+          "huntersgates:forgeworks/orichalcum_sun_mace"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_thunderhammer",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/aetherium_thunderhammer",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 2100,
+        "time_ticks": 2100,
+        "stages": [
+          "huntersgates:forgeworks/preparation/aetherium_thunderhammer_impact_core",
+          "huntersgates:forgeworks/preparation/aetherium_thunderhammer_balanced_haft",
+          "huntersgates:forgeworks/aetherium_thunderhammer"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_gravity_maul",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/abyssium_gravity_maul",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 3040,
+        "time_ticks": 3040,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_gravity_maul_impact_core",
+          "huntersgates:forgeworks/preparation/abyssium_gravity_maul_balanced_haft",
+          "huntersgates:forgeworks/abyssium_gravity_maul"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_comet_mace",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/astralite_comet_mace",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 3900,
+        "time_ticks": 3900,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_comet_mace_impact_core",
+          "huntersgates:forgeworks/preparation/astralite_comet_mace_balanced_haft",
+          "huntersgates:forgeworks/astralite_comet_mace"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_dreadhammer",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/voidsteel_dreadhammer",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 5030,
+        "time_ticks": 5030,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_impact_core",
+          "huntersgates:forgeworks/preparation/voidsteel_dreadhammer_balanced_haft",
+          "huntersgates:forgeworks/voidsteel_dreadhammer"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_earthshaker",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/primordium_earthshaker",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:iron_nugget",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 6420,
+        "time_ticks": 6420,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_earthshaker_impact_core",
+          "huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft",
+          "huntersgates:forgeworks/primordium_earthshaker"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -18766,6 +20208,22 @@
       },
       {
         "weapon": "huntersgates:primordium_heavens_edge",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "weapon": "huntersgates:abyssium_gravity_maul",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "weapon": "huntersgates:astralite_comet_mace",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "weapon": "huntersgates:voidsteel_dreadhammer",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "weapon": "huntersgates:primordium_earthshaker",
         "crystal": "huntersgates:mana_crystal_x"
       }
     ],
@@ -22872,6 +24330,56 @@
     ],
     "native_item_class": "SwordItem subclass",
     "epic_fight_preset": "epicfight:uchigatana",
+    "epic_fight_verified": false,
+    "npc_weapon_selection_enabled": false,
+    "tournament_enabled": false,
+    "exceptional_discovery_only_unchanged": true
+  },
+  "blunt_contract": {
+    "status": "native_blunt_prototypes_pending_compile_and_gameplay",
+    "count": 9,
+    "grades": [
+      "D",
+      "C",
+      "B",
+      "A",
+      "S",
+      "SS",
+      "SSS",
+      "EX",
+      "X"
+    ],
+    "items": [
+      "huntersgates:argentite_mace",
+      "huntersgates:mithril_warhammer",
+      "huntersgates:adamantite_maul",
+      "huntersgates:orichalcum_sun_mace",
+      "huntersgates:aetherium_thunderhammer",
+      "huntersgates:abyssium_gravity_maul",
+      "huntersgates:astralite_comet_mace",
+      "huntersgates:voidsteel_dreadhammer",
+      "huntersgates:primordium_earthshaker"
+    ],
+    "maces": [
+      "huntersgates:argentite_mace",
+      "huntersgates:orichalcum_sun_mace",
+      "huntersgates:astralite_comet_mace"
+    ],
+    "warhammers": [
+      "huntersgates:mithril_warhammer",
+      "huntersgates:adamantite_maul",
+      "huntersgates:aetherium_thunderhammer",
+      "huntersgates:abyssium_gravity_maul",
+      "huntersgates:voidsteel_dreadhammer",
+      "huntersgates:primordium_earthshaker"
+    ],
+    "native_item_class": "SwordItem subclass",
+    "epic_fight_presets": {
+      "mace": "epicfight:axe",
+      "warhammer": "epicfight:greatsword"
+    },
+    "knockback_mainhand_max": 0.9,
+    "vanilla_mace_smash_enabled": false,
     "epic_fight_verified": false,
     "npc_weapon_selection_enabled": false,
     "tournament_enabled": false,

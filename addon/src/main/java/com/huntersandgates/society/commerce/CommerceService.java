@@ -929,7 +929,8 @@ public final class CommerceService {
         // unverified new weapon family. This is not a grade or ownership cap.
         if(com.huntersandgates.equipment.BattleAxeContent.isBattleAxe(stack)
             ||com.huntersandgates.equipment.PolearmContent.isPolearm(stack)
-            ||com.huntersandgates.equipment.KatanaContent.isKatana(stack))return false;
+            ||com.huntersandgates.equipment.KatanaContent.isKatana(stack)
+            ||com.huntersandgates.equipment.BluntWeaponContent.isBluntWeapon(stack))return false;
         String role = hunter.hunterClass == null ? "" : hunter.hunterClass.toLowerCase(Locale.ROOT);
         if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) return role.contains("archer") || role.contains("ranger");
         return !role.contains("healer") && !role.contains("mage");

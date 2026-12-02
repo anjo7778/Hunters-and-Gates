@@ -78,7 +78,16 @@ public final class NativeEquipmentRepairGameTests {
         new Gear("huntersgates:abyssium_nightfang","huntersgates:abyssium_ingot"),
         new Gear("huntersgates:astralite_starcleaver","huntersgates:astralite_ingot"),
         new Gear("huntersgates:voidsteel_eclipse","huntersgates:voidsteel_ingot"),
-        new Gear("huntersgates:primordium_heavens_edge","huntersgates:primordium_ingot")
+        new Gear("huntersgates:primordium_heavens_edge","huntersgates:primordium_ingot"),
+        new Gear("huntersgates:argentite_mace","huntersgates:argentite_ingot"),
+        new Gear("huntersgates:mithril_warhammer","huntersgates:mithril_ingot"),
+        new Gear("huntersgates:adamantite_maul","huntersgates:adamantite_ingot"),
+        new Gear("huntersgates:orichalcum_sun_mace","huntersgates:orichalcum_ingot"),
+        new Gear("huntersgates:aetherium_thunderhammer","huntersgates:aetherium_ingot"),
+        new Gear("huntersgates:abyssium_gravity_maul","huntersgates:abyssium_ingot"),
+        new Gear("huntersgates:astralite_comet_mace","huntersgates:astralite_ingot"),
+        new Gear("huntersgates:voidsteel_dreadhammer","huntersgates:voidsteel_ingot"),
+        new Gear("huntersgates:primordium_earthshaker","huntersgates:primordium_ingot")
     );
     private static ItemStack stack(String id){
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
@@ -131,7 +140,7 @@ public final class NativeEquipmentRepairGameTests {
                 menu.setCarried(ItemStack.EMPTY);
                 completed++;
             }
-            helper.assertTrue(completed==53,"Every registered finished weapon and armor piece physically repaired");
+            helper.assertTrue(completed==62,"Every registered finished weapon and armor piece physically repaired");
         }
         helper.succeed();
     }

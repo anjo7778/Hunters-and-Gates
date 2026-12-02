@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "0c744550de98d1b5491c0e80320e52392b5ec3c700332e5d9d106a690975dc2f",
+      "sha256": "70953692ab68f5eaff7b62e8d0fee2224a2f37354a4aae37a77bf76a196a78b4",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -4386,6 +4386,168 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_mace.json",
+      "sha256": "c07e4b0f486fb9a1cb56b6773b3b9e199c320742257b723c9f18db0eef29b18d",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_mace_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_mace_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_warhammer.json",
+      "sha256": "56868ffb2a4207ec9be20cafb0ca938dac6a13d8e41c2805b2c15ef9cecaeb47",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_warhammer_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_warhammer_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_maul.json",
+      "sha256": "162a32a5339559ff002431741b40159f1919b7bb242a87cc4e952af1848d5d02",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_maul_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_maul_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sun_mace.json",
+      "sha256": "6375d5a70ccaded226fcbbc44d551a0c34b8bdd3b7b30e44595f949284558c51",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sun_mace_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sun_mace_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_thunderhammer.json",
+      "sha256": "b6b93c608ef339433b27f333b3eb840c2350782aa5e99bdb069043bf6105e7dd",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_thunderhammer_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_thunderhammer_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_gravity_maul.json",
+      "sha256": "f7971d746183f5a51ccf3dce7d6c1bc3fb6e1512449e4ce44b7d01fdc62925d5",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_gravity_maul_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_gravity_maul_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_comet_mace.json",
+      "sha256": "04e330db007bc3ce863ecf13f9d358a3256f51312c109ee47dce22e8898142e7",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_comet_mace_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_comet_mace_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_dreadhammer.json",
+      "sha256": "f31aba5df4935345959d94e46ce189981c045e2722864ec5243379cf07ca85b8",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_dreadhammer_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_dreadhammer_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker.json",
+      "sha256": "da8074a016815fd245f173fbc86ea8f03e87d4825022f977a7ee6daf2fa2e269",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker_balanced_haft.json",
       "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
       "provenance": "First-party model definition using existing Minecraft textures.",
       "purpose": "Provisional preparation icon"

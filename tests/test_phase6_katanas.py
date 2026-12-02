@@ -40,7 +40,7 @@ class KatanaTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         source=(root/"addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java").read_text()
         block=source.split("private static boolean roleCompatible(",1)[1].split("private static boolean weapon(",1)[0]
-        for check in ("BattleAxeContent.isBattleAxe(stack)","PolearmContent.isPolearm(stack)","KatanaContent.isKatana(stack)"):
+        for check in ("BattleAxeContent.isBattleAxe(stack)","PolearmContent.isPolearm(stack)","KatanaContent.isKatana(stack)","BluntWeaponContent.isBluntWeapon(stack)"):
             self.assertIn(check,block)
         self.assertNotIn("GOD",block)
         self.assertNotIn("OMEGA",block)

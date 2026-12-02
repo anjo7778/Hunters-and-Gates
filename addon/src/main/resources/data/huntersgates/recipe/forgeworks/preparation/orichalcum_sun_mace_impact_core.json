@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "sololeveling:mana_crystal_a"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "tier": 5,
+  "mana": 360,
+  "time": 360,
+  "result": {
+    "id": "huntersgates:orichalcum_sun_mace_impact_core",
+    "count": 1
+  }
+}

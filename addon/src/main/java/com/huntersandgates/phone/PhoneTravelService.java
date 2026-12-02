@@ -138,12 +138,12 @@ final class PhoneTravelService {
         switch(request.action()){
             case BOOK -> {
                 var current=direct(viewer,services,plan,state.route(offer.route().id()));
-                if(current==null||!current.route().equals(offer.route())||current.row().departure()!=offer.row().departure())
+                if(current==null||!current.route().equals(offer.route())||!PhoneTravel.sameServiceQuote(offer.row(),current.row()))
                     message="Route or departure changed. Reopen the phone.";
                 else{
                     var q=TransportService.quote(viewer.server,offer.origin(),offer.destination(),offer.row().fare(),Set.of(offer.route().mode()));
-                    if(!q.available()||q.fare()!=offer.row().fare()||q.departure()!=offer.row().departure()
-                            ||q.arrival()!=offer.row().arrival()||!q.legs().equals(List.of(offer.route())))
+                    if(!q.available()||q.fare()!=offer.row().fare()||q.departure()!=current.row().departure()
+                            ||q.arrival()!=current.row().arrival()||!q.legs().equals(List.of(offer.route())))
                         message="Native route quote changed. Review the departure terminal or reopen your phone.";
                     else message=TransportService.requestPassengerTrip(viewer,offer.origin(),offer.destination(),Set.of(offer.route().mode()),q.fare()).message();
                 }

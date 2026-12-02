@@ -30,6 +30,13 @@ public final class PhoneTravel {
     static boolean validLease(UUID owner,UUID actor,UUID token,UUID supplied,long issued,long now){
         return owner.equals(actor)&&token.equals(supplied)&&issued>=0&&now>=issued&&now-issued<=LEASE_TICKS;
     }
+    /** Periodic departure may advance with the native clock; the displayed price and travel duration must not change. */
+    static boolean sameServiceQuote(Row displayed,Row current){
+        return displayed.action()==Action.BOOK&&current.action()==Action.BOOK
+                &&displayed.title().equals(current.title())&&displayed.detail().equals(current.detail())
+                &&displayed.fare()==current.fare()&&current.departure()>=displayed.departure()
+                &&current.arrival()-current.departure()==displayed.arrival()-displayed.departure();
+    }
     static boolean publicRoute(String id){return id!=null&&!id.startsWith("rescue/")&&!id.startsWith("charter/");}
     private static void text(String s,int max){if(s==null||s.isBlank()||s.length()>max)throw new IllegalArgumentException("Invalid travel text");}
 }

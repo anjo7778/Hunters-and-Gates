@@ -58,7 +58,21 @@ public final class HistoricalArcs {
 
     private static boolean isIncident(Kind kind) {
         return kind == Kind.RAID_FAILED || kind == Kind.GATE_DISASTER || kind == Kind.MONSTER_THREAT ||
-                kind == Kind.MONSTER_INCIDENT_OBSERVED;
+                kind == Kind.MONSTER_INCIDENT_OBSERVED || cityRoot(kind);
+    }
+
+    private static boolean cityRoot(Kind kind) {
+        return kind == Kind.CITY_GATE_BREAK_REPORTED || kind == Kind.CITY_ESCAPE_REPORTED ||
+                kind == Kind.CITY_FIRE_REPORTED || kind == Kind.CITY_ACCIDENT_REPORTED;
+    }
+
+    private static Stage cityObservation(Kind kind) {
+        return switch (kind) {
+            case CITY_EVACUATION_OBSERVED, CITY_RESPONSE_OBSERVED -> Stage.RESPONSE;
+            case CITY_RECOVERY_OBSERVED -> Stage.RECOVERY;
+            case CITY_CLOSED_OBSERVED -> Stage.RESOLVED;
+            default -> null;
+        };
     }
 
     private static Stage step(Kind kind) {
@@ -108,6 +122,8 @@ public final class HistoricalArcs {
                 continue;
             }
             Stage observed = monsterObservation(event.kind());
+            boolean city = observed == null && cityObservation(event.kind()) != null;
+            if (city) observed = cityObservation(event.kind());
             if (observed != null) {
                 // Such observations require the exact disclosed incident root.
                 // If the first public report already confirms recovery, retain
@@ -115,7 +131,7 @@ public final class HistoricalArcs {
                 if (event.causes().size() != 1) continue;
                 UUID rootId = event.causes().getFirst();
                 Builder incident = arcs.get(rootId);
-                if (incident == null || incident.root.kind() != Kind.MONSTER_INCIDENT_OBSERVED) continue;
+                if (incident == null || (city ? !cityRoot(incident.root.kind()) : incident.root.kind() != Kind.MONSTER_INCIDENT_OBSERVED)) continue;
                 incident.append(event, observed);
                 links.put(event.id(), new Link(rootId, observed));
                 continue;

@@ -36,3 +36,5 @@ jobs:
             "$src/HistoricalLegacy.java" "$src/HistoricalRelations.java" "$src/HistoricalArcs.java" \
             tools/history-smoke/HistoryRulesSmoke.java
           java -cp "$out" HistoryRulesSmoke
+          javac --release 21 -d "$out" "$src/HistoryArchiveView.java" tools/history-smoke/HistoryArchiveSmoke.java
+          java -cp "$out" HistoryArchiveSmoke

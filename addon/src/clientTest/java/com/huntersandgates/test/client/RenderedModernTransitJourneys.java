@@ -125,8 +125,8 @@ public final class RenderedModernTransitJourneys {
     public void appendJourneys(){
         append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
     }
-    /** Local diagnostic only: original candidate selection and unchanged two-leg metro. */
-    public void appendMetroDiagnostic(){append(metro,null);}
+    /** Local diagnostic only: original public flight and reverse charter selection/controls. */
+    public void appendAirDiagnostic(){append(flight,null);append(charter,flight);}
     public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}
     public void appendReloadVerification(){
         h.serverAction("verify native passenger tickets after the real world reopen",p->{

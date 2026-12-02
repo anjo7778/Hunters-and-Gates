@@ -70,7 +70,7 @@ public final class RenderedModernWorldSmoke {
     private static final Logger LOG=LogUtils.getLogger();
     private static final String WORLD="hunters-gates-modern-smoke";
     // Local-only isolation: this source is not a complete acceptance candidate.
-    private static final boolean METRO_DIAGNOSTIC=true;
+    private static final boolean AIR_DIAGNOSTIC=true;
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
@@ -221,7 +221,7 @@ public final class RenderedModernWorldSmoke {
 
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
-        if(METRO_DIAGNOSTIC){planMetroDiagnostic();return;}
+        if(AIR_DIAGNOSTIC){planAirDiagnostic();return;}
 
         for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
                 FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
@@ -327,14 +327,15 @@ public final class RenderedModernWorldSmoke {
         waitFor("final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
     }
 
-    /** Local isolated original metro journey; never substitutes for complete acceptance. */
-    private void planMetroDiagnostic(){
-        serverAwait("automatic native metro diagnostic registration and depot paths ready",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
-        action("begin observed metro diagnostic journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
-        serverAction("protect the disposable noncombat metro diagnostic observer from mob attacks",observerProtection::begin);
-        transitJourneys.appendMetroDiagnostic();
-        serverAction("remove the disposable metro diagnostic observer guard before the real checkpoint",observerProtection::end);
-        serverAction("checkpoint the original metro diagnostic wallet and native fleet",p->{
+    /** Local isolated original public/private aircraft journeys; never substitutes for complete acceptance. */
+    private void planAirDiagnostic(){
+        serverAwait("automatic native air diagnostic registration and depot paths ready",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
+        action("begin observed air diagnostic journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
+        serverAction("protect the disposable noncombat air diagnostic observer from mob attacks",observerProtection::begin);
+        transitJourneys.appendAirDiagnostic();
+        privateAircraftJourneys.appendJourneysAndGallery();
+        serverAction("remove the disposable air diagnostic observer guard before the real checkpoint",observerProtection::end);
+        serverAction("checkpoint the original air diagnostic wallet and native fleet",p->{
             walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
             var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();savedNativeClock=simulator.getCurrentMillis();
             savedFleet=MtrJourneyServer.fleet(simulator,RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow()).keySet();
@@ -343,29 +344,30 @@ public final class RenderedModernWorldSmoke {
                     "native_fleet_saved",savedFleet.stream().sorted().map(String::valueOf).toList());
             p.server.saveEverything(false,true,true);
         });
-        action("save and close the real integrated metro diagnostic world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
-        waitFor("integrated metro diagnostic server shut down normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
-        waitTicks("closed metro diagnostic world interval",80);
-        action("reopen the same saved metro diagnostic world",()->{ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.REOPEN);reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native metro diagnostic world reopen failed");});});
-        waitFor("saved metro diagnostic world rejoined",this::joined);
-        action("retain rejoined metro diagnostic customer",()->{playerId=mc.player.getUUID();reloading=false;});
-        serverAwait("saved metro diagnostic operations restored without fleet regeneration",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
-        serverAction("verify original metro diagnostic customer state without observer protection after reopen",observerProtection::verifyReopened);
-        serverAction("verify frozen metro diagnostic plans wallet and fleet after actual reload",p->{
-            check(ModernWorldServer.enabled(p.serverLevel())&&currentIdentities(p).equals(identities),"Saved metro diagnostic geography changed");
-            check(PlayerGuildFunds.balance(p)==walletSaved,"The exact metro diagnostic wallet changed after reopen");
-            check(WorldCityServer.terrainDiagnosticsFor(p.serverLevel()).isEmpty(),"Metro diagnostic reload resampled native terrain");
+        action("save and close the real integrated air diagnostic world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("integrated air diagnostic server shut down normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        waitTicks("closed air diagnostic world interval",80);
+        action("reopen the same saved air diagnostic world",()->{ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.REOPEN);reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native air diagnostic world reopen failed");});});
+        waitFor("saved air diagnostic world rejoined",this::joined);
+        action("retain rejoined air diagnostic customer",()->{playerId=mc.player.getUUID();reloading=false;});
+        serverAwait("saved air diagnostic operations restored without fleet regeneration",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
+        serverAction("verify original air diagnostic customer state without observer protection after reopen",observerProtection::verifyReopened);
+        serverAction("verify frozen air diagnostic plans wallet and fleet after actual reload",p->{
+            check(ModernWorldServer.enabled(p.serverLevel())&&currentIdentities(p).equals(identities),"Saved air diagnostic geography changed");
+            check(PlayerGuildFunds.balance(p)==walletSaved,"The exact air diagnostic wallet changed after reopen");
+            check(WorldCityServer.terrainDiagnosticsFor(p.serverLevel()).isEmpty(),"Air diagnostic reload resampled native terrain");
             var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
             var fleet=MtrJourneyServer.fleet(simulator,RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow()).keySet();
-            check(fleet.equals(savedFleet),"Metro diagnostic reopen duplicated or replaced native fleet identities");
+            check(fleet.equals(savedFleet),"Air diagnostic reopen duplicated or replaced native fleet identities");
             long gameDelta=p.serverLevel().getGameTime()-savedGameTime,nativeDelta=simulator.getCurrentMillis()-savedNativeClock;
-            check(gameDelta>=0&&nativeDelta>=0&&Math.abs(nativeDelta-50*gameDelta)<=500,"Metro diagnostic simulation advanced while its world was closed");
+            check(gameDelta>=0&&nativeDelta>=0&&Math.abs(nativeDelta-50*gameDelta)<=500,"Air diagnostic simulation advanced while its world was closed");
             reloadEvidence=Map.of("identities",currentIdentities(p),"wallet",PlayerGuildFunds.balance(p),"city_terrain_resampled",false,
                     "native_fleet",fleet.stream().sorted().map(String::valueOf).toList(),"game_tick_delta",gameDelta,"native_millis_delta",nativeDelta);
         });
         transitJourneys.appendReloadVerification();
-        action("finish metro diagnostic proof with normal world shutdown",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
-        waitFor("final native metro diagnostic shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
+        privateAircraftJourneys.appendReloadVerification();
+        action("finish air diagnostic proof with normal world shutdown",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("final native air diagnostic shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
     }
 
     /** Separate natural-coast gate: genuine paid outbound/return rides and the same saved native fleet. */
@@ -611,7 +613,7 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
-        evidence.put("fixture",METRO_DIAGNOSTIC?"metro_boarding_diagnostic":FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
+        evidence.put("fixture",AIR_DIAGNOSTIC?"air_tail_diagnostic":FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());

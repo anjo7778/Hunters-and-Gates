@@ -1,19 +1,19 @@
-name: Phase 4 isolated metro diagnostic
+name: Phase 4 isolated public and private aircraft diagnostic
 
 on:
   workflow_dispatch:
   push:
-    branches: ['diagnostic/phase4-metro-codex']
+    branches: ['diagnostic/phase4-air-tail-codex']
 
 permissions:
   contents: read
 
 concurrency:
-  group: phase4-isolated-metro-${{ github.ref }}
+  group: phase4-isolated-air-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  metro-diagnostic:
+  air-tail-diagnostic:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -34,18 +34,18 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise isolated original metro, both paid legs and native save/reopen
+      - name: Exercise original public flight, reverse charter, private aircraft and native save/reopen
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
       - name: Require isolated diagnostic completion (never full acceptance)
-        run: python -c 'import json,pathlib; p=json.loads(pathlib.Path("addon/build/modern-test-world/modern-evidence/result.json").read_text()); assert p["fixture"]=="metro_boarding_diagnostic" and p["status"]=="passed", p.get("error")'
+        run: python -c 'import json,pathlib; p=json.loads(pathlib.Path("addon/build/modern-test-world/modern-evidence/result.json").read_text()); assert p["fixture"]=="air_tail_diagnostic" and p["status"]=="passed", p.get("error")'
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_modern_smoke.py --collect-only
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: phase4-isolated-metro-diagnostic-${{ github.sha }}
+          name: phase4-isolated-air-diagnostic-${{ github.sha }}
           path: addon/build/modern-test-world/modern-evidence/
           if-no-files-found: warn
           retention-days: 14

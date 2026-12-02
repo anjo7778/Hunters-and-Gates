@@ -1,6 +1,9 @@
 package com.huntersandgates.platform;
 
 import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
+import com.huntersandgates.power.NativeCastCommits;
+import net.solocraft.api.HunterMana;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
@@ -160,6 +163,16 @@ public final class PowerRuntime {
     }
     public static boolean activate(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec))return false;
+        if(SansAdvancedTechniqueRules.DOMINION.equals(id)){
+            if(!(actor instanceof ServerPlayer)||spec.type()!=PowerCatalog.Operator.DOMAIN||HunterMana.isFree(actor))return false;
+            var lease=PowerEngine.lease(actor,id,spec);
+            if(lease==null||!lease.valid(actor)||!canStartTimed(actor,id))return false;
+            return NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(receipt.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&receipt.paidAmount()>0
+                        &&!receipt.borrowed()&&SansAdvancedTechniqueRules.DOMINION.equals(receipt.abilityId())&&lease.valid(actor))
+                    timedWithLease(actor,id,spec,new ArrayList<>(),List.of(),lease);
+            });
+        }
         return switch(spec.type()){
             case TRANSFORMATION -> buff(actor,id,spec);
             case DEBUFF -> debuff(actor,id,spec);
@@ -180,8 +193,17 @@ public final class PowerRuntime {
     private static boolean timed(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,List<DebuffLease> debuffs){
         if(!admitted(actor,id,spec))return false;
         PowerEngine.StepLease lease=PowerEngine.lease(actor,id,spec);if(lease==null)return false;
+        return timedWithLease(actor,id,spec,summons,debuffs,lease);
+    }
+    private static boolean canStartTimed(LivingEntity actor,String id){
+        var states=ACTIVE.getOrDefault(actor,List.of());
+        return states.size()+PowerOperations.activeCount(actor)<4&&activeCount()<512
+                &&states.stream().noneMatch(state->state.id.equals(id));
+    }
+    private static boolean timedWithLease(LivingEntity actor,String id,PowerCatalog.Step spec,List<LivingEntity> summons,
+            List<DebuffLease> debuffs,PowerEngine.StepLease lease){
+        if(!lease.valid(actor)||!canStartTimed(actor,id))return false;
         List<Active> states=ACTIVE.computeIfAbsent(actor,key->new ArrayList<>());
-        if(states.size()+PowerOperations.activeCount(actor)>=4||activeCount()>=512||states.stream().anyMatch(state->state.id.equals(id)))return false;
         int style=switch(spec.type()){case BARRIER->PowerEffectEntity.DOME;case TRANSFORMATION->PowerEffectEntity.FORM;case DOMAIN->spec.text("mode","").equals("shrine")?PowerEffectEntity.SHRINE:PowerEffectEntity.VORTEX;default->PowerEffectEntity.SIGIL;};
         int duration=Math.max(1,Math.min(1200,spec.integer("duration_ticks",100)));
         var effect=spec.type()==PowerCatalog.Operator.DEBUFF?null:PowerEffectEntity.spawn(actor,lease.abilityId(),style,actor.position(),actor.position().add(0,2,0),(float)spec.number("radius",2),duration);
@@ -235,6 +257,8 @@ public final class PowerRuntime {
             if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),Math.max(25,spec.integer("pulse_ticks",20)+5)),lease);
             if(spec.number("damage",3)<=0&&!spec.text("effect","").isBlank()||mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);
             if(mode.equals("judgment"))PowerOperations.applyControl(actor,target,"blue_soul",Math.min(spec.integer("duration_ticks",100),spec.integer("pulse_ticks",20)+5),lease);
+            if(mode.equals("soul_dominion")&&lease.abilityId().equals(SansAdvancedTechniqueRules.DOMINION))
+                PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),spec.integer("pulse_ticks",10)+5),lease);
         }
         PowerEffectEntity.spawn(actor,lease.abilityId(),PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerCombat.aim(actor)),(float)radius,18);
         return hits>0;

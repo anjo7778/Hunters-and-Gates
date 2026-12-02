@@ -1,6 +1,8 @@
 package com.huntersandgates.platform;
 
 import com.huntersandgates.entity.*;
+import com.huntersandgates.families.sans.SansAdvancedTechniqueRules;
+import com.huntersandgates.families.sans.SansReconstruction;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.*;
 import java.util.*;
@@ -33,6 +35,7 @@ public final class PowerOperations {
     private static final StackWalker NATIVE_DAMAGE_CALLER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final Set<String> EXTERNAL_MOTION_CONTROLS=Set.of("root","stasis","soul_lock","suppress","tether","pull","metal_pull","lift","blue_soul","soul_slam","gravity_reverse");
     private static final ResourceLocation BINDING_CONTROL=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");
+    private static final ResourceLocation DOMINION_CONTROL=ResourceLocation.fromNamespaceAndPath("huntersgates","sans_dominion_control");
     private record Echo(PowerCatalog.Ability ability,long until,PowerEngine.StepLease lease) {}
     private static final class Control {
         final LivingEntity owner;final String mode;final long until;final ServerLevel level;final Vec3 anchor;final boolean noAi;final PowerEngine.StepLease lease;
@@ -40,7 +43,7 @@ public final class PowerOperations {
         Control(LivingEntity owner,LivingEntity target,String mode,int ticks,PowerEngine.StepLease lease){
             this.owner=owner;this.mode=mode;this.level=(ServerLevel)owner.level();this.until=level.getGameTime()+ticks;this.anchor=target.position();
             this.noAi=target instanceof Mob mob&&mob.isNoAi();this.lease=lease;
-            marker=Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(mode)?PowerEffectEntity.soulState(owner,target,lease.abilityId(),mode,ticks):null;
+            marker=Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma","soul_dominion").contains(mode)?PowerEffectEntity.soulState(owner,target,lease.abilityId(),mode,ticks):null;
         }
     }
     private static final class State {
@@ -172,7 +175,13 @@ public final class PowerOperations {
         double range=spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK?spec.number("radius",5):spec.number("range",16);
         if(!supported||ticks>spec.integer("duration_ticks",100)||owner.distanceToSqr(target)>range*range||!PowerCombat.hasLoadedLineOfSight(owner,target))return;
         var storage=mode.equals("karma")?RETRIBUTIONS:CONTROLS;
-        var previous=storage.get(target);if(previous!=null)restore(target,previous);
+        var previous=storage.get(target);
+        if(mode.equals("soul_dominion")){
+            if(!SansAdvancedTechniqueRules.DOMINION.equals(lease.abilityId())||spec.type()!=PowerCatalog.Operator.DOMAIN
+                    ||SansAdvancedTechniqueRules.slow(dominionResistance(target))<=0
+                    ||previous!=null&&valid(target,previous)&&previous.lease!=lease)return;
+        }
+        if(previous!=null)restore(target,previous);
         var control=new Control(owner,target,mode,Math.min(200,ticks),lease);
         storage.put(target,control);
         com.huntersandgates.progression.PowerMasteryEvents.control(owner,target,lease.abilityId(),previous==null||!valid(target,previous)||!previous.mode.equals(mode));
@@ -182,6 +191,18 @@ public final class PowerOperations {
         if(Set.of("root","stasis","tether","soul_lock").contains(mode)&&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)!=null){
             var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);var key=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");speed.removeModifier(key);speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(key,-1,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
+        if(mode.equals("soul_dominion")){
+            var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+            if(speed!=null){
+                speed.removeModifier(DOMINION_CONTROL);
+                speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(DOMINION_CONTROL,
+                        -SansAdvancedTechniqueRules.slow(dominionResistance(target)),net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            }
+        }
+    }
+    private static double dominionResistance(LivingEntity target){
+        var attribute=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        return attribute==null?0:attribute.getValue();
     }
     private static boolean metal(LivingEntity target){
         for(ItemStack stack:target.getAllSlots()){
@@ -191,6 +212,7 @@ public final class PowerOperations {
         return target.getType()==EntityType.IRON_GOLEM;
     }
     private static boolean heal(LivingEntity actor,PowerCatalog.Step spec,PowerEngine.StepLease lease){
+        if(SansAdvancedTechniqueRules.RECONSTRUCTION.equals(lease.abilityId()))return SansReconstruction.request(actor,lease);
         // This player-only heal is a paid percentage of real max health, not a
         // fixed eight-point legacy heal. Only the canonical committed cast may heal.
         if("sans_soul_restoration".equals(lease.abilityId())){
@@ -371,6 +393,8 @@ public final class PowerOperations {
     }
     private static boolean valid(LivingEntity target,Control control){
         return target.level()==control.level&&target.isAlive()&&control.lease.valid(control.owner)&&NativeHunterAccess.isValidTarget(control.owner,target)&&control.level.getGameTime()<control.until
+                &&(!control.mode.equals("soul_dominion")||SansAdvancedTechniqueRules.slow(dominionResistance(target))>0
+                    &&PowerCombat.hasLoadedLineOfSight(control.owner,target))
                 &&(control.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(control.owner)<=Math.pow(control.lease.step().number("radius",5),2));
     }
     public static boolean controlled(LivingEntity target,String mode){var c=(mode.equals("karma")?RETRIBUTIONS:CONTROLS).get(target);return c!=null&&c.mode.equals(mode)&&valid(target,c);}
@@ -382,7 +406,8 @@ public final class PowerOperations {
         if(control.marker!=null)control.marker.discard();
         if(control.mode.equals("karma"))return;
         if(target instanceof Mob mob&&Set.of("stasis","confuse","interrupt").contains(control.mode)){mob.setNoAi(control.noAi);mob.getPersistentData().remove("huntersgates_controlled_no_ai");mob.getPersistentData().remove("huntersgates_original_no_ai");}
-        var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);if(speed!=null)speed.removeModifier(ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control"));
+        var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if(speed!=null)speed.removeModifier(control.mode.equals("soul_dominion")?DOMINION_CONTROL:BINDING_CONTROL);
     }
     @SubscribeEvent public static void joined(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event){
         if(!event.getLevel().isClientSide&&event.loadedFromDisk()&&event.getEntity() instanceof Mob mob&&mob.getPersistentData().getBoolean("huntersgates_controlled_no_ai")){
@@ -398,6 +423,13 @@ public final class PowerOperations {
             if(c.mode.equals("lift")){target.setDeltaMovement(0,target.getY()<c.anchor.y+1.8?.1:0,0);target.fallDistance=0;target.hurtMarked=true;}
             if(c.mode.equals("blue_soul")||c.mode.equals("soul_slam")){
                 Vec3 motion=target.getDeltaMovement();target.setDeltaMovement(motion.x*.98,Math.max(-1.1,Math.min(.25,motion.y)-.12),motion.z*.98);target.hurtMarked=true;
+            }
+            if(c.mode.equals("soul_dominion")){
+                Vec3 motion=target.getDeltaMovement();
+                if(motion.y>0){
+                    target.setDeltaMovement(motion.x,SansAdvancedTechniqueRules.vertical(motion.y,dominionResistance(target)),motion.z);
+                    target.hurtMarked=true;
+                }
             }
             if(c.mode.equals("gravity_reverse")){
                 double rise=target.getY()-c.anchor.y;

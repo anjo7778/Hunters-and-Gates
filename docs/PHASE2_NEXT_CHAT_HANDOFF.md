@@ -16,6 +16,41 @@ The user has authorized implementation, verification, merge, publication and
 Test Studio activation. Read `docs/RELEASING.md` before promotion. Existing
 authorization does not make an unverified candidate a completed release.
 
+Eye blinking remains optional under the user's existing acceptance. It is not
+a Phase 2 completion or publication blocker.
+
+## Current corrected source and local gates
+
+The corrected implementation is
+`e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d`, tree
+`5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745`. Its full build and client-test
+compilation passed with **347 Java tests**; the complete **302-test Python
+suite** also passed. The clean corrected checkout then passed **440 full
+native GameTests** and **288 native tests without optional Hunter Society**.
+Both native processes have persisted exit code **0**, zero failures or skipped
+cases, complete saved dimensions and normal shutdown. The collector's native
+society/family coverage checks passed. Read the
+[corrected local receipt and original reports](evidence/phase2/local-e00aa1e/README.md).
+
+At **19:52 UTC on December 2**, all six jobs in each corrected-source
+[push powers run 46956167716](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956167716)
+and [PR powers run 46956181459](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956181459)
+were queued. Their client jobs are `143731200949` and `143731217236`,
+respectively. PR merge checkout `933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`
+has the identical source tree. Query fresh exact-source status before
+continuing; these observations are not current rendered results. At the
+**19:54:28 UTC** follow-up, push city-disabled job `143731200969` was running;
+the other five push jobs and all six PR jobs were still queued.
+
+[Compatibility run 46956181451](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956181451),
+job `143731006991`, succeeded for the selected published **0.5.0-alpha.5** pack.
+The downloaded original report passed all five compatibility stages; its
+server log identifies the loaded alpha.5 addon and normal tick/save/shutdown.
+Its addon hash matches the selected pack lock, and client gameplay was not tested.
+Keep that boundary separate from development Phase 2 publication, installation
+and activation acceptance. This checkpoint contains no accepted corrected
+client captures, current city-render acceptance or private-model render.
+
 ## Verified source before this continuation
 
 The starting head was `e144dcb72121b14441acb6cdfe679b14264391a1`, tree
@@ -51,10 +86,10 @@ Actions status and the development checkpoint before deciding what to rerun.
 
 ## Tested implementation and local verification
 
-The combined implementation tested in this checkpoint is
+The earlier combined implementation tested before the controls correction is
 `157e0c2c566b0ee88dc69f3dda47adcf1ecad189`, tree
-`d463dea528490c71141900ca2d1d5970485f6f6e`. Controls corrections are being made
-after this source; read the latest branch head before continuing. Evidence-only
+`d463dea528490c71141900ca2d1d5970485f6f6e`. The controls corrections above were
+made after this source; read the latest branch head before continuing. Evidence-only
 commits do not change the implementation, and this result does not certify
 later corrective code. The branch development version is
 `0.5.0-phase2-dev.2`; the managed release remains alpha.5.
@@ -88,15 +123,17 @@ before treating any automated success as visual acceptance.
 **Controls are rejected and must not be accepted from this old evidence.**
 The actual wide, compact and paginated captures show blurred titles,
 explanations and proposal descriptions while native widget labels remain
-crisp. Rendering order/flush and the double-blur defect are being corrected.
+crisp. The subsequent corrected source addresses rendering order and the
+double-blur defect.
 The original native receipt also proposes moving ParCool Fast Run from left
 Control to End because of Enable Parcool on Ctrl+P, breaking the deliberate
 Sprint/FastRun carrier relationship. The planner correction must preserve that
 running pair and review the Enable Parcool primary-key overlap with native
 Social Interactions, while retaining unrelated modifier-conflict detection.
 The passing native Apply/Undo, persistence, stale-preview and restoration
-assertions did not catch these two defects. New corrective-source native
-receipts and readable captures are required; no post-fix result is recorded.
+assertions did not catch these two defects. New corrective-source combined
+client receipts and readable captures are required; no post-fix rendered
+result is recorded here.
 
 **The four render-budget captures were visually cleared for their recorded
 synthetic cases.** Native receipts show the bounded fallback, **30 subsequent
@@ -131,12 +168,13 @@ three controls captures and the compact Appearance panel. They reject all
 three original blurred `157e0c2` controls images; synthetic verifier fixtures
 are never counted as game evidence.
 
-The corrected source passed a full build and client-test compilation with
-**347 Java tests** and the complete **302-test Python suite**, with no failures
-or skipped Java cases. These are local code/verifier results. The corrective
-source still needs its own combined native client run, original screenshot
-review and remaining hosted gates. No post-fix native success is inferred
-from the historical `157e0c2` evidence.
+Corrected source `e00aa1e` passed the local build, **347 Java tests**, the complete
+**302-test Python suite**, and fresh **440/288 full/optional native-server gates**
+with both process exits retained. Those results are recorded in the
+[source-bound local checkpoint](evidence/phase2/local-e00aa1e/checkpoint.json).
+Its combined native client run, original screenshot review and remaining hosted
+gates are still pending here. No corrected rendered success is inferred from
+either these headless server results or historical `157e0c2` evidence.
 
 ## Private profile and local-render limitation
 

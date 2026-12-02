@@ -8,6 +8,13 @@ For the current continuation and remaining gates, read
 records below retain their original source identities; later definitions are
 not automatically passing results.
 
+Current corrected implementation: `e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d`.
+The [source-bound local checkpoint](evidence/phase2/local-e00aa1e/README.md)
+records 347 Java tests, 302 Python tests, client-test compilation and fresh
+440/288 full/optional native-server passes with both process exits retained.
+Corrected rendered captures and visual acceptance remain pending. Eye blinking
+is optional under the user's existing acceptance, not a completion blocker.
+
 ## Implemented in this candidate
 
 - Local singleplayer HD UV PNG selection (64–8192, power of two) and exact slim/classic model choice.
@@ -30,7 +37,7 @@ Parkour investigation: CurseForge ParCool 3.4.3.3 NeoForge file 7760593 (project
 
 ## Still required before marking complete
 
-- Verify the implemented corrections to the rejected `157e0c2` controls results: blurred descriptive text and the Fast Run left-Control-to-End proposal caused by Enable Parcool's Ctrl+P carrier. The corrected source passes 347 Java tests, client-test compilation and 302 Python tests. Run its exact source in the combined native client with strengthened proposal and actual-pixel readability checks, including the Appearance panel. The `157e0c2` automated pass does not establish either fix.
+- Verify the implemented corrections to the rejected `157e0c2` controls results: blurred descriptive text and the Fast Run left-Control-to-End proposal caused by Enable Parcool's Ctrl+P carrier. Corrected source `e00aa1e` passes 347 Java tests, client-test compilation, 302 Python tests and fresh 440/288 full/optional native-server gates. Run its exact source in the combined native client with strengthened proposal and actual-pixel readability checks, including the Appearance panel. The `157e0c2` automated pass does not establish either fix.
 - Review fresh readable controls captures at both tested GUI scales and later pages, preserve the shared Sprint/FastRun binding and personal edits, and recheck native Apply/Undo persistence. The four `157e0c2` dense-mask fallback/recovery captures were cleared for their synthetic scope; preserve that behavior in the corrected source.
 - Run the original private Classic/Cinematic model in a display-capable local runtime and inspect its chest/body, armor, first-person arms, clothing edges and animated poses. The weighted native renderer and recovered Studio formulas are implemented; synthetic native evidence does not certify the private artwork.
 - Complete physical keyboard/mouse and subjective first-/third-person camera/combat acceptance, including stairs, low ceilings, tight corridors, obstacles, weapon transitions and casting. Preserve the distinction from automated native-widget and KeyMapping tests.

@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "kind": "verified-corrected-source-local-unit-and-native-checkpoint",
+  "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "development_version": "0.5.0-phase2-dev.2",
+  "active_managed_release": "0.5.0-alpha.5",
+  "worktree_clean_before_native_runs": true,
+  "worktree_clean_after_native_runs": true,
+  "runtime": {
+    "java": "21.0.13.1+2",
+    "gradle": "9.2.1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "fullPackRuntime": true,
+    "active_processors": 2
+  },
+  "gradle_arguments": [
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "-Dorg.gradle.jvmargs=-Xmx2G",
+    "-PfullPackRuntime=true"
+  ],
+  "build": {
+    "status": "passed",
+    "client_test_compilation": "passed",
+    "java_tests": {
+      "status": "pass",
+      "tests": 347,
+      "failed": 0,
+      "skipped": 0
+    },
+    "test_count_provenance": "Original current-source unit XMLs were collected by the native result collector; tests were not repeated for this documentation.",
+    "original_local_log": {
+      "sha256": "d20f685d9b6292509caa99b516934762c2d116eb1eb1929f1b41e4ff886368f1",
+      "bytes": 2338,
+      "committed": false
+    }
+  },
+  "python": {
+    "status": "passed",
+    "tests": 302,
+    "failures": 0,
+    "result": "Ran 302 tests in 72.782s; OK",
+    "original_local_log": {
+      "sha256": "61310595c78b48740184d16c9cc71f349dff92f1db4ae90e3c931ca1ab34cdeb",
+      "bytes": 51960,
+      "committed": false
+    }
+  },
+  "native_runs": {
+    "full": {
+      "status": "passed",
+      "process_exit_code": 0,
+      "process_exit_code_provenance": "actual subprocess return code persisted in the original local process receipt",
+      "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+      "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+      "started_at_utc": "2026-12-02T19:50:46.698115+00:00",
+      "finished_at_utc": "2026-12-02T19:51:47.593031+00:00",
+      "gradle_arguments": [
+        "runGameTestServer"
+      ],
+      "counts": {
+        "tests": 440,
+        "failed": 0,
+        "skipped": 0
+      },
+      "suite_metadata": [
+        {
+          "time": "39.374",
+          "timestamp": "2026-12-02T19:51:06.783847796Z"
+        }
+      ],
+      "completion_lines": [
+        "[14:51:46] [Server thread/INFO] [minecraft/GameTestServer]: ========= 440 GAME TESTS COMPLETE IN 30.90 s ======================",
+        "[14:51:46] [Server thread/INFO] [minecraft/GameTestServer]: All 440 required tests passed :)",
+        "[14:51:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+        "[14:51:47] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down",
+        "BUILD SUCCESSFUL in 1m"
+      ],
+      "test_report": {
+        "file": "full-gametest-results.xml",
+        "sha256": "9b234bbddbbf96e3498e50af800302af0b87a20576f804c9589822f95c4b4795",
+        "bytes": 48953
+      },
+      "original_local_process_receipt": {
+        "sha256": "cd15465d5aedab0ffa093e2d82392b579bb062a957ef1ed0a6693203b8e6184c",
+        "bytes": 564,
+        "committed": false
+      },
+      "original_local_gradle_log": {
+        "sha256": "c2756eb1e1ff2e02ab27c27f83e18f16e7ab0bc36a8cdbbcb625b9dfcae878e5",
+        "bytes": 217459,
+        "committed": false
+      },
+      "original_local_native_log": {
+        "sha256": "ec84a69ee054ebe83023475d901a54aead4005ceb5c5677014f04e10c2187b06",
+        "bytes": 237677,
+        "committed": false
+      }
+    },
+    "without_optional_society": {
+      "status": "passed",
+      "process_exit_code": 0,
+      "process_exit_code_provenance": "actual subprocess return code persisted in the original local process receipt",
+      "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+      "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+      "started_at_utc": "2026-12-02T19:51:56.906695+00:00",
+      "finished_at_utc": "2026-12-02T19:52:36.772163+00:00",
+      "gradle_arguments": [
+        "-PwithoutSociety=true",
+        "runGameTestServer"
+      ],
+      "counts": {
+        "tests": 288,
+        "failed": 0,
+        "skipped": 0
+      },
+      "suite_metadata": [
+        {
+          "time": "20.31",
+          "timestamp": "2026-12-02T19:52:14.440973450Z"
+        }
+      ],
+      "completion_lines": [
+        "[14:52:34] [Server thread/INFO] [minecraft/GameTestServer]: ========= 288 GAME TESTS COMPLETE IN 11.98 s ======================",
+        "[14:52:34] [Server thread/INFO] [minecraft/GameTestServer]: All 288 required tests passed :)",
+        "[14:52:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+        "[14:52:35] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down",
+        "BUILD SUCCESSFUL in 39s"
+      ],
+      "test_report": {
+        "file": "optional-gametest-results.xml",
+        "sha256": "0904a4addb5e7c6d05a929549f2a3e1167618d484057c2c588e0f3518d0262eb",
+        "bytes": 30713
+      },
+      "original_local_process_receipt": {
+        "sha256": "7e47a8780ec921d8b7cad471f2f7c90dd227eb68e045e71e31415df144e61b29",
+        "bytes": 593,
+        "committed": false
+      },
+      "original_local_gradle_log": {
+        "sha256": "e3ffe97a395777d61c480871cd6e84979c1f3fcfdb6381993df8cef4012708c1",
+        "bytes": 103091,
+        "committed": false
+      },
+      "original_local_native_log": {
+        "sha256": "a8d7fd866835d954bd43c6190fdaaf8213d1623ed03c0db6b129b2113ffb3758",
+        "bytes": 114254,
+        "committed": false
+      }
+    }
+  },
+  "society_coverage": "pass",
+  "family_coverage": "pass",
+  "reports": {
+    "full-gametest-results.xml": {
+      "sha256": "9b234bbddbbf96e3498e50af800302af0b87a20576f804c9589822f95c4b4795",
+      "bytes": 48953
+    },
+    "optional-gametest-results.xml": {
+      "sha256": "0904a4addb5e7c6d05a929549f2a3e1167618d484057c2c588e0f3518d0262eb",
+      "bytes": 30713
+    },
+    "full-family-evidence.json": {
+      "sha256": "6edfd09797aa0fcaebff8d5d2a49b51a78d92fc6a408a96e319c87ef719e6625",
+      "bytes": 18200
+    },
+    "optional-family-evidence.json": {
+      "sha256": "4b4bc3ca89c7bbc2173808906be7a8977d68bcb0674c81911d0359d2bb99ca58",
+      "bytes": 18292
+    },
+    "collected-result.json": {
+      "sha256": "9cb300223421ebec519cc7109c87f3cf0702be9c96dea10645b9b1d8b3bf28c4",
+      "bytes": 12089
+    },
+    "population-benchmark.json": {
+      "sha256": "79e964e4a393caf17b531baf666d10b6e2ee56cd9171e33e481097f10f3ae154",
+      "bytes": 1402
+    }
+  },
+  "original_local_native_receipt": {
+    "sha256": "be249b64ab7a344a64117f22b72358653d0f3f4b3a8cd69d71aa858c89dd9188",
+    "bytes": 7463,
+    "committed": false,
+    "retention_note": "This compact checkpoint retains source, process outcomes, commands, timestamps and file hashes without machine-specific absolute paths."
+  },
+  "hosted_observation": {
+    "observed_at_utc": "2026-12-02T19:52:00Z",
+    "observation_precision": "minute",
+    "push_powers_run": 46956167716,
+    "push_client_job": 143731200949,
+    "push_build_job": 143731200505,
+    "pr_powers_run": 46956181459,
+    "pr_client_job": 143731217236,
+    "pr_build_job": 143731216044,
+    "pr_merge_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "pr_merge_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+    "pr_merge_parents": [
+      "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+      "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d"
+    ],
+    "status": "all six jobs in each powers run were queued at the recorded observation; query fresh status before continuation"
+  },
+  "published_pack_compatibility": {
+    "run": 46956181451,
+    "job": 143731006991,
+    "status": "success",
+    "active_managed_release": "0.5.0-alpha.5",
+    "scope": "Currently selected published pack only; not development Phase 2 publication or activation acceptance.",
+    "checkout_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "checkout_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+    "artifact_id": 15646382174,
+    "artifact_bytes": 105955,
+    "artifact_sha256": "48a096d091c2dd1b34e800a97b9e9507dd0cd80aa4e54a78fe28ba3098bbd3b7",
+    "result_sha256": "05ff56d8a746de090fc057957621652794edb365e04b1ec319655841f29cc678",
+    "native_log_sha256": "0ef65ab200d05817a5bbf0d0608dce8708012c4543986e9697d2e11fac98571a",
+    "addon_sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+    "stages": {
+      "manifest": "pass",
+      "mod_downloads": "pass",
+      "loader_install": "pass",
+      "startup": "pass",
+      "tick_save_shutdown": "pass"
+    },
+    "client_gameplay": "not_tested",
+    "verification": "Original report and server lifecycle log independently inspected; loaded addon was 0.5.0-alpha.5 and its hash matches the selected pack lock."
+  },
+  "corrected_rendered_client_accepted": false,
+  "corrected_controls_visuals_accepted": false,
+  "corrected_render_budget_rendered_accepted": false,
+  "current_city_rendered_accepted": false,
+  "private_profile_rendered": false,
+  "physical_input_acceptance": false,
+  "blinking": "optional; not a completion blocker under the existing user acceptance",
+  "scope": "Actual local build, Python and headless native server gates at the corrected source. Combined hosted client captures, visual review, remaining hosted gates and private model acceptance remain separate. No merge, publication or managed-pack activation is established by this checkpoint.",
+  "hosted_followup_observation": {
+    "observed_at_utc": "2026-12-02T19:54:28Z",
+    "push_powers_run": 46956167716,
+    "push_city_disabled_job": 143731200969,
+    "push_city_disabled_status": "in_progress",
+    "remaining_five_push_jobs": "queued",
+    "pr_powers_run": 46956181459,
+    "all_six_pr_jobs": "queued",
+    "corrected_client_result": "pending; no original artifact accepted by this checkpoint"
+  }
+}

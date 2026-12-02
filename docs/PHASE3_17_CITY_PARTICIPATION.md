@@ -68,3 +68,50 @@ The Phase 4 modern journeys/absent-Society upstream acceptance failures
 remain. Full combined compilation, native live behavior, rendered UI and
 release verification are mandatory. No main merge, release/version change
 or managed pack activation.
+
+## Direct emergency evacuation contribution
+
+The optional city objectives now include CIVILIAN_RESCUE. A player accepts
+an actual archived city emergency during its evacuation stage. At the
+incident scene, the existing native dispatcher can book one real affected
+living, nearby, visible civilian through its ordinary emergency travel
+method. The player must be within eight blocks of the civilian and within
+64 blocks of the scene. A civilian already traveling, sheltered, assigned
+to another active incident, or lacking a safe commissioned public destination
+is excluded. Injured evacuees go to the existing assigned hospital, others
+to the existing assigned shelter. No second ticket, teleport, new transport
+scheduler, forced route or player fee is introduced.
+
+The private dispatch record binds the accepting player, civilian identity,
+exact native ticket and a deterministic identity for its assigned
+destination. Booking alone is not completion. Confirm arrival requires the
+same native ticket's ARRIVED status, exact emergency purpose and civilian,
+the original civilian's current recorded location, no pending trip,
+a living original loaded body at that ready public facility and the player
+physically nearby with line of sight. This is player-initiated evacuation
+with in-person safe-arrival confirmation, not a claim of continuous physical
+escort, player carrying, or rescuing every resident. Native offscreen
+travel rules are not changed. If the civilian moves away or the retained
+ticket expires/cancels, confirmation is no longer possible; the player can
+abandon tracking. Abandonment never cancels an existing emergency journey.
+Only the original accepting player can confirm their dispatch. No extra
+XP, payment, loot, civic rescue achievement or native clearance is created.
+
+Society News supplies the available rescue, Dispatch evacuee, Confirm
+arrival and Abandon objective actions. The same authenticated command
+endpoint accepts civilian_rescue. The shared journal includes DISPATCHED
+status and allows abandoning a retained record even if its incident is no
+longer accessible.
+
+Added CityRescueSmoke to independent history rules: no pre-acceptance or
+pre-dispatch completion, exact ticket/civilian/destination binding, wrong
+actor rejection, private dispatch across codec reload, replay and
+abandonment. Added a native city fixture that books through the real
+emergency transport owner, refuses arrival at the source, checks the
+native arrival predicate at the explicit disposable destination position,
+and verifies the city owner's shelter state and in-person confirmation.
+The fixture explicitly relocates its test body to exercise the arrival
+predicate; it does not prove a traversed walking route. All new tests
+are authored, not yet verified. Actual native routing, rendered
+interaction, world save/reopen and combined branch acceptance remain
+required. No published version, pack pin or main merge.

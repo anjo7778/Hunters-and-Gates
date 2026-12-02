@@ -151,7 +151,9 @@ public final class CountryServer {
         CountrySavedData saved = data(actor.getServer());
         Result failure = check(actor, expectedRevision, true, saved); if (failure != null) return failure;
         try {
-            if (saved.state().diplomacy(first, second, relation)) saved.setDirty();
+            long cycle = ModList.get().isLoaded("hunter_society")
+                    ? NativeSocietyCountryBridge.committedCycle(actor.getServer()) : -1;
+            if (saved.state().diplomacy(first, second, relation, cycle)) saved.setDirty();
             return new Result("applied", "Diplomatic policy updated.", snapshot(actor));
         } catch (IllegalArgumentException | IllegalStateException invalid) { return new Result("invalid", invalid.getMessage(), snapshot(actor)); }
     }

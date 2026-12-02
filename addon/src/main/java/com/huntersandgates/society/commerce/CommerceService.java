@@ -100,7 +100,7 @@ public final class CommerceService {
         if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("Only the seller can cancel this auction.");
         if (lot.status != LotStatus.AUCTION) return fail("This auction is already closed.");
         if (lot.bidder != null) return fail("An auction with a funded bid must finish normally.");
-        lot.status = LotStatus.STORED; lot.endsCycle = data.getSimulationCycle(); state.changed(); data.setDirty();
+        lot.status = LotStatus.STORED; lot.endsCycle = data.getSimulationCycle();lot.markAvailable(lot.endsCycle); state.changed(); data.setDirty();
         return ok("Auction cancelled. Claim your item from the warehouse.", lot.id);
     }
 
@@ -551,6 +551,7 @@ public final class CommerceService {
             return fail("The private sale does not meet its reserve or payment capacity.");
         if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
         payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);lot.lastActionCycle=-1;
+        lot.markAvailable(data.getSimulationCycle());
         lot.stockCountry=buyerCountry;
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
@@ -596,11 +597,17 @@ public final class CommerceService {
                 state.changed();
             }
         }
-        // Delivery is idempotent and stays pending when an account or registry is unavailable.
-        int paid = 0;
+        // Player proceeds have an explicit collection path; they must not exhaust the
+        // bounded NPC/guild delivery budget. Rotate unavailable non-player accounts
+        // behind other pending deliveries so a missing owner cannot starve the queue.
+        int attempted = 0;
         for (Payment payment : List.copyOf(state.payments.values())) {
-            if (paid++ >= limit) break;
-            if (payment.owner.kind() != Kind.PLAYER && deliver(server, data, payment)) { state.payments.remove(payment.id); state.changed(); }
+            if(payment.owner.kind()==Kind.PLAYER)continue;
+            if(attempted++>=limit)break;
+            if(deliver(server,data,payment)){state.payments.remove(payment.id);state.changed();}
+            else {
+                state.payments.remove(payment.id);state.payments.put(payment.id,payment);state.changed();
+            }
         }
         if (state.changes() != before) data.setDirty();
     }
@@ -782,7 +789,7 @@ public final class CommerceService {
             lot.bidder = null; lot.bid = 0;
             RegionalFreightService.receive(server, lot, lot.regionalBid, cycle);
         } else {
-            lot.status = LotStatus.STORED; lot.lastActionCycle = -1;
+            lot.status = LotStatus.STORED; lot.lastActionCycle = -1;lot.markAvailable(cycle);
         }
         state.changed(); data.setDirty();
     }
@@ -848,7 +855,10 @@ public final class CommerceService {
                 lot.equipped = true; hunter.addCareerEvent("Equipped owned equipment: " + trim(lot.title, 80)); return;
             }
         }
-        if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
+        // An existing funded upgrade relies on its current ordinary iron reserve
+        // until successful delivery or cancellation, including when new bookings pause.
+        if(!lot.equipped&&neededPendingArmorUpgrade(state,lot,item))return;
+        if (!lot.equipped && canWork(server, hunter) && CommerceRules.mayRelist(cycle,lot.availableSinceCycle) && cycle <= Long.MAX_VALUE - 3) {
             long reserve = market.quote(lot.owner, item, nativeValue(item, data));
             lot.stockCountry = RegionalFreightService.residence(server, lot.owner);
             startAuction(lot, reserve, 3, cycle); state.changed();
@@ -954,6 +964,17 @@ public final class CommerceService {
     }
 
     private static boolean armorMaterial(ItemStack item){return armorMaterialTier(item)!=null;}
+
+    private static boolean neededPendingArmorUpgrade(CommerceState state,Lot lot,ItemStack item){
+        var piece=knownArmor(item);
+        if(piece==null||!ordinaryArmorStock(item)||!piece.id.equals(BuiltInRegistries.ITEM.getKey(item.getItem()).toString()))return false;
+        for(var order:state.orders.values()){
+            if(order.status!=OrderStatus.WORKING||!order.customer.equals(lot.owner)||order.npcArmor==null)continue;
+            var armor=order.npcArmor;var spec=armor.plan().spec();
+            if(spec.tier()==NpcArmorRules.Tier.DIAMOND&&spec.piece()==piece&&lot.stockCountry==armor.country())return true;
+        }
+        return false;
+    }
 
     private static ItemStack armorSample(NpcArmorRules.Tier tier){
         return new ItemStack(tier==NpcArmorRules.Tier.IRON?net.minecraft.world.item.Items.IRON_INGOT:net.minecraft.world.item.Items.DIAMOND);

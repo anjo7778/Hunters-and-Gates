@@ -2,6 +2,8 @@ package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.client.PowerConstructRenderer;
+import com.huntersandgates.client.HistoryArchiveScreen;
+import com.huntersandgates.history.HistoryArchiveView;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
@@ -653,6 +655,10 @@ public final class RenderedClientSmoke {
         action("exceptional monster native model rendered",MonsterClientProbe::observeExceptionalGallery);
         serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
         if (ModList.get().isLoaded("hunter_society")) {
+            serverAction("ordinary world history remains absent", NativeHistoryClientProbe::absent);
+            serverAction("owner enables history through the real command", NativeHistoryClientProbe::enable);
+            serverAction("publish disposable history UI reports through native civic ledger", NativeHistoryClientProbe::publish);
+            serverAwait("native history archives publications and excludes private records", NativeHistoryClientProbe::ready);
             serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
             openSocietyPlan("monster response"); societyPage(SocietyView.Page.ASSOCIATION);
             action("show actual native monster response card",() -> scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
@@ -660,7 +666,11 @@ public final class RenderedClientSmoke {
             screenCapture("society_monster_response");
             action("native monster response card rendered",NativeSocietyMonsterClientProbe::shown);
             action("close monster response page",() -> mc.setScreen(null));
+            serverAwait("actual native incident offers eligible scout objective", NativeHistoryClientProbe::scoutReady);
+            serverAction("accept exact native incident reconnaissance", NativeHistoryClientProbe::acceptScout);
+            serverAction("survey the real living escaped monster", NativeHistoryClientProbe::surveyScout);
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
+            historyArchivePlan();
         }
         serverAction("prepare production monster owner command and persistence fixture",MonsterClientProbe::preparePersistence);
         if (ModList.get().isLoaded("hunter_society"))
@@ -741,7 +751,16 @@ public final class RenderedClientSmoke {
             action("restore client chat size after gate capture", NativeGateRightsClientProbe::restoreClientStatus);
             serverAction("clean gate command fixture without changing native ownership", NativeGateRightsClientProbe::cleanup);
         }
-        if (ModList.get().isLoaded("hunter_society")) societyReconnectPlan();
+        if (ModList.get().isLoaded("hunter_society")) {
+            societyReconnectPlan();
+            serverAction("history publications and private objective survive actual world reopen", NativeHistoryClientProbe::rejoined);
+            serverAction("open retained archive after rejoin through real command", NativeHistoryClientProbe::open);
+            waitFor("rejoined client receives retained public archive", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                    !archive.pending() && archive.snapshot().status() == HistoryArchiveView.Status.READY &&
+                    archive.snapshot().total() >= NativeHistoryClientProbe.publicFloor());
+            screenCapture("history_archive_rejoined");
+            action("close rejoined archive", () -> clickWidget("Close"));
+        }
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
         action("render evidence complete", () -> {
@@ -916,6 +935,39 @@ public final class RenderedClientSmoke {
         serverAction("stale society packet preserves current policy", NativeSocietyServicesClientProbe::staleRejected);
         screenCapture("society_conflict");
         action("close society UI after verification", () -> mc.setScreen(null));
+    }
+
+    private void historyArchivePlan() {
+        var first = new HistoryArchiveView.View[1];
+        openSocietyPlan("world history");
+        societyPage(SocietyView.Page.NEWS);
+        action("show World History action in News", () -> scrollSocietyRow("world-history"));
+        waitTicks("settle visible archive entry", 3);
+        action("open public history through authenticated News widget", () -> clickSocietyRowAction("world-history","Open archive"));
+        waitFor("connected client receives populated public archive", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                !archive.pending() && archive.snapshot().status() == HistoryArchiveView.Status.READY &&
+                archive.snapshot().total() >= NativeHistoryClientProbe.publicFloor() &&
+                archive.snapshot().page() == 0 && archive.snapshot().rows().size() == 8);
+        action("freeze first archive page ceiling", () -> first[0] = ((HistoryArchiveScreen)mc.screen).snapshot());
+        screenCapture("history_archive_first");
+        waitTicks("respect archive request budget", 20);
+        action("request next public archive page", () -> clickWidget("Next"));
+        waitFor("second page retains frozen public prefix", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                !archive.pending() && archive.snapshot().page() == 1 &&
+                archive.snapshot().total() == first[0].total() && archive.snapshot().ceiling() == first[0].ceiling());
+        screenCapture("history_archive_second");
+        waitTicks("respect archive filter request budget", 20);
+        action("choose Hunter history filter", () -> clickWidget("All records >"));
+        waitFor("filtered page uses same public prefix", () -> mc.screen instanceof HistoryArchiveScreen archive &&
+                !archive.pending() && archive.snapshot().filter() == HistoryArchiveView.Filter.HUNTERS &&
+                archive.snapshot().page() == 0 && archive.snapshot().ceiling() == first[0].ceiling() &&
+                archive.snapshot().total() >= 18 && archive.snapshot().rows().stream().allMatch(
+                        row -> row.group() == HistoryArchiveView.Group.HUNTERS));
+        screenCapture("history_archive_hunters");
+        action("close archive to its calling News page", () -> clickWidget("Close"));
+        waitFor("calling News page receives its acknowledged action reply", () -> societyReady(SocietyView.Page.NEWS)
+                && societyScreen().snapshot().status().equals("applied"));
+        action("return to world after history verification", () -> mc.setScreen(null));
     }
 
     private void societyReconnectPlan() {
@@ -1995,7 +2047,7 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof HistoryArchiveScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2190,6 +2242,17 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                    } else if (mc.screen instanceof HistoryArchiveScreen archive) {
+                        var view = archive.snapshot();
+                        capture.put("screen", "huntersgates_history");
+                        capture.put("page", view.page());
+                        capture.put("filter", view.filter().name());
+                        capture.put("status", view.status().name());
+                        capture.put("total", view.total());
+                        capture.put("ceiling", view.ceiling());
+                        capture.put("rows", view.rows().size());
+                        capture.put("gui_width", archive.width);
+                        capture.put("gui_height", archive.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");
@@ -2366,7 +2429,10 @@ public final class RenderedClientSmoke {
             evidence.put("countries", countryEvidence);
             evidence.put("monster_society",MonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
-            if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) {
+                evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+                evidence.put("world_history", NativeHistoryClientProbe.evidence());
+            }
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {

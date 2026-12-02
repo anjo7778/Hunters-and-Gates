@@ -469,6 +469,18 @@ public final class SocietyPortal {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
                     "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
+            var regional = com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(
+                    viewer.getServer(), state.commerce(), data.getSimulationCycle());
+            int marketCountry = regional.residence(com.huntersandgates.society.commerce.CommerceState.Owner.player(viewer.getUUID()));
+            if (marketCountry >= 0) for (var entry : regional.entries(marketCountry, 12)) {
+                var itemId = net.minecraft.resources.ResourceLocation.tryParse(entry.itemId());
+                var item = itemId == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
+                String label = item == null ? entry.itemId() : item.getDescription().getString();
+                result.add(row("regional-" + entry.itemId(), "Regional market · " + safe(label, 120), List.of(
+                        entry.units() + " listed units · " + entry.pressure().listedLots() + " active lots",
+                        entry.pressure().fundedLots() + " lots with funded bids · NPC price signal " + entry.pressure().percent() + "%",
+                        "Observed local listings; existing global auction settlement is unchanged."), List.of()));
+            }
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));
@@ -501,8 +513,18 @@ public final class SocietyPortal {
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
-                result.add(row(specialist.id().toString(), specialist.name(), List.of(specialist.profession(),
-                        "Services use native gold, real materials and available working time."), actions));
+                var biography = state.life().person(specialist.id());
+                var provider = data.getHunterProfile(specialist.id());
+                var work = new ArrayList<>(List.of(specialist.profession(),
+                        "Services use native gold, real materials and available working time."));
+                if (biography != null && provider != null && biography.career().specialist()) {
+                    int days = biography.workDays();
+                    String distinction = days >= 60 && provider.professionalReputation >= 85 ? "Master specialist"
+                            : days >= 20 && provider.professionalReputation >= 60 ? "Established specialist"
+                            : "Practicing specialist";
+                    work.add(distinction + " · " + days + " recorded professional work days");
+                }
+                result.add(row(specialist.id().toString(), specialist.name(), work, actions));
             }
             if (result.isEmpty()) result.add(row("services", "Specialist services", List.of("Available specialists appear here as their careers develop."), List.of()));
         }

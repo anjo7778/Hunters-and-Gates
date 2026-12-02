@@ -328,6 +328,26 @@ The active pack remains 0.5.0-alpha.5.
   qualification requirements are provisional balance choices.
   No original-world activation, release or Test Studio update.
 
+## Sixteenth slice: observed regional auction markets and specialist distinctions (3.16.4 / 3.16.6)
+
+- Added regional price pressure derived only from actual active escrow listings
+  and funded bids. Java 21 standalone smoke passed all 131,841 valid books
+  up to the existing 512-lot cap and checked monotonicity and price bounds.
+- Existing NPC auction bids and automatic resale reserves now use a bounded
+  local quote anchored to the native item value. Existing funds, item ownership,
+  explicit player bids/reserves, settlement and claims remain authoritative.
+  Unknown residence/no local data preserves the native quote. No synthetic
+  inventory, money, trade route or physical transport is introduced.
+- Market page exposes aggregate local listed units and funded lots only.
+  Services page shows earned specialist distinctions from the existing
+  professional work history and native reputation. These are provisional
+  display thresholds, not new equipment inventions or a new reward system.
+- Added JUnit and native GameTest coverage for real escrow and funded price
+  pressure; only the standalone quote calculation was executed locally.
+  Supply chains, procurement, cross-region physical deliveries, profession
+  discovery and agent contract negotiations are not complete. Original-world
+  generation remains disabled; no release or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

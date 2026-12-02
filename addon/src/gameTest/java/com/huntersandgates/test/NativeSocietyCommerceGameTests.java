@@ -88,6 +88,33 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void regionalMarketUsesOnlyRealActiveFundedAuctionLots(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
+            var countries = com.huntersandgates.country.CountryServer.data(f.server).state();
+            var citizen = countries.enroll(seller.player.getUUID(), true, "", seller.player.getX(), seller.player.getZ(),
+                    true, null, f.cycle);
+            int region = citizen.residence();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, markedSword());
+            var opened = CommerceService.openAuction(seller.player, f.data, f.state, 20, 2);
+            helper.assertTrue(opened.ok(), "Actual item enters native escrow");
+            var book = com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server, f.state, f.cycle);
+            var entry = book.entries(region, 12).getFirst();
+            helper.assertTrue(entry.units()==1 && entry.pressure().listedLots()==1 && entry.pressure().fundedLots()==0
+                    && entry.pressure().percent()==100, "Real unbid lot supplies one item without invented demand");
+            var bidder=f.hunter("Regional funded bidder",1000);
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,bidder.hunterId,opened.id(),20).ok(),
+                    "Actual native money funds the bid");
+            var funded=com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,f.cycle)
+                    .entries(region,12).getFirst();
+            helper.assertTrue(funded.pressure().fundedLots()==1 && funded.pressure().percent()==130 && bidder.marketGold==980,
+                    "Only a funded native bid raises observed pressure");
+            helper.assertTrue(com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,f.cycle+2)
+                    .entries(region,12).isEmpty(), "Expired offers are not counted as available supply");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void auctionCancellationAndClaimCannotDuplicateOriginal(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)) {
             ItemStack original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());

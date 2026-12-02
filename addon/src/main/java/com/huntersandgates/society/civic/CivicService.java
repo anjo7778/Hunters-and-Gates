@@ -174,7 +174,9 @@ public final class CivicService {
         long cycle = Math.max(0, SocietyServices.nativeData(server).getSimulationCycle());
         services.civic().observe(player.getUUID(), true, safeName(player.getGameProfile().getName()), citizen.residence(),
                 rank, LicenseStatus.ACTIVE, cycle);
-        SocietyServices.changed(server); return "Hunter license registered. Your native rank and independent career are preserved.";
+        SocietyServices.changed(server);
+        com.huntersandgates.history.NativeChronicleRuntime.registeredAwakening(player, services.civic());
+        return "Hunter license registered. Your native rank and independent career are preserved.";
     }
     public static Permit authorizePlayerGate(ServerPlayer player, Entity gate) {
         if (player == null || gate == null || player.getServer() == null) return Permit.allow();

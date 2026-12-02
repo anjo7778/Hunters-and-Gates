@@ -35,6 +35,39 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class OptionalTaczGameTests {
     @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=60)
+    public static void actualNativeDutySupplyConservesExactItems(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("tacz")){
+            helper.assertTrue(!Boolean.getBoolean("huntersgates.requireTacz"),"Required optional candidate is not loaded");
+            helper.assertTrue(!com.huntersandgates.immersion.NativeTaczDuty.ready(),"Optional adapter remains disabled without its real dependency");
+            helper.succeed();return;
+        }
+        var pair=NativeTaczTestItems.actualEmptyItem();
+        var registry=helper.getLevel().registryAccess();
+        var original=pair.weapon().copy();var stock=pair.supply().copy();
+        var refill=com.huntersandgates.immersion.NativeTaczDuty.prepareRefill(pair.weapon(),pair.supply()).orElseThrow();
+        helper.assertTrue(net.minecraft.world.item.ItemStack.matches(pair.weapon(),original)
+                        &&net.minecraft.world.item.ItemStack.matches(pair.supply(),stock),
+                "Preparation does not mutate either authoritative native item");
+        helper.assertTrue(refill.used()>0&&refill.used()+refill.remainder().getCount()==stock.getCount()
+                        &&com.huntersandgates.immersion.NativeTaczDuty.rounds(refill.weapon())==refill.used()
+                        &&com.huntersandgates.immersion.NativeTaczDuty.sameNativeItem(original,refill.weapon()),
+                "Exact matching native supply is conserved by the proposed replacement");
+        helper.assertTrue(com.huntersandgates.immersion.NativeTaczDuty.prepareRefill(refill.weapon(),stock).isEmpty(),
+                "A nonempty owned native item cannot receive a second refill");
+        var loaded=net.minecraft.world.item.ItemStack.parseOptional(registry,
+                (net.minecraft.nbt.CompoundTag)refill.weapon().save(registry));
+        helper.assertTrue(net.minecraft.world.item.ItemStack.matches(loaded,refill.weapon()),
+                "Native item identity and changed components survive serialization");
+        var body=EntityType.VILLAGER.create(helper.getLevel());
+        try{
+            var operator=Class.forName("com.tacz.guns.api.entity.IGunOperator");
+            helper.assertTrue(operator.isInstance(body)&&Boolean.TRUE.equals(operator.getMethod("needCheckAmmo").invoke(body))
+                            &&Boolean.TRUE.equals(operator.getMethod("consumesAmmoOrNot").invoke(body)),
+                    "Real nonplayer operator requires and consumes native supply");
+        }finally{if(body!=null)body.discard();}
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=60)
     public static void actualOptionalTaczEventAndDamageProvenance(GameTestHelper helper) throws Exception {
         boolean loaded=ModList.get().isLoaded("tacz");
         if(!loaded){

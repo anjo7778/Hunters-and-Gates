@@ -25,12 +25,14 @@ public final class SocietyCommerceEvents {
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void noDetachedDutyView(EntityJoinLevelEvent event){
-        if(!event.getLevel().isClientSide()&&event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity drop
+        if(!event.getLevel().isClientSide()&&ModList.get().isLoaded("hunter_society")
+                &&event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity drop
                 &&DutyArmamentService.isViewStack(drop.getItem()))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void noDuplicateDutyLoot(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event){
-        if(!event.getEntity().level().isClientSide())event.getDrops().removeIf(drop->DutyArmamentService.isViewStack(drop.getItem()));
+        if(!event.getEntity().level().isClientSide()&&ModList.get().isLoaded("hunter_society"))
+            event.getDrops().removeIf(drop->DutyArmamentService.isViewStack(drop.getItem()));
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){

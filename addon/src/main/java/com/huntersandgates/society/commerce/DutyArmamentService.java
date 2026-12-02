@@ -233,10 +233,10 @@ public final class DutyArmamentService {
             discardStaleView(body);return false;
         }
         // If the optional registry is unavailable, preserve its raw saved item.
-        if(!NativeTaczDuty.ready())return false;
+        if(!NativeTaczDuty.ready()){discardStaleView(body);return false;}
         var original=ItemStack.parseOptional(level.registryAccess(),lot.stack);
         var held=body.getMainHandItem();
-        if(original.isEmpty())return false;
+        if(original.isEmpty()){discardStaleView(body);return false;}
         if(!lot.id.equals(viewId(held))){
             // A genuinely lost native view must not manufacture another copy;
             // an unrelated replacement in the hand remains untouched.

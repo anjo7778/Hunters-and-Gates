@@ -349,6 +349,60 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void nativeDutyPurchasesUseCivilianWalletAndExactEscrow(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("tacz")){
+            helper.assertTrue(!Boolean.getBoolean("huntersgates.requireTacz"),"Required optional candidate is not loaded");
+            helper.succeed();return;
+        }
+        try(var f=new Fixture(helper,true);var seller=TestHunters.unawakened(helper)){
+            var server=f.level.getServer();var commerce=SocietyServices.state(server).commerce();
+            var person=f.state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            helper.assertTrue(f.state.employ(person.id(),f.police.id()),"Actual existing civilian staffs commissioned police property");
+            var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);routine.set(person,CityLifeState.Routine.WORKING);
+            var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(person,f.police.id());
+            var clock=HunterSocietySavedData.class.getDeclaredField("simulationCycle");clock.setAccessible(true);long originalCycle=clock.getLong(f.data);
+            long cycle=Math.max(0,originalCycle);
+            try{
+                clock.setLong(f.data,cycle);helper.assertTrue(f.state.payWork(person.id(),cycle),"Duty employee receives existing funded daily pay");
+                long wallet=person.gold();seller.state().golds=1000;
+                var pair=NativeTaczTestItems.actualEmptyItem();
+                seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,pair.supply().copy());
+                var supply=com.huntersandgates.society.commerce.CommerceService.openAuction(seller.player,f.data,commerce,10,3);
+                helper.assertTrue(supply.ok()&&commerce.lot(supply.id()).dutySupply&&seller.player.getMainHandItem().isEmpty(),"Actual supply moves into original warehouse once");
+                com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id(),cycle);
+                helper.assertTrue(person.gold()==wallet&&commerce.lot(supply.id()).bidder==null,"A worker without compatible owned equipment cannot buy duty supply");
+                seller.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,pair.weapon().copy());
+                var gun=com.huntersandgates.society.commerce.CommerceService.openAuction(seller.player,f.data,commerce,10,1);
+                helper.assertTrue(gun.ok()&&commerce.lot(gun.id()).dutyArmament&&!commerce.lot(gun.id()).dutySupply&&seller.player.getMainHandItem().isEmpty(),
+                        "Actual offered native item is escrowed without a second stored copy");
+                var owner=com.huntersandgates.society.commerce.CommerceState.Owner.civilian(person.id());
+                for(int n=0;n<2;n++)com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id(),cycle);
+                helper.assertTrue(person.gold()==wallet-10&&owner.equals(commerce.lot(gun.id()).bidder),"Only one funded original duty bid");
+                clock.setLong(f.data,cycle+1);
+                for(int n=0;n<8;n++)com.huntersandgates.society.commerce.CommerceService.advance(server,f.data,commerce,cycle+1,8);
+                helper.assertTrue(owner.equals(commerce.lot(gun.id()).owner),"Native auction settles the original item to the real civilian");
+                helper.assertTrue(f.state.payWork(person.id(),cycle+1),"A later actual paid day permits supply procurement");
+                wallet=person.gold();
+                for(int n=0;n<2;n++)com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id(),cycle+1);
+                helper.assertTrue(person.gold()==wallet-10&&owner.equals(commerce.lot(supply.id()).bidder),"Matching native supply is purchased exactly once");
+                clock.setLong(f.data,cycle+3);
+                for(int n=0;n<8;n++)com.huntersandgates.society.commerce.CommerceService.advance(server,f.data,commerce,cycle+3,8);
+                var restored=com.huntersandgates.society.commerce.CommerceState.fromTag(commerce.toTag());
+                helper.assertTrue(owner.equals(restored.lot(gun.id()).owner)&&owner.equals(restored.lot(supply.id()).owner)
+                                &&restored.lot(supply.id()).dutySupply
+                                &&ItemStack.matches(ItemStack.parseOptional(server.registryAccess(),restored.lot(gun.id()).stack),pair.weapon())
+                                &&ItemStack.matches(ItemStack.parseOptional(server.registryAccess(),restored.lot(supply.id()).stack),pair.supply()),
+                        "Both original native items and independent civilian ownership persist exactly");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimProceeds(seller.player,f.data,commerce).ok()
+                                &&PlayerGuildFunds.balance(seller.player)==1020
+                                &&!com.huntersandgates.society.commerce.CommerceService.claimProceeds(seller.player,f.data,commerce).ok(),
+                        "Seller receives exactly the two paid original purchases, with no repeat payout");
+            }finally{clock.setLong(f.data,originalCycle);}
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void nativeFreightEscrowMovesExactItemOnlyAfterMatchingTripArrivalAndSurvivesReload(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var sender=TestHunters.unawakened(helper)){
             fixture.registerPlayer(sender.player);sender.state().golds=1_000;sender.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));

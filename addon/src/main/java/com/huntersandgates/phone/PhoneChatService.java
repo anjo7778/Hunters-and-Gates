@@ -98,7 +98,7 @@ public final class PhoneChatService {
         CountryServer.requireThread(viewer.server);
         if(!viewer.hasData(PhoneProfiles.CHATS))return;
         var services=SocietyServices.state(viewer.server);
-        if(services==null||known(viewer,services,peer)==null)return;
+        if(services==null||known(viewer,services,peer)==null||!LifeService.nearbyMeetingContact(viewer,peer))return;
         read(viewer).flatMap(state->PhoneChat.completeAppointment(state,peer,viewer.server.overworld().getGameTime(),cycle))
                 .ifPresent(state->save(viewer,state));
     }

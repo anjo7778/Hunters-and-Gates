@@ -31,7 +31,8 @@ public final class PhoneChat {
         public Message{
             text(name,MAX_NAME,false);Objects.requireNonNull(topic);Objects.requireNonNull(status);
             text(reply,MAX_TEXT,true);
-            if(sentTick<0||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank())
+            if(sentTick<0||status==Status.PENDING&&!reply.isEmpty()||status!=Status.PENDING&&reply.isBlank()
+                    ||(status==Status.SCHEDULED||status==Status.COMPLETED||status==Status.CANCELLED)&&topic!=Topic.APPOINTMENT)
                 throw new IllegalArgumentException("Invalid message projection");
         }
     }
@@ -180,7 +181,7 @@ public final class PhoneChat {
                 else if(now>=a.deadline())answer=new Answer(Status.EXPIRED,"The meeting window ended without a confirmed conversation.");
                 else answer=resolver.apply(e);
                 // Scheduled meetings may end here, but completion is exclusively a native conversation hook.
-                if(answer!=null&&answer.status()!=Status.CANCELLED&&answer.status()!=Status.UNAVAILABLE)
+                if(answer!=null&&answer.status()!=Status.CANCELLED&&answer.status()!=Status.UNAVAILABLE&&answer.status()!=Status.EXPIRED)
                     throw new IllegalArgumentException("Invalid scheduled meeting transition");
             }else{
                 if(e.status()!=Status.PENDING||now<e.sent()||now-e.sent()<DELAY){next.add(e);continue;}

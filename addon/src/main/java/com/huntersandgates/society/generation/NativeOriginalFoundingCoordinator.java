@@ -30,6 +30,10 @@ public final class NativeOriginalFoundingCoordinator {
         public boolean install(HunterSocietySavedData owner) {
             return ((SocietyGenerationCarrier) (Object) owner).hg$initializeGeneration(settings, guilds, independents, members);
         }
+        public boolean installWithHistory(HunterSocietySavedData owner, com.huntersandgates.history.WorldChronicle history) {
+            return ((SocietyGenerationCarrier) (Object) owner).hg$initializeGenerationWithHistory(
+                    settings, guilds, independents, members, history);
+        }
     }
 
     public static Prepared prepare(SocietyGenerationSettings settings, long worldSeed) {

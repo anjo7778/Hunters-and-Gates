@@ -38,8 +38,8 @@ responsible for disclosing only already-public subject identities.
 Restore reconstructs deduplication and milestones in causal insertion order;
 unknown versions, truncation, malformed fields, duplicate IDs and trailing bytes
 fail closed. The forthcoming native storage adapter must preserve the original
-tag on any failed decode, never replace it with new history. These methods do
-not currently write to Minecraft world saves.
+tag on any failed decode, never replace it with new history. The codec itself is independent of Minecraft; the native storage checkpoint below
+adds the save/load hook.
 
 Limits: 64 regions, 8,192 retained records, eight subject and eight causal IDs
 per event, 128 records per public page, four MiB save payload. Capacity exhaustion
@@ -72,8 +72,8 @@ capacity handling. Do not silently drop events or run unbounded offscreen work.
 
 ## Remaining work and acceptance
 
-- 3.17.1–2: actual shared world setting, original initial state, persistent
-  native storage, original actor-linked seeded historical context, and
+- 3.17.1–2: actual shared world setting, original initial state, verified native
+  storage, original actor-linked seeded historical context, and
   existing-world migration. Current contextual topics are a limited foundation.
 - 3.17.3: authenticated source adapters, source acknowledgements, milestone
   balancing, independently developing regions and rendered public views.
@@ -91,3 +91,50 @@ and regression jobs, plus new actual native save/rejoin, world-creation and
 rendered archive tests before integration acceptance. Preserve the native
 SLR System, Society progression, economy, roster and raid owners; leave
 manifest, release version and pack pins untouched on this partial branch.
+
+## Native save and public-report checkpoint
+
+The independently registered `ChronicleSavedDataMixin` attaches the bounded
+chronicle payload to the exact same Hunter Society native save as the existing
+services. It uses its own tag (`huntersgates_world_chronicle`) and carrier, not
+the Phase 3.16 founding metadata mixin. Missing metadata stays absent; unknown,
+malformed or future metadata is quarantined in its original tag and re-saved
+unchanged without disabling existing civic/commerce/life domains.
+
+Phase 3.16 PR #55 now exposes a candidate frozen SocietyGenerationSettings
+contract (original/legacy mode, four eras, seed, version and population). When
+both branches are ready, the authoritative world-creation and original-roster
+bootstrap must initialize the chronology exactly once from that confirmed
+contract. Do not derive a starting era from an old world's absent history tag,
+current age, or country revision. The history storage hook alone does not
+initialize gameplay history.
+
+The new `CivicChronicleSource` derives stable regional UUIDs from the persisted
+country seed and native integer country ID, and qualifies report UUIDs with a
+civic-source namespace. Its supported kinds describe actual **publications**:
+registration/reassessment, operation success/failure reports, rescue/discovery,
+retirement, memorial, migration, leadership and competition reports. A report
+is not an additional clear, awakening, invention, tournament result or award.
+Unverified reports cannot advance milestones. All imported subject IDs, names
+and free-form details are intentionally omitted at this initial privacy boundary;
+legal topics are excluded. Actor-linked historical recognition needs a later
+explicit disclosure and correction design.
+
+`NativeChronicleAccess.importPublicReport` reads one known report from the
+existing native civic ledger on the server thread, validates the region and
+native cycle, and marks the same native save dirty only on a new event. It
+returns explicit absence, conflict, capacity and health outcomes. There is no
+network handler or automatic ingestion loop. This is a bounded import primitive,
+not a durable publisher: the source news window can evict reports, so enable
+continuous collection only after the retained producer-outbox/replay contract
+and archival-capacity policy are in place. Both source and chronicle must remain
+consistent when a world saves, reloads or encounters capacity exhaustion.
+
+Four authored `NativeSocietyChronicleGameTests` exercise the actual native
+save/load path with a civic achievement fixture and preserved identity/wallet,
+duplicate report replay, unchanged bytes, absent metadata, independent
+quarantine, and conservative report provenance. The fixture does not perform an
+actual raid. These cases require hosted GameTest results, and actual world
+creation/save/rejoin and rendered presentation remain pending. The initial
+compatibility workflow result applies only to the earlier source, not this
+checkpoint.

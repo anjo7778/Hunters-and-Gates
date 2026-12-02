@@ -69,6 +69,31 @@ class UpperOreOutcropPlanTest {
         assertTrue(UpperOreOutcropPlan.allocateClusters(12,new UUID(3,4),9,groups.subList(0,2)).isEmpty());
         assertThrows(IllegalArgumentException.class,()->new UpperOreOutcropPlan.Cluster("bad",List.of(new Cell(1,1,1),new Cell(1,3,1))));
     }
+    @Test void boundedCapacityRetryCanAvoidGreedyCentralColumnWithoutRelaxingSafety(){
+        var blocks=floor();
+        for(int x=1;x<18;x++)for(int z=1;z<18;z++)blocks.put(new Cell(x,4,z),Kind.AIR);
+        // The middle column conflicts with both edge columns, which can
+        // coexist. The original seed visits the middle before either edge.
+        java.util.function.Predicate<UpperOreOutcropPlan.Node> live=n->n.cell().x()==2
+            &&List.of(4,6,8).contains(n.cell().z())&&n.height()==3&&n.facing()==Facing.EAST;
+        var first=UpperOreOutcropPlan.survey(SIZE,blocks,List.of(),0,live);
+        assertEquals(1,first.size());
+        assertEquals(new Cell(2,1,6),first.getFirst().cell());
+        var retry=UpperOreOutcropPlan.surveyBest(SIZE,blocks,List.of(),0,live);
+        assertEquals(2,retry.size());
+        assertEquals(Set.of(new Cell(2,1,4),new Cell(2,1,8)),
+            new HashSet<>(retry.stream().map(UpperOreOutcropPlan.Node::cell).toList()));
+        for(var a:retry){
+            assertTrue(live.test(a));
+            assertTrue(UpperOreOutcropPlan.valid(SIZE,blocks,List.of(),a));
+            for(var b:retry)if(!a.equals(b)){
+                assertFalse(UpperOreOutcropPlan.near(a.cell(),b.cell()));
+                assertTrue(a.oreCells().stream().noneMatch(b.footprint()::contains));
+            }
+        }
+        assertEquals(retry,UpperOreOutcropPlan.surveyBest(SIZE,blocks,List.of(),0,live));
+        assertTrue(UpperOreOutcropPlan.surveyBest(SIZE,blocks,List.of(),0,n->false).isEmpty());
+    }
     @Test void finiteExactAllOrNothingUpperRankQuotas(){
         var sites=new ArrayList<UpperOreOutcropPlan.Candidate>();
         for(int r=0;r<5;r++)for(int p=0;p<8;p++)sites.add(new UpperOreOutcropPlan.Candidate("room_"+r,new Cell(r*40+p*3,80,0)));

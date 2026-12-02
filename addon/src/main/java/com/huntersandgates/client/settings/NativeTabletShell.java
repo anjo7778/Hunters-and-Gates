@@ -34,7 +34,7 @@ public final class NativeTabletShell {
     static boolean open(HunterTabletScreen parent,Screen hub){
         var mc=Minecraft.getInstance();
         if(mc.screen!=parent||mc.level==null||mc.player==null||hub==null||!hub.getClass().getName().equals(HUB))return false;
-        nativeScreen=hub;home=parent;fullSize=false;drewFrame=false;PALETTE.reset();FORWARDED.clear();
+        nativeScreen=hub;home=parent;fullSize=true;drewFrame=false;PALETTE.reset();FORWARDED.clear();
         mc.setScreen(hub);
         if(mc.screen!=hub){detach();return false;}
         return true;
@@ -96,7 +96,7 @@ public final class NativeTabletShell {
         int w=v.width(),h=v.height();
         CivicTheme.panel(g,9,5,w-18,17,false);
         CivicTheme.icon(g,0,14,7,12);
-        CivicTheme.line(g,font,"HUNTER TABLET  /  NATIVE SOCIETY NETWORK",30,10,w-46,CivicTheme.TEXT);
+        CivicTheme.line(g,font,"HUNTER TABLET / OPTIONAL FRAME",30,10,w-46,CivicTheme.TEXT);
         CivicTheme.panel(g,9,h-23,w-18,21,false);
         drawControl(g,v.homeX(),v.homeY(),v.homeWidth(),v.controlHeight(),"Tablet home",v.homeHit(mouseX,mouseY));
         drawControl(g,v.fullX(),v.homeY(),v.homeWidth(),v.controlHeight(),"Full size",v.fullHit(mouseX,mouseY));

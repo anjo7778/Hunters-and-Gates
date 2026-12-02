@@ -2,11 +2,21 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.1` society release.
+The repository manifest/lock pin the verified `0.5.0-alpha.3` civic UI update,
+which retains the completed society release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
+Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
+and Story) are accepted future work, not implemented;
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
+Phase 4.1's country-linked city foundation has passed its complete native,
+rendered and compatibility gates as an optional, default-off development
+integration. The shutdown corrections passed at source
+`a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64` and its identical-tree PR checkout.
+The [acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds that closure, the earlier
+successful source and the intervening shutdown failures to their own evidence.
+Later infrastructure retains the subphases below. The active pack is unchanged.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -236,7 +246,7 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — completed in 0.5.0-alpha.1
+## 3. Hunter society — 3.1–3.15 completed in 0.5.0-alpha.1; 3.16–3.17 planned
 
 The original baseline requested for completion covers native identity/growth,
 power integration, mixed squad behavior, public assessment, existing encounter
@@ -334,9 +344,12 @@ world-creation and ESC controls, record/policy contracts, bounded per-profile wo
 whole-population costs, persistence limits and the Folkhold source assessment.
 The implementation uses first-party code after evaluating its MIT algorithms;
 no Folkhold binary, medieval population or copied source/assets are installed.
-Planned city footprints are contained and non-overlapping. Physical terrain
-survey, Lost Cities placements and connected infrastructure use these records in
-Phase 4; country tests do not certify those future generation integrations.
+Planned city footprints are contained and non-overlapping. The Phase 4.1
+adapter uses these saved footprints for optional new-world Lost Cities generation.
+Physical terrain and city construction have their own
+[acceptance record](PHASE4_CITY_ACCEPTANCE.md), including the completed shutdown
+correction gates; connected infrastructure retains the later Phase 4 subphases.
+Country tests alone do not certify generated cities.
 
 ### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
 
@@ -419,7 +432,567 @@ national emergencies. Use persistent event histories and bounded probabilities,
 not artificial constant crises or world-wide scaling to the player.
 
 
-## 4. Living world and gates — planned
+### Phase 3.16 — Advanced Hunter Society Simulation — planned
+
+**Accepted expansion, not implemented or verified.** The verified Phase 3.1–3.15
+baseline remains complete within its published alpha boundaries. Build on its
+native identity, population, power, progression, commerce, civic, life and
+country authorities instead of introducing a competing simulation. The default
+direction for new Hunters & Gates worlds is an original, living Hunter Society
+inspired by the setting, not a replay of the manhwa storyline.
+
+| Workstream | Accepted scope |
+|---|---|
+| 3.16.1 | Seeded original hunters, civilians, guilds, institutions, national-level hunters and world history; no canon characters by default |
+| 3.16.2 | Ordinary human growth distinct from the unique player System; internal compatibility counters, experience, mastery, ambition and natural potential |
+| 3.16.3 | Autonomous guild competition, politics, recruitment, leadership, mergers, bankruptcy, monopolies, rivalries and configurable conflict |
+| 3.16.4 | Regional supply and demand, finite inventories, prices, trade, procurement, transport dependencies and specialist careers |
+| 3.16.5 | Academies, advanced curricula, examinations, certifications, graduation, mentorship and career placement |
+| 3.16.6 | Specialist craftsmanship, famous artisans, exceptional commissions and original equipment design discoveries; agents negotiating contracts and salaries |
+| 3.16.7 | Autonomous Association/government decisions, international cooperation, summits and national/international tournaments |
+| 3.16.8 | Dynamic public news, interviews, breaking reports, archives, rankings, legendary achievements and historical/generational change |
+| 3.16.9 | World-creation controls, migration, privacy, stable persistence, bounded offscreen simulation and exact-source acceptance |
+| 3.16.10 | Advanced autonomous raid and tactical simulation: contextual risk, preparation, encounters, individual capabilities, rescue/retreat, physical/offscreen handoff and conserved outcomes |
+
+#### Original world generation and persistent identity
+
+- Default new-world mode generates original identities, names, appearances
+  (using compatible, licensed appearance assets), personality traits, backgrounds,
+  ambitions, careers, classes, awakening ranks and powers. Generate original guild
+  names, leaders, members, reputation, alliances, rivalries and political
+  relationships. Include rare S/SS/SSS/EX/X and national-level Hunters,
+  independent Hunters and optional rogue organizations. National-level status
+  is a distinction, not an automatic new rank or player-only System grant.
+- Audit the native SLR/SLHS bootstrap, canonical roster, initial history,
+  special vessels, replacement factories and hard-coded character references
+  before changing them. Prevent canon identities and storyline events from
+  entering an opted-in original world through initial creation or subsequent
+  replacement/spawn paths, while preserving native role, combat, quest and
+  service contracts. Keep generic mechanics and existing powers; do not require
+  named manhwa characters to fill functional roles. Retain existing worlds'
+  identities and progress; any legacy/canon option must be explicit and
+  separately verified, not the original-world default.
+- Persist a world-specific society seed and generation version, stable native
+  UUIDs, ownership and organization references; use the saved seed for
+  deterministic initialization and persist resulting records. Same seed and
+  configuration/version should reproduce initial society; different seeds
+  should produce meaningfully different rosters, rank/class distributions and
+  histories. Never regenerate saved people, guilds, relationships or initial
+  history on launch, reconnect or configuration edits.
+- Generate plausible age-appropriate founding histories, rivalries, historical
+  gate disasters, awakenings and legendary achievements, clearly identified
+  as pre-world history. Do not use fictional historical events to manufacture
+  actual post-start raid completions, spendable rewards, items or evidence.
+  Initial and later rankings derive from the actual saved population and
+  disclosed records; no hard-coded canon or sample leaderboard rows. Distinguish
+  registered rank, publicly estimated strength, reputation and private power.
+- NPCs must be real persistent simulated people, not names on a leaderboard:
+  train, awaken/reawaken, form parties, raid and earn rewards, buy/commission/
+  upgrade equipment, join/leave/create/manage guilds, develop relationships,
+  trade, recruit, compete, gain reputation, get injured, retire, die and be
+  succeeded. Apply ordinary eligibility, resources and native outcome checks.
+  Do not force progression, victory or recruitment around the player.
+
+#### Ordinary Hunters versus the unique System
+
+- Only the player has the unique System and the planned path beyond the
+  human X Hunter-rank ceiling toward God. Ordinary Hunters have no in-world
+  RPG level, XP meter, System quests, stat allocation or limitless progression.
+  They can improve through earned physical training, combat experience,
+  technique/ability mastery, equipment and rare authorized reawakening,
+  limited by fixed natural potential and unlocked capacity. Reawakening unlocks
+  capacity, not free strength. Power mastery stages, Hunter rank and national
+  distinction are separate; follow Phase 2.5 power ownership/rarity rules.
+- Preserve native XP/level fields internally if required for SLHS compatibility,
+  rewards, AI or persisted profiles. Treat them as implementation counters,
+  not evidence of System access; audit their consumers and replace or adapt
+  their public/admin presentation with experience, mastery, registered rank and
+  permitted power measures. Any ordinary-Hunter admin controls must remain
+  owner-authorized and not expose private values through public packets.
+  Keep earned progression, native balances, save migration and idempotent awards
+  intact; do not introduce a second XP award loop or delete existing progress.
+- Registration/reassessment controls the public registered rank. Hidden potential
+  and the unique System remain private, and powerful NPCs can rival the player
+  without secretly receiving the player's System or auto-scaling to player power.
+
+#### Functional expansion across the eight Society pages
+
+The left column describes the verified Phase 3 baseline (see
+[SOCIETY_GUIDE.md](SOCIETY_GUIDE.md) and
+[PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md)); the right column is planned
+functional depth, not a visual redesign or a claim of implementation.
+
+| Page | Existing foundation | Planned expansion |
+|---|---|---|
+| Society | Native guilds, recruitment, succession, regional offices and country relations | Original society generation, deeper guild politics, competition, wars, mergers, insolvency, monopolies and autonomous decisions |
+| Hunters | Persistent personalities, memories, relationships, careers, training, rare reawakening, retirement and bounded adoptive families | Ordinary human progression presentation, individual goals/ambitions, career planning, recruitment and generational changes among elite Hunters |
+| Academies | Paid training, instructors, mentors, students and specialties | Advanced programs, enrollment prerequisites, exams, certifications, graduation and career placement; physical campuses in Phase 4 |
+| Market | Actual item auctions, NPC bids, settlement, claims and refunds | New equipment, ores/crystals from Phase 6, regional stocks, supply/demand and pricing, international trade and supply chains |
+| Services | Commissions, blacksmithing, enchanting, alchemy, escorts, managers, sponsorships and insurance | Specialist craftsmanship/reputation, unique inventions and commissions, agents negotiating contracts/salaries and physical service businesses |
+| Association | Nine departments, licensing, evaluation, investigations, warrants and international recognition | Autonomous governance, departmental decisions, diplomacy and summits, emergency cooperation and physical headquarters |
+| News | Recorded events, memorials, public achievements, standings and raid challenges | Detailed articles, interviews, breaking news, historical archives, famous Hunters and historical changes in rankings |
+| Policies | National laws, licensing, crime, family options and international recognition | Original-world controls, configurable economic/political behavior, simulation intensity and owner-authorized policy choices |
+
+Guild conflicts and economic competition must arise from actual goals, gate
+rights, treasury, contracts, diplomacy and configurable legal consequences.
+Support peaceful competition, legitimate consolidation and failure/succession;
+do not force perpetual hostility or scripted wars. Bankruptcy/monopoly handling
+must preserve item ownership, outstanding claims and contractual obligations.
+Markets use finite items, resources, money and conserved settlements rather
+than conjured supply or inflationary rewards. Tie production to available
+materials, recipes, expertise, time and demand; master specialists can discover
+exceptional designs and accept finite commissions, not mint unlimited unique
+gear. Managers/agents negotiate within authorized budgets and honor contracts.
+Use the Phase 6 material/equipment registry rather than duplicate item owners.
+
+Academy examinations, licenses, graduation and specializations require actual
+earned training and approved assessments. Political decisions, summits and
+international tournaments use existing policy, eligibility, treasury and
+recorded-outcome authorities (tournament gameplay remains Phase 5). News
+can describe verified events and declared interviews/rumors with appropriate
+provenance and uncertainty; never expose hidden stats, confidential family
+records, the player's System or fabricated post-start achievements.
+
+#### Emergent stories and world-creation controls
+
+Allow autonomous events to produce consequences instead of imposing a fixed
+campaign. Example: a guild leader dies in a failed high-threat/Omega Gate raid,
+triggering actual succession, possible dissolution, recruitment competition
+and new opportunities for independent Hunters or the player. An unknown Hunter
+may experience an eligible rare reawakening and later become a rival. A
+world's strongest Hunter may retire, die or be surpassed. These are examples
+of conditional outcomes, not mandatory scripts or pre-awarded victories.
+NPCs and organizations continue evolving during ordinary in-world time even
+when the player focuses solely on gates; singleplayer time stops when closed.
+
+Add owner-authorized world-creation options, with safe validation and
+persisted defaults:
+
+| Setting | Proposed initial choices |
+|---|---|
+| Society generation | Original procedural society (default); explicit legacy compatibility mode only if supported |
+| Society seed | Separate optional seed; otherwise derive deterministically from world seed |
+| Starting Hunter population | Small 1,000; Normal 3,000; Large 10,000; Massive 50,000 (targets subject to workload validation; not a promise of supported sizes) |
+| Starting history | First Awakening (new gates); Developing (early guilds); Established (mature society); Veteran (decades of history) |
+| Dynamic progression | Enable/disable earned NPC growth |
+| Permanent NPC deaths | Configurable with coherent retirement/replacement/contract behavior |
+| Dynamic guild formation | Enable/disable creation; preserve existing ownership |
+| Procedural world events | Configurable frequency/intensity, including optional conflict and crime |
+| Exceptional NPC awakenings | Enable/disable eligible rare outcomes within human limits and Phase 2.5 policy |
+
+The starting-history selector is exposed by 3.16.9; its era definitions,
+historical milestones and narrative consequences are specified in Phase 3.17.
+Both use the same persisted world configuration and history authority.
+
+These options are design targets; defaults, bounds and interactions must be
+validated against native population and save rules before release. Preserve
+existing safe crime/challenge defaults. History presets affect initial social
+maturity, not actual elapsed player progression. Never reroll existing
+characters, ownership or saved history when settings change.
+
+#### Dependencies and acceptance
+
+Phase 4 owns physical academies, guild headquarters/offices, Association
+and rank-evaluation centers, blacksmith/enchantment/alchemy workshops,
+equipment/crystal shops, auction houses, insurance/agent offices, hospitals,
+research laboratories, public/private training facilities, arenas, news
+offices and gate containment facilities. Coordinate with the city-generation
+lane: attach buildings and NPC staff to these same stable organization IDs,
+support real visits, work, training and purchases, and retain remote tablet
+access without a duplicate transaction engine. Use verified licensed assets
+and the shared placement pipeline; do not count an abstract organization or
+generic Lost Cities building as a working specialized facility. Phase 6 owns
+new material/equipment content; Phase 5 owns tournament gameplay; Phase 8
+owns large-scale performance integration. These dependencies may be delivered
+incrementally without blocking the original-roster and core progression work.
+
+Offscreen people use lightweight persistent native records and bounded,
+resumable world-cycle work; only appropriate nearby participants materialize
+as entities. No forced chunks, duplicate presences, fabricated offscreen
+outcomes, unearned rewards or wall-clock simulation while singleplayer is
+closed. Preserve interrupted work, schema versions, owner permissions and
+quarantine/recovery of invalid data. Benchmark configured sizes and loaded
+populations; cap or disable presets that cannot meet measured tick, memory
+and persistence budgets. The prior 48-loaded/1,024-offscreen test does not
+certify 50,000 Hunters.
+
+Require deterministic seed/configuration tests, different-seed variation,
+absence of canon identities through bootstrap and replacement in original
+mode, valid guild/role references, actual earned human growth and System
+isolation, conserved inventory/finances, real academy/civic outcomes,
+deferred public rank reassessment, privacy and no invented live news,
+save/rejoin without rerolls or lost claims, migration of existing saves,
+bounded multi-generation/long-run simulation, optional-dependency and
+performance tests. Exercise all eight pages and new-world options in actual
+rendered clients against their authoritative server state. Physical facilities
+and transport retain their separate Phase 4 acceptance gates. Promote
+through the existing exact-source, native, rendered-client, compatibility
+and release gates; no roadmap entry alone counts as implementation.
+
+
+#### Phase 3.16.10 — Advanced Autonomous Raid and Tactical Simulation (planned)
+
+Expand native raid resolution into bounded expedition/encounter simulation for
+unloaded operations and improve corresponding loaded NPC tactics. This is a
+functional expansion of the existing Hunter Society, not a new population,
+combat engine, dungeon generator or reward economy. See the preserved native
+baseline in [NATIVE_ENCOUNTER_BALANCE.md](NATIVE_ENCOUNTER_BALANCE.md) and
+[NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md). The currently released
+native team-power checks remain in effect until a compatible replacement passes
+all gates. Do not present this specification as existing gameplay.
+
+| Lane | Scope |
+|---|---|
+| 3.16.10a | Audit native raid entry, independent/guild team selection, gate ownership, deployment, completion/failure, physical instance and reward hooks; define single authoritative operation lifecycle |
+| 3.16.10b | Hunter capability and role model, enemy/environment profiles, uncertain scouting and contextual raid risk; replace sum-of-power dominance |
+| 3.16.10c | Autonomous recruitment, leader/role assignment, planning, supplies, preparation, access, travel and support contracts |
+| 3.16.10d | Deterministic bounded encounter simulation with individual decisions, ability synergy, resource/condition tracking, enemy tactics and boss phases |
+| 3.16.10e | Adaptation, morale, communication, rest, withdrawal, casualty recovery, rescue, reinforcements, gate-break and partial/failed outcomes |
+| 3.16.10f | Single-authority physical/offscreen transitions, persistence, replay-safe native settlement, observed reports and UI exposure |
+| 3.16.10g | Comparative balance, scripted scenario tests, actual native/live combat checks, long-run population and performance acceptance |
+
+**Strength assessment, not a universal power threshold.**
+
+- Preserve Hunter ranks, registered assessments, existing gate threat/rank API,
+  innate power, fixed human potential and the unique player's System. Keep
+  numeric power and optional combined strength as approximate planning,
+  balancing and legacy compatibility statistics, not the sole determinant of
+  success. Neither an A-rank label nor a large sum of weak participants proves
+  the ability to defeat a particular enemy.
+- Audit every native hard team-power gate and downstream consumer before
+  changing it. Replace hard aggregate-power requirements in supported raids
+  with contextual risk assessment and lawful, configurable Association/guild
+  admission rules. Preserve genuine ownership, licensing, gate availability,
+  party limits, equipment/readiness and other verified native safety contracts.
+  Do not bypass native authorization or silently weaken unsupported encounters.
+  Dangerous legal raids may proceed with explicit warnings/appropriate informed
+  decisions; NPCs consider personal risk and may refuse a plan.
+- Permit viable solos, unconventional squads and specialized teams; never
+  require a tanker/healer or a fixed number of every class universally.
+  A powerful solo hunter may outperform an uncoordinated group; a weaker team
+  with the right counters may outperform a numerically stronger team. Do not
+  guarantee the weaker team wins or scale enemies to the player.
+- Estimate risk from individual offense, defense, speed, perception, endurance,
+  range, mobility, control, support, training, combat experience, available
+  power-family abilities/mastery, equipment quality/durability and condition.
+  Derive capabilities from authoritative native data and reviewed ability
+  metadata, not a duplicate RPG stat allocation or XP system. Distinguish
+  approximate intelligence from actual private combat capability. Native NPC
+  fatigue, cooldowns and existing resources remain authoritative; do not invent
+  a second NPC mana pool. Assess survivability, objectives and ability matchups
+  separately from damage output. Return explainable risk bands and uncertainty,
+  rather than false exact success percentages from incomplete intelligence.
+- Enemy profiles use actual registered gate/monster content: anatomy, attacks,
+  defenses, armor, resistances/weaknesses, mobility, range, senses, crowd
+  behavior, regeneration, summons, threat targeting and boss phases where
+  supported. Environmental profiles account for layout/choke points, cover,
+  visibility, hazards, isolation, escape routes and objective deadlines. Use
+  reviewed data adapters for real content; unknown mechanics are explicitly
+  unsupported or conservatively approximated, never silently treated as a
+  verified physical encounter. Phase 6 owns new gates/monsters/boss content.
+
+**Autonomous expedition preparation and command.**
+
+- Discover or receive legitimate gate reports; verify ownership/permits and
+  reserve exactly one existing operation. Scout and identify threat estimates,
+  enemy types, environmental conditions and possible escape routes; intelligence
+  can be incomplete, outdated or wrong. Only lawful observed discoveries
+  become public. Hidden boss traits and undiscovered locations are not
+  automatically revealed through the tablet or used as omniscient NPC knowledge.
+- Recruit available independent/guild hunters by fit, contracts, finances,
+  residence/travel eligibility, prior teamwork, risk appetite, goals, fatigue,
+  injuries and resources. Respect current commitments; no duplicate concurrent
+  deployments, forced recruits or fictitious availability. Select a capable
+  leader, deputy and mission-dependent combat, reconnaissance, support,
+  extraction and reserve assignments. Roles are tactical, not new permanent
+  classes; a hunter may cover several when their actual abilities allow it.
+- Compare candidate strategies and risk/expected cost rather than always
+  selecting highest total power. Use personality, caution, ambition,
+  confidence, leadership, reputation, relationships, communication and trust
+  to shape choices; do not force irrational suicidal behavior or unavoidable
+  scripted betrayals. Reserve actual owned gear, consumables, budget, transport
+  and optional medical/support contracts. Purchase only available finite stock
+  through the existing economy. Phase 4 physical travel/gate access is a
+  dependency; abstract travel must honor distance, access and elapsed world
+  time without teleporting a physical hunter or forcing chunks.
+- Persist a mission plan: objective, operation/gate ID, participant IDs, roles,
+  strategy, known intel, risk limits, planned supplies, reserves, evacuation
+  route and fallback leader. Plans may be revised by actual decisions after
+  new information. Unavailable supplies or recruits can delay, resize or
+  cancel a plan without granting rewards.
+
+**Encounter-by-encounter simulation.**
+
+Use a persistent expedition state machine, for example: discovered -> planning
+-> assembly/travel -> entry -> exploration/scouting -> encounter -> reassessment
+-> boss/objective -> extraction -> settlement/recovery. Retreat, rescue,
+reinforcement, abandonment, gate break, death and cancellation are explicit
+branches rather than automatic success/failure flags. Consume real world time
+and finite actions/resources; multiple encounters may take multiple native
+cycles. Supported gates need a shared content descriptor for encounter groups,
+boss/objective requirements and relevant environment, not an invented live
+Minecraft dungeon layout. Seed abstract scenario generation by stable world
+and operation identities, and persist generated scenario/progress. Real
+physical instance geometry, enemies and observed results take precedence
+whenever the native instance is authoritative.
+
+- Resolve combat in bounded turns or tactical phases, not one total-power
+  comparison and not a full per-tick physics/animation simulation. Track
+  individual positions/zones (front, backline, cover, flank, separation),
+  target, health, condition, fatigue, cooldowns, ammunition/consumables,
+  equipment wear and status effects as supported by authoritative data.
+  Apply the actual ability's capability, cost, cooldown, target constraints,
+  effect/duration, mastery and matchup tags. Reuse the loaded combat decision
+  policy and common effect metadata where possible; abstract outcomes must
+  not execute physical-only world effects or pretend to have played animations.
+- Choose actions by current threat, role, objectives, visible intel, available
+  resources and tactical situation: scout, attack, defend, dodge, interrupt,
+  draw aggro, protect an ally, heal, shield, support, cleanse, reposition,
+  focus fire, kite, crowd control, disengage or recover. Do not implement a
+  separate set of unrestricted powers; only the hunter's earned abilities
+  and compatible native equipment/actions may contribute. Area effects,
+  immunities, range, friendly protection and target eligibility remain
+  respected. Utility, support and defensive abilities matter alongside DPS.
+- Enemies make bounded choices consistent with their actual traits and phase:
+  pressure exposed hunters, counter repeated tactics, swarm, disengage,
+  ambush or use supported special mechanics. Terrain and objectives change
+  action utility. Simulate relevant encounters in sequence, with health,
+  fatigue, damage, broken gear, consumables, deaths and elapsed time carried
+  forward. No free full recovery between fights; rest costs time and cannot
+  be performed when unsafe. No generic instant boss victory from rank,
+  arbitrary superiority bonuses or endless damage sponge fights.
+- Teamwork can improve protection, communication, timing and combo
+  effectiveness, and rivalries/poor leadership can impair coordination.
+  Model morale from danger, casualties, experience and leadership, with
+  bounded effects; individuals may warn allies, break formation, refuse an
+  order, protect a teammate or retreat. A lost leader triggers actual deputy
+  succession or disorganization, not automatic party annihilation.
+- After an encounter, reassess remaining supplies, injuries, opponent intel,
+  fatigue, morale, escape options, gate stability and mission progress.
+  Permit continuing, changing formations, retreating, resting, using support
+  items, abandoning an optional objective, requesting aid or evacuating a
+  casualty. Requests create actual eligible/resourced rescue or reinforcement
+  commitments with communication/travel time; aid is not guaranteed to arrive.
+  No unlimited rescues, repeated heal loops or unexplained instant extraction.
+
+**Outcomes, consequence chains and authority.**
+
+- Distinguish completed objective, verified clear, partial progress, orderly
+  retreat, emergency extraction, failed raid, cancellation, missing/rescued
+  hunters and casualties. A boss defeat is a gate clear only when the native
+  objective/completion contract says so. Support incapacitation or lasting
+  injury only through compatible condition/recovery rules; preserve existing
+  mortality policy. Fatalities, recovery, lost/retained gear, outstanding
+  expenses, salvage and rescue outcomes must follow committed events.
+- Integrate gate deadlines, break risk, rescue requests, containment and
+  civilian emergencies with the existing gate and civic authority, and
+  Phase 4's future physical emergency response. Only committed operations
+  may generate guild financial consequences, succession, fame, investigation,
+  insurance or news. Optional investigations after failure and debriefs
+  should attribute actual known decisions and outcomes, not fabricate guilt
+  or publish secret powers. No rewards for cancelled/aborted activities
+  beyond verified eligible partial-work rules.
+- Preserve native party, deployment, hunter, guild, inventory, gate,
+  progression and completion/failure owners. One stable operation ID plus
+  sequenced encounter/action/settlement IDs; persist random state or
+  deterministic event keys, participant reservations, pending actions,
+  consumption, recovery, partial loot and completion state. Replaying a
+  tick, callback, save or reconnect must not spend supplies twice, reroll
+  casualties, respawn a defeated boss, duplicate items, pay rewards twice
+  or create extra XP/levels. Keep the existing native historical/reward
+  contracts for successful and failed raids and explicitly migrate/reconcile
+  any changed partial-outcome contract. Use finite owned inventory/treasury
+  and native loot tables, not parallel item/gold/XP systems.
+- While an operation is abstract, advance only its authoritative saved
+  expedition state. When actual live combat is active, the native physical
+  dungeon/AI owns encounters and commits observed events; abstract resolution
+  cannot run concurrently or overwrite physical casualties/loot. Define a
+  verified handoff at supported safe checkpoints, preserving participant
+  identity, enemies/objectives, current condition, costs, loot and remaining
+  time. If equivalent physical materialization or reconciliation is not
+  supported, defer the transition or keep that operation in its existing
+  native authoritative mode; never generate a second copy or invent a
+  precise physical scene from an abstract summary. Player joins/leaves,
+  unloading, death, disconnect and save/reload must not reset the operation
+  or resurrect someone. No forced chunks or simulation while the
+  singleplayer world is closed.
+- Extend existing Guild, Operations, Emergency, Hunter, Association, News
+  and Tablet views with authorized scout reports, role composition, known
+  strengths/weaknesses, risk and confidence, planned supplies, raid phase,
+  elapsed time, distress/rescue requests, casualties, retreat/clear outcome
+  and debrief. Provide inspectable reasons for recruitment, risk rejection
+  and major tactical decisions where appropriate. Public data is limited
+  to disclosed reports/registered information; private potential, personal
+  powers, secret intel and unique System data stay protected. Debug tools
+  may expose diagnostic state only to authorized owners; not a second
+  transaction/command authority.
+
+**Performance, sequencing and acceptance.**
+
+Implement incrementally: audit and deterministic scenario model; preparation
+and contextual risk; low-rank abstract encounters; supported ability/enemy
+matchups, bosses, injuries/rescue; then physical handoffs and higher threats,
+UI/long-run performance. Keep existing live/native behavior for unsupported
+gates and old worlds until tested, and version/migrate in-progress operations
+without losing rights, participants, costs or rewards. Phase 2.5 supplies
+reviewed family/mastery and casting metadata; Phase 4 owns physical sites,
+movement, emergencies and access; Phase 6 owns new encounter/content assets;
+Phase 8 owns large-scale integration. Do not block these independent lanes
+or claim full physical raid parity from abstract tests.
+
+Schedule due operation work through the shared server-thread world-cycle
+scheduler with bounded per-tick time/work, encounter sizes, participant counts,
+queue sizes and adaptive detail. Near/active raids retain physical simulation;
+distant routine raids may use coarser tactical phases with the same conserved
+outcomes. No unlimited nested simulation, forced terrain generation, full
+offscreen pathfinding or wall-clock catch-up. Persist backlogs/fair cursors,
+report capacity limits, and defer rather than discard due outcomes. A numeric
+power comparison may support cheap scouting or candidate ranking, not
+silently replace the new encounter authority for supported operations.
+Benchmark active raids and wider world populations on representative hardware;
+50,000 stored hunters are a target, not 50,000 simultaneous combat entities.
+
+Require unit/property tests and native integration tests for: same-power
+different composition and enemy matchup outcomes across deterministic scenario
+sets; capable solo, unconventional team and failed overconfident high-power
+team; incomplete/false intel; role and power synergy, counters, cooldown and
+fatigue/resource conservation; rest, retreat, leader loss, injury, death and
+rescue with and without aid; scarce equipment and funds; objective/boss
+conditions and gate deadlines; unsupported-ability fallback; no duplicate
+participants or overlapping commitments; deterministic checkpoint/reload,
+retry/replay protection, old-world migration, corruption quarantine;
+physical/abstract handoff and native reward conservation; authorization and
+information redaction; bounded work/fairness with many simultaneous raids.
+Compare aggregate failure, casualty, retreat, clear and economy rates with
+the native baseline and supported live-combat fixtures to tune credible
+balance. Do not require a particular weak team to win every seeded fight or
+claim exact live/abstract equivalence from scripted examples. Test actual
+Minecraft encounters, rendered UI, ordinary play, save/rejoin and full
+compatibility before promotion. Native Phase 3 verification is the preserved
+baseline, not proof of the new mechanics.
+
+
+### Phase 3.17 — Dynamic World History and Story — planned
+
+**Accepted scope, not implemented or verified.** Build an original, emergent
+world history on the Phase 3.16 society rather than a fixed replay of the
+manhwa. The player participates in the world's story but is not its only
+source of change. The native SLR System remains the unique player's progression
+owner; ordinary Hunters retain their human growth limits and independent goals.
+
+| Subphase | Accepted scope |
+|---|---|
+| 3.17.1 | Starting-era selection and consistent initial world state |
+| 3.17.2 | Seeded procedural pre-world history and persistent chronology |
+| 3.17.3 | Event-driven historical milestones and transitions between eras |
+| 3.17.4 | Legendary Hunters, historical figures, achievements and succession |
+| 3.17.5 | Dynamic rivalries, alliances, competition and conflicts |
+| 3.17.6 | Emergent story arcs and optional event-linked player objectives |
+| 3.17.7 | Player reputation, legacy and lasting historical impact |
+| 3.17.8 | Historical archives, news, monuments and memorials |
+| 3.17.9 | World crises, recovery and long-term consequences |
+| 3.17.10 | Integration with the independent Monster Society Engine |
+
+#### Starting eras and historical initialization
+
+Expose the same owner-authorized starting-history setting defined in 3.16.9.
+These are different world beginnings, not different player levels or guaranteed
+story outcomes. Derive the initial state from the saved society/world seed and
+generation version. Use age-appropriate rosters, organization maturity, actual
+initial resources and compatible infrastructure; do not regenerate saved
+people, possessions or historical records after world creation.
+
+| Starting era | Intended initial state |
+|---|---|
+| First Awakening | A modern civilian world at the emergence of gates and awakened humans. Hunter-specific institutions, careers, licensing, guilds, equipment industries and experience develop from early conditions through actual events. |
+| Developing | Early guilds, developing Associations, initial training programs, specialist businesses and emerging national competition. |
+| Established | A mature Hunter society with established guilds, academies, functioning markets, experienced Hunters and recorded public rankings. |
+| Veteran | Decades of pre-world Hunter history, generations of Hunters, veteran organizations, past disasters, legendary achievements and their surviving consequences. |
+
+First Awakening must not erase ordinary modern cities, transport, governments
+or civilian services just because Hunter-specific institutions are young.
+Phase 4 supplies compatible physical infrastructure; new Hunter facilities
+become available according to actual organizational development. Later eras
+may start with appropriate existing Hunter facilities and institutions.
+No preset awards the player past raid clears, strength, money or equipment,
+and initial NPC resources must obey the existing initialization and ownership
+rules. Historical backstory is explicitly distinguished from post-start live
+events and cannot mint native rewards or fabricate actual raid evidence.
+
+#### Event-driven world development
+
+- Record the first verified awakenings and exceptional rank assessments,
+  formation of guilds and Associations, breakthroughs in craftsmanship,
+  major gate disasters, meaningful alliances and other historical milestones.
+  Their occurrence and order depend on actual eligible conditions, not a fixed
+  calendar or a mandatory victory. A milestone is recorded only once per
+  defined scope, with a persistent event identity and in-world date.
+- Era transitions reflect meaningful social development, including independent
+  regional differences, rather than automatically granting all regions the
+  same infrastructure or strength. Do not force universal progress on a
+  particular date. Exact thresholds are a balancing and verification task.
+- Persistent stories may connect several genuine events: a failed raid, a
+  guild leader's death, succession or bankruptcy, competing recruitment,
+  subsequent investigations, and recovery. Independent Hunters, civilians,
+  guilds and governments can act without the player's involvement.
+- Legendary status and the player's legacy derive from recorded achievements,
+  recognized reputation, discoveries and sustained consequences. Other Hunters
+  may become legends, retire, be surpassed or die. Preserve the distinction
+  between public recognition, registered rank, private potential and System
+  access. Do not guarantee that the player is the first or strongest Hunter.
+- Offer optional contextual opportunities through existing Society, news,
+  contracts and native System interfaces where compatible. Respect what each
+  actor actually knows, voluntary participation, eligibility and authorized
+  rewards. Do not manufacture conflicts, raids, victories or progression to
+  satisfy a predetermined narrative.
+- Academies may preserve and teach universal combat, physical conditioning,
+  raid tactics, teamwork and other compatible expertise. Power-specific
+  techniques require the student's actual compatible awakened family and
+  normal mastery requirements. Teaching never grants an unrelated or
+  unavailable supernatural power; copying, dual awakening and fusion remain
+  governed by Phase 2.5.
+
+#### Shared history, crises and consequences
+
+Use bounded, persistent event records with stable source IDs, affected
+identities, causal references, in-world dates and disclosure/provenance rules.
+The history layer observes committed authoritative outcomes; it does not own
+a second economy, progression, raid resolution, NPC roster or simulation clock.
+Deduplicate observations after save/rejoin and keep pre-world backstory,
+verified reports, rumors and private information distinct. Archives may
+summarize older records without losing required causal and ownership evidence.
+
+Connect public news and archives to recorded events. Memorials and monuments
+must refer to actual eligible historical records, use the Phase 4 placement
+and property rules, and avoid silently modifying existing player builds.
+Integrate Phase 5 competition results, Phase 6 equipment discoveries and
+world-class threats, Phase 7 public communications and Phase 8 bounded
+simulation when those systems are available.
+
+The separate Monster Society Engine retains ownership of its species,
+populations, resources, development and territorial expansion. Once its
+physical encounters and invasions are verified, publish actual gate ecology,
+threat escalation, conflict and recovery outcomes into the shared chronology.
+Human and monster societies may develop at different rates. No forced war,
+mandatory invasion, scripted human victory or fabricated historical encounter.
+Keep optional monster-engine absence safe; neither system requires a second
+copy of the other's entities, rewards or territory.
+
+#### Acceptance and implementation order
+
+Begin with the Phase 3.16 original roster and one persisted starting-era
+contract; then add the authoritative event/history layer, milestone evaluation
+and public presentation. Connect dependent gameplay lanes incrementally.
+Verify each starting preset, reproducibility and different-seed variation,
+event-driven rather than date-forced transitions, independent NPC outcomes,
+correct compatible-power training, player opt-out, news privacy, causal
+consistency, no invented rewards, save/rejoin without duplicate or lost
+events, existing-world migration and bounded multi-generation performance.
+Test actual world-creation selection and history/news interfaces in a
+rendered client. Treat unimplemented Phase 4–8 and Monster Society hooks
+as dependencies, not evidence of finished story gameplay.
+
+## 4. Living world and gates — city foundation accepted; later subphases planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -430,7 +1003,126 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### Modern countries, cities and transportation — planned
+### Phase 4.1 city foundation — accepted development implementation
+
+The optional adapter for pinned Lost Cities `1.21-8.4.8` connects native city
+generation to the existing country, capital and regional-site records. Its
+**Physical cities** creation option defaults to **Off** and is available only
+with the supported optional runtime. Applying it to a new world stages the
+country settings and city choice for that exact world path and owner. The server
+binds the native profile before generation and persists the approved geometry.
+Existing worlds have no retrofit toggle, and a missing or invalid activation or
+changed geometry cannot silently enable generation.
+
+The first profile disables native decay, random extra cities, highways and
+railways while retaining native building generation and local hierarchical
+streets inside eligible city chunks. Those local streets do not establish a
+connected road graph or transport service. The implementation and exact dependency
+boundary are described in [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md).
+
+The implementation combines the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md)
+with the [coordinated native construction policy](CITY_GENERATION_POLICY.md).
+New opt-in worlds save schema 3: complete native structure decisions and original
+terrain anchors precede canonically ordered native FEATURES operations. Foundations
+fill unsupported gaps below actual native floors; scoped construction protection
+prevents later natural features from damaging them. Failed partial generation is
+quarantined before reuse. Existing schema-1/2 worlds retain their saved policies,
+and rejoining a schema-3 world never repeats its terrain survey.
+
+The corrected implementation at `a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64`
+passed the full
+[branch-head workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427),
+the [PR workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510)
+at checkout `5f300a96330d21af8e595a697c87c11575ddd065`, and
+[active-pack compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626589).
+Both tested sources have tree `e237a56f17df5f16c4f9133f63f5139333cc422e`.
+The evidence includes 227 Python tests, 203 Java unit tests, 397 city-enabled native
+tests, 366 native tests without Lost Cities, 242 tests without Hunter Society,
+and 2,257 ordinary rendered-client checks with 287 screenshots.
+
+At both tested sources, seed 9 passed 51 checks and 15 explicit FULL requests for
+real creation, city generation and save/close/rejoin. All five sampled hashes
+survived rejoin without a terrain resurvey. Complete floor-to-anchor support,
+actual original-ground water and the unchanged outside sample passed. Seeds 3
+and 23 each passed all 98 full-height block-ID hash/count/native-metadata
+comparisons across two independently created worlds with reversed request/discovery
+orders and exactly 196 explicit FULL requests. Complete selected city footprints
+and their one-chunk rims were physically audited without extra fixture requests.
+All six head/PR city artifacts passed their exact-source validators and recorded
+both normal server closures, with no watchdog failure.
+
+The earlier complete pass at `f850c51b658d1b273120e8f1888d1b00a6d98e7c` remains
+historical. Repeated final runs at `6f3c795f30bffc667a3f2e74a4423186fe95a596`
+and its PR checkout exposed a native cache-lock inversion during early cleanup
+and a native unload queue that did not yield. Those failures remain retained.
+The corrected source above closes both gates through deferred native cleanup,
+bounded unload passes and native executor progress; no seed, request manifest,
+comparison threshold or watchdog deadline was weakened.
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) contains exact sources,
+artifact digests, measured support/grade/water/structure results, screenshot review
+and reproduction commands. Earlier failures remain in the terrain policy's
+historical evidence, and the [first-generation proof](PHASE4_CITY_VERIFICATION.md)
+retains its original source-specific meaning.
+
+The accepted coast/river policy rejects or relocates sampled wet candidates and
+supports admitted unsampled water from original terrain anchors. It does not
+guarantee a physical city at every logical site or an admitted waterfront city.
+Actual native slopes, neighboring grade changes and exclusions remain visible;
+this acceptance does not imply uniformly flat streets or vehicle driveability.
+Connected roads, vehicle trials, furnished services, civilian routines and public
+transport retain their later subphases and acceptance gates. The active eight-mod
+`0.5.0-alpha.3` pack remains unchanged by this optional development integration.
+
+### Phase 4.2 gate access — development verification
+
+The [gate-access implementation](PHASE4_GATE_ACCESS.md) adds temporary entry
+permissions around the pinned native gate owner and raid transaction. Guild
+masters can authorize independent Hunters; Association and government policies
+use scoped permits. Rights bind the gate, dimension, recipient, actual entry
+mode, current owner or civic mandate, and native expiry cycle. A singleton
+player lobby still requires solo permission and native solo readiness.
+
+Direct actions, native raid starts, party/finder requests and every human party
+member are checked before new entry. Existing committed return travel remains
+available after revocation or expiry. Ownership changes invalidate old grants,
+and native payments, reservations, helpers, dungeon entry and rewards remain
+with their original owners. The [exact native contract audit](PHASE4_GATE_ACCESS_NATIVE_AUDIT.md)
+records the pinned APIs and the distinction between entry rights and the native
+paid solo-power override.
+
+This development work includes strict civic-save migration and `/huntergates`
+controls. Its validation record distinguishes actual entry/payment and
+save/reopen observations from instrumented completion boundaries. Autonomous
+selectors conservatively skip restricted sites until candidate-specific
+permissions can be evaluated. Physical facilities and broader autonomous
+permit management retain their separate requirements. No release or active
+pack pin is changed by this work.
+
+### Phase 4.3 road topology — development implementation
+
+The automatic road planner now persists a seed-stable graph bound to the saved
+country/city geometry and frozen city admission. It records city junctions and
+boundary entrances, regional/national corridors, actual shared national-border
+anchors and explicit planned intersections. Raw local street hints come from
+the exact pinned Lost Cities hierarchical planner without requesting chunks.
+The optional city profile and existing physical-city schemas are unchanged.
+
+Read-only `/hunterroads` status, city-list and route queries expose the saved
+plan. Strict bounded NBT restoration preserves exact anchors and topology;
+malformed/future data is retained and pauses road planning. Existing worlds
+receive planning-only provenance. Countries changing names, laws or diplomacy
+do not reroll their physical planning identity.
+
+All corridors remain unsurveyed. Logical reachability is separate from city
+admission, actual street joins, mainland membership and driveable routes.
+Phase 4.4 construction and the later vehicle/transport gates remain required;
+future facility access must use real reserved building/gate entrances. The
+actual-client proof extends the city fixture with pre-spawn publication,
+permission-zero production queries and exact save/reopen without new chunk
+requests. See [the road-network guide](PHASE4_ROAD_NETWORK.md) and
+[native street/highway audit](PHASE4_ROAD_NATIVE_AUDIT.md).
+
+### Modern countries, cities and transportation — accepted scope
 
 | Subphase | Accepted scope |
 |---|---|

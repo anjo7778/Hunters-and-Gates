@@ -8,6 +8,12 @@ on:
       - 'addon/**'
       - 'tools/fetch_addon_dependencies.py'
       - 'tools/audit_phase6_native_resources.py'
+      - 'tools/verify_city_smoke.py'
+      - 'tools/verify_city_terrain_audit.py'
+      - 'tools/summarize_city_generation_failures.py'
+      - 'tools/city_terrain_evidence.py'
+      - 'tools/city_physical_evidence.py'
+      - '.github/workflows/city-client.yml'
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'
       - 'tools/packlib.py'
@@ -33,6 +39,9 @@ concurrency:
 jobs:
   client-smoke:
     uses: ./.github/workflows/client.yml
+
+  city-smoke:
+    uses: ./.github/workflows/city-client.yml
 
   build-and-test:
     runs-on: ubuntu-latest
@@ -96,7 +105,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke]
+    needs: [build-and-test, client-smoke, city-smoke]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

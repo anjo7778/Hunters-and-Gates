@@ -5,6 +5,7 @@ import com.huntersandgates.country.CountryModel.BorderPolicy;
 import com.huntersandgates.country.CountryModel.Relation;
 import com.huntersandgates.country.CountryServer.*;
 import com.huntersandgates.country.network.CountryNetwork;
+import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,8 +34,11 @@ public final class CountryScreen extends Screen {
     private static final int PAGE_SIZE = 6;
     private final Screen parent;
     private final Consumer<CountryConfig> creationCommit;
+    private final Consumer<Boolean> creationCitiesCommit;
     private CountryConfig baselineConfig;
     private CountryConfig draftConfig;
+    private boolean baselinePhysicalCities;
+    private boolean draftPhysicalCities;
     private final Map<String, String> creationInputs = new HashMap<>();
     private final Map<Integer, EditDraft> drafts = new HashMap<>();
     private Snapshot snapshot;
@@ -53,6 +57,8 @@ public final class CountryScreen extends Screen {
     private String message = "Loading countries...";
     private CountryList list;
     private CivicLayout layout;
+    private CivicTabs tabs;
+    private int selectorY,bodyTop;
     private String directoryQuery = "";
     private int directoryOffset;
     private final List<CivicTheme.CivicButton> directoryButtons = new ArrayList<>();
@@ -71,10 +77,17 @@ public final class CountryScreen extends Screen {
     }
 
     private CountryScreen(Screen parent, CountryConfig config, Consumer<CountryConfig> commit) {
+        this(parent, config, commit, false, null);
+    }
+
+    private CountryScreen(Screen parent, CountryConfig config, Consumer<CountryConfig> commit,
+                          boolean physicalCities, Consumer<Boolean> citiesCommit) {
         super(Component.literal("Countries"));
         this.parent = parent;
         this.creationCommit = commit;
+        this.creationCitiesCommit = commit != null && citiesCommit != null && LostCitiesIntegration.available() ? citiesCommit : null;
         this.baselineConfig = this.draftConfig = config;
+        this.baselinePhysicalCities = this.draftPhysicalCities = creationCitiesCommit != null && physicalCities;
         if (commit != null) {
             resetCreationInputs();
             resultStatus = "draft";
@@ -86,10 +99,16 @@ public final class CountryScreen extends Screen {
     public static CountryScreen forCreation(Screen parent, CountryConfig config, Consumer<CountryConfig> commit) {
         return new CountryScreen(parent, config, commit);
     }
+    public static CountryScreen forCreation(Screen parent, CountryConfig config, Consumer<CountryConfig> commit,
+                                            boolean physicalCities, Consumer<Boolean> citiesCommit) {
+        return new CountryScreen(parent, config, commit, physicalCities, citiesCommit);
+    }
 
     // Read-only observations for the rendered native-widget fixture.
     public boolean isCreationDraft() { return creationCommit != null; }
     public CountryConfig configDraft() { return draftConfig; }
+    public boolean physicalCitiesDraft() { return draftPhysicalCities; }
+    public boolean physicalCitiesAvailable() { return creationCitiesCommit != null; }
     public Snapshot snapshot() { return snapshot; }
     public boolean pending() { return pending; }
     public String resultStatus() { return resultStatus; }
@@ -104,20 +123,22 @@ public final class CountryScreen extends Screen {
         if(hasNationalDashboard())pageIndex=0;
         directoryButtons.clear(); directoryPrev = directoryNext = null;
         if (isCreationDraft()) {
-            top = 52;
+            bodyTop=48;
+            top=bodyTop+4;
         } else {
-            int tabWidth = (content - 16) / 5;
+            tabs=new CivicTabs(left,content,Page.values().length,80);
+            selectorY=tabs.bottom()+8;
+            bodyTop=selectorY+24;
             for (Page value : Page.values()) {
                 var button = CivicTheme.button(Component.literal(value.label), ignored -> {
                     page = value; pageIndex = 0; rebuildWidgets();
-                }).bounds(left + value.ordinal() * (tabWidth + 4), 40, tabWidth, 20)
-                        .icon(value.ordinal() == 0 ? 0 : value.ordinal() == 1 ? 2 : value.ordinal() == 2 ? 1 : value.ordinal() == 3 ? 5 : 7)
-                        .selected(value == page).build();
+                }).bounds(tabs.x(value.ordinal()),tabs.y(value.ordinal()),tabs.width(value.ordinal()),CivicTabs.HEIGHT)
+                        .selected(value == page).tab().build();
                 button.active = value != page;
                 addRenderableWidget(button);
             }
             addCountrySelector(left, content);
-            top = 96;
+            top=bodyTop+4;
         }
         list = null;
         if(hasNationalDashboard()) {
@@ -136,7 +157,8 @@ public final class CountryScreen extends Screen {
                 ignored -> applyDraft()).bounds(footerLeft, height - 25, buttonWidth, 20).build());
         reload = addRenderableWidget(CivicTheme.button(Component.literal(isCreationDraft() ? "Revert changes" : "Reload current"), ignored -> {
             if (isCreationDraft()) {
-                draftConfig = baselineConfig; resetCreationInputs(); creationValid = true;
+                draftConfig = baselineConfig; draftPhysicalCities = baselinePhysicalCities;
+                resetCreationInputs(); creationValid = true; resultStatus = "draft";
                 message = "Unapplied creation changes reverted."; rebuildWidgets();
             } else CountryClient.read(this);
         }).bounds(footerLeft + buttonWidth + 4, height - 25, buttonWidth, 20).build());
@@ -163,7 +185,7 @@ public final class CountryScreen extends Screen {
 
     private void addDirectory() {
         int x = layout.left + 5, w = layout.railWidth - 10;
-        var search = new EditBox(font, x, 111, w, 18, Component.literal("Search countries"));
+        var search = new CivicEditBox(font, x, 111, w, 18, Component.literal("Search countries"));
         search.setMaxLength(48); search.setHint(Component.literal("Search countries"));
         search.setValue(directoryQuery); addRenderableWidget(search);
         int count = Math.max(1, (layout.bottom - 157) / 22);
@@ -213,25 +235,25 @@ public final class CountryScreen extends Screen {
         int pagerWidth = 104;
         int selectorWidth = Math.max(80, content - pagerWidth - 8);
         var previous = addRenderableWidget(CivicTheme.button(Component.literal("<"), ignored -> selectRelative(-1))
-                .bounds(left, 68, 20, 20).build());
+                .bounds(left, selectorY, 20, 20).build());
         previous.setTooltip(Tooltip.create(Component.literal("Previous country")));
         var country = selectedCountry();
         String name = country == null ? "Countries" : country.name();
         var label = addRenderableWidget(CivicTheme.button(Component.literal(name), ignored -> {
             page = Page.OVERVIEW; pageIndex = 0; rebuildWidgets();
-        }).bounds(left + 24, 68, selectorWidth - 48, 20).build());
+        }).bounds(left + 24, selectorY, selectorWidth - 48, 20).build());
         label.setTooltip(Tooltip.create(Component.literal("Selected country: " + name + ". Open the country overview.")));
         var next = addRenderableWidget(CivicTheme.button(Component.literal(">"), ignored -> selectRelative(1))
-                .bounds(left + selectorWidth - 20, 68, 20, 20).build());
+                .bounds(left + selectorWidth - 20, selectorY, 20, 20).build());
         next.setTooltip(Tooltip.create(Component.literal("Next country")));
         previous.active = next.active = snapshot != null && snapshot.countries().size() > 1 && !pending;
         label.active = !pending;
         int pagerX = left + content - pagerWidth;
         var back = addRenderableWidget(CivicTheme.button(Component.literal("<"), ignored -> { pageIndex--; rebuildWidgets(); })
-                .bounds(pagerX, 68, 20, 20).build());
+                .bounds(pagerX, selectorY, 20, 20).build());
         back.setTooltip(Tooltip.create(Component.literal("Previous page")));
         var forward = addRenderableWidget(CivicTheme.button(Component.literal(">"), ignored -> { pageIndex++; rebuildWidgets(); })
-                .bounds(pagerX + pagerWidth - 20, 68, 20, 20).build());
+                .bounds(pagerX + pagerWidth - 20, selectorY, 20, 20).build());
         forward.setTooltip(Tooltip.create(Component.literal("Next page")));
         back.active = pageIndex > 0 && !pending;
         forward.active = pageIndex + 1 < pageCount() && !pending;
@@ -293,10 +315,13 @@ public final class CountryScreen extends Screen {
 
     private void applyDraft() {
         if (isCreationDraft()) {
-            if (!creationValid || draftConfig.equals(baselineConfig)) return;
+            if (!creationValid || !creationChanged()) return;
             creationCommit.accept(draftConfig);
-            baselineConfig = draftConfig; resultStatus = "draft_applied";
-            message = "These country boundaries and planned city sites will be used for the new world.";
+            if (creationCitiesCommit != null) creationCitiesCommit.accept(draftPhysicalCities);
+            baselineConfig = draftConfig; baselinePhysicalCities = draftPhysicalCities; resultStatus = "draft_applied";
+            message = creationCitiesCommit == null
+                    ? "These country boundaries and city sites will be used for the new world."
+                    : "Country settings saved for this new world. Physical cities: " + (draftPhysicalCities ? "On." : "Off.");
             updateButtons();
             return;
         }
@@ -309,7 +334,7 @@ public final class CountryScreen extends Screen {
 
     private void updateButtons() {
         if (apply != null) {
-            if (isCreationDraft()) apply.active = creationValid && !draftConfig.equals(baselineConfig);
+            if (isCreationDraft()) apply.active = creationValid && creationChanged();
             else {
                 var country = selectedCountry();
                 var draft = country == null ? null : drafts.get(country.id());
@@ -317,7 +342,11 @@ public final class CountryScreen extends Screen {
                         && draft.revision() == snapshot.revision() && !draft.value(country.id()).equals(baseline(country));
             }
         }
-        if (reload != null) reload.active = !pending && (!isCreationDraft() || !creationValid || !draftConfig.equals(baselineConfig));
+        if (reload != null) reload.active = !pending && (!isCreationDraft() || !creationValid || creationChanged());
+    }
+
+    private boolean creationChanged() {
+        return !draftConfig.equals(baselineConfig) || draftPhysicalCities != baselinePhysicalCities;
     }
 
     @Override public void tick() {
@@ -333,14 +362,15 @@ public final class CountryScreen extends Screen {
     @Override public void onClose() { minecraft.setScreen(parent); }
 
     @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        CivicTheme.background(graphics,width,height);
         String subtitle;
         if (isCreationDraft()) subtitle = "New world setup • boundaries are fixed after generation";
         else if (snapshot == null) subtitle = "Requesting public country records";
         else if (!snapshot.healthy() || snapshot.player() == null) subtitle = "Country records are unavailable";
         else subtitle = "Nationality: " + countryName(snapshot.player().nationality()) + " • Residence: " + countryName(snapshot.player().residence());
         CivicTheme.header(graphics, font, layout.left, 4, layout.width, "COUNTRIES • HUNTERS & GATES", subtitle);
-        int top = isCreationDraft() ? 48 : 92;
+        if(!isCreationDraft())CivicTheme.tabBar(graphics,tabs);
+        int top=bodyTop;
         CivicTheme.panel(graphics, layout.bodyX, top, layout.bodyWidth, layout.bottom - top, false);
         if (layout.wide) {
             CivicTheme.panel(graphics, layout.left, top, layout.railWidth, layout.bottom-top, false);
@@ -354,12 +384,10 @@ public final class CountryScreen extends Screen {
         var c=selectedCountry();if(c==null)return;
         int x=layout.bodyX+6,w=layout.bodyWidth-12,y=top+6;
         CivicTheme.panel(g,x,y,w,65,false);
-        int landscape=Math.min(130,w/3);
-        CivicTheme.panorama(g,x+w-landscape-3,y+3,landscape,59);
-        CivicTheme.art(g,x+8,y+7,37,49,24,24,24,32);
-        CivicTheme.heading(g,font,c.name(),x+52,y+8,w-landscape-61,2f,CivicTheme.TEXT);
-        CivicTheme.line(g,font,c.government(),x+52,y+32,w-landscape-61,CivicTheme.GOLD);
-        CivicTheme.line(g,font,c.association(),x+52,y+45,w-landscape-61,CivicTheme.MUTED);
+        CivicTheme.section(g,font,"NATIONAL PROFILE",x,y,w);
+        CivicTheme.heading(g,font,c.name(),x+9,y+23,w-18,2f,CivicTheme.TEXT);
+        CivicTheme.line(g,font,c.government(),x+9,y+45,w-18,CivicTheme.MUTED);
+        CivicTheme.line(g,font,c.association(),x+9,y+55,w-18,CivicTheme.MUTED);
         int statsY=y+70,span=w+4;
         String[] labels={"Citizens","Residents","Guilds","Emergencies"};
         int[] values={c.citizens(),c.residents(),c.guilds(),c.emergencies()};
@@ -373,8 +401,8 @@ public final class CountryScreen extends Screen {
         int leftW=(w-5)/2,rightX=x+leftW+5,rightW=w-leftW-5;
         CivicTheme.panel(g,x,midY,leftW,midH,false);
         CivicTheme.panel(g,rightX,midY,rightW,midH,false);
-        CivicTheme.line(g,font,"CAPITAL & SETTLEMENTS",x+7,midY+7,leftW-14,CivicTheme.BLUE);
-        CivicTheme.line(g,font,"NATIONAL RANKINGS",rightX+7,midY+7,rightW-14,CivicTheme.BLUE);
+        CivicTheme.section(g,font,"CAPITAL & SETTLEMENTS",x,midY,leftW);
+        CivicTheme.section(g,font,"NATIONAL RANKINGS",rightX,midY,rightW);
         int yy=midY+21,end=midY+midH-7;
         for(var city:c.cities().stream().sorted(java.util.Comparator.comparing(CityView::capital).reversed()).toList()){
             if(yy+22>end)break;
@@ -387,7 +415,7 @@ public final class CountryScreen extends Screen {
         yy=midY+21;int i=0;
         for(var row:c.rankings()){
             if(yy+22>end||i>=5)break;i++;
-            CivicTheme.line(g,font,"#"+i,rightX+7,yy+1,22,i<=3?CivicTheme.GOLD:CivicTheme.BLUE);
+            CivicTheme.line(g,font,"#"+i,rightX+7,yy+1,22,CountryPresentation.positionColor(i));
             CivicTheme.line(g,font,row.name(),rightX+30,yy+1,rightW-37,CivicTheme.TEXT);
             CivicTheme.line(g,font,row.rank()+" • Lv "+row.level()+" • "+(row.guild().isBlank()?"Independent":row.guild()),rightX+30,yy+12,rightW-37,CivicTheme.MUTED);
             g.fill(rightX+7,yy+23,rightX+rightW-7,yy+24,0xff29465b);yy+=27;
@@ -399,12 +427,11 @@ public final class CountryScreen extends Screen {
         int x = layout.detailX, w = layout.detailWidth, h = layout.bottom-top;
         CivicTheme.panel(g,x,top,w,h,false);
         var country=selectedCountry();
-        CivicTheme.line(g,font,"NATIONAL RECORD",x+7,top+7,w-14,CivicTheme.BLUE);
+        CivicTheme.section(g,font,"NATIONAL RECORD",x,top,w);
         if(country==null){CivicTheme.wrap(g,font,"Select a country to inspect its public record.",x+7,top+24,w-14,4,CivicTheme.MUTED);return;}
-        CivicTheme.art(g,x+7,top+21,24,32,24,24,24,32);
-        CivicTheme.line(g,font,country.name(),x+37,top+22,w-44,CivicTheme.TEXT);
-        CivicTheme.line(g,font,country.cities().stream().filter(CityView::capital).map(CityView::name).findFirst().orElse("Capital not recorded"),x+37,top+34,w-44,CivicTheme.GOLD);
-        CivicTheme.line(g,font,country.government(),x+37,top+46,w-44,CivicTheme.MUTED);
+        CivicTheme.heading(g,font,country.name(),x+7,top+22,w-14,1f,CivicTheme.TEXT);
+        CivicTheme.line(g,font,country.cities().stream().filter(CityView::capital).map(CityView::name).findFirst().orElse("Capital not recorded"),x+7,top+34,w-14,CivicTheme.GOLD);
+        CivicTheme.line(g,font,country.government(),x+7,top+46,w-14,CivicTheme.MUTED);
         CivicTheme.line(g,font,country.citizens()+" citizens  •  "+country.residents()+" residents",x+7,top+61,w-14,CivicTheme.TEXT);
         CivicTheme.line(g,font,country.guilds()+" guilds  •  "+country.emergencies()+" emergencies",x+7,top+73,w-14,CivicTheme.MUTED);
         CivicTheme.line(g,font,"REGIONAL MAP",x+7,top+91,w-14,CivicTheme.BLUE);
@@ -422,7 +449,7 @@ public final class CountryScreen extends Screen {
                 String state=words(relation(country.id(),other.id()));
                 int stateW=Math.min(w/2,font.width(state)+8);
                 CivicTheme.line(g,font,other.name(),x+7,relationY,w-stateW-17,CivicTheme.TEXT);
-                CivicTheme.line(g,font,state,x+w-stateW-6,relationY,stateW,CivicTheme.GOLD);
+                CivicTheme.line(g,font,state,x+w-stateW-6,relationY,stateW,CountryPresentation.relationColor(relation(country.id(),other.id())));
                 relationY+=15;
             }
         }
@@ -456,9 +483,13 @@ public final class CountryScreen extends Screen {
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         if (!isCreationDraft()) {
-            graphics.drawCenteredString(font, (pageIndex + 1) + "/" + pageCount(), layout.left + layout.width - 52, 74, CivicTheme.MUTED);
+            graphics.drawCenteredString(font, (pageIndex + 1) + "/" + pageCount(), layout.left + layout.width - 52, selectorY+6, CivicTheme.MUTED);
         }
         String status = message;
+        // The wide dashboard has no overview list to carry its World status row.
+        // Keep the saved physical-city notice visible in the existing status area.
+        if (!pending && !conflict && hasNationalDashboard() && resultStatus.equals("loaded") && !snapshot.notice().isBlank())
+            status = snapshot.notice();
         var country = selectedCountry();
         var draft = country == null ? null : drafts.get(country.id());
         if (!pending && draft != null && snapshot != null && draft.revision() != snapshot.revision())
@@ -480,8 +511,8 @@ public final class CountryScreen extends Screen {
         if (!snapshot.healthy()) { list.row(new InfoRow("Country records unavailable", snapshot.notice())); return; }
         var country = selectedCountry();
         if (page == Page.OVERVIEW) {
-            if (pageIndex == 0) list.row(new InfoRow("Countries and planned city sites",
-                    "These are persistent regions and city records. Physical cities and roads are part of Phase 4."));
+            if (pageIndex == 0) list.row(new InfoRow("Countries and city sites",
+                    "Country records show boundaries and registered city sites. Physical buildings depend on the options chosen when this world was created."));
             for (var row : pageSlice(snapshot.countries())) list.row(new CountryRow(row));
             if (pageIndex == 0 && !snapshot.notice().isBlank()) list.row(new InfoRow("World status", snapshot.notice()));
             return;
@@ -498,8 +529,7 @@ public final class CountryScreen extends Screen {
                 var rows = pageSlice(country.rankings());
                 for (int i = 0; i < rows.size(); i++) {
                     var row = rows.get(i);
-                    list.row(new InfoRow("#" + (pageIndex * PAGE_SIZE + i + 1) + "  " + row.name(),
-                            "Registered " + row.rank() + " • Level " + row.level() + " • " + (row.guild().isBlank() ? "Independent" : row.guild())));
+                    list.row(new RankingRow(pageIndex*PAGE_SIZE+i+1,row));
                 }
                 if (country.rankings().isEmpty()) list.row(new InfoRow("No ranked hunters yet", "Registered native hunters appear as the society records them."));
             }
@@ -520,8 +550,10 @@ public final class CountryScreen extends Screen {
                 "Country side length: 1,024–65,536 blocks. Boundaries remain fixed after generation."));
         list.row(new NumberRow("Regional city sites per country", "cities", 0, 8,
                 "Each country also has one capital. Choose 0–8 additional planned sites."));
-        list.row(new InfoRow("Planned sites, persistent records",
-                "City coordinates and national records are generated here. Physical buildings and roads belong to Phase 4."));
+        list.row(new PhysicalCitiesRow());
+        list.row(new InfoRow("City sites and buildings", physicalCitiesAvailable()
+                ? "New cities use nearby suitable land. Sites without a suitable location keep their country records but remain unbuilt."
+                : "Country boundaries and city sites remain available. This setup does not include physical city generation."));
         list.row(new InfoRow("Borders and migration", "Laws govern registration and travel permissions, not invisible walls. Countries do not make NPCs hostile to every foreigner."));
     }
 
@@ -620,7 +652,7 @@ public final class CountryScreen extends Screen {
             button.active = active; button.setTooltip(Tooltip.create(Component.literal(hint))); widgets.add(button); return button;
         }
         EditBox text(String label, String value, Consumer<String> change, boolean active) {
-            var box = new EditBox(font, 0, 0, 100, 20, Component.literal(label));
+            var box = new CivicEditBox(font, 0, 0, 100, 20, Component.literal(label));
             box.setMaxLength(48); box.setValue(value); box.setHint(Component.literal(label));
             box.setFilter(input -> input.codePoints().noneMatch(Character::isISOControl));
             box.setResponder(change); box.active = active;
@@ -634,7 +666,13 @@ public final class CountryScreen extends Screen {
             int inner=left+7, usable=rowWidth-14;
             boolean side=widgets.size()==1 && widgets.getFirst() instanceof Button && usable>=245;
             int titleWidth=side?usable-132:usable;
-            if(this instanceof CountryRow && titleWidth>=70){CivicTheme.icon(graphics,0,inner,top+5,12);inner+=16;titleWidth-=16;}
+            int icon=this instanceof CountryRow?8:this instanceof CityRow?2:this instanceof RelationRow?5:-1;
+            int accent=this instanceof RelationRow relationRow?CountryPresentation.relationColor(relationRow.current)
+                    :this instanceof CityRow cityRow&&cityRow.city.capital()?CivicTheme.GOLD:CivicTheme.BLUE;
+            if(icon>=0){
+                graphics.fill(left+1,top+1,left+3,top+rowHeight-1,accent);
+                if(titleWidth>=70){CivicTheme.icon(graphics,icon,inner,top+4,12);inner+=16;titleWidth-=16;}
+            }
             CivicTheme.line(graphics,font,name,inner,top+6,titleWidth,CivicTheme.TEXT);
             if(side){
                 var widget=widgets.getFirst();widget.setX(left+rowWidth-131);widget.setY(top+5);widget.setWidth(124);
@@ -668,11 +706,35 @@ public final class CountryScreen extends Screen {
         }
     }
 
+    /** Ranked position, registered rank, guild and existing public level remain distinct fields. */
+    private final class RankingRow extends Row {
+        private final int position;
+        private final RankView hunter;
+        RankingRow(int position,RankView hunter){super(hunter.name());this.position=position;this.hunter=hunter;}
+        @Override String detail(){return "Registered "+hunter.rank()+" • Level "+hunter.level()+" • "+CountryPresentation.guild(hunter.guild());}
+        @Override public void render(GuiGraphics g,int index,int top,int left,int rowWidth,int rowHeight,
+                                     int mouseX,int mouseY,boolean hovered,float partialTick){
+            CivicTheme.panel(g,left,top,rowWidth,rowHeight,hovered);
+            int color=CountryPresentation.positionColor(position);
+            int positionWidth=Math.max(28,font.width("#"+position)+10);
+            CivicTheme.surface(g,left+6,top+6,positionWidth,22,CivicStyle.HEADER,color);
+            CivicTheme.line(g,font,"#"+position,left+10,top+13,positionWidth-8,color);
+            int textX=left+positionWidth+12;
+            int textW=rowWidth-positionWidth-19;
+            CivicTheme.heading(g,font,hunter.name(),textX,top+7,textW,1f,CivicTheme.TEXT);
+            CivicTheme.line(g,font,"REGISTERED RANK: "+hunter.rank(),textX,top+19,textW,CivicTheme.BLUE);
+            g.fill(left+6,top+32,left+rowWidth-6,top+33,CivicStyle.EDGE);
+            CivicTheme.wrap(g,font,"Level "+hunter.level()+" • "+CountryPresentation.guild(hunter.guild()),left+7,top+37,rowWidth-14,2,CivicTheme.MUTED);
+            if(hovered&&(font.width(hunter.name())>textW||font.width(detail())>rowWidth-14))
+                g.renderTooltip(font,font.split(Component.literal(hunter.name()+" — "+detail()),Math.max(120,width-40)),mouseX,mouseY);
+        }
+    }
+
     private final class NumberRow extends Row {
         final String information;
         NumberRow(String name, String key, int min, int max, String information) {
             super(name); this.information = information;
-            var field = new EditBox(font, 0, 0, 100, 20, Component.literal(name));
+            var field = new CivicEditBox(font, 0, 0, 100, 20, Component.literal(name));
             field.setMaxLength(5);
             field.setFilter(text -> text.matches("[0-9]{0,5}") && (text.isEmpty() || Integer.parseInt(text) <= max));
             field.setValue(creationInputs.get(key)); field.setHint(Component.literal(Integer.toString(min)));
@@ -680,6 +742,24 @@ public final class CountryScreen extends Screen {
             field.setResponder(value -> creationInput(key, value)); widgets.add(field);
         }
         @Override String detail() { return information; }
+    }
+
+    private final class PhysicalCitiesRow extends Row {
+        PhysicalCitiesRow() {
+            super("Physical cities");
+            button("Physical cities: " + (draftPhysicalCities ? "On" : "Off"), physicalCitiesAvailable()
+                    ? "Build modern cities at the planned sites in this new world. Apply your choices with Use for this world."
+                    : "Physical city generation is unavailable in this setup.", () -> {
+                draftPhysicalCities = !draftPhysicalCities;
+                resultStatus = "draft";
+                message = "Use for this world applies your country and city choices.";
+                rebuildPreservingScroll();
+            }, physicalCitiesAvailable());
+        }
+        @Override String detail() {
+            return physicalCitiesAvailable() ? "Build modern cities at the planned sites. New worlds only."
+                    : "Physical city generation is unavailable in this setup.";
+        }
     }
 
     private final class CountryRow extends Row {
@@ -710,9 +790,10 @@ public final class CountryScreen extends Screen {
 
     private final class RelationRow extends Row {
         final CountryView other;
+        final Relation current;
         RelationRow(CountryView country, CountryView other) {
             super(other.name()); this.other = other;
-            var current = relation(country.id(), other.id());
+            current = relation(country.id(), other.id());
             button(words(current), "Change relation with " + other.name() + "; requires the world owner.",
                     () -> CountryClient.diplomacy(CountryScreen.this, snapshot.revision(), country.id(), other.id(), next(current, Relation.values())), canEdit());
         }

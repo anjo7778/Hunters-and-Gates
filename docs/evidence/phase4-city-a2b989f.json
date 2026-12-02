@@ -1,0 +1,573 @@
+{
+  "schema": 1,
+  "decision": "Phase 4.1 development acceptance passed at the recorded implementation source",
+  "scope": "Optional, default-off, new-world-only city foundation; no merge, release, pack activation, human visual approval or transport acceptance",
+  "source": {
+    "head_source": "a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64",
+    "pr_checkout_source": "5f300a96330d21af8e595a697c87c11575ddd065",
+    "source_tree": "e237a56f17df5f16c4f9133f63f5139333cc422e"
+  },
+  "preserved_main": "06992436e4b04f0c408305a327cda231580cce40",
+  "workflows": {
+    "head": {
+      "id": 46737612427,
+      "conclusion": "success",
+      "completed_utc": "2026-12-01T20:36:41Z"
+    },
+    "pr": {
+      "id": 46737626510,
+      "conclusion": "success",
+      "completed_utc": "2026-12-01T20:37:00Z"
+    },
+    "compatibility": {
+      "id": 46737626589,
+      "conclusion": "success",
+      "completed_utc": "2026-12-01T20:28:18Z"
+    }
+  },
+  "validation": {
+    "python_tests": 227,
+    "licensed_asset_records": 38,
+    "java_unit_tests": 203,
+    "native_city_tests_per_run": 397,
+    "native_without_city_tests": 366,
+    "native_without_society_tests": 242,
+    "unit_native_failures_errors_skips": 0,
+    "ordinary_client_checks": 2257,
+    "ordinary_client_screenshots": 287,
+    "exact_source_city_validators_passed": 6,
+    "original_head_city_pngs_reviewed": 16,
+    "original_pr_world_pngs_reviewed": 11
+  },
+  "city_artifacts": {
+    "head-seed9": {
+      "artifact_id": 15536099251,
+      "archive_sha256": "d2dc4099f224808fa6b147eb8da096d99bba803546618a20078c43f7e52ff772",
+      "result_sha256": "c8c9048458af0015bf19c65a4fef3c231e593940fab560cc5639182b584f5fe9",
+      "source_commit": "a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64",
+      "recorded_at": "2026-12-01T20:33:30.633052693Z",
+      "status": "passed",
+      "exact_source_validator_passed": true,
+      "check_count": 51,
+      "png_count": 4,
+      "explicit_full_requests": 15,
+      "request_limit": 104,
+      "workflow_id": 46737612427,
+      "normal_all_dimension_save_completions": 2,
+      "watchdog_artifacts": [],
+      "rejoin": {
+        "terrain_unchanged": true,
+        "geometry_unchanged": true,
+        "profile_unchanged": true,
+        "terrain_resampled": false,
+        "hashes_unchanged": true
+      },
+      "rejoin_support": {
+        "support_columns_checked": 1022,
+        "support_blocks_checked": 2398,
+        "failed_support_columns": 0
+      },
+      "native_tests": {
+        "tests": 397,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "shutdown_regressions": {
+          "nativeStoppingWaitsForSuccessfulDrainWithoutClearingAnActiveCache": {
+            "present": true,
+            "passed": true
+          },
+          "nativeStartupAndLegacyStoppingKeepTheirOriginalTiming": {
+            "present": true,
+            "passed": true
+          },
+          "stoppedFinallyWithoutSuccessfulDrainCannotClearLiveNativeState": {
+            "present": true,
+            "passed": true
+          },
+          "nativeUnloadYieldsUntilAnExpiredServerWaitReleasesItsClaim": {
+            "present": true,
+            "passed": true
+          },
+          "unloadBudgetsPreserveUnownedLifecycleScopeAndNativeFalse": {
+            "present": true,
+            "passed": true
+          }
+        }
+      }
+    },
+    "head-seed3": {
+      "artifact_id": 15535669886,
+      "archive_sha256": "34240ac6c0cc846e516582438c7ec1dd4ac190a0c910cd33d40daa474a3f57ee",
+      "result_sha256": "78f2ffd68ae077a72174aee24081a1d6e0d5481c825ed1281ebf34250cedc4f0",
+      "source_commit": "a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64",
+      "recorded_at": "2026-12-01T20:36:30.407799347Z",
+      "status": "passed",
+      "exact_source_validator_passed": true,
+      "check_count": 467,
+      "png_count": 6,
+      "explicit_full_requests": 196,
+      "request_limit": 196,
+      "workflow_id": 46737612427,
+      "normal_all_dimension_save_completions": 2,
+      "watchdog_artifacts": [],
+      "comparison": {
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true,
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true,
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true,
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true
+      },
+      "worlds": [
+        {
+          "label": "forward",
+          "selected_site_ids": [
+            5,
+            7
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 5,
+            "held_tickets": 5
+          },
+          "fixture_retained_tickets_after_close": 0
+        },
+        {
+          "label": "reverse",
+          "selected_site_ids": [
+            5,
+            7
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 0,
+            "held_tickets": 0
+          },
+          "fixture_retained_tickets_after_close": 0
+        }
+      ]
+    },
+    "head-seed23": {
+      "artifact_id": 15536729376,
+      "archive_sha256": "8c7b604aaa7def6d240556b7867edf1394423ddbe06f2401a3f23ae38eb0f769",
+      "result_sha256": "3767d1556e7aa11d7bfd72f18a1dc31a862241651d653c3296b69d3570d38993",
+      "source_commit": "a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64",
+      "recorded_at": "2026-12-01T20:36:24.611966984Z",
+      "status": "passed",
+      "exact_source_validator_passed": true,
+      "check_count": 467,
+      "png_count": 6,
+      "explicit_full_requests": 196,
+      "request_limit": 196,
+      "workflow_id": 46737612427,
+      "normal_all_dimension_save_completions": 2,
+      "watchdog_artifacts": [],
+      "comparison": {
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true,
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true,
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true,
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true
+      },
+      "worlds": [
+        {
+          "label": "forward",
+          "selected_site_ids": [
+            4,
+            5
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 0,
+            "held_tickets": 0
+          },
+          "fixture_retained_tickets_after_close": 0
+        },
+        {
+          "label": "reverse",
+          "selected_site_ids": [
+            4,
+            5
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 0,
+            "held_tickets": 0
+          },
+          "fixture_retained_tickets_after_close": 0
+        }
+      ]
+    },
+    "pr-seed9": {
+      "artifact_id": 15537880024,
+      "archive_sha256": "5aba6480648b3547bfda1f2f74b7d765a2583daed4344d5d47608f83cc08530a",
+      "result_sha256": "107e54bf20d272c5a6dbeb91e0478a02db1874a79a772fbed892a39ea86227e1",
+      "source_commit": "5f300a96330d21af8e595a697c87c11575ddd065",
+      "recorded_at": "2026-12-01T20:33:09.574010676Z",
+      "status": "passed",
+      "exact_source_validator_passed": true,
+      "check_count": 51,
+      "png_count": 4,
+      "explicit_full_requests": 15,
+      "request_limit": 104,
+      "workflow_id": 46737626510,
+      "normal_all_dimension_save_completions": 2,
+      "watchdog_artifacts": [],
+      "rejoin": {
+        "terrain_unchanged": true,
+        "geometry_unchanged": true,
+        "profile_unchanged": true,
+        "terrain_resampled": false,
+        "hashes_unchanged": true
+      },
+      "rejoin_support": {
+        "support_columns_checked": 1022,
+        "support_blocks_checked": 2398,
+        "failed_support_columns": 0
+      },
+      "native_tests": {
+        "tests": 397,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "shutdown_regressions": {
+          "nativeStoppingWaitsForSuccessfulDrainWithoutClearingAnActiveCache": {
+            "present": true,
+            "passed": true
+          },
+          "nativeStartupAndLegacyStoppingKeepTheirOriginalTiming": {
+            "present": true,
+            "passed": true
+          },
+          "stoppedFinallyWithoutSuccessfulDrainCannotClearLiveNativeState": {
+            "present": true,
+            "passed": true
+          },
+          "nativeUnloadYieldsUntilAnExpiredServerWaitReleasesItsClaim": {
+            "present": true,
+            "passed": true
+          },
+          "unloadBudgetsPreserveUnownedLifecycleScopeAndNativeFalse": {
+            "present": true,
+            "passed": true
+          }
+        }
+      }
+    },
+    "pr-seed3": {
+      "artifact_id": 15537341382,
+      "archive_sha256": "6336ee8d28f4518d9416050bcaff79f0cd7b9570f375628f54b41ed37400d102",
+      "result_sha256": "71d5a16775a9fadde6b936f3c11c72c75189b179e2b17743281f73181713deb9",
+      "source_commit": "5f300a96330d21af8e595a697c87c11575ddd065",
+      "recorded_at": "2026-12-01T20:36:48.398600058Z",
+      "status": "passed",
+      "exact_source_validator_passed": true,
+      "check_count": 467,
+      "png_count": 6,
+      "explicit_full_requests": 196,
+      "request_limit": 196,
+      "workflow_id": 46737626510,
+      "normal_all_dimension_save_completions": 2,
+      "watchdog_artifacts": [],
+      "comparison": {
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true,
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true,
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true,
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true
+      },
+      "worlds": [
+        {
+          "label": "forward",
+          "selected_site_ids": [
+            5,
+            7
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 8,
+            "held_tickets": 8
+          },
+          "fixture_retained_tickets_after_close": 0
+        },
+        {
+          "label": "reverse",
+          "selected_site_ids": [
+            5,
+            7
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 0,
+            "held_tickets": 0
+          },
+          "fixture_retained_tickets_after_close": 0
+        }
+      ]
+    },
+    "pr-seed23": {
+      "artifact_id": 15535344973,
+      "archive_sha256": "ebe39f10a7e59b4f0a7c62213d227224a100c15f247dea3ed14a6863dde61bed",
+      "result_sha256": "fafb5a7b6169eb7e84037ad9fbcdf8e50ea209918fa21c1a11701b82999f29be",
+      "source_commit": "5f300a96330d21af8e595a697c87c11575ddd065",
+      "recorded_at": "2026-12-01T20:36:31.347046847Z",
+      "status": "passed",
+      "exact_source_validator_passed": true,
+      "check_count": 467,
+      "png_count": 6,
+      "explicit_full_requests": 196,
+      "request_limit": 196,
+      "workflow_id": 46737626510,
+      "normal_all_dimension_save_completions": 2,
+      "watchdog_artifacts": [],
+      "comparison": {
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true,
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true,
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true,
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true
+      },
+      "worlds": [
+        {
+          "label": "forward",
+          "selected_site_ids": [
+            4,
+            5
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 0,
+            "held_tickets": 0
+          },
+          "fixture_retained_tickets_after_close": 0
+        },
+        {
+          "label": "reverse",
+          "selected_site_ids": [
+            4,
+            5
+          ],
+          "explicit_full_requests": 98,
+          "own_plan_removed_after_close": true,
+          "coordinator_snapshot": {
+            "completed_domains": 2,
+            "failed_domains": 0,
+            "held_features": 0,
+            "held_tickets": 0
+          },
+          "fixture_retained_tickets_after_close": 0
+        }
+      ]
+    }
+  },
+  "additional_artifacts": {
+    "unit_native_optional_absence": {
+      "workflow_id": 46737612427,
+      "artifact_id": 15536458367,
+      "archive_sha256": "645404511e6245c6618dc153f4e6b3935c01e29fc4eaf89412f6c519752c3cfc"
+    },
+    "ordinary_client": {
+      "workflow_id": 46737612427,
+      "artifact_id": 15536513823,
+      "archive_sha256": "3cd94e1a71c0901963d71d28744aca0e457e2ce75394fe753581d28b368319b5"
+    },
+    "addon": {
+      "workflow_id": 46737612427,
+      "artifact_id": 15536508250,
+      "archive_sha256": "881d6830d5e73fec61310b9f4138d5b2ff20709a790558ecee90d90ead8bb9df"
+    },
+    "active_pack_compatibility": {
+      "workflow_id": 46737626589,
+      "artifact_id": 15534134921,
+      "archive_sha256": "01966adc96fbbf1b76fd54ef6be5c2aeaa6c6fc457c7fe103f4d897355966c61"
+    }
+  },
+  "development_jar": {
+    "filename": "huntersgates-0.5.0-alpha.3.jar",
+    "size": 2157538,
+    "sha256": "6385dcff02ab44db7cb8cc2d681c971fe2e9b38564fd9d120acd3572489d074f",
+    "test_or_watchdog_classes_packaged": false,
+    "published_or_activated": false
+  },
+  "cross_source_comparisons": {
+    "3": {
+      "all_four_complete_98_chunk_dictionaries_equal": true,
+      "all_four_physical_outputs_equal": true,
+      "selected_site_ids": [
+        5,
+        7
+      ]
+    },
+    "23": {
+      "all_four_complete_98_chunk_dictionaries_equal": true,
+      "all_four_physical_outputs_equal": true,
+      "selected_site_ids": [
+        4,
+        5
+      ]
+    },
+    "9": {
+      "head_pr_rejoin_hashes_equal": true,
+      "head_pr_physical_output_equal": false,
+      "difference": {
+        "chunk": "-23,-17",
+        "protected_city_chunk": false,
+        "differing_final_surface_index_zx": 243,
+        "head_final_surface_y": 68,
+        "pr_final_surface_y": 67,
+        "head_raised_columns": 9,
+        "pr_raised_columns": 8,
+        "all_other_physical_fields_equal": true,
+        "note": "One final surface height differs in the unprotected rim between head and PR seed9 runs. All five required save/rejoin hashes, constructed support results and head/PR aggregate physical metrics match; no complete seed9 cross-run terrain identity claim."
+      }
+    }
+  },
+  "qualifications": [
+    "All six exact-source validators passed after download and digest verification.",
+    "All six original logs show exactly two all-dimension save completions and no watchdog artifact.",
+    "Seed3 coordinator snapshots retain five head forward and eight PR forward held FEATURES/tickets before later normal save/close; final fixture tickets are zero and old production plans were removed. Do not relabel the earlier snapshots as zero.",
+    "No release, installation, human visual approval, intercity roads or vehicle testing is implied.",
+    "Seed9 head/PR physical output differs at one unprotected rim surface cell (-23,-17, flattened index243, y68 vs67). Explicit save/rejoin and support gates pass; seeds3/23 complete four-world chunk dictionaries and physical reports are equal."
+  ],
+  "original_archive_authority": "Computed ledger preserves archive and result digests; original artifacts are authoritative, source stamps are not changed by documentation commits.",
+  "physical_metrics_per_generated_world_by_seed": {
+    "3": {
+      "protected_chunks": 105,
+      "observed_city_and_rim_chunks": 171,
+      "building_chunks": 53,
+      "street_chunks": 52,
+      "native_excluded_chunks": 0,
+      "support_columns_checked": 26579,
+      "support_blocks_checked": 50540,
+      "failed_support_columns": 0,
+      "additional_chunk_requests": 0,
+      "additional_tickets": 0,
+      "duplicates": 0,
+      "error_count": 0,
+      "edge_metrics": {
+        "maximum_city_floor_to_exterior_surface_step": 28,
+        "street_chunk_join_steps_over_one": 32,
+        "exterior_fluid_at_or_above_city_floor_columns": 0,
+        "street_chunk_join_pairs": 896,
+        "maximum_street_chunk_join_step": 6,
+        "city_boundary_columns": 928,
+        "acceptance": "reported actual grade/water/clearance metrics; parks, stairs and native structures do not share a universal flatness threshold"
+      }
+    },
+    "9": {
+      "protected_chunks": 170,
+      "observed_city_and_rim_chunks": 250,
+      "building_chunks": 50,
+      "street_chunks": 120,
+      "native_excluded_chunks": 0,
+      "support_columns_checked": 43411,
+      "support_blocks_checked": 119535,
+      "failed_support_columns": 0,
+      "additional_chunk_requests": 0,
+      "additional_tickets": 0,
+      "duplicates": 0,
+      "error_count": 0,
+      "edge_metrics": {
+        "street_chunk_join_steps_over_one": 272,
+        "exterior_fluid_at_or_above_city_floor_columns": 0,
+        "street_chunk_join_pairs": 2521,
+        "maximum_street_chunk_join_step": 6,
+        "city_boundary_columns": 1152,
+        "acceptance": "reported actual grade/water/clearance metrics; parks, stairs and native structures do not share a universal flatness threshold",
+        "maximum_city_floor_to_exterior_surface_step": 18
+      }
+    },
+    "23": {
+      "protected_chunks": 98,
+      "observed_city_and_rim_chunks": 162,
+      "building_chunks": 53,
+      "street_chunks": 30,
+      "native_excluded_chunks": 15,
+      "support_columns_checked": 21143,
+      "support_blocks_checked": 62620,
+      "failed_support_columns": 0,
+      "additional_chunk_requests": 0,
+      "additional_tickets": 0,
+      "duplicates": 0,
+      "error_count": 0,
+      "edge_metrics": {
+        "city_boundary_columns": 768,
+        "acceptance": "reported actual grade/water/clearance metrics; parks, stairs and native structures do not share a universal flatness threshold",
+        "maximum_city_floor_to_exterior_surface_step": 17,
+        "street_chunk_join_steps_over_one": 0,
+        "exterior_fluid_at_or_above_city_floor_columns": 0,
+        "street_chunk_join_pairs": 320,
+        "maximum_street_chunk_join_step": 0
+      }
+    }
+  }
+}

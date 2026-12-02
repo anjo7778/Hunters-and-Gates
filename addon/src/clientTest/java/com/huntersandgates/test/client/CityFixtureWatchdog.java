@@ -1,0 +1,275 @@
+package com.huntersandgates.test.client;
+
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.lang.management.LockInfo;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadInfo;
+import java.lang.management.ThreadMXBean;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.Instant;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
+
+/**
+ * Independent wall-clock deadline for the explicitly enabled disposable city
+ * clients. Never queries Minecraft or the world from its daemon. In particular,
+ * disconnect can block the render thread that normally enforces these deadlines.
+ * This entire source set is excluded from the production addon JAR.
+ */
+final class CityFixtureWatchdog implements AutoCloseable {
+    enum Fixture {
+        SMOKE("huntersgates.citySmoke", "city-smoke"), AUDIT("huntersgates.cityAudit", "city-audit");
+        final String property;
+        final String label;
+        Fixture(String property, String label) { this.property = property; this.label = label; }
+    }
+
+    private static final int MAX_THREAD_CANDIDATES = 512;
+    private static final int MAX_THREADS = 64;
+    private static final int MAX_STACK_DEPTH = 48;
+    private static final int MAX_DUMP_CHARS = 131_072;
+    private static final long POLL_NANOS = 100_000_000L;
+    private static final long DIAGNOSTIC_GRACE_NANOS = 10_000_000_000L;
+    private final Fixture fixture;
+    private final Path output;
+    private final Deadlines deadlines;
+    private final Thread monitor;
+    private final Object reportLock = new Object();
+    // Only completed report publications are retained. No mutable fixture,
+    // client, country or native planning data is traversed by the watchdog.
+    private String latestReport = "{}";
+
+    CityFixtureWatchdog(Fixture fixture, Path output, long startedAt, long totalLimit, long stepLimit) {
+        if (!Boolean.getBoolean(fixture.property))
+            throw new IllegalStateException("City watchdog requires its explicitly enabled disposable fixture");
+        this.fixture = fixture;
+        this.output = output;
+        deadlines = new Deadlines(startedAt, totalLimit, stepLimit);
+        monitor = new Thread(this::monitor, "HuntersGates-city-fixture-watchdog");
+        monitor.setDaemon(true);
+        monitor.start();
+    }
+
+    long beginStep(String name, long startedAt) { return deadlines.beginStep(name, startedAt); }
+    boolean completeStep(long token) {
+        boolean completed = deadlines.completeStep(token, System.nanoTime());
+        if (!completed) LockSupport.unpark(monitor);
+        return completed;
+    }
+    boolean active() { return deadlines.snapshot().phase() == Phase.ACTIVE; }
+
+    /** Close wins atomically against a pending timeout, before reporting success. */
+    boolean finish() {
+        boolean completed = deadlines.finish(System.nanoTime());
+        monitor.interrupt();
+        return completed;
+    }
+
+    @Override public void close() { finish(); }
+
+    /** A late render/server callback must never replace a watchdog failure. */
+    void publishReport(String json) throws IOException {
+        synchronized (reportLock) {
+            if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;
+            writeAtomically(output.resolve("result.json"), json);
+            latestReport = json;
+        }
+    }
+
+    private void monitor() {
+        while (true) {
+            State observed = deadlines.snapshot();
+            if (observed.phase() == Phase.FINISHED) return;
+            if (observed.phase() == Phase.TIMED_OUT) { timedOut(observed.timeout()); return; }
+            Timeout timeout = deadlines.expire(observed, System.nanoTime());
+            if (timeout != null) { timedOut(timeout); return; }
+            LockSupport.parkNanos(POLL_NANOS);
+            // An interrupt is only a wakeup; the atomic phase decides completion.
+            Thread.interrupted();
+        }
+    }
+
+    private void timedOut(Timeout timeout) {
+        // A stuck logging system, filesystem or management bean must not defeat
+        // the independent deadline. This backup exists only after expiry and
+        // cannot keep the JVM alive. Neither path runs normal shutdown hooks.
+        Thread terminator = new Thread(() -> {
+            long until = System.nanoTime() + DIAGNOSTIC_GRACE_NANOS;
+            while (System.nanoTime() - until < 0) LockSupport.parkNanos(until - System.nanoTime());
+            terminateDisposableJvm();
+        }, "HuntersGates-city-fixture-timeout-exit");
+        terminator.setDaemon(true);
+        terminator.start();
+        String diagnostic = "diagnostic-watchdog-" + fixture.label + ".txt";
+        try {
+            synchronized (reportLock) {
+                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();
+                failed.addProperty("status", "failed");
+                failed.addProperty("recorded_at", Instant.now().toString());
+                failed.addProperty("current_step", timeout.step());
+                failed.addProperty("error", "Disposable city fixture watchdog: " + timeout.reason() + " deadline exceeded");
+                JsonObject details = new JsonObject();
+                details.addProperty("reason", timeout.reason());
+                details.addProperty("step_sequence", timeout.sequence());
+                details.addProperty("step_elapsed_ms", timeout.stepElapsed() / 1_000_000L);
+                details.addProperty("total_elapsed_ms", timeout.totalElapsed() / 1_000_000L);
+                details.addProperty("step_limit_ms", deadlines.stepLimit / 1_000_000L);
+                details.addProperty("total_limit_ms", deadlines.totalLimit / 1_000_000L);
+                details.addProperty("diagnostic_file", diagnostic);
+                details.addProperty("evidence_scope", "last completed report; no post-timeout world queries");
+                failed.add("watchdog", details);
+                writeAtomically(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
+            }
+        } catch (Throwable error) {
+            // Class names only: throwable messages can contain unrelated paths.
+            System.err.println("HUNTERS_GATES_CITY_WATCHDOG_REPORT_ERROR: " + symbol(error.getClass().getName()));
+        }
+        try { writeAtomically(output.resolve(diagnostic), threadDump(timeout)); }
+        catch (Throwable error) {
+            System.err.println("HUNTERS_GATES_CITY_WATCHDOG_DUMP_ERROR: " + symbol(error.getClass().getName()));
+        }
+        System.err.println("HUNTERS_GATES_CITY_WATCHDOG_FAILED: " + fixture.label + " " + timeout.reason()
+                + " deadline; step=" + timeout.step() + "; diagnostic=" + diagnostic);
+        terminateDisposableJvm();
+    }
+
+    private void terminateDisposableJvm() {
+        // Recheck immediately before the only process-termination operation.
+        if (Boolean.getBoolean(fixture.property)) Runtime.getRuntime().halt(124);
+    }
+
+    private String threadDump(Timeout timeout) {
+        StringBuilder text = new StringBuilder();
+        append(text, "Disposable city fixture watchdog\nfixture=" + fixture.label + "\nrecorded_at=" + Instant.now()
+                + "\nreason=" + timeout.reason() + "\nstep=" + timeout.step() + "\nstep_sequence=" + timeout.sequence()
+                + "\nstep_elapsed_ms=" + timeout.stepElapsed() / 1_000_000L
+                + "\ntotal_elapsed_ms=" + timeout.totalElapsed() / 1_000_000L
+                + "\nstep_limit_ms=" + deadlines.stepLimit / 1_000_000L
+                + "\ntotal_limit_ms=" + deadlines.totalLimit / 1_000_000L
+                + "\nscope=platform thread states, lock identities and Java symbols only; unknown thread names redacted; no locals, objects, paths, arguments or environment\n"
+                + "limits=candidates " + MAX_THREAD_CANDIDATES + ", threads " + MAX_THREADS + ", frames " + MAX_STACK_DEPTH
+                + ", characters " + MAX_DUMP_CHARS + "\n");
+        try {
+            ThreadMXBean bean = ManagementFactory.getThreadMXBean();
+            long[] ids = bean.getAllThreadIds();
+            append(text, "observed_thread_count=" + ids.length + "\n");
+            Arrays.sort(ids);
+            ThreadInfo[] candidates = bean.getThreadInfo(Arrays.copyOf(ids, Math.min(ids.length, MAX_THREAD_CANDIDATES)), 0);
+            var ordered = Arrays.stream(candidates).filter(info -> info != null)
+                    .sorted(Comparator.comparingInt(CityFixtureWatchdog::priority).thenComparingLong(ThreadInfo::getThreadId)).toList();
+            var selected = new LinkedHashSet<Long>();
+            // Include the owner of a core thread's awaited lock even when its
+            // arbitrary thread name would otherwise place it later in the dump.
+            for (ThreadInfo info : ordered) {
+                if (selected.size() >= MAX_THREADS) break;
+                selected.add(info.getThreadId());
+                if (priority(info) == 0 && info.getLockOwnerId() >= 0 && selected.size() < MAX_THREADS)
+                    selected.add(info.getLockOwnerId());
+            }
+            ThreadInfo[] captured = bean.getThreadInfo(selected.stream().mapToLong(Long::longValue).toArray(),
+                    bean.isObjectMonitorUsageSupported(), bean.isSynchronizerUsageSupported(), MAX_STACK_DEPTH);
+            append(text, "selected_thread_count=" + captured.length + "\n");
+            for (ThreadInfo info : captured) {
+                if (info == null) continue;
+                append(text, "\nthread_id=" + info.getThreadId() + " name=" + safeThreadName(info.getThreadName())
+                        + " state=" + info.getThreadState() + " native=" + info.isInNative()
+                        + " suspended=" + info.isSuspended() + " lock_owner_id=" + info.getLockOwnerId()
+                        + " blocked_count=" + info.getBlockedCount() + " waited_count=" + info.getWaitedCount() + "\n");
+                if (info.getLockInfo() != null) append(text, "  waiting_on=" + lock(info.getLockInfo()) + "\n");
+                for (StackTraceElement frame : info.getStackTrace())
+                    append(text, "  at " + symbol(frame.getClassName()) + "." + symbol(frame.getMethodName()) + ":" + frame.getLineNumber() + "\n");
+                for (var held : info.getLockedMonitors()) append(text, "  monitor=" + lock(held) + " depth=" + held.getLockedStackDepth() + "\n");
+                for (LockInfo held : info.getLockedSynchronizers()) append(text, "  synchronizer=" + lock(held) + "\n");
+            }
+        } catch (Throwable error) { append(text, "capture_error_class=" + symbol(error.getClass().getName()) + "\n"); }
+        return text.toString();
+    }
+
+    private static int priority(ThreadInfo info) {
+        String name = info.getThreadName();
+        if (name.equals("Render thread") || name.equals("Server thread")) return 0;
+        if (name.startsWith("Worker-Main-") || name.startsWith("IO-Worker-") || name.startsWith("ForkJoinPool")) return 1;
+        return 2;
+    }
+    private static String safeThreadName(String name) {
+        if (name.equals("Render thread") || name.equals("Server thread")
+                || name.matches("(?:Worker-Main-|IO-Worker-|ForkJoinPool\\.commonPool-worker-)[0-9]+")) return name;
+        return "<redacted>";
+    }
+    private static String lock(LockInfo info) { return symbol(info.getClassName()) + "@" + Integer.toHexString(info.getIdentityHashCode()); }
+    private static String symbol(String value) {
+        String safe = value.replaceAll("[^A-Za-z0-9_.$<>/-]", "?");
+        return safe.substring(0, Math.min(safe.length(), 256));
+    }
+    private static void append(StringBuilder text, String value) {
+        int remaining = MAX_DUMP_CHARS - text.length();
+        if (remaining > 0) text.append(value, 0, Math.min(remaining, value.length()));
+    }
+    private static void writeAtomically(Path target, String value) throws IOException {
+        Files.createDirectories(target.getParent());
+        Path pending = target.resolveSibling(target.getFileName() + ".tmp");
+        Files.writeString(pending, value);
+        try { Files.move(pending, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING); }
+        catch (AtomicMoveNotSupportedException unsupported) { Files.move(pending, target, StandardCopyOption.REPLACE_EXISTING); }
+    }
+
+    enum Phase { ACTIVE, FINISHED, TIMED_OUT }
+    record State(long sequence, String step, long stepStart, Phase phase, Timeout timeout) {}
+    record Timeout(long sequence, String step, String reason, long stepElapsed, long totalElapsed) {}
+
+    /** Pure atomic state machine, also exercised by the separate JVM checks. */
+    static final class Deadlines {
+        private final AtomicReference<State> state = new AtomicReference<>(new State(0, "", 0, Phase.ACTIVE, null));
+        private final long totalStart;
+        private final long totalLimit;
+        private final long stepLimit;
+        Deadlines(long totalStart, long totalLimit, long stepLimit) {
+            if (totalLimit <= 0 || stepLimit <= 0) throw new IllegalArgumentException("Positive fixture deadlines required");
+            this.totalStart = totalStart; this.totalLimit = totalLimit; this.stepLimit = stepLimit;
+        }
+        State snapshot() { return state.get(); }
+        long beginStep(String name, long now) {
+            String safe = name.replaceAll("[^A-Za-z0-9 _./:,-]", "?");
+            safe = safe.substring(0, Math.min(safe.length(), 160));
+            while (true) {
+                State previous = state.get();
+                if (previous.phase() != Phase.ACTIVE) return -1;
+                if (expire(previous, now) != null) return -1;
+                State next = new State(previous.sequence() + 1, safe, now, Phase.ACTIVE, null);
+                if (state.compareAndSet(previous, next)) return next.sequence();
+            }
+        }
+        boolean completeStep(long token, long now) {
+            State previous = state.get();
+            return previous.phase() == Phase.ACTIVE && previous.sequence() == token && !previous.step().isEmpty()
+                    && expire(previous, now) == null
+                    && state.compareAndSet(previous, new State(token, "", 0, Phase.ACTIVE, null));
+        }
+        boolean finish(long now) {
+            while (true) {
+                State previous = state.get();
+                if (previous.phase() != Phase.ACTIVE) return previous.phase() == Phase.FINISHED;
+                if (expire(previous, now) != null) return false;
+                if (state.compareAndSet(previous, new State(previous.sequence(), previous.step(), previous.stepStart(), Phase.FINISHED, null))) return true;
+            }
+        }
+        Timeout expire(State observed, long now) {
+            if (observed.phase() != Phase.ACTIVE) return null;
+            long totalElapsed = now - totalStart;
+            long stepElapsed = observed.step().isEmpty() ? 0 : now - observed.stepStart();
+            String reason = totalElapsed > totalLimit ? "total" : !observed.step().isEmpty() && stepElapsed > stepLimit ? "step" : null;
+            if (reason == null) return null;
+            Timeout timeout = new Timeout(observed.sequence(), observed.step().isEmpty() ? "between fixture steps" : observed.step(), reason, stepElapsed, totalElapsed);
+            return state.compareAndSet(observed, new State(observed.sequence(), observed.step(), observed.stepStart(), Phase.TIMED_OUT, timeout)) ? timeout : null;
+        }
+    }
+}

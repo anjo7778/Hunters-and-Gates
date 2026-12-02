@@ -40,12 +40,14 @@ public final class SocietyClient {
         screen.waiting(id);
         PacketDistributor.sendToServer(new SocietyNetwork.Request(id, screen.revision(), screen.page(), screen.offset(), verb, target, value));
     }
-    static void requestOperations(IncidentOperationsScreen screen,boolean dispatch){
+    static void requestOperations(IncidentOperationsScreen screen,String verb){
+        if(!java.util.Set.of("incident_live","incident_dispatch","incident_cancel").contains(verb))
+            throw new IllegalArgumentException("Unknown operations request");
         bindReplies();
         long id=REQUESTS.incrementAndGet();
-        screen.waiting(id,dispatch);
+        screen.waiting(id,verb);
         PacketDistributor.sendToServer(new SocietyNetwork.Request(id,screen.revision(),Page.ASSOCIATION,0,
-                dispatch?"incident_dispatch":"incident_live",screen.target(),Integer.toString(screen.focus())));
+                verb,screen.target(),Integer.toString(screen.focus())));
     }
     @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) { SocietyNetwork.setClientReceiver(null); }
 }

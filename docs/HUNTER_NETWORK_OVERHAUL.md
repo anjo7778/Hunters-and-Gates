@@ -646,3 +646,29 @@ physical roster, bounded wire and rendered-client test sources.
 Full native and rendered verification, including the positive owner
 dispatch path in an integrated game, are still required. No release
 or installed pack change. Preserve Revision 11's existing CI candidate.
+
+## Revision 15 checkpoint — dispatch cancellation and retained terminal states
+
+Revision 11 fully passed addon workflow 46975983145 and compatibility
+workflow 46975983085. The actual client log records 2,558 checks and
+321 screenshots; the native job records 438 and 282 required native
+tests. Revisions 12–14 remain in draft PR #93; its compatibility workflow
+46986338797 passed and full addon workflow 46986338791 remained queued
+when inspected. This checkpoint preserves that active candidate.
+
+An owner can now cancel a still-queued reinforcement command. Server
+authorization and revision checks apply to cancellation just as to
+dispatch. The queue changes only an unconsumed request; it cannot recall
+an existing roster or undo a completed assignment. Cancellation respects
+the existing cooldown; a stale observation does not erase the explicit
+cancelled/expired state from the queue. The UI displays the appropriate
+action, submits no mutation from automatic polling, and does not
+automatically retry timed-out commands. Wire protocol 8 adds the
+CANCELLED enum value at the end; use matching addon builds.
+
+Local Java 21 compiled exact queue blob
+0cb5c5e6f1ef69d24913ae136afdc645067e6163 and operations-view blob
+becd95ccbaceb9766f9db7e386f342cf6d3a7aa2 against a minimal Card interface.
+The previous harness plus cancellation/expiry checks passed 285,033
+assertions. Native compilation, rendered validation and release remain
+pending for this checkpoint. Do not replace an existing release.

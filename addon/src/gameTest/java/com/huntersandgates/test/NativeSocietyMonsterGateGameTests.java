@@ -266,6 +266,7 @@ public final class NativeSocietyMonsterGateGameTests {
                         &&view.hg$monsterResponders().size()<=NativeMonsterGateBridge.COALITION_LIMIT,
                         "A request is fulfilled through the real native roster and lawful coalition selection only");
                 helper.assertTrue(!NativeMonsterGateBridge.requestReinforcement(f.server,id)
+                        &&!NativeMonsterGateBridge.cancelReinforcement(f.server,id)
                         &&f.hunters.stream().allMatch(p->p.wins==0&&p.raids==0),
                         "Repeated commands neither duplicate teams nor create rewards");
             }

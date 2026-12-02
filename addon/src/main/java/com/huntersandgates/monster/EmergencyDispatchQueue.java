@@ -10,7 +10,7 @@ import java.util.UUID;
 public final class EmergencyDispatchQueue {
     public static final int MAX_INCIDENTS=128, MAX_ROSTER=32;
     public static final long ACTIVE_TICKS=1200, REQUEST_TICKS=1200, COOLDOWN_TICKS=600;
-    public enum Status { UNAVAILABLE, READY, QUEUED, DISPATCHED, NO_ADDITIONAL_TEAM, EXPIRED }
+    public enum Status { UNAVAILABLE, READY, QUEUED, DISPATCHED, NO_ADDITIONAL_TEAM, EXPIRED, CANCELLED }
     public record View(boolean active,boolean canRequest,Status status,int added,List<UUID> roster){
         public View {roster=List.copyOf(roster);}
     }
@@ -48,7 +48,10 @@ public final class EmergencyDispatchQueue {
         if(e==null)return new View(false,false,Status.UNAVAILABLE,0,List.of());
         expire(e,now);
         boolean active=fresh(e,now);
-        if(!active)return new View(false,false,e.status==Status.QUEUED?Status.QUEUED:Status.UNAVAILABLE,0,List.of());
+        if(!active){
+            Status status=e.status==Status.QUEUED||e.status==Status.EXPIRED||e.status==Status.CANCELLED?e.status:Status.UNAVAILABLE;
+            return new View(false,false,status,0,List.of());
+        }
         boolean canRequest=e.status!=Status.QUEUED&&(e.requested<0||now>=e.requested&&now-e.requested>=COOLDOWN_TICKS)
                 &&(e.completed<0||now>=e.completed&&now-e.completed>=COOLDOWN_TICKS);
         return new View(true,canRequest,e.status,e.added,e.roster);
@@ -56,6 +59,13 @@ public final class EmergencyDispatchQueue {
     public boolean request(UUID id,long now){
         if(!view(id,now).canRequest())return false;
         var e=entries.get(id);e.requested=now;e.status=Status.QUEUED;e.added=0;return true;
+    }
+    /** Cancel only a still-queued request; never recall a native roster or undo a completed assignment. */
+    public boolean cancel(UUID id,long now){
+        var e=entries.get(id);if(e==null)return false;
+        expire(e,now);
+        if(e.status!=Status.QUEUED)return false;
+        e.status=Status.CANCELLED;e.added=0;e.completed=now;return true;
     }
     public boolean pending(UUID id,long now){var e=entries.get(id);if(e==null)return false;expire(e,now);return fresh(e,now)&&e.status==Status.QUEUED;}
     public boolean complete(UUID id,long now,int added){

@@ -22,6 +22,19 @@ final class EmergencyOperationsTest {
         q.observe(id,2900,true,List.of(a));assertFalse(q.view(id,2900).active());
         assertFalse(q.request(id,2900));assertTrue(q.view(id,2900).roster().isEmpty());
     }
+    @Test void cancellationCannotRecallAnAssignedRoster(){
+        var q=new EmergencyDispatchQueue();var incident=UUID.randomUUID();var hunter=UUID.randomUUID();
+        assertFalse(q.cancel(incident,0));q.observe(incident,0,false,List.of(hunter));
+        assertTrue(q.request(incident,0));assertTrue(q.cancel(incident,1));
+        assertEquals(CANCELLED,q.view(incident,1).status());assertEquals(List.of(hunter),q.view(incident,1).roster());
+        assertFalse(q.pending(incident,1));assertFalse(q.cancel(incident,1));assertFalse(q.complete(incident,1,1));
+        assertFalse(q.request(incident,600));assertTrue(q.request(incident,601));
+        assertTrue(q.complete(incident,602,1));assertFalse(q.cancel(incident,602));
+        assertEquals(DISPATCHED,q.view(incident,602).status());assertEquals(1,q.view(incident,602).added());
+        var timeout=new EmergencyDispatchQueue();timeout.observe(incident,0,false,List.of(hunter));
+        assertTrue(timeout.request(incident,0));assertFalse(timeout.cancel(incident,1200));
+        assertEquals(EXPIRED,timeout.view(incident,1201).status());assertFalse(timeout.view(incident,1201).active());
+    }
     @Test void staleAndOverCapacityResponseObservationsFailClosed(){
         var q=new EmergencyDispatchQueue();var ids=new ArrayList<UUID>();
         for(int i=0;i<EmergencyDispatchQueue.MAX_INCIDENTS;i++){

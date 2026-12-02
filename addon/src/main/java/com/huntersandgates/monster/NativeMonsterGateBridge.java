@@ -211,6 +211,11 @@ public final class NativeMonsterGateBridge {
                 &&incident.rank()>=1&&incident.rank()<=9&&!ledger.canResolve(saved.state(),id)
                 &&dispatches(server).request(id,server.overworld().getGameTime());
     }
+    /** Cancel a request before its native callback consumes it. Never touch an existing native roster. */
+    public static boolean cancelReinforcement(MinecraftServer server,UUID id){
+        if(server==null||id==null||!server.isSameThread())return false;
+        return dispatches(server).cancel(id,server.overworld().getGameTime());
+    }
     public static void beginResponse(MinecraftServer server, NativeMonsterIncident incident) {
         observeDispatch(server,incident);
         CONTEXT.get().push(new Context(server, incident));

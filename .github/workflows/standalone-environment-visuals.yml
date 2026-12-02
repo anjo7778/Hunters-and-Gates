@@ -1,0 +1,44 @@
+name: Standalone city and dungeon visual packs
+on:
+  pull_request:
+    paths:
+      - 'visuals/generate_city_packs.py'
+      - 'visuals/generate_dungeon_pack.py'
+      - 'visuals/test_city_packs.py'
+      - 'visuals/test_dungeon_pack.py'
+      - '.github/workflows/standalone-environment-visuals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify standalone generators and scope
+        run: |
+          python visuals/generate_city_packs.py --check
+          python visuals/generate_dungeon_pack.py --check
+          python -m unittest discover -s visuals -p 'test_city_packs.py' -v
+          python -m unittest discover -s visuals -p 'test_dungeon_pack.py' -v
+      - name: Build and compare independent outputs
+        run: |
+          python visuals/generate_city_packs.py --output dist/
+          python visuals/generate_dungeon_pack.py --output dist/
+          python visuals/generate_city_packs.py --output /tmp/hg-environment-packs/
+          python visuals/generate_dungeon_pack.py --output /tmp/hg-environment-packs/
+          for file in HG-City-Architecture.zip HG-City-Roads.zip HG-Dungeon-Environments.zip city-pack-manifest.json dungeon-pack-manifest.json; do
+            cmp "dist/$file" "/tmp/hg-environment-packs/$file"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-environment-visual-packs
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

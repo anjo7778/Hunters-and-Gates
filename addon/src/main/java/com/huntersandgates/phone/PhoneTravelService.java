@@ -90,7 +90,7 @@ final class PhoneTravelService {
             String destination=plan.facility(t.destination()).map(InfrastructurePlan.Facility::address).orElse("Registered destination");
             boolean medical=t.purpose()==TransportState.Purpose.EMERGENCY;
             String detail=t.status()+" · paid "+t.paid()+" gold · unused fare "+t.refundable()+" gold."
-                    +(medical?" Medical transport only; treatment is separate.":"");
+                    +(medical?" Medical transport only; treatment is separate. Leaving your ambulance ends unfinished travel after a brief wait.":"");
             var boardAction=t.status()==TransportState.Status.WAITING||t.status()==TransportState.Status.BOARDING||t.status()==TransportState.Status.TRANSFER
                     ?PhoneTravel.Action.BOARD:PhoneTravel.Action.NONE;
             offers.add(new Offer(row((medical?"Ambulance · ":"Your ticket · ")+destination,detail,t.paid(),-1,-1,boardAction),"","",null,t));

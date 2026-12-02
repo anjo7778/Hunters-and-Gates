@@ -39,6 +39,8 @@ public final class RoadTrafficServer {
     private static final String STUCK = "huntersgates_stuck";
     private static final String GENERATION = "huntersgates_generation";
     private static final String BOARD_UNTIL = "huntersgates_board_until";
+    private static final String PATIENT_MISSING = "huntersgates_patient_missing_since";
+    private static final long PATIENT_REJOIN_GRACE=200;
     private static final Set<UUID> REMOVING = new java.util.HashSet<>();
     private RoadTrafficServer() {}
 
@@ -84,6 +86,32 @@ public final class RoadTrafficServer {
                 if (registration.owner().kind() == ActorKind.PUBLIC && registration.renter() == null)
                     preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
                 continue;
+            }
+            // A player's ambulance may never drive an empty seat to a credited
+            // arrival. Allow native mounting/rejoin to settle before safe retirement.
+            if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY){
+                boolean patientPresent=auto.getPassengers().stream().anyMatch(e->e instanceof ServerPlayer p
+                        &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&trip.actor().id().equals(p.getUUID()));
+                if(!patientPresent){
+                    AutomobilityAdapter.halt(auto);
+                    var tags=auto.getPersistentData();long now=level.getGameTime();
+                    if(!tags.contains(PATIENT_MISSING)||tags.getLong(PATIENT_MISSING)>now)tags.putLong(PATIENT_MISSING,now);
+                    if(now-tags.getLong(PATIENT_MISSING)>=PATIENT_REJOIN_GRACE
+                            &&auto.getPassengers().isEmpty()&&Math.abs(auto.getHSpeed())<=.02
+                            &&auto.getDeltaMovement().horizontalDistanceSqr()<=.0004){
+                        retire(level,state,auto,trip,cycle);
+                        var current=state.trip(trip.id());
+                        if(current!=null&&!current.materialized()&&!current.terminal()){
+                            TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());
+                            state.removeIdlePublicVehicle(registration.id());SocietyServices.changed(level.getServer());
+                            var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
+                            if(patient!=null)patient.sendSystemMessage(Component.literal(
+                                    "Medical transport ended before arrival. Unused fare follows the native refund ledger."));
+                        }
+                    }
+                    continue;
+                }
+                auto.getPersistentData().remove(PATIENT_MISSING);
             }
             boolean boarded=true;
             for(Trip passenger:state.passengers(registration.id())){
@@ -324,6 +352,9 @@ public final class RoadTrafficServer {
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
         UUID vehicleId=trip.vehicle();var facility=InfrastructureServer.facility(level,state.route(trip.currentRoute()).destination()).orElse(null);
         if(facility==null||!InfrastructureServer.isReady(level,facility.id()))return;
+        if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY
+                &&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()
+                &&!p.isSpectator()&&trip.actor().id().equals(p.getUUID())))return;
         Vec3 exit=Vec3.atBottomCenterOf(facility.entrance());
         if(!level.hasChunkAt(facility.entrance())||!level.noCollision(new net.minecraft.world.phys.AABB(exit,exit.add(.6,1.8,.6)))||!state.canArriveTogether(vehicleId,cycle))return;
         List<Trip> tickets=state.passengers(vehicleId);Vehicle arriving=state.vehicle(vehicleId);

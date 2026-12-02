@@ -1,6 +1,7 @@
 package com.huntersandgates.client.settings;
 
 import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyDirectory.Section;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.network.SocietyView.*;
 import java.util.ArrayList;
@@ -37,6 +38,9 @@ public final class SocietyScreen extends Screen {
     private SocietyNavigation navigation;
     private SocietyPageLayout directory;
     private String query = "";
+    private String appliedQuery = "";
+    private Section section=Section.ALL;
+    public Section section(){return section;}
     private Row inspected;
     public boolean hasDesktopSidebar() { return layout != null && layout.wide; }
     private SocietyDashboard metrics;
@@ -61,16 +65,28 @@ public final class SocietyScreen extends Screen {
         for (Page choice : Page.values()) {
             int navX=navigation.x(choice.ordinal()),navY=navigation.y(choice.ordinal()),navW=navigation.width(choice.ordinal());
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
-                page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
+                page=choice;offset=0;snapshot=null;query="";appliedQuery="";section=Section.ALL;inspected=null;rebuildWidgets();browse();
             }).bounds(navX,navY,navW,CivicTabs.HEIGHT).icon(layout.wide?SocietyPageProfile.of(choice).icon():-1).selected(choice==page).tab().build());
             button.setTooltip(Tooltip.create(Component.literal(SocietyPageProfile.of(choice).description())));
             button.active=choice!=page&&!pending;
         }
-        metrics=layout.wide&&page==Page.OVERVIEW?SocietyDashboard.from(snapshot):null;
-        directory=new SocietyPageLayout(navigation.bodyTop(),layout.bottom,height,metrics!=null);
+        metrics=layout.wide&&page==Page.OVERVIEW&&(section==Section.ALL||section==Section.SUMMARY)?SocietyDashboard.from(snapshot):null;
+        directory=new SocietyPageLayout(navigation.bodyTop(),layout.bottom,height,metrics!=null,layout.wide);
         int filterY=directory.filterY;
         int listTop=directory.listTop;
         int bodyWidth=layout.bodyWidth-6,bodyX=layout.bodyX+3;
+        var choices=Section.forPage(page);
+        if(directory.sectionsInBody){
+            for(int i=0;i<choices.size();i++){
+                Section choice=choices.get(i);
+                int xx=bodyX+4+i*(bodyWidth-5)/choices.size();
+                int ww=bodyX+4+(i+1)*(bodyWidth-5)/choices.size()-3-xx;
+                var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()),b->chooseSection(choice))
+                        .bounds(xx,directory.sectionY,ww,18).selected(section==choice).tab().build());
+                button.active=!pending&&snapshot!=null&&snapshot.healthy()&&choice!=section;
+                button.setTooltip(Tooltip.create(Component.literal("Show "+choice.label().toLowerCase(java.util.Locale.ROOT)+" in this directory")));
+            }
+        }
         int textWidth=Math.max(1,bodyWidth-18-14);
         int actionColumns=Math.max(1,Math.min(4,textWidth/88));
         var entries=new ArrayList<SocietyEntry>();
@@ -80,8 +96,16 @@ public final class SocietyScreen extends Screen {
         rows.setX(bodyX);entries.forEach(rows::add);
         int utilityWidth=Math.min(148,Math.max(94,contentWidth/4));
         int filterWidth=directory.searchInBody?Math.max(44,Math.min(62,bodyWidth/4)):44;
-        int searchX=directory.searchInBody?bodyX+5:left;
-        int searchW=directory.searchInBody?bodyWidth-filterWidth-14:contentWidth-utilityWidth-filterWidth-12;
+        int sectionWidth=directory.sectionsInBody?0:Math.min(116,Math.max(76,contentWidth/4));
+        if(!directory.sectionsInBody){
+            var select=addRenderableWidget(CivicTheme.button(Component.literal("Section: "+section.label()),b->{
+                if(minecraft!=null)minecraft.setScreen(new SocietySectionScreen(this,page,section));
+            }).bounds(left,height-72,sectionWidth,20).build());
+            select.active=!pending&&snapshot!=null&&snapshot.healthy();
+            select.setTooltip(Tooltip.create(Component.literal("Current section: "+section.label()+". Open the section directory.")));
+        }
+        int searchX=directory.searchInBody?bodyX+5:left+sectionWidth+(sectionWidth>0?4:0);
+        int searchW=directory.searchInBody?bodyWidth-filterWidth-14:Math.max(20,left+contentWidth-utilityWidth-filterWidth-12-searchX);
         var search=new CivicEditBox(font,searchX,filterY,searchW,18,Component.literal("Search society records"));
         search.setMaxLength(128);
         String searchHint=SocietyPageProfile.of(page).search();
@@ -89,7 +113,7 @@ public final class SocietyScreen extends Screen {
         search.setTooltip(Tooltip.create(Component.literal(searchHint)));
         search.setValue(query);search.setResponder(text->query=text);addRenderableWidget(search);
         var filter=addRenderableWidget(CivicTheme.button(Component.literal("Filter"),ignored->{
-            offset=0;SocietyClient.request(this,"filter","",query);
+            offset=0;appliedQuery=query.strip();browse();
         }).bounds(searchX+searchW+4,filterY,filterWidth,18).build());
         filter.setTooltip(Tooltip.create(Component.literal("Search this page by name or public record. Clear the search field to show all records.")));
         filter.active=!pending&&snapshot!=null&&snapshot.healthy();
@@ -111,10 +135,10 @@ public final class SocietyScreen extends Screen {
                 .bounds(left,height-25,w,20).build());previous.active=!pending&&offset>0;
         var next=addRenderableWidget(CivicTheme.button(Component.literal("Next"),ignored->changeOffset(SocietyView.PAGE_SIZE))
                 .bounds(left+w+4,height-25,w,20).build());next.active=!pending&&snapshot!=null&&offset+SocietyView.PAGE_SIZE<snapshot.total();
-        var refresh=addRenderableWidget(CivicTheme.button(Component.literal("Refresh"),ignored->SocietyClient.request(this,"read","",""))
+        var refresh=addRenderableWidget(CivicTheme.button(Component.literal("Refresh"),ignored->browse())
                 .bounds(left+2*(w+4),height-25,w,20).build());refresh.active=!pending;
         addRenderableWidget(CivicTheme.button(Component.literal("Done"),ignored->onClose()).bounds(left+3*(w+4),height-25,w,20).build());
-        if (!requested) { requested = true; SocietyClient.request(this, "read", "", ""); }
+        if (!requested) { requested = true; browse(); }
     }
 
     private void openAction(Action action,String target,String title,List<String> details) {
@@ -126,8 +150,13 @@ public final class SocietyScreen extends Screen {
     void submitAction(Action action,String target,String value) {
         if(!pending&&snapshot!=null&&snapshot.healthy()) SocietyClient.request(this,action.verb(),target,value);
     }
+    private void browse(){SocietyClient.request(this,"browse",section.key(),appliedQuery);}
+    void chooseSection(Section choice){
+        if(pending||snapshot==null||!snapshot.healthy()||!choice.belongsTo(page)||choice==section)return;
+        section=choice;offset=0;inspected=null;browse();
+    }
     private void changeOffset(int delta) {
-        offset = Math.max(0, offset + delta); SocietyClient.request(this, "read", "", "");
+        offset = Math.max(0, offset + delta);browse();
     }
     void waiting(long id) {
         requestId = id; requestedAt = System.nanoTime(); pending = true; message = "Waiting for society records...";
@@ -149,7 +178,7 @@ public final class SocietyScreen extends Screen {
     }
     @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {
         CivicTheme.background(graphics,width,height);
-        String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  Society day "+snapshot.cycle()
+        String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  "+section.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
         CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
         if(layout.wide) CivicTheme.panel(graphics,layout.left,40,layout.railWidth,layout.bottom-40,false);
@@ -222,7 +251,7 @@ public final class SocietyScreen extends Screen {
             CivicTheme.line(graphics,font,title,x,y,w,CivicTheme.TEXT);
             int lines=Math.max(0,Math.min(3,(directory.listHeight-22)/(font.lineHeight+1)));
             CivicTheme.wrap(graphics,font,pending?"Waiting for the server.":snapshot!=null&&snapshot.healthy()
-                    ?SocietyPageProfile.of(page).emptyHint():"Use Refresh to request the current records.",
+                    ?(section==Section.ALL?SocietyPageProfile.of(page).emptyHint():"No matching "+section.label().toLowerCase(java.util.Locale.ROOT)+". Choose another section or clear the search."):"Use Refresh to request the current records.",
                     x,y+14,w,lines,CivicTheme.MUTED);
         }
         graphics.drawString(font, font.plainSubstrByWidth(message, width - 24), 12, height - 45,

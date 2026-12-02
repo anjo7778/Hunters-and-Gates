@@ -899,6 +899,10 @@ public final class RenderedClientSmoke {
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
         screenCapture("society_market");
         societyPage(SocietyView.Page.SERVICES);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
+        action("insurance directory contains only the native insurance record", () ->
+            check(societyScreen().snapshot().total()==1&&societyScreen().snapshot().rows().getFirst().id().equals("insurance"),
+                "Insurance subsection did not filter native records"));
         action("review insurance before payment", () -> clickSocietyRowAction("insurance","Review coverage"));
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
@@ -908,6 +912,7 @@ public final class RenderedClientSmoke {
         action("accept displayed insurance fee through client widget", () -> clickWidget("Confirm action"));
         societyApplied("insurance purchase");
         serverAction("accepted service pays exactly one native premium", NativeSocietyServicesClientProbe::insurancePaid);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.CONTRACTS);
         action("scroll to purchased native service contract", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.contractId().toString()));
         waitTicks("render purchased service row", 3);
         screenCapture("society_services");
@@ -954,6 +959,16 @@ public final class RenderedClientSmoke {
     private void societyPage(SocietyView.Page page) {
         action("open society " + page.label() + " page", () -> clickWidget(page.label()));
         waitFor("society " + page.label() + " snapshot arrives", () -> societyReady(page));
+    }
+    private void societySection(com.huntersandgates.society.network.SocietyDirectory.Section section) {
+        action("select society section "+section.label(), () -> {
+            String compact="Section: "+societyScreen().section().label();
+            if(widgets(mc.screen.children()).stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals(compact)))clickWidget(compact);
+            clickWidget(section.label());
+        });
+        waitFor("authoritative section "+section.label()+" arrives", () ->
+            mc.screen instanceof SocietyScreen screen&&!screen.pending()&&screen.section()==section
+                    &&screen.snapshot()!=null&&screen.snapshot().healthy()&&screen.snapshot().status().equals("loaded"));
     }
     private void societyApplied(String action) {
         waitFor("society " + action + " accepted", () -> {

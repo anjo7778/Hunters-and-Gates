@@ -47,6 +47,12 @@ public final class NativeSocietyPortalGameTests {
                     helper.assertTrue(packet.equals(SocietyNetwork.Reply.CODEC.decode(wire)), "Actual portal page encodes with all action tooltips");
                 } finally { wire.release(); }
             }
+            for(Page page:Page.values())for(var section:com.huntersandgates.society.network.SocietyDirectory.Section.forPage(page)){
+                var browsed=SocietyPortal.handle(actor.player,new SocietyNetwork.Request(2,0,page,0,"browse",section.key(),""));
+                helper.assertTrue(browsed.healthy()&&!browsed.canEdit()&&!browsed.toString().contains(hunter.name)
+                        &&!browsed.toString().contains(id.toString())&&!browsed.toString().contains("987654")
+                        &&!browsed.toString().contains("8675309"),"Section selection cannot reveal concealed data or grant owner access");
+            }
             var denied = SocietyPortal.handle(actor.player, request(0, Page.SETTINGS, "careers_toggle", "life"));
             helper.assertTrue(denied.status().equals("denied") && services.life().autonomousCareers()
                     && services.policyRevision() == 0, "Forged owner action leaves all settings untouched");
@@ -123,10 +129,20 @@ public final class NativeSocietyPortalGameTests {
         try (var buyer = TestHunters.awakened(helper); var stranger = TestHunters.awakened(helper)) {
             carrier.hg$setServices(new SocietyServicesState()); carrier.hg$setQuarantinedServices(null);
             buyer.state().golds = 1000; stranger.state().golds = 1000;
+            var insurance = SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(2,0,Page.SERVICES,0,"browse","insurance",""));
+            helper.assertTrue(insurance.total()==1&&insurance.rows().getFirst().id().equals("insurance"),"Insurance section contains the actual policy offer only");
+            var invalidSection=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(3,0,Page.SERVICES,0,"browse","auctions",""));
+            helper.assertTrue(invalidSection.status().equals("invalid")&&invalidSection.total()==1&&invalidSection.rows().getFirst().id().equals("insurance"),
+                    "A section from another page is rejected without changing the current selection");
             var quoted = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "insurance", "insurance"));
             var offer = quoted.rows().stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))).findFirst().orElseThrow();
             helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 gold") && buyer.state().golds == 1000,
                     "Reviewing a real service exposes the exact price without spending gold");
+            var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders","no matching records"));
+            helper.assertTrue(filtered.total()==1&&filtered.rows().getFirst().id().equals(offer.id())&&buyer.state().golds==1000,
+                    "Pending authenticated quote survives section and text filtering without charging");
+            var privateView=SocietyPortal.handle(stranger.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders",""));
+            helper.assertTrue(privateView.rows().stream().noneMatch(row->row.id().equals(offer.id())),"Quote cannot leak to another customer");
             var impersonation = SocietyPortal.handle(stranger.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
             helper.assertTrue(impersonation.status().equals("denied") && stranger.state().golds == 1000,
                     "Another connection cannot accept a customer's quote");
@@ -135,6 +151,13 @@ public final class NativeSocietyPortalGameTests {
             helper.assertTrue(accepted.status().equals("applied") && repeated.status().equals("denied")
                             && buyer.state().golds == 650 && carrier.hg$getServices().commerce().contracts().size() == 1,
                     "One acceptance pays one quoted premium; replay never creates another charge or contract");
+            var contracts=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(5,0,Page.SERVICES,0,"browse","contracts",""));
+            helper.assertTrue(contracts.total()==1&&contracts.rows().getFirst().title().toLowerCase(java.util.Locale.ROOT).contains("insurance"),
+                    "Paid policy appears in the customer's contract section");
+            var strangerContracts=SocietyPortal.handle(stranger.player,new SocietyNetwork.Request(5,0,Page.SERVICES,0,"browse","contracts",""));
+            helper.assertTrue(strangerContracts.total()==0,"Another customer's private contract is excluded");
+            var market=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(6,0,Page.MARKET,0,"browse","payments",""));
+            helper.assertTrue(market.total()==1&&market.rows().getFirst().id().equals("proceeds"),"Market payments have their own section");
         } finally { carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty(); }
         helper.succeed();
     }

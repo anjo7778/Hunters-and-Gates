@@ -9,7 +9,8 @@ final class SocietyNetworkUxTest {
         for(int w=320;w<=1920;w+=8)for(int h=240;h<=1080;h+=8){
             var l=new CivicLayout(w,h,true,79,16,true);
             var n=new SocietyNavigation(l,Page.values().length);
-            var body=new SocietyPageLayout(n.bodyTop(),l.bottom,h,l.wide);
+            var body=new SocietyPageLayout(n.bodyTop(),l.bottom,h,l.wide,l.wide);
+            if(body.sectionsInBody)assertTrue(body.sectionY+18<=body.filterY);
             assertTrue(body.listHeight>=48);
             for(int i=0;i<Page.values().length;i++){
                 assertTrue(n.x(i)>=l.left&&n.x(i)+n.width(i)<=l.left+l.width);
@@ -27,6 +28,7 @@ final class SocietyNetworkUxTest {
         assertEquals(SocietyActionForm.Kind.CONFIRM,SocietyActionForm.of("accept_offer").kind());
         assertEquals(SocietyActionForm.Kind.DIRECT,SocietyActionForm.of("insurance").kind());
         assertEquals(SocietyActionForm.Kind.DIRECT,SocietyActionForm.of("tournament_enabled").kind());
+        assertTrue(SocietyActionForm.of("tournament_arena_create").valid(""));
         assertFalse(SocietyActionForm.of("family_year").valid("999999999999999"));
     }
     @Test void everyTabHasDistinctPurpose(){

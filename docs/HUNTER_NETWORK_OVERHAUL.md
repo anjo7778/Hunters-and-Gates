@@ -83,3 +83,53 @@ unsupported or planned features honestly. Do not mark the full UI overhaul
 complete until all stage-specific implementation and acceptance gates are
 satisfied. Do not publish or change the installed modpack pin based on
 an unverified development branch.
+
+## Revision 2 — source-classified subdirectories
+
+Each of the nine applications now has typed sections derived from the
+authoritative row producer, not guessed from titles or client-visible
+strings. Society has overview, guilds and offices; Hunters has independent
+and guild-member directories; Academies has institutions and a fallback
+training guide; Market has auctions, warehouse and payments; Services has
+specialists, work orders, contracts and insurance; Association has licenses,
+departments, cases, councils and emergencies; News has reports, standings,
+challenges, memorials and outbreaks; Policies has world settings, national
+laws and recognition; Tournaments has events, venues, bouts, standings and
+organizer management. Existing record projection, ordering, confidentiality
+and native actions remain authoritative. No new data or functionality is
+inferred from a page title. Academies do not gain an enrollment system and
+tournament bouts remain record rows, not an interactive bracket.
+
+The existing request packet accepts the read-only browse verb (section key
+in target, search text in value). Validate a section against its page;
+invalid choices leave the previous selection unchanged. Classify after
+access-checked projection, filter the full list before slicing 20 records
+per page, and preserve the current selection after native actions. Existing
+read/filter semantics remain compatible; the legacy filter resets to All.
+Each UI browse supplies its actual selected section and applied query.
+The tablet home explicitly requests all public news. A genuine pending
+service quote is pinned ahead of the filtered records, and a newly issued
+quote returns page zero even when requested on a later page. It is still
+bound to its real customer and expiry. The UI renders category controls in
+the body when space permits, otherwise a compact native section picker.
+No change to persistent world format or network payload layout.
+
+Add unit coverage for source classification, misleading titles, sections
+and quote filtering; extend native privacy, quote, contract and payment
+tests and rendered insurance section selection. Also preserve the existing
+optional venue name. Source-level candidate; exact-source native/rendered
+verification remains required. First revision CI listing was empty when
+checked, so no previous full build success is claimed. This continues the
+dedicated tab organization, but detailed cards, physical facility routing,
+full bracket/market previews, emergency map, actual enrollment and
+news/archive layouts still need their separate milestones.
+
+Local standalone OpenJDK 21 verification compiled SocietyDirectory,
+SocietyView, CivicLayout, CivicTabs, SocietyNavigation and SocietyPageLayout.
+The tested directory, navigation and page layout Git blob hashes match the
+candidate sources. A standalone assertion harness passed source-category
+classification, misleading names, whole-list filtering, pending quote
+visibility, cross-page rejection, bounded Unicode case normalization and
+191,754 page/viewport combinations (1,725,786 navigation bounds checks).
+This is not a NeoForge build, a native transaction test, or rendered evidence.
+The new JUnit and native/client test source is included for CI verification.

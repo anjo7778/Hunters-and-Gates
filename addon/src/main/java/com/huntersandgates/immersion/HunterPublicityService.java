@@ -26,7 +26,7 @@ import net.solocraft.entity.HunterEntity;
 /** Local public spotlights and physical material-backed souvenirs. Not an achievement or economy owner. */
 public final class HunterPublicityService {
     public record Feature(UUID subject,String name,String rank,PublicityRules.Counts counts,long latest) {}
-    public enum Edition { MAGAZINE, CARD }
+    public enum Edition { MAGAZINE, CARD, POSTER }
     private static final class Tally {
         int raids,rescues,discoveries,wins;
         long latest;
@@ -99,13 +99,20 @@ public final class HunterPublicityService {
         var feature=localFeatures(viewer,data,services.civic()).stream()
                 .filter(f->f.subject().equals(subject)).findFirst().orElse(null);
         if(feature==null)return no("That Hunter is not currently featured in local verified public records.");
-        var material=edition==Edition.MAGAZINE?Items.BOOK:Items.PAPER;
+        var material=switch(edition){
+            case MAGAZINE -> Items.BOOK;
+            case CARD -> Items.PAPER;
+            case POSTER -> Items.MAP;
+        };
         var held=viewer.getMainHandItem();
         var ink=viewer.getOffhandItem();
         if(!ItemStack.matches(held,new ItemStack(material))||ink.isEmpty()
                 ||!ItemStack.matches(ink.copyWithCount(1),new ItemStack(Items.INK_SAC)))
-            return no("Hold exactly one plain "+(edition==Edition.MAGAZINE?"book":"paper")
-                    +" in the main hand and a plain ink sac in the off hand.");
+            return no("Hold exactly one plain "+switch(edition){
+                case MAGAZINE -> "book";
+                case CARD -> "paper";
+                case POSTER -> "empty map";
+            }+" in the main hand and a plain ink sac in the off hand.");
         var countries=CountryServer.data(server);
         int country=countries.state().countryAt(viewer.getX(),viewer.getZ());
         // Use an actual available reporter's existing daily professional work
@@ -122,20 +129,26 @@ public final class HunterPublicityService {
                             &&viewer.distanceToSqr(body)<=64&&viewer.hasLineOfSight(body);})
                 .min(Comparator.comparing(p->p.hunterId)).orElse(null);
         if(reporter==null)return no("Meet an available local reporter with an unused work appointment today.");
-        // Build all item components before changing the real material inputs.
-        ItemStack output=create(feature,cycle,edition);
+        // Prepare before changing material inputs or allocating a native map ID.
+        var poster=edition==Edition.POSTER?SpotlightPosterMaps.prepare(viewer.serverLevel(),feature,cycle):null;
+        ItemStack output=poster==null?create(feature,cycle,edition):null;
         if(!services.life().recordProfessionalWork(reporter.hunterId,cycle))
             return no("That reporter's printing appointment is no longer available.");
+        if(poster!=null)output=poster.finish(viewer.serverLevel());
         viewer.setItemInHand(InteractionHand.MAIN_HAND,output);
         ink.shrink(1);
         viewer.getInventory().setChanged();
         data.setDirty();
         return new ProfessionDutyService.Result(true,
-                "Printed "+(edition==Edition.MAGAZINE?"Hunter Spotlight":"a Hunter collector card")
-                        +". Materials consumed; historical souvenir only.");
+                "Printed "+switch(edition){
+                    case MAGAZINE -> "Hunter Spotlight";
+                    case CARD -> "a Hunter collector card";
+                    case POSTER -> "an illustrated Hunter poster";
+                }+". Materials consumed; historical souvenir only.");
     }
 
     private static ItemStack create(Feature feature,long cycle,Edition edition) {
+        if(edition==Edition.POSTER)throw new IllegalArgumentException("Poster requires native map storage");
         if(edition==Edition.MAGAZINE){
             var stack=new ItemStack(Items.WRITTEN_BOOK);
             var pages=List.<Filterable<Component>>of(

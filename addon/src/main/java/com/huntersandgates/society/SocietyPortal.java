@@ -87,11 +87,13 @@ public final class SocietyPortal {
                 var result = com.huntersandgates.immersion.ProfessionDutyService.interact(viewer, uuid(target));
                 return new Outcome(result.ok(), result.message());
             }
-            case "print_spotlight", "print_hunter_card": {
+            case "print_spotlight", "print_hunter_card", "print_hunter_poster": {
                 if(!target.startsWith("spotlight-"))throw new IllegalArgumentException("Choose a current public spotlight.");
-                var edition=verb.equals("print_spotlight")
-                        ?com.huntersandgates.immersion.HunterPublicityService.Edition.MAGAZINE
-                        :com.huntersandgates.immersion.HunterPublicityService.Edition.CARD;
+                var edition=switch(verb){
+                    case "print_spotlight" -> com.huntersandgates.immersion.HunterPublicityService.Edition.MAGAZINE;
+                    case "print_hunter_card" -> com.huntersandgates.immersion.HunterPublicityService.Edition.CARD;
+                    default -> com.huntersandgates.immersion.HunterPublicityService.Edition.POSTER;
+                };
                 var result=com.huntersandgates.immersion.HunterPublicityService.print(viewer,uuid(target.substring(10)),edition);
                 return new Outcome(result.ok(),result.message());
             }
@@ -483,7 +485,8 @@ public final class SocietyPortal {
                             List.of("Public rank: "+feature.rank(),"Recent verified named local reports · last on day "+feature.latest(),
                                     feature.counts().summary(),"Historical collectibles; visit a local reporter with printing materials."),
                             List.of(action("print_spotlight","Print magazine","Main hand: one blank book. Off hand: ink sac. Requires a nearby available local reporter."),
-                                    action("print_hunter_card","Print collector card","Main hand: one plain paper. Off hand: ink sac. Requires a nearby available local reporter."))));
+                                    action("print_hunter_card","Print collector card","Main hand: one plain paper. Off hand: ink sac. Requires a nearby available local reporter."),
+                                    action("print_hunter_poster","Print wall poster","Main hand: one empty map. Off hand: ink sac. Hang the resulting locked map in an item frame."))));
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var regions = CountryServer.data(viewer.server);
                 if (regions.healthy()) {

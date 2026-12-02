@@ -352,6 +352,32 @@ public final class NativeSocietyGateRightsGameTests {
                                 &&viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.LORE)!=null
                                 &&viewer.getOffhandItem().isEmpty(),
                         "A new work day permits a single material-backed native collector card");
+
+                f.cycle(f.cycle()+1);
+                var poster=com.huntersandgates.immersion.HunterPublicityService.Edition.POSTER;
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.MAP));
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP),
+                        "Missing ink leaves the blank map and appointment untouched");
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok(),
+                        "Reporter creates a real native poster map");
+                var posterStack=viewer.getMainHandItem();
+                var mapId=posterStack.get(net.minecraft.core.component.DataComponents.MAP_ID);
+                var map=mapId==null?null:viewer.serverLevel().getMapData(mapId);
+                helper.assertTrue(posterStack.is(Items.FILLED_MAP)&&posterStack.getCount()==1&&map!=null&&map.locked
+                                &&viewer.getOffhandItem().isEmpty()&&life.person(reporter.hunterId).workDays()==3,
+                        "One real empty map and ink create one locked native map using the existing daily receipt");
+                var restored=net.minecraft.world.level.saveddata.maps.MapItemSavedData.load(
+                        map.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+                helper.assertTrue(restored.locked&&java.util.Arrays.equals(map.colors,restored.colors)
+                                &&map.colors.length==128*128,
+                        "Native save/load retains locked poster pixels");
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.MAP));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
+                        "Replay cannot create another poster without a new work appointment");
             }finally{
                 if(body!=null)body.discard();
                 f.data.allHunterProfiles().remove(subject);

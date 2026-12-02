@@ -607,3 +607,36 @@ assertions. These are code changes and test fixtures, not verified native result
   placement in generated buildings remain unfinished. Previous head had
   three queued workflow runs; local github.com DNS still fails. No live
   pack, food or Phase 4 changes.
+
+## Twenty-first development batch: illustrated physical Hunter posters
+
+- Extends the existing public Spotlight and reporter printing service with a
+  poster edition. The News action requires one actual empty map in the main
+  hand, one ink sac in the off hand, a current eligible publicly disclosed
+  local subject and an available local reporter with an unused daily work
+  checkpoint. Invalid or repeated requests do not create a map ID or consume
+  supplies. No new currency, privilege or achievement is awarded.
+- Generates original bounded 128x128 pixel artwork with a symbolic Hunter
+  silhouette, registered rank, rank-accent palette, recent named verified
+  achievement counts and the society print day. Bitmap lettering uses a bounded
+  Latin/digit fallback; the full public name remains in the native item name
+  and lore. The artwork does not claim to reproduce the character's face or
+  reveal their private strength. No third-party artwork or textures.
+- Uses the native server MapId allocator and MapItemSavedData locked-map
+  storage. Prepare artwork and item components before spending the existing
+  professional work receipt; allocate the native map ID only after the receipt
+  succeeds. No terrain rendering, chunk loads, custom renderer or second save
+  owner. Native filled maps can be hung in player-placed item frames. Already
+  printed maps remain historical souvenirs; no new print for a concealed
+  subject. Normal vanilla map copying remains available.
+- Compiled the exact pure artwork source locally with Java 21, passed 4,008
+  standalone checks across names/ranks/dates, and inspected a generated preview.
+  Added JUnit tests and extended the native print fixture with material debit,
+  missing ink, replay rejection, locked map data and native save/load assertions.
+  Confirmed the 1.21.1 MapItemSavedData, ServerLevel map storage, MAP_ID and
+  MapColor API names from public mappings. Full addon compilation, actual map
+  placement, save/rejoin and rendered client testing remain pending.
+- This adds displayable promotional posters, not automatic city billboards,
+  actual NPC skin portraits, merchant purchasing, guild advertising or
+  commercial ad scheduling. The prior head's three workflows were still
+  queued/pending at inspection. No active pack, Phase 4 or food changes.

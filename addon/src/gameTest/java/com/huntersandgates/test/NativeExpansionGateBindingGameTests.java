@@ -41,10 +41,10 @@ public final class NativeExpansionGateBindingGameTests {
         "the_iron_body","the_rulers_vigil","the_shifting_sanctum","the_unending_front",
         "the_widening_rift","throne_of_the_fallen_monarch","void_city","worlds_end");
     private static final List<String> RANKS=List.of("S","SS","NATIONAL","GOD");
-    private record Candidate(ResourceLocation dungeon,Object rank,boolean red){}
+    record Candidate(ResourceLocation dungeon,Object rank,boolean red){}
     private static String name(Object rank){return ((Enum<?>)rank).name();}
 
-    private static Map<String,Candidate> discover(GameTestHelper helper,Class<?> rankType)throws Exception{
+    static Map<String,Candidate> discover(GameTestHelper helper,Class<?> rankType)throws Exception{
         var index=Class.forName("fr.saruki.slrdungeons.dungeon.definition.ContentIndex");
         var entryType=Class.forName("fr.saruki.slrdungeons.dungeon.definition.DungeonEntry");
         var lookup=index.getMethod("dungeon",String.class);

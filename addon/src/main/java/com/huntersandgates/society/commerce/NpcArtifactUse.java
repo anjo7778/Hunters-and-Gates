@@ -36,7 +36,7 @@ public final class NpcArtifactUse {
     }
     private record SlotPlan(String slot,Lot displaced){}
     private record Choice(Lot lot,NpcDefinition definition,ItemStack stack,LivingEntity recipient,
-                          java.util.List<LivingEntity> summons,Vec3 destination,SlotPlan loadout,double score){}
+                          java.util.List<LivingEntity> summons,Vec3 destination,ScoutReport survey,SlotPlan loadout,double score){}
     // Mirror the reviewed pack accessory layout; no native Curios entity
     // inventory or render copy is created by this logical ownership selection.
     private static java.util.List<String> slots(NpcDefinition d){
@@ -151,6 +151,7 @@ public final class NpcArtifactUse {
         boolean useful=switch(e.mode()){
             case HEAL,CLEANSE,THAW,FIRE_REDUCE,AIR_RESTORE,SOUL_WARD,BLINK -> true;
             case SUMMON_RALLY -> !com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(actor).isEmpty();
+            case GATE_SCAN -> NpcArtifactScout.canScout(actor,profile);
             case ALLY_HEAL,ALLY_CLEANSE,ALLY_STATUS -> role.contains("heal")||role.contains("support");
             case TARGET_STATUS,TARGET_FREEZE,TARGET_IGNITE,KNOCKBACK,DISPEL -> !role.contains("heal");
             case SELF_STATUS -> !e.status().equals(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST)
@@ -226,6 +227,8 @@ public final class NpcArtifactUse {
             java.util.List<HunterEntity> nearby=null;
             java.util.List<LivingEntity> summons=null;
             Choice choice=null;
+            // One loaded search per distinct existing compass range per decision.
+            var surveys=new java.util.HashMap<Double,java.util.Optional<ScoutReport>>();
             for(var lot:state.lots.values()){
                 if(!stored(lot,owner))continue;
                 var stack=decode(server,lot);var definition=supported(stack);
@@ -238,21 +241,30 @@ public final class NpcArtifactUse {
                     recipient=NpcArtifactSupport.choose(hunter,effect,nearby);
                 }else if(effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY){
                     if(summons==null)summons=NpcArtifactSpecial.woundedSummons(hunter);
-                }else if(safeIdle)continue;
+                }else if(safeIdle&&effect.mode()!=CatalogArtifactEffects.Mode.GATE_SCAN)continue;
                 var recipients=effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY?summons:java.util.List.<LivingEntity>of();
                 Vec3 destination=effect.mode()==CatalogArtifactEffects.Mode.BLINK
                     ?NpcArtifactMobility.prepare(hunter,effect,recipient).orElse(null):null;
-                double score=urgency(hunter,effect,recipient,recipients,destination);
+                ScoutReport survey=null;
+                if(effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN){
+                    if(!safeIdle||!NpcArtifactScout.canScout(hunter,profile))continue;
+                    survey=surveys.computeIfAbsent(effect.amount(),range->NpcArtifactScout.prepare(hunter,profile,state,range,now)).orElse(null);
+                }
+                double score=effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN?(survey==null?0:10+effect.amount()/128D)
+                    :urgency(hunter,effect,recipient,recipients,destination);
                 if(score<=0)continue;
                 SlotPlan loadout=planSlot(server,state,hunter,lot,definition,now);
                 if(loadout==null)continue;
                 if(choice==null||score>choice.score||score==choice.score&&lot.id.compareTo(choice.lot.id)<0)
-                    choice=new Choice(lot,definition,stack,recipient,recipients,destination,loadout,score);
+                    choice=new Choice(lot,definition,stack,recipient,recipients,destination,survey,loadout,score);
             }
             if(choice==null||!eligible(hunter))return false;
             var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
-                    ||urgency(hunter,d.effect(),recipient,choice.summons,choice.destination)<=0||d.cooldown()<1||d.cooldown()>3600
+                    ||(d.effect().mode()==CatalogArtifactEffects.Mode.GATE_SCAN
+                        ?!NpcArtifactScout.valid(hunter,profile,state,choice.survey,d.effect().amount(),now)
+                        :urgency(hunter,d.effect(),recipient,choice.summons,choice.destination)<=0)
+                    ||d.cooldown()<1||d.cooldown()>3600
                     ||now>Long.MAX_VALUE-d.cooldown())return false;
             SlotPlan loadout=planSlot(server,state,hunter,lot,d,now);
             if(loadout==null||!loadout.equals(choice.loadout))return false;
@@ -282,11 +294,13 @@ public final class NpcArtifactUse {
             // Debit the exact original and reserve the shared family deadline
             // before a native effect can invoke other callbacks.
             var effect=d.effect();
-            boolean applied=eligible(hunter)&&urgency(hunter,effect,recipient,choice.summons,choice.destination)>0
+            boolean applied=eligible(hunter)&&(effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN
+                ?NpcArtifactScout.commit(hunter,profile,state,choice.survey,effect.amount(),now)
+                :urgency(hunter,effect,recipient,choice.summons,choice.destination)>0
                 &&(effect.mode()==CatalogArtifactEffects.Mode.BLINK?NpcArtifactMobility.apply(hunter,effect,recipient,choice.destination)
                     :NpcArtifactSpecial.supports(effect)?NpcArtifactSpecial.apply(hunter,effect,recipient,choice.summons)
                     :NpcArtifactSupport.supports(effect)?NpcArtifactSupport.apply(hunter,effect,recipient)
-                    :combatMode(effect)?NpcArtifactCombat.apply(hunter,effect,recipient):CatalogArtifactEffects.applyRecovery(hunter,effect));
+                    :combatMode(effect)?NpcArtifactCombat.apply(hunter,effect,recipient):CatalogArtifactEffects.applyRecovery(hunter,effect)));
             if(!applied){
                 if(state.lots.get(lot.id)==lot&&lot.owner.equals(owner)&&!lot.equipped
                         &&lot.status==(next.isEmpty()?LotStatus.CLAIMED:LotStatus.STORED)

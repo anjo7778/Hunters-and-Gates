@@ -1289,6 +1289,58 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcCompassRecordsActualPublicGateWithoutClaimOrGeneration(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("slrdungeons")){helper.succeed();return;}
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Gate scouting owner",1000,"Fighter");
+            var compass=com.huntersandgates.equipment.CatalogArtifactContent.find("spatial_compass").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(compass.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setTarget(null);hunter.setHealth(hunter.getMaxHealth());
+            var rankType=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
+            var opener=Class.forName("fr.saruki.slrdungeons.compat.solocraft.GateOpener");
+            var open=opener.getMethod("openAt",net.minecraft.server.level.ServerLevel.class,BlockPos.class,float.class,ResourceLocation.class,rankType);
+            var release=opener.getMethod("releaseSite",net.solocraft.entity.DatapackGateEntity.class,net.minecraft.server.level.ServerLevel.class);
+            var candidate=NativeExpansionGateBindingGameTests.discover(helper,rankType).get("S");
+            for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
+            var pos=helper.absolutePos(new BlockPos(3,2,3));var search=new net.minecraft.world.phys.AABB(pos).inflate(4);
+            var nativeLevel=helper.getLevel();
+            var before=new java.util.HashSet<UUID>();
+            nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search).forEach(g->before.add(g.getUUID()));
+            try{
+                helper.assertTrue((Boolean)open.invoke(null,nativeLevel,pos,0F,candidate.dungeon(),candidate.rank()),"Actual native gate opens");
+                var gate=nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search)
+                    .stream().filter(g->!before.contains(g.getUUID())).findFirst().orElseThrow();
+                hunter.setPos(gate.getX()+1,gate.getY(),gate.getZ());hunter.tickCount=0;
+                var gateBefore=gate.getPersistentData().copy();
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&compass.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==compass.charges()-1,
+                    "Paid native compass observation consumes exactly one original charge");
+                var report=f.state.scoutReport(buyer.hunterId).orElseThrow();
+                helper.assertTrue(report.gate().equals(gate.getUUID())&&report.dungeon().equals(candidate.dungeon().toString())
+                    &&report.x()==gate.blockPosition().getX()&&report.y()==gate.blockPosition().getY()
+                    &&report.z()==gate.blockPosition().getZ()
+                    &&com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).filter(report::equals).isPresent(),
+                    "Exact current loaded Gate identity, binding and observed location");
+                helper.assertTrue(gateBefore.equals(gate.getPersistentData())
+                    &&!net.solocraft.dungeon.DatapackDungeonGateHandler.isGenerated(gate)
+                    &&!com.nexshey.huntersociety.gate.GateOperationsManager.isOwnedGate(gate)
+                    &&!com.nexshey.huntersociety.gate.GateEntryManager.isOccupied(gate),
+                    "Scouting creates no gate claim, occupancy, reward or generation");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&CommerceState.fromTag(f.state.toTag()).scoutReport(buyer.hunterId).filter(report::equals).isPresent(),
+                    "Same family cooldown and historical report persist");
+                gate.getPersistentData().putBoolean("hs_gate_entry_pending",true);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).isEmpty(),
+                    "A pending native entry invalidates a current actionable observation");
+            }finally{
+                for(var gate:nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search))
+                    if(!before.contains(gate.getUUID())){try{release.invoke(null,gate,nativeLevel);}finally{gate.discard();}}
+            }
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

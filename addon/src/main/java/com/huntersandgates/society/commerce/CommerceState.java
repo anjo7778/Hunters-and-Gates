@@ -137,7 +137,20 @@ public final class CommerceState {
         "catalog_field_medic_charm","catalog_purity_seal","catalog_scouts_beacon","catalog_iron_covenant",
         "catalog_frostbind_sigil","catalog_emberfang_seal","catalog_kinetic_gauntlet","catalog_nullstone_relic",
         "catalog_soul_anchor","catalog_monarchs_crown","catalog_dimensional_ring",
-        "guardian_pendant","regeneration_ring","phantom_cloak");
+        "guardian_pendant","regeneration_ring","phantom_cloak","catalog_spatial_compass");
+    static final int MAX_SCOUT_REPORTS=4096;
+    /** A historical paid observation, never permission to claim or enter a Gate. */
+    public record ScoutReport(UUID gate,String dimension,String dungeon,String rank,int x,int y,int z,long observedAt){
+        public ScoutReport{
+            Objects.requireNonNull(gate);
+            if(dimension==null||dimension.length()>128||!dimension.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                    ||dungeon==null||dungeon.length()>160||!dungeon.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                    ||rank==null||rank.isBlank()||rank.length()>48||observedAt<0)
+                throw new IllegalArgumentException("Invalid paid gate survey");
+        }
+    }
+    final LinkedHashMap<UUID,ScoutReport> scoutReports=new LinkedHashMap<>();
+    public java.util.Optional<ScoutReport> scoutReport(UUID hunter){return java.util.Optional.ofNullable(scoutReports.get(hunter));}
     record ArtifactDeadline(UUID hunter,String family){}
     final LinkedHashMap<ArtifactDeadline,Long> npcArtifactDeadlines=new LinkedHashMap<>();
     final java.util.Set<UUID> activatingArtifacts=new java.util.HashSet<>();
@@ -187,6 +200,15 @@ public final class CommerceState {
             artifactTags.add(tag);
         }
         root.put("npc_artifact_deadlines",artifactTags);
+        ListTag surveyTags=new ListTag();
+        for(var entry:scoutReports.entrySet()){
+            var tag=new CompoundTag();var report=entry.getValue();
+            tag.putUUID("hunter",entry.getKey());tag.putUUID("gate",report.gate());
+            tag.putString("dimension",report.dimension());tag.putString("dungeon",report.dungeon());tag.putString("rank",report.rank());
+            tag.putInt("x",report.x());tag.putInt("y",report.y());tag.putInt("z",report.z());tag.putLong("observed_at",report.observedAt());
+            surveyTags.add(tag);
+        }
+        root.put("npc_gate_surveys",surveyTags);
         ListTag lotTags = new ListTag();
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
@@ -258,6 +280,15 @@ public final class CommerceState {
                 if(!NPC_ARTIFACT_FAMILIES.contains(family))throw new IllegalArgumentException("Unsupported NPC artifact family");
                 var key=new ArtifactDeadline(uuid(tag,"hunter"),family);
                 uniquePut(state.npcArtifactDeadlines,key,number(tag,"ready_at",1,Long.MAX_VALUE));
+            }
+        if(root.contains("npc_gate_surveys"))
+            for(Tag value:list(root,"npc_gate_surveys",MAX_SCOUT_REPORTS)){
+                var tag=(CompoundTag)value;
+                var report=new ScoutReport(uuid(tag,"gate"),string(tag,"dimension",128),string(tag,"dungeon",160),
+                    string(tag,"rank",48),integer(tag,"x",Integer.MIN_VALUE,Integer.MAX_VALUE),
+                    integer(tag,"y",Integer.MIN_VALUE,Integer.MAX_VALUE),integer(tag,"z",Integer.MIN_VALUE,Integer.MAX_VALUE),
+                    number(tag,"observed_at",0,Long.MAX_VALUE));
+                uniquePut(state.scoutReports,uuid(tag,"hunter"),report);
             }
         var armorSlots=new java.util.HashSet<String>();
         var accessorySlots=new java.util.HashSet<String>();

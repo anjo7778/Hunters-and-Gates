@@ -626,10 +626,11 @@ public final class SocietyPortal {
                 action("competitions_toggle", "Toggle challenges", "Enable or pause voluntary raid competitions."),
                 action("competition_start", "Propose challenge", "Enter two full Hunter names separated by /; both must meet native eligibility.")) : List.of()));
         result.add(row("npc-workshops","Autonomous local workshops",List.of(
-                "New independent NPC repairs and ordinary repair-supply auctions: "+on(state.commerce().autonomousWorkshops()),
-                "Severely worn spare equipment and compatible owned materials can fund actual local repair orders.",
+                "New independent NPC repairs, crafting and supply auctions: "+on(state.commerce().autonomousWorkshops()),
+                "Severely worn spare equipment can fund local repairs; eligible Hunters with basic loadouts can commission an ordinary iron sword.",
+                "Crafting requires real locally owned iron ingots, sticks, an available blacksmith and native gold.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
-                edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC repair orders.")):List.of()));
+                edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));
         result.add(row("raid-tactics","Autonomous raid tactics",List.of(
                 "Contextual preparation and power priorities: "+on(state.autonomousTactics()),
                 "Existing squads assess readiness, may defer unsafe raids and choose safer threats.",

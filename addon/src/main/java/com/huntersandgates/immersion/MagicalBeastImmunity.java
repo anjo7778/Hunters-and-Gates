@@ -1,11 +1,15 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.NativeHunterAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -19,7 +23,7 @@ import net.solocraft.entity.HunterEntity;
 import net.solocraft.init.SololevelingModEntities;
 
 /**
- * Initial conventional-firearm boundary. Explicit classification deliberately
+ * Initial conventional-weapon boundary. Explicit classification deliberately
  * avoids confusing every hostile vanilla mob or every SLR entity with a magical
  * beast. The remaining native roster and weapon paths must be audited before
  * declaring the full manhwa immunity rule complete.
@@ -49,8 +53,32 @@ public final class MagicalBeastImmunity {
 
     public static boolean isConventional(DamageSource source) {
         Entity direct = source.getDirectEntity();
-        return source.is(CONVENTIONAL_DAMAGE)
-                || direct != null && direct.getType().is(CONVENTIONAL_PROJECTILES);
+        if (source.is(CONVENTIONAL_DAMAGE) || isConventionalProjectile(direct)) return true;
+        // An ordinary unawakened player's melee attack has no native mana source.
+        // Do not classify managed Hunter melee or native magical damage by item appearance.
+        if (source.is(DamageTypes.PLAYER_ATTACK) && source.getEntity() instanceof Player player) {
+            return !NativeHunterAccess.isAwakened(player);
+        }
+        // Plain vanilla arrows/tridents from dispensers or unawakened humans.
+        // A native spell can also use a projectile; never treat every arrow-shaped
+        // entity or every awakened attack as ordinary without checking provenance.
+        return direct instanceof AbstractArrow
+                && (source.is(DamageTypes.ARROW) || source.is(DamageTypes.TRIDENT))
+                && (source.getEntity() == null || source.getEntity() instanceof Player player
+                    && !NativeHunterAccess.isAwakened(player));
+    }
+
+    public static boolean isConventionalProjectile(Entity direct) {
+        return direct != null && direct.getType().is(CONVENTIONAL_PROJECTILES);
+    }
+
+    /** Filter conventional blast targets before damage AND explosion knockback. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onDetonate(ExplosionEvent.Detonate event) {
+        if (!event.getLevel().isClientSide
+                && isConventionalProjectile(event.getExplosion().getDirectSourceEntity())) {
+            event.getAffectedEntities().removeIf(MagicalBeastImmunity::isMagicalBeast);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

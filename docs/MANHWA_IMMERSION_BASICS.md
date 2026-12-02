@@ -54,3 +54,29 @@ Preserve the current Phase 4 and all concurrent lanes; use a separate branch,
 review shared identities and facility contracts before merging, and do not
 change the active pack lock until exact-source compatibility and delivery gates
 pass. All other rows remain implementation work, not completed features.
+
+## Second development batch
+
+- Conventional TNT/TNT minecart and TaCZ projectile provenance now also filters
+  the affected-entity list in NeoForge's Detonate event. This is intended to
+  prevent the associated blast damage and knockback without changing damage to
+  ordinary entities or cancelling unrelated magical explosions. The new native
+  test exercises attributed damage, not a rendered physical blast; blast,
+  ignition and environmental consequences still need runtime proof.
+- Unawakened player melee and ordinary arrows/tridents from unawakened players
+  or dispensers are classified. Hunter weapon and spell paths remain subject to
+  the exact native audit; do not equate awakened melee with ordinary melee or
+  globally suppress all arrow-shaped magic effects.
+- Existing civic staff can now be identified in their native nameplates by
+  department (e.g. Association Gate Inspector, Investigator, Medic, Responder).
+  This is derived from an actual active, non-concealed registration and office
+  assignment with at most nine direct office lookups. No new population or job
+  slots are created; ambiguous assignments show no additional label. Intelligence
+  is displayed generically. Added civic regression cases for missing, concealed,
+  ambiguous, migrated and reloaded assignments. This does not generate uniforms
+  or deploy staff at Gates yet, and rendered confirmation remains pending.
+- Source inspection confirmed the optional TaCZ explosion uses NeoForge's
+  Detonate hook and the official 1.21.1 Explosion#getDirectSourceEntity method.
+  No source copying. Network access from the local runner is unavailable;
+  the first branch commit had no reported Actions runs when checked. Compile,
+  actual Minecraft gameplay and optional mod compatibility remain unverified.

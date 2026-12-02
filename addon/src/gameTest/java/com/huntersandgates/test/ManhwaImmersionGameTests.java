@@ -10,6 +10,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -20,6 +22,34 @@ import net.solocraft.init.SololevelingModEntities;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class ManhwaImmersionGameTests {
+    @GameTest(template = "empty", batch = "huntersgates_manhwa_immersion", timeoutTicks = 40)
+    public static void conventionalExplosiveProvenanceDoesNotBlockEveryExplosion(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Entity tnt = EntityType.TNT.create(level);
+        Entity minecart = EntityType.TNT_MINECART.create(level);
+        Mob creeper = EntityType.CREEPER.create(level);
+        Mob goblin = SololevelingModEntities.GOBLIN_CLUB.get().create(level);
+        Mob pig = EntityType.PIG.create(level);
+        try {
+            helper.assertTrue(MagicalBeastImmunity.isConventionalProjectile(tnt)
+                            && MagicalBeastImmunity.isConventionalProjectile(minecart),
+                    "Vanilla conventional explosives have explicit projectile provenance");
+            helper.assertTrue(!MagicalBeastImmunity.isConventionalProjectile(creeper),
+                    "A monster's explosion must not be assumed conventional");
+            var explosion = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.EXPLOSION), tnt);
+            float health = goblin.getHealth();
+            helper.assertTrue(!goblin.hurt(explosion, 1) && goblin.getHealth() == health,
+                    "Native health rejects an explosion attributed to conventional TNT");
+            health = pig.getHealth();
+            helper.assertTrue(pig.hurt(explosion, 1) && pig.getHealth() < health,
+                    "Ordinary animals remain susceptible to the same explosive damage");
+            helper.succeed();
+        } finally {
+            for (Entity entity : new Entity[]{tnt, minecart, creeper, goblin, pig}) if (entity != null) entity.discard();
+        }
+    }
+
     @GameTest(template = "empty", batch = "huntersgates_manhwa_immersion", timeoutTicks = 40)
     public static void conventionalDamageIsRejectedOnlyForClassifiedBeasts(GameTestHelper helper) {
         var level = helper.getLevel();

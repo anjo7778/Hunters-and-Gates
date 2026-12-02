@@ -18,6 +18,31 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class CivicStateTest {
     private static final UUID HUNTER = new UUID(30,1), WITNESS = new UUID(30,2), OFFICER = new UUID(30,3), SECOND = new UUID(30,4);
+    @Test void onlyUnambiguousActualPublicStaffReceiveDepartmentNameplates() {
+        var state = new CivicState();
+        state.observe(OFFICER,false,"Officer",0,"B",LicenseStatus.ACTIVE,0);
+        state.observe(HUNTER,false,"Independent",0,"A",LicenseStatus.ACTIVE,0);
+        state.observe(WITNESS,true,"Player",0,"C",LicenseStatus.ACTIVE,0);
+        assertNull(state.publicStaffDepartment(OFFICER));
+        assertFalse(state.assignStaff(0,Department.GATES,WITNESS));
+        assertTrue(state.assignStaff(0,Department.GATES,OFFICER));
+        String before = state.toJson();
+        assertEquals(Department.GATES,state.publicStaffDepartment(OFFICER));
+        assertNull(state.publicStaffDepartment(HUNTER));
+        assertEquals(before,state.toJson(),"Presentation cannot mutate the authoritative office");
+        state = CivicState.fromJson(before);
+        assertEquals(Department.GATES,state.publicStaffDepartment(OFFICER));
+        state.conceal(OFFICER,true);
+        assertNull(state.publicStaffDepartment(OFFICER));
+        state.conceal(OFFICER,false);
+        assertTrue(state.assignStaff(0,Department.INVESTIGATIONS,OFFICER));
+        assertNull(state.publicStaffDepartment(OFFICER),"Multiple assignments are ambiguous");
+        state.removeStaff(OFFICER);
+        assertTrue(state.assignStaff(0,Department.MEDICAL,OFFICER));
+        state.observe(OFFICER,false,"Officer",1,"B",LicenseStatus.ACTIVE,1);
+        assertNull(state.publicStaffDepartment(OFFICER),"Migration clears stale assignment");
+    }
+
     @Test void defaultPoliciesKeepIndependentEntryPermissiveAndGenerateNoCrime() {
         var state = population(); String before = state.toJson();
         assertEquals(0,state.crimeIntensity());

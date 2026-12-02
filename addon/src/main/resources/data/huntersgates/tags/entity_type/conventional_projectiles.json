@@ -4,6 +4,8 @@
     {
       "id": "tacz:bullet",
       "required": false
-    }
+    },
+    "minecraft:tnt",
+    "minecraft:tnt_minecart"
   ]
 }

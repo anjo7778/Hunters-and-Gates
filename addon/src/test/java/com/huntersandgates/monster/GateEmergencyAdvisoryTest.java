@@ -56,6 +56,16 @@ final class GateEmergencyAdvisoryTest {
         assertTrue(history.next(FIRST,8,8,List.of()).isEmpty());
     }
 
+    @Test void severityChangeWithoutPhaseChangeStillUpdatesPublicInformation() {
+        var history = new GateEmergencyAdvisory.History();
+        var first = report(0,Phase.INFESTATION);
+        history.delivered(FIRST,first);
+        var higher = new GateEmergencyAdvisory.Report(INCIDENT,0,Phase.INFESTATION,3,"Test breach",List.of(ORIGIN));
+        assertEquals(higher,history.next(FIRST,8,8,List.of(higher)).orElseThrow());
+        history.delivered(FIRST,higher);
+        assertTrue(history.next(FIRST,8,8,List.of(higher)).isEmpty());
+    }
+
     @Test void observedSecondaryAreasCanTriggerSameIncidentAlertButNotDuplicateIt() {
         var history = new GateEmergencyAdvisory.History();
         var report = new GateEmergencyAdvisory.Report(INCIDENT,0,Phase.INFESTATION,2,"Test breach",

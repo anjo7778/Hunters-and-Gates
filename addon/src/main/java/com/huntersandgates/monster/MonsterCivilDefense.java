@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import com.huntersandgates.entity.PowerSounds;
 import net.minecraft.sounds.SoundSource;
 
 /** Delegates civilian evacuation/recovery to the existing city owner when that optional lane is installed.
@@ -19,6 +19,7 @@ public final class MonsterCivilDefense {
         int cursor;
         final Map<UUID,MonsterCivilRelay.Progress> progress = new HashMap<>();
         final GateEmergencyAdvisory.History alerts = new GateEmergencyAdvisory.History();
+        final GateWarningAudio warningAudio = new GateWarningAudio();
     }
     private static final Map<MinecraftServer,Session> SESSIONS = new WeakHashMap<>();
     private static Method observe, resolve, cityState, cityIncident, nativeResolved;
@@ -63,12 +64,15 @@ public final class MonsterCivilDefense {
         var online = new HashSet<UUID>();
         for (var player : server.overworld().players()) online.add(player.getUUID());
         session.alerts.prune(online,reports);
+        session.warningAudio.prune(online);
         for (var player : server.overworld().players()) {
             if (!player.isAlive() || player.isSpectator()) continue;
             session.alerts.next(player.getUUID(),player.getX(),player.getZ(),reports).ifPresent(report -> {
                 player.displayClientMessage(Component.literal(report.message()),false);
-                // Native bell placeholder; no global sound or separate siren entity.
-                player.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, .8f, .8f);
+                // Only the recipient hears the warning; text is never suppressed
+                // when simultaneous incident updates share the audio interval.
+                if (session.warningAudio.allow(player.getUUID(),server.overworld().getGameTime()))
+                    player.playNotifySound(PowerSounds.GATE_WARNING.get(), SoundSource.BLOCKS, .7f, 1f);
                 session.alerts.delivered(player.getUUID(),report);
             });
         }

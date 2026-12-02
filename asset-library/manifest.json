@@ -662,9 +662,9 @@
       "license_verified": true,
       "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "991ab7f7e573920aa2eeda3316c907b1292a7293d29437e2be963e9acbfccb4b",
+      "sha256": "be4930e81940000e0ee3c425baa8f87c6fb432e6aad06410ec9b0110ac5b3ad7",
       "modifications": [],
-      "purpose": "English names of the registered original immersion items."
+      "purpose": "English names of original immersion items and the Gate-break warning subtitle."
     },
     {
       "id": "huntersgates/immersion/textures/item/hunter_license.png",
@@ -756,6 +756,19 @@
       "sha256": "e4c51debe9f48b4ef3aed30109d42c84243f34459aa2119941b6fe4cdb3777ac",
       "modifications": [],
       "purpose": "Original 16x16 advanced scanner icon with distinct purple and cyan display."
+    },
+    {
+      "id": "huntersgates/immersion/sounds/emergency/gate_warning.ogg",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original procedural audio synthesis, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original synthesized sound; no third-party recording or musical composition copied.",
+      "path": "addon/src/main/resources/assets/huntersgates/sounds/emergency/gate_warning.ogg",
+      "sha256": "27eb1fbcf9b6e4be907c8db1d406ab80df228fe54fed140b2b9a8e48fdd0238e",
+      "modifications": [],
+      "purpose": "Two smoothly swept warning tones, 2.4 seconds, mono 16 kHz Ogg Vorbis for nearby public Gate-break alerts."
     }
   ]
 }

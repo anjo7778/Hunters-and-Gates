@@ -50,7 +50,9 @@ public final class GateEmergencyAdvisory {
 
     /** Session-only receipts, bounded by online players and the existing capped incident list. */
     public static final class History {
-        private record Stamp(int episode, MonsterDisasters.Phase phase) {}
+        private record Stamp(int episode, MonsterDisasters.Phase phase, int severity) {
+            static Stamp of(Report report) { return new Stamp(report.episode(),report.phase(),report.severity()); }
+        }
         private final Map<UUID,Map<UUID,Stamp>> sent = new HashMap<>();
 
         public void prune(Set<UUID> online, List<Report> reports) {
@@ -64,7 +66,7 @@ public final class GateEmergencyAdvisory {
         public Optional<Report> next(UUID player, double x, double z, List<Report> reports) {
             var receipts = sent.computeIfAbsent(player, ignored -> new HashMap<>());
             var candidates = reports.stream()
-                    .filter(r -> !new Stamp(r.episode(),r.phase()).equals(receipts.get(r.id()))).toList();
+                    .filter(r -> !Stamp.of(r).equals(receipts.get(r.id()))).toList();
             return nearest(candidates,x,z,RADIUS);
         }
 
@@ -72,7 +74,7 @@ public final class GateEmergencyAdvisory {
         public void delivered(UUID player, Report report) {
             var receipts = sent.computeIfAbsent(player, ignored -> new HashMap<>());
             if (receipts.containsKey(report.id()) || receipts.size() < MonsterDisasters.MAX_INCIDENTS)
-                receipts.put(report.id(),new Stamp(report.episode(),report.phase()));
+                receipts.put(report.id(),Stamp.of(report));
         }
     }
 }

@@ -523,3 +523,27 @@ assertions. These are code changes and test fixtures, not verified native result
   generated-city route and rendered compatibility tests remain required.
   Prior head had three queued/pending workflow runs; none was a passing result.
   Active pack, Phase 4 and food unchanged.
+
+## Eighteenth development batch: dedicated Gate-break warning audio
+
+- Replaces the vanilla bell placeholder with an original 2.4-second swept
+  warning sound. Registers the existing sound owner, native sound definition,
+  English subtitle and original asset/license record. The sound is delivered
+  only to recipients of the existing detected public Gate-break advisory,
+  within its established 512-block area; no global sound or new siren entity.
+- A per-recipient 100-native-tick sound interval prevents overlapping warnings
+  from stacking audio. Each eligible text warning still arrives; ordinary
+  incident receipt deduplication remains intact. Changed assessed severity now
+  refreshes the public warning even when the reported phase has not changed.
+  Session-only pacing is pruned with the existing Overworld recipient set.
+- Generated the original mono 16 kHz Ogg Vorbis asset locally. Full FFmpeg
+  decoding succeeded, and the remote Git blob equals the locally verified
+  exact byte hash. Ran 113 standalone Java 21 sound-throttle checks. Added
+  JUnit fixtures for pacing, pruning and severity-only changes; these have not
+  run under the complete addon build. Native audio playback/subtitle and real
+  encounter tests remain pending. Three workflows were still queued for the
+  preceding head; local dependency checkout remains blocked by DNS.
+- This is a per-player emergency siren, not a placed siren block, civilian
+  deployment, or a change to the existing city evacuation relay. Physical
+  emergency personnel response still needs the actual city-life and native
+  incident owners. No active-pack, Phase 4 or food changes.

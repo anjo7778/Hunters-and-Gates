@@ -1,3 +1,4 @@
 Hunters & Gates project-original immersion artwork and item definitions.
 The Hunter license, Gate scanner, advanced Gate scanner and Slumber Elixir icons, models and localization were authored for this project.
 No third-party assets were copied. No additional license grant is asserted.
+The original Gate-break warning sound was synthesized for this project without donor audio.

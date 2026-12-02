@@ -96,3 +96,31 @@ the exact native fuel, luggage, UUID and registration through recollection.
 hashes and the original source, compiled-output, XML and log archive hashes. It
 retains the earlier failed short timetable deadline as well as the successful
 reruns. These runs used captured working-tree snapshots, not clean-commit CI.
+
+## Complete-suite ferry timetable follow-up
+
+The first complete candidate CI exposed a separate fixture deadline error: both
+original ferries departed, but the second could not finish its native circuit
+within the former 6,400-tick test limit. A diagnostic rerun retained that limit
+and recorded the first departure at tick 1,688, its return at 3,358, and the second
+departure at 5,688. The second vessel's native circuit takes 149,218 ms. At the
+old deadline it had been travelling only 35,600 ms and had physically moved
+194.22 blocks. The shared track remained free of opposing traffic.
+
+The ferry fixture now reads the two actual generated native timetables. Its
+completion budget sums each vessel's maximum cyclic departure gap and native
+circuit duration, with 10 seconds of stopping grace per vessel. The observed
+gaps are 100,000 and 150,000 ms and the circuits are 84,436 and 149,218 ms, giving
+a 503,654 ms budget. A fixed 12,000-tick outer ceiling remains; initialization is
+separately limited to 1,000 ticks and a generated schedule above 540,000 ms is
+rejected. Each departed vessel also has its own native circuit plus grace
+deadline, so the combined allowance cannot conceal a stopped vessel.
+
+The exact corrected source passed the six-case focused run with main, native
+test and client compilation. The original second vessel physically returned to
+its own siding at tick 8,658. Both identity, occupancy and real return assertions
+remain in force. No production timetable, physics, clock, or rendered watchdog
+changed. [The follow-up evidence](evidence/phase4-native-ferry-timetable.json)
+preserves the original failed CI, the unchanged-deadline diagnostic, the passing
+source hash and the captured native event timings. Final complete-source and
+rendered acceptance remain separate gates.

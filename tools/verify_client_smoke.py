@@ -23,29 +23,35 @@ PROJECTILES={key for key,a in GALLERY.items() if any(s["type"]=="projectile" for
 CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
-                    "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY"}
+                    "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED |= {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
                   "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_mastery_wide": "MASTERY",
                   "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys()
-REQUIRED.add("npc_kinetic_release")
+REQUIRED |= {"npc_kinetic_release", "tournament_arena"}
 COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVIEW",
                  "countries_cities": "CITIES", "countries_rankings": "RANKINGS",
                  "countries_relations": "RELATIONS", "countries_policy": "POLICY", "countries_conflict": "POLICY",
                  "countries_registered_rankings": "RANKINGS", "countries_overview_wide": "OVERVIEW"}
 REQUIRED |= COUNTRY_PAGES.keys()
 SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "society_academy": "ACADEMY",
-                 "society_association": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
+                 "society_association": "ASSOCIATION", "society_monster_response": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
                  "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
-                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
+                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW",
+                 "society_tournaments": "TOURNAMENTS", "society_tournaments_wide": "TOURNAMENTS",
+                 "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
-REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
+FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
+REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
+REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
-             "native_registered_roster_wide", "native_registered_roster_full_size",
+             "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
              "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
 
 
@@ -94,7 +100,11 @@ def verify_capture_diagnostics(result, screenshots):
         source = record.get("source_ability")
         # Beam charge/firing follows synchronized server age; projectile capture
         # still follows client age. Neither clock is ordered against the other.
-        server_age = source in BEAMS and record["construct_kind"] == (2 if GALLERY[source]["family"] == "sans" else 4)
+        # The legacy Gaster Blaster is excluded from the expanded gallery, but
+        # directional captures use its same synchronized beam age (visualAge).
+        kind = record["construct_kind"]
+        server_age = (source == "gaster_blaster" and kind == 2
+                      or source in BEAMS and kind == (2 if GALLERY[source]["family"] == "sans" else 4))
         if (type(counts) is not dict or not set(counts).issubset(CAPTURE_BLOCKERS)
                 or any(type(value) is not int or not 1 <= value <= frames for value in counts.values())
                 or sum(counts.values()) > frames
@@ -171,6 +181,15 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    response = result.get("monster_response", {})
+    if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
+        raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")
+    monsters = result.get("monster_society", {})
+    if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
+            or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",
+                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"))
+            or not 0 < monsters.get("saved_health_fraction", 0) < 1):
+        raise ValueError("Missing actual colony models, owner commands, or wounded survivor save/rejoin evidence.")
     if set(result.get("family_native_casts",[]))!=set(GALLERY):
         raise ValueError("Every family ability must cast through the native skill interface.")
     audit=result.get("family_render_audit",{})
@@ -212,7 +231,17 @@ def verify(evidence=EVIDENCE, expected=None):
         if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
             raise ValueError("Client screenshot does not match its recorded hash.")
         width, height = struct.unpack(">II", data[16:24])
-        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) <= 32:
+        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360:
+            raise ValueError("Blank or inconsistent framebuffer capture.")
+        colors = entry.get("sampled_colors")
+        if name in FLAT_DASHBOARDS:
+            cells, rows, columns = (entry.get("dashboard_contrast_"+key) for key in ("cells", "rows", "columns"))
+            if (type(colors) is not int or colors < 5
+                    or any(type(value) is not int for value in (cells, rows, columns))
+                    or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8
+                    or cells > rows * columns or cells < max(rows, columns)):
+                raise ValueError("Blank or inconsistent dashboard framebuffer capture: "+name)
+        elif type(colors) is not int or colors <= 32:
             raise ValueError("Blank or inconsistent framebuffer capture.")
     required_checks = {
         "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -248,6 +277,11 @@ def verify(evidence=EVIDENCE, expected=None):
         "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
         "tablet receives authenticated home records", "refresh tablet home through native control",
         "tablet refresh receives authenticated home records",
+        "compact tablet shows authenticated national identity",
+        "open tournaments from actual Hunter Tablet app", "tablet tournament page receives authoritative records",
+        "return from tournaments to tablet home", "tournament navigation preserves tablet home",
+        "society Tournaments snapshot arrives", "resize tournaments to desktop layout",
+        "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
         "native tablet shell renders the actual roster",
         "native tablet full-size control retains the original screen",
         "restore framed native tablet using its keyboard shortcut",
@@ -370,10 +404,75 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
+    verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
     return result
+
+
+def verify_tournaments(tournaments, screenshots, checks):
+    required = {"tournament arena packet creates actual organizer record",
+                "native rank ascension finishes before arena capture",
+                "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
+                "tournament creation packet opens actual training bracket",
+                "tournament entry packet enrolls actual player without new gold",
+                "tournament withdrawal releases entry without minting prizes",
+                "native tournament limiter reaches the real client",
+                "native client APIs and HUD remain limited after refresh",
+                "native tournament limiter clear reaches the real client",
+                "native client clear restores maxima without a mana refill"}
+    resource_sequence = ("native client APIs and HUD remain limited after refresh",
+                         "end isolated limiter without restoring spent native mana",
+                         "native client clear restores maxima without a mana refill",
+                         "restore isolated client limiter fixture equipment and regeneration",
+                         "refill independent reconnect combat after limiter proof")
+    required.update(resource_sequence)
+    try:
+        arena, event = (str(UUID(tournaments.get(key, ""))) for key in ("arena_uuid", "event_uuid"))
+        UUID(tournaments.get("client_match_uuid", ""))
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Tournament UI evidence needs actual arena and event identities.") from error
+    before, after = tournaments.get("wallet_before"), tournaments.get("wallet_after")
+    licensed, venue = tournaments.get("license_country"), tournaments.get("venue_country")
+    if (arena == event or any(tournaments.get(flag) is not True for flag in
+                             ("arena_packet", "create_packet", "enter_packet", "withdraw_packet", "entry_preflight", "physical_venue_ready",
+                              "client_cap_packet", "client_clear_packet", "reconnect_refill_after_proof"))
+            or type(before) is not int or type(after) is not int or before < 0 or before != after
+            or type(licensed) is not int or type(venue) is not int or licensed < 0 or licensed != venue
+            or not required.issubset(checks)
+            or [checks.index(step) for step in resource_sequence] != sorted(checks.index(step) for step in resource_sequence)):
+        raise ValueError("Tournament UI evidence must show authenticated construction, entry and withdrawal without new money.")
+    frame = screenshots.get("tournament_arena", {})
+    announcements = frame.get("native_announcement_state", {})
+    if (frame.get("arena_uuid") != arena or frame.get("world_geometry_verified") is not True
+            or frame.get("camera_type") != "FIRST_PERSON" or frame.get("construct_kind") != -1
+            or frame.get("announcements_clear") is not True or announcements.get("active") is not False
+            or type(announcements.get("queued")) is not int or announcements["queued"] != 0):
+        raise ValueError("Tournament arena evidence must show the synchronized packet-built physical venue from its unobstructed camera.")
+    for stage in ("prepared_ranks", "entered_ranks"):
+        ranks = tournaments.get(stage, {})
+        if (ranks.get("actual_rank") != "S" or ranks.get("registered_rank") != "S"
+                or any(type(ranks.get(key)) not in (int, float) or ranks[key] != 6
+                       for key in ("hunter_rank", "previous_rank", "rank_number"))
+                or type(ranks.get("level")) not in (int, float) or ranks["level"] != 1
+                or ranks.get("system_player") is not False):
+            raise ValueError("Tournament entry must retain the fixture's real native and assessed S ranks under its E cap.")
+    limited, restored = tournaments.get("limited_client", {}), tournaments.get("restored_client", {})
+    numbers = [tournaments.get(key) for key in ("uncapped_mana", "uncapped_intelligence", "spent_mana")]
+    fields = ("maximum_mana", "effective_intelligence", "hud_mana", "mana", "speed")
+    numbers += [sample.get(key) for sample in (limited, restored) for key in fields]
+    if any(type(value) not in (int, float) or not math.isfinite(value) for value in numbers):
+        raise ValueError("Tournament native client limits need finite API and HUD observations.")
+    if (tournaments["uncapped_mana"] <= 1000 or tournaments["uncapped_intelligence"] <= 5 or tournaments["spent_mana"] <= 0
+            or not 0 < limited["maximum_mana"] <= 1000 or not 0 <= limited["effective_intelligence"] <= 5
+            or not 0 < limited["hud_mana"] <= 1000 or not 0 < limited["speed"] <= .12001
+            or limited["mana"] != tournaments["spent_mana"] or restored["mana"] != tournaments["spent_mana"]
+            or not math.isclose(restored["maximum_mana"], tournaments["uncapped_mana"], abs_tol=.001)
+            or not math.isclose(restored["hud_mana"], tournaments["uncapped_mana"], abs_tol=.001)
+            or not math.isclose(restored["effective_intelligence"], tournaments["uncapped_intelligence"], abs_tol=.001)
+            or restored["speed"] <= .12):
+        raise ValueError("Tournament native client and HUD limits must apply and clear without refilling spent mana.")
 
 
 def verify_gate_access(access, screenshots, checks):
@@ -461,6 +560,7 @@ def verify_society_services(services, screenshots, checks):
 def verify_civic_layouts(screenshots):
     for name, flag in (("countries_overview_wide", "desktop_directory"),
                        ("society_overview_wide", "desktop_sidebar"),
+                       ("society_tournaments_wide", "desktop_sidebar"),
                        ("hunter_tablet_home_wide", "desktop_apps")):
         frame = screenshots[name]
         if (frame.get(flag) is not True or type(frame.get("gui_width")) is not int
@@ -477,6 +577,7 @@ def verify_civic_layouts(screenshots):
         if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
                 or frame.get("desktop_apps") is not desktop or frame.get("framed_app_grid") is not True
                 or frame.get("home_records_loaded") is not True
+                or frame.get("compact_identity_strip") is not (not desktop)
                 or type(frame.get("public_report_count")) is not int or not 0 <= frame["public_report_count"] <= 3
                 or frame.get("construct_kind") != -2):
             raise ValueError("Missing authentic redesigned tablet home: " + name)
@@ -612,7 +713,8 @@ def verify_presentation(presentation, screenshots):
     for name, framed, dimensions in (
             ("native_registered_roster", True, (480, 270)),
             ("native_registered_roster_wide", True, (960, 540)),
-            ("native_registered_roster_full_size", False, (480, 270))):
+            ("native_registered_roster_full_size", False, (480, 270)),
+            ("native_registered_roster_original_default", False, (480, 270))):
         frame = screenshots[name]
         scale = frame.get("native_frame_scale")
         if (frame.get("screen") != "hunter_society_hub" or frame.get("page") != "hunters"

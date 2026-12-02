@@ -13,7 +13,20 @@ public final class TransportPassengerClient {
     private TransportPassengerClient(){}
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){
         if(ModList.get().isLoaded("mtr"))TransportPassengerNetwork.receiver(id->{
-            if(org.mtr.client.VehicleRidingMovement.isRiding(id))MtrClientRidingAccessor.huntersgates$stopRiding();
+            if(org.mtr.client.VehicleRidingMovement.isRiding(id)){
+                MtrClientRidingAccessor.huntersgates$stopRiding();
+            }
+            // Native isRiding compares the supplied ID; zero is its unmounted
+            // state. Also clear a replay if native code already dismounted,
+            // while leaving a different current passenger vehicle alone.
+            if(org.mtr.client.VehicleRidingMovement.isRiding(0)){
+                // Native movement also queues an absolute-position replay at
+                // client-tick end. Its stopRiding clears only the riding IDs;
+                // replaying the old cabin position after the server's exit
+                // teleport would pull this passenger off the platform again.
+                // The pinned native scheduler accepts null as its empty slot.
+                org.mtr.MTRClient.scheduleMovePlayer(null);
+            }
         });
     }
 }

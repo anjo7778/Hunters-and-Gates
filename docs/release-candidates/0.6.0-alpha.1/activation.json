@@ -2,10 +2,10 @@
   "schema": 1,
   "status": "inactive_draft_awaiting_exact_addon_release_and_final_acceptance",
   "version": "0.6.0-alpha.1",
-  "definition_base_commit": "970a396e8e18e5f6aaf06cd51d2b451203f14b7b",
+  "definition_base_commit": "e5af6e83639a168f9cc7299a0aeb35e7fe5e845d",
   "live_definition_unchanged": {
-    "manifest.json": "96aea26717198bf025b967885d08b432b76dffdf62ed0b73ac86a0cffcab2d28",
-    "pack.lock.json": "9ccac3cbdcdfa6f3376aee8bf6488c1c29b775e9de512921ac2cc0bbc86c6f6a"
+    "manifest.json": "eb7124d6fd75c301f4154bf14de16648b0d7e5423681fcdb865c764fb92dda7a",
+    "pack.lock.json": "198df03bc52c1c1603e4ce24b0000f98d4c6a4972361e460ee8677829606c5ab"
   },
   "template_first_party_pending_fields": [
     "first_party[0].size",
@@ -119,5 +119,12 @@
     "Candidate installed-pack dedicated server compatibility",
     "Windows published-pack upgrade, rollback, resync and missing-JAR repair smoke",
     "Final acceptance review before merging live activation pins"
-  ]
+  ],
+  "integration_baseline": {
+    "source_commit": "e5af6e83639a168f9cc7299a0aeb35e7fe5e845d",
+    "active_version": "0.5.0-alpha.4",
+    "source_addon_version": "0.5.0-alpha.5",
+    "combined_candidate_version": "0.6.0-alpha.1",
+    "reason": "Preserve the concurrently merged interface, monster society and Phase 5 tournament changes while completing Phase 4. The final source must pass their current acceptance gates too."
+  }
 }

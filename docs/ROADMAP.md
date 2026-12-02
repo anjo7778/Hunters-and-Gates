@@ -2,10 +2,10 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.3` civic UI update,
-which retains the completed society release.
+The repository manifest/lock pin the verified `0.5.0-alpha.4` release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
-Phase 3.16 (Advanced Hunter Society Simulation) is accepted future work, not implemented;
+Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
+and Story) are accepted future work, not implemented;
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
@@ -245,7 +245,7 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — 3.1–3.15 completed in 0.5.0-alpha.1; 3.16 planned
+## 3. Hunter society — 3.1–3.15 completed in 0.5.0-alpha.1; 3.16–3.17 planned
 
 The original baseline requested for completion covers native identity/growth,
 power integration, mixed squad behavior, public assessment, existing encounter
@@ -579,6 +579,10 @@ persisted defaults:
 | Procedural world events | Configurable frequency/intensity, including optional conflict and crime |
 | Exceptional NPC awakenings | Enable/disable eligible rare outcomes within human limits and Phase 2.5 policy |
 
+The starting-history selector is exposed by 3.16.9; its era definitions,
+historical milestones and narrative consequences are specified in Phase 3.17.
+Both use the same persisted world configuration and history authority.
+
 These options are design targets; defaults, bounds and interactions must be
 validated against native population and save rules before release. Preserve
 existing safe crime/challenge defaults. History presets affect initial social
@@ -866,6 +870,126 @@ Minecraft encounters, rendered UI, ordinary play, save/rejoin and full
 compatibility before promotion. Native Phase 3 verification is the preserved
 baseline, not proof of the new mechanics.
 
+
+### Phase 3.17 — Dynamic World History and Story — planned
+
+**Accepted scope, not implemented or verified.** Build an original, emergent
+world history on the Phase 3.16 society rather than a fixed replay of the
+manhwa. The player participates in the world's story but is not its only
+source of change. The native SLR System remains the unique player's progression
+owner; ordinary Hunters retain their human growth limits and independent goals.
+
+| Subphase | Accepted scope |
+|---|---|
+| 3.17.1 | Starting-era selection and consistent initial world state |
+| 3.17.2 | Seeded procedural pre-world history and persistent chronology |
+| 3.17.3 | Event-driven historical milestones and transitions between eras |
+| 3.17.4 | Legendary Hunters, historical figures, achievements and succession |
+| 3.17.5 | Dynamic rivalries, alliances, competition and conflicts |
+| 3.17.6 | Emergent story arcs and optional event-linked player objectives |
+| 3.17.7 | Player reputation, legacy and lasting historical impact |
+| 3.17.8 | Historical archives, news, monuments and memorials |
+| 3.17.9 | World crises, recovery and long-term consequences |
+| 3.17.10 | Integration with the independent Monster Society Engine |
+
+#### Starting eras and historical initialization
+
+Expose the same owner-authorized starting-history setting defined in 3.16.9.
+These are different world beginnings, not different player levels or guaranteed
+story outcomes. Derive the initial state from the saved society/world seed and
+generation version. Use age-appropriate rosters, organization maturity, actual
+initial resources and compatible infrastructure; do not regenerate saved
+people, possessions or historical records after world creation.
+
+| Starting era | Intended initial state |
+|---|---|
+| First Awakening | A modern civilian world at the emergence of gates and awakened humans. Hunter-specific institutions, careers, licensing, guilds, equipment industries and experience develop from early conditions through actual events. |
+| Developing | Early guilds, developing Associations, initial training programs, specialist businesses and emerging national competition. |
+| Established | A mature Hunter society with established guilds, academies, functioning markets, experienced Hunters and recorded public rankings. |
+| Veteran | Decades of pre-world Hunter history, generations of Hunters, veteran organizations, past disasters, legendary achievements and their surviving consequences. |
+
+First Awakening must not erase ordinary modern cities, transport, governments
+or civilian services just because Hunter-specific institutions are young.
+Phase 4 supplies compatible physical infrastructure; new Hunter facilities
+become available according to actual organizational development. Later eras
+may start with appropriate existing Hunter facilities and institutions.
+No preset awards the player past raid clears, strength, money or equipment,
+and initial NPC resources must obey the existing initialization and ownership
+rules. Historical backstory is explicitly distinguished from post-start live
+events and cannot mint native rewards or fabricate actual raid evidence.
+
+#### Event-driven world development
+
+- Record the first verified awakenings and exceptional rank assessments,
+  formation of guilds and Associations, breakthroughs in craftsmanship,
+  major gate disasters, meaningful alliances and other historical milestones.
+  Their occurrence and order depend on actual eligible conditions, not a fixed
+  calendar or a mandatory victory. A milestone is recorded only once per
+  defined scope, with a persistent event identity and in-world date.
+- Era transitions reflect meaningful social development, including independent
+  regional differences, rather than automatically granting all regions the
+  same infrastructure or strength. Do not force universal progress on a
+  particular date. Exact thresholds are a balancing and verification task.
+- Persistent stories may connect several genuine events: a failed raid, a
+  guild leader's death, succession or bankruptcy, competing recruitment,
+  subsequent investigations, and recovery. Independent Hunters, civilians,
+  guilds and governments can act without the player's involvement.
+- Legendary status and the player's legacy derive from recorded achievements,
+  recognized reputation, discoveries and sustained consequences. Other Hunters
+  may become legends, retire, be surpassed or die. Preserve the distinction
+  between public recognition, registered rank, private potential and System
+  access. Do not guarantee that the player is the first or strongest Hunter.
+- Offer optional contextual opportunities through existing Society, news,
+  contracts and native System interfaces where compatible. Respect what each
+  actor actually knows, voluntary participation, eligibility and authorized
+  rewards. Do not manufacture conflicts, raids, victories or progression to
+  satisfy a predetermined narrative.
+- Academies may preserve and teach universal combat, physical conditioning,
+  raid tactics, teamwork and other compatible expertise. Power-specific
+  techniques require the student's actual compatible awakened family and
+  normal mastery requirements. Teaching never grants an unrelated or
+  unavailable supernatural power; copying, dual awakening and fusion remain
+  governed by Phase 2.5.
+
+#### Shared history, crises and consequences
+
+Use bounded, persistent event records with stable source IDs, affected
+identities, causal references, in-world dates and disclosure/provenance rules.
+The history layer observes committed authoritative outcomes; it does not own
+a second economy, progression, raid resolution, NPC roster or simulation clock.
+Deduplicate observations after save/rejoin and keep pre-world backstory,
+verified reports, rumors and private information distinct. Archives may
+summarize older records without losing required causal and ownership evidence.
+
+Connect public news and archives to recorded events. Memorials and monuments
+must refer to actual eligible historical records, use the Phase 4 placement
+and property rules, and avoid silently modifying existing player builds.
+Integrate Phase 5 competition results, Phase 6 equipment discoveries and
+world-class threats, Phase 7 public communications and Phase 8 bounded
+simulation when those systems are available.
+
+The separate Monster Society Engine retains ownership of its species,
+populations, resources, development and territorial expansion. Once its
+physical encounters and invasions are verified, publish actual gate ecology,
+threat escalation, conflict and recovery outcomes into the shared chronology.
+Human and monster societies may develop at different rates. No forced war,
+mandatory invasion, scripted human victory or fabricated historical encounter.
+Keep optional monster-engine absence safe; neither system requires a second
+copy of the other's entities, rewards or territory.
+
+#### Acceptance and implementation order
+
+Begin with the Phase 3.16 original roster and one persisted starting-era
+contract; then add the authoritative event/history layer, milestone evaluation
+and public presentation. Connect dependent gameplay lanes incrementally.
+Verify each starting preset, reproducibility and different-seed variation,
+event-driven rather than date-forced transitions, independent NPC outcomes,
+correct compatible-power training, player opt-out, news privacy, causal
+consistency, no invented rewards, save/rejoin without duplicate or lost
+events, existing-world migration and bounded multi-generation performance.
+Test actual world-creation selection and history/news interfaces in a
+rendered client. Treat unimplemented Phase 4–8 and Monster Society hooks
+as dependencies, not evidence of finished story gameplay.
 
 ## 4. Living world and gates — city foundation accepted; later subphases planned
 
@@ -1383,7 +1507,16 @@ that a new world provides usable facilities and services without manual
 construction or configuration. Mod declarations, downloaded schematics,
 algorithm tests and server boot alone do not pass these gates.
 
-## 5. Tournaments and suppression — planned
+## 5. Tournaments and suppression — implemented in source; final acceptance pending
+
+Implemented for source version `0.5.0-alpha.5`. The
+[Phase 5 guide and acceptance matrix](PHASE5_TOURNAMENTS.md) describe the physical
+bout lifecycle, verified entry, suppression, tournament interface, finite funded
+prizes and sponsorship integration. Combined Java, native, absent-Society and
+Python checks passed locally and native acceptance also passed in hosted CI.
+Final rendered-client, integrated-city and release acceptance remains pending;
+the managed pack still selects `0.5.0-alpha.4` until separate publication and
+activation.
 
 Official tournaments use knockout/surrender/ring-out rules and effect cleanup.
 Separate genuine newcomer events from rank-limited open events. A powerful player
@@ -1394,15 +1527,15 @@ effect. Releasing the limiter during an eligible event disqualifies the entrant.
 
 ### Hunter evaluations and international competitions
 
-Add official rank assessments/reassessments, competitive training, academy
-events and national/international tournaments. Allow independent Hunters to
-enter without guild membership. Use actual recorded results for rankings,
-titles, sponsorship eligibility and prizes. Match entrants by event rules,
-not by automatically scaling the entire world to the player. Account for
-equipment eligibility, summons and all existing suppression rules. Provide
-safe arenas, spectators, medical recovery and configurable competition
-frequency. Simulated competitions and repeatable training cannot mint
-unbounded rare items or bypass normal progression.
+Provides official rank assessment and reassessment, competitive training,
+academy events and national/international tournaments. Independent Hunters can
+enter without guild membership. Recorded results determine rankings, titles,
+sponsorship eligibility and funded prizes. Event rules match entrants without
+scaling the entire world to the player. Equipment eligibility, summons and
+lingering effects remain subject to suppression. Physical arenas provide
+spectator galleries and medical recovery; the owner can configure competition
+frequency. Simulated outcomes and repeatable training cannot mint rare items
+or bypass normal progression.
 
 ## 6. Advanced gates, equipment, endgame and System services — planned
 

@@ -7,12 +7,15 @@ import com.huntersandgates.transport.roads.*;
 import com.huntersandgates.worldgen.CitySitePlan;
 import com.huntersandgates.worldgen.CityTerrainSurvey;
 import java.util.List;
+import java.util.Map;
+import java.util.Comparator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -26,6 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class RoadFurnitureGameTests {
+    private static final TicketType<ChunkPos> COLD_FULL=TicketType.create("huntersgates_signal_test_full",Comparator.comparingLong(ChunkPos::toLong));
     record Fixture(List<Country> countries, CityTerrainSurvey.Result terrain, CitySitePlan cities, RoadNetworkPlan graph,
                    InfrastructurePlan infrastructure, RoadConstructionPlan road, RoadFurniturePlan furniture) {}
 
@@ -90,6 +94,70 @@ public final class RoadFurnitureGameTests {
                         && (!RoadFurnitureServer.walkAllows(tick) || !RoadFurnitureServer.signalAllows(tick, true) && !RoadFurnitureServer.signalAllows(tick, false)),
                 "Opposing road axes and pedestrians cannot receive conflicting green phases");
         helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_road_signals_ticking",timeoutTicks=6000)
+    @SuppressWarnings("unchecked")
+    public static void coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally(GameTestHelper helper)throws Exception{
+        var level=helper.getLevel();var f=fixture(23,1_501_280,1_500_000);
+        var head=f.furniture().signals().getFirst().heads().getFirst();
+        var vehicle=new BlockPos(head.point().x(),head.groundY()+4,head.point().z());var pedestrian=vehicle.below();var position=new ChunkPos(vehicle);
+        var field=RoadFurnitureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+        var active=(Map<ServerLevel,Object>)field.get(null);var previous=active.get(level);
+        boolean[] finished={false},cleaned={false};int[] ticks={0},phase={0},readyWait={0},liveTicks={0};boolean[] green={false},walk={false};
+        helper.assertTrue(!level.getForcedChunks().contains(position.toLong()),"The remote signal fixture starts outside all forced simulation chunks");
+        Runnable cleanup=()->{
+            if(cleaned[0])return;cleaned[0]=true;
+            RoadFurnitureServer.clear(level);if(previous!=null)active.put(level,previous);
+            level.setChunkForced(position.x,position.z,false);level.getChunkSource().removeRegionTicket(COLD_FULL,position,0,position);
+        };
+        try{
+            // Radius zero is a real FULL-only native ticket, not an entity-
+            // ticking ticket. Keep it through both actual simulation phases.
+            level.getChunkSource().addRegionTicket(COLD_FULL,position,0,position);level.getChunk(position.x,position.z);
+            var generated=chunk(level,position);RoadConstruction.build(generated,f.road());RoadFurnitureGeneration.build(generated,f.road(),f.furniture(),level.registryAccess());
+            for(int x=position.getMinBlockX();x<=position.getMaxBlockX();x++)for(int z=position.getMinBlockZ();z<=position.getMaxBlockZ();z++){
+                var column=f.road().surface(x,z);if(column.isEmpty())continue;
+                for(int y=column.get().floorY()-1;y<=column.get().floorY()+RoadConstructionPlan.CLEARANCE+2;y++){
+                    var at=new BlockPos(x,y,z);level.setBlock(at,generated.getBlockState(at),2);
+                }
+            }
+            RoadFurnitureServer.initialize(level,f.road(),f.furniture());RoadFurnitureServer.loadedChunk(level,position.x,position.z);
+            helper.assertTrue(!level.isPositionEntityTicking(vehicle),"A real distant FULL-only ticket must not simulate road entities");
+        }catch(RuntimeException|Error failure){cleanup.run();throw failure;}
+        helper.onEachTick(()->{
+            if(finished[0])return;
+            try{
+                ticks[0]++;
+                helper.assertTrue(level.getChunkSource().getChunkNow(position.x,position.z)!=null,"The actual cold FULL chunk remains loaded for the complete comparison");
+                if(phase[0]==0){
+                    helper.assertTrue(!level.isPositionEntityTicking(vehicle),"Read-only FULL access remains outside native entity simulation");
+                    RoadFurnitureServer.tick(level);
+                    helper.assertTrue(level.getBlockState(vehicle).is(Blocks.RED_STAINED_GLASS)&&level.getBlockState(pedestrian).is(Blocks.BLACK_STAINED_GLASS),
+                            "A generation-only FULL chunk retains its exact constructed red/black heads through a complete real signal cycle");
+                    if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){
+                        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false",level.getGameTime(),ticks[0],position);
+                        level.setChunkForced(position.x,position.z,true);phase[0]=1;
+                    }
+                    return;
+                }
+                if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
+                    if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket");
+                    return;
+                }
+                phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);
+                boolean allowVehicle=RoadFurnitureServer.signalAllows(level.getGameTime(),head.eastWest()),allowWalk=RoadFurnitureServer.walkAllows(level.getGameTime());
+                helper.assertTrue(level.getBlockState(vehicle).is(allowVehicle?Blocks.LIME_STAINED_GLASS:Blocks.RED_STAINED_GLASS)
+                                &&level.getBlockState(pedestrian).is(allowWalk?Blocks.WHITE_STAINED_GLASS:Blocks.BLACK_STAINED_GLASS),
+                        "The same actual heads follow their native game-time phase after genuine entity ticking becomes available");
+                green[0]|=allowVehicle;walk[0]|=allowWalk;
+                if(liveTicks[0]>RoadFurnitureServer.CYCLE_TICKS){
+                    helper.assertTrue(green[0]&&walk[0],"The actually ticking head completes both vehicle green and pedestrian WALK phases");
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_LIVE_PASSED game_tick={} live_ticks={} chunk={} entity_ticking={} entities_loaded={}",level.getGameTime(),liveTicks[0],position,level.isPositionEntityTicking(vehicle),level.areEntitiesLoaded(position.toLong()));
+                    finished[0]=true;cleanup.run();helper.succeed();
+                }
+            }catch(RuntimeException|Error failure){finished[0]=true;cleanup.run();throw failure;}
+        });
     }
 
     static Fixture fixture(long seed, int originX, int originZ) {

@@ -68,7 +68,9 @@ public final class ModernFeatureCoordinator {
     private final Map<Long,Call> held=new LinkedHashMap<>();
     private final Map<Long,HeldTicket> tickets=new LinkedHashMap<>();
     private final LongAdder blockReads=new LongAdder(), blockWrites=new LongAdder(), nativeScopes=new LongAdder();
-    private final LongAdder terrainCaptures=new LongAdder(), terrainLoads=new LongAdder(), outerReads=new LongAdder();
+    private final LongAdder terrainLoads=new LongAdder(), outerReads=new LongAdder();
+    private long terrainCaptures,terrainSections,terrainBlockEntities,terrainBlockEntityBytes,terrainAttachmentBytes;
+    private long largestTerrainAttachmentBytes,terrainCaptureNanos,largestTerrainCaptureNanos;
     private final LongAccumulator maximumReadRadius=new LongAccumulator(Math::max,0);
     private final LongAccumulator maximumOuterRadius=new LongAccumulator(Math::max,0);
     private long admitted,completed,dependencyRequests,terrainRequests;
@@ -93,9 +95,27 @@ public final class ModernFeatureCoordinator {
         var c=SESSIONS.computeIfAbsent(level,ignored->new ModernFeatureCoordinator(level,main,worldgen));
         if(c.stopped)throw new ShutdownCancellation();
         try{
-            if(ModernTerrainBaseline.capture(chunk,level.registryAccess()))c.terrainCaptures.increment();
+            long began=System.nanoTime();
+            if(ModernTerrainBaseline.capture(chunk,level.registryAccess()))
+                c.recordTerrain(ModernTerrainBaseline.required(chunk),Math.max(0,System.nanoTime()-began));
             else c.terrainLoads.increment();
         }catch(RuntimeException|Error failure){ModernGenerationQuarantine.failed(level,chunk.getPos(),failure);throw failure;}
+    }
+
+    /** Aggregates only newly captured snapshots. Encoding already validated its
+     * size before attachment; reading the cached estimate does not encode again. */
+    private synchronized void recordTerrain(ModernTerrainBaseline.Baseline baseline,long nanos){
+        terrainCaptures++;terrainSections+=baseline.sectionCount();terrainBlockEntities+=baseline.blockEntityCount();
+        terrainBlockEntityBytes+=baseline.blockEntityNbtBytes();terrainAttachmentBytes+=baseline.encodedNbtBytes();
+        largestTerrainAttachmentBytes=Math.max(largestTerrainAttachmentBytes,baseline.encodedNbtBytes());
+        terrainCaptureNanos+=nanos;largestTerrainCaptureNanos=Math.max(largestTerrainCaptureNanos,nanos);
+    }
+
+    private synchronized void terrainDiagnostics(Map<String,Object> result){
+        result.put("original_terrain_captures",terrainCaptures);result.put("captured_terrain_sections",terrainSections);
+        result.put("captured_terrain_block_entities",terrainBlockEntities);result.put("captured_block_entity_nbt_bytes",terrainBlockEntityBytes);
+        result.put("captured_attachment_nbt_bytes",terrainAttachmentBytes);result.put("largest_attachment_nbt_bytes",largestTerrainAttachmentBytes);
+        result.put("snapshot_capture_nanos",terrainCaptureNanos);result.put("largest_snapshot_capture_nanos",largestTerrainCaptureNanos);
     }
 
     /** Called inside the existing city gate, never instead of it. */
@@ -379,12 +399,14 @@ public final class ModernFeatureCoordinator {
 
     public static Map<String,Object> diagnostics(ServerLevel level){
         var c=SESSIONS.get(level);
-        if(c==null)return Map.of("policy",ModernFeatureOrder.POLICY,"active_sessions",0,"held_features",0,"held_tickets",0);
+        if(c==null)return Map.of("policy",ModernFeatureOrder.POLICY,"active_sessions",0,"held_features",0,"held_tickets",0,
+                "lighting",ModernFeatureLighting.diagnostics(level));
         var result=new LinkedHashMap<>(c.snapshot);
         result.put("native_decorators",c.nativeScopes.sum());result.put("observed_block_reads",c.blockReads.sum());
         result.put("observed_block_writes",c.blockWrites.sum());result.put("maximum_mutable_read_radius",c.maximumReadRadius.get());
-        result.put("original_terrain_captures",c.terrainCaptures.sum());result.put("loaded_terrain_views",c.terrainLoads.sum());
+        c.terrainDiagnostics(result);result.put("loaded_terrain_views",c.terrainLoads.sum());
         result.put("immutable_outer_reads",c.outerReads.sum());result.put("maximum_outer_read_radius",c.maximumOuterRadius.get());
+        result.put("lighting",ModernFeatureLighting.diagnostics(level));
         return Map.copyOf(result);
     }
     private void publish(){

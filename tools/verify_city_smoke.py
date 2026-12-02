@@ -139,8 +139,8 @@ def _paeth(left, up, upper_left):
     return (left, up, upper_left)[distances.index(min(distances))]
 
 
-def png_measurements(data):
-    """Decode bounded 8-bit RGB/RGBA framebuffer PNGs and sample actual colors."""
+def png_measurements(data, *, dashboard=False):
+    """Decode bounded PNGs; independently measure creation-screen contrast when requested."""
     require(data[:8] == b"\x89PNG\r\n\x1a\n", "Invalid PNG signature.")
     offset, dimensions, compressed, ended = 8, None, bytearray(), False
     idat_seen, idat_ended = False, False
@@ -188,6 +188,7 @@ def png_measurements(data):
     require(len(pixels) == expected and inflater.eof and not inflater.unused_data and not inflater.unconsumed_tail,
             "PNG pixel data does not match its bounded dimensions.")
     previous, colors = bytearray(stride), set()
+    minimum, maximum, palette = [255] * 48, [0] * 48, set()
     for y in range(height):
         start = y * (stride + 1)
         mode = pixels[start]
@@ -203,8 +204,23 @@ def png_measurements(data):
         if y % 11 == 0:
             for x in range(0, width, 11):
                 colors.add(bytes(row[x * channels:(x + 1) * channels]))
+        if dashboard and y % 2 == 0:
+            for x in range(0, width, 2):
+                r, g, b = row[x * channels:x * channels + 3]
+                if len(palette) < 5:
+                    palette.add((r, g, b))
+                luma = (299 * r + 587 * g + 114 * b) // 1000
+                cell = (y * 6 // height) * 8 + x * 8 // width
+                minimum[cell] = min(minimum[cell], luma)
+                maximum[cell] = max(maximum[cell], luma)
         previous = row
-    require(len(colors) > 32, "Blank PNG framebuffer lacks actual sampled colors.")
+    if dashboard:
+        cells = [i for i in range(48) if maximum[i] - minimum[i] >= 48]
+        require(len(palette) >= 5 and len(cells) >= 6
+                and len({i // 8 for i in cells}) >= 2 and len({i % 8 for i in cells}) >= 2,
+                "Blank PNG dashboard lacks distributed actual pixel contrast.")
+    else:
+        require(len(colors) > 32, "Blank PNG framebuffer lacks actual sampled colors.")
     return width, height, len(colors)
 
 
@@ -294,7 +310,8 @@ def _capture(evidence, value, name):
     data = _read_file(evidence / capture["filename"], 1000, 4_000_000)
     require(hashlib.sha256(data).hexdigest() == digest(capture.get("sha256"), name + ".sha256"),
             "City screenshot does not match its recorded hash.")
-    width, height, colors = png_measurements(data)
+    # Only these named creation frames use the deliberately limited civic palette.
+    width, height, colors = png_measurements(data, dashboard=name in {"cities_creation", "forward_creation", "reverse_creation"})
     require(type(capture.get("width")) is int and type(capture.get("height")) is int
             and (capture["width"], capture["height"]) == (width, height)
             and type(capture.get("sampled_colors")) is int and capture["sampled_colors"] == colors,

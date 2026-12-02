@@ -17,6 +17,7 @@ from verify_modern_smoke import identities
 ROOT = Path(__file__).resolve().parents[1]
 HASH_SCOPE = "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
 FEATURE_POLICY = "canonical_native_modern_features_v1"
+LIGHT_POLICY = "native_uninitialized_features_light_v1"
 TERRAIN_POLICY = "original_native_carvers_v1"
 
 
@@ -60,6 +61,7 @@ def validate(report, source, seed, direction):
     require(order.get("hash_scope") == HASH_SCOPE, "Full-height block comparison scope changed.")
     require(order.get("feature_order_policy") == FEATURE_POLICY, "Modern native FEATURES ordering policy is absent or changed.")
     require(order.get("outer_terrain_policy") == TERRAIN_POLICY, "Original native outer terrain policy is absent or changed.")
+    require(order.get("feature_light_policy") == LIGHT_POLICY, "Native FEATURES light policy is absent or changed.")
     features = mapping(order.get("feature_order"), "Observed native FEATURES ordering")
     require(features.get("policy") == FEATURE_POLICY and features.get("failed") is False,
             "The native ordering session failed or used another policy.")
@@ -69,16 +71,39 @@ def validate(report, source, seed, direction):
     integer(features.get("observed_block_reads"), 1, 100_000_000_000, "Checked native mutable block reads")
     integer(features.get("observed_block_writes"), 1, 100_000_000_000, "Checked original native block writes")
     integer(features.get("maximum_mutable_read_radius"), 0, 1, "Native CARVERS read radius")
-    integer(features.get("original_terrain_captures"), completed, 1_000_000, "Original native CARVERS captures")
+    captures = integer(features.get("original_terrain_captures"), completed, 1_000_000, "Original native CARVERS captures")
+    integer(features.get("captured_terrain_sections"), captures * 24, captures * 24, "Actual original Overworld sections")
+    entities = integer(features.get("captured_terrain_block_entities"), 0, captures * 4096, "Preserved original block entities")
+    entity_bytes = integer(features.get("captured_block_entity_nbt_bytes"), int(entities > 0),
+                           captures * 2 * 1024 * 1024 if entities else 0, "Original block-entity NBT estimate")
+    largest = integer(features.get("largest_attachment_nbt_bytes"), 1, 8 * 1024 * 1024, "Largest actual terrain attachment estimate")
+    attachment_bytes = integer(features.get("captured_attachment_nbt_bytes"), max(captures, largest),
+                               captures * largest, "Aggregate captured attachment estimate")
+    require(attachment_bytes >= entity_bytes, "Original terrain size excludes its preserved block-entity data.")
+    capture_nanos = integer(features.get("snapshot_capture_nanos"), 1, 2**63 - 1, "Actual native snapshot capture duration")
+    largest_capture = integer(features.get("largest_snapshot_capture_nanos"), 1, capture_nanos, "Largest actual snapshot capture duration")
+    require(capture_nanos <= captures * largest_capture, "Native snapshot timing exceeds its measured per-capture maximum.")
     integer(features.get("loaded_terrain_views"), 0, 10_000_000, "Restored native terrain views")
     integer(features.get("immutable_outer_reads"), 0, 100_000_000_000, "Observed immutable outer terrain reads")
     integer(features.get("maximum_outer_read_radius"), 0, 8, "Original terrain read apron")
     integer(features.get("high_held_features"), 1, 16_384, "Bounded simultaneous native features")
     integer(features.get("high_held_tickets"), 1, 65_536, "Pooled native generation retention")
+    lighting = mapping(features.get("lighting"), "Observed native FEATURES light inputs")
+    require(lighting.get("policy") == LIGHT_POLICY and lighting.get("active_sessions") == 1
+            and lighting.get("stopped") is False and lighting.get("allocated_light_sections") == 0
+            and lighting.get("native_empty_sky_value") == 15 and lighting.get("native_empty_block_value") == 0,
+            "Native FEATURES did not retain its uninitialized Overworld light inputs.")
+    integer(lighting.get("completed_native_scopes"), completed, 1_000_000, "Native decorators with scoped light inputs")
+    integer(lighting.get("observed_native_light_reads"), 1, 100_000_000_000, "Actual native feature light reads")
+    integer(lighting.get("maximum_light_read_radius"), 0, 8, "Native feature light read apron")
+    integer(lighting.get("active_scopes"), 0, 16_384, "Native active feature light scopes")
     released = mapping(order.get("released_feature_order"), "Closed native ordering session")
     require(released.get("policy") == FEATURE_POLICY and released.get("active_sessions") == 0
             and released.get("held_features") == 0 and released.get("held_tickets") == 0,
             "Native modern ordering retained a closed world, operation or ticket.")
+    released_light = mapping(released.get("lighting"), "Closed native FEATURES lighting session")
+    require(released_light.get("policy") == LIGHT_POLICY and released_light.get("active_sessions") == 0
+            and released_light.get("active_scopes") == 0, "Native feature lighting retained a closed world or scope.")
     chunks = mapping(order.get("chunks"), "Generated modern chunks")
     require(set(chunks) == {f"{x},{z}" for x, z in manifest}, "Modern full-height scan coverage is incomplete.")
     for (x, z) in manifest:

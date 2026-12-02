@@ -28,7 +28,7 @@ def png_chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
 
 
-def framebuffer_png(channels=3, filtered=False, blank=False):
+def framebuffer_png(channels=3, filtered=False, blank=False, flat=None):
     width, height = 640, 360
     previous = bytes(width * channels)
     encoded, sampled = [], set()
@@ -36,6 +36,9 @@ def framebuffer_png(channels=3, filtered=False, blank=False):
         row = bytearray()
         for x in range(width):
             pixel = ((x * 17 + y * 31) % 256, (x * 5 + y * 11) % 256, (x * 3 + y * 7) % 256)
+            if flat:
+                palette = ((10, 20, 30), (30, 45, 60), (50, 80, 100), (170, 200, 220), (240, 240, 240))
+                pixel = palette[(x // 8 + y // 8) % 5] if flat == "distributed" or (x < 60 and y < 40) else palette[0]
             if blank:
                 pixel = (10, 20, 30)
             if channels == 4:
@@ -718,6 +721,27 @@ class CityEvidenceTests(unittest.TestCase):
         self.replace_image(blank)
         with self.assertRaisesRegex(ValueError, "Blank PNG"):
             city.verify(self.evidence, "abc123")
+
+    def test_creation_dashboard_requires_real_distributed_contrast_only_for_creation(self):
+        flat, count = framebuffer_png(flat="distributed")
+        self.assertEqual(count, 5)
+        self.assertEqual(city.png_measurements(flat, dashboard=True), (640, 360, count))
+        with self.assertRaisesRegex(ValueError, "Blank PNG"):
+            city.png_measurements(flat)
+        self.replace_image(flat, "cities_creation")
+        self.result["screenshots"]["cities_creation"]["sampled_colors"] = count
+        self.save()
+        self.assertEqual(city.verify(self.evidence, "abc123")["status"], "passed")
+        self.replace_image(flat, "capital_skyline")
+        self.result["screenshots"]["capital_skyline"]["sampled_colors"] = count
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Blank PNG"):
+            city.verify(self.evidence, "abc123")
+
+    def test_creation_dashboard_rejects_blank_and_localized_contrast(self):
+        for data in (framebuffer_png(blank=True)[0], framebuffer_png(flat="localized")[0]):
+            with self.assertRaisesRegex(ValueError, "distributed actual pixel contrast"):
+                city.png_measurements(data, dashboard=True)
 
     def test_actual_png_pixels_not_header_or_claimed_color_metadata_are_required(self):
         self.replace_image(self.png[:-12])

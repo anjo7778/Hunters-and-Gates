@@ -19,9 +19,11 @@ import org.mtr.core.operation.DeleteDataRequest;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportDispatchGameTests {
-    @GameTest(template="empty",batch="huntersgates_native_ferry_dispatch",timeoutTicks=6500)
+    private static final long RETURN_GRACE_MILLIS=10_000,MAX_TIMETABLE_BUDGET_MILLIS=540_000;
+    @GameTest(template="empty",batch="huntersgates_native_ferry_dispatch",timeoutTicks=12000)
     public static void twoNativeFerryDepotsShareOneRouteAndEachReturnsWithoutOpposingTraffic(GameTestHelper helper)throws Exception{
         var fixture=new Fixture(helper);int[] ticks={0};boolean[] closed={false};Set<Long> departed=new HashSet<>(),returned=new HashSet<>(),identities=new HashSet<>();
+        Map<Long,Long> circuitMillis=new HashMap<>(),departureMillis=new HashMap<>();long[] completionDeadline={Long.MAX_VALUE};
         helper.onEachTick(()->{
             if(closed[0])return;
             try{
@@ -30,10 +32,31 @@ public final class NativeTransportDispatchGameTests {
                         "Native public ferry depots never place opposing boats on the same bidirectional route");
                 if(RailInfrastructureServer.nativeReady(fixture.level)){
                     helper.assertTrue(fleet.size()==2,"Both real native ferry depots retain their finite vessel");
-                    if(identities.isEmpty())identities.addAll(fleet.keySet());
+                    if(identities.isEmpty()){
+                        identities.addAll(fleet.keySet());
+                        long budget=0;
+                        for(var vehicle:fleet.values()){
+                            var schedule=fixture.nativeSchedule(vehicle);
+                            circuitMillis.put(vehicle.getId(),schedule.circuitMillis());
+                            budget=Math.addExact(budget,Math.addExact(schedule.maximumGapMillis(),schedule.circuitMillis()+RETURN_GRACE_MILLIS));
+                        }
+                        // Finite max-one-vessel sidings retain their real native
+                        // slots. Either vessel may depart first; each can wait
+                        // at most its cyclic slot gap, then run its full circuit.
+                        helper.assertTrue(budget>0&&budget<=MAX_TIMETABLE_BUDGET_MILLIS,"The real generated ferry timetable stays within the fixed native test budget");
+                        completionDeadline[0]=Math.addExact(simulator.getCurrentMillis(),budget);
+                        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FERRY_TIMETABLE ready_tick={} budget_ms={} {}",ticks[0],budget,fixture.nativeTimetables());
+                    }
                     helper.assertTrue(fleet.keySet().equals(identities),"Waiting and returning retain the same native ferry IDs");
                     for(var vehicle:fleet.values()){
-                        if(vehicle.getIsOnRoute())departed.add(vehicle.getId());
+                        if(vehicle.getIsOnRoute()){
+                            if(departed.add(vehicle.getId())){
+                                departureMillis.put(vehicle.getId(),simulator.getCurrentMillis());
+                                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FERRY_TIMETABLE departed_tick={} vehicle={} {}",ticks[0],vehicle.getId(),fixture.nativeTimetables());
+                            }
+                            if(!returned.contains(vehicle.getId()))helper.assertTrue(simulator.getCurrentMillis()-departureMillis.get(vehicle.getId())<=circuitMillis.get(vehicle.getId())+RETURN_GRACE_MILLIS,
+                                    "Each original ferry physically returns within its own native circuit duration and bounded stopping grace");
+                        }
                         else if(departed.contains(vehicle.getId())){
                             var siding=simulator.sidingIdMap.get(vehicle.vehicleExtraData.getSidingId());
                             var stop=fixture.plan.stops().stream().filter(s->s.depot()&&siding.containsPos(s.inside())&&siding.containsPos(s.entrance())).findFirst().orElseThrow();
@@ -41,7 +64,7 @@ public final class NativeTransportDispatchGameTests {
                             helper.assertTrue(head.x()>=Math.min(stop.inside().getX(),stop.entrance().getX())-2
                                             &&head.x()<=Math.max(stop.inside().getX(),stop.entrance().getX())+2&&Math.abs(head.z()-stop.inside().getZ())<2,
                                     "Each original ferry completes its actual native roundtrip before returning to its own siding");
-                            returned.add(vehicle.getId());
+                            if(returned.add(vehicle.getId()))com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FERRY_TIMETABLE returned_tick={} vehicle={} {}",ticks[0],vehicle.getId(),fixture.nativeTimetables());
                         }
                     }
                     if(returned.size()==2){
@@ -50,10 +73,16 @@ public final class NativeTransportDispatchGameTests {
                         closed[0]=true;fixture.close();helper.succeed();return;
                     }
                 }
-                if(ticks[0]>=6400)helper.fail("Native ferry dispatch did not complete: ready="+RailInfrastructureServer.status(fixture.level)+", departed="+departed.size()+", returned="+returned.size());
+                if(ticks[0]%800==0)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FERRY_TIMETABLE observed_tick={} {}",ticks[0],fixture.nativeTimetables());
+                if(identities.isEmpty()&&ticks[0]>=1000)helper.fail("Real native ferry paths and finite timetable did not initialize within 1000 ticks");
+                if(simulator.getCurrentMillis()>=completionDeadline[0]||ticks[0]>=11900){
+                    com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_FERRY_DIAGNOSTICS tick={} departed={} returned={} {}",ticks[0],departed,returned,fixture.nativeTimetables());
+                    helper.fail("Native ferry dispatch did not complete: ready="+RailInfrastructureServer.status(fixture.level)+", departed="+departed.size()+", returned="+returned.size());
+                }
             }catch(Exception|Error failure){closed[0]=true;fixture.close();if(failure instanceof RuntimeException r)throw r;if(failure instanceof Error e)throw e;throw new AssertionError(failure);}
         });
     }
+    private record NativeSchedule(long circuitMillis,long maximumGapMillis){}
     private static final class Fixture implements AutoCloseable {
         static final int X=1_216_000,Z=1_216_000,Y=160;
         final NativeSocietyCityLifeGameTests.Fixture society;final ServerLevel level;final RailInfrastructurePlan plan;
@@ -81,6 +110,41 @@ public final class NativeTransportDispatchGameTests {
         private static InfrastructurePlan.Facility facility(int index,int x){
             var box=new InfrastructurePlan.Footprint(x,Z,x+47,Z+47);
             return new InfrastructurePlan.Facility("f/0/0/port/"+index,new SiteKey(0,0),FacilityKind.PORT,box,Y-1,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,List.of());
+        }
+        NativeSchedule nativeSchedule(Vehicle vehicle)throws ReflectiveOperationException{
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();var siding=simulator.sidingIdMap.get(vehicle.vehicleExtraData.getSidingId());
+            var times=Siding.class.getDeclaredField("departures");times.setAccessible(true);
+            var duration=Siding.class.getDeclaredMethod("getJourneyTime");duration.setAccessible(true);
+            var interval=Siding.class.getDeclaredMethod("getRepeatInterval",long.class);interval.setAccessible(true);
+            var departures=(org.mtr.libraries.it.unimi.dsi.fastutil.longs.LongList)times.get(siding);
+            long circuit=(Long)duration.invoke(siding),repeat=(Long)interval.invoke(siding,0L);
+            if(circuit<=0||repeat<=0||departures.isEmpty()||departures.size()>65536)throw new AssertionError("Missing or unbounded native finite ferry schedule");
+            long gap=Math.addExact(departures.getLong(0),repeat)-departures.getLong(departures.size()-1);
+            if(gap<=0)throw new AssertionError("Native ferry timetable does not form one finite cycle");
+            for(int index=1;index<departures.size();index++){
+                long distance=departures.getLong(index)-departures.getLong(index-1);
+                if(distance<=0)throw new AssertionError("Native ferry slots are not strictly ordered");
+                gap=Math.max(gap,distance);
+            }
+            return new NativeSchedule(circuit,gap);
+        }
+        String nativeTimetables()throws ReflectiveOperationException{
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();long now=simulator.getCurrentMillis();List<String> values=new ArrayList<>();
+            var times=Siding.class.getDeclaredField("departures");times.setAccessible(true);
+            var duration=Siding.class.getDeclaredMethod("getJourneyTime");duration.setAccessible(true);
+            var interval=Siding.class.getDeclaredMethod("getRepeatInterval",long.class);interval.setAccessible(true);
+            for(var vehicle:MtrJourneyServer.fleet(simulator,plan).values()){
+                var siding=simulator.sidingIdMap.get(vehicle.vehicleExtraData.getSidingId());
+                var departures=(org.mtr.libraries.it.unimi.dsi.fastutil.longs.LongList)times.get(siding);
+                long repeat=(Long)interval.invoke(siding,0L),next=Long.MAX_VALUE;
+                long offset=departures.isEmpty()||repeat==0?0:(now-departures.getLong(0))/repeat*repeat;
+                for(long departure:departures){long candidate=departure+offset;if(candidate<now&&repeat>0)candidate+=repeat;if(candidate>=now)next=Math.min(next,candidate);}
+                var head=vehicle.getHeadPositionAndTiltAngle();
+                values.add("siding="+siding.getId()+"/vehicle="+vehicle.getId()+"/on_route="+vehicle.getIsOnRoute()
+                        +"/head="+(head==null?"absent":head.position())+"/journey_ms="+duration.invoke(siding)
+                        +"/next_slot_ms="+(next==Long.MAX_VALUE?"none":next-now)+"/slots="+departures.size());
+            }
+            return "native_clock="+now+" "+values;
         }
         public void close(){
             if(closed)return;closed=true;active.remove(level);MtrNpcPassengers.stopped(level);

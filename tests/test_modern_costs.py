@@ -29,7 +29,9 @@ def synthetic_metrics(first, last):
             "transport_work_lists": 2, "transport_nonempty_work_lists": 1, "transport_returned_work_items": 3,
             "transport_max_work_items": 3, "transport_max_requested_budget": 8, "transport_budget_violations": 0,
             "resource_samples": 1, "loaded_chunk_holders_high_water": 50,
-            "visible_entities_high_water": 7, "levels_high_water": 3, "resource_observation_nanos": 100}
+            "visible_entities_high_water": 7, "levels_high_water": 3, "resource_observation_nanos": 100,
+            "sampled_jvm_heap_used_high_water_bytes": 128 * 1024 * 1024,
+            "sampled_jvm_heap_committed_high_water_bytes": 256 * 1024 * 1024}
 
 
 def synthetic_runtime_cost():
@@ -92,6 +94,10 @@ class ModernCostEvidenceTests(unittest.TestCase):
                    lambda r: r["totals"].update(transport_max_work_items=33),
                    lambda r: r["totals"].update(transport_budget_violations=1),
                    lambda r: r["totals"].update(loaded_chunk_holders_high_water=51),
+                   lambda r: r["totals"].update(sampled_jvm_heap_used_high_water_bytes=1),
+                   lambda r: r["windows"]["setup"].update(sampled_jvm_heap_used_high_water_bytes=0),
+                   lambda r: r["windows"]["setup"].update(sampled_jvm_heap_committed_high_water_bytes=1),
+                   lambda r: r["windows"]["reopen"].update(sampled_jvm_heap_committed_high_water_bytes=2**60),
                    lambda r: r["totals"].update(resource_observation_nanos=1),
                    lambda r: r["totals"].update(transport_work_lists=100),
                    lambda r: r["windows"]["setup"].update(transport_returned_work_items=0),

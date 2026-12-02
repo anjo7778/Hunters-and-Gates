@@ -71,7 +71,13 @@ architecture. It retains only explicit `-Xmx`, `-Xms` and
 `-XX:ActiveProcessorCount` input options. The processor count may be capped and
 must not be described as the host's physical core count. The existing fixture
 uses its 30 FPS cap and five-chunk view/simulation settings; the existing bounded
-memory samples separately record heap usage, collections and GC time.
+memory samples separately record heap usage, collections and GC time. Resource
+observations additionally retain used/committed heap high-water samples for each
+of the three windows through `MemoryMXBean`. These cover the complete rendered
+client/server JVM, can miss peaks between samples, exclude nonheap/native memory,
+and do not request garbage collection. The validator reconciles these maxima
+across windows and checks that use does not exceed commitment or the actual JVM
+heap limit.
 
 `verify_modern_smoke.py` calls `verify_modern_costs.validate` for successful full
 modern evidence. It requires real positive native tick observations and
@@ -118,6 +124,15 @@ native sections, one saved chest, a 1,186-byte block-entity NBT estimate and a
 `Tag.sizeInBytes` estimates for that detached fixture, not measured heap, encoded
 on-disk file sizes, or a distribution from generated worlds. They do not time
 full modern-world construction or native decoration ordering.
+
+Focused-12 compiled the added snapshot-size and sampled-heap observations and
+passed all three native baseline regressions. Its six-case diagnostic passed
+five cases and reproduced the separate ferry-timetable deadline failure; it is
+not full native acceptance. Sixteen affected Python cost/order/journey/ferry
+contract tests passed, including new rejection cases for missing or inconsistent
+heap and terrain-snapshot measurements. The coordinator's new capture totals
+and size/time maxima are described in
+[PHASE4_MODERN_GENERATION_POLICY.md](PHASE4_MODERN_GENERATION_POLICY.md).
 
 These runs establish compile, accounting and focused functional results. The
 native server suite does not load the separate client-test cost observer. A

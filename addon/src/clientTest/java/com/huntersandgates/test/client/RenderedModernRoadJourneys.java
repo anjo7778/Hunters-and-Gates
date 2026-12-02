@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -43,6 +44,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
@@ -360,23 +362,105 @@ public final class RenderedModernRoadJourneys {
     }
     private static boolean ready(ServerPlayer p,InfrastructurePlan.Facility f){return f!=null&&InfrastructureServer.isReady(p.serverLevel(),f.id());}
     void openTerminal(Supplier<InfrastructurePlan.Facility> facility,CityTerminalNetwork.Section section,String name){
+        openTerminal(facility,name);
+        h.action("open the native "+section+" section for "+name,()->h.click(label(section.name())));
+        h.waitFor(name+" requested section ready",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==section);
+    }
+    void openTerminal(Supplier<InfrastructurePlan.Facility> facility,String name){
+        var attempt=new TerminalAttempt(facility,name);
         h.action("close the previous native menu before "+name,()->{if(mc.screen instanceof CityTerminalScreen)h.click("Close");else require(mc.screen==null,"Unexpected native screen before "+name);});
         h.serverAction("approach the real "+name+" lectern",p->{
             require(riding==null&&!p.isPassenger(),"Fixture cannot relocate a road passenger");var f=facility.get();require(ready(p,f),"Facility is not actually completed: "+f.id());
-            var approach=f.kind()==FacilityKind.ISLAND_ESTATE?f.facing().getClockWise():f.facing();
-            var standing=f.terminal().relative(approach,2);
-            if(f.kind()==FacilityKind.ISLAND_ESTATE)require(f.publicPassage(standing)
-                    &&p.serverLevel().getBlockState(standing.below()).isFaceSturdy(p.serverLevel(),standing.below(),Direction.UP),
-                    "The actual island counter must have a dry public approach beside its retained water ring");
-            viewpoint=Vec3.atBottomCenterOf(standing);p.setGameMode(GameType.SURVIVAL);
-            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,approach.getOpposite().toYRot(),15);
+            p.setGameMode(GameType.SURVIVAL);var standing=terminalApproach(p,f);viewpoint=Vec3.atBottomCenterOf(standing);
+            Vec3 direction=Vec3.atCenterOf(f.terminal()).subtract(viewpoint.add(0,p.getEyeHeight(),0));
+            float yaw=(float)Math.toDegrees(Math.atan2(-direction.x,direction.z));
+            float pitch=(float)-Math.toDegrees(Math.atan2(direction.y,direction.horizontalDistance()));
+            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,yaw,pitch);
+            LOG.info("HG_MODERN_TERMINAL_APPROACH name={} facility={} terminal={} facing={} standing={} floor={}",name,f.id(),f.terminal(),f.facing(),standing,p.serverLevel().getBlockState(standing.below()));
         });
-        h.waitFor(name+" physical lectern synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null
-                &&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(facility.get().terminal())&&mc.level.getBlockState(facility.get().terminal()).is(Blocks.LECTERN));
-        h.action("use the actual "+name+" lectern",()->{mc.options.hideGui=false;var pos=facility.get().terminal();mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));});
-        h.waitFor(name+" authenticated menu opened",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().facility().equals(facility.get().id()));
-        h.action("open the native "+section+" section for "+name,()->h.click(label(section.name())));
-        h.waitFor(name+" requested section ready",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==section);
+        h.waitFor(name+" physical lectern synchronized",()->{
+            boolean synchronizedView=mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<.25
+                    &&mc.level.hasChunkAt(facility.get().terminal())&&mc.level.getBlockState(facility.get().terminal()).is(Blocks.LECTERN);
+            if(!synchronizedView)attempt.diagnose();return synchronizedView;
+        });
+        h.serverAwait(name+" native counter approach settled",p->{
+            boolean accessible=counterReady(p,facility.get().terminal())&&p.position().distanceToSqr(viewpoint)<.25;
+            if(accessible)LOG.info("HG_MODERN_TERMINAL_SERVER_READY name={} {}",name,terminalState(p,facility.get().terminal()));
+            else attempt.diagnoseServer(p);
+            return accessible;
+        });
+        h.waitFor(name+" actual client ray reaches its lectern",()->{
+            boolean accessible=mc.player!=null&&mc.screen==null&&counterReady(mc.player,facility.get().terminal());
+            if(!accessible)attempt.diagnose();return accessible;
+        });
+        h.action("use the actual "+name+" lectern",()->{
+            mc.options.hideGui=false;var pos=facility.get().terminal();
+            require(counterReady(mc.player,pos),"The actual client lost physical lectern reach before its ordinary click: "+terminalState(mc.player,pos));
+            var hit=(BlockHitResult)mc.player.pick(mc.player.blockInteractionRange(),1,false);
+            var result=mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,hit);attempt.clickResult=result.toString();
+            LOG.info("HG_MODERN_TERMINAL_CLICK name={} result={} {}",name,result,terminalState(mc.player,pos));
+        });
+        h.waitFor(name+" authenticated menu opened",attempt);
+    }
+    /** Stand beside the public counter on its constructed forecourt. The area
+     * outside a raised reservation can be several blocks below the counter. */
+    private static BlockPos terminalApproach(ServerPlayer p,InfrastructurePlan.Facility f){
+        var across=f.facing().getClockWise();List<BlockPos> candidates=List.of(f.terminal().relative(across,2),f.terminal().relative(across,-2),
+                f.terminal().relative(across,1),f.terminal().relative(across,-1),f.terminal().relative(f.facing().getOpposite()));
+        List<String> rejected=new ArrayList<>();
+        for(var standing:candidates){
+            if(!f.footprint().contains(standing.getX(),standing.getZ())||f.kind()==FacilityKind.ISLAND_ESTATE&&!f.publicPassage(standing)){rejected.add(standing+"/outside_public_forecourt");continue;}
+            if(!dryFloor(p,standing)){rejected.add(standing+"/not_dry_sturdy/floor="+p.level().getBlockState(standing.below()));continue;}
+            Vec3 position=Vec3.atBottomCenterOf(standing),eye=position.add(0,p.getEyeHeight(),0);
+            if(!p.level().noCollision(p,p.getBoundingBox().move(position.subtract(p.position())))){rejected.add(standing+"/occupied_body_space");continue;}
+            var hit=p.level().clip(new ClipContext(eye,Vec3.atCenterOf(f.terminal()),ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,p));
+            if(hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(f.terminal()))return standing;
+            rejected.add(standing+"/hit="+hit.getType()+"@"+hit.getBlockPos());
+        }
+        throw new IllegalStateException("Completed facility has no dry clear public counter approach: "+f.id()+" terminal="+f.terminal()+" candidates="+rejected);
+    }
+    private static boolean dryFloor(Player p,BlockPos standing){
+        var level=p.level();return level.hasChunkAt(standing)&&level.getBlockState(standing.below()).isFaceSturdy(level,standing.below(),Direction.UP)
+                &&level.getFluidState(standing.below()).isEmpty()&&level.getFluidState(standing).isEmpty()&&level.getFluidState(standing.above()).isEmpty();
+    }
+    private static boolean counterReady(Player p,BlockPos terminal){
+        if(p instanceof ServerPlayer server&&awaitingTeleport(server)||!p.onGround()||!dryFloor(p,p.blockPosition())||!p.level().noCollision(p)||!p.canInteractWithBlock(terminal,0))return false;
+        var hit=p.pick(p.blockInteractionRange(),1,false);return hit instanceof BlockHitResult block&&hit.getType()==HitResult.Type.BLOCK&&block.getBlockPos().equals(terminal);
+    }
+    /** Read the same pending-ack guard used by the native use-item packet;
+     * observer relocation must finish through its ordinary client reply. */
+    private static boolean awaitingTeleport(ServerPlayer player){
+        try{var field=net.minecraft.server.network.ServerGamePacketListenerImpl.class.getDeclaredField("awaitingPositionFromClient");field.setAccessible(true);return field.get(player.connection)!=null;}
+        catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot inspect the pinned native teleport acknowledgement",error);}
+    }
+    private static String terminalState(Player p,BlockPos terminal){
+        if(p==null)return "player=absent";var hit=p.pick(p.blockInteractionRange(),1,false);
+        return "tick="+p.level().getGameTime()+"/player="+p.position()+"/eye="+p.getEyePosition()+"/on_ground="+p.onGround()+"/velocity="+p.getDeltaMovement()
+                +"/reach="+p.canInteractWithBlock(terminal,0)+"/native_range="+p.blockInteractionRange()+"/hit="+hit.getType()+"@"+hit.getLocation()
+                +(hit instanceof BlockHitResult block?"/hit_block="+block.getBlockPos()+"/hit_side="+block.getDirection():"")
+                +"/floor="+(p.level().hasChunkAt(p.blockPosition())?p.level().getBlockState(p.blockPosition().below()):"unloaded")
+                +"/dry="+dryFloor(p,p.blockPosition())+"/clear="+p.level().noCollision(p)+"/main_hand="+p.getMainHandItem()+"/sneaking="+p.isShiftKeyDown()
+                +(p instanceof ServerPlayer server?"/awaiting_native_teleport_ack="+awaitingTeleport(server):"");
+    }
+    private final class TerminalAttempt implements BooleanSupplier{
+        final Supplier<InfrastructurePlan.Facility> facility;final String name;
+        CompletableFuture<String> pending;long nextDiagnostic,nextServerDiagnostic;int samples,serverSamples;String clickResult="not_clicked";
+        TerminalAttempt(Supplier<InfrastructurePlan.Facility> facility,String name){this.facility=facility;this.name=name;}
+        public boolean getAsBoolean(){
+            boolean open=terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().facility().equals(facility.get().id());
+            if(!open)diagnose();return open;
+        }
+        void diagnose(){
+            if(pending!=null&&pending.isDone()){LOG.info("HG_MODERN_TERMINAL_SERVER_OBSERVED name={} {}",name,pending.join());pending=null;}
+            long now=System.nanoTime();if(samples>=25||now<nextDiagnostic)return;nextDiagnostic=now+10_000_000_000L;samples++;
+            LOG.info("HG_MODERN_TERMINAL_WAIT name={} sample={} result={} screen={} {}",name,samples,clickResult,mc.screen==null?"none":mc.screen.getClass().getSimpleName(),terminalState(mc.player,facility.get().terminal()));
+            var server=mc.getSingleplayerServer();if(pending==null&&server!=null&&mc.player!=null){var id=mc.player.getUUID();var terminal=facility.get().terminal();
+                pending=server.submit(()->terminalState(server.getPlayerList().getPlayer(id),terminal));}
+        }
+        void diagnoseServer(ServerPlayer player){
+            long now=System.nanoTime();if(serverSamples>=25||now<nextServerDiagnostic)return;nextServerDiagnostic=now+10_000_000_000L;serverSamples++;
+            LOG.info("HG_MODERN_TERMINAL_SERVER_WAIT name={} sample={} {}",name,serverSamples,terminalState(player,facility.get().terminal()));
+        }
     }
     void uiAction(String description,Predicate<CityTerminalNetwork.Action> wanted){h.waitFor(description,new NativeActionSearch(description,wanted));}
     /** Pages the real widgets and clicks the exact bound action, including duplicate visible labels. */

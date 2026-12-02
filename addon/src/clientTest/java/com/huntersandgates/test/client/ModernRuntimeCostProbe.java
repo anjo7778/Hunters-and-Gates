@@ -112,9 +112,11 @@ public final class ModernRuntimeCostProbe {
                 chunks += level.getChunkSource().getLoadedChunksCount();
                 entities += ((ModernRuntimeLevelAccess) level).hg$visibleEntityManager().count(); levels++;
             }
+            var heap = ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
             long elapsed = Math.max(0, System.nanoTime() - began);
             synchronized (LOCK) {
-                TOTAL.resources(chunks, entities, levels, elapsed); tick.window.resources(chunks, entities, levels, elapsed);
+                TOTAL.resources(chunks, entities, levels, heap.getUsed(), heap.getCommitted(), elapsed);
+                tick.window.resources(chunks, entities, levels, heap.getUsed(), heap.getCommitted(), elapsed);
             }
         } catch (RuntimeException observationFailure) {
             // Diagnostics must not change gameplay if an observation API fails.
@@ -128,7 +130,7 @@ public final class ModernRuntimeCostProbe {
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("schema", 1); result.put("clock", "System.nanoTime"); result.put("observer", "native_head_return_v1");
             result.put("scope", "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.");
-            result.put("resource_scope", "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records.");
+            result.put("resource_scope", "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection.");
             result.put("environment", environment());
             result.put("limits", Map.of("max_sessions", MAX_SESSIONS, "windows", WINDOWS.length, "histogram_buckets", 64, "resource_interval_ticks", RESOURCE_INTERVAL));
             result.put("sessions", SESSIONS.stream().map(Session::snapshot).toList());
@@ -165,16 +167,17 @@ public final class ModernRuntimeCostProbe {
     private static final class Metrics {
         final Histogram serverTicks = new Histogram(), transportPasses = new Histogram();
         long first = Long.MAX_VALUE, last = -1, workLists, nonemptyWorkLists, returnedWork, budgetViolations;
-        long resourceSamples, resourceObservationNanos;
+        long resourceSamples, resourceObservationNanos, heapUsed, heapCommitted;
         int maxWork, maxBudget, loadedChunks, visibleEntities, levels;
         void tick(long gameTick, long nanos) { first = Math.min(first, gameTick); last = gameTick; serverTicks.add(nanos); }
         void work(int budget, int count, boolean violation) {
             workLists++; if (count > 0) nonemptyWorkLists++; returnedWork = add(returnedWork, count);
             maxWork = Math.max(maxWork, count); maxBudget = Math.max(maxBudget, budget); if (violation) budgetViolations++;
         }
-        void resources(int chunks, int entities, int levelCount, long nanos) {
+        void resources(int chunks, int entities, int levelCount, long used, long committed, long nanos) {
             resourceSamples++; loadedChunks = Math.max(loadedChunks, chunks); visibleEntities = Math.max(visibleEntities, entities);
-            levels = Math.max(levels, levelCount); resourceObservationNanos = add(resourceObservationNanos, nanos);
+            levels = Math.max(levels, levelCount); heapUsed = Math.max(heapUsed, used); heapCommitted = Math.max(heapCommitted, committed);
+            resourceObservationNanos = add(resourceObservationNanos, nanos);
         }
         Map<String, Object> snapshot() {
             Map<String, Object> result = new LinkedHashMap<>();
@@ -185,6 +188,7 @@ public final class ModernRuntimeCostProbe {
             result.put("transport_max_requested_budget", maxBudget); result.put("transport_budget_violations", budgetViolations);
             result.put("resource_samples", resourceSamples); result.put("loaded_chunk_holders_high_water", loadedChunks);
             result.put("visible_entities_high_water", visibleEntities); result.put("levels_high_water", levels);
+            result.put("sampled_jvm_heap_used_high_water_bytes", heapUsed); result.put("sampled_jvm_heap_committed_high_water_bytes", heapCommitted);
             result.put("resource_observation_nanos", resourceObservationNanos); return Map.copyOf(result);
         }
     }

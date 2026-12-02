@@ -79,6 +79,9 @@ public final class RenderedModernTransitJourneys {
         volatile long vehicle;
         volatile String nativeModel="";
         volatile Map<String,Object> door=Map.of();
+        volatile Vec3 clientExitPosition;
+        volatile long clientExitTick;
+        Map<String,Object> alighting=Map.of();
         boolean arrived;
         Vec3 previous;
         long startTick,lastTick,endTick;
@@ -182,9 +185,24 @@ public final class RenderedModernTransitJourneys {
             h.serverAwait(name+" native movement checkpoint "+distance+"m",p->observe(p,ride,index,distance));
         }
         h.serverAwait("native doors and destination alighting for "+name,p->{observe(p,ride,index,Double.POSITIVE_INFINITY);return ride.legs.get(index).arrived;});
-        h.waitFor(name+" native client disembarked",()->!VehicleRidingMovement.isRiding(ride.legs.get(index).vehicle));
+        h.waitFor(name+" native client disembarked",()->{
+            var leg=ride.legs.get(index);
+            if(mc.player==null||mc.level==null||VehicleRidingMovement.isRiding(leg.vehicle))return false;
+            leg.clientExitPosition=mc.player.position();leg.clientExitTick=mc.level.getGameTime();return true;
+        });
         h.serverAction("verify actual transfer platform for "+name,p->{
-            var leg=ride.legs.get(index);require(p.distanceToSqr(Vec3.atBottomCenterOf(leg.destination.boarding()))<9,"Native alighting did not use the generated destination platform");
+            var leg=ride.legs.get(index);var target=Vec3.atBottomCenterOf(leg.destination.boarding());
+            Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("leg",index+1);
+            facts.put("native_vehicle",Long.toString(leg.vehicle));facts.put("destination_platform",Long.toString(leg.destinationPlatform));
+            facts.put("expected_platform_position",point(target));facts.put("server_position",point(p.position()));
+            facts.put("server_tick",p.serverLevel().getGameTime());facts.put("distance_squared",p.distanceToSqr(target));
+            facts.put("client_position_after_exit",point(leg.clientExitPosition));facts.put("client_tick_after_exit",leg.clientExitTick);
+            facts.put("server_on_ground",p.onGround());facts.put("server_vertical_velocity",p.getDeltaMovement().y);
+            facts.put("below_player",p.serverLevel().hasChunkAt(p.blockPosition())?p.serverLevel().getBlockState(p.blockPosition().below()).toString():"unloaded");
+            facts.put("below_destination",p.serverLevel().hasChunkAt(leg.destination.boarding())?p.serverLevel().getBlockState(leg.destination.boarding().below()).toString():"unloaded");
+            leg.alighting=Map.copyOf(facts);LOG.info("Native passenger alighting diagnostic {}",new com.google.gson.Gson().toJson(facts));
+            if(p.distanceToSqr(target)>=9)h.receipt(ride.name+"_alighting_failure",leg.alighting);
+            require(p.distanceToSqr(target)<9,"Native alighting did not use the generated destination platform");
         });
         h.capture(ride.name+"_leg"+(index+1)+"_arrival",false,()->mc.player!=null&&mc.level!=null&&mc.screen==null&&!VehicleRidingMovement.isRiding(ride.legs.get(index).vehicle));
     }
@@ -331,7 +349,7 @@ public final class RenderedModernTransitJourneys {
         Map<String,Object> result=new LinkedHashMap<>();result.put("ticket",ride.ticket.toString());result.put("origin",ride.origin.id());result.put("destination",ride.destination.id());
         result.put("paid",ride.paid);result.put("gold_before",ride.before);result.put("gold_after",ride.after);result.put("start_tick",ride.startTick);result.put("arrival_tick",ride.endTick);
         result.put("legs",ride.legs.stream().map(l->{Map<String,Object> values=new LinkedHashMap<>();values.put("mode",l.route.mode().name());values.put("origin",l.origin.id());values.put("destination",l.destination.id());
-            values.put("native_vehicle",Long.toString(l.vehicle));values.put("native_model",l.nativeModel);values.put("door",l.door);values.put("start_tick",l.startTick);values.put("arrival_tick",l.endTick);
+            values.put("native_vehicle",Long.toString(l.vehicle));values.put("native_model",l.nativeModel);values.put("door",l.door);values.put("alighting",l.alighting);values.put("start_tick",l.startTick);values.put("arrival_tick",l.endTick);
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);
         result.put("boarding","Ordinary player movement through real rendered native doors; native platform predicate required");

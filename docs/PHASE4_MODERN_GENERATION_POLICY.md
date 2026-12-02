@@ -22,6 +22,14 @@ the policy checkpoint. It is **not a completed Phase 4 acceptance claim**.
 - Fresh, independent forward/reverse modern worlds for **both seeds 24 and 29**
   are **pending**. Their original full-height block comparison must pass on the
   final source before this policy is accepted.
+- Focused run 14 passed both actual native light-input regressions, the
+  schema-1/2/3 activation roundtrip, all three baseline cases, and the selected
+  taxi/ferry cases: **8 of 8 native tests**. The real shared-light fixture
+  observed raw brightness 0 and block brightness 14, then actual native empty
+  defaults 15 and 0 inside the scoped view, and restored the original engine
+  afterward. It exercised unchanged native mushroom, crop and biome decisions,
+  read-only mutation rejection, radius bounds and absence of chunk requests.
+  This isolated proof does not establish fresh-world order equality.
 - The read audit below examines the exact pinned native source and mod bytecode.
   It establishes the relevant access paths; it does not substitute for executing
   those native operations in the independent worlds.
@@ -62,6 +70,25 @@ orders. Combining every connected road reservation into a single city batch
 would make a connected mainland an eager generation unit. The new policy keeps
 the city batches and adds a bounded local order for exterior native features.
 
+The first complete execution of that graph at source
+[`10b651879c8214ca2a36457981e4989610bbcec9`](https://github.com/anjo7778/Hunters-and-Gates/commit/10b651879c8214ca2a36457981e4989610bbcec9)
+in [run 46814400475](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46814400475)
+completed both independent processes for each seed, including all original
+target scans and normal shutdown. It reduced the mismatches to one chunk in
+each seed, but **neither comparison passed**:
+
+| Seed | Equal target chunks | Remaining actual block-count difference |
+|---|---:|---|
+| 24 | 224 / 225 | Chunk `-43,-26`: one snow block versus one brown mushroom |
+| 29 | 237 / 238 | Chunk `32,-7`: one white versus one black stained-glass pedestrian signal |
+
+The seed-24 native source audit found that mushroom survival reads the shared
+server light engine, whose later LIGHT work was outside the terrain ordering
+graph. The seed-29 difference is the real pedestrian controller updating a cold
+FULL chunk while the fixture is still performing generation comparison. These
+are distinct remaining inputs; neither is exempted from the full block hashes.
+The exact raw artifacts are `15572074549` and `15574440415` respectively.
+
 ## Activation and saved-world compatibility
 
 [`ModernWorldSavedData`](../addon/src/main/java/com/huntersandgates/city/infrastructure/ModernWorldSavedData.java)
@@ -70,12 +97,14 @@ distinguishes the following activation records:
 | Saved schema | Activation policy | Native feature ordering |
 |---|---|---|
 | 1 | `modern_world_v1` | Preserve the existing policy; do not enable the new graph |
-| 2 | `modern_world_v2_ordered_features` | Enable `canonical_native_modern_features_v1` when the modern world is enabled |
+| 2 | `modern_world_v2_ordered_features` | Retain the original canonical graph and its original shared live-light inputs |
+| 3 | `modern_world_v3_ordered_feature_inputs` | Enable the canonical graph and `native_uninitialized_features_light_v1` |
 
-Only a newly authorized modern world receives the fresh schema-2 activation.
+Only a newly authorized modern world receives the fresh schema-3 activation.
 Its city, road, facility, construction and rail fingerprints are frozen and saved
-before native spawn construction. Reopening a valid schema-1 activation retains
-schema 1 when saving it; installing an addon update does not silently migrate
+before native spawn construction. Reopening a valid schema-1 or schema-2
+activation retains its exact schema and policy when saving it; installing an
+addon update does not silently migrate
 its generation order or reconstruct existing chunks. Other component identity
 checks still apply and may stop an incompatible save while preserving it.
 
@@ -215,13 +244,69 @@ Exact block-entity NBT is limited to 4,096 entries and a cumulative 2 MiB native
 `Tag.sizeInBytes` estimate. The complete serialized attachment has an 8 MiB
 estimate cap, verified before the snapshot is attached. Exceeding a budget is an
 explicit failure, never truncation. `blockEntityNbtBytes()` and
-`encodedNbtBytes()` expose those conservative native NBT estimates. Actual
-generated-world snapshot counts, serialized sizes, peak memory and preparation
-latency remain part of the pending measured acceptance evidence. The actual
+`encodedNbtBytes()` expose those conservative native NBT estimates. The complete
+estimate is cached during the already required encoding, so recording it adds
+no second encoding pass. The coordinator records coherent totals for actual new
+captures, sections, block entities and their NBT estimates, together with the
+largest attachment and aggregate/maximum capture duration. These are lifetime
+capture totals and native NBT estimates, not simultaneously resident bytes or
+compressed on-disk sizes. Loads are counted separately and never presented as
+new original-terrain captures.
+
+The rendered cost observer also samples the complete client/server JVM's used
+and committed heap every 20 active ticks, alongside loaded holders and visible
+entities. This records a sampled high water; it can miss between-sample peaks,
+includes the other mods and client, excludes native/nonheap memory, and does not
+force garbage collection. Actual generated-world measurements remain pending
+the complete independent and rendered acceptance runs. The actual
 focused native fixture contained 24 sections and one block entity: its recorded
 native NBT estimates were **1,186 bytes for block-entity data** and **14,844 bytes
 for the complete attachment**. This is an isolated mixed-state fixture, not a
 measurement of representative generated terrain or total JVM memory.
+
+## Native lighting during FEATURES
+
+`WorldGenRegion.getLightEngine` ordinarily returns the live server engine.
+Native mushroom survival uses its raw brightness; native crop survival uses raw
+brightness; biome snow and freezing checks use block brightness. The pinned Lost
+Cities `worldgen/gen/Stuff` also calls `WorldGenLevel.canSeeSky`. Consequently,
+later INITIALIZE_LIGHT/LIGHT operations in a previously explored neighbor can
+change decoration decisions even when all terrain reads and writes are ordered.
+
+For fresh schema-3 modern worlds,
+[`ModernFeatureLighting`](../addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureLighting.java)
+provides a separate scoped, actual native `LevelLightEngine` with no initialized
+sections or propagation. Its native implementations supply the normal empty
+engine defaults: sky 15 in a skylit dimension and block 0. This is an explicit
+pre-LIGHT stage input contract, **not terrain-derived illumination**. No mushroom,
+crop, snow or Lost Cities algorithm is skipped or reimplemented. In particular,
+conditional decoration cannot borrow illumination from whichever neighboring
+chunk happened to complete a later stage first.
+
+The light scope covers **every modern native FEATURES operation**, including
+atomic city writers, and is independent of the exterior mutable-terrain scope.
+Only the exact current `WorldGenRegion` and worker-thread scope receives it.
+The actual server engine, subsequent INITIALIZE_LIGHT/LIGHT operations, normal
+gameplay light, random ticks and existing saved policies retain their ordinary
+native paths. Exception cleanup always removes both scopes.
+
+Unloading leaves a stopped session marker until `ServerStopped`, including when
+no lighting session had yet been admitted. A worker that passed an earlier
+activation check therefore cannot recreate an active session during cleanup.
+Admission rechecks activation inside the map operation. Final removal also
+waits for any already admitted native scope's actual return; normal shutdown
+must report no retained lighting session or scope.
+
+The read-only view delegates queries to native listeners, rejects engine and
+listener mutation, exposes no stored light arrays, and cannot request terrain or
+chunks. It holds only an immutable height envelope. Query radius remains bounded
+by the native eight-chunk region. Completed scopes, actual brightness reads,
+observed maximum radius, native default values and released sessions are recorded
+in independent-generation evidence. Both fresh world comparisons and the actual
+native light regression must pass before this revised policy is accepted.
+The [pinned lighting audit](PHASE4_NATIVE_LIGHTING_AUDIT.json) retains the exact
+native-source and mod-archive hashes, relevant callers and observed fixture
+results.
 
 ## Composition with the atomic city gate
 

@@ -114,10 +114,15 @@ public final class InfrastructureConstructionGameTests {
         var original=ModernWorldSavedData.create(true,a,b,c,d,e).save(new CompoundTag(),registries);
         var restored=ModernWorldSavedData.load(original,registries);
         helper.assertTrue(restored.healthy()&&restored.matches(a,b,c,d,e)&&!restored.matches(a,b,c,d,a)&&original.equals(restored.save(new CompoundTag(),registries)),"Activation failed to bind exact native rail geometry");
-        helper.assertTrue(original.getInt("schema")==2&&restored.usesCanonicalFeatures(),"Only a fresh modern activation selects bounded canonical FEATURES ordering");
+        helper.assertTrue(original.getInt("schema")==3&&restored.usesCanonicalFeatures()&&restored.usesCanonicalFeatureLight(),"Only a fresh modern activation selects canonical FEATURES ordering and stage-correct native light inputs");
+        var orderOnlyTag=original.copy();orderOnlyTag.putInt("schema",2);orderOnlyTag.putString("policy","modern_world_v2_ordered_features");
+        var orderOnly=ModernWorldSavedData.load(orderOnlyTag,registries);
+        helper.assertTrue(orderOnly.healthy()&&orderOnly.enabled()&&orderOnly.usesCanonicalFeatures()&&!orderOnly.usesCanonicalFeatureLight()
+                        &&orderOnlyTag.equals(orderOnly.save(new CompoundTag(),registries)),
+                "An existing order-only world retains its original light input policy without retrofit");
         var legacyTag=original.copy();legacyTag.putInt("schema",1);legacyTag.putString("policy","modern_world_v1");
         var legacy=ModernWorldSavedData.load(legacyTag,registries);
-        helper.assertTrue(legacy.healthy()&&legacy.enabled()&&!legacy.usesCanonicalFeatures()&&legacyTag.equals(legacy.save(new CompoundTag(),registries)),
+        helper.assertTrue(legacy.healthy()&&legacy.enabled()&&!legacy.usesCanonicalFeatures()&&!legacy.usesCanonicalFeatureLight()&&legacyTag.equals(legacy.save(new CompoundTag(),registries)),
                 "An existing modern world retains its original generation policy without retrofit");
         var mismatched=legacyTag.copy();mismatched.putString("policy",ModernWorldSavedData.POLICY);
         var unknownPolicy=ModernWorldSavedData.load(mismatched,registries);

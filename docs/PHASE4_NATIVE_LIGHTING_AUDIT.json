@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "scope": "Named native sources and direct class constant-pool method references in the exact pinned decorators. No runtime behaviour is inferred from a source filename alone.",
+  "native_source_archive": {
+    "artifact": "neoforge-21.1.259-sources.jar",
+    "sha256": "fecaf60e0bc8e7ff509c11020a8062487c434d845ecf3d3fac4dc7d505cf0018"
+  },
+  "native_sources": [
+    {
+      "path": "net/minecraft/world/level/BlockAndTintGetter.java",
+      "sha256": "34714426ede43d4a8c5e32b8bcdc9f0d530f08130347b15294d381781b045b81",
+      "observations": [
+        "getBrightness -> getLightEngine.getLayerListener.getLightValue",
+        "getRawBrightness -> getLightEngine.getRawBrightness",
+        "canSeeSky -> SKY brightness >= max light"
+      ]
+    },
+    {
+      "path": "net/minecraft/server/level/WorldGenRegion.java",
+      "sha256": "0af58ba75cf50fb5fd24a1f1feaa8547d3b681d5169418977b19496234c9e61c",
+      "observations": [
+        "getLightEngine returns the shared ServerLevel light engine",
+        "getSkyDarken returns zero"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/block/MushroomBlock.java",
+      "sha256": "e87a104407bba22e9a00151ab4fa1e7d06f723757f3f4e36b5c42d0f679c1991",
+      "observations": [
+        "canSurvive reads raw brightness < 13 unless tagged soil or NeoForge soil override decides"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/block/CropBlock.java",
+      "sha256": "ea6e2dd42eae956752a01a4a4ead6436483a5949f089dd487d71001cb9a40762",
+      "observations": [
+        "canSurvive calls hasSufficientLight, which reads raw brightness >= 8, unless soil override decides"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/biome/Biome.java",
+      "sha256": "664b507f240c093013182427942ac2827b632b2052313302461be02ac8f2c2a9",
+      "observations": [
+        "shouldSnow and shouldFreeze read BLOCK brightness < 10"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+      "observations": [
+        "FEATURES runs applyBiomeDecoration before INITIALIZE_LIGHT and LIGHT"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/lighting/LevelLightEngine.java",
+      "sha256": "d0071513d8f8f1b45de9d8601eeff50435d8042a848c03dcd21b7aefd345c215",
+      "observations": [
+        "native raw brightness combines native SKY and BLOCK listeners",
+        "constructor can enable or omit native sky storage by dimension"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/lighting/SkyLightSectionStorage.java",
+      "sha256": "2f06539b79309b9e0a4d32fb90c823e594c855884ebf770aa1b222e172e39744",
+      "observations": [
+        "native empty visible sky storage reads 15"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/lighting/BlockLightSectionStorage.java",
+      "sha256": "94c189e99545ea2a3e2fb5fed93a75c06056077041a2085e0577d8c100e2432a",
+      "observations": [
+        "native empty visible block storage reads 0"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/lighting/LayerLightSectionStorage.java",
+      "sha256": "4a0f4db1803336cb3b2beb99724ce13be420db23a8606953e7077545efb2403a",
+      "observations": [
+        "constructor disables the visible read-map cache",
+        "getDataLayerData can expose stored mutable DataLayer when populated"
+      ]
+    },
+    {
+      "path": "net/minecraft/world/level/lighting/LightEventListener.java",
+      "sha256": "18cbc1db7e1a1aadb07a521fb888fafc4eec562c0c3b32708d9acb7c918d0e83",
+      "observations": [
+        "BlockPos updateSectionStatus delegates to SectionPos overload"
+      ]
+    },
+    {
+      "path": "net/minecraft/server/MinecraftServer.java",
+      "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed",
+      "observations": [
+        "ordinary stopServer drains chunkMap.hasWork and saves before posting LevelEvent.Unload"
+      ]
+    }
+  ],
+  "scanned_method_names": [
+    "getRawBrightness",
+    "getBrightness",
+    "getLightEngine",
+    "canSeeSky",
+    "getMaxLocalRawBrightness",
+    "getSkyDarken",
+    "getLightValue",
+    "getDataLayerData",
+    "getSkyLightSources"
+  ],
+  "pinned_mods": [
+    {
+      "jar": "lostcities-1.21-8.4.8.jar",
+      "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+      "classes_scanned": 333,
+      "direct_callers": [
+        {
+          "class": "mcjty/lostcities/worldgen/gen/Stuff.class",
+          "calls": [
+            "net/minecraft/world/level/WorldGenLevel.canSeeSky(Lnet/minecraft/core/BlockPos;)Z"
+          ]
+        }
+      ]
+    },
+    {
+      "jar": "SLR1.3.3.jar",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "classes_scanned": 4136,
+      "direct_callers": [
+        {
+          "class": "net/solocraft/init/SololevelingModEntities.class",
+          "calls": [
+            "net/minecraft/world/level/ServerLevelAccessor.getRawBrightness(Lnet/minecraft/core/BlockPos;I)I"
+          ]
+        }
+      ]
+    },
+    {
+      "jar": "slrforge-1.0.0.jar",
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+      "classes_scanned": 154,
+      "direct_callers": []
+    },
+    {
+      "jar": "slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "classes_scanned": 949,
+      "direct_callers": [
+        {
+          "class": "fr/saruki/slrdungeons/client/narrative/RedMoonSky.class",
+          "calls": [
+            "net/minecraft/client/multiplayer/ClientLevel.getBrightness(Lnet/minecraft/world/level/LightLayer;Lnet/minecraft/core/BlockPos;)I"
+          ]
+        }
+      ]
+    },
+    {
+      "jar": "SLHS-1.0.11.jar",
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "classes_scanned": 333,
+      "direct_callers": []
+    }
+  ],
+  "caller_classification": {
+    "mcjty/lostcities/worldgen/gen/Stuff": "FEATURES placement checks optional seesky settings through WorldGenLevel.canSeeSky.",
+    "net/solocraft/init/SololevelingModEntities": "Entity spawn predicates; no direct layer-engine access.",
+    "fr/saruki/slrdungeons/client/narrative/RedMoonSky": "Client narrative rendering, outside native FEATURES.",
+    "other_native_block_brightness_calls": "The remaining matching native block calls are random ticks; PhantomSpawner is outside FEATURES."
+  },
+  "conclusion": "Native FEATURES can observe unrelated later shared-light progress. The scoped policy supplies original uninitialized native light inputs; it does not calculate terrain lighting or change native feature algorithms/RNG. Actual later native INITIALIZE_LIGHT/LIGHT keep the original shared engine.",
+  "policy": "native_uninitialized_features_light_v1",
+  "activation": "Fresh modern-world schema 3; schema 1 and 2 retain their saved lighting policy.",
+  "native_regression": {
+    "source": "addon/src/gameTest/java/com/huntersandgates/test/ModernFeatureLightGameTests.java",
+    "sha256": "1fb4429350a57a8fac8e0100c7a4d6c747899686975e1ad6e781b525cc9478c5",
+    "focused_run": "focused-16",
+    "passed_cases": 3,
+    "observed_shared_raw_light": 0,
+    "observed_shared_block_light": 14,
+    "observed_frozen_native_raw_light": 15,
+    "observed_frozen_native_block_light": 0,
+    "original_shared_engine_restored": true,
+    "coverage": [
+      "actual WorldGenRegion hook and native mushroom/crop/snow predicates",
+      "skylit and skyless native empty-engine defaults",
+      "engine and layer mutation rejection",
+      "radius-eight admission and radius-nine rejection",
+      "no additional world chunk loading",
+      "forced-unload stopped records, first late admission rejection, other-world isolation and final active-scope release"
+    ],
+    "limits": "Isolated native input-policy proof. Independent opposite-order full-height worlds remain a separate acceptance gate.",
+    "source_snapshot": {
+      "head": "9380099ff4a1b8dbaec6f0e3ad8dd4d04b26aa1b",
+      "base_tree": "25e936aabd60bee204396301a13acac2c4cd2393",
+      "scope": "Exact base plus captured dirty input snapshot; not a clean-head or independent-world acceptance claim.",
+      "source_manifest_sha256": "c8cecee1947ff4b4c52eb53500bd1679b0419e020b2a7beae1f7c8ef7d6643e5",
+      "dirty_path_count": 13,
+      "source_inputs": 556,
+      "runtime_light_sha256": "eaaf7e1654aff373613debffb8110dbe1fdf36e0ca879455373950f832714a73"
+    },
+    "retained_evidence": {
+      "phase4-native-focused-16-compiled.json": {
+        "bytes": 319380,
+        "sha256": "005256bd296a21a8dfb0d1e48701082f998222ade3e043c0e5795f43c6048b2d"
+      },
+      "phase4-native-focused-16-dirty-source.tar.gz": {
+        "bytes": 46533,
+        "sha256": "67fa873a562e34c645876e12ce74337ae1b3c75bae745334aa433d0da07eff98"
+      },
+      "phase4-native-focused-16-tracked.patch": {
+        "bytes": 45775,
+        "sha256": "ad5cd0db077dff7ca0490383dd74dc7019e23d351a9f0f11eac3f25eacfaf0c9"
+      },
+      "phase4-native-focused-16.log.gz": {
+        "bytes": 9462,
+        "sha256": "13a126f010a160421ae644c1135a2aaf61beb9d3bf0796bad61743e9a2e120c0"
+      },
+      "phase4-native-focused-16.xml": {
+        "bytes": 533,
+        "sha256": "9a64e787e19b27f61ced24823bc6e64c2445a9b7fc4ca9b645982a200a1b56b9"
+      }
+    },
+    "cases": [
+      {
+        "name": "nativefeaturelightingrejectsmutationandreadsbeyonditsapron",
+        "status": "passed",
+        "xml_seconds": "0.006"
+      },
+      {
+        "name": "nativefeaturelightingretainsunloadtombstonesuntilactualscopesfinish",
+        "status": "passed",
+        "xml_seconds": "0.001"
+      },
+      {
+        "name": "nativefeaturelightingusesprelightinputsandrestoressharedengine",
+        "status": "passed",
+        "xml_seconds": "0.035"
+      }
+    ],
+    "compilation": "passed; current classes up-to-date and exact input/output hashes retained",
+    "exit_code": 0
+  },
+  "audit_limits": [
+    "Direct method-reference scanning does not prove absence of reflection or future new decorator code.",
+    "Pinned direct getLightEngine and layer-listener bypasses were not found in the scanned mods.",
+    "The native feature path is reviewed separately from ordinary gameplay random ticks and actual later native lighting."
+  ]
+}

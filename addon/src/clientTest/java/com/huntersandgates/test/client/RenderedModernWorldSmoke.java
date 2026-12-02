@@ -412,13 +412,8 @@ public final class RenderedModernWorldSmoke {
         p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,28);
     }
     private void openTerminal(FacilityKind kind){
-        serverAction("approach the physical "+kind+" terminal",p->{
-            observed=selected.get(kind);var end=observed.terminal().relative(observed.facing(),2);viewpoint=Vec3.atBottomCenterOf(end);
-            p.setGameMode(GameType.SURVIVAL);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,observed.facing().getOpposite().toYRot(),15);
-        });
-        waitFor(kind+" terminal synchronized",()->viewReady()&&mc.level.getBlockState(observed.terminal()).is(Blocks.LECTERN));
-        action("use the actual "+kind+" terminal block",()->{mc.options.hideGui=false;mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(observed.terminal()),Direction.UP,observed.terminal(),false));});
-        waitFor(kind+" authenticated native menu opened",()->mc.screen instanceof CityTerminalScreen s&&s.snapshot().facility().equals(observed.id()));
+        action("select the physical "+kind+" counter",()->observed=selected.get(kind));
+        roadJourneys.openTerminal(()->selected.get(kind),kind.name());
     }
     private boolean viewReady(){return joined()&&viewpoint!=null&&mc.player.position().distanceToSqr(viewpoint)<4&&mc.level.hasChunkAt(observed.entrance());}
     private boolean section(CityTerminalNetwork.Section wanted){return mc.screen instanceof CityTerminalScreen s&&s.snapshot().section()==wanted;}

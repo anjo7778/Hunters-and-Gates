@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.city.infrastructure.ModernFeatureCoordinator;
 import com.huntersandgates.city.infrastructure.ModernFeatureOrder;
+import com.huntersandgates.city.infrastructure.ModernFeatureLighting;
 import com.huntersandgates.city.infrastructure.ModernTerrainBaseline;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -72,6 +73,7 @@ final class ModernGenerationOrderProbe {
         check(level==null,"Modern order fixture received a second overworld");
         check(candidate.getSeed()==seed&&ModernWorldServer.enabled(candidate),"Fresh modern activation is absent or seed differs");
         check(ModernWorldServer.usesCanonicalFeatures(candidate),"Fresh modern generation lacks its saved canonical FEATURES policy");
+        check(ModernWorldServer.usesCanonicalFeatureLight(candidate),"Fresh modern generation lacks its saved native FEATURES light policy");
         fresh=!((ServerLevelData)candidate.getLevelData()).isInitialized();
         check(fresh,"Modern order cannot reuse an initialized world");
         level=candidate;started=System.nanoTime();
@@ -174,6 +176,7 @@ final class ModernGenerationOrderProbe {
         value.put("facilities",facilities.stream().map(f->Map.of("id",f.id(),"kind",f.kind().name(),"country",f.countryId(),"city",f.cityId(),"complete",InfrastructureServer.isReady(level,f.id())||stopped)).toList());
         value.put("chunks",Map.copyOf(scans));value.put("planning_cost",costs);value.put("full_request_nanos",List.copyOf(requestNanos));value.put("elapsed_nanos",System.nanoTime()-started);
         value.put("feature_order_policy",ModernFeatureOrder.POLICY);value.put("outer_terrain_policy",ModernTerrainBaseline.POLICY);
+        value.put("feature_light_policy",ModernFeatureLighting.POLICY);
         value.put("feature_order",featureOrder);value.put("released_feature_order",releasedFeatureOrder);
         return Map.copyOf(value);
     }

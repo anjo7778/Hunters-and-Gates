@@ -53,7 +53,12 @@ public final class RoadFurnitureServer {
             var head = active.heads.get(active.cursor++ % active.heads.size());
             if (active.cursor >= active.heads.size()) active.cursor = 0;
             var chunk = level.getChunkSource().getChunkNow(head.point().x() >> 4, head.point().z() >> 4); if (chunk == null) continue;
-            var vehicle = new BlockPos(head.point().x(), head.groundY() + 4, head.point().z()); var current = chunk.getBlockState(vehicle);
+            var vehicle = new BlockPos(head.point().x(), head.groundY() + 4, head.point().z());
+            // FULL generation/read access does not activate physical traffic.
+            // Keep its constructed red/black heads untouched until the same
+            // native entity-ticking eligibility as actual road users is ready.
+            if (!level.areEntitiesLoaded(chunk.getPos().toLong()) || !level.isPositionEntityTicking(vehicle)) continue;
+            var current = chunk.getBlockState(vehicle);
             if (current.is(Blocks.RED_STAINED_GLASS) || current.is(Blocks.LIME_STAINED_GLASS)) {
                 var expected = (signalAllows(level.getGameTime(), head.eastWest()) ? Blocks.LIME_STAINED_GLASS : Blocks.RED_STAINED_GLASS).defaultBlockState();
                 if (!current.equals(expected)) level.setBlock(vehicle, expected, 2);

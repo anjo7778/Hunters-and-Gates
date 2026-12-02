@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.city.infrastructure.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ModernWorldgenMixin", "StructureManagerAccessor", "ModernFeatureProtectionMixin", "ModernProtoChunkReadBoundsMixin", "ModernLevelChunkReadBoundsMixin", "ModernChunkAccessReadBoundsMixin", "ModernBulkSectionReadBoundsMixin"],
+  "mixins": ["ModernWorldgenMixin", "StructureManagerAccessor", "ModernFeatureProtectionMixin", "ModernFeatureLightingMixin", "ModernProtoChunkReadBoundsMixin", "ModernLevelChunkReadBoundsMixin", "ModernChunkAccessReadBoundsMixin", "ModernBulkSectionReadBoundsMixin"],
   "injectors": {"defaultRequire": 1}
 }

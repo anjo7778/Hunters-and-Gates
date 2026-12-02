@@ -198,12 +198,16 @@ public final class PowerOperations {
         var a=actor.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);var b=target.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         if(a==null||b==null||a.isEmpty()||b.isEmpty())return;
         double moved=Math.min(Math.min(amount,b.get().MP),Math.max(0,HunterMana.maximum(actor)-a.get().MP));
-        if(moved<=0)return;b.get().MP-=moved;a.get().MP+=moved;a.get().syncPlayerVariables(actor);b.get().syncPlayerVariables(target);
+        if(moved<=0)return;b.get().MP-=moved;a.get().MP+=moved;
+        com.huntersandgates.tournament.TournamentSuppression.clampMana(actor);
+        a.get().syncPlayerVariables(actor);b.get().syncPlayerVariables(target);
     }
     public static void restoreMana(LivingEntity actor,double amount){
         if(!(actor instanceof ServerPlayer))return;
         var a=actor.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);if(a==null||a.isEmpty())return;
-        a.get().MP=Math.min(HunterMana.maximum(actor),a.get().MP+Math.max(0,Math.min(8,amount)));a.get().syncPlayerVariables(actor);
+        a.get().MP=Math.min(HunterMana.maximum(actor),a.get().MP+Math.max(0,Math.min(8,amount)));
+        com.huntersandgates.tournament.TournamentSuppression.clampMana(actor);
+        a.get().syncPlayerVariables(actor);
     }
     public static void show(LivingEntity actor,int style,Vec3 from,Vec3 to,float radius,int ticks){PowerEffectEntity.spawn(actor,style,from,to,radius,ticks);}
     private static void show(LivingEntity actor,String abilityId,int style,Vec3 from,Vec3 to,float radius,int ticks){PowerEffectEntity.spawn(actor,abilityId,style,from,to,radius,ticks);}

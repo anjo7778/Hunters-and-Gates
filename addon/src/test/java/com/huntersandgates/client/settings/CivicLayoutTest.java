@@ -38,7 +38,11 @@ final class CivicLayoutTest {
         }
         for(int w=320;w<=1920;w+=8)for(int h=240;h<=1080;h+=8){
             var l=new CivicLayout(w,h,true,37,40);
-            var grid=new TabletGrid(l.bodyX+8,49,l.bodyWidth-16,l.bottom-56,l.wide);
+            int reserved=TabletGrid.identityHeight(l.wide,h);
+            var grid=new TabletGrid(l.bodyX+8,65+reserved,l.bodyWidth-16,l.bottom-72-reserved,l.wide);
+            assertEquals(!l.wide&&h>=260?26:0,reserved);
+            assertTrue(grid.y(0)>=65+reserved);
+            if(reserved>0)assertTrue(grid.y(0)>=87,"Identity strip overlaps apps");
             assertTrue(grid.fits(),"Tablet grid overflow at "+w+"x"+h);
             for(int i=0;i<12;i++)for(int j=i+1;j<12;j++)
                 assertTrue(grid.x(i)+grid.tileWidth<=grid.x(j)||grid.x(j)+grid.tileWidth<=grid.x(i)

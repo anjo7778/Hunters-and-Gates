@@ -14,7 +14,15 @@ pack's lock schema.
    and merge it to `main` while the pack can still reference its previous release.
 3. Create `release/huntersgates-v<mod_version>` from that reviewed source. The
    powers workflow validates the branch name, builds the addon, and requires
-   successful unit, native and rendered-client jobs for the exact source commit.
+   successful unit, native, rendered-client and city-regression jobs for the exact
+   source commit. The city gate includes native tests with Lost Cities, rendered
+   city save/rejoin, both independent generation-order seeds and the city-disabled
+   diagnostic control. The modern gate independently requires the complete native
+   transport suite and absence runs, rendered paid/private-aircraft journeys, a
+   natural coastal ferry return, and both full-height modern generation-order
+   comparisons. Retain the current tournament and monster-society evidence gates
+   when integrating a new source; a Phase 4 release cannot omit concurrent main
+   features.
 4. The publication job checks that its source tree matches current `main`, verifies
    the exact build artifact, and creates a draft prerelease on its source commit.
    It uploads only the addon JAR and `SHA256SUMS`, checks GitHub's uploaded asset
@@ -48,6 +56,8 @@ After the release download is available, update the pack definition:
 - Run the dedicated-server compatibility workflow. It installs both the pinned
   third-party dependencies and the released addon, so it checks the distributable
   JAR rather than only the source development environment.
+- Require the Windows delivery smoke to pass installation, update, rollback,
+  resynchronization and repair while preserving saves and personal settings.
 - Merge the passing pack definition to `main`. Studio captures that commit once
   and downloads its exact definition before synchronizing the profile.
 

@@ -47,7 +47,15 @@
     "CityHunterGuildTravelMixin",
     "CityHunterIndependentTravelMixin",
     "CityEntitySectionsAccessor",
-    "CityCivilianViewPersistenceMixin"
+    "CityCivilianViewPersistenceMixin",
+    "TournamentReservationMixin",
+    "TournamentThreatMixin",
+    "TournamentHunterTargetMixin",
+    "TournamentSocietyEventsMixin",
+    "TournamentRelationMixin",
+    "TournamentNpcSkillsMixin",
+    "MonsterGateIncidentAccessor",
+    "MonsterGateBreakMixin"
   ],
   "injectors": {
     "defaultRequire": 1

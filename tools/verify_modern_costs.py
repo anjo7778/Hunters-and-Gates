@@ -16,7 +16,8 @@ WINDOWS = ("setup", "journeys", "reopen")
 SUM_FIELDS = ("transport_work_lists", "transport_nonempty_work_lists", "transport_returned_work_items",
               "transport_budget_violations", "resource_samples", "resource_observation_nanos")
 MAX_FIELDS = ("transport_max_work_items", "transport_max_requested_budget", "loaded_chunk_holders_high_water",
-              "visible_entities_high_water", "levels_high_water")
+              "visible_entities_high_water", "levels_high_water", "sampled_jvm_heap_used_high_water_bytes",
+              "sampled_jvm_heap_committed_high_water_bytes")
 
 
 def upper(bin_index):
@@ -64,7 +65,7 @@ def histogram(value, label):
     return value
 
 
-def metrics(value, label):
+def metrics(value, label, heap_limit):
     value = mapping(value, label)
     ticks = histogram(value.get("server_ticks"), label + " native ticks")
     passes = histogram(value.get("transport_passes"), label + " actual transport calls")
@@ -89,10 +90,14 @@ def metrics(value, label):
     entities = integer(value.get("visible_entities_high_water"), 0, 2**31 - 1, label + " sampled visible entities")
     levels = integer(value.get("levels_high_water"), 0, 65536, label + " sampled loaded levels")
     overhead = integer(value.get("resource_observation_nanos"), 0, LONG_MAX - 1, label + " observation overhead")
+    heap_used = integer(value.get("sampled_jvm_heap_used_high_water_bytes"), 0, heap_limit, label + " sampled JVM heap used")
+    heap_committed = integer(value.get("sampled_jvm_heap_committed_high_water_bytes"), heap_used, heap_limit, label + " sampled JVM heap committed")
     if samples:
-        require(chunks > 0 and levels > 0 and overhead > 0, label + " resource samples lack actual loaded-world observations.")
+        require(chunks > 0 and levels > 0 and overhead > 0 and heap_used > 0,
+                label + " resource samples lack actual loaded-world and heap observations.")
     else:
-        require(chunks == entities == levels == overhead == 0, label + " claims resource counts without observing them.")
+        require(chunks == entities == levels == overhead == heap_used == heap_committed == 0,
+                label + " claims resource counts without observing them.")
     return value
 
 
@@ -108,7 +113,7 @@ def validate(value):
             "The bounded modern observation policy changed.")
     environment = mapping(value.get("environment"), "Measured JVM environment")
     integer(environment.get("available_processors"), 1, 4096, "JVM-visible processor count")
-    integer(environment.get("heap_max_bytes"), 1, 2**60, "Actual JVM heap limit")
+    heap_limit = integer(environment.get("heap_max_bytes"), 1, 2**60, "Actual JVM heap limit")
     for key in ("java_version", "vm_name", "os_name", "os_arch"):
         require(type(environment.get(key)) is str and 0 < len(environment[key]) <= 256,
                 "Measured runtime environment is missing: " + key)
@@ -116,10 +121,10 @@ def validate(value):
     require(type(options) is list and len(options) <= 16 and all(type(option) is str
             and re.fullmatch(r"(?:-Xm[xs][0-9]+[kKmMgGtT]?|-XX:ActiveProcessorCount=-?[0-9]+)", option)
             for option in options), "Only actual bounded heap/processor JVM options belong in the cost evidence.")
-    total = metrics(value.get("totals"), "Complete modern fixture")
+    total = metrics(value.get("totals"), "Complete modern fixture", heap_limit)
     windows = mapping(value.get("windows"), "Observed gameplay windows")
     require(set(windows) == set(WINDOWS), "Setup, real journeys and actual reopen require separate cost windows.")
-    measured = [metrics(windows[name], name) for name in WINDOWS]
+    measured = [metrics(windows[name], name, heap_limit) for name in WINDOWS]
     for window in measured:
         require(window["server_ticks"]["count"] > 0 and window["server_ticks"]["sum_nanos"] > 0
                 and window["resource_samples"] > 0, "A required modern gameplay window has no real native observations.")
@@ -157,5 +162,7 @@ def validate(value):
             "returned_work_items": total["transport_returned_work_items"], "resource_samples": total["resource_samples"],
             "sampled_chunk_holders_max": total["loaded_chunk_holders_high_water"],
             "sampled_visible_entities_max": total["visible_entities_high_water"],
+            "sampled_jvm_heap_used_max_bytes": total["sampled_jvm_heap_used_high_water_bytes"],
+            "sampled_jvm_heap_committed_max_bytes": total["sampled_jvm_heap_committed_high_water_bytes"],
             "server_tick_mean_nanos": total["server_ticks"]["mean_nanos"],
             "server_tick_max_nanos": total["server_ticks"]["max_nanos"]}

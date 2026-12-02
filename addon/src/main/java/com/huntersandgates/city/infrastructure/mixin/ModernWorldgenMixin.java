@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.city.infrastructure.ModernGenerationQuarantine;
 import com.huntersandgates.city.infrastructure.ModernFeatureCoordinator;
+import com.huntersandgates.city.infrastructure.ModernFeatureLighting;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -31,8 +32,10 @@ public abstract class ModernWorldgenMixin {
         ModernGenerationQuarantine.requireUsable(region.getLevel());
         if(chunk.hasData(InfrastructureServer.GENERATION_PROOF))throw new IllegalStateException("A previously started modern FEATURES chunk cannot be regenerated");
         chunk.setData(InfrastructureServer.GENERATION_PROOF,"started");chunk.setUnsaved(true);
-        var scope=ModernFeatureCoordinator.beginNativeFeature(region.getLevel(),chunk.getPos());
+        ModernFeatureCoordinator.ReadScope scope=null;ModernFeatureLighting.Scope lightScope=null;
         try{
+            scope=ModernFeatureCoordinator.beginNativeFeature(region.getLevel(),chunk.getPos());
+            lightScope=ModernFeatureLighting.begin(region.getLevel(),chunk.getPos());
             original.call(level,chunk,manager);
             RoadConstructionServer.generate(region,chunk);
             InfrastructureGeneration.generate(region,chunk);
@@ -41,7 +44,7 @@ public abstract class ModernWorldgenMixin {
         }catch(RuntimeException|Error failure){
             chunk.setData(InfrastructureServer.GENERATION_PROOF,"failed");chunk.setUnsaved(true);
             ModernGenerationQuarantine.failed(region.getLevel(),chunk.getPos(),failure);throw failure;
-        }finally{ModernFeatureCoordinator.endNativeFeature(scope);}
+        }finally{try{ModernFeatureLighting.end(lightScope);}finally{ModernFeatureCoordinator.endNativeFeature(scope);}}
     }
     @WrapOperation(method="tryGenerateStructure",at=@At(value="INVOKE",target="Lnet/minecraft/world/level/levelgen/structure/StructureStart;isValid()Z"),require=1,allow=1)
     private boolean huntersgates$reserveModernSites(StructureStart start,Operation<Boolean> original,@Local(argsOnly=true) StructureManager manager){

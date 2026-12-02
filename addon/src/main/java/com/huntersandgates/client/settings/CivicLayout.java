@@ -8,12 +8,15 @@ final class CivicLayout {
         this(screenWidth,screenHeight,allowWide,footerReserve,16);
     }
     CivicLayout(int screenWidth,int screenHeight,boolean allowWide,int footerReserve,int horizontalReserve){
+        this(screenWidth,screenHeight,allowWide,footerReserve,horizontalReserve,true);
+    }
+    CivicLayout(int screenWidth,int screenHeight,boolean allowWide,int footerReserve,int horizontalReserve,boolean leftRail){
         width=Math.max(1,Math.min(1100,screenWidth-horizontalReserve));left=(screenWidth-width)/2;
         bottom=screenHeight-footerReserve;wide=allowWide&&width>=624&&screenHeight>=340;
-        railWidth=wide?Math.min(148,Math.max(118,width/6)):0;
+        railWidth=wide&&leftRail?Math.min(148,Math.max(118,width/6)):0;
         detailWidth=wide?Math.min(204,Math.max(155,width/4)):0;
-        bodyX=wide?left+railWidth+6:left;
-        bodyWidth=wide?width-railWidth-detailWidth-12:width;
+        bodyX=wide&&leftRail?left+railWidth+6:left;
+        bodyWidth=wide?width-(leftRail?railWidth+6:0)-detailWidth-6:width;
         detailX=bodyX+bodyWidth+6;
     }
 }

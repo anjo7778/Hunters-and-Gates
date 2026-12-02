@@ -152,6 +152,7 @@ public final class ModernTerrainBaseline {
         private final Map<BlockPos, CompoundTag> blockEntities;
         private final Map<Heightmap.Types, int[]> heights = new ConcurrentHashMap<>();
         private final long blockEntityNbtBytes;
+        private volatile long encodedNbtBytes = -1;
         private final Tag preserved;
         private final String invalidReason;
 
@@ -260,7 +261,11 @@ public final class ModernTerrainBaseline {
         }
 
         /** Conservative native NBT object-size estimate, not an exact JVM heap measurement. */
-        public long encodedNbtBytes() { return checkedSize(encode()); }
+        public long encodedNbtBytes() {
+            requireHealthy();
+            if (encodedNbtBytes < 0) encode();
+            return encodedNbtBytes;
+        }
 
         private synchronized CompoundTag encode() {
             requireHealthy();
@@ -277,7 +282,9 @@ public final class ModernTerrainBaseline {
             var entities = new ListTag();
             blockEntities.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> entities.add(entry.getValue().copy()));
             tag.put("block_entities", entities);
-            if (checkedSize(tag) > MAX_ATTACHMENT_NBT_BYTES) throw new IllegalStateException("Original CARVERS attachment exceeds its saved budget");
+            long bytes = checkedSize(tag);
+            if (bytes > MAX_ATTACHMENT_NBT_BYTES) throw new IllegalStateException("Original CARVERS attachment exceeds its saved budget");
+            encodedNbtBytes = bytes;
             return tag;
         }
     }

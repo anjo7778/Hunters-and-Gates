@@ -30,6 +30,10 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "catalog_sha256":client.CATALOG_SHA,
+            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True},
+            "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
+                "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
+                "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1} for key in client.GALLERY},
@@ -66,6 +70,11 @@ class ClientEvidenceTests(unittest.TestCase):
                 "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
                 "tablet receives authenticated home records", "refresh tablet home through native control",
                 "tablet refresh receives authenticated home records",
+                "compact tablet shows authenticated national identity",
+                "open tournaments from actual Hunter Tablet app", "tablet tournament page receives authoritative records",
+                "return from tournaments to tablet home", "tournament navigation preserves tablet home",
+                "society Tournaments snapshot arrives", "resize tournaments to desktop layout",
+                "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
                 "native tablet shell renders the actual roster",
                 "native tablet full-size control retains the original screen",
                 "restore framed native tablet using its keyboard shortcut",
@@ -145,6 +154,31 @@ class ClientEvidenceTests(unittest.TestCase):
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
             "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+        self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
+            "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
+            "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
+            "client_cap_packet": True, "client_clear_packet": True, "reconnect_refill_after_proof": True,
+            "client_match_uuid": "43333333-3333-4333-8333-333333333333",
+            "uncapped_mana": 11000, "uncapped_intelligence": 100, "spent_mana": 275,
+            "limited_client": {"maximum_mana": 1000, "effective_intelligence": 5, "hud_mana": 1000, "mana": 275, "speed": .12},
+            "restored_client": {"maximum_mana": 11000, "effective_intelligence": 100, "hud_mana": 11000, "mana": 275, "speed": .6},
+            "arena_uuid": "41111111-1111-4111-8111-111111111111", "event_uuid": "42222222-2222-4222-8222-222222222222"}
+        for stage in ("prepared_ranks", "entered_ranks"):
+            self.result["tournaments"][stage] = {"actual_rank": "S", "registered_rank": "S",
+                "hunter_rank": 6, "previous_rank": 6, "rank_number": 6, "level": 1, "system_player": False}
+        self.result["checks"] += ["tournament arena packet creates actual organizer record",
+            "native rank ascension finishes before arena capture",
+            "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
+            "tournament creation packet opens actual training bracket",
+            "tournament entry packet enrolls actual player without new gold",
+            "tournament withdrawal releases entry without minting prizes",
+            "native tournament limiter reaches the real client",
+            "native client APIs and HUD remain limited after refresh",
+            "end isolated limiter without restoring spent native mana",
+            "native tournament limiter clear reaches the real client",
+            "native client clear restores maxima without a mana refill",
+            "restore isolated client limiter fixture equipment and regeneration",
+            "refill independent reconnect combat after limiter proof"]
         self.result["checks"] += ["Association packet registers actual native player", "auction packet preserves original item in escrow",
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
@@ -179,6 +213,9 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+            if name in client.FLAT_DASHBOARDS:
+                self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
+                    "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
         self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
             "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
@@ -192,6 +229,9 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
                 "result_status": "conflict" if name == "society_conflict" else "applied"})
+        self.result["screenshots"]["tournament_arena"].update({"arena_uuid": self.result["tournaments"]["arena_uuid"],
+            "camera_type": "FIRST_PERSON", "world_geometry_verified": True, "construct_kind": -1,
+            "announcements_clear": True, "native_announcement_state": {"active": False, "queued": 0}})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -211,6 +251,7 @@ class ClientEvidenceTests(unittest.TestCase):
                     else "applied" if name == "countries_policy" else "loaded"})
         for name, flag in (("countries_overview_wide", "desktop_directory"),
                            ("society_overview_wide", "desktop_sidebar"),
+                           ("society_tournaments_wide", "desktop_sidebar"),
                            ("hunter_tablet_home_wide", "desktop_apps")):
             self.result["screenshots"][name].update({flag: True, "gui_width": 960, "gui_height": 540})
         self.result["screenshots"]["countries_overview_wide"]["national_dashboard"] = True
@@ -218,7 +259,7 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
             self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
                 "construct_kind": -2, "desktop_apps": desktop, "framed_app_grid": True,
-                "home_records_loaded": True, "public_report_count": 0,
+                "home_records_loaded": True, "public_report_count": 0, "compact_identity_strip": not desktop,
                 "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,
@@ -236,7 +277,8 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, framed, width, height, scale in (
                 ("native_registered_roster", True, 480, 270, 222/270),
                 ("native_registered_roster_wide", True, 960, 540, 492/540),
-                ("native_registered_roster_full_size", False, 480, 270, 1.0)):
+                ("native_registered_roster_full_size", False, 480, 270, 1.0),
+                ("native_registered_roster_original_default", False, 480, 270, 1.0)):
             self.result["screenshots"][name].update({"screen": "hunter_society_hub", "construct_kind": -2,
                 "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"],
                 "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height,
@@ -289,6 +331,9 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, field, value in (
                 ("native_registered_roster", "native_theme_surfaces", 0),
                 ("native_registered_roster_full_size", "native_theme_labels", 1),
+                ("native_registered_roster_original_default", "native_frame_drawn", True),
+                ("native_registered_roster_original_default", "native_frame_scale", .9),
+                ("hunter_tablet_home", "compact_identity_strip", False),
                 ("native_tab_market", "native_theme_surfaces", -1),
                 ("native_tab_rankings", "page", "market")):
             self.result = deepcopy(good)
@@ -308,6 +353,82 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
+            client.verify(self.evidence, "abc123")
+
+    def test_tournament_evidence_requires_real_entry_and_no_training_money(self):
+        good = deepcopy(self.result)
+        for field, bad in (("enter_packet", False), ("withdraw_packet", False), ("wallet_after", 10001),
+                           ("venue_country", 4), ("physical_venue_ready", False),
+                           ("client_cap_packet", False), ("client_clear_packet", False),
+                           ("event_uuid", good["tournaments"]["arena_uuid"])):
+            self.result = deepcopy(good)
+            self.result["tournaments"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["checks"].remove("tournament creation packet opens actual training bracket")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
+
+    def test_tournament_arena_requires_its_actual_world_frame(self):
+        good = deepcopy(self.result)
+        for field, bad in (("arena_uuid", good["tournaments"]["event_uuid"]), ("world_geometry_verified", False),
+                           ("camera_type", "THIRD_PERSON_BACK"), ("construct_kind", -2), ("announcements_clear", False),
+                           ("native_announcement_state", {"active": True, "queued": 0}),
+                           ("native_announcement_state", {"active": False, "queued": 1})):
+            self.result = deepcopy(good)
+            self.result["screenshots"]["tournament_arena"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+
+    def test_reconnect_fixture_cannot_refill_before_tournament_resource_proof(self):
+        sequence = self.result["checks"]
+        refill = sequence.index("refill independent reconnect combat after limiter proof")
+        proof = sequence.index("native client clear restores maxima without a mana refill")
+        sequence[refill], sequence[proof] = sequence[proof], sequence[refill]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
+
+    def test_tournament_entry_requires_the_actual_assessed_higher_rank(self):
+        good = deepcopy(self.result)
+        for stage, field, bad in (("prepared_ranks", "actual_rank", ""),
+                                  ("prepared_ranks", "hunter_rank", 0),
+                                  ("entered_ranks", "registered_rank", "E"),
+                                  ("entered_ranks", "rank_number", 1)):
+            self.result = deepcopy(good)
+            self.result["tournaments"][stage][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+
+    def test_tournament_native_client_limits_require_real_cap_and_clear_observations(self):
+        good = deepcopy(self.result)
+        for sample, key, bad in (("limited_client", "effective_intelligence", 100),
+                                 ("limited_client", "hud_mana", 11000), ("limited_client", "speed", .6),
+                                 ("restored_client", "hud_mana", 1000), ("restored_client", "mana", 11000),
+                                 ("restored_client", "maximum_mana", float("nan"))):
+            self.result = deepcopy(good)
+            self.result["tournaments"][sample][key] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+    def test_monsters_require_actual_models_owner_commands_and_wounded_rejoin(self):
+        original = deepcopy(self.result)
+        for field in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command", "owner_projection_command",
+                      "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"):
+            self.result = deepcopy(original)
+            self.result["monster_society"][field] = False
+            self.save()
+            with self.assertRaises(ValueError):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["monster_society"]["rendered_species"] = ["GOBLIN"]
+        self.save()
+        with self.assertRaises(ValueError):
             client.verify(self.evidence, "abc123")
 
     def test_gate_access_rejects_missing_owner_commands_or_substitute_persistence(self):
@@ -391,6 +512,25 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError,"firing-stage beam frame"):
                 client.verify(self.evidence,"abc123")
+
+    def test_flat_dashboard_uses_spatial_contrast_not_world_color_count(self):
+        good=deepcopy(self.result)
+        self.result["screenshots"]["settings_creation"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        for field,value in (("sampled_colors",1),("dashboard_contrast_cells",1),
+                            ("dashboard_contrast_rows",1),("dashboard_contrast_columns",1),
+                            ("dashboard_contrast_cells",49),("dashboard_contrast_rows",True)):
+            self.result=deepcopy(good)
+            self.result["screenshots"]["settings_creation"][field]=value
+            self.save()
+            with self.subTest(field=field,value=value),self.assertRaisesRegex(ValueError,"dashboard framebuffer"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(good)
+        self.result["screenshots"]["gaster_blaster"]["sampled_colors"]=8
+        self.save()
+        with self.assertRaisesRegex(ValueError,"framebuffer"):
+            client.verify(self.evidence,"abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):
         path = self.evidence / "gaster_blaster.png"
@@ -502,6 +642,27 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "bounded frame observations"):
             client.verify(self.evidence, "abc123")
+
+    def test_legacy_directional_beam_diagnostics_use_server_age_and_account_for_rejections(self):
+        name = "gaster_aim_0"
+        record = {"construct_kind": 2, "source_ability": "gaster_blaster",
+                  "frames_considered": 3, "frame_limit": 20_000, "saturated": False,
+                  "captured": True, "first_rejection_counts": {
+                      "DIRECTIONAL_POSE_NOT_READY": 1, "DIRECTIONAL_PHASE_NOT_READY": 1},
+                  "last_rejection": "DIRECTIONAL_PHASE_NOT_READY", "minimum_construct_age": 4,
+                  "max_construct_age": 5, "max_source_client_age": 9,
+                  "max_source_server_age": 5, "max_visible_source_client_age": 9,
+                  "source_draw_frames": 3, "source_visible_frames": 3}
+        result = {"capture_diagnostics": {name: record}}
+        screenshots = {name: {"construct_kind": 2}}
+        self.assertEqual(client.verify_capture_diagnostics(result, screenshots)[name], record)
+        record["max_source_server_age"] = 4
+        with self.assertRaisesRegex(ValueError, "bounded frame observations"):
+            client.verify_capture_diagnostics(result, screenshots)
+        record["max_source_server_age"] = 5
+        record["first_rejection_counts"].pop("DIRECTIONAL_POSE_NOT_READY")
+        with self.assertRaisesRegex(ValueError, "completed frame accounting"):
+            client.verify_capture_diagnostics(result, screenshots)
 
     def test_projectile_diagnostics_still_require_consistent_client_age(self):
         self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({

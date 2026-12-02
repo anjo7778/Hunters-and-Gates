@@ -115,6 +115,7 @@ public final class NativeSocietyPowerBridge {
 
     /** Native raid, support-owner and squad/guild membership also apply to family healing and summons. */
     public static boolean allied(HunterEntity hunter,LivingEntity target){
+        if(com.huntersandgates.tournament.TournamentService.opponents(hunter,target))return false;
         if(!isManaged(hunter)||target==null||target.level()!=hunter.level()||!target.isAlive())return false;
         if(target==hunter||GateEntryManager.areRaidAllies(hunter,target)
                 ||GuildSupportManager.isSupportFriendlyFire(target,hunter.damageSources().mobAttack(hunter)))return true;
@@ -153,6 +154,8 @@ public final class NativeSocietyPowerBridge {
 
     /** Used for primary and secondary effects, including effects which do not deal damage. */
     public static boolean validTarget(HunterEntity hunter, LivingEntity target) {
+        if(com.huntersandgates.tournament.TournamentService.opponents(hunter,target))
+            return eligible(hunter)&&target!=null&&target.isAlive()&&hunter.hasLineOfSight(target);
         return eligible(hunter) && target != null && target != hunter && target.isAlive()
                 && !target.isRemoved() && target.level() == hunter.level()
                 && !GateEntryManager.areRaidAllies(hunter, target)

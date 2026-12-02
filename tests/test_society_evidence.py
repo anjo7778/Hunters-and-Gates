@@ -31,10 +31,11 @@ class SocietyEvidenceTests(unittest.TestCase):
                 f"@GameTest(template=\"empty\") public static void {domain}Second(GameTestHelper helper) {{}}\n}}", encoding="utf-8")
         self.methods = evidence.society_methods(self.root)
         self.native_names = [name for methods in self.methods.values() for name in methods]
+        self.absent_names = self.methods["wire"] + self.methods["tournament_suppression"]
         self.native = self.root / "test-results/powers/gametest-world/gametest-results.xml"
         self.absent = self.root / "test-results/powers/gametest-without-society/gametest-results.xml"
         self.report(self.native, self.native_names)
-        self.report(self.absent, self.methods["wire"])
+        self.report(self.absent, self.absent_names)
         self.result = self.root / "test-results/powers/result.json"
         self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
 
@@ -56,11 +57,29 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_every_current_domain_and_absent_wire_passes_exactly_once(self):
         result = self.coverage()
         self.assertEqual(result["status"], "pass")
-        self.assertEqual(result["native_expected"], 16)
-        self.assertEqual(result["native_passed"], 16)
+        self.assertEqual(result["native_expected"], len(self.native_names))
+        self.assertEqual(result["native_passed"], len(self.native_names))
         self.assertEqual(set(result["domains"]), set(evidence.SOCIETY_TESTS))
         self.assertEqual(result["without_optional_society"]["passed"], 2)
+        self.assertEqual(result["tournament_suppression_without_optional_society"]["passed"], 2)
         self.assertEqual(release.verified_society_results(self.root)["civic"], 2)
+
+    def test_phase5_scope_includes_each_actual_native_suite(self):
+        self.assertEqual(evidence.SOCIETY_TESTS["tournament"], "NativeSocietyTournamentGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["tournament_sponsorship"], "NativeSocietyTournamentSponsorshipGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["tournament_suppression"], "TournamentSuppressionGameTests")
+
+    def test_missing_tournament_regression_fails_even_with_many_unrelated_passing_cases(self):
+        for domain in ("tournament", "tournament_sponsorship", "tournament_suppression"):
+            missing = self.methods[domain][0]
+            unrelated = ["unrelated_native_case_" + str(i) for i in range(100)]
+            self.report(self.native, [name for name in self.native_names if name != missing] + unrelated)
+            with self.subTest(domain=domain):
+                result = self.coverage()
+                self.assertEqual(result["status"], "fail")
+                self.assertEqual(result["domains"][domain]["missing"], [missing])
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
 
     def test_a_missing_domain_or_one_missing_regression_fails(self):
         for omitted in ([self.methods["civic"][0]], self.methods["civic"]):
@@ -92,9 +111,25 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_wire_is_required_in_the_actual_absence_run_too(self):
         for names, problem in (([], None), (self.methods["wire"] * 2, None), (self.methods["wire"], "failure")):
             with self.subTest(names=names, problem=problem):
-                self.report(self.absent, names, problem=problem)
+                self.report(self.absent, names + self.methods["tournament_suppression"], problem=problem)
                 result = self.coverage()
-                self.assertEqual(result["native_passed"], 16)
+                self.assertEqual(result["native_passed"], len(self.native_names))
+                self.assertEqual(result["tournament_suppression_without_optional_society"]["status"], "pass")
+                self.assertEqual(result["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+
+    def test_suppression_is_required_in_the_actual_absence_run_without_changing_wire_counts(self):
+        suppression = self.methods["tournament_suppression"]
+        for names, problem in (([], None), (suppression * 2, None),
+                               (suppression, "failure"), (suppression, "error"), (suppression, "skipped")):
+            with self.subTest(names=names, problem=problem):
+                self.report(self.absent, names + self.methods["wire"], problem=problem)
+                result = self.coverage()
+                self.assertEqual(result["native_passed"], len(self.native_names))
+                self.assertEqual(result["without_optional_society"]["status"], "pass")
+                self.assertEqual(result["without_optional_society"]["passed"], 2)
+                self.assertEqual(result["tournament_suppression_without_optional_society"]["status"], "fail")
                 self.assertEqual(result["status"], "fail")
                 with self.assertRaises(release.ReleaseError):
                     release.verified_society_results(self.root)
@@ -104,10 +139,24 @@ class SocietyEvidenceTests(unittest.TestCase):
         path.write_text(path.read_text().removesuffix("}") +
                         "@GameTest(template=\"empty\") public static void newCriticalRegression(GameTestHelper helper) {}\n}")
         result = self.coverage()
-        self.assertEqual(result["native_expected"], 17)
+        self.assertEqual(result["native_expected"], len(self.native_names) + 1)
         self.assertEqual(result["domains"]["civic"]["missing"], ["newcriticalregression"])
         with self.assertRaises(release.ReleaseError):
             release.verified_society_results(self.root)
+
+    def test_new_suppression_regression_requires_new_native_and_absent_reports(self):
+        path = self.sources / (evidence.SOCIETY_TESTS["tournament_suppression"] + ".java")
+        path.write_text(path.read_text().removesuffix("}") +
+                        "@GameTest(template=\"empty\") public static void newSuppressionRegression(GameTestHelper helper) {}\n}")
+        self.report(self.native, self.native_names + ["newsuppressionregression"])
+        result = self.coverage()
+        self.assertEqual(result["domains"]["tournament_suppression"]["status"], "pass")
+        self.assertEqual(result["tournament_suppression_without_optional_society"]["missing"], ["newsuppressionregression"])
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        self.report(self.absent, self.absent_names + ["newsuppressionregression"])
+        self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
+        self.assertEqual(release.verified_society_results(self.root)["tournament_suppression_without_optional_society"], 3)
 
     def test_missing_sources_and_invalid_xml_fail_closed(self):
         self.native.write_text("<broken")
@@ -134,7 +183,12 @@ class SocietyEvidenceTests(unittest.TestCase):
             collected = evidence.collect(self.root)
         self.assertEqual(collected["society_coverage"]["status"], "pass")
         self.assertEqual(collected["society_coverage"]["domains"]["guild"]["passed"], 2)
-        self.assertEqual(release.verified_society_results(self.root)["wire_without_optional_society"], 2)
+        verified = release.verified_society_results(self.root)
+        self.assertEqual(verified["wire_without_optional_society"], 2)
+        self.assertEqual(verified["tournament"], 2)
+        self.assertEqual(verified["tournament_sponsorship"], 2)
+        self.assertEqual(verified["tournament_suppression"], 2)
+        self.assertEqual(verified["tournament_suppression_without_optional_society"], 2)
 
 
 if __name__ == "__main__":

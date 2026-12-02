@@ -17,6 +17,9 @@ SOCIETY_TESTS = {
     "life": "NativeSocietyLifeGameTests", "lineage": "NativeSocietyLineageGameTests",
     "civic": "NativeSocietyCivicGameTests", "commerce": "NativeSocietyCommerceGameTests",
     "guild": "NativeSocietyGuildGameTests", "wire": "SocietyWireGameTests",
+    "tournament": "NativeSocietyTournamentGameTests",
+    "tournament_sponsorship": "NativeSocietyTournamentSponsorshipGameTests",
+    "tournament_suppression": "TournamentSuppressionGameTests",
 }
 _JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 _GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
@@ -79,10 +82,12 @@ def society_coverage(root: Path, native: list[Path], without_society: list[Path]
     absent, absent_invalid = _society_cases(without_society)
     domains = {domain: _society_domain(methods, full, invalid) for domain, methods in expected.items()}
     common = _society_domain(expected["wire"], absent, absent_invalid)
-    return {"schema": 1, "status": "pass" if all(d["status"] == "pass" for d in [*domains.values(), common]) else "fail",
+    suppression = _society_domain(expected["tournament_suppression"], absent, absent_invalid)
+    return {"schema": 1, "status": "pass" if all(d["status"] == "pass" for d in [*domains.values(), common, suppression]) else "fail",
             "native_expected": sum(len(methods) for methods in expected.values()),
             "native_passed": sum(domain["passed"] for domain in domains.values()),
-            "domains": domains, "without_optional_society": common}
+            "domains": domains, "without_optional_society": common,
+            "tournament_suppression_without_optional_society": suppression}
 
 
 def counts(files: list[Path]) -> dict:

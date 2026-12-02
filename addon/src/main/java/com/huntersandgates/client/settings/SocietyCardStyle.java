@@ -22,6 +22,9 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
             case NEWS -> style(row.id().startsWith("board-")||row.id().equals("standings")?"STANDINGS":
                     row.id().startsWith("memorial-")?"MEMORIAL":"PUBLIC REPORT",6,CivicStyle.ACCENT,title,false);
             case SETTINGS -> style("WORLD POLICY",7,CivicStyle.MUTED,title,false);
+            case TOURNAMENTS -> style(row.id().startsWith("standing_") || row.id().startsWith("guild_") ? "TOURNAMENT STANDINGS" :
+                    !row.id().equals("tournament_setup") && row.actions().stream().anyMatch(a -> a.verb().equals("tournament_create"))
+                            ? "TOURNAMENT ARENA" : "TOURNAMENT CIRCUIT",9,CivicStyle.WARNING,title,true);
             case OVERVIEW -> style("SOCIETY DIRECTORY",10,CivicStyle.ACCENT,title,true);
         };
     }

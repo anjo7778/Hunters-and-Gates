@@ -49,6 +49,8 @@ public final class NativeSocietyCivicGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void licenseBlocksRealNativeEntryBeforePaymentAndPreservesIndependentReturn(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper); var visitor = TestHunters.awakened(helper)) {
+            visitor.state().HunterRank = visitor.state().prevRank = visitor.state().rankingnum = 1;
+            visitor.state().ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
             var gate = SololevelingModEntities.PORTAL.get().create(helper.getLevel());
             var capital = f.countries.country(0).cities().getFirst(); gate.setPos(capital.x(),80,capital.z());
             visitor.state().golds = 1000;
@@ -248,6 +250,8 @@ public final class NativeSocietyCivicGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void genuineNativeRaidAndSoloCountersFeedPublicNewsAndLeaderboards(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var player=TestHunters.awakened(helper)){
+            player.state().HunterRank = player.state().prevRank = player.state().rankingnum = 1;
+            player.state().ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
             var hunter=f.hunter("Recorded raider",100,false);f.enrollPlayer(player);CivicService.registerPlayer(player.player);
             HunterLifeSimulation.recordRaidProfiles(List.of(hunter.hunterId),f.data,1,true,new java.util.Random(7),false);
             helper.assertTrue(hunter.raids==1&&hunter.wins==1&&f.state.registration(hunter.hunterId).raids()==1,

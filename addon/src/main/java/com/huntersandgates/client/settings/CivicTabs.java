@@ -4,6 +4,12 @@ package com.huntersandgates.client.settings;
 final class CivicTabs {
     static final int TOP=40, HEIGHT=20, GAP=4, ROW_STEP=23;
     final int left,width,count,columns,rows;
+    static CivicTabs directory(int left,int width,int count){
+        // Compact directories retain enough room for actionable record rows.
+        int perRow=(count+1)/2;
+        int minimum=Math.max(48,Math.min(72,(width+GAP)/perRow-GAP));
+        return new CivicTabs(left,width,count,minimum);
+    }
     CivicTabs(int left,int width,int count,int minWidth){
         this.left=left;this.width=width;this.count=count;
         if(width<32||count<1||minWidth<1)throw new IllegalArgumentException("Invalid tab layout");

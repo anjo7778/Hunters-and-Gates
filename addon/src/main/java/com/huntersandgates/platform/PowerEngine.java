@@ -79,6 +79,7 @@ public final class PowerEngine {
     }
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
+                ||(com.huntersandgates.tournament.TournamentSuppression.limited(caster)&&PowerCatalog.get().abilities().get(ability.id())!=ability)
                 ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
         var family=PowerFamily.fromId(ability.family()).orElse(null);
         if(!(caster.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
@@ -99,13 +100,14 @@ public final class PowerEngine {
     private static boolean constructBudget(LivingEntity actor,PowerCatalog.Ability ability){
         int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM)
                 .mapToInt(s->s.type()==PowerCatalog.Operator.BEAM?1:s.integer("count",1)).sum();
-        return requested==0||(PowerCombat.activeConstructs(actor)+requested<=12
+        return requested==0||(PowerCombat.activeConstructs(actor)+requested<=com.huntersandgates.tournament.TournamentSuppression.constructLimit(actor)
                 &&actor.level().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(128)).size()+requested<=256);
     }
     /** A captured starter technique runs only inside its admitted COPY action, under that action's lease. */
     public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
         var parent=CURRENT.get();
         if(caster==null||source==null||parent==null||parent.actor!=caster
+                ||!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(caster,source)
                 ||parent.definition.steps().stream().noneMatch(step->step.type()==PowerCatalog.Operator.COPY&&step.text("mode","").equals("replay"))
                 ||PowerCatalog.get().abilities().get(source.id())!=source||source.tier().equals("authority")
                 ||source.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.COPY||step.type()==PowerCatalog.Operator.REVIVE)
@@ -179,6 +181,7 @@ public final class PowerEngine {
                 ?(SocietyPowerAccess.isManaged(hunter)?SocietyPowerAccess.intelligence(hunter):hunter.getPersistentData().getDouble("int"))
                 :net.solocraft.util.MageCombatHelper.intelligence(actor);
         if(!Double.isFinite(intelligence))intelligence=0;
-        return (float)Math.min(1024,base+Math.sqrt(Math.max(0,intelligence))*.65);
+        return com.huntersandgates.tournament.TournamentSuppression.limitDamage(actor,
+                (float)Math.min(1024,base+Math.sqrt(Math.max(0,intelligence))*.65));
     }
 }

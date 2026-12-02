@@ -105,7 +105,7 @@
   "key.huntersgates.artifact.regeneration": "Activate Regeneration Ring",
   "item.huntersgates.artifact.necklace_hint": "Equip in a Curios necklace slot. Assign Activate Guardian Pendant in Controls.",
   "item.huntersgates.artifact.ring_hint": "Equip in a Curios ring slot. Assign Activate Regeneration Ring in Controls.",
-  "message.huntersgates.artifact.help": "Activate equipped items with /hgartifact guardian, regeneration, phantom, manaheart or aegis. Unique transfer: offer <recipient> and accept <owner>.",
+  "message.huntersgates.artifact.help": "Equip an artifact, then use /hgartifact use <artifact> or /hgartifact select <artifact> and Activate Selected Artifact. Legacy commands: guardian, regeneration, phantom, manaheart, aegis. Unique transfer: offer <recipient> and accept <owner>.",
   "message.huntersgates.artifact.activated": "%s activated.",
   "message.huntersgates.artifact.not_equipped": "Equip a charged %s in its active Curios slot.",
   "message.huntersgates.artifact.ineligible": "%s cannot activate in your current condition.",
@@ -406,5 +406,6 @@
   "item.huntersgates.frost_ward": "Frost Ward",
   "item.huntersgates.frost_ward_focus": "Frost Ward Focus",
   "item.huntersgates.winterheart_ward": "Winterheart Ward",
-  "item.huntersgates.winterheart_ward_focus": "Winterheart Ward Focus"
+  "item.huntersgates.winterheart_ward_focus": "Winterheart Ward Focus",
+  "key.huntersgates.artifact.selected": "Activate Selected Artifact"
 }

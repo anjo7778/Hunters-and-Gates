@@ -23,11 +23,21 @@ public final class CatalogArtifactEffects {
     public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW }
     public record Effect(Mode mode,Holder<MobEffect> status,int ticks,int amplifier,double amount){
         public Effect{
-            if(mode==null||!Double.isFinite(amount)||amount<0||amount>128||ticks<0||ticks>1200||amplifier<0||amplifier>2)
+            if(mode==null||!Double.isFinite(amount)||amount<0||amount>1200||ticks<0||ticks>1200||amplifier<0||amplifier>2)
                 throw new IllegalArgumentException("Invalid finite artifact effect");
             if((mode==Mode.SELF_STATUS||mode==Mode.TARGET_STATUS)!=(status!=null))
                 throw new IllegalArgumentException("Missing or extraneous native status");
             if(status!=null&&ticks<1)throw new IllegalArgumentException("Status needs a real duration");
+            boolean valid=switch(mode){
+                case GATE_SCAN -> amount>=1&&amount<=128;
+                case BLINK -> amount>=1&&amount<=6;
+                case TARGET_STATUS,SELF_STATUS -> amount==0;
+                case KNOCKBACK -> amount>0&&amount<=1.5;
+                case CLEANSE -> amount>=1&&amount<=3&&amount==Math.floor(amount);
+                case HEAL -> amount>0&&amount<=8;
+                case THAW -> amount>=1&&amount<=400&&amount==Math.floor(amount);
+            };
+            if(!valid)throw new IllegalArgumentException("Invalid effect magnitude for "+mode);
         }
     }
     private static boolean eligible(ServerPlayer player){

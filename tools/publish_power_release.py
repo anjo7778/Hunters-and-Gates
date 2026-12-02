@@ -98,9 +98,9 @@ def inspect_jar(data: bytes, version: str) -> None:
             # Curios is an external dependency. Permit only our three exact,
             # additive compatibility tags, never its implementation or overrides.
             allowed_curios = {
-                "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring"},
-                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis", "huntersgates:mana_heart"},
-                "data/curios/tags/item/back.json": {"huntersgates:phantom_cloak"},
+                "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring", "huntersgates:dimensional_ring", "huntersgates:voidstep_ring", "huntersgates:suppression_bracelet", "huntersgates:nullstrike_bracelet", "huntersgates:kinetic_gauntlet", "huntersgates:titan_gauntlet", "huntersgates:windstep_ring", "huntersgates:gale_strider_ring", "huntersgates:miners_seal", "huntersgates:deepforge_seal"},
+                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis", "huntersgates:mana_heart", "huntersgates:spatial_compass", "huntersgates:astral_compass", "huntersgates:ember_ward", "huntersgates:inferno_ward", "huntersgates:tidal_pendant", "huntersgates:abyss_diver_pendant", "huntersgates:clarity_pendant", "huntersgates:purifying_amulet", "huntersgates:mercy_pendant", "huntersgates:lifeweaver_pendant", "huntersgates:frost_ward", "huntersgates:winterheart_ward"},
+                "data/curios/tags/item/back.json": {"huntersgates:phantom_cloak", "huntersgates:feather_charm", "huntersgates:skyfall_cloak"},
             }
             for name, allowed in allowed_curios.items():
                 if name not in seen:

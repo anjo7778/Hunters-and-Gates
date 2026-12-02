@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "ff0ebe44bfb4cb7e2dce310c82798580fcc5961a6ff6aad3e2e6c9bb6482f60e",
+      "sha256": "e024cf8e985d09d9d82e681d43ee5cbe316bd95b23569ee07546d09f1dd887bb",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },

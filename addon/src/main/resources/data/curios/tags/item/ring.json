@@ -1,6 +1,16 @@
 {
   "replace": false,
   "values": [
-    "huntersgates:regeneration_ring"
+    "huntersgates:regeneration_ring",
+    "huntersgates:dimensional_ring",
+    "huntersgates:voidstep_ring",
+    "huntersgates:suppression_bracelet",
+    "huntersgates:nullstrike_bracelet",
+    "huntersgates:kinetic_gauntlet",
+    "huntersgates:titan_gauntlet",
+    "huntersgates:windstep_ring",
+    "huntersgates:gale_strider_ring",
+    "huntersgates:miners_seal",
+    "huntersgates:deepforge_seal"
   ]
 }

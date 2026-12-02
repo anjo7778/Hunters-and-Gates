@@ -10,11 +10,12 @@ class CuriosContractTests(unittest.TestCase):
     def test_merge_safe_slots_and_exact_artifact_tags(self):
         entity=self.read("huntersgates/curios/entities/player_artifacts.json")
         self.assertEqual(entity,{"replace":False,"entities":["minecraft:player"],"slots":["ring","necklace","back"]})
+        catalog=self.read("huntersgates/equipment/catalog.json")
         for name,size,item in (("ring",2,"regeneration_ring"),("necklace",1,"guardian_pendant"),("back",1,"phantom_cloak")):
             self.assertEqual(self.read("huntersgates/curios/slots/"+name+".json"),{"replace":False,"size":size,"operation":"SET"})
             values=["huntersgates:"+item]+(["huntersgates:eternal_aegis","huntersgates:mana_heart"] if name=="necklace" else [])
+            values.extend(row["id"] for row in catalog["catalog_artifact_contract"]["items"] if row["slot"]==name)
             self.assertEqual(self.read("curios/tags/item/"+name+".json"),{"replace":False,"values":values})
-        catalog=self.read("huntersgates/equipment/catalog.json")
         entries={item["id"]:item for item in catalog["items"]}
         self.assertEqual(catalog["curios_contract"]["slots"],{"ring":2,"necklace":1,"back":1})
         self.assertTrue(catalog["curios_contract"]["hand_fallback"])

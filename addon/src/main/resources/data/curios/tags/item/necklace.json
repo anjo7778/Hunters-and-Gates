@@ -3,6 +3,18 @@
   "values": [
     "huntersgates:guardian_pendant",
     "huntersgates:eternal_aegis",
-    "huntersgates:mana_heart"
+    "huntersgates:mana_heart",
+    "huntersgates:spatial_compass",
+    "huntersgates:astral_compass",
+    "huntersgates:ember_ward",
+    "huntersgates:inferno_ward",
+    "huntersgates:tidal_pendant",
+    "huntersgates:abyss_diver_pendant",
+    "huntersgates:clarity_pendant",
+    "huntersgates:purifying_amulet",
+    "huntersgates:mercy_pendant",
+    "huntersgates:lifeweaver_pendant",
+    "huntersgates:frost_ward",
+    "huntersgates:winterheart_ward"
   ]
 }

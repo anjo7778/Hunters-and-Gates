@@ -200,9 +200,9 @@ class ReleaseTests(unittest.TestCase):
         ring="data/curios/tags/item/ring.json"
         necklace="data/curios/tags/item/necklace.json"
         release.inspect_jar(make_jar({
-            ring:b'{"replace":false,"values":["huntersgates:regeneration_ring"]}',
-            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant","huntersgates:eternal_aegis","huntersgates:mana_heart"]}',
-            "data/curios/tags/item/back.json":b'{"replace":false,"values":["huntersgates:phantom_cloak"]}'}),VERSION)
+            ring:b'{"replace":false,"values":["huntersgates:regeneration_ring","huntersgates:dimensional_ring","huntersgates:voidstep_ring","huntersgates:suppression_bracelet","huntersgates:nullstrike_bracelet","huntersgates:kinetic_gauntlet","huntersgates:titan_gauntlet","huntersgates:windstep_ring","huntersgates:gale_strider_ring","huntersgates:miners_seal","huntersgates:deepforge_seal"]}',
+            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant","huntersgates:eternal_aegis","huntersgates:mana_heart","huntersgates:spatial_compass","huntersgates:astral_compass","huntersgates:ember_ward","huntersgates:inferno_ward","huntersgates:tidal_pendant","huntersgates:abyss_diver_pendant","huntersgates:clarity_pendant","huntersgates:purifying_amulet","huntersgates:mercy_pendant","huntersgates:lifeweaver_pendant","huntersgates:frost_ward","huntersgates:winterheart_ward"]}',
+            "data/curios/tags/item/back.json":b'{"replace":false,"values":["huntersgates:phantom_cloak","huntersgates:feather_charm","huntersgates:skyfall_cloak"]}'}),VERSION)
         for data in (b'{"replace":true,"values":["huntersgates:phantom_cloak"]}',
                      b'{"replace":false,"values":["minecraft:elytra"]}'):
             with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):

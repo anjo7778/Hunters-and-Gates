@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "huntersgates:phantom_cloak"
+    "huntersgates:phantom_cloak",
+    "huntersgates:feather_charm",
+    "huntersgates:skyfall_cloak"
   ]
 }

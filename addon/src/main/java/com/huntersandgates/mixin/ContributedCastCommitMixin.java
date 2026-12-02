@@ -19,6 +19,14 @@ public abstract class ContributedCastCommitMixin {
     private static boolean hg$nativeScope(Entity actor,String name,Operation<Boolean> original){
         return NativeCastCommits.playerCast(actor,name,original);
     }
+    @WrapOperation(method="cast",at=@At(value="INVOKE",target="Lnet/solocraft/api/HunterMana;cost(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;IID)I"))
+    private static int hg$exactPercentCost(Entity actor,net.solocraft.api.AbilityCost band,int stage,int targetCount,double modifier,Operation<Integer> original){
+        return NativeCastCommits.playerManaCost(actor,original.call(actor,band,stage,targetCount,modifier));
+    }
+    @WrapOperation(method="cast",at=@At(value="INVOKE",target="Lnet/solocraft/api/HunterMana;cost(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;)I"),require=0)
+    private static int hg$exactPercentPrecheck(Entity actor,net.solocraft.api.AbilityCost band,Operation<Integer> original){
+        return NativeCastCommits.playerManaCost(actor,original.call(actor,band));
+    }
     @WrapOperation(method="cast",at=@At(value="INVOKE",target="Lnet/solocraft/api/HunterMana;spend(Lnet/minecraft/world/entity/Entity;I)Z"))
     private static boolean hg$observeSpend(Entity actor,int amount,Operation<Boolean> original,@Local AbilityExecutor.AbilityContext context){
         boolean paid=original.call(actor,amount);NativeCastCommits.playerSpent(context,amount,paid);return paid;

@@ -35,7 +35,7 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
         if(!eligible(e))return false;
         execution=e;var actor=(ServerPlayer)e.actor();
         if(!ColossusSessions.canAdmit(actor))return false;
-        initialCost=ColossusCombatController.cost(net.solocraft.api.HunterMana.maximum(actor),18);
+        initialCost=ColossusSkillRules.summonCost(net.solocraft.api.HunterMana.maximum(actor));
         if(initialCost<=0||net.solocraft.api.HunterMana.isFree(actor)||net.solocraft.api.HunterMana.current(actor)<initialCost)return false;
         planned=findPosition(e,actor);
         return planned!=null;

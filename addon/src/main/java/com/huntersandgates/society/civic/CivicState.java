@@ -22,6 +22,30 @@ public final class CivicState {
     public void bindHistoryPublisher(java.util.function.Consumer<News> observer) {
         historyPublisher = observer;
     }
+    private transient java.util.function.Consumer<HistoryFact> historyFactPublisher;
+    public enum HistoryFactKind { RAID_CLEAR, RESCUE, DISCOVERY, RANK_CHANGE, RETIREMENT, DEATH }
+    /** Public, committed civic fact; no names, strength, private power or System fields. */
+    public record HistoryFact(UUID source, UUID hunter, int country, long cycle,
+                              HistoryFactKind kind, long committedTotal) {
+        public HistoryFact {
+            Objects.requireNonNull(source); Objects.requireNonNull(hunter); Objects.requireNonNull(kind);
+            validCountry(country);
+            if (cycle < 0 || committedTotal < 0) invalid("Invalid historical fact");
+        }
+    }
+    public void bindHistoryFactPublisher(java.util.function.Consumer<HistoryFact> observer) {
+        historyFactPublisher = observer;
+    }
+    private void historyFact(UUID source, Registration person, int country, long cycle,
+                             HistoryFactKind kind, long total) {
+        if (historyFactPublisher == null || person.concealed() ||
+                person.status() == LicenseStatus.UNREGISTERED) return;
+        try {
+            historyFactPublisher.accept(new HistoryFact(source, person.id(), country, cycle, kind, total));
+        } catch (RuntimeException failure) {
+            com.mojang.logging.LogUtils.getLogger().error("World history fact observer failed; civic transaction retained", failure);
+        }
+    }
     public static final int MAX_PEOPLE = 16_384, MAX_EVENTS = 8192, MAX_CASES = 2048, MAX_NEWS = 512;
     public static final int MAX_BYTES = 64 * 1024 * 1024;
     private static final List<String> RANKS = List.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
@@ -236,13 +260,22 @@ public final class CivicState {
         people.put(id, next); changes++;
         if(existing.country()!=country||status!=LicenseStatus.ACTIVE)removeStaff(id);
         // Initial enrollment does not manufacture historical activities or deaths.
-        if (!existing.rank().equals(next.rank())) publish(derived(id, "evaluation", cycle), Topic.REASSESSMENT, id, country, cycle, "Registered rank " + next.rank(), true);
+        if (!existing.rank().equals(next.rank())) {
+            UUID source = derived(id, "evaluation", cycle);
+            if (publish(source, Topic.REASSESSMENT, id, country, cycle, "Registered rank " + next.rank(), true))
+                historyFact(source, next, country, cycle, HistoryFactKind.RANK_CHANGE, 0);
+        }
         if (existing.country() != country) publish(derived(id, "migration", cycle), Topic.MIGRATION, id, country, cycle, "Residence registered with this Association.", true);
-        if (existing.status() != status && status == LicenseStatus.RETIRED)
-            publish(derived(id, "retirement", cycle), Topic.RETIREMENT, id, country, cycle, "Retired from active Hunter duties.", true);
+        if (existing.status() != status && status == LicenseStatus.RETIRED) {
+            UUID source = derived(id, "retirement", cycle);
+            if (publish(source, Topic.RETIREMENT, id, country, cycle, "Retired from active Hunter duties.", true))
+                historyFact(source, next, country, cycle, HistoryFactKind.RETIREMENT, 0);
+        }
         if (existing.status() != status && status == LicenseStatus.DECEASED) {
             memorials.put(id, new Memorial(id, next.concealed() ? "Anonymous Hunter" : next.name(), country, cycle, next.rescues(), next.raids()));
-            publish(derived(id, "memorial", cycle), Topic.MEMORIAL, id, country, cycle, "Recorded deceased; achievements preserved.", true);
+            UUID source = derived(id, "memorial", cycle);
+            if (publish(source, Topic.MEMORIAL, id, country, cycle, "Recorded deceased; achievements preserved.", true))
+                historyFact(source, next, country, cycle, HistoryFactKind.DEATH, 0);
         }
         return next;
     }
@@ -401,6 +434,12 @@ public final class CivicState {
             appendNews(new News(event, topic, subject, country, cycle, current.concealed() ? "Anonymous Hunter" : current.name(),
                     switch (topic) { case RAID_SUCCESS -> "Completed a recorded raid."; case RAID_FAILURE -> "Reported an unsuccessful raid.";
                         case RESCUE -> "Completed a recorded rescue."; default -> "Disclosed a verified discovery."; }, current.concealed(), true));
+            switch (topic) {
+                case RAID_SUCCESS -> historyFact(event, next, country, cycle, HistoryFactKind.RAID_CLEAR, next.raids());
+                case RESCUE -> historyFact(event, next, country, cycle, HistoryFactKind.RESCUE, next.rescues());
+                case DISCOVERY -> historyFact(event, next, country, cycle, HistoryFactKind.DISCOVERY, next.discoveries());
+                default -> { /* Failed operations are reports, not successful achievements. */ }
+            }
         }
         changes++; return true;
     }

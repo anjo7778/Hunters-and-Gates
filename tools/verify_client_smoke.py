@@ -520,11 +520,14 @@ def verify_curios_artifacts(result):
         raise ValueError("Curios artifact proof requires the actual locked release.")
     for field,want in (("ring_slots",2),("necklace_slots",1),("ring_charges_after",5),
                        ("second_ring_charges_after",6),("pendant_charges_after",7),
-                       ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900)):
+                       ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900),
+                       ("aegis_cooldown_ticks",3600)):
         if type(proof.get(field)) is not int or proof[field]!=want:
             raise ValueError("Curios artifact incorrect finite inventory or cooldown: "+field)
     for field in ("native_slot_validation","authenticated_player_command","unequipped_denied",
-                  "equipped_copy_denied","hand_copy_denied","main_hand_preserved"):
+                  "equipped_copy_denied","hand_copy_denied","main_hand_preserved",
+                  "aegis_equipped_activation","aegis_token_rotated","aegis_stale_copy_denied",
+                  "aegis_duplicate_mint_denied","aegis_unequipped_denied","aegis_world_cooldown_denied"):
         if proof.get(field) is not True:
             raise ValueError("Curios artifact missing native behavior: "+field)
     if proof.get("actual_reconnect") is not False:

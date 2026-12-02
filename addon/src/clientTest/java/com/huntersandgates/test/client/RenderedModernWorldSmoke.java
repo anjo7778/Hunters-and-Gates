@@ -85,6 +85,7 @@ public final class RenderedModernWorldSmoke {
     private final Queue<Step> steps=new ArrayDeque<>();
     private final List<String> passed=new ArrayList<>();
     private final Map<String,Object> screenshots=new LinkedHashMap<>();
+    private Map<String,Object> captureDiagnostic=Map.of();
     private final Map<String,Object> journeyEvidence=new java.util.concurrent.ConcurrentHashMap<>();
     private final List<Map<String,Object>> memorySamples=new ArrayList<>();
     private long memorySampleAt;
@@ -186,7 +187,7 @@ public final class RenderedModernWorldSmoke {
         action("apply the native creation draft",()->{
             click("Use for this world");check(country().configDraft().equals(COUNTRIES)&&country().physicalCitiesDraft()&&country().resultStatus().equals("draft_applied"),"Creation draft did not apply");
         });
-        capture("creation",true);
+        capture("creation",true,this::appliedCreationReady);
         action("return from country editor",()->click("Done"));action("return to native world creation",()->click("Done"));
         action("create the real modern world",()->{creating=true;click(Component.translatable("selectWorld.create").getString());});
         waitFor("fresh world joined",this::joined);
@@ -450,16 +451,36 @@ public final class RenderedModernWorldSmoke {
     private void receipt(String name,Map<String,Object> values){
         check(journeyEvidence.putIfAbsent(name,Map.copyOf(values))==null,"Duplicate journey evidence receipt: "+name);
     }
+    private boolean appliedCreationReady(){
+        return mc.level==null&&worldFrames==0&&mc.screen instanceof CountryScreen s&&s.isCreationDraft()
+                &&s.physicalCitiesDraft()&&s.resultStatus().equals("draft_applied")&&s.configDraft().equals(COUNTRIES);
+    }
     private void rendered(RenderLevelStageEvent e){if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_ENTITIES)worldFrames++;}
     private void frame(RenderFrameEvent.Post e){
         frames++;if(finished||!watchdog.active()||captureName==null||(captureGui?frames:worldFrames)<captureAfter)return;
         if(captureReady==null||!captureReady.getAsBoolean()||captureGui&&mc.screen==null)return;
         try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
             Set<Integer> colors=new HashSet<>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
-            check(image.getWidth()>=960&&image.getHeight()>=540&&colors.size()>32,"Framebuffer lacks the expected real rendered detail");Files.createDirectories(output);String name=captureName;Path file=output.resolve(name+".png");image.writeToFile(file);
+            Files.createDirectories(output);String name=captureName;Path file=output.resolve(name+".png");
+            // Keep the original failing framebuffer; rejection must not discard its evidence.
+            image.writeToFile(file);
             Map<String,Object> record=new LinkedHashMap<>();record.put("filename",file.getFileName().toString());record.put("width",image.getWidth());record.put("height",image.getHeight());record.put("sampled_colors",colors.size());record.put("world_frame",worldFrames);record.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
             record.put("view",captureGui?mc.screen.getClass().getSimpleName():captureFacility?"unmodified generated facility":"native gameplay");if(captureFacility&&observed!=null)record.put("facility",observed.id());if(mc.screen instanceof CityTerminalScreen s){record.put("section",s.snapshot().section().name());record.put("message",s.snapshot().message());record.put("gold",s.snapshot().gold());}
-            screenshots.put(name,Map.copyOf(record));captureName=null;
+            if(name.equals("creation")&&mc.screen instanceof CountryScreen s){
+                record.put("screen","huntersgates_countries");record.put("page","CREATION");
+                record.put("creation",s.isCreationDraft());record.put("physical_cities",s.physicalCitiesDraft());record.put("result_status",s.resultStatus());
+                record.put("dashboard_contrast",CityFramebufferDetail.hasDashboardDetail(image));
+            }
+            captureDiagnostic=Map.copyOf(record);
+            LOG.info("Modern framebuffer {}: {}x{}, sampled colors={}",name,image.getWidth(),image.getHeight(),colors.size());
+            boolean creation=name.equals("creation");
+            check(!creation||captureGui&&appliedCreationReady(),"Creation capture is not the actual applied native country draft");
+            // The actual opaque creation dashboard uses a deliberately small palette.
+            // Generated scenes, terminals and native journeys keep their rich-scene guard.
+            check(image.getWidth()>=960&&image.getHeight()>=540
+                            &&(creation?CityFramebufferDetail.hasDashboardDetail(image):colors.size()>32),
+                    "Framebuffer lacks the expected real rendered detail: "+name+", "+image.getWidth()+"x"+image.getHeight()+", sampled colors="+colors.size());
+            screenshots.put(name,Map.copyOf(record));captureName=null;captureDiagnostic=Map.of();
         }catch(Throwable error){fail(error);}
     }
     private void tick(ClientTickEvent.Post e){
@@ -517,6 +538,7 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("memory",List.copyOf(memorySamples));
+        if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);

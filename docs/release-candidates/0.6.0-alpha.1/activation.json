@@ -2,10 +2,10 @@
   "schema": 1,
   "status": "inactive_draft_awaiting_exact_addon_release_and_final_acceptance",
   "version": "0.6.0-alpha.1",
-  "definition_base_commit": "e5af6e83639a168f9cc7299a0aeb35e7fe5e845d",
+  "definition_base_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
   "live_definition_unchanged": {
-    "manifest.json": "eb7124d6fd75c301f4154bf14de16648b0d7e5423681fcdb865c764fb92dda7a",
-    "pack.lock.json": "198df03bc52c1c1603e4ce24b0000f98d4c6a4972361e460ee8677829606c5ab"
+    "manifest.json": "1f86c574bba07152a9eda5b335d28fe4bedb067676292d1157db4716e63a2820",
+    "pack.lock.json": "e9b562231c2ea1a9f47cf3f4e244ad0ca9662441f5e71723b794c9691d383f14"
   },
   "template_first_party_pending_fields": [
     "first_party[0].size",
@@ -121,10 +121,10 @@
     "Final acceptance review before merging live activation pins"
   ],
   "integration_baseline": {
-    "source_commit": "e5af6e83639a168f9cc7299a0aeb35e7fe5e845d",
-    "active_version": "0.5.0-alpha.4",
+    "source_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+    "active_version": "0.5.0-alpha.5",
     "source_addon_version": "0.5.0-alpha.5",
     "combined_candidate_version": "0.6.0-alpha.1",
-    "reason": "Preserve the concurrently merged interface, monster society and Phase 5 tournament changes while completing Phase 4. The final source must pass their current acceptance gates too."
+    "reason": "Preserve the published and activated Phase 5 alpha.5 release, including its interface and monster-society changes, while completing Phase 4. The final combined source must pass their current acceptance gates too."
   }
 }

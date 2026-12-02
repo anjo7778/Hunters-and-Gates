@@ -1,13 +1,13 @@
 # Phase 4 activation draft: 0.6.0-alpha.1
 
 These files prepare the managed pack definition for review. They are inactive:
-the root `manifest.json` and `pack.lock.json` still select `0.5.0-alpha.4`.
+the root `manifest.json` and `pack.lock.json` still select `0.5.0-alpha.5`.
 The final Hunters & Gates release and its complete acceptance evidence are still
 required before activation. The integration baseline is current main
-`e5af6e83639a168f9cc7299a0aeb35e7fe5e845d`, including the merged interface,
+`0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`, including the merged interface,
 monster-society and Phase 5 tournament work. The combined candidate retains
-`0.6.0-alpha.1`, advancing main's unreleased `0.5.0-alpha.5` source version.
-The final Windows upgrade/rollback baseline is the published `0.5.0-alpha.4`.
+`0.6.0-alpha.1`, advancing main's published `0.5.0-alpha.5` source version.
+The final Windows upgrade/rollback baseline is the published `0.5.0-alpha.5`.
 
 ## Prepared files
 

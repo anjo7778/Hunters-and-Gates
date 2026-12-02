@@ -1,5 +1,6 @@
 """Negative controls for the modern-world evidence gate; fixtures are synthetic."""
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -9,9 +10,15 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_modern_smoke as modern
+from test_city_evidence import framebuffer_png
 from test_modern_costs import synthetic_runtime_cost
 
 SOURCE = "abc123" + "0" * 34
+
+
+def creation_context():
+    return {"view": "CountryScreen", "screen": "huntersgates_countries", "page": "CREATION",
+            "creation": True, "physical_cities": True, "result_status": "draft_applied", "world_frame": 0}
 
 
 def synthetic_report():
@@ -69,6 +76,8 @@ class ModernEvidenceTests(unittest.TestCase):
                        "view": "CityTerminalScreen"}
             if name in {kind.lower() for kind in modern.KINDS}:
                 capture.update(view="unmodified generated facility", facility="f/0/0/" + name + "/0")
+            elif name == "creation":
+                capture.update(creation_context())
             report["screenshots"][name] = capture
         with tempfile.TemporaryDirectory() as temporary, patch.object(
                 modern, "_capture", side_effect=lambda evidence, capture, name: capture):
@@ -89,6 +98,7 @@ class ModernEvidenceTests(unittest.TestCase):
         self.assertEqual(facts["native_vehicles"], 2)
         with tempfile.TemporaryDirectory() as temporary:
             report=synthetic_report();report["screenshots"]={name:{"filename":name+".png"} for name in modern.IMAGES}
+            report["screenshots"]["creation"].update(creation_context())
             evidence=Path(temporary);(evidence/"result.json").write_text(json.dumps(report),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"Missing regular evidence file"):
                 modern.verify(evidence,SOURCE,9)
@@ -156,6 +166,83 @@ class ModernEvidenceTests(unittest.TestCase):
             with self.subTest(change=change):
                 report = synthetic_report(); change(report)
                 with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
+
+
+class ModernCreationCaptureTests(unittest.TestCase):
+    """Exercise decoded synthetic pixels; these fixtures are never runtime proof."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dashboard, cls.colors = framebuffer_png(flat="distributed")
+        cls.blank, _ = framebuffer_png(blank=True)
+        cls.localized, _ = framebuffer_png(flat="localized")
+        cls.rich, cls.rich_colors = framebuffer_png()
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.evidence = Path(self.temp.name)
+
+    def image(self, data=None, colors=None, name="creation"):
+        data = self.dashboard if data is None else data
+        (self.evidence / (name + ".png")).write_bytes(data)
+        return {**creation_context(), "filename": name + ".png", "width": 640, "height": 360,
+                "sampled_colors": self.colors if colors is None else colors,
+                "sha256": hashlib.sha256(data).hexdigest()}
+
+    def test_applied_creation_uses_actual_distributed_pixels_in_its_limited_palette(self):
+        capture = self.image()
+        self.assertEqual(capture["sampled_colors"], 5)
+        self.assertEqual(modern._capture(self.evidence, capture, "creation"), capture)
+
+    def test_creation_context_cannot_be_missing_spoofed_or_typed_as_numeric_flags(self):
+        capture = self.image()
+        changes = (("view", "CityTerminalScreen"), ("screen", "mockup"), ("page", "OVERVIEW"),
+                   ("creation", False), ("creation", 1), ("physical_cities", False),
+                   ("physical_cities", 1), ("result_status", "loaded"),
+                   ("world_frame", 1), ("world_frame", False), ("world_frame", 0.0))
+        for key, value in changes:
+            with self.subTest(key=key, value=value):
+                altered = dict(capture); altered[key] = value
+                with self.assertRaisesRegex(ValueError, "Modern creation screenshot"):
+                    modern._capture(self.evidence, altered, "creation")
+        for key in creation_context():
+            with self.subTest(missing=key):
+                altered = dict(capture); altered.pop(key)
+                with self.assertRaisesRegex(ValueError, "Modern creation screenshot"):
+                    modern._capture(self.evidence, altered, "creation")
+
+    def test_declared_creation_context_does_not_rescue_blank_or_localized_pixels(self):
+        for data in (self.blank, self.localized):
+            with self.subTest(image_hash=hashlib.sha256(data).hexdigest()):
+                capture = self.image(data)
+                with self.assertRaisesRegex(ValueError, "distributed actual pixel contrast"):
+                    modern._capture(self.evidence, capture, "creation")
+
+    def test_dashboard_context_cannot_relax_world_terminal_or_native_moving_frames(self):
+        for name in ("parking", "property_offer", "international_train_leg1_boarded"):
+            with self.subTest(name=name):
+                capture = self.image(name=name)
+                capture["dashboard"] = True
+                with self.assertRaisesRegex(ValueError, "actual sampled colors"):
+                    modern._capture(self.evidence, capture, name)
+
+    def test_creation_keeps_exact_hash_dimensions_sample_count_and_file_path(self):
+        capture = self.image()
+        changes = (("sha256", "a" * 64, "hash"), ("width", 641, "decoded PNG"),
+                   ("height", 360.0, "decoded PNG"), ("sampled_colors", 33, "decoded PNG"),
+                   ("sampled_colors", True, "decoded PNG"), ("filename", "../creation.png", "path"))
+        for key, value, message in changes:
+            with self.subTest(key=key, value=value):
+                altered = dict(capture); altered[key] = value
+                with self.assertRaisesRegex(ValueError, message):
+                    modern._capture(self.evidence, altered, "creation")
+
+    def test_even_rich_pixels_do_not_replace_the_applied_creation_screen_context(self):
+        capture = self.image(self.rich, self.rich_colors)
+        capture["result_status"] = "draft_unapplied"
+        with self.assertRaisesRegex(ValueError, "Modern creation screenshot"):
+            modern._capture(self.evidence, capture, "creation")
 
 
 if __name__ == "__main__":

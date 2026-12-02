@@ -407,5 +407,13 @@
   "item.huntersgates.frost_ward_focus": "Frost Ward Focus",
   "item.huntersgates.winterheart_ward": "Winterheart Ward",
   "item.huntersgates.winterheart_ward_focus": "Winterheart Ward Focus",
-  "key.huntersgates.artifact.selected": "Activate Selected Artifact"
+  "key.huntersgates.artifact.selected": "Activate Selected Artifact",
+  "item.huntersgates.nightglass_charm": "Nightglass Charm",
+  "item.huntersgates.nightglass_charm_focus": "Nightglass Charm Focus",
+  "item.huntersgates.eclipse_lens": "Eclipse Lens",
+  "item.huntersgates.eclipse_lens_focus": "Eclipse Lens Focus",
+  "item.huntersgates.bastion_ring": "Bastion Ring",
+  "item.huntersgates.bastion_ring_focus": "Bastion Ring Focus",
+  "item.huntersgates.citadel_ring": "Citadel Ring",
+  "item.huntersgates.citadel_ring_focus": "Citadel Ring Focus"
 }

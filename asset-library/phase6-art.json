@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "e024cf8e985d09d9d82e681d43ee5cbe316bd95b23569ee07546d09f1dd887bb",
+      "sha256": "d11fed7c9a471abc975f583dd67900175639c05cec9c433b2a8e65d6ebd382cf",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -3595,6 +3595,54 @@
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/winterheart_ward_focus.json",
       "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nightglass_charm.json",
+      "sha256": "1bbfcbd2c8b0bcdc94e28152264d6a27b1be04619d9a88c531179b8a091fc5d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nightglass_charm_focus.json",
+      "sha256": "1bbfcbd2c8b0bcdc94e28152264d6a27b1be04619d9a88c531179b8a091fc5d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/eclipse_lens.json",
+      "sha256": "721f9604ceaa676676422e4fed0a1b59da771f474566b26ed1124ae9b0c67e27",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/eclipse_lens_focus.json",
+      "sha256": "721f9604ceaa676676422e4fed0a1b59da771f474566b26ed1124ae9b0c67e27",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bastion_ring.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bastion_ring_focus.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/citadel_ring.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/citadel_ring_focus.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
       "provenance": "First-party definition referencing existing Minecraft textures.",
       "purpose": "Finite-charge artifact or native preparation focus model"
     }

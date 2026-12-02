@@ -25,7 +25,7 @@ public final class CatalogArtifactGameTests {
     private static CatalogArtifactContent.Definition artifact(String id){return CatalogArtifactContent.find(id).orElseThrow();}
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=120)
     public static void allCatalogArtifactsHaveRegisteredItemsExclusiveRecipesAndFiniteCharges(GameTestHelper helper)throws Exception{
-        helper.assertTrue(CatalogArtifactContent.all().size()==24,"All actual accessory types");
+        helper.assertTrue(CatalogArtifactContent.all().size()==28,"All actual accessory types");
         var manager=helper.getLevel().getRecipeManager();
         for(var d:CatalogArtifactContent.all()){
             var stack=new ItemStack(d.item());var p=EquipmentMarketValue.profile(stack).orElseThrow();
@@ -98,6 +98,28 @@ public final class CatalogArtifactGameTests {
             other.player.setItemInHand(hand,new ItemStack(thaw.item()));thaw.item().use(helper.getLevel(),other.player,hand);
             helper.assertTrue(other.player.getTicksFrozen()==0&&thaw.remaining(other.player.getMainHandItem())==thaw.charges()-1,
                 "Actual frozen tick state changes");
+            var sight=artifact("nightglass_charm");
+            player.removeEffect(MobEffects.NIGHT_VISION);
+            player.setItemInHand(hand,new ItemStack(sight.item()));
+            sight.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION)
+                &&sight.remaining(player.getMainHandItem())==sight.charges()-1,
+                "Real paid native night vision");
+            var citadel=artifact("citadel_ring");
+            other.player.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+            other.player.setItemInHand(hand,new ItemStack(citadel.item()));
+            citadel.item().use(helper.getLevel(),other.player,hand);
+            helper.assertTrue(other.player.hasEffect(MobEffects.DAMAGE_RESISTANCE)
+                &&other.player.getEffect(MobEffects.DAMAGE_RESISTANCE).getAmplifier()==1
+                &&citadel.remaining(other.player.getMainHandItem())==citadel.charges()-1,
+                "Real paid native Resistance II");
+            other.player.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+            var bastion=artifact("bastion_ring");
+            other.player.setItemInHand(off,new ItemStack(bastion.item()));
+            bastion.item().use(helper.getLevel(),other.player,off);
+            helper.assertTrue(!other.player.hasEffect(MobEffects.DAMAGE_RESISTANCE)
+                &&bastion.remaining(other.player.getOffhandItem())==bastion.charges(),
+                "A different grade of defense artifact cannot bypass the family deadline");
             civilian.player.setItemInHand(hand,new ItemStack(wind.item()));wind.item().use(helper.getLevel(),civilian.player,hand);
             helper.assertTrue(!civilian.player.hasEffect(MobEffects.MOVEMENT_SPEED)&&wind.remaining(civilian.player.getMainHandItem())==wind.charges(),
                 "Unawakened actor cannot spend or benefit");

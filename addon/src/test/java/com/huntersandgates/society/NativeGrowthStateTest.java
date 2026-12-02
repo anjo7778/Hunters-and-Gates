@@ -125,6 +125,21 @@ final class NativeGrowthStateTest {
         assertEquals(1_101, resumed.reassess(Long.MAX_VALUE).sequence());
     }
 
+    @Test void lowProfileRoutineAssessmentDefersOnlyThePublicRankForBoundedTime() {
+        var stronger = state(new NpcGrowthProfile(E, SS, SS, X, D, 0));
+        assertSame(stronger, stronger.routineReassess(17,true));
+        assertSame(stronger, stronger.routineReassess(37,true));
+        assertEquals(D,stronger.growth().registeredRank());
+        assertEquals(SS,stronger.growth().currentRank());
+        assertEquals(stronger.projectedAwakeningPower(),stronger.routineReassess(38,true).projectedAwakeningPower());
+        assertEquals(SS,stronger.routineReassess(38,true).growth().registeredRank());
+        assertEquals(SS,stronger.routineReassess(17,false).growth().registeredRank());
+        assertEquals(SS,stronger.reassess(17).growth().registeredRank());
+        assertSame(stronger,stronger.routineReassess(9,true));
+        assertThrows(IllegalArgumentException.class,()->stronger.routineReassess(-1,true));
+        assertEquals(17,state(NpcGrowthProfile.awaken(E,D,X)).routineReassess(17,true).lastEvaluationCycle());
+    }
+
     @Test void absolutePotentialAndHumanMaximumCannotBeExceeded() {
         var atCap = state(NpcGrowthProfile.awaken(C, C, C));
         for (int i = 1; i <= 100; i++) atCap = atCap.observe(i, i, i, 9, true);

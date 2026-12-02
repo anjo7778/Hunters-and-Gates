@@ -291,3 +291,34 @@ branch remain unchanged.
   gameplay remain pending: the local runner's git fetch cannot resolve
   github.com, and no previous-head Actions runs were reported. No active pack
   or Phase 4 changes. Eternal Slumber and mana measurement remain separate work.
+
+## Tenth development batch: local mana perception and low-profile rankers
+
+- Adds /huntersense as the first usable deliberate sensory control for natively
+  awakened characters. Native perception sets a saturating 8–24-block range;
+  checks at most 32 nearby loaded candidates and reports at most eight readable
+  visible signals with a five-second native game-time cooldown. No forced
+  chunk loading, through-wall vision, glowing, exact NPC levels, identities,
+  power families, hidden potential, numerical strength or System data. Reports
+  coarse faint/distinct/strong signals for authoritative native Society bodies,
+  indeterminate other awakened players, and known classified magical beasts.
+  This is an initial command surface, not the final keybind or full monster roster.
+- Reuses private current/registered growth fields for rare low-profile original
+  independent NPCs: a stable one-in-sixteen subset of already eligible low-
+  ambition/high-discipline personalities can defer routine reassessment when
+  their actual rank has advanced. Canonical characters, guild members, native
+  staff and explicit affiliation overrides are excluded. Deferral is capped at
+  28 native society cycles from the last assessment; ordinary seven-cycle and
+  explicit reassessment behavior remains unchanged. Basic aura sensing reads
+  the suppressed registered band during the deferral. This is a first false-
+  ranker-style approximation, not a complete active mana-suppression ability or
+  a fake rank certificate. It never lowers actual combat strength, rolls a new
+  potential or changes the public-disclosure setting. Existing stored growth
+  checkpoints require no migration. Pure and native GameTests added; not run here.
+- Gate scanner remains E–S with overrange indication. Era-dependent advanced
+  calibration and dedicated human evaluation instrument remain pending; do not
+  derive an era from elapsed time without the original-world owner. The previous
+  medical head now has a reported queued GitHub Actions run (46950250481), but
+  no verified compile/gameplay result. Updating this branch may supersede that
+  workflow under its existing concurrency policy. No release, merge, food or
+  Phase 4 modification.

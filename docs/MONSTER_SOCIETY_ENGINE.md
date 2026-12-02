@@ -183,3 +183,44 @@ monster abilities or a completed M3. The next work should address true
 individual AI, multiple generations and elite succession, persistent
 faction decisions/operations, and physical/offscreen integration. Do not
 publish or change the pack pin before the required native and rendered tests.
+
+## Revision 4 — exceptional succession and intra-faction logistics
+
+Revision 3's branch and PR native/rendered verification and compatibility
+passed on e38bd771. The new domain model retains a dead exceptional individual's
+identity and can promote a different existing guard after at least 21 days.
+It still requires the ordinary stage, age, guards, supplies, weekly rare draw
+and actual promotion cost. A living elite cannot be replaced; a fallen one
+cannot be resurrected. The provisional storage policy retains at most four
+lifetime exceptional generations per colony (one active at most); at this cap
+new promotions stop, rather than discard history or reroll an identity. This
+is a bounded prototype restriction, not the final long-lived civilization
+policy. Exceptional traits remain abstract combat values.
+
+On the existing weekly contact pass, living adjacent colonies of the same
+faction can share compatible resources. A donor retains a reserve of three
+units per member; the recipient must have less than two units per member.
+The transfer is limited by the donor's surplus, recipient need/storage and
+12 units per pair. Debit and credit occur in the same deterministic work step.
+Independent same-species colonies do not receive these transfers. This adds
+real intra-faction cooperation to the abstract model, not physical cargo,
+long-distance logistics, diplomatic alliances or individual AI.
+
+The inner format is now schema 4, the outer Minecraft envelope remains 1.
+Schemas 1–3 remain readable, with any schema-3 elite becoming the first
+preserved generation. The codec validates count, identities, species, age,
+death order, succession delay, and at most one living final guard. The byte
+limit rises to 768,000 to accommodate bounded multi-generation records.
+The owner status command lists the local history. No terrain modification,
+entity materialization, new dependency, loot or external world event is added.
+
+Local OpenJDK 21 compiled the exact domain source and standalone assertions;
+all six scenario groups passed. New cases cover delayed succession from
+schema 3, distinct identities, conserved guard populations, retained history,
+invalid chronology, generation cap, bounded donor/recipient conservation,
+unrelated colony exclusion and deterministic resume. The native GameTest
+suite includes a schema-4 two-generation NBT fixture and updated natural
+emergence round-trip. New native/command integration awaits exact-source
+CI. No release or installed pack change. Continue with individual behavior,
+long-range persistent faction operations and verified physical integration;
+do not describe M3–M10 as complete.

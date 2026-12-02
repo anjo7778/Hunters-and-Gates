@@ -6,8 +6,8 @@ import java.util.*;
 
 /** First-party abstract ecology. No entity, item, raid, terrain or chunk ownership. */
 public final class MonsterSocietyState {
-    public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 256_000;
-    private static final int SCHEMA = 3, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 768_000;
+    private static final int SCHEMA = 4, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -65,7 +65,7 @@ public final class MonsterSocietyState {
                     losses == Long.MAX_VALUE ? losses : losses + lost, day, rival);
         }
     }
-    /** Exceptional individuals occupy a real guard slot. One historical record per colony in this schema. */
+    /** Exceptional individuals occupy a real guard slot. Bounded historical records per colony in this schema. */
     public enum EliteTrait {
         BROOD_SENTINEL(7), TRIBE_CHAMPION(6), WAR_CAPTAIN(7), DEATH_WARDEN(7),
         ANCIENT_GUARDIAN(8), ADAPTIVE_MUTANT(7), ABYSSAL_VANGUARD(8), APEX_PREDATOR(6);
@@ -85,7 +85,7 @@ public final class MonsterSocietyState {
     public record Castes(int scouts, int defenders, int strikers, int exceptional) {
         public int total() { return scouts + defenders + strikers + exceptional; }
     }
-    public static final int ELITE_COST = 24, ELITE_MIN_AGE = 28;
+    public static final int ELITE_COST = 24, ELITE_MIN_AGE = 28, ELITE_SUCCESSION_DELAY = 21, MAX_ELITE_GENERATIONS = 4;
     public static EliteTrait eliteTrait(Species species) {
         return switch (species) {
             case INSECTOID -> EliteTrait.BROOD_SENTINEL; case GOBLIN -> EliteTrait.TRIBE_CHAMPION;
@@ -103,6 +103,7 @@ public final class MonsterSocietyState {
     private final NavigableMap<Region, Colony> colonies = new TreeMap<>();
     private final NavigableMap<Region, Strategy> strategies = new TreeMap<>();
     private final NavigableMap<Region, Elite> elites = new TreeMap<>();
+    private final NavigableMap<Region, List<Elite>> predecessors = new TreeMap<>();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
@@ -114,6 +115,11 @@ public final class MonsterSocietyState {
     public List<Colony> colonies() { return List.copyOf(colonies.values()); }
     public Optional<Strategy> strategy(Region region) { return Optional.ofNullable(strategies.get(region)); }
     public Optional<Elite> elite(Region region) { return Optional.ofNullable(elites.get(region)); }
+    public List<Elite> eliteHistory(Region region) {
+        var result = new ArrayList<>(predecessors.getOrDefault(region, List.of()));
+        Elite latest = elites.get(region); if (latest != null) result.add(latest);
+        return List.copyOf(result);
+    }
     public long livingElites() { return elites.values().stream().filter(Elite::alive).count(); }
     public Castes castes(Region region) {
         Colony c = Objects.requireNonNull(colonies.get(region), "Unknown colony");
@@ -147,12 +153,19 @@ public final class MonsterSocietyState {
     }
     private void considerElite(Region region, long day) {
         Colony c = colonies.get(region);
-        if (elites.containsKey(region) || c.extinct() || c.stage() < 3 || day - c.founded < ELITE_MIN_AGE
+        Elite prior = elites.get(region);
+        if (prior != null && (prior.alive() || day - prior.fallen < ELITE_SUCCESSION_DELAY
+                || predecessors.getOrDefault(region, List.of()).size() + 1 >= MAX_ELITE_GENERATIONS)) return;
+        if (c.extinct() || c.stage() < 3 || day - c.founded < ELITE_MIN_AGE
                 || day % 7 != 0 || c.guards < 4 || c.stock < c.population() * 2 + ELITE_COST) return;
         // A seeded rare opportunity, only after actual development and sufficient reserves.
         if (Math.floorMod(Long.hashCode(seed ^ c.id.getMostSignificantBits() ^ (day * 0x9E3779B97F4A7C15L)), 12) != 0) return;
         colonies.put(region, new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
                 c.workers, c.guards, c.young, c.stock - ELITE_COST, c.habitat, c.development));
+        if (prior != null) {
+            var history = new ArrayList<>(predecessors.getOrDefault(region, List.of()));
+            history.add(prior); predecessors.put(region, List.copyOf(history));
+        }
         elites.put(region, new Elite(eliteId(c, day), eliteTrait(c.species), day, -1));
     }
     private void loseElite(Region region, long day) {
@@ -269,9 +282,13 @@ public final class MonsterSocietyState {
             catch (IllegalArgumentException outside) { continue; }
             Colony other = colonies.get(otherRegion);
             current = colonies.get(region);
-            if (other == null || other.extinct() || other.founded >= day || other.lastDay != day
-                    || current.species == other.species) continue;
+            if (other == null || other.extinct() || other.founded >= day || other.lastDay != day) continue;
             Strategy a = strategies.get(region), b = strategies.get(otherRegion);
+            if (a.faction.equals(b.faction)) {
+                shareSupplies(current, other);
+                continue;
+            }
+            if (current.species == other.species) continue;
             boolean hostile = inherentlyHostile(current.species, other.species);
             boolean scarcity = current.stock < current.population() * 2 || other.stock < other.population() * 2;
             if (!hostile && !scarcity) continue;
@@ -291,6 +308,23 @@ public final class MonsterSocietyState {
             strategies.put(region, a.contact(b.faction, day, lossA));
             strategies.put(otherRegion, b.contact(a.faction, day, lossB));
         }
+    }
+    /** One weekly contact can transfer surplus, never create it; no transfer from a starving ally. */
+    private void shareSupplies(Colony a, Colony b) {
+        if (a.species != b.species) throw new IllegalStateException("Inconsistent allied species");
+        int surplusA = Math.max(0, a.stock - 3 * a.population());
+        int surplusB = Math.max(0, b.stock - 3 * b.population());
+        int needA = Math.max(0, 2 * a.population() - a.stock);
+        int needB = Math.max(0, 2 * b.population() - b.stock);
+        int aToB = Math.min(12, Math.min(surplusA, Math.min(needB, b.species.stockCapacity() - b.stock)));
+        int bToA = Math.min(12, Math.min(surplusB, Math.min(needA, a.species.stockCapacity() - a.stock)));
+        if (aToB == 0 && bToA == 0) return;
+        colonies.put(a.region, withStock(a, a.stock - aToB + bToA));
+        colonies.put(b.region, withStock(b, b.stock + aToB - bToA));
+    }
+    private static Colony withStock(Colony c, int stock) {
+        return new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
+                c.workers, c.guards, c.young, stock, c.habitat, c.development);
     }
     private static boolean inherentlyHostile(Species a, Species b) {
         return a == Species.FUNGAL || b == Species.FUNGAL || a == Species.UNDEAD || b == Species.UNDEAD;
@@ -339,9 +373,9 @@ public final class MonsterSocietyState {
                     out.writeLong(memory.losses); out.writeLong(memory.lastContactDay);
                     out.writeBoolean(memory.lastRival != null);
                     if (memory.lastRival != null) writeUuid(out, memory.lastRival);
-                    Elite elite = elites.get(c.region);
-                    out.writeBoolean(elite != null);
-                    if (elite != null) {
+                    List<Elite> history = eliteHistory(c.region);
+                    out.writeByte(history.size());
+                    for (Elite elite : history) {
                         writeUuid(out, elite.id); out.writeUTF(elite.trait.name());
                         out.writeLong(elite.emerged); out.writeLong(elite.fallen);
                     }
@@ -382,16 +416,23 @@ public final class MonsterSocietyState {
                     throw new IllegalArgumentException("Invalid border contact day");
                 state.strategies.put(region, memory);
                 if (schema >= 3) {
-                    int eliteMarker = in.readUnsignedByte();
-                    if (eliteMarker > 1) throw new IllegalArgumentException("Invalid elite marker");
-                    if (eliteMarker == 1) {
+                    int eliteCount = in.readUnsignedByte();
+                    if (eliteCount > (schema == 3 ? 1 : MAX_ELITE_GENERATIONS)) throw new IllegalArgumentException("Invalid elite count");
+                    List<Elite> history = new ArrayList<>(eliteCount);
+                    Elite prior = null;
+                    for (int index = 0; index < eliteCount; index++) {
                         Elite elite = new Elite(readUuid(in), EliteTrait.valueOf(in.readUTF()), in.readLong(), in.readLong());
                         if (elite.trait != eliteTrait(s) || !elite.id.equals(eliteId(c, elite.emerged))
                                 || elite.emerged < c.founded || elite.emerged - c.founded < ELITE_MIN_AGE
                                 || elite.emerged % 7 != 0 || elite.emerged > c.lastDay || elite.fallen > c.lastDay
-                                || c.stage() < 3 || (elite.alive() && c.guards == 0))
+                                || c.stage() < 3 || (elite.alive() && (c.guards == 0 || index + 1 != eliteCount))
+                                || (prior != null && (prior.alive() || elite.emerged - prior.fallen < ELITE_SUCCESSION_DELAY)))
                             throw new IllegalArgumentException("Invalid elite ownership or chronology");
-                        state.elites.put(region, elite);
+                        history.add(elite); prior = elite;
+                    }
+                    if (!history.isEmpty()) {
+                        state.elites.put(region, history.getLast());
+                        if (history.size() > 1) state.predecessors.put(region, List.copyOf(history.subList(0, history.size() - 1)));
                     }
                 }
             }

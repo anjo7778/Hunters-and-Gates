@@ -48,11 +48,53 @@ public final class MonsterSocietyGameTests {
         var registries = helper.getLevel().registryAccess();
         var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(), registries);
         var restored = MonsterSocietySavedData.load(encoded, registries);
-        helper.assertTrue(restored.healthy(0), "Schema 3 native NBT is admitted");
+        helper.assertTrue(restored.healthy(0), "Current native NBT schema is admitted");
         helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Exceptional identities and assignments survive native save/load");
         for (var colony : restored.state().colonies()) {
             helper.assertTrue(restored.state().castes(colony.region()).total() == colony.guards(), "Specialized guards are not an extra population");
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyPreservesChampionGenerations(GameTestHelper helper) {
+        // Explicit schema-4 fixture with two generations, one fallen and one alive.
+        var seed = 77L;
+        var region = new Region(0, 0);
+        var initial = new MonsterSocietyState(seed, 0);
+        var colony = initial.found(region, Species.UNDEAD, 0);
+        byte[] fixture;
+        try {
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(4); out.writeLong(seed); out.writeLong(63); out.writeBoolean(false); out.writeInt(1);
+                out.writeInt(0); out.writeInt(0); out.writeUTF(colony.species().name());
+                out.writeLong(colony.id().getMostSignificantBits()); out.writeLong(colony.id().getLeastSignificantBits());
+                out.writeLong(0); out.writeLong(63); out.writeInt(1); out.writeInt(16); out.writeInt(5); out.writeInt(0);
+                out.writeInt(120); out.writeInt(512); out.writeInt(120);
+                out.writeLong(colony.id().getMostSignificantBits()); out.writeLong(colony.id().getLeastSignificantBits());
+                out.writeInt(0); out.writeLong(0); out.writeLong(0); out.writeLong(-1); out.writeBoolean(false);
+                out.writeByte(2);
+                for (long day : new long[] {28, 56}) {
+                    var id = java.util.UUID.nameUUIDFromBytes(("hg-elite-1:" + colony.id() + ":" + day).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+                    out.writeUTF(MonsterSocietyState.EliteTrait.DEATH_WARDEN.name());
+                    out.writeLong(day); out.writeLong(day == 28 ? 35 : -1);
+                }
+            }
+            fixture = bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+        var state = MonsterSocietyState.decode(fixture);
+        var registries = helper.getLevel().registryAccess();
+        var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(), registries);
+        var restored = MonsterSocietySavedData.load(encoded, registries);
+        helper.assertTrue(restored.healthy(seed), "Schema 4 archive survives native NBT");
+        var history = restored.state().eliteHistory(region);
+        helper.assertTrue(history.equals(state.eliteHistory(region)) && history.size() == 2
+                && !history.getFirst().alive() && history.getLast().alive(), "No lost predecessor or resurrection");
+        helper.assertTrue(restored.state().castes(region).exceptional() == 1
+                && restored.state().summary().population() == 22, "Only the living champion occupies an existing guard slot");
+        helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Archive round-trip preserves the exact state");
         helper.succeed();
     }
 

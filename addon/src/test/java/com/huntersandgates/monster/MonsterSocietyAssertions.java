@@ -53,7 +53,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 4;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 5;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -190,8 +190,103 @@ public final class MonsterSocietyAssertions {
             return bytes.toByteArray();
         } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
     }
+    public static void successionAndAlliedLogistics() {
+        var west = new Region(0, 0); var east = new Region(1, 0);
+        var allied = MonsterSocietyState.decode(logisticsFixture(true));
+        var independent = MonsterSocietyState.decode(logisticsFixture(false));
+        allied = run(allied, 7, 1, true);
+        independent = run(independent, 7, 32, false);
+        int transfer = allied.colony(east).orElseThrow().stock() - independent.colony(east).orElseThrow().stock();
+        check(transfer == 12, "Allied surplus shipment is limited to 12 units");
+        check(independent.colony(west).orElseThrow().stock() - allied.colony(west).orElseThrow().stock() == transfer, "Aid debits the actual donor");
+        check(allied.summary().population() == independent.summary().population(), "Aid cannot create monsters");
+        check(allied.strategy(east).orElseThrow().contacts() == 0, "Friendly transfers are not combat");
+        var fast = run(MonsterSocietyState.decode(logisticsFixture(true)), 7, 32, false);
+        check(Arrays.equals(allied.encode(), fast.encode()), "Aid cannot replay across budget partitions");
+        MonsterSocietyState successor = null;
+        for (int seed = 0; seed < 128 && successor == null; seed++) {
+            var candidate = MonsterSocietyState.decode(successionFixture(seed, 56));
+            var prior = candidate.elite(west).orElseThrow();
+            check(!prior.alive() && candidate.eliteHistory(west).size() == 1, "Schema 3 dead predecessor migrates");
+            candidate = run(candidate, 76, 7, true);
+            check(candidate.eliteHistory(west).equals(java.util.List.of(prior)), "No promotion before 21-day succession delay");
+            candidate = run(candidate, 77, 1, true);
+            if (candidate.livingElites() == 1) {
+                var history = candidate.eliteHistory(west);
+                check(history.size() == 2 && history.getFirst().equals(prior), "Predecessor remains in the archive");
+                check(!history.getLast().id().equals(prior.id()) && history.getLast().emerged() == 77, "Successor is a new identity");
+                check(candidate.castes(west).exceptional() == 1 && candidate.colony(west).orElseThrow().population() == 22, "One existing guard promoted");
+                check(Arrays.equals(candidate.encode(), MonsterSocietyState.decode(candidate.encode()).encode()), "History round-trip");
+                byte[] invalid = candidate.encode(); invalid[invalid.length - 9] = 70;
+                byte[] corrupt = invalid; rejects(() -> MonsterSocietyState.decode(corrupt));
+                successor = candidate;
+            }
+        }
+        check(successor != null, "A surviving colony can replace its fallen champion");
+        var capped = MonsterSocietyState.decode(fullHistoryFixture());
+        var history = capped.eliteHistory(west);
+        check(history.size() == MAX_ELITE_GENERATIONS && capped.livingElites() == 0, "Bounded historical record");
+        capped = run(capped, 140, 1, true);
+        check(capped.eliteHistory(west).equals(history), "At the history cap, no further promotion or discarded identity");
+
+    }
+    private static void writeFixtureColony(java.io.DataOutputStream out, Colony c, long lastDay, int workers, int guards, int stock, int habitat, java.util.UUID faction) throws java.io.IOException {
+        out.writeInt(c.region().x()); out.writeInt(c.region().z()); out.writeUTF(c.species().name());
+        out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
+        out.writeLong(0); out.writeLong(lastDay); out.writeInt(1); out.writeInt(workers); out.writeInt(guards); out.writeInt(0);
+        out.writeInt(stock); out.writeInt(habitat); out.writeInt(120);
+        out.writeLong(faction.getMostSignificantBits()); out.writeLong(faction.getLeastSignificantBits());
+        out.writeInt(0); out.writeLong(0); out.writeLong(0); out.writeLong(-1); out.writeBoolean(false);
+    }
+    private static byte[] logisticsFixture(boolean allied) {
+        try {
+            var state = new MonsterSocietyState(77, 0);
+            var a = state.found(new Region(0,0), Species.UNDEAD, 0);
+            var b = state.found(new Region(1,0), Species.UNDEAD, 0);
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(3); out.writeLong(77); out.writeLong(6); out.writeBoolean(false); out.writeInt(2);
+                writeFixtureColony(out,a,6,16,5,120,512,a.id()); out.writeBoolean(false);
+                writeFixtureColony(out,b,6,0,8,12,0,allied ? a.id() : b.id()); out.writeBoolean(false);
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
+    private static byte[] successionFixture(long seed, long fallen) {
+        try {
+            var state = new MonsterSocietyState(seed, 0);
+            var c = state.found(new Region(0,0), Species.UNDEAD, 0);
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(3); out.writeLong(seed); out.writeLong(62); out.writeBoolean(false); out.writeInt(1);
+                writeFixtureColony(out,c,62,16,5,120,512,c.id()); out.writeBoolean(true);
+                var id = java.util.UUID.nameUUIDFromBytes(("hg-elite-1:" + c.id() + ":56").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+                out.writeUTF(EliteTrait.DEATH_WARDEN.name()); out.writeLong(56); out.writeLong(fallen);
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
+    private static byte[] fullHistoryFixture() {
+        try {
+            var state = new MonsterSocietyState(77, 0);
+            var c = state.found(new Region(0,0), Species.UNDEAD, 0);
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(4); out.writeLong(77); out.writeLong(111); out.writeBoolean(false); out.writeInt(1);
+                writeFixtureColony(out,c,111,16,5,120,512,c.id()); out.writeByte(MAX_ELITE_GENERATIONS);
+                for (int i = 0; i < MAX_ELITE_GENERATIONS; i++) {
+                    long day = 28 + 21L * i;
+                    var id = java.util.UUID.nameUUIDFromBytes(("hg-elite-1:" + c.id() + ":" + day).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+                    out.writeUTF(EliteTrait.DEATH_WARDEN.name()); out.writeLong(day); out.writeLong(day);
+                }
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
     public static void main(String[] args) {
-        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes();
-        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death and castes");
+        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics();
+        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession and allied logistics");
     }
 }

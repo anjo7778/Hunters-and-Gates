@@ -68,7 +68,10 @@ public final class MonsterSocietyServer {
                 var memory = state.strategy(c.region()).orElseThrow();
                 var roles = state.castes(c.region());
                 source.sendSuccess(() -> Component.literal("Guard assignments: scouts=" + roles.scouts() + " defenders=" + roles.defenders() + " strikers=" + roles.strikers() + " exceptional=" + roles.exceptional()), false);
-                state.elite(c.region()).ifPresent(elite -> source.sendSuccess(() -> Component.literal("Exceptional " + elite.trait() + " identity=" + elite.id() + " emerged day=" + elite.emerged() + (elite.alive() ? " (alive)" : " fallen day=" + elite.fallen())), false));
+                var history = state.eliteHistory(c.region());
+                if (!history.isEmpty()) source.sendSuccess(() -> Component.literal("Exceptional generations=" + history.size() + "/" + MonsterSocietyState.MAX_ELITE_GENERATIONS), false);
+                for (var elite : history)
+                    source.sendSuccess(() -> Component.literal("Exceptional " + elite.trait() + " identity=" + elite.id() + " emerged day=" + elite.emerged() + (elite.alive() ? " (alive)" : " fallen day=" + elite.fallen())), false);
                 source.sendSuccess(() -> Component.literal(c.species() + " " + c.region() + ": leader=" + c.leaders() + " workers=" + c.workers() + " guards=" + c.guards() + " young=" + c.young() + " " + MonsterSocietyState.resource(c.species()) + "=" + c.stock() + " habitat stock=" + c.habitat() + " development stage=" + c.stage()), false);
                 source.sendSuccess(() -> Component.literal("Abstract habitat=" + state.habitat(c.region()) + " suitability=" + state.suitability(c.region(), c.species()) + "% faction=" + memory.faction() + " alert=" + memory.alert() + " border contacts=" + memory.contacts() + " guard losses=" + memory.losses() + (memory.lastRival() == null ? "" : " last rival=" + memory.lastRival() + " day=" + memory.lastContactDay())), false);
             });

@@ -43,6 +43,8 @@ final class CuriosArtifactClientProbe {
         String version=ModList.get().getModContainerById("curios").orElseThrow().getModInfo().getVersion().toString();
         check(version.equals("9.5.1+1.21.1"),"Exact locked Curios loaded: "+version);
         var hand=player.getMainHandItem().copy();var off=player.getOffhandItem().copy();float health=player.getHealth();
+        var nativeState=player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+        double originalMana=nativeState.MP;
         Slots rings=null,necklace=null,back=null;boolean wrote=false;
         try{
             rings=slots(player,"ring");necklace=slots(player,"necklace");back=slots(player,"back");
@@ -151,7 +153,40 @@ final class CuriosArtifactClientProbe {
             cloak.getItem().use(player.level(),player,InteractionHand.OFF_HAND);
             check(!player.hasEffect(MobEffects.INVISIBILITY)&&PhantomCloakItem.remaining(player.getOffhandItem())==4
                 &&PhantomCloakItem.remaining(back.items().getStackInSlot(0))==3,"Held copy cannot bypass equipped cloak cooldown");
+            // Real native MP and the same equipped necklace inventory. No
+            // class assignment, synthetic mana pool or free charge injection.
+            necklace.items().setStackInSlot(0,ItemStack.EMPTY);
+            var heart=new ItemStack(ArtifactContent.MANA_HEART.get());
+            check(necklace.items().isItemValid(0,heart)&&!rings.items().isItemValid(0,heart)&&!back.items().isItemValid(0,heart),
+                "Mana Heart belongs only to the real necklace slot");
+            player.setItemInHand(InteractionHand.OFF_HAND,heart.copy());
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.MANA_HEART)==ArtifactActivation.Result.NOT_EQUIPPED,
+                "A held Mana Heart is not equipped activation");
+            player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            check(necklace.items().insertItem(0,heart.copy(),false).isEmpty(),"Actual Curios Mana Heart insertion");
+            double maximum=net.solocraft.api.HunterMana.maximum(player);
+            check(Double.isFinite(maximum)&&maximum>0,"Actual native max mana");
+            nativeState.MP=maximum;
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.MANA_HEART)==ArtifactActivation.Result.INELIGIBLE
+                &&ManaHeartItem.remaining(necklace.items().getStackInSlot(0))==5
+                &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.MANA_HEART)==0,"Full mana denies use without spending charge");
+            nativeState.MP=maximum/2;
+            double prior=nativeState.MP,delta=ManaHeartItem.gain(prior,maximum);
+            check(delta>0&&CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.MANA_HEART)==ArtifactActivation.Result.ACTIVATED
+                &&Math.abs(net.solocraft.api.HunterMana.current(player)-(prior+delta))<1e-7
+                &&ManaHeartItem.remaining(necklace.items().getStackInSlot(0))==4
+                &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.MANA_HEART)==2400
+                &&player.getMainHandItem().is(Items.IRON_SWORD),"Real equipped heart restores native MP and pays one charge");
+            nativeState.MP=prior;player.getCooldowns().removeCooldown(heart.getItem());
+            player.setItemInHand(InteractionHand.OFF_HAND,heart.copy());
+            heart.getItem().use(player.level(),player,InteractionHand.OFF_HAND);
+            check(nativeState.MP==prior&&ManaHeartItem.remaining(player.getOffhandItem())==5,
+                "Held copy cannot bypass equipped Mana Heart cooldown");
             evidence=Map.ofEntries(
+                Map.entry("mana_heart_equipped_activation",true),Map.entry("mana_heart_slot_validation",true),
+                Map.entry("mana_heart_full_denied",true),Map.entry("mana_heart_unequipped_denied",true),
+                Map.entry("mana_heart_hand_copy_denied",true),Map.entry("mana_heart_charges_after",4),
+                Map.entry("mana_heart_cooldown_ticks",2400),
                 Map.entry("back_slots",back.items().getSlots()),Map.entry("cloak_equipped_activation",true),
                 Map.entry("cloak_charges_after",3),Map.entry("cloak_cooldown_ticks",1800),
                 Map.entry("cloak_slot_validation",true),Map.entry("cloak_hand_copy_denied",true),
@@ -179,6 +214,7 @@ final class CuriosArtifactClientProbe {
                 player.removeEffect(MobEffects.INVISIBILITY);
                 player.removeEffect(MobEffects.REGENERATION);player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
             }
+            nativeState.MP=originalMana;nativeState.syncPlayerVariables(player);
             player.setItemInHand(InteractionHand.MAIN_HAND,hand);player.setItemInHand(InteractionHand.OFF_HAND,off);
             if(player.isAlive())player.setHealth(Math.min(health,player.getMaxHealth()));
         }

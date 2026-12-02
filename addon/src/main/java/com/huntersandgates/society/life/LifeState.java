@@ -32,7 +32,16 @@ public final class LifeState {
 
     public enum Career {
         HUNTER, INSTRUCTOR, RESEARCHER, BLACKSMITH, ENCHANTER, ALCHEMIST,
-        ENGINEER, ASSOCIATION, CIVILIAN, NATIVE_STAFF, RETIRED;
+        ENGINEER, ASSOCIATION, CIVILIAN, NATIVE_STAFF, RETIRED,
+        POLICE_OFFICER, SOLDIER, GATE_MINER, MATERIAL_COLLECTOR, PORTER, MEDICAL_WORKER, REPORTER;
+
+        /** Civilian employment, not a new awakening class or automatic raid authority. */
+        public boolean immersionProfession() {
+            return switch (this) {
+                case POLICE_OFFICER, SOLDIER, GATE_MINER, MATERIAL_COLLECTOR, PORTER, MEDICAL_WORKER, REPORTER -> true;
+                default -> false;
+            };
+        }
         public boolean combat() { return this == HUNTER; }
         public boolean specialist() {
             return this == BLACKSMITH || this == ENCHANTER || this == ALCHEMIST
@@ -205,6 +214,8 @@ public final class LifeState {
         if (people.containsKey(id)) return people.get(id);
         if (people.size() >= MAX_PEOPLE) return null;
         if (cycle < 0 || training < 0 || raids < 0 || age < 0 || age > 100) throw new IllegalArgumentException("Invalid biography");
+        if (career.immersionProfession() && (canonical || age < 18))
+            throw new IllegalArgumentException("An immersion profession requires an adult original identity");
         Person person = new Person(id, career, specialty, ambition, canonical, age,
                 !canonical && age >= 18 && romanceOptIn, cycle, training, raids);
         people.put(id, person); remember(person, cycle, "CAREER", null, "Began a career as " + display(career) + ".", true);
@@ -215,7 +226,8 @@ public final class LifeState {
     public boolean changeCareer(UUID id, Career career, long cycle) {
         Person person = people.get(id);
         if (person == null || !person.active || person.canonical || career == null || career == Career.RETIRED
-                || career == person.career || cycle < person.enrolledCycle) return false;
+                || career == person.career || cycle < person.enrolledCycle
+                || career.immersionProfession() && ageYears(id, cycle) < 18) return false;
         unindex(person); removeMentor(person); person.career = career; index(person);
         remember(person, cycle, "CAREER", null, "Changed career to " + display(career) + ".", true);
         changes++; return true;

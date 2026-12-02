@@ -80,3 +80,35 @@ pass. All other rows remain implementation work, not completed features.
   No source copying. Network access from the local runner is unavailable;
   the first branch commit had no reported Actions runs when checked. Compile,
   actual Minecraft gameplay and optional mod compatibility remain unverified.
+
+## Third development batch: professions
+
+Seven new life careers (police officer, soldier, Gate miner, material collector,
+porter, medical worker, reporter) use the existing persistent native biography.
+Their names serialize as existing string enum fields; no new population, wallet,
+awakening class, profession XP, or automatic raid authorization is introduced.
+Owner career input accepts these names. Existing adult noncanonical identities
+may deliberately change careers when the native availability contract permits.
+Existing assignments are not rerolled. For original adults already eligible for
+an autonomous non-raiding career at first enrollment, deterministic trait-based
+selection can choose a new profession; low reliability excludes extraction work,
+and security careers require protective/reliable/disciplined/brave traits.
+Native staff, canonical identities, minors, existing enrolled profiles, and
+committed operations retain their existing boundaries. The new professions are
+excluded from ordinary native public raid selection. That is not a prohibition on
+future dedicated job actions or awakened emergency assistance; those require
+real duty/dispatch integrations. No new role changes actual power.
+
+The nameplate projection displays an active disclosed employee's job; Association
+labels continue to use actual office assignment. The existing Hunters page can
+show and edit the career and avoids calling an independent new employee an
+"Independent Hunter" in the affiliation field. Tests cover role selection,
+label coverage, adult eligibility, biography round trips and existing native
+raid/identity contracts. Compilation, actual rendering, automatic physical NPC
+creation and uniforms, actual civilian employment/awakening, salaries, equipment
+and role-specific duties remain unverified or unimplemented. The automatic
+assignment currently covers eligible existing native awakened profiles only;
+ordinary civilian generation and era-dependent service availability require
+coordination with the ongoing Phase 4 and original-world branches. Do not claim
+that these roles already perform mining, policing, military dispatch or medicine.
+The food lane and active pack remain untouched.

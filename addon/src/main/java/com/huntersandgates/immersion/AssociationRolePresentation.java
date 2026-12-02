@@ -16,7 +16,16 @@ public final class AssociationRolePresentation {
         if (!((Object) data instanceof SocietyServicesCarrier carrier)
                 || carrier.hg$getQuarantinedServices() != null
                 || carrier.hg$getServices() == null) return "";
-        return label(carrier.hg$getServices().civic().publicStaffDepartment(id));
+        var services = carrier.hg$getServices();
+        var person = services.life().person(id);
+        var registration = services.civic().registration(id);
+        if (person != null && person.active() && !person.dead()
+                && registration != null && !registration.concealed()
+                && registration.status() == com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE) {
+            String profession = ImmersionCareers.publicLabel(person.career());
+            if (!profession.isEmpty()) return profession;
+        }
+        return label(services.civic().publicStaffDepartment(id));
     }
 
     public static String label(Department department) {

@@ -181,7 +181,7 @@ public final class SocietyPortal {
         if (verb.equals("career")) {
             LifeState.Career career;
             try { career = LifeState.Career.valueOf(value.toUpperCase(Locale.ROOT).replace(' ', '_')); }
-            catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Choose a career such as Hunter, Instructor, Researcher or Blacksmith."); }
+            catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Choose a career such as Hunter, Instructor, Blacksmith, Police Officer, Soldier, Gate Miner, Material Collector, Porter, Medical Worker or Reporter."); }
             boolean changed = LifeService.changeCareer(viewer.getServer(), uuid(target), career);
             return new Outcome(changed, changed ? "Career changed for this available Hunter." : "This Hunter cannot change careers during their current commitment.");
         }
@@ -330,7 +330,7 @@ public final class SocietyPortal {
                     var publicLife = state.life().publicView(profile.hunterId);
                     var actions = new ArrayList<Action>(); actions.add(action("talk", "Talk", "Meet this Hunter nearby and outside combat."));
                     if (edit && publicLife != null && publicLife.active() && !profile.canonical) {
-                        actions.add(action("career", "Set career", "Enter a career name, such as Instructor or Blacksmith."));
+                        actions.add(action("career", "Set career", "Enter a career name, e.g. Police Officer, Soldier, Gate Miner, Material Collector, Porter, Medical Worker, Reporter or Instructor."));
                         actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));
                     }
                     if (actions.size() < 4 && registration != null)
@@ -339,7 +339,10 @@ public final class SocietyPortal {
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
                     var guild = profile.slrGuildId == null ? null : GuildSavedData.get(viewer.getServer().overworld()).getGuild(profile.slrGuildId);
-                    var details = new ArrayList<>(List.of(career, guild == null ? "Independent Hunter" : "Guild: " + safe(guild.name, 160),
+                    String affiliation = guild == null
+                            ? publicLife != null && publicLife.career().immersionProfession() ? "No guild affiliation" : "Independent Hunter"
+                            : "Guild: " + safe(guild.name, 160);
+                    var details = new ArrayList<>(List.of(career, affiliation,
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
                     if (edit && publicLife != null) {
                         var household = com.huntersandgates.society.life.LifeFamilyService.householdViews(state.life(), profile.hunterId, data.getSimulationCycle());

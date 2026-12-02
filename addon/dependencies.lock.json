@@ -23,6 +23,18 @@
       "size": 8578288,
       "side": "both",
       "source": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod"
+    },
+    {
+      "name": "The Lost Cities",
+      "projectID": 269024,
+      "fileID": 9730707,
+      "filename": "lostcities-1.21-8.4.8.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar",
+      "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+      "size": 1433676,
+      "side": "both",
+      "runtimeGroup": "cities",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707"
     }
   ]
 }

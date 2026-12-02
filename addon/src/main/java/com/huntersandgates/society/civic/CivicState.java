@@ -19,6 +19,7 @@ import java.util.UUID;
 public final class CivicState {
     public static final int MAX_PEOPLE = 16_384, MAX_EVENTS = 8192, MAX_CASES = 2048, MAX_NEWS = 512;
     public static final int MAX_BYTES = 64 * 1024 * 1024;
+    private static final List<String> RANKS = List.of("E","D","C","B","A","S","SS","SSS","EX","X","GOD");
     static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
     public enum LicenseStatus { UNREGISTERED, ACTIVE, SUSPENDED, RETIRED, DECEASED }
     public enum PublicUse { ALLOWED, LICENSED, EMERGENCY_ONLY }
@@ -41,6 +42,7 @@ public final class CivicState {
                                long lastObservedCycle) {
         public Registration {
             Objects.requireNonNull(id); name = text(name, 80); validCountry(country); rank = validRank(rank);
+            if (!player && "GOD".equals(rank)) invalid("An NPC Hunter cannot exceed the human rank ceiling");
             Objects.requireNonNull(status);
             if (registeredCycle < 0 || evaluatedCycle < registeredCycle || raids < 0 || rescues < 0
                     || discoveries < 0 || lastObservedCycle < registeredCycle) invalid("Invalid registration");
@@ -126,7 +128,8 @@ public final class CivicState {
                  List<Recognition> recognitions, List<Investigation> cases, List<News> news, List<Office> offices,
                  List<Memorial> memorials, List<Council> councils, List<EventReceipt> events, long eventFloor,
                  long completedCycle, long workCycle, List<UUID> pending, int cursor, int untrackedPopulation, CivicCrimeState.Saved underground,
-                 CivicContractsState.Saved contracts, List<CouncilDirective> directives, CivicCompetitionState.Saved competitions) {}
+                 CivicContractsState.Saved contracts, List<CouncilDirective> directives, CivicCompetitionState.Saved competitions,
+                 GateRightsState.Saved gateRights) {}
 
     private final Map<Integer, Law> laws = new LinkedHashMap<>();
     private final Map<UUID, Registration> people = new LinkedHashMap<>();
@@ -144,8 +147,9 @@ public final class CivicState {
     private CivicCrimeState underground = new CivicCrimeState();
     private CivicContractsState contracts = new CivicContractsState();
     private CivicCompetitionState competitions = new CivicCompetitionState();
+    private GateRightsState gateRights = new GateRightsState();
 
-    public long changes() { return changes + underground.changes() + contracts.changes() + competitions.changes(); }
+    public long changes() { return changes + underground.changes() + contracts.changes() + competitions.changes() + gateRights.changes(); }
     /** Conservative UTF-8 proof for every logical cap together, including six-byte JSON escapes per UTF-16 character. */
     public static long maximumValidJsonBytes() {
         // Each ceiling includes the exact field names, maximum scalar widths, nested records and one separating comma.
@@ -155,11 +159,12 @@ public final class CivicState {
         long privateRecords=CivicCrimeState.MAX_CELLS*434L+CivicCrimeState.MAX_TRANSFERS*350L+CivicCrimeState.MAX_DOSSIERS*1202L;
         long contracts=CivicContractsState.MAX_BOUNTIES*303L+CivicContractsState.MAX_BRIBES*574L+32L*297;
         long competitions=CivicCompetitionState.MAX_CHALLENGES*524L+MAX_PEOPLE*73L;
-        return civil+privateRecords+contracts+competitions+4096; // root and nested wrapper fields, delimiters and scalar checkpoints
+        return civil+privateRecords+contracts+competitions+GateRightsState.maximumValidJsonBytes()+4096; // root and nested wrapper fields, delimiters and scalar checkpoints
     }
     public CivicCrimeState underground() { return underground; }
     public CivicContractsState contracts() { return contracts; }
     public CivicCompetitionState competitions() { return competitions; }
+    public GateRightsState gateRights() { return gateRights; }
     public boolean competitions(long expectedRevision,boolean enabled) {
         if(expectedRevision!=revision)throw new IllegalStateException("Society policy changed. Refresh before applying.");
         if(competitions.enabled()==enabled)return false;long next=Math.addExact(revision,1);
@@ -476,16 +481,16 @@ public final class CivicState {
         events.put(id, new EventReceipt(id, cycle)); changes++; return true;
     }
     public String toJson() {
-        String json = JSON.toJson(new Saved(1, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
+        String json = JSON.toJson(new Saved(2, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
                 List.copyOf(recognition.values()), List.copyOf(cases.values()), List.copyOf(news), List.copyOf(offices.values()),
                 List.copyOf(memorials.values()), List.copyOf(councils.values()), List.copyOf(events.values()), eventFloor,
-                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved()));
+                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved(),gateRights.saved()));
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Society civil checkpoint too large");
         return json;
     }
     public static CivicState fromJson(String json) { return CivicCodec.read(json); }
     static CivicState restore(Saved saved) {
-        if (saved.schema() != 1 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
+        if (saved.schema() != 2 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
                 || saved.eventFloor() < -1 || saved.completedCycle() < -1 || saved.workCycle() < -1
                 || saved.cursor() < 0 || saved.cursor() > saved.pending().size() || saved.untrackedPopulation() < 0
                 || saved.workCycle() < 0 && (!saved.pending().isEmpty() || saved.cursor() != 0)
@@ -510,6 +515,7 @@ public final class CivicState {
         result.underground = CivicCrimeState.restore(saved.underground(), result.people.keySet());
         result.contracts = CivicContractsState.restore(saved.contracts(),result.people.keySet(),result.cases);
         result.competitions=CivicCompetitionState.restore(saved.competitions(),result.people.keySet());
+        result.gateRights=GateRightsState.restore(saved.gateRights());
         for (CouncilDirective value : saved.directives()) {
             for (UUID voter : value.voters()) if (!result.people.containsKey(voter)) invalid("Unknown council voter");
             unique(result.directives,value.country(),value);
@@ -519,8 +525,8 @@ public final class CivicState {
     private static <K,V> void unique(Map<K,V> map, K key, V value) { if (map.putIfAbsent(key, value) != null) invalid("Duplicate civic identity"); }
     static int officeKey(int country, Department department) { return country * Department.values().length + department.ordinal(); }
     static void validCountry(int country) { if (country < 0 || country > 31) invalid("Invalid country identity"); }
-    static String validRank(String rank) { if (!List.of("E","D","C","B","A","S","SS","SSS","EX","X").contains(rank)) invalid("Invalid public Hunter rank"); return rank; }
-    static int rankIndex(String rank) { return List.of("E","D","C","B","A","S","SS","SSS","EX","X").indexOf(rank); }
+    static String validRank(String rank) { if (!RANKS.contains(rank)) invalid("Invalid public Hunter rank"); return rank; }
+    static int rankIndex(String rank) { return RANKS.indexOf(rank); }
     static String text(String value, int max) { if (value == null || value.isBlank() || value.length() > max || value.codePoints().anyMatch(c -> Character.isISOControl(c) || c == 0xa7)) invalid("Invalid civil text"); return value; }
     static void invalid(String reason) { throw new IllegalArgumentException(reason); }
     public static UUID derived(UUID source, String kind, long cycle) { return UUID.nameUUIDFromBytes((source + ":" + kind + ":" + cycle).getBytes(StandardCharsets.UTF_8)); }

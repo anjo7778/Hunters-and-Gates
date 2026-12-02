@@ -6,13 +6,24 @@ This guide describes `feature/phase5-tournaments`, with source version
 `0.5.0-alpha.5` reserved for this delivery. Final combined native,
 rendered-client and release acceptance is **pending**. The lead must add the
 verified source, complete results and artifact identity before changing this
-status. The existing managed-pack pin is unchanged.
+status. The managed pack currently selects the published **0.5.0-alpha.4** addon;
+the alpha.5 source reservation does not change that pin. The current source also
+includes the merged Phase 4.1–4.3 city, gate-access and road-planning work.
 
 Release packaging requires every current tournament, tournament sponsorship and
 suppression GameTest exactly once in the full native report. Suppression tests
 must also pass exactly once with optional Hunter Society absent. Existing
 per-method Society and wire acceptance remains required. The version reservation
 does not publish a release or activate a new managed-pack download.
+
+Publication also requires the merged city-regression workflow on the same source
+commit: native tests with the optional Lost Cities runtime, rendered city
+generation with save/rejoin, independent generation-order comparisons for seeds
+3 and 23, and the city-disabled diagnostic control. These run alongside the
+ordinary rendered-client gate. Their separate Actions artifacts retain measured
+world evidence, original screenshots and diagnostics; the downloadable release
+still contains the addon and its checksum file. Final integrated acceptance of
+these gates remains pending.
 
 The domain/codec has passed seventeen focused Java tests locally, including every
 bracket size from two through thirty-two entrants with a checkpoint reload after
@@ -38,9 +49,9 @@ Construction provides a marked ring, stepped spectator galleries and a medical
 area. It does not load distant chunks. Starting a bracket requires a clear,
 intact, loaded ring.
 
-Venues are explicitly constructed and registered here. Automatic placement inside
-the separate Phase 4 city-generation branch is not included. Automatic event
-proposals use existing registered venues.
+Venues are explicitly constructed and registered here. Phase 4 city generation
+is integrated into the source, but does not automatically place tournament
+arenas. Automatic event proposals use existing registered venues.
 
 Example organizer sequence:
 
@@ -97,6 +108,12 @@ level and native raid history also participate in server eligibility.
 **Open suppressed** divisions admit stronger eligible Hunters who accept the
 effective combat ceiling. A God-ranked player is not relabeled a newcomer.
 NPCs cannot acquire a beyond-X rank through competition.
+
+Association assessment records the current assessed native rank. Complete the
+native Rank Evaluator first if the character is unranked; blank, `Unranked` and
+unknown values cannot create or replace a license. The pinned native evaluator
+awards E through S. Supported extended player ranks, including God, remain
+unchanged when recorded and when entering an open division.
 
 The existing rank sequence remains `E, D, C, B, A, S, SS, SSS, EX, X, GOD`.
 `EX` is retained; no incompatible `NATIONAL` rank identifier is added. Official
@@ -196,6 +213,18 @@ native authority forms. Ordinary protected item use blocks potions, golden
 apples, milk, chorus fruit and pearls from bypassing the bout. The actual native
 Hunter Tablet remains an admitted held item.
 
+The pinned native **Fighter** class has a narrow admission exception for its
+equipment passives. Both the native class registry and saved class value must
+identify a Fighter. Strength I requires a reviewed mainhand sword in the native
+`minecraft:nsword` tag; Resistance I requires a reviewed shield in the offhand.
+Each effect must have amplifier zero, 1–60 ticks remaining, and no ambient flag,
+particles or HUD icon, matching the pinned native passive procedure's shape.
+Other classes, weapons, effects, stronger or longer buffs, infinite durations
+and different display flags do not qualify. Equipment and enchantment checks
+still apply, and admitted passives remain under the division's attribute,
+effect and damage ceilings. Both combat effects are removed when the tournament
+lease ends; the three benign prematch utility effects remain preserved.
+
 Thrown potions are intercepted before impact when their vanilla splash area
 overlaps an active protected venue. Effect clouds overlapping that venue are
 discarded before their next tick, including clouds created before the event and
@@ -291,6 +320,7 @@ unreadable existing file cannot become an empty replacement.
 | Native health/mana/stat/equipment limits | `TournamentSuppressionGameTests` | Implemented; final exact-source result pending. |
 | Extreme attributes/regen and summon inheritance | `enormousBaseValuesAndResourceRegenerationStayWithinCaps`; `temporarySummonsInheritTheSameHealthAndPopulationLimits` | Final native result pending. |
 | Native weapons and forbidden operations | `pinnedEpicFightAndWomWeaponsKeepNativeEquipment`; `authorityAndUnsafeDirectOperationsAreDenied` | Final native result pending. |
+| Native Fighter equipment passives | `nativeFighterEquipmentPassivesPermitEntryWithoutAdmittingPrecastBuffs` | Final exact-source native result pending. Invokes the real passive producer on its natural cadence, checks class/gear/effect shape, bounded admission and cleanup, and rejects stronger, longer, differently flagged or unsupported effects/equipment. |
 | Native callback costs and direct combat-effect cleanup | `unreviewedNativeCallbacksAreBlockedBeforeCostsAndResumeAfterTheBout`; `endingSuppressionClearsNativeCombatEffectsAndPreservesPrematchUtilities` | Final native result pending. Checks real native dispatch and direct slowness/resistance without a contributed lease, all three benign effects, and untouched ordinary-world effects. |
 | Incoming instant-heal splash and preexisting cloud exclusion | `outsiderPotionsAndExistingCloudsCannotHealActiveTournamentVenues` | Final native result pending. Real native projectile/cloud ticks have positive healing controls; an active venue blocks outsider splash and preexisting cloud healing, while outside clouds and direct native healing remain available. |
 | Real sponsor debit, escrow, cooldown and gate-based payout | `NativeSocietyTournamentSponsorshipGameTests` | Passed in the local combined native run; final exact-source gate pending. Seeded recorded results are fixture setup, not physical fight proof. |
@@ -300,7 +330,8 @@ unreadable existing file cannot become an empty replacement.
 | Ordinary native AI produces actual sanctioned damage | `normalNativeAiDealsRealDamageToItsDrawnOpponent` | Final native result pending. Enables the real native AI and observes its positive damage event against the drawn opponent; no test hit or injected winner substitutes for that observation. |
 | Player safety and physical conclusions | `playerKnockoutDoesNotBecomeAnAssaultOrDeathReward`; `surrenderUsesTheActiveBoutAndDoesNotRefillResources`; `releasingLimiterDisqualifiesWithoutUncontestedAwards`; `leavingThePhysicalRingRecordsTheObservedResult`; `equipmentChangedAfterEntryIsCheckedAgainDuringTheBout` | Final native result pending. Covers native assault/reputation counters, finite resources, result replay, uncontested awards and live equipment changes. |
 | Restart, stale limiter, finite refund and quarantine | `restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants`; `prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce`; strict domain/codec and suppression lifecycle tests | Domain paths passed; final exact-source native and client save/rejoin results pending. |
-| Optional Hunter Society absence | All twelve current `TournamentSuppressionGameTests` methods plus the established absent-Society wire suite | Final exact-source run pending. Collector requires each source-discovered suppression method exactly once in both native environments. |
+| Optional Hunter Society absence | Every current `TournamentSuppressionGameTests` method plus the established absent-Society wire suite | Final exact-source run pending. Collector requires each source-discovered suppression method exactly once in both native environments. |
+| Integrated Phase 4 city regressions | `city-smoke / rendered-cities`; `independent-city-orders (3)` and `(23)`; `city-disabled-order-control` | Final integrated-source run pending. Requires the optional native runtime, exact-source world reports and original images; the diagnostic control cannot replace either strict generation-order audit. |
 | Distribution | Exact production JAR, checksum, compatibility and Test Studio pin | Not activated by this development document. |
 
 Pending rows must be replaced with exact source and evidence only after their

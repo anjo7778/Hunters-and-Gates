@@ -91,13 +91,21 @@ public final class NativeTournamentClientProbe {
         }
         player.connection.teleport(pad.getX() + .5, pad.getY(), pad.getZ() + .5, 0, 0);
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+        // The ability gallery assigns a class directly and intentionally has no
+        // native evaluated rank. Give this disposable entrant a coherent S-rank
+        // fixture before its real Association assessment and open-E entry.
+        var nativeState = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
+        nativeState.HunterRank = 6; nativeState.prevRank = 6; nativeState.rankingnum = 6;
+        nativeState.ranking = net.solocraft.util.HunterEvaluationRules.rankName(6);
+        nativeState.syncPlayerVariables(player);
         var assessment = TournamentService.action(player, "tournament_assess", "", "");
         require(assessment.ok(), "Tournament assessment fixture failed: " + assessment.message());
+        recordRanks(player, "prepared_ranks");
         // Keep the automatic proposal scheduler from racing this deliberately manual
         // organizer walkthrough between its real client packets.
         TournamentService.data(player.server).state().recordOffer(
                 Math.max(0, HunterSocietySavedData.get(player.server.overworld()).getSimulationCycle()));
-        evidence.put("fixture", "Dedicated flat pad inside the existing licensed residence; citizenship preserved and equipment temporarily replaced with the native Hunter Tablet. Arena/event construction, entry and withdrawal use real client packets.");
+        evidence.put("fixture", "Dedicated flat pad inside the existing licensed residence; citizenship preserved, explicit native S-rank test entrant assessed through the real Association service, and equipment temporarily replaced with the native Hunter Tablet. Arena/event construction, entry and withdrawal use real client packets.");
         evidence.put("license_country", registration.country());
         evidence.put("venue_country", countries.countryAt(pad.getX(), pad.getZ()));
         evidence.put("pad", java.util.List.of(pad.getX(), pad.getY(), pad.getZ()));
@@ -137,7 +145,10 @@ public final class NativeTournamentClientProbe {
             require(level.getBlockState(position).isAir(), "The test observation platform must not replace an existing block");
             level.setBlockAndUpdate(position, Blocks.SMOOTH_STONE.defaultBlockState());
         }
-        observation = Vec3.atBottomCenterOf(observationPlatform.above());
+        // Stand at the supported near corner so the platform itself does not
+        // obscure the venue in the downward-looking first-person frame.
+        observation = new Vec3(observationPlatform.getX() - .65, observationPlatform.getY() + 1,
+                observationPlatform.getZ() - .65);
         require(TournamentArena.safeSpot(level, observation)
                         && !TournamentArena.bounds(actual).contains(observation),
                 "The camera needs supported ground outside the protected venue");
@@ -179,7 +190,21 @@ public final class NativeTournamentClientProbe {
         require(eventRow(player).actions().stream().anyMatch(a -> a.verb().equals("tournament_withdraw")),
                 "The authenticated entry packet did not enroll this player");
         require(PlayerGuildFunds.balance(player) == wallet, "Training entry created or consumed prize money");
+        recordRanks(player, "entered_ranks");
         evidence.put("enter_packet", true);
+    }
+
+    private static void recordRanks(ServerPlayer player, String stage) {
+        var nativeState = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
+        var registered = SocietyServices.state(player.server).civic().registration(player.getUUID());
+        String actual = com.huntersandgates.integration.NativeHunterAccess.rank(player);
+        require(registered != null && actual.equals("S") && registered.rank().equals("S")
+                        && nativeState.HunterRank == 6 && nativeState.prevRank == 6 && nativeState.rankingnum == 6,
+                "The higher-ranked fixture must retain matching native and assessed S ranks at " + stage
+                        + ": native=" + actual + ", civic=" + (registered == null ? "absent" : registered.rank()));
+        evidence.put(stage, Map.of("actual_rank", actual, "registered_rank", registered.rank(),
+                "hunter_rank", nativeState.HunterRank, "previous_rank", nativeState.prevRank,
+                "rank_number", nativeState.rankingnum, "level", nativeState.Level, "system_player", nativeState.Player));
     }
 
     public static void withdrawn(ServerPlayer player) {

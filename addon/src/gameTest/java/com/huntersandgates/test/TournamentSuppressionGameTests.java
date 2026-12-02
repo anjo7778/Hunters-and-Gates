@@ -14,6 +14,7 @@ import com.huntersandgates.tournament.TournamentService;
 import com.huntersandgates.tournament.TournamentState;
 import com.huntersandgates.tournament.TournamentSuppression;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
@@ -48,8 +49,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.AbilityCost;
+import net.solocraft.api.hunter.HunterClassRegistry;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 import net.solocraft.procedures.UseSkillOnKeyPressedProcedure;
+import net.solocraft.procedures.ClassPassivesProcedure;
 import net.solocraft.util.TemporaryStatBonusManager;
 
 /** Native caps and restoration checks use the real SLR capability and modifier pipeline. */
@@ -246,6 +249,88 @@ public final class TournamentSuppressionGameTests {
                     "Ending the bout restores the actual native callback, mana charge and cooldown behavior");
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void nativeFighterEquipmentPassivesPermitEntryWithoutAdmittingPrecastBuffs(GameTestHelper helper) {
+        var fixture = TestHunters.awakened(helper);
+        var actor = fixture.player;
+        actor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.WOODEN_SWORD));
+        actor.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
+        helper.onEachTick(() -> {
+            // Execute the actual native producer on its natural cadence; do not
+            // forge the admitted effects or change the world's clock for this test.
+            if (helper.getLevel().getGameTime() % 60 != 0) return;
+            try {
+                ClassPassivesProcedure.execute(helper.getLevel(), actor);
+                var strength = actor.getEffect(MobEffects.DAMAGE_BOOST);
+                var resistance = actor.getEffect(MobEffects.DAMAGE_RESISTANCE);
+                helper.assertTrue(strength != null && resistance != null
+                                && strength.getDuration() == 60 && resistance.getDuration() == 60
+                                && strength.getAmplifier() == 0 && resistance.getAmplifier() == 0
+                                && !strength.isAmbient() && !strength.isVisible() && !strength.showIcon()
+                                && !resistance.isAmbient() && !resistance.isVisible() && !resistance.showIcon(),
+                        "The pinned native Fighter procedure supplies the exact hidden sword and shield passives");
+                helper.assertTrue(TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty()
+                                && TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()),
+                        "A genuine Fighter with an approved sword and shield can enter with its native bounded passives");
+                helper.assertTrue(actor.getAttributeValue(Attributes.ATTACK_DAMAGE) <= 6.001
+                                && TournamentSuppression.allowsEffect(actor, strength)
+                                && TournamentSuppression.allowsEffect(actor, resistance),
+                        "The admitted passives remain inside the division's existing effect and damage limits");
+                TournamentSuppression.end(actor);
+                helper.assertTrue(!actor.hasEffect(MobEffects.DAMAGE_BOOST) && !actor.hasEffect(MobEffects.DAMAGE_RESISTANCE),
+                        "Ordinary bout cleanup still removes both native combat effects");
+
+                for (var forbidden : List.of(
+                        new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 1, false, false),
+                        new MobEffectInstance(MobEffects.DAMAGE_BOOST, 61, 0, false, false),
+                        new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0),
+                        new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 1, false, false),
+                        new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 61, 0, false, false),
+                        new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0),
+                        new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, false, false),
+                        new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false),
+                        new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, false, false, true),
+                        new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 0, false, false))) {
+                    actor.addEffect(forbidden);
+                    helper.assertTrue(!TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty()
+                                    && !TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()),
+                            "Stronger, longer, infinite, visible or differently flagged buffs cannot use the passive exception");
+                    actor.removeEffect(forbidden.getEffect());
+                }
+
+                helper.assertTrue(HunterClassRegistry.assign(actor, HunterClassRegistry.TANKER), "Native class changes for mismatch check");
+                actor.addEffect(new MobEffectInstance(strength));
+                helper.assertTrue(!TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty(),
+                        "Matching effect flags and gear cannot substitute for the actual native Fighter class");
+                actor.removeEffect(MobEffects.DAMAGE_BOOST);
+                helper.assertTrue(HunterClassRegistry.assign(actor, HunterClassRegistry.FIGHTER), "Restore the actual native Fighter class");
+                actor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.WOODEN_AXE));
+                actor.addEffect(new MobEffectInstance(strength));
+                helper.assertTrue(!TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty(),
+                        "An otherwise reviewed weapon must still meet the native mainhand sword-tag condition");
+                actor.removeEffect(MobEffects.DAMAGE_BOOST);
+                actor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.WOODEN_SWORD));
+                actor.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+                actor.addEffect(new MobEffectInstance(resistance));
+                helper.assertTrue(!TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty(),
+                        "The shield passive requires an actual reviewed shield in the offhand");
+                actor.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+                var unreviewed = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("sololeveling", "dragon_shortsword"));
+                helper.assertTrue(unreviewed != Items.AIR, "Pinned unreviewed native sword exists");
+                actor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(unreviewed));
+                ClassPassivesProcedure.execute(helper.getLevel(), actor);
+                helper.assertTrue(actor.hasEffect(MobEffects.DAMAGE_BOOST)
+                                && !TournamentSuppression.equipmentIssue(actor, Rank.E).isEmpty()
+                                && !TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()),
+                        "A real native passive never makes an unreviewed tagged sword eligible");
+                helper.succeed();
+            } finally {
+                try { TournamentSuppression.end(actor); }
+                finally { fixture.close(); }
+            }
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)

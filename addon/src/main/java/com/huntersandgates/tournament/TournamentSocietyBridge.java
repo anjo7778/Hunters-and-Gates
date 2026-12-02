@@ -28,10 +28,7 @@ final class TournamentSocietyBridge {
     private TournamentSocietyBridge() {}
     static long cycle(MinecraftServer server) { return Math.max(0, HunterSocietySavedData.get(server.overworld()).getSimulationCycle()); }
     static Rank rank(String value) {
-        if (value == null) throw new IllegalArgumentException("The Hunter's rank has not been evaluated.");
-        String rank = value.strip().toUpperCase(Locale.ROOT).replace("-RANK", "").replace(" RANK", "");
-        try { return Rank.valueOf(rank); }
-        catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("An official rank assessment is required before entry."); }
+        return Rank.valueOf(CivicService.canonicalRank(value));
     }
     static UUID identity(Entity entity) {
         if (entity instanceof ServerPlayer) return entity.getUUID();
@@ -113,6 +110,8 @@ final class TournamentSocietyBridge {
     }
     static String assess(ServerPlayer player) {
         if (TournamentSuppression.limited(player)) return "Leave the active bout before an unsuppressed rank assessment.";
+        // A prior active license must not turn an invalid reassessment into success.
+        rank(NativeHunterAccess.rank(player));
         String result = CivicService.registerPlayer(player);
         var services = SocietyServices.state(player.server);
         var registration = services == null ? null : services.civic().registration(player.getUUID());

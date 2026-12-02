@@ -135,6 +135,7 @@ public final class SocietyPortal {
                 return new Outcome(result.ok(), result.message());
             }
             case "register": {
+                CivicService.canonicalRank(net.solocraft.api.HunterProgress.rank(viewer));
                 String result = CivicService.registerPlayer(viewer);
                 var registration = state.civic().registration(viewer.getUUID());
                 return new Outcome(registration != null && registration.status() == CivicState.LicenseStatus.ACTIVE, result);

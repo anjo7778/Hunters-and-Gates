@@ -159,6 +159,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "limited_client": {"maximum_mana": 1000, "effective_intelligence": 5, "hud_mana": 1000, "mana": 275, "speed": .12},
             "restored_client": {"maximum_mana": 11000, "effective_intelligence": 100, "hud_mana": 11000, "mana": 275, "speed": .6},
             "arena_uuid": "41111111-1111-4111-8111-111111111111", "event_uuid": "42222222-2222-4222-8222-222222222222"}
+        for stage in ("prepared_ranks", "entered_ranks"):
+            self.result["tournaments"][stage] = {"actual_rank": "S", "registered_rank": "S",
+                "hunter_rank": 6, "previous_rank": 6, "rank_number": 6, "level": 1, "system_player": False}
         self.result["checks"] += ["tournament arena packet creates actual organizer record",
             "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
             "tournament creation packet opens actual training bracket",
@@ -172,6 +175,31 @@ class ClientEvidenceTests(unittest.TestCase):
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
             "society services survive actual reconnect", "claim after reconnect returns only original item"]
+        gate_id, player_id, mandate = ("41111111-1111-4111-8111-111111111111",
+                                      "42222222-2222-4222-8222-222222222222", "43333333-3333-4333-8333-333333333333")
+        rule = {"gate_uuid": gate_id, "dimension": "minecraft:overworld", "country": 4,
+                "restriction": "ASSOCIATION", "mandate": mandate, "issued_cycle": 7}
+        grant = {"gate_uuid": gate_id, "dimension": "minecraft:overworld", "recipient": player_id,
+                 "mode": "BOTH", "authority": "ASSOCIATION", "issuer": mandate, "country": 4,
+                 "mandate": mandate, "issued_cycle": 7, "expires_cycle": 8}
+        self.result["gate_access"] = {key: True for key in (
+            "active_recognized_license", "owner_authorized", "government_configured", "government_granted",
+            "government_revoked", "public_cleared", "association_self_permit", "authenticated_commands",
+            "no_currency_change", "no_membership_change", "no_registration_change", "no_inventory_change",
+            "native_owner_unchanged", "gate_entity_reloaded", "save_rejoin_verified", "status_feedback_received",
+            "client_gate_synced", "fixture_cleaned")}
+        self.result["gate_access"].update({"player_uuid": player_id, "gate_uuid": gate_id,
+            "reconnected_gate_uuid": gate_id, "gate_dimension": "minecraft:overworld", "country_id": 4,
+            "license_country": 1, "command_permission_level": 0, "command_count": 10, "government_duration": 3,
+            "wallet_before": 9650, "wallet_after_commands": 9650, "wallet_after_rejoin": 9650, "wallet_after_cleanup": 9650,
+            "saved_rule": rule, "saved_grant": grant, "reconnected_rule": deepcopy(rule), "reconnected_grant": deepcopy(grant),
+            "reconnected_cycle": 7, "reconnected_permit_active": True, "status_message_count": 6})
+        lifecycle = ["owner gate commands prepare persisted entry permissions", "save native progress before reconnect",
+            "save and disconnect actual singleplayer session", "world fully disconnected", "reopen saved test world",
+            "saved singleplayer rejoins", "society services survive actual reconnect", "gate access survives actual reconnect",
+            "show restored gate status through real command", "connected client receives restored gate status",
+            "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
+        self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -180,6 +208,8 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
+            "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
             ability=client.GALLERY[key]
             step=next(s for s in ability["operators"] if s["type"]=="beam")
@@ -249,6 +279,34 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        # Synthetic protocol inputs for verifier rejection tests; these counters
+        # and health values are not actual rendered-gameplay evidence.
+        diagnostics = self.result["capture_diagnostics"] = {}
+        for name, capture in self.result["screenshots"].items():
+            capture.setdefault("construct_kind", -1)
+            capture.setdefault("construct_age", 0)
+            capture.setdefault("world_frame", 100)
+            diagnostics[name] = {"construct_kind": capture["construct_kind"], "frames_considered": 3,
+                "frame_limit": 20_000, "saturated": False, "captured": True,
+                "first_rejection_counts": {"WORLD_SETTLING": 2}, "last_rejection": "WORLD_SETTLING",
+                "minimum_construct_age": 0, "max_construct_age": capture["construct_age"],
+                "max_source_client_age": -1, "max_source_server_age": -1,
+                "max_visible_source_client_age": -1, "source_draw_frames": 0, "source_visible_frames": 0}
+        for index, key in enumerate(sorted(client.PROJECTILES), 1):
+            self.result["family_gameplay"][key].update({
+                "projectile_target_uuid": f"40000000-0000-4000-8000-{index:012d}",
+                "projectile_target_distance": 16, "target_health_before": 200, "target_health_after": 190,
+                "target_damaged": True})
+            self.result["checks"] += [prefix + key for prefix in (
+                "gallery native cast ", "gallery real render ", "gallery real projectile damages target ")]
+            name = "family_" + key
+            kind = 0 if client.GALLERY[key]["family"] == "sans" else 3
+            self.result["screenshots"][name].update({"construct_kind": kind, "construct_age": 3})
+            diagnostics[name].update({"construct_kind": kind, "source_ability": key,
+                "frames_considered": 5, "first_rejection_counts": {"KIND_NOT_VISIBLE": 2, "CONSTRUCT_TOO_YOUNG": 2},
+                "last_rejection": "CONSTRUCT_TOO_YOUNG", "minimum_construct_age": 2, "max_construct_age": 3,
+                "max_source_client_age": 3, "max_source_server_age": 5, "max_visible_source_client_age": 3,
+                "source_draw_frames": 3, "source_visible_frames": 3})
         self.save()
 
     def save(self):
@@ -315,6 +373,18 @@ class ClientEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Tournament"):
                 client.verify(self.evidence, "abc123")
 
+    def test_tournament_entry_requires_the_actual_assessed_higher_rank(self):
+        good = deepcopy(self.result)
+        for stage, field, bad in (("prepared_ranks", "actual_rank", ""),
+                                  ("prepared_ranks", "hunter_rank", 0),
+                                  ("entered_ranks", "registered_rank", "E"),
+                                  ("entered_ranks", "rank_number", 1)):
+            self.result = deepcopy(good)
+            self.result["tournaments"][stage][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+
     def test_tournament_native_client_limits_require_real_cap_and_clear_observations(self):
         good = deepcopy(self.result)
         for sample, key, bad in (("limited_client", "effective_intelligence", 100),
@@ -326,6 +396,54 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.assertRaisesRegex(ValueError, "Tournament"):
                 client.verify(self.evidence, "abc123")
+    def test_gate_access_rejects_missing_owner_commands_or_substitute_persistence(self):
+        good = deepcopy(self.result)
+        for field, value in (("owner_authorized", False), ("command_permission_level", 2),
+                             ("government_revoked", False), ("gate_entity_reloaded", False),
+                             ("wallet_after_rejoin", 10000), ("command_count", 9)):
+            self.result = deepcopy(good); self.result["gate_access"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+        for section, field, value in (("reconnected_grant", "expires_cycle", 9),
+                                      ("reconnected_rule", "mandate", "45555555-5555-4555-8555-555555555555")):
+            self.result = deepcopy(good); self.result["gate_access"][section][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+
+    def test_gate_access_binds_authority_recipient_mode_and_original_expiry(self):
+        good = deepcopy(self.result)
+        for field, value in (("recipient", "46666666-6666-4666-8666-666666666666"),
+                             ("issuer", good["gate_access"]["player_uuid"]), ("mode", "SOLO"),
+                             ("authority", "GOVERNMENT"), ("expires_cycle", 9)):
+            self.result = deepcopy(good)
+            for section in ("saved_grant", "reconnected_grant"):
+                self.result["gate_access"][section][field] = value
+            self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["gate_access"].update({"reconnected_cycle": 8, "reconnected_permit_active": False})
+        self.save()
+        self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
+        self.result["gate_access"]["reconnected_permit_active"] = True; self.save()
+        with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+            client.verify(self.evidence, "abc123")
+
+    def test_gate_access_requires_same_gate_client_feedback_after_actual_rejoin(self):
+        good = deepcopy(self.result)
+        for field, value in (("gate_uuid", "47777777-7777-4777-8777-777777777777"),
+                             ("status_feedback_received", False), ("client_gate_synced", False)):
+            self.result = deepcopy(good); self.result["screenshots"]["gate_access_status"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        sequence = self.result["checks"]
+        first = sequence.index("owner gate commands prepare persisted entry permissions")
+        last = sequence.index("gate access survives actual reconnect")
+        sequence[first], sequence[last] = sequence[last], sequence[first]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+            client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):
@@ -404,6 +522,116 @@ class ClientEvidenceTests(unittest.TestCase):
         summon=next(key for key,a in client.GALLERY.items() if any(s["type"]=="summon" for s in a["operators"]))
         del self.result["family_native_models"][summon];self.save()
         with self.assertRaisesRegex(ValueError,"summon model"):client.verify(self.evidence,"abc123")
+
+    def reject_projectile_change(self, mutation, message):
+        original = deepcopy(self.result)
+        try:
+            mutation(self.result)
+            self.save()
+            with self.assertRaisesRegex(ValueError, message):
+                client.verify(self.evidence, "abc123")
+        finally:
+            self.result = original
+
+    def test_every_projectile_requires_actual_target_health_measurement(self):
+        for key in client.PROJECTILES:
+            with self.subTest(ability=key):
+                self.reject_projectile_change(lambda result: result["family_gameplay"][key].pop("target_health_after"),
+                                              "target-health loss: " + key)
+
+    def test_projectile_cast_flags_cannot_replace_finite_health_loss(self):
+        for field, value in (("target_health_after", 200), ("target_health_after", -1),
+                             ("target_health_after", float("nan")), ("target_health_before", float("inf")),
+                             ("target_health_after", False), ("target_damaged", False), ("target_damaged", 1)):
+            with self.subTest(field=field, value=value):
+                self.reject_projectile_change(lambda result: result["family_gameplay"]["fire_1"].update({field: value}),
+                                              "target-health loss")
+
+    def test_projectile_target_uuid_cannot_be_missing_malformed_or_reused(self):
+        repeated = self.result["family_gameplay"]["ice_1"]["projectile_target_uuid"]
+        for value in (None, "invented-target", "00000000-0000-0000-0000-000000000000", repeated):
+            with self.subTest(uuid=value):
+                self.reject_projectile_change(lambda result: result["family_gameplay"]["fire_1"].update({"projectile_target_uuid": value}),
+                                              "Projectile target identity")
+
+    def test_projectile_target_distance_must_match_the_real_fixture(self):
+        for value in (None, 5, "16", True):
+            with self.subTest(distance=value):
+                self.reject_projectile_change(lambda result: result["family_gameplay"]["fire_1"].update({"projectile_target_distance": value}),
+                                              "16-block fixture target")
+
+    def test_projectile_damage_check_must_complete_once_after_cast_and_render(self):
+        name = "gallery real projectile damages target fire_1"
+        self.reject_projectile_change(lambda result: result["checks"].remove(name), "completed cast/render/damage check")
+        self.reject_projectile_change(lambda result: result["checks"].append(name), "completed cast/render/damage check")
+        def before_render(result):
+            result["checks"].remove(name)
+            result["checks"].insert(result["checks"].index("gallery real render fire_1"), name)
+        self.reject_projectile_change(before_render, "actual cast/render/damage sequence")
+
+    def test_projectile_impact_cannot_replace_matching_live_render_and_age(self):
+        for field, value in (("construct_age", 1), ("world_frame", 0)):
+            with self.subTest(capture_field=field):
+                self.reject_projectile_change(lambda result: result["screenshots"]["family_fire_1"].update({field: value}),
+                                              "matching live source, renderer or age")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"].pop("family_fire_1"),
+                                      "matching live source, renderer or age")
+        for field, value in (("source_ability", "ice_1"), ("captured", False), ("minimum_construct_age", 0),
+                             ("source_draw_frames", 0)):
+            with self.subTest(diagnostic_field=field):
+                self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({field: value}),
+                                              "matching live source, renderer or age")
+
+    def test_capture_diagnostics_cannot_invent_unbounded_or_extra_frame_records(self):
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({"frames_considered": 20_001}),
+                                      "unbounded measurements")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({"per_frame_events": ["invented"]}),
+                                      "unbounded measurements")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"]["first_rejection_counts"].update({"INVENTED_REASON": 1}),
+                                      "bounded frame observations")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"]["first_rejection_counts"].update({"KIND_NOT_VISIBLE": 20}),
+                                      "bounded frame observations")
+        self.reject_projectile_change(lambda result: result.update({"capture_diagnostics": {str(index): {} for index in range(513)}}),
+                                      "512-capture map")
+
+    def test_beam_diagnostics_compare_server_age_without_ordering_client_ticks(self):
+        key = sorted(client.BEAMS)[0]
+        record = self.result["capture_diagnostics"]["firing_" + key]
+        age = record["max_construct_age"]
+        record.update({"source_ability": key, "max_source_server_age": age,
+                       "max_source_client_age": age + 4, "max_visible_source_client_age": age + 4,
+                       "source_draw_frames": 1, "source_visible_frames": 1})
+        self.save()
+        self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
+        record["max_source_server_age"] = age - 1
+        self.save()
+        with self.assertRaisesRegex(ValueError, "bounded frame observations"):
+            client.verify(self.evidence, "abc123")
+
+    def test_legacy_directional_beam_diagnostics_use_server_age_and_account_for_rejections(self):
+        name = "gaster_aim_0"
+        record = {"construct_kind": 2, "source_ability": "gaster_blaster",
+                  "frames_considered": 3, "frame_limit": 20_000, "saturated": False,
+                  "captured": True, "first_rejection_counts": {
+                      "DIRECTIONAL_POSE_NOT_READY": 1, "DIRECTIONAL_PHASE_NOT_READY": 1},
+                  "last_rejection": "DIRECTIONAL_PHASE_NOT_READY", "minimum_construct_age": 4,
+                  "max_construct_age": 5, "max_source_client_age": 9,
+                  "max_source_server_age": 5, "max_visible_source_client_age": 9,
+                  "source_draw_frames": 3, "source_visible_frames": 3}
+        result = {"capture_diagnostics": {name: record}}
+        screenshots = {name: {"construct_kind": 2}}
+        self.assertEqual(client.verify_capture_diagnostics(result, screenshots)[name], record)
+        record["max_source_server_age"] = 4
+        with self.assertRaisesRegex(ValueError, "bounded frame observations"):
+            client.verify_capture_diagnostics(result, screenshots)
+        record["max_source_server_age"] = 5
+        record["first_rejection_counts"].pop("DIRECTIONAL_POSE_NOT_READY")
+        with self.assertRaisesRegex(ValueError, "completed frame accounting"):
+            client.verify_capture_diagnostics(result, screenshots)
+
+    def test_projectile_diagnostics_still_require_consistent_client_age(self):
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({
+            "max_source_client_age": 4, "max_visible_source_client_age": 4}), "bounded frame observations")
 
     def test_transformation_requires_actual_client_scale(self):
         self.result["screenshots"]["family_titan_1"]["client_actor_scale"]=1;self.save()

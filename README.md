@@ -2,7 +2,7 @@
 
 The **0.5.0-alpha.1 release** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [verification record](docs/PHASE3_VERIFICATION.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
 
-The repository's [manifest](manifest.json) and [lock](pack.lock.json) select **0.5.0-alpha.3** for managed installation, retaining the 0.5 society release and redesigned settings screen, with redesigned Countries, Hunter Society and Hunter Tablet interfaces. See [civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and the historical [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the current pin.
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) select **0.5.0-alpha.4** for managed installation, retaining the society systems and redesigned Countries, Hunter Society and Hunter Tablet interfaces, with the Sans facing fix. See the historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the current pin.
 
 ## Phase 5 tournament source
 
@@ -10,14 +10,21 @@ The **0.5.0-alpha.5 source** implements physical tournaments, temporary rank
 suppression, protected arenas and recovery, recorded standings, and finite funded
 prizes and sponsorship eligibility. The [Phase 5 guide](docs/PHASE5_TOURNAMENTS.md)
 describes entry rules, commands, native integration and the acceptance matrix.
-**Final source-specific native, rendered-client and release acceptance is pending.**
-The managed pack remains **0.5.0-alpha.3** until the alpha.5 release is verified,
+It retains reviewed native Fighter sword/shield passives under the division's
+limits while refusing unreviewed precast buffs.
+
+Current source also integrates **Phase 4.1–4.3** city generation, gate access and
+connected road planning. Tournament venues still require explicit construction
+and registration; city generation does not automatically place an arena.
+**Final source-specific native, rendered-client, city-regression and release
+acceptance is pending.** The managed pack remains **0.5.0-alpha.4** until the alpha.5 release is verified,
 published and activated through a separate pack update.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/), in the verified **0.5.0-alpha.3 release** for the exact
-Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
+The currently managed gameplay addon is the verified **0.5.0-alpha.4 release** for
+the exact Minecraft / NeoForge / SLR versions below; development source lives in
+[`addon/`](addon/). It adds 74 saved awakening families and
 223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
 
@@ -37,10 +44,13 @@ See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls an
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
-builds the addon, runs real Minecraft GameTests, and requires a separate rendered
-singleplayer client job before publication. The full development/rendered fixture
-has nine pack mods, including WoM; the active eight-mod pack excludes WoM and
-passes its own compatibility check with the exact published addon.
+builds the addon, runs real Minecraft GameTests, and requires rendered
+singleplayer and city-regression jobs before publication. The city gates cover
+the optional native city runtime, real generation/save/rejoin, two independent
+generation-order seeds and a city-disabled diagnostic control. The standard
+development/rendered fixture has nine pack mods, including WoM; city tests also
+load the pinned Lost Cities runtime. The active eight-mod pack excludes WoM and
+Lost Cities and passes its own compatibility check with the exact published addon.
 
 This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
 the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
@@ -48,8 +58,8 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The details should show **Pack 0.5.0-alpha.3** and **Powers 0.5.0-alpha.3**.
-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.3)
+The details should show **Pack 0.5.0-alpha.4** and **Powers 0.5.0-alpha.4**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.4)
 passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover

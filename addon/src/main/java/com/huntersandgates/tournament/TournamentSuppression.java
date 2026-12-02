@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,8 +25,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.api.hunter.HunterClassRegistry;
 
 /**
  * Temporary, server-owned division limits. Native rank, level, stats and skill
@@ -36,6 +39,8 @@ public final class TournamentSuppression {
     public static final String MARKER = "huntersgates_tournament_limit";
     private static final ResourceLocation MODIFIER = ResourceLocation.fromNamespaceAndPath("huntersgates", "tournament_limit");
     private static final Set<String> PREMATCH_EFFECTS = Set.of("minecraft:night_vision", "minecraft:glowing", "minecraft:water_breathing");
+    private static final TagKey<net.minecraft.world.item.Item> NATIVE_FIGHTER_SWORDS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath("minecraft", "nsword"));
     private static final Set<PowerCatalog.Operator> UNSAFE = EnumSet.of(
             PowerCatalog.Operator.REVIVE, PowerCatalog.Operator.PORTAL,
             PowerCatalog.Operator.ANCHOR, PowerCatalog.Operator.PHASE);
@@ -308,10 +313,30 @@ public final class TournamentSuppression {
         }
         if (!limited(actor)) for (MobEffectInstance effect : actor.getActiveEffects()) {
             ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value());
-            if (id == null || !PREMATCH_EFFECTS.contains(id.toString()))
+            if ((id == null || !PREMATCH_EFFECTS.contains(id.toString())) && !reviewedNativeFighterPassive(actor, effect, rank))
                 return "Wait for active potions and power effects to end before entering a tournament.";
         }
         return "";
+    }
+
+    /** Pinned ClassPassivesProcedure refreshes only these exact Fighter effects every 60 ticks. */
+    private static boolean reviewedNativeFighterPassive(LivingEntity actor, MobEffectInstance effect, Rank rank) {
+        if (!(actor instanceof ServerPlayer) || effect.getAmplifier() != 0
+                || effect.getDuration() < 1 || effect.getDuration() > 60
+                || effect.isAmbient() || effect.isVisible() || effect.showIcon()
+                || HunterClassRegistry.of(actor) != HunterClassRegistry.FIGHTER) return false;
+        var nativeState = actor.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null);
+        if (nativeState == null || nativeState.isEmpty()
+                || nativeState.get().Classes != HunterClassRegistry.FIGHTER.legacyId()) return false;
+        if (effect.getEffect().equals(MobEffects.DAMAGE_BOOST)) {
+            ItemStack sword = actor.getMainHandItem();
+            return sword.is(NATIVE_FIGHTER_SWORDS) && itemIssue(sword, EquipmentSlot.MAINHAND, rank).isEmpty();
+        }
+        if (effect.getEffect().equals(MobEffects.DAMAGE_RESISTANCE)) {
+            ItemStack shield = actor.getOffhandItem();
+            return shield.getItem() instanceof ShieldItem && itemIssue(shield, EquipmentSlot.OFFHAND, rank).isEmpty();
+        }
+        return false;
     }
 
     public static String itemIssue(ItemStack stack, EquipmentSlot slot, Rank rank) {

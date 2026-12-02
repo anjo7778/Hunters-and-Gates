@@ -133,7 +133,7 @@ final class CivicStateTest {
         assertEquals(retained,state.nextPending());assertNotNull(state.registration(player));
     }
     @Test void allLogicalRecordCapsFitTheCodecIncludingWorstCaseJsonEscaping() {
-        assertEquals(32_684_352L,maximumValidJsonBytes());
+        assertEquals(42_121_664L,maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes()<MAX_BYTES,"All full records and retained tombstones fit together without a huge-world allocation");
         String name="\u2028".repeat(79)+"漢",detail="\u2029".repeat(159)+"漢";long max=Long.MAX_VALUE;
         List<UUID> ids=java.util.stream.IntStream.range(0,16).mapToObj(i->new UUID(82,i)).toList();
@@ -170,7 +170,7 @@ final class CivicStateTest {
             var raw = JsonParser.parseString(json).getAsJsonObject(); raw.add("revision",JsonParser.parseString(number));
             assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(raw.toString()));
         }
-        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",2);
+        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",3);
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(future.toString()));
         var missing = JsonParser.parseString(json).getAsJsonObject(); missing.remove("underground");
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));

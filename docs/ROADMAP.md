@@ -2,13 +2,20 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.3` society release.
+The repository manifest/lock pin the verified `0.5.0-alpha.4` release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
 and Story) are accepted future work, not implemented;
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
+Phase 4.1's country-linked city foundation has passed its complete native,
+rendered and compatibility gates as an optional, default-off development
+integration. The shutdown corrections passed at source
+`a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64` and its identical-tree PR checkout.
+The [acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds that closure, the earlier
+successful source and the intervening shutdown failures to their own evidence.
+Later infrastructure retains the subphases below. The active pack is unchanged.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -336,9 +343,12 @@ world-creation and ESC controls, record/policy contracts, bounded per-profile wo
 whole-population costs, persistence limits and the Folkhold source assessment.
 The implementation uses first-party code after evaluating its MIT algorithms;
 no Folkhold binary, medieval population or copied source/assets are installed.
-Planned city footprints are contained and non-overlapping. Physical terrain
-survey, Lost Cities placements and connected infrastructure use these records in
-Phase 4; country tests do not certify those future generation integrations.
+Planned city footprints are contained and non-overlapping. The Phase 4.1
+adapter uses these saved footprints for optional new-world Lost Cities generation.
+Physical terrain and city construction have their own
+[acceptance record](PHASE4_CITY_ACCEPTANCE.md), including the completed shutdown
+correction gates; connected infrastructure retains the later Phase 4 subphases.
+Country tests alone do not certify generated cities.
 
 ### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
 
@@ -981,7 +991,7 @@ Test actual world-creation selection and history/news interfaces in a
 rendered client. Treat unimplemented Phase 4–8 and Monster Society hooks
 as dependencies, not evidence of finished story gameplay.
 
-## 4. Living world and gates — planned
+## 4. Living world and gates — city foundation accepted; later subphases planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -992,7 +1002,126 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### Modern countries, cities and transportation — planned
+### Phase 4.1 city foundation — accepted development implementation
+
+The optional adapter for pinned Lost Cities `1.21-8.4.8` connects native city
+generation to the existing country, capital and regional-site records. Its
+**Physical cities** creation option defaults to **Off** and is available only
+with the supported optional runtime. Applying it to a new world stages the
+country settings and city choice for that exact world path and owner. The server
+binds the native profile before generation and persists the approved geometry.
+Existing worlds have no retrofit toggle, and a missing or invalid activation or
+changed geometry cannot silently enable generation.
+
+The first profile disables native decay, random extra cities, highways and
+railways while retaining native building generation and local hierarchical
+streets inside eligible city chunks. Those local streets do not establish a
+connected road graph or transport service. The implementation and exact dependency
+boundary are described in [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md).
+
+The implementation combines the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md)
+with the [coordinated native construction policy](CITY_GENERATION_POLICY.md).
+New opt-in worlds save schema 3: complete native structure decisions and original
+terrain anchors precede canonically ordered native FEATURES operations. Foundations
+fill unsupported gaps below actual native floors; scoped construction protection
+prevents later natural features from damaging them. Failed partial generation is
+quarantined before reuse. Existing schema-1/2 worlds retain their saved policies,
+and rejoining a schema-3 world never repeats its terrain survey.
+
+The corrected implementation at `a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64`
+passed the full
+[branch-head workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427),
+the [PR workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510)
+at checkout `5f300a96330d21af8e595a697c87c11575ddd065`, and
+[active-pack compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626589).
+Both tested sources have tree `e237a56f17df5f16c4f9133f63f5139333cc422e`.
+The evidence includes 227 Python tests, 203 Java unit tests, 397 city-enabled native
+tests, 366 native tests without Lost Cities, 242 tests without Hunter Society,
+and 2,257 ordinary rendered-client checks with 287 screenshots.
+
+At both tested sources, seed 9 passed 51 checks and 15 explicit FULL requests for
+real creation, city generation and save/close/rejoin. All five sampled hashes
+survived rejoin without a terrain resurvey. Complete floor-to-anchor support,
+actual original-ground water and the unchanged outside sample passed. Seeds 3
+and 23 each passed all 98 full-height block-ID hash/count/native-metadata
+comparisons across two independently created worlds with reversed request/discovery
+orders and exactly 196 explicit FULL requests. Complete selected city footprints
+and their one-chunk rims were physically audited without extra fixture requests.
+All six head/PR city artifacts passed their exact-source validators and recorded
+both normal server closures, with no watchdog failure.
+
+The earlier complete pass at `f850c51b658d1b273120e8f1888d1b00a6d98e7c` remains
+historical. Repeated final runs at `6f3c795f30bffc667a3f2e74a4423186fe95a596`
+and its PR checkout exposed a native cache-lock inversion during early cleanup
+and a native unload queue that did not yield. Those failures remain retained.
+The corrected source above closes both gates through deferred native cleanup,
+bounded unload passes and native executor progress; no seed, request manifest,
+comparison threshold or watchdog deadline was weakened.
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) contains exact sources,
+artifact digests, measured support/grade/water/structure results, screenshot review
+and reproduction commands. Earlier failures remain in the terrain policy's
+historical evidence, and the [first-generation proof](PHASE4_CITY_VERIFICATION.md)
+retains its original source-specific meaning.
+
+The accepted coast/river policy rejects or relocates sampled wet candidates and
+supports admitted unsampled water from original terrain anchors. It does not
+guarantee a physical city at every logical site or an admitted waterfront city.
+Actual native slopes, neighboring grade changes and exclusions remain visible;
+this acceptance does not imply uniformly flat streets or vehicle driveability.
+Connected roads, vehicle trials, furnished services, civilian routines and public
+transport retain their later subphases and acceptance gates. The active eight-mod
+`0.5.0-alpha.3` pack remains unchanged by this optional development integration.
+
+### Phase 4.2 gate access — development verification
+
+The [gate-access implementation](PHASE4_GATE_ACCESS.md) adds temporary entry
+permissions around the pinned native gate owner and raid transaction. Guild
+masters can authorize independent Hunters; Association and government policies
+use scoped permits. Rights bind the gate, dimension, recipient, actual entry
+mode, current owner or civic mandate, and native expiry cycle. A singleton
+player lobby still requires solo permission and native solo readiness.
+
+Direct actions, native raid starts, party/finder requests and every human party
+member are checked before new entry. Existing committed return travel remains
+available after revocation or expiry. Ownership changes invalidate old grants,
+and native payments, reservations, helpers, dungeon entry and rewards remain
+with their original owners. The [exact native contract audit](PHASE4_GATE_ACCESS_NATIVE_AUDIT.md)
+records the pinned APIs and the distinction between entry rights and the native
+paid solo-power override.
+
+This development work includes strict civic-save migration and `/huntergates`
+controls. Its validation record distinguishes actual entry/payment and
+save/reopen observations from instrumented completion boundaries. Autonomous
+selectors conservatively skip restricted sites until candidate-specific
+permissions can be evaluated. Physical facilities and broader autonomous
+permit management retain their separate requirements. No release or active
+pack pin is changed by this work.
+
+### Phase 4.3 road topology — development implementation
+
+The automatic road planner now persists a seed-stable graph bound to the saved
+country/city geometry and frozen city admission. It records city junctions and
+boundary entrances, regional/national corridors, actual shared national-border
+anchors and explicit planned intersections. Raw local street hints come from
+the exact pinned Lost Cities hierarchical planner without requesting chunks.
+The optional city profile and existing physical-city schemas are unchanged.
+
+Read-only `/hunterroads` status, city-list and route queries expose the saved
+plan. Strict bounded NBT restoration preserves exact anchors and topology;
+malformed/future data is retained and pauses road planning. Existing worlds
+receive planning-only provenance. Countries changing names, laws or diplomacy
+do not reroll their physical planning identity.
+
+All corridors remain unsurveyed. Logical reachability is separate from city
+admission, actual street joins, mainland membership and driveable routes.
+Phase 4.4 construction and the later vehicle/transport gates remain required;
+future facility access must use real reserved building/gate entrances. The
+actual-client proof extends the city fixture with pre-spawn publication,
+permission-zero production queries and exact save/reopen without new chunk
+requests. See [the road-network guide](PHASE4_ROAD_NETWORK.md) and
+[native street/highway audit](PHASE4_ROAD_NATIVE_AUDIT.md).
+
+### Modern countries, cities and transportation — accepted scope
 
 | Subphase | Accepted scope |
 |---|---|

@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.platform.HumanPotential.Rank;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
@@ -8,6 +9,7 @@ import com.huntersandgates.society.NativeSocietyPowerBridge;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.tournament.TournamentArena;
 import com.huntersandgates.tournament.TournamentSavedData;
 import com.huntersandgates.tournament.TournamentService;
@@ -65,6 +67,69 @@ public final class NativeSocietyTournamentGameTests {
     private static final int PREPARATION_TIMEOUT_TICKS = 9_000;
 
     private NativeSocietyTournamentGameTests() {}
+
+    @GameTest(template = "empty", batch = "huntersgates_tournament_rank", timeoutTicks = 12_000)
+    public static void godAssessmentAndOpenEntryPreserveRankWhileUnassessedRequestsLeaveRecordsUntouched(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 0);
+        fixture.afterPrepared(() -> {
+            var player = fixture.player.player;
+            // GOD is a supported extended player rank in the native capability;
+            // the pinned base evaluator itself only awards E through S.
+            fixture.player.state().ranking = "God";
+            var assessed = TournamentService.action(player, "tournament_assess", "", "");
+            var registration = fixture.services.civic().registration(player.getUUID());
+            helper.assertTrue(assessed.ok() && registration.rank().equals("GOD")
+                            && CivicService.canonicalRank(" God-Rank ").equals("GOD")
+                            && NativeHunterAccess.rank(player).equals("God"),
+                    "Real assessment records the supported GOD rank without rewriting native progression: " + assessed.message());
+            helper.assertTrue(CivicState.fromJson(fixture.services.civic().toJson())
+                            .registration(player.getUUID()).rank().equals("GOD"),
+                    "The actual civic save codec preserves a GOD player's assessed rank");
+            // Assessment enrolls the player's actual residence. Local training
+            // obeys that country rule too, so this venue uses the assessed country.
+            fixture.eventId = UUID.randomUUID();
+            helper.assertTrue(fixture.state.create(fixture.eventId, "Assessed open E admission",
+                            new Rules(Kind.TRAINING, Division.OPEN_SUPPRESSED, Format.INDIVIDUAL,
+                                    Rank.E, registration.country(), 2, 2400, 200), fixture.arena,
+                            Math.max(0, fixture.nativeData.getSimulationCycle()), 41, 0) != null,
+                    "The local open E event belongs to the entrant's genuinely registered country");
+            var entered = TournamentService.action(player, "tournament_enter", fixture.eventId.toString(), "");
+            helper.assertTrue(entered.ok() && fixture.event().rules().cap() == Rank.E
+                            && fixture.event().rules().division() == Division.OPEN_SUPPRESSED
+                            && fixture.event().rules().country() == registration.country()
+                            && fixture.event().entrants().getFirst().trueRank() == Rank.GOD
+                            && fixture.event().entrants().getFirst().registeredRank() == Rank.GOD
+                            && NativeHunterAccess.rank(player).equals("God"),
+                    "A licensed GOD player enters an open E event with both real ranks preserved: " + entered.message());
+            helper.assertTrue(TournamentService.action(player, "tournament_withdraw", fixture.eventId.toString(), "").ok(),
+                    "The real withdrawal frees the slot for invalid-entry checks");
+            String before = fixture.services.civic().toJson();
+            var countries = CountryServer.data(fixture.server).state();
+            long countriesBefore = countries.changes(), tournamentBefore = fixture.state.revision();
+            for (String invalid : List.of("", " ", "Unranked", "unknown", "GOD-RANK-RANK")) {
+                fixture.player.state().ranking = invalid;
+                CivicService.registerPlayer(player);
+                var deniedAssessment = TournamentService.action(player, "tournament_assess", "", "");
+                var deniedEntry = TournamentService.action(player, "tournament_enter", fixture.eventId.toString(), "");
+                helper.assertTrue(!deniedAssessment.ok() && !deniedEntry.ok()
+                                && before.equals(fixture.services.civic().toJson())
+                                && countries.changes() == countriesBefore && fixture.state.revision() == tournamentBefore
+                                && fixture.event().entrants().isEmpty() && fixture.player.state().ranking.equals(invalid),
+                        "Blank, unassessed and malformed labels cannot replace an old license or create an entry");
+            }
+            try (var unassessed = TestHunters.awakened(helper)) {
+                for (String invalid : List.of("", "Unranked", "unknown")) {
+                    unassessed.state().ranking = invalid;
+                    CivicService.registerPlayer(unassessed.player);
+                    helper.assertTrue(!TournamentService.action(unassessed.player, "tournament_assess", "", "").ok()
+                                    && fixture.services.civic().registration(unassessed.player.getUUID()) == null
+                                    && countries.citizen(unassessed.player.getUUID()) == null
+                                    && before.equals(fixture.services.civic().toJson()) && countries.changes() == countriesBefore,
+                            "An awakened but unassessed newcomer receives no invented E license or country enrollment");
+                }
+            }
+        });
+    }
 
     // Each lifecycle owns a separate batch because restart tests intentionally exercise the
     // server-wide stop/load boundary. Other native Society fixtures must not be active then.

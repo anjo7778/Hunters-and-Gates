@@ -14,7 +14,8 @@ public final class ArtifactCooldowns {
     public static final String REGENERATION_RING="regeneration_ring";
     public static final String GUARDIAN_PENDANT="guardian_pendant";
     public static final String PHANTOM_CLOAK="phantom_cloak";
-    private static boolean supported(String key){return REGENERATION_RING.equals(key)||GUARDIAN_PENDANT.equals(key)||PHANTOM_CLOAK.equals(key);}
+    public static final String MANA_HEART="mana_heart";
+    private static boolean supported(String key){return REGENERATION_RING.equals(key)||GUARDIAN_PENDANT.equals(key)||PHANTOM_CLOAK.equals(key)||MANA_HEART.equals(key);}
     private static CompoundTag get(CompoundTag root){
         if(root.contains(PERSISTED)&&!root.contains(PERSISTED,Tag.TAG_COMPOUND))return null;
         var p=root.getCompound(PERSISTED);

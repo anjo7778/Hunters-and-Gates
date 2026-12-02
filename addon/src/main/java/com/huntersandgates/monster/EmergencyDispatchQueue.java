@@ -85,8 +85,9 @@ public final class EmergencyDispatchQueue {
     public List<UUID> recallTargets(UUID id,long now){return pending(id,now)?entries.get(id).recallTargets:List.of();}
     public boolean completeRecall(UUID id,long now,int count){
         var targets=recallTargets(id,now);
-        if(count<0||count>targets.size())throw new IllegalArgumentException("Invalid withdrawal receipt");
+        if(count<0||count>MAX_ROSTER)throw new IllegalArgumentException("Invalid withdrawal receipt");
         if(targets.isEmpty())return false;
+        if(count>targets.size())throw new IllegalArgumentException("Withdrawal exceeds frozen roster");
         var e=entries.get(id);e.withdrawn=count;e.added=0;e.completed=now;
         e.status=count==0?Status.NO_WITHDRAWAL:Status.WITHDRAWN;e.recallTargets=List.of();return true;
     }

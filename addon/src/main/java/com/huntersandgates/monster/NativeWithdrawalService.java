@@ -58,7 +58,7 @@ public final class NativeWithdrawalService {
         if(server==null||id==null||!server.isSameThread())return List.of();
         var saved=MonsterSocietyServer.existingData(server);if(saved==null)return List.of();
         var incident=saved.state().disasters().incident(id).orElse(null);
-        if(incident==null||!incident.detected()||incident.nativeResolved()
+        if(incident==null||!incident.detected()||incident.nativeResolved()||incident.rank()<1||incident.rank()>9
                 ||saved.state().disasters().canResolve(saved.state(),id))return List.of();
         var data=HunterSocietySavedData.get(server.overworld());var result=new ArrayList<UUID>();
         for(UUID member:roster.stream().distinct().limit(EmergencyDispatchQueue.MAX_ROSTER).toList())

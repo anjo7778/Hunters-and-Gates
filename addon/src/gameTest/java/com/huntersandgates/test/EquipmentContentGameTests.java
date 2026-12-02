@@ -71,6 +71,14 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(reason.isEmpty(), "Reviewed native base gear allowed at grade: "+profile.id()+" "+reason);
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.values()[minimum.ordinal()-1]).isEmpty(),
                 "Grade minimum rejects stronger equipment in lower division: "+profile.id());
+            var evolved=stack.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA,evolved,tag->{
+                tag.putInt(EquipmentReinforcement.LEVEL_KEY,3);
+                tag.putInt(EquipmentReinforcement.EVOLUTION_KEY,1);
+            });
+            helper.assertTrue(EquipmentReinforcement.evolution(evolved)==1
+                &&!TournamentSuppression.itemIssue(evolved,slot,Rank.GOD).isEmpty(),
+                "Advanced gear is excluded until explicit division balance review: "+profile.id());
             CustomData.update(DataComponents.CUSTOM_DATA,stack,tag->tag.putInt(EquipmentReinforcement.LEVEL_KEY,999));
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.GOD).isEmpty(),
                 "Malformed reinforcement is rejected even in highest division: "+profile.id());

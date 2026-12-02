@@ -87,12 +87,22 @@ public final class CommerceState {
 
     /** Exact ordinary iron-sword stock; no speculative output stack is saved. */
     public record NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount,
-                           NpcCraftRules.Quality quality,int baseDurability,NpcCraftRules.Recipe recipe) {
+                           NpcCraftRules.Quality quality,int baseDurability,NpcCraftRules.Recipe recipe,
+                           List<NpcMaterialAllocation.Take> primaryLots) {
         public NpcCraft {
             Objects.requireNonNull(iron);Objects.requireNonNull(sticks);Objects.requireNonNull(quality);Objects.requireNonNull(recipe);
-            if(iron.equals(sticks)||country<0||country>31||!NpcCraftRules.validStock(ironCount,stickCount,quality)
+            primaryLots=List.copyOf(primaryLots);
+            NpcMaterialAllocation.validate(primaryLots,quality.ironUnits());
+            if(country<0||country>31||stickCount<1||stickCount>NpcCraftRules.MAX_STACK
+                    ||!primaryLots.getFirst().id().equals(iron)||primaryLots.getFirst().count()!=ironCount
+                    ||primaryLots.stream().anyMatch(t->t.id().equals(sticks))
                     ||(quality==NpcCraftRules.Quality.ORDINARY?baseDurability!=0:quality.durability(baseDurability)==0))
                 throw new IllegalArgumentException("Invalid NPC craft reservation");
+        }
+        public NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount,
+                        NpcCraftRules.Quality quality,int baseDurability,NpcCraftRules.Recipe recipe){
+            this(iron,sticks,country,ironCount,stickCount,quality,baseDurability,recipe,
+                    List.of(new NpcMaterialAllocation.Take(iron,ironCount,quality.ironUnits())));
         }
         public NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount,NpcCraftRules.Quality quality,int baseDurability){
             this(iron,sticks,country,ironCount,stickCount,quality,baseDurability,NpcCraftRules.Recipe.IRON_SWORD);
@@ -255,6 +265,14 @@ public final class CommerceState {
                     reservation.putInt("base_durability",craft.baseDurability());
                 }
                 if(craft.recipe()!=NpcCraftRules.Recipe.IRON_SWORD)reservation.putString("recipe",craft.recipe().id);
+                if(craft.primaryLots().size()>1){
+                    var primary=new ListTag();
+                    for(var take:craft.primaryLots()){
+                        var t=new CompoundTag();t.putUUID("lot",take.id());t.putInt("count",take.count());t.putInt("units",take.units());
+                        primary.add(t);
+                    }
+                    reservation.put("primary_lots",primary);
+                }
                 tag.put("npc_craft",reservation);
             }
             if(order.designStudy!=null&&order.status==OrderStatus.WORKING){
@@ -396,6 +414,7 @@ public final class CommerceState {
                     }else{
                         var r=compound(tag,"npc_craft");
                         var fields=new java.util.HashSet<>(r.getAllKeys());
+                        boolean multiple=fields.remove("primary_lots");
                         var recipe=fields.remove("recipe")?NpcCraftRules.Recipe.fromId(string(r,"recipe",96)):NpcCraftRules.Recipe.IRON_SWORD;
                         boolean legacy=fields.equals(java.util.Set.of("iron","sticks","country","iron_count","stick_count"));
                         if(!order.profession.equals("BLACKSMITH")||!legacy&&!fields.equals(
@@ -408,9 +427,22 @@ public final class CommerceState {
                                 ||quality==NpcCraftRules.Quality.SIGNATURE&&!state.designs.unlocked(
                                         new MasterworkDesigns.Key(order.specialist,recipe.id,recipe.id)))
                             throw new IllegalArgumentException("Invalid NPC craft quality or learned design");
-                        order.npcCraft=new NpcCraft(uuid(r,"iron"),uuid(r,"sticks"),integer(r,"country",0,31),
-                                integer(r,"iron_count",2,NpcCraftRules.MAX_STACK),integer(r,"stick_count",1,NpcCraftRules.MAX_STACK),quality,base,recipe);
-                        stock=List.of(order.npcCraft.iron(),order.npcCraft.sticks());country=order.npcCraft.country();
+                        UUID first=uuid(r,"iron"),sticks=uuid(r,"sticks");int countryId=integer(r,"country",0,31);
+                        int firstCount=integer(r,"iron_count",1,NpcCraftRules.MAX_STACK),stickCount=integer(r,"stick_count",1,NpcCraftRules.MAX_STACK);
+                        if(multiple){
+                            var takes=new ArrayList<NpcMaterialAllocation.Take>();
+                            for(Tag entry:list(r,"primary_lots",NpcMaterialAllocation.MAX_RESERVED_LOTS)){
+                                var t=(CompoundTag)entry;
+                                if(!t.getAllKeys().equals(java.util.Set.of("lot","count","units")))
+                                    throw new IllegalArgumentException("Invalid primary lot fields");
+                                takes.add(new NpcMaterialAllocation.Take(uuid(t,"lot"),integer(t,"count",1,NpcCraftRules.MAX_STACK),
+                                        integer(t,"units",1,NpcMaterialAllocation.MAX_RESERVED_LOTS)));
+                            }
+                            if(takes.size()<2)throw new IllegalArgumentException("Invalid split material reservation");
+                            order.npcCraft=new NpcCraft(first,sticks,countryId,firstCount,stickCount,quality,base,recipe,takes);
+                        }else order.npcCraft=new NpcCraft(first,sticks,countryId,firstCount,stickCount,quality,base,recipe);
+                        var allStock=new ArrayList<UUID>();order.npcCraft.primaryLots().forEach(t->allStock.add(t.id()));
+                        allStock.add(order.npcCraft.sticks());stock=allStock;country=order.npcCraft.country();
                     }
                     for(UUID id:stock){
                         var lot=state.lots.get(id);

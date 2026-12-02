@@ -2,6 +2,9 @@ package com.huntersandgates.test.client;
 
 import com.huntersandgates.equipment.GateDepositLedger;
 import com.huntersandgates.equipment.NativeExpansionDepositContext;
+import com.huntersandgates.equipment.NativeUpperRoomTemplates;
+import com.huntersandgates.equipment.UpperOreOutcropPlan;
+import com.huntersandgates.equipment.GateDepositPlan;
 import com.mojang.logging.LogUtils;
 import java.lang.reflect.RecordComponent;
 import java.util.*;
@@ -29,6 +32,7 @@ import net.solocraft.entity.DatapackGateEntity;
 public final class NativeExpansionLayoutClientProbe {
     private static final int MAX_ROOMS=512,MAX_CONNECTIONS=1024;
     private static final long SEED=81273L;
+    private static final int CAPACITY_SAMPLES=4, SAMPLE_STRIDE=1009;
     private static volatile List<Map<String,Object>> evidence=List.of();
     public static List<Map<String,Object>> evidence(){return evidence;}
 
@@ -87,7 +91,7 @@ public final class NativeExpansionLayoutClientProbe {
                 for(var gate:source.getEntitiesOfClass(DatapackGateEntity.class,search))prior.add(gate.getUUID());
                 UUID gateId;
                 List<Map<String,String>> roomGeometry=new ArrayList<>();
-                List<Map<String,Object>> oreFaces;
+                List<Map<String,Object>> oreFaces,capacitySamples;
                 int roomCount,connectionCount;
                 long requestedSeed=SEED+pilot.threat();
                 try{
@@ -131,6 +135,7 @@ public final class NativeExpansionLayoutClientProbe {
                     }
                     LogUtils.getLogger().info("HG_PHASE6_UPPER_TEMPLATE_TOTAL rank={} candidates={} quota={}",
                         pilot.rank(),capacity,com.huntersandgates.equipment.GateDepositPlan.count(pilot.threat()));
+                    capacitySamples=capacitySamples(target,pilot,site,requestedSeed,roomGeometry);
                     for(var row:oreFaces)LogUtils.getLogger().info("HG_PHASE6_EXPANSION_ORE_FACES rank={} definition={} template={} size={} status={} candidates={}",
                         pilot.rank(),row.get("definition"),row.get("template"),row.get("size"),row.get("status"),row.get("candidate_count"));
                     check(!DatapackDungeonGateHandler.isGenerated(gate),"Preview cannot mark the gate generated");
@@ -158,6 +163,7 @@ public final class NativeExpansionLayoutClientProbe {
                     Map.entry("native_gate_binding",true),Map.entry("destination_loaded",true),
                     Map.entry("native_preview",true),Map.entry("room_count",roomCount),Map.entry("connection_count",connectionCount),
                     Map.entry("room_geometry",List.copyOf(roomGeometry)),Map.entry("ore_face_survey",oreFaces),
+                    Map.entry("template_capacity_samples",capacitySamples),
                     Map.entry("instances_unchanged",true),
                     Map.entry("receipts_unchanged",true),Map.entry("gate_removed",true),
                     Map.entry("actual_portal_entry",false),Map.entry("physical_ore_placement",false)));
@@ -165,6 +171,45 @@ public final class NativeExpansionLayoutClientProbe {
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned Expansion gate survey API",e);}
         check(rows.size()==3,"All three native upper-rank layouts observed");
         evidence=List.copyOf(rows);
+    }
+    // A native layout-only survey catches seed-dependent capacity shortfalls
+    // without mutating the dungeon, claiming sites, or asserting live placement.
+    private static List<Map<String,Object>> capacitySamples(ServerLevel level,NativeExpansionDepositContext.Pilot pilot,
+            BlockPos site,long initialSeed,List<Map<String,String>> initialGeometry)throws ReflectiveOperationException{
+        var rows=new ArrayList<Map<String,Object>>();
+        var snapshots=new HashMap<ResourceLocation,Optional<NativeUpperRoomTemplates.Snapshot>>();
+        int quota=GateDepositPlan.count(pilot.threat());
+        for(int sample=0;sample<CAPACITY_SAMPLES;sample++){
+            long seed=initialSeed+SAMPLE_STRIDE*(long)sample;
+            List<Map<String,String>> rooms;
+            if(sample==0)rooms=initialGeometry;
+            else{
+                var preview=DungeonRuntimeGenerator.simulate(level,pilot.dungeon(),site,seed);
+                check(preview!=null&&preview.success()&&pilot.dungeon().equals(preview.dungeonId()),
+                    "Native capacity preview must succeed: "+pilot.rank()+"/"+seed);
+                rooms=new ArrayList<>();
+                for(var room:preview.rooms())rooms.add(geometry(room));
+            }
+            check(!rooms.isEmpty()&&rooms.size()<=UpperOreOutcropPlan.MAX_ROOMS,"Actual allocator room bound");
+            int normal=0,supported=0,capacity=0;
+            for(var room:rooms){
+                if(!"normal".equals(room.get("role")))continue;
+                normal++;
+                var structure=ResourceLocation.parse(Objects.requireNonNull(room.get("structureId")));
+                var snapshot=snapshots.computeIfAbsent(structure,k->NativeUpperRoomTemplates.read(level,pilot.dungeon(),k)).orElse(null);
+                if(snapshot==null)continue;
+                supported++;
+                var nodes=UpperOreOutcropPlan.survey(snapshot.size(),snapshot.blocks(),snapshot.exclusions(),
+                    seed^structure.hashCode()^Objects.requireNonNull(room.get("placementKey")).hashCode(),n->true);
+                capacity+=nodes.stream().mapToInt(UpperOreOutcropPlan.Node::height).sum();
+            }
+            boolean enough=capacity>=quota;
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_CAPACITY_SAMPLE rank={} seed={} rooms={} normal={} supported={} candidates={} quota={} sufficient={}",
+                pilot.rank(),seed,rooms.size(),normal,supported,capacity,quota,enough);
+            rows.add(Map.of("seed",seed,"rooms",rooms.size(),"normal_rooms",normal,"supported_rooms",supported,
+                "candidate_blocks",capacity,"quota",quota,"sufficient",enough,"live_placement",false));
+        }
+        return List.copyOf(rows);
     }
     private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     private NativeExpansionLayoutClientProbe(){}

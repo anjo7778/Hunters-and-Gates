@@ -12,7 +12,10 @@ ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
                   PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
+               PREFIX + "assets/huntersgates/models/item/smartphone.json"}
+NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -30,9 +33,10 @@ def verify(root=ROOT, jar=None):
                 or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
-        original = item.get("source") == ORIGINAL_SOURCE
+        original = item.get("source") in {ORIGINAL_SOURCE, PHONE_SOURCE}
+        allowed_original = PHONE_PATHS if item.get("source") == PHONE_SOURCE else ORIGINAL_PATHS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
-                or (original and (path not in ORIGINAL_PATHS or item.get("license") != "PROJECT-ORIGINAL"))
+                or (original and (path not in allowed_original or item.get("license") != "PROJECT-ORIGINAL"))
                 or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):

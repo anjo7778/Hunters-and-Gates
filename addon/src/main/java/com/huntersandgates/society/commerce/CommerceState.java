@@ -430,8 +430,10 @@ public final class CommerceState {
             if (order.status == OrderStatus.READY && (!order.inputs.isEmpty() || order.completedWork != order.requiredWork))
                 throw new IllegalArgumentException("Completed order retained ingredients");
             if (order.status == OrderStatus.CANCELLED && !order.outputs.isEmpty()) throw new IllegalArgumentException("Cancelled order retains products");
-            if(order.status==OrderStatus.WORKING&&!state.canReserveProduction(order.production))
-                throw new IllegalArgumentException("Regional production evidence reservation exceeds capacity");
+            if(order.status==OrderStatus.WORKING&&order.production!=null
+                    &&(order.completedWork>=order.requiredWork||order.inputs.isEmpty()||order.outputs.isEmpty()
+                    ||!state.canReserveProduction(order.production)))
+                throw new IllegalArgumentException("Invalid unfinished regional production reservation");
             uniquePut(state.orders, order.id, order);
         }
         for (Tag entry : list(root, "contracts", MAX_CONTRACTS)) {

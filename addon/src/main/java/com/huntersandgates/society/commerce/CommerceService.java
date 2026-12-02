@@ -934,14 +934,19 @@ public final class CommerceService {
             }
         }
         order.lastWorkCycle = cycle; order.completedWork++;
-        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
-        if (order.completedWork >= order.requiredWork) {
-            order.inputs.clear(); order.status = OrderStatus.READY;
-            payment(state, Owner.hunter(provider.hunterId), order.fee, "Completed commission labor");
-            provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
-            provider.addCareerEvent("Completed paid commission: " + trim(order.description, 80));
+        boolean completed=order.completedWork>=order.requiredWork;
+        if(completed){
+            // Finalize the original order and labor escrow before calling
+            // career/life observation code; a retry cannot count it again.
+            order.inputs.clear();order.status=OrderStatus.READY;
+            payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed commission labor");
         }
-        state.changed();
+        state.changed();data.setDirty();
+        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+        if(completed){
+            provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
+            provider.addCareerEvent("Completed paid commission: "+trim(order.description,80));
+        }
     }
 
     private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {

@@ -7,8 +7,8 @@ import java.util.*;
  * before use in gameplay. Condition and actions are local encounter state, not native rewards,
  * inventory, mana, injury or death commits. A completed objective is NOT a gate clear. */
 public final class ExpeditionProgress {
-    public static final int MAX_MEMBERS=50, MAX_OBJECTIVES=32, MAX_BYTES=8192;
-    private static final int VERSION=1;
+    public static final int MAX_MEMBERS=50, MAX_OBJECTIVES=32, MAX_BYTES=16384;
+    private static final int LEGACY_VERSION=1, VERSION=2, LEGACY_MAX_BYTES=8192;
     public enum Phase { ACTIVE, WITHDRAWING, OBJECTIVES_COMPLETE, WITHDRAWN, INCAPACITATED, DEADLINE }
     public enum Action { ATTACK, COVER, WITHDRAW, INCAPACITATED }
     public enum Order { CONTINUE, WITHDRAW }
@@ -16,9 +16,12 @@ public final class ExpeditionProgress {
         public Objective { if(work<1||work>100_000||pressure<1||pressure>1000||reach<0||reach>100)
             throw new IllegalArgumentException("Invalid objective"); }
     }
-    public record Member(UUID id,int offense,int guard,int reach,int condition,int fatigue) {
+    public record Member(UUID id,int offense,int guard,int reach,int condition,int fatigue,ForecastTechnique.Loadout loadout) {
+        public Member(UUID id,int offense,int guard,int reach,int condition,int fatigue){
+            this(id,offense,guard,reach,condition,fatigue,ForecastTechnique.Loadout.EMPTY);
+        }
         public Member {
-            Objects.requireNonNull(id);
+            Objects.requireNonNull(id);Objects.requireNonNull(loadout);
             if(offense<1||offense>1000||guard<1||guard>1000||reach<0||reach>100
                     ||condition<0||condition>100||fatigue<0||fatigue>100)
                 throw new IllegalArgumentException("Invalid member");
@@ -52,7 +55,11 @@ public final class ExpeditionProgress {
         }
         public boolean terminal(){return phase!=Phase.ACTIVE&&phase!=Phase.WITHDRAWING;}
     }
-    public record Decision(UUID member,Action action,int work,int conditionLoss,int fatigueCost) {}
+    public record Decision(UUID member,Action action,int work,int conditionLoss,int fatigueCost,String technique) {
+        public Decision(UUID member,Action action,int work,int conditionLoss,int fatigueCost){
+            this(member,action,work,conditionLoss,fatigueCost,"");
+        }
+    }
     public record Step(State state,List<Decision> decisions) { public Step{decisions=List.copyOf(decisions);} }
     private ExpeditionProgress(){}
 
@@ -84,16 +91,22 @@ public final class ExpeditionProgress {
             long key=plan.seed()^plan.operation().getMostSignificantBits()^plan.operation().getLeastSignificantBits()
                     ^m.id().getMostSignificantBits()^Long.rotateLeft(m.id().getLeastSignificantBits(),17)^turn*0x9e3779b97f4a7c15L;
             int variation=90+(int)Long.remainderUnsigned(mix(key),21);
-            int reachPenalty=Math.max(0,objective.reach()-m.reach());
+            var skill=withdrawing?null:m.loadout().choose(action==Action.ATTACK?ForecastTechnique.Kind.ATTACK:
+                    ForecastTechnique.Kind.PROTECTION,m.fatigue(),now);
+            int reach=skill!=null&&action==Action.ATTACK?Math.max(m.reach(),skill.reach()):m.reach();
+            int reachPenalty=Math.max(0,objective.reach()-reach);
             int impact=action==Action.ATTACK?Math.max(1,m.offense()*variation*(100-m.fatigue()/2)/10000*(100-reachPenalty/2)/100):0;
+            if(skill!=null&&action==Action.ATTACK)impact=impact*125/100;
             int defense=m.guard()+cover+(action==Action.COVER?m.guard()/2:0);
+            if(skill!=null&&action==Action.COVER)defense+=Math.max(1,m.guard()/3);
             int loss=Math.max(1,(objective.pressure()*variation/100+reachPenalty-defense)/20);
             if(action==Action.WITHDRAW)loss=Math.max(1,loss/2);
             int condition=Math.max(0,m.condition()-loss);
-            int cost=action==Action.ATTACK?7:action==Action.COVER?4:5;
+            int cost=skill!=null?skill.cost():action==Action.ATTACK?7:action==Action.COVER?4:5;
             int fatigue=Math.min(100,m.fatigue()+cost);
-            next.add(new Member(m.id(),m.offense(),m.guard(),m.reach(),condition,fatigue));
-            decisions.add(new Decision(m.id(),action,impact,m.condition()-condition,fatigue-m.fatigue()));
+            var loadout=skill==null?m.loadout():m.loadout().used(skill,m.fatigue(),now);
+            next.add(new Member(m.id(),m.offense(),m.guard(),m.reach(),condition,fatigue,loadout));
+            decisions.add(new Decision(m.id(),action,impact,m.condition()-condition,fatigue-m.fatigue(),skill==null?"":skill.id()));
             total+=impact;if(condition>0)alive++;
         }
         int index=old.objective(),work=old.work(),exit=old.exitProgress();
@@ -110,11 +123,12 @@ public final class ExpeditionProgress {
     public static byte[] save(State s){
         Objects.requireNonNull(s);
         try(var bytes=new ByteArrayOutputStream();var out=new DataOutputStream(bytes)){
-            var p=s.plan();out.writeInt(VERSION);uuid(out,p.operation());out.writeLong(p.seed());out.writeLong(p.start());out.writeLong(p.deadline());
+            int version=s.members().stream().anyMatch(m->!m.loadout().skills().isEmpty())?VERSION:LEGACY_VERSION;
+            var p=s.plan();out.writeInt(version);uuid(out,p.operation());out.writeLong(p.seed());out.writeLong(p.start());out.writeLong(p.deadline());
             out.writeShort(p.cadence());out.writeByte(p.exitTurns());out.writeByte(p.objectives().size());
             for(var o:p.objectives()){out.writeInt(o.work());out.writeShort(o.pressure());out.writeByte(o.reach());}
             out.writeByte(s.phase().ordinal());out.writeLong(s.tick());out.writeLong(s.turn());out.writeByte(s.objective());out.writeInt(s.work());out.writeByte(s.exitProgress());
-            out.writeByte(s.members().size());for(var m:s.members()){uuid(out,m.id());out.writeShort(m.offense());out.writeShort(m.guard());out.writeByte(m.reach());out.writeByte(m.condition());out.writeByte(m.fatigue());}
+            out.writeByte(s.members().size());for(var m:s.members()){uuid(out,m.id());out.writeShort(m.offense());out.writeShort(m.guard());out.writeByte(m.reach());out.writeByte(m.condition());out.writeByte(m.fatigue());if(version==VERSION)ForecastTechnique.write(out,m.loadout());}
             out.flush();return bytes.toByteArray();
         }catch(IOException impossible){throw new UncheckedIOException(impossible);}
     }
@@ -122,7 +136,9 @@ public final class ExpeditionProgress {
     public static State load(byte[] bytes){
         Objects.requireNonNull(bytes);if(bytes.length>MAX_BYTES)throw new IllegalArgumentException("Oversized checkpoint");
         try(var in=new DataInputStream(new ByteArrayInputStream(bytes))){
-            if(in.readInt()!=VERSION)throw new IllegalArgumentException("Unsupported checkpoint version");
+            int version=in.readInt();
+            if(version!=VERSION&&version!=LEGACY_VERSION||version==LEGACY_VERSION&&bytes.length>LEGACY_MAX_BYTES)
+                throw new IllegalArgumentException("Unsupported checkpoint version or size");
             UUID id=uuid(in);long seed=in.readLong(),start=in.readLong(),deadline=in.readLong();int cadence=in.readUnsignedShort(),exit=in.readUnsignedByte();
             int count=in.readUnsignedByte();if(count<1||count>MAX_OBJECTIVES)throw new IllegalArgumentException("Invalid objective count");
             var objectives=new ArrayList<Objective>();for(int i=0;i<count;i++)objectives.add(new Objective(in.readInt(),in.readUnsignedShort(),in.readUnsignedByte()));
@@ -130,7 +146,14 @@ public final class ExpeditionProgress {
             int mode=in.readUnsignedByte();if(mode>=Phase.values().length)throw new IllegalArgumentException("Invalid phase");
             long tick=in.readLong(),turn=in.readLong();int objective=in.readUnsignedByte(),work=in.readInt(),progress=in.readUnsignedByte();
             count=in.readUnsignedByte();if(count<1||count>MAX_MEMBERS)throw new IllegalArgumentException("Invalid member count");
-            var members=new ArrayList<Member>();for(int i=0;i<count;i++)members.add(new Member(uuid(in),in.readUnsignedShort(),in.readUnsignedShort(),in.readUnsignedByte(),in.readUnsignedByte(),in.readUnsignedByte()));
+            var members=new ArrayList<Member>();for(int i=0;i<count;i++){
+                UUID member=uuid(in);int offense=in.readUnsignedShort(),guard=in.readUnsignedShort(),reach=in.readUnsignedByte(),
+                        condition=in.readUnsignedByte(),fatigue=in.readUnsignedByte();
+                members.add(new Member(member,offense,guard,reach,condition,fatigue,
+                        version==VERSION?ForecastTechnique.read(in):ForecastTechnique.Loadout.EMPTY));
+            }
+            if(version==VERSION&&members.stream().allMatch(m->m.loadout().skills().isEmpty()))
+                throw new IllegalArgumentException("Empty version two forecast");
             if(in.available()!=0)throw new IllegalArgumentException("Trailing checkpoint bytes");
             return new State(plan,Phase.values()[mode],tick,turn,objective,work,progress,members);
         }catch(IOException malformed){throw new IllegalArgumentException("Truncated checkpoint",malformed);}

@@ -47,7 +47,13 @@ jobs:
           mkdir -p build/air-start-native-diagnostic/negative
           cp "$source" build/air-start-fixed-controller.java
           trap 'cp build/air-start-fixed-controller.java "$source"' EXIT
-          git show 4d8d38bbbb0f45d733afa3b53e60e7152cf404b0:addon/"$source" > "$source"
+          # Resolve from the repository root and pin the exact preserved blob.
+          # An explicit baseline fetch avoids a shallow boundary hiding its tree.
+          git -C .. fetch --no-tags --depth=1 origin 4d8d38bbbb0f45d733afa3b53e60e7152cf404b0
+          baseline_blob=$(git -C .. rev-parse 4d8d38bbbb0f45d733afa3b53e60e7152cf404b0:addon/"$source")
+          test "$baseline_blob" = 5750558620c3ad4a89d8917e993d1623efe90c10
+          git -C .. cat-file blob "$baseline_blob" > "$source"
+          test "$(git -C .. hash-object addon/"$source")" = "$baseline_blob"
           python - <<'PY'
           import hashlib,json,pathlib,os
           source=pathlib.Path("src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java")

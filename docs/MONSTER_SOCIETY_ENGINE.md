@@ -87,3 +87,48 @@ conserved loot/injury outcomes, and long-run performance/native verification.
 A prototype abstract colony is not a real monster civilization, hive, outbreak,
 physical city disaster or completed Phase 6.8. Coordinate with the Phase 4
 city/transport lane, Phase 3.16.10 raid simulation and Phase 6 content lane.
+
+## Revision 2 — resource suitability, faction lineage and border memory
+
+The original six-JAR reference study remains conceptual; no new dependency
+or third-party source/assets are included. This revision adds five abstract
+seeded habitat categories (verdant, open, rocky, arid, blighted), per-species
+suitability (80–125%), and resource descriptions (food, biomass, essence).
+Suitability affects renewable stock and reproduction capacity. Expansion
+avoids the least suitable habitats. These are modeled values, not sampled
+Minecraft biomes, real item harvesting or implemented infection.
+
+Every new founder has a stable faction ID. Its new colonies inherit that ID
+and transfer existing adults and supplies. Different species in neighboring
+regions may encounter one another every seventh day if inherently hostile
+(fungal/undead against other species) or short on resources. This is a
+provisional bounded border-skirmish rule, not the advanced raid combat
+engine or full diplomacy. One ordered visit resolves each eligible unordered
+adjacent pair once. An armed clash requires both sides to have guards and
+two supplies, consumes two supplies per side, and causes one guard loss.
+Otherwise contact only raises alert. Alert decays daily, changes juvenile
+guard assignment at higher levels, and can postpone new territorial expansion.
+Each colony records its faction, current alert, cumulative contacts, guard
+losses and latest rival faction/day. Same-species colonies do not clash in
+this revision. Independent species are not forced into a single global hive.
+
+The inner checkpoint moves to schema 2, while the existing SavedData envelope
+remains schema 1. Existing inner-schema-1 colony records, IDs, resources,
+development and cursor survive migration; because the old format did not
+record ancestry, each existing colony is conservatively treated as a separate
+founder, without invented kinship or historical contacts. Future/invalid data
+remains read-only. Validate faction roots, species and founding date, rival
+references, contact chronology and bounds on decode. No real-world clock,
+chunk loads, spawning, rewards or terrain changes are added. Fixed coordinate
+ordering is deterministic but can bias contested expansion; a later strategic
+planning/intent phase should address that. The status command includes local
+habitat, resource, faction and memory information.
+
+Local Java 21 regression groups passed on the exact domain and assertion
+source blobs: the original three groups plus neighboring-faction conflict,
+alert decay, faction inheritance, distant-colony isolation, deterministic
+interrupted border encounters, schema-1 migration and invalid-memory
+rejection. Two native GameTests are added for the Minecraft NBT adapter:
+pending-work save/load and corrupted-state quarantine; their execution and
+the changed status command still require exact-pack CI. This is not a full
+world restart/rendered client result. The active pack remains unchanged.

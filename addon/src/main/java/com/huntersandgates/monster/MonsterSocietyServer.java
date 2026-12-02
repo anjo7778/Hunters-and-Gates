@@ -64,7 +64,11 @@ public final class MonsterSocietyServer {
         var state = saved.state(); var summary = state.summary();
         source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
         if (source.getEntity() instanceof ServerPlayer player && player.level().dimension().equals(Level.OVERWORLD)) {
-            state.colony(region(player)).ifPresent(c -> source.sendSuccess(() -> Component.literal(c.species() + " " + c.region() + ": leader=" + c.leaders() + " workers=" + c.workers() + " guards=" + c.guards() + " young=" + c.young() + " stock=" + c.stock() + " habitat=" + c.habitat() + " development stage=" + c.stage()), false));
+            state.colony(region(player)).ifPresent(c -> {
+                var memory = state.strategy(c.region()).orElseThrow();
+                source.sendSuccess(() -> Component.literal(c.species() + " " + c.region() + ": leader=" + c.leaders() + " workers=" + c.workers() + " guards=" + c.guards() + " young=" + c.young() + " " + MonsterSocietyState.resource(c.species()) + "=" + c.stock() + " habitat stock=" + c.habitat() + " development stage=" + c.stage()), false);
+                source.sendSuccess(() -> Component.literal("Abstract habitat=" + state.habitat(c.region()) + " suitability=" + state.suitability(c.region(), c.species()) + "% faction=" + memory.faction() + " alert=" + memory.alert() + " border contacts=" + memory.contacts() + " guard losses=" + memory.losses() + (memory.lastRival() == null ? "" : " last rival=" + memory.lastRival() + " day=" + memory.lastContactDay())), false);
+            });
         }
         return 1;
     }

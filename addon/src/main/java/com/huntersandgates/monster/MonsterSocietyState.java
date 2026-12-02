@@ -7,7 +7,7 @@ import java.util.*;
 /** First-party abstract ecology. No entity, item, raid, terrain or chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 256_000;
-    private static final int SCHEMA = 1, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 2, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -49,11 +49,30 @@ public final class MonsterSocietyState {
         public int stage() { return development >= 120 ? 3 : development >= 60 ? 2 : development >= 20 ? 1 : 0; }
         public boolean extinct() { return population() == 0; }
     }
+    /** Saved lineage and bounded, descriptive border memory; no individual combat log. */
+    public record Strategy(UUID faction, int alert, long contacts, long losses, long lastContactDay, UUID lastRival) {
+        public Strategy {
+            Objects.requireNonNull(faction);
+            if (alert < 0 || alert > 100 || contacts < 0 || losses < 0 || losses > contacts
+                    || lastContactDay < -1 || (contacts == 0) != (lastContactDay == -1)
+                    || (contacts == 0) != (lastRival == null)) throw new IllegalArgumentException("Invalid colony memory");
+        }
+        static Strategy initial(UUID faction) { return new Strategy(faction, 0, 0, 0, -1, null); }
+        Strategy quiet() { return new Strategy(faction, Math.max(0, alert - 2), contacts, losses, lastContactDay, lastRival); }
+        Strategy contact(UUID rival, long day, int lost) {
+            return new Strategy(faction, Math.min(100, alert + 12 + lost * 8),
+                    contacts == Long.MAX_VALUE ? contacts : contacts + 1,
+                    losses == Long.MAX_VALUE ? losses : losses + lost, day, rival);
+        }
+    }
+    public enum Habitat { VERDANT, OPEN, ROCKY, ARID, BLIGHTED }
+    public enum Resource { FOOD, BIOMASS, ESSENCE }
     public record Summary(int colonies, int extinct, int population, long completedDay, boolean pending) {}
     private final long seed;
     private long completedDay;
     private Region cursor;
     private final NavigableMap<Region, Colony> colonies = new TreeMap<>();
+    private final NavigableMap<Region, Strategy> strategies = new TreeMap<>();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
@@ -63,6 +82,23 @@ public final class MonsterSocietyState {
     public long completedDay() { return completedDay; }
     public Optional<Colony> colony(Region region) { return Optional.ofNullable(colonies.get(region)); }
     public List<Colony> colonies() { return List.copyOf(colonies.values()); }
+    public Optional<Strategy> strategy(Region region) { return Optional.ofNullable(strategies.get(region)); }
+    /** Abstract seed-derived habitat, not a claim about native Minecraft biome or terrain. */
+    public Habitat habitat(Region region) {
+        return Habitat.values()[Math.floorMod(Long.hashCode(seed ^ ((long)region.x * 0x9E3779B97F4A7C15L) ^ ((long)region.z * 0xC2B2AE3D27D4EB4FL)), Habitat.values().length)];
+    }
+    public static Resource resource(Species species) {
+        return switch (species) { case FUNGAL -> Resource.BIOMASS; case UNDEAD, DEMON -> Resource.ESSENCE; default -> Resource.FOOD; };
+    }
+    public int suitability(Region region, Species species) {
+        return switch (habitat(region)) {
+            case VERDANT -> switch (species) { case BEAST, INSECTOID -> 125; case UNDEAD, DEMON -> 85; default -> 100; };
+            case OPEN -> switch (species) { case GOBLIN, ORC -> 125; default -> 100; };
+            case ROCKY -> switch (species) { case DRAGON, ORC -> 125; case FUNGAL -> 85; default -> 100; };
+            case ARID -> switch (species) { case DRAGON, DEMON -> 110; case FUNGAL, INSECTOID -> 80; default -> 90; };
+            case BLIGHTED -> switch (species) { case FUNGAL, UNDEAD, DEMON -> 125; default -> 80; };
+        };
+    }
     public Summary summary() {
         int population = 0, extinct = 0;
         for (Colony c : colonies.values()) { population += c.population(); if (c.extinct()) extinct++; }
@@ -76,7 +112,7 @@ public final class MonsterSocietyState {
         int workers = Math.min(6, species.capacity - 3);
         Colony c = new Colony(id(region, species), region, species, day, day, 1, workers, 2, 0,
                 Math.min(24, species.stockCapacity()), species.habitatCapacity(), 0);
-        colonies.put(region, c); return c;
+        colonies.put(region, c); strategies.put(region, Strategy.initial(c.id)); return c;
     }
     private UUID id(Region region, Species species) {
         return UUID.nameUUIDFromBytes(("hg-ecology-1:" + seed + ":" + region.x + ":" + region.z + ":" + species.name()).getBytes(StandardCharsets.UTF_8));
@@ -94,16 +130,20 @@ public final class MonsterSocietyState {
             if (next == null) { completedDay = day; cursor = null; continue; }
             Colony c = next.getValue(); cursor = next.getKey();
             if (c.lastDay >= day) continue; // includes new founders and migrants created during this day
-            Colony updated = step(c, day);
+            Strategy memory = strategies.get(cursor).quiet();
+            strategies.put(cursor, memory);
+            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert);
             colonies.put(cursor, updated);
-            expand(updated, day);
+            if (day % 7 == 0) borderContacts(cursor, day);
+            expand(colonies.get(cursor), day);
         }
         return used;
     }
-    private static Colony step(Colony c, long day) {
+    private static Colony step(Colony c, long day, int suitability, int alert) {
         if (c.lastDay != day - 1) throw new IllegalStateException("Noncontiguous colony day");
         Species s = c.species;
-        int habitat = Math.min(s.habitatCapacity(), c.habitat + s.regeneration);
+        int renewable = Math.max(1, s.regeneration * suitability / 100);
+        int habitat = Math.min(s.habitatCapacity(), c.habitat + renewable);
         if (c.extinct()) return new Colony(c.id, c.region, s, c.founded, day, 0, 0, 0, 0, c.stock, habitat, c.development);
         int workers = c.workers, guards = c.guards, young = c.young, leaders = c.leaders, dev = c.development;
         int stock = c.stock;
@@ -121,10 +161,11 @@ public final class MonsterSocietyState {
         } else {
             stock -= need;
             int mature = (young + 1) / 2;
-            int newGuards = (guards * 3 < workers && mature > 0) ? (mature + 1) / 2 : 0;
+            int desiredGuardRatio = alert >= 35 ? 2 : 3;
+            int newGuards = (guards * desiredGuardRatio < workers && mature > 0) ? (mature + 1) / 2 : 0;
             young -= mature; guards += newGuards; workers += mature - newGuards;
             int population = leaders + workers + guards + young;
-            int carryingCapacity = Math.min(s.capacity, s.regeneration + habitat / 16);
+            int carryingCapacity = Math.min(s.capacity, renewable + habitat / 16);
             int births = Math.min(s.births, Math.min(Math.max(0, carryingCapacity - population), Math.max(0, stock - population) / 3));
             young += births; stock -= births * 3;
             if (stock >= population + 2 && dev < MAX_DEVELOPMENT) {
@@ -133,9 +174,48 @@ public final class MonsterSocietyState {
         }
         return new Colony(c.id, c.region, s, c.founded, day, leaders, workers, guards, young, stock, habitat, dev);
     }
+    /** Only already processed adjacent territories are eligible: each unordered pair meets once per day. */
+    private void borderContacts(Region region, long day) {
+        Colony current = colonies.get(region);
+        if (current.extinct() || current.founded >= day) return;
+        for (int[] offset : new int[][] {{-1, 0}, {0, -1}}) {
+            Region otherRegion;
+            try { otherRegion = new Region(region.x + offset[0], region.z + offset[1]); }
+            catch (IllegalArgumentException outside) { continue; }
+            Colony other = colonies.get(otherRegion);
+            current = colonies.get(region);
+            if (other == null || other.extinct() || other.founded >= day || other.lastDay != day
+                    || current.species == other.species) continue;
+            Strategy a = strategies.get(region), b = strategies.get(otherRegion);
+            boolean hostile = inherentlyHostile(current.species, other.species);
+            boolean scarcity = current.stock < current.population() * 2 || other.stock < other.population() * 2;
+            if (!hostile && !scarcity) continue;
+            // A contact is a warning; an armed skirmish needs both sides to commit actual guards and supplies.
+            boolean clash = current.guards > 0 && other.guards > 0 && current.stock >= 2 && other.stock >= 2;
+            int lossA = 0, lossB = 0;
+            if (clash) {
+                int strengthA = current.guards * 3 + current.stage() * 2 + a.alert / 20;
+                int strengthB = other.guards * 3 + other.stage() * 2 + b.alert / 20;
+                int roll = Math.floorMod(Long.hashCode(seed ^ current.id.getLeastSignificantBits() ^ other.id.getMostSignificantBits() ^ day), strengthA + strengthB);
+                if (roll < strengthA) lossB = 1; else lossA = 1;
+                colonies.put(region, skirmish(current, lossA));
+                colonies.put(otherRegion, skirmish(other, lossB));
+            }
+            strategies.put(region, a.contact(b.faction, day, lossA));
+            strategies.put(otherRegion, b.contact(a.faction, day, lossB));
+        }
+    }
+    private static boolean inherentlyHostile(Species a, Species b) {
+        return a == Species.FUNGAL || b == Species.FUNGAL || a == Species.UNDEAD || b == Species.UNDEAD;
+    }
+    private static Colony skirmish(Colony c, int lost) {
+        return new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders, c.workers,
+                c.guards - lost, c.young, c.stock - 2, c.habitat, c.development);
+    }
     /** Transfers existing adults and supplies, rather than generating a free army. No physical structures are created. */
     private void expand(Colony c, long day) {
         if (!c.species.colonizes || c.stage() < 2 || day % 7 != 0 || c.workers < 24 || c.guards < 4
+                || strategies.get(c.region).alert >= 50
                 || c.stock < c.population() * 2 + 18 || colonies.size() >= MAX_COLONIES) return;
         int[][] offsets = {{1,0},{0,1},{-1,0},{0,-1}};
         int start = Math.floorMod(Long.hashCode(seed ^ c.id.getLeastSignificantBits() ^ day), 4);
@@ -144,12 +224,13 @@ public final class MonsterSocietyState {
             Region target;
             try { target = new Region(c.region.x + offset[0], c.region.z + offset[1]); }
             catch (IllegalArgumentException outside) { continue; }
-            if (colonies.containsKey(target)) continue;
+            if (colonies.containsKey(target) || suitability(target, c.species) < 85) continue;
             Colony parent = new Colony(c.id, c.region, c.species, c.founded, day, c.leaders,
                     c.workers - 7, c.guards - 2, c.young, c.stock - 18, c.habitat, c.development);
             Colony child = new Colony(id(target, c.species), target, c.species, day, day, 1, 6, 2, 0, 18,
                     c.species.habitatCapacity(), 0);
-            colonies.put(c.region, parent); colonies.put(target, child); return;
+            colonies.put(c.region, parent); colonies.put(target, child);
+            strategies.put(target, Strategy.initial(strategies.get(c.region).faction)); return;
         }
     }
     /** Strict bounded binary checkpoint; no Java object deserialization. */
@@ -166,6 +247,11 @@ public final class MonsterSocietyState {
                     out.writeLong(c.founded); out.writeLong(c.lastDay);
                     out.writeInt(c.leaders); out.writeInt(c.workers); out.writeInt(c.guards); out.writeInt(c.young);
                     out.writeInt(c.stock); out.writeInt(c.habitat); out.writeInt(c.development);
+                    Strategy memory = strategies.get(c.region);
+                    writeUuid(out, memory.faction); out.writeInt(memory.alert); out.writeLong(memory.contacts);
+                    out.writeLong(memory.losses); out.writeLong(memory.lastContactDay);
+                    out.writeBoolean(memory.lastRival != null);
+                    if (memory.lastRival != null) writeUuid(out, memory.lastRival);
                 }
             }
             byte[] result = bytes.toByteArray();
@@ -177,7 +263,8 @@ public final class MonsterSocietyState {
         Objects.requireNonNull(bytes);
         if (bytes.length > MAX_BYTES) throw new IllegalArgumentException("Ecology checkpoint too large");
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-            if (in.readInt() != SCHEMA) throw new IllegalArgumentException("Unknown ecology schema");
+            int schema = in.readInt();
+            if (schema != 1 && schema != SCHEMA) throw new IllegalArgumentException("Unknown ecology schema");
             MonsterSocietyState state = new MonsterSocietyState(in.readLong(), in.readLong());
             int marker = in.readUnsignedByte(); if (marker > 1) throw new IllegalArgumentException("Invalid cursor marker");
             state.cursor = marker == 1 ? readRegion(in) : null;
@@ -191,13 +278,42 @@ public final class MonsterSocietyState {
                 if (state.cursor != null && region.compareTo(state.cursor) <= 0) expectedDay = Math.addExact(expectedDay, 1);
                 if (!uuid.equals(state.id(region, s)) || c.lastDay != Math.max(c.founded, expectedDay)
                         || state.colonies.putIfAbsent(region, c) != null) throw new IllegalArgumentException("Invalid colony identity or checkpoint");
+                Strategy memory = Strategy.initial(c.id);
+                if (schema == SCHEMA) {
+                    UUID faction = readUuid(in); int alert = in.readInt(); long contacts = in.readLong();
+                    long losses = in.readLong(), lastContact = in.readLong(); int rivalMarker = in.readUnsignedByte();
+                    if (rivalMarker > 1) throw new IllegalArgumentException("Invalid rival marker");
+                    memory = new Strategy(faction, alert, contacts, losses, lastContact, rivalMarker == 1 ? readUuid(in) : null);
+                }
+                if (memory.contacts > 0 && (memory.lastContactDay <= c.founded || memory.lastContactDay > c.lastDay))
+                    throw new IllegalArgumentException("Invalid border contact day");
+                state.strategies.put(region, memory);
             }
             if (state.cursor != null && (!state.colonies.containsKey(state.cursor) || state.completedDay == Long.MAX_VALUE))
                 throw new IllegalArgumentException("Invalid cursor");
+            Map<UUID, Colony> identities = new HashMap<>();
+            for (Colony c : state.colonies.values()) identities.put(c.id, c);
+            for (Colony c : state.colonies.values()) {
+                Strategy memory = state.strategies.get(c.region);
+                Colony founder = identities.get(memory.faction);
+                if (founder == null || founder.species != c.species || founder.founded > c.founded
+                        || !state.strategies.get(founder.region).faction.equals(founder.id))
+                    throw new IllegalArgumentException("Invalid colony lineage");
+                if (memory.lastRival != null) {
+                    Colony rival = identities.get(memory.lastRival);
+                    if (rival == null || rival.species == c.species || rival.founded >= memory.lastContactDay
+                            || !state.strategies.get(rival.region).faction.equals(rival.id))
+                        throw new IllegalArgumentException("Invalid rival lineage");
+                }
+            }
             if (in.read() != -1) throw new IllegalArgumentException("Trailing ecology bytes");
             return state;
         } catch (IOException | ArithmeticException malformed) { throw new IllegalArgumentException("Unreadable ecology checkpoint", malformed); }
     }
+    private static void writeUuid(DataOutputStream out, UUID id) throws IOException {
+        out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+    }
+    private static UUID readUuid(DataInputStream in) throws IOException { return new UUID(in.readLong(), in.readLong()); }
     private static void writeRegion(DataOutputStream out, Region region) throws IOException { out.writeInt(region.x); out.writeInt(region.z); }
     private static Region readRegion(DataInputStream in) throws IOException { return new Region(in.readInt(), in.readInt()); }
 }

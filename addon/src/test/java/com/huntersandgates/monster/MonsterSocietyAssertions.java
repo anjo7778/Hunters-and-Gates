@@ -34,6 +34,7 @@ public final class MonsterSocietyAssertions {
         var interrupted = run(b, 120, 1, true);
         check(Arrays.equals(full.encode(), interrupted.encode()), "Reload and budget partition change outcomes");
         check(full.summary().colonies() > 1, "Territory expansion");
+        for (var colony : full.colonies()) check(full.strategy(colony.region()).orElseThrow().faction().equals(initial.id()), "Expansion inherits faction");
         check(full.summary().population() > 9, "Population failed to expand");
         check(full.advance(120, 32) == 0, "Replayed completed day");
         check(full.advance(119, 32) == 0, "Rewound clock");
@@ -52,7 +53,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 2;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 3;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -72,8 +73,54 @@ public final class MonsterSocietyAssertions {
         check(resumed.summary().population() == MAX_COLONIES * 9, "Population at cap");
         check(resumed.encode().length <= MAX_BYTES, "Checkpoint cap");
     }
+    public static void neighboringFactionsAndMigration() {
+        var a = new MonsterSocietyState(77, 0);
+        Region west = new Region(0, 0), east = new Region(1, 0), distant = new Region(20, 20);
+        var founder = a.found(west, Species.FUNGAL, 0);
+        var rival = a.found(east, Species.UNDEAD, 0);
+        a.found(distant, Species.UNDEAD, 0);
+        check(resource(Species.FUNGAL) == Resource.BIOMASS && resource(Species.UNDEAD) == Resource.ESSENCE
+                && resource(Species.ORC) == Resource.FOOD, "Resource profile");
+        var interrupted = MonsterSocietyState.decode(a.encode());
+        var full = run(a, 7, 32, false);
+        var resumed = run(interrupted, 7, 1, true);
+        check(Arrays.equals(full.encode(), resumed.encode()), "Border replay or work partition changed state");
+        var am = full.strategy(west).orElseThrow(); var bm = full.strategy(east).orElseThrow();
+        check(am.contacts() == 1 && bm.contacts() == 1 && am.losses() + bm.losses() == 1, "One finite border encounter");
+        check(am.lastRival().equals(rival.id()) && bm.lastRival().equals(founder.id()) && am.lastContactDay() == 7, "Saved rival identities and day");
+        check(am.alert() > 0 && bm.alert() > 0, "Contact raises alert");
+        check(full.strategy(distant).orElseThrow().contacts() == 0, "Distant faction cannot clash");
+        var next = run(full, 8, 32, true);
+        check(next.strategy(west).orElseThrow().alert() == am.alert() - 2, "Alert decays without another contact");
+        var later = run(next, 28, 7, true);
+        check(later.strategy(west).orElseThrow().contacts() >= 4, "Persistent conflict memory");
+        byte[] v1 = legacyCheckpoint(19L);
+        var migrated = MonsterSocietyState.decode(v1);
+        var original = migrated.colony(west).orElseThrow();
+        check(original.population() == 9 && original.stock() == 24 && migrated.strategy(west).orElseThrow().faction().equals(original.id()), "Legacy colony retained without invented lineage");
+        check(MonsterSocietyState.decode(migrated.encode()).colony(west).orElseThrow().equals(original), "Migrated record round-trip");
+        byte[] invalid = migrated.encode(); invalid[invalid.length - 29] = 127; // alert high byte (no rival)
+        rejects(() -> MonsterSocietyState.decode(invalid));
+    }
+    private static byte[] legacyCheckpoint(long seed) {
+        try {
+            var region = new Region(0, 0);
+            var state = new MonsterSocietyState(seed, 0);
+            var c = state.found(region, Species.INSECTOID, 0);
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(1); out.writeLong(seed); out.writeLong(0); out.writeBoolean(false); out.writeInt(1);
+                out.writeInt(0); out.writeInt(0); out.writeUTF(c.species().name());
+                out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
+                out.writeLong(c.founded()); out.writeLong(c.lastDay()); out.writeInt(c.leaders());
+                out.writeInt(c.workers()); out.writeInt(c.guards()); out.writeInt(c.young());
+                out.writeInt(c.stock()); out.writeInt(c.habitat()); out.writeInt(c.development());
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
     public static void main(String[] args) {
-        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap();
-        System.out.println("PASS: ecology, deterministic interrupted checkpoints, species limits, malformed saves, clock and region cap");
+        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration();
+        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock and region cap");
     }
 }

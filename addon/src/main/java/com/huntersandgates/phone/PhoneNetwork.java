@@ -20,11 +20,13 @@ public final class PhoneNetwork {
     private static volatile Consumer<BankReply> bankReceiver = ignored -> {};
     private static volatile Consumer<MarketReply> marketReceiver = ignored -> {};
     private static volatile Consumer<EstateReply> estateReceiver = ignored -> {};
+    private static volatile Consumer<CredentialReply> credentialReceiver=ignored->{};
     private PhoneNetwork() {}
     public static void setClientReceiver(Consumer<Open> value) { receiver = value == null ? ignored -> {} : value; }
     public static void setBankReceiver(Consumer<BankReply> value) { bankReceiver = value == null ? ignored -> {} : value; }
     public static void setMarketReceiver(Consumer<MarketReply> value) { marketReceiver = value == null ? ignored -> {} : value; }
     public static void setEstateReceiver(Consumer<EstateReply> value){estateReceiver=value==null?ignored->{}:value;}
+    public static void setCredentialReceiver(Consumer<CredentialReply> value){credentialReceiver=value==null?ignored->{}:value;}
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToClient(Open.TYPE, Open.CODEC, (payload, context) -> receiver.accept(payload));
@@ -48,6 +50,11 @@ public final class PhoneNetwork {
             if(!(context.player() instanceof ServerPlayer player)||!connected(player)||!ModList.get().isLoaded("hunter_society"))return;
             var reply=PhoneEstateService.act(player,payload);if(reply!=null)context.reply(reply);
         });
+        registrar.playToClient(CredentialReply.TYPE,CredentialReply.CODEC,(payload,context)->credentialReceiver.accept(payload));
+        registrar.playToServer(CredentialRequest.TYPE,CredentialRequest.CODEC,(payload,context)->{
+            if(!(context.player() instanceof ServerPlayer player)||!connected(player)||!ModList.get().isLoaded("hunter_society"))return;
+            var reply=PhoneCredentialService.issue(player,payload);if(reply!=null)context.reply(reply);
+        });
     }
     public static boolean connected(ServerPlayer player) {
         return player.connection != null && player.connection.getConnection().channel() != null
@@ -67,18 +74,19 @@ public final class PhoneNetwork {
         return n;
     }
     public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
-                       PhoneBank.View bank, PhoneMarket.View market, PhoneMap.View map, PhoneEstate.View estate) implements CustomPacketPayload {
+                       PhoneBank.View bank, PhoneMarket.View market, PhoneMap.View map, PhoneEstate.View estate, PhoneCredentials.View credentials) implements CustomPacketPayload {
         public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) {
             this(feed, inbox, PhonePublic.unavailable(), PhoneBank.unavailable("Native economy is unavailable."),
-                    PhoneMarket.unavailable("Native marketplace is unavailable."), PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."));
+                    PhoneMarket.unavailable("Native marketplace is unavailable."), PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."));
         }
         public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
                     PhoneBank.View bank, PhoneMarket.View market) {
-            this(feed, inbox, publicView, bank, market, PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."));
+            this(feed, inbox, publicView, bank, market, PhoneMap.unavailable(), PhoneEstate.unavailable("Modern property registry unavailable."), PhoneCredentials.unavailable("Native credential records unavailable."));
         }
-        Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map, estate); }
-        Open withEstate(PhoneEstate.View estate){return new Open(feed,inbox,publicView,bank,market,map,estate);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v6"));
+        Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map, estate, credentials); }
+        Open withEstate(PhoneEstate.View estate){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials);}
+        Open withCredentials(PhoneCredentials.View credentials){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials);}
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v7"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -116,7 +124,7 @@ public final class PhoneNetwork {
                         b.readUtf(PhonePublic.MAX_LABEL), b.readUtf(PhonePublic.MAX_LABEL), cycle(b), b.readUtf(PhonePublic.MAX_DETAIL)));
                 return new Open(new PhoneFeed.Snapshot(available, reports),
                         new PhoneInbox.View(communications, alerts, contacts, messages),
-                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b), readMap(b), readEstate(b));
+                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b), readMap(b), readEstate(b), readCredentials(b));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
@@ -151,6 +159,7 @@ public final class PhoneNetwork {
                 writeMarket(b, payload.market());
                 writeMap(b, payload.map());
                 writeEstate(b,payload.estate());
+                writeCredentials(b,payload.credentials());
             }
         };
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -297,6 +306,42 @@ public final class PhoneNetwork {
         public static final StreamCodec<RegistryFriendlyByteBuf,EstateReply> CODEC=new StreamCodec<>(){
             public EstateReply decode(RegistryFriendlyByteBuf b){return new EstateReply(b.readUUID(),readEstate(b),readBank(b));}
             public void encode(RegistryFriendlyByteBuf b,EstateReply p){b.writeUUID(p.token());writeEstate(b,p.estate());writeBank(b,p.bank());}
+        };
+        public Type<? extends CustomPacketPayload> type(){return TYPE;}
+    }
+
+    private static PhoneCredentials.View readCredentials(RegistryFriendlyByteBuf b){
+        boolean available=b.readBoolean();int total=count(b,PhoneCredentials.MAX_TOTAL,available),n=count(b,PhoneCredentials.MAX_ROWS,available);
+        var rows=new ArrayList<PhoneCredentials.Row>(n);
+        for(int i=0;i<n;i++){
+            int kind=b.readUnsignedByte();if(kind>=PhoneCredentials.Kind.values().length)throw new DecoderException("Invalid credential kind");
+            rows.add(new PhoneCredentials.Row(PhoneCredentials.Kind.values()[kind],b.readUtf(PhoneCredentials.MAX_LABEL),
+                    b.readUtf(PhoneCredentials.MAX_DETAIL),b.readBoolean()));
+        }
+        UUID token=b.readBoolean()?b.readUUID():null;
+        return new PhoneCredentials.View(available,total,rows,token,b.readUtf(PhoneCredentials.MAX_DETAIL));
+    }
+    private static void writeCredentials(RegistryFriendlyByteBuf b,PhoneCredentials.View view){
+        b.writeBoolean(view.available());b.writeVarInt(view.total());b.writeVarInt(view.rows().size());
+        for(var r:view.rows()){b.writeByte(r.kind().ordinal());b.writeUtf(r.title(),PhoneCredentials.MAX_LABEL);
+            b.writeUtf(r.detail(),PhoneCredentials.MAX_DETAIL);b.writeBoolean(r.issueable());}
+        b.writeBoolean(view.token()!=null);if(view.token()!=null)b.writeUUID(view.token());b.writeUtf(view.message(),PhoneCredentials.MAX_DETAIL);
+    }
+    public record CredentialRequest(UUID token,int index) implements CustomPacketPayload{
+        public static final Type<CredentialRequest> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_credential_issue"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,CredentialRequest> CODEC=new StreamCodec<>(){
+            public CredentialRequest decode(RegistryFriendlyByteBuf b){UUID token=b.readUUID();int index=b.readVarInt();
+                if(index<0||index>=PhoneCredentials.MAX_ROWS)throw new DecoderException("Invalid credential index");
+                return new CredentialRequest(token,index);}
+            public void encode(RegistryFriendlyByteBuf b,CredentialRequest p){b.writeUUID(p.token());b.writeVarInt(p.index());}
+        };
+        public Type<? extends CustomPacketPayload> type(){return TYPE;}
+    }
+    public record CredentialReply(UUID token,PhoneCredentials.View credentials) implements CustomPacketPayload{
+        public static final Type<CredentialReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_credential_reply"));
+        public static final StreamCodec<RegistryFriendlyByteBuf,CredentialReply> CODEC=new StreamCodec<>(){
+            public CredentialReply decode(RegistryFriendlyByteBuf b){return new CredentialReply(b.readUUID(),readCredentials(b));}
+            public void encode(RegistryFriendlyByteBuf b,CredentialReply p){b.writeUUID(p.token());writeCredentials(b,p.credentials());}
         };
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }

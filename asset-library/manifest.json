@@ -740,9 +740,9 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "486a2515681053af62e8831afd2da24ba48ef97f6803de94d451de7851465001",
+      "sha256": "ead34d981acf38d940564320b90bbcc0e5167150f20f5487e52e502ce805fd05",
       "modifications": [],
-      "purpose": "English name for the first-party smartphone item."
+      "purpose": "English names for smartphone and issued credential items."
     },
     {
       "id": "huntersgates/phone/smartphone.json",
@@ -756,6 +756,58 @@
       "sha256": "e53f844abbe186683395a77923673ee33b119b292adcb9fafe7cc25158e9fb74",
       "modifications": [],
       "purpose": "Original cuboid item geometry referencing only vanilla Minecraft block textures by resource ID."
+    },
+    {
+      "id": "huntersgates/phone/hunter_license.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.9 first-party credential item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_license.json",
+      "sha256": "553e8695a1881deb6d51a235bd96c2b09c86b2e2d1dd7b1d746f5fa36f110756",
+      "modifications": [],
+      "purpose": "Development item model referencing a vanilla texture identifier only."
+    },
+    {
+      "id": "huntersgates/phone/passport.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.9 first-party credential item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/passport.json",
+      "sha256": "3224b129bdc2232108c5495694caac7b4cffc9969925d53e047df45851eeb685",
+      "modifications": [],
+      "purpose": "Development item model referencing a vanilla texture identifier only."
+    },
+    {
+      "id": "huntersgates/phone/bank_card.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.9 first-party credential item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bank_card.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "modifications": [],
+      "purpose": "Development item model referencing a vanilla texture identifier only."
+    },
+    {
+      "id": "huntersgates/phone/vehicle_key.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Phase 7.9 first-party credential item definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vehicle_key.json",
+      "sha256": "33fa1ab03b9625cc025ee14e797c3d76a9a2cfc15ee382a4bee5d0e7df2ce467",
+      "modifications": [],
+      "purpose": "Development item model referencing a vanilla texture identifier only."
     }
   ]
 }

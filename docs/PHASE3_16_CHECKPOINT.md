@@ -394,6 +394,23 @@ The active pack remains 0.5.0-alpha.5.
 - This implements financial recovery safeguards, not native guild dissolution,
   debt adjudication or mergers. Those must preserve all existing claims.
 
+## Nineteenth slice: autonomous bilateral recognition (3.16.7)
+
+- Owner-opt-in Association summits are integrated with the existing civic
+  work cycle and Policies page. Every 14 committed native days, at most
+  one bilateral agenda is chosen from recent verified successful emergency
+  operations, requiring reciprocal aid, current cooperation, mutual aid
+  policies, and a majority of each council (at least two available members).
+- The actual civic recognition owner records both directions together and a
+  verified public decision. Existing explicit recognition decisions are
+  never overwritten; closed borders, warrants and native raid admission
+  still prevail. No physical summit, transport, new money or combat outcome
+  is invented. The toggle defaults off for preexisting saves.
+- Standalone Java 21 test passed 23,328 eligibility/cadence cases plus
+  deterministic selection and duplicate checks. Added unit coverage for
+  actual civic/country owners, explicit refusals, replay and reload. Native
+  integration and rendered settings testing remain pending.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

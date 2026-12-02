@@ -431,6 +431,58 @@ public final class CivicState {
         if (previous != null && (cycle < previous.electedCycle() || previous.members().equals(members))) return false;
         councils.put(country, new Council(country, members, cycle)); changes++; return true;
     }
+    /**
+     * One abstract bilateral policy summit on each scheduled day. No physical travel,
+     * money, raid permission or government border changes are manufactured by it.
+     * An existing explicit decision in either direction always wins.
+     */
+    public boolean holdRecognitionSummit(CountryState countries, Set<UUID> availableCouncil, long cycle) {
+        Objects.requireNonNull(countries); Objects.requireNonNull(availableCouncil);
+        if (cycle <= 0 || cycle % RecognitionSummitRules.PERIOD != 0
+                || cycle <= completedCycle || revision == Long.MAX_VALUE) return false;
+        int count = countries.config().countryCount();
+        int[][] evidence = new int[count][count];
+        long earliest = Math.max(0, cycle - RecognitionSummitRules.EVIDENCE_WINDOW);
+        for (var response : countries.recentResponses())
+            if (response.success() && response.from() != response.to() && response.cycle() >= earliest && response.cycle() <= cycle)
+                evidence[response.from()][response.to()]++;
+        int[] delegates = new int[count];
+        for (int country = 0; country < count; country++) {
+            Council council = councils.get(country);
+            if (council == null || council.electedCycle() > cycle) continue;
+            int present = 0;
+            for (UUID id : council.members()) {
+                Registration member = people.get(id);
+                var citizen = countries.citizen(id);
+                if (availableCouncil.contains(id) && member != null && !member.player() && !member.concealed()
+                        && member.country() == country && member.status() == LicenseStatus.ACTIVE
+                        && rankIndex(member.rank()) >= 5 && citizen != null && citizen.active()
+                        && citizen.residence() == country && !wanted(id, country, countries, cycle)) present++;
+            }
+            if (present >= 2 && present > council.members().size() / 2) delegates[country] = present;
+        }
+        var agenda = new ArrayList<RecognitionSummitRules.Candidate>();
+        for (int a = 0; a < count; a++) for (int b = a + 1; b < count; b++)
+            agenda.add(new RecognitionSummitRules.Candidate(a, b, evidence[a][b], evidence[b][a],
+                    delegates[a], delegates[b], countries.relation(a, b) == CountryModel.Relation.COOPERATIVE,
+                    countries.allowsCrossing(a, b, true) && countries.allowsCrossing(b, a, true),
+                    recognition.containsKey(a * 32 + b) || recognition.containsKey(b * 32 + a)));
+        var choice = RecognitionSummitRules.choose(cycle, agenda).orElse(null);
+        if (choice == null) return false;
+        int a = choice.first(), b = choice.second();
+        UUID forum = UUID.nameUUIDFromBytes("huntersgates:recognition-summit".getBytes(StandardCharsets.UTF_8));
+        UUID event = derived(forum, "bilateral_agreement", cycle);
+        var headline = new News(event, Topic.COUNCIL, forum, a, cycle, "Association license summit",
+                "Regions " + (a + 1) + " and " + (b + 1) + " approved reciprocal license recognition after verified mutual aid. Existing border and raid rules remain.",
+                false, true);
+        // Receipt is global to the scheduled day, not to the selected pair.
+        // It prevents a repeated callback from negotiating another agreement.
+        if (!receipt(event, cycle)) return false;
+        recognition.put(a * 32 + b, new Recognition(a, b, true));
+        recognition.put(b * 32 + a, new Recognition(b, a, true));
+        revision++; changes++; appendNews(headline); return true;
+    }
+
     /** Councils allocate one existing investigation slot to serious actual reported harm; laws and budgets are unchanged. */
     public boolean deliberate(int country, Set<UUID> availableCouncil, Set<UUID> availableStaff, long cycle) {
         if (crimeIntensity == 0 || cycle < 0) return false;

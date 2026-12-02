@@ -243,6 +243,42 @@ final class CivicStateTest {
         state=CivicState.fromJson(state.toJson());assertFalse(state.deliberate(0,Set.of(elder,secondElder),Set.of(OFFICER),2));
         assertEquals(1,state.news().stream().filter(n->n.topic()==Topic.COUNCIL).count());
     }
+    @Test void bilateralRecognitionNeedsReciprocalAidQuorumsAndNeverOverwritesExplicitDecisions() {
+        var state = new CivicState();
+        var countries = new CountryState(316, new CountryConfig(2,4096,1));
+        var delegates = new java.util.LinkedHashSet<UUID>();
+        for (int country = 0; country < 2; country++) {
+            var voters = new ArrayList<UUID>();
+            var capital = countries.country(country).cities().getFirst();
+            for (int i = 0; i < 2; i++) {
+                UUID id = new UUID(316 + country, i + 1);
+                state.observe(id,false,"Council delegate " + country + "-" + i,country,"S",LicenseStatus.ACTIVE,1);
+                countries.enroll(id,false,"Test",capital.x(),capital.z(),true,null,1);
+                voters.add(id); delegates.add(id);
+            }
+            assertTrue(state.electCouncil(country,voters,1));
+        }
+        assertTrue(countries.recordResponse(new UUID(317,1),0,1,2,true));
+        assertTrue(countries.recordResponse(new UUID(317,2),0,1,3,true));
+        assertTrue(countries.recordResponse(new UUID(317,3),0,1,4,true));
+        assertEquals(CountryModel.Relation.COOPERATIVE,countries.relation(0,1));
+        assertFalse(state.holdRecognitionSummit(countries,delegates,14),"One-sided aid is not reciprocal consent");
+        assertTrue(countries.recordResponse(new UUID(317,4),1,0,5,true));
+        assertFalse(state.holdRecognitionSummit(countries,Set.of(delegates.getFirst()),14));
+        assertFalse(state.holdRecognitionSummit(countries,delegates,13));
+        var explicit=CivicState.fromJson(state.toJson());explicit.recognize(explicit.revision(),0,1,false);
+        assertFalse(explicit.holdRecognitionSummit(countries,delegates,14));
+        assertFalse(explicit.licenseRecognized(0,1,countries));
+        assertTrue(state.holdRecognitionSummit(countries,delegates,14));
+        assertEquals(2,state.recognitions().size());assertEquals(1,state.revision());
+        assertEquals(1,state.news().stream().filter(n->n.topic()==Topic.COUNCIL).count());
+        var restored=CivicState.fromJson(state.toJson());
+        assertFalse(restored.holdRecognitionSummit(countries,delegates,14));
+        assertEquals(state.toJson(),restored.toJson());
+        countries.diplomacy(0,1,CountryModel.Relation.CLOSED);
+        assertFalse(restored.licenseRecognized(0,1,countries),"An agreement cannot open a closed border");
+    }
+
     @Test void fundedInvestigationEscrowCannotSettleOrRefundTwiceAfterReload() {
         var state=enabled();UUID event=new UUID(36,1),contract=new UUID(36,2);
         state.report(event,HUNTER,0,Offense.THEFT,WITNESS,Source.REPORT,1);

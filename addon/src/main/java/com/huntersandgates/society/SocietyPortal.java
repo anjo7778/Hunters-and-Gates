@@ -149,6 +149,10 @@ public final class SocietyPortal {
         }
         if (!CountryServer.canEdit(viewer)) return new Outcome(false, "Only this world's owner may change society policies.");
         if (revision(viewer, state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
+        if (verb.equals("summits_toggle")) {
+            state.autonomousSummits(!state.autonomousSummits()); data.setDirty();
+            return new Outcome(true, "Autonomous Association summits updated. Existing agreements and explicit decisions remain.");
+        }
         if (verb.equals("competitions_toggle")) {
             state.civic().competitions(state.civic().revision(), !state.civic().competitions().enabled()); data.setDirty();
             return new Outcome(true, "Voluntary raid challenge policy updated.");
@@ -546,6 +550,11 @@ public final class SocietyPortal {
                 "No participation means cancellation; no XP or currency is generated."), edit ? List.of(
                 action("competitions_toggle", "Toggle challenges", "Enable or pause voluntary raid competitions."),
                 action("competition_start", "Propose challenge", "Enter two full Hunter names separated by /; both must meet native eligibility.")) : List.of()));
+        result.add(row("summits", "Association recognition summits", List.of(
+                "Autonomous agreements: " + on(state.autonomousSummits()),
+                "Available councils may approve reciprocal recognition after verified mutual aid.",
+                "Explicit recognition decisions, closed borders and native raid requirements are preserved."),
+                edit ? List.of(action("summits_toggle", "Toggle summits", "Enable or pause future autonomous agreements.")) : List.of()));
         var saved = CountryServer.data(viewer.getServer());
         if (!saved.healthy()) return;
         for (var country : saved.state().countries()) {

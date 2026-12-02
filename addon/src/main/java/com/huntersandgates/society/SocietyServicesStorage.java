@@ -30,7 +30,11 @@ public final class SocietyServicesStorage {
             LifeState life = LifeState.fromJson(readJson(tag, "life"));
             CivicState civic = CivicState.fromJson(readJson(tag, "civic"));
             CommerceState commerce = CommerceState.fromTag(tag.getCompound("commerce"));
-            owner.hg$setServices(new SocietyServicesState(life, commerce, civic, tag.getLong("policy_revision")));
+            if (tag.contains("autonomous_summits") && (!tag.contains("autonomous_summits", Tag.TAG_BYTE)
+                    || tag.getByte("autonomous_summits") != 0 && tag.getByte("autonomous_summits") != 1))
+                throw new IllegalArgumentException("Invalid autonomous summit policy");
+            owner.hg$setServices(new SocietyServicesState(life, commerce, civic, tag.getLong("policy_revision"),
+                    tag.getBoolean("autonomous_summits")));
         } catch (RuntimeException invalid) {
             owner.hg$setQuarantinedServices(original.copy());
             LogUtils.getLogger().error("Hunters & Gates preserved unreadable society services: {}", invalid.getMessage());
@@ -47,6 +51,7 @@ public final class SocietyServicesStorage {
         CompoundTag tag = new CompoundTag();
         tag.putInt("schema", 1);
         tag.putLong("policy_revision", state.policyRevision());
+        if (state.autonomousSummits()) tag.putBoolean("autonomous_summits", true);
         writeJson(tag, "life", state.life().toJson());
         writeJson(tag, "civic", state.civic().toJson());
         tag.put("commerce", state.commerce().toTag());

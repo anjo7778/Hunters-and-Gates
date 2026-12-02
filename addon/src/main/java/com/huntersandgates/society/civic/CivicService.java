@@ -104,6 +104,17 @@ public final class CivicService {
                 }
                 state.deliberate(country.id(),present,workers,workCycle);
             }
+            if (services != null && services.civic() == state && services.autonomousSummits()
+                    && workCycle > 0 && workCycle % RecognitionSummitRules.PERIOD == 0
+                    && services.policyRevision() < Long.MAX_VALUE - state.revision()) {
+                Set<UUID> delegates = new LinkedHashSet<>();
+                for (Council council : state.councils()) for (UUID id : council.members()) {
+                    var person = nativeData.getHunterProfile(id);
+                    if (person != null && person.status == HunterLifeStatus.ACTIVE && !person.retirementRequested
+                            && person.isOperationallyIdle() && person.injuryDaysRemaining <= 0) delegates.add(id);
+                }
+                state.holdRecognitionSummit(countries, delegates, workCycle);
+            }
             state.investigate(workCycle, workers, Math.min(32, budget));
             if (services != null) for (Investigation reviewed : state.investigations())
                 if (reviewed.reviewedCycle() == workCycle && reviewed.investigator() != null)

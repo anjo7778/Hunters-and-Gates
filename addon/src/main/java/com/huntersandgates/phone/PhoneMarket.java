@@ -1,6 +1,8 @@
 package com.huntersandgates.phone;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -55,6 +57,39 @@ public final class PhoneMarket {
                     || (token != null && rows.stream().noneMatch(r -> r.action() != Action.NONE)))
                 throw new IllegalArgumentException("Invalid marketplace view");
         }
+    }
+    /** Presentation-only filters: the returned positions always address the original quoted view. */
+    public static final int MAX_SEARCH = 64;
+    public enum Category {
+        ALL("All"), AUCTIONS("Auctions"), FIXED_PRICE("Fixed price"), SHOPS("Local shops"), OWNED("Your items");
+        private final String label;
+        Category(String label){this.label=label;}
+        public String label(){return label;}
+        public Category next(){return values()[(ordinal()+1)%values().length];}
+        boolean includes(Row row){
+            return switch(this){
+                case ALL -> true;
+                case AUCTIONS -> row.action()==Action.OPEN_AUCTION||row.status().equals("AUCTION")
+                        ||row.status().equals("AWAITING SETTLEMENT");
+                case FIXED_PRICE -> row.action()==Action.OPEN_FIXED_PRICE||row.status().startsWith("FIXED_PRICE");
+                case SHOPS -> row.shop()!=null;
+                case OWNED -> row.owned();
+            };
+        }
+    }
+    public static List<Integer> matchingRows(View view,Category category,String query){
+        Objects.requireNonNull(view);Objects.requireNonNull(category);text(query,MAX_SEARCH);
+        if(!view.available())return List.of();
+        String term=query.strip().toLowerCase(Locale.ROOT);
+        var matches=new ArrayList<Integer>();
+        for(int i=0;i<view.rows().size();i++){
+            Row row=view.rows().get(i);
+            if(category.includes(row)&&(term.isEmpty()||row.title().toLowerCase(Locale.ROOT).contains(term)
+                    ||row.item().toLowerCase(Locale.ROOT).contains(term)
+                    ||row.shop()!=null&&row.shop().address().toLowerCase(Locale.ROOT).contains(term)))
+                matches.add(i);
+        }
+        return List.copyOf(matches);
     }
     private PhoneMarket() {}
     public static View unavailable(String message) {

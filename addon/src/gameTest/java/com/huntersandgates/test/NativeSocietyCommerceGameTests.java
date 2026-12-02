@@ -1639,6 +1639,167 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void authenticUniqueAegisAuctionTransfersLedgerAndNpcWardWithoutSecondOriginal(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.awakened(helper)){
+            var storage=f.server.overworld().getDataStorage();
+            var prior=com.huntersandgates.equipment.UniqueAegisLedger.get(f.server);
+            var ledger=new com.huntersandgates.equipment.UniqueAegisLedger();
+            storage.set(com.huntersandgates.equipment.UniqueAegisLedger.NAME,ledger);
+            try{
+                seller.state().golds=1000;
+                var core=com.huntersandgates.test.equipment.AegisGameTestDiscoveryFixture.seed(seller.player);
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(com.huntersandgates.equipment.ArtifactContent.AEGIS_FRAME.get()));
+                seller.player.setItemSlot(EquipmentSlot.OFFHAND,core);
+                helper.assertTrue(com.huntersandgates.equipment.UniqueAegisService.awaken(seller.player,net.minecraft.world.InteractionHand.MAIN_HAND)
+                    ==com.huntersandgates.equipment.ArtifactActivation.Result.ACTIVATED,"Authentic fixture core and real frame produce the sole lineage");
+                var original=seller.player.getMainHandItem().copy();var initial=ledger.current().orElseThrow();
+                helper.assertTrue(!CommerceService.openAuction(seller.player,f.data,f.state,20,1).ok(),"Ordinary unique appraisal remains unavailable");
+                var opened=CommerceService.openAegisAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok()&&seller.player.getMainHandItem().isEmpty(),"Explicit unique custody removes actual original from hand");
+                var lot=f.state.lot(opened.id());
+                var escrow=ledger.current().orElseThrow();
+                helper.assertTrue(lot.uniqueAegis&&escrow.identity().equals(initial.identity())&&!escrow.token().equals(initial.token())
+                    &&!com.huntersandgates.equipment.UniqueAegisService.authorized(escrow,seller.player.getUUID(),original),
+                    "Even the former owner's copied physical token is invalidated when escrow opens");
+                var buyer=f.hunter("Unique relic buyer",1000);
+                helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,20).ok()
+                    &&buyer.marketGold==980,"Real funded native bid");
+                for(int i=0;i<64&&lot.status==CommerceState.LotStatus.AUCTION;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+                var current=ledger.current().orElseThrow();
+                helper.assertTrue(lot.status==CommerceState.LotStatus.STORED&&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                    &&lot.uniqueLastPaid==20&&current.owner().equals(buyer.hunterId)&&current.identity().equals(initial.identity())
+                    &&!current.token().equals(escrow.token())
+                    &&com.huntersandgates.equipment.UniqueAegisService.authorized(current,buyer.hunterId,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                    &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                    &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                    "Settlement rotates to stable NPC identity and pays the real seller once");
+                var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setHealth(1);
+                var foe=EntityType.HUSK.create(helper.getLevel());helper.assertTrue(foe!=null,"Native hostile fixture");
+                try{
+                    foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                    helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded hostile");
+                    hunter.setTarget(foe);
+                    helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                        &&hunter.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION)
+                        &&lot.accessorySlot.equals("necklace")&&lot.status==CommerceState.LotStatus.STORED,
+                        "NPC uses real renewable unique ward without minting a second item");
+                    var used=ledger.current().orElseThrow();
+                    helper.assertTrue(used.revision()==current.revision()+1&&used.readyAt()==f.server.overworld().getGameTime()
+                        +com.huntersandgates.equipment.UniqueAegisService.COOLDOWN
+                        &&!used.token().equals(current.token()),"Global unique deadline and rotating token are authoritative");
+                    hunter.removeEffect(net.minecraft.world.effect.MobEffects.ABSORPTION);hunter.setAbsorptionAmount(0);
+                    helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No repeat before world cooldown");
+                    var saved=CommerceState.fromTag(f.state.toTag()).lot(lot.id);
+                    var restored=com.huntersandgates.equipment.UniqueAegisLedger.load(
+                        ledger.save(new CompoundTag(),f.server.registryAccess()),f.server.registryAccess());
+                    helper.assertTrue(saved.uniqueAegis&&saved.stack.equals(lot.stack)&&saved.owner.equals(lot.owner)
+                        &&com.huntersandgates.equipment.UniqueAegisService.authorized(restored.current().orElseThrow(),buyer.hunterId,
+                            ItemStack.parseOptional(f.server.registryAccess(),saved.stack)),"Exact unique custody and deadline round trip");
+                }finally{foe.discard();}
+            }finally{storage.set(com.huntersandgates.equipment.UniqueAegisLedger.NAME,prior);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcManaHeartRestoresOnlyActualSynchronizedNativeFatigue(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Native resource accessory owner",1000);
+            var kind=com.huntersandgates.equipment.ArtifactActivation.Kind.MANA_HEART;
+            var original=new ItemStack(kind.item());
+            var lot=f.sellToNpc(seller,buyer,original);
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);
+            var foe=EntityType.HUSK.create(helper.getLevel());helper.assertTrue(foe!=null,"Actual native hostile");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded target");hunter.setTarget(foe);
+                com.nexshey.huntersociety.combat.HunterCombatAIManager.applyProfile(hunter,buyer);
+                var tag=hunter.getPersistentData();
+                String resource=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE;
+                String ready=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY;
+                helper.assertTrue(tag.getBoolean(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_AI_INITIALIZED),"Actual initialized native combat resource");
+                buyer.combatFatigue=0;tag.putInt(resource,0);
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),"Full capacity consumes no charge");
+                buyer.combatFatigue=80;tag.putInt(resource,85);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&before.equals(lot.stack)&&buyer.combatFatigue==80&&tag.getInt(resource)==85,"Mismatched native state fails closed");
+                buyer.combatFatigue=85;long checkpoint=helper.getLevel().getGameTime()+200;
+                tag.putLong(ready,checkpoint);long skills=buyer.combatSkillsUsed,major=buyer.combatMajorSkillsUsed,xp=buyer.xp;
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&buyer.combatFatigue==70&&tag.getInt(resource)==70&&tag.getLong(ready)==checkpoint
+                    &&buyer.combatSkillsUsed==skills&&buyer.combatMajorSkillsUsed==major&&buyer.xp==xp
+                    &&kind.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==kind.charges()-1,
+                    "Exactly 15 native fatigue points restored with one original charge, no cast or cooldown reset");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&CommerceState.fromTag(f.state.toTag()).npcArtifactReadyAt(buyer.hunterId,kind.key())
+                        ==f.server.overworld().getGameTime()+kind.cooldown(),"Original family cooldown persists");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void autonomousRefiningConsumesOneUnitFromMultistackOwnedLots(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(606,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var smith=f.hunter("Multistack refining specialist",1000);smith.professionalReputation=100;
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Real specialist career");
+                var capital=countries.country(0).cities().getFirst();
+                countries.enroll(smith.hunterId,false,"Test",capital.x(),capital.z(),true,null,f.cycle);
+                var metal=com.huntersandgates.equipment.GateDepositPlan.Metal.ARGENTITE;
+                var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+                var rawItem=registry.get(ResourceLocation.parse(metal.rawId()));
+                var ingot=registry.get(com.huntersandgates.equipment.NativeRefiningCommission.recipeId(metal));
+                var raw=f.sellToNpc(seller,smith,new ItemStack(rawItem,3));
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.COAL,2));
+                var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20).ok(),"Real raw stock and fuel purchased");
+                var fuel=f.state.lot(opened.id());
+                for(int i=0;i<64&&raw.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+                helper.assertTrue(raw.refining!=null&&fuel.refiningFor!=null,"Actual multi-unit originals reserved");
+                var key=raw.refining.production();
+                int work=raw.refining.required();long start=raw.lastActionCycle;
+                for(int day=1;day<=work;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,start+day,8);
+                helper.assertTrue(raw.status==CommerceState.LotStatus.STORED&&raw.refining==null
+                    &&ItemStack.parseOptional(f.server.registryAccess(),raw.stack).getCount()==2
+                    &&ItemStack.parseOptional(f.server.registryAccess(),fuel.stack).getCount()==1,
+                    "One actual raw unit and one coal consumed, remaining originals preserved");
+                long first=raw.lastActionCycle;
+                var owner=CommerceState.Owner.hunter(smith.hunterId);
+                java.util.function.ToIntFunction<CommerceState.Lot> countIngot=lot->{
+                    if(!lot.owner.equals(owner)||lot.status==CommerceState.LotStatus.CLAIMED)return 0;
+                    var stack=ItemStack.parseOptional(f.server.registryAccess(),lot.stack);return stack.is(ingot)?stack.getCount():0;
+                };
+                helper.assertTrue(f.state.lots().stream().mapToInt(countIngot).sum()==1
+                    &&f.state.productionEvidence(key).orElseThrow().completedOrders()==1,"Only one actual ingot, not three");
+                for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,first,8);
+                helper.assertTrue(raw.refining==null&&f.state.lots().stream().mapToInt(countIngot).sum()==1,"No second job on the same native day");
+                for(int i=0;i<16&&raw.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,first+1,8);
+                helper.assertTrue(raw.refining!=null,"Next real job starts with remaining inputs");
+                int secondWork=raw.refining.required();long secondStart=raw.lastActionCycle;
+                for(int day=1;day<=secondWork;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,secondStart+day,8);
+                helper.assertTrue(ItemStack.parseOptional(f.server.registryAccess(),raw.stack).getCount()==1
+                    &&f.state.lots().stream().mapToInt(countIngot).sum()==2
+                    &&f.state.productionEvidence(key).orElseThrow().completedOrders()==2
+                    &&smith.marketGold==960,"Two paid outputs, one unused raw unit, no extra money");
+                long end=raw.lastActionCycle;
+                for(int day=1;day<=3;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,end+day,8);
+                helper.assertTrue(raw.refining==null&&f.state.lots().stream().mapToInt(countIngot).sum()==2
+                    &&CommerceState.fromTag(f.state.toTag()).productionEvidence(key).orElseThrow().completedOrders()==2,
+                    "No fuel means no third ingot; saved evidence is exact");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

@@ -13,6 +13,24 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class SocietyCommerceEvents {
     private SocietyCommerceEvents() {}
+    @SubscribeEvent public static void registerUniqueAuction(net.neoforged.neoforge.event.RegisterCommandsEvent event){
+        if(!ModList.get().isLoaded("hunter_society"))return;
+        event.getDispatcher().register(net.minecraft.commands.Commands.literal("hgartifact")
+            .then(net.minecraft.commands.Commands.literal("auction")
+                .then(net.minecraft.commands.Commands.argument("reserve",com.mojang.brigadier.arguments.LongArgumentType.longArg(1,
+                    com.huntersandgates.society.commerce.CommerceState.MAX_PRICE))
+                    .then(net.minecraft.commands.Commands.argument("days",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,7))
+                        .executes(c->{
+                            var player=c.getSource().getPlayerOrException();
+                            var server=player.getServer();var services=SocietyServices.state(server);
+                            if(services==null){c.getSource().sendFailure(net.minecraft.network.chat.Component.literal("Commerce unavailable."));return 0;}
+                            var result=CommerceService.openAegisAuction(player,SocietyServices.nativeData(server),services.commerce(),
+                                com.mojang.brigadier.arguments.LongArgumentType.getLong(c,"reserve"),
+                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"days"));
+                            player.displayClientMessage(net.minecraft.network.chat.Component.literal(result.message()),false);
+                            return result.ok()?1:0;
+                        })))));
+    }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tick(EntityTickEvent.Post event) {
         if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society"))

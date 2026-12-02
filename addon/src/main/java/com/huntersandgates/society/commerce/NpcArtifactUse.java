@@ -38,6 +38,7 @@ public final class NpcArtifactUse {
         int cooldown(){return spec.cooldown();}
         int remaining(ItemStack stack){return spec.remaining(stack);}
         ItemStack spent(ItemStack stack){return spec.spent(stack);}
+        boolean manaHeart(){return spec==ArtifactActivation.Kind.MANA_HEART;}
     }
     private record SlotPlan(String slot,Lot displaced){}
     private record Choice(Lot lot,NpcDefinition definition,ItemStack stack,LivingEntity recipient,
@@ -99,7 +100,8 @@ public final class NpcArtifactUse {
         if(definition!=null)
             return NPC_ARTIFACT_FAMILIES.contains(definition.key())&&definition.remaining(stack)>0
                 ?new NpcDefinition(definition,definition.effect()):null;
-        for(var kind:java.util.List.of(ArtifactActivation.Kind.GUARDIAN,ArtifactActivation.Kind.REGENERATION,ArtifactActivation.Kind.PHANTOM)){
+        for(var kind:java.util.List.of(ArtifactActivation.Kind.GUARDIAN,ArtifactActivation.Kind.REGENERATION,
+                ArtifactActivation.Kind.PHANTOM,ArtifactActivation.Kind.MANA_HEART)){
             if(!stack.is(kind.item())||kind.remaining(stack)<=0)continue;
             var effect=switch(kind){
                 case GUARDIAN -> new CatalogArtifactEffects.Effect(CatalogArtifactEffects.Mode.SELF_STATUS,
@@ -108,6 +110,7 @@ public final class NpcArtifactUse {
                     MobEffects.REGENERATION,RegenerationRingItem.DURATION_TICKS,RegenerationRingItem.AMPLIFIER,0);
                 case PHANTOM -> new CatalogArtifactEffects.Effect(CatalogArtifactEffects.Mode.SELF_STATUS,
                     MobEffects.INVISIBILITY,PhantomCloakItem.DURATION_TICKS,0,0);
+                case MANA_HEART -> null; // Existing native NPC fatigue resource, not a potion.
                 default -> throw new IllegalStateException("Unreviewed legacy artifact");
             };
             return new NpcDefinition(kind,effect);
@@ -115,6 +118,7 @@ public final class NpcArtifactUse {
         return null;
     }
     private static double reserveValue(NpcDefinition d,ItemStack stack){
+        if(d.manaHeart())return d.remaining(stack)*NpcArtifactResource.RESTORE_POINTS;
         var effect=d.effect();
         double perCharge=effect.ticks()>0?effect.ticks()*(effect.amplifier()+1D):effect.amount();
         return d.remaining(stack)*perCharge;
@@ -157,7 +161,7 @@ public final class NpcArtifactUse {
         if(!lot.accessorySlot.isEmpty())return true;
         var stack=decode(server,lot);var d=supported(stack);
         if(d==null)return false;
-        if(d.effect().mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY
+        if(!d.manaHeart()&&d.effect().mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY
                 &&!summonReserveUseful(server,data,profile))return false;
         double value=reserveValue(d,stack);
         for(var other:state.lots.values()){
@@ -183,7 +187,7 @@ public final class NpcArtifactUse {
         var e=d.effect();
         // Stock universal survival effects or role-appropriate support/combat
         // artifacts, rather than treating every catalog accessory as useful.
-        boolean useful=switch(e.mode()){
+        boolean useful=d.manaHeart()?NpcArtifactResource.initialized(actor,profile):switch(e.mode()){
             case HEAL,CLEANSE,THAW,FIRE_REDUCE,AIR_RESTORE,SOUL_WARD,BLINK -> true;
             case SUMMON_RALLY -> !PowerRuntime.liveOwnedSummons(actor).isEmpty()
                 ||PowerCatalog.get().abilities().values().stream().anyMatch(a->
@@ -262,6 +266,7 @@ public final class NpcArtifactUse {
             long now=server.overworld().getGameTime();
             if(now<0)return false;
             LivingEntity target=safeIdle?null:NpcArtifactCombat.target(hunter);
+            if(target!=null&&NpcAegisEscrow.activate(hunter,data,state,profile,target,now))return true;
             java.util.List<HunterEntity> nearby=null;
             java.util.List<LivingEntity> summons=null;
             Choice choice=null;
@@ -272,6 +277,13 @@ public final class NpcArtifactUse {
                 var stack=decode(server,lot);var definition=supported(stack);
                 if(definition==null||state.npcArtifactReadyAt(profile.hunterId,definition.key())>now
                         ||CommerceService.marketValue(stack,data)<=0)continue;
+                if(definition.manaHeart()){
+                    double score=NpcArtifactResource.urgency(hunter,profile,target);
+                    SlotPlan loadout=score>0?planSlot(server,state,hunter,lot,definition,now):null;
+                    if(loadout!=null&&(choice==null||score>choice.score||score==choice.score&&lot.id.compareTo(choice.lot.id)<0))
+                        choice=new Choice(lot,definition,stack,target,java.util.List.of(),null,null,loadout,score);
+                    continue;
+                }
                 var effect=definition.effect();
                 LivingEntity recipient=target;
                 if(NpcArtifactSupport.supports(effect)){
@@ -299,7 +311,8 @@ public final class NpcArtifactUse {
             if(choice==null||!eligible(hunter))return false;
             var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
-                    ||(d.effect().mode()==CatalogArtifactEffects.Mode.GATE_SCAN
+                    ||(d.manaHeart()?NpcArtifactResource.urgency(hunter,profile,recipient)<=0
+                        :d.effect().mode()==CatalogArtifactEffects.Mode.GATE_SCAN
                         ?!NpcArtifactScout.valid(hunter,profile,state,choice.survey,d.effect().amount(),now)
                         :urgency(hunter,d.effect(),recipient,choice.summons,choice.destination)<=0)
                     ||d.cooldown()<1||d.cooldown()>3600
@@ -332,7 +345,9 @@ public final class NpcArtifactUse {
             // Debit the exact original and reserve the shared family deadline
             // before a native effect can invoke other callbacks.
             var effect=d.effect();
-            boolean applied=eligible(hunter)&&(effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN
+            boolean applied=eligible(hunter)&&(d.manaHeart()
+                ?NpcArtifactResource.restore(hunter,profile,recipient)
+                :effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN
                 ?NpcArtifactScout.commit(hunter,profile,state,choice.survey,effect.amount(),now)
                 :urgency(hunter,effect,recipient,choice.summons,choice.destination)>0
                 &&(effect.mode()==CatalogArtifactEffects.Mode.BLINK?NpcArtifactMobility.apply(hunter,effect,recipient,choice.destination)

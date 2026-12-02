@@ -1,4 +1,7 @@
-package com.huntersandgates.equipment;
+package com.huntersandgates.test.equipment;
+
+import com.huntersandgates.equipment.ExceptionalTreasureLedger;
+import com.huntersandgates.equipment.ExceptionalTreasureRules;
 
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
@@ -23,9 +26,9 @@ public final class ExceptionalTreasureLedgerGameTests{
                 }
             }
             helper.assertTrue(id!=null,"Bounded deterministic fixture");
-            var row=ledger.discover(id,seed,owner,"test_encounter","test_marker").orElseThrow();
+            var row=discover(ledger,id,seed,owner,"test_encounter","test_marker").orElseThrow();
             helper.assertTrue((!row.outcome().isBlank())==found&&!ledger.available(id)
-                &&ledger.discover(id,seed+1,UUID.randomUUID(),"other","other").isEmpty(),"No repeat for empty or successful rolls");
+                &&discover(ledger,id,seed+1,UUID.randomUUID(),"other","other").isEmpty(),"No repeat for empty or successful rolls");
             var restored=ExceptionalTreasureLedger.load(ledger.save(new CompoundTag(),registries),registries);
             helper.assertTrue(restored.healthy()&&restored.receipt(id).filter(row::equals).isPresent()&&!restored.available(id),
                 "Actual serialized receipt survives reload");
@@ -56,5 +59,14 @@ public final class ExceptionalTreasureLedgerGameTests{
         helper.assertTrue(!blocked.healthy()&&!blocked.available(UUID.randomUUID())
             &&blocked.save(new CompoundTag(),registries).equals(corrupt),"Invalid saved item quarantined without data loss");
         helper.succeed();
+    }
+    @SuppressWarnings("unchecked")
+    private static java.util.Optional<ExceptionalTreasureLedger.Receipt> discover(ExceptionalTreasureLedger ledger,UUID instance,long seed,UUID finder,
+                                                               String encounter,String marker){
+        try{
+            var method=ExceptionalTreasureLedger.class.getDeclaredMethod("discover",UUID.class,long.class,UUID.class,String.class,String.class);
+            if(!method.trySetAccessible())throw new AssertionError("Test-only receipt access unavailable");
+            return (java.util.Optional<ExceptionalTreasureLedger.Receipt>)method.invoke(ledger,instance,seed,finder,encounter,marker);
+        }catch(ReflectiveOperationException failure){throw new AssertionError("Cannot exercise native receipt reservation",failure);}
     }
 }

@@ -180,3 +180,51 @@ GameTest fixture exercises pending-event save/load and post-drain replay.
 The original era test now requires a supported legend milestone. All new
 tests are authored, not yet verified on the exact candidate source. No active
 pack, release or main modification.
+
+## Historical relationships, causal story arcs and completed competitions
+
+The relationship projection now reads explicit committed, disclosed alliance,
+rivalry, neutral-policy, conflict-start and conflict-end records for an exact
+unordered pair in a region. A completed voluntary competition contributes
+competition evidence, never automatically hostility or friendship. Conflicting
+same-cycle transitions without an ordering cause are unresolved rather than
+arbitrarily sorted into a fictional political outcome. Succession records
+use the explicit ordered subject contract [organization, outgoing leader,
+incoming leader]. They are historical evidence, not a second guild authority.
+
+HistoricalArcs derives bounded regional incident/response/recovery stories
+from the archived causal DAG. Gate disasters, failed raids and monster threats
+are roots; investigation, response and recorded succession can become chapters
+only through an explicit earlier same-region causal link. Recovery requires a
+response/recovery link, and resolution requires a recovery chapter. A chapter
+linked to distinct known incidents is ambiguous and is not included; rumors,
+private/undisclosed events and unrelated records cannot resolve an incident.
+Monster conflict/recovery chapters require a monster-threat root. No synthetic
+crisis, victory, quest, invasion, NPC action or reward is generated. These are
+read-only bounded projections over the retained archive, not yet a continuous
+story scheduler or rendered player interface.
+
+CompetitionChronicleSource is an initial native-owned actor-linked source.
+It matches an actual FINISHED/DRAW civic challenge with the exact corresponding
+verified, nonanonymous competition publication, requires both registrations
+to be currently public, and namespaces the immutable challenge ID. The resulting
+COMPETITION_COMPLETED record preserves the participants and cycle only; it does
+not repeat the native winner count or manufacture a rivalry. The server-only
+queue bridge remains explicit, not automatically invoked by native producers.
+Challenge and publication retention are still finite, so producer-side durable
+acknowledgement and capacity handling remain required before continuous ingestion.
+
+Public archive pages now default to anonymous subjects; an explicit current
+disclosure predicate is needed to show actor IDs. Links to private or currently
+undisclosed actor-linked causes are withheld. This is a projection policy, not
+a guarantee that historically already-disclosed information can be withdrawn
+from a viewer's memory. No raw internal snapshot should be sent to a client.
+
+Six new story/relationship unit tests cover distinct incidents, same-cycle
+ambiguity, succession, competition, causal recovery, reload and redaction.
+The sixth native GameTest fixture uses the existing competition ledger and
+verified publication with supplied counters, then checks native save/reload,
+exactly-once archival and concealment. It does not execute physical raids.
+Legend recognition, diplomacy, succession, crisis, and Monster Society
+authoritative event producers and optional native objectives still need real
+gameplay wiring and verification. No test result is asserted for this head.

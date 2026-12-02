@@ -1063,6 +1063,47 @@ justify it.
   integration. No main merge, PR #55 head change, release or active Test
   Studio pack change.
 
+## Thirty-seventh slice: additional reviewed autonomous sword recipes (3.16.4/6)
+
+- Add stone and diamond swords to the existing iron-sword workshop
+  owner. The reviewed recipe descriptor pins exact vanilla recipe/item
+  ID and primary material (cobblestone, iron ingot or diamond). Every
+  order still verifies the registered native recipe, exact ordinary
+  result components, material compatibility and no container remainder.
+  Each consumes two primary materials and one stick, plus the existing
+  two/four extra primary materials for Masterwork/Signature.
+- Prefer higher material tiers among complete affordable local stock,
+  then higher authorized craftsmanship quality and lower labor price.
+  A bounded 64-identity provider sample is reused across all three recipes.
+  Only absent, wooden or known inferior ordinary sword loadouts qualify;
+  already owned/funded compatible weapons, unknown/modded or equal/stronger
+  native loadouts prevent new orders. This is a conservative upgrade
+  rule, not a generalized combat equipment score.
+- An eligible customer with partial owned stock may procure the missing
+  ordinary material via an actual funded local auction. No stock is
+  minted and no new procurement from empty inventory is enabled. Existing
+  one-lot-per-ingredient and quarter-wallet restrictions remain.
+- Persist the exact selected recipe on new non-iron reservations; old
+  iron reservations preserve their prior representation. Signature
+  eligibility, native assembly at completion and completed masterwork
+  discovery receipts are keyed to that specific recipe and smith.
+  Preserve existing order ownership, material conservation, labor,
+  refund, capacity and physical/offscreen guards.
+- Executed Java 21 standalone smoke: 431,274 recipe/loadout/stock/capacity
+  cases passed, and the previous 400,080 quality/stock/budget cases
+  passed again. The tested source's git blob
+  `8096ffa305cd5ab0794803e0cb55e6ab6ac9566d` matches the committed source.
+  Added matching JUnit and a native GameTest fixture for actual paid
+  stone/diamond masterwork orders, wrong-material rejection, saved recipe
+  identity, finite material consumption and independent design receipts.
+  The fixture seeds historical professional qualification evidence.
+  Full addon compilation, Minecraft execution, autonomous chooser,
+  procurement and rendered policy acceptance have not run.
+- No netherite smithing, arbitrary modded recipes, multi-lot aggregation,
+  armor/ranged production or Phase 6 new-item registry integration yet.
+  Truly original equipment inventions remain open. No main merge,
+  published release or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

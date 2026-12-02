@@ -82,7 +82,7 @@ class ChronicleInboxTest {
         h.observe(event(1, 11, Kind.RAID_CLEARED, List.of()));
         // Version one used the exact same archived-record prefix, without a pending count.
         var current = ChronicleCodec.encode(h);
-        var legacy = Arrays.copyOf(current, current.length - Integer.BYTES - Long.BYTES);
+        var legacy = Arrays.copyOf(current, current.length - Integer.BYTES - 2 * Long.BYTES);
         legacy[7] = 1;
         var restored = ChronicleCodec.decode(legacy);
         assertEquals(h.snapshot(), restored.snapshot());
@@ -94,8 +94,17 @@ class ChronicleInboxTest {
         var h = history();
         h.enqueue(event(1, 11, Kind.RAID_CLEARED, List.of()));
         var current = ChronicleCodec.encode(h);
-        var legacy = Arrays.copyOf(current, current.length - Long.BYTES);
+        var legacy = Arrays.copyOf(current, current.length - 2 * Long.BYTES);
         legacy[7] = 2;
+        assertEquals(h.snapshot(), ChronicleCodec.decode(legacy).snapshot());
+    }
+
+    @Test void schemaThreePreservesCaptureGapWithoutInventingCountryRevision() {
+        var h = history();
+        h.noteCaptureFailure(id(42), 11);
+        var current = ChronicleCodec.encode(h);
+        var legacy = Arrays.copyOf(current, current.length - Long.BYTES);
+        legacy[7] = 3;
         assertEquals(h.snapshot(), ChronicleCodec.decode(legacy).snapshot());
     }
 

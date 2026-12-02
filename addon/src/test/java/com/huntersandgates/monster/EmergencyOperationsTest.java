@@ -1,0 +1,58 @@
+package com.huntersandgates.monster;
+
+import com.huntersandgates.society.network.IncidentOperationsView;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static com.huntersandgates.monster.EmergencyDispatchQueue.Status.*;
+
+final class EmergencyOperationsTest {
+    @Test void nativeCallbacksOwnRequestsAndNeverReplay(){
+        var q=new EmergencyDispatchQueue();var id=UUID.randomUUID();var a=UUID.randomUUID();
+        assertFalse(q.request(id,0));q.observe(id,0,false,List.of(a,a));
+        assertEquals(List.of(a),q.view(id,0).roster());assertTrue(q.request(id,0));assertTrue(q.pending(id,0));
+        assertFalse(q.request(id,1));assertTrue(q.complete(id,10,1));assertEquals(DISPATCHED,q.view(id,10).status());
+        assertEquals(1,q.view(id,10).added());assertFalse(q.complete(id,10,1));assertFalse(q.request(id,609));
+        assertTrue(q.request(id,610));q.observe(id,1000,false,List.of(a));assertTrue(q.pending(id,1000));
+        assertTrue(q.complete(id,1000,0));assertEquals(NO_ADDITIONAL_TEAM,q.view(id,1000).status());
+        assertFalse(q.request(id,1599));assertTrue(q.request(id,1600));q.observe(id,2000,false,List.of());
+        assertTrue(q.pending(id,2799));assertFalse(q.pending(id,2800));assertEquals(EXPIRED,q.view(id,2800).status());
+        q.observe(id,2900,true,List.of(a));assertFalse(q.view(id,2900).active());
+        assertFalse(q.request(id,2900));assertTrue(q.view(id,2900).roster().isEmpty());
+    }
+    @Test void staleAndOverCapacityResponseObservationsFailClosed(){
+        var q=new EmergencyDispatchQueue();var ids=new ArrayList<UUID>();
+        for(int i=0;i<EmergencyDispatchQueue.MAX_INCIDENTS;i++){
+            var id=UUID.randomUUID();ids.add(id);q.observe(id,0,false,List.of());
+        }
+        var extra=UUID.randomUUID();q.observe(extra,1,false,List.of());
+        assertFalse(q.view(extra,1).active());assertFalse(q.request(extra,1));
+        q.observe(extra,1201,false,List.of());assertTrue(q.view(extra,1201).active());
+        assertFalse(q.view(ids.getFirst(),1201).active());
+        assertFalse(q.request(ids.getFirst(),1201));
+    }
+    @Test void terrainSamplesAndResponderBoundsAreImmutableAndExact(){
+        var terrain=new ArrayList<IncidentOperationsView.Terrain>();
+        terrain.add(new IncidentOperationsView.Terrain(0,64,IncidentOperationsView.Surface.LAND));
+        var v=new IncidentOperationsView(20,8,8,0,1,2,terrain,List.of(
+                new IncidentOperationsView.Responder(0,0),new IncidentOperationsView.Responder(88,0)),
+                IncidentOperationsView.Dispatch.READY,true,0);
+        terrain.clear();assertEquals(1,v.terrain().size());assertEquals(-80,v.minX());assertEquals(-80,v.minZ());
+        assertEquals(2,v.onMapCount());
+        for(int i=-250;i<=250;i++)for(int j=-250;j<=250;j++){
+            var r=new IncidentOperationsView.Responder(i,j);assertEquals(i>=-80&&i<96&&j>=-80&&j<96,v.onMap(r));
+        }
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView.Terrain(121,0,IncidentOperationsView.Surface.LAND));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView.Responder(Integer.MAX_VALUE,0));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(20,8,8,1,1,0,List.of(),List.of(),
+                IncidentOperationsView.Dispatch.READY,true,0));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(20,8,8,0,1,-1,List.of(),
+                List.of(new IncidentOperationsView.Responder(0,0)),IncidentOperationsView.Dispatch.UNAVAILABLE,false,0));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(20,8,8,0,1,0,List.of(),List.of(),
+                IncidentOperationsView.Dispatch.QUEUED,true,0));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(20,8,8,0,1,0,List.of(),List.of(),
+                IncidentOperationsView.Dispatch.DISPATCHED,false,0));
+    }
+}

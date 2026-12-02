@@ -121,6 +121,38 @@ public final class NativeSocietyPortalGameTests {
     }
 
     @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void itemMetadataRespectsNativeTooltipVisibility(GameTestHelper helper){
+        var registries=helper.getLevel().registryAccess();
+        var sharpness=registries.registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
+        var sword=new ItemStack(Items.DIAMOND_SWORD);sword.enchant(sharpness,2);
+        var modifiers=net.minecraft.world.item.component.ItemAttributeModifiers.builder().add(
+                net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_test","preview_attack"),3.25,
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND).build();
+        sword.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,modifiers);
+        var metadata=com.huntersandgates.society.commerce.CommerceService.previewItem(sword,registries).metadata();
+        helper.assertTrue(metadata.available()&&metadata.rarity().name().equals(sword.getRarity().name())
+                &&metadata.enchantments().contains(net.minecraft.world.item.enchantment.Enchantment.getFullname(sharpness,2).getString())
+                &&metadata.modifiers().size()==1&&metadata.modifiers().getFirst().amount()==3.25
+                &&metadata.modifiers().getFirst().slot().equals("MAINHAND"),
+                "Projection records actual visible enchantment, native rarity and exact component modifier");
+        sword.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
+                sword.getOrDefault(net.minecraft.core.component.DataComponents.ENCHANTMENTS,
+                        net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY).withTooltip(false));
+        sword.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,modifiers.withTooltip(false));
+        var hidden=com.huntersandgates.society.commerce.CommerceService.previewItem(sword,registries).metadata();
+        helper.assertTrue(hidden.available()&&hidden.enchantments().isEmpty()&&hidden.modifiers().isEmpty(),
+                "Hidden native component tooltips are not disclosed");
+        sword.set(net.minecraft.core.component.DataComponents.HIDE_TOOLTIP,net.minecraft.util.Unit.INSTANCE);
+        helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.previewItem(sword,registries).metadata().available(),
+                "An entirely hidden tooltip does not disclose extended metadata");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
     public static void deadConnectionsCannotConsumeSavedItemEntitlements(GameTestHelper helper) {
         var data = SocietyServices.nativeData(helper.getLevel().getServer());
         var carrier = (SocietyServicesCarrier) (Object) data;
@@ -134,8 +166,9 @@ public final class NativeSocietyPortalGameTests {
             var lot = state.commerce().lots().getFirst();
             var market=opened.rows().stream().filter(row->row.id().equals(lot.id.toString())).findFirst().orElseThrow();
             helper.assertTrue(market.card() instanceof ItemPreview preview&&preview.itemId().equals("minecraft:diamond_sword")
-                    &&preview.damage()==71&&preview.count()==1&&preview.maxDamage()==original.getMaxDamage(),
-                    "Public auction preview reflects the exact escrowed type, count and wear");
+                    &&preview.damage()==71&&preview.count()==1&&preview.maxDamage()==original.getMaxDamage()
+                    &&preview.metadata().available()&&preview.metadata().rarity().name().equals(original.getRarity().name()),
+                    "Public auction preview reflects the exact escrowed type, count, wear and native rarity");
             var cancelled = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "auction_cancel", lot.id.toString()));
             helper.assertTrue(cancelled.status().equals("applied") && lot.status == CommerceState.LotStatus.STORED,
                     "Cancelled auction retains one collectable item");

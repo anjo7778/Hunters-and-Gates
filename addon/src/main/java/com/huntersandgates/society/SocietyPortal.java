@@ -45,6 +45,9 @@ public final class SocietyPortal {
             return unavailable(request.page(), "Hunter Society is not loaded in this world.");
         var services = SocietyServices.state(viewer.getServer());
         if (services == null) return unavailable(request.page(), "The original society records are preserved. Services are paused because their data could not be read.");
+        if(request.verb().equals("incident_live")||request.verb().equals("incident_dispatch"))
+            return com.huntersandgates.monster.IncidentOperationsService.handle(viewer,request,revision(viewer,services),
+                    Math.max(0,SocietyServices.nativeData(viewer.getServer()).getSimulationCycle()));
         String status = "loaded", message = "Public Hunter records and your own services.";
         if ("browse".equals(request.verb()) || "filter".equals(request.verb())) {
             var section = "filter".equals(request.verb()) ? java.util.Optional.of(Section.ALL)
@@ -280,8 +283,8 @@ public final class SocietyPortal {
         ItemStack subjectStack=heldService?viewer.getMainHandItem():recipeOutput
                 ?viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value().getResultItem(viewer.registryAccess()):ItemStack.EMPTY;
         String subject=subjectStack.isEmpty()?display(verb):subjectStack.getHoverName().getString();
-        var preview=new QuotePreview(quoted.fee(),quoted.days(),CommerceService.previewItem(subjectStack),
-                heldService?CommerceService.previewItem(viewer.getOffhandItem()):null,recipeOutput);
+        var preview=new QuotePreview(quoted.fee(),quoted.days(),CommerceService.previewItem(subjectStack,viewer.registryAccess()),
+                heldService?CommerceService.previewItem(viewer.getOffhandItem(),viewer.registryAccess()):null,recipeOutput);
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
                 viewer.getMainHandItem().copy(), viewer.getOffhandItem().copy(),

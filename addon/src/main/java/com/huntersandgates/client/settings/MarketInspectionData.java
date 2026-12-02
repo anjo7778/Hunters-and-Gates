@@ -1,6 +1,7 @@
 package com.huntersandgates.client.settings;
 
 import java.util.List;
+import com.huntersandgates.society.network.ItemMetadata;
 import java.util.regex.Pattern;
 
 /** Read-only data from item previews in one authorized market directory response. */
@@ -8,8 +9,12 @@ record MarketInspectionData(long day,Entry selected,List<Entry> alternatives){
     private static final Pattern PRICE=Pattern.compile("Reserve (\\d+) gold · funded bid (\\d+)");
     private static final Pattern CLOSE=Pattern.compile("Closes on society day (\\d+)( · your auction)?");
     record AuctionTerms(long reserve,long fundedBid,long closes,boolean ownAuction){}
-    record Entry(String id,String title,String itemId,int count,int damage,int maxDamage,List<String> lines,boolean claimable){
+    record Entry(String id,String title,String itemId,int count,int damage,int maxDamage,List<String> lines,boolean claimable,ItemMetadata metadata){
+        Entry(String id,String title,String itemId,int count,int damage,int maxDamage,List<String> lines,boolean claimable){
+            this(id,title,itemId,count,damage,maxDamage,lines,claimable,ItemMetadata.UNAVAILABLE);
+        }
         Entry {
+            java.util.Objects.requireNonNull(metadata);
             if(id.isBlank()||itemId.isBlank()||count<1||damage<0||maxDamage<damage)throw new IllegalArgumentException("Invalid market preview");
             lines=List.copyOf(lines);
         }

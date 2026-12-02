@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("5");
+        var registrar = event.registrar("7");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -121,6 +121,7 @@ public final class SocietyNetwork {
                 case 9 -> readAcademy(b);
                 case 10 -> new NewsArticle(ArticleKind.values()[bounded(b.readUnsignedByte(),0,ArticleKind.values().length-1)],
                         b.readUtf(48),b.readUtf(128),b.readVarLong(),b.readBoolean(),b.readBoolean(),b.readUtf(256));
+                case 11 -> readOperations(b);
                 default -> throw new DecoderException("Unknown society card");
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
@@ -171,6 +172,7 @@ public final class SocietyNetwork {
                 b.writeByte(10);b.writeByte(article.kind().ordinal());b.writeUtf(article.topic(),48);b.writeUtf(article.country(),128);
                 b.writeVarLong(article.day());b.writeBoolean(article.anonymous());b.writeBoolean(article.verified());b.writeUtf(article.body(),256);
             }
+            case IncidentOperationsView operations -> {b.writeByte(11);writeOperations(b,operations);}
             case Crisis crisis -> {
                 b.writeByte(6);b.writeByte(crisis.phase().ordinal());b.writeByte(crisis.severity());
                 b.writeInt(crisis.originX());b.writeInt(crisis.originZ());b.writeVarInt(crisis.witnessedAreas());
@@ -179,6 +181,27 @@ public final class SocietyNetwork {
                 for(var marker:crisis.markers()){b.writeInt(marker.x());b.writeInt(marker.z());}
             }
         }
+    }
+    private static IncidentOperationsView readOperations(RegistryFriendlyByteBuf b){
+        long tick=nonnegative(b.readVarLong());int x=b.readInt(),z=b.readInt(),focus=b.readVarInt(),focusCount=b.readVarInt(),roster=b.readInt();
+        var status=IncidentOperationsView.Dispatch.values()[bounded(b.readUnsignedByte(),0,IncidentOperationsView.Dispatch.values().length-1)];
+        boolean mayRequest=b.readBoolean();int added=b.readVarInt();
+        int count=bounded(b.readVarInt(),0,IncidentOperationsView.MAX_TERRAIN);
+        var terrain=new ArrayList<IncidentOperationsView.Terrain>(count);
+        for(int i=0;i<count;i++)terrain.add(new IncidentOperationsView.Terrain(b.readVarInt(),b.readInt(),
+                IncidentOperationsView.Surface.values()[bounded(b.readUnsignedByte(),0,IncidentOperationsView.Surface.values().length-1)]));
+        int tracked=bounded(b.readVarInt(),0,IncidentOperationsView.MAX_RESPONDERS);
+        var responders=new ArrayList<IncidentOperationsView.Responder>(tracked);
+        for(int i=0;i<tracked;i++)responders.add(new IncidentOperationsView.Responder(b.readInt(),b.readInt()));
+        return new IncidentOperationsView(tick,x,z,focus,focusCount,roster,terrain,responders,status,mayRequest,added);
+    }
+    private static void writeOperations(RegistryFriendlyByteBuf b,IncidentOperationsView v){
+        b.writeVarLong(v.sampledTick());b.writeInt(v.centerX());b.writeInt(v.centerZ());b.writeVarInt(v.focus());b.writeVarInt(v.focusCount());b.writeInt(v.activeRoster());
+        b.writeByte(v.status().ordinal());b.writeBoolean(v.mayRequest());b.writeVarInt(v.added());
+        b.writeVarInt(v.terrain().size());
+        for(var sample:v.terrain()){b.writeVarInt(sample.index());b.writeInt(sample.height());b.writeByte(sample.surface().ordinal());}
+        b.writeVarInt(v.responders().size());
+        for(var responder:v.responders()){b.writeInt(responder.x());b.writeInt(responder.z());}
     }
     private static Bracket readBracket(RegistryFriendlyByteBuf b){
         var status=BracketStatus.values()[bounded(b.readUnsignedByte(),0,BracketStatus.values().length-1)];
@@ -215,10 +238,46 @@ public final class SocietyNetwork {
         return new Crisis(phase,severity,x,z,areas,losses,hunters,day,markers);
     }
     private static ItemPreview readItem(RegistryFriendlyByteBuf b){
-        return new ItemPreview(b.readUtf(192),b.readVarInt(),b.readVarInt(),b.readVarInt());
+        var basic=new ItemPreview(b.readUtf(192),b.readVarInt(),b.readVarInt(),b.readVarInt());
+        return new ItemPreview(basic.itemId(),basic.count(),basic.damage(),basic.maxDamage(),readMetadata(b));
     }
     private static void writeItem(RegistryFriendlyByteBuf b,ItemPreview item){
         b.writeUtf(item.itemId(),192);b.writeVarInt(item.count());b.writeVarInt(item.damage());b.writeVarInt(item.maxDamage());
+        writeMetadata(b,item.metadata());
+    }
+    private static ItemMetadata readMetadata(RegistryFriendlyByteBuf b){
+        var rarity=ItemMetadata.Rarity.values()[bounded(b.readUnsignedByte(),0,ItemMetadata.Rarity.values().length-1)];
+        if(rarity==ItemMetadata.Rarity.UNAVAILABLE)return ItemMetadata.UNAVAILABLE;
+        boolean limited=b.readBoolean();
+        var enchantments=readEnchantmentLines(b);var stored=readEnchantmentLines(b);
+        int count=bounded(b.readVarInt(),0,ItemMetadata.MAX_MODIFIERS);
+        var modifiers=new ArrayList<ItemMetadata.Modifier>(count);
+        for(int i=0;i<count;i++){
+            String attribute=b.readUtf(ItemMetadata.MAX_ID),slot=b.readUtf(24);
+            var op=ItemMetadata.Operation.values()[bounded(b.readUnsignedByte(),0,ItemMetadata.Operation.values().length-1)];
+            modifiers.add(new ItemMetadata.Modifier(attribute,slot,op,b.readDouble()));
+        }
+        return new ItemMetadata(rarity,enchantments,stored,modifiers,limited);
+    }
+    private static java.util.List<String> readEnchantmentLines(RegistryFriendlyByteBuf b){
+        int count=bounded(b.readVarInt(),0,ItemMetadata.MAX_ENCHANTMENTS);
+        var lines=new ArrayList<String>(count);
+        for(int i=0;i<count;i++)lines.add(b.readUtf(ItemMetadata.MAX_LINE));
+        return lines;
+    }
+    private static void writeMetadata(RegistryFriendlyByteBuf b,ItemMetadata metadata){
+        b.writeByte(metadata.rarity().ordinal());
+        if(!metadata.available())return;
+        b.writeBoolean(metadata.limited());
+        for(var lines:java.util.List.of(metadata.enchantments(),metadata.storedEnchantments())){
+            b.writeVarInt(lines.size());
+            for(String line:lines)b.writeUtf(line,ItemMetadata.MAX_LINE);
+        }
+        b.writeVarInt(metadata.modifiers().size());
+        for(var modifier:metadata.modifiers()){
+            b.writeUtf(modifier.attribute(),ItemMetadata.MAX_ID);b.writeUtf(modifier.slot(),24);
+            b.writeByte(modifier.operation().ordinal());b.writeDouble(modifier.amount());
+        }
     }
     private static ItemPreview readOptionalItem(RegistryFriendlyByteBuf b){return b.readBoolean()?readItem(b):null;}
     private static void writeOptionalItem(RegistryFriendlyByteBuf b,ItemPreview item){

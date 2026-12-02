@@ -525,3 +525,124 @@ existing PR; the Revision 6 logs and artifacts remain available.
 Native compilation and end-to-end verification of the new exact head
 are still required. No release, merge to main or installed pack update
 is authorized by these source changes alone.
+
+## Revision 12 follow-up — native visible equipment metadata
+
+The already authorized, paginated market lot previews and customer-only
+service quote snapshots can now include Minecraft rarity, up to eight
+visible applied enchantment lines, up to eight visible stored enchantment
+lines, and up to twelve item component attribute modifiers. The native
+enchantment component's tooltip routine respects its own tooltip flag;
+do not call arbitrary item tooltip hooks or send arbitrary styled
+components. Skip additional stored-enchantment details when the item
+hides additional tooltips; if the whole tooltip is hidden, omit all
+extended metadata. Attribute components must explicitly show their
+tooltip; transmit only registry attribute identifier, equipment slot
+group, operation and finite raw amount, without modifier identities.
+Invalid or over-limit fields are omitted or marked limited. Metadata
+projection failure falls back to the existing basic item preview.
+
+The dedicated market inspection/comparison pager and action review show
+this metadata without reconstructing enchanted or entitled stacks.
+Minecraft rarity is not the custom Hunter equipment rank, and component
+modifiers are not the player's final effective combat stats. Enchantment
+text is the native visible tooltip wording in the server language.
+No private inventory, arbitrary components, hidden tooltip text,
+equipment rank guesses, lore or damage formulas are transmitted.
+Existing transaction, quote and escrow authorities are unchanged.
+The Society wire registrar advances from 5 to 6; matching client and
+server addon builds are required. No saved-world schema changes.
+
+Standalone OpenJDK 21 compiled ItemMetadata (exact tested Git blob
+a9ecdea462e209c1a3bf906722d21cb4b1316671); 44,259 assertions passed
+for the pure bounded metadata model. Add JUnit, malformed wire and
+actual native sword/tooltip visibility tests, and extend the rendered
+fixture to escrow an actual enchanted sword and inspect its visible
+metadata. Native API integration and rendered checks have not yet run
+for this follow-up. Revision 11 CI remains queued at the start of this
+revision; keep the active PR candidate unchanged. No merge or release.
+
+## Revision 13 follow-up — Association incident command center
+
+The Association license and real typed crisis records now open a
+dedicated read-only command center. The regional map plots the original
+reported breach coordinates of the uniquely identified crisis cards in
+the current authorized response; the selected origin is highlighted.
+The selected incident's witness view fits its real reported origin
+and bounded witnessed region centers. Previous/next incident controls
+select an existing record even when map points overlap. The report
+reader preserves phase, assessed severity, coordinates, displayed and
+total witnessed areas, confirmed monster losses, cumulative Hunter
+deployments, report day and the original public record text. No
+undisclosed or owner-only experimental debug sightings are promoted to
+crises. A missing or filtered report is not proof of no emergencies.
+This is a north-up coordinate schematic of the last received directory
+page, not a full world map, live unit positions, terrain, country borders,
+an emergency notification service or a new dispatch authority. The
+original individual incident detail and witness map remain available.
+No packet format, saved-world data or gameplay permission changes.
+
+Local OpenJDK 21 compiled the exact IncidentCommandData source (Git
+blob 884d9db0223ede1c08d51fdce40a547ac3eeadf9) and ReadingLayout (blob
+1935a7be0671262b63c94e66dd9c37859131dd6d). The standalone harness
+passed 779,962 assertions across extreme block coordinates, overlapping
+origins, duplicate and empty entries, focused/region projections and
+compact report/legend geometry. Matching JUnit test source and actual
+native rendered-client test steps retain the existing breach fixture,
+check the selected record, and capture regional, witness and report
+screens before the original confirmed-defeat check. Native compilation
+and rendered verification of this follow-up remain pending. Revision
+11 compatibility run 46975983085 succeeded; addon run 46975983145 was
+still queued when inspected. Keep the active PR unchanged until that
+run finishes. No release, merge or installed pack pin change.
+
+## Revision 14 follow-up — live terrain, physical responders and dispatch
+
+The integrated world owner can open Live operations for a detected
+Association crisis. Every two seconds the client requests one bounded
+server observation; no polling while a dispatch confirmation is open.
+The server chooses the original breach or an existing witnessed region,
+then samples an 11 x 11 grid of actual loaded overworld surface columns
+(16-block spacing) with native surface type and height. Unloaded or
+unreported cells remain blank; no chunk tickets, terrain generation,
+undetected colony positions, inferred borders, or private inventory.
+Terrain is a coarse sampled surface map, not a full-resolution terrain
+scan. The original reported origin is a gold cross. Physical Hunter
+markers use only the current native response roster, an actual loaded
+Hunter entity, matching native profile, group and incident tags. No
+historical deployments are presented as live units. Missing/stale
+native roster observations are unavailable. Off-map responders are
+listed by actual block coordinates, without names or UUIDs.
+
+Owner-confirmed Request reinforcement queues one session-only request
+for the actual native response callback, with an expiry and cooldown.
+The server rechecks the authenticated integrated owner, living actor,
+current policy revision, detected incident, active native response and
+valid focus. Requests do not force load terrain or create free teams.
+The existing native lawful coalition selector consumes the request,
+retaining actual strength requirements, existing Hunter identities,
+readiness, borders, loaded safe anchors and the 24-Hunter coalition cap.
+The automatic SS+ response remains in place; a confirmed request may
+attempt the same lawful under-strength reinforcement for lower native
+ranks. The reported result is the number actually appended by that
+reinforcement attempt, not a claim that combat or evacuation succeeded.
+No arbitrary unit selection, recall, reward, forced clearance or
+independent military ledger. Pending requests are not persisted or
+automatically replayed after a response timeout or world restart.
+Normal native Hunter movement, combat, injuries, completion, and
+persistence remain authoritative. Public users retain the earlier
+public incident summary and witnessed schematic; exact live operations
+and dispatch are owner-only.
+
+Protocol 7 adds a bounded live-operations card. The original public
+crisis and directory packet fields remain unchanged; matching client
+and server builds are required. Local OpenJDK 21 compiled the exact
+EmergencyDispatchQueue blob 723dc81dcb509920e18919d7c9d93d203d8961cb and
+IncidentOperationsView blob 75be2325af709512cc4d65c219073228992c45f7
+against a minimal Card interface, and passed 251,033 standalone
+assertions. This is not a NeoForge compilation. Add JUnit, native
+authorization, loaded surface, actual lawful request consumption,
+physical roster, bounded wire and rendered-client test sources.
+Full native and rendered verification, including the positive owner
+dispatch path in an integrated game, are still required. No release
+or installed pack change. Preserve Revision 11's existing CI candidate.

@@ -20,7 +20,17 @@ final class SocietyCardPresentation {
             if(quote.subject()!=null)result.add((quote.recipeOutput()?"Recipe result preview: ":"Held input at quote: ")+itemLine(quote.subject()));
             if(quote.offhand()!=null)result.add("Off-hand at quote: "+itemLine(quote.offhand()));
             if(quote.subject()!=null||quote.offhand()!=null)
-                result.add("Type and condition only; actual required ingredients and consumption are checked by the service.");
+                result.add("Type and visible metadata only; actual required ingredients and consumption are checked by the service.");
+        }
+        return List.copyOf(result);
+    }
+    /** Full review details stay in the dedicated pager, not in every directory row. */
+    static List<String> reviewLines(Card card){
+        var result=new ArrayList<>(lines(card));
+        if(card instanceof ItemPreview item)result.addAll(item.metadata().details());
+        else if(card instanceof QuotePreview quote){
+            if(quote.subject()!=null){result.add("Subject metadata");result.addAll(quote.subject().metadata().details());}
+            if(quote.offhand()!=null){result.add("Off-hand metadata");result.addAll(quote.offhand().metadata().details());}
         }
         return List.copyOf(result);
     }

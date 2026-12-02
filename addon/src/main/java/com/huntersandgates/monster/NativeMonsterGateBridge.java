@@ -46,6 +46,7 @@ public final class NativeMonsterGateBridge {
     private static final Map<MinecraftServer, LinkedHashMap<UUID, Mob>> WATCHED = new WeakHashMap<>();
     private static final Map<MinecraftServer, LinkedHashMap<UUID, LivingDeathEvent>> DEATHS = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, Long>> REINFORCEMENT = new WeakHashMap<>();
+    private static final Map<MinecraftServer, EmergencyDispatchQueue> DISPATCHES = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, LinkedHashMap<UUID, Mob>>> LOADED_THREATS = new WeakHashMap<>();
     private NativeMonsterGateBridge() {}
 
@@ -188,7 +189,30 @@ public final class NativeMonsterGateBridge {
                 && level.getEntity(mob.getUUID()) == mob;
     }
 
+    private static EmergencyDispatchQueue dispatches(MinecraftServer server){
+        if(!server.isSameThread())throw new IllegalStateException("Emergency dispatch requires server thread");
+        return DISPATCHES.computeIfAbsent(server,ignored->new EmergencyDispatchQueue());
+    }
+    public static void observeDispatch(MinecraftServer server,NativeMonsterIncident incident){
+        dispatches(server).observe(incident.hg$monsterId(),server.overworld().getGameTime(),
+                incident.hg$monsterResolved(),incident.hg$monsterResponders());
+    }
+    /** Server-internal observation of the real native roster, never the historical deployment census. */
+    public static EmergencyDispatchQueue.View responseView(MinecraftServer server,UUID id){
+        return dispatches(server).view(id,server.overworld().getGameTime());
+    }
+    /** Called only by the authenticated owner action (or native integration fixtures). */
+    public static boolean requestReinforcement(MinecraftServer server,UUID id){
+        if(server==null||id==null||!server.isSameThread())return false;
+        var saved=MonsterSocietyServer.existingData(server);
+        if(saved==null)return false;
+        var ledger=saved.state().disasters();var incident=ledger.incident(id).orElse(null);
+        return incident!=null&&incident.detected()&&!incident.nativeResolved()
+                &&incident.rank()>=1&&incident.rank()<=9&&!ledger.canResolve(saved.state(),id)
+                &&dispatches(server).request(id,server.overworld().getGameTime());
+    }
     public static void beginResponse(MinecraftServer server, NativeMonsterIncident incident) {
+        observeDispatch(server,incident);
         CONTEXT.get().push(new Context(server, incident));
     }
     public static void endResponse() {
@@ -197,13 +221,14 @@ public final class NativeMonsterGateBridge {
     }
     /** Restore only an already observed native result, then let the native linger/release lifecycle finish normally. */
     public static boolean restoreRecordedResolution(MinecraftServer server, NativeMonsterIncident incident, long now) {
-        if (incident.hg$monsterResolved()) return true;
+        if (incident.hg$monsterResolved()) {observeDispatch(server,incident);return true;}
         var saved = MonsterSocietyServer.existingData(server);
         if (saved == null) return false;
         var ledger = saved.state().disasters();
         if (!ledger.incident(incident.hg$monsterId()).map(MonsterDisasters.Incident::nativeResolved).orElse(false)
                 || !ledger.canResolve(saved.state(),incident.hg$monsterId())) return false;
         incident.hg$monsterSetResolved(true); incident.hg$monsterSetResolvedAt(now);
+        observeDispatch(server,incident);
         return true;
     }
     /** Preserve the original native chooser, filtering only unlawful or unresolved crossings. */
@@ -238,6 +263,7 @@ public final class NativeMonsterGateBridge {
         return allowed && server.overworld().hasChunkAt(target);
     }
     public static void responseObserved(MinecraftServer server, NativeMonsterIncident incident, boolean resolved) {
+        observeDispatch(server,incident);
         MonsterSocietyServer.nativeResponse(server, incident.hg$monsterId(),
                 List.copyOf(incident.hg$monsterHistoricalResponders()), resolved && incident.hg$monsterResolved());
         if (resolved && incident.hg$monsterResolved()) {
@@ -246,14 +272,35 @@ public final class NativeMonsterGateBridge {
     }
     /** Pool existing lawful guild members for SS+ incidents; native combat, injuries and result settlement still own them. */
     public static void reinforce(MinecraftServer server, HunterSocietySavedData data, NativeMonsterIncident incident) {
-        if (incident.hg$monsterResolved() || incident.hg$monsterRank() < 7
-                || !policyAvailable(server, responseOrigin(server.overworld(),incident.hg$monsterOrigin(),incident.hg$monsterId()))) return;
-        var retry = REINFORCEMENT.computeIfAbsent(server, ignored -> new HashMap<>());
         long now = server.overworld().getGameTime();
+        var dispatch=dispatches(server);UUID id=incident.hg$monsterId();
+        boolean requested=dispatch.pending(id,now);
+        if(incident.hg$monsterResolved()){observeDispatch(server,incident);return;}
+        if(!requested&&incident.hg$monsterRank()<7)return;
+        if(requested){
+            var saved=MonsterSocietyServer.existingData(server);
+            var current=saved==null?null:saved.state().disasters().incident(id).orElse(null);
+            if(current==null||!current.detected()||current.nativeResolved()
+                    ||incident.hg$monsterRank()<1||incident.hg$monsterRank()>9
+                    ||saved.state().disasters().canResolve(saved.state(),id)){
+                dispatch.complete(id,now,0);return;
+            }
+        }
+        if(!policyAvailable(server,responseOrigin(server.overworld(),incident.hg$monsterOrigin(),id))){
+            if(requested)dispatch.complete(id,now,0);
+            return;
+        }
+        var retry = REINFORCEMENT.computeIfAbsent(server, ignored -> new HashMap<>());
         if (retry.size() >= 256 && !retry.containsKey(incident.hg$monsterId())) return;
         Long previous = retry.get(incident.hg$monsterId());
         if (previous != null && now >= previous && now - previous < 200) return;
         retry.put(incident.hg$monsterId(), now);
+        int before=incident.hg$monsterResponders().size();
+        reinforceEligible(server,data,incident);
+        if(requested)dispatch.complete(id,now,Math.max(0,incident.hg$monsterResponders().size()-before));
+        observeDispatch(server,incident);
+    }
+    private static void reinforceEligible(MinecraftServer server,HunterSocietySavedData data,NativeMonsterIncident incident){
         long required = HunterProgressionRules.gateTeamPower(incident.hg$monsterRank());
         long existing = 0;
         for (UUID id : incident.hg$monsterResponders()) {
@@ -334,6 +381,6 @@ public final class NativeMonsterGateBridge {
         return null;
     }
     public static void stopped(MinecraftServer server) {
-        WATCHED.remove(server); DEATHS.remove(server); REINFORCEMENT.remove(server); LOADED_THREATS.remove(server); CONTEXT.remove();
+        WATCHED.remove(server); DEATHS.remove(server); REINFORCEMENT.remove(server); DISPATCHES.remove(server); LOADED_THREATS.remove(server); CONTEXT.remove();
     }
 }

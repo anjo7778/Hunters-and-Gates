@@ -29,13 +29,14 @@ public final class MarketInspectionScreen extends Screen {
                 .map(row->{
                     var item=(ItemPreview)row.card();
                     return new MarketInspectionData.Entry(row.id(),row.title(),item.itemId(),item.count(),item.damage(),item.maxDamage(),
-                            row.lines(),row.actions().stream().anyMatch(a->a.verb().equals("lot_claim")));
+                            row.lines(),row.actions().stream().anyMatch(a->a.verb().equals("lot_claim")),item.metadata());
                 }).toList();
         data=MarketInspectionData.from(snapshot.cycle(),entries,selected.id());
     }
     public boolean displays(String id){return data.selected().id().equals(id);}
     public String itemType(){return data.selected().itemId();}
     public int damage(){return data.selected().damage();}
+    public com.huntersandgates.society.network.ItemMetadata metadata(){return data.selected().metadata();}
     public long reserve(){var auction=data.selected().auction();return auction==null?-1:auction.reserve();}
     public long snapshotDay(){return data.day();}
     public boolean showingComparison(){return comparing;}
@@ -70,7 +71,7 @@ public final class MarketInspectionScreen extends Screen {
         }
         appendItem(body,comparing?"A · Selected item":"Selected item",data.selected());
         if(comparing&&other()!=null)appendItem(body,"B · Comparison item",other());
-        append(body,"Type icons are default local item models. Exact enchantments, custom components, combat stats and rarity are not disclosed by this preview.");
+        append(body,"Type icons are default local item models. Listed modifiers are item component contributions, not effective Hunter damage, attack speed or other final combat stats. Custom equipment ranks and undisclosed components are not inferred.");
         append(body,"Auction reserve and funded bid are lot totals, not a fixed purchase price or a guaranteed winning bid.");
         append(body,"Return to the directory to use its existing authenticated actions.");
         lines=List.copyOf(body);
@@ -95,6 +96,7 @@ public final class MarketInspectionScreen extends Screen {
             append(out,"Closes on society day "+auction.closes()+(auction.ownAuction()?" · Your auction":""));
         }else if(entry.claimable())append(out,"Your collectable warehouse item · Not an auction price.");
         for(String line:entry.lines())append(out,line);
+        for(String line:entry.metadata().details())append(out,line);
     }
     private Button button(String label,String shortLabel,int xx,int yy,int ww,Runnable run,boolean active,boolean selected){
         String visible=font.width(label)>ww-8?shortLabel:label;

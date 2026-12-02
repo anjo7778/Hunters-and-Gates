@@ -61,7 +61,8 @@ public final class CommerceService {
     public record Snapshot(List<AuctionView> auctions, List<LotView> lots, List<OrderView> orders,
                            List<SpecialistView> specialists, List<String> contracts, long pendingProceeds, int backlog,
                            List<ContractView> contractRows) {}
-    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used) {}
+    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used,
+                                 IndustrialKnowledge.Key production) {}
     private record PreparedHands(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int fuelSlot) {}
     private static final long MAX_WALLET = 1_000_000_000_000_000L;
     private static final String OWNED_VIEW = "huntersgates:commerce_owned_view";
@@ -181,6 +182,7 @@ public final class CommerceService {
         long fee=prepared.quote.fee();int days=prepared.quote.days();
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialistId,prepared.title,prepared.inputs,prepared.outputs,fee,days,data.getSimulationCycle());
         order.profession=profession(player.server,data.getHunterProfile(specialistId));
+        order.production=prepared.production;
         if(!PlayerGuildFunds.spend(player,fee))return fail("This commission costs "+fee+" gold in labor, plus its ingredients.");
         for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
         state.orders.put(order.id,order);state.changed();data.setDirty();
@@ -201,11 +203,13 @@ public final class CommerceService {
             var result=plan.output();int rarity=result.getRarity().ordinal();
             if(rarity>0&&specialist.professionalReputation<rarity*15)
                 return craftFailure("This specialist needs more earned professional reputation for that metal.");
-            int days=CommerceRules.workDays(specialist.professionalReputation,rarity);
+            var industry=NativeIndustrialContext.quote(player.server,data,state,specialist,recipeId,result);
+            if(!state.canReserveProduction(industry.key()))return craftFailure("Regional production evidence capacity is full.");
+            int days=Math.min(30,CommerceRules.workDays(specialist.professionalReputation,rarity)+industry.terms().extraDays());
             long fee=CommerceRules.workFee(nativeValue(result,data),days);
             var inputs=plan.inputs().stream().map(stack->encode(stack,player.server)).toList();
-            return new PreparedCraft(new Quote(true,"Refining one actual raw mineral with one coal, plus labor. Native smelting: "+plan.cookingTicks()+" ticks; offscreen work uses normal society days.",
-                fee,days),trim("Refine "+name(result),160),inputs,List.of(encode(result,player.server)),plan.used());
+            return new PreparedCraft(new Quote(true,"Refining one actual raw mineral with one coal, plus labor. Native smelting: "+plan.cookingTicks()+" ticks; offscreen work uses normal society days."+industryLabel(industry),
+                fee,days),trim("Refine "+name(result),160),inputs,List.of(encode(result,player.server)),plan.used(),industry.key());
         }
         var holder = player.server.getRecipeManager().byKey(recipeId);
         if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe) || recipe.isSpecial())
@@ -238,11 +242,17 @@ public final class CommerceService {
         if (rarity > 0 && specialist.professionalReputation < rarity * 15) return craftFailure("This specialist needs more earned professional reputation for that item.");
         List<CompoundTag> outputs = new ArrayList<>(); outputs.add(encode(result, player.server));
         for (ItemStack remainder : recipe.getRemainingItems(input)) if (!remainder.isEmpty()) outputs.add(encode(remainder, player.server));
-        int days = CommerceRules.workDays(specialist.professionalReputation, rarity);
-        long fee = CommerceRules.workFee(nativeValue(result, data), days);
-        return new PreparedCraft(new Quote(true,"Labor plus the selected native recipe's real ingredients.",fee,days),name(result),inputs,outputs,used);
+        var industry=NativeIndustrialContext.quote(player.server,data,state,specialist,recipeId,result);
+        if(!state.canReserveProduction(industry.key()))return craftFailure("Regional production evidence capacity is full.");
+        int days=Math.min(30,CommerceRules.workDays(specialist.professionalReputation,rarity)+industry.terms().extraDays());
+        long fee=CommerceRules.workFee(nativeValue(result,data),days);
+        return new PreparedCraft(new Quote(true,"Labor plus the selected native recipe's real ingredients."+industryLabel(industry),fee,days),name(result),inputs,outputs,used,industry.key());
     }
-    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0]);}
+    private static String industryLabel(NativeIndustrialContext.Quote quote){
+        return quote.key()==null?"":" Regional production: "+quote.terms().status().name().toLowerCase(Locale.ROOT).replace('_',' ')
+            +(quote.terms().extraDays()>0?" (+"+quote.terms().extraDays()+" experimental work days).":".");
+    }
+    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0],null);}
 
     public static Quote quoteEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
         thread(player.server);return prepareEnchant(player,data,state,specialist).quote();
@@ -911,6 +921,18 @@ public final class CommerceService {
             order.outputs.clear(); order.status = OrderStatus.CANCELLED; order.lastWorkCycle = cycle; state.changed(); return;
         }
         if (!canWork(server, provider) || !specialist(server, provider)||!order.profession.isEmpty()&&!order.profession.equals(profession(server,provider))) return;
+        if(order.production!=null){
+            if(!NativeIndustrialContext.sameWorkshopRegion(server,provider,order.production))return;
+            if(order.completedWork+1>=order.requiredWork){
+                // Observe only the actual reserved, paid native recipe result at completion.
+                if(order.inputs.isEmpty()||order.outputs.isEmpty())return;
+                var output=decode(order.outputs.getFirst(),server);
+                var reviewed=EquipmentMarketValue.profile(output).orElse(null);
+                if(reviewed==null||reviewed.unique()||reviewed.discoveryOnly()
+                        ||!BuiltInRegistries.ITEM.getKey(output.getItem()).toString().equals(order.production.item())
+                        ||!state.recordProduction(order.production,cycle))return;
+            }
+        }
         order.lastWorkCycle = cycle; order.completedWork++;
         var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
         if (order.completedWork >= order.requiredWork) {

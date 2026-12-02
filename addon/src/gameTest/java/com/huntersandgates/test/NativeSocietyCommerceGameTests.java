@@ -1541,6 +1541,57 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void paidRegionalRefiningCreatesManufacturingEvidenceOnlyOnCompletedWork(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(606,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var smith=f.hunter("Regional refining specialist",50);smith.professionalReputation=100;
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Actual qualified specialist");
+                var capital=countries.country(0).cities().getFirst();
+                countries.enroll(smith.hunterId,false,"Test",capital.x(),capital.z(),true,null,f.cycle);
+                customer.state().golds=1_000_000;
+                var metal=com.huntersandgates.equipment.GateDepositPlan.Metal.ARGENTITE;
+                var recipe=com.huntersandgates.equipment.NativeRefiningCommission.recipeId(metal);
+                var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+                var raw=registry.get(ResourceLocation.parse(metal.rawId()));
+                var ingot=registry.get(recipe);
+                var key=new com.huntersandgates.society.commerce.IndustrialKnowledge.Key(countries.seed(),0,recipe.toString(),recipe.toString());
+                customer.player.getInventory().setItem(0,new ItemStack(raw));
+                customer.player.getInventory().setItem(1,new ItemStack(Items.COAL));
+                var before=f.state.toTag();
+                helper.assertTrue(CommerceService.quoteRecipe(customer.player,f.data,f.state,smith.hunterId,recipe).available()
+                    &&before.equals(f.state.toTag())&&f.state.productionEvidence(key).isEmpty(),
+                    "Read-only quotation is not manufacturing evidence");
+                var accepted=CommerceService.commissionRecipe(customer.player,f.data,f.state,smith.hunterId,recipe);
+                helper.assertTrue(accepted.ok(),"Real paid refining commission");
+                var order=f.state.order(accepted.id());
+                helper.assertTrue(key.equals(order.production)&&f.state.productionEvidence(key).isEmpty()
+                    &&key.equals(CommerceState.fromTag(f.state.toTag()).order(order.id).production),
+                    "Reservation survives save but produces no premature evidence");
+                for(int day=1;day<=order.requiredWork;day++)
+                    for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+day,8);
+                var evidence=f.state.productionEvidence(key).orElseThrow();
+                helper.assertTrue(order.status==CommerceState.OrderStatus.READY&&evidence.completedOrders()==1
+                    &&evidence.firstCycle()==order.lastWorkCycle&&customer.player.getInventory().countItem(ingot)==0,
+                    "One actual completed manufacturing order records regional capability");
+                helper.assertTrue(CommerceService.claimOrder(customer.player,f.data,f.state,order.id).ok()
+                    &&customer.player.getInventory().countItem(ingot)==1,"One original paid output");
+                CommerceService.advance(f.server,f.data,f.state,order.lastWorkCycle+1,8);
+                helper.assertTrue(f.state.productionEvidence(key).filter(evidence::equals).isPresent()
+                    &&CommerceState.fromTag(f.state.toTag()).productionEvidence(key).filter(evidence::equals).isPresent()
+                    &&f.state.productionEvidence(new com.huntersandgates.society.commerce.IndustrialKnowledge.Key(countries.seed(),1,recipe.toString(),recipe.toString())).isEmpty(),
+                    "No double count after claim/replay; real region remains isolated");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

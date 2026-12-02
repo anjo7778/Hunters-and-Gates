@@ -92,6 +92,8 @@ public final class CommerceState {
         public final long fee;
         public final int requiredWork;
         public String profession="";
+        /** Only newly accepted reviewed manufacturing commissions reserve an evidence key. */
+        public IndustrialKnowledge.Key production;
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -162,6 +164,32 @@ public final class CommerceState {
         return npcArtifactDeadlines.getOrDefault(new ArtifactDeadline(hunter,family),0L);
     }
 
+    private static final int MAX_PRODUCTION_KEYS=8192;
+    final LinkedHashMap<IndustrialKnowledge.Key,IndustrialKnowledge.Evidence> production=new LinkedHashMap<>();
+    public java.util.Optional<IndustrialKnowledge.Evidence> productionEvidence(IndustrialKnowledge.Key key){
+        return java.util.Optional.ofNullable(production.get(key));
+    }
+    boolean canReserveProduction(IndustrialKnowledge.Key key){
+        if(key==null||production.containsKey(key))return true;
+        var reserved=new java.util.HashSet<IndustrialKnowledge.Key>(production.keySet());
+        for(var order:orders.values())if(order.status==OrderStatus.WORKING&&order.production!=null)reserved.add(order.production);
+        return reserved.contains(key)||reserved.size()<MAX_PRODUCTION_KEYS;
+    }
+    boolean recordProduction(IndustrialKnowledge.Key key,long cycle){
+        if(key==null)return true;
+        var old=production.get(key);
+        if(cycle<0||old!=null&&cycle<old.lastCycle()||old==null&&production.size()>=MAX_PRODUCTION_KEYS)return false;
+        production.put(key,old==null?new IndustrialKnowledge.Evidence(1,cycle,cycle):old.observe(cycle));
+        changed();return true;
+    }
+    private static CompoundTag productionKeyTag(IndustrialKnowledge.Key key){
+        var tag=new CompoundTag();tag.putLong("seed",key.countrySeed());tag.putInt("country",key.country());
+        tag.putString("recipe",key.recipe());tag.putString("item",key.item());return tag;
+    }
+    private static IndustrialKnowledge.Key productionKey(CompoundTag tag){
+        return new IndustrialKnowledge.Key(number(tag,"seed",Long.MIN_VALUE,Long.MAX_VALUE),integer(tag,"country",0,31),
+            string(tag,"recipe",192),string(tag,"item",192));
+    }
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
@@ -213,6 +241,13 @@ public final class CommerceState {
             surveyTags.add(tag);
         }
         root.put("npc_gate_surveys",surveyTags);
+        ListTag productionTags=new ListTag();
+        for(var entry:production.entrySet()){
+            var tag=productionKeyTag(entry.getKey());var evidence=entry.getValue();
+            tag.putLong("completed",evidence.completedOrders());tag.putLong("first",evidence.firstCycle());tag.putLong("last",evidence.lastCycle());
+            productionTags.add(tag);
+        }
+        root.put("regional_production",productionTags);
         ListTag lotTags = new ListTag();
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
@@ -249,6 +284,7 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.production!=null)tag.put("production",productionKeyTag(order.production));
             tag.putLong("last_work", order.lastWorkCycle); tag.putString("status", order.status.name()); orderTags.add(tag);
         }
         root.put("orders", orderTags);
@@ -301,6 +337,14 @@ public final class CommerceState {
                     integer(tag,"y",Integer.MIN_VALUE,Integer.MAX_VALUE),integer(tag,"z",Integer.MIN_VALUE,Integer.MAX_VALUE),
                     number(tag,"observed_at",0,Long.MAX_VALUE));
                 uniquePut(state.scoutReports,uuid(tag,"hunter"),report);
+            }
+        if(root.contains("regional_production"))
+            for(Tag row:list(root,"regional_production",MAX_PRODUCTION_KEYS)){
+                var tag=(CompoundTag)row;
+                var key=productionKey(tag);
+                long first=number(tag,"first",0,Long.MAX_VALUE);
+                uniquePut(state.production,key,new IndustrialKnowledge.Evidence(number(tag,"completed",1,Long.MAX_VALUE),
+                    first,number(tag,"last",first,Long.MAX_VALUE)));
             }
         var armorSlots=new java.util.HashSet<String>();
         var accessorySlots=new java.util.HashSet<String>();
@@ -379,12 +423,15 @@ public final class CommerceState {
                     integer(tag, "required", 1, 30), number(tag, "last_work", 0, Long.MAX_VALUE));
             order.completedWork = integer(tag, "completed", 0, order.requiredWork);
             order.profession=tag.contains("profession")?string(tag,"profession",32):"";
+            if(tag.contains("production"))order.production=productionKey(compound(tag,"production"));
             order.status = OrderStatus.valueOf(string(tag, "status", 24));
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
             if (order.status == OrderStatus.READY && (!order.inputs.isEmpty() || order.completedWork != order.requiredWork))
                 throw new IllegalArgumentException("Completed order retained ingredients");
             if (order.status == OrderStatus.CANCELLED && !order.outputs.isEmpty()) throw new IllegalArgumentException("Cancelled order retains products");
+            if(order.status==OrderStatus.WORKING&&!state.canReserveProduction(order.production))
+                throw new IllegalArgumentException("Regional production evidence reservation exceeds capacity");
             uniquePut(state.orders, order.id, order);
         }
         for (Tag entry : list(root, "contracts", MAX_CONTRACTS)) {

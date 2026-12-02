@@ -2,6 +2,9 @@ package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.history.NativeStoryRuntime;
+import com.huntersandgates.history.NativeStoryObjectives;
+import com.huntersandgates.history.StoryObjectives;
+import com.huntersandgates.history.NativeGuildPolitics;
 import com.huntersandgates.history.StoryDefense;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.civic.CivicState;
@@ -88,6 +91,20 @@ public final class SocietyPortal {
                 if (request.page() != Page.NEWS) return new Outcome(false, "Open World History from News.");
                 boolean opened = com.huntersandgates.history.HistoryArchiveNetwork.open(viewer);
                 return new Outcome(opened, opened ? "Public archive opened." : "Archive is unavailable or busy.");
+            }
+            case "field_accept", "field_survey", "field_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Open the field story in News.");
+                String[] key = target.split("/", -1);
+                if (key.length != 3) return new Outcome(false, "Refresh the field objective.");
+                var type = StoryObjectives.Type.valueOf(key[2]);
+                var result = NativeStoryObjectives.field(viewer, uuid(key[0]), Integer.parseInt(key[1]), type, verb.substring(6));
+                return new Outcome(result.ok(),result.message());
+            }
+            case "story_case_accept", "story_case_abandon": {
+                if (request.page() != Page.ASSOCIATION) return new Outcome(false, "Open your authorized case in Association.");
+                var result = verb.equals("story_case_accept") ? NativeStoryObjectives.acceptCase(viewer,uuid(target))
+                        : NativeStoryObjectives.abandonCase(viewer,uuid(target));
+                return new Outcome(result.ok(),result.message());
             }
             case "story_accept", "story_abandon": {
                 if (request.page() != Page.NEWS) return new Outcome(false, "Read the current optional story offers in News.");
@@ -300,6 +317,25 @@ public final class SocietyPortal {
                             offer.liveTarget() ? "Defeat one original escaped monster from this incident." : "No current eligible escaped monster target.",
                             "Private participation only; no additional payment or progression."), actions));
         }
+        for (var offer : NativeStoryObjectives.offers(viewer)) {
+            var actions = new ArrayList<Action>();
+            if (offer.available()) actions.add(action("field_accept", "Accept objective", "Track this optional field objective."));
+            if (offer.surveyable()) actions.add(action("field_survey", "Survey", "Verify the objective at your actual current location."));
+            if (offer.status() == StoryObjectives.Status.ACCEPTED)
+                actions.add(action("field_abandon", "Abandon objective", "Stop tracking this personal objective."));
+            String goal = offer.type() == StoryObjectives.Type.SCOUT
+                    ? "Observe a real living escapee within 32 blocks and line of sight."
+                    : "Return to the loaded breach origin after verified native clearance.";
+            result.add(row(offer.incident() + "/" + offer.episode() + "/" + offer.type().name(),
+                    (offer.type() == StoryObjectives.Type.SCOUT ? "Reconnaissance" : "Recovery survey") + " · " + offer.name(),
+                    List.of(offer.country() + " · public origin " + offer.x() + ", " + offer.z(),
+                            "Episode " + offer.episode() + " · " + display(offer.status()), goal,
+                            "Optional private objective. No additional rewards."), actions));
+        }
+        int contextIndex = 0;
+        for (var entry : NativeStoryObjectives.journal(viewer))
+            result.add(row("own-context-story-" + contextIndex++, "Your story · " + display(entry.type()) + " · " + entry.name(),
+                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()), "Private participation record."), List.of()));
         int index = 0;
         for (var entry : NativeStoryRuntime.journal(viewer))
             result.add(row("own-story-" + index++, "Your story journal · " + entry.name(),
@@ -427,10 +463,16 @@ public final class SocietyPortal {
                 for (var investigation : CivicService.reviewableCases(viewer, state.civic())) {
                     var actions = new ArrayList<Action>();
                     if (investigation.canFund()) actions.add(action("case_fund", "Fund investigation", "Enter gold for independent case work. Payment never depends on conviction."));
+                    var story = NativeStoryObjectives.caseStatus(viewer,investigation.id());
+                    if (investigation.canFund() && story == StoryObjectives.Status.NOT_STARTED)
+                        actions.add(action("story_case_accept", "Track investigation", "Optional story: sponsor real independent case work using the native funding action."));
+                    if (story == StoryObjectives.Status.ACCEPTED || story == StoryObjectives.Status.FUNDED)
+                        actions.add(action("story_case_abandon", "Abandon story", "Stop tracking the story, not the existing native escrow."));
                     if (investigation.canBribe()) actions.add(action("case_bribe", "Offer bribe · 200", "Pay 200 gold to a nearby receptive official. Witnesses can expose corruption."));
                     result.add(row(investigation.id().toString(), "Case · " + investigation.subject(),
                             List.of(display(investigation.offense()) + " · " + display(investigation.status()),
-                                    countryName(viewer, investigation.country()), "Visible to the subject, actual witnesses and world owner."), actions));
+                                    countryName(viewer, investigation.country()), "Visible to the subject, actual witnesses and world owner.",
+                                    story == StoryObjectives.Status.INCONSISTENT ? "Story archive unavailable" : "Your investigation story: " + display(story)), actions));
                 }
                 for (var bounty : CivicService.bounties(viewer, state.civic())) result.add(row(bounty.id().toString(), "Investigation contract",
                         List.of(bounty.amount() + " gold · " + display(bounty.status()), "Assigned recipient: " + bounty.recipient()),
@@ -458,6 +500,12 @@ public final class SocietyPortal {
                         "Public chronology is read-only; private story records stay in your own journal."),
                         List.of(action("history_open", "Open archive", "Read the public chronological archive."))));
                 storyRows(viewer, result);
+                int relationIndex = 0;
+                for (var relation : NativeGuildPolitics.publicRelations(viewer.getServer()))
+                    result.add(row("guild-politics-" + relationIndex++, relation.first() + " / " + relation.second(),
+                            List.of("Guild relations: " + display(relation.relation()), "Recorded cycle " + relation.cycle(),
+                                    relation.operational() ? "Existing guild relationship" : "Historical relationship; no longer actionable",
+                                    "Based on actual cooperation and economic/recruitment contests. No automatic armed conflict."), List.of()));
                 monsterCrisisRows(viewer,result);
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var regions = CountryServer.data(viewer.server);

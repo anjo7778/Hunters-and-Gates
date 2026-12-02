@@ -1,0 +1,20 @@
+name: Phase 2 native traversal audit
+on:
+  push:
+    branches: ['phase2/native-traversal-audit']
+permissions:
+  contents: read
+jobs:
+  evidence-verifier-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_phase2_parkour_evidence.py -v
+  native-rendered-traversal:
+    uses: ./.github/workflows/client.yml

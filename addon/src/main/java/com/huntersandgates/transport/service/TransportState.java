@@ -525,8 +525,13 @@ public final class TransportState {
                 finished ? route.duration : 0, trip.refundable - earned, null, false, finished ? cycle : -1)); changed();
     }
 
+    /** The physical dispatch must not retire if the authoritative refund ledger cannot accept its unused fare. */
+    public boolean canReserveRefund(Actor actor,long amount){
+        return actor!=null&&amount>=0&&amount<=MAX_MONEY&&refund(actor)<=MAX_MONEY-amount
+                &&(refunds.containsKey(actor)||refunds.size()<MAX_TRIPS);
+    }
     private boolean addRefund(Actor actor, long amount) {
-        if (refund(actor) > MAX_MONEY - amount || !refunds.containsKey(actor) && refunds.size() >= MAX_TRIPS) return false;
+        if (!canReserveRefund(actor,amount)) return false;
         if (amount > 0) refunds.put(actor, refund(actor) + amount); return true;
     }
     public static boolean sharedRoad(Vehicle vehicle){return vehicle.owner.kind==ActorKind.PUBLIC&&vehicle.renter==null&&vehicle.model.equals("huntersgates:city_bus");}

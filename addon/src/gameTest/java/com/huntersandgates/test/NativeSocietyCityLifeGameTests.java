@@ -294,6 +294,10 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.ambulanceQuote(patient.player)==null,
                     "A healthy player is not offered medical transportation");
             patient.player.setHealth(5);
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.dispatchQuote(patient.player)==null,
+                    "No completed staffed ticking outbound route means no medical dispatch");
+            var dispatch=com.huntersandgates.transport.service.TransportService.requestMedicalDispatch(patient.player,null);
+            helper.assertTrue(!dispatch.ok()&&PlayerGuildFunds.balance(patient.player)==1000,"No authenticated dispatch quote means no charge");
             var result=com.huntersandgates.transport.service.TransportService.requestMedicalTransport(patient.player,null);
             helper.assertTrue(!result.ok()&&PlayerGuildFunds.balance(patient.player)==1000
                     &&SocietyServices.state(server).transport().trips().isEmpty(),"No authenticated route quote means no ticket or fare");

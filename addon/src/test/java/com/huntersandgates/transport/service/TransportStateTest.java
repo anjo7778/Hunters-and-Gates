@@ -91,6 +91,32 @@ final class TransportStateTest {
         assertTrue(s.cancel(patient,trip.id(),17));assertEquals(2,s.refund(patient));assertEquals(2,s.revenue(0));
         assertFalse(s.cancel(patient,trip.id(),18));
     }
+    @Test void savedMedicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration(){
+        var s=new TransportState();
+        var out=new Route("road/out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());
+        var back=new Route("road/back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var trip=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
+        UUID registration=UUID.randomUUID(),entity=UUID.randomUUID();
+        var publicOwner=new Actor(ActorKind.PUBLIC,new UUID(0,1));
+        s.registerVehicle(new Vehicle(registration,publicOwner,"huntersgates:ambulance","hospital",VehicleStatus.STORED,
+                entity,null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(s.materialize(trip.id(),registration,0));
+        assertTrue(s.arrivePhysical(trip.id(),registration,16));
+        s.registerVehicle(new Vehicle(registration,publicOwner,"huntersgates:ambulance","pickup",VehicleStatus.STORED,
+                entity,null,null,-1,0,true,Set.of(),128,100,"{original:1}"));
+        var reopened=TransportCodec.decode(TransportCodec.encode(s));
+        assertEquals(Status.TRANSFER,reopened.trip(trip.id()).status());
+        assertEquals(entity,reopened.vehicle(registration).entityId());
+        assertEquals("{original:1}",reopened.vehicle(registration).nativeData());
+        assertTrue(reopened.materialize(trip.id(),registration,16));
+        assertTrue(reopened.arrivePhysical(trip.id(),registration,32));
+        assertEquals(Status.ARRIVED,reopened.trip(trip.id()).status());
+        assertEquals(4,reopened.revenue(0));assertEquals(0,reopened.refund(patient));
+        assertEquals(entity,reopened.vehicle(registration).entityId());
+        assertFalse(reopened.arrivePhysical(trip.id(),registration,33));
+    }
     @Test void physicalAndOffscreenRepresentationsCannotBothAdvance(){
         var s=state();var t=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");UUID id=UUID.randomUUID();
         s.registerVehicle(vehicle(id,"automobility:standard_white"));assertTrue(s.materialize(t.id(),id,0));assertFalse(s.materialize(t.id(),id,0));

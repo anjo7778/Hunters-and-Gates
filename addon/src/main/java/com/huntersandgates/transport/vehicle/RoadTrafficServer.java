@@ -54,16 +54,26 @@ public final class RoadTrafficServer {
         if (origin == null || player.distanceToSqr(Vec3.atCenterOf(origin.entrance())) > 24 * 24) return fail("Go to the departure entrance to board.");
         long cycle = TransportService.clock(player.server);
         if (cycle < trip.departureCycle()) return fail("This service is ready to board in " + Math.max(0,trip.departureCycle()-cycle) + " game seconds.");
+        if(trip.medicalDispatch()&&(player.isPassenger()||!player.isAlive()||player.isSpectator()))
+            return fail("Leave other vehicles before boarding your ambulance.");
         if (trip.materialized()) {
             Vehicle registration = state.vehicle(trip.vehicle());
             Entity existing = registration == null ? null : player.serverLevel().getEntity(registration.entityId());
-            if (existing instanceof AutomobileEntity automobile && player.distanceToSqr(automobile) < 12 * 12
+            if (existing instanceof AutomobileEntity automobile && player.distanceToSqr(automobile) < (trip.medicalDispatch()?36:12*12)
+                    && (!trip.medicalDispatch()||player.hasLineOfSight(automobile))
                     && player.startRiding(automobile, true)) return ok("Boarded your reserved vehicle.", trip.id());
             return fail("Your vehicle is already on its route; use its current stop.");
         }
+        if(trip.medicalDispatch()){
+            var path=TransportService.roadPath(player.serverLevel(),route);
+            if(path==null)return fail("The medical departure route is no longer verified.");
+            var start=path.sample(Math.min(path.distance()-1,trip.elapsed()*(double)path.distance()/Math.max(1,route.duration())),2);
+            if(player.distanceToSqr(new Vec3(start.x(),start.y(),start.z()))>36)
+                return fail("Stand within six blocks of the ambulance departure lane beside the pickup entrance.");
+        }
         AutomobileEntity auto = begin(player.serverLevel(), state, trip);
         if (auto == null) return fail("The departure lane is occupied or the next road sections are not loaded safely.");
-        if (!player.startRiding(auto, true)) {
+        if (trip.medicalDispatch()&&!player.hasLineOfSight(auto)||!player.startRiding(auto, true)) {
             Trip current=state.trip(trip.id());
             if(current!=null&&TransportState.sharedRoad(state.vehicle(current.vehicle()))) {state.dematerialize(current.id(),current.vehicle(),cycle);SocietyServices.changed(player.server);}
             else retire(player.serverLevel(), state, auto, state.trip(trip.id()), cycle);
@@ -98,7 +108,8 @@ public final class RoadTrafficServer {
                 if(tags.getBoolean(CANCEL_DISPATCH)||!auto.getPassengers().isEmpty()){
                     AutomobilityAdapter.halt(auto);
                     if(tags.getBoolean(CANCEL_DISPATCH)&&auto.getPassengers().isEmpty()&&Math.abs(auto.getHSpeed())<=.02
-                            &&auto.getDeltaMovement().horizontalDistanceSqr()<=.0004){
+                            &&auto.getDeltaMovement().horizontalDistanceSqr()<=.0004
+                            &&state.canReserveRefund(trip.actor(),trip.refundable())){
                         retire(level,state,auto,trip,cycle);
                         TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());
                         if(patient!=null)patient.sendSystemMessage(Component.literal("Ambulance dispatch ended; unused fare follows the native refund ledger."));

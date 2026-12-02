@@ -224,3 +224,56 @@ emergence round-trip. New native/command integration awaits exact-source
 CI. No release or installed pack change. Continue with individual behavior,
 long-range persistent faction operations and verified physical integration;
 do not describe M3–M10 as complete.
+
+## Revision 5 — autonomous scouting and reinforcement expeditions
+
+Add a first-party MonsterExpeditions ledger to the existing bounded ecology
+scheduler. Mature colonies at least 28 days old can dispatch a two-guard
+group on eligible days (day modulo 14 equals 3), with sufficient supplies,
+at least six ordinary guards, and no high-alert departure. Prioritize an
+eligible needy member of the same faction within two straight cardinal
+regions; otherwise scout an adjacent region if an ordinary scout assignment
+exists. This is a small abstract tactical objective model, not a full
+military planner or actual pathfinding. Each origin has at most one mission
+and retains only its latest mission/outcome; a subsequent departure replaces
+that report. The next revision should add deeper intent and historical
+operation records. Neighboring colonies are evaluated using their committed
+state in deterministic coordinate order, not simultaneous snapshots.
+
+Dispatch removes two existing ordinary guards from the home defense roster
+and pays four abstract resource units per region of travel upfront, enough
+for the round trip; no refunds for unused travel. Home births reserve
+returning guard capacity; reinforcements also respect the destination's
+capacity and outstanding travelers. Aggregate population counts travelers
+exactly once. No champion is dispatched. Each outbound and return leg takes
+one world day per abstract region. On arrival, scouts record an observation
+(empty, extinct, ally, rival); completed recent empty observations can
+prioritize future expansion, still subject to live eligibility. No actual
+scout entity, biome sampling, combat, or movement is claimed. A reinforcement
+delivers existing guards only if the target is still eligible, otherwise
+returns to its origin. A group returning to an extinct origin is recorded
+as dispersed and leaves the managed population, not falsely recorded as
+confirmed kills or used to resurrect the origin. This iteration does not
+simulate intercepting travelers or attacks on rival territory.
+
+The inner checkpoint advances to schema 5 (outer NBT schema stays 1).
+Schemas 1–4 migrate without invented expeditions. The new ledger persists
+mission identity, target, kind, phase, departure/transition day and observed
+status/day; validates route, chronological consistency, ownership, active
+population capacity, faction eligibility, bounded count and duplicate
+origins. One mission per existing colony bounds ledger size. All changes
+commit in the same deterministic daily work step and normal SavedData.
+Owner status displays active travel totals and local latest mission details.
+
+OpenJDK 21 compiled the exact domain, expedition ledger and standalone
+assertion sources; all seven scenario groups passed. New tests exercise
+schema-4 migration, departure cost, two-day delivery to a distant allied
+colony, conservation and home defense removal, extinct-destination return,
+independent-faction exclusion, arrival-only scouting, bounded replay,
+invalid chronology and byte-identical interrupted resume. A separate
+natural insectoid seed-0 probe found two traveling guards by day 31.
+A native GameTest checks NBT persistence/resume of that natural active
+mission, pending exact-source CI. No new mods, gate events, entities,
+world generation, actual attacks or installed-pack changes. Continue with
+organized hostile operations, ecology/terrain integration and individual
+physical AI; this increment does not complete M4–M9.

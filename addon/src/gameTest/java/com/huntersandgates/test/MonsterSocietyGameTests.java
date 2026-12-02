@@ -99,6 +99,24 @@ public final class MonsterSocietyGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyPreservesTravelingGuards(GameTestHelper helper) {
+        var state = new MonsterSocietyState(0, 0);
+        state.found(new Region(0, 0), Species.INSECTOID, 0);
+        while (state.completedDay() < 31) state.advance(31, 32);
+        helper.assertTrue(state.travelingGuards() > 0, "A naturally founded colony dispatches actual abstract guards");
+        int roster = state.colonies().stream().mapToInt(MonsterSocietyState.Colony::population).sum();
+        helper.assertTrue(state.summary().population() == roster + state.travelingGuards(), "Traveling guards counted exactly once");
+        var registries = helper.getLevel().registryAccess();
+        var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(), registries);
+        var restored = MonsterSocietySavedData.load(encoded, registries);
+        helper.assertTrue(restored.healthy(0) && Arrays.equals(state.encode(), restored.state().encode()), "NBT preserves active mission identity and due day");
+        while (state.completedDay() < 35) state.advance(35, 32);
+        while (restored.state().completedDay() < 35) restored.state().advance(35, 1);
+        helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Interrupted travel and return resolve once");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void monsterEcologyPreservesUnreadableSavedData(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var corrupt = new CompoundTag();

@@ -62,12 +62,13 @@ public final class MonsterSocietyServer {
         if (saved == null) { source.sendSuccess(() -> Component.literal("Monster society prototype is dormant. Use /hgmobs found <species> in the overworld to create an abstract test colony."), false); return 1; }
         if (!saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
         var state = saved.state(); var summary = state.summary();
-        source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters, " + state.livingElites() + " living exceptional individuals; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
+        source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards), " + state.livingElites() + " living exceptional individuals; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
         if (source.getEntity() instanceof ServerPlayer player && player.level().dimension().equals(Level.OVERWORLD)) {
             state.colony(region(player)).ifPresent(c -> {
                 var memory = state.strategy(c.region()).orElseThrow();
                 var roles = state.castes(c.region());
                 source.sendSuccess(() -> Component.literal("Guard assignments: scouts=" + roles.scouts() + " defenders=" + roles.defenders() + " strikers=" + roles.strikers() + " exceptional=" + roles.exceptional()), false);
+                state.expedition(c.region()).ifPresent(mission -> source.sendSuccess(() -> Component.literal("Expedition " + mission.kind() + " " + mission.status() + " target=" + mission.target() + " departed day=" + mission.departed() + " transition/outcome day=" + mission.due() + " observation=" + mission.observation() + (mission.observedDay() < 0 ? "" : " observed day=" + mission.observedDay()) + " id=" + mission.id()), false));
                 var history = state.eliteHistory(c.region());
                 if (!history.isEmpty()) source.sendSuccess(() -> Component.literal("Exceptional generations=" + history.size() + "/" + MonsterSocietyState.MAX_ELITE_GENERATIONS), false);
                 for (var elite : history)

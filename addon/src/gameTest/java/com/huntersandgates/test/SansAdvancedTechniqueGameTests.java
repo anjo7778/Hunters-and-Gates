@@ -106,6 +106,14 @@ public final class SansAdvancedTechniqueGameTests {
                     &&PowerTargets.hostiles(p,DOMINION_RADIUS,DOMINION_TARGETS).contains(resistant),"Both targets must be native-valid within the field");
             var a=PowerCatalog.get().abilities().get(DOMINION);
             h.assertTrue(!PowerEngine.execute(p,a),"Direct engine invocation cannot admit an unpaid domain");
+            var step=a.steps().getFirst();
+            var forged=PowerEngine.lease(p,DOMINION,step);
+            h.assertTrue(forged!=null&&forged.valid(p),"The negative fixture needs an otherwise valid, unpaid lease");
+            h.assertTrue(!PowerRuntime.area(p,DOMINION,step,p.position()),"Unpaid direct domain pulse must fail");
+            PowerOperations.applyControl(p,target,"soul_dominion",15,forged);
+            h.assertTrue(!PowerOperations.controlled(target,"soul_dominion")
+                    &&target.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(SLOW)==null,
+                    "An ordinary step lease cannot grant a paid domain's movement control");
             double speed=target.getAttributeValue(Attributes.MOVEMENT_SPEED);float health=target.getHealth();
             paid(h,f,DOMINION);
             h.runAfterDelay(20,()->{
@@ -116,6 +124,12 @@ public final class SansAdvancedTechniqueGameTests {
                             &&target.getHealth()==health,"Paid field applies real movement reduction without damage");
                     h.assertTrue(!PowerOperations.controlled(resistant,"soul_dominion")
                             &&resistant.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(SLOW)==null,"Full native resistance prevents the field's binding");
+                    var foreignLease=PowerEngine.lease(p,DOMINION,step);
+                    h.assertTrue(foreignLease!=null&&foreignLease.valid(p),"Negative fixture must retain an otherwise valid lease");
+                    h.assertTrue(!PowerRuntime.area(p,DOMINION,step,p.position()),"Even a live paid domain cannot fund an unrelated direct pulse");
+                    PowerOperations.applyControl(p,target,"soul_dominion",120,foreignLease);
+                    h.assertTrue(!PowerOperations.controlledBy(p,target,"soul_dominion",foreignLease)
+                            &&PowerOperations.controlled(target,"soul_dominion"),"An unrelated lease cannot replace the original paid control");
                     target.setPos(p.position().add(12,0,0));
                 }catch(RuntimeException|Error e){close(f,target,resistant);throw e;}
             });

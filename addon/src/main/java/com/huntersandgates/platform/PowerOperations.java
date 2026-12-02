@@ -178,6 +178,7 @@ public final class PowerOperations {
         var previous=storage.get(target);
         if(mode.equals("soul_dominion")){
             if(!SansAdvancedTechniqueRules.DOMINION.equals(lease.abilityId())||spec.type()!=PowerCatalog.Operator.DOMAIN
+                    ||!PowerRuntime.ownsPaidDominion(owner,lease)
                     ||SansAdvancedTechniqueRules.slow(dominionResistance(target))<=0
                     ||previous!=null&&valid(target,previous)&&previous.lease!=lease)return;
         }
@@ -393,7 +394,8 @@ public final class PowerOperations {
     }
     private static boolean valid(LivingEntity target,Control control){
         return target.level()==control.level&&target.isAlive()&&control.lease.valid(control.owner)&&NativeHunterAccess.isValidTarget(control.owner,target)&&control.level.getGameTime()<control.until
-                &&(!control.mode.equals("soul_dominion")||SansAdvancedTechniqueRules.slow(dominionResistance(target))>0
+                &&(!control.mode.equals("soul_dominion")||PowerRuntime.ownsPaidDominion(control.owner,control.lease)
+                    &&SansAdvancedTechniqueRules.slow(dominionResistance(target))>0
                     &&PowerCombat.hasLoadedLineOfSight(control.owner,target))
                 &&(control.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(control.owner)<=Math.pow(control.lease.step().number("radius",5),2));
     }

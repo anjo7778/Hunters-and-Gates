@@ -195,6 +195,15 @@ public final class PowerRuntime {
         PowerEngine.StepLease lease=PowerEngine.lease(actor,id,spec);if(lease==null)return false;
         return timedWithLease(actor,id,spec,summons,debuffs,lease);
     }
+    /** Only the exact active domain lease created after a native paid commit may control targets. */
+    static boolean ownsPaidDominion(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!SansAdvancedTechniqueRules.DOMINION.equals(lease.abilityId())
+                ||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||PowerOperations.suppressed(actor))return false;
+        return ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(state->
+                SansAdvancedTechniqueRules.DOMINION.equals(state.id)&&state.lease==lease
+                        &&state.spec==lease.step()&&valid(actor,state,level.getGameTime()));
+    }
     private static boolean canStartTimed(LivingEntity actor,String id){
         var states=ACTIVE.getOrDefault(actor,List.of());
         return states.size()+PowerOperations.activeCount(actor)<4&&activeCount()<512
@@ -248,6 +257,8 @@ public final class PowerRuntime {
     }
     private static boolean area(LivingEntity actor,PowerCatalog.Step spec,Vec3 origin,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||(spec.type()!=PowerCatalog.Operator.AREA_ATTACK&&spec.type()!=PowerCatalog.Operator.DOMAIN))return false;
+        if((SansAdvancedTechniqueRules.DOMINION.equals(lease.abilityId())||spec.text("mode","").equals("soul_dominion"))
+                &&!ownsPaidDominion(actor,lease))return false;
         int hits=0;double radius=spec.number("radius",5);
         for(var target:targets(actor,radius).stream().limit(spec.integer("target_limit",8)).toList()){
             if(target.position().distanceToSqr(origin)>radius*radius)continue;

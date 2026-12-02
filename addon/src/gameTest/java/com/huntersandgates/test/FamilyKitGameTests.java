@@ -276,7 +276,9 @@ public final class FamilyKitGameTests {
                             ?PowerOperations.controlled(target,"soul_dominion")&&target.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(ResourceLocation.fromNamespaceAndPath("huntersgates","sans_dominion_control"))!=null
                             :target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
                     case BUFF,TRANSFORMATION -> value(Attributes.ATTACK_DAMAGE)!=beforeAttack||value(Attributes.MOVEMENT_SPEED)!=beforeSpeed||value(Attributes.ARMOR)!=beforeArmor||value(Attributes.SCALE)!=beforeScale||value(Attributes.ATTACK_SPEED)!=beforeAttackSpeed;
-                    case AURA,HEAL -> actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);
+                    case AURA,HEAL -> ability.id().equals("sans_skeletal_reconstruction")
+                             ?actor.getHealth()>beforeHealth
+                             :actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);
                     case REPAIR -> actor.getMainHandItem().getDamageValue()<beforeRepair;
                     case TELEPORT,DASH,PORTAL,PHASE -> actor.position().distanceToSqr(start)>.1;
                     case ANCHOR -> PowerOperations.activeCount(actor)>0;

@@ -14,6 +14,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 /**
  * Server-thread chronology model. Observes committed outcomes; never creates
@@ -42,7 +43,10 @@ public final class WorldChronicle {
         OPERATION_FAILURE_REPORTED, RESCUE_REPORTED, DISCOVERY_REPORTED,
         RETIREMENT_REPORTED, MEMORIAL_RECORDED, MIGRATION_REPORTED,
         GUILD_LEADERSHIP_REPORTED, COMPETITION_REPORTED,
-        HUNTER_ACHIEVEMENT, HUNTER_RETIRED, HUNTER_DECEASED
+        HUNTER_ACHIEVEMENT, HUNTER_RETIRED, HUNTER_DECEASED,
+        RELATION_NEUTRAL, CONFLICT_STARTED, CONFLICT_ENDED,
+        INVESTIGATION_OPENED, RESPONSE_STARTED, RECOVERY_STARTED,
+        COMPETITION_COMPLETED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -292,19 +296,34 @@ public final class WorldChronicle {
                 e.kind() == kind && isPublicMilestone(e)).min(CHRONOLOGICAL).map(this::publicEvent);
     }
 
-    /** Never serialize the internal snapshot to a client. Private causal IDs are redacted. */
+    /** Default public archive is anonymous until a current actor disclosure policy is supplied. */
     public List<Event> publicPage(int offset, int limit) {
+        return publicPage(offset, limit, id -> false);
+    }
+
+    /** Never serialize the internal snapshot to a client. */
+    public List<Event> publicPage(int offset, int limit, Predicate<UUID> mayDisclose) {
+        Objects.requireNonNull(mayDisclose);
         if (offset < 0 || offset > MAX_EVENTS || limit < 1 || limit > PAGE_SIZE)
             throw new IllegalArgumentException("Invalid archive page");
         return insertionOrder.stream().filter(e -> e.visibility() == Visibility.PUBLIC)
-                .sorted(CHRONOLOGICAL).skip(offset).limit(limit).map(this::publicEvent).toList();
+                .sorted(CHRONOLOGICAL).skip(offset).limit(limit).map(e -> publicEvent(e, mayDisclose)).toList();
     }
 
     private Event publicEvent(Event event) {
-        var visibleCauses = event.causes().stream()
-                .filter(id -> byId.get(id).visibility() == Visibility.PUBLIC).toList();
+        return publicEvent(event, id -> false);
+    }
+
+    private Event publicEvent(Event event, Predicate<UUID> mayDisclose) {
+        boolean allVisible = event.subjects().stream().allMatch(mayDisclose);
+        var visibleCauses = allVisible ? event.causes().stream()
+                .filter(id -> {
+                    Event cause = byId.get(id);
+                    return cause.visibility() == Visibility.PUBLIC &&
+                            cause.subjects().stream().allMatch(mayDisclose);
+                }).toList() : List.<UUID>of();
         return new Event(event.id(), event.cycle(), event.region(), event.kind(), event.origin(),
-                event.visibility(), event.subjects(), visibleCauses);
+                event.visibility(), allVisible ? event.subjects() : List.of(), visibleCauses);
     }
 
     private static List<UUID> checkedLinks(List<UUID> links) {

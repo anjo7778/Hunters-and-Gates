@@ -144,6 +144,11 @@ public final class StoryObjectives {
         return cityWorkReceipt(h,player,root,type,proof,cycle).map(h::observe).orElse(Result.CONFLICT);
     }
 
+    public static UUID rescueDestination(String facility){
+        if(facility==null||facility.isBlank())throw new IllegalArgumentException("Missing evacuation destination");
+        return UUID.nameUUIDFromBytes(("huntersgates:rescue:destination:v1:"+facility).getBytes(StandardCharsets.UTF_8));
+    }
+
     /** A native emergency trip is bound once, only after its actual booking. */
     public static Result rescueDispatched(WorldChronicle h,UUID player,UUID root,RescueTicket ticket,long cycle){
         Objects.requireNonNull(ticket);

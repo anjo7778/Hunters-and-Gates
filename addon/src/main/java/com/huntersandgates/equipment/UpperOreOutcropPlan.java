@@ -7,7 +7,8 @@ import static com.huntersandgates.equipment.UpperOreFaceSurvey.*;
 
 /** Original narrow mineral columns in explicit air, never mined-through native architecture. */
 public final class UpperOreOutcropPlan {
-    public static final int MAX_ROOMS=32, MAX_PER_ROOM=8, MAX_HEIGHT=3;
+    public static final int MAX_ROOMS=32, MAX_PER_ROOM=8, MAX_HEIGHT=4;
+    private static final int MAX_SURVEY_ORDERS=4;
     public record Node(Cell cell,Facing facing,int height,int laneSide){
         public Node{
             Objects.requireNonNull(cell);Objects.requireNonNull(facing);
@@ -89,7 +90,26 @@ public final class UpperOreOutcropPlan {
             var p=e.getKey();
             if(e.getValue()==Kind.AIR&&size.interior(p)&&solid(blocks.get(offset(p,0,-1,0))))possible.add(p);
         }
-        Collections.sort(possible);Collections.shuffle(possible,new Random(seed));
+        // Try a few bounded deterministic orderings before declaring the
+        // room short of capacity. A live check is a read-only predicate, so
+        // reuse its exact result for repeated candidate nodes within this
+        // synchronous survey; final world validation still happens before
+        // any reservation or write.
+        Collections.sort(possible);
+        var verified=new HashMap<Node,Boolean>();
+        Predicate<Node> cached=n->verified.computeIfAbsent(n,live::test);
+        List<Node> best=List.of();int bestCapacity=0;
+        for(int attempt=0;attempt<MAX_SURVEY_ORDERS;attempt++){
+            var order=new ArrayList<>(possible);
+            Collections.shuffle(order,new Random(seed+0x9e3779b97f4a7c15L*attempt));
+            var candidate=select(size,blocks,exclusions,order,cached);
+            int capacity=candidate.stream().mapToInt(Node::height).sum();
+            if(capacity>bestCapacity){best=candidate;bestCapacity=capacity;}
+            if(bestCapacity==MAX_PER_ROOM*MAX_HEIGHT)break;
+        }
+        return best;
+    }
+    private static List<Node> select(Size size,Map<Cell,Kind> blocks,List<Exclusion> exclusions,List<Cell> possible,Predicate<Node> live){
         var selected=new ArrayList<Node>();var ore=new HashSet<Cell>();var reserved=new HashSet<Cell>();
         for(var p:possible){
             if(reserved.contains(p)||ore.stream().anyMatch(q->near(q,p)))continue;

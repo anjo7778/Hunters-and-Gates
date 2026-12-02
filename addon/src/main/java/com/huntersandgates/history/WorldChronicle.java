@@ -46,7 +46,7 @@ public final class WorldChronicle {
         HUNTER_ACHIEVEMENT, HUNTER_RETIRED, HUNTER_DECEASED,
         RELATION_NEUTRAL, CONFLICT_STARTED, CONFLICT_ENDED,
         INVESTIGATION_OPENED, RESPONSE_STARTED, RECOVERY_STARTED,
-        COMPETITION_COMPLETED
+        COMPETITION_COMPLETED, HUNTER_RAID_CLEAR, HUNTER_RESCUE, HUNTER_DISCOVERY
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -315,6 +315,11 @@ public final class WorldChronicle {
         return Result.ADDED;
     }
 
+    public static boolean individualAchievement(Kind kind) {
+        return kind == Kind.HUNTER_ACHIEVEMENT || kind == Kind.HUNTER_RAID_CLEAR ||
+                kind == Kind.HUNTER_RESCUE || kind == Kind.HUNTER_DISCOVERY;
+    }
+
     /** A recognition claim is not a regional milestone without disclosed actor-linked proof. */
     private boolean isPublicMilestone(Event event) {
         if (event.origin() != Origin.COMMITTED || event.visibility() != Visibility.PUBLIC) return false;
@@ -322,7 +327,7 @@ public final class WorldChronicle {
         if (event.subjects().size() != 1) return false;
         return event.causes().stream().map(byId::get).anyMatch(cause ->
                 cause != null && cause.origin() == Origin.COMMITTED &&
-                cause.visibility() == Visibility.PUBLIC && cause.kind() == Kind.HUNTER_ACHIEVEMENT &&
+                cause.visibility() == Visibility.PUBLIC && individualAchievement(cause.kind()) &&
                 cause.subjects().equals(event.subjects()) && cause.cycle() <= event.cycle());
     }
 

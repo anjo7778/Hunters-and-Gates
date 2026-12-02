@@ -1080,7 +1080,7 @@ public final class RenderedClientSmoke {
                 if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
                 resetPosition(p);p.removeAllEffects();p.clearFire();p.setTicksFrozen(0);p.setHealth(p.getMaxHealth()*.5f);
                 galleryBaseScale=p.getAttributeValue(Attributes.SCALE);
-                vars(p).Player=skill.tier().equals("authority");vars(p).Level=vars(p).Player?100:PowerEvolution.playerOnly(skill)?50:1;vars(p).prevLevel=vars(p).Level;
+                vars(p).Player=skill.tier().equals("authority");vars(p).Level=PowerEvolution.minimumLevel(skill);vars(p).prevLevel=vars(p).Level;
                 vars(p).PskillPage=1;vars(p).combatmode=true;
                 PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
                 grantFixtureMastery(p,skill.family());
@@ -1095,7 +1095,7 @@ public final class RenderedClientSmoke {
                 // flight; preserve production speed/lifetime and required age.
                 var projectile=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE).findFirst().orElse(null);
                 boolean projectileWindow=projectile!=null&&skill.steps().stream().allMatch(s->s==projectile||s.type()==PowerCatalog.Operator.BARRIER);
-                spawnTarget(p,PowerEvolution.playerOnly(skill)?15:projectileWindow?Math.min(14,projectile.number("range",14)):5);
+                spawnTarget(p,skill.id().equals("sans_gaster_colossus")?15:projectileWindow?Math.min(14,projectile.number("range",14)):5);
                 target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))target(p).setPos(.5,81,12);
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"))){

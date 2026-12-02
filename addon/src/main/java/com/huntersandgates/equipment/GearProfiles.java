@@ -64,7 +64,17 @@ public final class GearProfiles {
         new Profile("huntersgates:primordium_warden_helmet","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
         new Profile("huntersgates:primordium_warden_chestplate","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
         new Profile("huntersgates:primordium_warden_leggings","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
-        new Profile("huntersgates:primordium_warden_boots","armor","X","MYTHICAL","huntersgates:primordium_ingot")
+        new Profile("huntersgates:primordium_warden_boots","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
+        new Profile("huntersgates:sovereign_blade","weapon","OMEGA","MYTHICAL","huntersgates:mana_crystal_omega"),
+        new Profile("huntersgates:origin_edge","weapon","GOD","DIVINE","huntersgates:mana_crystal_god"),
+        new Profile("huntersgates:celestial_guard_helmet","armor","OMEGA","MYTHICAL","huntersgates:mana_crystal_omega"),
+        new Profile("huntersgates:celestial_guard_chestplate","armor","OMEGA","MYTHICAL","huntersgates:mana_crystal_omega"),
+        new Profile("huntersgates:celestial_guard_leggings","armor","OMEGA","MYTHICAL","huntersgates:mana_crystal_omega"),
+        new Profile("huntersgates:celestial_guard_boots","armor","OMEGA","MYTHICAL","huntersgates:mana_crystal_omega"),
+        new Profile("huntersgates:origin_regalia_helmet","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
+        new Profile("huntersgates:origin_regalia_chestplate","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
+        new Profile("huntersgates:origin_regalia_leggings","armor","GOD","DIVINE","huntersgates:mana_crystal_god"),
+        new Profile("huntersgates:origin_regalia_boots","armor","GOD","DIVINE","huntersgates:mana_crystal_god")
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

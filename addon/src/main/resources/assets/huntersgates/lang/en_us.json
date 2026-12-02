@@ -333,5 +333,15 @@
   "item.huntersgates.skill_runestone_repulse_b": "B-grade Repulse Runestone",
   "item.huntersgates.skill_runestone_repulse_a": "A-grade Repulse Runestone",
   "item.huntersgates.skill_runestone_repulse_s": "S-grade Repulse Runestone",
-  "item.huntersgates.skill_runestone_repulse_x": "X-grade Repulse Runestone"
+  "item.huntersgates.skill_runestone_repulse_x": "X-grade Repulse Runestone",
+  "item.huntersgates.sovereign_blade": "Sovereign Blade",
+  "item.huntersgates.origin_edge": "Origin Edge",
+  "item.huntersgates.celestial_guard_helmet": "Celestial Guard Helmet",
+  "item.huntersgates.celestial_guard_chestplate": "Celestial Guard Chestplate",
+  "item.huntersgates.celestial_guard_leggings": "Celestial Guard Leggings",
+  "item.huntersgates.celestial_guard_boots": "Celestial Guard Boots",
+  "item.huntersgates.origin_regalia_helmet": "Origin Regalia Helmet",
+  "item.huntersgates.origin_regalia_chestplate": "Origin Regalia Chestplate",
+  "item.huntersgates.origin_regalia_leggings": "Origin Regalia Leggings",
+  "item.huntersgates.origin_regalia_boots": "Origin Regalia Boots"
 }

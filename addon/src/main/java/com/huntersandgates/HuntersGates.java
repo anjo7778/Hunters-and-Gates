@@ -29,6 +29,7 @@ public final class HuntersGates {
         com.huntersandgates.equipment.ArtifactContent.register(modBus);
         com.huntersandgates.equipment.RankedCrystalContent.register(modBus);
         com.huntersandgates.equipment.RankedArmorContent.register(modBus);
+        com.huntersandgates.equipment.ExceptionalGearContent.register(modBus);
         com.huntersandgates.equipment.SkillRunestoneContent.register(modBus);
         com.huntersandgates.equipment.MonsterMaterialContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);

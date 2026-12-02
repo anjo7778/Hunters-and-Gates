@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "5f5c408925d669bc211dc1ee6e0f9f12653bf7f5f941b07b9739ef59ed6fe32b",
+      "sha256": "0c6d39681b405587b7e89b75420bdc57c01d38c1411a729723c45a689cfc7b35",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -3159,6 +3159,66 @@
       "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
       "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
       "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/sovereign_blade.json",
+      "sha256": "b9fe64debbb36ac493cb89824f95112a6589d535fa825bb4c524b0b2ca50f906",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_edge.json",
+      "sha256": "a0aae8c641269dd0c777a922e6387e5628b1cda35cf75c040439316f850bb2d4",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_helmet.json",
+      "sha256": "4bd001cf3d5b13f7b4b9b7a23b134c73f1a7487839aefb46c793e8e068636fc0",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_chestplate.json",
+      "sha256": "07abc05331e800354ffb7905ae00b0937e5ab48840281baae6314d731c8d7090",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_leggings.json",
+      "sha256": "04bf2ba628776b6df85954e096ee571c3f29b5c3b6a410805d1655113b860da1",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_boots.json",
+      "sha256": "6f54c600dc4927b01a2360d63b9c61e9797b8c4253097fabb0ea9915f178bbd2",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_helmet.json",
+      "sha256": "5619a7426acb7571674d6c260b76eb16b74bbab8f0e7a4d945ff1e6f2e17ddc7",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_chestplate.json",
+      "sha256": "9fb4bda001da0302a9bc5b4608bfe11f01d2d84310d008deb09aa025b5c83aed",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_leggings.json",
+      "sha256": "59fba3c7f9158f61a28157da890843fd9d9c8b8dfecf1b2dbe3045645eca353f",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_boots.json",
+      "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
     }
   ]
 }

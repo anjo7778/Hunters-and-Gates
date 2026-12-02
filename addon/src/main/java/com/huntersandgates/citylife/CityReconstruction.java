@@ -85,7 +85,7 @@ public final class CityReconstruction {
         return written;
     }
     /** Exact current native work item; no client supplies its block, position or price. */
-    record SponsorTarget(RepairJob job,Property property,InfrastructurePlan.Facility facility,
+    record SponsorTarget(RepairJob job,CityLifeState.Property property,InfrastructurePlan.Facility facility,
                          Business company,int cursor,BlockPos position,BlockState original) {}
     static SponsorTarget sponsorTarget(ServerLevel level,CityLifeState state,RepairJob job,long cycle) {
         if(job==null||state.repairs.get(job.id)!=job||job.complete()||cycle<=job.observedCycle)return null;

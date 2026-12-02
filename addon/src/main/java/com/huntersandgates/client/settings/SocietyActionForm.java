@@ -12,6 +12,7 @@ record SocietyActionForm(Kind kind,String prompt) {
             case "branch_open","standings_country" -> new SocietyActionForm(Kind.TEXT,"Full country name");
             case "career" -> new SocietyActionForm(Kind.TEXT,"Career name");
             case "mentor" -> new SocietyActionForm(Kind.TEXT,"Full instructor name");
+            case "academy_assign" -> new SocietyActionForm(Kind.TEXT,"Full NPC student name");
             case "commission" -> new SocietyActionForm(Kind.TEXT,"Crafting item name or recipe ID");
             case "competition_start" -> new SocietyActionForm(Kind.TEXT,"Two Hunter names separated by /");
             case "family_year" -> new SocietyActionForm(Kind.INTEGER,"Society days per family year");

@@ -145,6 +145,8 @@ public final class SocietyScreen extends Screen {
         if(pending||snapshot==null||!snapshot.healthy()||minecraft==null||!snapshot.rows().contains(row))return;
         if(row.card() instanceof Bracket bracket)minecraft.setScreen(new TournamentBracketScreen(this,row,bracket));
         else if(row.card() instanceof GuildPanel guild)minecraft.setScreen(new GuildManagementScreen(this,row,guild));
+        else if(row.card() instanceof AcademyPanel academy)minecraft.setScreen(new AcademyScreen(this,row,academy));
+        else if(row.card() instanceof NewsArticle)minecraft.setScreen(new NewsArticleScreen(this,snapshot.rows(),row));
         else if(row.card() instanceof Dossier||row.card() instanceof Crisis)minecraft.setScreen(new SocietyDetailScreen(this,row));
     }
     void openAction(Action action,String target,String title,List<String> details,Card card) {
@@ -313,8 +315,10 @@ public final class SocietyScreen extends Screen {
                 if (!action.valueHint().isBlank()) button.setTooltip(Tooltip.create(Component.literal(action.valueHint())));
                 button.active = !pending && snapshot!=null && snapshot.healthy(); actions.add(button);
             }
-            if(row.card() instanceof Dossier||row.card() instanceof Crisis||row.card() instanceof Bracket||row.card() instanceof GuildPanel){
+            if(row.card() instanceof Dossier||row.card() instanceof Crisis||row.card() instanceof Bracket||row.card() instanceof GuildPanel
+                    ||row.card() instanceof AcademyPanel||row.card() instanceof NewsArticle){
                 String label=row.card() instanceof Bracket?"Open bracket":row.card() instanceof GuildPanel?"Open guild":
+                        row.card() instanceof AcademyPanel?"Open academy":row.card() instanceof NewsArticle?"Read article":
                         row.card() instanceof Dossier?"Open dossier":"Incident details";
                 var detail=CivicTheme.button(Component.literal(label),ignored->openDetails(row)).bounds(0,0,104,ACTION_HEIGHT).build();
                 detail.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(detail);

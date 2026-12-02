@@ -306,3 +306,71 @@ pin merely to avoid the queue. Dedicated academy enrollment/exams,
 articles/archives, deeper authorized guild administration, remaining
 device typography, full visual acceptance and other open milestones
 still require work.
+
+## Revision 6 — academies, article reader and tournament regression repair
+
+The Academy directory now offers a permanent training guide, and real
+academy rows carry a bounded view of listed instructor specialties,
+mentored NPCs and completed lessons. The new overview and paged
+instructor screen use existing LifeState and native profiles. Both
+academy surfaces check current native residence and concealment;
+instructors who moved abroad are omitted before the biography sweep.
+Only the actual integrated world owner receives assignment targets.
+The owner selects an existing listed instructor and enters one exact,
+unambiguous NPC name. The server rechecks owner rights, life status,
+academy membership, residence, disclosure, canonical status, and
+the existing mentor service's experience, availability, specialty and
+capacity rules. This is a native NPC mentorship assignment, not a player
+enrollment, lesson completion, exam, certification or XP reward.
+Actual paid lessons retain their existing native tuition, fatigue and
+work-time conditions. No new academy population or curriculum ledger.
+
+News report and memorial rows now carry a bounded article projection.
+Reports retain the existing publication-day, region, topic, anonymous
+at-publication flag, verification status and published text (ordinary
+safe text normalization only). Sort the archives by society day,
+preserving reverse publication order for ties. The read-only article
+screen supports paging long text and browsing previous/next articles
+on the currently authorized directory page. Use directory search and
+pagination for older records. Memorials are labeled recorded memorials,
+not new verified event claims. Existing published material is not
+retroactively rewritten by this presentation change. No private subject
+UUID or generated news narrative is introduced.
+
+The bounded card codec advances to protocol version 5. Matching addon
+versions are required; no persistent world schema change. Add native
+and unit tests for current instructor visibility, forged foreign
+assignments, real lesson counts, bounded reading layouts, original
+report text, chronology, anonymity and wire round trips. Rendered
+fixtures exercise native instructor selection and mentor assignment
+through real authenticated widgets without free tuition or progression,
+and the original unverified article. Actual native and rendered
+execution of Revision 6 remains pending.
+
+Revision 5 PR integration run 46954344284 (merge candidate
+fab92364fc64fa43603dedcb99301fb955e6890d) compiled successfully; its
+322 unit tests passed and 435 of 436 native GameTests passed, without
+skips. The compatibility workflow 46954344439 passed. The one native
+failure is the new concealment assertion in
+nativePairKnockoutKeepsLoserAliveAndProtectsBystanders, confirmed by
+the archived gametest-results.xml (artifact 15648300319). Both original
+combat fixtures use the display name "HG combat fixture". The prior
+assertion incorrectly required that name to disappear from the whole
+bracket when only the winner was concealed. Replace the string-wide
+check with identity/side-specific assertions: verify the concealment
+actually changed; the winner becomes Anonymous Hunter in the correct
+slot; the still-public opponent retains their original label; exactly
+one entrant is anonymous; the winner UUID is not projected. Existing
+physical knockout, conservation, medical recovery and standings
+assertions remain. The corrected native case must still pass in CI.
+
+Standalone OpenJDK 21 reran the exact candidate SocietyView.java
+(59afff97b9b115e10d060ec4f3e6895a90e7fb22) and ReadingLayout.java
+(1935a7be0671262b63c94e66dd9c37859131dd6d) harness: 299,723 assertions
+passed. Retain JUnit coverage for the same model and layout.
+This does not substitute for native compilation or actual rendered
+client verification. Remaining work includes player training/exams,
+full guild administration, more complete market previews, terrain
+maps, device typography/unification, and end-to-end visual acceptance.
+No release or installed pack pin has changed. Prefer letting the next
+candidate's full CI finish before superseding it with more revisions.

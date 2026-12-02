@@ -807,6 +807,7 @@ public final class RenderedClientSmoke {
         screenCapture("society_overview_wide");
         action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
         for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
+            if(page==SocietyView.Page.ACADEMY)serverAction("prepare actual local academy NPCs",NativeSocietyServicesClientProbe::prepareAcademy);
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
             if(page==SocietyView.Page.HUNTERS){
                 action("open public Hunter dossier",()->{
@@ -815,6 +816,34 @@ public final class RenderedClientSmoke {
                 });
                 screenCapture("society_hunter_dossier");
                 action("return from read-only dossier",()->clickWidget("Back to directory"));
+            }else{
+                societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSTITUTIONS);
+                action("search exact academy fixture",()->{
+                    editWidget("Search society records").setValue(NativeSocietyServicesClientProbe.academyName());
+                    clickWidget("Filter");
+                });
+                waitFor("academy search returns authorized native record",()->societyReady(SocietyView.Page.ACADEMY)
+                        &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.academyRecord())));
+                action("scroll actual academy into view",()->scrollSocietyRow(NativeSocietyServicesClientProbe.academyRecord()));
+                waitTicks("render academy record controls",3);
+                action("open actual academy",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.academyRecord(),"Open academy"));
+                screenCapture("society_academy_details");
+                action("open published instructor directory",()->clickWidget("Instructors"));
+                screenCapture("society_academy_instructors");
+                action("select exact native instructor",()->{
+                    String label="Assign "+NativeSocietyServicesClientProbe.ACADEMY_TEACHER;
+                    for(int attempt=0;attempt<32;attempt++){
+                        if(widgets(mc.screen.children()).stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals(label))){
+                            clickWidget(label);return;
+                        }
+                        clickWidget("More");
+                    }
+                    throw new IllegalStateException("Actual instructor not found in academy pages");
+                });
+                action("choose exact native student in academy form",()->editWidget("Amount or selection").setValue(NativeSocietyServicesClientProbe.ACADEMY_PUPIL));
+                action("submit owner-authorized mentor assignment",()->clickWidget("Confirm action"));
+                societyApplied("academy mentorship");
+                serverAction("academy packet assigns real NPC mentor without free lesson",NativeSocietyServicesClientProbe::academyAssigned);
             }
         }
         societyPage(SocietyView.Page.ASSOCIATION);
@@ -909,7 +938,24 @@ public final class RenderedClientSmoke {
                         net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player), clientVars().Mana,
                         HunterMana.current(mc.player), mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED)));
         serverAction("restore isolated client limiter fixture equipment and regeneration", NativeTournamentClientProbe::finishClientLeaseProbe);
+        serverAction("prepare actual published archive fixture",NativeSocietyServicesClientProbe::prepareArchive);
         societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.REPORTS);
+        action("find original archive wording",()->{
+            editWidget("Search society records").setValue(NativeSocietyServicesClientProbe.ARCHIVE_TEXT);clickWidget("Filter");
+        });
+        waitFor("original archived report received",()->societyReady(SocietyView.Page.NEWS)
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.archiveRecord())));
+        action("verify article is the original unverified publication",()->{
+            var record=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.archiveRecord())).findFirst().orElseThrow();
+            check(record.card() instanceof SocietyView.NewsArticle article&&!article.verified()
+                    &&article.body().equals(NativeSocietyServicesClientProbe.ARCHIVE_TEXT),"Article changed the published wording or verification");
+            scrollSocietyRow(record.id());
+        });
+        waitTicks("render actual news article button",3);
+        action("read recorded article",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.archiveRecord(),"Read article"));
+        screenCapture("society_news_article");
+        action("return to historical archive",()->clickWidget("Back to directory"));
         societyPage(SocietyView.Page.MARKET);
         action("open dedicated auction form", () -> clickWidget("Auction held item"));
         action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
@@ -1097,6 +1143,10 @@ public final class RenderedClientSmoke {
             check(bracket.displays(id)&&!origin.pending(),"Bracket opened wrong event or submitted an action");
         else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild)
             check(guild.displays(id)&&!origin.pending(),"Guild details opened wrong organization or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen academy)
+            check(academy.displays(id)&&!origin.pending(),"Academy opened wrong record or submitted a request");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen article)
+            check(article.displays(id)&&!origin.pending(),"Article opened wrong publication or submitted a request");
         else check(mc.screen==origin&&origin.pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
@@ -2069,7 +2119,9 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
-                    || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2278,6 +2330,12 @@ public final class RenderedClientSmoke {
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild){
                         capture.put("screen","huntersgates_guild_management");
                         capture.put("gui_width",guild.width);capture.put("gui_height",guild.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen academy){
+                        capture.put("screen","huntersgates_academy");capture.put("instructors",academy.showingInstructors());
+                        capture.put("gui_width",academy.width);capture.put("gui_height",academy.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen article){
+                        capture.put("screen","huntersgates_news_article");
+                        capture.put("gui_width",article.width);capture.put("gui_height",article.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

@@ -15,7 +15,7 @@ public final class SocietyView {
     }
     public record Action(String verb, String label, String valueHint) {}
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
-    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel {}
+    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle {}
     public record Plain() implements Card {}
     public record ItemPreview(String itemId,int count,int damage,int maxDamage) implements Card {
         public ItemPreview {
@@ -143,6 +143,40 @@ public final class SocietyView {
             if(members.size()>50||offices.size()>3||(owner?treasury<0:treasury!=-1)
                     ||!owner&&(members.stream().anyMatch(m->!m.grade().isEmpty())||offices.stream().anyMatch(GuildOffice::mayClose))
                     ||offices.stream().map(GuildOffice::country).distinct().count()!=offices.size())throw new IllegalArgumentException("Invalid guild view");
+        }
+    }
+    /** Published instructors only. A native assignment target is projected exclusively to the world owner. */
+    public record AcademyInstructor(String name,String specialty,String assignmentTarget) {
+        public AcademyInstructor {
+            boundedText(name,80);boundedText(specialty,32);boundedText(assignmentTarget,36);
+            if(name.isBlank()||specialty.isBlank()||!assignmentTarget.isEmpty()&&
+                    !assignmentTarget.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"))
+                throw new IllegalArgumentException("Invalid academy instructor");
+        }
+    }
+    public record AcademyPanel(int country,String region,int students,int completedLessons,boolean canAssign,
+                               List<AcademyInstructor> instructors) implements Card {
+        public AcademyPanel {
+            boundedText(region,128);instructors=List.copyOf(instructors);
+            if(country<0||country>63||students<0||students>16_384||completedLessons<0||instructors.size()>32
+                    ||!canAssign&&instructors.stream().anyMatch(i->!i.assignmentTarget().isEmpty())
+                    ||instructors.stream().filter(i->!i.assignmentTarget().isEmpty()).map(AcademyInstructor::assignmentTarget).distinct().count()
+                    !=instructors.stream().filter(i->!i.assignmentTarget().isEmpty()).count())
+                throw new IllegalArgumentException("Invalid academy projection");
+        }
+        public String target(AcademyInstructor instructor){
+            if(!canAssign||instructor.assignmentTarget().isEmpty()||!instructors.contains(instructor))
+                throw new IllegalArgumentException("Instructor is not an authorized selection");
+            return country+"/"+instructor.assignmentTarget();
+        }
+    }
+    public enum ArticleKind { REPORT, MEMORIAL }
+    /** Original published wording, not a generated report or a current disclosure grant. */
+    public record NewsArticle(ArticleKind kind,String topic,String country,long day,boolean anonymous,boolean verified,String body) implements Card {
+        public NewsArticle {
+            java.util.Objects.requireNonNull(kind);boundedText(topic,48);boundedText(country,128);boundedText(body,256);
+            if(day<0||topic.isBlank()||kind==ArticleKind.MEMORIAL&&verified)
+                throw new IllegalArgumentException("Invalid published article");
         }
     }
     private static void boundedText(String value,int max){

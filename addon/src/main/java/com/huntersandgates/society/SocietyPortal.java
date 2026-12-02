@@ -94,6 +94,14 @@ public final class SocietyPortal {
                 return dashboard==null?record:record.withCard(dashboard);
             }catch(IllegalArgumentException invalid){return record;}
         }).toList();
+        if(request.page()==Page.ACADEMY)page=page.stream().map(record->{
+            if(!(record.card() instanceof Plain))return record;
+            try {
+                int country=Integer.parseInt(record.id());
+                var academy=LifeService.academyPanel(viewer,country,safe(countryName(viewer,country),128));
+                return academy==null?record:record.withCard(academy);
+            }catch(IllegalArgumentException invalid){return record;}
+        }).toList();
         return new Snapshot(request.page(), offset, all.size(), revision(viewer, services), Math.max(0, nativeData.getSimulationCycle()),
                 true, CountryServer.canEdit(viewer), status, safe(message, 512), page);
     }
@@ -208,6 +216,15 @@ public final class SocietyPortal {
             catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Choose a career such as Hunter, Instructor, Researcher or Blacksmith."); }
             boolean changed = LifeService.changeCareer(viewer.getServer(), uuid(target), career);
             return new Outcome(changed, changed ? "Career changed for this available Hunter." : "This Hunter cannot change careers during their current commitment.");
+        }
+        if(verb.equals("academy_assign")){
+            if(request.page()!=Page.ACADEMY)return new Outcome(false,"Use the academy instructor directory.");
+            String[] selection=target.split("/",-1);
+            if(selection.length!=2)throw new IllegalArgumentException("Choose a published academy instructor.");
+            int academyCountry=Integer.parseInt(selection[0]);
+            boolean accepted=LifeService.assignAcademyMentor(viewer,academyCountry,uuid(selection[1]),value);
+            return new Outcome(accepted,accepted?"Native NPC mentorship assigned. Lessons still require actual tuition and available work time."
+                    :"Choose a unique, compatible, disclosed NPC student in this instructor's current region.");
         }
         if (verb.equals("mentor")) {
             var names = data.allHunterProfiles().stream().filter(p -> p.name != null && p.name.equalsIgnoreCase(value)).toList();
@@ -399,10 +416,11 @@ public final class SocietyPortal {
                 for (var academy : LifeService.academyViews(viewer.getServer())) result.add(row(Integer.toString(academy.country()), academy.name(),
                         List.of(countryName(viewer, academy.country()), "Instructors: " + (academy.instructors().isEmpty() ? "No available instructors" : String.join(", ", academy.instructors())),
                                 academy.students() + " students · " + academy.completedLessons() + " completed lessons"), List.of()));
-                if (result.isEmpty()) result.section(Section.TRAINING_INFO).add(row("academy", "Academy formation", List.of(
+                result.section(Section.TRAINING_INFO).add(row("academy", "Academy training guide", List.of(
                         "Experienced Hunters can choose instruction, or the world owner can assign that career.",
                         "Students need a compatible specialty and residence, and funds for tuition.",
-                        "Lessons consume time, native fatigue and real payment."), List.of()));
+                        "Lessons consume time, native fatigue and real payment.",
+                        "World owners may select an NPC mentor in an existing academy. Player enrollment and examinations are not implemented."), List.of()));
             }
             case MARKET, SERVICES -> commerceRows(viewer, data, state, page, result);
             case ASSOCIATION -> {
@@ -486,13 +504,20 @@ public final class SocietyPortal {
                                 "Recorded clears: " + challenge.firstClears() + " / " + challenge.secondClears(),
                                 challenge.winner().isBlank() ? "No recorded winner" : "Winner: " + challenge.winner()), List.of()));
                 result.section(Section.REPORTS);
-                for (var news : civic.news().reversed()) result.add(row(news.id().toString(), display(news.topic()) + " · " + news.name(),
-                        List.of(news.detail(), countryName(viewer, news.country()) + " · day " + news.cycle()
-                                + (news.verified() ? " · verified report" : " · unverified report")), List.of()));
+                for (var news : civic.news().reversed().stream().sorted(Comparator.comparingLong(CivicService.PublicNews::cycle).reversed()).toList())
+                    result.add(row(news.id().toString(),display(news.topic())+" · "+news.name(),
+                        List.of(news.detail(),countryName(viewer,news.country())+" · day "+news.cycle()
+                                +(news.verified()?" · verified report":" · unverified report")),List.of())
+                            .withCard(new NewsArticle(ArticleKind.REPORT,news.topic().name(),safe(countryName(viewer,news.country()),128),
+                                    news.cycle(),news.anonymous(),news.verified(),safe(news.detail(),256))));
                 result.section(Section.MEMORIALS);
-                for (var memorial : civic.memorials()) result.add(row("memorial-" + memorial.subject(), "In memory of " + memorial.name(),
-                        List.of(countryName(viewer, memorial.country()) + " · day " + memorial.cycle(),
-                                memorial.raids() + " recorded raids · " + memorial.rescues() + " recorded rescues"), List.of()));
+                for (var memorial : civic.memorials().stream().sorted(Comparator.comparingLong(CivicState.Memorial::cycle).reversed()).toList()){
+                    String body=memorial.raids()+" recorded raids · "+memorial.rescues()+" recorded rescues";
+                    result.add(row("memorial-"+memorial.subject(),"In memory of "+memorial.name(),
+                            List.of(countryName(viewer,memorial.country())+" · day "+memorial.cycle(),body),List.of())
+                            .withCard(new NewsArticle(ArticleKind.MEMORIAL,"MEMORIAL",safe(countryName(viewer,memorial.country()),128),
+                                    memorial.cycle(),false,false,body)));
+                }
                 if (result.isEmpty()) result.section(Section.REPORTS).add(row("news", "No public reports yet", List.of("News appears after recorded society events and disclosed achievements."), List.of()));
             }
             case SETTINGS -> settingsRows(viewer, state, edit, result);

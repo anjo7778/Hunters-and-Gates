@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("4");
+        var registrar = event.registrar("5");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -118,6 +118,9 @@ public final class SocietyNetwork {
                 case 6 -> readCrisis(b);
                 case 7 -> readBracket(b);
                 case 8 -> readGuild(b);
+                case 9 -> readAcademy(b);
+                case 10 -> new NewsArticle(ArticleKind.values()[bounded(b.readUnsignedByte(),0,ArticleKind.values().length-1)],
+                        b.readUtf(48),b.readUtf(128),b.readVarLong(),b.readBoolean(),b.readBoolean(),b.readUtf(256));
                 default -> throw new DecoderException("Unknown society card");
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
@@ -157,6 +160,17 @@ public final class SocietyNetwork {
                     b.writeUtf(office.lastRecruitment(),256);b.writeBoolean(office.mayClose());
                 }
             }
+            case AcademyPanel academy -> {
+                b.writeByte(9);b.writeByte(academy.country());b.writeUtf(academy.region(),128);b.writeVarInt(academy.students());
+                b.writeVarInt(academy.completedLessons());b.writeBoolean(academy.canAssign());b.writeVarInt(academy.instructors().size());
+                for(var instructor:academy.instructors()){
+                    b.writeUtf(instructor.name(),80);b.writeUtf(instructor.specialty(),32);b.writeUtf(instructor.assignmentTarget(),36);
+                }
+            }
+            case NewsArticle article -> {
+                b.writeByte(10);b.writeByte(article.kind().ordinal());b.writeUtf(article.topic(),48);b.writeUtf(article.country(),128);
+                b.writeVarLong(article.day());b.writeBoolean(article.anonymous());b.writeBoolean(article.verified());b.writeUtf(article.body(),256);
+            }
             case Crisis crisis -> {
                 b.writeByte(6);b.writeByte(crisis.phase().ordinal());b.writeByte(crisis.severity());
                 b.writeInt(crisis.originX());b.writeInt(crisis.originZ());b.writeVarInt(crisis.witnessedAreas());
@@ -183,6 +197,14 @@ public final class SocietyNetwork {
         int officesCount=bounded(b.readVarInt(),0,3);var offices=new ArrayList<GuildOffice>(officesCount);
         for(int i=0;i<officesCount;i++)offices.add(new GuildOffice(b.readUnsignedByte(),b.readUtf(128),b.readBoolean(),b.readUtf(256),b.readBoolean()));
         return new GuildPanel(leader,politics,owner,treasury,members,offices);
+    }
+    private static AcademyPanel readAcademy(RegistryFriendlyByteBuf b){
+        int country=bounded(b.readUnsignedByte(),0,63);String region=b.readUtf(128);
+        int students=bounded(b.readVarInt(),0,16_384),lessons=bounded(b.readVarInt(),0,Integer.MAX_VALUE);
+        boolean owner=b.readBoolean();int count=bounded(b.readVarInt(),0,32);
+        var instructors=new ArrayList<AcademyInstructor>(count);
+        for(int i=0;i<count;i++)instructors.add(new AcademyInstructor(b.readUtf(80),b.readUtf(32),b.readUtf(36)));
+        return new AcademyPanel(country,region,students,lessons,owner,instructors);
     }
     private static Crisis readCrisis(RegistryFriendlyByteBuf b){
         var phase=CrisisPhase.values()[bounded(b.readUnsignedByte(),0,CrisisPhase.values().length-1)];

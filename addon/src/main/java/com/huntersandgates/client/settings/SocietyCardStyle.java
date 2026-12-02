@@ -12,6 +12,9 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
         if(row.card() instanceof com.huntersandgates.society.network.SocietyView.Crisis crisis)
             return style("REGIONAL INCIDENT",5,crisis.phase()==com.huntersandgates.society.network.SocietyView.CrisisPhase.RESOLVED
                     ?CivicStyle.GOOD:CivicStyle.WARNING,title,true);
+        if(row.card() instanceof com.huntersandgates.society.network.SocietyView.NewsArticle article)
+            return style(article.kind()==com.huntersandgates.society.network.SocietyView.ArticleKind.MEMORIAL?"RECORDED MEMORIAL":
+                    article.verified()?"VERIFIED REPORT":"UNVERIFIED REPORT",6,article.verified()?CivicStyle.ACCENT:CivicStyle.MUTED,title,true);
         return switch(page){
             case HUNTERS -> hunter(title);
             case ACADEMY -> style("ACADEMY / TRAINING",2,CivicStyle.ACCENT,title,false);

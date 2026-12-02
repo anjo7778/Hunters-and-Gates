@@ -157,7 +157,11 @@ public final class SocietyWireGameTests {
                 new GuildPanel("Leader","Recorded politics",false,-1,List.of(new GuildMember("Member","C","")),
                         List.of(new GuildOffice(1,"Region",true,"Recruiting",false))),
                 new GuildPanel("Owner","Owner leadership",true,1000000,List.of(new GuildMember("Officer","B","VICE_MASTER")),
-                        List.of(new GuildOffice(1,"Region",true,"Recruiting",true))));
+                        List.of(new GuildOffice(1,"Region",true,"Recruiting",true))),
+                new AcademyPanel(0,"Region",2,7,false,List.of(new AcademyInstructor("Teacher","FRONTLINE",""))),
+                new AcademyPanel(1,"Region",2,7,true,List.of(new AcademyInstructor("Teacher","MEDIC","00000000-0000-0000-0000-000000000001"))),
+                new NewsArticle(ArticleKind.REPORT,"RESCUE","Region",2,true,false,"As published."),
+                new NewsArticle(ArticleKind.MEMORIAL,"MEMORIAL","Region",3,false,false,"Recorded achievements."));
         var rows=new ArrayList<Row>();
         for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
         var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));

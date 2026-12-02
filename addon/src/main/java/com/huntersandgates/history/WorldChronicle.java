@@ -69,6 +69,13 @@ public final class WorldChronicle {
             subjects = checkedLinks(subjects);
             causes = checkedLinks(causes);
             if (causes.contains(id)) throw new IllegalArgumentException("Self cause");
+            if (kind == Kind.STORY_DEFENSE_ACCEPTED || kind == Kind.STORY_DEFENSE_COMPLETED ||
+                    kind == Kind.STORY_DEFENSE_ABANDONED) {
+                int subjectCount = kind == Kind.STORY_DEFENSE_COMPLETED ? 2 : 1;
+                if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE ||
+                        subjects.size() != subjectCount || causes.size() != 1)
+                    throw new IllegalArgumentException("Invalid private story record");
+            }
             boolean historicalTopic = kind.ordinal() <= Kind.PAST_GENERATIONS.ordinal();
             if ((origin == Origin.BACKSTORY) != historicalTopic)
                 throw new IllegalArgumentException("Backstory topic/origin mismatch");

@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /** Phone-specific navigation, including independently scrollable public and private record views. */
-final class PhoneScreen extends Screen {
+public final class PhoneScreen extends Screen {
     private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK, MARKET, MAP }
     private record Line(FormattedCharSequence value, int color) {}
     private final PhoneNetwork.Open view;
@@ -230,5 +230,8 @@ final class PhoneScreen extends Screen {
                     Math.max(1, frameWidth - 16)), left + 8, bottom + 12, 0xffa8bdd5, false);
         }
     }
+    /** Read-only view of the server-supplied records, also used by the client acceptance harness. */
+    public PhoneNetwork.Open initialSnapshot() { return view; }
+    public String activeTab() { return tab.name(); }
     @Override public boolean isPauseScreen() { return false; }
 }

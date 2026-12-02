@@ -591,7 +591,8 @@ public final class CommerceService {
             GuildOrganizationService.advanceOne(server,data,state,cycle);
             if (state.hunterCursor < state.pendingHunters.size()) {
                 SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
-                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle, market);
+                // A saved actor backlog is not permission to bid on a listing that has since expired.
+                if (hunter != null) autonomousBid(server, data, state, hunter, cycle, market);
                 state.changed();
             }
         }
@@ -789,6 +790,7 @@ public final class CommerceService {
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle,
                                       RegionalAuctionMarket market) {
         if (!canWork(server, hunter) || hunter.marketGold < 4 || hasRepairOrder(state,Owner.hunter(hunter.hunterId))) return;
+        if(tryStarterProcurement(server,data,state,hunter,cycle,market))return;
         for (Lot lot : state.lots.values()) {
             Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
@@ -829,6 +831,98 @@ public final class CommerceService {
             lot.stockCountry = RegionalFreightService.residence(server, lot.owner);
             startAuction(lot, reserve, 3, cycle); state.changed();
         }
+    }
+
+    /** Begin a reviewed ordinary recipe from no owned ingredient stock.
+     * Quote both real local offers and labor before placing just the primary-material bid.
+     * The auction owner remains authoritative; the second offer is not reserved or guaranteed. */
+    private static boolean tryStarterProcurement(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                                SocietyHunterProfile customer,long cycle,RegionalAuctionMarket market){
+        if(!state.autonomousWorkshops()||cycle<0||customer.marketGold<12
+                ||state.orders.size()>=CommerceState.MAX_ORDERS||!repairCustomer(server,data,customer)
+                ||hasRepairOrder(state,Owner.hunter(customer.hunterId)))return false;
+        var owner=Owner.hunter(customer.hunterId);
+        int country=RegionalFreightService.residence(server,owner);
+        if(country<0)return false;
+        var recipes=NpcCraftRules.Recipe.values();
+        boolean[] eligible=new boolean[recipes.length];
+        boolean any=false;
+        for(var recipe:recipes){
+            eligible[recipe.ordinal()]=recipe.upgrades(customer.mainWeaponId)&&roleCompatible(customer,recipeSword(recipe));
+            any|=eligible[recipe.ordinal()];
+        }
+        if(!any)return false;
+
+        // Pending funded supply is already an actual commitment. Do not start a second
+        // procurement or a competing weapon purchase while waiting for its settlement.
+        boolean ownedStock=false,pendingSupply=false;
+        for(var lot:state.lots.values()){
+            if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
+            var stack=decode(lot.stack,server);
+            if(stack.isEmpty())return false; // unreadable property: no speculative order
+            if(weapon(stack)&&roleCompatible(customer,stack))return false;
+            if(craftSupply(stack)){
+                if(owner.equals(lot.bidder)&&lot.status==LotStatus.AUCTION)pendingSupply=true;
+                if(owner.equals(lot.owner)){
+                    if(lot.status==LotStatus.IN_TRANSIT)pendingSupply=true;
+                    else ownedStock=true;
+                }
+            }
+        }
+        if(pendingSupply)return true;
+        if(ownedStock)return false; // existing lot cursor owns partial/complete stock
+
+        NpcProcurementRules.Offer sticks=null;
+        var materials=new NpcProcurementRules.Offer[recipes.length];
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle
+                    ||owner.equals(lot.owner)||owner.equals(lot.bidder))continue;
+            var stack=decode(lot.stack,server);
+            if(!craftSupply(stack))continue;
+            String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+            if(next<1||!RegionalFreightService.checkBid(server,lot,owner).allowed())continue;
+            long limit=CommerceRules.npcBidLimit(customer.marketGold,
+                    market.quote(owner,stack,nativeValue(stack,data)),customer.greed);
+            if(next>limit)continue;
+            var offer=new NpcProcurementRules.Offer(lot.id,next);
+            if(NpcCraftRules.STICK.equals(id)&&stack.getCount()>=NpcCraftRules.STICK_UNITS)
+                sticks=NpcProcurementRules.cheaper(sticks,offer);
+            for(var recipe:recipes){
+                int r=recipe.ordinal();
+                if(eligible[r]&&recipe.material.equals(id)&&stack.getCount()>=NpcCraftRules.IRON_UNITS)
+                    materials[r]=NpcProcurementRules.cheaper(materials[r],offer);
+            }
+        }
+        if(sticks==null||java.util.Arrays.stream(materials).allMatch(Objects::isNull))return false;
+
+        // Same bounded provider snapshot as the existing workshop chooser.
+        var providers=new ArrayList<SocietyHunterProfile>();int size=state.pendingHunters.size();
+        if(size>0){
+            int offset=(int)Math.floorMod((long)customer.hunterId.hashCode()+Math.floorMod(cycle,size)*64L,size);
+            for(int i=0;i<Math.min(size,64);i++){
+                var p=data.getHunterProfile(state.pendingHunters.get((offset+i)%size));
+                if(p!=null&&p!=customer&&workshopActor(server,data,p)&&"BLACKSMITH".equals(profession(server,p))
+                        &&activeOrders(state,p.hunterId)<3&&RegionalFreightService.residence(server,Owner.hunter(p.hunterId))==country)
+                    providers.add(p);
+            }
+        }
+        if(providers.isEmpty())return false;
+        var quotes=new ArrayList<NpcProcurementRules.Plan>();
+        for(var recipe:recipes){
+            var material=materials[recipe.ordinal()];
+            if(material==null)continue;
+            var expected=assembleNpcSword(server,recipeMaterial(recipe,2),new ItemStack(net.minecraft.world.item.Items.STICK),recipe);
+            if(expected.isEmpty())continue;
+            long value=nativeValue(expected,data),fee=Long.MAX_VALUE;
+            for(var p:providers)
+                fee=Math.min(fee,CommerceRules.workFee(value,CommerceRules.workDays(p.professionalReputation,expected.getRarity().ordinal())));
+            quotes.add(new NpcProcurementRules.Plan(recipe,material,sticks,fee));
+        }
+        var chosen=NpcProcurementRules.choose(customer.marketGold,quotes);
+        if(chosen==null)return false;
+        var lot=state.lots.get(chosen.material().lot());
+        return lot!=null&&placeBid(server,data,state,lot,owner,chosen.material().price(),cycle).ok();
     }
 
     private static boolean craftSupply(ItemStack item){

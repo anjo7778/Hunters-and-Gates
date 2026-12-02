@@ -93,6 +93,8 @@ final class ColossusNativeRuntime {
         return combat.resolve(ticket,level.getGameTime(),geometryAndTargetValid,mana)&&validSource(ticket.body);
     }
     boolean dismiss(UUID id){return thread()&&!advancing&&retire(id);}
+    /** Called by the source's cleanup, without recursively discarding the same source. */
+    void forget(UUID id){if(thread()){sources.remove(id);combat.dismiss(id);}}
     private boolean retire(UUID id){
         var source=sources.remove(id);
         combat.dismiss(id);

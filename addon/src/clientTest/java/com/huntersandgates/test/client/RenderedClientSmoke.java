@@ -1004,7 +1004,9 @@ public final class RenderedClientSmoke {
         action("verify inspector received exact native auction condition and reserve",()->check(
                 mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
                 &&inspect.itemType().equals("minecraft:diamond_sword")&&inspect.damage()==87
-                &&inspect.reserve()==1000000000L&&!inspect.showingComparison(),"Inspection changed the native preview"));
+                &&inspect.reserve()==1000000000L&&!inspect.showingComparison()
+                &&inspect.metadata().available()&&!inspect.metadata().enchantments().isEmpty(),
+                "Inspection changed the native preview or lost the visible enchantment"));
         screenCapture("society_market_inspect");
         action("open read-only comparison mode",()->clickWidget("Compare"));
         action("verify comparison mode",()->check(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect

@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("5");
+        var registrar = event.registrar("6");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -215,10 +215,46 @@ public final class SocietyNetwork {
         return new Crisis(phase,severity,x,z,areas,losses,hunters,day,markers);
     }
     private static ItemPreview readItem(RegistryFriendlyByteBuf b){
-        return new ItemPreview(b.readUtf(192),b.readVarInt(),b.readVarInt(),b.readVarInt());
+        var basic=new ItemPreview(b.readUtf(192),b.readVarInt(),b.readVarInt(),b.readVarInt());
+        return new ItemPreview(basic.itemId(),basic.count(),basic.damage(),basic.maxDamage(),readMetadata(b));
     }
     private static void writeItem(RegistryFriendlyByteBuf b,ItemPreview item){
         b.writeUtf(item.itemId(),192);b.writeVarInt(item.count());b.writeVarInt(item.damage());b.writeVarInt(item.maxDamage());
+        writeMetadata(b,item.metadata());
+    }
+    private static ItemMetadata readMetadata(RegistryFriendlyByteBuf b){
+        var rarity=ItemMetadata.Rarity.values()[bounded(b.readUnsignedByte(),0,ItemMetadata.Rarity.values().length-1)];
+        if(rarity==ItemMetadata.Rarity.UNAVAILABLE)return ItemMetadata.UNAVAILABLE;
+        boolean limited=b.readBoolean();
+        var enchantments=readEnchantmentLines(b);var stored=readEnchantmentLines(b);
+        int count=bounded(b.readVarInt(),0,ItemMetadata.MAX_MODIFIERS);
+        var modifiers=new ArrayList<ItemMetadata.Modifier>(count);
+        for(int i=0;i<count;i++){
+            String attribute=b.readUtf(ItemMetadata.MAX_ID),slot=b.readUtf(24);
+            var op=ItemMetadata.Operation.values()[bounded(b.readUnsignedByte(),0,ItemMetadata.Operation.values().length-1)];
+            modifiers.add(new ItemMetadata.Modifier(attribute,slot,op,b.readDouble()));
+        }
+        return new ItemMetadata(rarity,enchantments,stored,modifiers,limited);
+    }
+    private static java.util.List<String> readEnchantmentLines(RegistryFriendlyByteBuf b){
+        int count=bounded(b.readVarInt(),0,ItemMetadata.MAX_ENCHANTMENTS);
+        var lines=new ArrayList<String>(count);
+        for(int i=0;i<count;i++)lines.add(b.readUtf(ItemMetadata.MAX_LINE));
+        return lines;
+    }
+    private static void writeMetadata(RegistryFriendlyByteBuf b,ItemMetadata metadata){
+        b.writeByte(metadata.rarity().ordinal());
+        if(!metadata.available())return;
+        b.writeBoolean(metadata.limited());
+        for(var lines:java.util.List.of(metadata.enchantments(),metadata.storedEnchantments())){
+            b.writeVarInt(lines.size());
+            for(String line:lines)b.writeUtf(line,ItemMetadata.MAX_LINE);
+        }
+        b.writeVarInt(metadata.modifiers().size());
+        for(var modifier:metadata.modifiers()){
+            b.writeUtf(modifier.attribute(),ItemMetadata.MAX_ID);b.writeUtf(modifier.slot(),24);
+            b.writeByte(modifier.operation().ordinal());b.writeDouble(modifier.amount());
+        }
     }
     private static ItemPreview readOptionalItem(RegistryFriendlyByteBuf b){return b.readBoolean()?readItem(b):null;}
     private static void writeOptionalItem(RegistryFriendlyByteBuf b,ItemPreview item){

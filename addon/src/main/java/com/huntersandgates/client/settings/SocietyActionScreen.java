@@ -52,7 +52,7 @@ public final class SocietyActionScreen extends Screen {
         wrapped.addAll(font.split(Component.literal("Record: "+title),w-22));
         if(form.kind()==SocietyActionForm.Kind.CONFIRM||card instanceof ItemPreview)
             for(String line:details)wrapped.addAll(font.split(Component.literal(line),w-22));
-        for(String line:SocietyCardPresentation.lines(card))
+        for(String line:SocietyCardPresentation.reviewLines(card))
             wrapped.addAll(font.split(Component.literal(line),w-22));
         if(!action.valueHint().isBlank())wrapped.addAll(font.split(Component.literal(action.valueHint()),w-22));
         if(form.hasInput())wrapped.addAll(font.split(Component.literal("Input: "+form.prompt()),w-22));

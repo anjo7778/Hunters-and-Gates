@@ -17,8 +17,12 @@ public final class SocietyView {
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
     public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle {}
     public record Plain() implements Card {}
-    public record ItemPreview(String itemId,int count,int damage,int maxDamage) implements Card {
+    public record ItemPreview(String itemId,int count,int damage,int maxDamage,ItemMetadata metadata) implements Card {
+        public ItemPreview(String itemId,int count,int damage,int maxDamage){
+            this(itemId,count,damage,maxDamage,ItemMetadata.UNAVAILABLE);
+        }
         public ItemPreview {
+            java.util.Objects.requireNonNull(metadata);
             if(itemId==null||itemId.length()>192||!itemId.matches("[a-z0-9_.-]+:[a-z0-9/._-]+")
                     ||count<1||count>1_000_000||damage<0||maxDamage<0||damage>maxDamage)
                 throw new IllegalArgumentException("Invalid item preview");

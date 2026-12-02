@@ -144,8 +144,13 @@ public final class SocietyWireGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void boundedCommerceCardTypesRoundTrip(GameTestHelper helper) {
-        var sword=new ItemPreview("minecraft:diamond_sword",1,87,1561);
-        var book=new ItemPreview("minecraft:enchanted_book",1,0,0);
+        var sword=new ItemPreview("minecraft:diamond_sword",1,87,1561,
+                new com.huntersandgates.society.network.ItemMetadata(com.huntersandgates.society.network.ItemMetadata.Rarity.RARE,
+                        List.of("Sharpness II"),List.of(),List.of(new com.huntersandgates.society.network.ItemMetadata.Modifier(
+                        "minecraft:generic.attack_damage","MAINHAND",com.huntersandgates.society.network.ItemMetadata.Operation.ADD_VALUE,3.25)),true));
+        var book=new ItemPreview("minecraft:enchanted_book",1,0,0,
+                new com.huntersandgates.society.network.ItemMetadata(com.huntersandgates.society.network.ItemMetadata.Rarity.UNCOMMON,
+                        List.of(),List.of("Mending"),List.of(),false));
         var cards=List.<Card>of(new Plain(),sword,new WorkProgress(2,3),
                 new QuotePreview(350,7,null,null,false),new QuotePreview(120,1,sword,book,false),
                 new QuotePreview(210,3,sword,null,true),new Provider("BLACKSMITH"),
@@ -179,6 +184,17 @@ public final class SocietyWireGameTests {
             malformed.writeByte(1);malformed.writeUtf("minecraft:diamond_sword");malformed.writeVarInt(1);malformed.writeVarInt(100);malformed.writeVarInt(10);
             rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(malformed),"Impossible durability is rejected before client rendering");
         } finally {malformed.release();}
+        var oversized=buffer(helper);
+        try{
+            oversized.writeVarLong(1);oversized.writeByte(Page.MARKET.ordinal());
+            oversized.writeVarInt(0);oversized.writeVarInt(1);oversized.writeVarLong(0);oversized.writeVarLong(0);
+            oversized.writeBoolean(true);oversized.writeBoolean(false);oversized.writeUtf("loaded");oversized.writeUtf("");
+            oversized.writeVarInt(1);oversized.writeUtf("row");oversized.writeUtf("Item");oversized.writeVarInt(0);oversized.writeVarInt(0);
+            oversized.writeByte(1);oversized.writeUtf("minecraft:diamond_sword");oversized.writeVarInt(1);oversized.writeVarInt(0);oversized.writeVarInt(1561);
+            oversized.writeByte(com.huntersandgates.society.network.ItemMetadata.Rarity.RARE.ordinal());oversized.writeBoolean(false);
+            oversized.writeVarInt(com.huntersandgates.society.network.ItemMetadata.MAX_ENCHANTMENTS+1);
+            rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(oversized),"Oversized public enchantment metadata is rejected before allocation");
+        }finally{oversized.release();}
         helper.succeed();
     }
 

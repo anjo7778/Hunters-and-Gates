@@ -513,11 +513,17 @@ public final class CommerceService {
                     stack.getDamageValue(),stack.getMaxDamage());
         }catch(IllegalArgumentException invalid){return null;}
     }
+    /** Extend the basic projection with native, bounded, visible equipment tooltip information. */
+    public static com.huntersandgates.society.network.SocietyView.ItemPreview previewItem(ItemStack stack,net.minecraft.core.HolderLookup.Provider registries){
+        var basic=previewItem(stack);
+        return basic==null?null:new com.huntersandgates.society.network.SocietyView.ItemPreview(
+                basic.itemId(),basic.count(),basic.damage(),basic.maxDamage(),PublicItemMetadata.from(stack,registries));
+    }
     /** Only invoked for an already authorized, paginated record; recheck visibility against the live lot. */
     public static com.huntersandgates.society.network.SocietyView.ItemPreview previewLot(ServerPlayer viewer,CommerceState state,UUID id){
         Lot lot=state.lots.get(id);
         if(lot==null||!(lot.status==LotStatus.AUCTION||lot.status==LotStatus.STORED&&lot.owner.equals(Owner.player(viewer.getUUID()))))return null;
-        try {return previewItem(decode(lot.stack,viewer.server));}
+        try {return previewItem(decode(lot.stack,viewer.server),viewer.registryAccess());}
         catch(RuntimeException invalid){return null;}
     }
     public static Snapshot snapshot(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {

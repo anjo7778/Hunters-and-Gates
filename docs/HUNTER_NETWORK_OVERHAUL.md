@@ -525,3 +525,39 @@ existing PR; the Revision 6 logs and artifacts remain available.
 Native compilation and end-to-end verification of the new exact head
 are still required. No release, merge to main or installed pack update
 is authorized by these source changes alone.
+
+## Revision 12 follow-up — native visible equipment metadata
+
+The already authorized, paginated market lot previews and customer-only
+service quote snapshots can now include Minecraft rarity, up to eight
+visible applied enchantment lines, up to eight visible stored enchantment
+lines, and up to twelve item component attribute modifiers. The native
+enchantment component's tooltip routine respects its own tooltip flag;
+do not call arbitrary item tooltip hooks or send arbitrary styled
+components. Skip additional stored-enchantment details when the item
+hides additional tooltips; if the whole tooltip is hidden, omit all
+extended metadata. Attribute components must explicitly show their
+tooltip; transmit only registry attribute identifier, equipment slot
+group, operation and finite raw amount, without modifier identities.
+Invalid or over-limit fields are omitted or marked limited. Metadata
+projection failure falls back to the existing basic item preview.
+
+The dedicated market inspection/comparison pager and action review show
+this metadata without reconstructing enchanted or entitled stacks.
+Minecraft rarity is not the custom Hunter equipment rank, and component
+modifiers are not the player's final effective combat stats. Enchantment
+text is the native visible tooltip wording in the server language.
+No private inventory, arbitrary components, hidden tooltip text,
+equipment rank guesses, lore or damage formulas are transmitted.
+Existing transaction, quote and escrow authorities are unchanged.
+The Society wire registrar advances from 5 to 6; matching client and
+server addon builds are required. No saved-world schema changes.
+
+Standalone OpenJDK 21 compiled ItemMetadata (exact tested Git blob
+a9ecdea462e209c1a3bf906722d21cb4b1316671); 44,259 assertions passed
+for the pure bounded metadata model. Add JUnit, malformed wire and
+actual native sword/tooltip visibility tests, and extend the rendered
+fixture to escrow an actual enchanted sword and inspect its visible
+metadata. Native API integration and rendered checks have not yet run
+for this follow-up. Revision 11 CI remains queued at the start of this
+revision; keep the active PR candidate unchanged. No merge or release.

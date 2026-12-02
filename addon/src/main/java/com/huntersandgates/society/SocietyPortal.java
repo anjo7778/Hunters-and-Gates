@@ -280,8 +280,8 @@ public final class SocietyPortal {
         ItemStack subjectStack=heldService?viewer.getMainHandItem():recipeOutput
                 ?viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value().getResultItem(viewer.registryAccess()):ItemStack.EMPTY;
         String subject=subjectStack.isEmpty()?display(verb):subjectStack.getHoverName().getString();
-        var preview=new QuotePreview(quoted.fee(),quoted.days(),CommerceService.previewItem(subjectStack),
-                heldService?CommerceService.previewItem(viewer.getOffhandItem()):null,recipeOutput);
+        var preview=new QuotePreview(quoted.fee(),quoted.days(),CommerceService.previewItem(subjectStack,viewer.registryAccess()),
+                heldService?CommerceService.previewItem(viewer.getOffhandItem(),viewer.registryAccess()):null,recipeOutput);
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
                 viewer.getMainHandItem().copy(), viewer.getOffhandItem().copy(),

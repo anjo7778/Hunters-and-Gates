@@ -851,6 +851,53 @@ justify it.
   masterwork name as a Unique/X/Omega/God rarity or claim full 3.16.6 closure.
   No change to main, the open PR head, published release or active pack.
 
+## Thirty-third slice: earned specialist signature designs (3.16.6)
+
+- Ordinary masterwork orders placed after this slice retain the exact smith,
+  native recipe ID and native item ID in the existing working escrow. A
+  successful paid WORKING -> READY transition can record one study receipt,
+  after checking the saved output matches the supported ordinary masterwork
+  components. Cancelled, merely quoted, old untracked and signature orders
+  grant no study credit. Three distinct paid masterwork completions on
+  different native society days unlock the corresponding design for that
+  smith only. Receipts cannot be reused across keys; repeated callbacks or
+  same-day completions cannot accelerate the same design.
+- The optional versioned design ledger is saved inside CommerceState.
+  Maximum 2,048 study records, 16 per smith, three receipts per record, and
+  640 KiB input cap. Capacity exhaustion leaves ordinary masterwork delivery
+  intact. Unknown/future or malformed records follow the enclosing commerce
+  quarantine; older saves without the field remain empty and never receive
+  retroactive discoveries. The ledger owns no equipment, XP, money or recipe
+  registration.
+- A qualified available smith with the exact learned recipe and item can
+  quote a separately funded signature masterwork. It consumes the original
+  native recipe plus four extra compatible repair materials and four extra
+  paid work days, and grants 25% additional maximum durability (rounded
+  down) relative to the ordinary native item. This is a conservative
+  provisional signature technique for the reviewed vanilla equipment range,
+  not a new unique rarity or unrestricted modded recipe invention. Ordinary
+  15% masterwork remains independently available. The existing commission
+  escrow, cancellation, claim, payment and work transaction own delivery.
+- Services lists learned designs of available nonconcealed master smiths.
+  Enter `Signature: minecraft:iron_sword` (or the listed recipe ID) using
+  the smith's Masterwork quote action; the existing quote confirmation and
+  inventory checks remain. No new client packet or extra action slot.
+- Java 21 standalone smoke passed 200,000 randomized receipt observations,
+  1,412,274 total checks, full-capacity round-trip (561,928 encoded bytes),
+  cross-smith/recipe isolation, replay, strict malformed/truncated decode
+  and durability boundary cases. Exact committed ledger blob
+  `3ae0c9a9fd2f18f72aa719f2bc49d6cbb4e95bd2` matches the tested source.
+  Added JUnit tests and a native fixture for actual paid orders, same-day
+  completion, persistence, the learned signature quote and one-time claim.
+  Those Minecraft/Gradle tests and rendered quote interaction have not
+  executed on this source.
+- Still open: truly original equipment designs and unique rarity integration
+  through Phase 6's reviewed registry/material recipes, autonomous NPC
+  commissioning/production and procurement, profession-specific work
+  evidence, and native durability/equipment balance and acceptance. No
+  X/Omega/God or modded item registry changes. No change to main, PR #55,
+  published release or active Test Studio pack.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

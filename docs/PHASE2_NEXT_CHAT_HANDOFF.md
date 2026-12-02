@@ -4,6 +4,34 @@ Continue `feature/phase2-combat-appearance` / PR #54. Read the latest remote
 head before editing or publishing; several project phases are developed in
 parallel. The active managed release is still `0.5.0-alpha.5`.
 
+## Release preflight follow-up
+
+Both the exact-source push workflow 46956167716 and duplicate PR workflow
+46956181459 now report all six required development jobs successful.
+Publication was skipped in both. A fresh comparison between e00aa1e and
+PR merge checkout 933baf9 showed zero changed files. At the preflight,
+PR #54 remained draft, open, mergeable, and based on main
+0ee7d04ae382e763f98d4ac86c9cdd319c1bb141.
+
+[Release pin preflight](evidence/phase2/rendered-e00aa1e/release-preflight.json)
+records exact tested dependency entries for Weapons of Miracles, ParCool
+and Epic ParCool and matching CurseForge manifest entries. Static parity,
+unique project IDs/filenames, loader version, existing Epic Fight pin and
+current published first-party pin passed. The Phase 2-only additions
+would increase the current third-party pack from 7 to 10 mods; this is a
+proposed delta only, not an installed-pack acceptance result. Reconcile
+against current main after the local gates pass. No release version was
+reserved, no source branch was modified, and no pack pin was activated.
+
+A later Linux container could start a disposable Xvfb display, unlike the
+earlier workspace, but had no network resolution for github.com and no
+complete Minecraft dependency checkout. This is not a native private-profile
+run. The Windows test runner supplied to the user remains unexecuted here.
+The original private render, physical gameplay, publication and local
+Studio acceptance gates are unchanged. Continue on a display-capable
+local machine with the unchanged private project and the reviewed Windows
+procedure; do not upload the private artwork or captures.
+
 ## Scope and ownership
 
 Finish native Epic Fight / Weapons of Miracles combat, ParCool / Epic ParCool

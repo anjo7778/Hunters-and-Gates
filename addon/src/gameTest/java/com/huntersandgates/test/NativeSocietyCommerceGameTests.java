@@ -1450,6 +1450,112 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    @SuppressWarnings("unchecked")
+    public static void npcArmorMasterworksEarnExactDiamondSignatureDesign(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var smith=f.hunter("Armor design smith",50);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Native blacksmith career");
+                smith.professionalReputation=85;
+                for(int i=0;i<60;i++)helper.assertTrue(SocietyServices.state(f.server).life()
+                        .recordProfessionalWork(smith.hunterId,f.cycle+i),"Controlled historical qualification evidence");
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                countries.enroll(smith.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                var master=com.huntersandgates.society.commerce.NpcCraftRules.Quality.MASTERWORK;
+                var signature=com.huntersandgates.society.commerce.NpcCraftRules.Quality.SIGNATURE;
+                var feet=com.huntersandgates.society.commerce.NpcArmorRules.Piece.FEET;
+                var diamond=com.huntersandgates.society.commerce.NpcArmorRules.Tier.DIAMOND;
+                var key=new com.huntersandgates.society.commerce.MasterworkDesigns.Key(
+                        smith.hunterId,"minecraft:diamond_boots","minecraft:diamond_boots");
+                long day=f.cycle+60,earned=50;
+                for(int n=1;n<=4;n++){
+                    var customer=f.hunter("Armor quality customer "+n,10_000_000);
+                    customer.mainWeaponId="minecraft:iron_sword";customer.weaponLoadoutAssigned=true;
+                    countries.enroll(customer.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                    f.state.autonomousWorkshops(true);
+                    var stockIds=new ArrayList<UUID>();
+                    for(var item:List.of(new ItemStack(Items.DIAMOND,3),new ItemStack(Items.DIAMOND,6),
+                            new ItemStack(Items.IRON_BOOTS))){
+                        seller.player.setItemSlot(EquipmentSlot.MAINHAND,item);
+                        var sale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                        helper.assertTrue(sale.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,customer.hunterId,sale.id(),20).ok(),
+                                "Actual local armor and diamonds enter funded auction custody");
+                        stockIds.add(sale.id());
+                    }
+                    f.state.autonomousWorkshops(false);
+                    for(int pass=0;pass<=f.state.lots().size();pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                    var iron=f.state.lot(stockIds.getLast());var original=iron.stack.copy();
+                    var ids=stockIds.subList(0,2);
+                    var quality=n==4?signature:master;
+                    var spec=new com.huntersandgates.society.commerce.NpcArmorRules.Spec(feet,diamond,quality);
+                    f.state.autonomousWorkshops(true);
+                    long wallet=customer.marketGold;
+                    if(n<4){
+                        var locked=new com.huntersandgates.society.commerce.NpcArmorRules.Spec(feet,diamond,signature);
+                        helper.assertTrue(!CommerceService.commissionNpcArmor(f.server,f.data,f.state,customer.hunterId,
+                                        smith.hunterId,locked,ids,day).ok()&&customer.marketGold==wallet,
+                                "Unlearned exact armor signature cannot reserve funds");
+                    }
+                    if(n==1){
+                        // Controlled existing named item fixture: protected custom gear blocks a replacement.
+                        var protectedBoots=ItemStack.parseOptional(f.server.registryAccess(),iron.stack);
+                        protectedBoots.set(DataComponents.CUSTOM_NAME,Component.literal("Protected old boots"));
+                        iron.stack=(CompoundTag)protectedBoots.save(f.server.registryAccess());
+                        helper.assertTrue(!CommerceService.commissionNpcArmor(f.server,f.data,f.state,customer.hunterId,
+                                        smith.hunterId,spec,ids,day).ok()&&customer.marketGold==wallet,
+                                "Custom owned armor is not automatically replaced by diamond");
+                        iron.stack=original.copy();
+                    }
+                    var placed=CommerceService.commissionNpcArmor(f.server,f.data,f.state,customer.hunterId,
+                            smith.hunterId,spec,ids,day);
+                    helper.assertTrue(placed.ok(),"Plain local iron permits an actual funded diamond upgrade reserve");
+                    var order=f.state.order(placed.id());long funded=customer.marketGold;
+                    helper.assertTrue(order.npcArmor().plan().spec().equals(spec)&&order.npcArmor().plan().takes().size()==2
+                                    &&funded==wallet-order.fee&&iron.stack.equals(original)&&!iron.equipped,
+                            "Frozen enhanced recipe preserves existing armor and reserves only actual diamond inputs");
+                    var saved=f.state.toTag();var restored=CommerceState.fromTag(saved);
+                    helper.assertTrue(saved.equals(restored.toTag())&&restored.order(order.id).npcArmor().equals(order.npcArmor()),
+                            "Exact upgraded quality, durability and material reservations survive save decoding");
+                    f.state.autonomousWorkshops(false);
+                    for(int work=1;work<=order.requiredWork;work++)
+                        for(int pass=0;pass<=f.state.orders().size();pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                    day+=order.requiredWork;earned+=order.fee;
+                    var products=f.state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.hunter(customer.hunterId))
+                            &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
+                            &&ItemStack.parseOptional(f.server.registryAccess(),l.stack).is(Items.DIAMOND_BOOTS)).toList();
+                    helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&products.size()==1,
+                            "One finished reserve piece is delivered");
+                    var product=ItemStack.parseOptional(f.server.registryAccess(),products.getFirst().stack);
+                    int base=new ItemStack(Items.DIAMOND_BOOTS).getMaxDamage();
+                    helper.assertTrue(product.getMaxDamage()==quality.durability(base)
+                                    &&product.getHoverName().getString().contains(n==4?"Signature Masterwork":"Masterwork")
+                                    &&!products.getFirst().equipped&&iron.stack.equals(original)
+                                    &&ids.stream().filter(id->f.state.lot(id)!=null)
+                                        .mapToInt(id->ItemStack.parseOptional(f.server.registryAccess(),f.state.lot(id).stack).getCount()).sum()==9-spec.units()
+                                    &&customer.marketGold==funded&&smith.marketGold==earned
+                                    &&customer.mainWeaponId.equals("minecraft:iron_sword"),
+                            "Actual materials and labor yield only the agreed durability, retaining original armor and native weapon");
+                    var book=com.huntersandgates.society.commerce.MasterworkDesigns.load(f.state.toTag().getByteArray("masterwork_designs"));
+                    helper.assertTrue(book.evidence(key).completions()==Math.min(n,3)&&book.unlocked(key)==(n>=3),
+                            "Exact completed paid armor masterworks unlock their own signature only");
+                    f.state.autonomousWorkshops(true);
+                    helper.assertTrue(!CommerceService.commissionNpcArmor(f.server,f.data,f.state,customer.hunterId,
+                                    smith.hunterId,spec,ids.stream().filter(id->f.state.lot(id)!=null).toList(),day).ok(),
+                            "Existing diamond reserve blocks repeat production for the same slot");
+                    f.state.autonomousWorkshops(false);day++;
+                }
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

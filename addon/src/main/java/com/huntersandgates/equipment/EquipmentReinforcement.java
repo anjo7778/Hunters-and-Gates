@@ -59,7 +59,7 @@ public final class EquipmentReinforcement {
         // custom names while performing a paid enhancement.
         boolean rename=name!=null&&!name.equals(left.getHoverName().getString())
             &&(!name.isBlank()||left.has(DataComponents.CUSTOM_NAME));
-        if(rename||level(left)<0||evolution(left)<0){event.setCanceled(true);return;}
+        if(rename||level(left)<0||evolution(left)<0||!EquipmentRunestones.socket(left).valid()){event.setCanceled(true);return;}
         var output=left.copy();
         if(evolve){
             var next=EvolutionRules.next(evolution(left),level(left),right.getCount(),event.getCost());
@@ -88,7 +88,7 @@ public final class EquipmentReinforcement {
         var stack=event.getItemStack();var profile=GearProfiles.find(stack).orElse(null);
         if(profile==null||!eligible(stack))return;
         int level=level(stack),stage=evolution(stack);
-        if(level<1||stage<0)return;
+        if(level<1||stage<0||!EquipmentRunestones.socket(stack).valid())return;
         var id=modifierId(profile);
         if(profile.weapon()){
             event.replaceModifier(Attributes.ATTACK_DAMAGE,

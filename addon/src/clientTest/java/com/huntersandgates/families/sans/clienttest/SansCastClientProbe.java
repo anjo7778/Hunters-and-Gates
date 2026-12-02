@@ -18,8 +18,16 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     /** Run after all ordinary gallery firing captures, before later performance fixtures. */
     public static void planEyeAcceptance(Host host){SansEyeClientProbe.plan(host);}
     public String familyId(){return "sans";}
-    public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id());}
+    public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id())||OsteoforgeSkillRules.ID.equals(ability.id());}
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
+        if(OsteoforgeSkillRules.ID.equals(ability.id())){
+            host.serverAction("prepare native Osteoforge combat mode",p->EpicFightCapabilities.getServerPlayerPatch(p).toEpicFightMode(true));
+            host.await("Osteoforge native combat mode synchronized",()->{
+                var p=Minecraft.getInstance().player;
+                var patch=p==null?null:EpicFightCapabilities.getPlayerPatch(p);
+                return patch!=null&&!patch.isVanillaMode();
+            });return;
+        }
         if(ColossusSkillRules.ID.equals(ability.id())){menu.beforeCast(host);return;}
         var sample=new Sample();samples.put(ability.id(),sample);boolean nativeRig=!ability.id().equals("sans_blue_soul");
         host.serverAction("prepare native caster render mode "+ability.id(),player->{
@@ -44,6 +52,20 @@ public final class SansCastClientProbe implements FamilyClientProbe {
         });
     }
     @Override public void plan(Host host,PowerCatalog.Ability ability){
+        if(OsteoforgeSkillRules.ID.equals(ability.id())){
+            host.await("native Osteoforge summoning geometry rendered",()->com.huntersandgates.client.FamilyRenderAudit.saw(ability.id()));
+            host.serverAwait("Osteoforge actual paid Agony handoff",p->OsteoforgeManifestation.current(p)
+                    .filter(OsteoforgeManifestation::manifested).isPresent());
+            host.await("Osteoforge native hand stack synchronized",()->{
+                var p=Minecraft.getInstance().player;return p!=null&&OsteoforgeManifestation.request(p.getMainHandItem())
+                        .filter(r->r.form()==OsteoforgeNativeForms.Form.SPEAR).isPresent();
+            });
+            host.action("assert actual native summon renderer and handoff",()->host.check(
+                    com.huntersandgates.client.FamilyRenderAudit.snapshot().getOrDefault(ability.id(),Set.of())
+                            .contains("sans:osteoforge_summon"),
+                    "Actual production Osteoforge summon geometry and native held item observed"));
+            return;
+        }
         if(ColossusSkillRules.ID.equals(ability.id())){
             host.serverAwait("real paid Colossus body exists",p->p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40),
                     b->b.isAlive()&&b.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString())).size()==1);

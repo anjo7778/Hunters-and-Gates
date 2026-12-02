@@ -62,16 +62,17 @@ public final class OsteoforgeMoonlessDormancy {
             var timer=read(owner,timerKey,value(innate.keys(),TIMER));
             var stack=read(owner,stackKey,value(innate.keys(),STACK));
             var stance=read(owner,stanceKey,value(passive.keys(),VERSO));
-            if(!(timer instanceof Integer t)||!(stack instanceof Integer s)||!(stance instanceof Boolean v))return Optional.empty();
+            int t=OsteoforgeNativeScalar.integer(timer),s=OsteoforgeNativeScalar.integer(stack);
+            boolean v=OsteoforgeNativeScalar.flag(stance);
             var aged=OsteoforgeDormantRules.moonless(t,s,elapsed);
             if(aged.isEmpty())return Optional.empty();
             var w=aged.get();
             return Optional.of(new Projection(w.remainingTicks(),w.lunarStack(),v,
                     OsteoforgeDormantRules.remaining(innate.replacementCooldown(),elapsed),
                     OsteoforgeDormantRules.remaining(passive.replacementCooldown(),elapsed),
-                    List.of(new OsteoforgeStateCodec.Key(TIMER,write(owner,timerKey,w.remainingTicks())),
-                            new OsteoforgeStateCodec.Key(STACK,write(owner,stackKey,w.lunarStack()))),
-                    List.of(new OsteoforgeStateCodec.Key(VERSO,write(owner,stanceKey,v)))));
+                    List.of(new OsteoforgeStateCodec.Key(TIMER,write(owner,timerKey,OsteoforgeNativeScalar.like(timer,w.remainingTicks()))),
+                            new OsteoforgeStateCodec.Key(STACK,write(owner,stackKey,OsteoforgeNativeScalar.like(stack,w.lunarStack())))),
+                    List.of(new OsteoforgeStateCodec.Key(VERSO,write(owner,stanceKey,OsteoforgeNativeScalar.flagLike(stance,v))))));
         }
         private static Map<String,Holder<SkillDataKey<?>>> keys(SkillContainer container,List<OsteoforgeStateCodec.Key> saved)throws IOException{
             if(container==null||container.getDataManager().keySet().size()!=saved.size())throw new IOException("Changed native data schema");

@@ -37,7 +37,7 @@ public final class OsteoforgeEquipmentEscrow {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> STATE=ATTACHMENTS.register("sans_osteoforge_escrow",
-            ()->AttachmentType.builder(CompoundTag::new).serialize(CompoundTag.CODEC).copyOnDeath().build());
+            ()->AttachmentType.builder(()->new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
     public enum Recovery { NONE, RETURNED, WAIT_FOR_SPACE, QUARANTINED }
     private record Saved(UUID source,int originalSlot,int returnSlot,Phase phase,ItemStack original){}
     private OsteoforgeEquipmentEscrow(){}
@@ -95,7 +95,23 @@ public final class OsteoforgeEquipmentEscrow {
      * the owning server thread; the player save contains both attachments and
      * inventory. A journaled return is the only HELD->RETURNING completion proof.
      */
+    static boolean heldBy(ServerPlayer player,UUID source,int slot){
+        return thread(player)&&player.hasData(STATE)&&read(player,player.getData(STATE))
+                .filter(s->s.source().equals(source)&&s.originalSlot()==slot&&s.phase()==Phase.HELD).isPresent();
+    }
+    static boolean commitHeld(ServerPlayer player,UUID source,int slot){
+        if(!thread(player)||!player.hasData(STATE))return false;
+        var raw=player.getData(STATE);var saved=read(player,raw);
+        if(saved.filter(s->s.source().equals(source)&&s.originalSlot()==slot&&s.phase()==Phase.PREPARED).isEmpty()
+                ||OsteoforgeManifestation.request(player.getInventory().getItem(slot))
+                    .filter(r->r.owner().equals(player.getUUID())&&r.source().equals(source)&&r.generation()==1).isEmpty())return false;
+        var held=raw.copy();held.putString("phase",Phase.HELD.name());player.setData(STATE,held);return true;
+    }
     public static Recovery recover(ServerPlayer player){
+        if(!thread(player))return Recovery.QUARANTINED;
+        return OsteoforgeManifestation.retireForRecovery(player).orElseGet(()->recoverRetired(player));
+    }
+    static Recovery recoverRetired(ServerPlayer player){
         if(!thread(player))return Recovery.QUARANTINED;
         if(!player.hasData(STATE)){
             if(purgeMarkers(player))sync(player);

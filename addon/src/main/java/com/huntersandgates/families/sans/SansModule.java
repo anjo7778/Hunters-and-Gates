@@ -14,10 +14,13 @@ import java.util.Set;
 public final class SansModule implements FamilyModule {
     public String familyId(){return "sans";}
     public static DeferredHolder<EntityType<?>,EntityType<ColossusLeaseAnchor>> COLOSSUS_ANCHOR;
+    public static DeferredHolder<EntityType<?>,EntityType<OsteoforgeManifestation>> OSTEOFORGE_ANCHOR;
     public void register(Registrar registrar){
         COLOSSUS_ANCHOR=registrar.<ColossusLeaseAnchor>controller("colossus_anchor",
                 (type,level)->new ColossusLeaseAnchor(type,level,ColossusRegistration.BODY::get),.1f,.1f);
         registrar.handler("gaster_colossus",new ColossusHandler());
+        OSTEOFORGE_ANCHOR=registrar.<OsteoforgeManifestation>controller("osteoforge_anchor",OsteoforgeManifestation::new,.1f,.1f);
+        registrar.handler("osteoforge",new OsteoforgeHandler());
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
         SansCastMotions.register(bus);ColossusRegistration.register(bus);ColossusRecoveryStore.register(bus);
@@ -27,6 +30,16 @@ public final class SansModule implements FamilyModule {
         bus.addListener(ColossusMenuNetwork::register);
         com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
+    }
+    private static final class OsteoforgeHandler implements Handler {
+        public Set<String> parameters(){return Set.of();}
+        public Limits limits(){return new Limits(1,0,1200,4);}
+        public boolean fundedControllerAdmission(){return true;}
+        public void validate(PowerCatalog.Step step){}
+        public boolean execute(FamilyExecution e){
+            return e.actor() instanceof ServerPlayer player&&OsteoforgeManifestation.canAdmit(player)
+                    &&e.spawnFunded(new OsteoforgeManifestation(OSTEOFORGE_ANCHOR.get(),e.level()));
+        }
     }
     /** Native funded entry for the level-50 development candidate. */
     private static final class ColossusHandler implements Handler {

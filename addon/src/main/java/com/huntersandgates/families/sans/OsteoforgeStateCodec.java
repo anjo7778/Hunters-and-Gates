@@ -32,6 +32,26 @@ public final class OsteoforgeStateCodec {
             return Optional.of(new State(expectedItem,innate,passive));
         }catch(IOException|IllegalArgumentException malformed){return Optional.empty();}
     }
+    /** Re-encode a server-projected native state using the captured canonical wire format. */
+    static Optional<byte[]> encode(State state){
+        if(state==null||!validId(state.item()))return Optional.empty();
+        try{
+            var bytes=new java.io.ByteArrayOutputStream();
+            try(var out=new java.io.DataOutputStream(bytes)){
+                out.writeInt(1);out.writeUTF(state.item());write(out,state.innate());write(out,state.passive());
+            }
+            var encoded=bytes.toByteArray();
+            return decode(encoded,state.item()).isPresent()?Optional.of(encoded):Optional.empty();
+        }catch(IOException|RuntimeException invalid){return Optional.empty();}
+    }
+    private static void write(java.io.DataOutputStream out,Optional<Slot> value)throws IOException{
+        out.writeBoolean(value.isPresent());if(value.isEmpty())return;
+        var slot=value.get();out.writeUTF(slot.skill());out.writeFloat(slot.resource());out.writeFloat(slot.maximum());
+        out.writeInt(slot.stack());out.writeInt(slot.duration());out.writeInt(slot.replacementCooldown());out.writeBoolean(slot.activated());
+        if(slot.keys().size()>MAX_KEYS)throw new IOException("Native key count");
+        out.writeInt(slot.keys().size());
+        for(var key:slot.keys()){byte[] bytes=key.bytes();out.writeUTF(key.id());out.writeInt(bytes.length);out.write(bytes);}
+    }
     private static Optional<Slot> slot(DataInputStream in)throws IOException{
         int present=in.readUnsignedByte();
         if(present==0)return Optional.empty();

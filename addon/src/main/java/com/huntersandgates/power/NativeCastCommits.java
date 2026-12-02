@@ -89,8 +89,8 @@ public final class NativeCastCommits {
             this.actor=actor;this.level=(ServerLevel)actor.level();this.ability=ability;this.holder=holder;
             this.nativeOwner=nativeOwner;this.payment=payment;session=PowerCombat.castSession(actor);fingerprint=PowerCatalog.fingerprint();
             funded=FamilyModules.requiresFunding(ability);
-            fixedPlayerMana=payment==PaymentKind.PLAYER_MANA&&colossus(ability)
-                    ?com.huntersandgates.families.sans.ColossusSkillRules.summonCost(HunterMana.maximum(actor)):-1;
+            fixedPlayerMana=payment==PaymentKind.PLAYER_MANA&&percentPriced(ability)
+                    ?exactPrice(ability,actor):-1;
             audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
                     .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
         }
@@ -134,19 +134,26 @@ public final class NativeCastCommits {
                 ||controller.isRemoved()||controller.isAddedToLevel()||!controller.sourceAbility().isEmpty())return null;
         return frame.funding=new Funding(frame,source,controller);
     }
-    /** Only this reviewed percentage-priced skill overrides its native cost band. */
-    private static boolean colossus(PowerCatalog.Ability ability){
-        return ability!=null&&com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id());
+    /** Only these two reviewed, funded Sans manifestations override their native cost band. */
+    private static boolean percentPriced(PowerCatalog.Ability ability){
+        return ability!=null&&(com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id())
+                ||com.huntersandgates.families.sans.OsteoforgeSkillRules.ID.equals(ability.id()));
+    }
+    private static int exactPrice(PowerCatalog.Ability ability,LivingEntity actor){
+        double maximum=HunterMana.maximum(actor);
+        if(com.huntersandgates.families.sans.OsteoforgeSkillRules.ID.equals(ability.id()))
+            return com.huntersandgates.families.sans.OsteoforgeSkillRules.price(maximum);
+        return com.huntersandgates.families.sans.ColossusSkillRules.summonCost(maximum);
     }
     public static int playerManaCost(Entity actor,int original){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cost boundary required");
         var frame=current();
-        return frame!=null&&frame.actor==actor&&colossus(frame.ability)
+        return frame!=null&&frame.actor==actor&&percentPriced(frame.ability)
                 ?frame.fixedPlayerMana:original;
     }
     private static boolean exactManaReady(Frame frame){
-        return !colossus(frame.ability)||frame.fixedPlayerMana>0
-                &&frame.fixedPlayerMana==com.huntersandgates.families.sans.ColossusSkillRules.summonCost(HunterMana.maximum(frame.actor))
+        return !percentPriced(frame.ability)||frame.fixedPlayerMana>0
+                &&frame.fixedPlayerMana==exactPrice(frame.ability,frame.actor)
                 &&com.huntersandgates.families.sans.ColossusSkillRules.affordable(HunterMana.current(frame.actor),frame.fixedPlayerMana);
     }
     private static boolean prepared(Frame frame){return frame!=null&&valid(frame)&&frame.funding!=null&&frame.funding.ready();}
@@ -218,17 +225,17 @@ public final class NativeCastCommits {
         try{
         var nativeAbility=HunterAbilityRegistry.byName(name).orElse(null);
         var ability=nativeAbility==null?null:PowerCatalog.get().abilities().get(nativeAbility.id().getPath());
-        if(nativeAbility!=null&&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&colossus(ability)){
+        if(nativeAbility!=null&&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&percentPriced(ability)){
             if(!(actor instanceof ServerPlayer player)||!owningThread(player)||!PowerEvolution.canUse(player,ability)
                     ||HunterMana.isFree(player)||!com.huntersandgates.families.sans.ColossusSkillRules.affordable(
-                    HunterMana.current(player),com.huntersandgates.families.sans.ColossusSkillRules.summonCost(HunterMana.maximum(player))))return false;
+                    HunterMana.current(player),exactPrice(ability,player)))return false;
         }
         Frame frame=actor instanceof ServerPlayer player&&owningThread(player)&&nativeAbility!=null
                 &&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&canonical(ability)&&holder(player)!=null
                 &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA):null;
         // Even an unsupported/refused nested cast must hide its parent's context.
         if(frame==null){var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.call(actor,name);}finally{CALLS.set(hidden);}}
-        if(colossus(ability)&&!exactManaReady(frame))return false;
+        if(percentPriced(ability)&&!exactManaReady(frame))return false;
         return invoke(frame,()->original.call(actor,name));
         }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
     }
@@ -247,7 +254,7 @@ public final class NativeCastCommits {
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native spend boundary required");
         var frame=current();if(frame!=null&&frame.context==context&&frame.executed&&amount>0&&!HunterMana.isFree(frame.actor)){
             frame.spent=success;frame.paid=amount;
-            if(frame.funded){if(success&&(!colossus(frame.ability)||amount==frame.fixedPlayerMana))activate(frame);else abort(frame);}
+            if(frame.funded){if(success&&(!percentPriced(frame.ability)||amount==frame.fixedPlayerMana))activate(frame);else abort(frame);}
         }
     }
     public static void playerCooldown(AbilityExecutor.AbilityContext context,String namespace,String path,int ticks){

@@ -17,6 +17,9 @@ public final class PowerClient {
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         com.huntersandgates.client.extensions.FamilyClientModules.register(event);
+        event.registerEntityRenderer(com.huntersandgates.families.sans.SansModule.OSTEOFORGE_ANCHOR.get(),
+                com.huntersandgates.families.sans.client.OsteoforgeRenderer::new);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.huntersandgates.families.sans.client.OsteoforgeKeys::tick);
         event.registerEntityRenderer(PowerEntities.CONSTRUCT.get(), PowerConstructRenderer::new);
         event.registerEntityRenderer(PowerEntities.FORMATION.get(),PowerFormationRenderer::new);
         event.registerEntityRenderer(PowerEntities.FIELD.get(),PowerFieldRenderer::new);

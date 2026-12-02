@@ -5,6 +5,7 @@ import java.util.Map;
 /** Player-only additions; legacy skills retain their existing gates. */
 public final class SansTechniqueRules {
     private static final Map<String,Integer> LEVELS=Map.of(
+            OsteoforgeSkillRules.ID,OsteoforgeSkillRules.LEVEL,
             "sans_bone_lance",15,
             "sans_soul_impact",35,
             "sans_soul_restoration",38,

@@ -1,6 +1,8 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.history.NativeStoryRuntime;
+import com.huntersandgates.history.StoryDefense;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceService;
@@ -82,6 +84,17 @@ public final class SocietyPortal {
             return new Outcome(outcome.ok(), outcome.message());
         }
         switch (verb) {
+            case "story_accept", "story_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Read the current optional story offers in News.");
+                String[] key = target.split("/", -1);
+                if (key.length != 2) return new Outcome(false, "Refresh the public story offer.");
+                UUID incident = uuid(key[0]);
+                int episode = Integer.parseInt(key[1]);
+                if (episode < 0) return new Outcome(false, "Invalid story episode.");
+                var result = verb.equals("story_accept") ? NativeStoryRuntime.accept(viewer, incident, episode)
+                        : NativeStoryRuntime.abandon(viewer, incident, episode);
+                return new Outcome(result.ok(), result.message());
+            }
             case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
             case "auction_bid": return outcome(CommerceService.bid(viewer, data, state.commerce(), uuid(target), amount(value)));
@@ -270,6 +283,25 @@ public final class SocietyPortal {
         });
     }
 
+    private static void storyRows(ServerPlayer viewer, List<Row> result) {
+        for (var offer : NativeStoryRuntime.offers(viewer)) {
+            var actions = new ArrayList<Action>();
+            if (offer.available()) actions.add(action("story_accept", "Accept defense", "Optional: defeat one original escaped monster from this episode."));
+            if (offer.status() == StoryDefense.Status.ACCEPTED)
+                actions.add(action("story_abandon", "Abandon defense", "Stop tracking this personal objective. The crisis continues."));
+            result.add(row(offer.incident() + "/" + offer.episode(), "Optional story · " + offer.name(),
+                    List.of(offer.country() + " · public origin " + offer.x() + ", " + offer.z(),
+                            "Episode " + offer.episode() + " · " + display(offer.status()),
+                            offer.liveTarget() ? "Defeat one original escaped monster from this incident." : "No current eligible escaped monster target.",
+                            "Private participation only; no additional payment or progression."), actions));
+        }
+        int index = 0;
+        for (var entry : NativeStoryRuntime.journal(viewer))
+            result.add(row("own-story-" + index++, "Your story journal · " + entry.name(),
+                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()),
+                            "Private to this authenticated Hunter."), List.of()));
+    }
+
     private static void monsterCrisisRows(ServerPlayer viewer, List<Row> result) {
         var countries = CountryServer.data(viewer.getServer());
         for (var report : com.huntersandgates.monster.MonsterSocietyServer.crisisReports(viewer)) {
@@ -416,6 +448,7 @@ public final class SocietyPortal {
                 }
             }
             case NEWS -> {
+                storyRows(viewer, result);
                 monsterCrisisRows(viewer,result);
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var regions = CountryServer.data(viewer.server);

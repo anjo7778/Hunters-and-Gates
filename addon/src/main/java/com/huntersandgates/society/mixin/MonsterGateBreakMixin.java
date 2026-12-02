@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.monster.MonsterSocietyServer;
+import com.huntersandgates.monster.HunterRescueRequests;
 import com.huntersandgates.monster.NativeMonsterGateBridge;
 import com.huntersandgates.monster.NativeMonsterIncident;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -83,7 +84,7 @@ public abstract class MonsterGateBreakMixin {
         NativeMonsterGateBridge.beginResponse(server,view);
         try {
             NativeMonsterGateBridge.reinforce(server,data,view);
-            original.call(server,level,data,incident,threats);
+            original.call(server,level,data,incident,HunterRescueRequests.prioritizeCombat(level,view.hg$monsterId(),threats));
         } finally { NativeMonsterGateBridge.endResponse(); }
     }
     @Inject(method = "ensureOperationRecord", at = @At("HEAD"), cancellable = true)

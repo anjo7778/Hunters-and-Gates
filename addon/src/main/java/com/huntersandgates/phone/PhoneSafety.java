@@ -8,8 +8,8 @@ import java.util.UUID;
 public final class PhoneSafety {
     public static final int MAX_ROWS=48,MAX_TITLE=96,MAX_DETAIL=240;
     public static final long LEASE_TICKS=1200;
-    public enum Kind { EMERGENCY_CONTACT, INCIDENT, FIRE_REPORT, VEHICLE, RECOVERY, TERMINAL, MEDICAL }
-    public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER, OPEN_TERMINAL, REQUEST_MEDIC, CANCEL_MEDIC }
+    public enum Kind { EMERGENCY_CONTACT, INCIDENT, FIRE_REPORT, VEHICLE, RECOVERY, TERMINAL, MEDICAL, HUNTER_SOS }
+    public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER, OPEN_TERMINAL, REQUEST_MEDIC, CANCEL_MEDIC, REQUEST_HUNTER, CANCEL_HUNTER }
     public record Row(Kind kind,String title,String detail,Action action){
         public Row {
             Objects.requireNonNull(kind);Objects.requireNonNull(action);
@@ -18,7 +18,8 @@ public final class PhoneSafety {
                     ||(action==Action.LOCK||action==Action.UNLOCK)&&kind!=Kind.VEHICLE
                     ||action==Action.RECOVER&&kind!=Kind.RECOVERY
                     ||action==Action.OPEN_TERMINAL&&kind!=Kind.TERMINAL
-                    ||(action==Action.REQUEST_MEDIC||action==Action.CANCEL_MEDIC)&&kind!=Kind.MEDICAL)
+                    ||(action==Action.REQUEST_MEDIC||action==Action.CANCEL_MEDIC)&&kind!=Kind.MEDICAL
+                    ||(action==Action.REQUEST_HUNTER||action==Action.CANCEL_HUNTER)&&kind!=Kind.HUNTER_SOS)
                 throw new IllegalArgumentException("Invalid safety action");
         }
     }

@@ -56,4 +56,16 @@ final class PhoneSafetyTest{
                 new PhoneSafety.Evidence("clinic","otherMedic:propertyVersion:40",row)));
         assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.INCIDENT,"Fire","Response",PhoneSafety.Action.REQUEST_MEDIC));
     }
+
+    @Test void hunterRescueRequiresExactIncidentAndThreatEvidence(){
+        var actor=UUID.randomUUID();var token=UUID.randomUUID();
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.HUNTER_SOS,"Hunter SOS","Actual witnessed threat",PhoneSafety.Action.REQUEST_HUNTER);
+        var proof=new PhoneSafety.Evidence("incident","native-threat",row);
+        var lease=new PhoneSafety.Lease(actor,token,100,List.of(proof));
+        assertTrue(lease.permits(actor,token,101,0,PhoneSafety.Action.REQUEST_HUNTER,proof));
+        assertFalse(lease.permits(actor,token,101,0,PhoneSafety.Action.REQUEST_HUNTER,
+                new PhoneSafety.Evidence("incident","other-threat",row)));
+        assertFalse(lease.permits(actor,token,101,0,PhoneSafety.Action.CANCEL_HUNTER,proof));
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.VEHICLE,"Car","Invalid",PhoneSafety.Action.REQUEST_HUNTER));
+    }
 }

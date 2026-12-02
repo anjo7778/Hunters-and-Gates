@@ -7,6 +7,7 @@ import com.huntersandgates.citylife.CityDisasterService;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
+import com.huntersandgates.monster.HunterRescueRequests;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
@@ -77,6 +78,8 @@ final class PhoneSafetyService {
         var services=state(player);
         if(services==null)return PhoneSafety.unavailable("Modern emergency and vehicle records unavailable.");
         var evidence=new ArrayList<PhoneSafety.Evidence>();
+        var hunter=hunterEvidence(player,authorize);
+        if(hunter!=null)evidence.add(hunter);
         var medical=medicalEvidence(player,authorize);
         if(medical!=null)evidence.add(medical);
         var fire=fireEvidence(player,services);
@@ -222,6 +225,18 @@ final class PhoneSafetyService {
         return evidence(v.id().toString(),identity,PhoneSafety.Kind.VEHICLE,v.model(),
                 (own?"Owner":"Current renter")+" · "+v.status()+" · "+(v.locked()?"Locked":"Unlocked")+" · "+location,action);
     }
+    private static PhoneSafety.Evidence hunterEvidence(ServerPlayer player,boolean allowNew){
+        var pending=HunterRescueRequests.pending(player);
+        if(pending!=null)return evidence(pending.id().toString(),"hunter:"+pending.started(),PhoneSafety.Kind.HUNTER_SOS,
+                "Hunter emergency request",pending.acknowledged()?"Native response reviewed. Assigned Hunters: "+pending.assigned()
+                        +". Arrival is not guaranteed. Reopen to refresh.":"Witnessed danger reported. Awaiting the native response manager; no guaranteed arrival.",
+                PhoneSafety.Action.CANCEL_HUNTER);
+        if(!allowNew)return null;
+        var q=HunterRescueRequests.quote(player);
+        return q==null?null:evidence(q.incident().toString(),q.threat().toString(),PhoneSafety.Kind.HUNTER_SOS,
+                "Request Hunter assistance","Report the actual escaped monster targeting you to the native response. Available lawful teams only; no guaranteed rescue.",
+                PhoneSafety.Action.REQUEST_HUNTER);
+    }
     private static PhoneSafety.Evidence medicalEvidence(ServerPlayer player,boolean allowNew){
         var pending=CityMedicalResponse.pending(player);
         if(pending!=null)return evidence(pending.id().toString(),"medical:"+pending.started(),PhoneSafety.Kind.MEDICAL,
@@ -281,7 +296,8 @@ final class PhoneSafetyService {
         if(services==null)return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Native safety records unavailable."));
         PhoneSafety.Evidence current=null;
         if(expected!=null){
-            if(expected.row().kind()==PhoneSafety.Kind.MEDICAL)current=medicalEvidence(player,true);
+            if(expected.row().kind()==PhoneSafety.Kind.HUNTER_SOS)current=hunterEvidence(player,true);
+            else if(expected.row().kind()==PhoneSafety.Kind.MEDICAL)current=medicalEvidence(player,true);
             else if(expected.row().kind()==PhoneSafety.Kind.FIRE_REPORT)current=fireEvidence(player,services);
             else if(expected.row().kind()==PhoneSafety.Kind.VEHICLE){
                 var v=services.transport().vehicle(UUID.fromString(expected.target()));
@@ -299,6 +315,16 @@ final class PhoneSafetyService {
         String message;
         if(!lease.permits(player.getUUID(),request.token(),player.server.overworld().getGameTime(),request.index(),request.action(),current))
             message="Safety observation or authorization changed. Reopen the phone.";
+        else if(request.action()==PhoneSafety.Action.REQUEST_HUNTER){
+            var quote=HunterRescueRequests.quote(player);
+            message=quote!=null&&expected.equals(hunterEvidence(player,true))&&HunterRescueRequests.request(player,quote)
+                    ?"Witnessed danger reported to the native response. Reopen for actual assignment status."
+                    :"The reported threat is no longer eligible; no dispatch was fabricated.";
+        }else if(request.action()==PhoneSafety.Action.CANCEL_HUNTER){
+            message=HunterRescueRequests.cancel(player,UUID.fromString(expected.target()))
+                    ?"Your priority request is cancelled. The native public incident remains active."
+                    :"The personal request is no longer active.";
+        }
         else if(request.action()==PhoneSafety.Action.REQUEST_MEDIC){
             var quote=CityMedicalResponse.quote(player);
             if(quote==null||!expected.equals(medicalEvidence(player,true)))message="Medical availability changed; no payment taken.";

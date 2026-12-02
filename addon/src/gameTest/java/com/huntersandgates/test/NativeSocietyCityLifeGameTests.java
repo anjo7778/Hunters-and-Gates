@@ -477,6 +477,60 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(restored.hg$getServices().cityLife().incident(incident).workers().equals(event.workers()),"Real responder identities and completed disaster outcome survive the native checkpoint");
         }helper.succeed();
     }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void historicalMemorialUsesRealParkBlocksAndDoesNotOverwrite(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.PARK)){
+            var park=InfrastructureServer.planFor(fixture.level).orElseThrow().facilities().stream()
+                    .filter(f->f.kind()==FacilityKind.PARK).findFirst().orElseThrow();
+            long seed=7L;
+            UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(seed,park.countryId());
+            var history=com.huntersandgates.history.WorldChronicle.existingWorld(seed,10,
+                    com.huntersandgates.history.WorldChronicle.Era.ESTABLISHED,List.of(region));
+            UUID incident=UUID.randomUUID();
+            var sourceType=com.huntersandgates.history.CityChronicleSource.IncidentType.FIRE;
+            var closedStage=com.huntersandgates.history.CityChronicleSource.Stage.CLOSED;
+            var closure=com.huntersandgates.history.CityChronicleSource.closureId(incident);
+            var placement=Class.forName("com.huntersandgates.citylife.CityHistoryRuntime").getDeclaredMethod(
+                    "placeMemorial",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,
+                    com.huntersandgates.history.WorldChronicle.class,UUID.class,UUID.class,CityLifeState.IncidentKind.class,long.class);
+            placement.setAccessible(true);
+            BlockPos pos=new BlockPos(park.footprint().minX()+7,park.groundY()+1,park.footprint().minZ()+7);
+            BlockPos sign=pos.above();
+            // Deliberately supplied test geometry and closed-incident input, not a claim of generated or played history.
+            fixture.level.setBlock(pos.below(),com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(
+                    park,pos.getX(),pos.getY()-1,pos.getZ()),3);
+            fixture.level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(sign,Blocks.AIR.defaultBlockState(),3);
+            java.util.function.BooleanSupplier place=()->{
+                try{return ((com.huntersandgates.history.CityChronicleSource.Update)placement.invoke(null,
+                        fixture.level,fixture.state,park,history,region,closure,CityLifeState.IncidentKind.FIRE,12L)).changed();}
+                catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            };
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir(),"No native closure, no memorial");
+            com.huntersandgates.history.CityChronicleSource.incident(history,incident,region,sourceType,closedStage,true,11);
+            fixture.level.setBlock(pos,Blocks.GOLD_BLOCK.defaultBlockState(),3);
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).is(Blocks.GOLD_BLOCK),
+                    "Existing replacement block is preserved");
+            fixture.level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            var occupant=EntityType.HUSK.create(fixture.level);occupant.setNoAi(true);occupant.setNoGravity(true);
+            occupant.setPos(Vec3.atBottomCenterOf(pos));fixture.level.addFreshEntity(occupant);
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir(),"Living body prevents placement");
+            occupant.discard();
+            helper.assertTrue(place.getAsBoolean()&&fixture.level.getBlockState(pos).is(Blocks.POLISHED_DEEPSLATE)&&
+                    fixture.level.getBlockEntity(sign) instanceof net.minecraft.world.level.block.entity.SignBlockEntity plaque&&
+                    plaque.isWaxed()&&plaque.getFrontText().getMessage(1,false).getString().equals("City fire"),
+                    "Actual public park memorial has a stone pedestal and waxed readable inscription");
+            int count=history.archivedCount();
+            helper.assertTrue(!place.getAsBoolean()&&history.archivedCount()==count,"Existing memorial cannot duplicate its receipt");
+            var restored=com.huntersandgates.history.ChronicleCodec.decode(com.huntersandgates.history.ChronicleCodec.encode(history));
+            helper.assertTrue(restored.retainedEvent(com.huntersandgates.history.CityChronicleSource.identity(
+                    park.identity(),com.huntersandgates.history.WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED)).isPresent(),
+                    "Actual block placement receipt survives history serialization");
+            fixture.level.setBlock(sign,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+        }helper.succeed();
+    }
+
     static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;

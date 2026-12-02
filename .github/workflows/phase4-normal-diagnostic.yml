@@ -1,6 +1,7 @@
 name: Phase 4 isolated metro diagnostic
 
 on:
+  workflow_dispatch:
   push:
     branches: ['diagnostic/phase4-metro-codex']
 

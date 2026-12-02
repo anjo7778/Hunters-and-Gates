@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("2");
+        var registrar = event.registrar("3");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -113,6 +113,9 @@ public final class SocietyNetwork {
                 case 2 -> new WorkProgress(b.readVarInt(),b.readVarInt());
                 case 3 -> new QuotePreview(b.readVarLong(),b.readVarInt(),readOptionalItem(b),readOptionalItem(b),b.readBoolean());
                 case 4 -> new Provider(b.readUtf(128));
+                case 5 -> new Dossier(b.readUtf(16),b.readBoolean(),b.readUtf(128),b.readUtf(32),b.readUtf(80),
+                        b.readVarLong(),b.readVarLong(),b.readVarLong());
+                case 6 -> readCrisis(b);
                 default -> throw new DecoderException("Unknown society card");
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
@@ -127,7 +130,27 @@ public final class SocietyNetwork {
                 writeOptionalItem(b,quote.subject());writeOptionalItem(b,quote.offhand());b.writeBoolean(quote.recipeOutput());
             }
             case Provider provider -> {b.writeByte(4);b.writeUtf(provider.profession(),128);}
+            case Dossier dossier -> {
+                b.writeByte(5);b.writeUtf(dossier.rank(),16);b.writeBoolean(dossier.registered());b.writeUtf(dossier.country(),128);
+                b.writeUtf(dossier.license(),32);b.writeUtf(dossier.title(),80);
+                b.writeVarLong(dossier.raids());b.writeVarLong(dossier.rescues());b.writeVarLong(dossier.discoveries());
+            }
+            case Crisis crisis -> {
+                b.writeByte(6);b.writeByte(crisis.phase().ordinal());b.writeByte(crisis.severity());
+                b.writeInt(crisis.originX());b.writeInt(crisis.originZ());b.writeVarInt(crisis.witnessedAreas());
+                b.writeVarInt(crisis.confirmedLosses());b.writeVarInt(crisis.deployedHunters());b.writeVarLong(crisis.reportedDay());
+                b.writeVarInt(crisis.markers().size());
+                for(var marker:crisis.markers()){b.writeInt(marker.x());b.writeInt(marker.z());}
+            }
         }
+    }
+    private static Crisis readCrisis(RegistryFriendlyByteBuf b){
+        var phase=CrisisPhase.values()[bounded(b.readUnsignedByte(),0,CrisisPhase.values().length-1)];
+        int severity=b.readUnsignedByte(),x=b.readInt(),z=b.readInt(),areas=b.readVarInt(),losses=b.readVarInt(),hunters=b.readVarInt();
+        long day=b.readVarLong();int count=bounded(b.readVarInt(),0,com.huntersandgates.society.network.SocietyView.MAX_WITNESSED_MARKERS);
+        var markers=new ArrayList<WitnessRegion>(count);
+        for(int i=0;i<count;i++)markers.add(new WitnessRegion(b.readInt(),b.readInt()));
+        return new Crisis(phase,severity,x,z,areas,losses,hunters,day,markers);
     }
     private static ItemPreview readItem(RegistryFriendlyByteBuf b){
         return new ItemPreview(b.readUtf(192),b.readVarInt(),b.readVarInt(),b.readVarInt());

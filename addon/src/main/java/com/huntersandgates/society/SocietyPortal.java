@@ -299,7 +299,10 @@ public final class SocietyPortal {
                     List.of(countryName(viewer,country) + " · breach origin " + report.x() + ", " + report.z(),
                             "Assessed threat " + report.threat() + " · " + report.witnessedAreas() + " witnessed colony areas",
                             report.confirmedLosses() + " confirmed monster losses · " + report.deployedHunters() + " Hunters deployed over this response",
-                            report.advisory(), "World day " + report.reportedDay()), List.of()));
+                            report.advisory(), "World day " + report.reportedDay()), List.of())
+                    .withCard(new Crisis(CrisisPhase.valueOf(report.phase().name()),report.threat(),report.x(),report.z(),
+                            report.witnessedAreas(),report.confirmedLosses(),report.deployedHunters(),report.reportedDay(),
+                            com.huntersandgates.monster.MonsterSocietyServer.witnessedMap(viewer,report.id()))));
         }
     }
 
@@ -376,7 +379,12 @@ public final class SocietyPortal {
                         }
                     }
                     result.section(guild==null?Section.INDEPENDENT:Section.MEMBERS);
-                    result.add(row(profile.hunterId.toString(), "[" + rank + "] " + safe(profile.name, 160), details, actions));
+                    var disclosed=state.civic().publicProfile(profile.hunterId).orElse(null);
+                    var dossier=disclosed==null?new Dossier(rank,false,"","","",0,0,0)
+                            :new Dossier(rank,true,safe(countryName(viewer,disclosed.country()),128),
+                                    disclosed.license().name(),safe(disclosed.title(),80),
+                                    disclosed.raids(),disclosed.rescues(),disclosed.discoveries());
+                    result.add(row(profile.hunterId.toString(), "[" + rank + "] " + safe(profile.name, 160), details, actions).withCard(dossier));
                 }
             }
             case ACADEMY -> {

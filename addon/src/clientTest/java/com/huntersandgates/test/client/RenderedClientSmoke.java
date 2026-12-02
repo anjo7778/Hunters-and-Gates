@@ -659,6 +659,12 @@ public final class RenderedClientSmoke {
             waitTicks("render public monster response card",3);
             screenCapture("society_monster_response");
             action("native monster response card rendered",NativeSocietyMonsterClientProbe::shown);
+            action("open actual reported incident",()->clickSocietyRowAction(NativeSocietyMonsterClientProbe.rowId(),"Incident details"));
+            screenCapture("society_incident_summary");
+            action("open witnessed region map",()->clickWidget("Witness map"));
+            action("verify incident map is open",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail
+                    &&detail.showingMap()&&detail.displays(NativeSocietyMonsterClientProbe.rowId()),"Wrong incident map"));
+            screenCapture("society_incident_map");
             action("close monster response page",() -> mc.setScreen(null));
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
         }
@@ -802,6 +808,14 @@ public final class RenderedClientSmoke {
         action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
         for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
+            if(page==SocietyView.Page.HUNTERS){
+                action("open public Hunter dossier",()->{
+                    var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.Dossier).findFirst().orElseThrow();
+                    clickSocietyRowAction(row.id(),"Open dossier");
+                });
+                screenCapture("society_hunter_dossier");
+                action("return from read-only dossier",()->clickWidget("Back to directory"));
+            }
         }
         societyPage(SocietyView.Page.ASSOCIATION);
         action("register awakened Hunter through Association widget", () -> clickSocietyRowAction("license","Register"));
@@ -1072,6 +1086,8 @@ public final class RenderedClientSmoke {
         clickWidget(widget,label);
         if(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review)
             check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
+        else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail)
+            check(detail.displays(id)&&!origin.pending(),"Read-only details changed the wrong record or submitted an action");
         else check(mc.screen==origin&&origin.pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
@@ -2041,7 +2057,8 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2240,6 +2257,10 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_society_review");
                         capture.put("action",review.getTitle().getString());
                         capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail){
+                        capture.put("screen","huntersgates_society_details");
+                        capture.put("detail",detail.getTitle().getString());capture.put("witness_map",detail.showingMap());
+                        capture.put("gui_width",detail.width);capture.put("gui_height",detail.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

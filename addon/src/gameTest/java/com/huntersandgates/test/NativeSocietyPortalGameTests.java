@@ -67,6 +67,37 @@ public final class NativeSocietyPortalGameTests {
     }
 
     @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void disclosedHunterDossierUsesOnlyPublicRegistration(GameTestHelper helper) {
+        var data=SocietyServices.nativeData(helper.getLevel().getServer());
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();UUID id=UUID.randomUUID();
+        var hunter=new SocietyHunterProfile(id,null,"Dossier verification identity","B","Fighter");
+        hunter.marketGold=8675309;hunter.potential=987654;
+        try(var actor=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);data.putHunterProfile(hunter);
+            services.civic().observe(id,false,hunter.name,0,"B",CivicState.LicenseStatus.ACTIVE,0);
+            var query=new SocietyNetwork.Request(1,0,Page.HUNTERS,0,"browse","all",hunter.name);
+            var reply=SocietyPortal.handle(actor.player,query);
+            var row=reply.rows().stream().filter(r->r.id().equals(id.toString())).findFirst().orElseThrow();
+            var published=services.civic().publicProfile(id).orElseThrow();
+            helper.assertTrue(row.card() instanceof Dossier d&&d.registered()&&d.license().equals(published.license().name())
+                    &&d.raids()==published.raids()&&d.rescues()==published.rescues()&&d.discoveries()==published.discoveries(),
+                    "Dossier uses actual disclosed Association records");
+            helper.assertTrue(!reply.toString().contains("987654")&&!reply.toString().contains("8675309"),
+                    "Public dossier never includes native potential or wallet");
+            services.civic().conceal(id,true);
+            helper.assertTrue(services.civic().publicProfile(id).isEmpty()
+                    &&SocietyPortal.handle(actor.player,query).rows().stream().noneMatch(r->r.id().equals(id.toString())),
+                    "Concealment removes the dossier from the public directory");
+        }finally{
+            data.allHunterProfiles().remove(hunter);carrier.hg$setServices(previous);
+            carrier.hg$setQuarantinedServices(quarantine);data.setDirty();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
     public static void quarantinedNativeServicesDenyActionsWithoutDiscardingOriginal(GameTestHelper helper) {
         var data = SocietyServices.nativeData(helper.getLevel().getServer());
         var carrier = (SocietyServicesCarrier) (Object) data;

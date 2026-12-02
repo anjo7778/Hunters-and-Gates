@@ -9,6 +9,9 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
         String title=row.title();
         if(row.actions().stream().anyMatch(a->a.verb().equals("accept_offer")))
             return new SocietyCardStyle("SERVICE QUOTE",4,CivicStyle.WARNING,title,"",true);
+        if(row.card() instanceof com.huntersandgates.society.network.SocietyView.Crisis crisis)
+            return style("REGIONAL INCIDENT",5,crisis.phase()==com.huntersandgates.society.network.SocietyView.CrisisPhase.RESOLVED
+                    ?CivicStyle.GOOD:CivicStyle.WARNING,title,true);
         return switch(page){
             case HUNTERS -> hunter(title);
             case ACADEMY -> style("ACADEMY / TRAINING",2,CivicStyle.ACCENT,title,false);

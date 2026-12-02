@@ -76,6 +76,16 @@ public final class MonsterSocietyServer {
     }
     public record CrisisReport(UUID id, String name, MonsterDisasters.Phase phase, int threat, int x, int z,
             int witnessedAreas, int confirmedLosses, int deployedHunters, long reportedDay, String advisory) {}
+    /** Bounded public map samples from the same detected incident ledger; no unobserved regions. */
+    public static List<com.huntersandgates.society.network.SocietyView.WitnessRegion> witnessedMap(ServerPlayer viewer, UUID id) {
+        if(viewer==null||id==null)return List.of();
+        var saved=existingData(viewer.getServer());if(saved==null)return List.of();
+        var ledger=saved.state().disasters();
+        if(ledger.incident(id).filter(MonsterDisasters.Incident::detected).isEmpty())return List.of();
+        return ledger.knownTerritories(id).stream().sorted()
+                .limit(com.huntersandgates.society.network.SocietyView.MAX_WITNESSED_MARKERS)
+                .map(r->new com.huntersandgates.society.network.SocietyView.WitnessRegion(r.x(),r.z())).toList();
+    }
     public static List<CrisisReport> crisisReports(ServerPlayer viewer) {
         var saved = viewer == null ? null : existingData(viewer.getServer()); if (saved == null) return List.of();
         var ledger = saved.state().disasters();

@@ -192,3 +192,53 @@ complete UI.6/UI.7 acceptance or an installed pack release. Dedicated Hunter
 dossiers, tournament brackets, geographic incident command center, advanced
 academy and specialist workflows, actual service ingredient/output details,
 and the other documented UI stages remain open.
+
+## Revision 4 — disclosed Hunter dossiers and witnessed incident command
+
+Add dedicated, read-only native detail screens reached from Hunter and
+outbreak cards. A Hunter dossier shows the existing publicly projected
+rank, career, specialty, affiliation and routine, alongside the
+Association's disclosed country, license, title and recorded raids,
+rescues and discoveries. A single-identity public-profile helper uses
+the same concealment and registration checks and fields as the existing
+public roster, without its top-N presentation limit. A visible Hunter
+without a published registration has unavailable achievement counters,
+not invented zero achievements. Concealed identities remain excluded.
+Do not include private potential, System levels, hidden powers, private
+wallets, broker-only history, or undisclosed biographies. Existing
+owner-authorized row details and native actions are retained.
+
+The Association and News outbreak records receive the existing reported
+phase, assessed severity (1–6, not a Hunter rank), actual breach origin,
+witnessed-area count, confirmed losses, cumulative Hunter deployments
+and report day. The incident screen includes a summary and north-up
+coordinate schematic plotting the original breach and up to 64 sorted
+witnessed region centers, labeled with the displayed/total count. An
+undetected incident does not produce markers. No unobserved colony
+coordinates, hidden population, inferred terrain, borders, live troop
+positions or fabricated coverage are sent. This is an observation map,
+not a terrain map, a live tactical command interface or new dispatch
+authority. It opens and closes locally without a transaction request.
+
+The bounded presentation codec is now version 3, retaining the same
+page ordinals and request identities; matching addon builds are
+required. New tests check the disclosed profile against the actual
+registration, concealment, private-value exclusion and typed packet
+round-trips. Rendered test steps open a real public dossier and the
+existing native breach fixture's summary/map. The map model handles
+empty, nearby and extreme-coordinate samples. Local OpenJDK 21 compiled
+the exact SocietyView (4793d6792948521d9ce97d17b23919f16a0951cc)
+and IncidentMapLayout (4541bf496e9d549d4dc6cf7afc3ca6abb0a902f2)
+blobs; a standalone harness passed 36,551 assertions covering record
+bounds, immutable markers, duplicate rejection, unavailable counts
+and viewport geometry. This is domain/layout evidence only, not
+successful native or rendered execution.
+
+At the start of this revision, revision 1 compatibility CI was green
+(46939819397), revision 2's build workflow was canceled, and revision 3's
+build/ordinary-client jobs in 46948979282 were queued while two city jobs
+were running. The next branch push may supersede that run. Full
+exact-source verification remains required. Portraits, complete public
+career histories, dedicated guild administration, actual tournament
+brackets, advanced academy and service flows, terrain-map integration,
+remaining device fonts and rendered polish remain open.

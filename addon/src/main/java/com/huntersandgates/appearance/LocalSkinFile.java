@@ -9,7 +9,8 @@ import java.nio.file.*;
 public final class LocalSkinFile {
     private static final int MAGIC_V1 = 0x48474101;
     private static final int MAGIC_V2 = 0x48474102;
-    private static final int MAGIC = 0x48474103; // HGA, schema 3, optional painted face
+    private static final int MAGIC_V3 = 0x48474103; // painted face
+    private static final int MAGIC = 0x48474104; // painted face + per-pose iris masks
     private LocalSkinFile() {}
 
     public record Selection(byte[] png, boolean slim, BodyShape shape, FaceAnimation face) {
@@ -30,7 +31,7 @@ public final class LocalSkinFile {
     public static Selection read(Path path) throws IOException {
         try (var in = new DataInputStream(Files.newInputStream(path))) {
             int magic=in.readInt();
-            if (magic != MAGIC && magic != MAGIC_V2 && magic != MAGIC_V1) throw new IOException("Unknown appearance format");
+            if (magic != MAGIC && magic != MAGIC_V3 && magic != MAGIC_V2 && magic != MAGIC_V1) throw new IOException("Unknown appearance format");
             int model = in.readUnsignedByte();
             if (model != 0 && model != 1) throw new IOException("Unknown player model");
             int length = in.readInt();
@@ -39,7 +40,7 @@ public final class LocalSkinFile {
             if (bytes.length != length) throw new IOException("Truncated skin data");
             int size=SkinPngRules.dimension(bytes);
             BodyShape shape=magic==MAGIC_V1?BodyShape.DEFAULT:readShape(in);
-            FaceAnimation face=magic==MAGIC?FaceAnimation.read(in,size):null;
+            FaceAnimation face=(magic==MAGIC||magic==MAGIC_V3)?FaceAnimation.read(in,size,magic==MAGIC):null;
             if(in.read()!=-1)throw new IOException("Trailing appearance data");
             return new Selection(bytes, model == 1,shape,face);
         }
@@ -61,12 +62,13 @@ public final class LocalSkinFile {
         Path tmp = Files.createTempFile(path.getParent(), "avatar-", ".tmp");
         try {
             try (var out = new DataOutputStream(Files.newOutputStream(tmp))) {
-                out.writeInt(face==null?MAGIC_V2:MAGIC);
+                boolean withGlow=face!=null&&!face.eyeGlowMasks().isEmpty();
+                out.writeInt(face==null?MAGIC_V2:withGlow?MAGIC:MAGIC_V3);
                 out.writeByte(slim ? 1 : 0);
                 out.writeInt(png.length);
                 out.write(png);
                 writeShape(out,shape);
-                if(face!=null)face.write(out);
+                if(face!=null)face.write(out,withGlow);
             }
             try {
                 Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);

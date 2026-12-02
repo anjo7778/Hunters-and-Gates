@@ -6,22 +6,27 @@ import java.nio.ByteBuffer;
 import java.util.*;
 
 /** Studio v2 painted-UV facial patches. Only embedded, bounded PNGs are accepted. */
-public record FaceAnimation(int faceSize, List<byte[]> blink, List<byte[]> mouth, String sourceHash) {
+public record FaceAnimation(int faceSize, List<byte[]> blink, List<byte[]> mouth, String sourceHash, List<byte[]> eyeGlowMasks) {
     public static final int MAX_PATCH_BYTES = 8 * 1024 * 1024;
     public static final int MAX_TOTAL_BYTES = 72 * 1024 * 1024;
     private static final String PNG = "data:image/png;base64,";
     private static final List<String> MOUTHS = List.of("soft", "wide", "round", "narrow");
 
+    public FaceAnimation(int faceSize,List<byte[]> blink,List<byte[]> mouth,String sourceHash){
+        this(faceSize,blink,mouth,sourceHash,List.of());
+    }
     public FaceAnimation {
         if(faceSize < 8 || faceSize > 1024 || Integer.bitCount(faceSize)!=1)
             throw new IllegalArgumentException("Invalid facial patch size");
-        blink=List.copyOf(blink); mouth=List.copyOf(mouth);
+        blink=List.copyOf(blink); mouth=List.copyOf(mouth); eyeGlowMasks=List.copyOf(eyeGlowMasks);
+        if(!eyeGlowMasks.isEmpty()&&(eyeGlowMasks.size()!=blink.size()+1||sourceHash==null||sourceHash.isEmpty()))
+            throw new IllegalArgumentException("Eye glow requires one mask per blink pose and the base face hash");
         if((!blink.isEmpty() && blink.size()!=12) || mouth.size()!=4)
             throw new IllegalArgumentException("Expected twelve blink patches (or none) and four mouth patches");
         if(sourceHash==null || (!sourceHash.isEmpty()&&!sourceHash.matches("[a-f0-9]{64}")))
             throw new IllegalArgumentException("Invalid facial source hash");
         long total=0;
-        for(var frames:List.of(blink,mouth))for(byte[] frame:frames){
+        for(var frames:List.of(blink,mouth,eyeGlowMasks))for(byte[] frame:frames){
             checkPatch(frame,faceSize); total+=frame.length;
         }
         if(total>MAX_TOTAL_BYTES)throw new IllegalArgumentException("Facial patches exceed storage budget");
@@ -58,29 +63,44 @@ public record FaceAnimation(int faceSize, List<byte[]> blink, List<byte[]> mouth
         var mouth=new ArrayList<byte[]>();
         for(String pose:MOUTHS)mouth.add(decode(poses.get(pose).getAsString()));
         String hash=face.has("sourceFaceSHA256")?face.get("sourceFaceSHA256").getAsString():"";
-        return new FaceAnimation(size,blink,mouth,hash);
+        var glow=new ArrayList<byte[]>();
+        if(face.has("eyeGlowMasks")){
+            var masks=face.getAsJsonArray("eyeGlowMasks");
+            if(masks.size()!=blink.size()+1)throw new IllegalArgumentException("Incorrect eye glow mask count");
+            for(var mask:masks)glow.add(decode(mask.getAsString()));
+        }
+        return new FaceAnimation(size,blink,mouth,hash,glow);
     }
-    void write(DataOutputStream out)throws IOException{
+    void write(DataOutputStream out,boolean withGlow)throws IOException{
         out.writeInt(faceSize);out.writeUTF(sourceHash);out.writeByte(blink.size());
         for(var frames:List.of(blink,mouth))for(byte[] frame:frames){
             out.writeInt(frame.length);out.write(frame);
         }
+        if(withGlow)for(byte[] mask:eyeGlowMasks){out.writeInt(mask.length);out.write(mask);}
     }
-    static FaceAnimation read(DataInputStream in,int skinSize)throws IOException{
+    static FaceAnimation read(DataInputStream in,int skinSize,boolean withGlow)throws IOException{
         int size=in.readInt();String hash=in.readUTF();int count=in.readUnsignedByte();
         if(size!=skinSize/8||(count!=0&&count!=12))throw new IOException("Invalid saved facial animation");
-        var blink=new ArrayList<byte[]>();var mouth=new ArrayList<byte[]>();long total=0;
-        for(int i=0;i<count+4;i++){
+        var blink=new ArrayList<byte[]>();var mouth=new ArrayList<byte[]>();var glow=new ArrayList<byte[]>();long total=0;
+        for(int i=0;i<count+4+(withGlow?count+1:0);i++){
             int length=in.readInt();total+=length;
             if(length<33||length>MAX_PATCH_BYTES||total>MAX_TOTAL_BYTES)throw new IOException("Invalid saved facial PNG length");
             byte[] frame=in.readNBytes(length);
             if(frame.length!=length)throw new IOException("Truncated facial PNG");
-            (i<count?blink:mouth).add(frame);
+            (i<count?blink:i<count+4?mouth:glow).add(frame);
         }
-        try{return new FaceAnimation(size,blink,mouth,hash);}
+        try{return new FaceAnimation(size,blink,mouth,hash,glow);}
         catch(IllegalArgumentException ex){throw new IOException("Invalid saved facial animation",ex);}
     }
 
+    /** The authored two-channel mask uses red for the actor's right eye and green for left.
+     * The packed native pixel is ABGR; output is white with the chosen intensity in alpha.
+     */
+    public static int glowPixel(int abgr,boolean left){
+        if((abgr>>>24)==0)return 0;
+        int intensity=(abgr>>>(left?8:0))&255;
+        return intensity==0?0:(intensity<<24)|0xffffff;
+    }
     /** ABGR straight-alpha source-over, for NativeImage pixels. */
     public static int over(int base,int patch){
         int a=patch>>>24;

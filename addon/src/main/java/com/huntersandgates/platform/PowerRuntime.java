@@ -62,7 +62,9 @@ public final class PowerRuntime {
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
-        if(!(actor instanceof net.solocraft.entity.HunterEntity))return target.addEffect(effect,actor);
+        if(!com.huntersandgates.tournament.TournamentSuppression.allowsEffect(actor,effect))return false;
+        if(!(actor instanceof net.solocraft.entity.HunterEntity)
+                &&!com.huntersandgates.tournament.TournamentSuppression.limited(actor))return target.addEffect(effect,actor);
         var spec=lease.step();
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
@@ -119,6 +121,7 @@ public final class PowerRuntime {
         var lease=ACTIVE.get(actor).stream().filter(state->state.id.equals(id)).findFirst().orElseThrow().lease;
         if(spec.integer("slow_falling",0)>0)applyStatus(actor,actor,new MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING,spec.integer("duration_ticks",160)),lease);
         if(spec.integer("resistance",0)>0)applyStatus(actor,actor,new MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE,spec.integer("duration_ticks",160),Math.min(3,spec.integer("resistance",1)-1)),lease);
+        com.huntersandgates.tournament.TournamentSuppression.maintain(actor);
         return true;
     }
     private static boolean debuff(LivingEntity actor,String id,PowerCatalog.Step spec){
@@ -221,6 +224,7 @@ public final class PowerRuntime {
         return false;
     }
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
+        if(!com.huntersandgates.tournament.TournamentSuppression.allowSummons(actor,Math.min(4,spec.integer("count",1))))return false;
         // A reviewed bounded summon allowlist prevents data packs spawning destructive bosses.
         String type=spec.text("entity","minecraft:wolf");if(!Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand").contains(type))return false;
         if(ACTIVE.getOrDefault(actor,List.of()).size()+PowerOperations.activeCount(actor)>=4||activeCount()>=512||ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(s->s.id.equals(id)))return false;
@@ -238,7 +242,10 @@ public final class PowerRuntime {
             living.getPersistentData().putString("huntersgates_summon_session",SUMMON_SESSION);
             living.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());
             living.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE,1200),actor);
-            if(level.addFreshEntity(living))created.add(living);
+            if(level.addFreshEntity(living)){
+                com.huntersandgates.tournament.TournamentSuppression.inheritSummonLimit(actor,living);
+                created.add(living);
+            }
         }
         if(created.isEmpty())return false;
         if(timed(actor,id,spec,created))return true;
@@ -298,11 +305,12 @@ public final class PowerRuntime {
     private static void tickSummons(LivingEntity actor,Active state){
         for(var pet:state.summons){
             if(!pet.isAlive()||pet.isRemoved())continue;
+            com.huntersandgates.tournament.TournamentSuppression.maintain(pet);
             pet.clearFire();LivingEntity target=PowerTargets.hostiles(actor,12,8).stream().filter(t->t.distanceToSqr(pet)<100&&PowerCombat.hasLoadedLineOfSight(pet,t)).findFirst().orElse(null);
             boolean healer=state.spec.text("mode","").equals("healer");
             Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
             Vec3 delta=goal.subtract(pet.position());
-            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(.18);if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
+            if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(com.huntersandgates.tournament.TournamentSuppression.summonMovement(actor,.18));if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
             if(healer){actor.heal(1);PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,pet.getEyePosition(),actor.getEyePosition(),.08f,15);}

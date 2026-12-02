@@ -26,7 +26,9 @@ public final class UniqueAegisService {
 
     private static boolean survival(ServerPlayer p){
         return p!=null&&p.getServer()!=null&&p.getServer().isSameThread()&&p.isAlive()
-            &&!p.isSpectator()&&!p.getAbilities().instabuild;
+            &&!p.isSpectator()&&!p.getAbilities().instabuild
+            &&!com.huntersandgates.tournament.TournamentSuppression.limited(p)
+            &&!com.huntersandgates.tournament.TournamentService.protectedEntity(p);
     }
     private static long now(ServerPlayer p){return p.getServer().overworld().getGameTime();}
     private static Optional<Bearer> bearer(ItemStack stack){

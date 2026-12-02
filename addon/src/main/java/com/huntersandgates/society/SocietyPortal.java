@@ -10,6 +10,7 @@ import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.society.network.SocietyNetwork.Request;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.network.SocietyView.*;
+import com.huntersandgates.tournament.TournamentService;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.ArrayList;
@@ -48,7 +49,7 @@ public final class SocietyPortal {
         } else if (!"read".equals(request.verb())) {
             if (!viewer.isAlive() || viewer.isRemoved()) {
                 status = "denied"; message = "Respawn before using society services. Your saved items and payments are retained.";
-            } else if (request.revision() != revision(services)) {
+            } else if (request.revision() != revision(viewer, services)) {
                 status = "conflict"; message = "Society policies changed. The current records are now loaded; review and retry.";
             } else {
                 try {
@@ -69,13 +70,17 @@ public final class SocietyPortal {
         }
         int offset = Math.min(Math.max(0, request.offset()), Math.max(0, (all.size() - 1) / SocietyView.PAGE_SIZE * SocietyView.PAGE_SIZE));
         List<Row> page = all.subList(offset, Math.min(all.size(), offset + SocietyView.PAGE_SIZE));
-        return new Snapshot(request.page(), offset, all.size(), revision(services), Math.max(0, nativeData.getSimulationCycle()),
+        return new Snapshot(request.page(), offset, all.size(), revision(viewer, services), Math.max(0, nativeData.getSimulationCycle()),
                 true, CountryServer.canEdit(viewer), status, safe(message, 512), page);
     }
 
     private static Outcome act(ServerPlayer viewer, SocietyServicesState state, Request request) {
         var data = SocietyServices.nativeData(viewer.getServer());
         String verb = request.verb(), target = request.target(), value = request.value().strip();
+        if (verb.startsWith("tournament_")) {
+            var outcome = TournamentService.action(viewer, verb, target, value);
+            return new Outcome(outcome.ok(), outcome.message());
+        }
         switch (verb) {
             case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
@@ -130,6 +135,7 @@ public final class SocietyPortal {
                 return new Outcome(result.ok(), result.message());
             }
             case "register": {
+                CivicService.canonicalRank(net.solocraft.api.HunterProgress.rank(viewer));
                 String result = CivicService.registerPlayer(viewer);
                 var registration = state.civic().registration(viewer.getUUID());
                 return new Outcome(registration != null && registration.status() == CivicState.LicenseStatus.ACTIVE, result);
@@ -142,7 +148,7 @@ public final class SocietyPortal {
             default: break;
         }
         if (!CountryServer.canEdit(viewer)) return new Outcome(false, "Only this world's owner may change society policies.");
-        if (revision(state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
+        if (revision(viewer, state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
         if (verb.equals("competitions_toggle")) {
             state.civic().competitions(state.civic().revision(), !state.civic().competitions().enabled()); data.setDirty();
             return new Outcome(true, "Voluntary raid challenge policy updated.");
@@ -280,6 +286,7 @@ public final class SocietyPortal {
         var result = new ArrayList<Row>();
         boolean edit = CountryServer.canEdit(viewer);
         switch (page) {
+            case TOURNAMENTS -> result.addAll(TournamentService.rows(viewer));
             case OVERVIEW -> {
                 result.add(row("society", "Hunter society", List.of(
                         data.allHunterProfiles().size() + " native Hunter identities · " + GuildSavedData.get(viewer.serverLevel()).allGuilds().size() + " guilds",
@@ -493,6 +500,7 @@ public final class SocietyPortal {
     }
 
     private static void settingsRows(ServerPlayer viewer, SocietyServicesState state, boolean edit, List<Row> result) {
+        result.addAll(TournamentService.policyRows(viewer));
         result.add(row("life", "Hunter lives", List.of("Autonomous new career choices: " + on(state.life().autonomousCareers()),
                 "Relationships and memories: " + on(state.life().relationshipsEnabled())), edit ? List.of(
                 action("careers_toggle", "Toggle careers", "Existing career decisions are retained."),
@@ -559,7 +567,10 @@ public final class SocietyPortal {
         var saved = CountryServer.data(viewer.getServer());
         return saved.healthy() && id >= 0 && id < saved.state().config().countryCount() ? saved.state().country(id).name() : "Unregistered region";
     }
-    private static long revision(SocietyServicesState state) { return Math.addExact(state.policyRevision(), state.civic().revision()); }
+    private static long revision(ServerPlayer viewer, SocietyServicesState state) {
+        return Math.addExact(Math.addExact(state.policyRevision(), state.civic().revision()),
+                TournamentService.revision(viewer.getServer()));
+    }
     private static UUID uuid(String text) { try { return UUID.fromString(text); } catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("That record is no longer available."); } }
     private static long amount(String text) {
         try { long amount = Long.parseLong(text.replace(",", "")); if (amount > 0) return amount; }

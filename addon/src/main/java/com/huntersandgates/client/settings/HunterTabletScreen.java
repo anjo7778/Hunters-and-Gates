@@ -47,11 +47,12 @@ public final class HunterTabletScreen extends Screen {
             new App("Academies","Training, students and instructors",2,()->SocietyClient.open(this,Page.ACADEMY)),
             new App("Countries","National rankings, residence and laws",8,()->CountryClient.openWorld(this)),
             new App("Association","Registration and public records",5,()->SocietyClient.open(this,Page.ASSOCIATION)),
+            new App("Tournaments","Live brackets, rank limits, entry, surrender and recorded results",9,()->SocietyClient.open(this,Page.TOURNAMENTS)),
             new App("Power settings","World awakening settings and controls",11,()->PowerSettingsClient.openWorld(this)),
             new App("Policies","Public policies; only the world owner may edit",7,()->SocietyClient.open(this,Page.SETTINGS))
         );
         int reserve=TabletGrid.identityHeight(layout.wide,height);
-        grid=new TabletGrid(layout.bodyX+8,65+reserve,layout.bodyWidth-16,layout.bottom-72-reserve,layout.wide);
+        grid=new TabletGrid(layout.bodyX+8,65+reserve,layout.bodyWidth-16,layout.bottom-72-reserve,layout.wide,apps.size());
         for(int i=0;i<apps.size();i++){
             var app=apps.get(i);
             var button=addRenderableWidget(CivicTheme.button(Component.literal(app.title()),ignored->app.action().run())

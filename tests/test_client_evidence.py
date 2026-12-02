@@ -71,6 +71,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "tablet receives authenticated home records", "refresh tablet home through native control",
                 "tablet refresh receives authenticated home records",
                 "compact tablet shows authenticated national identity",
+                "open tournaments from actual Hunter Tablet app", "tablet tournament page receives authoritative records",
+                "return from tournaments to tablet home", "tournament navigation preserves tablet home",
+                "society Tournaments snapshot arrives", "resize tournaments to desktop layout",
                 "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
                 "native tablet shell renders the actual roster",
                 "native tablet full-size control retains the original screen",
@@ -151,6 +154,31 @@ class ClientEvidenceTests(unittest.TestCase):
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
             "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+        self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
+            "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
+            "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
+            "client_cap_packet": True, "client_clear_packet": True, "reconnect_refill_after_proof": True,
+            "client_match_uuid": "43333333-3333-4333-8333-333333333333",
+            "uncapped_mana": 11000, "uncapped_intelligence": 100, "spent_mana": 275,
+            "limited_client": {"maximum_mana": 1000, "effective_intelligence": 5, "hud_mana": 1000, "mana": 275, "speed": .12},
+            "restored_client": {"maximum_mana": 11000, "effective_intelligence": 100, "hud_mana": 11000, "mana": 275, "speed": .6},
+            "arena_uuid": "41111111-1111-4111-8111-111111111111", "event_uuid": "42222222-2222-4222-8222-222222222222"}
+        for stage in ("prepared_ranks", "entered_ranks"):
+            self.result["tournaments"][stage] = {"actual_rank": "S", "registered_rank": "S",
+                "hunter_rank": 6, "previous_rank": 6, "rank_number": 6, "level": 1, "system_player": False}
+        self.result["checks"] += ["tournament arena packet creates actual organizer record",
+            "native rank ascension finishes before arena capture",
+            "physical tournament arena geometry reaches the client", "tournament_arena screenshot saved",
+            "tournament creation packet opens actual training bracket",
+            "tournament entry packet enrolls actual player without new gold",
+            "tournament withdrawal releases entry without minting prizes",
+            "native tournament limiter reaches the real client",
+            "native client APIs and HUD remain limited after refresh",
+            "end isolated limiter without restoring spent native mana",
+            "native tournament limiter clear reaches the real client",
+            "native client clear restores maxima without a mana refill",
+            "restore isolated client limiter fixture equipment and regeneration",
+            "refill independent reconnect combat after limiter proof"]
         self.result["checks"] += ["Association packet registers actual native player", "auction packet preserves original item in escrow",
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
@@ -307,6 +335,9 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
                 "result_status": "conflict" if name == "society_conflict" else "applied"})
+        self.result["screenshots"]["tournament_arena"].update({"arena_uuid": self.result["tournaments"]["arena_uuid"],
+            "camera_type": "FIRST_PERSON", "world_geometry_verified": True, "construct_kind": -1,
+            "announcements_clear": True, "native_announcement_state": {"active": False, "queued": 0}})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -326,6 +357,7 @@ class ClientEvidenceTests(unittest.TestCase):
                     else "applied" if name == "countries_policy" else "loaded"})
         for name, flag in (("countries_overview_wide", "desktop_directory"),
                            ("society_overview_wide", "desktop_sidebar"),
+                           ("society_tournaments_wide", "desktop_sidebar"),
                            ("hunter_tablet_home_wide", "desktop_apps")):
             self.result["screenshots"][name].update({flag: True, "gui_width": 960, "gui_height": 540})
         self.result["screenshots"]["countries_overview_wide"]["national_dashboard"] = True
@@ -699,6 +731,67 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
 
+    def test_tournament_evidence_requires_real_entry_and_no_training_money(self):
+        good = deepcopy(self.result)
+        for field, bad in (("enter_packet", False), ("withdraw_packet", False), ("wallet_after", 10001),
+                           ("venue_country", 4), ("physical_venue_ready", False),
+                           ("client_cap_packet", False), ("client_clear_packet", False),
+                           ("event_uuid", good["tournaments"]["arena_uuid"])):
+            self.result = deepcopy(good)
+            self.result["tournaments"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["checks"].remove("tournament creation packet opens actual training bracket")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
+
+    def test_tournament_arena_requires_its_actual_world_frame(self):
+        good = deepcopy(self.result)
+        for field, bad in (("arena_uuid", good["tournaments"]["event_uuid"]), ("world_geometry_verified", False),
+                           ("camera_type", "THIRD_PERSON_BACK"), ("construct_kind", -2), ("announcements_clear", False),
+                           ("native_announcement_state", {"active": True, "queued": 0}),
+                           ("native_announcement_state", {"active": False, "queued": 1})):
+            self.result = deepcopy(good)
+            self.result["screenshots"]["tournament_arena"][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+
+    def test_reconnect_fixture_cannot_refill_before_tournament_resource_proof(self):
+        sequence = self.result["checks"]
+        refill = sequence.index("refill independent reconnect combat after limiter proof")
+        proof = sequence.index("native client clear restores maxima without a mana refill")
+        sequence[refill], sequence[proof] = sequence[proof], sequence[refill]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Tournament"):
+            client.verify(self.evidence, "abc123")
+
+    def test_tournament_entry_requires_the_actual_assessed_higher_rank(self):
+        good = deepcopy(self.result)
+        for stage, field, bad in (("prepared_ranks", "actual_rank", ""),
+                                  ("prepared_ranks", "hunter_rank", 0),
+                                  ("entered_ranks", "registered_rank", "E"),
+                                  ("entered_ranks", "rank_number", 1)):
+            self.result = deepcopy(good)
+            self.result["tournaments"][stage][field] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
+
+    def test_tournament_native_client_limits_require_real_cap_and_clear_observations(self):
+        good = deepcopy(self.result)
+        for sample, key, bad in (("limited_client", "effective_intelligence", 100),
+                                 ("limited_client", "hud_mana", 11000), ("limited_client", "speed", .6),
+                                 ("restored_client", "hud_mana", 1000), ("restored_client", "mana", 11000),
+                                 ("restored_client", "maximum_mana", float("nan"))):
+            self.result = deepcopy(good)
+            self.result["tournaments"][sample][key] = bad
+            self.save()
+            with self.assertRaisesRegex(ValueError, "Tournament"):
+                client.verify(self.evidence, "abc123")
     def test_monsters_require_actual_models_owner_commands_and_wounded_rejoin(self):
         original = deepcopy(self.result)
         for field in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command", "owner_projection_command",

@@ -152,9 +152,10 @@ def verified_society_results(root: Path) -> dict | None:
                               [evidence / "gametest-without-society/gametest-results.xml"])
     recorded = json.loads((evidence / "result.json").read_text()).get("society_coverage")
     if actual.get("status") != "pass" or recorded != actual:
-        raise ReleaseError("Every current expanded society GameTest must pass exactly once; common wire tests must also pass without Hunter Society.")
+        raise ReleaseError("Every current expanded society GameTest must pass exactly once; wire and tournament suppression tests must also pass without Hunter Society.")
     return {domain: result["passed"] for domain, result in actual["domains"].items()} | {
-        "wire_without_optional_society": actual["without_optional_society"]["passed"]}
+        "wire_without_optional_society": actual["without_optional_society"]["passed"],
+        "tournament_suppression_without_optional_society": actual["tournament_suppression_without_optional_society"]["passed"]}
 
 
 def package(root: Path, output: Path, source_sha: str) -> dict:

@@ -33,4 +33,26 @@ public final class ArtifactActivationGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=60)
+    public static void tournamentArtifactsCannotSpendOrGrantEffects(GameTestHelper helper){
+        try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;
+            helper.assertTrue(com.huntersandgates.tournament.TournamentSuppression.begin(player,
+                com.huntersandgates.platform.HumanPotential.Rank.E,java.util.UUID.randomUUID()),"Tournament suppression starts");
+            try{
+                var pendant=new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get());
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,pendant);
+                ArtifactActivation.useInHand(ArtifactActivation.Kind.GUARDIAN,player.level(),player,net.minecraft.world.InteractionHand.MAIN_HAND);
+                helper.assertTrue(pendant.getDamageValue()==0&&!player.hasEffect(MobEffects.ABSORPTION)
+                    &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.GUARDIAN_PENDANT)==0,
+                    "Suppression blocks artifact before charge or cooldown");
+                var frame=new ItemStack(ArtifactContent.AEGIS_FRAME.get());
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,frame);
+                helper.assertTrue(UniqueAegisService.awaken(player,net.minecraft.world.InteractionHand.MAIN_HAND)==ArtifactActivation.Result.INELIGIBLE
+                    &&ItemStack.matches(player.getMainHandItem(),frame),"Suppression blocks unique issuance");
+            }finally{com.huntersandgates.tournament.TournamentSuppression.end(player);}
+        }
+        helper.succeed();
+    }
 }

@@ -7,7 +7,8 @@ public final class SocietyView {
     public static final int PAGE_SIZE = 20;
     public enum Page {
         OVERVIEW("Society"), HUNTERS("Hunters"), ACADEMY("Academies"), MARKET("Market"),
-        SERVICES("Services"), ASSOCIATION("Association"), NEWS("News"), SETTINGS("Policies");
+        SERVICES("Services"), ASSOCIATION("Association"), NEWS("News"), SETTINGS("Policies"),
+        TOURNAMENTS("Tournaments");
         private final String label;
         Page(String label) { this.label = label; }
         public String label() { return label; }

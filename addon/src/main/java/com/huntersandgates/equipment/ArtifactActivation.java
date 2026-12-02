@@ -82,6 +82,7 @@ public final class ArtifactActivation {
 
     public static Result activate(ServerPlayer player,Kind kind,Access slot){
         if(player==null||kind==null||slot==null||player.getServer()==null||!player.getServer().isSameThread())return Result.UNAVAILABLE;
+        if(com.huntersandgates.tournament.TournamentSuppression.limited(player)||com.huntersandgates.tournament.TournamentService.protectedEntity(player))return Result.INELIGIBLE;
         if(kind==Kind.AEGIS)return UniqueAegisService.activate(player,slot);
         var current=Objects.requireNonNull(slot.read()).copy();
         if(!kind.available(player,current))return Result.INELIGIBLE;

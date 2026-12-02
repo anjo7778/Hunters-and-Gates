@@ -58,12 +58,14 @@ public final class SocietyScreen extends Screen {
     @Override protected void init() {
         layout = new CivicLayout(width,height,true,79,16,false);
         int contentWidth=layout.width,left=layout.left;
-        tabs=new CivicTabs(left,contentWidth,Page.values().length,Math.max(72,(contentWidth-12)/4>=72?72:60));
+        // Nine destinations still fit two tab rows at the smallest supported GUI scale.
+        tabs=CivicTabs.directory(left,contentWidth,Page.values().length);
         for (Page choice : Page.values()) {
             int navX=tabs.x(choice.ordinal()),navY=tabs.y(choice.ordinal()),navW=tabs.width(choice.ordinal());
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
                 page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
             }).bounds(navX,navY,navW,CivicTabs.HEIGHT).selected(choice==page).tab().build());
+            button.setTooltip(Tooltip.create(Component.literal(choice.label())));
             button.active=choice!=page&&!pending;
         }
         metrics=layout.wide&&page==Page.OVERVIEW?SocietyDashboard.from(snapshot):null;

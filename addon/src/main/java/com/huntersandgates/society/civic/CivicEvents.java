@@ -66,6 +66,7 @@ public final class CivicEvents {
             }
         }
         if (owner == null) return;
+        if (com.huntersandgates.tournament.TournamentService.participating(owner)) return;
         UUID subject = identity(level, owner); if (subject == null) return;
         boolean emergency = nearbyHostile(level, owner);
         // One coordinated wall/formation is one public incident, not one charge per spawned construct.

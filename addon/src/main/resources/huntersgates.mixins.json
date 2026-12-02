@@ -6,7 +6,12 @@
   "mixins": [
     "PlayerPhaseMixin",
     "NativeOreTrialGenerationMixin",
-    "NativeExpansionOutcropMixin"
+    "NativeExpansionOutcropMixin",
+    "TournamentManaMixin",
+    "TournamentNativeStatsMixin",
+    "TournamentTargetMixin",
+    "TournamentSkillDispatchMixin",
+    "TournamentSkillRegistryMixin"
   ],
   "injectors": {
     "defaultRequire": 1

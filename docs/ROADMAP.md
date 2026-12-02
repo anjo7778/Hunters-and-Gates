@@ -2,8 +2,7 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.3` civic UI update,
-which retains the completed society release.
+The repository manifest/lock pin the verified `0.5.0-alpha.4` release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
 and Story) are accepted future work, not implemented;
@@ -1508,7 +1507,16 @@ that a new world provides usable facilities and services without manual
 construction or configuration. Mod declarations, downloaded schematics,
 algorithm tests and server boot alone do not pass these gates.
 
-## 5. Tournaments and suppression — planned
+## 5. Tournaments and suppression — implemented in source; final acceptance pending
+
+Implemented for source version `0.5.0-alpha.5`. The
+[Phase 5 guide and acceptance matrix](PHASE5_TOURNAMENTS.md) describe the physical
+bout lifecycle, verified entry, suppression, tournament interface, finite funded
+prizes and sponsorship integration. Combined Java, native, absent-Society and
+Python checks passed locally and native acceptance also passed in hosted CI.
+Final rendered-client, integrated-city and release acceptance remains pending;
+the managed pack still selects `0.5.0-alpha.4` until separate publication and
+activation.
 
 Official tournaments use knockout/surrender/ring-out rules and effect cleanup.
 Separate genuine newcomer events from rank-limited open events. A powerful player
@@ -1519,15 +1527,15 @@ effect. Releasing the limiter during an eligible event disqualifies the entrant.
 
 ### Hunter evaluations and international competitions
 
-Add official rank assessments/reassessments, competitive training, academy
-events and national/international tournaments. Allow independent Hunters to
-enter without guild membership. Use actual recorded results for rankings,
-titles, sponsorship eligibility and prizes. Match entrants by event rules,
-not by automatically scaling the entire world to the player. Account for
-equipment eligibility, summons and all existing suppression rules. Provide
-safe arenas, spectators, medical recovery and configurable competition
-frequency. Simulated competitions and repeatable training cannot mint
-unbounded rare items or bypass normal progression.
+Provides official rank assessment and reassessment, competitive training,
+academy events and national/international tournaments. Independent Hunters can
+enter without guild membership. Recorded results determine rankings, titles,
+sponsorship eligibility and funded prizes. Event rules match entrants without
+scaling the entire world to the player. Equipment eligibility, summons and
+lingering effects remain subject to suppression. Physical arenas provide
+spectator galleries and medical recovery; the owner can configure competition
+frequency. Simulated outcomes and repeatable training cannot mint rare items
+or bypass normal progression.
 
 ## 6. Advanced gates, equipment, endgame and System services — planned
 

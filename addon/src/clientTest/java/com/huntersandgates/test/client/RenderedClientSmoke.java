@@ -840,6 +840,63 @@ public final class RenderedClientSmoke {
         action("back to the phone after withdrawal",()->clickWidget("Back"));
         action("open marketplace on smartphone",()->clickWidget("Market"));
         screenCapture("phone_market");
+        action("open real market search controls",()->clickWidget("Search / filter"));
+        waitFor("native market search screen opens",()->phoneScreen("PhoneMarketBrowseScreen"));
+        action("enter search and choose fixed-price category",()->{
+            editWidget("Item or shop search").setValue("hg_no_matching_listing_7f29c1");
+            clickWidget("Category: All");
+            clickWidget("Category: Auctions");
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Category: Fixed price")),"Market category control did not advance");
+        });
+        screenCapture("phone_market_search");
+        action("apply market search through actual widget",()->clickWidget("Apply"));
+        waitFor("filtered market contains no purchasable row",()->mc.screen instanceof PhoneScreen phone
+                &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
+                &&!w.active&&w.getMessage().getString().equals("No action"))
+                &&widgets(phone.children()).stream().filter(w->w.visible&&w.getMessage().getString().equals("Next")).noneMatch(w->w.active));
+        screenCapture("phone_market_empty");
+        action("reopen market search with retained filter",()->clickWidget("Search / filter"));
+        action("reset market search and category",()->{
+            check(editWidget("Item or shop search").getValue().equals("hg_no_matching_listing_7f29c1"),"Search did not survive returning to the market");
+            clickWidget("Reset");
+            check(editWidget("Item or shop search").getValue().isEmpty(),"Market reset did not clear query");
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Category: All")),"Market reset did not restore category");
+            clickWidget("Apply");
+        });
+        waitFor("market returns after resetting local filter",()->mc.screen instanceof PhoneScreen phone&&phone.activePage().equals("MARKET"));
+        // Inspect every remaining top-level app through ordinary native widget navigation.
+        // Unavailable/empty service views are legitimate in this ordinary (non-modern) world.
+        String[][] pages={{"News","NEWS","phone_news"},{"Inbox","INBOX","phone_inbox"},
+                {"People","CONTACTS","phone_people"},{"Ranks","RANKINGS","phone_ranks"},
+                {"Alerts","ALERTS","phone_alerts"},{"Map","MAP","phone_map"},
+                {"Homes","ESTATE","phone_homes"},{"ID","IDENTITY","phone_identity"},
+                {"Safety","SAFETY","phone_safety"},{"Travel","TRAVEL","phone_travel"}};
+        for(String[] entry:pages){
+            String label=entry[0],page=entry[1],capture=entry[2];
+            action("navigate phone app "+page,()->clickWidget(label));
+            waitFor("actual phone app "+page+" is non-pausing",()->mc.screen instanceof PhoneScreen phone
+                    &&phone.activePage().equals(page)&&!phone.isPauseScreen());
+            screenCapture(capture);
+        }
+        action("open map directory from real phone",()->{clickWidget("Map");clickWidget("Open map");});
+        waitFor("phone regional map opens",()->phoneScreen("PhoneMapScreen"));
+        screenCapture("phone_map_detail");
+        action("return from regional map",()->clickWidget("Back"));
+        action("open structured contact messages",()->{clickWidget("People");clickWidget("Messages");});
+        waitFor("phone messages screen opens",()->phoneScreen("PhoneChatScreen"));
+        screenCapture("phone_messages");
+        action("return from structured messages",()->clickWidget("Back"));
+        action("open real notification preferences",()->{clickWidget("Alerts");clickWidget("Preferences");});
+        waitFor("phone preference screen opens",()->phoneScreen("PhonePreferencesScreen"));
+        screenCapture("phone_preferences");
+        action("return without changing preferences",()->clickWidget("Back"));
+        action("inspect phone at wide native GUI scale",()->{
+            mc.options.guiScale().set(1);mc.resizeDisplay();clickWidget("Market");
+        });
+        screenCapture("phone_market_wide");
+        action("restore ordinary phone GUI scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         action("close the actual phone after verification",()->clickWidget("Close"));
         serverAction("restore held item and verify no money created",p->{
             check(PlayerGuildFunds.balance(p)==phoneWalletBefore,"Phone acceptance fixture changed native wealth");
@@ -2059,7 +2116,10 @@ public final class RenderedClientSmoke {
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
-                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen") || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || phoneScreen("PhoneFinanceScreen") || phoneScreen("PhoneTransactionScreen")
+                    || phoneScreen("PhoneMarketBrowseScreen") || phoneScreen("PhoneMapScreen")
+                    || phoneScreen("PhoneChatScreen") || phoneScreen("PhonePreferencesScreen")
+                    || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2258,9 +2318,15 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_phone");
                         capture.put("page",phone.activePage());
                         capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
-                    } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")){
+                    } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")
+                            ||phoneScreen("PhoneMarketBrowseScreen")||phoneScreen("PhoneMapScreen")
+                            ||phoneScreen("PhoneChatScreen")||phoneScreen("PhonePreferencesScreen")){
                         capture.put("screen","huntersgates_phone");
-                        capture.put("page",phoneScreen("PhoneFinanceScreen")?"PAYMENTS":"CONFIRM");
+                        capture.put("page",phoneScreen("PhoneFinanceScreen")?"PAYMENTS":
+                                phoneScreen("PhoneTransactionScreen")?"CONFIRM":
+                                phoneScreen("PhoneMarketBrowseScreen")?"MARKET_SEARCH":
+                                phoneScreen("PhoneMapScreen")?"MAP_DETAIL":
+                                phoneScreen("PhoneChatScreen")?"MESSAGES":"PREFERENCES");
                         capture.put("gui_width",mc.screen.width);capture.put("gui_height",mc.screen.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");

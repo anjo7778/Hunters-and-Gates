@@ -49,11 +49,23 @@ MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
-PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET"}
+PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET",
+             "phone_market_search":"MARKET_SEARCH","phone_market_empty":"MARKET","phone_market_wide":"MARKET",
+             "phone_news":"NEWS","phone_inbox":"INBOX","phone_people":"CONTACTS","phone_ranks":"RANKINGS",
+             "phone_alerts":"ALERTS","phone_map":"MAP","phone_homes":"ESTATE","phone_identity":"IDENTITY",
+             "phone_safety":"SAFETY","phone_travel":"TRAVEL","phone_map_detail":"MAP_DETAIL",
+             "phone_messages":"MESSAGES","phone_preferences":"PREFERENCES"}
 REQUIRED |= PHONE_PAGES.keys()
 PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
               "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
-              "restore held item and verify no money created"}
+              "restore held item and verify no money created",
+              "native market search screen opens","enter search and choose fixed-price category",
+              "filtered market contains no purchasable row","reset market search and category",
+              "market returns after resetting local filter","phone regional map opens",
+              "phone messages screen opens","phone preference screen opens",
+              "inspect phone at wide native GUI scale","restore ordinary phone GUI scale"}
+PHONE_CHECKS |= {"actual phone app "+page+" is non-pausing" for page in
+                 ("NEWS","INBOX","CONTACTS","RANKINGS","ALERTS","MAP","ESTATE","IDENTITY","SAFETY","TRAVEL")}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",

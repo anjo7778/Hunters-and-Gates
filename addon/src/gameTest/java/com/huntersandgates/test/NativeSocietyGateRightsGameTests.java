@@ -142,6 +142,58 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void resourceWorkersNeverConferMiningAuthorityOrInventMaterial(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var owner = f.player(true);
+            var visitor = f.player(true);
+            var guild = f.guild(owner);
+            Entity gate = f.gate();
+            f.claim(owner,guild,gate);
+            var p = new SocietyHunterProfile(UUID.randomUUID(),null,"Resource worker","E","Fighter");
+            p.joinGuild(guild.id,0);
+            guild.hunters.add(new net.solocraft.guild.GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass));
+            f.data.putHunterProfile(p);
+            var life = SocietyServices.state(f.server).life();
+            life.enroll(p.hunterId,com.huntersandgates.society.life.LifeState.Career.GATE_MINER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                body.setPos(gate.getX()-1,gate.getY(),gate.getZ()+1);
+                body.setNoGravity(true); body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Real resource worker is present");
+                p.presenceEntityId=body.getUUID();
+                var before = f.operation(gate).save().copy();
+                var result = com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId);
+                helper.assertTrue(result.ok() && result.message().contains("native guild claim verified")
+                        && result.message().contains("not remaining stock"),"Owner sees actual native claim and labelled base reserve");
+                helper.assertTrue(before.equals(f.operation(gate).save()) && life.person(p.hunterId).workDays()==0,
+                        "A status read does not extract, pay, or credit an imaginary work day");
+                f.grant(owner,visitor,gate,Mode.BOTH,3);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(visitor.player,p.hunterId).ok()
+                        && !com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(visitor.player,p.hunterId).ok(),
+                        "A foreign entry permit does not authorize resource information or collection");
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(owner.player,p.hunterId).ok(),
+                        "A miner is not an implicit collection request");
+                helper.assertTrue(life.changeCareer(p.hunterId,com.huntersandgates.society.life.LifeState.Career.PORTER,f.cycle()),
+                        "Existing member can change job without changing ownership");
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId).ok(),
+                        "Porter can report the existing claim without a collection mutation");
+                f.state.conceal(p.hunterId,true);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(owner.player,p.hunterId).ok(),
+                        "A concealed worker cannot be invoked through a public service");
+                helper.assertTrue(before.equals(f.operation(gate).save()),"Denied actions leave native operation intact");
+            } finally {
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(p);
+                guild.hunters.removeIf(h -> p.hunterId.equals(h.id));
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void assignedInspectorRequiresActualBodyAndGateBeforeRecordingWork(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var services = SocietyServices.state(f.server);

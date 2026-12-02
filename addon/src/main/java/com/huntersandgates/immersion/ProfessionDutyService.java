@@ -22,7 +22,7 @@ import net.solocraft.entity.HunterEntity;
 
 /** Native Society only. No second staff roster, economy, job scheduler or Gate lifecycle. */
 public final class ProfessionDutyService {
-    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY }
+    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY, GATE_RESOURCES, PORTER }
     public record Result(boolean ok, String message) {}
     private ProfessionDutyService() {}
 
@@ -39,6 +39,9 @@ public final class ProfessionDutyService {
                 || p.career() == LifeState.Career.ASSOCIATION
                     && services.civic().publicStaffDepartment(id) == CivicState.Department.EMERGENCY_RESPONSE)
             return Duty.SECURITY_ADVISORY;
+        if (p.career() == LifeState.Career.PORTER) return Duty.PORTER;
+        if (p.career() == LifeState.Career.GATE_MINER || p.career() == LifeState.Career.MATERIAL_COLLECTOR)
+            return Duty.GATE_RESOURCES;
         return p.career() == LifeState.Career.REPORTER ? Duty.PUBLIC_NEWS : Duty.NONE;
     }
 
@@ -87,6 +90,15 @@ public final class ProfessionDutyService {
     }
 
     public static Result interact(ServerPlayer viewer, UUID id) {
+        return interact(viewer,id,false);
+    }
+
+    /** Distinct explicit user action, never inferred from a read-only status request. */
+    public static Result collectCrystals(ServerPlayer viewer, UUID id) {
+        return interact(viewer,id,true);
+    }
+
+    private static Result interact(ServerPlayer viewer, UUID id, boolean collect) {
         var server = viewer.getServer();
         if (server == null || !server.isSameThread() || !viewer.isAlive() || viewer.isRemoved()
                 || viewer.isSpectator() || !viewer.level().dimension().equals(Level.OVERWORLD)
@@ -94,11 +106,15 @@ public final class ProfessionDutyService {
         var data = SocietyServices.nativeData(server);
         var services = existingServices(data);
         var duty = publicDuty(services, id);
-        if (duty == Duty.NONE) return no("No public professional service is available from this person.");
+        if (duty == Duty.NONE || collect && duty != Duty.PORTER)
+            return no("No eligible public professional service is available from this person.");
         var registration = services.civic().registration(id);
         var body = availableBody(server, data, data.getHunterProfile(id), registration.country());
         if (body == null || body.level() != viewer.level() || viewer.distanceToSqr(body) > 64
                 || !viewer.hasLineOfSight(body)) return no("Meet the available professional nearby and outside combat.");
+        if (duty == Duty.GATE_RESOURCES || duty == Duty.PORTER)
+            return GateWorkforceService.interact(viewer,data,services,data.getHunterProfile(id),
+                    body,registration.country(),collect);
         long cycle = Math.max(0, data.getSimulationCycle());
         String message;
         if (duty == Duty.GATE_INSPECTION) {

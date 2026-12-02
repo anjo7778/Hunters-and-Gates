@@ -87,6 +87,10 @@ public final class SocietyPortal {
                 var result = com.huntersandgates.immersion.ProfessionDutyService.interact(viewer, uuid(target));
                 return new Outcome(result.ok(), result.message());
             }
+            case "porter_collect": {
+                var result = com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(viewer, uuid(target));
+                return new Outcome(result.ok(), result.message());
+            }
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
             case "auction_bid": return outcome(CommerceService.bid(viewer, data, state.commerce(), uuid(target), amount(value)));
             case "auction_cancel": return outcome(CommerceService.cancelAuction(viewer, data, state.commerce(), uuid(target)));
@@ -341,11 +345,17 @@ public final class SocietyPortal {
                         case GATE_INSPECTION -> actions.add(action("profession_duty", "Ask Gate assessment", "Meet this inspector near a visible local Gate."));
                         case PUBLIC_NEWS -> actions.add(action("profession_duty", "Ask local news", "Meet this reporter to hear an existing verified local headline."));
                         case SECURITY_ADVISORY -> actions.add(action("profession_duty", "Ask safety advisory", "Meet this available officer, soldier or Association responder for current local public emergency information."));
+                        case GATE_RESOURCES -> actions.add(action("profession_duty", "Gate resource status", "Meet an available worker from your own guild at its native mining claim."));
+                        case PORTER -> {
+                            actions.add(action("profession_duty", "Gate resource status", "Meet your own guild's available porter near its mining claim."));
+                            actions.add(action("porter_collect", "Collect gate crystals", "Request the existing native collection action; current guild operating authority is required."));
+                        }
                         default -> {}
                     }
                     if (edit && publicLife != null && publicLife.active() && !profile.canonical) {
                         actions.add(action("career", "Set career", "Enter a career name, e.g. Police Officer, Soldier, Gate Miner, Material Collector, Porter, Medical Worker, Reporter or Instructor."));
-                        actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));
+                        if (actions.size() < 4)
+                            actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));
                     }
                     if (actions.size() < 4 && registration != null)
                         actions.add(action("intelligence", "Report · 25 gold", "A local broker compiles disclosed records. Same-day repeats are free."));

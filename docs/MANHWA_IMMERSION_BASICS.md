@@ -231,3 +231,36 @@ branch remain unchanged.
   decoded and SHA-256 checked again locally, together with scanner JSON hashes.
   Full addon compilation, CI and actual native sound/gameplay tests remain
   pending. No active pack, other branches or food changes.
+
+## Eighth development batch: native Gate workforce bridge
+
+- Adds actual miner, material collector and porter service projections to the
+  existing Hunters page. A worker must be an available loaded native body,
+  publicly registered, in the current country and within reach. The viewer
+  must be the real operating authority of the worker's current native guild;
+  the worker must also be present in that guild's native member roster. Both
+  worker and viewer must see the nearby Gate and the saved native mining claim
+  must belong to that guild. Entry permits alone confer no resource rights.
+- Miner and collector interactions report verified native claim and resource
+  type; reserve is explicitly the native **base** table value, never remaining
+  stock. Monster drop collection is not treated as mineable crystals. Reading
+  status does not award work, salaries, materials or combat XP. The collector
+  does not harvest monster materials yet.
+- An explicit porter action delegates to the already existing native
+  GateOperationsManager.collectCrystals call as the authenticated operator.
+  This is a player-requested native collection, not autonomous porter delivery.
+  Refuses pending/active raid state; observes the saved operation before and
+  after the native call, and does not claim an inventory transfer or generate
+  a second payout. Current ownership is checked on every call. Test cases cover
+  role projection, real claim, denied foreign entry permit, concealment and
+  no mutation on read/rejection. Successful collection/inventory conservation
+  still requires native testing with a genuinely stocked mining operation.
+- Native mining efficiency, resource depletion, extraction scheduling,
+  employer recruitment, actual pickup/delivery and physical collector/porter
+  movement remain unfinished. Exact native SLHS jar was not accessible here:
+  the previous-upload search found no matching usable jar, no pinned jar was
+  mounted locally, and github.com could not be resolved. Do not infer mining
+  field names or crew selectors from guessed NBT. The known native collection
+  interface is already called by the existing Gate rights fixture. Full build,
+  live gameplay and verification remain blocked; no automatic resource grant,
+  new economy owner, active pack change or Phase 4 change.

@@ -76,6 +76,27 @@ public final class NativeSocietyCivicGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void resourceCareersProjectOnlyTheirActualService(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var worker = f.hunter("Resource worker",10,false);
+            var services = SocietyServices.state(f.server);
+            var roles = List.of(LifeState.Career.GATE_MINER,LifeState.Career.MATERIAL_COLLECTOR,LifeState.Career.PORTER);
+            var expected = List.of(com.huntersandgates.immersion.ProfessionDutyService.Duty.GATE_RESOURCES,
+                    com.huntersandgates.immersion.ProfessionDutyService.Duty.GATE_RESOURCES,
+                    com.huntersandgates.immersion.ProfessionDutyService.Duty.PORTER);
+            for (int i=0;i<roles.size();i++) {
+                helper.assertTrue(LifeService.changeCareer(f.server,worker.hunterId,roles.get(i)),"Current role updates on original identity");
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,worker.hunterId)==expected.get(i),
+                        "Only the recorded career determines its public service");
+            }
+            f.state.conceal(worker.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,worker.hunterId)
+                    ==com.huntersandgates.immersion.ProfessionDutyService.Duty.NONE,"Concealed work identity is not public");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void securityAdvisoriesRequireTheExistingPublicProfession(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var officer = f.hunter("Local security officer", 10, false);

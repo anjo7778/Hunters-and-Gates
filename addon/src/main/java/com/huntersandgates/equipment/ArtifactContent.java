@@ -19,6 +19,8 @@ public final class ArtifactContent {
         ()->new PhantomCloakItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item,AegisFrameItem> AEGIS_FRAME=ITEMS.register("aegis_frame",
         ()->new AegisFrameItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredHolder<Item,Item> AEGIS_CORE=ITEMS.register("aegis_core",
+        ()->new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item,EternalAegisItem> ETERNAL_AEGIS=ITEMS.register("eternal_aegis",
         ()->new EternalAegisItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(ArtifactContent::tabs);}

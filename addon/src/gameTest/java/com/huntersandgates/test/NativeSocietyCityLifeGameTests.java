@@ -531,6 +531,69 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void individualHunterMemorialKeepsExactNameAndSeparateParkSlots(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.PARK)){
+            var park=InfrastructureServer.planFor(fixture.level).orElseThrow().facilities().stream()
+                    .filter(f->f.kind()==FacilityKind.PARK).findFirst().orElseThrow();
+            long seed=7L;
+            UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(seed,park.countryId());
+            var history=com.huntersandgates.history.WorldChronicle.existingWorld(seed,10,
+                    com.huntersandgates.history.WorldChronicle.Era.ESTABLISHED,List.of(region));
+            UUID hunter=UUID.randomUUID(),other=UUID.randomUUID();
+            var civic=SocietyServices.state(fixture.level.getServer()).civic();
+            // Explicit fixture identities: drive the real civic retirement/death publisher,
+            // without pretending a native battle occurred in this test.
+            civic.bindHistoryFactPublisher(fact -> history.observe(com.huntersandgates.history.CivicHistoryFacts.event(fact,seed)));
+            civic.observe(hunter,false,"Mira Vale",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,10);
+            civic.observe(hunter,false,"Mira Vale",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.DECEASED,11);
+            var death=history.snapshot().events().stream().filter(e->e.kind()==
+                    com.huntersandgates.history.WorldChronicle.Kind.HUNTER_DECEASED&&e.subjects().equals(List.of(hunter)))
+                    .findFirst().orElseThrow();
+            helper.assertTrue(civic.memorial(hunter).name().equals("Mira Vale"),"Real civic owner preserves disclosed name");
+            var placement=Class.forName("com.huntersandgates.citylife.CityHistoryRuntime").getDeclaredMethod(
+                    "placeHunterMemorial",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,
+                    com.huntersandgates.history.WorldChronicle.class,UUID.class,UUID.class,UUID.class,String.class,int.class,long.class);
+            placement.setAccessible(true);
+            BlockPos recovery=new BlockPos(park.footprint().minX()+7,park.groundY()+1,park.footprint().minZ()+7);
+            BlockPos named=new BlockPos(park.footprint().maxX()-7,park.groundY()+1,park.footprint().minZ()+7);
+            fixture.level.setBlock(recovery,Blocks.GOLD_BLOCK.defaultBlockState(),3);
+            fixture.level.setBlock(named.below(),com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(
+                    park,named.getX(),named.getY()-1,named.getZ()),3);
+            fixture.level.setBlock(named,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(named.above(),Blocks.AIR.defaultBlockState(),3);
+            java.util.function.Function<String,Boolean> place=name->{
+                try{return ((com.huntersandgates.history.CityChronicleSource.Update)placement.invoke(null,
+                        fixture.level,fixture.state,park,history,region,hunter,death.id(),name,0,12L)).changed();}
+                catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            };
+            helper.assertTrue(!place.apply("Anonymous Hunter")&&fixture.level.getBlockState(named).isAir(),
+                    "Anonymous or invalid inscription cannot place a named monument");
+            helper.assertTrue(place.apply("Mira Vale")&&fixture.level.getBlockState(named).is(Blocks.POLISHED_DEEPSLATE)&&
+                    fixture.level.getBlockEntity(named.above()) instanceof net.minecraft.world.level.block.entity.SignBlockEntity plaque&&
+                    plaque.isWaxed()&&plaque.getFrontText().getMessage(1,false).getString().equals("Mira Vale")&&
+                    plaque.getBackText().getMessage(1,false).getString().equals("Mira Vale")&&
+                    fixture.level.getBlockState(recovery).is(Blocks.GOLD_BLOCK),
+                    "Actual waxed named memorial preserves the independent city remembrance corner");
+            helper.assertTrue(!place.apply("Mira Vale"),"Repeat placement does not create a duplicate");
+            civic.observe(other,false,"Hidden Hunter",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,10);
+            civic.conceal(other,true);
+            civic.observe(other,false,"Hidden Hunter",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.DECEASED,12);
+            helper.assertTrue(history.snapshot().events().stream().noneMatch(e->e.subjects().contains(other)),
+                    "Concealed civic death does not supply public memorial evidence");
+            var restored=com.huntersandgates.history.ChronicleCodec.decode(com.huntersandgates.history.ChronicleCodec.encode(history));
+            helper.assertTrue(restored.retainedEvent(com.huntersandgates.history.HunterMemorialSource.receiptId(hunter)).isPresent(),
+                    "Physical individual memorial receipt survives codec reload");
+            fixture.level.setBlock(named.above(),Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(named,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(recovery,Blocks.AIR.defaultBlockState(),3);
+        }helper.succeed();
+    }
+
     static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;

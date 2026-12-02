@@ -77,6 +77,10 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/phantom_cloak","huntersgates:phantom_cloak",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:resonant_a_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/regeneration_ring","huntersgates:regeneration_ring",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:resonant_a_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/guardian_pendant","huntersgates:guardian_pendant",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:resonant_a_core"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/mana_crystal_ss","huntersgates:mana_crystal_ss",List.of("sololeveling:mana_crystal_s","huntersgates:abyssium_ingot","huntersgates:abyssium_ingot"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/mana_crystal_sss","huntersgates:mana_crystal_sss",List.of("sololeveling:mana_crystal_s","huntersgates:astralite_ingot","huntersgates:astralite_ingot"),null,6,960,960),
+        new Stage("huntersgates:forgeworks/mana_crystal_ex","huntersgates:mana_crystal_ex",List.of("sololeveling:mana_crystal_s","huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot"),null,6,1280,1280),
+        new Stage("huntersgates:forgeworks/mana_crystal_x","huntersgates:mana_crystal_x",List.of("sololeveling:mana_crystal_s","huntersgates:primordium_ingot","huntersgates:primordium_ingot"),null,6,1920,1920),
         new Stage("huntersgates:forgeworks/corrupted_crystal","huntersgates:corrupted_crystal",List.of("huntersgates:resonant_a_core","huntersgates:dragon_scale_matrix"),null,5,160,160)
     );
     static ItemStack stack(GameTestHelper helper,String id){
@@ -106,8 +110,9 @@ final class NativeTwoSlotRecipeChecks {
             String output=ResourceLocation.parse(stage.output()).getPath();
             boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output);
             boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","aegis_frame","corrupted_crystal").contains(output);
+            boolean crystal=Set.of("mana_crystal_ss","mana_crystal_sss","mana_crystal_ex","mana_crystal_x").contains(output);
             if(group.equals("weapon")&&!weapon||group.equals("artifact")&&!artifact
-                ||group.equals("armor")&&(weapon||artifact))continue;
+                ||group.equals("crystal")&&!crystal||group.equals("armor")&&(weapon||artifact||crystal))continue;
             var holder=manager.byKey(ResourceLocation.parse(stage.recipe()));
             helper.assertTrue(holder.isPresent()==forge,"Exclusive native stage: "+stage.recipe());
             if(!preparation&&!shaping){

@@ -21,10 +21,12 @@ final class GuildNoticeArtTest {
                 assertArrayEquals(home,GuildNoticeArt.render(name,"Asterra",crest,false,Long.MAX_VALUE));
                 assertFalse(Arrays.equals(home,regional));
                 boolean[] colors=new boolean[5];
+                boolean valid=true;
                 for(byte color:home){
-                    assertTrue(color>=0&&color<5);
+                    if(color<0||color>=5){valid=false;break;}
                     colors[color]=true;
                 }
+                assertTrue(valid,"Only valid palette indices are emitted");
                 for(boolean color:colors)assertTrue(color);
             }
         }

@@ -145,6 +145,7 @@ public final class HunterPublicityService {
     static SocietyHunterProfile availableReporter(ServerPlayer viewer,HunterSocietySavedData data,
             SocietyServicesState services,int country,long cycle) {
         if(!canVisitReporter(viewer)||services==null||country<0)return null;
+        var server=viewer.getServer();
         // Use an actual available reporter's existing daily professional work
         // checkpoint. No extra salary, cash, progression or publisher ledger.
         return viewer.level().getEntitiesOfClass(HunterEntity.class,viewer.getBoundingBox().inflate(8),

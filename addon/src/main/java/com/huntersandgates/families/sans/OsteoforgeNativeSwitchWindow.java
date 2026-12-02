@@ -23,6 +23,7 @@ public final class OsteoforgeNativeSwitchWindow {
         static boolean ready(ServerPlayer player){
             ServerPlayerPatch patch=EpicFightCapabilities.getServerPlayerPatch(player);
             if(patch==null||patch.isVanillaMode())return false;
+            patch.updateEntityState();
             EntityState state=patch.getEntityState();
             return state!=null&&state.canSwitchHoldingItem()&&!patch.isStunned()&&!patch.isHoldingAny()
                     &&!state.attacking()&&!state.inaction()&&!state.hurt()&&!state.knockDown()&&state.canUseSkill();

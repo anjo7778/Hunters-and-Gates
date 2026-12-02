@@ -58,6 +58,14 @@ public final class OsteoforgeNativeRollback {
         return OsteoforgeStateCodec.decode(snapshot.payload(),form.itemId().toString())
                 .filter(OsteoforgeStateCodec.State::idle).map(state->new Token(player,form,snapshot,state));
     }
+    /** The paid controller alone may authorize a previously captured form's aged state. */
+    static Result restoreDormant(ServerPlayer player,OsteoforgeManifestation source,OsteoforgeSwitchLedger.Snapshot target){
+        if(source==null||target==null||!source.authorizesRestore(player,target))return Result.DENIED;
+        var form=OsteoforgeNativeForms.Form.valueOf(target.form().name());
+        var decoded=OsteoforgeStateCodec.decode(target.payload(),form.itemId().toString());
+        if(decoded.isEmpty()||!decoded.get().idle()||target.tick()!=player.serverLevel().getGameTime())return Result.DENIED;
+        return restore(player,new Token(player,form,target,decoded.get()));
+    }
     private static boolean bound(ServerPlayer player,Token token){
         return player!=null&&token!=null&&player==token.owner&&player.getServer()!=null&&player.getServer().isSameThread()
                 &&player.level()==token.level&&token.level.getGameTime()==token.tick

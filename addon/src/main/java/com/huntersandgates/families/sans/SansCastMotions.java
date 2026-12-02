@@ -21,7 +21,12 @@ public final class SansCastMotions {
         if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||ability==null||!ability.family().equals("sans")
                 ||PowerCatalog.get().abilities().get(ability.id())!=ability||busy(actor))return;
         var gesture=SansCastGesture.forAbility(ability.id());if(gesture==SansCastGesture.NONE||ability.steps().isEmpty())return;
-        var lease=PowerEngine.lease(actor,ability.id(),ability.steps().getFirst());if(lease==null||!lease.valid(actor)||ACTIVE.size()>=256&&!ACTIVE.containsKey(actor))return;
+        var lease=PowerEngine.lease(actor,ability.id(),ability.steps().getFirst());startScoped(actor,ability,lease,gesture);
+    }
+    static void startScoped(LivingEntity actor,PowerCatalog.Ability ability,PowerEngine.StepLease lease,SansCastGesture gesture){
+        if(actor==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||ability==null||gesture==null||gesture==SansCastGesture.NONE||busy(actor)||lease==null
+                ||!lease.abilityId().equals(ability.id())||!lease.valid(actor)||ACTIVE.size()>=256&&!ACTIVE.containsKey(actor))return;
         clear(actor);long generation=++sequence;if(generation<1){sequence=1;generation=1;}
         SansCastNetwork.send(actor,new SansCastNetwork.Hint(actor.getId(),actor.getUUID(),gesture.ordinal(),generation,ability.id()));
         boolean nativePlayback=SansEpicFightAnimations.play(actor,gesture);

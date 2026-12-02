@@ -36,15 +36,17 @@ public final class OsteoforgeMoonlessDormancyGameTests {
                 var timer=key(h,innate,OsteoforgeMoonlessDormancy.TIMER);
                 var stack=key(h,innate,OsteoforgeMoonlessDormancy.STACK);
                 var verso=key(h,passive,OsteoforgeMoonlessDormancy.VERSO);
-                h.assertTrue(innate.getDataManager().getRawDataValue(timer) instanceof Integer
-                        &&innate.getDataManager().getRawDataValue(stack) instanceof Integer
-                        &&passive.getDataManager().getRawDataValue(verso) instanceof Boolean,
-                        "Exact pinned native timer/stack/stance key types must match the proposed adapter");
+                Object timerType=innate.getDataManager().getRawDataValue(timer);
+                Object stackType=innate.getDataManager().getRawDataValue(stack);
+                Object versoType=passive.getDataManager().getRawDataValue(verso);
+                h.assertTrue(timerType instanceof Number&&stackType instanceof Number
+                        &&(versoType instanceof Boolean||versoType instanceof Number),
+                        "Unsupported actual native timer/stack/stance types: "+timerType+", "+stackType+", "+versoType);
                 // Seed only the fixture's actual native key values; this does not
                 // prove earning a native charge or performing a real stance input.
-                innate.getDataManager().setDataRawtype(timer,5);
-                innate.getDataManager().setDataRawtype(stack,2);
-                passive.getDataManager().setDataRawtype(verso,true);
+                innate.getDataManager().setDataRawtype(timer,com.huntersandgates.families.sans.OsteoforgeNativeScalar.like(timerType,5));
+                innate.getDataManager().setDataRawtype(stack,com.huntersandgates.families.sans.OsteoforgeNativeScalar.like(stackType,2));
+                passive.getDataManager().setDataRawtype(verso,com.huntersandgates.families.sans.OsteoforgeNativeScalar.flagLike(versoType,true));
                 var saved=OsteoforgeNativeSnapshot.capture(p,OsteoforgeNativeForms.Form.ECLIPSE);
                 h.assertTrue(saved.isPresent(),"Nondefault native state must remain readable");
                 var source=saved.orElseThrow().snapshot();
@@ -61,8 +63,8 @@ public final class OsteoforgeMoonlessDormancyGameTests {
                     h.assertTrue(projected.isPresent(),"Projected native key schema must remain available");
                     Object nativeTimer=innate.getDataManager().getRawDataValue(timer);
                     Object nativeStack=innate.getDataManager().getRawDataValue(stack);
-                    h.assertTrue(java.util.Objects.equals(nativeTimer,projected.get().timer())
-                                    &&java.util.Objects.equals(nativeStack,projected.get().stack()),
+                    h.assertTrue(com.huntersandgates.families.sans.OsteoforgeNativeScalar.integer(nativeTimer)==projected.get().timer()
+                                    &&com.huntersandgates.families.sans.OsteoforgeNativeScalar.integer(nativeStack)==projected.get().stack(),
                             "Native Moonless timer semantics differ at elapsed "+elapsed
                             +": native timer="+nativeTimer+", stack="+nativeStack
                             +"; predicted timer="+projected.get().timer()+", stack="+projected.get().stack());

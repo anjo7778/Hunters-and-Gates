@@ -1089,6 +1089,24 @@
           "damage": 10
         }
       ]
+    },
+    {
+      "id": "sans_osteoforge",
+      "family": "sans",
+      "name": "Hunter Osteoforge",
+      "summary": "Osteoforge \u2014 Sans",
+      "detail": "Level 5 and beginner mastery. Pay 5% of native maximum mana once to manifest Bone Spear using original Weapons of Miracles Agony. Cycle to native Staff and Moonless or dismiss using dedicated configurable controls. Safe native handoff preserves eligible captured state and original equipment. Native innates retain their own costs; no continuous SLR mana or durability consumption.",
+      "color": "AQUA",
+      "cost": "NOMINAL",
+      "cooldown_ticks": 60,
+      "tier": "mastery",
+      "npc_mastery": "beginner",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:osteoforge"
+        }
+      ]
     }
   ]
 }

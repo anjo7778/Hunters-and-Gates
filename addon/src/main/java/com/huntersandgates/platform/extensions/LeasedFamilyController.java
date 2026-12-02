@@ -17,9 +17,15 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     protected LeasedFamilyController(EntityType<? extends LeasedFamilyController> type,Level level){super(type,level);noPhysics=true;}
     final boolean bind(FamilyExecution value,com.huntersandgates.power.NativeCastCommits.Funding token){
         if(execution!=null||!(token==null?value.valid():value.planningValid())||value.limits().controllers()<1||level()!=value.level())return false;
-        if(sustainedLifetime()&&(token==null||!"sans".equals(value.family())
-                ||!"sans:gaster_colossus".equals(value.step().text("handler",""))
-                ||!FamilyModules.supportsUpkeep(com.huntersandgates.platform.PowerCatalog.get().abilities().get(value.abilityId()))))return false;
+        if(sustainedLifetime()){
+            boolean colossus="sans:gaster_colossus".equals(value.step().text("handler",""))
+                    &&com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(value.abilityId())
+                    &&FamilyModules.supportsUpkeep(com.huntersandgates.platform.PowerCatalog.get().abilities().get(value.abilityId()));
+            boolean arsenal=this instanceof com.huntersandgates.families.sans.OsteoforgeManifestation
+                    &&"sans:osteoforge".equals(value.step().text("handler",""))
+                    &&com.huntersandgates.families.sans.OsteoforgeSkillRules.ID.equals(value.abilityId());
+            if(token==null||!"sans".equals(value.family())||!(colossus||arsenal))return false;
+        }
         funding=token;
         execution=value.forController(this,token);if(execution==null)return false;
         lifetime=Math.min(value.limits().durationTicks(),value.step().integer("duration_ticks",value.limits().durationTicks()));

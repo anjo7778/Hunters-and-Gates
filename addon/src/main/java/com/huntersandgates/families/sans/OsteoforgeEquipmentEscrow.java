@@ -37,7 +37,7 @@ public final class OsteoforgeEquipmentEscrow {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> STATE=ATTACHMENTS.register("sans_osteoforge_escrow",
-            ()->AttachmentType.builder(CompoundTag::new).serialize(CompoundTag.CODEC).copyOnDeath().build());
+            ()->AttachmentType.builder(()->new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
     public enum Recovery { NONE, RETURNED, WAIT_FOR_SPACE, QUARANTINED }
     private record Saved(UUID source,int originalSlot,int returnSlot,Phase phase,ItemStack original){}
     private OsteoforgeEquipmentEscrow(){}

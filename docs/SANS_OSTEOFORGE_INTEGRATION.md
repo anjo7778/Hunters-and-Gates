@@ -54,3 +54,5 @@ Moonless transitions, genuine combat inputs, saved/rejoined lifecycle,
 third-party custody, exact held bone models, morph frame acceptance and
 full release remain gates. The independent advanced-technique and Judgment
 branches are not overwritten by this change.
+
+The escrow parent's hosted compiler reported ambiguous overload resolution for `AttachmentType.builder(CompoundTag::new)` (job 143829588255). This integration fixes the exact initializer to an explicit zero-argument supplier, following the established PowerProfiles attachment pattern. A new integrated native compile is still required.

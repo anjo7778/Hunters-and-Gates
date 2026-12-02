@@ -314,6 +314,27 @@ public final class NativeOreTrialLiveProbe {
                 if(!f.originalDrops.contains(item.getUUID()))item.discard();
             f.prior.forEach((pos,state)->f.level.setBlock(pos,state,Block.UPDATE_CLIENTS));
         }finally{DungeonSiteAllocator.releaseAll(f.level,f.lease);}
+        // These mining fixtures teleport home instead of taking a return
+        // portal. Release only our now-retired native dungeon binding using
+        // Expansion's public API; never mutate the donor capability or NBT.
+        if(f.instanceId!=null&&net.neoforged.fml.ModList.get().isLoaded("slrdungeons")){
+            check(player.serverLevel()==f.home,"Trial binding cleanup occurs at home");
+            try{
+                var compat=Class.forName("fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat");
+                var isBound=compat.getMethod("isDungeonBound",ServerPlayer.class);
+                var unbind=compat.getMethod("unbindFromDungeon",ServerPlayer.class);
+                String binding=player.getPersistentData().getString("slr_dungeon_instance");
+                boolean bound=(Boolean)isBound.invoke(null,player);
+                if(bound||!binding.isBlank()){
+                    check(binding.isBlank()||binding.equals(f.instanceId.toString()),"Only the retired trial instance may be released");
+                    check(registry.getInstance(f.instanceId).isEmpty(),"Retired trial instance removed");
+                    unbind.invoke(null,player);
+                }
+                check(!(Boolean)isBound.invoke(null,player)&&player.getPersistentData().getString("slr_dungeon_instance").isBlank(),
+                    "Native trial binding released");
+                com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_TRIAL_BINDING_CLEANUP instance={} wasBound={}",f.instanceId,bound);
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException("Native trial cleanup API",failure);}
+        }
     }
     private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     private NativeOreTrialLiveProbe(){}

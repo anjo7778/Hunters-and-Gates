@@ -58,7 +58,7 @@ final class NativeExpansionOutcropClientProbe {
             // Exercise that public native path, not an NBT or capability write.
             boolean stale=(Boolean)isBound.invoke(null,player);
             String previousBinding=player.getPersistentData().getString("slr_dungeon_instance");
-            if(stale){
+            if(stale||!previousBinding.isBlank()){
                 if(!previousBinding.isBlank()){
                     var previousId=UUID.fromString(previousBinding);
                     check(DungeonInstanceSavedData.get(server).getInstance(previousId).isEmpty(),
@@ -66,9 +66,17 @@ final class NativeExpansionOutcropClientProbe {
                 }
                 var recovery=Class.forName("fr.saruki.slrdungeons.dungeon.access.DungeonBinding");
                 recovery.getMethod("releaseForGateClick",ServerPlayer.class).invoke(null,player);
+                // releaseForGateClick can defer while its adrift timer settles.
+                // The preceding fixture has already retired the identified
+                // instance, so explicit public native unbinding is safe here.
+                boolean deferred=(Boolean)isBound.invoke(null,player)
+                    ||!player.getPersistentData().getString("slr_dungeon_instance").isBlank();
+                if(deferred)unbind.invoke(null,player);
+                LogUtils.getLogger().info("HG_PHASE6_UPPER_BINDING_RECOVERY previous={} deferred={} boundAfter={}",
+                    previousBinding,deferred,isBound.invoke(null,player));
             }
             check(!(Boolean)isBound.invoke(null,player)&&player.getPersistentData().getString("slr_dungeon_instance").isBlank(),
-                "Native gate-click recovery cleared only stale fixture binding");
+                "Native public recovery cleared only stale fixture binding");
             LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_READY rank={} staleBinding={} clean=true",rank,stale);
             check(!home.getBlockState(gatePos.below()).isAir(),"Existing supported arena gate site");
             check((Boolean)opener.getMethod("openAt",ServerLevel.class,BlockPos.class,float.class,ResourceLocation.class,rankClass)

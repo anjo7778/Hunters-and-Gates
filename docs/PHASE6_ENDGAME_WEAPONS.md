@@ -9,3 +9,7 @@ Visuals intentionally reuse the existing licensed rune sword/heavy sword meshes 
 ## Native repair acceptance
 
 A new mandatory GameTest derives an explicit list of the current ten weapons and sixteen armor pieces from the reviewed catalogue. It exercises a real vanilla AnvilMenu at an actual placed anvil with a damaged, named, enchanted stack. The wrong metal must produce no result; the correct single ingot must repair exactly a quarter of maximum durability, preserve name and enchantment, consume the damaged item and one ingot, debit the native XP cost and produce exactly one collected item. No custom repair or enhancement owner, injected result, or free repair is added. This is a new test gate; CI must confirm the actual native behavior.
+
+## Integrated fixture isolation
+
+The actual Society admission checkpoint passed the native suites and compatibility but its rendered run 46806220301 failed before the new Solo confirmation: prior trial binding was still active after the native gate-click recovery call. The recovery can defer while the adrift timer settles. Trial cleanup now explicitly releases only its own retired binding through the public Expansion API, and the upper fixture uses the same API if gate-click recovery defers after confirming the previous instance no longer exists. This does not alter production admission policy. The new weapons, repair acceptance, and integrated upper acquisition require fresh CI.

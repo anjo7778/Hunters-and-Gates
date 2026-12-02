@@ -1588,6 +1588,10 @@ public final class RenderedClientSmoke {
             if(legacy.contains(skill.id()))continue;
             String id=skill.id();
             boolean projectile=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE);
+            // The projection authority has a real fast, single launched sword and barrier.
+            // A 12-block target remains inside native aim/range while extending its visible
+            // flight, independently of the ordinary projectile evidence contract.
+            boolean projectionFormation=id.equals("weapon_projection_authority");
             serverAction("gallery setup "+id,p->{
                 PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
                 p.serverLevel().getEntitiesOfClass(PowerDecoyEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerDecoyEntity::discard);
@@ -1607,7 +1611,13 @@ public final class RenderedClientSmoke {
                 // A nearby single-hit projectile can disappear before two client
                 // ticks and a rendered frame overlap. Give its real trajectory
                 // more room; never change the production speed or lifetime.
-                spawnTarget(p,projectile?p.getZ()+GALLERY_PROJECTILE_DISTANCE:5);
+                if(projectionFormation){
+                    var formation=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.FORMATION).findFirst().orElseThrow();
+                    double speed=formation.number("speed",1.25);
+                    check(speed>0&&formation.integer("lifetime",70)>formation.integer("charge_ticks",16)+Math.ceil(12/speed)+2,
+                            "Projection fixture target exceeds original formation lifetime");
+                }
+                spawnTarget(p,projectile?p.getZ()+GALLERY_PROJECTILE_DISTANCE:projectionFormation?p.getZ()+12:5);
                 target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 galleryProjectileTarget=projectile?target(p):null;
                 galleryTargetHealth=projectile?galleryProjectileTarget.getHealth():0;
@@ -1627,6 +1637,9 @@ public final class RenderedClientSmoke {
                 galleryMana=HunterMana.current(p);
             });
             waitFor("gallery native sync "+id,()->mc.player!=null&&clientVars()!=null&&clientVars().combatmode&&clientVars().PskillPage==1&&ability(id).equals(NativeHunterAccess.equipped(mc.player,1))&&NativeHunterAccess.hasLearned(mc.player,ability(id)));
+            if(projectionFormation)waitFor("projection fixture origin and native aim synchronized",()->mc.player!=null
+                    &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                    &&Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()))<.2&&Math.abs(mc.player.getXRot())<.2);
             serverAwait("gallery native action ready "+id,p->!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p)&&PowerEvolution.canUse(p,skill));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
@@ -1648,6 +1661,12 @@ public final class RenderedClientSmoke {
                     evidence.put("target_health_after",galleryProjectileTarget.getHealth());
                 }
                 check(HunterMana.current(p)<galleryMana,"Native gallery cast had no gameplay effect: "+id+" "+evidence);
+                if(projectionFormation){
+                    evidence.put("formation_target_distance",p.distanceTo(target(p)));
+                    evidence.put("formation_native_constructs",p.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,p.getBoundingBox().inflate(96),
+                            e->e.kind()==PowerConstructEntity.SWORD&&e.sourceAbility().equals(id)&&e.ownedBy(p)).stream()
+                            .map(e->Map.of("visual_age",e.visualAge(),"position",List.of(e.getX(),e.getY(),e.getZ()),"flying",e.flying())).toList());
+                }
                 galleryCasts.add(id);return true;
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});

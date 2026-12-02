@@ -25,3 +25,16 @@ class ReinforcementContractTests(unittest.TestCase):
         self.assertEqual(c["reagent"],"huntersgates:resonance_crystal")
         self.assertEqual(c["eligible_kinds"],["weapon","armor"])
         self.assertFalse(c["changes_durability"])
+
+    def test_separate_evolution_contract_preserves_reinforcement_and_rank(self):
+        c=json.loads(CATALOG.read_text())["evolution_contract"]
+        self.assertEqual(c["required_reinforcement"],3)
+        self.assertEqual(c["eligible_kinds"],["weapon","armor"])
+        self.assertEqual(c["stages"],["DORMANT","AWAKENED","RESONANT","ASCENDED","TRANSCENDENT"])
+        self.assertEqual(c["reagent"],"huntersgates:corrupted_crystal")
+        self.assertEqual(c["crystals_per_step"],[2,4,6,8])
+        self.assertEqual(c["base_xp_levels_per_step"],[12,18,24,30])
+        self.assertEqual(c["weapon_bonus_per_stage"],0.5)
+        self.assertEqual(c["armor_toughness_per_stage"],0.25)
+        for flag in ("changes_durability","changes_hunter_rank","changes_equipment_grade","tournament_enabled"):
+            self.assertFalse(c[flag])

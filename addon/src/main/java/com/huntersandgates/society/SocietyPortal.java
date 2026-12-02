@@ -630,6 +630,7 @@ public final class SocietyPortal {
                 "Severely worn spare equipment can fund local repairs; eligible Hunters can commission a reviewed sword upgrade.",
                 "Hunters can quote missing ordinary ingredients across several real local listings, including labor. Each purchase settles separately.",
                 "Smiths produce reviewed weapons, arrow batches and iron/diamond armor reserves, including earned quality variants. Armor is not automatically worn.",
+                "NPC orders share each artisan’s recorded professional work day; existing player orders take priority.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
                 edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));
         result.add(row("raid-tactics","Autonomous raid tactics",List.of(

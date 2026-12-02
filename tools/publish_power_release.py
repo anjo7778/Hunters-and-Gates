@@ -91,9 +91,31 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "META-INF/licenses/ZaddyVoxel-CC0.txt", "META-INF/licenses/QuaterniusMonsters-CC0.txt", "META-INF/licenses/Cleannrooster-MIT.txt",
                                  "data/minecraft/tags/block/mineable/pickaxe.json",
                                  "data/minecraft/tags/block/needs_iron_tool.json",
-                                 "data/minecraft/tags/block/needs_diamond_tool.json"}:
+                                 "data/minecraft/tags/block/needs_diamond_tool.json",
+                                 "data/curios/tags/item/ring.json", "data/curios/tags/item/necklace.json"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
+            # Curios is an external dependency. Permit only our two exact,
+            # additive compatibility tags, never its implementation or overrides.
+            allowed_curios = {
+                "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring"},
+                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant"},
+            }
+            for name, allowed in allowed_curios.items():
+                if name not in seen:
+                    continue
+                try:
+                    raw = jar.read(name)
+                    if len(raw) > 4096:
+                        raise ValueError("oversized accessory tag")
+                    tag = json.loads(raw)
+                    if (type(tag) is not dict or set(tag) != {"replace", "values"}
+                            or tag["replace"] is not False or not isinstance(tag["values"], list)
+                            or any(type(v) is not str for v in tag["values"])
+                            or set(tag["values"]) != allowed or len(tag["values"]) != len(allowed)):
+                        raise ValueError("non-additive or foreign accessory tag")
+                except (ValueError, KeyError, TypeError) as error:
+                    raise ReleaseError("Invalid Curios artifact compatibility tag: " + name) from error
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))

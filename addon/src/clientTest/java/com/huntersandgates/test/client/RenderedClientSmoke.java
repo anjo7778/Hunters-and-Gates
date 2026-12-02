@@ -650,10 +650,9 @@ public final class RenderedClientSmoke {
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
         serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
-        serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
-        // Native entry is an asynchronous donor transaction. Run it in the
-        // original integrated session, before the deliberate save/reopen and
-        // the later direct-generation D-S acquisition fixtures.
+        // Real admission goes first: the direct upper-generation fixture
+        // can retire native site reservations and generation guards, so never
+        // run it before an asynchronous gate's actual admission callback.
         for(String rank:List.of("SS","NATIONAL","GOD")){
             serverAction("upper native "+rank+" begin gate entry",p->NativeExpansionOutcropClientProbe.begin(p,rank));
             serverAwait("upper native "+rank+" native Society prompt",NativeExpansionOutcropClientProbe::awaitPrompt);
@@ -661,6 +660,7 @@ public final class RenderedClientSmoke {
             serverAwait("upper native "+rank+" automatic outcrops and survival extraction",NativeExpansionOutcropClientProbe::awaitAndMine);
             serverAwait("upper native "+rank+" Society raid cleanup",NativeExpansionOutcropClientProbe::awaitRaidCleanup);
         }
+        serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
         if (ModList.get().isLoaded("hunter_society"))
             serverAction("owner gate commands prepare persisted entry permissions", NativeGateRightsClientProbe::beforeSave);
         serverAction("save native progress before reconnect", p -> {

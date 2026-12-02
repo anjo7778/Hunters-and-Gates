@@ -191,9 +191,23 @@ class ReleaseTests(unittest.TestCase):
                    "data/minecraft/tags/block/needs_iron_tool.json", "data/minecraft/tags/block/needs_diamond_tool.json")
         release.inspect_jar(make_jar({name: (root/name).read_bytes() for name in allowed}), VERSION)
         for name in ("META-INF/licenses/Unverified.txt", "data/minecraft/recipe/foreign.json",
-                     "data/minecraft/tags/block/other.json"):
+                     "data/minecraft/tags/block/other.json", "data/curios/tags/item/belt.json",
+                     "data/curios/curios/slots/ring.json", "top/theillusivec4/curios/Curios.class"):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: b"{}"}), VERSION)
+
+    def test_only_exact_additive_curios_artifact_tags_are_allowed(self):
+        ring="data/curios/tags/item/ring.json"
+        necklace="data/curios/tags/item/necklace.json"
+        release.inspect_jar(make_jar({
+            ring:b'{"replace":false,"values":["huntersgates:regeneration_ring"]}',
+            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant"]}'}),VERSION)
+        for data in (b'{"replace":true,"values":["huntersgates:regeneration_ring"]}',
+                     b'{"replace":false,"values":["minecraft:diamond"]}',
+                     b'{"replace":false,"values":["huntersgates:regeneration_ring","huntersgates:regeneration_ring"]}',
+                     b'[]'):
+            with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
+                release.inspect_jar(make_jar({ring:data}),VERSION)
 
     def test_archive_accepts_our_native_society_mixin_configuration(self):
         name = "huntersgates.society.mixins.json"

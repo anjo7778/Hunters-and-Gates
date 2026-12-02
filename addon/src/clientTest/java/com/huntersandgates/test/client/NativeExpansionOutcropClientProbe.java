@@ -191,13 +191,10 @@ final class NativeExpansionOutcropClientProbe {
                 var positions=ores.get(metal);int count=expected.getOrDefault(metal,0);
                 check(positions.size()==count,"Exact upper ore quota "+metal+" expected "+count+" got "+positions.size());
                 if(count==0)continue;
-                counts.put(metal.oreId(),count);var p=positions.getFirst();BlockPos approach=null;
-                for(var side:Direction.Plane.HORIZONTAL){
-                    var candidate=p.relative(side);
-                    if(level.getBlockState(candidate).isAir()&&level.getBlockState(candidate.above()).isAir()
-                        &&!level.getBlockState(candidate.below()).isAir()){approach=candidate;break;}
-                }
-                check(approach!=null,"Actual mining approach");
+                counts.put(metal.oreId(),count);
+                var spot=miningSpot(player,level,instance,positions).orElseThrow(
+                    ()->new IllegalStateException("Actual supported mining approach for "+metal));
+                var p=spot.ore();var approach=spot.feet();
                 player.teleportTo(level,approach.getX()+.5,approach.getY(),approach.getZ()+.5,0,0);
                 player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.DIAMOND_PICKAXE));
                 var raw=BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId()));var area=new AABB(p).inflate(3);
@@ -207,7 +204,7 @@ final class NativeExpansionOutcropClientProbe {
                 int collected=player.getInventory().countItem(raw)-before+level.getEntitiesOfClass(ItemEntity.class,area,
                     d->!priorDrops.contains(d.getUUID())&&d.getItem().is(raw)).stream().mapToInt(d->d.getItem().getCount()).sum();
                 check(collected==1,"Exactly one native raw mineral "+metal);
-                check(positions.stream().skip(1).allMatch(q->level.getBlockState(q).is(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(metal.oreId())))),
+                check(positions.stream().filter(q->!q.equals(p)).allMatch(q->level.getBlockState(q).is(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(metal.oreId())))),
                     "Remaining finite ores intact");
                 mined.put(metal.rawId(),collected);remaining.put(metal.oreId(),count-1);
                 for(var drop:level.getEntitiesOfClass(ItemEntity.class,area,d->!priorDrops.contains(d.getUUID())&&d.getItem().is(raw)))drop.discard();
@@ -227,6 +224,31 @@ final class NativeExpansionOutcropClientProbe {
             active=null;
             return true;
         }catch(RuntimeException|Error failure){try{abort(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}throw failure;}
+    }
+    private record MiningSpot(BlockPos ore,BlockPos feet){}
+    private static Optional<MiningSpot> miningSpot(ServerPlayer player,ServerLevel level,DungeonInstanceSavedData.Instance instance,List<BlockPos> positions){
+        // Supported mineral columns can be three blocks tall. A player
+        // mines the upper block from the same floor, not by standing in air.
+        for(var ore:positions.stream().sorted(Comparator.comparingInt(BlockPos::getY)).toList()){
+            var room=instance.rooms().stream().filter(r->r.bounds().contains(ore)).findFirst().orElse(null);
+            if(room==null)continue;
+            for(int drop=0;drop<=2;drop++)for(var side:Direction.Plane.HORIZONTAL){
+                var feet=ore.relative(side).below(drop);
+                if(!room.bounds().contains(feet)||!room.bounds().contains(feet.above())
+                    ||!level.getBlockState(feet).isAir()||!level.getBlockState(feet.above()).isAir()
+                    ||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP))continue;
+                var eye=new Vec3(feet.getX()+.5,feet.getY()+1.62,feet.getZ()+.5);
+                var target=Vec3.atCenterOf(ore);
+                if(eye.distanceToSqr(target)>4.5*4.5)continue;
+                var hit=level.clip(new net.minecraft.world.level.ClipContext(eye,target,
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE,
+                    player));
+                if(hit.getBlockPos().equals(ore)&&hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK)
+                    return Optional.of(new MiningSpot(ore,feet));
+            }
+        }
+        return Optional.empty();
     }
     private static void returnToGate(ServerPlayer player,Fixture f){
         try{

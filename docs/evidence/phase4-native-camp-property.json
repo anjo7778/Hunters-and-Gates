@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "evidence_scope": "Executed native camp writer/property/inventory regression; controlled ready pads and completed reward records, not a natural camp formation or combat playthrough.",
+  "source": {
+    "source_commit": "9514ba366e6bc5e1ad1a296c329e2a1335f48eb9",
+    "source_tree": "3eb08d85a610152dc5efaaac28d06110949eee65",
+    "files": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCampPropertyGameTests.java": "95abd0155a2dc2f1c3e723a90704d32d55717f98eb77dcd932f6979d3ee213f9",
+      "addon/src/main/java/com/huntersandgates/citylife/NativeCampProtection.java": "b4db58520d2035851d441bf29eabf0175b6846bad61d8b911701a1e16bf240f1",
+      "addon/src/main/java/com/huntersandgates/society/mixin/NativeCampLayoutMixin.java": "ba599df5ee1c9bd9b49eef71b943f364920ae6629f203230ade19436ff06e76a",
+      "addon/src/main/java/com/huntersandgates/society/mixin/NativeCampRewardCellMixin.java": "917e86b9cc74f7efd08ed46c5d19aec577135b6c514c8169c655fbd8ccc0890f",
+      "addon/src/main/java/com/huntersandgates/society/mixin/NativeCampRewardMixin.java": "45f2461e0b7e7aa935f56cebc3d786a4fdac4390b85fb5aecc2700b14d291bde",
+      "addon/src/main/resources/huntersgates.society.mixins.json": "f934bf23b06515d503b843bc57987dcf4675cb84092bed4ed97572f652a80875"
+    }
+  },
+  "source_checked_after_execution": true,
+  "compiled_class_sha256": {
+    "addon/build/classes/java/gameTest-pack-cities-transport-society/com/huntersandgates/test/NativeSocietyCampPropertyGameTests$CampFixture.class": "1b2525950934847e8df6b953d8964730d3f4fac2380eca5a119c5f9369fc79e1",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society/com/huntersandgates/test/NativeSocietyCampPropertyGameTests.class": "cda5d622bef2ad2448e2eb69bf42d57586b8af568933d9bf12689f0a118d1878",
+    "addon/build/classes/java/main/com/huntersandgates/citylife/NativeCampProtection.class": "196cafb87a852e29c5074e265f4af1af0d45119dc96f93ee62f76823ee701c4b",
+    "addon/build/classes/java/main/com/huntersandgates/society/mixin/NativeCampLayoutMixin.class": "5d7ac530e231bdb7b38ea684a339f6d3ab73f16d0d820f04e196cdab58a86581",
+    "addon/build/classes/java/main/com/huntersandgates/society/mixin/NativeCampRewardCellMixin.class": "d4a3108d7797176f4cc7d99bc777bfcebafc79c57d265443dfbd704a193aa15f",
+    "addon/build/classes/java/main/com/huntersandgates/society/mixin/NativeCampRewardMixin.class": "7fad13cc4c43305ad01e4ff6e4b674c3089eadca3a8ce2b6d984622062610172"
+  },
+  "native_artifacts": {
+    "slrdungeons-0.34.1-beta.jar": {
+      "bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    "SLHS-1.0.11.jar": {
+      "bytes": 2664252,
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+    },
+    "SLR1.3.3.jar": {
+      "bytes": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    }
+  },
+  "execution": {
+    "profile": "pack-cities-transport-society",
+    "tasks": [
+      "test",
+      "compileClientTestJava",
+      "runGameTestServer"
+    ],
+    "native_filter": "^nativecampwriterskeepdeedsleasesandcampfirefood$",
+    "native_required_cases": 1,
+    "native_registered_cases": 565,
+    "native_failures": 0,
+    "native_case_seconds": 0.706,
+    "unit_results": {
+      "tests": 381,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "unit_xml_files": 59,
+    "native_marker": "[09:32:32] [Server thread/INFO] [co.hu.te.NativeSocietyCampPropertyGameTests/]: HG_NATIVE_CAMP_PROPERTY nativePieces=18 foodRetained=true changedFluidRetained=true emptyUndo=true deedProtected=true leaseProtected=true rewardFallbackDrops=7/7 publicRewardChest=true",
+    "process_result": "BUILD SUCCESSFUL; native server exited normally"
+  },
+  "observed": {
+    "native_layout_pieces": 18,
+    "actual_food_transferred": 1,
+    "first_undo_restored": 17,
+    "occupied_campfire_identity_and_full_nbt_preserved": true,
+    "empty_campfire_undo_restored": 1,
+    "changed_native_saved_cauldron_fluid_preserved": true,
+    "original_empty_cauldron_undo_restored": 1,
+    "mismatched_property_fingerprint_refused_without_rebinding": true,
+    "actual_paid_deed_and_lease_after_native_build": true,
+    "protected_native_undo_restored": 0,
+    "new_placement_on_protected_cells_refused": true,
+    "protected_reward_native_drop_entities": [
+      7,
+      7
+    ],
+    "public_native_reward_chest_with_loot": true
+  },
+  "optional_profile": {
+    "profile": "pack-cities-transport-no-society",
+    "compileGameTestJava": "passed",
+    "verifyGameTestRuntimeIsolation": "passed",
+    "linked_holders": 50,
+    "society_camp_holder_absent": true,
+    "scope": "Compilation and holder linkage; this is not a claim that this property fixture executes without its Society authority."
+  },
+  "boundaries": [
+    "The native loaded, replaceable, dry-ground, height, planning, reverse restoration, loot, and reward fallback owners remain in charge.",
+    "Registered facility ownership is read from the current matching infrastructure plan and CityLife deed/lease records. Missing optional Society or a missing plan adds no property claim. Unreadable or mismatched planned authority cannot authorize a write.",
+    "Occupied campfires, other block entities, and changes from the native recorded BlockState are preserved before native Clearable.tryClear.",
+    "No ownership is invented for an identical empty replacement on unclaimed land.",
+    "Only the EscapeeCamps reward invocation scopes the additional EventSupport candidate guard.",
+    "The cauldron regression uses an actual native saved/loadable Placed record; the current eighteen-piece native layout does not itself place a cauldron.",
+    "The reward regression invokes native cleared with fixture records having chiefDown=true and no members; it does not claim an actual monster combat victory.",
+    "These focused results supplement the separately retained full 564-case pre-camp suite and do not replace final combined CI."
+  ],
+  "artifacts": {
+    "phase4-native-camp-property-focused.xml": {
+      "bytes": 267,
+      "sha256": "ef7d92f467c33bc4cea41150fddbf155d908ced976594d24977335686cfd334b"
+    },
+    "phase4-native-camp-property-focused.log.gz": {
+      "bytes": 10687,
+      "sha256": "02f9f1b92b7b78c47d1755dfeb89fe8b227b67c9e2e735e13d47310a344f5de2"
+    },
+    "phase4-native-camp-property-without-society-compile.log.gz": {
+      "bytes": 714,
+      "sha256": "4f8ec0c115f9dd31064bb5ac949302e86bae28eeacd4eebbce41c19945b05088"
+    },
+    "phase4-native-camp-property-without-society-link.log.gz": {
+      "bytes": 620,
+      "sha256": "2d07edd392f6d307590e82622f0ed4928dbde61ed70814e8887a372f4a3c74d9"
+    },
+    "phase4-native-camp-property-unit-reports.zip": {
+      "bytes": 41857,
+      "sha256": "b57c39a6472b5d8487787f73680c125edcd4d2d7a650b95c10bdd095d1ea5a31",
+      "reports": 59
+    }
+  },
+  "raw_original_sha256": {
+    "native.log": "bd19009a9a1186942686781d17c918d3d0bfa8b3cadc6347561f9af46868f57f",
+    "native.xml": "ef7d92f467c33bc4cea41150fddbf155d908ced976594d24977335686cfd334b",
+    "native-camp-without-society-compile-1.log": "17516fe97562f6a7ea442c546165e2c44e3947d5219f5874ca3aeb554d174869",
+    "native-camp-without-society-link-1.log": "f6fe27a90b4e2ab62f7f778769a33df33a9794c3220029ad6d70195352d1837f"
+  }
+}

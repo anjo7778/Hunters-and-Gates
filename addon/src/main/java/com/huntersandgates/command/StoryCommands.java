@@ -30,6 +30,7 @@ public final class StoryCommands {
                 .executes(context -> offers(context.getSource()))
                 .then(Commands.literal("list").executes(context -> offers(context.getSource())))
                 .then(Commands.literal("journal").executes(context -> journal(context.getSource())))
+                .then(Commands.literal("city").then(cityAction("accept")).then(cityAction("work")).then(cityAction("abandon")))
                 .then(Commands.literal("field")
                         .then(fieldAction("accept")).then(fieldAction("survey")).then(fieldAction("abandon")))
                 .then(Commands.literal("case")
@@ -73,6 +74,13 @@ public final class StoryCommands {
             if (row.surveyable()) say(source, "/hunterstory field survey " + key);
             if (row.status() == StoryObjectives.Status.ACCEPTED) say(source, "/hunterstory field abandon " + key);
         }
+        for(var row:com.huntersandgates.citylife.CityStoryWork.offers(player)){
+            String key=row.type().name().toLowerCase(java.util.Locale.ROOT)+" "+row.source();
+            say(source,row.name()+" | "+row.address()+" | "+row.status()+" | "+(row.type()==StoryObjectives.Type.CIVILIAN_RESCUE?"native emergency transport":row.fee()+" gold per contribution"));
+            if(row.available())say(source,"/hunterstory city accept "+key);
+            if(row.actionable())say(source,"/hunterstory city work "+key);
+            if(row.status()==StoryObjectives.Status.ACCEPTED||row.status()==StoryObjectives.Status.DISPATCHED)say(source,"/hunterstory city abandon "+key);
+        }
         say(source, "Track authorized investigation stories in the Association page before using native funding.");
         say(source, "Use /hunterstory journal for your own saved participation. No extra native rewards.");
         return 1;
@@ -89,6 +97,22 @@ public final class StoryCommands {
         for (var row : contextual)
             say(source, row.type() + " | " + row.name() + " | accepted cycle " + row.cycle() + " | " + row.status());
         return 1;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> cityAction(String action){
+        return Commands.literal(action).then(Commands.argument("type",StringArgumentType.word())
+                .suggests((ctx,b)->net.minecraft.commands.SharedSuggestionProvider.suggest(
+                        java.util.List.of("civilian_aid","reconstruction","civilian_rescue"),b))
+                .then(Commands.argument("source",StringArgumentType.word()).executes(ctx->{
+                    if(!(ctx.getSource().getEntity() instanceof ServerPlayer player))return 0;
+                    try{
+                        var type=StoryObjectives.Type.valueOf(StringArgumentType.getString(ctx,"type").toUpperCase(java.util.Locale.ROOT));
+                        return report(ctx.getSource(),com.huntersandgates.citylife.CityStoryWork.act(player,type,
+                                UUID.fromString(StringArgumentType.getString(ctx,"source")),action));
+                    }catch(IllegalArgumentException invalid){
+                        ctx.getSource().sendFailure(Component.literal("Use a listed native city opportunity."));return 0;
+                    }
+                })));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> fieldAction(String action) {

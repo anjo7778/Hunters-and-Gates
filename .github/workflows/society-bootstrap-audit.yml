@@ -1,0 +1,42 @@
+name: Phase 3.16 native bootstrap inventory
+
+on:
+  push:
+    branches: ['feature/phase3.16-advanced-society']
+    paths:
+      - 'tools/audit_society_bootstrap.py'
+      - 'tools/fetch_addon_dependencies.py'
+      - 'pack.lock.json'
+      - '.github/workflows/society-bootstrap-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py
+      - name: Inventory bootstrap interfaces
+        run: |
+          python tools/audit_society_bootstrap.py --output test-results/society-bootstrap/symbols.txt
+          cat test-results/society-bootstrap/symbols.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: society-bootstrap-symbol-inventory
+          path: test-results/society-bootstrap/symbols.txt
+          if-no-files-found: error
+          retention-days: 7

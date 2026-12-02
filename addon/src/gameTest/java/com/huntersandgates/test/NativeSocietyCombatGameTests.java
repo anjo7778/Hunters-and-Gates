@@ -170,6 +170,34 @@ public final class NativeSocietyCombatGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tacticalPowerSelectionConservesNativeFatigueAgainstWoundedEnemy(GameTestHelper helper){
+        try(var f=fixture(helper,PowerFamily.SANS)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.data();
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                services.autonomousTactics(true);
+                var hunter=f.hunter();f.profile().level=41;NativeSocietyPowerBridge.observeMastery(f.profile());
+                long now=helper.getLevel().getServer().overworld().getGameTime();
+                NativePowerStorage.setState(hunter,new NativePowerState(f.profile().hunterId,"sans",0,Map.of("bone_barrage",now),
+                        NativePowerStorage.state(hunter).orElseThrow().earnedMastery()));
+                hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL,"native_skill");
+                f.target().setHealth(1);
+                long used=f.profile().combatSkillsUsed,xp=f.profile().xp;
+                helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter)
+                                &&constructs(hunter).size()==3
+                                &&constructs(hunter).stream().allMatch(c->c.kind()==PowerConstructEntity.BONE),
+                        "Actual contextual choice conserves fatigue on a nearly defeated enemy instead of preferring a major beam");
+                helper.assertTrue(f.profile().combatSkillsUsed==used+1&&f.profile().xp==xp
+                                &&f.profile().combatFatigue==hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE),
+                        "The original native action transaction still owns a single resource commit");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void kineticRequiresAConfirmedNativeGuardSource(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.KINETIC)) {
             var state = NativePowerStorage.state(fixture.hunter()).orElseThrow();

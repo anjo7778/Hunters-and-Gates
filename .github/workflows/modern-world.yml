@@ -1,0 +1,191 @@
+name: Modern world acceptance
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-modern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify pinned complete native city and transport dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Test physical roads, native engines, aircraft, ownership and civilian integration
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer
+      - name: Reject stale transport test holders when switching to the city-only runtime
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true verifyGameTestRuntimeIsolation
+      - name: Verify optional Society absence with city and transport engines installed
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true runGameTestServer
+      - name: Restore the full test profile without inheriting absence-run outputs
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation
+      - name: Preserve exact-source native acceptance records
+        if: always()
+        run: |
+          mkdir -p addon/build/modern-native-evidence
+          python -c 'import json,os,pathlib; pathlib.Path("addon/build/modern-native-evidence/source.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"scope":"Native tests only; rendered passenger and independent generation gates remain separate"},indent=2)+"\n")'
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml
+          fi
+          if test -f addon/build/gametest-without-society/gametest-results.xml; then
+            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          destination = Path('addon/build/modern-native-evidence')
+          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
+              for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
+                  source = Path('addon/build') / folder / 'road-evidence' / name
+                  if source.is_file():
+                      shutil.copyfile(source, destination / (profile + '-' + name))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-native-${{ github.sha }}
+          path: addon/build/modern-native-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  rendered-journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise actual modern creation, paid journeys and same-world save/reopen
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
+      - name: Independently verify original frames, every paid leg and native reload evidence
+        run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-journeys-${{ github.sha }}
+          path: addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  rendered-coastal-ferry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      # Native normal-noise calibration admits a real port/island water link
+      # here. The client must independently generate and operate it.
+      - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true runModernClientSmoke
+      - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload
+        run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-coastal-ferry-${{ github.sha }}
+          path: addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  independent-modern-orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [24, 29]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Generate the forward manifest in a fresh normal-noise modern world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} runModernOrderForward
+      - name: Generate the opposite order in a separate fresh process and world
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} runModernOrderReverse
+      - name: Compare all actual block IDs and independent physical plan identities
+        run: python tools/compare_modern_generation_order.py --expected-source "$GITHUB_SHA" --expected-seed ${{ matrix.seed }} --output addon/build/modern-order-${{ matrix.seed }}-comparison.json
+      - name: Collect bounded scrubbed generation diagnostics
+        if: always()
+        run: |
+          python tools/verify_modern_smoke.py --collect-only --evidence addon/build/modern-order-${{ matrix.seed }}-forward/modern-evidence
+          python tools/verify_modern_smoke.py --collect-only --evidence addon/build/modern-order-${{ matrix.seed }}-reverse/modern-evidence
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-order-${{ matrix.seed }}-${{ github.sha }}
+          path: |
+            addon/build/modern-order-${{ matrix.seed }}-forward/modern-evidence/
+            addon/build/modern-order-${{ matrix.seed }}-reverse/modern-evidence/
+            addon/build/modern-order-${{ matrix.seed }}-comparison.json
+          if-no-files-found: warn
+          retention-days: 14

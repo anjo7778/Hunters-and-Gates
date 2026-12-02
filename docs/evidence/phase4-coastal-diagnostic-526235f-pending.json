@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "authenticated_coastal_diagnostic_source",
+  "scope": "Early diagnostic only; not final combined-source Phase 4 acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 46917851087,
+  "job_id": 143590727839,
+  "head": "526235f76c6156cf0803050df36533cb706222e6",
+  "tree": "08f3bbd40b43a3805a033849044a878aab2c4b84",
+  "parent": "f28bf688a42b7d83d74a986a1ebbf77604eff7d5",
+  "parent_tree": "c724ff076d50e3dc39ac13edae8f0c6e711fbad2",
+  "changes": [
+    {
+      "path": ".github/workflows/phase4-coastal-diagnostic.yml",
+      "before": null,
+      "after": "362914ff12dd6b2de8fb354eff102f36298ea63c"
+    }
+  ],
+  "copied_coastal_job_byte_identical": true,
+  "job_metadata": [
+    {
+      "id": 143590727839,
+      "name": "rendered-coastal-ferry",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_id": 46917851087,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 7
+        },
+        {
+          "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+          "status": "pending",
+          "conclusion": null,
+          "number": 8
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "pending",
+          "conclusion": null,
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "pending",
+          "conclusion": null,
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "pending",
+          "conclusion": null,
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "pending",
+          "conclusion": null,
+          "number": 20
+        }
+      ]
+    }
+  ],
+  "status_snapshot_utc": "2026-12-02T15:49:48.776357+00:00"
+}

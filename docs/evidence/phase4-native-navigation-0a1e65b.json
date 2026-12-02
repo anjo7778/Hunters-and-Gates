@@ -1,0 +1,114 @@
+{
+  "source": "0a1e65bfad0445e20b3f13b9bddf0b0bf74ddc08",
+  "scope": "Focused native terminal/tick authority and pure router proof against an explicit bounded frozen road fixture; not generated-world or final-source release evidence. Rendered GPS gate remains to run.",
+  "native_tests": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler",
+      "time": "0.719"
+    }
+  ],
+  "native_failures": 0,
+  "java_tests": 380,
+  "java_suites": 59,
+  "java_failures": 0,
+  "python_journey_validator_tests": 7,
+  "files": {
+    "phase4-native-navigation-0a1e65b.xml": {
+      "sha256": "2665c9cf5161af83efea8faf4df73ba4fb11b10008e80cb1d89af78c244c3e4c",
+      "bytes": 295
+    },
+    "phase4-native-navigation-0a1e65b.log.gz": {
+      "sha256": "8df4dacbfcfdd71c89b7f6c624c3611ee68c47647135e933eec42c74ca60743e",
+      "bytes": 10345
+    },
+    "phase4-native-navigation-0a1e65b-junit.zip": {
+      "sha256": "3447d87a46e70d40b0d84e97b30dc1a38715c4aaa9e2e6396e9e1403b93bcb8e",
+      "bytes": 41845
+    }
+  },
+  "sources": {
+    "addon/src/main/java/com/huntersandgates/city/ui/CityNavigationService.java": "790c5cdf26aa2eefb4e82df8830bb182d68e3bcd2c0a4a597d975f838e1ff7a5",
+    "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "f4ba1e8a64b0de51e05cc8f6899e930a1a23dbfe3a9bd7fca4a036b5710fb42f",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "27ea71399845ff3931411e7b83eeef1f015f3fa75a440396ee43ac046937bc43",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java": "da3e8e3f07217c59eb7c798591bc3c589424bd0dd5d401568c45c62291e8f851",
+    "addon/src/test/java/com/huntersandgates/transport/service/RoadVehicleRouteTest.java": "7cb2730ba9eff79e11b020d3b173a3c008dab93b28eb870276ecf8dd813eb04c",
+    "tools/verify_modern_journeys.py": "123c3359fc6110eab8efdcbeb018f47d2767169ad542ef6efce55c969ad6e9ee",
+    "tests/test_modern_journeys.py": "9f5222a85bcf3ab05bb4f81500d52b2371238772168b2e9b46be0a845d37dd04"
+  },
+  "java_xml_manifest": {
+    "TEST-com.huntersandgates.city.infrastructure.ModernFeatureOrderTest.xml": "a0405d8d5aef1bdc31beed39d6b55c3b9ba5e9f5974c0ce604238eeb8c10b8df",
+    "TEST-com.huntersandgates.citylife.CityLifeStateTest.xml": "eeb9134a9d804d4ff0dd2fcea5a9f86d32325806859d96f7293893f93d4f885e",
+    "TEST-com.huntersandgates.client.settings.AvailabilityPresentationTest.xml": "83877933046df2831a84fda5ba46a51147d46d3a840b8a50a3bb65a9d8837831",
+    "TEST-com.huntersandgates.client.settings.AwakeningPresentationTest.xml": "f72fcfaf5be588a24056f7a63c89e29d2126f8d81bdf010f5539b8f8e68dbdf2",
+    "TEST-com.huntersandgates.client.settings.ChoiceLayoutTest.xml": "79c9a95ff9fafe34f0372f99c73ad4b624d857c907e1a2783f5fa3bdfa9d424c",
+    "TEST-com.huntersandgates.client.settings.CivicInputStyleTest.xml": "2d48cd365631986f677eaa5c585997d2e3e18026d6044c5a559b18aacc1b3952",
+    "TEST-com.huntersandgates.client.settings.CivicLayoutTest.xml": "fc3ae27a2935eaab02de6bf5f7bb0dd69533c65e9bb389d8bb764131436714c5",
+    "TEST-com.huntersandgates.client.settings.CivicStyleTest.xml": "468ae27575c8de1ecf3c3aab4958ef118a6f55924f1d7deb4caf674cfd28b97a",
+    "TEST-com.huntersandgates.client.settings.CivicTabsTest.xml": "41d6689e25e46a5d4f2623e5ea30415627bb5ab1103b36e8b160b6a1dd84d49a",
+    "TEST-com.huntersandgates.client.settings.CountryPresentationTest.xml": "72cce15175ed120f9d211209321297d4617a79aa2be3cd016c3ccd7d9be3446f",
+    "TEST-com.huntersandgates.client.settings.MasteryPresentationTest.xml": "bbc997c6944c49b66be751c5cfe6d08c882149e94bb61e2547f13207ff3cfd96",
+    "TEST-com.huntersandgates.client.settings.NativeHubPaletteTest.xml": "123e99e8f2d893da2c68468b5b4ef0928f79ed4b8185c481043c206ff77fa6d5",
+    "TEST-com.huntersandgates.client.settings.NativeHubViewportTest.xml": "6d8f0deac13733f0cb34389f73b99f7f18284dc49be98d1c00b72cfad5a68068",
+    "TEST-com.huntersandgates.client.settings.SettingsGlyphsTest.xml": "8bdfab2d8825baf3ba2c9df972f0284ac345af875c191ed0b0a55af76c0f6dc6",
+    "TEST-com.huntersandgates.client.settings.SettingsLayoutTest.xml": "a4c5343ebd4784c117ede410a1f06db3de5467b2400dc3a30b4bb3150dfcde76",
+    "TEST-com.huntersandgates.client.settings.SocietyCardStyleTest.xml": "732c6d87abff957572dd8ffd713709df0fd81c559f44d06f63899e5a30e05459",
+    "TEST-com.huntersandgates.client.settings.SocietyDashboardTest.xml": "f06864137fbe52bdcaa1de8225440cf75be1b0bf9d175367890f719fdfd401e3",
+    "TEST-com.huntersandgates.client.settings.SocietyPageLayoutTest.xml": "133cc20c61a07992df80ea026cdab08045709ca96de8a58a9c0a115479e5d22e",
+    "TEST-com.huntersandgates.client.settings.TabletHomeDataTest.xml": "7aa90cf0d1c8293606513dbc5dbea8cf8656258200058bfd0dbf8b412f644137",
+    "TEST-com.huntersandgates.client.settings.TabletResponsiveGridTest.xml": "df9e4bcd8681464182b53e54df06ddaaad350c77ae92c7e217404283cdbfb63e",
+    "TEST-com.huntersandgates.country.CountryInitialCitySitesTest.xml": "3bc91ede64dc845d0acae5bf5d7c08fea0f738d23b5e4e10ff50c4205f5bac1c",
+    "TEST-com.huntersandgates.country.CountryStateTest.xml": "5f32028c48bf2afceca7c6c35c97880f9426c8de9a3f6a18f143bad06e631c78",
+    "TEST-com.huntersandgates.country.NewWorldCountryHandoffTest.xml": "0f55fac481bbecdde240b452e93db52babfcae13ef79d3571da51b38377a24b5",
+    "TEST-com.huntersandgates.families.sans.SansAimTest.xml": "4c2f172ca01cac80018f034eac4acf37f4363c23b8a4e66ab8e1318be94e5242",
+    "TEST-com.huntersandgates.monster.MonsterCampaignStateTest.xml": "804208595563b0746b25af682915896a331226e5d3bdd55596e7145083ed82a4",
+    "TEST-com.huntersandgates.monster.MonsterCapacityStateTest.xml": "901e5a7e2a9d2014358b7f3393ed43c383c9b860ccef1df8437b684aa39eabf3",
+    "TEST-com.huntersandgates.monster.MonsterCivilRelayTest.xml": "fbdecc4dbe45584c9ebdd10f2bc03f83a1fe6d3b587a29e2449d7ee0951f9ab2",
+    "TEST-com.huntersandgates.monster.MonsterDisastersTest.xml": "3d62a45d46b0b1277b822301c91bccdc6dc3e4ab17b21648d3fe2b2c0415f361",
+    "TEST-com.huntersandgates.monster.MonsterSocietyStateTest.xml": "d6ed5f0b4a81e8cbc8fb4bd988ab16229cee5d66dc226e08c5d6581ebbedee74",
+    "TEST-com.huntersandgates.platform.PowerCatalogTest.xml": "e98c3d814fd40319c59affa3836435e02e7c7f596104b426fbc21055b0d0af1d",
+    "TEST-com.huntersandgates.policy.NewWorldPolicyHandoffTest.xml": "c498433df94bb0595b79ab1ff7a08f6f09bf5cb494b8338c5be641147681607c",
+    "TEST-com.huntersandgates.policy.PowerOwnershipTest.xml": "01f07b0e36c9ad8882f1d4708c5785fe666f6ce4f63cd0656de59c8f28ea39dc",
+    "TEST-com.huntersandgates.policy.PowerPolicyCodecTest.xml": "f46791cb90ea8b7f0f9b95a54e37470741eca9ef3ee39b097b06bcb9824b6dd6",
+    "TEST-com.huntersandgates.policy.PowerSelectionTest.xml": "f4e3f46b43877d8e25beaba5ebf65719ae7d3a2a0d9ff64e0bea5d845dad0dae",
+    "TEST-com.huntersandgates.power.AwakeningRulesTest.xml": "ab94cf70d7bb4751aa093463537686a1ee322d8aeae5f93e45ee61de4e818cc4",
+    "TEST-com.huntersandgates.power.KineticChargeTest.xml": "9a97fca2cad4d1c1d99b657c273352d49358ba9060ba9ebaf3d0e7b8024eedf2",
+    "TEST-com.huntersandgates.society.NativeGrowthStateTest.xml": "cd1f0a70688db8ed3704ddd7c70bd7f8f2c130ad0788464294f943a2dc1272fa",
+    "TEST-com.huntersandgates.society.NativePowerMigrationTest.xml": "3c36d6a3fd5f24cbf01e98f5c79d9cc24e0a3b539f9dcc1e1b98adf171a8fbec",
+    "TEST-com.huntersandgates.society.NativePowerStateTest.xml": "52a7fd5a3db510c187b2dc14555bc3c3e6a571c8d7d77380bfcf7b2b722d60cb",
+    "TEST-com.huntersandgates.society.NpcGrowthLedgerTest.xml": "539f3db311a1cd9c0bb06564c637c53f3ac753f961711e7924cae1eeafb76adf",
+    "TEST-com.huntersandgates.society.NpcGrowthProfileTest.xml": "d1ee0adc936cd0cd8b4dd056f77b6f6e451c1825dbb3aa11852c1d1c2629d01d",
+    "TEST-com.huntersandgates.society.civic.CivicStateTest.xml": "ebba2a4d992d86a0959c622583035582f0453cd20ade799e212907a1ff293ac2",
+    "TEST-com.huntersandgates.society.civic.GateRightsStateTest.xml": "2aefe43d300a494aa9e4c621ebe1cac3c1a58907a7f9f834e69ac4ea9ebd8860",
+    "TEST-com.huntersandgates.society.commerce.CommerceRulesTest.xml": "a8dcb4e29896ceeb239ff13c58bce8a2a4da992e3a8348a45ba4fc28d3e086a8",
+    "TEST-com.huntersandgates.society.life.FamilyStateTest.xml": "df768bbd5754845dbfc82a734920804bf83eda3c82f0b17bbc5c85227303ecee",
+    "TEST-com.huntersandgates.society.life.LifeStateTest.xml": "1d73309a65f2e96f1aa5197bcf28b2fdb7535d7d0a0c23bd2ca7af8491e1b6cd",
+    "TEST-com.huntersandgates.test.NativeTimetableBoundTest.xml": "54c51916c3496c498fb500df260ab2e2601f64c4b32925bfdb22963ea729e5f6",
+    "TEST-com.huntersandgates.tournament.TournamentStateTest.xml": "548cd767d46dc7b7cd268d71ac2907d35899e3cb593fcafcb17a26c3ece04c56",
+    "TEST-com.huntersandgates.transport.RoadNetworkPlanTest.xml": "4d69011eb9fbe0bc2566a2002807f0d9bcc115ff5113600a8508254a4c333991",
+    "TEST-com.huntersandgates.transport.roads.RoadConstructionPlanTest.xml": "7455b71d02b679312aba2da4c01f323fd4a2418dd01e7094b1621378af51a026",
+    "TEST-com.huntersandgates.transport.service.NativeTransportClockTest.xml": "566d1548e7442e9eadfbaa352f1e8b1cac7b360f1118191f8c1b57f504c85249",
+    "TEST-com.huntersandgates.transport.service.RoadVehicleRouteTest.xml": "d9311f1eb07a1d8dd4dfb2e4ee6a0fc892ac88671df2ca7294fd62115b330829",
+    "TEST-com.huntersandgates.transport.service.SingleTrackDispatchTest.xml": "05df44b3f89ea1e571b5c56937bd7fd0dde873394264270b7cc6f162ce059ca8",
+    "TEST-com.huntersandgates.transport.service.TransportStateTest.xml": "21c9af43a5b0a827fcbc485dca5171b05dfccf083b3308fe65ffc39940234462",
+    "TEST-com.huntersandgates.worldgen.CityGenerationDomainsTest.xml": "29ff2d458b9a87b27184f3d0122feac79bab8096788c118336e91f68adf44f80",
+    "TEST-com.huntersandgates.worldgen.CitySitePlanTest.xml": "dce0f2f042b8dcb4a2cb7cd6c8463a39d1c75142b84d20451ac8516521ebac13",
+    "TEST-com.huntersandgates.worldgen.CityStructureReferenceFactsTest.xml": "f0c4f79cd43deab9be466e29e98d3d8a54e1ae4cba7be3de9266bc40bf7d71b8",
+    "TEST-com.huntersandgates.worldgen.CityTerrainSurveyTest.xml": "54db20dc928aa13f3f9d93ad4aeaa32654a790bb9f7f19c26b386b920cb65a38",
+    "TEST-com.huntersandgates.worldgen.NewWorldCityHandoffTest.xml": "9f853183ee09b1b54ae91d5b186b58449dc42c3b6cb7d1e3f1e3419f4c84cb6e"
+  },
+  "uncompressed_build_log_sha256": "6c8e296b23e5e8527d9970722c2c431182e4a14f83f592d89bf2f7856e2fa951",
+  "later_unverified_at_this_checkpoint": {
+    "source": "a32d294f22401e493545174c5194681950b1821e",
+    "change": "Reject closed cells in the short paved apron-to-centerline projection and add one targeted fifth router regression. This receipt does not claim that later guard ran."
+  },
+  "runtime": {
+    "java": "Temurin 21.0.13.1+2",
+    "gradle": "9.2.1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "native_filter": "^nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler$",
+    "native_candidates": 561,
+    "scope": "Full optional city/transport/Society runtime, one filtered native case; no optional-absence or generated-world acceptance claim."
+  }
+}

@@ -39,10 +39,12 @@ class PackTests(unittest.TestCase):
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
     def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        self.assertEqual(len(lock['mods']),6 if lock['schema']==1 else 7)
-        if lock['schema']==2:
+        self.assertEqual(len(lock['mods']),{1:6,2:7,3:9}[lock['schema']])
+        if lock['schema']>=2:
             self.assertEqual(len(lock['first_party']),1)
             self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')
+        if lock['schema']==3:
+            self.assertEqual({m['projectID'] for m in lock['external_runtime']}, {658286,388908})
         # Build outputs and hash-verified runtime caches are not source artifacts.
         # Inspect the Git source set so a normal local build remains testable.
         if (source/'.git').exists():

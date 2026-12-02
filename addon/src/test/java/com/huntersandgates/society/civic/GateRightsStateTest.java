@@ -200,16 +200,16 @@ final class GateRightsStateTest {
     @Test void legacyCivicShapeMigratesOnlyToEmptyRightsWithoutChangingExistingRecords() {
         var civic = new CivicState();
         civic.observe(VISITOR, true, "Existing independent", 3, "C", CivicState.LicenseStatus.ACTIVE, 5);
-        JsonObject old = object(civic.toJson()); old.remove("gateRights"); old.addProperty("schema", 1);
+        JsonObject old = object(civic.toJson()); old.remove("gateRights"); old.remove("nationalAwards"); old.addProperty("schema", 1);
         String serialized = old.toString(); CivicState restored = CivicState.fromJson(serialized);
         assertTrue(restored.gateRights().rules().isEmpty()); assertTrue(restored.gateRights().grants().isEmpty());
-        JsonObject migrated = object(restored.toJson()); assertEquals(2, migrated.get("schema").getAsInt());
-        migrated.remove("gateRights"); migrated.addProperty("schema", 1); assertEquals(old, migrated);
+        JsonObject migrated = object(restored.toJson()); assertEquals(3, migrated.get("schema").getAsInt());
+        migrated.remove("gateRights"); migrated.remove("nationalAwards"); migrated.addProperty("schema", 1); assertEquals(old, migrated);
         JsonObject smuggled = old.deepCopy(); smuggled.add("gateRights", object(civic.toJson()).get("gateRights"));
         assertThrows(IllegalArgumentException.class, () -> CivicState.fromJson(smuggled.toString()));
         JsonObject brokenOld = old.deepCopy(); brokenOld.remove("competitions");
         assertThrows(IllegalArgumentException.class, () -> CivicState.fromJson(brokenOld.toString()));
-        JsonObject future = object(civic.toJson()); future.addProperty("schema", 3);
+        JsonObject future = object(civic.toJson()); future.addProperty("schema", 4);
         assertThrows(IllegalArgumentException.class, () -> CivicState.fromJson(future.toString()));
         JsonObject incompleteNew = object(civic.toJson()); incompleteNew.remove("gateRights");
         assertThrows(IllegalArgumentException.class, () -> CivicState.fromJson(incompleteNew.toString()));
@@ -270,7 +270,7 @@ final class GateRightsStateTest {
         assertTrue(encodedSize(guild) <= GateRightsState.GRANT_RECORD_BYTES);
         assertTrue(encodedSize(authority) <= GateRightsState.GRANT_RECORD_BYTES);
         assertEquals(9_437_312L, GateRightsState.maximumValidJsonBytes());
-        assertEquals(42_121_664L, CivicState.maximumValidJsonBytes());
+        assertEquals(50_510_528L, CivicState.maximumValidJsonBytes());
         assertTrue(CivicState.maximumValidJsonBytes() < CivicState.MAX_BYTES);
         var civic = new CivicState(); civic.gateRights().configure(key, 31, Restriction.ASSOCIATION, Long.MAX_VALUE - 30);
         assertTrue(civic.gateRights().grant(guild, Long.MAX_VALUE - 1));

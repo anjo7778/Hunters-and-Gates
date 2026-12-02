@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "source_commit": "5e4dfdfdcdffabc87f4d0141e7144613128b99e7",
+  "source_tree": "a6c2d27d71652dc1d4efd38a2f3a77d028a58daa",
+  "execution_identity": "The tested source content was committed immediately after this successful execution; source and compiled-class hashes are retained below. The parent c958dfa includes the final GPS apron-closure fix and ferry clock repair.",
+  "scope": "Controlled actual native integration fixtures, not a full native suite, natural gate-frequency sample, ten-day wall-clock playthrough or rendered combat acceptance.",
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": "12e685116d5912498d6a52e3f10cf4ea70da6c992f22239da0f11f66557f2bbf",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java": "daaaeb98092c7655144d659291d28ff9099ab9f9f425bb3244e6bc5a9b7c44bf",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java": "da3e8e3f07217c59eb7c798591bc3c589424bd0dd5d401568c45c62291e8f851",
+    "addon/src/main/java/com/huntersandgates/city/ui/CityNavigationService.java": "790c5cdf26aa2eefb4e82df8830bb182d68e3bcd2c0a4a597d975f838e1ff7a5",
+    "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "9cb88b4631a76087965e39863c7d553515b00a9e283057828b5cd62f78c0ebfd"
+  },
+  "compiled_fixture_classes": {
+    "addon/build/classes/java/gameTest-pack-cities-transport-society/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests$1.class": "69a267a6927eb18d6c3cd63f67ba6d4be3c76bc8faa53e173aee9142ff29845d",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests$Cleanup.class": "2b75c234449b86ca80df5d8ba47786ba3842210ba30903bdefcbd3dea1b64370",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests$Fixture.class": "1e74f359499df0823308212e24f3b9fb7f99d8d3556deea1848c4ef81cc17d4d",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.class": "dfb1e23dff99f28cc8a844c48275980fc668c56f55787d94c1143ccbee89ccdf"
+  },
+  "command": "python phase4-gradle.py --project-dir ecology-check/addon --offline -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=^(savednativedeadlineexpiresonnativeticksandspawnsonerealbreak|nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath|nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler)$ test compileClientTestJava gameTestClasses runGameTestServer",
+  "native": {
+    "registered_cases": 563,
+    "selected_cases": 3,
+    "failures": 0,
+    "errors": 0,
+    "cases": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "savednativedeadlineexpiresonnativeticksandspawnsonerealbreak",
+        "time": "0.828"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler",
+        "time": "0.68"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+        "time": "1.675"
+      }
+    ],
+    "markers": [
+      "HG_NATIVE_GATE_DEADLINE lifetime=240000.0 savedAge=239998.0 elapsedNativeTicks=2 escaped=8 incidents=1 operations=1 activeGatePaused=true controlType=sololeveling:portal_1 controlDistance=23",
+      "HG_NATIVE_RED_GATE_JOURNEY dungeon=slrdungeons:blood_catacombs instance=d2e73569-ecda-4ab7-a271-beefa4f832a9 chunks=6 killedNativeBodies=10 entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks=46"
+    ],
+    "gradle_exit_code": 0,
+    "gradle_seconds": 41
+  },
+  "java": {
+    "suites": 59,
+    "tests": 381,
+    "failures": 0,
+    "errors": 0,
+    "client_compile": "passed",
+    "game_test_compile": "passed"
+  },
+  "deadline": {
+    "native_lifetime_ticks": 240000,
+    "actual_entity_saved_age": 239998,
+    "elapsed_native_entity_ticks": 2,
+    "native_spawned_escapees": 8,
+    "native_incidents": 1,
+    "native_operations": 1,
+    "reobservation_idempotent": true,
+    "started_ordinary_gate_age_paused": true,
+    "force_break_flag_used": false,
+    "native_chance_policy": "A registered online B-rank Hunter makes this actual gate eligible through the original rank policy; story-introduction grace is disabled/restored only within the fixture."
+  },
+  "red_gate": {
+    "dungeon": "slrdungeons:blood_catacombs",
+    "native_dimension": "sololeveling:dungeon_dimension_d",
+    "native_chance_gamerule_percent": 100,
+    "native_default_chance_percent_source": 3,
+    "fixture_forced_chunks": 6,
+    "maximum_allowed_fixture_chunks": 64,
+    "actual_native_mobs_killed": 10,
+    "elapsed_native_ticks": 46,
+    "native_entry_action": true,
+    "native_instance_count": 1,
+    "native_decision_save_load_round_trip": true,
+    "native_command_escape_blocked": true,
+    "native_chance_change_does_not_reroll": true,
+    "actual_native_boss_death_releases_lock": true,
+    "native_portal_return": true,
+    "one_gate_clear_token": true,
+    "native_completed_empty_instance_pruned": true,
+    "native_occupancy_released": true
+  },
+  "preparation": {
+    "production_changes": false,
+    "capital_chunks": 9,
+    "deadline_wall_guard_seconds": 45,
+    "red_wall_guard_seconds": 120,
+    "all_tick_callbacks_registered_once": true,
+    "native_dimension_setup": "GameTestServer bakes a flat preset against an empty LevelStem registry. The test decodes the exact shipped D-dimension JSON with Minecraft RegistryOps/LevelStem.CODEC and uses MinecraftServer secondary ServerLevel constructor arguments. Native entry/generation/encounter/death/return owners remain unchanged. The level is removed, unloaded and closed during independent cleanup.",
+    "cleanup": "The native session closes while its instance still exists. Independent restoration covers the player/gates, matching native incident/history row, isolated Monster saved/transient caches, native instance/mobs/exit/red decision, prior forced flags, modified floor, original gamerules and temporary level. Failures are aggregated after every restoration runs."
+  },
+  "observed_native_boundary": {
+    "class": "com.nexshey.huntersociety.gate.GateBreakResponseManager",
+    "method": "escapedMobsNear(ServerLevel,BlockPos,double,UUID)",
+    "native_radius": 18,
+    "incident_null_predicate": "Alive Mob, not HunterEntity, not a responder, namespace sololeveling, tickCount <= 10; no native gate exclusion.",
+    "measured_fixture_collision": "Before isolation, an adjacent new sololeveling:portal_1 control was included with the eight newly spawned monsters: native log reported nine escapees. The final fixture moves that independent control23 blocks away and keeps the exact eight-monster assertion.",
+    "natural_overlap_audit": "Pinned native/expansion spawn source does not guarantee18-block gate-entrance separation. GateSpawnerUtil checks dry terrain, PortalSpawn reserves a remote dungeon destination, GateSeeding checks distance48 from the player and SiteClaims; SiteClaims does not test gate entrance entities.",
+    "scope": "Natural random coexistence was not reproduced. This is a plausible upstream gameplay boundary supported by actual synthetic classification and source preconditions; it is not asserted to be fixture-only. No production selector guard is included in this source commit."
+  },
+  "artifacts": {
+    "docs/evidence/phase4-native-gate-lifecycle-focused.xml": {
+      "sha256": "cb55a2488999258ec70ea9d7f03fc6d114b870dd65d87421de3bf0d0143414ea",
+      "bytes": 550
+    },
+    "docs/evidence/phase4-native-gate-lifecycle-focused.log.gz": {
+      "sha256": "2037b06418c5a40d9aed10e2ac542102bc5c15dd051cf226cb1708a99f2ca883",
+      "bytes": 10267
+    },
+    "docs/evidence/phase4-native-gate-lifecycle-young-gate-collision.log.gz": {
+      "sha256": "e2b9dac8396ff2c9fe0235aa3ebe58b7922aa7149a4d9ee49e8433ae2d9d9a4e",
+      "bytes": 12921
+    },
+    "docs/evidence/phase4-native-gate-lifecycle-unit-reports.zip": {
+      "sha256": "4dacf8577bd7db0dc7ae0d1a901f5a49f770c0ac53b7cfebbfdf5d7348dd21bd",
+      "bytes": 41885
+    }
+  }
+}

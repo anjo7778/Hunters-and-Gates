@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "authenticated_normal_journey_diagnostic_source",
+  "scope": "Early complete journey feedback on checkpoint production source; not final combined-source Phase 4 acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 46921282208,
+  "job_id": 143603119359,
+  "head": "750ca6faee56216090312724d22fda3fa6667682",
+  "tree": "66db4e2d44a3a2f395879273e82070a7569ee4cf",
+  "parent": "4a43b13adf19fdc373059fe4ef432bd16c6e57f9",
+  "parent_tree": "43cffd5d4043d5e0877b32c1dd01cbcb8931cfee",
+  "changes": [
+    {
+      "path": ".github/workflows/phase4-normal-diagnostic.yml",
+      "before": null,
+      "after": "1d682303255ae229534e6fad11f7391a0df391e9"
+    }
+  ],
+  "copied_normal_job_byte_identical": true,
+  "job_sha256": "f0beb50b8f41debed17f3ecf26beef81d98b3e39e51285208f644a6926013826",
+  "timeouts_unchanged": {
+    "job_minutes": 60,
+    "client_minutes": 48
+  },
+  "seed": 24,
+  "expected_source": "750ca6faee56216090312724d22fda3fa6667682",
+  "status": "pending",
+  "status_snapshot_utc": "2026-12-02T16:02:10.848519+00:00"
+}

@@ -77,7 +77,7 @@ public final class NativeStoryObjectives {
     }
 
     public static NativeStoryRuntime.Result field(ServerPlayer player, UUID incidentId, int episode, Type type, String action) {
-        if (type == Type.INVESTIGATION || episode < 0) return fail("Choose a valid field objective and episode.");
+        if ((type != Type.SCOUT && type != Type.RECOVERY) || episode < 0) return fail("Choose a valid field objective and episode.");
         var ctx = NativeStoryRuntime.context(player.getServer());
         if (ctx == null) return fail("Configured history and healthy native incident records are required.");
         var incident = ctx.monsters().disasters().incident(incidentId).orElse(null);
@@ -189,8 +189,14 @@ public final class NativeStoryObjectives {
         var monsters = MonsterSocietyServer.existingData(player.getServer());
         var rows = new ArrayList<JournalLine>();
         for (var entry : StoryObjectives.journal(found.get(),player.getUUID(),16)) {
-            String name = entry.type() == Type.INVESTIGATION ? "Your authorized investigation" : "Recorded crisis episode";
-            if (entry.type() != Type.INVESTIGATION && monsters != null) {
+            String name = switch(entry.type()){
+                case INVESTIGATION -> "Your authorized investigation";
+                case CIVILIAN_AID -> "Recorded civilian aid";
+                case CIVILIAN_RESCUE -> "Recorded civilian evacuation";
+                case RECONSTRUCTION -> "Recorded reconstruction contribution";
+                default -> "Recorded crisis episode";
+            };
+            if ((entry.type()==Type.SCOUT||entry.type()==Type.RECOVERY) && monsters != null) {
                 var incident = monsters.state().disasters().incidents().stream().filter(i -> i.detected() &&
                         MonsterChronicleSource.rootId(i).equals(entry.root())).findFirst().orElse(null);
                 if (incident != null) name = incident.name();

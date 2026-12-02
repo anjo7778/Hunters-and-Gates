@@ -41,7 +41,9 @@ public final class HistoryArchiveProjection {
                  MONSTER_CONTAINMENT_OBSERVED, MONSTER_RECLAMATION_OBSERVED,
                  MONSTER_RECOVERY_OBSERVED, MONSTER_RESOLUTION_OBSERVED,
                  GUILD_FUNCTIONAL_OBSERVED, ASSOCIATION_STAFFED_OBSERVED, ACADEMY_STAFFED_OBSERVED,
-                 MARKET_TRADE_OBSERVED, GUILD_COOPERATION_OBSERVED, GUILD_CONTEST_OBSERVED -> true;
+                 MARKET_TRADE_OBSERVED, GUILD_COOPERATION_OBSERVED, GUILD_CONTEST_OBSERVED,
+                 CITY_EVACUATION_OBSERVED, CITY_RESPONSE_OBSERVED, CITY_RECOVERY_OBSERVED, CITY_CLOSED_OBSERVED,
+                 CITY_REPAIR_NEEDED -> true;
             default -> false;
         };
     }
@@ -49,12 +51,14 @@ public final class HistoryArchiveProjection {
     private static Group group(WorldChronicle.Event event) {
         if (event.origin() == WorldChronicle.Origin.BACKSTORY) return Group.CONTEXT;
         if (isObservation(event.kind()) && event.kind().name().startsWith("MONSTER_")) return Group.CRISES;
+        if (event.kind().name().startsWith("CITY_") && event.kind()!=WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED)
+            return Group.CRISES;
         return switch (event.kind()) {
             case AWAKENING, RANK_ASSESSMENT, LEGEND_RECOGNIZED, TOURNAMENT_RESULT,
                  HUNTER_ACHIEVEMENT, HUNTER_RETIRED, HUNTER_DECEASED,
                  HUNTER_RAID_CLEAR, HUNTER_RESCUE, HUNTER_DISCOVERY,
                  PROFESSIONAL_SUCCESSION, REASSESSMENT_REPORTED, RETIREMENT_REPORTED,
-                 MEMORIAL_RECORDED, COMPETITION_COMPLETED, COMPETITION_REPORTED -> Group.HUNTERS;
+                 MEMORIAL_RECORDED, HUNTER_MEMORIAL_INSTALLED, COMPETITION_COMPLETED, COMPETITION_REPORTED -> Group.HUNTERS;
             case ALLIANCE, RIVALRY, RELATION_NEUTRAL, CONFLICT_STARTED, CONFLICT_ENDED,
                  DIPLOMACY_COOPERATIVE, DIPLOMACY_CLOSED, DIPLOMACY_NEUTRAL,
                  GUILD_COOPERATION_OBSERVED, GUILD_CONTEST_OBSERVED -> Group.DIPLOMACY;

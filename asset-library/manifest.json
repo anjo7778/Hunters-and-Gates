@@ -639,6 +639,123 @@
         "Aspect-preserving fit to 256x64 and indexed PNG compression"
       ],
       "purpose": "Higher-resolution shared decorative panorama, with no baked statistics or controls."
+    },
+    {
+      "id": "huntersgates/modern/city_car.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_car.json",
+      "sha256": "1556e5445683a73c0d8786ddbfb24be287f5ac33aab6bd131590327390061295",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/city_taxi.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_taxi.json",
+      "sha256": "f54760f81a600b480cd28b2f5b816ec1532d713f4962ce69c9d342334a2136bb",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/city_bus.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/city_bus.json",
+      "sha256": "fd3d4833084b2d7a7335f954a892f4a46015e34efa26bc89c0f614d46ee6618d",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/ambulance.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/ambulance.json",
+      "sha256": "baba9bda55c7725d6b13e411086c57cb38e5046bea0485c3145cc0014d318fa3",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/delivery_van.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/delivery_van.json",
+      "sha256": "af10b72b2d9ec94b11d9450137b83ed6715ecdc0f937eb87abd4adf1fe56aef7",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/freight_truck.json",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/automobile_models/frame/freight_truck.json",
+      "sha256": "8487471fe3f47e3c14d643afff3d0cb9ca69511695b4a7a1552aa0a5a4b193af",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/modern/city_palette.png",
+      "source": "Hunters & Gates original modern transport",
+      "source_path": "Original CityVehicleModels.java geometry and its matching native frame/model definition",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original project asset; no donor model, schematic or texture incorporated. No additional third-party license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/automobile/city_palette.png",
+      "sha256": "be6153083b75436daf7a0805124e4aca47b8ae241a725ae4ba3ef5fea3d1f29d",
+      "modifications": [],
+      "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
+    },
+    {
+      "id": "huntersgates/phone/en_us.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "486a2515681053af62e8831afd2da24ba48ef97f6803de94d451de7851465001",
+      "modifications": [],
+      "purpose": "English name for the first-party smartphone item."
+    },
+    {
+      "id": "huntersgates/phone/smartphone.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/smartphone.json",
+      "sha256": "e53f844abbe186683395a77923673ee33b119b292adcb9fafe7cc25158e9fb74",
+      "modifications": [],
+      "purpose": "Original cuboid item geometry referencing only vanilla Minecraft block textures by resource ID."
     }
   ]
 }

@@ -72,14 +72,33 @@ public final class WorldChronicle {
         }
     }
 
+    /** A capture gap is a diagnostic, never an invented historical event or acknowledgment. */
+    public record CaptureGap(long count, UUID firstSource, long firstCycle) {
+        public CaptureGap {
+            if (count < 0 || (count == 0 && (firstSource != null || firstCycle != -1)) ||
+                    (count > 0 && (firstSource == null || firstCycle < 0)))
+                throw new IllegalArgumentException("Invalid capture gap");
+        }
+        public static CaptureGap none() { return new CaptureGap(0, null, -1); }
+    }
+
     public record Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
-                           boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending) {
+                           boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending,
+                           CaptureGap captureGap) {
+        public Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
+                        boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending) {
+            this(generationVersion, seed, startCycle, initialEra, migrated, regions, events,
+                    pending, CaptureGap.none());
+        }
         public Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
                         boolean migrated, List<UUID> regions, List<Event> events) {
             this(generationVersion, seed, startCycle, initialEra, migrated, regions, events, List.of());
         }
         public Snapshot {
             Objects.requireNonNull(initialEra);
+            Objects.requireNonNull(captureGap);
+            if (captureGap.count() > 0 && captureGap.firstCycle() < startCycle)
+                throw new IllegalArgumentException("Capture gap predates history");
             regions = List.copyOf(regions);
             events = List.copyOf(events);
             pending = List.copyOf(pending);
@@ -100,6 +119,7 @@ public final class WorldChronicle {
     private final List<Event> insertionOrder = new ArrayList<>();
     private final LinkedHashMap<UUID, Event> pending = new LinkedHashMap<>();
     private final Map<UUID, EnumSet<Kind>> publicMilestones = new HashMap<>();
+    private CaptureGap captureGap = CaptureGap.none();
 
     private WorldChronicle(int version, long seed, long startCycle, Era era,
                            boolean migrated, Collection<UUID> regions) {
@@ -164,17 +184,48 @@ public final class WorldChronicle {
             if (result.enqueue(event) != Offer.QUEUED)
                 throw new IllegalArgumentException("Invalid pending chronology");
         }
+        result.captureGap = saved.captureGap();
         return result;
     }
 
     public Snapshot snapshot() {
-        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder, List.copyOf(pending.values()));
+        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder, List.copyOf(pending.values()), captureGap);
     }
 
     public long startCycle() { return startCycle; }
     public boolean containsRegion(UUID region) { return regionSet.contains(region); }
 
     public int pendingCount() { return pending.size(); }
+    public int archivedCount() { return insertionOrder.size(); }
+    public List<UUID> regions() { return regions; }
+    public CaptureGap captureGap() { return captureGap; }
+    public Era initialEra() { return initialEra; }
+    public boolean migrated() { return migrated; }
+
+    /**
+     * Record an explicit gap if a native publication cannot be retained.
+     * Native activity must continue even when the historical archive is full.
+     * The count is of failed capture attempts, not a count of proven lost events.
+     */
+    public void noteCaptureFailure(UUID source, long cycle) {
+        Objects.requireNonNull(source);
+        if (cycle < startCycle) throw new IllegalArgumentException("Capture gap predates history");
+        if (captureGap.count() == 0) captureGap = new CaptureGap(1, source, cycle);
+        else if (captureGap.count() < Long.MAX_VALUE)
+            captureGap = new CaptureGap(captureGap.count() + 1, captureGap.firstSource(), captureGap.firstCycle());
+    }
+
+    /** Prefer durable queue, but allow immediate independent observations when only the inbox is full. */
+    public Offer capture(Event event) {
+        Offer offer = enqueue(event);
+        if (offer != Offer.FULL) return offer;
+        Result result = observe(event);
+        return switch (result) {
+            case ADDED, DUPLICATE -> Offer.ALREADY_RECORDED;
+            case CONFLICT -> Offer.CONFLICT;
+            case FULL, MISSING_CAUSE -> Offer.FULL;
+        };
+    }
 
     /**
      * Accept an authenticated source event into the same durable save as the

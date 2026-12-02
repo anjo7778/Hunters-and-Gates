@@ -548,6 +548,56 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void nonuniqueGodSwordCanBeResoldAndEquippedByNativeHunterWithoutRankGrant(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var mage=f.hunter("Incompatible God sword owner",1000,"Mage");
+            var original=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("huntersgates:origin_edge")));
+            original.setDamageValue(137);
+            original.set(DataComponents.CUSTOM_NAME,Component.literal("Discovered Origin Edge"));
+            CustomData.update(DataComponents.CUSTOM_DATA,original,t->{
+                t.putString("serial","hg_god_auction_fixture");
+                t.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"precision_omega");
+            });
+            long value=CommerceService.marketValue(original,f.data);
+            helper.assertTrue(value>0&&value<=CommerceState.MAX_PRICE,"Ordinary nonunique God weapon has a real appraisal");
+            // Controlled acquisition fixture, not evidence of a naturally discovered God drop.
+            var lot=f.sellToNpc(seller,mage,original);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(mage.hunterId))&&!lot.equipped
+                &&mage.marketGold==980&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
+                "Incompatible NPC acquires the actual item and does not equip it");
+            for(int i=0;i<8&&lot.status!=CommerceState.LotStatus.AUCTION;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+7,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==value&&!lot.equipped,
+                "Incompatible NPC relists God equipment at actual appraisal");
+            var buyer=f.hunter("Compatible God sword owner",value+100,"Fighter");
+            int originalLevel=buyer.level;double originalCeiling=buyer.powerCeiling;
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,value).ok()
+                &&buyer.marketGold==100,"Compatible NPC funds the actual auction");
+            for(int i=0;i<8&&!lot.equipped;i++)CommerceService.advance(f.server,f.data,f.state,lot.endsCycle,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))&&lot.status==CommerceState.LotStatus.STORED
+                &&lot.equipped&&mage.marketGold==980+value,"Native settlement and compatible equipment choice");
+            helper.assertTrue(buyer.level==originalLevel&&buyer.powerCeiling==originalCeiling,
+                "Exceptional ownership never increases native level or potential ceiling");
+            var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(ItemStack.matches(original,hunter.getMainHandItem()),
+                "Actual native draw uses the exact acquired God sword, including its existing rune and wear");
+            hunter.getMainHandItem().setDamageValue(143);CommerceService.applyOwnedEquipment(hunter);
+            HunterEquipmentManager.clearHands(hunter);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(hunter.getMainHandItem().getDamageValue()==143
+                &&com.huntersandgates.equipment.EquipmentRunestones.socket(hunter.getMainHandItem()).rune()
+                    ==com.huntersandgates.equipment.EquipmentRunestones.Rune.PRECISION_OMEGA,
+                "Native redraw retains original exceptional rune and actual wear");
+            helper.assertTrue(PlayerGuildFunds.balance(seller.player)+mage.marketGold+buyer.marketGold==2100+value,
+                "Actual high-grade sale conserves all native gold");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.lot(lot.id).owner.equals(lot.owner)&&restored.lot(lot.id).stack.equals(lot.stack),
+                "Exact native God gear ownership and wear persist");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

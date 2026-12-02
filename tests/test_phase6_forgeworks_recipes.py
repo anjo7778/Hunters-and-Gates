@@ -7,7 +7,7 @@ class ForgeworksRecipePilotTests(unittest.TestCase):
         catalog,contract=load_contract()
         stages={r["recipe"]:r for r in contract["recipes"]}
         routes={r["output"]:r for r in contract["routes"]}
-        weapons=[row for row in catalog["items"] if row["kind"]=="weapon"]
+        weapons=[row for row in catalog["items"] if row["kind"]=="weapon" and not row.get("discovery_only")]
         self.assertEqual(len(weapons),10)
         for row in weapons:
             m=row["manufacturing"];route=routes[row["id"]]

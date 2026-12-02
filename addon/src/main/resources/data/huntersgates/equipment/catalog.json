@@ -3528,5 +3528,30 @@
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
+  },
+  "reinforcement_contract": {
+    "status": "native_anvil_prototype_pending_verification",
+    "max_level": 3,
+    "reagent": "huntersgates:resonance_crystal",
+    "crystals_per_step": [
+      1,
+      2,
+      3
+    ],
+    "base_xp_levels_per_step": [
+      6,
+      12,
+      18
+    ],
+    "max_native_anvil_cost": 39,
+    "weapon_attack_damage_per_level": 0.5,
+    "armor_toughness_per_level": 0.25,
+    "eligible_kinds": [
+      "weapon",
+      "armor"
+    ],
+    "rank_enforcement": false,
+    "unique_ownership": false,
+    "changes_durability": false
   }
 }

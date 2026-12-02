@@ -1,0 +1,60 @@
+package com.huntersandgates.equipment;
+
+import java.util.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.ArmorItem;
+
+/** Descriptive equipment grade, not a Hunter licence or native gate threat. */
+public final class GearProfiles {
+    public record Profile(String id,String kind,String grade,String rarity,String repair){
+        public boolean weapon(){return kind.equals("weapon");}
+        public boolean armor(){return kind.equals("armor");}
+        public boolean reinforceable(){return weapon()||armor();}
+    }
+    private static final List<Profile> PROFILES=List.of(
+        new Profile("huntersgates:argentite_sword","weapon","D","COMMON","huntersgates:argentite_ingot"),
+        new Profile("huntersgates:argentite_dagger","weapon","D","COMMON","huntersgates:argentite_ingot"),
+        new Profile("huntersgates:mithril_sword","weapon","C","COMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runefrost_helmet","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runefrost_chestplate","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runefrost_leggings","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runefrost_boots","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runeblaze_helmet","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runeblaze_chestplate","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runeblaze_leggings","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:runeblaze_boots","armor","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:adamantite_greatsword","weapon","B","UNCOMMON","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:orichalcum_runeblade","weapon","A","UNCOMMON","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:aetherium_blade","weapon","S","RARE","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:abyssium_reaver","weapon","SS","RARE","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:astralite_edge","weapon","SSS","RARE","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:adamantite_guardian_helmet","armor","B","RARE","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:adamantite_guardian_chestplate","armor","B","RARE","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:adamantite_guardian_leggings","armor","B","RARE","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:adamantite_guardian_boots","armor","B","RARE","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:orichalcum_arcanist_helmet","armor","A","RARE","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:orichalcum_arcanist_chestplate","armor","A","RARE","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:orichalcum_arcanist_leggings","armor","A","RARE","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:orichalcum_arcanist_boots","armor","A","RARE","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:guardian_pendant","artifact","A","RARE",null),
+        new Profile("huntersgates:voidsteel_saber","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:primordium_greatblade","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
+    );
+    private static final Map<String,Profile> INDEX=build();
+    private static Map<String,Profile> build(){
+        var result=new LinkedHashMap<String,Profile>();
+        for(var p:PROFILES)if(result.putIfAbsent(p.id(),p)!=null)throw new IllegalStateException("Duplicate gear ID: "+p.id());
+        return Map.copyOf(result);
+    }
+    public static List<Profile> all(){return PROFILES;}
+    public static Optional<Profile> find(ItemStack stack){
+        if(stack==null||stack.isEmpty())return Optional.empty();
+        var profile=INDEX.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        if(profile==null||profile.weapon()&&!(stack.getItem() instanceof SwordItem)
+            ||profile.armor()&&!(stack.getItem() instanceof ArmorItem))return Optional.empty();
+        return Optional.of(profile);
+    }
+    private GearProfiles(){}
+}

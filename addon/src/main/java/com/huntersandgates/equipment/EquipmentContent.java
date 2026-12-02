@@ -77,6 +77,7 @@ public final class EquipmentContent {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         bus.addListener(EquipmentContent::creativeTabs);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(EquipmentReinforcement.class);
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {

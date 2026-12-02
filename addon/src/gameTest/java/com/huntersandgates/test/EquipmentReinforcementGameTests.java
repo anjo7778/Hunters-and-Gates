@@ -1,0 +1,128 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.equipment.*;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class EquipmentReinforcementGameTests {
+    private static ItemStack stack(String id){return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));}
+    private static AnvilMenu menu(GameTestHelper helper,ServerPlayer player,ItemStack left,ItemStack right){
+        var local=new BlockPos(3,2,3);
+        helper.setBlock(local.below(),Blocks.STONE);helper.setBlock(local,Blocks.ANVIL);
+        var pos=helper.absolutePos(local);
+        player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()-1.5);
+        var menu=new AnvilMenu(1,player.getInventory(),ContainerLevelAccess.create(helper.getLevel(),pos));
+        menu.getSlot(0).set(left.copy());menu.setItemName(left.getHoverName().getString());
+        menu.getSlot(1).set(right.copy());
+        return menu;
+    }
+    private static ItemStack crystals(int amount){var stack=new ItemStack(EquipmentContent.RESONANCE_CRYSTAL.get());stack.setCount(amount);return stack;}
+    private static void checkBonus(GameTestHelper helper,ItemStack stack,int expected){
+        var profile=GearProfiles.find(stack).orElseThrow();
+        var modifiers=stack.getAttributeModifiers().modifiers();
+        var found=modifiers.stream().filter(e->e.modifier().id().equals(EquipmentReinforcement.modifierId(profile))).toList();
+        if(expected==0){
+            helper.assertTrue(found.isEmpty(),"No free native reinforcement modifier");return;
+        }
+        var slot=profile.weapon()?EquipmentSlot.MAINHAND:((ArmorItem)stack.getItem()).getEquipmentSlot();
+        double bonus=profile.weapon()?ReinforcementRules.weaponBonus(expected):ReinforcementRules.armorToughness(expected);
+        helper.assertTrue(found.size()==1&&found.getFirst().attribute().equals(profile.weapon()?Attributes.ATTACK_DAMAGE:Attributes.ARMOR_TOUGHNESS)
+            &&found.getFirst().slot().test(slot)&&found.getFirst().modifier().amount()==bonus,
+            "Exact nonstacking native gear attribute on correct slot");
+        if(profile.weapon())helper.assertTrue(!found.getFirst().slot().test(EquipmentSlot.OFFHAND),"No duplicate offhand damage");
+        var baseline=new ItemStack(stack.getItem()).getAttributeModifiers().modifiers();
+        helper.assertTrue(modifiers.containsAll(baseline),"Original native gear attributes retained");
+    }
+
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=120)
+    public static void actualAnvilReinforcementChargesCrystalsAndXpAndRetainsItem(GameTestHelper helper){
+        var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;
+            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate")){
+                var item=stack(id);int damage=item.getMaxDamage()/2;item.setDamageValue(damage);
+                item.set(DataComponents.CUSTOM_NAME,Component.literal("Persistent test item"));
+                item.enchant(enchantment,1);
+                CustomData.update(DataComponents.CUSTOM_DATA,item,t->t.putString("other_fixture_data","retained"));
+                player.giveExperienceLevels(100);
+                checkBonus(helper,item,0);
+                for(int i=1;i<=3;i++){
+                    var input=item.copy();var m=menu(helper,player,input,crystals(4));
+                    var preview=m.getSlot(2).getItem().copy();int xp=player.experienceLevel,cost=m.getCost();
+                    helper.assertTrue(EquipmentReinforcement.level(input)==i-1&&EquipmentReinforcement.level(preview)==i
+                        &&preview.is(input.getItem())&&preview.getCount()==1&&cost==6*i
+                        &&m.getSlot(1).getItem().getCount()==4&&player.experienceLevel==xp,
+                        "Preview does not consume inputs or XP");
+                    m.clicked(2,0,ClickType.PICKUP,player);
+                    item=m.getCarried().copy();
+                    helper.assertTrue(ItemStack.matches(item,preview)&&m.getSlot(0).getItem().isEmpty()
+                        &&m.getSlot(1).getItem().getCount()==4-i&&m.getSlot(2).getItem().isEmpty()
+                        &&player.experienceLevel==xp-cost,"Actual native pickup pays exact material and XP cost");
+                    m.setCarried(ItemStack.EMPTY);
+                    helper.assertTrue(item.getDamageValue()==damage&&item.getMaxDamage()==input.getMaxDamage()
+                        &&item.getHoverName().getString().equals("Persistent test item")&&item.getEnchantmentLevel(enchantment)==1
+                        &&item.get(DataComponents.CUSTOM_DATA).copyTag().getString("other_fixture_data").equals("retained"),
+                        "Enhancement preserves damage, enchantments, name and unrelated custom data");
+                    item=ItemStack.parse(helper.getLevel().registryAccess(),item.save(helper.getLevel().registryAccess())).orElseThrow();
+                    helper.assertTrue(EquipmentReinforcement.level(item)==i,"Native serialized stack retains paid reinforcement");
+                    checkBonus(helper,item,i);
+                }
+                var capped=menu(helper,player,item,crystals(64));
+                helper.assertTrue(capped.getSlot(2).getItem().isEmpty(),"Maximum reinforcement cannot be exceeded");
+                var profile=GearProfiles.find(item).orElseThrow();
+                var repair=menu(helper,player,item,stack(profile.repair()));
+                var repaired=repair.getSlot(2).getItem().copy();
+                helper.assertTrue(!repaired.isEmpty()&&repaired.getDamageValue()<damage
+                    &&EquipmentReinforcement.level(repaired)==3,"Native ordinary repair retains reinforcement");
+                checkBonus(helper,repaired,3);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=100)
+    public static void invalidMaterialsLevelsAndUnpaidPickupCannotCreateEnhancement(GameTestHelper helper){
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;var item=stack("huntersgates:mithril_sword");
+            var noXp=menu(helper,player,item,crystals(1));
+            int xp=player.experienceLevel;player.giveExperienceLevels(-xp);
+            helper.assertTrue(noXp.getCost()==6&&!noXp.getSlot(2).getItem().isEmpty(),"Real preview available before payment");
+            noXp.clicked(2,0,ClickType.PICKUP,player);
+            helper.assertTrue(noXp.getCarried().isEmpty()&&!noXp.getSlot(0).getItem().isEmpty()
+                &&noXp.getSlot(1).getItem().getCount()==1&&player.experienceLevel==0,"Native anvil rejects unpaid pickup");
+            var malformed=item.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA,malformed,t->t.putInt(EquipmentReinforcement.LEVEL_KEY,999));
+            helper.assertTrue(EquipmentReinforcement.level(malformed)==-1&&menu(helper,player,malformed,crystals(64)).getSlot(2).getItem().isEmpty(),"Invalid stored level fails closed");
+            checkBonus(helper,malformed,0);
+            var ordinary=menu(helper,player,new ItemStack(Items.DIAMOND_SWORD),crystals(64));
+            helper.assertTrue(ordinary.getSlot(2).getItem().isEmpty(),"No unrelated item enhancement");
+            var artifact=menu(helper,player,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()),crystals(64));
+            helper.assertTrue(artifact.getSlot(2).getItem().isEmpty(),"No finite-charge artifact enhancement");
+            // Every listed item is real and type-checked, including the two endgame weapons.
+            helper.assertTrue(GearProfiles.all().size()==27,"Exact finished gear catalogue");
+            for(var p:GearProfiles.all())helper.assertTrue(GearProfiles.find(stack(p.id())).filter(p::equals).isPresent(),"Real registered gear metadata "+p.id());
+        }
+        helper.succeed();
+    }
+}

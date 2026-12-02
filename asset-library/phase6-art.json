@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "b5629d40d3a5c771c0eb6f2b8325032c30aebb1cd99f15de7ff2a4f8dd8a2ad9",
+      "sha256": "f200ff08714b599bd64235964461dd7edc8ba5d607da725eacdf863aab1c99e5",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1965,6 +1965,24 @@
       "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
       "provenance": "First-party Minecraft item model referencing built-in Minecraft texture",
       "purpose": "Temporary unique relic/precursor inventory icon pending dedicated art"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_runestone.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Equipment runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_runestone.json",
+      "sha256": "4d9aae780c2113bb05a9148fe0fd3b50146989cae017ce94c74af91f9c7ac74b",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Equipment runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_runestone.json",
+      "sha256": "7817b4528b3044825ec91c260e59dfa87ae845ed75e8952ce077775b23b512e4",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Equipment runestone inventory model"
     }
   ]
 }

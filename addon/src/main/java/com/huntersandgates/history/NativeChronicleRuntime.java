@@ -18,6 +18,8 @@ import net.minecraft.server.level.ServerPlayer;
 public final class NativeChronicleRuntime {
     public static final int TICK_BUDGET = 8;
     private static final java.util.Map<WorldChronicle, Integer> DIPLOMATIC_CURSORS = new java.util.WeakHashMap<>();
+    private static final java.util.Map<WorldChronicle, Integer> MONSTER_CURSORS = new java.util.WeakHashMap<>();
+    private static final java.util.Set<WorldChronicle> MONSTER_BLOCKED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
     private NativeChronicleRuntime() {}
 
@@ -224,6 +226,7 @@ public final class NativeChronicleRuntime {
         if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
         var history = archive.chronicle();
         importDiplomacy(server, data, history);
+        importMonsterReports(server, data, history);
         if (history.pendingCount() == 0) return;
         var result = history.drain(TICK_BUDGET);
         if (result.examined() > 1 || result.recorded() > 0 ||
@@ -239,6 +242,34 @@ public final class NativeChronicleRuntime {
         var result = DiplomaticChronicleSource.advance(history, state, data.getSimulationCycle(), cursor, TICK_BUDGET);
         DIPLOMATIC_CURSORS.put(history, result.next());
         if (result.changed()) data.setDirty();
+    }
+
+    /** Only an already existing, healthy monster save can supply public observations. */
+    private static void importMonsterReports(MinecraftServer server, HunterSocietySavedData data,
+                                             WorldChronicle history) {
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return;
+        var saved = com.huntersandgates.monster.MonsterSocietyServer.existingData(server);
+        if (saved == null) return;
+        try {
+            var result = MonsterChronicleSource.advance(history, countries.state(), saved.state(),
+                    data.getSimulationCycle(), MONSTER_CURSORS.getOrDefault(history, 0), 4);
+            MONSTER_CURSORS.put(history, result.next());
+            if (result.changed()) data.setDirty();
+            if (result.blocked() > 0 && MONSTER_BLOCKED.add(history)) {
+                LogUtils.getLogger().warn("World history could not retain some public monster observations; " +
+                        "native crisis simulation continues independently.");
+            }
+        } catch (RuntimeException failure) {
+            // An observation failure must never interrupt the native crisis owner.
+            if (MONSTER_BLOCKED.add(history))
+                LogUtils.getLogger().error("World history monster report import failed", failure);
+        }
+    }
+
+    /** Session diagnostic: the historical snapshot importer has encountered a blocked observation. */
+    public static boolean monsterImportBlocked(WorldChronicle history) {
+        return MONSTER_BLOCKED.contains(history);
     }
 
     /** Actor names and internal IDs are not exposed by the initial public command. */

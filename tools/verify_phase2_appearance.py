@@ -74,8 +74,39 @@ def verify(evidence=EVIDENCE,expected=None):
                 check(after["firstPersonDraws"]>before["firstPersonDraws"] and after["armDraws"]>before["armDraws"] and after["armEdgeDraws"]>before["armEdgeDraws"],"No first-person native arm/edge draw")
             else:
                 check(after["armoredDraws"]>before["armoredDraws"] and after["torsoDraws"]==before["torsoDraws"] and after["jacketEdgeDraws"]==before["jacketEdgeDraws"] and after["armEdgeDraws"]==before["armEdgeDraws"],"Armor-covered contour/edges were not suppressed")
-    print("Verified source-matched Studio import, native contour submissions, first/third person, armor fallback and fresh saved texture/shape.")
+    verify_parkour(result,evidence)
+    print("Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.")
     return phase
+
+def verify_parkour(result,evidence):
+    p=result.get("phase2_parkour",{})
+    binding=p.get("crawl_binding",{})
+    check(binding.get("unused_before_rebind") is True and binding.get("mapping")=="key.parcool.Crawl"
+        and binding.get("temporary")!=binding.get("original") and p.get("crawl_binding_restored") is True,
+        "Native crawl remapping/restoration not proven")
+    for case in ("fast_run","slide","crawl_under_roof","stairs"):
+        row=p.get(case,{})
+        check(row.get("file")=="phase2_parkour_"+case+".png","Wrong parkour framebuffer")
+        data=(evidence/row["file"]).read_bytes()
+        check(len(data)>1000 and data[:8]==b"\x89PNG\r\n\x1a\n" and hashlib.sha256(data).hexdigest()==row.get("sha256"),
+            "Parkour framebuffer checksum mismatch")
+        check(row.get("native_torso_draws_this_frame",0)>0,"No shaped geometry submitted during traversal")
+        check(len(row.get("position",[]))==3 and all(type(x) in (int,float) and math.isfinite(x) for x in row["position"]),"Invalid native player position")
+        check(row.get("camera")=="THIRD_PERSON_BACK","Unexpected traversal camera")
+        s=p.get(case+"_server",{})
+        if case in ("fast_run","slide"):
+            check(row.get("action_active") is True and s.get("doing") is True and s.get("stage")==("RUN" if case=="fast_run" else "SLIDE"),"Action not observed on both sides: "+case)
+            check(row.get("animation")=="epicparcool:biped/"+case,"Wrong bridge animation: "+case)
+        elif case=="crawl_under_roof":
+            check(row.get("action_active") is True and row.get("pose")=="SWIMMING" and 0<row.get("height",99)<1 and 3.35<row["position"][2]<6.65,"Client not crawling below roof")
+            check(s.get("doing") is True and s.get("pose")=="SWIMMING" and 0<s.get("height",99)<1 and 3.35<s.get("z",99)<6.65,"Server did not retain crawl below roof after input release")
+        else:
+            check(row.get("action_active") is False and row["position"][1]>=81.9 and s.get("y",0)>=81.9
+                and s.get("z",0)>4 and p.get("stairs_height_delta",0)>=.9,"Ordinary stair climb not observed")
+    exit=p.get("crawl_exit_server",{})
+    check(exit.get("doing") is False and exit.get("pose")=="STANDING" and exit.get("z",0)>7.35,
+        "Server crawl exit did not recover standing")
+    check(3.35<p.get("crawl_released_under_roof",{}).get("z",0)<6.65,"Crawl input was not released under roof")
 
 if __name__=="__main__":
     verify(expected=os.environ.get("GITHUB_SHA","local"))

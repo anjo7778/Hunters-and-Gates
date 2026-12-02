@@ -224,11 +224,12 @@ public final class RenderedClientSmoke {
             // Normal desktop mouse movement must not steer an unattended fixture.
             mc.mouseHandler.releaseMouse();
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
+            NativeParkourProbe.input(mc);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
-            Phase2AppearanceProbe.frame();
+            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -238,6 +239,7 @@ public final class RenderedClientSmoke {
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
+            NativeParkourProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
                     .forEach(net.minecraft.world.entity.Entity::discard);
@@ -416,6 +418,7 @@ public final class RenderedClientSmoke {
             p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(net.minecraft.world.item.Items.SHIELD));
             resetPosition(p);
         });
+        parkourPlan();
         action("switch shaped avatar to first-person",()->{Phase2AppearanceProbe.camera(mc,true);Phase2AppearanceProbe.beginShape();});
         waitFor("native first-person weighted arms submitted",Phase2AppearanceProbe::shapedFirst);
         waitTicks("render shaped first-person arms",30);
@@ -1750,6 +1753,42 @@ public final class RenderedClientSmoke {
         waitFor(captureId + " rendered screenshot", () -> screenshots.containsKey(captureId));
     }
 
+    private void parkourPlan(){
+        action("configure disposable unused native crawl key",()->NativeParkourProbe.setup(mc));
+        serverAction("build flat native fast-run track",NativeParkourProbe::prepareRun);
+        waitFor("native fast-run track synchronized",()->NativeParkourProbe.atRunStart(mc));
+        action("hold forward, sprint and actual ParCool fast-run mapping",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.THIRD_PERSON_BACK);NativeParkourProbe.run(mc);
+        });
+        waitFor("native fast-run state, Epic ParCool animation and actual framebuffer",()->NativeParkourProbe.runReady(mc));
+        action("retain fast-run evidence without stopping",()->NativeParkourProbe.finishRun(mc));
+        action("press the rebound crawl key during native fast run",()->NativeParkourProbe.slide(mc));
+        waitFor("native slide state on both sides and bridge-animation framebuffer",NativeParkourProbe::slideReady);
+        action("release all slide inputs",()->NativeParkourProbe.finishSlide(mc));
+        waitFor("native slide recovery",()->NativeParkourProbe.recovered(mc));
+        serverAction("build one-block-high, one-block-wide tunnel",NativeParkourProbe::prepareTunnel);
+        waitFor("physical low tunnel synchronized",()->NativeParkourProbe.atTunnelStart(mc));
+        action("enter ordinary exploration mode",()->Phase2AppearanceProbe.explorationMode(mc));
+        waitTicks("allow normal movement mode transition",10);
+        action("use remapped crawl key to enter low tunnel",()->NativeParkourProbe.tunnel(mc));
+        waitFor("actual native crawl enters collision-limited tunnel",()->NativeParkourProbe.inTunnel(mc));
+        action("release crawl input under one-block roof",()->NativeParkourProbe.releaseUnderRoof(mc));
+        waitFor("native crawl continues under roof, then recovers outside on both sides",()->NativeParkourProbe.tunnelReady(mc));
+        action("release movement and retain crawl evidence",()->NativeParkourProbe.finishTunnel(mc));
+        waitFor("ordinary walking recovery after tunnel",()->NativeParkourProbe.recovered(mc));
+        serverAction("build ordinary ascending stair course",NativeParkourProbe::prepareStairs);
+        waitFor("native stairs start synchronized",()->NativeParkourProbe.atStairsStart(mc));
+        action("walk up stairs using native movement only",()->NativeParkourProbe.stairs(mc));
+        waitFor("stair ascent on client and server with shaped mesh",()->NativeParkourProbe.stairsReady(mc));
+        action("retain stair evidence and release native walk",()->NativeParkourProbe.finishStairs(mc));
+        action("restore original crawl key in disposable client",()->NativeParkourProbe.cleanup(mc));
+        serverAction("remove temporary course geometry and restore native equipment position",p->{
+            NativeParkourProbe.restoreCourse(p);resetPosition(p);
+        });
+        action("restore native combat mode after traversal",()->Phase2AppearanceProbe.nativeMode(mc));
+        waitFor("normal native combat readiness after parkour",()->Phase2AppearanceProbe.recovered(mc));
+    }
+
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
     private void pressMapping(String name, java.util.function.Supplier<KeyMapping> mapping) {
         action(name + " down", () -> mapping.get().setDown(true));
@@ -2077,6 +2116,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
+        if(!finished){try{NativeParkourProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
         var diagnostic=captureDiagnostics.get(captureName);
@@ -2412,6 +2452,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
+        NativeParkourProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2445,6 +2486,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_gameplay",galleryGameplay);
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("phase2_appearance", Phase2AppearanceProbe.evidence());
+            evidence.put("phase2_parkour",NativeParkourProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)

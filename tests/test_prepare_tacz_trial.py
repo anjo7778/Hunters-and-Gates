@@ -13,8 +13,8 @@ class TaczTrialTests(unittest.TestCase):
                 "version_number": "1.2.0-hotfix", "version_type": "release",
                 "game_versions": ["1.21.1"], "loaders": ["neoforge"],
                 "files": [{"primary": True, "filename": trial.FILENAME,
-                           "url": trial.ARTIFACT, "size": 123,
-                           "hashes": {"sha512": "a" * 128, "sha1": "b" * 40}}]}
+                           "url": trial.ARTIFACT, "size": trial.PINNED_SIZE,
+                           "hashes": {"sha512": trial.PINNED_SHA512, "sha1": trial.PINNED_SHA1}}]}
 
     def test_exact_primary_candidate(self):
         doc = self.metadata()

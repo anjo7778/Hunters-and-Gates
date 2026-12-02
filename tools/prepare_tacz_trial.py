@@ -21,6 +21,11 @@ FILENAME = "tacz-neoforge-1.21.1-1.2.0-hotfix.jar"
 METADATA = f"https://api.modrinth.com/v2/version/{VERSION}"
 ARTIFACT = f"https://cdn.modrinth.com/data/{PROJECT}/versions/{VERSION}/{FILENAME}"
 MAX_BYTES = 128 * 1024 * 1024
+# Independently recorded from the successful exact native trial, Dec 2, 2026.
+PINNED_SIZE = 68558038
+PINNED_SHA512 = "cd14c1a2711164353c400e620459ca82f3f890e641789e79fa3710eea727973b36a09ec7330652fd52cf92664c7bd867e3df49fadb390da052df0c136b658349"
+PINNED_SHA1 = "760cfbbd52783213567d4d7b167caafd1654854b"
+PINNED_SHA256 = "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601"
 USER_AGENT = "HuntersAndGates/isolated-compatibility-trial (github.com/anjo7778/Hunters-and-Gates)"
 
 
@@ -44,6 +49,9 @@ def selected_file(document):
             or not isinstance(hashes.get("sha1"), str)
             or not re.fullmatch(r"[0-9a-f]{40}", hashes["sha1"])):
         raise ValueError("Invalid publisher file identity, size, or digest")
+    if (item["size"] != PINNED_SIZE or hashes["sha512"] != PINNED_SHA512
+            or hashes["sha1"] != PINNED_SHA1):
+        raise ValueError("The previously verified immutable TaCZ candidate changed")
     return item
 
 
@@ -74,8 +82,9 @@ def prepare(destination: Path):
                     for h in checks.values():
                         h.update(chunk)
                     output.write(chunk)
-        if size != item["size"] or any(checks[name].hexdigest() != item["hashes"][name]
-                                        for name in ("sha512", "sha1")):
+        if (size != item["size"] or checks["sha256"].hexdigest() != PINNED_SHA256
+                or any(checks[name].hexdigest() != item["hashes"][name]
+                       for name in ("sha512", "sha1"))):
             raise ValueError("TaCZ publisher artifact verification failed")
         artifact = destination / FILENAME
         temp.replace(artifact)

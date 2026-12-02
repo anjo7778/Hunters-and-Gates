@@ -97,7 +97,10 @@ final class GateWorkforceService {
             message += "Monster drops require actual secured encounters; this mining claim does not create essence stones.";
         else if (career == LifeState.Career.GATE_MINER)
             message += "Native base reserve: " + GateOperationsManager.reserveForRank(rank)
-                    + " (not remaining stock). Extraction and operating costs stay in the native mining system.";
+                    + " (not remaining stock). Current native reserve: "
+                    +data.getGateMiningOperation(gate.getUUID()).reserve
+                    +"; extracted stock awaiting collection: "+data.getGateMiningOperation(gate.getUUID()).stored
+                    +". Extraction and operating costs stay in the native mining system.";
         else
             message += "An authorized operator may request native crystal collection through this porter.";
         return new ProfessionDutyService.Result(true,message);

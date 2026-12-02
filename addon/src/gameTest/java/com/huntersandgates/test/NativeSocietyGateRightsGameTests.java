@@ -199,6 +199,42 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void autonomousPorterTransfersOnlyExistingNativeNpcGuildCrystalStock(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            var guild=f.guilds.createGuild("Native mining fixture "+UUID.randomUUID().toString().substring(0,8),
+                    UUID.randomUUID(),"Autonomous fixture master");
+            helper.assertTrue(guild!=null,"Native NPC guild");
+            f.createdGuilds.add(guild);guild.level=10;
+            var nativeGuild=new SocietyGuildProfile(guild.id,"hg_mining_fixture_"+guild.id,GuildStrategy.ECONOMIC,1_000_000,90);
+            nativeGuild.targetRosterSize=50;f.data.putProfile(nativeGuild);f.countries.registerGuild(guild.id,0);
+            f.data.getOrCreateGuildEconomyAccount(guild.id).treasury=1_000_000;
+            Entity gate=f.gate();
+            helper.assertTrue(GateOperationsManager.claimForNpc(f.server,guild,nativeGuild,gate)
+                            &&GateOperationsManager.isOwnedBy(gate,guild),"Real native NPC guild claim, not an alternative ownership record");
+            var op=f.operation(gate);int rank=op.gateRank;
+            // Controlled stored-output fixture, not a claim that extraction took place.
+            op.stored=9;op.sessionCrystals=9;
+            int reserve=op.reserve;
+            int before=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank);
+            f.state.gateRights().configure(f.key(gate),0,Restriction.GOVERNMENT,f.cycle());
+            helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.transferStored(f.server,f.data,guild,op)==0
+                            &&op.stored==9,"Restricted Gate cannot autonomously transfer output");
+            f.state.gateRights().makePublic(f.key(gate));
+            int delivered=com.huntersandgates.immersion.NativeMiningWork.transferStored(f.server,f.data,guild,op);
+            int after=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank);
+            helper.assertTrue(delivered==9&&after-before==9&&op.stored==0&&op.reserve==reserve,
+                    "Actual guild inventory receives exactly the existing native stored crystals without extra extraction");
+            helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.transferStored(f.server,f.data,guild,op)==0
+                            &&com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank)==after,
+                    "Repeated work cannot duplicate depleted stored output");
+            var player=f.player(true);var humanGuild=f.guild(player);var second=f.gate();
+            f.claim(player,humanGuild,second);var human=f.operation(second);human.stored=5;
+            helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.transferStored(f.server,f.data,humanGuild,human)==0
+                            &&human.stored==5,"Player-owned stock stays under its native management authority");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void resourceWorkersNeverConferMiningAuthorityOrInventMaterial(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(true);

@@ -29,6 +29,7 @@ import net.solocraft.entity.DatapackGateEntity;
 final class NativeUpperGeneratedOreProbe {
     private static final long SEED=81273L;
     private static final BlockPos GATE_POS=new BlockPos(12,81,12);
+    private static final int MAX_SITE_CLAIMS=16, SITE_MARGIN=1024;
     private static volatile List<Map<String,Object>> evidence=List.of();
     static List<Map<String,Object>> evidence(){return evidence;}
     static void run(ServerPlayer player){
@@ -38,20 +39,24 @@ final class NativeUpperGeneratedOreProbe {
             &&"hunters-gates-client-smoke".equals(server.getWorldData().getLevelName())
             &&player.serverLevel()==server.overworld(),"Native generated ore probe is restricted to the disposable world");
         var rows=new ArrayList<Map<String,Object>>();
-        for(var pilot:NativeExpansionDepositContext.pilots())rows.add(runPilot(player,pilot));
+        var usedSites=new ArrayList<BlockPos>();
+        for(var pilot:NativeExpansionDepositContext.pilots())rows.add(runPilot(player,pilot,usedSites));
         check(rows.size()==3,"All upper-rank generated outcrop fixtures");
         evidence=List.copyOf(rows);
     }
-    private static Map<String,Object> runPilot(ServerPlayer player,NativeExpansionDepositContext.Pilot pilot){
+    private static Map<String,Object> runPilot(ServerPlayer player,NativeExpansionDepositContext.Pilot pilot,List<BlockPos> usedSites){
         var server=player.getServer();var home=player.serverLevel();
         var area=new AABB(GATE_POS).inflate(4);
         var priorGates=new HashSet<UUID>();
         for(var gate:home.getEntitiesOfClass(DatapackGateEntity.class,area))priorGates.add(gate.getUUID());
         var ledger=GateDepositLedger.get(server);var registry=DungeonInstanceSavedData.get(server);
         int priorReceipts=ledger.size(),priorInstances=registry.size();
+        var priorInstanceIds=new HashSet<UUID>();
+        for(var view:registry.views())priorInstanceIds.add(view.id());
         check(ledger.healthy()&&!home.getBlockState(GATE_POS.below()).isAir(),"Real disposable supported gate site");
         ServerLevel target=null;UUID instanceId=null;
-        UUID lease=UUID.randomUUID();boolean generated=false;
+        UUID lease=null;boolean generated=false;
+        var rejectedLeases=new ArrayList<UUID>();
         try{
             var rankClass=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
             var nativeRank=rankClass.getMethod("fromNumeric",int.class).invoke(null,pilot.threat());
@@ -70,13 +75,32 @@ final class NativeUpperGeneratedOreProbe {
             check(binding.pilot().equals(pilot)&&binding.gateId().equals(gate.getUUID())
                 &&!DatapackDungeonGateHandler.isGenerated(gate),"Exact authentic upper gate binding");
             target=server.getLevel(binding.destination());check(target!=null,"Real existing carrier");
-            var site=DungeonSiteAllocator.claim(target,binding.destination(),lease);
-            check(site!=null,"Bounded native fixture site");
+            // The public allocator may return a free lease whose planned shell
+            // overlaps a still-existing automatic test instance. Reserve rejected
+            // candidates temporarily so the native allocator can offer a new site.
+            // This is only a disposable direct-generation fixture preflight; the
+            // mandatory real gate admission test remains unchanged.
+            BlockPos site=null;
+            for(int attempt=0;attempt<MAX_SITE_CLAIMS;attempt++){
+                var candidateLease=UUID.randomUUID();
+                var candidate=DungeonSiteAllocator.claim(target,binding.destination(),candidateLease);
+                check(candidate!=null,"Bounded native fixture site availability");
+                if(clearSite(candidate,registry,priorInstanceIds,usedSites)){
+                    site=candidate;lease=candidateLease;break;
+                }
+                rejectedLeases.add(candidateLease);
+                LogUtils.getLogger().info("HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank={} origin={}",pilot.rank(),candidate);
+            }
+            check(site!=null,"Find a separated native fixture site without touching an existing instance");
+            usedSites.add(site);
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_DIRECT_SITE rank={} origin={}",pilot.rank(),site);
             // No explicit chunk preparation or block inspection before the
             // production observer. Native generation alone owns room creation.
             var result=DungeonRuntimeGenerator.generate(target,pilot.dungeon(),site,SEED+pilot.threat(),List.of(player),null);
-            instanceId=result.instanceId();generated=true;
-            check(result.success()&&instanceId!=null,"Actual upper generation succeeds: "+pilot.rank()+"/"+result.message());
+            generated=true;
+            check(result.success()&&result.instanceId()!=null,"Actual upper generation succeeds: "+pilot.rank()+"/"+result.message());
+            check(!priorInstanceIds.contains(result.instanceId()),"Never take ownership of an existing native instance");
+            instanceId=result.instanceId();
             var instance=registry.getInstance(instanceId).orElseThrow();
             check(NativeGateDepositContext.matchesGeneration(instance,result)&&instance.dungeonId().equals(pilot.dungeon())
                 &&instance.participants().equals(Set.of(player.getUUID()))&&instance.createdGameTime()==target.getGameTime(),
@@ -148,7 +172,10 @@ final class NativeUpperGeneratedOreProbe {
                 // Keep the fixture's own lease for any generated geometry
                 // until the disposable world is deleted; never recycle dirty
                 // multi-room sites into the subsequent real admission tests.
-                if(target!=null&&!generated)DungeonSiteAllocator.releaseAll(target,lease);
+                if(target!=null){
+                    for(var rejected:rejectedLeases)DungeonSiteAllocator.releaseAll(target,rejected);
+                    if(lease!=null&&!generated)DungeonSiteAllocator.releaseAll(target,lease);
+                }
                 check(registry.size()==priorInstances,"Remove only our generated test instance");
                 var binding=player.getPersistentData().getString("slr_dungeon_instance");
                 var compat=Class.forName("fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat");
@@ -171,6 +198,23 @@ final class NativeUpperGeneratedOreProbe {
                 }catch(ReflectiveOperationException failure){throw new IllegalStateException("Native test gate cleanup",failure);}
             }
         }
+    }
+    private static boolean clearSite(BlockPos candidate,DungeonInstanceSavedData registry,Set<UUID> prior,List<BlockPos> used){
+        for(var site:used)
+            if(Math.abs((long)site.getX()-candidate.getX())<=SITE_MARGIN&&Math.abs((long)site.getZ()-candidate.getZ())<=SITE_MARGIN)return false;
+        for(var id:prior){
+            var instance=registry.getInstance(id).orElseThrow();
+            // Conservative cross-dimension exclusion is deliberate in this small
+            // test world; native generation still performs its own exact checks.
+            for(var room:instance.rooms()){
+                var b=room.bounds();
+                if((long)candidate.getX()>=(long)b.min().getX()-SITE_MARGIN
+                    &&(long)candidate.getX()<=(long)b.max().getX()+SITE_MARGIN
+                    &&(long)candidate.getZ()>=(long)b.min().getZ()-SITE_MARGIN
+                    &&(long)candidate.getZ()<=(long)b.max().getZ()+SITE_MARGIN)return false;
+            }
+        }
+        return true;
     }
     private static Map<GateDepositPlan.Metal,List<BlockPos>> count(ServerLevel target,DungeonInstanceSavedData.Instance instance){
         var result=new EnumMap<GateDepositPlan.Metal,List<BlockPos>>(GateDepositPlan.Metal.class);

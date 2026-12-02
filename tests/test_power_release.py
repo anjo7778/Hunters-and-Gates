@@ -199,15 +199,29 @@ class ReleaseTests(unittest.TestCase):
     def test_only_exact_additive_curios_artifact_tags_are_allowed(self):
         ring="data/curios/tags/item/ring.json"
         necklace="data/curios/tags/item/necklace.json"
-        release.inspect_jar(make_jar({
-            ring:b'{"replace":false,"values":["huntersgates:regeneration_ring"]}',
-            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant","huntersgates:eternal_aegis"]}'}),VERSION)
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        release.inspect_jar(make_jar({name:(root/name).read_bytes()
+            for name in (ring,necklace,"data/curios/tags/item/back.json")}),VERSION)
+        for data in (b'{"replace":true,"values":["huntersgates:phantom_cloak"]}',
+                     b'{"replace":false,"values":["minecraft:elytra"]}'):
+            with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
+                release.inspect_jar(make_jar({"data/curios/tags/item/back.json":data}),VERSION)
         for data in (b'{"replace":true,"values":["huntersgates:regeneration_ring"]}',
                      b'{"replace":false,"values":["minecraft:diamond"]}',
                      b'{"replace":false,"values":["huntersgates:regeneration_ring","huntersgates:regeneration_ring"]}',
                      b'[]'):
             with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
                 release.inspect_jar(make_jar({ring:data}),VERSION)
+
+    def test_only_exact_additive_native_battleaxe_tag_is_allowed(self):
+        name = "data/minecraft/tags/item/axes.json"
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        actual = (root/name).read_bytes()
+        release.inspect_jar(make_jar({name:actual}), VERSION)
+        for payload in (b'{"replace":true,"values":[]}', b'{"replace":false,"values":["minecraft:iron_axe"]}',
+                        b'{"replace":false,"values":["huntersgates:argentite_battleaxe"]}'):
+            with self.subTest(payload=payload),self.assertRaisesRegex(release.ReleaseError,"battleaxe"):
+                release.inspect_jar(make_jar({name:payload}), VERSION)
 
     def test_archive_accepts_our_native_society_mixin_configuration(self):
         name = "huntersgates.society.mixins.json"

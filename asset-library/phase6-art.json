@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "b5629d40d3a5c771c0eb6f2b8325032c30aebb1cd99f15de7ff2a4f8dd8a2ad9",
+      "sha256": "df0312a57febc8239ac490f8fca85b683c3f254b2ad0da1f98a1a3008a3ab55c",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1965,6 +1965,2754 @@
       "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
       "provenance": "First-party Minecraft item model referencing built-in Minecraft texture",
       "purpose": "Temporary unique relic/precursor inventory icon pending dedicated art"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_runestone.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Equipment runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_runestone.json",
+      "sha256": "4d9aae780c2113bb05a9148fe0fd3b50146989cae017ce94c74af91f9c7ac74b",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Equipment runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_runestone.json",
+      "sha256": "7817b4528b3044825ec91c260e59dfa87ae845ed75e8952ce077775b23b512e4",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Equipment runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/phantom_cloak.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Phantom Cloak inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aegis_core.json",
+      "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Dormant Aegis Core inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_ss.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_sss.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_ex.json",
+      "sha256": "c4c46a38db06b4c5e3f87015d6a1ebd5c86feee8dd298ffa7fb966926ec0fe60",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_x.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_omega.json",
+      "sha256": "16f271ea52131dda551cd82123e52ddf0e8c602c70bac80331c6292ebe7943a4",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_crystal_god.json",
+      "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Upper-rank mana crystal inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mana_heart.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party Hunters & Gates item-model definition referencing existing Minecraft textures; no third-party image copied.",
+      "purpose": "Mana Heart inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_b_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_a_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_s_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_x_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_b_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_a_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_s_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_x_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_b_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_a_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_s_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_x_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_b_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_a_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_s_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_x_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_b_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_a_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_s_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/impact_x_runestone.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_b_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_a_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_s_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_x_runestone.json",
+      "sha256": "510f49beecdb07529d6c91364e1537975dab16ba6bcce14980c3a9e0b615734f",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_b_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_a_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_s_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_x_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_b_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_a_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_s_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tenacity_x_runestone.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_b_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_a_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_s_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/featherfall_x_runestone.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_b_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_a_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_s_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/leap_x_runestone.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
+      "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_helmet.json",
+      "sha256": "5619a7426acb7571674d6c260b76eb16b74bbab8f0e7a4d945ff1e6f2e17ddc7",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_helmet_blank.json",
+      "sha256": "5619a7426acb7571674d6c260b76eb16b74bbab8f0e7a4d945ff1e6f2e17ddc7",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_chestplate.json",
+      "sha256": "9fb4bda001da0302a9bc5b4608bfe11f01d2d84310d008deb09aa025b5c83aed",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_chestplate_blank.json",
+      "sha256": "9fb4bda001da0302a9bc5b4608bfe11f01d2d84310d008deb09aa025b5c83aed",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_leggings.json",
+      "sha256": "59fba3c7f9158f61a28157da890843fd9d9c8b8dfecf1b2dbe3045645eca353f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_leggings_blank.json",
+      "sha256": "59fba3c7f9158f61a28157da890843fd9d9c8b8dfecf1b2dbe3045645eca353f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_boots.json",
+      "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_boots_blank.json",
+      "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_helmet.json",
+      "sha256": "36424dd4a813df80327ef3b6d190d9049a62151cd5b776badae77a9c23901edc",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_helmet_blank.json",
+      "sha256": "36424dd4a813df80327ef3b6d190d9049a62151cd5b776badae77a9c23901edc",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_chestplate.json",
+      "sha256": "91e6e7fba212eb66374a0e83bc3b7ca69e2e2f19236e172023389e95ae19aeb2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_chestplate_blank.json",
+      "sha256": "91e6e7fba212eb66374a0e83bc3b7ca69e2e2f19236e172023389e95ae19aeb2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_leggings.json",
+      "sha256": "dcd6a0154c77edd362a3271202861950adfdc1ceca452f27b4bc6b7f1d605015",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_leggings_blank.json",
+      "sha256": "dcd6a0154c77edd362a3271202861950adfdc1ceca452f27b4bc6b7f1d605015",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_boots.json",
+      "sha256": "20d0136aa65602210e30fb60fd1a8beb7fc578ac6bea749efbcf92c62ff215b8",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_boots_blank.json",
+      "sha256": "20d0136aa65602210e30fb60fd1a8beb7fc578ac6bea749efbcf92c62ff215b8",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_helmet.json",
+      "sha256": "73d2bcb4c4c42c80366d07659acd62b770e346a9894043d79d4f5e3ab4b48509",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_helmet_blank.json",
+      "sha256": "73d2bcb4c4c42c80366d07659acd62b770e346a9894043d79d4f5e3ab4b48509",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_chestplate.json",
+      "sha256": "9c3ada9d65e8745ee2f04cf258ac5a78c18be4d1980ed74621a58fec710743b1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_chestplate_blank.json",
+      "sha256": "9c3ada9d65e8745ee2f04cf258ac5a78c18be4d1980ed74621a58fec710743b1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_leggings.json",
+      "sha256": "84b3bf30ef44264bc7b34801645487aefbd542cbd36f31dd12bb7be49870d6c3",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_leggings_blank.json",
+      "sha256": "84b3bf30ef44264bc7b34801645487aefbd542cbd36f31dd12bb7be49870d6c3",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_boots.json",
+      "sha256": "82fcb32ccbaae1d9b444207113feee5a6e3af38ce856638c90878b8b538a3824",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_boots_blank.json",
+      "sha256": "82fcb32ccbaae1d9b444207113feee5a6e3af38ce856638c90878b8b538a3824",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_helmet.json",
+      "sha256": "4bd001cf3d5b13f7b4b9b7a23b134c73f1a7487839aefb46c793e8e068636fc0",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_helmet_blank.json",
+      "sha256": "4bd001cf3d5b13f7b4b9b7a23b134c73f1a7487839aefb46c793e8e068636fc0",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_chestplate.json",
+      "sha256": "07abc05331e800354ffb7905ae00b0937e5ab48840281baae6314d731c8d7090",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_chestplate_blank.json",
+      "sha256": "07abc05331e800354ffb7905ae00b0937e5ab48840281baae6314d731c8d7090",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_leggings.json",
+      "sha256": "04bf2ba628776b6df85954e096ee571c3f29b5c3b6a410805d1655113b860da1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_leggings_blank.json",
+      "sha256": "04bf2ba628776b6df85954e096ee571c3f29b5c3b6a410805d1655113b860da1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_boots.json",
+      "sha256": "6f54c600dc4927b01a2360d63b9c61e9797b8c4253097fabb0ea9915f178bbd2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_boots_blank.json",
+      "sha256": "6f54c600dc4927b01a2360d63b9c61e9797b8c4253097fabb0ea9915f178bbd2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_helmet.json",
+      "sha256": "9b5e31cfdc8c3dbf53d7c9dcbc739ae59df4940d6bfb84ade18d7d846b0d26e4",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_helmet_blank.json",
+      "sha256": "9b5e31cfdc8c3dbf53d7c9dcbc739ae59df4940d6bfb84ade18d7d846b0d26e4",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_chestplate.json",
+      "sha256": "5e2d6dd808b0f641394d7dfc51f08214d6f694f3e69a152fe66a27aa3c4a327f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_chestplate_blank.json",
+      "sha256": "5e2d6dd808b0f641394d7dfc51f08214d6f694f3e69a152fe66a27aa3c4a327f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_leggings.json",
+      "sha256": "284acace37dc7a1b0c95b9fefc68921662f23ee83386a56056eaaf90660d3103",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_leggings_blank.json",
+      "sha256": "284acace37dc7a1b0c95b9fefc68921662f23ee83386a56056eaaf90660d3103",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_boots.json",
+      "sha256": "f9214549891e68fdb9de082eb30ad145068bfebf64f2b945e49bceb649c84698",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_boots_blank.json",
+      "sha256": "f9214549891e68fdb9de082eb30ad145068bfebf64f2b945e49bceb649c84698",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_c.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_b.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_a.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_s.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_fleet_step_x.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_c.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_b.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_a.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_s.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_steady_hand_x.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_c.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_b.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_a.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_s.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_battle_focus_x.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_c.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_b.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_a.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_s.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_brace_x.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_c.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_b.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_a.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_s.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_high_step_x.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_c.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_b.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_a.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_s.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_feather_descent_x.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_c.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_b.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_a.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_s.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_breath_control_x.json",
+      "sha256": "19e48ee7d5779836ab174f86aa2e72a0313aecafb3c73a33fb4dc0c499d07786",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_c.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_b.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_a.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_s.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_heat_ward_x.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_c.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_b.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_a.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_s.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_night_sight_x.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_c.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_b.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_a.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_s.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_recovery_x.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_c.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_b.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_a.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_s.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_ward_x.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_c.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_b.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_a.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_s.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_first_aid_x.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_c.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_b.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_a.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_s.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_field_medic_x.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_c.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_b.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_a.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_s.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_rally_x.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_c.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_b.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_a.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_s.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_phalanx_x.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_c.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_b.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_a.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_s.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_mana_dart_x.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_c.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_b.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_a.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_s.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_force_pulse_x.json",
+      "sha256": "1d06ddc6549359e759a6a7c0b206786490578f2bedb655d004f76805d2a4da38",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_c.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_b.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_a.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_s.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_weakening_mark_x.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_c.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_b.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_a.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_s.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_revealing_mark_x.json",
+      "sha256": "148f65a796b9079ad2960b87cbbf9590ce999f886f9d97ba4f4f6625b5385a7c",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_c.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_b.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_a.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_s.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_repulse_x.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party item model referencing existing Minecraft texture; no copied donor image.",
+      "purpose": "Ordinary native skill-learning runestone inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/sovereign_blade.json",
+      "sha256": "b9fe64debbb36ac493cb89824f95112a6589d535fa825bb4c524b0b2ca50f906",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_edge.json",
+      "sha256": "a0aae8c641269dd0c777a922e6387e5628b1cda35cf75c040439316f850bb2d4",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_helmet.json",
+      "sha256": "4bd001cf3d5b13f7b4b9b7a23b134c73f1a7487839aefb46c793e8e068636fc0",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_chestplate.json",
+      "sha256": "07abc05331e800354ffb7905ae00b0937e5ab48840281baae6314d731c8d7090",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_leggings.json",
+      "sha256": "04bf2ba628776b6df85954e096ee571c3f29b5c3b6a410805d1655113b860da1",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/celestial_guard_boots.json",
+      "sha256": "6f54c600dc4927b01a2360d63b9c61e9797b8c4253097fabb0ea9915f178bbd2",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_helmet.json",
+      "sha256": "5619a7426acb7571674d6c260b76eb16b74bbab8f0e7a4d945ff1e6f2e17ddc7",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_chestplate.json",
+      "sha256": "9fb4bda001da0302a9bc5b4608bfe11f01d2d84310d008deb09aa025b5c83aed",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_leggings.json",
+      "sha256": "59fba3c7f9158f61a28157da890843fd9d9c8b8dfecf1b2dbe3045645eca353f",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/origin_regalia_boots.json",
+      "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
+      "provenance": "First-party definition referencing existing native textures; existing licensed armor overlays reused without copying files.",
+      "purpose": "Exceptional gear inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/precision_omega_runestone.json",
+      "sha256": "9b91e946cc03f080356d54dc6f473831b97655c928a18108a7458cd09f66eebb",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/fury_omega_runestone.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/protection_omega_runestone.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/vitality_god_runestone.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/swiftness_god_runestone.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_blink_omega.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_blink_god.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_sanctuary_omega.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_sanctuary_god.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_cleansing_wave_omega.json",
+      "sha256": "293a80441ad612eb0bcc6468b42a8195bbbcfd71732f63dc501eeb762a8b485b",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_cleansing_wave_god.json",
+      "sha256": "293a80441ad612eb0bcc6468b42a8195bbbcfd71732f63dc501eeb762a8b485b",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_shield_pulse_omega.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_shield_pulse_god.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_stasis_field_omega.json",
+      "sha256": "539c81a6cebc82cd2c05f5fc494d1cc6a41c64076db66d6367902cc5158ad301",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_stasis_field_god.json",
+      "sha256": "539c81a6cebc82cd2c05f5fc494d1cc6a41c64076db66d6367902cc5158ad301",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/spatial_compass.json",
+      "sha256": "3384f7c0b15fe7c84e27c7d756b6e17a31902d4266c81caa68954cbfe3b1e74d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/spatial_compass_focus.json",
+      "sha256": "3384f7c0b15fe7c84e27c7d756b6e17a31902d4266c81caa68954cbfe3b1e74d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astral_compass.json",
+      "sha256": "3384f7c0b15fe7c84e27c7d756b6e17a31902d4266c81caa68954cbfe3b1e74d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astral_compass_focus.json",
+      "sha256": "3384f7c0b15fe7c84e27c7d756b6e17a31902d4266c81caa68954cbfe3b1e74d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/dimensional_ring.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/dimensional_ring_focus.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidstep_ring.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidstep_ring_focus.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/suppression_bracelet.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/suppression_bracelet_focus.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nullstrike_bracelet.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nullstrike_bracelet_focus.json",
+      "sha256": "9f6090aa9f52ae2941701ce4cf0d6ab9e9afb4d91f31d10449dd71350437c354",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/kinetic_gauntlet.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/kinetic_gauntlet_focus.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/titan_gauntlet.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/titan_gauntlet_focus.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/ember_ward.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/ember_ward_focus.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/inferno_ward.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/inferno_ward_focus.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tidal_pendant.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/tidal_pendant_focus.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyss_diver_pendant.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyss_diver_pendant_focus.json",
+      "sha256": "fa9b211b7c5f8ac0a11af3bfdbf09c212a0567e0fb937c82732b9d55fe2b4f9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/windstep_ring.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/windstep_ring_focus.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gale_strider_ring.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gale_strider_ring_focus.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/feather_charm.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/feather_charm_focus.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skyfall_cloak.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skyfall_cloak_focus.json",
+      "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/miners_seal.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/miners_seal_focus.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/deepforge_seal.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/deepforge_seal_focus.json",
+      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/clarity_pendant.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/clarity_pendant_focus.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/purifying_amulet.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/purifying_amulet_focus.json",
+      "sha256": "ffa41f0d6385c29e8d1cb967e2afd8c6fa4b4264732707a614d09100bffd7b9e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mercy_pendant.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mercy_pendant_focus.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/lifeweaver_pendant.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/lifeweaver_pendant_focus.json",
+      "sha256": "0b79f0cb55627ab1a371e82a40cafa5a215681c707be706d29bdaf58730afe44",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/frost_ward.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/frost_ward_focus.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/winterheart_ward.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/winterheart_ward_focus.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nightglass_charm.json",
+      "sha256": "1bbfcbd2c8b0bcdc94e28152264d6a27b1be04619d9a88c531179b8a091fc5d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nightglass_charm_focus.json",
+      "sha256": "1bbfcbd2c8b0bcdc94e28152264d6a27b1be04619d9a88c531179b8a091fc5d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/eclipse_lens.json",
+      "sha256": "721f9604ceaa676676422e4fed0a1b59da771f474566b26ed1124ae9b0c67e27",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/eclipse_lens_focus.json",
+      "sha256": "721f9604ceaa676676422e4fed0a1b59da771f474566b26ed1124ae9b0c67e27",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bastion_ring.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bastion_ring_focus.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/citadel_ring.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/citadel_ring_focus.json",
+      "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/springheel_ring.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/springheel_ring_focus.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skyrunner_band.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skyrunner_band_focus.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/valor_band.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/valor_band_focus.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/warheart_band.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/warheart_band_focus.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/cinderbreak_seal.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/cinderbreak_seal_focus.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/ashen_refuge.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/ashen_refuge_focus.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/breathstone.json",
+      "sha256": "7ed1f6248ae8966d0e496ddc24bdf3702f0bf3aaf923c0662b945dcd838edb1a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/breathstone_focus.json",
+      "sha256": "7ed1f6248ae8966d0e496ddc24bdf3702f0bf3aaf923c0662b945dcd838edb1a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssal_lung.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssal_lung_focus.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunters_mark.json",
+      "sha256": "b00c7765c23dcb561b673d7fd331ff8c2159787ab3e5bedb3e68fb88228d38dc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/hunters_mark_focus.json",
+      "sha256": "b00c7765c23dcb561b673d7fd331ff8c2159787ab3e5bedb3e68fb88228d38dc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/truthseeker_eye.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/truthseeker_eye_focus.json",
+      "sha256": "1cf52cda5439b0c5b4d8284e42822dc6d7fff64f40aec4889e838cd40b99c324",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/snare_seal.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/snare_seal_focus.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gravitic_binding.json",
+      "sha256": "a0e9db76b785610ff1d01fc42e5f440a29f618b789a1a886fc560d9bd3d20a7d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/gravitic_binding_focus.json",
+      "sha256": "a0e9db76b785610ff1d01fc42e5f440a29f618b789a1a886fc560d9bd3d20a7d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/field_medic_charm.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/field_medic_charm_focus.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/lifebond_pendant.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/lifebond_pendant_focus.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/purity_seal.json",
+      "sha256": "a3858486ffaadf5e4404f176c468ff70159e963dd5c1fe9aee7aef675c3ddcd7",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/purity_seal_focus.json",
+      "sha256": "a3858486ffaadf5e4404f176c468ff70159e963dd5c1fe9aee7aef675c3ddcd7",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/sanctum_relic.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/sanctum_relic_focus.json",
+      "sha256": "f5ef884b6d179df88936cce481c4b5ef226926de38cbf9633b8570c218fea38e",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/scouts_beacon.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/scouts_beacon_focus.json",
+      "sha256": "86dd9c0eb95bca4ad59320680051b05aee993f8d34b0b72db153c10e47d7e2ac",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/pathfinder_standard.json",
+      "sha256": "38972197ef9c11241deb7142f7a1d21f05524eb5d4d94e35099b3c9ce85e6d83",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/pathfinder_standard_focus.json",
+      "sha256": "38972197ef9c11241deb7142f7a1d21f05524eb5d4d94e35099b3c9ce85e6d83",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/iron_covenant.json",
+      "sha256": "c9e3a6f90fc9925291cd391416080c14560ee74374d6a3f4ea4f677248aed35b",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/iron_covenant_focus.json",
+      "sha256": "c9e3a6f90fc9925291cd391416080c14560ee74374d6a3f4ea4f677248aed35b",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_emblem.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/bulwark_emblem_focus.json",
+      "sha256": "8f095e009cf1ffebac1ffb509e8ae17e657794f144e1b9a3432db38e9fbbafed",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/frostbind_sigil.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/frostbind_sigil_focus.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/winters_grasp.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/winters_grasp_focus.json",
+      "sha256": "5d4fe0bb68bd26bd7f23f0e697916d8af80fe7e4395ddd339fcb3e80d900385d",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/emberfang_seal.json",
+      "sha256": "9c99bc6e603cfe85879f2bd638b234c05ef9e705471d372a46ab21e35f594455",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/emberfang_seal_focus.json",
+      "sha256": "9c99bc6e603cfe85879f2bd638b234c05ef9e705471d372a46ab21e35f594455",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/dragonfire_signet.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/dragonfire_signet_focus.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/soul_anchor.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/soul_anchor_focus.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/monarchs_crown.json",
+      "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/nullstone_relic.json",
+      "sha256": "721f9604ceaa676676422e4fed0a1b59da771f474566b26ed1124ae9b0c67e27",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_battleaxe.json",
+      "sha256": "73c3b00e5c80b0c66ae014e269c421762e07c49f6aebce725575c2214d70abb4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_battleaxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_waraxe.json",
+      "sha256": "73c3b00e5c80b0c66ae014e269c421762e07c49f6aebce725575c2214d70abb4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_waraxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_cleaver.json",
+      "sha256": "73c3b00e5c80b0c66ae014e269c421762e07c49f6aebce725575c2214d70abb4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_cleaver_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_executioner.json",
+      "sha256": "fc4d2504376250c44746783e3375041ab033c674e6e3700a083d25beb6d4d7e9",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_executioner_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_battleaxe.json",
+      "sha256": "99eadc43f28e3ebff7d18f7088a22e59766c1478bd9eba6f1e11472f3af72293",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_battleaxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_waraxe.json",
+      "sha256": "829c33f105d8c9564dac5a04c871c0c6c09acee37180a43de650ee011a607428",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_waraxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_cleaver.json",
+      "sha256": "99eadc43f28e3ebff7d18f7088a22e59766c1478bd9eba6f1e11472f3af72293",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_cleaver_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_executioner.json",
+      "sha256": "829c33f105d8c9564dac5a04c871c0c6c09acee37180a43de650ee011a607428",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_executioner_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_worldsplitter.json",
+      "sha256": "829c33f105d8c9564dac5a04c871c0c6c09acee37180a43de650ee011a607428",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_worldsplitter_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_spear.json",
+      "sha256": "b91d96ceb1c0c4b00d11c63545391adf0cdfafb4cbc5bfa11d3385384b3e0937",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_spear_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_spear_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_lance.json",
+      "sha256": "2a29441576c41e3cf183e12458a6cc433d7858334d43dcab9760813db83add67",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_lance_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_lance_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_halberd.json",
+      "sha256": "3584220d8e0c361677d473cd5007de313037d2fa2323ae99f293f5107db67ec5",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_halberd_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_halberd_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_glaive.json",
+      "sha256": "7045ec3f56cdf331491d81c85b219bd21601dd98b36c126d397ca13ed3c489f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_glaive_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_glaive_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_spear.json",
+      "sha256": "2a29441576c41e3cf183e12458a6cc433d7858334d43dcab9760813db83add67",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_spear_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_spear_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_lance.json",
+      "sha256": "735165aab764f4451152c4098b8a321247b110e6a0c762a9644b782093d18c2b",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_lance_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_lance_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_halberd.json",
+      "sha256": "73856f1d5dcf6db764aa0fce564378dad31002b3a2d86bd16e88b467dcefdda6",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_halberd_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_halberd_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_glaive.json",
+      "sha256": "588e076d0863adb6a61ecd38732742a05abe1e3fd7a0f19a44220231c6c6d53e",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_glaive_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_glaive_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike.json",
+      "sha256": "0f110ccafd972988374344015b5d8d8fffc80816e81630f8beae1f1800ee6668",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_katana.json",
+      "sha256": "b777356a67d93aede1ae606a47f6c40e7b746c2c353b8c03114349d3e0b632f7",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_katana_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_katana_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_moonblade.json",
+      "sha256": "c9c357a335ca29e04e56fa68f164f19d48153d58c7675e317b3250cfb1ae88bc",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_moonblade_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_moonblade_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_crimson_edge.json",
+      "sha256": "6eee7fd9271efcad6de7e9610bc72c68a0b586fb6b5779c8dc3837faded6ad93",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_crimson_edge_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_crimson_edge_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sunblade.json",
+      "sha256": "4a0fc7f079c4cb9b45f7d570ed9ac6b3abe8745d0a580c41e0faa80ed65e3b4b",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sunblade_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sunblade_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_storm_katana.json",
+      "sha256": "d9c017f321eb163d8eb2b4ddf1d5d60a5a8a73f0fe36344a95eacfe0f6d1d494",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_storm_katana_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_storm_katana_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_nightfang.json",
+      "sha256": "275aa444a51cbda754860bf27bcf81ec614ead08e8ddac0620809dad74ebbcee",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_nightfang_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_nightfang_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starcleaver.json",
+      "sha256": "07d2404466f1b836870cecc49a9ed58087abb892f1b3714450ce49e0dc863ae9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starcleaver_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starcleaver_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_eclipse.json",
+      "sha256": "d9a81e079c1c5f1f5e9a19fdcab53bc9a6b0f65c008c034ecce45692a96ff241",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_eclipse_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_eclipse_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge.json",
+      "sha256": "1c0752739980fe8267f79b9fa31bcfc7c299d3ccd03731a42e17bc8177d0708f",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional curved katana geometry; no runtime sheath alignment claim"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge_wrap_focus.json",
+      "sha256": "7732a1c4bd69ea1a52fd55c32aab4cab3b35b69bb8ed55270c90230d67e353f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_heavens_edge_wrapped_grip.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_mace.json",
+      "sha256": "c07e4b0f486fb9a1cb56b6773b3b9e199c320742257b723c9f18db0eef29b18d",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_mace_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_mace_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_warhammer.json",
+      "sha256": "56868ffb2a4207ec9be20cafb0ca938dac6a13d8e41c2805b2c15ef9cecaeb47",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_warhammer_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_warhammer_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_maul.json",
+      "sha256": "162a32a5339559ff002431741b40159f1919b7bb242a87cc4e952af1848d5d02",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_maul_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_maul_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sun_mace.json",
+      "sha256": "6375d5a70ccaded226fcbbc44d551a0c34b8bdd3b7b30e44595f949284558c51",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sun_mace_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_sun_mace_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_thunderhammer.json",
+      "sha256": "b6b93c608ef339433b27f333b3eb840c2350782aa5e99bdb069043bf6105e7dd",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_thunderhammer_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_thunderhammer_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_gravity_maul.json",
+      "sha256": "f7971d746183f5a51ccf3dce7d6c1bc3fb6e1512449e4ce44b7d01fdc62925d5",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_gravity_maul_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_gravity_maul_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_comet_mace.json",
+      "sha256": "04e330db007bc3ce863ecf13f9d358a3256f51312c109ee47dce22e8898142e7",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_comet_mace_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_comet_mace_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_dreadhammer.json",
+      "sha256": "f31aba5df4935345959d94e46ce189981c045e2722864ec5243379cf07ca85b8",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_dreadhammer_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_dreadhammer_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker.json",
+      "sha256": "da8074a016815fd245f173fbc86ea8f03e87d4825022f977a7ee6daf2fa2e269",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional blunt weapon geometry; pending rendered alignment"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker_impact_core.json",
+      "sha256": "300f29d61a96f81a358d1b190a04fd4f563d7d985cdb3863712d7458431cfe90",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker_balanced_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_shortbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_shortbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_shortbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_repeater.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_repeater_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_repeater_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_longbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_longbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_longbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arbalest.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arbalest_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arbalest_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_windbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_windbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_windbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_boltcaster.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_boltcaster_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_boltcaster_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_voidcaster.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_voidcaster_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_voidcaster_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_horizonbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_horizonbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_horizonbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
     }
   ]
 }

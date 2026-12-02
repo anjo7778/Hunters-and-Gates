@@ -231,6 +231,9 @@ class ClientEvidenceTests(unittest.TestCase):
              "ore_face_survey":[{"definition":"slrdungeons:fixture_normal","template":"slrdungeons:fixture_room",
                  "size":[17,9,17],"status":"surveyed","anchor":[8,4,8],"palette_count":1,"protected_count":2,
                  "candidate_count":1,"faces":[{"pos":[4,3,4],"facing":"EAST"}],"placement_approved":False}],
+             "template_capacity_samples":[{"seed":81273+threat+1009*i,"rooms":2,"normal_rooms":1,
+                 "supported_rooms":1,"candidate_blocks":32,"quota":sum(client.UPPER_OUTCROP_QUOTAS[rank].values()),
+                 "sufficient":True,"live_placement":False} for i in range(4)],
              "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
              "actual_portal_entry":False,"physical_ore_placement":False}
             for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
@@ -239,7 +242,17 @@ class ClientEvidenceTests(unittest.TestCase):
             "second_ring_charges_after":6,"pendant_charges_after":7,"regeneration_cooldown_ticks":1800,
             "guardian_cooldown_ticks":900,"native_slot_validation":True,"authenticated_player_command":True,
             "unequipped_denied":True,"equipped_copy_denied":True,"hand_copy_denied":True,
-            "main_hand_preserved":True,"actual_reconnect":False}
+            "main_hand_preserved":True,"aegis_equipped_activation":True,"aegis_token_rotated":True,
+            "aegis_stale_copy_denied":True,"aegis_duplicate_mint_denied":True,
+            "aegis_unequipped_denied":True,"aegis_world_cooldown_denied":True,
+            "aegis_cooldown_ticks":3600,"back_slots":1,"cloak_charges_after":3,"cloak_cooldown_ticks":1800,
+            "cloak_equipped_activation":True,"cloak_slot_validation":True,"cloak_hand_copy_denied":True,"cloak_unequipped_denied":True,
+            "aegis_frame_only_denied":True,"aegis_core_consumed":True,"aegis_discovery_fixture":True,"aegis_live_discovery":False,"actual_reconnect":False,
+            "mana_heart_equipped_activation":True,"mana_heart_slot_validation":True,"mana_heart_full_denied":True,
+            "mana_heart_unequipped_denied":True,"mana_heart_hand_copy_denied":True,
+            "mana_heart_charges_after":4,"mana_heart_cooldown_ticks":2400,
+            "catalog_slot_validated_count":55,"catalog_equipped_activation":True,"catalog_unequipped_denied":True,
+            "catalog_variant_cooldown_denied":True,"catalog_charges_after":7,"catalog_cooldown_ticks":900}
         self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
@@ -454,6 +467,20 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify(self.evidence,"abc123")
         self.result=original;self.save()
 
+    def test_expansion_capacity_samples_reject_shortfall_and_fake_live_proof(self):
+        original=deepcopy(self.result)
+        for field,bad in (("seed",81273),("rooms",33),("normal_rooms",0),("supported_rooms",0),
+                          ("candidate_blocks",21),("quota",1),("sufficient",False),("live_placement",True)):
+            self.result=deepcopy(original)
+            self.result["phase6_expansion_layouts"][0]["template_capacity_samples"][0][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        for bad in ([],[original["phase6_expansion_layouts"][0]["template_capacity_samples"][0]]*4):
+            self.result=deepcopy(original);self.result["phase6_expansion_layouts"][0]["template_capacity_samples"]=bad;self.save()
+            with self.assertRaisesRegex(ValueError,"Expansion layout"):
+                client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
     def test_expansion_ore_faces_require_bounded_normal_room_survey(self):
         original=deepcopy(self.result)
         for field,bad in (("definition","slrdungeons:fixture_boss"),("template","slrdungeons:wrong"),
@@ -478,7 +505,21 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("guardian_cooldown_ticks",0),("regeneration_cooldown_ticks",True),
                           ("native_slot_validation",False),("authenticated_player_command",False),
                           ("unequipped_denied",False),("equipped_copy_denied",False),("hand_copy_denied",False),
-                          ("main_hand_preserved",False),("actual_reconnect",True)):
+                          ("main_hand_preserved",False),("aegis_equipped_activation",False),
+                          ("aegis_token_rotated",False),("aegis_stale_copy_denied",False),
+                          ("aegis_duplicate_mint_denied",False),("aegis_unequipped_denied",False),
+                          ("aegis_world_cooldown_denied",False),("aegis_cooldown_ticks",3599),
+                          ("back_slots",0),("cloak_charges_after",4),("cloak_cooldown_ticks",0),
+                          ("cloak_equipped_activation",False),("cloak_slot_validation",False),("cloak_hand_copy_denied",False),("cloak_unequipped_denied",False),
+                          ("aegis_frame_only_denied",False),("aegis_core_consumed",False),
+                          ("aegis_discovery_fixture",False),("aegis_live_discovery",True),("actual_reconnect",True),
+                          ("mana_heart_equipped_activation",False),("mana_heart_slot_validation",False),("mana_heart_full_denied",False),
+                          ("mana_heart_unequipped_denied",False),("mana_heart_hand_copy_denied",False),
+                          ("mana_heart_charges_after",5),("mana_heart_charges_after",4.0),
+                          ("mana_heart_cooldown_ticks",0),("mana_heart_cooldown_ticks",2400.0),
+                          ("catalog_slot_validated_count",24),("catalog_slot_validated_count",54),("catalog_slot_validated_count",56),("catalog_equipped_activation",False),
+                          ("catalog_unequipped_denied",False),("catalog_variant_cooldown_denied",False),
+                          ("catalog_charges_after",8),("catalog_cooldown_ticks",0)):
             self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
                 client.verify(self.evidence,"abc123")

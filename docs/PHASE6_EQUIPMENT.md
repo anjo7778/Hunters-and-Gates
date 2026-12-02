@@ -26,3 +26,11 @@ Registers Argentite Ore, Raw Argentite, Argentite Ingot, Argentite Sword and Res
 6. Promote only after existing native, rendered, packaging and exact pack acceptance gates. Main chat retains delivery/release coordination.
 
 Parallel work: this lane owns item/material IDs, recipes, ore acquisition, catalogue and gear contracts; resource pack lane owns visual polish; power lane owns power contracts; main lane owns gate/city/shared integration and pack promotion.
+
+## Expanded artifact and runestone roadmap
+
+See [Phase 6 artifacts and runestones](PHASE6_ARTIFACTS_AND_RUNESTONES.md) for the accepted long-term targets, native skill-learning audit requirements, and first three equipment socket runestones. Preserve original artifact and equipment ownership contracts. Target counts are not implemented content counts.
+
+## Expanded economy, ownership and historical discovery
+
+The accepted Phase 6.1–6.12 continuation is specified in [PHASE6_ECONOMY_AND_DISCOVERY.md](PHASE6_ECONOMY_AND_DISCOVERY.md). The first native-gold appraisal candidate covers existing registered gear, materials and equipment runestones. X is the manufacturing ceiling for finished equipment; authentic Omega and God gear must originate from verified exceptional discoveries. NPC ownership and compatible use are independent of the human X-rank ceiling. The existing Aegis frame-only attunement must be corrected before that policy is considered implemented. Coordinate real regional supply and era availability with Phase 3.16/3.17; do not add a parallel economy or history owner.

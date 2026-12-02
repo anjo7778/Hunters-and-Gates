@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:primordium_warden_helmet_blank"
+    },
+    {
+      "item": "huntersgates:mana_crystal_x"
+    }
+  ],
+  "tier": 6,
+  "mana": 960,
+  "time": 960,
+  "result": {
+    "id": "huntersgates:primordium_warden_helmet",
+    "count": 1
+  }
+}

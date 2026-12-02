@@ -457,6 +457,950 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void rankedAppraisalUsesActualNativeCrystalPricesAndSavedItemState(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var rawPrices=new java.util.HashMap<String,Long>();
+            for(String grade:List.of("e","d","c","b","a","s")){
+                var crystal=new ItemStack(registry.get(ResourceLocation.parse("sololeveling:mana_crystal_"+grade)));
+                helper.assertTrue(!crystal.isEmpty(),"Actual native crystal must exist: "+grade);
+                long price=com.nexshey.huntersociety.market.HunterMarketManager.resaleValue(crystal,f.data.hunterMarketState());
+                helper.assertTrue(price>0,"Native crystal has a positive existing resale value: "+grade+"/"+price);
+                rawPrices.put(grade,price);
+                helper.assertTrue(CommerceService.marketValue(crystal,f.data)==Math.min(price,CommerceState.MAX_PRICE),
+                    "Existing crystal pricing is not replaced");
+                com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_NATIVE_CRYSTAL_PRICE grade={} resale={}",grade,price);
+            }
+            var ids=new java.util.ArrayList<String>(com.huntersandgates.equipment.EquipmentMarketValue.components().keySet());
+            for(var profile:com.huntersandgates.equipment.GearProfiles.all())ids.add(profile.id());
+            for(String id:ids){
+                var item=new ItemStack(registry.get(ResourceLocation.parse(id)));
+                helper.assertTrue(!item.isEmpty(),"Appraisal profile refers to actual registered stack: "+id);
+                var profile=com.huntersandgates.equipment.EquipmentMarketValue.profile(item).orElseThrow();
+                long price=CommerceService.marketValue(item,f.data);
+                helper.assertTrue(profile.unique()?price==0:price>0&&price<=CommerceState.MAX_PRICE,
+                    "Reviewed item has bounded appraisal or explicit unique trade denial: "+id);
+            }
+            var sword=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:argentite_sword")));
+            long plain=CommerceService.marketValue(sword,f.data);
+            var profile=com.huntersandgates.equipment.EquipmentMarketValue.profile(sword).orElseThrow();
+            helper.assertTrue(plain==com.huntersandgates.equipment.EquipmentPriceRules.value(profile,rawPrices.get("d"),1,0,0,false,10000,false),
+                "Exact real grade anchor and native quote");
+            var worn=sword.copy();worn.setDamageValue(worn.getMaxDamage()/2);
+            helper.assertTrue(CommerceService.marketValue(worn,f.data)<plain,"Wear reduces the reviewed item's value");
+            var enhanced=sword.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA,enhanced,tag->{
+                tag.putInt(com.huntersandgates.equipment.EquipmentReinforcement.LEVEL_KEY,3);
+                tag.putInt(com.huntersandgates.equipment.EquipmentReinforcement.EVOLUTION_KEY,1);
+                tag.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"precision");
+            });
+            long premium=CommerceService.marketValue(enhanced,f.data);
+            helper.assertTrue(premium>plain&&CommerceService.marketValue(ItemStack.parseOptional(f.server.registryAccess(),
+                (CompoundTag)enhanced.save(f.server.registryAccess())),f.data)==premium,"Actual saved enhancements retain their premium");
+            var cloak=new ItemStack(com.huntersandgates.equipment.ArtifactContent.PHANTOM_CLOAK.get());
+            long fresh=CommerceService.marketValue(cloak,f.data);
+            CustomData.update(DataComponents.CUSTOM_DATA,cloak,tag->tag.putInt(com.huntersandgates.equipment.PhantomCloakItem.SPENT,3));
+            helper.assertTrue(CommerceService.marketValue(cloak,f.data)>0&&CommerceService.marketValue(cloak,f.data)<fresh,
+                "Finite artifact's remaining charges determine its value");
+            CustomData.update(DataComponents.CUSTOM_DATA,enhanced,tag->tag.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"unknown"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,enhanced);
+            helper.assertTrue(CommerceService.marketValue(enhanced,f.data)==0
+                &&!CommerceService.openAuction(seller.player,f.data,f.state,1,1).ok()
+                &&ItemStack.matches(enhanced,seller.player.getMainHandItem()),
+                "Malformed enhancements cannot receive an auction appraisal or enter escrow");
+            var aegis=new ItemStack(com.huntersandgates.equipment.ArtifactContent.ETERNAL_AEGIS.get());
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,aegis);
+            helper.assertTrue(!CommerceService.openAuction(seller.player,f.data,f.state,1,1).ok()
+                &&ItemStack.matches(aegis,seller.player.getMainHandItem()),"World-unique relics cannot bypass their ownership ledger");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void incompatibleXWeaponIsRelistedByNpcAtActualAppraisedReserve(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
+            seller.state().golds=1000;
+            var mage=f.hunter("Incompatible equipment owner",1000,"Mage");
+            var greatblade=new ItemStack(com.huntersandgates.equipment.EndgameMaterialContent.PRIMORDIUM_GREATBLADE.get());
+            long appraisal=CommerceService.marketValue(greatblade,f.data);
+            helper.assertTrue(appraisal>0&&appraisal<=CommerceState.MAX_PRICE,"Real X-grade appraisal");
+            var lot=f.sellToNpc(seller,mage,greatblade);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(mage.hunterId))&&!lot.equipped
+                &&mage.marketGold==980&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
+                "NPC owns exact incompatible gear after real funded sale");
+            helper.assertTrue(lot.ownedSinceCycle==f.cycle+1,"The holding clock starts at actual settlement");
+            for(int i=0;i<4;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+7,1);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED,"Do not relist before seven days of actual ownership");
+            for(int i=0;i<4&&lot.status!=CommerceState.LotStatus.AUCTION;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,1);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==appraisal
+                &&!lot.equipped&&ItemStack.matches(greatblade,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                "Existing autonomous resale uses real X-grade appraisal rather than equipping unsuitable gear");
+            var buyer=f.hunter("Funded exceptional equipment buyer",appraisal+100);
+            helper.assertTrue(!CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,appraisal-1).ok()
+                &&buyer.marketGold==appraisal+100,"Unfunded or below-reserve bid has no side effect");
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,appraisal).ok()
+                &&buyer.marketGold==100,"Actual buyer prepays the entire appraised reserve");
+            CommerceService.advance(f.server,f.data,f.state,lot.endsCycle,1);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))&&mage.marketGold==980+appraisal
+                &&ItemStack.matches(greatblade,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                &&PlayerGuildFunds.balance(seller.player)+mage.marketGold+buyer.marketGold==2100+appraisal,
+                "High-grade resale transfers original stack and conserved native funds");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void nonuniqueGodSwordCanBeResoldAndEquippedByNativeHunterWithoutRankGrant(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var mage=f.hunter("Incompatible God sword owner",1000,"Mage");
+            var original=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("huntersgates:origin_edge")));
+            original.setDamageValue(137);
+            original.set(DataComponents.CUSTOM_NAME,Component.literal("Discovered Origin Edge"));
+            CustomData.update(DataComponents.CUSTOM_DATA,original,t->{
+                t.putString("serial","hg_god_auction_fixture");
+                t.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"precision_omega");
+            });
+            long value=CommerceService.marketValue(original,f.data);
+            helper.assertTrue(value>0&&value<=CommerceState.MAX_PRICE,"Ordinary nonunique God weapon has a real appraisal");
+            // Controlled acquisition fixture, not evidence of a naturally discovered God drop.
+            var lot=f.sellToNpc(seller,mage,original);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(mage.hunterId))&&!lot.equipped
+                &&mage.marketGold==980&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
+                "Incompatible NPC acquires the actual item and does not equip it");
+            for(int i=0;i<8&&lot.status!=CommerceState.LotStatus.AUCTION;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==value&&!lot.equipped,
+                "Incompatible NPC relists God equipment at actual appraisal");
+            var buyer=f.hunter("Compatible God sword owner",value+100,"Fighter");
+            int originalLevel=buyer.level;double originalCeiling=buyer.powerCeiling;
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,lot.id,value).ok()
+                &&buyer.marketGold==100,"Compatible NPC funds the actual auction");
+            for(int i=0;i<8&&!lot.equipped;i++)CommerceService.advance(f.server,f.data,f.state,lot.endsCycle,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))&&lot.status==CommerceState.LotStatus.STORED
+                &&lot.equipped&&mage.marketGold==980+value,"Native settlement and compatible equipment choice");
+            helper.assertTrue(buyer.level==originalLevel&&buyer.powerCeiling==originalCeiling,
+                "Exceptional ownership never increases native level or potential ceiling");
+            var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(ItemStack.matches(original,hunter.getMainHandItem()),
+                "Actual native draw uses the exact acquired God sword, including its existing rune and wear");
+            hunter.getMainHandItem().setDamageValue(143);CommerceService.applyOwnedEquipment(hunter);
+            HunterEquipmentManager.clearHands(hunter);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(hunter.getMainHandItem().getDamageValue()==143
+                &&com.huntersandgates.equipment.EquipmentRunestones.socket(hunter.getMainHandItem()).rune()
+                    ==com.huntersandgates.equipment.EquipmentRunestones.Rune.PRECISION_OMEGA,
+                "Native redraw retains original exceptional rune and actual wear");
+            helper.assertTrue(PlayerGuildFunds.balance(seller.player)+mage.marketGold+buyer.marketGold==2100+value,
+                "Actual high-grade sale conserves all native gold");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.lot(lot.id).owner.equals(lot.owner)&&restored.lot(lot.id).stack.equals(lot.stack),
+                "Exact native God gear ownership and wear persist");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void nativeNpcUpgradesOwnedSwordWithoutDuplicatingOldGear(GameTestHelper helper)throws Exception {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Equipment upgrade owner",1000);
+            int level=buyer.level;double ceiling=buyer.powerCeiling;
+            var old=f.sellToNpc(seller,buyer,markedSword());
+            helper.assertTrue(old.equipped,"First paid sword is selected");
+            var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            hunter.getMainHandItem().setDamageValue(137);
+            var worn=hunter.getMainHandItem().copy();
+            var exceptional=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("huntersgates:origin_edge")));
+            exceptional.setDamageValue(107);
+            exceptional.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered upgrade"));
+            var upgraded=f.sellToNpc(seller,buyer,exceptional);
+            for(int i=0;i<8&&!upgraded.equipped;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(upgraded.equipped&&!old.equipped&&old.status==CommerceState.LotStatus.STORED
+                &&ItemStack.matches(worn,ItemStack.parseOptional(f.server.registryAccess(),old.stack)),
+                "Compatible stronger weapon captures live wear and retains one old owned lot");
+            HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(ItemStack.matches(exceptional,hunter.getMainHandItem())&&buyer.level==level&&buyer.powerCeiling==ceiling,
+                "Native draw uses actual God item without granting level or rank");
+            var weaker=new ItemStack(Items.IRON_SWORD);
+            var unused=f.sellToNpc(seller,buyer,weaker);
+            for(int i=0;i<8;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+3,8);
+            helper.assertTrue(upgraded.equipped&&!unused.equipped&&ItemStack.matches(exceptional,hunter.getMainHandItem()),
+                "An inferior purchased sword cannot displace the better owned original");
+            for(int i=0;i<8&&(old.status!=CommerceState.LotStatus.AUCTION||unused.status!=CommerceState.LotStatus.AUCTION);i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,8);
+            helper.assertTrue(old.status==CommerceState.LotStatus.AUCTION&&unused.status==CommerceState.LotStatus.AUCTION
+                &&!old.equipped&&!unused.equipped&&upgraded.equipped
+                &&ItemStack.matches(worn,ItemStack.parseOptional(f.server.registryAccess(),old.stack)),
+                "Unused gear is relisted without selling or recreating the equipped God item");
+            helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                "Upgrade and resale listing conserve original native funds");
+            var recovered=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(recovered.lot(upgraded.id).equipped&&recovered.lot(old.id).stack.equals(old.stack)
+                &&recovered.lot(old.id).status==CommerceState.LotStatus.AUCTION,
+                "Equipped choice and old item's exact sale escrow persist");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void storedGodGearPassesToSoleRegisteredAdultHeirWithoutMinting(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var parent=f.hunter("Estate parent",1000,"Mage");
+            var other=f.hunter("Estate co-parent",1000,"Mage");
+            var life=SocietyServices.state(f.server).life();
+            life.families().configure(true,8);
+            // Controlled existing-family fixture; native registration identity must match.
+            var child=life.families().welcome(parent.hunterId,other.hunterId,f.cycle,"Estate heir",0,"fixture",true);
+            helper.assertTrue(child!=null,"Saved dependent exists before the estate");
+            var relic=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse("huntersgates:origin_edge")));
+            relic.setDamageValue(117);relic.set(DataComponents.CUSTOM_NAME,Component.literal("Family Origin Edge"));
+            CustomData.update(DataComponents.CUSTOM_DATA,relic,t->t.putString("serial","inherited_original"));
+            var lot=f.sellToNpc(seller,parent,relic);
+            helper.assertTrue(!lot.equipped&&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),"Original is stored and paid");
+            com.nexshey.huntersociety.hunter.HunterStateManager.markDead(parent,f.cycle+2,0,"fixture","fixture","fixture","fixture");
+            for(int i=0;i<4;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(parent.hunterId))&&lot.status==CommerceState.LotStatus.STORED,
+                "No minor or civilian receives an invented Hunter inventory");
+            var heir=f.hunter(child.id(),child.name(),1000,"Fighter",child.adulthoodCycle());
+            helper.assertTrue(life.families().confirmNativeRegistration(heir.hunterId,child.adulthoodCycle()),"Exact existing adult identity registered");
+            long when=child.adulthoodCycle();
+            for(int i=0;i<4;i++)CommerceService.advance(f.server,f.data,f.state,when,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(parent.hunterId)),"Living co-parent retains unresolved estate");
+            helper.assertTrue(!CommerceService.purchasePrivateLot(f.server,f.data,f.state,heir.hunterId,parent.hunterId,lot.id,20).ok(),
+                "Private broker cannot sell deceased person's estate");
+            com.nexshey.huntersociety.hunter.HunterStateManager.markDead(other,when+1,0,"fixture","fixture","fixture","fixture");
+            int rankLevel=heir.level;double ceiling=heir.powerCeiling;long gold=heir.marketGold;long xp=heir.xp;
+            for(int i=0;i<8&&!lot.owner.equals(CommerceState.Owner.hunter(heir.hunterId));i++)
+                CommerceService.advance(f.server,f.data,f.state,when+1,8);
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(heir.hunterId))
+                &&lot.ownedSinceCycle==when+1&&ItemStack.matches(relic,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                &&heir.marketGold==gold&&heir.level==rankLevel&&heir.powerCeiling==ceiling&&heir.xp==xp,
+                "Inheritance transfers one original with no money, XP, power or rank grant");
+            for(int i=0;i<8&&!lot.equipped;i++)CommerceService.advance(f.server,f.data,f.state,when+2,8);
+            helper.assertTrue(lot.equipped&&f.state.lots().size()==1,"The eligible heir can select the same single item");
+            var hunter=f.materialize(heir);HunterEquipmentManager.setRaidReady(hunter,heir);
+            helper.assertTrue(ItemStack.matches(relic,hunter.getMainHandItem()),"Native equipment draw uses inherited original");
+            var saved=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(saved.lot(lot.id).owner.equals(lot.owner)&&saved.lot(lot.id).ownedSinceCycle==when+1
+                &&saved.lot(lot.id).stack.equals(lot.stack)&&saved.lots().size()==1,
+                "Same owner, exact original and acquisition clock survive save/load without replay");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void reviewedNpcArmorPreferenceUsesActualNativeSlotsAndStoredOwnership(GameTestHelper helper){
+        var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var policy=com.huntersandgates.equipment.GearProfiles.all();
+        int checked=0;
+        for(var profile:policy){
+            if(!profile.armor())continue;
+            var item=new ItemStack(registry.get(ResourceLocation.parse(profile.id())));
+            helper.assertTrue(item.getItem() instanceof net.minecraft.world.item.ArmorItem,"Actual registered native armor");
+            var slot=((net.minecraft.world.item.ArmorItem)item.getItem()).getEquipmentSlot();
+            helper.assertTrue(com.huntersandgates.equipment.NpcArmorPreference.reviewedCandidate(item,slot)
+                &&com.huntersandgates.equipment.NpcArmorPreference.score(item,slot)>0
+                &&!com.huntersandgates.equipment.NpcArmorPreference.reviewedCandidate(item,EquipmentSlot.MAINHAND),
+                "Actual native armor attributes and exact slot: "+profile.id());
+            checked++;
+        }
+        helper.assertTrue(checked==44,"All registered armor, including discovery-only exceptional pieces");
+        var component=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:argentite_sword_blade")));
+        var sword=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:argentite_sword")));
+        helper.assertTrue(!component.isEmpty()&&!CommerceService.recognizedMarketWeapon(component)
+            &&CommerceService.recognizedMarketWeapon(sword),"Native gear classification excludes the actual paid sword intermediate");
+        var godChest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+        var frostChest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:runefrost_chestplate")));
+        var ironChest=new ItemStack(Items.IRON_CHESTPLATE);
+        helper.assertTrue(com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,ironChest,EquipmentSlot.CHEST)
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(ironChest,godChest,EquipmentSlot.CHEST)
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,frostChest,EquipmentSlot.CHEST)
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,ironChest,EquipmentSlot.LEGS),
+            "Prefer a genuine stronger same-slot piece but preserve elemental protection and reject mismatched slots");
+        var enhanced=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:aetherium_vanguard_chestplate")));
+        CustomData.update(DataComponents.CUSTOM_DATA,enhanced,t->t.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"vitality"));
+        helper.assertTrue(com.huntersandgates.equipment.EquipmentRunestones.socket(enhanced).valid()
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,enhanced,EquipmentSlot.CHEST),
+            "A generic higher grade must not erase an installed useful rune");
+        var enchant=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.PROTECTION);
+        ironChest.enchant(enchant,1);
+        helper.assertTrue(!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,ironChest,EquipmentSlot.CHEST),
+            "Unknown contextual enchantment advantage is preserved");
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Armor candidate owner",1000,"Mage");
+            var other=f.hunter("Unrelated owner",1000,"Fighter");
+            var actual=godChest.copy();actual.setDamageValue(53);
+            actual.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered chestplate"));
+            var owned=f.sellToNpc(seller,buyer,actual);
+            var unrelated=f.sellToNpc(seller,other,godChest);
+            var hunter=f.materialize(buyer);
+            hunter.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            var original=hunter.getItemBySlot(EquipmentSlot.CHEST).copy();
+            var before=f.state.toTag();long gold=buyer.marketGold;
+            helper.assertTrue(CommerceService.preferredStoredArmor(hunter,EquipmentSlot.CHEST).orElseThrow().equals(owned.id)
+                &&CommerceService.preferredStoredArmor(hunter,EquipmentSlot.HEAD).isEmpty()
+                &&!unrelated.owner.equals(owned.owner),"Select only actual owned stored armor in the requested native slot");
+            helper.assertTrue(before.equals(f.state.toTag())&&buyer.marketGold==gold
+                &&ItemStack.matches(original,hunter.getItemBySlot(EquipmentSlot.CHEST))&&!owned.equipped,
+                "Preference itself never creates, equips, pays or changes a stored item");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void purchasedNativeArmorUsesIndependentExactSlotLease(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Owned armor test",1000,"Fighter");
+            var weapon=f.sellToNpc(seller,buyer,markedSword());
+            var hunter=f.materialize(buyer);HunterEquipmentManager.setRaidReady(hunter,buyer);
+            hunter.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            hunter.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var chest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+            chest.setDamageValue(73);chest.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered chest"));
+            var helmet=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_helmet")));
+            helmet.setDamageValue(31);
+            var chestLot=f.sellToNpc(seller,buyer,chest);
+            var headLot=f.sellToNpc(seller,buyer,helmet);
+            for(int i=0;i<8&&(!chestLot.equipped||!headLot.equipped);i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(weapon.equipped&&chestLot.equipped&&headLot.equipped
+                &&chestLot.armorSlot.equals("CHEST")&&headLot.armorSlot.equals("HEAD")
+                &&hunter.getUUID().equals(chestLot.armorViewEntity)&&hunter.getUUID().equals(headLot.armorViewEntity),
+                "Independent paid weapon, chest and helmet slots");
+            helper.assertTrue(hunter.getItemBySlot(EquipmentSlot.CHEST).is(chest.getItem())
+                &&hunter.getItemBySlot(EquipmentSlot.HEAD).is(helmet.getItem())
+                &&com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(hunter.getItemBySlot(EquipmentSlot.CHEST)),
+                "Actual native armor slots contain leased physical gear");
+            HunterEquipmentManager.setRaidReady(hunter,buyer);
+            helper.assertTrue(hunter.getItemBySlot(EquipmentSlot.CHEST).is(chest.getItem())
+                &&hunter.getItemBySlot(EquipmentSlot.HEAD).is(helmet.getItem()),"Native equipment refresh retains original armor");
+            hunter.getItemBySlot(EquipmentSlot.CHEST).setDamageValue(91);
+            com.huntersandgates.society.commerce.OwnedArmor.captureAll(hunter);
+            var saved=ItemStack.parseOptional(f.server.registryAccess(),chestLot.stack);
+            chest.setDamageValue(91);
+            helper.assertTrue(ItemStack.matches(saved,chest)&&!com.huntersandgates.society.commerce.OwnedArmor.hasViewToken(saved),
+                "Saved original retains wear and components without physical-view metadata");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.lot(chestLot.id).armorViewEntity.equals(hunter.getUUID())
+                &&restored.lot(chestLot.id).stack.equals(chestLot.stack),"Exact armor lease and wear persist");
+            // Exercise the same detach routine used by the native discard hook.
+            com.huntersandgates.society.commerce.OwnedArmor.detach(hunter,false);
+            helper.assertTrue(chestLot.equipped&&chestLot.armorViewEntity==null&&hunter.getItemBySlot(EquipmentSlot.CHEST).isEmpty(),
+                "Controlled presence detach stores original and releases physical lease");
+            hunter.discard();
+            var rejoined=f.materialize(buyer);
+            rejoined.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            rejoined.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+            for(int i=0;i<8&&chestLot.armorViewEntity==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+3,8);
+            helper.assertTrue(rejoined.getUUID().equals(chestLot.armorViewEntity)
+                &&rejoined.getItemBySlot(EquipmentSlot.CHEST).getDamageValue()==91,"Rebind only after explicit lease release");
+            rejoined.setItemSlot(EquipmentSlot.CHEST,ItemStack.EMPTY);
+            com.huntersandgates.society.commerce.OwnedArmor.captureAll(rejoined);
+            helper.assertTrue(chestLot.status==CommerceState.LotStatus.CLAIMED&&chestLot.stack.isEmpty()
+                &&!chestLot.equipped&&chestLot.armorViewEntity==null,"Broken or missing original cannot regenerate");
+            helper.assertTrue(headLot.equipped&&weapon.equipped,"Lost chest does not consume independent armor or weapon");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void autonomousArmorBidsRespectActualSlotDemandAndNativeFunds(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Autonomous armor buyer",1000,"Mage");
+            var hunter=f.materialize(buyer);
+            hunter.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            hunter.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
+            var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+            var chest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+            chest.setDamageValue(42);
+            chest.set(DataComponents.CUSTOM_NAME,Component.literal("Actual discovered armor"));
+            var head=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_helmet")));
+            // Invoke the same single-actor decision called by the persisted
+            // queue. No synthetic money or alternate transaction path.
+            var decision=CommerceService.class.getDeclaredMethod("autonomousBid",MinecraftServer.class,
+                HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class);
+            decision.setAccessible(true);
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,chest.copy());
+            var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(opened.ok(),"Actual armor escrow");
+            var lot=f.state.lot(opened.id());
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,head.copy());
+            var extra=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(extra.ok(),"Actual separate armor auction");
+            var pending=f.state.lot(extra.id());
+            var originalPresence=buyer.presenceEntityId;
+            buyer.presenceEntityId=UUID.randomUUID();
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(lot.bidder==null&&pending.bidder==null&&buyer.marketGold==1000,
+                "Unloaded/unresolved actor does not buy unseen armor");
+            buyer.presenceEntityId=originalPresence;
+            buyer.marketGold=60;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(lot.bidder==null&&pending.bidder==null&&buyer.marketGold==60,
+                "Real quarter-wallet spending ceiling denies unaffordable purchases");
+            buyer.marketGold=1000;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(CommerceState.Owner.hunter(buyer.hunterId).equals(lot.bidder)
+                &&lot.bid==20&&buyer.marketGold==980&&pending.bidder==null,
+                "Compatible actual same-slot improvement receives one real funded bid");
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(pending.bidder==null&&buyer.marketGold==980,
+                "Outstanding funded purchase blocks another autonomous reservation");
+            helper.assertTrue(CommerceService.cancelAuction(seller.player,f.data,f.state,pending.id).ok(),"Unfunded helmet offer withdrawn normally");
+            for(int i=0;i<8&&!lot.equipped;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(lot.equipped&&lot.armorSlot.equals("CHEST")&&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                &&hunter.getItemBySlot(EquipmentSlot.CHEST).is(chest.getItem())
+                &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),
+                "Existing settlement and owned armor maintenance equip the original paid piece");
+            helper.assertTrue(PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                "Native gold conserved across purchase and settlement");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,chest.copy());
+            var duplicate=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(duplicate.ok(),"Second distinct offered stack");
+            // Only the new chest offer is eligible for a decision; the
+            // unrelated helmet was cancelled using the real seller API.
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(f.state.lot(duplicate.id()).bidder==null&&buyer.marketGold==980,
+                "Already equipped identical armor is not an improvement");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.lot(lot.id).owner.equals(lot.owner)&&restored.lot(lot.id).equipped,
+                "Paid armor ownership survives commerce persistence");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Recovery accessory owner",1000,"Fighter");
+            var mercy=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+            var greater=com.huntersandgates.equipment.CatalogArtifactContent.find("lifeweaver_pendant").orElseThrow();
+            var low=new ItemStack(mercy.item());var last=new ItemStack(greater.item());
+            while(greater.remaining(last)>1)last=greater.spent(last);
+            var lowLot=f.sellToNpc(seller,buyer,low);var highLot=f.sellToNpc(seller,buyer,last);
+            var hunter=f.materialize(buyer);
+            long balance=buyer.marketGold;
+            hunter.setHealth(hunter.getMaxHealth());
+            var before=f.state.toTag();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&before.equals(f.state.toTag()),"Full health denies payment and cooldown");
+            hunter.setHealth(Math.max(1,hunter.getMaxHealth()-10));
+            float prior=hunter.getHealth();long now=f.server.overworld().getGameTime();
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&hunter.getHealth()>prior&&hunter.getHealth()<=prior+8.001F
+                &&highLot.status==CommerceState.LotStatus.CLAIMED&&highLot.stack.isEmpty(),
+                "Real missing-health recovery uses the stronger owned artifact's final charge");
+            helper.assertTrue(ItemStack.matches(low,ItemStack.parseOptional(f.server.registryAccess(),lowLot.stack))
+                &&f.state.npcArtifactReadyAt(buyer.hunterId,greater.key())==now+greater.cooldown()
+                &&greater.key().equals(mercy.key())&&buyer.marketGold==balance,
+                "Other grade shares the same saved family deadline, with no extra money or item grant");
+            hunter.setHealth(Math.max(1,hunter.getMaxHealth()-10));
+            prior=hunter.getHealth();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&hunter.getHealth()==prior&&ItemStack.matches(low,ItemStack.parseOptional(f.server.registryAccess(),lowLot.stack)),
+                "Another grade cannot evade the paid family cooldown");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.npcArtifactReadyAt(buyer.hunterId,mercy.key())==now+greater.cooldown()
+                &&restored.lot(highLot.id).status==CommerceState.LotStatus.CLAIMED
+                &&restored.lot(lowLot.id).stack.equals(lowLot.stack),
+                "Stable character deadline and exact paid inventory survive reload");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcDefensiveArtifactsUseNativeStatusAndRespectActualHazards(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Defensive accessory owner",1000,"Fighter");
+            var ward=com.huntersandgates.equipment.CatalogArtifactContent.find("ember_ward").orElseThrow();
+            var greater=com.huntersandgates.equipment.CatalogArtifactContent.find("inferno_ward").orElseThrow();
+            var minor=f.sellToNpc(seller,buyer,new ItemStack(ward.item()));
+            var major=f.sellToNpc(seller,buyer,new ItemStack(greater.item()));
+            var hunter=f.materialize(buyer);
+            var before=f.state.toTag();
+            hunter.setRemainingFireTicks(0);
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&before.equals(f.state.toTag()),"No actual fire danger means no finite defensive charge");
+            hunter.setRemainingFireTicks(100);
+            long now=f.server.overworld().getGameTime();
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Actual burning triggers paid fire protection");
+            var effect=hunter.getEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            helper.assertTrue(effect!=null&&effect.getDuration()==greater.effect().ticks()
+                &&greater.remaining(ItemStack.parseOptional(f.server.registryAccess(),major.stack))==greater.charges()-1
+                &&ward.remaining(ItemStack.parseOptional(f.server.registryAccess(),minor.stack))==ward.charges(),
+                "Stronger native fire-resistance variant spends exactly one original charge");
+            hunter.removeEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&f.state.npcArtifactReadyAt(buyer.hunterId,ward.key())==now+greater.cooldown(),
+                "Removing a buff does not bypass the family deadline");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.npcArtifactReadyAt(buyer.hunterId,ward.key())==now+greater.cooldown(),
+                "New family deadline survives saved-state round trip");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcHostileArtifactsRequireNativeVisibleMonsterTarget(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Hostile accessory owner",1000,"Fighter");
+            var bracelet=com.huntersandgates.equipment.CatalogArtifactContent.find("suppression_bracelet").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(bracelet.item()));
+            var hunter=f.materialize(buyer);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            var sheep=EntityType.SHEEP.create(helper.getLevel());
+            helper.assertTrue(foe!=null&&sheep!=null,"Native monster and passive entity");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);
+                sheep.setNoAi(true);sheep.setNoGravity(true);
+                foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                sheep.setPos(hunter.getX()+1,hunter.getY(),hunter.getZ()+2);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe)&&helper.getLevel().addFreshEntity(sheep),"Real loaded target entities");
+                hunter.setNoAi(false);hunter.setTarget(sheep);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&!sheep.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),"Passive bystander never receives paid hostile effect");
+                hunter.setTarget(foe);
+                hunter.setNoAi(true);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No-AI actor may not use combat accessory");
+                hunter.setNoAi(false);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&foe.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS)
+                    &&bracelet.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==bracelet.charges()-1,
+                    "Actual native monster target gets the bounded status after one paid charge");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No repeated hostile effect or charge");
+            }finally{foe.discard();sheep.discard();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcSupportArtifactHealsOnlyAuthenticatedAlliedHunter(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var medic=f.hunter("Artifact support owner",1000,"Healer");
+            var friend=f.hunter("Registered party ally",1000,"Fighter");
+            var outsider=f.hunter("Unrelated Hunter",1000,"Fighter");
+            UUID group=UUID.randomUUID();medic.presenceGroupId=group;
+            var definition=com.huntersandgates.equipment.CatalogArtifactContent.find("field_medic_charm").orElseThrow();
+            var lot=f.sellToNpc(seller,medic,new ItemStack(definition.item()));
+            var actor=f.materialize(medic);var ally=f.materialize(friend);var stranger=f.materialize(outsider);
+            actor.setNoAi(false);
+            ally.setPos(actor.getX(),actor.getY(),actor.getZ()+3);
+            stranger.setPos(actor.getX()+1,actor.getY(),actor.getZ()+1);
+            actor.setHealth(actor.getMaxHealth());
+            ally.setHealth(1);stranger.setHealth(1);
+            float original=ally.getHealth(),unrelated=stranger.getHealth(),self=actor.getHealth();
+            var before=lot.stack.copy();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(actor)&&lot.stack.equals(before),
+                "Unrelated injured hunters do not authorize spending");
+            friend.presenceGroupId=group;
+            HunterPresenceManager.syncIdentity(friend,ally,helper.getLevel().getGameTime());
+            friend.presenceEntityId=ally.getUUID();
+            helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.allied(actor,ally),"Actual persisted native party relation");
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(actor)
+                &&ally.getHealth()>original&&ally.getHealth()<=original+4.001F&&stranger.getHealth()==unrelated&&actor.getHealth()==self
+                &&definition.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==definition.charges()-1,
+                "Only actual allied recipient receives the exact paid heal");
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(actor),"Shared support cooldown prevents immediate repeat");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcElementalArtifactUsesRealNativeTargetAndFiniteCharge(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Elemental accessory owner",1000,"Fighter");
+            var definition=com.huntersandgates.equipment.CatalogArtifactContent.find("frostbind_sigil").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(definition.item()));
+            var hunter=f.materialize(buyer);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Native monster exists");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Actual loaded target");
+                hunter.setNoAi(false);hunter.setTarget(foe);
+                foe.setTicksFrozen(foe.getTicksRequiredToFreeze());
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
+                    "Already fully frozen target receives no paid effect");
+                foe.setTicksFrozen(0);
+                helper.assertTrue(foe.canFreeze()&&com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&foe.getTicksFrozen()==Math.min(60,foe.getTicksRequiredToFreeze())
+                    &&definition.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==definition.charges()-1,
+                    "Native frozen ticks change by exact bounded amount after charge debit");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Elemental deadline denies repeated activation");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcExceptionalDispelConsumesRealOwnedRelicWithoutRemovingUnreviewedEffects(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Nullstone owner",1000,"Fighter");
+            var relic=com.huntersandgates.equipment.CatalogArtifactContent.find("nullstone_relic").orElseThrow();
+            helper.assertTrue(relic.discoveryOnly(),"Exceptional item remains discovery only");
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(relic.item()));
+            var hunter=f.materialize(buyer);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Actual monster");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded native enemy");
+                hunter.setNoAi(false);hunter.setTarget(foe);
+                var fx=net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE;
+                foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(fx,200,0));
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack)
+                    &&foe.hasEffect(fx),"Unreviewed protection is not a dispel target");
+                var strength=net.minecraft.world.effect.MobEffects.DAMAGE_BOOST;
+                var speed=net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;
+                foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(strength,200,0));
+                foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(speed,300,0));
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&!foe.hasEffect(strength)&&!foe.hasEffect(speed)&&foe.hasEffect(fx)
+                    &&relic.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==relic.charges()-1,
+                    "One paid charge removes only reviewed finite buffs, no innate power mutation");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Persistent family cooldown");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void autonomousNpcArtifactPurchaseUsesRealFundsAndRejectsDuplicateFamily(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Recovery reserve buyer",1000,"Fighter");var hunter=f.materialize(buyer);
+            var d=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+            var stronger=com.huntersandgates.equipment.CatalogArtifactContent.find("lifeweaver_pendant").orElseThrow();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(d.item()));
+            var offer=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(offer.ok(),"Actual recovery artifact deposited");
+            var lot=f.state.lot(offer.id());
+            var decision=CommerceService.class.getDeclaredMethod("autonomousBid",MinecraftServer.class,
+                HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class);
+            decision.setAccessible(true);
+            buyer.marketGold=60;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(lot.bidder==null&&buyer.marketGold==60,"Native bid ceiling is respected");
+            buyer.marketGold=1000;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(CommerceState.Owner.hunter(buyer.hunterId).equals(lot.bidder)&&buyer.marketGold==980,"Real artifact bid funded");
+            for(int i=0;i<8&&lot.status==CommerceState.LotStatus.AUCTION;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED&&!lot.equipped
+                &&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                "Exact reserve transfer conserves native gold");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(stronger.item()));
+            var duplicate=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(duplicate.ok(),"Separate same-family variant offered");
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(f.state.lot(duplicate.id()).bidder==null&&buyer.marketGold==980,
+                "An existing usable recovery reserve blocks redundant purchases");
+            hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
+                "Purchased real reserve can pay an actual recovery effect");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcSoulAnchorPaysForOneNativeFatalHitWard(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Soul ward owner",1000,"Fighter");
+            var d=com.huntersandgates.equipment.CatalogArtifactContent.find("soul_anchor").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(d.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Real monster");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded native hostile");
+                hunter.setHealth(1);hunter.setTarget(null);
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
+                    "Injured but safe Hunter preserves limited ward charges");
+                hunter.setTarget(foe);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter)
+                    &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
+                    "Actual finite paid ward arms against a nearby hostile");
+                hunter.invulnerableTime=0;
+                hunter.hurt(foe.damageSources().mobAttack(foe),10000);
+                helper.assertTrue(hunter.isAlive()&&hunter.getHealth()>=1
+                    &&!com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter),
+                    "Native eligible fatal hit spends the single ward before death");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),
+                    "Shared persistent family deadline denies rearming");
+            }finally{foe.discard();com.huntersandgates.equipment.SoulAnchorWard.forgetNative(hunter);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcMonarchCrownHealsOnlyActualLiveOwnedSummonLeases(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Crown summoner owner",1000,"Mage");
+            buyer.level=41;
+            var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)buyer;
+            carrier.hg$setGrowth(com.huntersandgates.society.NativeGrowthState.enroll(buyer.hunterId,
+                com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,100,500,50,0,0,0,0));
+            carrier.hg$setPowers(new com.huntersandgates.society.NativePowerState(buyer.hunterId,"necromancy",0,java.util.Map.of())
+                .observeMastery(buyer.level));
+            var crown=com.huntersandgates.equipment.CatalogArtifactContent.find("monarchs_crown").orElseThrow();
+            helper.assertTrue(crown.discoveryOnly(),"God crown retains its discovery-only contract");
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(crown.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setYRot(0);hunter.setXRot(0);
+            var ordinary=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(ordinary!=null,"Actual unrelated wounded entity");
+            try{
+                ordinary.setNoAi(true);ordinary.setNoGravity(true);
+                ordinary.setPos(hunter.getX()+2,hunter.getY(),hunter.getZ()+1);
+                helper.assertTrue(helper.getLevel().addFreshEntity(ordinary),"Unrelated entity is loaded");
+                ordinary.setHealth(1);var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
+                    "No actual owned live summon means no crown activation");
+                var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get("necromancy_1");
+                helper.assertTrue(ability!=null&&com.huntersandgates.platform.PowerEngine.execute(hunter,ability),
+                    "Real native registered summon operator creates valid leases");
+                var summons=com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(hunter);
+                helper.assertTrue(!summons.isEmpty()&&summons.size()<=4,"Real existing bounded owned summons");
+                summons.forEach(s->s.setHealth(1));
+                int count=com.huntersandgates.platform.PowerRuntime.activeCount(hunter);
+                long xp=buyer.xp;int level=buyer.level;
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&summons.stream().allMatch(s->s.getHealth()>1&&s.getHealth()<=9.001F)
+                    &&ordinary.getHealth()==1
+                    &&crown.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==crown.charges()-1,
+                    "One finite God charge heals only actual owned wounded summons");
+                helper.assertTrue(com.huntersandgates.platform.PowerRuntime.activeCount(hunter)==count
+                    &&com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(hunter).equals(summons)
+                    &&buyer.xp==xp&&buyer.level==level,"No summon creation, progression or ownership alteration");
+            }finally{ordinary.discard();com.huntersandgates.platform.PowerRuntime.clear(hunter);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcOriginalRegenerationRingUsesOriginalChargeEncoding(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Original ring owner",1000,"Fighter");
+            var kind=com.huntersandgates.equipment.ArtifactActivation.Kind.REGENERATION;
+            var original=new ItemStack(kind.item());original.set(DataComponents.CUSTOM_NAME,Component.literal("Family ring"));
+            var lot=f.sellToNpc(seller,buyer,original);
+            var hunter=f.materialize(buyer);hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Original ring activates for an injured NPC");
+            var fx=hunter.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+            var saved=ItemStack.parseOptional(f.server.registryAccess(),lot.stack);
+            helper.assertTrue(fx!=null&&fx.getDuration()==com.huntersandgates.equipment.RegenerationRingItem.DURATION_TICKS
+                &&fx.getAmplifier()==com.huntersandgates.equipment.RegenerationRingItem.AMPLIFIER
+                &&kind.remaining(saved)==kind.charges()-1
+                &&saved.getHoverName().getString().equals("Family ring")
+                &&f.state.npcArtifactReadyAt(buyer.hunterId,kind.key())>f.server.overworld().getGameTime(),
+                "Original native duration, charge component, name and family cooldown remain intact");
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No redundant charge");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcEmergencyBlinkPaysOnlyForClearLoadedRetreat(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Retreat accessory owner",1000,"Fighter");
+            var d=com.huntersandgates.equipment.CatalogArtifactContent.find("dimensional_ring").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(d.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Actual hostile entity");
+            try{
+                for(int z=0;z<=7;z++)helper.setBlock(new BlockPos(2,1,z),net.minecraft.world.level.block.Blocks.STONE);
+                var p=helper.absolutePos(new BlockPos(2,2,5));
+                hunter.setPos(p.getX()+.5,p.getY(),p.getZ()+.5);
+                hunter.setOnGround(true);hunter.setHealth(1);hunter.fallDistance=0;
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+2);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded nearby native hostile");
+                hunter.setTarget(foe);
+                var before=hunter.position();var original=lot.stack.copy();
+                helper.setBlock(new BlockPos(2,2,3),net.minecraft.world.level.block.Blocks.STONE);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&before.equals(hunter.position())&&original.equals(lot.stack),"Blocked path cannot spend or teleport");
+                helper.setBlock(new BlockPos(2,2,3),net.minecraft.world.level.block.Blocks.AIR);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&Math.abs(hunter.position().distanceTo(before)-4)<.01
+                    &&hunter.distanceToSqr(foe)>before.distanceToSqr(foe.position())
+                    &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
+                    "Clear supported loaded retreat uses exact native four-block displacement and one charge");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcAccessorySelectionPersistsAndRestrictsSameSlotReserveSwaps(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Accessory loadout owner",1000,"Fighter");
+            var heal=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+            var cleanse=com.huntersandgates.equipment.CatalogArtifactContent.find("clarity_pendant").orElseThrow();
+            var ring=com.huntersandgates.equipment.ArtifactActivation.Kind.REGENERATION;
+            var pendant=f.sellToNpc(seller,buyer,new ItemStack(heal.item()));
+            var reserve=f.sellToNpc(seller,buyer,new ItemStack(cleanse.item()));
+            var hunter=f.materialize(buyer);hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&pendant.accessorySlot.equals("necklace")&&reserve.accessorySlot.isEmpty(),
+                "The actual paid first-use necklace occupies one logical slot");
+            hunter.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,200,0));
+            var before=reserve.stack.copy();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&reserve.stack.equals(before)&&hunter.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),
+                "Another necklace cannot swap immediately and consume a different family in the occupied slot");
+            var second=f.sellToNpc(seller,buyer,new ItemStack(ring.item()));
+            hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&second.accessorySlot.equals("ring_1")&&pendant.accessorySlot.equals("necklace"),
+                "Independent ring and necklace selections coexist");
+            var slots=com.huntersandgates.society.commerce.NpcArtifactUse.selectedSlots(f.state,buyer.hunterId);
+            helper.assertTrue(slots.size()==2&&slots.get("necklace").equals(pendant.id)&&slots.get("ring_1").equals(second.id),
+                "Logical slots reference only the actual original lots");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.selectedSlots(restored,buyer.hunterId).equals(slots)
+                &&restored.lot(pendant.id).stack.equals(pendant.stack),"Loadout and exact charged item persist together");
+            var malformed=f.state.toTag();
+            var rows=malformed.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND);
+            for(int i=0;i<rows.size();i++){
+                var row=rows.getCompound(i);
+                if(row.getUUID("id").equals(reserve.id)){
+                    row.putString("accessory_slot","necklace");row.putLong("accessory_selected_at",0);
+                }
+            }
+            boolean rejected=false;
+            try{CommerceState.fromTag(malformed);}catch(IllegalArgumentException expected){rejected=true;}
+            helper.assertTrue(rejected,"Duplicate saved accessory slots fail closed");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcCompassRecordsActualPublicGateWithoutClaimOrGeneration(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("slrdungeons")){helper.succeed();return;}
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Gate scouting owner",1000,"Fighter");
+            var compass=com.huntersandgates.equipment.CatalogArtifactContent.find("spatial_compass").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(compass.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setTarget(null);hunter.setHealth(hunter.getMaxHealth());
+            var rankType=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
+            var opener=Class.forName("fr.saruki.slrdungeons.compat.solocraft.GateOpener");
+            var open=opener.getMethod("openAt",net.minecraft.server.level.ServerLevel.class,BlockPos.class,float.class,ResourceLocation.class,rankType);
+            var release=opener.getMethod("releaseSite",net.solocraft.entity.DatapackGateEntity.class,net.minecraft.server.level.ServerLevel.class);
+            var candidate=NativeExpansionGateBindingGameTests.discover(helper,rankType).get("S");
+            for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
+            var pos=helper.absolutePos(new BlockPos(3,2,3));var search=new net.minecraft.world.phys.AABB(pos).inflate(4);
+            var nativeLevel=helper.getLevel();
+            var before=new java.util.HashSet<UUID>();
+            nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search).forEach(g->before.add(g.getUUID()));
+            try{
+                helper.assertTrue((Boolean)open.invoke(null,nativeLevel,pos,0F,candidate.dungeon(),candidate.rank()),"Actual native gate opens");
+                var gate=nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search)
+                    .stream().filter(g->!before.contains(g.getUUID())).findFirst().orElseThrow();
+                hunter.setPos(gate.getX()+1,gate.getY(),gate.getZ());hunter.tickCount=0;
+                var gateBefore=gate.getPersistentData().copy();
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&compass.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==compass.charges()-1,
+                    "Paid native compass observation consumes exactly one original charge");
+                var report=f.state.scoutReport(buyer.hunterId).orElseThrow();
+                helper.assertTrue(report.gate().equals(gate.getUUID())&&report.dungeon().equals(candidate.dungeon().toString())
+                    &&report.x()==gate.blockPosition().getX()&&report.y()==gate.blockPosition().getY()
+                    &&report.z()==gate.blockPosition().getZ()
+                    &&com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).filter(report::equals).isPresent(),
+                    "Exact current loaded Gate identity, binding and observed location");
+                helper.assertTrue(gateBefore.equals(gate.getPersistentData())
+                    &&!net.solocraft.dungeon.DatapackDungeonGateHandler.isGenerated(gate)
+                    &&!com.nexshey.huntersociety.gate.GateOperationsManager.isOwnedGate(gate)
+                    &&!com.nexshey.huntersociety.gate.GateEntryManager.isOccupied(gate),
+                    "Scouting creates no gate claim, occupancy, reward or generation");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&CommerceState.fromTag(f.state.toTag()).scoutReport(buyer.hunterId).filter(report::equals).isPresent(),
+                    "Same family cooldown and historical report persist");
+                gate.getPersistentData().putBoolean("hs_gate_entry_pending",true);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).isEmpty(),
+                    "A pending native entry invalidates a current actionable observation");
+            }finally{
+                for(var gate:nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search))
+                    if(!before.contains(gate.getUUID())){try{release.invoke(null,gate,nativeLevel);}finally{gate.discard();}}
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void knownIncompatibleGodCrownIsResoldWithoutChangingOwnershipUntilSettlement(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var hunter=f.hunter("Known non-summoner",1000,"Fighter");
+            var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)hunter;
+            carrier.hg$setGrowth(com.huntersandgates.society.NativeGrowthState.enroll(hunter.hunterId,
+                com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,100,500,50,0,0,0,0));
+            var catalog=com.huntersandgates.platform.PowerCatalog.get();
+            String family=catalog.families().keySet().stream().sorted().filter(id->
+                catalog.abilities().values().stream().anyMatch(a->a.family().equals(id))
+                    &&catalog.abilities().values().stream().noneMatch(a->a.family().equals(id)
+                        &&a.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.SUMMON)))
+                .findFirst().orElseThrow();
+            carrier.hg$setPowers(new com.huntersandgates.society.NativePowerState(hunter.hunterId,family,0,java.util.Map.of()));
+            var crown=com.huntersandgates.equipment.CatalogArtifactContent.find("monarchs_crown").orElseThrow();
+            var original=new ItemStack(crown.item());
+            original.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered God relic"));
+            var lot=f.sellToNpc(seller,hunter,original);
+            long appraisal=CommerceService.marketValue(original,f.data),wallet=hunter.marketGold;
+            helper.assertTrue(appraisal>0&&lot.ownedSinceCycle==f.cycle+1,"Actual paid discovery-only item ownership");
+            for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+7,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED,"No premature resale before seven held days");
+            for(int i=0;i<16&&lot.status==CommerceState.LotStatus.STORED;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+8,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION
+                &&lot.reserve==appraisal&&lot.owner.equals(CommerceState.Owner.hunter(hunter.hunterId))
+                &&lot.bidder==null&&hunter.marketGold==wallet
+                &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                "Known unusable God artifact is relisted as the same original, not paid until another buyer settles");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcArtifactDeadlineKeysPreserveIndependentFamiliesAndRejectDuplicates(GameTestHelper helper){
+        var root=new CommerceState().toTag();var rows=root.getList("npc_artifact_deadlines",Tag.TAG_COMPOUND);
+        UUID hunter=UUID.randomUUID();UUID other=UUID.randomUUID();
+        for(var family:List.of("guardian_pendant","catalog_spatial_compass")){
+            var row=new CompoundTag();row.putUUID("hunter",hunter);
+            row.putString("family",family);row.putLong("ready_at",1200);
+            rows.add(row);
+        }
+        var independent=rows.getCompound(0).copy();independent.putUUID("hunter",other);independent.putLong("ready_at",2400);rows.add(independent);
+        var loaded=CommerceState.fromTag(root);
+        helper.assertTrue(loaded.npcArtifactReadyAt(hunter,"guardian_pendant")==1200
+            &&loaded.npcArtifactReadyAt(hunter,"catalog_spatial_compass")==1200
+            &&loaded.npcArtifactReadyAt(other,"guardian_pendant")==2400,
+            "Compound identity is character plus artifact family, not just a UUID");
+        var duplicate=root.copy();var duplicateRows=duplicate.getList("npc_artifact_deadlines",Tag.TAG_COMPOUND);
+        duplicateRows.add(duplicateRows.getCompound(0).copy());
+        boolean rejected=false;
+        try{CommerceState.fromTag(duplicate);}catch(IllegalArgumentException expected){rejected=true;}
+        helper.assertTrue(rejected,"Duplicate compound family deadline is rejected");
+        var invalid=root.copy();invalid.getList("npc_artifact_deadlines",Tag.TAG_COMPOUND).getCompound(0).putString("family","unreviewed_fake_family");
+        rejected=false;
+        try{CommerceState.fromTag(invalid);}catch(IllegalArgumentException expected){rejected=true;}
+        helper.assertTrue(rejected,"Unsupported artifact deadline remains quarantinable");
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));
@@ -477,18 +1421,30 @@ public final class NativeSocietyCommerceGameTests {
             carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);state=SocietyServices.state(server).commerce();
             SocietyServices.state(server).life().settings(false,true);cycle=Math.max(0,data.getSimulationCycle());
         }
-        SocietyHunterProfile hunter(String name,long gold) {
-            var hunter=new SocietyHunterProfile(UUID.randomUUID(),null,name,"E","Fighter");hunter.level=1;hunter.potential=50;
+        SocietyHunterProfile hunter(String name,long gold) {return hunter(name,gold,"Fighter");}
+        SocietyHunterProfile hunter(String name,long gold,String role) {
+            return hunter(UUID.randomUUID(),name,gold,role,cycle);
+        }
+        SocietyHunterProfile hunter(UUID id,String name,long gold,String role,long enrolled) {
+            var hunter=new SocietyHunterProfile(id,null,name,"E",role);hunter.level=1;hunter.potential=50;
             hunter.awakeningPower=100;hunter.powerCeiling=500;hunter.marketGold=gold;hunter.markIndependent();HunterProgressionRules.recalculatePower(hunter);
             data.putHunterProfile(hunter);profiles.add(hunter);
-            var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);
-            life.observe(hunter.hunterId,cycle,0,0,true,false,0,LifeState.Routine.AVAILABLE);return hunter;
+            var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,enrolled,0,0);
+            life.observe(hunter.hunterId,enrolled,0,0,true,false,0,LifeState.Routine.AVAILABLE);return hunter;
         }
         CommerceState.Lot sellToNpc(TestHunters seller,SocietyHunterProfile buyer,ItemStack item) {
             seller.player.setItemSlot(EquipmentSlot.MAINHAND,item.copy());var opened=CommerceService.openAuction(seller.player,data,state,20,1);
             helper.assertTrue(opened.ok()&&CommerceService.bidHunter(server,data,state,buyer.hunterId,opened.id(),20).ok(),"Fixture uses funded auction through production API");
-            CommerceService.advance(server,data,state,cycle+1,8);CommerceService.advance(server,data,state,cycle+1,8);
-            return state.lot(opened.id());
+            var lot=state.lot(opened.id());
+            // Production maintenance has a one-millisecond work budget.
+            // Do not assume exactly two passes will settle and evaluate this
+            // fixture's own paid lot when other native profiles exist.
+            for(int attempt=0;attempt<64&&(lot.status==CommerceState.LotStatus.AUCTION||lot.lastActionCycle<cycle+1);attempt++)
+                CommerceService.advance(server,data,state,cycle+1,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED
+                &&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                &&lot.lastActionCycle==cycle+1,"Paid fixture settlement and owned-lot evaluation completed");
+            return lot;
         }
         HunterEntity materialize(SocietyHunterProfile profile) {
             var hunter=(HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());

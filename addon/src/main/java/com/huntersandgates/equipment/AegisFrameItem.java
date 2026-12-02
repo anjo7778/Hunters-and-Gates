@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-/** Paid native-crafted precursor; only the first successful world attunement creates the relic. */
+/** Paid X-grade restoration shell; cannot create a relic without the authentic discovered core. */
 public final class AegisFrameItem extends Item {
     public AegisFrameItem(Properties properties){super(properties);}
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){

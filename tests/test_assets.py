@@ -46,3 +46,20 @@ class AssetTests(unittest.TestCase):
             manifest.write_text(original)
             target=root/json.loads(original)["assets"][0]["path"];target.write_text("tampered")
             with self.assertRaisesRegex(ValueError,"integrity"):assets.verify(root)
+
+    def test_phase6_manifest_cannot_authorize_unreviewed_item_model(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            manifest=root/"asset-library/phase6-art.json"
+            data=json.loads(manifest.read_text())
+            existing=next(row for row in data["generated_definitions"]
+                          if row["path"].endswith("/models/item/nightglass_charm.json"))
+            target=dict(existing,path=existing["path"].replace("nightglass_charm.json",
+                                                               "nightglass_charm_unreviewed.json"))
+            shutil.copyfile(root/existing["path"],root/target["path"])
+            data["generated_definitions"].append(target)
+            manifest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,"Unsafe or duplicate Phase 6 definition"):
+                assets.verify(root)

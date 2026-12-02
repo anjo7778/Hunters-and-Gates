@@ -61,6 +61,12 @@ public final class EquipmentContent {
         "frost_crystal", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> CORRUPTED_CRYSTAL = ITEMS.register(
         "corrupted_crystal", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> PRECISION_RUNESTONE = ITEMS.register(
+        "precision_runestone", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> PROTECTION_RUNESTONE = ITEMS.register(
+        "protection_runestone", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> SWIFTNESS_RUNESTONE = ITEMS.register(
+        "swiftness_runestone", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
     private static final Tier MITHRIL_TIER = new Tier() {
         @Override public TagKey<Block> getIncorrectBlocksForDrops() { return BlockTags.INCORRECT_FOR_DIAMOND_TOOL; }
         @Override public int getUses() { return 720; }
@@ -76,8 +82,10 @@ public final class EquipmentContent {
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        RankedRunestoneContent.register(bus);
         bus.addListener(EquipmentContent::creativeTabs);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(EquipmentReinforcement.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(EquipmentRunestones.class);
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {
@@ -94,6 +102,9 @@ public final class EquipmentContent {
             event.accept(FLAME_CRYSTAL.get());
             event.accept(FROST_CRYSTAL.get());
             event.accept(CORRUPTED_CRYSTAL.get());
+            event.accept(PRECISION_RUNESTONE.get());
+            event.accept(PROTECTION_RUNESTONE.get());
+            event.accept(SWIFTNESS_RUNESTONE.get());
         }
         if (event.getTabKey().equals(CreativeModeTabs.COMBAT)) {
             event.accept(ARGENTITE_SWORD.get());

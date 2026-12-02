@@ -1,6 +1,31 @@
 {
   "replace": false,
   "values": [
-    "huntersgates:regeneration_ring"
+    "huntersgates:regeneration_ring",
+    "huntersgates:dimensional_ring",
+    "huntersgates:voidstep_ring",
+    "huntersgates:suppression_bracelet",
+    "huntersgates:nullstrike_bracelet",
+    "huntersgates:kinetic_gauntlet",
+    "huntersgates:titan_gauntlet",
+    "huntersgates:windstep_ring",
+    "huntersgates:gale_strider_ring",
+    "huntersgates:miners_seal",
+    "huntersgates:deepforge_seal",
+    "huntersgates:bastion_ring",
+    "huntersgates:citadel_ring",
+    "huntersgates:springheel_ring",
+    "huntersgates:skyrunner_band",
+    "huntersgates:valor_band",
+    "huntersgates:warheart_band",
+    "huntersgates:hunters_mark",
+    "huntersgates:truthseeker_eye",
+    "huntersgates:snare_seal",
+    "huntersgates:gravitic_binding",
+    "huntersgates:frostbind_sigil",
+    "huntersgates:winters_grasp",
+    "huntersgates:emberfang_seal",
+    "huntersgates:dragonfire_signet",
+    "huntersgates:nullstone_relic"
   ]
 }

@@ -41,10 +41,10 @@ public final class NativeExpansionGateBindingGameTests {
         "the_iron_body","the_rulers_vigil","the_shifting_sanctum","the_unending_front",
         "the_widening_rift","throne_of_the_fallen_monarch","void_city","worlds_end");
     private static final List<String> RANKS=List.of("S","SS","NATIONAL","GOD");
-    private record Candidate(ResourceLocation dungeon,Object rank,boolean red){}
+    record Candidate(ResourceLocation dungeon,Object rank,boolean red){}
     private static String name(Object rank){return ((Enum<?>)rank).name();}
 
-    private static Map<String,Candidate> discover(GameTestHelper helper,Class<?> rankType)throws Exception{
+    static Map<String,Candidate> discover(GameTestHelper helper,Class<?> rankType)throws Exception{
         var index=Class.forName("fr.saruki.slrdungeons.dungeon.definition.ContentIndex");
         var entryType=Class.forName("fr.saruki.slrdungeons.dungeon.definition.DungeonEntry");
         var lookup=index.getMethod("dungeon",String.class);
@@ -142,6 +142,18 @@ public final class NativeExpansionGateBindingGameTests {
                 helper.assertTrue(created.size()==1,"Exactly one native gate created in the local test: "+rank);
                 var gate=created.getFirst();
                 checkBinding(helper,gate,expected,nativeRank);
+                try(var actor=TestHunters.awakened(helper)){
+                    var compass=com.huntersandgates.equipment.CatalogArtifactContent.find("spatial_compass").orElseThrow();
+                    var player=actor.player;
+                    player.setPos(gate.getX()+1,gate.getY(),gate.getZ());
+                    helper.assertTrue(com.huntersandgates.equipment.CatalogArtifactEffects.nearestGate(player,2)
+                        .filter(gate::equals).isPresent(),"Spatial compass reads an actual opened bound native gate");
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(compass.item()));
+                    compass.item().use(level,player,net.minecraft.world.InteractionHand.MAIN_HAND);
+                    helper.assertTrue(compass.remaining(player.getMainHandItem())==compass.charges()-1
+                        &&com.huntersandgates.equipment.ArtifactCooldowns.remaining(player,compass.key())==compass.cooldown(),
+                        "Actual native gate scan pays one charge and changes no gate state");
+                }
                 // Normal entity serialization; the reconstructed gate stays detached
                 // so it cannot duplicate the real gate or claim a second native site.
                 var saved=gate.saveWithoutId(new CompoundTag());

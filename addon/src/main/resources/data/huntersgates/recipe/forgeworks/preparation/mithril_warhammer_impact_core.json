@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "sololeveling:mana_crystal_c"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "tier": 3,
+  "mana": 120,
+  "time": 120,
+  "result": {
+    "id": "huntersgates:mithril_warhammer_impact_core",
+    "count": 1
+  }
+}

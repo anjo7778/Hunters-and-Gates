@@ -55,7 +55,7 @@ public final class CuriosArtifactAccess {
         return new Slots(api,inventory.get(),items,name);
     }
 
-    public static ArtifactActivation.Result activate(ServerPlayer player,ArtifactActivation.Kind kind){
+    public static ArtifactActivation.Result activate(ServerPlayer player,ArtifactActivation.Spec kind){
         if(player==null||kind==null||player.getServer()==null||!player.getServer().isSameThread()
             ||!player.isAlive()||player.isSpectator()||!ModList.get().isLoaded("curios"))return ArtifactActivation.Result.UNAVAILABLE;
         try{

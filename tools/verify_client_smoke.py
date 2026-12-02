@@ -266,6 +266,23 @@ def verify_expansion_layouts(result):
                            or not isinstance(v, str) or not 1 <= len(v) <= 240 for k, v in room.items())):
                 raise ValueError("Expansion layout has invalid bounded room geometry: " + rank)
 
+        samples = row.get("template_capacity_samples")
+        quota = sum(UPPER_OUTCROP_QUOTAS[rank].values())
+        if not isinstance(samples, list) or len(samples) != 4:
+            raise ValueError("Expansion layout requires four bounded native capacity samples: " + rank)
+        for index, sample in enumerate(samples):
+            if not isinstance(sample, dict):
+                raise ValueError("Expansion layout invalid native capacity sample: " + rank)
+            counts = [sample.get(k) for k in ("seed", "rooms", "normal_rooms", "supported_rooms", "candidate_blocks", "quota")]
+            if any(type(v) is not int for v in counts):
+                raise ValueError("Expansion layout invalid capacity sample counts: " + rank)
+            seed, nrooms, normal, supported, capacity, sampled_quota = counts
+            if (seed != row["requested_seed"] + 1009 * index or not 1 <= supported <= normal <= nrooms <= 32
+                    or (index == 0 and nrooms != rooms) or sampled_quota != quota
+                    or not quota <= capacity <= supported * 8 * 4
+                    or sample.get("sufficient") is not True or sample.get("live_placement") is not False):
+                raise ValueError("Expansion layout capacity shortfall or invalid template-only evidence: " + rank)
+
         normal_rooms = {}
         for room in geometry:
             if room.get("role") == "normal":
@@ -520,15 +537,26 @@ def verify_curios_artifacts(result):
         raise ValueError("Curios artifact proof requires the actual locked release.")
     for field,want in (("ring_slots",2),("necklace_slots",1),("ring_charges_after",5),
                        ("second_ring_charges_after",6),("pendant_charges_after",7),
-                       ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900)):
+                       ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900),
+                       ("aegis_cooldown_ticks",3600),("back_slots",1),("cloak_charges_after",3),("cloak_cooldown_ticks",1800),
+                       ("catalog_slot_validated_count",55),("catalog_charges_after",7),("catalog_cooldown_ticks",900)):
         if type(proof.get(field)) is not int or proof[field]!=want:
             raise ValueError("Curios artifact incorrect finite inventory or cooldown: "+field)
     for field in ("native_slot_validation","authenticated_player_command","unequipped_denied",
-                  "equipped_copy_denied","hand_copy_denied","main_hand_preserved"):
+                  "equipped_copy_denied","hand_copy_denied","main_hand_preserved",
+                  "aegis_equipped_activation","aegis_token_rotated","aegis_stale_copy_denied",
+                  "aegis_duplicate_mint_denied","aegis_unequipped_denied","aegis_world_cooldown_denied",
+                  "aegis_frame_only_denied","aegis_core_consumed","aegis_discovery_fixture",
+                  "cloak_equipped_activation","cloak_slot_validation","cloak_hand_copy_denied","cloak_unequipped_denied", "mana_heart_equipped_activation", "mana_heart_slot_validation",
+                     "mana_heart_full_denied", "mana_heart_unequipped_denied", "mana_heart_hand_copy_denied",
+                  "catalog_equipped_activation","catalog_unequipped_denied","catalog_variant_cooldown_denied"):
         if proof.get(field) is not True:
             raise ValueError("Curios artifact missing native behavior: "+field)
-    if proof.get("actual_reconnect") is not False:
-        raise ValueError("Curios artifact proof cannot claim untested reconnect.")
+    for key,value in (("mana_heart_charges_after",4),("mana_heart_cooldown_ticks",2400)):
+        if type(proof.get(key)) is not int or proof.get(key) != value:
+            raise ValueError("Curios artifact Mana Heart native charge/cooldown evidence mismatch: "+key)
+    if proof.get("actual_reconnect") is not False or proof.get("aegis_live_discovery") is not False:
+        raise ValueError("Curios artifact proof cannot claim untested reconnect or live discovery.")
     if "actual Curios equipped artifact activation and shared cooldown" not in result.get("checks",[]):
         raise ValueError("Curios artifact missing mandatory integrated execution step.")
 

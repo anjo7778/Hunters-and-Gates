@@ -227,12 +227,13 @@ final class NativeExpansionOutcropClientProbe {
     }
     private record MiningSpot(BlockPos ore,BlockPos feet){}
     private static Optional<MiningSpot> miningSpot(ServerPlayer player,ServerLevel level,DungeonInstanceSavedData.Instance instance,List<BlockPos> positions){
-        // Supported mineral columns can be three blocks tall. A player
-        // mines the upper block from the same floor, not by standing in air.
+        // Mineral columns may now reach four blocks, but only with retained
+        // support, overhead space and a reachable adjacent standing lane.
+        // Check the real native ray and reach rather than pretending to fly.
         for(var ore:positions.stream().sorted(Comparator.comparingInt(BlockPos::getY)).toList()){
             var room=instance.rooms().stream().filter(r->r.bounds().contains(ore)).findFirst().orElse(null);
             if(room==null)continue;
-            for(int drop=0;drop<=2;drop++)for(var side:Direction.Plane.HORIZONTAL){
+            for(int drop=0;drop<UpperOreOutcropPlan.MAX_HEIGHT;drop++)for(var side:Direction.Plane.HORIZONTAL){
                 var feet=ore.relative(side).below(drop);
                 if(!room.bounds().contains(feet)||!room.bounds().contains(feet.above())
                     ||!level.getBlockState(feet).isAir()||!level.getBlockState(feet.above()).isAir()

@@ -75,6 +75,64 @@ public final class FamilySafetyGameTests {
         return target;
     }
     @GameTest(template="empty",timeoutTicks=50)
+    public static void finalArtifactsProtectNativeHealthAndRequireLiveSummonOwnership(GameTestHelper h){
+        var fixture=helperActor(h);var player=fixture.player;
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        var anchor=com.huntersandgates.equipment.CatalogArtifactContent.find("soul_anchor").orElseThrow();
+        player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(anchor.item()));
+        anchor.item().use(h.getLevel(),player,hand);
+        h.assertTrue(com.huntersandgates.equipment.SoulAnchorWard.armed(player)
+            &&anchor.remaining(player.getMainHandItem())==1,"A real finite charge arms the Soul Anchor");
+        player.hurt(player.damageSources().generic(),2);
+        h.assertTrue(com.huntersandgates.equipment.SoulAnchorWard.armed(player)&&player.isAlive(),
+            "Nonlethal native health damage preserves the paid ward");
+        player.invulnerableTime=0;player.hurt(player.damageSources().generic(),10000);
+        h.assertTrue(player.isAlive()&&Math.abs(player.getHealth()-1)<.001
+            &&!com.huntersandgates.equipment.SoulAnchorWard.armed(player),
+            "Real lethal native damage spends the one ward before death");
+        player.setHealth(player.getMaxHealth());
+        var crown=com.huntersandgates.equipment.CatalogArtifactContent.find("monarchs_crown").orElseThrow();
+        player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(crown.item()));
+        crown.item().use(h.getLevel(),player,hand);
+        h.assertTrue(crown.remaining(player.getMainHandItem())==3,"No owned live summons means no charge spent");
+        var pos=h.absolutePos(new BlockPos(3,2,2));player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);player.setYRot(0);player.setXRot(0);
+        h.assertTrue(PowerRuntime.activate(player,"crown_test_summon",spec(PowerCatalog.Operator.SUMMON,
+            "entity","minecraft:skeleton","count",1,"duration_ticks",100)),"Actual native-runtime summon allocated");
+        var summon=PowerRuntime.liveOwnedSummons(player).getFirst();
+        summon.setHealth(Math.max(1,summon.getMaxHealth()-10));float before=summon.getHealth();
+        crown.item().use(h.getLevel(),player,hand);
+        h.assertTrue(Math.abs(summon.getHealth()-Math.min(summon.getMaxHealth(),before+8))<.001
+            &&crown.remaining(player.getMainHandItem())==2,"Paid crown restores only real live owned summon health");
+        PowerRuntime.clear(player);
+        h.assertTrue(PowerRuntime.liveOwnedSummons(player).isEmpty()&&summon.isRemoved(),
+            "Crown does not prolong the original source lease or preserve a revoked summon");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=50)
+    public static void nullstoneOnlyDispelsReviewedTemporaryHostileBuffs(GameTestHelper h){
+        var fixture=helperActor(h);var player=fixture.player;
+        var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        var relic=com.huntersandgates.equipment.CatalogArtifactContent.find("nullstone_relic").orElseThrow();
+        var foe=controlTarget(h,new BlockPos(3,2,5));player.setYRot(0);player.setXRot(0);
+        player.setItemInHand(hand,new net.minecraft.world.item.ItemStack(relic.item()));
+        relic.item().use(h.getLevel(),player,hand);
+        h.assertTrue(relic.remaining(player.getMainHandItem())==3,"No reviewed buff means no payment");
+        var effects=net.minecraft.world.effect.MobEffects.DAMAGE_BOOST;
+        var speed=net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;
+        var resistance=net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
+        foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(effects,100,0));
+        foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(speed,80,0));
+        foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(resistance,2000,0));
+        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(effects,100,0));
+        relic.item().use(h.getLevel(),player,hand);
+        h.assertTrue(!foe.hasEffect(effects)&&!foe.hasEffect(speed)&&foe.hasEffect(resistance)
+            &&player.hasEffect(effects)&&relic.remaining(player.getMainHandItem())==2,
+            "Only two reviewed temporary enemy buffs removed; long effect and owner preserved");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=50)
     public static void bindingAndStasisRestoreRealMovementAndAi(GameTestHelper h) {
         var fixture=helperActor(h);var owner=fixture.player;
         var target=controlTarget(h,new BlockPos(3,2,5));

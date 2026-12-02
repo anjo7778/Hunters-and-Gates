@@ -42,6 +42,7 @@ public final class CommerceState {
         public String title;
         public LotStatus status = LotStatus.STORED;
         public long createdCycle;
+        public long ownedSinceCycle;
         public long openedCycle;
         public long endsCycle;
         public long reserve;
@@ -49,12 +50,19 @@ public final class CommerceState {
         public Owner bidder;
         public int bids;
         public boolean equipped;
+        // Empty denotes the original main-hand path. Armor has a separate slot
+        // and a lease on exactly one physical entity.
+        public String armorSlot="";
+        public UUID armorViewEntity;
+        // Logical accessory slot references the original stored lot; no physical copy.
+        public String accessorySlot="";
+        public long accessorySelectedAt=-1;
         public String precedingWeapon = "";
         public long lastActionCycle = -1;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
-            this.createdCycle = nonnegative(cycle);
+            this.createdCycle = nonnegative(cycle); this.ownedSinceCycle=this.createdCycle;
         }
     }
 
@@ -121,6 +129,35 @@ public final class CommerceState {
         }
     }
 
+    static final int MAX_ARTIFACT_DEADLINES=4096;
+    static final java.util.Set<String> NPC_ARTIFACT_FAMILIES=java.util.Set.of(
+        "catalog_mercy_pendant","catalog_clarity_pendant","catalog_frost_ward","catalog_cinderbreak_seal","catalog_breathstone",
+        "catalog_ember_ward","catalog_tidal_pendant","catalog_windstep_ring","catalog_feather_charm","catalog_bastion_ring","catalog_valor_band",
+        "catalog_suppression_bracelet","catalog_snare_seal","catalog_hunters_mark",
+        "catalog_field_medic_charm","catalog_purity_seal","catalog_scouts_beacon","catalog_iron_covenant",
+        "catalog_frostbind_sigil","catalog_emberfang_seal","catalog_kinetic_gauntlet","catalog_nullstone_relic",
+        "catalog_soul_anchor","catalog_monarchs_crown","catalog_dimensional_ring",
+        "guardian_pendant","regeneration_ring","phantom_cloak","catalog_spatial_compass");
+    static final int MAX_SCOUT_REPORTS=4096;
+    /** A historical paid observation, never permission to claim or enter a Gate. */
+    public record ScoutReport(UUID gate,String dimension,String dungeon,String rank,int x,int y,int z,long observedAt){
+        public ScoutReport{
+            Objects.requireNonNull(gate);
+            if(dimension==null||dimension.length()>128||!dimension.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                    ||dungeon==null||dungeon.length()>160||!dungeon.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")
+                    ||rank==null||rank.isBlank()||rank.length()>48||observedAt<0)
+                throw new IllegalArgumentException("Invalid paid gate survey");
+        }
+    }
+    final LinkedHashMap<UUID,ScoutReport> scoutReports=new LinkedHashMap<>();
+    public java.util.Optional<ScoutReport> scoutReport(UUID hunter){return java.util.Optional.ofNullable(scoutReports.get(hunter));}
+    record ArtifactDeadline(UUID hunter,String family){}
+    final LinkedHashMap<ArtifactDeadline,Long> npcArtifactDeadlines=new LinkedHashMap<>();
+    final java.util.Set<UUID> activatingArtifacts=new java.util.HashSet<>();
+    public long npcArtifactReadyAt(UUID hunter,String family){
+        return npcArtifactDeadlines.getOrDefault(new ArtifactDeadline(hunter,family),0L);
+    }
+
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
@@ -156,14 +193,34 @@ public final class CommerceState {
         ListTag hunters = new ListTag();
         for (UUID id : pendingHunters) { CompoundTag tag = new CompoundTag(); tag.putUUID("id", id); hunters.add(tag); }
         root.put("pending_hunters", hunters);
+        ListTag artifactTags=new ListTag();
+        for(var entry:npcArtifactDeadlines.entrySet()){
+            var tag=new CompoundTag();tag.putUUID("hunter",entry.getKey().hunter());
+            tag.putString("family",entry.getKey().family());tag.putLong("ready_at",entry.getValue());
+            artifactTags.add(tag);
+        }
+        root.put("npc_artifact_deadlines",artifactTags);
+        ListTag surveyTags=new ListTag();
+        for(var entry:scoutReports.entrySet()){
+            var tag=new CompoundTag();var report=entry.getValue();
+            tag.putUUID("hunter",entry.getKey());tag.putUUID("gate",report.gate());
+            tag.putString("dimension",report.dimension());tag.putString("dungeon",report.dungeon());tag.putString("rank",report.rank());
+            tag.putInt("x",report.x());tag.putInt("y",report.y());tag.putInt("z",report.z());tag.putLong("observed_at",report.observedAt());
+            surveyTags.add(tag);
+        }
+        root.put("npc_gate_surveys",surveyTags);
         ListTag lotTags = new ListTag();
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
             tag.put("stack", lot.stack.copy()); tag.putString("title", lot.title); tag.putString("status", lot.status.name());
-            tag.putLong("created", lot.createdCycle); tag.putLong("opened", lot.openedCycle); tag.putLong("ends", lot.endsCycle);
+            tag.putLong("created", lot.createdCycle); tag.putLong("owned_since",lot.ownedSinceCycle); tag.putLong("opened", lot.openedCycle); tag.putLong("ends", lot.endsCycle);
             tag.putLong("reserve", lot.reserve); tag.putLong("bid", lot.bid); tag.putInt("bids", lot.bids);
             if (lot.bidder != null) tag.put("bidder", ownerTag(lot.bidder));
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
+            tag.putString("armor_slot",lot.armorSlot);
+            if(lot.armorViewEntity!=null)tag.putUUID("armor_view_entity",lot.armorViewEntity);
+            tag.putString("accessory_slot",lot.accessorySlot);
+            tag.putLong("accessory_selected_at",lot.accessorySelectedAt);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -216,6 +273,25 @@ public final class CommerceState {
         state.lotCursor = integer(root, "lot_cursor", 0, MAX_LOTS);
         state.orderCursor = integer(root, "order_cursor", 0, MAX_ORDERS);
         state.contractCursor = integer(root, "contract_cursor", 0, MAX_CONTRACTS);
+        if(root.contains("npc_artifact_deadlines"))
+            for(Tag value:list(root,"npc_artifact_deadlines",MAX_ARTIFACT_DEADLINES)){
+                var tag=(CompoundTag)value;
+                var family=string(tag,"family",64);
+                if(!NPC_ARTIFACT_FAMILIES.contains(family))throw new IllegalArgumentException("Unsupported NPC artifact family");
+                var key=new ArtifactDeadline(uuid(tag,"hunter"),family);
+                uniquePut(state.npcArtifactDeadlines,key,number(tag,"ready_at",1,Long.MAX_VALUE));
+            }
+        if(root.contains("npc_gate_surveys"))
+            for(Tag value:list(root,"npc_gate_surveys",MAX_SCOUT_REPORTS)){
+                var tag=(CompoundTag)value;
+                var report=new ScoutReport(uuid(tag,"gate"),string(tag,"dimension",128),string(tag,"dungeon",160),
+                    string(tag,"rank",48),integer(tag,"x",Integer.MIN_VALUE,Integer.MAX_VALUE),
+                    integer(tag,"y",Integer.MIN_VALUE,Integer.MAX_VALUE),integer(tag,"z",Integer.MIN_VALUE,Integer.MAX_VALUE),
+                    number(tag,"observed_at",0,Long.MAX_VALUE));
+                uniquePut(state.scoutReports,uuid(tag,"hunter"),report);
+            }
+        var armorSlots=new java.util.HashSet<String>();
+        var accessorySlots=new java.util.HashSet<String>();
         for (Tag entry : list(root, "lots", MAX_LOTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
@@ -223,10 +299,32 @@ public final class CommerceState {
             lot.status = LotStatus.valueOf(string(tag, "status", 24));
             if(lot.owner.kind()==Kind.GUILD)throw new IllegalArgumentException("Unsupported item owner");
             lot.openedCycle = number(tag, "opened", 0, Long.MAX_VALUE); lot.endsCycle = number(tag, "ends", 0, Long.MAX_VALUE);
+            // Legacy stored lots use their latest closed auction as a conservative
+            // lower bound for ownership age; never invent an earlier acquisition.
+            lot.ownedSinceCycle=tag.contains("owned_since")?number(tag,"owned_since",lot.createdCycle,Long.MAX_VALUE):
+                    lot.status==LotStatus.STORED?Math.max(lot.createdCycle,lot.endsCycle):lot.createdCycle;
             lot.reserve = number(tag, "reserve", 0, MAX_PRICE); lot.bid = number(tag, "bid", 0, MAX_PRICE);
             lot.bids = integer(tag, "bids", 0, 1_000_000); lot.bidder = tag.contains("bidder") ? owner(tag, "bidder") : null;
             if ((lot.bidder == null) != (lot.bid == 0) || lot.owner.equals(lot.bidder)) throw new IllegalArgumentException("Invalid auction escrow");
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
+            lot.armorSlot=tag.contains("armor_slot")?string(tag,"armor_slot",16):"";
+            lot.armorViewEntity=tag.contains("armor_view_entity")?uuid(tag,"armor_view_entity"):null;
+            if(!lot.armorSlot.isEmpty()){
+                if(!List.of("HEAD","CHEST","LEGS","FEET").contains(lot.armorSlot)
+                        ||!lot.equipped||lot.status!=LotStatus.STORED||lot.owner.kind()!=Kind.HUNTER
+                        ||!armorSlots.add(lot.owner.id()+"/"+lot.armorSlot))
+                    throw new IllegalArgumentException("Invalid or duplicate owned armor slot");
+            }else if(lot.armorViewEntity!=null)throw new IllegalArgumentException("Armor lease without slot");
+            lot.accessorySlot=tag.contains("accessory_slot")?string(tag,"accessory_slot",16):"";
+            lot.accessorySelectedAt=tag.contains("accessory_selected_at")
+                ?number(tag,"accessory_selected_at",-1,Long.MAX_VALUE):-1;
+            if(!lot.accessorySlot.isEmpty()){
+                if(!List.of("necklace","ring_1","ring_2","back").contains(lot.accessorySlot)
+                        ||lot.accessorySelectedAt<0||lot.equipped||!lot.armorSlot.isEmpty()
+                        ||lot.status!=LotStatus.STORED||lot.owner.kind()!=Kind.HUNTER
+                        ||!accessorySlots.add(lot.owner.id()+"/"+lot.accessorySlot))
+                    throw new IllegalArgumentException("Invalid or duplicate NPC accessory slot");
+            }else if(lot.accessorySelectedAt!=-1)throw new IllegalArgumentException("Accessory selection clock without slot");
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
@@ -301,5 +399,5 @@ public final class CommerceState {
             throw new IllegalArgumentException("Invalid bounded list: " + key);
         return list;
     }
-    private static <T> void uniquePut(Map<UUID,T> map, UUID id, T value) { if (map.putIfAbsent(id, value) != null) throw new IllegalArgumentException("Duplicate commerce identity"); }
+    private static <K,T> void uniquePut(Map<K,T> map, K id, T value) { if (map.putIfAbsent(id, value) != null) throw new IllegalArgumentException("Duplicate commerce identity"); }
 }

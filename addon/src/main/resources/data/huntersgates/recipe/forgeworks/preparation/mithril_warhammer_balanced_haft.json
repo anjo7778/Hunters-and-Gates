@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_c"
+    },
+    {
+      "item": "huntersgates:mithril_warhammer_impact_core"
+    }
+  ],
+  "tier": 3,
+  "mana": 120,
+  "time": 120,
+  "result": {
+    "id": "huntersgates:mithril_warhammer_balanced_haft",
+    "count": 1
+  }
+}

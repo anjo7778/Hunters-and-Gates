@@ -59,6 +59,17 @@ public final class PowerRuntime {
     private PowerRuntime() {}
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
+    /** Read-only view of real live owned summon leases; untrusted tags alone never establish ownership. */
+    public static List<LivingEntity> liveOwnedSummons(LivingEntity actor){
+        if(actor==null||!actor.isAlive()||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return List.of();
+        return ACTIVE.getOrDefault(actor,List.of()).stream().filter(state->valid(actor,state,level.getGameTime()))
+            .flatMap(state->state.summons.stream())
+            .filter(s->s.isAlive()&&!s.isRemoved()&&s.level()==level&&level.getEntity(s.getUUID())==s
+                &&s.getPersistentData().getBoolean("huntersgates_temporary_summon")
+                &&SUMMON_SESSION.equals(s.getPersistentData().getString("huntersgates_summon_session"))
+                &&actor.getUUID().toString().equals(s.getPersistentData().getString("huntersgates_summoner")))
+            .distinct().toList();
+    }
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;

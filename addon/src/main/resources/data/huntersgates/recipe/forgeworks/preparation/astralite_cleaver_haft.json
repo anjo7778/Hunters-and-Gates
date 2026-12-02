@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_s"
+    },
+    {
+      "item": "huntersgates:mana_crystal_sss"
+    }
+  ],
+  "tier": 6,
+  "mana": 880,
+  "time": 880,
+  "result": {
+    "id": "huntersgates:astralite_cleaver_haft",
+    "count": 1
+  }
+}

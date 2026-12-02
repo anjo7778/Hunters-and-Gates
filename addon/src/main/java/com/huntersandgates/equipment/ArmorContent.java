@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Native wearable rune armor; no magical resistance or set bonuses yet. */
+/** Native wearable rune armor with matching elemental health-damage protection. */
 public final class ArmorContent {
     private static final DeferredRegister<ArmorMaterial> MATERIALS =
         DeferredRegister.create(Registries.ARMOR_MATERIAL, HuntersGates.ID);
@@ -64,6 +64,7 @@ public final class ArmorContent {
         MATERIALS.register(bus);
         ITEMS.register(bus);
         bus.addListener(ArmorContent::creativeTabs);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(RuneArmorProtection.class);
     }
     private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(CreativeModeTabs.COMBAT)) {

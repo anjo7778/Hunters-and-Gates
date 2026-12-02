@@ -7,7 +7,7 @@ class ForgeworksArmorTests(unittest.TestCase):
         catalog,contract=load_contract()
         stages={r["recipe"]:r for r in contract["recipes"]}
         routes={r["output"]:r for r in contract["routes"]}
-        gear=[i for i in catalog["items"] if i["kind"]=="armor"]
+        gear=[i for i in catalog["items"] if i["kind"]=="armor" and not i.get("discovery_only") and not i.get("manufacturing",{}).get("upper_rank_crystal_armor")]
         self.assertEqual(len(gear),16)
         blanks=set();linings=set()
         for item in gear:

@@ -20,9 +20,9 @@ import static com.huntersandgates.equipment.UpperOreFaceSurvey.*;
 /** Exact loaded native normal-room template survey. Does not ship or modify donor structures. */
 public final class NativeUpperRoomTemplates {
     private static final Map<String,Set<String>> NORMAL=Map.of(
-        "slrdungeons:demon_kingdoms_deep",Set.of("warren","vault","arena","bend","hall"),
-        "slrdungeons:kamishs_ember",Set.of("bend","vault","gallery","hall","arena"),
-        "slrdungeons:the_absolute_being",Set.of("gallery","causeway","bend","warren","hall"));
+        "slrdungeons:demon_kingdoms_deep",Set.of("warren","vault","arena","bend","hall","gallery","causeway"),
+        "slrdungeons:kamishs_ember",Set.of("bend","vault","gallery","hall","arena","warren","causeway"),
+        "slrdungeons:the_absolute_being",Set.of("gallery","causeway","bend","warren","hall","vault","arena"));
     private static final Map<String,String> PREFIX=Map.of(
         "slrdungeons:demon_kingdoms_deep","demon_kingdom",
         "slrdungeons:kamishs_ember","primordial_dragon_tomb",
@@ -43,7 +43,14 @@ public final class NativeUpperRoomTemplates {
         var prefix=PREFIX.get(dungeon.toString());var rooms=NORMAL.get(dungeon.toString());
         if(prefix==null||rooms==null||!structure.getPath().startsWith(prefix+"_"))return Optional.empty();
         var suffix=structure.getPath().substring(prefix.length()+1);
-        return rooms.contains(suffix)?Optional.of(ResourceLocation.fromNamespaceAndPath("slrdungeons",dungeon.getPath()+"_"+suffix)):Optional.empty();
+        if(!rooms.contains(suffix))return Optional.empty();
+        // These are candidate names, not placement permission. Additional
+        // normal templates seen in other native layout seeds must resolve
+        // to the exact loaded pilot definition and retain its real NORMAL role.
+        var id=ResourceLocation.fromNamespaceAndPath("slrdungeons",dungeon.getPath()+"_"+suffix);
+        var definition=DungeonDataManager.snapshot().room(id).orElse(null);
+        return definition!=null&&definition.structure().equals(structure)&&definition.role().name().equalsIgnoreCase("normal")
+            ?Optional.of(id):Optional.empty();
     }
     public static Kind classify(BlockState state){
         var id=BuiltInRegistries.BLOCK.getKey(state.getBlock());

@@ -732,3 +732,33 @@ are unchanged.
 
 New exact-source native and rendered verification remains necessary.
 The older independent city gates and compatibility remain mandatory.
+
+## Revision 17 checkpoint — exact individual reinforcement selection
+
+The owner-only live operations view now exposes a bounded list of up to
+12 real available native NPC reinforcement candidates in registered
+guilds with lawful crossing and a loaded safe destination, only while
+the observed incident is active, under strength and below the native
+coalition cap. The projection is read-only and does not register a
+country, force a chunk, reserve or assign a Hunter. The picker retains
+the exact UUID across refreshed pages and has no automatic substitute
+when the selected Hunter disappears or becomes unavailable. The server
+validates the current eligible projection before accepting the command;
+the original native callback rechecks readiness, membership, policy,
+required power and capacity, appending at most the selected identity.
+If that identity was independently assigned by the original native
+chooser during consumption, its actual roster membership satisfies the
+selected request. Automatic native responses are still independent.
+No fabricated reward, profile, or historical assignment is created.
+Protocol 9 includes the bounded candidate projection; existing automatic
+dispatch requests retain their original value format.
+
+Add pure queue/projection regression tests and a regional native test
+for the exact selected lawful Hunter, stronger closed-border rejection
+and no substitution. No active-team recall is implemented: the pinned
+native mid-response release and recovery contract must be inspected
+and verified before modifying an existing roster or clearing a native
+profile. Cancellation still stops only unconsumed requests. Preserve
+native clearance, injuries, historical participation, and settlement.
+The separate Revision 16 CI run remains active; this checkpoint is not
+a replacement of its candidate and requires its own verification.

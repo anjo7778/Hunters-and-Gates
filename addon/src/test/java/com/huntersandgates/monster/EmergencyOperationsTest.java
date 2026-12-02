@@ -35,6 +35,30 @@ final class EmergencyOperationsTest {
         assertTrue(timeout.request(incident,0));assertFalse(timeout.cancel(incident,1200));
         assertEquals(EXPIRED,timeout.view(incident,1201).status());assertFalse(timeout.view(incident,1201).active());
     }
+    @Test void targetedRequestsNeverRetargetOrSelectAlreadyAssignedHunters(){
+        var q=new EmergencyDispatchQueue();var incident=UUID.randomUUID();var active=UUID.randomUUID();
+        var selected=UUID.randomUUID();var other=UUID.randomUUID();var guild=UUID.randomUUID();
+        q.observe(incident,0,false,List.of(active),guild);
+        assertEquals(guild,q.primaryGuild(incident,0));assertFalse(q.request(incident,0,active));
+        assertTrue(q.request(incident,0,selected));assertEquals(selected,q.requestedHunter(incident,0));
+        q.observe(incident,5,false,List.of(active,other),guild);
+        assertEquals(selected,q.requestedHunter(incident,5));assertFalse(q.request(incident,5,other));
+        assertTrue(q.cancel(incident,6));assertNull(q.requestedHunter(incident,6));
+        assertFalse(q.request(incident,606,other));
+        assertTrue(q.request(incident,606,selected));assertEquals(selected,q.requestedHunter(incident,606));
+        q.observe(incident,1000,false,List.of(active,selected),guild);
+        assertTrue(q.complete(incident,1000,1));assertNull(q.requestedHunter(incident,1000));
+        assertEquals(DISPATCHED,q.view(incident,1000).status());
+    }
+    @Test void candidateProjectionIsBoundedAndCannotAuthorizeAQueuedCommand(){
+        var candidate=new IncidentOperationsView.Candidate(UUID.randomUUID(),"Actual Hunter","A");
+        var choices=new ArrayList<>(List.of(candidate));
+        var view=new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),IncidentOperationsView.Dispatch.READY,true,0,choices);
+        choices.clear();assertEquals(List.of(candidate),view.candidates());
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),IncidentOperationsView.Dispatch.QUEUED,false,0,List.of(candidate)));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),IncidentOperationsView.Dispatch.READY,true,0,List.of(candidate,candidate)));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView.Candidate(UUID.randomUUID(),"Bad\nname","A"));
+    }
     @Test void staleAndOverCapacityResponseObservationsFailClosed(){
         var q=new EmergencyDispatchQueue();var ids=new ArrayList<UUID>();
         for(int i=0;i<EmergencyDispatchQueue.MAX_INCIDENTS;i++){

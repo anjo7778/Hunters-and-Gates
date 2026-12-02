@@ -31,11 +31,14 @@ public final class IncidentOperationsService {
             return unavailable(request.page(),revision,day,"denied","Live response telemetry and dispatch require the integrated world owner.");
         var saved=MonsterSocietyServer.existingData(server);
         if(saved==null)return unavailable(Page.ASSOCIATION,revision,day,"unavailable","Incident ledger unavailable.");
-        UUID id;int focus;
+        UUID id,selected=null;int focus;
         try{
             if(!request.target().startsWith("outbreak-"))throw new IllegalArgumentException();
             id=UUID.fromString(request.target().substring(9));
-            focus=Integer.parseInt(request.value());
+            var parts=request.value().split("\\|",-1);
+            if(parts.length<1||parts.length>2||parts.length==2&&!request.verb().equals("incident_dispatch"))throw new IllegalArgumentException();
+            focus=Integer.parseInt(parts[0]);
+            if(parts.length==2){selected=UUID.fromString(parts[1]);if(!selected.toString().equalsIgnoreCase(parts[1]))throw new IllegalArgumentException();}
         }catch(IllegalArgumentException invalid){
             return unavailable(Page.ASSOCIATION,revision,day,"invalid","Unknown incident or map focus.");
         }
@@ -55,9 +58,11 @@ public final class IncidentOperationsService {
                 }else{
                     status="denied";message="No unconsumed request remains. This action cannot recall Hunters already assigned.";
                 }
-            }else if(!active||!NativeMonsterGateBridge.requestReinforcement(server,id)){
-                status="denied";message="No current native response can accept another reinforcement request, or a request is pending or cooling down.";
-            }else{status="applied";message="Reinforcement requested. The native response will check eligible Hunters, legal crossings, strength and capacity.";}
+            }else if(!active||!NativeMonsterGateBridge.requestReinforcement(server,id,selected)){
+                status="denied";message=selected==null?"No current native response can accept another reinforcement request, or a request is pending or cooling down.":
+                        "The selected Hunter is no longer eligible, or the response is unavailable. No substitute has been requested.";
+            }else{status="applied";message=selected==null?"Reinforcement requested. The native response will check eligible Hunters, legal crossings, strength and capacity.":
+                    "The selected Hunter has been requested. Eligibility will be checked again by the native response; no substitute will be assigned by this command.";}
         }else if(!request.verb().equals("incident_live"))
             return unavailable(Page.ASSOCIATION,revision,day,"invalid","Unknown operations request.");
         var response=NativeMonsterGateBridge.responseView(server,id);
@@ -66,12 +71,14 @@ public final class IncidentOperationsService {
         int focusZ=focus==0?incident.anchor().z():Math.clamp(witness.get(focus-1).z()*256+128,-30_000_000,30_000_000);
         int cx=Math.floorDiv(focusX,STEP)*STEP+8,cz=Math.floorDiv(focusZ,STEP)*STEP+8;
         Set<MonsterSocietyState.Region> known=new HashSet<>(ledger.knownTerritories(id));known.add(incident.anchor().region());
+        boolean mayRequest=active&&response.canRequest()&&viewer.isAlive()&&!viewer.isRemoved();
+        var choices=mayRequest?NativeMonsterGateBridge.reinforcementChoices(server,incident):List.<Candidate>of();
         var live=new IncidentOperationsView(level.getGameTime(),cx,cz,focus,witness.size()+1,
                 response.active()&&active?response.roster().size():-1,
                 sampleTerrain(level,cx,cz,known),response.active()&&active?
                 loadedResponders(level,HunterSocietySavedData.get(level),id,response.roster()):List.of(),
                 active?Dispatch.valueOf(response.status().name()):Dispatch.UNAVAILABLE,
-                active&&response.canRequest()&&viewer.isAlive()&&!viewer.isRemoved(),active?response.added():0);
+                mayRequest,active?response.added():0,choices);
         return new Snapshot(Page.ASSOCIATION,0,1,revision,day,true,true,status,message,
                 List.of(new Row(request.target(),"Live incident operations",List.of(),List.of(),live)));
     }

@@ -45,9 +45,10 @@ public final class SocietyClient {
             throw new IllegalArgumentException("Unknown operations request");
         bindReplies();
         long id=REQUESTS.incrementAndGet();
+        String value=screen.requestValue(verb);
         screen.waiting(id,verb);
         PacketDistributor.sendToServer(new SocietyNetwork.Request(id,screen.revision(),Page.ASSOCIATION,0,
-                verb,screen.target(),Integer.toString(screen.focus())));
+                verb,screen.target(),value));
     }
     @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) { SocietyNetwork.setClientReceiver(null); }
 }

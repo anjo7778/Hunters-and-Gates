@@ -277,6 +277,42 @@ public final class NativeSocietyMonsterGateGameTests {
             helper.succeed();
         });
     }
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void requestedIndividualHunterUsesExactNativeIdentity(GameTestHelper helper){
+        traceFailures(helper);
+        withRegionalTerrain(helper,()->{
+            try(var f=new Fixture(helper,true)){
+                var countries=CountryServer.data(f.server).state();int origin=countries.countryAt(f.origin.getX(),f.origin.getZ());
+                helper.assertTrue(origin>=0&&countries.config().countryCount()>=3,"Three native regional policies are available");
+                int aid=(origin+1)%countries.config().countryCount(),closed=(origin+2)%countries.config().countryCount();
+                f.configureAid(origin,aid,closed);f.floor();
+                var local=f.team(origin,7,100);var lawful=f.team(aid,4,10_000);var forbidden=f.team(closed,7,100_000);
+                UUID id=UUID.randomUUID();var mob=f.mob();tag(mob,id,7,f.origin);
+                var ledger=f.saved.state().disasters();ledger.witness(id,f.level.getGameTime()/24_000L);
+                var nativeIncident=incident(id,f.origin,7,f.level.getGameTime());var view=(NativeMonsterIncident)nativeIncident;
+                NativeMonsterGateBridge.beginResponse(f.server,view);NativeMonsterGateBridge.endResponse();
+                var choices=NativeMonsterGateBridge.reinforcementChoices(f.server,ledger.incident(id).orElseThrow());
+                var selected=lawful.getFirst().hunterId;
+                helper.assertTrue(choices.stream().anyMatch(c->c.id().equals(selected))
+                        &&choices.stream().noneMatch(c->forbidden.stream().anyMatch(p->p.hunterId.equals(c.id()))),
+                        "The picker contains available lawful identities, never a closed-border Hunter");
+                helper.assertTrue(!NativeMonsterGateBridge.requestReinforcement(f.server,id,forbidden.getFirst().hunterId)
+                        &&NativeMonsterGateBridge.requestReinforcement(f.server,id,selected),
+                        "An exact lawful selection queues; a forbidden identity cannot");
+                invoke("ensureResponse",new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,nativeIncident.getClass(),long.class},
+                        f.server,f.society,nativeIncident,f.level.getGameTime());
+                var receipt=NativeMonsterGateBridge.responseView(f.server,id);
+                helper.assertTrue(receipt.status()==com.huntersandgates.monster.EmergencyDispatchQueue.Status.DISPATCHED&&receipt.added()==1
+                        &&view.hg$monsterResponders().contains(selected)
+                        &&lawful.stream().filter(p->!p.hunterId.equals(selected)).noneMatch(p->view.hg$monsterResponders().contains(p.hunterId))
+                        &&forbidden.stream().noneMatch(p->view.hg$monsterResponders().contains(p.hunterId)),
+                        "The confirmed individual request appends exactly the selected lawful native identity, without substitutions");
+                helper.assertTrue(f.hunters.stream().allMatch(p->p.wins==0&&p.raids==0),"Assignment grants no fabricated outcome");
+            }
+            helper.succeed();
+        });
+    }
+
     private static void nativeSsResponseAfterLoaded(GameTestHelper helper) {
         try (var f = new Fixture(helper,true)) {
             var countries = CountryServer.data(f.server).state(); int origin = countries.countryAt(f.origin.getX(),f.origin.getZ());

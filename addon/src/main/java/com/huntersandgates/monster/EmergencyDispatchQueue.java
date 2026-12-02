@@ -17,6 +17,7 @@ public final class EmergencyDispatchQueue {
     private static final class Entry {
         long observed,requested=-1,completed=-1;
         boolean resolved;
+        UUID primaryGuild, selectedHunter;
         int added;
         Status status=Status.READY;
         List<UUID> roster=List.of();
@@ -29,6 +30,9 @@ public final class EmergencyDispatchQueue {
         }
     }
     public void observe(UUID id,long now,boolean resolved,List<UUID> roster){
+        observe(id,now,resolved,roster,null);
+    }
+    public void observe(UUID id,long now,boolean resolved,List<UUID> roster,UUID primaryGuild){
         Objects.requireNonNull(id);Objects.requireNonNull(roster);
         if(now<0)throw new IllegalArgumentException("Invalid response clock");
         var entry=entries.get(id);
@@ -38,7 +42,7 @@ public final class EmergencyDispatchQueue {
             entry=new Entry();entries.put(id,entry);
         }
         if(now<entry.observed)return;
-        expire(entry,now);entry.observed=now;entry.resolved=resolved;
+        expire(entry,now);entry.observed=now;entry.resolved=resolved;entry.primaryGuild=primaryGuild;
         entry.roster=resolved?List.of():roster.stream().filter(Objects::nonNull).distinct().sorted().limit(MAX_ROSTER).toList();
         if(resolved){entry.status=Status.UNAVAILABLE;entry.added=0;}
         else if(entry.status==Status.UNAVAILABLE)entry.status=Status.READY;
@@ -56,10 +60,15 @@ public final class EmergencyDispatchQueue {
                 &&(e.completed<0||now>=e.completed&&now-e.completed>=COOLDOWN_TICKS);
         return new View(true,canRequest,e.status,e.added,e.roster);
     }
-    public boolean request(UUID id,long now){
-        if(!view(id,now).canRequest())return false;
-        var e=entries.get(id);e.requested=now;e.status=Status.QUEUED;e.added=0;return true;
+    public UUID primaryGuild(UUID id,long now){var e=entries.get(id);return fresh(e,now)?e.primaryGuild:null;}
+    public boolean request(UUID id,long now){return request(id,now,null);}
+    public boolean request(UUID id,long now,UUID selectedHunter){
+        var current=view(id,now);
+        if(!current.canRequest()||selectedHunter!=null&&current.roster().contains(selectedHunter))return false;
+        var e=entries.get(id);e.requested=now;e.status=Status.QUEUED;e.added=0;e.selectedHunter=selectedHunter;return true;
     }
+    /** The exact optional selection, never a fallback to another identity. */
+    public UUID requestedHunter(UUID id,long now){return pending(id,now)?entries.get(id).selectedHunter:null;}
     /** Cancel only a still-queued request; never recall a native roster or undo a completed assignment. */
     public boolean cancel(UUID id,long now){
         var e=entries.get(id);if(e==null)return false;

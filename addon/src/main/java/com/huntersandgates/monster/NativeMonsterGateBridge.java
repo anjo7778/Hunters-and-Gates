@@ -195,7 +195,7 @@ public final class NativeMonsterGateBridge {
     }
     public static void observeDispatch(MinecraftServer server,NativeMonsterIncident incident){
         dispatches(server).observe(incident.hg$monsterId(),server.overworld().getGameTime(),
-                incident.hg$monsterResolved(),incident.hg$monsterResponders());
+                incident.hg$monsterResolved(),incident.hg$monsterResponders(),incident.hg$monsterGuild());
     }
     /** Server-internal observation of the real native roster, never the historical deployment census. */
     public static EmergencyDispatchQueue.View responseView(MinecraftServer server,UUID id){
@@ -203,13 +203,75 @@ public final class NativeMonsterGateBridge {
     }
     /** Called only by the authenticated owner action (or native integration fixtures). */
     public static boolean requestReinforcement(MinecraftServer server,UUID id){
+        return requestReinforcement(server,id,null);
+    }
+    public static boolean requestReinforcement(MinecraftServer server,UUID id,UUID selected){
         if(server==null||id==null||!server.isSameThread())return false;
         var saved=MonsterSocietyServer.existingData(server);
         if(saved==null)return false;
         var ledger=saved.state().disasters();var incident=ledger.incident(id).orElse(null);
         return incident!=null&&incident.detected()&&!incident.nativeResolved()
                 &&incident.rank()>=1&&incident.rank()<=9&&!ledger.canResolve(saved.state(),id)
-                &&dispatches(server).request(id,server.overworld().getGameTime());
+                &&(selected==null||reinforcementChoices(server,incident).stream().anyMatch(c->c.id().equals(selected)))
+                &&dispatches(server).request(id,server.overworld().getGameTime(),selected);
+    }
+    /** Owner-only projection of a bounded, read-only subset of real available NPCs.
+     * No country enrollment, anchors, assignments or other mutations occur here. */
+    public static List<com.huntersandgates.society.network.IncidentOperationsView.Candidate> reinforcementChoices(
+            MinecraftServer server,MonsterDisasters.Incident incident){
+        if(server==null||incident==null||!server.isSameThread()||!incident.detected()||incident.nativeResolved())return List.of();
+        var saved=MonsterSocietyServer.existingData(server);
+        if(saved==null||saved.state().disasters().canResolve(saved.state(),incident.id())||incident.rank()<1||incident.rank()>9)return List.of();
+        long now=server.overworld().getGameTime();var queue=dispatches(server);var response=queue.view(incident.id(),now);
+        if(!response.canRequest()||response.roster().size()>=COALITION_LIMIT)return List.of();
+        var data=HunterSocietySavedData.get(server.overworld());
+        if(rosterPower(data,response.roster())>=HunterProgressionRules.gateTeamPower(incident.rank()))return List.of();
+        var anchor=incident.anchor();
+        var destination=responseOrigin(server.overworld(),new BlockPos(anchor.x(),anchor.y(),anchor.z()),incident.id());
+        if(!policyAvailable(server,destination))return List.of();
+        var landing=safeAnchor(server.overworld(),destination,response.roster().size());
+        if(landing==null)return List.of();
+        var countries=CountryServer.data(server).state();
+        int target=countries.countryAt(destination.getX(),destination.getZ()),land=countries.countryAt(landing.getX(),landing.getZ());
+        if(target<0||land<0)return List.of();
+        UUID primary=queue.primaryGuild(incident.id(),now);
+        var candidates=new ArrayList<SocietyHunterProfile>();
+        int examined=0,guildsExamined=0;
+        for(var guild:GuildSavedData.get(server.overworld()).allGuilds()){
+            if(examined>=256||guildsExamined++>=256)break;
+            if(guild==null||guild.id.equals(primary))continue;
+            var source=countries.guildCountry(guild.id);
+            if(source==null||!countries.allowsCrossing(source,target,true)||!countries.allowsCrossing(source,land,true))continue;
+            var gp=data.getProfile(guild.id);if(gp!=null&&gp.recoveryDaysRemaining>0)continue;
+            for(var member:guild.hunters){
+                if(examined++>=256)break;
+                var profile=member==null?null:data.getHunterProfile(member.id);
+                if(profile!=null&&guild.id.equals(profile.slrGuildId)&&profile.isAvailable()
+                        &&profile.status!=HunterLifeStatus.DEAD&&profile.status!=HunterLifeStatus.RETIRED
+                        &&!response.roster().contains(profile.hunterId)&&!candidates.contains(profile))candidates.add(profile);
+            }
+        }
+        candidates.sort(Comparator.comparingLong((SocietyHunterProfile p)->p.power).reversed().thenComparing(p->p.hunterId));
+        return candidates.stream().limit(com.huntersandgates.society.network.IncidentOperationsView.MAX_CANDIDATES)
+                .map(p->new com.huntersandgates.society.network.IncidentOperationsView.Candidate(
+                        p.hunterId,displayField(p.name,80,"Hunter"),displayField(p.rank,16,"Unknown"))).toList();
+    }
+    private static String displayField(String value,int max,String fallback){
+        if(value==null)return fallback;
+        String text=value.codePoints().filter(ch->!Character.isISOControl(ch)&&ch!=0xa7)
+                .collect(StringBuilder::new,StringBuilder::appendCodePoint,StringBuilder::append).toString().strip();
+        if(text.isBlank())return fallback;
+        if(text.length()<=max)return text;
+        int end=max;if(Character.isHighSurrogate(text.charAt(end-1)))end--;
+        return text.substring(0,end);
+    }
+    private static long rosterPower(HunterSocietySavedData data,List<UUID> roster){
+        long total=0;
+        for(UUID id:roster){
+            var profile=data.getHunterProfile(id);
+            if(profile!=null&&profile.status!=HunterLifeStatus.DEAD)total=plus(total,Math.max(1L,profile.power));
+        }
+        return total;
     }
     /** Cancel a request before its native callback consumes it. Never touch an existing native roster. */
     public static boolean cancelReinforcement(MinecraftServer server,UUID id){
@@ -301,18 +363,17 @@ public final class NativeMonsterGateBridge {
         if (previous != null && now >= previous && now - previous < 200) return;
         retry.put(incident.hg$monsterId(), now);
         int before=incident.hg$monsterResponders().size();
-        reinforceEligible(server,data,incident);
-        if(requested)dispatch.complete(id,now,Math.max(0,incident.hg$monsterResponders().size()-before));
+        UUID selected=requested?dispatch.requestedHunter(id,now):null;
+        // A selected Hunter may have joined during the original native chooser.
+        // Otherwise only that identity may be appended by this command.
+        if(selected==null||!incident.hg$monsterResponders().contains(selected))reinforceEligible(server,data,incident,selected);
+        if(requested)dispatch.complete(id,now,selected==null?Math.max(0,incident.hg$monsterResponders().size()-before):
+                incident.hg$monsterResponders().contains(selected)?1:0);
         observeDispatch(server,incident);
     }
-    private static void reinforceEligible(MinecraftServer server,HunterSocietySavedData data,NativeMonsterIncident incident){
+    private static void reinforceEligible(MinecraftServer server,HunterSocietySavedData data,NativeMonsterIncident incident,UUID selected){
         long required = HunterProgressionRules.gateTeamPower(incident.hg$monsterRank());
-        long existing = 0;
-        for (UUID id : incident.hg$monsterResponders()) {
-            var profile = data.getHunterProfile(id);
-            if (profile != null && profile.status != HunterLifeStatus.DEAD)
-                existing = plus(existing, Math.max(1L, profile.power));
-        }
+        long existing = rosterPower(data,incident.hg$monsterResponders());
         if (existing >= required || incident.hg$monsterResponders().size() >= COALITION_LIMIT) return;
         var candidates = new ArrayList<SocietyHunterProfile>();
         var guilds = GuildSavedData.get(server.overworld());
@@ -327,6 +388,7 @@ public final class NativeMonsterGateBridge {
                 var profile = member == null ? null : data.getHunterProfile(member.id);
                 if (profile != null && profile.slrGuildId != null && profile.slrGuildId.equals(guild.id)
                         && profile.isAvailable() && !incident.hg$monsterResponders().contains(profile.hunterId)
+                        && (selected==null||selected.equals(profile.hunterId))
                         && !candidates.contains(profile)) candidates.add(profile);
             }
         }

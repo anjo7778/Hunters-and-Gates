@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("8");
+        var registrar = event.registrar("9");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -193,7 +193,10 @@ public final class SocietyNetwork {
         int tracked=bounded(b.readVarInt(),0,IncidentOperationsView.MAX_RESPONDERS);
         var responders=new ArrayList<IncidentOperationsView.Responder>(tracked);
         for(int i=0;i<tracked;i++)responders.add(new IncidentOperationsView.Responder(b.readInt(),b.readInt()));
-        return new IncidentOperationsView(tick,x,z,focus,focusCount,roster,terrain,responders,status,mayRequest,added);
+        int choices=bounded(b.readVarInt(),0,IncidentOperationsView.MAX_CANDIDATES);
+        var candidates=new ArrayList<IncidentOperationsView.Candidate>(choices);
+        for(int i=0;i<choices;i++)candidates.add(new IncidentOperationsView.Candidate(b.readUUID(),b.readUtf(80),b.readUtf(16)));
+        return new IncidentOperationsView(tick,x,z,focus,focusCount,roster,terrain,responders,status,mayRequest,added,candidates);
     }
     private static void writeOperations(RegistryFriendlyByteBuf b,IncidentOperationsView v){
         b.writeVarLong(v.sampledTick());b.writeInt(v.centerX());b.writeInt(v.centerZ());b.writeVarInt(v.focus());b.writeVarInt(v.focusCount());b.writeInt(v.activeRoster());
@@ -202,6 +205,8 @@ public final class SocietyNetwork {
         for(var sample:v.terrain()){b.writeVarInt(sample.index());b.writeInt(sample.height());b.writeByte(sample.surface().ordinal());}
         b.writeVarInt(v.responders().size());
         for(var responder:v.responders()){b.writeInt(responder.x());b.writeInt(responder.z());}
+        b.writeVarInt(v.candidates().size());
+        for(var candidate:v.candidates()){b.writeUUID(candidate.id());b.writeUtf(candidate.name(),80);b.writeUtf(candidate.rank(),16);}
     }
     private static Bracket readBracket(RegistryFriendlyByteBuf b){
         var status=BracketStatus.values()[bounded(b.readUnsignedByte(),0,BracketStatus.values().length-1)];

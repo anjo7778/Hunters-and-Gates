@@ -22,7 +22,8 @@ public final class IncidentOperationsScreen extends Screen {
     private final int breachX,breachZ;
     private IncidentOperationsView view;
     private long revision,requestId=-1,requestedAt,lastReceived,lastPoll,confirmStarted;
-    private boolean dispatching,confirming,details,ready,stale;
+    private boolean dispatching,confirming,details,ready,stale,selecting;
+    private java.util.UUID selectedHunter;
     private int focus,page,x,y,w,h;
     private String message="Waiting for the first server observation.",actionMessage="";
     private ReadingLayout reading;
@@ -35,6 +36,28 @@ public final class IncidentOperationsScreen extends Screen {
     String target(){return target;}
     long revision(){return revision;}
     int focus(){return focus;}
+    String requestValue(String verb){
+        if(verb.equals("incident_dispatch")&&selecting){
+            if(selectedCandidate()==null)throw new IllegalStateException("No eligible selected Hunter");
+            return focus+"|"+selectedHunter;
+        }
+        return Integer.toString(focus);
+    }
+    private Candidate selectedCandidate(){
+        if(view==null||selectedHunter==null)return null;
+        return view.candidates().stream().filter(c->c.id().equals(selectedHunter)).findFirst().orElse(null);
+    }
+    private int candidateIndex(){return selectedCandidate()==null?-1:view.candidates().indexOf(selectedCandidate());}
+    private boolean canSubmit(){return dispatchAvailable()&&(!selecting||selectedCandidate()!=null);}
+    private void chooseCandidate(int index){
+        if(view==null||pending()||confirming||index<0||index>=view.candidates().size())return;
+        selectedHunter=view.candidates().get(index).id();rebuildWidgets();
+    }
+    private void pickHunter(){
+        selecting=true;details=false;confirming=false;selectedHunter=null;
+        if(view!=null&&!view.candidates().isEmpty())selectedHunter=view.candidates().getFirst().id();
+        rebuildWidgets();
+    }
     public boolean displays(String id){return target.equals(id);}
     public boolean received(){return fresh();}
     public int sampleCount(){return view==null?0:view.terrain().size();}
@@ -73,7 +96,7 @@ public final class IncidentOperationsScreen extends Screen {
     }
     private void request(String verb){
         if(!ready||pending()||minecraft==null||minecraft.player==null||minecraft.level==null)return;
-        if(verb.equals("incident_dispatch")&&!dispatchAvailable()||verb.equals("incident_cancel")&&!cancelAvailable())return;
+        if(verb.equals("incident_dispatch")&&!canSubmit()||verb.equals("incident_cancel")&&!cancelAvailable())return;
         SocietyClient.requestOperations(this,verb);
     }
     private void focus(int next){
@@ -94,7 +117,7 @@ public final class IncidentOperationsScreen extends Screen {
         if(!pending()&&!confirming&&ready&&now-lastPoll>=POLL_NS)request("incident_live");
     }
     private void reviewDispatch(){
-        if(pending()||!dispatchAvailable())return;
+        if(pending()||!canSubmit())return;
         if(confirming){request("incident_dispatch");return;}
         confirming=true;confirmStarted=System.nanoTime();rebuildWidgets();
     }
@@ -107,8 +130,14 @@ public final class IncidentOperationsScreen extends Screen {
             return;
         }
         int third=(w-24)/3,half=(w-24)/2;
-        button("Previous area","Prev area",x+8,y+36,third,()->focus(focus-1),!pending()&&view!=null&&focus>0,false);
-        button("Next area","Next area",x+12+third,y+36,third,()->focus(focus+1),!pending()&&view!=null&&focus+1<view.focusCount(),false);
+        if(selecting){
+            int index=candidateIndex();
+            button("Previous Hunter","Prev",x+8,y+36,third,()->chooseCandidate(index-1),!pending()&&!confirming&&index>0,false);
+            button("Next Hunter","Next",x+12+third,y+36,third,()->chooseCandidate(index+1),!pending()&&!confirming&&view!=null&&index+1<view.candidates().size(),false);
+        }else{
+            button("Previous area","Prev area",x+8,y+36,third,()->focus(focus-1),!pending()&&!confirming&&view!=null&&focus>0,false);
+            button("Next area","Next area",x+12+third,y+36,third,()->focus(focus+1),!pending()&&!confirming&&view!=null&&focus+1<view.focusCount(),false);
+        }
         button("Refresh","Refresh",x+w-third-8,y+36,third,()->{confirming=false;request("incident_live");},!pending(),false);
         boolean queued=view!=null&&view.status()==Dispatch.QUEUED;
         if(queued){
@@ -116,13 +145,16 @@ public final class IncidentOperationsScreen extends Screen {
                     ()->request("incident_cancel"),!pending()&&cancelAvailable(),false);
             cancel.setTooltip(Tooltip.create(Component.literal("Cancel an unconsumed request only. Existing Hunter assignments will not be recalled.")));
         }else{
-            String label=confirming?"Confirm request":"Request reinforcement";
-            var dispatch=button(label,confirming?"Confirm":"Reinforce",x+8,y+h-47,half,this::reviewDispatch,
-                    !pending()&&dispatchAvailable(),confirming);
+            String label=confirming?"Confirm request":selecting?"Request selected Hunter":"Request reinforcement";
+            var dispatch=button(label,confirming?"Confirm":selecting?"Request Hunter":"Reinforce",x+8,y+h-47,half,this::reviewDispatch,
+                    !pending()&&canSubmit(),confirming);
             dispatch.setTooltip(Tooltip.create(Component.literal("Request eligible additional native Hunters. No Hunter is created, no border policy is bypassed, and no assignment is guaranteed.")));
             if(confirming)button("Cancel request","Cancel",x+16+half,y+h-47,half,()->{confirming=false;rebuildWidgets();},true,false);
         }
-        if(details){
+        if(selecting){
+            button("Map","Map",x+8,y+h-26,half,()->{selecting=false;confirming=false;rebuildWidgets();},!pending(),false);
+            button("Back","Back",x+16+half,y+h-26,half,this::onClose,true,false);
+        }else if(details){
             var lines=new ArrayList<FormattedCharSequence>();
             append(lines,"Current incident operations · "+(fresh()?"recent observation":"unavailable or last received sample"));
             append(lines,dispatchText());
@@ -154,8 +186,9 @@ public final class IncidentOperationsScreen extends Screen {
             button("Map","Map",x+16+2*fourth,y+h-26,fourth,()->{details=false;page=0;rebuildWidgets();},true,false);
             button("Back","Back",x+20+3*fourth,y+h-26,fourth,this::onClose,true,false);
         }else{
-            button("Details","Details",x+8,y+h-26,half,()->{details=true;page=0;rebuildWidgets();},true,false);
-            button("Back","Back",x+16+half,y+h-26,half,this::onClose,true,false);
+            button("Details","Details",x+8,y+h-26,third,()->{details=true;page=0;rebuildWidgets();},!confirming,false);
+            button("Select Hunter","Hunter",x+12+third,y+h-26,third,this::pickHunter,!pending()&&!confirming,false);
+            button("Back","Back",x+w-third-8,y+h-26,third,this::onClose,true,false);
         }
     }
     private void append(List<FormattedCharSequence> lines,String s){lines.addAll(font.split(Component.literal(s),w-20));}
@@ -167,7 +200,7 @@ public final class IncidentOperationsScreen extends Screen {
     }
     private String dispatchText(){
         if(dispatching)return "Submitting emergency command";
-        if(confirming)return "Confirm a lawful native reinforcement request";
+        if(confirming)return selecting?"Confirm the exact selected native Hunter":"Confirm a lawful native reinforcement request";
         if(view==null||!fresh())return "Dispatch unavailable until a current response is received";
         return switch(view.status()){
             case UNAVAILABLE->"No active native response available";
@@ -196,7 +229,15 @@ public final class IncidentOperationsScreen extends Screen {
         CivicTheme.heading(g,font,pending()?"Synchronizing native response":fresh()?"Recent server observation":"Awaiting current server observation",
                 x+8,y+21,w-16,1f,CivicTheme.TEXT);
         if(!ready){CivicTheme.line(g,font,"Increase window size or lower GUI scale.",x+8,y+48,w-16,CivicTheme.MUTED);return;}
-        if(details){
+        if(selecting){
+            var candidate=selectedCandidate();int n=view==null?0:view.candidates().size();
+            String title=candidate==null?"No current selection":candidate.name()+" · Rank "+candidate.rank();
+            CivicTheme.line(g,font,"Eligible reinforcement candidates · "+n,x+10,y+61,w-20,CivicTheme.BLUE);
+            CivicTheme.heading(g,font,title,x+10,y+80,w-20,1f,CivicTheme.TEXT);
+            String note=candidate==null?"No current eligible selection. Refresh or use Next Hunter to choose from the available roster.":
+                    "Candidate "+(candidateIndex()+1)+" of "+n+". Requests are rechecked by the native response. No other Hunter will substitute for this selection.";
+            CivicTheme.wrap(g,font,note,x+10,y+100,w-20,Math.max(1,(h-155)/11),CivicTheme.MUTED);
+        }else if(details){
             for(int i=reading.first;i<reading.end;i++)g.drawString(font,text.get(i),x+10,y+reading.y(i),CivicTheme.TEXT,false);
         }else if(view==null){
             CivicTheme.wrap(g,font,message,x+10,y+64,w-20,Math.max(1,(h-126)/11),CivicTheme.MUTED);

@@ -897,6 +897,13 @@ public final class RenderedClientSmoke {
         action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.AUCTIONS);
+        action("market renders the exact escrow item type and condition", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString())).findFirst().orElseThrow();
+            check(row.card() instanceof SocietyView.ItemPreview preview
+                    &&preview.itemId().equals("minecraft:diamond_sword")&&preview.count()==1&&preview.damage()==87&&preview.maxDamage()>87,
+                    "The actual auction icon and durability were not received");
+        });
         screenCapture("society_market");
         societyPage(SocietyView.Page.SERVICES);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
@@ -907,8 +914,20 @@ public final class RenderedClientSmoke {
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_quote");
-        action("open dedicated insurance contract review", () -> clickWidget("Accept service"));
+        action("verify server-issued quote card", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            check(row.card() instanceof SocietyView.QuotePreview quote&&quote.gold()==350&&quote.days()==7&&quote.subject()==null&&quote.offhand()==null,
+                    "Insurance must have its exact cost and duration, without unrelated held items");
+        });
+        action("open dedicated insurance contract review", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            clickSocietyRowAction(row.id(),"Accept service");
+        });
         serverAction("contract review still leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
+        screenCapture("society_contract_review");
+        action("cancel review without submitting",()->clickWidget("Cancel"));
+        action("reopen exact insurance quote",()->clickWidget("Accept service"));
+        serverAction("cancelled and reopened review still leaves gold untouched",NativeSocietyServicesClientProbe::quoteReviewed);
         action("accept displayed insurance fee through client widget", () -> clickWidget("Confirm action"));
         societyApplied("insurance purchase");
         serverAction("accepted service pays exactly one native premium", NativeSocietyServicesClientProbe::insurancePaid);
@@ -1041,6 +1060,7 @@ public final class RenderedClientSmoke {
         societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
     }
     private void clickSocietyRowAction(String id, String label) {
+        var origin=societyScreen();
         var list=societyList();
         GuiEventListener entry=(GuiEventListener)((List<?>)list.children()).get(societyRowIndex(id));
         var widget=widgets(List.of(entry)).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow();
@@ -1050,7 +1070,9 @@ public final class RenderedClientSmoke {
                         +".."+widget.getRight()+","+widget.getBottom()+" list="+list.getX()+","+list.getY()
                         +".."+list.getRight()+","+list.getBottom());
         clickWidget(widget,label);
-        check(societyScreen().pending(),"Visible Society action did not initiate a server request: "+label);
+        if(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review)
+            check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
+        else check(mc.screen==origin&&origin.pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
     private void settingsPlan() {
@@ -2019,7 +2041,7 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2214,6 +2236,10 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                    } else if (mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review) {
+                        capture.put("screen","huntersgates_society_review");
+                        capture.put("action",review.getTitle().getString());
+                        capture.put("gui_width",review.width);capture.put("gui_height",review.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

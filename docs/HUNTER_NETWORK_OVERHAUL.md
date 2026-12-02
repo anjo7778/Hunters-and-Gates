@@ -133,3 +133,62 @@ visibility, cross-page rejection, bounded Unicode case normalization and
 191,754 page/viewport combinations (1,725,786 navigation bounds checks).
 This is not a NeoForge build, a native transaction test, or rendered evidence.
 The new JUnit and native/client test source is included for CI verification.
+
+## Revision 3 — authoritative commerce previews and review workflow
+
+The first candidate's build-and-test and four city jobs passed in
+[46937735611](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46937735611).
+The rendered client loaded the three custom font sets and captured the
+Society overview, Hunters, Academies and Association before stopping at
+"open dedicated arena form". The rendered helper assumed every visible
+action immediately submitted a request; it erroneously called societyScreen()
+after a modal replaced that screen. Retain the native widget and transaction
+checks and verify that a review instead opens for the exact parent, record
+and action without a pending request. The subsequent confirm still must
+receive a real applied reply and pass the existing server assertion.
+The old run did not complete; no complete visual acceptance is claimed.
+The second revision has no reported CI run at this check.
+
+The Market now receives a typed read-only preview of the actual visible
+auction or the customer's own collectable warehouse lot. Decode at most
+the twenty already authorized/paginated records and recheck live ownership
+or auction status. Transfer only a bounded registry ID, count, damage and
+maximum damage, never the native serialized stack, arbitrary components,
+inventory NBT, private owner UUID or an item entitlement. Render a default
+local stack as a type icon, and show the actual recorded count and remaining
+durability separately. Invalid or unrecognized types fall back to the
+ordinary record art. The exact escrowed stack remains in the server's native
+commerce ledger; this is not a complete component/enchantment/rarity or
+3D-model preview, nor an independent market.
+
+Work orders now carry completed/required days for a conserved progress bar.
+Specialist cards carry the actual public profession, while the existing
+authenticated action buttons still indicate offered capabilities. Service
+quotes carry the server-issued fee and days, and relevant held input and
+off-hand snapshots for repair, enchant and brewing; crafting quotes carry a
+recipe result preview. Insurance and non-item services do not disclose
+unrelated held items. A held/off-hand preview describes what was present
+when quoted, not a promise to consume that full count. Existing quote text,
+inventory revalidation, current pricing, exact material checks, expiry,
+escrow, revision and ownership rules still determine the actual outcome.
+No new provider, quote, recipe or native inventory authority is created.
+
+The action review uses these values and the native item-type icon, with
+paged details. Canceling the review submits no request. Tests now include a
+real rendered contract-review capture, cancel/reopen before charging, and
+actual diamond-sword type/count/wear from escrow. The capture recognizer
+accepts the real action screen, while existing capture checks remain.
+Native tests check bounded card wire round trips, impossible condition,
+exact quote terms and warehouse visibility. The row codec is version 2:
+a matching client and server addon are required, with unchanged existing
+page ordinals and request IDs. No saved-world schema changes.
+
+Local OpenJDK 21 compiled SocietyView.java (exact tested blob
+2ea2b245645914c78c744eec94073510366f191f); the standalone harness passed
+537 assertions for item condition, work ranges, quote constraints, invalid
+values and immutable row replacement. The full changed native integration,
+network and client sources still require exact-pack CI. This is not a
+complete UI.6/UI.7 acceptance or an installed pack release. Dedicated Hunter
+dossiers, tournament brackets, geographic incident command center, advanced
+academy and specialist workflows, actual service ingredient/output details,
+and the other documented UI stages remain open.

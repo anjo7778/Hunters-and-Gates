@@ -23,7 +23,8 @@ public final class SocietyNetwork {
     public static void setClientReceiver(Consumer<Reply> receiver) { clientReceiver = receiver == null ? ignored -> {} : receiver; }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+        // Row presentation fields are a wire change. Require matching client/server protocol.
+        var registrar = event.registrar("2");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -81,7 +82,7 @@ public final class SocietyNetwork {
                     for (int j = 0; j < lineCount; j++) lines.add(b.readUtf(256));
                     int actionCount = bounded(b.readVarInt(), 0, 4); var actions = new ArrayList<Action>(actionCount);
                     for (int j = 0; j < actionCount; j++) actions.add(new Action(b.readUtf(40), b.readUtf(40), b.readUtf(256)));
-                    rows.add(new Row(id, title, lines, actions));
+                    rows.add(new Row(id, title, lines, actions, readCard(b)));
                 }
                 return new Reply(request, new Snapshot(page, offset, total, revision, cycle, healthy, edit, status, message, rows));
             }
@@ -97,10 +98,46 @@ public final class SocietyNetwork {
                     for (Action action : row.actions()) {
                         b.writeUtf(action.verb(), 40); b.writeUtf(action.label(), 40); b.writeUtf(action.valueHint(), 256);
                     }
+                    writeCard(b,row.card());
                 }
             }
         };
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    private static Card readCard(RegistryFriendlyByteBuf b) {
+        try {
+            return switch (b.readUnsignedByte()) {
+                case 0 -> new Plain();
+                case 1 -> readItem(b);
+                case 2 -> new WorkProgress(b.readVarInt(),b.readVarInt());
+                case 3 -> new QuotePreview(b.readVarLong(),b.readVarInt(),readOptionalItem(b),readOptionalItem(b),b.readBoolean());
+                case 4 -> new Provider(b.readUtf(128));
+                default -> throw new DecoderException("Unknown society card");
+            };
+        } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
+    }
+    private static void writeCard(RegistryFriendlyByteBuf b,Card card){
+        switch(card){
+            case Plain plain -> b.writeByte(0);
+            case ItemPreview item -> {b.writeByte(1);writeItem(b,item);}
+            case WorkProgress work -> {b.writeByte(2);b.writeVarInt(work.completed());b.writeVarInt(work.required());}
+            case QuotePreview quote -> {
+                b.writeByte(3);b.writeVarLong(quote.gold());b.writeVarInt(quote.days());
+                writeOptionalItem(b,quote.subject());writeOptionalItem(b,quote.offhand());b.writeBoolean(quote.recipeOutput());
+            }
+            case Provider provider -> {b.writeByte(4);b.writeUtf(provider.profession(),128);}
+        }
+    }
+    private static ItemPreview readItem(RegistryFriendlyByteBuf b){
+        return new ItemPreview(b.readUtf(192),b.readVarInt(),b.readVarInt(),b.readVarInt());
+    }
+    private static void writeItem(RegistryFriendlyByteBuf b,ItemPreview item){
+        b.writeUtf(item.itemId(),192);b.writeVarInt(item.count());b.writeVarInt(item.damage());b.writeVarInt(item.maxDamage());
+    }
+    private static ItemPreview readOptionalItem(RegistryFriendlyByteBuf b){return b.readBoolean()?readItem(b):null;}
+    private static void writeOptionalItem(RegistryFriendlyByteBuf b,ItemPreview item){
+        b.writeBoolean(item!=null);if(item!=null)writeItem(b,item);
     }
 
     private static long nonnegative(long value) { if (value < 0) throw new DecoderException("Negative society value"); return value; }

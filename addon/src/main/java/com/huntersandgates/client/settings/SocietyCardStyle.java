@@ -32,6 +32,9 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
         return row.actions().stream().anyMatch(a->java.util.Arrays.asList(verbs).contains(a.verb()));
     }
     private static String serviceCategory(Row row){
+        if(row.card() instanceof com.huntersandgates.society.network.SocietyView.Provider provider)
+            return provider.profession().replace('_',' ').toUpperCase(java.util.Locale.ROOT);
+        if(row.card() instanceof com.huntersandgates.society.network.SocietyView.WorkProgress)return "WORK ORDER";
         if(row.id().equals("insurance"))return "INSURANCE";
         if(has(row,"repair","commission"))return "BLACKSMITHING";
         if(has(row,"enchant"))return "ENCHANTING";

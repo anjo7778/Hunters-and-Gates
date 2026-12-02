@@ -143,6 +143,33 @@ public final class SocietyWireGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void boundedCommerceCardTypesRoundTrip(GameTestHelper helper) {
+        var sword=new ItemPreview("minecraft:diamond_sword",1,87,1561);
+        var book=new ItemPreview("minecraft:enchanted_book",1,0,0);
+        var cards=List.<Card>of(new Plain(),sword,new WorkProgress(2,3),
+                new QuotePreview(350,7,null,null,false),new QuotePreview(120,1,sword,book,false),
+                new QuotePreview(210,3,sword,null,true),new Provider("BLACKSMITH"));
+        var rows=new ArrayList<Row>();
+        for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
+        var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));
+        var b=buffer(helper);
+        try {
+            SocietyNetwork.Reply.CODEC.encode(b,reply);
+            helper.assertTrue(reply.equals(SocietyNetwork.Reply.CODEC.decode(b))&&b.readableBytes()==0,"All presentation variants round-trip without actual item NBT");
+        } finally {b.release();}
+        var malformed=buffer(helper);
+        try {
+            malformed.writeVarLong(1);malformed.writeByte(Page.MARKET.ordinal());
+            malformed.writeVarInt(0);malformed.writeVarInt(1);malformed.writeVarLong(0);malformed.writeVarLong(0);
+            malformed.writeBoolean(true);malformed.writeBoolean(false);malformed.writeUtf("loaded");malformed.writeUtf("");
+            malformed.writeVarInt(1);malformed.writeUtf("row");malformed.writeUtf("Item");malformed.writeVarInt(0);malformed.writeVarInt(0);
+            malformed.writeByte(1);malformed.writeUtf("minecraft:diamond_sword");malformed.writeVarInt(1);malformed.writeVarInt(100);malformed.writeVarInt(10);
+            rejects(helper,()->SocietyNetwork.Reply.CODEC.decode(malformed),"Impossible durability is rejected before client rendering");
+        } finally {malformed.release();}
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void malformedSocietyChoicesFailBeforeServerMutation(GameTestHelper helper) {
         var page = buffer(helper);
         try {

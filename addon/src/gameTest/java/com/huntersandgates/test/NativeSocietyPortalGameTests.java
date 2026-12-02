@@ -101,9 +101,20 @@ public final class NativeSocietyPortalGameTests {
             var opened = SocietyPortal.handle(buyer.player, new SocietyNetwork.Request(1, 0, Page.MARKET, 0, "auction_open", "", "1000"));
             helper.assertTrue(opened.status().equals("applied"), "The original item enters native escrow");
             var lot = state.commerce().lots().getFirst();
+            var market=opened.rows().stream().filter(row->row.id().equals(lot.id.toString())).findFirst().orElseThrow();
+            helper.assertTrue(market.card() instanceof ItemPreview preview&&preview.itemId().equals("minecraft:diamond_sword")
+                    &&preview.damage()==71&&preview.count()==1&&preview.maxDamage()==original.getMaxDamage(),
+                    "Public auction preview reflects the exact escrowed type, count and wear");
             var cancelled = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "auction_cancel", lot.id.toString()));
             helper.assertTrue(cancelled.status().equals("applied") && lot.status == CommerceState.LotStatus.STORED,
                     "Cancelled auction retains one collectable item");
+            try(var stranger=TestHunters.unawakened(helper)){
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.previewLot(stranger.player,state.commerce(),lot.id)==null,
+                        "Private stored lot is not an item preview entitlement");
+                var privateMarket=SocietyPortal.handle(stranger.player,request(0,Page.MARKET,"read",""));
+                helper.assertTrue(privateMarket.rows().stream().noneMatch(row->row.id().equals(lot.id.toString())),
+                        "Private warehouse items are absent from other customers' public records");
+            }
             buyer.player.setHealth(0);
             var denied = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "lot_claim", lot.id.toString()));
             helper.assertTrue(denied.status().equals("denied") && lot.status == CommerceState.LotStatus.STORED
@@ -136,6 +147,9 @@ public final class NativeSocietyPortalGameTests {
                     "A section from another page is rejected without changing the current selection");
             var quoted = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "insurance", "insurance"));
             var offer = quoted.rows().stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7
+                            &&preview.subject()==null&&preview.offhand()==null,
+                    "Quote projection exposes only real insurance terms, not the customer's inventory");
             helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 gold") && buyer.state().golds == 1000,
                     "Reviewing a real service exposes the exact price without spending gold");
             var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders","no matching records"));

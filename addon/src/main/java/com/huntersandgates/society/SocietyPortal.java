@@ -34,7 +34,7 @@ public final class SocietyPortal {
     private SocietyPortal() {}
     private record Outcome(boolean ok, String message) {}
     private record Offer(UUID id, String verb, UUID specialist, ResourceLocation recipe, long fee, int days,
-                         long expires, String detail, ItemStack held, ItemStack material, List<ItemStack> inventory) {}
+                         long expires, String detail, ItemStack held, ItemStack material, List<ItemStack> inventory, QuotePreview preview) {}
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private static final Map<ServerPlayer, Integer> STANDINGS = new WeakHashMap<>();
     private static final Map<ServerPlayer, Map<Page, SocietyDirectory.Selection>> FILTERS = new WeakHashMap<>();
@@ -80,6 +80,13 @@ public final class SocietyPortal {
                 &&all.stream().anyMatch(row->row.actions().stream().anyMatch(a->a.verb().equals("accept_offer")));
         int offset = newQuote?0:Math.min(Math.max(0, request.offset()), Math.max(0, (all.size() - 1) / SocietyView.PAGE_SIZE * SocietyView.PAGE_SIZE));
         List<Row> page = all.subList(offset, Math.min(all.size(), offset + SocietyView.PAGE_SIZE));
+        if(request.page()==Page.MARKET)page=page.stream().map(record->{
+            if(!(record.card() instanceof Plain))return record;
+            try{
+                var preview=CommerceService.previewLot(viewer,services.commerce(),UUID.fromString(record.id()));
+                return preview==null?record:record.withCard(preview);
+            }catch(IllegalArgumentException invalid){return record;}
+        }).toList();
         return new Snapshot(request.page(), offset, all.size(), revision(viewer, services), Math.max(0, nativeData.getSimulationCycle()),
                 true, CountryServer.canEdit(viewer), status, safe(message, 512), page);
     }
@@ -244,13 +251,17 @@ public final class SocietyPortal {
         ResourceLocation recipe = verb.equals("commission") ? recipe(viewer, value) : null;
         var quoted = quote(viewer, state, verb, specialist, recipe);
         if (!quoted.available()) return new Outcome(false, quoted.message());
-        String subject = List.of("repair", "enchant", "brew").contains(verb) ? viewer.getMainHandItem().getHoverName().getString()
-                : verb.equals("commission") ? viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value()
-                    .getResultItem(viewer.registryAccess()).getHoverName().getString() : display(verb);
+        boolean heldService=List.of("repair","enchant","brew").contains(verb);
+        boolean recipeOutput=verb.equals("commission");
+        ItemStack subjectStack=heldService?viewer.getMainHandItem():recipeOutput
+                ?viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value().getResultItem(viewer.registryAccess()):ItemStack.EMPTY;
+        String subject=subjectStack.isEmpty()?display(verb):subjectStack.getHoverName().getString();
+        var preview=new QuotePreview(quoted.fee(),quoted.days(),CommerceService.previewItem(subjectStack),
+                heldService?CommerceService.previewItem(viewer.getOffhandItem()):null,recipeOutput);
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
                 viewer.getMainHandItem().copy(), viewer.getOffhandItem().copy(),
-                viewer.getInventory().items.stream().map(ItemStack::copy).toList()));
+                viewer.getInventory().items.stream().map(ItemStack::copy).toList(),preview));
         return new Outcome(true, "Review the " + quoted.fee() + " gold offer below. Payment starts only when you accept.");
     }
     private static Outcome acceptOffer(ServerPlayer viewer, SocietyServicesState state, UUID id) {
@@ -477,7 +488,7 @@ public final class SocietyPortal {
                 List.of(offered.detail(), offered.days() + " society days · materials, if required, are additional",
                         "This quote expires after one minute of active world time."),
                 List.of(action("accept_offer", "Accept service", "Pay the quoted amount and begin this service."),
-                        action("decline_offer", "Dismiss offer", "Close this quote without payment."))));
+                        action("decline_offer", "Dismiss offer", "Close this quote without payment."))).withCard(offered.preview()));
         return result;
     }
 
@@ -508,7 +519,8 @@ public final class SocietyPortal {
             for (var order : commerce.orders()) result.add(row(order.id().toString(), order.title(),
                     List.of(display(order.status()) + " · " + order.completedWork() + "/" + order.requiredWork() + " working days"),
                     order.mayClaim() ? List.of(action("order_claim", "Collect order", "Collect the finished work or returned materials."))
-                    : order.status().equals("WORKING") ? List.of(action("order_cancel", "Cancel commission", "Stop uncompleted work and return its remaining escrow.")) : List.of()));
+                    : order.status().equals("WORKING") ? List.of(action("order_cancel", "Cancel commission", "Stop uncompleted work and return its remaining escrow.")) : List.of())
+                    .withCard(new WorkProgress(order.completedWork(),order.requiredWork())));
             result.section(Section.CONTRACTS);
             for (var contract : commerce.contractRows()) result.add(row(contract.id().toString(), "Your " + display(contract.title()) + " contract",
                     List.of(display(contract.status()) + " · through society day " + contract.endsCycle(),
@@ -526,8 +538,10 @@ public final class SocietyPortal {
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
-                result.add(row(specialist.id().toString(), specialist.name(), List.of(specialist.profession(),
-                        "Services use native gold, real materials and available working time."), actions));
+                String profession=safe(specialist.profession(),128);
+                var record=row(specialist.id().toString(),specialist.name(),List.of(profession,
+                        "Services use native gold, real materials and available working time."),actions);
+                result.add(profession.isBlank()?record:record.withCard(new Provider(profession)));
             }
             if (result.isEmpty()) result.add(row("services", "Specialist services", List.of("Available specialists appear here as their careers develop."), List.of()));
         }

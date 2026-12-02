@@ -118,7 +118,7 @@ public final class SocietyScreen extends Screen {
         filter.setTooltip(Tooltip.create(Component.literal("Search this page by name or public record. Clear the search field to show all records.")));
         filter.active=!pending&&snapshot!=null&&snapshot.healthy();
         if(page==Page.MARKET){
-            var auction=addRenderableWidget(CivicTheme.button(Component.literal("Auction held item"),ignored->openAction(new Action("auction_open","Auction held item","The item in your main hand goes into escrow when the server accepts this auction."),"","Your held item",List.of()))
+            var auction=addRenderableWidget(CivicTheme.button(Component.literal("Auction held item"),ignored->openAction(new Action("auction_open","Auction held item","The item in your main hand goes into escrow when the server accepts this auction."),"","Your held item",List.of(),new Plain()))
                     .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(3).build());
             auction.setTooltip(Tooltip.create(Component.literal("Open the auction form and enter a starting price.")));
             auction.active=!pending&&snapshot!=null&&snapshot.healthy();
@@ -141,11 +141,11 @@ public final class SocietyScreen extends Screen {
         if (!requested) { requested = true; browse(); }
     }
 
-    private void openAction(Action action,String target,String title,List<String> details) {
+    private void openAction(Action action,String target,String title,List<String> details,Card card) {
         if(pending||snapshot==null||!snapshot.healthy()||minecraft==null)return;
         var form=SocietyActionForm.of(action.verb());
         if(form.kind()==SocietyActionForm.Kind.DIRECT) SocietyClient.request(this,action.verb(),target,"");
-        else minecraft.setScreen(new SocietyActionScreen(this,action,target,title,details,form));
+        else minecraft.setScreen(new SocietyActionScreen(this,action,target,title,details,form,card));
     }
     void submitAction(Action action,String target,String value) {
         if(!pending&&snapshot!=null&&snapshot.healthy()) SocietyClient.request(this,action.verb(),target,value);
@@ -234,7 +234,9 @@ public final class SocietyScreen extends Screen {
         var titleLines=font.split(Component.literal(card.title()),w-14);
         for(var line:titleLines){if(yy+12>=layout.bottom)return;g.drawString(font,line,x+7,yy,CivicTheme.TEXT,false);yy+=11;}
         yy+=4;
-        for(String value:row.lines()){
+        var inspectorLines=new ArrayList<>(row.lines());
+        inspectorLines.addAll(SocietyCardPresentation.lines(row.card()));
+        for(String value:inspectorLines){
             for(var line:font.split(Component.literal(value),w-14)){
                 if(yy+12>=layout.bottom)return;g.drawString(font,line,x+7,yy,CivicTheme.MUTED,false);yy+=11;
             }
@@ -296,9 +298,11 @@ public final class SocietyScreen extends Screen {
                 if(i==0&&card.emphasizeFirstLine())emphasized=lines.size();
             }
             emphasizedLines=emphasized;
+            for(String detail:SocietyCardPresentation.lines(row.card()))
+                wrapped.addAll(font.split(Component.literal(detail),textWidth));
             description = List.copyOf(wrapped);
             for (Action action : row.actions()) {
-                Button button = CivicTheme.button(Component.literal(action.label()), ignored -> openAction(action,row.id(),row.title(),row.lines()))
+                Button button = CivicTheme.button(Component.literal(action.label()), ignored -> openAction(action,row.id(),row.title(),row.lines(),row.card()))
                         .bounds(0, 0, 104, ACTION_HEIGHT).build();
                 if (!action.valueHint().isBlank()) button.setTooltip(Tooltip.create(Component.literal(action.valueHint())));
                 button.active = !pending && snapshot!=null && snapshot.healthy(); actions.add(button);
@@ -306,14 +310,15 @@ public final class SocietyScreen extends Screen {
         }
         int requiredHeight(){
             int buttonRows=(actions.size()+actionColumns-1)/actionColumns;
-            return DESCRIPTION_TOP+Math.max(1,description.size())*(font.lineHeight+1)+buttonRows*(ACTION_HEIGHT+4)+12;
+            return DESCRIPTION_TOP+Math.max(1,description.size())*(font.lineHeight+1)+buttonRows*(ACTION_HEIGHT+4)+12+(row.card() instanceof WorkProgress?10:0);
         }
         @Override public void render(GuiGraphics graphics, int index, int y, int x, int rowWidth, int rowHeight,
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
             CivicTheme.panel(graphics,x,y,rowWidth,rowHeight,hovered);
             if(hovered)inspected=row;
             graphics.fill(x+1,y+1,x+3,y+rowHeight-1,card.accent());
-            CivicTheme.icon(graphics,card.icon(),x+7,y+5,18);
+            if(!SocietyCardPresentation.icon(graphics,row.card(),x+8,y+6))
+                CivicTheme.icon(graphics,card.icon(),x+7,y+5,18);
             CivicTheme.line(graphics,font,card.category(),x+30,y+4,rowWidth-38,card.accent());
             var rankFont=CivicTypography.rank();
             int rankWidth=card.rank().isEmpty()?0:Math.min(rowWidth/3,rankFont.width(card.rank())+12);
@@ -345,6 +350,8 @@ public final class SocietyScreen extends Screen {
                 graphics.drawString(font,description.get(i),x+7,lineY,i<emphasizedLines?CivicTheme.TEXT:CivicTheme.MUTED,false);
                 lineY+=font.lineHeight+1;
             }
+            if(row.card() instanceof WorkProgress work)
+                SocietyCardPresentation.progress(graphics,work,x+7,lineY+2,rowWidth-14);
         }
         @Override public List<? extends GuiEventListener> children() { return actions; }
         @Override public List<? extends NarratableEntry> narratables() { return actions; }

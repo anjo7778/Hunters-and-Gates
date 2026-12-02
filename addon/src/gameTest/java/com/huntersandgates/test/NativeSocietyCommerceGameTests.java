@@ -1249,6 +1249,99 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=150)
+    @SuppressWarnings("unchecked")
+    public static void npcArrowBatchConsumesRealStockAndRespectsOwnedReserve(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var buyer=f.hunter("Arrow workshop ranger",10_000_000,"Ranger");
+                buyer.mainWeaponId="minecraft:bow";buyer.weaponLoadoutAssigned=true;
+                var smith=f.hunter("Arrow workshop smith",50);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Native blacksmith");
+                smith.professionalReputation=0;
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                for(var p:List.of(buyer,smith))
+                    countries.enroll(p.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                f.state.autonomousWorkshops(true);
+                var ids=new ArrayList<UUID>();
+                for(var item:List.of(new ItemStack(Items.FLINT,3),new ItemStack(Items.STICK,3),
+                        new ItemStack(Items.FEATHER,3),new ItemStack(Items.ARROW,12))){
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,item);
+                    var sale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    helper.assertTrue(sale.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,sale.id(),20).ok(),
+                            "Actual ordinary supplies and arrows enter funded auction custody");
+                    ids.add(sale.id());
+                }
+                f.state.autonomousWorkshops(false);long day=f.cycle+1;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(ids.stream().map(f.state::lot).allMatch(l->l.status==CommerceState.LotStatus.STORED
+                                &&l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId)))&&buyer.marketGold==9_999_920,
+                        "Actual supplies and twelve owned arrows settle before the order");
+                f.state.autonomousWorkshops(true);
+                helper.assertTrue(!CommerceService.commissionNpcArrows(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
+                                ids.get(0),ids.get(0),ids.get(2),day).ok()&&buyer.marketGold==9_999_920,
+                        "A duplicated ingredient identity cannot debit the customer");
+                var actorField=CommerceState.class.getDeclaredField("pendingHunters");actorField.setAccessible(true);
+                var actors=(java.util.List<UUID>)actorField.get(f.state);
+                actors.clear();actors.add(buyer.hunterId);actors.add(smith.hunterId);
+                var decide=CommerceService.class.getDeclaredMethod("tryAutonomousArrows",MinecraftServer.class,
+                        HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class,
+                        com.huntersandgates.society.commerce.RegionalAuctionMarket.class);
+                decide.setAccessible(true);
+                helper.assertTrue((Boolean)decide.invoke(null,f.server,f.data,f.state,buyer,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day)),
+                        "A controlled native actor sample can book a four-arrow batch at twelve owned arrows");
+                var order=f.state.orders().stream().filter(o->o.customer.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                        &&o.status==CommerceState.OrderStatus.WORKING).findFirst().orElseThrow();
+                long funded=buyer.marketGold;
+                helper.assertTrue(order.npcArrows()!=null&&order.npcArrows().plan().all().size()==3
+                                &&funded==9_999_920-order.fee&&order.outputs.isEmpty()
+                                &&ids.subList(0,3).stream().map(f.state::lot).allMatch(l->l.status==CommerceState.LotStatus.IN_WORKSHOP),
+                        "The existing order reserves three exact owned lots and one native fee");
+                var saved=f.state.toTag();var restored=CommerceState.fromTag(saved);
+                helper.assertTrue(saved.equals(restored.toTag())&&restored.order(order.id).npcArrows().equals(order.npcArrows()),
+                        "The arrow batch reservation survives save decoding");
+                var corrupt=saved.copy();
+                for(Tag part:corrupt.getList("orders",Tag.TAG_COMPOUND)){
+                    var tag=(CompoundTag)part;if(tag.getUUID("id").equals(order.id))
+                        tag.getCompound("npc_arrows").remove("feather");
+                }
+                boolean rejected=false;
+                try{CommerceState.fromTag(corrupt);}catch(IllegalArgumentException expected){rejected=true;}
+                helper.assertTrue(rejected,"Missing saved arrow stock reservation is rejected");
+                f.state.autonomousWorkshops(false);
+                for(int work=1;work<=order.requiredWork;work++)
+                    for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                day+=order.requiredWork;
+                var arrows=f.state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                        &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
+                        &&ItemStack.parseOptional(f.server.registryAccess(),l.stack).is(Items.ARROW)).toList();
+                helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&arrows.size()==2
+                                &&arrows.stream().mapToInt(l->ItemStack.parseOptional(f.server.registryAccess(),l.stack).getCount()).sum()==16
+                                &&buyer.marketGold==funded&&smith.marketGold==50+order.fee&&smith.xp==0,
+                        "The native recipe produces exactly four additional owned arrows after paid work");
+                for(UUID id:ids.subList(0,3))
+                    helper.assertTrue(ItemStack.parseOptional(f.server.registryAccess(),f.state.lot(id).stack).getCount()==2,
+                            "Only one unit of each actual ingredient is consumed");
+                f.state.autonomousWorkshops(true);
+                helper.assertTrue(!CommerceService.commissionNpcArrows(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
+                                ids.get(0),ids.get(1),ids.get(2),day).ok()&&buyer.marketGold==funded,
+                        "A full sixteen-arrow owned reserve prevents another funded batch");
+                f.state.autonomousWorkshops(false);
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(smith.marketGold==50+order.fee&&arrows.stream().allMatch(l->f.state.lot(l.id)!=null),
+                        "Replayed work day does not duplicate payment or arrow output");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

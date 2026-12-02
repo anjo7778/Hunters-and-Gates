@@ -19,6 +19,7 @@ public final class ArtifactActivation {
     public enum Kind {
         GUARDIAN("necklace",ArtifactCooldowns.GUARDIAN_PENDANT,GuardianPendantItem.COOLDOWN_TICKS),
         REGENERATION("ring",ArtifactCooldowns.REGENERATION_RING,RegenerationRingItem.COOLDOWN_TICKS),
+        PHANTOM("back",ArtifactCooldowns.PHANTOM_CLOAK,PhantomCloakItem.COOLDOWN_TICKS),
         AEGIS("necklace","eternal_aegis",UniqueAegisService.COOLDOWN);
         private final String slot,key;
         private final int cooldown;
@@ -30,28 +31,36 @@ public final class ArtifactActivation {
             case GUARDIAN -> ArtifactContent.GUARDIAN_PENDANT.get();
             case REGENERATION -> ArtifactContent.REGENERATION_RING.get();
             case AEGIS -> ArtifactContent.ETERNAL_AEGIS.get();
+            case PHANTOM -> ArtifactContent.PHANTOM_CLOAK.get();
         };}
         public int remaining(ItemStack stack){
             if(stack==null||!stack.is(item())||stack.getCount()!=1)return 0;
             if(this==REGENERATION)return RegenerationRingItem.remaining(stack);
+            if(this==PHANTOM)return PhantomCloakItem.remaining(stack);
             if(this==AEGIS)return UniqueAegisService.hasToken(stack)?1:0;
             int damage=stack.getDamageValue();
             return damage>=0&&damage<GuardianPendantItem.CHARGES?GuardianPendantItem.CHARGES-damage:0;
         }
         private boolean available(Player player,ItemStack stack){
             if(remaining(stack)==0||!player.isAlive()||player.isSpectator())return false;
+            if(this==PHANTOM)return !player.hasEffect(MobEffects.INVISIBILITY)&&!player.isInvisible();
             if(this!=REGENERATION)return !player.hasEffect(MobEffects.ABSORPTION)&&player.getAbsorptionAmount()<=0F;
             return player.getHealth()<player.getMaxHealth()&&!player.hasEffect(MobEffects.REGENERATION);
         }
         private MobEffectInstance effect(){
-            return this==GUARDIAN?new MobEffectInstance(MobEffects.ABSORPTION,GuardianPendantItem.DURATION_TICKS,0)
-                :new MobEffectInstance(MobEffects.REGENERATION,RegenerationRingItem.DURATION_TICKS,RegenerationRingItem.AMPLIFIER);
+            return switch(this){
+                case GUARDIAN -> new MobEffectInstance(MobEffects.ABSORPTION,GuardianPendantItem.DURATION_TICKS,0);
+                case REGENERATION -> new MobEffectInstance(MobEffects.REGENERATION,RegenerationRingItem.DURATION_TICKS,RegenerationRingItem.AMPLIFIER);
+                case PHANTOM -> new MobEffectInstance(MobEffects.INVISIBILITY,PhantomCloakItem.DURATION_TICKS,0);
+                case AEGIS -> throw new IllegalStateException("Unique Aegis uses its own transaction");
+            };
         }
         private ItemStack spent(ItemStack stack){
             int left=remaining(stack)-1;
             if(left<=0)return ItemStack.EMPTY;
             var next=stack.copy();
             if(this==GUARDIAN)next.setDamageValue(GuardianPendantItem.CHARGES-left);
+            else if(this==PHANTOM)CustomData.update(DataComponents.CUSTOM_DATA,next,t->t.putInt(PhantomCloakItem.SPENT,PhantomCloakItem.CHARGES-left));
             else CustomData.update(DataComponents.CUSTOM_DATA,next,t->t.putInt(RegenerationRingItem.SPENT,RegenerationRingItem.CHARGES-left));
             return next;
         }

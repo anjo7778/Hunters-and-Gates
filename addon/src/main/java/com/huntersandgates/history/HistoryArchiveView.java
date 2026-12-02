@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /** Bounded public-only display contract; no source UUIDs, actor IDs or private text. */
 public final class HistoryArchiveView {
-    public static final int MAX_RECORDS = 8192, PAGE_SIZE = 8, MAX_LABEL = 80;
+    public static final int MAX_RECORDS = WorldChronicle.MAX_EVENTS, PAGE_SIZE = 8, MAX_LABEL = 80;
     public static final int MAX_PAGE = (MAX_RECORDS - 1) / PAGE_SIZE;
     public enum Group { HUNTERS, SOCIETY, DIPLOMACY, CRISES, CONTEXT }
     public enum Provenance { RECORDED, OBSERVED, BACKSTORY, UNVERIFIED }

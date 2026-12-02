@@ -12,7 +12,11 @@ Branch: `feature/phase2-combat-appearance`; branch version `0.5.0-phase2-dev.1` 
 - Native mapping inspection for Agony and Moonless in WoM-present GameTests, independent of optional-absence testing.
 - Disposable integrated client smoke fixtures (64 classic, 1024 slim, 8192 slim), armor and held items, native first-/third-person cameras, malformed replacement, real world disconnect/rejoin, original framebuffer PNGs, actual binding inventory and diagnostic frame intervals.
 
-These are new **test definitions**, not recorded passing results. The native mapping probe does not perform attacks. The framebuffer probe does not certify Epic Fight pose deformation, all weapon/armor layers, chest geometry, or camera feel. Test fixtures are original synthetic textures; no personal artwork is included in GitHub.
+Standalone source-identity checks: the exact committed SkinPngRules.java and LocalSkinFile.java blobs were copied, Git blob hashes matched, compiled using javac 21.0.12.1, and passed 24 independent checks (64–8192 headers, RGBA budget, GPU limit, invalid dimensions/magic, actual 64px PNG read, exact slim/classic persistence, atomic replacement, malformed data rejection). This was not a Minecraft or JUnit run.
+
+Initial CI at 96e0181: 249 Python tests executed; one asset-provenance error (`en_us.json` unrecorded), 248 others without reported error. Build/native/compatibility boot skipped on that failure. Added specific original localization provenance and notice without relaxing any other asset gate; rerun required.
+
+The native/client probes are **test definitions**, not recorded passing results. The native mapping probe does not perform attacks. The framebuffer probe does not certify Epic Fight pose deformation, all weapon/armor layers, chest geometry, or camera feel. Test fixtures are original synthetic textures; no personal artwork is included in GitHub.
 
 ## Dependencies
 

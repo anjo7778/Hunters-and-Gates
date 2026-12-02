@@ -707,7 +707,10 @@ public final class RenderedClientSmoke {
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
-        action("persist a slim appearance before actual disconnect", () -> Phase2AppearanceProbe.install(mc, output, 1024, true));
+        action("persist a slim appearance before actual disconnect", () -> {
+            Phase2AppearanceProbe.install(mc, output, 1024, true);
+            Phase2AppearanceProbe.beforeDisconnect();
+        });
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();

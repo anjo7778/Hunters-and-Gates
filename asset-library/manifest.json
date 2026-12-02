@@ -639,6 +639,19 @@
         "Aspect-preserving fit to 256x64 and indexed PNG compression"
       ],
       "purpose": "Higher-resolution shared decorative panorama, with no baked statistics or controls."
+    },
+    {
+      "id": "huntersgates/lang/en_us.json",
+      "source": "Hunters & Gates original appearance localization",
+      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original localization text; no donor assets.",
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "f0bc9b66650330d8e6ecf829fd5358d5701ea593b06a3b4c36d49c5b25e69017",
+      "modifications": [],
+      "purpose": "Configurable native appearance key label and category."
     }
   ]
 }

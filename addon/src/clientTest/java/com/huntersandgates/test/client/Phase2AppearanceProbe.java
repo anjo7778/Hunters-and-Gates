@@ -30,6 +30,7 @@ final class Phase2AppearanceProbe {
     private static long previousFrame, importNanos;
     private static int expected;
     private static boolean slim;
+    private static String beforeDisconnect;
 
     private Phase2AppearanceProbe() {}
 
@@ -97,13 +98,30 @@ final class Phase2AppearanceProbe {
     }
 
     private static void verify(Minecraft mc) {
-        if (!rejoined(mc)) throw new IllegalStateException("Native skin texture/model did not adopt imported selection");
+        if (!matches(mc)) throw new IllegalStateException("Native skin texture/model did not adopt imported selection");
     }
 
-    static boolean rejoined(Minecraft mc) {
+    private static boolean matches(Minecraft mc) {
         return mc.player != null && LocalAvatarSkins.size() == expected && LocalAvatarSkins.texture() != null
                 && LocalAvatarSkins.texture().equals(mc.player.getSkin().texture())
                 && mc.player.getSkin().model() == (slim ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE);
+    }
+
+    static void beforeDisconnect() {
+        if (LocalAvatarSkins.texture()==null) throw new IllegalStateException("Missing saved texture before disconnect");
+        beforeDisconnect=LocalAvatarSkins.texture().toString();
+        frames.clear();
+        previousFrame=0;
+    }
+
+    static boolean rejoined(Minecraft mc) {
+        if (!matches(mc) || beforeDisconnect==null || beforeDisconnect.equals(LocalAvatarSkins.texture().toString())) return false;
+        if (!report.containsKey("fresh_texture_after_rejoin")) {
+            report.put("fresh_texture_after_rejoin", true);
+            frames.clear();
+            previousFrame=0;
+        }
+        return true;
     }
 
     static void frame() {

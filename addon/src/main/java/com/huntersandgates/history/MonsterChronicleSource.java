@@ -26,6 +26,19 @@ public final class MonsterChronicleSource {
         return id(incident, Kind.MONSTER_INCIDENT_OBSERVED);
     }
 
+    /** An original, native-tracked escape is distinct from a transferred or projected monster. */
+    public static boolean trackedEscape(MonsterDisasters.Incident incident, UUID creature) {
+        return incident.detected() && incident.members().stream().anyMatch(m -> m.id().equals(creature) &&
+                m.status() == MonsterDisasters.MemberStatus.TRACKED);
+    }
+
+    /** Only an exact native loss receipt and dead member in the same civil episode are sufficient. */
+    public static boolean confirmedEscape(MonsterDisasters.Incident incident, UUID creature, int episode) {
+        return incident.detected() && incident.civilEpisode() == episode && incident.hasConfirmedLoss(creature) &&
+                incident.members().stream().anyMatch(m -> m.id().equals(creature) &&
+                        m.status() == MonsterDisasters.MemberStatus.DEAD);
+    }
+
     /** The owner’s public report, rather than its concealed ecology phase, determines the milestone. */
     private static Kind reportedMilestone(MonsterSocietyState state, MonsterDisasters.Incident incident) {
         var ledger = state.disasters();

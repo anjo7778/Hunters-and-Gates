@@ -377,7 +377,14 @@ final class NativeTwoSlotRecipeChecks {
         boolean forge=ModList.get().isLoaded("slrforge");
         var manager=helper.getLevel().getRecipeManager();
         var ctor=forge?Class.forName("net.slrforge.recipe.StationRecipeInput").getConstructor(List.class,ItemStack.class):null;
+        helper.assertTrue(com.huntersandgates.equipment.NativeStationWorkPlan.stages().size()==STAGES.size(),
+            "Exact reviewed production station inventory");
         for(var stage:STAGES){
+            var plannedStage=com.huntersandgates.equipment.NativeStationWorkPlan.requirements(ResourceLocation.parse(stage.recipe())).orElseThrow();
+            helper.assertTrue(plannedStage.output().equals(stage.output())&&plannedStage.inputs().equals(stage.inputs())
+                &&Objects.equals(plannedStage.pattern(),stage.pattern())&&plannedStage.tier()==stage.tier()
+                &&plannedStage.mana()==stage.mana()&&plannedStage.time()==stage.time(),
+                "Independent exact stage contract: "+stage.recipe());
             String path=ResourceLocation.parse(stage.recipe()).getPath();
             boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
             String output=ResourceLocation.parse(stage.output()).getPath();
@@ -399,7 +406,11 @@ final class NativeTwoSlotRecipeChecks {
                 helper.assertTrue(manager.byKey(ResourceLocation.parse(stage.output())).isPresent()!=forge,
                     "Exactly one final manufacturing route: "+stage.output());
             }
-            if(!forge)continue;
+            if(!forge){
+                helper.assertTrue(com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
+                    ResourceLocation.parse(stage.recipe()),List.of(),ItemStack.EMPTY).isEmpty(),"Missing native station fails closed");
+                continue;
+            }
             var recipe=(Recipe<RecipeInput>)holder.orElseThrow().value();
             helper.assertTrue(ResourceLocation.parse("slrforge:"+(shaping?"shaping":"assembly")).equals(BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType())),
                 "Actual native recipe type");
@@ -408,6 +419,28 @@ final class NativeTwoSlotRecipeChecks {
                 &&((Number)recipe.getClass().getMethod("time").invoke(recipe)).intValue()==stage.time(),"Exact native processing contract");
             var inputs=packed(helper,stage);
             var pattern=stage.pattern()==null?ItemStack.EMPTY:stack(helper,stage.pattern());
+            // Split the actual stock into separate one-unit lots, with an
+            // unrelated item and an extra unit that must not be consumed.
+            var stock=new ArrayList<ItemStack>();
+            stock.add(new ItemStack(Items.DIRT));
+            for(String item:stage.inputs())stock.add(stack(helper,item));
+            stock.add(stack(helper,stage.inputs().getFirst()));
+            var snapshots=stock.stream().map(ItemStack::copy).toList();
+            var work=com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
+                ResourceLocation.parse(stage.recipe()),stock,pattern).orElseThrow();
+            helper.assertTrue(work.inputs().size()==2&&ItemStack.matches(work.inputs().get(0),inputs.get(0))
+                &&ItemStack.matches(work.inputs().get(1),inputs.get(1))&&ItemStack.matches(work.pattern(),pattern)
+                &&work.debits().stream().mapToInt(d->d.count()).sum()==stage.inputs().size()
+                &&work.debits().stream().allMatch(d->d.stockIndex()>0&&d.stockIndex()<stock.size()-1&&d.count()==1),
+                "Production plan reserves exact paid input quantities and reusable pattern: "+stage.recipe());
+            for(int i=0;i<stock.size();i++)helper.assertTrue(ItemStack.matches(stock.get(i),snapshots.get(i)),
+                "Planning never debits stock");
+            var insufficient=new ArrayList<ItemStack>(stock.subList(0,stock.size()-1));insufficient.remove(1);
+            helper.assertTrue(com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
+                ResourceLocation.parse(stage.recipe()),insufficient,pattern).isEmpty(),"Production plan denies missing unit");
+            helper.assertTrue(com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
+                ResourceLocation.parse(stage.recipe()),stock,stage.pattern()==null?new ItemStack(Items.STICK):ItemStack.EMPTY).isEmpty(),
+                "Production plan denies wrong or missing native pattern");
             var input=(RecipeInput)ctor.newInstance(inputs,pattern);
             helper.assertTrue(recipe.matches(input,helper.getLevel()),"Native two physical stacks match: "+stage.recipe());
             // The donor selects the first matching recipe, not the most specific.

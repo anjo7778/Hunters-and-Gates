@@ -25,10 +25,10 @@ public final class SkillRunestoneGameTests{
     private static ItemStack stack(String id){return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));}
     @GameTest(template="empty",batch="equipment_techniques",timeoutTicks=180)
     public static void everyOrdinaryRunestoneHasNativeRecipeRegistryAndPaidLearning(GameTestHelper helper){
-        var all=SkillRunestoneContent.all();
-        helper.assertTrue(all.size()==100&&SkillRunestoneContent.Family.values().length==20,"Twenty ordinary techniques at five distinct grades");
+        var all=SkillRunestoneContent.ordinary();
+        helper.assertTrue(all.size()==100&&all.stream().map(SkillRunestoneContent.Definition::family).distinct().count()==20,"Twenty ordinary techniques at five distinct grades");
         var seen=new HashSet<String>();
-        for(var family:SkillRunestoneContent.Family.values()){
+        for(var family:all.stream().map(SkillRunestoneContent.Definition::family).distinct().toList()){
             try(var fixture=TestHunters.awakened(helper)){
                 var player=fixture.player;
                 var variants=all.stream().filter(d->d.family()==family).toList();
@@ -92,6 +92,36 @@ public final class SkillRunestoneGameTests{
             HunterAbilityRegistry.cast(player,b.name());
             helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SPEED)&&player.getEffect(MobEffects.MOVEMENT_SPEED).getDuration()==b.duration()
                 &&Math.abs(HunterMana.current(player)-(before-cost))<1e-6,"Advanced variant applies its actual duration and native cost");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="equipment_techniques",timeoutTicks=100)
+    public static void exceptionalSkillsRequirePaidPrerequisiteChainAndHaveNoRecipe(GameTestHelper helper){
+        var exceptional=SkillRunestoneContent.all().stream().filter(d->!d.ordinary()).toList();
+        helper.assertTrue(exceptional.size()==10,"Ten discovery-only exceptional technique variants");
+        for(var family:exceptional.stream().map(SkillRunestoneContent.Definition::family).distinct().toList()){
+            try(var fixture=TestHunters.awakened(helper)){
+                var player=fixture.player;
+                var variants=exceptional.stream().filter(d->d.family()==family).toList();
+                var omega=variants.getFirst();
+                var base=SkillRunestoneContent.find(omega.previous()).orElseThrow();
+                player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(omega)));
+                helper.assertTrue(!SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,omega)
+                    &&player.getMainHandItem().getCount()==1,"Missing ordinary prerequisite chain denies exceptional learning");
+                for(var d:SkillRunestoneContent.ordinary().stream().filter(d->d.family()==base.family()).toList()){
+                    player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(d)));
+                    helper.assertTrue(SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,d),"Actual paid native prerequisite chain");
+                }
+                for(var d:variants){
+                    helper.assertTrue(HunterAbilityRegistry.isContributed(d.name())&&helper.getLevel().getRecipeManager()
+                        .byKey(ResourceLocation.fromNamespaceAndPath("huntersgates",d.itemId())).isEmpty(),"Registered native technique without ordinary recipe");
+                    player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(SkillRunestoneContent.item(d)));
+                    helper.assertTrue(SkillRunestoneContent.learn(player,InteractionHand.MAIN_HAND,d)&&player.getMainHandItem().isEmpty()
+                        &&NativeHunterAccess.hasLearned(player,d.name())&&!NativeHunterAccess.isSystemPlayer(player),
+                        "Actual rune payment and native learned state without System grant");
+                }
+            }
         }
         helper.succeed();
     }

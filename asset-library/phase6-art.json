@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "20c5e52ca2b25bd8f025c3fd7d2283360b6086cc3ede954253622445b5b50a5a",
+      "sha256": "efce2e81d9a59576af2ed5ddaafa46e33558f0f19cf61d59981fa7b49fa1f696",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -3249,6 +3249,66 @@
       "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
       "provenance": "First-party item model referencing an existing Minecraft texture.",
       "purpose": "Exceptional equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_blink_omega.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_blink_god.json",
+      "sha256": "2888f63ce5f0c18bdea323b0dd87974b95b172bab23081b7a8b90a6bf4824ed6",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_sanctuary_omega.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_sanctuary_god.json",
+      "sha256": "25ae9ed60a0d913971769867c9e3ad4b81f83bcb7409e2c1c48ecdee019e71e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_cleansing_wave_omega.json",
+      "sha256": "293a80441ad612eb0bcc6468b42a8195bbbcfd71732f63dc501eeb762a8b485b",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_cleansing_wave_god.json",
+      "sha256": "293a80441ad612eb0bcc6468b42a8195bbbcfd71732f63dc501eeb762a8b485b",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_shield_pulse_omega.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_shield_pulse_god.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_stasis_field_omega.json",
+      "sha256": "539c81a6cebc82cd2c05f5fc494d1cc6a41c64076db66d6367902cc5158ad301",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skill_runestone_stasis_field_god.json",
+      "sha256": "539c81a6cebc82cd2c05f5fc494d1cc6a41c64076db66d6367902cc5158ad301",
+      "provenance": "First-party item model referencing an existing Minecraft texture.",
+      "purpose": "Exceptional skill-learning runestone model"
     }
   ]
 }

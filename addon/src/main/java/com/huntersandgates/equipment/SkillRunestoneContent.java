@@ -33,7 +33,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Learnable ordinary native techniques, independent from exclusive awakening families. */
 public final class SkillRunestoneContent {
     private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,HuntersGates.ID);
-    public enum Mode { SELF_STATUS, SELF_HEAL, ALLY_HEAL, PARTY_STATUS, AIMED_DAMAGE, AREA_DAMAGE, TARGET_STATUS, KNOCKBACK }
+    public enum Mode { SELF_STATUS, SELF_HEAL, ALLY_HEAL, PARTY_STATUS, AIMED_DAMAGE, AREA_DAMAGE, TARGET_STATUS, KNOCKBACK, BLINK, GROUP_HEAL, CLEANSE, AREA_STATUS }
     public enum Family {
         FLEET_STEP("fleet_step","Fleet Step",Mode.SELF_STATUS,"minecraft:sugar","Temporary native movement speed"),
         STEADY_HAND("steady_hand","Steady Hand",Mode.SELF_STATUS,"minecraft:clock","Temporary native mining haste"),
@@ -54,7 +54,12 @@ public final class SkillRunestoneContent {
         FORCE_PULSE("force_pulse","Force Pulse",Mode.AREA_DAMAGE,"minecraft:wind_charge","Deal bounded native damage to nearby visible hostiles"),
         WEAKENING_MARK("weakening_mark","Weakening Mark",Mode.TARGET_STATUS,"minecraft:fermented_spider_eye","Briefly weaken a visible hostile"),
         REVEALING_MARK("revealing_mark","Revealing Mark",Mode.TARGET_STATUS,"minecraft:glowstone_dust","Reveal one visible hostile with native glowing"),
-        REPULSE("repulse","Repulse",Mode.KNOCKBACK,"minecraft:piston","Push one visible hostile without adding direct damage");
+        REPULSE("repulse","Repulse",Mode.KNOCKBACK,"minecraft:piston","Push one visible hostile without adding direct damage"),
+        BLINK("blink","Blink",Mode.BLINK,"","Move through a checked loaded path to supported ground"),
+        SANCTUARY("sanctuary","Sanctuary",Mode.GROUP_HEAL,"","Heal a bounded group of nearby native allies"),
+        CLEANSING_WAVE("cleansing_wave","Cleansing Wave",Mode.CLEANSE,"","Remove at most one negative native effect per nearby ally"),
+        SHIELD_PULSE("shield_pulse","Shield Pulse",Mode.PARTY_STATUS,"","Apply finite native absorption to nearby allies without refreshing existing wards"),
+        STASIS_FIELD("stasis_field","Stasis Field",Mode.AREA_STATUS,"","Slow a bounded group of visible native hostiles");
         final String id,title,catalyst,detail;
         final Mode mode;
         Family(String id,String title,Mode mode,String catalyst,String detail){this.id=id;this.title=title;this.mode=mode;this.catalyst=catalyst;this.detail=detail;}
@@ -76,6 +81,8 @@ public final class SkillRunestoneContent {
             case PHALANX -> MobEffects.DAMAGE_RESISTANCE;
             case WEAKENING_MARK -> MobEffects.WEAKNESS;
             case REVEALING_MARK -> MobEffects.GLOWING;
+            case SHIELD_PULSE -> MobEffects.ABSORPTION;
+            case STASIS_FIELD -> MobEffects.MOVEMENT_SLOWDOWN;
             default -> null;
         };}
     }
@@ -83,6 +90,7 @@ public final class SkillRunestoneContent {
         String id,String itemId,String name,int duration,double amount,int amplifier,int cooldown,int targetLimit,String previous){
         public String familyKey(){return "technique_family_"+family.id();}
         public String catalyst(){return family.catalyst;}
+        public boolean ordinary(){return !grade.discoveryOnly();}
         public String detail(){return family.detail+"; grade "+grade+"; "+(previous==null?"requires awakening":"requires the preceding grade");}
     }
     private static final List<Definition> DEFINITIONS=List.of(
@@ -185,7 +193,17 @@ public final class SkillRunestoneContent {
         new Definition(Family.REPULSE,EquipmentPriceRules.Grade.B,"RARE",AbilityCost.LOW,"sololeveling:mana_crystal_b","technique_repulse_b","skill_runestone_repulse_b","HG Repulse B",0,0.37,0,140,1,"technique_repulse_c"),
         new Definition(Family.REPULSE,EquipmentPriceRules.Grade.A,"EPIC",AbilityCost.MEDIUM,"sololeveling:mana_crystal_a","technique_repulse_a","skill_runestone_repulse_a","HG Repulse A",0,0.49,0,160,1,"technique_repulse_b"),
         new Definition(Family.REPULSE,EquipmentPriceRules.Grade.S,"LEGENDARY",AbilityCost.HIGH,"sololeveling:mana_crystal_s","technique_repulse_s","skill_runestone_repulse_s","HG Repulse S",0,0.61,0,180,1,"technique_repulse_a"),
-        new Definition(Family.REPULSE,EquipmentPriceRules.Grade.X,"MYTHICAL",AbilityCost.APEX,"huntersgates:mana_crystal_x","technique_repulse_x","skill_runestone_repulse_x","HG Repulse X",0,0.73,0,200,1,"technique_repulse_s")
+        new Definition(Family.REPULSE,EquipmentPriceRules.Grade.X,"MYTHICAL",AbilityCost.APEX,"huntersgates:mana_crystal_x","technique_repulse_x","skill_runestone_repulse_x","HG Repulse X",0,0.73,0,200,1,"technique_repulse_s"),
+        new Definition(Family.BLINK,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_blink_omega","skill_runestone_blink_omega","HG Blink OMEGA",0,4,0,300,1,"technique_fleet_step_x"),
+        new Definition(Family.BLINK,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_blink_god","skill_runestone_blink_god","HG Blink GOD",0,6,0,420,1,"technique_blink_omega"),
+        new Definition(Family.SANCTUARY,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_sanctuary_omega","skill_runestone_sanctuary_omega","HG Sanctuary OMEGA",0,6,0,360,3,"technique_field_medic_x"),
+        new Definition(Family.SANCTUARY,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_sanctuary_god","skill_runestone_sanctuary_god","HG Sanctuary GOD",0,8,0,480,5,"technique_sanctuary_omega"),
+        new Definition(Family.CLEANSING_WAVE,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_cleansing_wave_omega","skill_runestone_cleansing_wave_omega","HG Cleansing Wave OMEGA",0,0,0,360,3,"technique_recovery_x"),
+        new Definition(Family.CLEANSING_WAVE,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_cleansing_wave_god","skill_runestone_cleansing_wave_god","HG Cleansing Wave GOD",0,0,0,480,5,"technique_cleansing_wave_omega"),
+        new Definition(Family.SHIELD_PULSE,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_shield_pulse_omega","skill_runestone_shield_pulse_omega","HG Shield Pulse OMEGA",100,0,0,320,3,"technique_mana_ward_x"),
+        new Definition(Family.SHIELD_PULSE,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_shield_pulse_god","skill_runestone_shield_pulse_god","HG Shield Pulse GOD",160,0,1,440,5,"technique_shield_pulse_omega"),
+        new Definition(Family.STASIS_FIELD,EquipmentPriceRules.Grade.OMEGA,"MYTHICAL",AbilityCost.APEX,"","technique_stasis_field_omega","skill_runestone_stasis_field_omega","HG Stasis Field OMEGA",60,0,1,300,3,"technique_repulse_x"),
+        new Definition(Family.STASIS_FIELD,EquipmentPriceRules.Grade.GOD,"DIVINE",AbilityCost.APEX,"","technique_stasis_field_god","skill_runestone_stasis_field_god","HG Stasis Field GOD",100,0,2,420,5,"technique_stasis_field_omega")
     );
     private static final Map<String,Definition> BY_ID=DEFINITIONS.stream()
         .collect(java.util.stream.Collectors.toUnmodifiableMap(Definition::id,d->d));
@@ -198,11 +216,13 @@ public final class SkillRunestoneContent {
         }
     }
     public static List<Definition> all(){return DEFINITIONS;}
+    public static List<Definition> ordinary(){return DEFINITIONS.stream().filter(Definition::ordinary).toList();}
     public static Optional<Definition> find(String id){return Optional.ofNullable(BY_ID.get(id));}
     public static Item item(Definition definition){return REGISTERED.get(definition.id()).get();}
     public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(SkillRunestoneContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
-        if(event.getTabKey().equals(CreativeModeTabs.INGREDIENTS))REGISTERED.values().forEach(item->event.accept(item.get()));
+        if(event.getTabKey().equals(CreativeModeTabs.INGREDIENTS))
+            for(var d:ordinary())event.accept(item(d));
     }
     /** Use SLR's actual contributed registry, learning list, mana costs and native hotbar. */
     public static void registerAbilities(){
@@ -247,8 +267,8 @@ public final class SkillRunestoneContent {
             if(!ItemStack.matches(player.getItemInHand(hand),before))return false;
             player.setItemInHand(hand,after.copy());
             if(!ItemStack.matches(player.getItemInHand(hand),after))return false;
-            boolean learned=NativeHunterAccess.learn(player,d.name());
-            if(!learned&&!NativeHunterAccess.hasLearned(player,d.name())){
+            NativeHunterAccess.learn(player,d.name());
+            if(!NativeHunterAccess.hasLearned(player,d.name())){
                 if(ItemStack.matches(player.getItemInHand(hand),after))player.setItemInHand(hand,before);
                 return false;
             }
@@ -310,6 +330,42 @@ public final class SkillRunestoneContent {
                 var target=PowerTargets.aimed(player,12);
                 yield target!=null&&status(target,d);
             }
+            case BLINK -> {
+                var forward=player.getLookAngle().multiply(1,0,1);
+                if(forward.lengthSqr()<.001||player.isPassenger())yield false;
+                var direction=forward.normalize();
+                // No chunk generation, wall bypass, or movement into unsupported ground.
+                double distance=d.amount();boolean safe=true;
+                for(double step=.25;step<=distance;step+=.25){
+                    var body=player.getBoundingBox().move(direction.scale(step));
+                    if(!com.huntersandgates.power.PowerCombat.isLoadedAndUnobstructed(player.serverLevel(),player,body.deflate(.01))){
+                        safe=false;break;
+                    }
+                }
+                var destination=player.position().add(direction.scale(distance));
+                if(!safe||!PowerTargets.standable(player,destination))yield false;
+                yield PowerTargets.safeTeleport(player,destination);
+            }
+            case GROUP_HEAL -> {
+                boolean changed=false;
+                for(var ally:PowerTargets.allies(player,8).stream().filter(t->t.distanceToSqr(player)<=64)
+                    .filter(t->t.getHealth()<t.getMaxHealth()).limit(d.targetLimit()).toList())changed|=heal(ally,d);
+                yield changed;
+            }
+            case CLEANSE -> {
+                boolean changed=false;
+                for(var ally:PowerTargets.allies(player,8).stream().filter(t->t.distanceToSqr(player)<=64)
+                    .limit(d.targetLimit()).toList()){
+                    var effect=ally.getActiveEffects().stream().filter(e->!e.getEffect().value().isBeneficial()).findFirst().orElse(null);
+                    if(effect!=null)changed|=ally.removeEffect(effect.getEffect());
+                }
+                yield changed;
+            }
+            case AREA_STATUS -> {
+                boolean changed=false;
+                for(var target:PowerTargets.hostiles(player,6,d.targetLimit()))changed|=status(target,d);
+                yield changed;
+            }
             case KNOCKBACK -> {
                 var target=PowerTargets.aimed(player,5);
                 if(target==null)yield false;
@@ -337,6 +393,7 @@ public final class SkillRunestoneContent {
             if(definition.amount()>0)lines.add(Component.literal("Magnitude: "+definition.amount()).withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal("Native mana: "+definition.cost()+" | Cooldown: "+definition.cooldown()/20.0+" seconds").withStyle(ChatFormatting.GRAY));
             lines.add(Component.literal("Right-click to learn once; use native slots or /hgtechnique equip.").withStyle(ChatFormatting.DARK_AQUA));
+            if(!definition.ordinary())lines.add(Component.literal("Exceptional discovery only.").withStyle(ChatFormatting.GOLD));
         }
     }
     private SkillRunestoneContent(){}

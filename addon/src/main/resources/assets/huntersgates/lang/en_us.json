@@ -348,5 +348,15 @@
   "item.huntersgates.fury_omega_runestone": "Omega-grade Fury Runestone",
   "item.huntersgates.protection_omega_runestone": "Omega-grade Protection Runestone",
   "item.huntersgates.vitality_god_runestone": "God-grade Vitality Runestone",
-  "item.huntersgates.swiftness_god_runestone": "God-grade Swiftness Runestone"
+  "item.huntersgates.swiftness_god_runestone": "God-grade Swiftness Runestone",
+  "item.huntersgates.skill_runestone_blink_omega": "Omega-grade Blink Runestone",
+  "item.huntersgates.skill_runestone_blink_god": "God-grade Blink Runestone",
+  "item.huntersgates.skill_runestone_sanctuary_omega": "Omega-grade Sanctuary Runestone",
+  "item.huntersgates.skill_runestone_sanctuary_god": "God-grade Sanctuary Runestone",
+  "item.huntersgates.skill_runestone_cleansing_wave_omega": "Omega-grade Cleansing Wave Runestone",
+  "item.huntersgates.skill_runestone_cleansing_wave_god": "God-grade Cleansing Wave Runestone",
+  "item.huntersgates.skill_runestone_shield_pulse_omega": "Omega-grade Shield Pulse Runestone",
+  "item.huntersgates.skill_runestone_shield_pulse_god": "God-grade Shield Pulse Runestone",
+  "item.huntersgates.skill_runestone_stasis_field_omega": "Omega-grade Stasis Field Runestone",
+  "item.huntersgates.skill_runestone_stasis_field_god": "God-grade Stasis Field Runestone"
 }

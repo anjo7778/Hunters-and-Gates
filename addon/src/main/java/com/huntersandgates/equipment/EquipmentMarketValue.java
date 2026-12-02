@@ -14,6 +14,16 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:skill_runestone_blink_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_blink_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_sanctuary_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_sanctuary_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_cleansing_wave_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_cleansing_wave_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_shield_pulse_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_shield_pulse_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_stasis_field_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
+        Map.entry("huntersgates:skill_runestone_stasis_field_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.RUNESTONE)),
         Map.entry("huntersgates:precision_omega_runestone",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
         Map.entry("huntersgates:fury_omega_runestone",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),
         Map.entry("huntersgates:protection_omega_runestone",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.RUNESTONE)),

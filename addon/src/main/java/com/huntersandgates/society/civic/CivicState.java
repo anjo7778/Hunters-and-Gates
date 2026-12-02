@@ -213,6 +213,7 @@ public final class CivicState {
     public List<Investigation> investigations() { return List.copyOf(cases.values()); }
     public List<Office> offices() { return List.copyOf(offices.values()); }
     public List<Memorial> memorials() { return List.copyOf(memorials.values()); }
+    public Memorial memorial(UUID subject) { return memorials.get(subject); }
     public List<Council> councils() { return List.copyOf(councils.values()); }
     public List<CouncilDirective> directives() { return List.copyOf(directives.values()); }
     public List<News> news() { return List.copyOf(news); }

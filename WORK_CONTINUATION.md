@@ -4,6 +4,13 @@ The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
 The prior Phase 5 release history below remains valid and must be preserved.
 
+**Chat-change checkpoint, 2026-12-02:** the user asked to save progress and
+continue in a new chat. Start with
+[the complete next-chat handoff](docs/PHASE4_NEXT_CHAT_HANDOFF.md). The durable
+`checkpoint/phase4-final-20261202` branch contains newer corrections than PR #52.
+Phase 4 is **not finished, released, or activated**. Do not restart completed
+work or mistake the historical passing checks below for final-source acceptance.
+
 ## Current Phase 4 checkpoint
 
 Canonical candidate: `feature/phase4-final-acceptance`,
@@ -78,7 +85,8 @@ All runtime-isolation switches passed. Separate original-artifact revalidation
 also passed 2,462 ordinary rendered checks with 309 captures; 58 city checks with
 five captures; and 467 checks with six captures for each independent city seed.
 The two city audits each match all 98 full-height chunk hashes. Modern order
-seed 24 matches all 225 selected chunks across independently created worlds.
+seed 24 matches all 225 selected chunks and seed 29 all 238 selected chunks
+across independently created worlds. Both jobs passed.
 
 The [normal travel diagnostic](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46901588307)
 on `e2b8c0e18cb720f7383c8beeb29f3435b1c49660` failed international-train boarding
@@ -94,9 +102,41 @@ show a vehicle obstacle despite loaded, clear pavement and no stop signal; the
 taxi remains below 90 m while native traffic is present. Preserve this evidence
 and correct the actual traffic behavior without teleporting/despawning traffic
 or relaxing the journey assertions. Complete all later train/metro/flight/
-charter/private-aircraft steps and actual common reopen. The coastal run and
-remaining modern-order jobs were still running at the 2026-12-02 15:00 UTC
-checkpoint. No incomplete or failed journey grants Phase 4 acceptance.
+charter/private-aircraft steps and actual common reopen. The completed push run
+passed 9 of 11 required jobs; normal travel and coastal return failed. The
+equal-tree PR run passed 10 of 11; its coastal return passed all 176 checks,
+nine original frames, the deliberate pause, and actual save/reopen, while its
+normal travel failed the taxi checkpoint. The other coastal run stalled during
+return movement. Its precise cause is not yet proven. Both original coastal
+archives and their separate outcomes are retained. No incomplete or failed
+journey grants Phase 4 acceptance.
+
+### Newer corrections saved for the next chat
+
+The native traffic swept-box correction reproduced the diagonal false blockage
+on original bodies, then passed the same scenario in 147 ticks with zero
+collisions. Real same-lane obstacles still stop traffic. Existing pure/native
+controls passed on that source. Detailed traffic and signal decisions are now
+retained without changing their underlying stop policies.
+
+The later corner correction keeps opposite lanes separate at bounded miter
+joins. Its exact final source, original commit `606122a`, passed three actual
+native taxi scenarios: long corner (267 ticks), saved short S-bend (155 ticks),
+and a short U with its full approach/departure (403 ticks), all with original
+vehicle identities and zero native collision counts. The short-U control uses
+translated flat pavement; the exact saved grade geometry is retained for the
+pending stronger control. Final pure continuity tests and a combined native
+bus/terminal/grade/spacing run have **not** been completed on this newest source.
+
+Read-only live train/ferry diagnostics and a scoped disposable-observer
+mob-damage guard are saved. The guard is test-only, ends before persistence
+checks, and does not change ordinary gameplay or native transport ownership.
+The separate coastal diagnostic
+[46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)
+was still running at the save checkpoint. Its source `526235f` includes these
+diagnostics but precedes the corner correction. Check its actual final result
+on resumption; it cannot replace final-source acceptance. The next full
+canonical CI run has **not** been started.
 
 ### Complete publication and activation
 

@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "commit": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+  "unit_tests": {
+    "status": "pass",
+    "tests": 344,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native_integration": {
+    "status": "pass",
+    "tests": 440,
+    "failed": 0,
+    "skipped": 0
+  },
+  "without_optional_society": {
+    "status": "pass",
+    "tests": 288,
+    "failed": 0,
+    "skipped": 0
+  },
+  "society_coverage": {
+    "schema": 1,
+    "status": "pass",
+    "native_expected": 76,
+    "native_passed": 76,
+    "domains": {
+      "services": {
+        "status": "pass",
+        "expected": 3,
+        "passed": 3,
+        "methods": [
+          "futureandcorruptserviceextensionssurvivenativesave",
+          "legacynativesavedoesnotinventservicesduringread",
+          "nativewalletandlargesocialcheckpointsavetogether"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "portal": {
+        "status": "pass",
+        "expected": 4,
+        "passed": 4,
+        "methods": [
+          "deadconnectionscannotconsumesaveditementitlements",
+          "publicportalredactsconcealedidentityandrejectsunauthorizedpolicy",
+          "quarantinednativeservicesdenyactionswithoutdiscardingoriginal",
+          "servicequotesdonotchargeuntilacceptedandcannotbereplayed"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "life": {
+        "status": "pass",
+        "expected": 7,
+        "passed": 7,
+        "methods": [
+          "academydirectoryhonorsaninstructorscurrentconcealment",
+          "academypaysnativeinstructorandawardsonlyoneearnedsession",
+          "academyusescurrentresidencebeforechargingoracceptingamentor",
+          "nativetrainingrecordsstudentsandcannotbetoppedupbyacademy",
+          "noncombatcareergatesrealnativecontractsandpreservesidentity",
+          "sharedraidmemorycomesfromactualnativeparticipants",
+          "witnessedrivalrycandeclinetherealnativeindependentparty"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "lineage": {
+        "status": "pass",
+        "expected": 2,
+        "passed": 2,
+        "methods": [
+          "actualhouseholdcarepaysnativemoneyandsurvivingparentbecomesguardian",
+          "grownchildusesonerealnativepopulationvacancywiththesameidentity"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "civic": {
+        "status": "pass",
+        "expected": 11,
+        "passed": 11,
+        "methods": [
+          "actualnativereportedincidentcreatesonecasewithoutasecondpenalty",
+          "actualtheftconservesnativewalletsandwitnessesandsurvivessave",
+          "genuinenativeraidandsolocountersfeedpublicnewsandleaderboards",
+          "investigationbountypaysactualofficerworkandunusedescrowrefundsonce",
+          "licenseblocksrealnativeentrybeforepaymentandpreservesindependentreturn",
+          "paidintelligenceusesnativemoneyandneverdiscloseshiddenrecords",
+          "realnearbyofficialcanacceptbribeandactualwitnessesexposeit",
+          "repeatedsupportedcrimessanctionactualguildwithoutreplacingitsowner",
+          "samecyclefundedworkcannotberefundedandpaystheactualinvestigator",
+          "unawakenedregistrationcannotcreateorupgradeanativehunterlicense",
+          "voluntaryraidcompetitionusesactualnativeactivitieswithoutaddingrewards"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "commerce": {
+        "status": "pass",
+        "expected": 14,
+        "passed": 14,
+        "methods": [
+          "actualhunterdeathretainsoneestateitemandnophysicalduplicate",
+          "alchemistusesnativebrewingrecipewithactualreagentandfuel",
+          "auctioncancellationandclaimcannotduplicateoriginal",
+          "enchanterconsumesactualbookandpreservesequipmentwearandcomponents",
+          "escrowvalidationprecedesnativedebitsandpreserveslongnameditems",
+          "fundedbidsconservenativegoldandexactitemacrosssave",
+          "insurancepaysoneobserveddeathfromactualpremiumsonly",
+          "malformedescrowisrejectedratherthaninventingmoney",
+          "managerearnsonlyforactualcollectedproceedsandrefundsidledays",
+          "nativecraftingcommissionconsumesingredientsandpaysonlyafterwork",
+          "paidsecurityreservesrealhunterdefendsandrefundsunusedretainer",
+          "realnativedrawsheathretainswearandcannotregrowbrokenitem",
+          "repairusesnativematerialreallaborandpreservescomponents",
+          "unavailableworkerrefundsactualmaterialswithoutmanufacturedproduct"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "guild": {
+        "status": "pass",
+        "expected": 5,
+        "passed": 5,
+        "methods": [
+          "canonicalleaderispreservedthendeadmastergetsonestablenativesuccessor",
+          "closedbordersandunpaidofficescannotbypassnativerecruitmentdecision",
+          "nativeguildbusinesssponsorshippaysonlyobservedclearandrefundsunusedreserve",
+          "nativeofficerchallengetakestimeresolvesmembervotesandneverreplacesplayerowner",
+          "regionalofficespendsrealtreasuryandnativemanagersignsexactlyonelocalcontract"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "wire": {
+        "status": "pass",
+        "expected": 6,
+        "passed": 6,
+        "methods": [
+          "boundedsocietypagespreservefullactionexplanations",
+          "malformedsocietychoicesfailbeforeservermutation",
+          "malformedtournamentlimitsfailbeforeclientmutation",
+          "missingnativesocietyproducessafereadonlyportal",
+          "tournamentlimitleaseusesboundedclientonlycodec",
+          "tournamentpagepreserveslegacyidsandauthenticatedchoices"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "tournament": {
+        "status": "pass",
+        "expected": 10,
+        "passed": 10,
+        "methods": [
+          "equipmentchangedafterentryischeckedagainduringthebout",
+          "godassessmentandopenentrypreserverankwhileunassessedrequestsleaverecordsuntouched",
+          "leavingthephysicalringrecordstheobservedresult",
+          "nativepairknockoutkeepsloseraliveandprotectsbystanders",
+          "normalnativeaidealsrealdamagetoitsdrawnopponent",
+          "playerknockoutdoesnotbecomeanassaultordeathreward",
+          "prizeescrowdebitsnativegoldandrefundsatmostonce",
+          "releasinglimiterdisqualifieswithoutuncontestedawards",
+          "restartcancelsanunfinishedsavedboutandrestoresentrants",
+          "surrenderusestheactiveboutanddoesnotrefillresources"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "tournament_sponsorship": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "methods": [
+          "recordedarenaresultsunlockonlyanactuallyfundednativecampaign"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      },
+      "tournament_suppression": {
+        "status": "pass",
+        "expected": 13,
+        "passed": 13,
+        "methods": [
+          "asecondmatchcannotreplaceanactivesuppressionlease",
+          "authorityandunsafedirectoperationsaredenied",
+          "endingsuppressionclearsnativecombateffectsandpreservesprematchutilities",
+          "enormousbasevaluesandresourceregenerationstaywithincaps",
+          "equipmentandenchantmentsfailclosedabovedivision",
+          "malformedandsavedleasescleanupwithoutrestoringresources",
+          "nativecapspreserveprogressionandneverrefillresources",
+          "nativefighterequipmentpassivespermitentrywithoutadmittingprecastbuffs",
+          "outsiderpotionsandexistingcloudscannothealactivetournamentvenues",
+          "pinnedepicfightandwomweaponskeepnativeequipment",
+          "suppressionrejectsprecasteffectsandcleansownedeffects",
+          "temporarysummonsinheritthesamehealthandpopulationlimits",
+          "unreviewednativecallbacksareblockedbeforecostsandresumeafterthebout"
+        ],
+        "missing": [],
+        "duplicate": [],
+        "nonpassing": [],
+        "invalid_reports": []
+      }
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "expected": 6,
+      "passed": 6,
+      "methods": [
+        "boundedsocietypagespreservefullactionexplanations",
+        "malformedsocietychoicesfailbeforeservermutation",
+        "malformedtournamentlimitsfailbeforeclientmutation",
+        "missingnativesocietyproducessafereadonlyportal",
+        "tournamentlimitleaseusesboundedclientonlycodec",
+        "tournamentpagepreserveslegacyidsandauthenticatedchoices"
+      ],
+      "missing": [],
+      "duplicate": [],
+      "nonpassing": [],
+      "invalid_reports": []
+    },
+    "tournament_suppression_without_optional_society": {
+      "status": "pass",
+      "expected": 13,
+      "passed": 13,
+      "methods": [
+        "asecondmatchcannotreplaceanactivesuppressionlease",
+        "authorityandunsafedirectoperationsaredenied",
+        "endingsuppressionclearsnativecombateffectsandpreservesprematchutilities",
+        "enormousbasevaluesandresourceregenerationstaywithincaps",
+        "equipmentandenchantmentsfailclosedabovedivision",
+        "malformedandsavedleasescleanupwithoutrestoringresources",
+        "nativecapspreserveprogressionandneverrefillresources",
+        "nativefighterequipmentpassivespermitentrywithoutadmittingprecastbuffs",
+        "outsiderpotionsandexistingcloudscannothealactivetournamentvenues",
+        "pinnedepicfightandwomweaponskeepnativeequipment",
+        "suppressionrejectsprecasteffectsandcleansownedeffects",
+        "temporarysummonsinheritthesamehealthandpopulationlimits",
+        "unreviewednativecallbacksareblockedbeforecostsandresumeafterthebout"
+      ],
+      "missing": [],
+      "duplicate": [],
+      "nonpassing": [],
+      "invalid_reports": []
+    }
+  },
+  "client_visuals": "not_tested_in_this_job",
+  "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
+  "family_coverage": {
+    "status": "pass",
+    "families": 74,
+    "player_abilities": 223,
+    "npc_abilities": 149,
+    "npc_authority_denied": 74
+  },
+  "population_benchmark": {
+    "schema": 1,
+    "fixture": "native_phase3_population",
+    "loaded_hunters": 48,
+    "hostile_limit": 24,
+    "offscreen_profiles": 1024,
+    "native_registered_rank": "B",
+    "native_mastery_level": 61,
+    "warmup_ticks": 120,
+    "active_ticks": 1200,
+    "sampled_active_ticks": 1200,
+    "warmup_ms": {
+      "max": 42.63378,
+      "p50": 3.368763,
+      "p95": 9.069556
+    },
+    "active_ms": {
+      "max": 67.817939,
+      "p50": 6.861912,
+      "p95": 18.270757
+    },
+    "native_daily_cycle_ms": 112.020732,
+    "native_daily_cycle_budgeted": false,
+    "max_offscreen_enrollments_per_tick": 32,
+    "country_profile_budget_per_tick": 16,
+    "max_country_registrations_per_tick": 16,
+    "offscreen_country_citizens": 1024,
+    "loaded_country_citizens": 48,
+    "loaded_uuid_and_country_location_proofs": 48,
+    "loaded_fixture_country": 15,
+    "duplicate_country_identities": 0,
+    "loaded_min": 48,
+    "loaded_max": 48,
+    "hostile_replacements": 29,
+    "native_guard_credits": 70,
+    "observed_custom_cooldown_advances": {
+      "sans": 47,
+      "lightning": 36,
+      "spirit_arsenal": 32,
+      "kinetic": 24
+    },
+    "peak_constructs": 47,
+    "peak_effects": 31,
+    "peak_runtime": 25,
+    "arena_preloaded_chunks": 25,
+    "additional_forced_chunks": 0,
+    "duplicate_presence_identities": 0,
+    "unearned_offscreen_outcomes": 0,
+    "npc_resource_refills": 0,
+    "fabricated_guard_charge": false
+  }
+}

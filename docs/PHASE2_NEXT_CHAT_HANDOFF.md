@@ -49,6 +49,46 @@ These results belong to their recorded source trees. They do not certify later
 controls, render-budget or private-profile verification changes. Read current
 Actions status and the development checkpoint before deciding what to rerun.
 
+## Current implementation and local verification
+
+The combined implementation is committed at
+`157e0c2c566b0ee88dc69f3dda47adcf1ecad189`, tree
+`d463dea528490c71141900ca2d1d5970485f6f6e`. Later checkpoint-only commits do not
+change that implementation. The branch development version is
+`0.5.0-phase2-dev.2`; the managed release remains alpha.5.
+
+The full build and client-test compilation passed with 344 Java tests. The
+complete Python suite passed 285 tests, including 36 focused Phase 2 evidence
+verifier tests. The exact implementation commit then passed all 440 required
+native GameTests and all 288 native tests with optional Hunter Society absent.
+Both native runs saved their worlds and shut down normally. Their separate
+XMLs contain zero failures and zero skipped cases; the result collector also
+passed the unit/native/optional coverage checks. See the
+[local checkpoint](evidence/phase2/local-157e0c2/checkpoint.json).
+
+At 19:08 UTC on December 2, GitHub had created no check suite or workflow run
+for this commit. PR #54 was confirmed open, draft and mergeable; one close/reopen
+attempt at 19:05 UTC was recorded but had not produced checks. The workflow
+files are unchanged from the passing baseline and the branch/path filters
+match. GitHub's official [Actions/Webhooks incident](https://www.githubstatus.com/incidents/121bhnw0ptrb)
+reported delayed or unstarted workflows and paused background work; its 18:48
+UTC update still reported delayed Actions processing. This is consistent with
+the missing dispatch, but public metadata does not establish the cause of
+this individual commit's delay. Do not repeatedly change source or reopen the
+PR to manufacture another event. Check for recovered current-source runs
+before choosing any further launch action.
+
+At 19:12 UTC the delayed checks appeared: [push powers run 46948313681](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948313681),
+[PR powers run 46948497906](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948497906)
+and [compatibility run 46948497077](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948497077).
+The rendered-client jobs were `143702541932` and `143703181765`, initially
+queued. This evidence-only checkpoint does not advance the feature ref or
+cancel those source checks. Read their current outcomes before continuing.
+
+The new native controls and render-budget definitions have compiled but have
+not executed in a rendered Minecraft client. No new GUI screenshots, native
+fallback/recovery result or current-source city-render acceptance is claimed.
+
 ## Private profile and local-render limitation
 
 The original user file is
@@ -71,12 +111,6 @@ test was therefore not performed here; neither numerical checks nor synthetic
 captures should be called approval of the user's model in Minecraft.
 
 ## Completion gates
-
-The combined development candidate builds locally with 344 Java tests passing,
-client-test compilation and all 36 focused Phase 2 evidence-verifier tests.
-The broader Python suite passed 284 tests before the last duplicate-inventory
-negative test was added. Those local results do not replace hosted native
-Minecraft execution of the new controls and render-budget probes.
 
 1. Verify the combined controls review, bounded renderer fallback and exact
    private-profile test support in the native client. Preserve all existing

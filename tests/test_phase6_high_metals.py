@@ -17,7 +17,7 @@ class HighMetalTests(unittest.TestCase):
             self.assertEqual(metals[metal]["acquisition"],"native_ranked_gallery_generation_verified" if metal=="aetherium" else "creative_or_command_only")
             self.assertEqual(metals[metal]["required_tool"],"diamond")
             recipe=json.loads((DATA/"recipe"/(weapon+".json")).read_text())
-            self.assertEqual(recipe["key"]["N"]["item"],"sololeveling:mana_crystal_s")
+            self.assertEqual(recipe["key"]["N"]["item"],"sololeveling:mana_crystal_s" if grade=="S" else "huntersgates:mana_crystal_"+grade.lower())
             self.assertEqual(recipe["key"]["M"]["item"],"huntersgates:"+metal+"_ingot")
             self.assertEqual(recipe["result"],{"id":"huntersgates:"+weapon,"count":1})
             item=gear["huntersgates:"+weapon]

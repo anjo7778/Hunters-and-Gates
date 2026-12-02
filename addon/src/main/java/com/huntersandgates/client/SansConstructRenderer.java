@@ -29,7 +29,16 @@ public final class SansConstructRenderer extends GeoEntityRenderer<PowerConstruc
             }
         });
     }
-    @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial){
-        pose.mulPose(Axis.YP.rotationDegrees(180-e.getYRot()));pose.mulPose(Axis.XP.rotationDegrees(e.getXRot()));
+    @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial,float nativeScale){
+        if(e.kind()==PowerConstructEntity.BLASTER){
+            // GeckoLib 4.9.5 invokes this scale-aware hook. Follow the exact
+            // synchronized ray rather than Minecraft's differently signed body yaw.
+            var direction=e.visualDirection();
+            var rotation=com.huntersandgates.families.sans.SansAim.rotation(direction.x,direction.y,direction.z);
+            pose.mulPose(Axis.YP.rotationDegrees(rotation.yawDegrees()));
+            pose.mulPose(Axis.XP.rotationDegrees(rotation.pitchDegrees()));
+        }else{
+            super.applyRotations(e,pose,age,yaw,partial,nativeScale);
+        }
     }
 }

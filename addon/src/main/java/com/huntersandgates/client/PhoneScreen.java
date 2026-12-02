@@ -7,6 +7,7 @@ import com.huntersandgates.phone.PhoneEstate;
 import com.huntersandgates.phone.PhoneCredentials;
 import com.huntersandgates.phone.PhoneSafety;
 import com.huntersandgates.phone.PhoneTravel;
+import com.huntersandgates.phone.PhoneFinance;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,7 @@ final class PhoneScreen extends Screen {
     private record Line(FormattedCharSequence value, int color) {}
     private final PhoneNetwork.Open view;
     private PhoneBank.View bank;
+    private PhoneFinance.View finance;
     private PhoneMarket.View market;
     private PhoneEstate.View estate;
     private PhoneCredentials.View credentials;
@@ -35,10 +37,10 @@ final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction;
+    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments;
     private int left, top, frameWidth, frameHeight;
     private List<Line> lines = List.of();
-    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); }
+    PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); }
     @Override protected void init() {
         frameWidth = Math.max(1, Math.min(290, width - 12));
         frameHeight = Math.max(1, Math.min(260, height - 12));
@@ -62,8 +64,16 @@ final class PhoneScreen extends Screen {
                 .bounds(left + frameWidth - 23, top + 97, 16, 16).build());
         down = addRenderableWidget(Button.builder(Component.literal("v"), ignored -> move(1))
                 .bounds(left + frameWidth - 23, top + 115, 16, 16).build());
+        int bankW=Math.max(1,(frameWidth-24)/2);
         collect = addRenderableWidget(Button.builder(Component.literal("Collect proceeds"), ignored -> collect())
-                .bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
+                .bounds(left+8,top+frameHeight-51,bankW,20).build());
+        payments=addRenderableWidget(Button.builder(Component.literal("Payments"),ignored->{
+            if(!busy()){
+                var current=finance;
+                if(bank.available()&&current.available()&&bank.wallet()!=current.wallet())current=current.expired();
+                minecraft.setScreen(new PhoneFinanceScreen(this,current));
+            }
+        }).bounds(left+12+bankW,top+frameHeight-51,bankW,20).build());
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left + frameWidth - 128, top + frameHeight - 51, 120, 20).build());
         mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
@@ -119,6 +129,7 @@ final class PhoneScreen extends Screen {
         if(!credentialPending||credentials.token()==null||!credentials.token().equals(reply.token()))return;
         credentialPending=false;credentials=reply.credentials();scroll=0;update();
     }
+    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){finance=next;bank=updatedBank;}
     private boolean busy(){return travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting;}
     private void actEstate(PhoneEstate.Action action){
         if(busy()||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
@@ -207,6 +218,7 @@ final class PhoneScreen extends Screen {
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
+        payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
         mapOpen.visible = tab == Tab.MAP;
         mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending;
         marketAction.visible = tab == Tab.MARKET;
@@ -308,6 +320,7 @@ final class PhoneScreen extends Screen {
             }
             case BANK -> {
                 add(content, "Available: " + bank.wallet() + " gold", 0xff91dbb8);
+                if(finance.available())add(content,finance.savingsAvailable()?"Reserved savings: "+finance.savings()+" gold":"Savings record unavailable",0xffa8bdd5);
                 add(content, "Pending proceeds: " + bank.pending() + " gold (" + bank.count() + ")", 0xffffca85);
                 add(content, collecting ? "Collecting through native economy..." : bank.message(), 0xffafbed0);
                 for (var payment : bank.payments()) add(content, payment.amount() + " gold · " + payment.reason(), 0xffd2deed);
@@ -398,7 +411,7 @@ final class PhoneScreen extends Screen {
         if(tab==Tab.ESTATE){
             // Both action buttons occupy this footer; pagination is in the content controls.
         } else if (tab == Tab.BANK) {
-            g.drawString(font, "Native gold", left + 8, bottom + 6, 0xffa8bdd5, false);
+            // The two native banking actions occupy this footer.
         } else if (tab == Tab.MARKET || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL) {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
         } else {

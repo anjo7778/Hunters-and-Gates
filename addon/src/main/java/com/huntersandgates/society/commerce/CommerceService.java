@@ -144,6 +144,27 @@ public final class CommerceService {
         return ok("Commission cancelled. Original materials and unused labor are ready to collect; completed work has been paid.",id);
     }
 
+    /** Fund a recipient's existing native payment escrow. No offline wallet mutation or separate transfer currency. */
+    public static Result queuePlayerTransfer(ServerPlayer sender,ServerPlayer recipient,HunterSocietySavedData data,CommerceState state,long amount) {
+        thread(sender.server);
+        if(recipient==null||recipient.server!=sender.server||sender.getUUID().equals(recipient.getUUID())
+                ||!sender.isAlive()||sender.isRemoved()||sender.isSpectator()
+                ||!recipient.isAlive()||recipient.isRemoved()||recipient.isSpectator())
+            return fail("Choose another active native player account.");
+        if(amount<1||amount>CommerceState.MAX_PRICE||PlayerGuildFunds.balance(sender)>MAX_WALLET)
+            return fail("Invalid transfer amount.");
+        // Leave capacity for existing auction and service refund obligations.
+        if(state.payments.size()>=CommerceState.MAX_PAYMENTS-16)
+            return fail("Native payment escrow is busy. Collect existing proceeds first.");
+        UUID id=UUID.randomUUID();
+        if(state.payments.containsKey(id))return fail("Retry the transfer.");
+        var payment=new Payment(id,Owner.player(recipient.getUUID()),amount,
+                trim("Bank transfer from "+sender.getGameProfile().getName(),96));
+        if(!PlayerGuildFunds.spend(sender,amount))return fail("Insufficient native gold for that transfer.");
+        state.payments.put(id,payment);state.changed();data.setDirty();
+        return ok("Transfer of "+amount+" gold funded in the recipient's native payment escrow.",id);
+    }
+
     public static Result claimProceeds(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
         thread(player.server); long amount = 0; int count = 0;
         for (Payment payment : List.copyOf(state.payments.values())) {

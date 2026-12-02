@@ -19,6 +19,8 @@ public final class PhoneProfiles {
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HuntersGates.ID);
     public static final Supplier<AttachmentType<String>> HISTORY = ATTACHMENTS.register("phone_history",
             () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).copyOnDeath().build());
+    public static final Supplier<AttachmentType<String>> SAVINGS = ATTACHMENTS.register("bank_savings",
+            () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).copyOnDeath().build());
     private PhoneProfiles() {}
     static Optional<PhoneInbox.State> read(ServerPlayer player) {
         return PhoneProfileCodec.read(player.hasData(HISTORY) ? player.getData(HISTORY) : "");

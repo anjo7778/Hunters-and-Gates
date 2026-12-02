@@ -121,6 +121,44 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void savingsAndTransfersConserveNativeGold(GameTestHelper helper){
+        var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();
+        try(var owner=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);
+            owner.state().golds=1000;other.state().golds=100;
+            bind(helper,owner);
+            var view=PhoneFinanceService.open(owner.player);
+            int deposit=-1;for(int i=0;i<view.rows().size();i++)if(view.rows().get(i).action()==PhoneFinance.Action.DEPOSIT)deposit=i;
+            helper.assertTrue(deposit>=0&&view.token()!=null&&view.savingsAvailable(),"Actual native wallet can reserve principal");
+            var request=new PhoneNetwork.FinanceRequest(view.token(),deposit,PhoneFinance.Action.DEPOSIT,400);
+            helper.assertTrue(!PhoneFinanceService.act(other.player,request).finance().available(),"Another actor cannot use the account quote");
+            var deposited=PhoneFinanceService.act(owner.player,request).finance();
+            helper.assertTrue(deposited.wallet()==600&&deposited.savings()==400&&PlayerGuildFunds.balance(owner.player)==600,
+                    "A deposit debits the original native wallet and stores the same principal");
+            helper.assertTrue(!PhoneFinanceService.act(owner.player,request).finance().available(),"Replay cannot debit a second time");
+            view=PhoneFinanceService.open(owner.player);
+            int withdraw=-1;for(int i=0;i<view.rows().size();i++)if(view.rows().get(i).action()==PhoneFinance.Action.WITHDRAW)withdraw=i;
+            var withdrawn=PhoneFinanceService.act(owner.player,new PhoneNetwork.FinanceRequest(view.token(),withdraw,PhoneFinance.Action.WITHDRAW,150)).finance();
+            helper.assertTrue(withdrawn.wallet()==750&&withdrawn.savings()==250,"Withdrawal returns reserved principal to the same native wallet");
+            var paid=CommerceService.queuePlayerTransfer(owner.player,other.player,data,services.commerce(),200);
+            helper.assertTrue(paid.ok()&&PlayerGuildFunds.balance(owner.player)==550&&PlayerGuildFunds.balance(other.player)==100
+                    &&services.commerce().payments().size()==1,"Funded native transfer reserves exactly its amount for the recipient");
+            helper.assertTrue(!CommerceService.claimProceeds(owner.player,data,services.commerce()).ok(),"Sender cannot collect recipient escrow");
+            helper.assertTrue(CommerceService.claimProceeds(other.player,data,services.commerce()).ok()
+                    &&PlayerGuildFunds.balance(other.player)==300&&services.commerce().payments().isEmpty(),"Recipient receives the same native gold once");
+            helper.assertTrue(PlayerGuildFunds.balance(owner.player)+PlayerGuildFunds.balance(other.player)
+                    +PhoneSavingsAccount.read(owner.player).orElseThrow()==1100,"Wallets and reserved savings conserve the original total");
+            String corrupt="2:"+owner.player.getUUID()+":250";owner.player.setData(PhoneProfiles.SAVINGS,corrupt);
+            helper.assertTrue(!PhoneSavingsAccount.move(owner.player,false,1)&&!PhoneSavingsAccount.move(owner.player,true,1)
+                    &&owner.player.getData(PhoneProfiles.SAVINGS).equals(corrupt)&&PlayerGuildFunds.balance(owner.player)==550,
+                    "Unknown saved schema preserves the original data and denies both directions");
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void phoneCredentialCannotOverrideForeignOrSuspendedLicense(GameTestHelper helper){
         var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
         var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();

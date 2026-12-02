@@ -166,6 +166,17 @@ final class PhoneCredentialService {
         }
         return new PhoneNetwork.CredentialReply(request.token(),snapshot(viewer,false,message));
     }
+    /** A card is only a linked identity check; actual native wallet and merchant rules still authorize each debit. */
+    static boolean carriesBankCard(ServerPlayer viewer){
+        for(int i=0;i<viewer.getInventory().getContainerSize();i++){
+            var stack=viewer.getInventory().getItem(i);
+            if(!stack.is(PhoneItems.BANK_CARD.get()))continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.getInt("credential_schema")==1&&tag.hasUUID("holder")&&viewer.getUUID().equals(tag.getUUID("holder"))
+                    &&"wallet".equals(tag.getString("credential_target")))return true;
+        }
+        return false;
+    }
     static String inspect(ServerPlayer viewer,PhoneCredentials.Kind kind,ItemStack stack){
         CountryServer.requireThread(viewer.getServer());
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();

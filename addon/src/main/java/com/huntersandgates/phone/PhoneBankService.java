@@ -18,6 +18,9 @@ final class PhoneBankService {
                 .filter(p -> p.owner.equals(CommerceState.Owner.player(id)))
                 .map(p -> new PhoneBank.Receipt(id, p.id, p.amount, p.reason)).toList());
     }
+    static PhoneBank.View refreshed(ServerPlayer viewer,SocietyServicesState services,String message){
+        return PhoneBank.view(quote(viewer,services),null,message);
+    }
     static PhoneBank.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         var quote = quote(viewer, services);

@@ -40,12 +40,12 @@ public final class SmartphoneItem extends Item {
         // No client-provided identity, account ID, target or private-System request is accepted.
         owner.getCooldowns().addCooldown(this, 40);
         PhoneBankSessions.invalidate(owner);
-        if (ModList.get().isLoaded("hunter_society")) { PhoneMarketService.invalidate(owner); PhoneEstateService.invalidate(owner); PhoneCredentialService.invalidate(owner); PhoneSafetyService.invalidate(owner); PhoneTravelService.invalidate(owner); }
+        if (ModList.get().isLoaded("hunter_society")) { PhoneMarketService.invalidate(owner); PhoneEstateService.invalidate(owner); PhoneCredentialService.invalidate(owner); PhoneSafetyService.invalidate(owner); PhoneTravelService.invalidate(owner); PhoneFinanceService.invalidate(owner); }
         if (owner.isShiftKeyDown()) PhoneProfiles.toggle(owner);
         PhoneNetwork.Open view = ModList.get().isLoaded("hunter_society")
                 ? PhoneSociety.open(owner) : new PhoneNetwork.Open(PhoneFeed.unavailable(),
                 PhoneInbox.unavailable(PhoneProfiles.read(owner).map(PhoneInbox.State::alerts).orElse(false)));
-        if(ModList.get().isLoaded("hunter_society"))view=view.withEstate(PhoneEstateService.open(owner)).withCredentials(PhoneCredentialService.open(owner)).withSafety(PhoneSafetyService.open(owner)).withTravel(PhoneTravelService.open(owner));
+        if(ModList.get().isLoaded("hunter_society"))view=view.withEstate(PhoneEstateService.open(owner)).withCredentials(PhoneCredentialService.open(owner)).withSafety(PhoneSafetyService.open(owner)).withTravel(PhoneTravelService.open(owner)).withFinance(PhoneFinanceService.open(owner));
         PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)));
         return InteractionResultHolder.sidedSuccess(stack, false);
     }

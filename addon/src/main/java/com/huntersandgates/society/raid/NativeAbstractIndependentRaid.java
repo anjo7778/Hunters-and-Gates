@@ -17,13 +17,10 @@ public final class NativeAbstractIndependentRaid {
     private static final String GROUP="hs_live_independent_group";
     private static final String DUE="hs_live_independent_due";
     private static final String RANK="hs_live_independent_rank";
-    private static final int MAX_CANDIDATES=64;
     private static final ThreadLocal<Scope> SCOPE=new ThreadLocal<>();
     private static final class Scope {
         final ServerLevel level;
-        final Set<Entity> candidates=Collections.newSetFromMap(new IdentityHashMap<>());
-        final Set<Entity> invalidated=Collections.newSetFromMap(new IdentityHashMap<>());
-        boolean invalid;
+        final RaidAdmissionScope<Entity> evidence=new RaidAdmissionScope<>();
         Scope(ServerLevel level){this.level=level;}
     }
     private record Occupation(CompoundTag token,List<AbstractRaidPressure.Member> members,int rank,long due) {}
@@ -32,22 +29,21 @@ public final class NativeAbstractIndependentRaid {
     /** Record only the gate candidates actually checked by this native invocation. */
     public static boolean begin(ServerLevel level,HunterSocietySavedData data){
         var existing=SCOPE.get();
-        if(existing!=null){existing.invalid=true;existing.candidates.clear();return false;}
+        if(existing!=null){existing.evidence.invalidateAll();return false;}
         if(level==null||!NativeTacticalReadiness.enabled(level.getServer(),data))return false;
         SCOPE.set(new Scope(level));return true;
     }
 
     public static void eligible(Entity gate,boolean observed){
         var scope=SCOPE.get();
-        if(scope==null||scope.invalid||gate==null||gate.level()!=scope.level||gate.isRemoved())return;
+        if(scope==null||gate==null||gate.level()!=scope.level||gate.isRemoved())return;
         if(observed){observed(gate,true);return;}
-        if(scope.invalidated.contains(gate)||IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
-                ||scope.candidates.size()+scope.invalidated.size()>=MAX_CANDIDATES)return;
-        scope.candidates.add(gate);
+        if(IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return;
+        scope.evidence.offer(gate);
     }
 
     public static List<Entity> candidates(){
-        var scope=SCOPE.get();return scope==null||scope.invalid?List.of():List.copyOf(scope.candidates);
+        var scope=SCOPE.get();return scope==null?List.of():scope.evidence.candidates();
     }
 
     public static void end(){SCOPE.remove();}
@@ -55,7 +51,7 @@ public final class NativeAbstractIndependentRaid {
     /** Called only after the native advance pass returns and actually owns a new live raid. */
     public static void started(ServerLevel level,Entity gate,HunterSocietySavedData data,boolean observed){
         var scope=SCOPE.get();
-        if(scope==null||scope.invalid||scope.level!=level||gate==null||!scope.candidates.remove(gate)
+        if(scope==null||scope.level!=level||gate==null||!scope.evidence.take(gate)
                 ||!IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return;
         gate.getPersistentData().remove(TOKEN);
         if(observed)return;
@@ -65,22 +61,15 @@ public final class NativeAbstractIndependentRaid {
 
     public static void observed(Entity gate,boolean observing){
         if(!observing||gate==null||!(gate.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
-        var scope=SCOPE.get();
-        if(scope!=null&&scope.level==level&&!scope.invalid){
-            // Observation can precede the admission callback. Remember that
-            // fact for this invocation, rather than adopting the gate later.
-            scope.candidates.remove(gate);
-            if(!scope.invalidated.contains(gate)&&scope.candidates.size()+scope.invalidated.size()>=MAX_CANDIDATES){
-                scope.invalid=true;scope.candidates.clear();scope.invalidated.clear();
-            }else scope.invalidated.add(gate);
-        }
         clear(gate);
     }
 
     public static void clear(Entity gate){
         if(gate==null||!(gate.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
         var scope=SCOPE.get();
-        if(scope!=null&&scope.candidates.remove(gate))scope.invalidated.add(gate);
+        // Both native clear and observer entry can precede the first
+        // eligibility callback. Do not adopt this gate later in the same pass.
+        if(scope!=null&&scope.level==level)scope.evidence.invalidate(gate);
         gate.getPersistentData().remove(TOKEN);
     }
 

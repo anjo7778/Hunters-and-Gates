@@ -258,6 +258,25 @@ public final class NativeSocietyEncounterGameTests {
                 long tired=com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(level,gate,isolated,f.society,rank,due,base,false);
                 helper.assertTrue(tired>=healthy&&tired>base&&before.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList()),
                         "The exact native occupied party produces context-dependent pressure without changing its saved resources");
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                level,gate,isolated,f.society,rank,due-1,base,false)==base,
+                        "A not-yet-due native occupation cannot change the requirement");
+                var frozen=tags.getCompound("huntersgates_abstract_guild_raid").copy();
+                helper.assertTrue(frozen.getInt("schema")==2&&frozen.getLong("due")==due,
+                        "The native occupation token freezes the actual due tick");
+                try{
+                    tags.putLong("hs_live_npc_raid_due",due+1);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due+1,base,false)==base,
+                            "A rescheduled native occupation cannot reuse the old tactical token");
+                }finally{tags.putLong("hs_live_npc_raid_due",due);}
+                var oldToken=frozen.copy();oldToken.putInt("schema",1);oldToken.remove("due");
+                try{
+                    tags.put("huntersgates_abstract_guild_raid",oldToken);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due,base,false)==base,
+                            "Legacy tokens with no frozen due tick retain native resolution");
+                }finally{tags.put("huntersgates_abstract_guild_raid",frozen);}
                 var observer=UUID.randomUUID();
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,true);
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,false);
@@ -324,6 +343,13 @@ public final class NativeSocietyEncounterGameTests {
                 com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
                 helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
                         "A separate invocation opens a fresh scope after the observed pass");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.clear(gate);
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),
+                        "A clear before the first admission callback also prevents later adoption");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
+                        "A separate invocation opens a fresh scope after the cleared pass");
                 com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
                 helper.assertTrue(!com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society)
                                 &&com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),

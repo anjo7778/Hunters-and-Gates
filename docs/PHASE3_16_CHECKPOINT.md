@@ -1705,6 +1705,39 @@ justify it.
   no new armor/projectile integration without the pinned audit, no
   main merge, PR #55 modification, release or active-pack activation.
 
+## Fiftieth slice: exact raid admission and due-tick ownership guards (3.16.10)
+
+- Recovered the complete checkpoint-49 source at
+  `471b50c8cc6a03a50f7aa0c2262b42c84a8cdb44`. Preserve the separate
+  checkpoint-48 server-only run 46994354183 and equipment inventory
+  46987393147, both queued at this inspection. The corrected checkpoint-46
+  run 46990588402 has a successful rendered client but its optional-Society
+  job failed the already diagnosed native-only fixture exclusion; it is
+  not a complete passing workflow.
+- New guild abstract occupation tokens freeze the actual native due tick
+  in addition to gate, guild, start, rank, red flag and roster. Schema-1
+  or rescheduled occupations retain the original native requirement. No
+  native schedule, reward, random outcome, gate clear or physical combat
+  ownership is changed; do not upgrade legacy tokens retroactively.
+- Extract invocation-local independent candidate evidence into a bounded
+  identity tracker. Clear or observation before eligibility invalidates
+  the gate for that pass. Candidate consumption cannot be replayed. A
+  65th distinct candidate/invalidation or recursion fails closed for
+  the whole pass rather than selecting an arbitrary subset. This can
+  leave heavily populated passes on original native resolution and is
+  intentionally conservative. Never create an occupation from the tracker.
+- Executed Java 21 standalone: 1,000,000 randomized scope observations
+  against an independent indexed identity oracle, plus exact identity,
+  capacity and replay cases. Tested helper blob:
+  `7bf7ba78208d4d75c2091f9f6fa3c2c70e430700`. Added equivalent JUnit
+  regressions and extended existing native fixtures to test not-yet-due,
+  rescheduled and legacy guild tokens and clear-before-admission handling.
+  The native fixtures have not executed on this exact source.
+- No native persistent multi-turn battle activation or new settlement path.
+  Content/capability adapters, native progression and persistence,
+  reinforcement/extraction, physical handoff and full acceptance remain
+  required. No change to main, PR #55, release or active Test Studio pack.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

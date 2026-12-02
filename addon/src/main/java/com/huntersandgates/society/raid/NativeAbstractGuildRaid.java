@@ -22,7 +22,7 @@ public final class NativeAbstractGuildRaid {
     private static final String RANK="hs_live_npc_raid_rank";
     private static final String RED="hs_live_npc_raid_red_gate";
     private static final String DUE="hs_live_npc_raid_due";
-    private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red) {}
+    private record Occupation(CompoundTag token,List<SocietyHunterProfile> profiles,int rank,boolean red,long due) {}
     private NativeAbstractGuildRaid() {}
 
     /** Called after the actual native successful start. Never create or reserve a raid here. */
@@ -55,7 +55,7 @@ public final class NativeAbstractGuildRaid {
         if(observed||gate==null||nativeRequirement<1||nativeRequirement>AbstractRaidPressure.MAX_NATIVE_POWER
                 ||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return nativeRequirement;
         var current=capture(level,gate,guilds,data);
-        if(current==null||rank!=current.rank()||now<gate.getPersistentData().getLong(DUE)
+        if(current==null||rank!=current.rank()||now<current.due()
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return nativeRequirement;
         var roster=new ArrayList<AbstractRaidPressure.Member>();
         for(var profile:current.profiles()){
@@ -104,11 +104,12 @@ public final class NativeAbstractGuildRaid {
             profiles.add(profile);
         }
         boolean red=tags.getBoolean(RED);
-        var token=new CompoundTag();token.putInt("schema",1);token.putUUID("gate",gate.getUUID());
-        token.putUUID("guild",guildId);token.putLong("started",started);token.putInt("rank",rank);token.putBoolean("red",red);
+        var token=new CompoundTag();token.putInt("schema",2);token.putUUID("gate",gate.getUUID());
+        token.putUUID("guild",guildId);token.putLong("started",started);token.putLong("due",due);
+        token.putInt("rank",rank);token.putBoolean("red",red);
         var members=new ListTag();
         for(UUID id:sorted){var row=new CompoundTag();row.putUUID("id",id);members.add(row);}
         token.put("members",members);
-        return new Occupation(token,List.copyOf(profiles),rank,red);
+        return new Occupation(token,List.copyOf(profiles),rank,red,due);
     }
 }

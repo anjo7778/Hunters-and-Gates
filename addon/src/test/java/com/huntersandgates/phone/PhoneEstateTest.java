@@ -15,6 +15,16 @@ final class PhoneEstateTest{
         assertFalse(lease.permits(actor,token,1301,0,PhoneEstate.Action.BUY,offer));
         assertEquals(175,offer.row().cost(PhoneEstate.Action.RENT_WEEK));
     }
+    @Test void customRentAndResaleUseBoundedNativeAmounts(){
+        var available=apartment(5000);
+        assertEquals(750,available.cost(PhoneEstate.Action.RENT_CUSTOM,30));
+        assertThrows(IllegalArgumentException.class,()->available.cost(PhoneEstate.Action.RENT_CUSTOM,31));
+        var owned=new PhoneEstate.Row("House","1 Way","Region",0,0,0,0,true,false,-1,false,false,9600);
+        assertTrue(owned.permits(PhoneEstate.Action.SELL));
+        assertFalse(owned.permits(PhoneEstate.Action.BUY));
+        assertEquals(9600,owned.cost(PhoneEstate.Action.SELL));
+        assertThrows(IllegalArgumentException.class,()->new PhoneEstate.Row("House","1 Way","Region",0,0,0,0,false,false,-1,false,false,9600));
+    }
     @Test void ownedAndRentedCannotBeSoldAsVacant(){
         assertThrows(IllegalArgumentException.class,()->new PhoneEstate.Row("House","1 Way","Region",0,0,12000,60,true,false,-1,true,true));
         assertThrows(IllegalArgumentException.class,()->new PhoneEstate.Row("House","1 Way","Region",0,0,12000,60,false,true,7,true,true));

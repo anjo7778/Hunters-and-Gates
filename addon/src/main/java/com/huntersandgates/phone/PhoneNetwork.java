@@ -107,7 +107,7 @@ public final class PhoneNetwork {
             this(feed,inbox,publicView,bank,market,map,estate,credentials,safety,PhoneTravel.unavailable("Modern transport registry unavailable."));
         }
         Open withTravel(PhoneTravel.View travel){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v9"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v10"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -265,17 +265,19 @@ public final class PhoneNetwork {
         b.writeBoolean(view.token() != null); if (view.token() != null) b.writeUUID(view.token());
         b.writeUtf(view.message(), PhoneMarket.MAX_MESSAGE);
     }
-    public record MarketRequest(UUID token, int index, PhoneMarket.Action action) implements CustomPacketPayload {
-        public static final Type<MarketRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_action"));
+    public record MarketRequest(UUID token, int index, PhoneMarket.Action action,long amount,int days) implements CustomPacketPayload {
+        public MarketRequest(UUID token,int index,PhoneMarket.Action action){this(token,index,action,0,0);}
+        public static final Type<MarketRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_action_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf, MarketRequest> CODEC = new StreamCodec<>() {
             public MarketRequest decode(RegistryFriendlyByteBuf b) {
                 UUID token = b.readUUID(); int index = b.readVarInt(); var action = marketAction(b);
-                if (index < 0 || index >= PhoneMarket.MAX_ROWS || action == PhoneMarket.Action.NONE)
+                long amount=b.readVarLong();int days=b.readVarInt();
+                if(index<0||index>=PhoneMarket.MAX_ROWS||!PhoneMarket.validRequest(action,amount,days))
                     throw new DecoderException("Invalid market request");
-                return new MarketRequest(token, index, action);
+                return new MarketRequest(token,index,action,amount,days);
             }
             public void encode(RegistryFriendlyByteBuf b, MarketRequest p) {
-                b.writeUUID(p.token()); b.writeVarInt(p.index()); b.writeByte(p.action().ordinal());
+                b.writeUUID(p.token()); b.writeVarInt(p.index()); b.writeByte(p.action().ordinal());b.writeVarLong(p.amount());b.writeVarInt(p.days());
             }
         };
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
@@ -299,7 +301,7 @@ public final class PhoneNetwork {
         boolean available=b.readBoolean();int total=count(b,PhoneEstate.MAX_TOTAL,available),n=count(b,PhoneEstate.MAX_ROWS,available);
         var rows=new ArrayList<PhoneEstate.Row>(n);
         for(int i=0;i<n;i++)rows.add(new PhoneEstate.Row(b.readUtf(80),b.readUtf(PhoneEstate.MAX_TEXT),b.readUtf(PhoneEstate.MAX_TEXT),
-                b.readInt(),b.readInt(),b.readVarLong(),b.readVarLong(),b.readBoolean(),b.readBoolean(),b.readLong(),b.readBoolean(),b.readBoolean()));
+                b.readInt(),b.readInt(),b.readVarLong(),b.readVarLong(),b.readBoolean(),b.readBoolean(),b.readLong(),b.readBoolean(),b.readBoolean(),b.readVarLong()));
         UUID token=b.readBoolean()?b.readUUID():null;
         return new PhoneEstate.View(available,total,rows,token,b.readUtf(PhoneEstate.MAX_MESSAGE));
     }
@@ -308,24 +310,25 @@ public final class PhoneNetwork {
         for(var r:view.rows()){
             b.writeUtf(r.kind(),80);b.writeUtf(r.address(),PhoneEstate.MAX_TEXT);b.writeUtf(r.region(),PhoneEstate.MAX_TEXT);
             b.writeInt(r.x());b.writeInt(r.z());b.writeVarLong(r.purchase());b.writeVarLong(r.nightly());
-            b.writeBoolean(r.owned());b.writeBoolean(r.rented());b.writeLong(r.until());b.writeBoolean(r.buy());b.writeBoolean(r.rent());
+            b.writeBoolean(r.owned());b.writeBoolean(r.rented());b.writeLong(r.until());b.writeBoolean(r.buy());b.writeBoolean(r.rent());b.writeVarLong(r.resale());
         }
         b.writeBoolean(view.token()!=null);if(view.token()!=null)b.writeUUID(view.token());b.writeUtf(view.message(),PhoneEstate.MAX_MESSAGE);
     }
-    public record EstateRequest(UUID token,int index,PhoneEstate.Action action) implements CustomPacketPayload{
-        public static final Type<EstateRequest> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_estate_action"));
+    public record EstateRequest(UUID token,int index,PhoneEstate.Action action,int days) implements CustomPacketPayload{
+        public EstateRequest(UUID token,int index,PhoneEstate.Action action){this(token,index,action,action==PhoneEstate.Action.RENT_WEEK?PhoneEstate.RENT_DAYS:0);}
+        public static final Type<EstateRequest> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_estate_action_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,EstateRequest> CODEC=new StreamCodec<>(){
             public EstateRequest decode(RegistryFriendlyByteBuf b){
-                UUID token=b.readUUID();int index=b.readVarInt();
-                if(index<0||index>=PhoneEstate.MAX_ROWS)throw new DecoderException("Invalid listing index");
-                return new EstateRequest(token,index,estateAction(b));
+                UUID token=b.readUUID();int index=b.readVarInt();var action=estateAction(b);int days=b.readVarInt();
+                if(index<0||index>=PhoneEstate.MAX_ROWS||!PhoneEstate.validDuration(action,days))throw new DecoderException("Invalid listing request");
+                return new EstateRequest(token,index,action,days);
             }
-            public void encode(RegistryFriendlyByteBuf b,EstateRequest p){b.writeUUID(p.token());b.writeVarInt(p.index());b.writeByte(p.action().ordinal());}
+            public void encode(RegistryFriendlyByteBuf b,EstateRequest p){b.writeUUID(p.token());b.writeVarInt(p.index());b.writeByte(p.action().ordinal());b.writeVarInt(p.days());}
         };
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record EstateReply(UUID token,PhoneEstate.View estate,PhoneBank.View bank) implements CustomPacketPayload{
-        public static final Type<EstateReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_estate_reply"));
+        public static final Type<EstateReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_estate_reply_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,EstateReply> CODEC=new StreamCodec<>(){
             public EstateReply decode(RegistryFriendlyByteBuf b){return new EstateReply(b.readUUID(),readEstate(b),readBank(b));}
             public void encode(RegistryFriendlyByteBuf b,EstateReply p){b.writeUUID(p.token());writeEstate(b,p.estate());writeBank(b,p.bank());}

@@ -31,7 +31,7 @@ final class PhoneEstateService {
     }
     static PhoneEstate.View open(ServerPlayer viewer){
         CountryServer.requireThread(viewer.getServer());invalidate(viewer);
-        return snapshot(viewer,true,"Only completed, registered facilities are listed. Rent is quoted for seven society days.");
+        return snapshot(viewer,true,"Completed registered properties only. Choose 1–30 rental days. Owned buildings can be sold to the native estate service.");
     }
     private static PhoneEstate.View snapshot(ServerPlayer viewer,boolean authorize,String message){
         var state=readyState(viewer);
@@ -47,7 +47,7 @@ final class PhoneEstateService {
                 .thenComparing(PhoneEstate.Offer::id));
         var visible=List.copyOf(offers.subList(0,Math.min(offers.size(),PhoneEstate.MAX_ROWS)));
         UUID token=null;
-        if(authorize&&visible.stream().anyMatch(o->o.row().buy()||o.row().rent())){
+        if(authorize&&visible.stream().anyMatch(o->o.row().buy()||o.row().rent()||o.row().resale()>0)){
             token=UUID.randomUUID();
             LEASES.put(viewer,new PhoneEstate.Lease(viewer.getUUID(),token,viewer.server.overworld().getGameTime(),visible));
         }
@@ -62,7 +62,8 @@ final class PhoneEstateService {
         boolean own=p.mayManage(viewer.getUUID()), rented=viewer.getUUID().equals(p.renter())&&p.rentalUntil()>cycle;
         boolean publicVacant=p.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&(p.renter()==null||p.rentalUntil()<=cycle);
         boolean buy=publicVacant&&p.listed()&&p.price()>0, rent=publicVacant&&p.nightlyRent()>0
-                &&p.nightlyRent()<=PhoneEstate.MAX_MONEY/PhoneEstate.RENT_DAYS;
+                &&p.nightlyRent()<=PhoneEstate.MAX_MONEY/PhoneEstate.MAX_RENT_DAYS;
+        long resale=own&&(p.renter()==null||p.rentalUntil()<=cycle)?p.price()*4/5:0;
         if(!own&&!rented&&!buy&&!rent)return null;
         String region="Country #"+p.country()+" / City #"+p.city();
         var countries=CountryServer.data(viewer.server);
@@ -73,7 +74,7 @@ final class PhoneEstateService {
         var entrance=facility.entrance();
         return new PhoneEstate.Offer(p.id(),p.version(),new PhoneEstate.Row(facility.kind().label(),p.address(),
                 PhoneInbox.clean(region,PhoneEstate.MAX_TEXT),entrance.getX(),entrance.getZ(),
-                buy?p.price():0,rent?p.nightlyRent():0,own,rented,rented?p.rentalUntil():-1,buy,rent));
+                buy?p.price():0,rent?p.nightlyRent():0,own,rented,rented?p.rentalUntil():-1,buy,rent,resale));
     }
     static PhoneNetwork.EstateReply act(ServerPlayer viewer,PhoneNetwork.EstateRequest request){
         CountryServer.requireThread(viewer.getServer());
@@ -93,12 +94,13 @@ final class PhoneEstateService {
         var property=expected==null?null:state.property(expected.id());
         var current=property==null?null:project(viewer,property,CityLifeService.cycle(viewer.server));
         String message;
-        if(!lease.permits(viewer.getUUID(),request.token(),viewer.server.overworld().getGameTime(),request.index(),request.action(),current))
+        if(!PhoneEstate.validDuration(request.action(),request.days())||!lease.permits(viewer.getUUID(),request.token(),viewer.server.overworld().getGameTime(),request.index(),request.action(),current))
             message="Listing changed or quote expired. Reopen the phone to review.";
         else{
             var result=switch(request.action()){
                 case BUY->CityLifeService.purchase(viewer,expected.id(),expected.version());
-                case RENT_WEEK->CityLifeService.rent(viewer,expected.id(),PhoneEstate.RENT_DAYS,expected.version());
+                case RENT_WEEK,RENT_CUSTOM->CityLifeService.rent(viewer,expected.id(),request.days(),expected.version());
+                case SELL->CityLifeService.sell(viewer,expected.id(),expected.version());
             };
             message=result.message();
         }

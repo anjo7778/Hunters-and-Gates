@@ -7,6 +7,7 @@ import com.huntersandgates.society.commerce.CommerceRules;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.CommerceState;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.nexshey.huntersociety.market.HunterMarketManager;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -30,7 +31,7 @@ final class PhoneMarketService {
     static PhoneMarket.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         invalidate(viewer);
-        return snapshot(viewer, services, true, "Auction escrow. Bid at the shown minimum or claim an owned item. Inspect full item properties in the native market.");
+        return snapshot(viewer, services, true, "Native auctions. Hold an eligible item in your main hand and your phone in the offhand to list it. Inspect full properties in the native market.");
     }
 
     private static PhoneMarket.View snapshot(ServerPlayer viewer, SocietyServicesState services, boolean authorize, String message) {
@@ -42,6 +43,8 @@ final class PhoneMarketService {
                 .sorted(Comparator.<CommerceState.Lot>comparingInt(l -> l.owner.equals(owner) ? 0 : owner.equals(l.bidder) ? 1 : 2)
                         .thenComparingLong(l -> l.endsCycle).thenComparing(l -> l.id)).toList();
         var offers = new ArrayList<Offer>();
+        var sale=projectSale(viewer);
+        if(sale!=null)offers.add(sale);
         for (var lot : lots) {
             if (offers.size() >= PhoneMarket.MAX_ROWS) break;
             var offer = project(viewer, lot, cycle);
@@ -52,8 +55,21 @@ final class PhoneMarketService {
             token = UUID.randomUUID();
             LEASES.put(viewer, new Lease(token, viewer.getUUID(), viewer.server.overworld().getGameTime(), List.copyOf(offers)));
         }
-        return new PhoneMarket.View(true, lots.size(), offers.stream().map(Offer::row).toList(), token,
+        return new PhoneMarket.View(true, lots.size()+(sale==null?0:1), offers.stream().map(Offer::row).toList(), token,
                 PhoneInbox.clean(message, PhoneMarket.MAX_MESSAGE));
+    }
+
+    /** The native sell API consumes the exact main-hand stack, so a listing is available only with an owned offhand phone. */
+    private static Offer projectSale(ServerPlayer viewer) {
+        if(!SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer))return null;
+        var held=viewer.getMainHandItem();
+        if(held.isEmpty()||!HunterMarketManager.isPersonalMarketSellable(held))return null;
+        var exact=(CompoundTag)held.save(viewer.server.registryAccess());
+        if(exact.toString().length()>65_536)return null;
+        var row=new PhoneMarket.Row(PhoneInbox.clean(held.getHoverName().getString(),PhoneMarket.MAX_TITLE),
+                PhoneInbox.clean(BuiltInRegistries.ITEM.getKey(held.getItem()).toString(),PhoneMarket.MAX_ITEM),
+                held.getCount(),held.getDamageValue(),held.getMaxDamage(),"NEW LISTING",0,0,0,0,0,true,false,PhoneMarket.Action.OPEN_AUCTION);
+        return new Offer(null,CommerceState.Owner.player(viewer.getUUID()).toString(),"",exact,row);
     }
 
     private static Offer project(ServerPlayer viewer, CommerceState.Lot lot, long cycle) {
@@ -96,7 +112,8 @@ final class PhoneMarketService {
         if (!lease.owner().equals(viewer.getUUID()) || !viewer.isAlive() || viewer.isSpectator() || viewer.isRemoved()
                 || !(SmartphoneItem.ownedBy(viewer.getMainHandItem(), viewer) || SmartphoneItem.ownedBy(viewer.getOffhandItem(), viewer))
                 || !PhoneMarket.withinLease(lease.issued(), viewer.server.overworld().getGameTime())
-                || request.index() < 0 || request.index() >= lease.offers().size()) {
+                || request.index() < 0 || request.index() >= lease.offers().size()
+                || !PhoneMarket.validRequest(request.action(),request.amount(),request.days())) {
             return new PhoneNetwork.MarketReply(request.token(), PhoneMarket.unavailable("Offer expired. Hold your own phone and reopen the app."),
                     PhoneBank.unavailable("Reopen the phone to refresh your native wallet."));
         }
@@ -105,15 +122,19 @@ final class PhoneMarketService {
                 PhoneBank.unavailable("Native payment records unavailable."));
         var expected = lease.offers().get(request.index());
         var data = SocietyServices.nativeData(viewer.getServer());
-        var nativeLot = services.commerce().lot(expected.lot());
-        var current = nativeLot == null ? null : project(viewer, nativeLot, Math.max(0, data.getSimulationCycle()));
+        var nativeLot = expected.lot()==null?null:services.commerce().lot(expected.lot());
+        var current = expected.lot()==null?projectSale(viewer):nativeLot==null?null:project(viewer,nativeLot,Math.max(0,data.getSimulationCycle()));
         String message;
         if (current == null || !expected.equals(current) || !PhoneMarket.sameOffer(expected.row(), current.row(), request.action())) {
             message = "Listing changed. Reopen the phone to review its new price or ownership.";
+        } else if(request.action()==PhoneMarket.Action.BID_CUSTOM&&!PhoneMarket.validBid(current.row(),request.amount())){
+            message="Custom bid must meet the current native minimum and maximum.";
         } else {
-            // No client-supplied amount, lot ID, owner or item is accepted.
+            // Only bounded user choices (amount and duration) travel from the client. Lot ID, owner and exact stack are server-owned.
             var result = switch (request.action()) {
                 case BID_MINIMUM -> CommerceService.bid(viewer, data, services.commerce(), expected.lot(), expected.row().nextBid());
+                case BID_CUSTOM -> CommerceService.bid(viewer,data,services.commerce(),expected.lot(),request.amount());
+                case OPEN_AUCTION -> CommerceService.openAuction(viewer,data,services.commerce(),request.amount(),request.days());
                 case CANCEL -> CommerceService.cancelAuction(viewer, data, services.commerce(), expected.lot());
                 case CLAIM -> CommerceService.claimLot(viewer, data, services.commerce(), expected.lot());
                 default -> throw new IllegalStateException("Non-action was rejected");

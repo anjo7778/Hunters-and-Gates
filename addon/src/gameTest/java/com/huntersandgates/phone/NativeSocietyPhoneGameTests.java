@@ -86,6 +86,41 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void heldStackListingAndCustomBidUseNativeEscrow(GameTestHelper helper){
+        var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();
+        try(var seller=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);
+            seller.state().golds=500;buyer.state().golds=500;
+            bind(helper,seller);
+            seller.player.setItemSlot(EquipmentSlot.OFFHAND,seller.player.getMainHandItem().copy());
+            var sword=new ItemStack(Items.DIAMOND_SWORD);sword.setDamageValue(19);
+            sword.set(DataComponents.CUSTOM_NAME,Component.literal("Exact offhand listing"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,sword.copy());
+            var view=PhoneMarketService.open(seller.player,services);
+            helper.assertTrue(view.rows().size()==1&&view.rows().getFirst().action()==PhoneMarket.Action.OPEN_AUCTION,"Owned offhand phone offers the exact eligible stack");
+            var request=new PhoneNetwork.MarketRequest(view.token(),0,PhoneMarket.Action.OPEN_AUCTION,100,3);
+            seller.player.getMainHandItem().setDamageValue(20);
+            PhoneMarketService.act(seller.player,request);
+            helper.assertTrue(services.commerce().lots().isEmpty()&&seller.player.getMainHandItem().getDamageValue()==20,"Changing the original held item invalidates the listing");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,sword.copy());
+            view=PhoneMarketService.open(seller.player,services);
+            request=new PhoneNetwork.MarketRequest(view.token(),0,PhoneMarket.Action.OPEN_AUCTION,100,3);
+            PhoneMarketService.act(seller.player,request);
+            helper.assertTrue(services.commerce().lots().size()==1&&seller.player.getMainHandItem().isEmpty(),"Native auction consumes the exact original stack");
+            var lot=services.commerce().lots().getFirst();
+            helper.assertTrue(ItemStack.matches(sword,ItemStack.parseOptional(server.registryAccess(),lot.stack))&&lot.reserve==100
+                    &&lot.endsCycle-lot.openedCycle==3,"Native escrow preserves original components, reserve and duration");
+            bind(helper,buyer);var bids=PhoneMarketService.open(buyer.player,services);
+            PhoneMarketService.act(buyer.player,new PhoneNetwork.MarketRequest(bids.token(),0,PhoneMarket.Action.BID_CUSTOM,150,0));
+            helper.assertTrue(lot.bid==150&&PlayerGuildFunds.balance(buyer.player)==350&&PlayerGuildFunds.balance(seller.player)==500,
+                    "Custom bid funds the actual native auction, without early payout or a second wallet");
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void phoneCredentialCannotOverrideForeignOrSuspendedLicense(GameTestHelper helper){
         var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
         var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();

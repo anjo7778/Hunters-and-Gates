@@ -67,13 +67,15 @@ final class PhoneScreen extends Screen {
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left + frameWidth - 128, top + frameHeight - 51, 120, 20).build());
         mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
-            if (!travelPending && !safetyPending && !travelPending && !credentialPending && !estatePending && !marketPending && !collecting && !view.map().sites().isEmpty())
+            if (!travelPending && !safetyPending && !credentialPending && !estatePending && !marketPending && !collecting && !view.map().sites().isEmpty())
                 minecraft.setScreen(new PhoneMapScreen(this, view.map(), page));
         }).bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
         int aw=Math.max(1,(frameWidth-24)/2);
-        buyProperty=addRenderableWidget(Button.builder(Component.literal("Buy"),ignored->actEstate(PhoneEstate.Action.BUY))
+        buyProperty=addRenderableWidget(Button.builder(Component.literal("Buy"),ignored->{
+            if(count()>0)actEstate(estate.rows().get(page).owned()?PhoneEstate.Action.SELL:PhoneEstate.Action.BUY);
+        })
                 .bounds(left+8,top+frameHeight-51,aw,20).build());
-        rentProperty=addRenderableWidget(Button.builder(Component.literal("Rent 7 days"),ignored->actEstate(PhoneEstate.Action.RENT_WEEK))
+        rentProperty=addRenderableWidget(Button.builder(Component.literal("Rent"),ignored->actEstate(PhoneEstate.Action.RENT_CUSTOM))
                 .bounds(left+12+aw,top+frameHeight-51,aw,20).build());
         issueCredential=addRenderableWidget(Button.builder(Component.literal("Issue copy"),ignored->issueCredential())
                 .bounds(left+frameWidth-107,top+frameHeight-51,99,20).build());
@@ -117,9 +119,26 @@ final class PhoneScreen extends Screen {
         if(!credentialPending||credentials.token()==null||!credentials.token().equals(reply.token()))return;
         credentialPending=false;credentials=reply.credentials();scroll=0;update();
     }
+    private boolean busy(){return travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting;}
     private void actEstate(PhoneEstate.Action action){
-        if(travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
-        estatePending=true;update();PacketDistributor.sendToServer(new PhoneNetwork.EstateRequest(estate.token(),page,action));
+        if(busy()||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
+        var property=estate.rows().get(page);
+        if(action==PhoneEstate.Action.RENT_CUSTOM){
+            minecraft.setScreen(new PhoneTransactionScreen(this,"Rent "+property.kind(),List.of(
+                    new PhoneTransactionScreen.Field("Society days (1–30)",1,PhoneEstate.MAX_RENT_DAYS,PhoneEstate.RENT_DAYS)),
+                    v->"Total "+property.cost(action,(int)v[0])+" gold for "+v[0]+" days.",
+                    v->sendEstate(action,(int)v[0])));
+        }else{
+            String review=action==PhoneEstate.Action.SELL
+                    ?"Receive "+property.resale()+" gold. The deed and ALL remaining contents transfer to the public estate service."
+                    :"Pay "+property.purchase()+" gold for "+property.address()+". Native ownership is rechecked.";
+            minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneEstate.Action.SELL?"Confirm property resale":"Confirm property purchase",
+                    List.of(),v->review,v->sendEstate(action,0)));
+        }
+    }
+    private void sendEstate(PhoneEstate.Action action,int days){
+        if(busy()||estate.token()==null||tab!=Tab.ESTATE||count()==0||!estate.rows().get(page).permits(action))return;
+        estatePending=true;update();PacketDistributor.sendToServer(new PhoneNetwork.EstateRequest(estate.token(),page,action,days));
     }
     void receiveEstate(PhoneNetwork.EstateReply reply){
         if(!estatePending||estate.token()==null||!estate.token().equals(reply.token()))return;
@@ -128,11 +147,26 @@ final class PhoneScreen extends Screen {
         scroll=0;update();
     }
     private void actMarket() {
-        if (travelPending || safetyPending || credentialPending || estatePending || marketPending || collecting || market.token() == null || tab != Tab.MARKET || count() == 0) return;
-        var action = market.rows().get(page).action();
-        if (action == PhoneMarket.Action.NONE) return;
-        marketPending = true; update();
-        PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(market.token(), page, action));
+        if(busy()||market.token()==null||tab!=Tab.MARKET||count()==0)return;
+        var row=market.rows().get(page);var action=row.action();
+        if(action==PhoneMarket.Action.NONE)return;
+        if(action==PhoneMarket.Action.BID_MINIMUM){
+            minecraft.setScreen(new PhoneTransactionScreen(this,"Bid on "+row.title(),List.of(
+                    new PhoneTransactionScreen.Field("Bid gold (min "+row.nextBid()+")",row.nextBid(),PhoneMarket.MAX_PRICE,row.nextBid())),
+                    v->"Escrow bid: "+v[0]+" gold. Native wallet debit: "+PhoneMarket.bidDebit(row,v[0])+" gold.",
+                    v->sendMarket(PhoneMarket.Action.BID_CUSTOM,v[0],0)));
+        }else if(action==PhoneMarket.Action.OPEN_AUCTION){
+            minecraft.setScreen(new PhoneTransactionScreen(this,"List "+row.title()+" ×"+row.quantity(),List.of(
+                    new PhoneTransactionScreen.Field("Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
+                    new PhoneTransactionScreen.Field("Society days (1–7)",1,7,2)),
+                    v->"List the entire held stack at "+v[0]+" gold for "+v[1]+" days. Original item moves to native escrow.",
+                    v->sendMarket(action,v[0],(int)v[1])));
+        }else sendMarket(action,0,0);
+    }
+    private void sendMarket(PhoneMarket.Action action,long amount,int days){
+        if(busy()||market.token()==null||tab!=Tab.MARKET||count()==0)return;
+        marketPending=true;update();
+        PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(market.token(),page,action,amount,days));
     }
     void receiveMarket(PhoneNetwork.MarketReply reply) {
         if (!marketPending || market.token() == null || !market.token().equals(reply.token())) return;
@@ -178,15 +212,16 @@ final class PhoneScreen extends Screen {
         marketAction.visible = tab == Tab.MARKET;
         var offered = marketAction.visible && count() > 0 ? market.rows().get(page).action() : PhoneMarket.Action.NONE;
         marketAction.setMessage(Component.literal(switch (offered) {
-            case BID_MINIMUM -> "Bid minimum"; case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case NONE -> "No action";
+            case BID_MINIMUM,BID_CUSTOM -> "Place bid"; case OPEN_AUCTION -> "Create auction";
+            case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case NONE -> "No action";
         }));
         marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && !travelPending && market.token() != null && offered != PhoneMarket.Action.NONE;
         buyProperty.visible=rentProperty.visible=tab==Tab.ESTATE;
         var property=tab==Tab.ESTATE&&count()>0?estate.rows().get(page):null;
         boolean ready=property!=null&&estate.token()!=null&&!estatePending&&!collecting&&!marketPending&&!credentialPending&&!safetyPending&&!travelPending;
-        buyProperty.active=ready&&property.buy();rentProperty.active=ready&&property.rent();
-        buyProperty.setMessage(Component.literal(property!=null&&property.buy()?"Buy "+property.purchase()+"g":"Buy"));
-        rentProperty.setMessage(Component.literal(property!=null&&property.rent()?"Rent "+property.cost(PhoneEstate.Action.RENT_WEEK)+"g":"Rent 7 days"));
+        buyProperty.active=ready&&(property.buy()||property.resale()>0);rentProperty.active=ready&&property.rent();
+        buyProperty.setMessage(Component.literal(property!=null&&property.resale()>0?"Sell "+property.resale()+"g":property!=null&&property.buy()?"Buy "+property.purchase()+"g":"Buy"));
+        rentProperty.setMessage(Component.literal(property!=null&&property.rent()?"Rent "+property.nightly()+"g/day":"Rent"));
         issueCredential.visible=tab==Tab.IDENTITY;
         issueCredential.active=issueCredential.visible&&count()>0&&credentials.rows().get(page).issueable()
                 &&credentials.token()!=null&&!credentialPending&&!estatePending&&!collecting&&!marketPending&&!safetyPending&&!travelPending;
@@ -285,9 +320,13 @@ final class PhoneScreen extends Screen {
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if (r.maxDamage() > 0) add(content, "Durability " + (r.maxDamage() - r.damage()) + "/" + r.maxDamage(), 0xffa8bdd5);
-                add(content, "Reserve " + r.reserve() + " · funded bid " + r.bid() + " gold", 0xffd2deed);
-                if (r.nextBid() > 0) add(content, "Next bid " + r.nextBid() + " · debit " + r.debit() + " gold", 0xffffca85);
-                add(content, "Ends society day " + r.endsCycle(), 0xffa8bdd5);
+                if(r.action()==PhoneMarket.Action.OPEN_AUCTION){
+                    add(content,"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
+                }else{
+                    add(content,"Reserve "+r.reserve()+" · funded bid "+r.bid()+" gold",0xffd2deed);
+                    if(r.nextBid()>0)add(content,"Minimum bid "+r.nextBid()+" · debit "+r.debit()+" gold",0xffffca85);
+                    add(content,"Ends society day "+r.endsCycle(),0xffa8bdd5);
+                }
                 add(content, marketPending ? "Requesting native settlement..." : market.message(), 0xffafbed0);
                 if (market.total() > market.rows().size())
                     add(content, "Showing " + market.rows().size() + " of " + market.total() + " records.", 0xffafbed0);
@@ -306,7 +345,8 @@ final class PhoneScreen extends Screen {
                 add(content,r.region()+" · X "+r.x()+" / Z "+r.z(),0xffa8bdd5);
                 add(content,r.owned()?"Your deed":r.rented()?"Your rental until society day "+r.until():"Ready and available",0xff91dbb8);
                 if(r.buy())add(content,"Purchase: "+r.purchase()+" gold",0xffffca85);
-                if(r.rent())add(content,"Rent: "+r.nightly()+" gold/day · 7 days: "+r.cost(PhoneEstate.Action.RENT_WEEK)+" gold",0xffffca85);
+                if(r.rent())add(content,"Rent: "+r.nightly()+" gold/day · choose 1–30 days",0xffffca85);
+                if(r.resale()>0)add(content,"Resale: "+r.resale()+" gold · remaining contents transfer with the deed",0xffffca85);
                 add(content,estatePending?"Submitting native property transaction...":estate.message(),0xffafbed0);
                 if(estate.total()>estate.rows().size())add(content,"Showing "+estate.rows().size()+" of "+estate.total()+" records.",0xffafbed0);
             }

@@ -6,9 +6,9 @@ import java.util.UUID;
 
 /** Bounded view of existing auction escrow. No item stacks, bidder identities or raw NPC data on the wire. */
 public final class PhoneMarket {
-    public static final int MAX_ROWS = 48, MAX_TOTAL = 512, MAX_TITLE = 160, MAX_ITEM = 256, MAX_MESSAGE = 256;
+    public static final int MAX_ROWS = 48, MAX_TOTAL = 513, MAX_TITLE = 160, MAX_ITEM = 256, MAX_MESSAGE = 256;
     public static final long MAX_PRICE = 1_000_000_000_000L, LEASE_TICKS = 1200;
-    public enum Action { NONE, BID_MINIMUM, CANCEL, CLAIM }
+    public enum Action { NONE, BID_MINIMUM, CANCEL, CLAIM, BID_CUSTOM, OPEN_AUCTION }
     public record Row(String title, String item, int quantity, int damage, int maxDamage,
                       String status, long reserve, long bid, long nextBid, long debit,
                       long endsCycle, boolean owned, boolean leading, Action action) {
@@ -19,7 +19,8 @@ public final class PhoneMarket {
                     || nextBid < 0 || nextBid > MAX_PRICE || debit < 0 || debit > nextBid || endsCycle < 0)
                 throw new IllegalArgumentException("Invalid market row");
             if (action == Action.BID_MINIMUM && (owned || nextBid < 1 || debit < 1)
-                    || ((action == Action.CANCEL || action == Action.CLAIM) && !owned))
+                    || action == Action.BID_CUSTOM
+                    || ((action == Action.CANCEL || action == Action.CLAIM || action == Action.OPEN_AUCTION) && !owned))
                 throw new IllegalArgumentException("Invalid market action");
         }
     }
@@ -40,7 +41,23 @@ public final class PhoneMarket {
         return issued >= 0 && now >= issued && now - issued <= LEASE_TICKS;
     }
     static boolean sameOffer(Row expected, Row actual, Action requested) {
-        return expected != null && expected.equals(actual) && expected.action() == requested && requested != Action.NONE;
+        return expected != null && expected.equals(actual) && requested != Action.NONE
+                && (expected.action() == requested || expected.action() == Action.BID_MINIMUM && requested == Action.BID_CUSTOM);
+    }
+    static boolean validRequest(Action action,long amount,int days) {
+        return switch(action) {
+            case BID_CUSTOM -> amount>=1&&amount<=MAX_PRICE&&days==0;
+            case OPEN_AUCTION -> amount>=1&&amount<=MAX_PRICE&&days>=1&&days<=7;
+            case BID_MINIMUM,CANCEL,CLAIM -> amount==0&&days==0;
+            case NONE -> false;
+        };
+    }
+    static boolean validBid(Row row,long amount) {
+        return row.action()==Action.BID_MINIMUM&&amount>=row.nextBid()&&amount<=MAX_PRICE;
+    }
+    public static long bidDebit(Row row,long amount) {
+        if(!validBid(row,amount))throw new IllegalArgumentException("Invalid bid amount");
+        return row.leading()?amount-row.bid():amount;
     }
     private static void text(String value, int max) {
         if (value == null || value.length() > max) throw new IllegalArgumentException("Invalid market text");

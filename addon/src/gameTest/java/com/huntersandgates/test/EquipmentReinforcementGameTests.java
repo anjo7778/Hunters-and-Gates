@@ -101,6 +101,72 @@ public final class EquipmentReinforcementGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=120)
+    public static void paidEvolutionRetainsReinforcementAndNativeIdentity(GameTestHelper helper){
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;
+            var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
+            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate")){
+                var item=stack(id);
+                var reagent=new ItemStack(EquipmentContent.CORRUPTED_CRYSTAL.get(),8);
+                helper.assertTrue(menu(helper,player,item,reagent).getSlot(2).getItem().isEmpty(),
+                    "Evolution requires existing maximum reinforcement");
+                CustomData.update(DataComponents.CUSTOM_DATA,item,t->t.putInt(EquipmentReinforcement.LEVEL_KEY,3));
+                var profile=GearProfiles.find(item).orElseThrow();
+                item.setDamageValue(item.getMaxDamage()/2);
+                int damage=item.getDamageValue();
+                item.set(DataComponents.CUSTOM_NAME,Component.literal("Evolving gear"));
+                item.enchant(enchantment,1);
+                CustomData.update(DataComponents.CUSTOM_DATA,item,t->t.putString("unrelated","kept"));
+                player.giveExperienceLevels(100);
+                for(int stage=1;stage<=4;stage++){
+                    int xp=player.experienceLevel;
+                    var m=menu(helper,player,item,reagent);
+                    var preview=m.getSlot(2).getItem().copy();
+                    int cost=m.getCost();
+                    helper.assertTrue(EquipmentReinforcement.evolution(item)==stage-1
+                        &&EquipmentReinforcement.evolution(preview)==stage&&EquipmentReinforcement.level(preview)==3
+                        &&cost==6+6*stage&&m.getSlot(1).getItem().getCount()==8&&player.experienceLevel==xp,
+                        "Preview preserves previous state and charges only on pickup");
+                    m.clicked(2,0,ClickType.PICKUP,player);
+                    var obtained=m.getCarried().copy();
+                    helper.assertTrue(ItemStack.matches(obtained,preview)&&m.getSlot(0).getItem().isEmpty()
+                        &&m.getSlot(1).getItem().getCount()==8-2*stage&&player.experienceLevel==xp-cost,
+                        "Native anvil consumes exact catalysts and XP");
+                    m.setCarried(ItemStack.EMPTY);
+                    item=ItemStack.parse(helper.getLevel().registryAccess(),obtained.save(helper.getLevel().registryAccess())).orElseThrow();
+                    helper.assertTrue(item.is(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)))
+                        &&item.getDamageValue()==damage&&item.getEnchantmentLevel(enchantment)==1
+                        &&item.getHoverName().getString().equals("Evolving gear")
+                        &&item.get(DataComponents.CUSTOM_DATA).copyTag().getString("unrelated").equals("kept")
+                        &&EquipmentReinforcement.evolution(item)==stage,
+                        "Native serialization retains exact gear identity, condition, components and evolution");
+                    checkBonus(helper,item,3);
+                    var mods=item.getAttributeModifiers().modifiers().stream().filter(e->e.modifier().id().equals(EquipmentReinforcement.evolutionModifierId(profile))).toList();
+                    var slot=profile.weapon()?EquipmentSlot.MAINHAND:((ArmorItem)item.getItem()).getEquipmentSlot();
+                    double expected=profile.weapon()?EvolutionRules.weaponBonus(stage):EvolutionRules.armorToughness(stage);
+                    helper.assertTrue(mods.size()==1&&mods.getFirst().slot().test(slot)
+                        &&mods.getFirst().attribute().equals(profile.weapon()?Attributes.ATTACK_DAMAGE:Attributes.ARMOR_TOUGHNESS)
+                        &&mods.getFirst().modifier().amount()==expected,"One bounded evolution modifier in actual slot");
+                }
+                helper.assertTrue(menu(helper,player,item,reagent).getSlot(2).getItem().isEmpty(),"Transcendent equipment cannot advance");
+                var repair=menu(helper,player,item,stack(profile.repair())).getSlot(2).getItem();
+                helper.assertTrue(!repair.isEmpty()&&repair.getDamageValue()<damage
+                    &&EquipmentReinforcement.level(repair)==3&&EquipmentReinforcement.evolution(repair)==4,
+                    "Native repair retains both paid enhancement states");
+            }
+            var forged=stack("huntersgates:argentite_sword");
+            CustomData.update(DataComponents.CUSTOM_DATA,forged,t->t.putInt(EquipmentReinforcement.EVOLUTION_KEY,4));
+            helper.assertTrue(EquipmentReinforcement.evolution(forged)==-1
+                &&menu(helper,player,forged,crystals(64)).getSlot(2).getItem().isEmpty(),
+                "Malformed evolution cannot be legitimized by ordinary reinforcement");
+            checkBonus(helper,forged,0);
+            var ordinary=menu(helper,player,new ItemStack(Items.DIAMOND_SWORD),new ItemStack(EquipmentContent.CORRUPTED_CRYSTAL.get(),8));
+            helper.assertTrue(ordinary.getSlot(2).getItem().isEmpty(),"Unrelated vanilla equipment cannot evolve");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=100)
     public static void invalidMaterialsLevelsAndUnpaidPickupCannotCreateEnhancement(GameTestHelper helper){
         try(var actor=TestHunters.awakened(helper)){

@@ -8,6 +8,7 @@ import com.huntersandgates.tournament.TournamentService;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import com.mojang.logging.LogUtils;
 import net.minecraft.nbt.CompoundTag;
@@ -51,9 +52,49 @@ public final class NpcArtifactUse {
         }
         return true;
     }
+    // Stock at most three distinct useful families through automatic purchases.
+    // This is a spending preference, not an inventory or grade limit.
+    private static final int AUTO_RESERVE_FAMILIES=3;
+    static boolean wantsPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                 SocietyHunterProfile profile,ItemStack offered){
+        var d=supported(offered);
+        if(d==null||profile==null||profile.presenceEntityId==null||profile.status!=HunterLifeStatus.ACTIVE
+                ||profile.retirementRequested||CommerceService.marketValue(offered,data)<=0)return false;
+        HunterEntity actor=null;
+        for(var level:server.getAllLevels()){
+            var found=level.getEntity(profile.presenceEntityId);
+            if(found instanceof HunterEntity h){actor=h;break;}
+        }
+        if(!eligible(actor)||HunterPresenceManager.profileFor(data,actor)!=profile)return false;
+        String role=profile.hunterClass==null?"":profile.hunterClass.toLowerCase(java.util.Locale.ROOT);
+        var e=d.effect();
+        // Stock universal survival effects or role-appropriate support/combat
+        // artifacts, rather than treating every catalog accessory as useful.
+        boolean useful=switch(e.mode()){
+            case HEAL,CLEANSE,THAW,FIRE_REDUCE,AIR_RESTORE -> true;
+            case ALLY_HEAL,ALLY_CLEANSE,ALLY_STATUS -> role.contains("heal")||role.contains("support");
+            case TARGET_STATUS,TARGET_FREEZE,TARGET_IGNITE,KNOCKBACK,DISPEL -> !role.contains("heal");
+            case SELF_STATUS -> !e.status().equals(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST)
+                &&!e.status().equals(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)
+                ||(!role.contains("heal")&&!role.contains("mage")&&!role.contains("archer")&&!role.contains("ranger"));
+            default -> false;
+        };
+        if(!useful)return false;
+        var owner=Owner.hunter(profile.hunterId);var families=new java.util.HashSet<String>();
+        for(var lot:state.lots.values()){
+            if(!stored(lot,owner))continue;
+            var current=supported(decode(server,lot));
+            if(current==null)continue;
+            if(current.key().equals(d.key()))return false;
+            families.add(current.key());
+            if(families.size()>=AUTO_RESERVE_FAMILIES)return false;
+        }
+        return true;
+    }
     private static boolean combatMode(CatalogArtifactEffects.Effect e){
         return e.mode()==CatalogArtifactEffects.Mode.SELF_STATUS||e.mode()==CatalogArtifactEffects.Mode.TARGET_STATUS
-            ||e.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||e.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE;
+            ||e.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||e.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE
+            ||e.mode()==CatalogArtifactEffects.Mode.KNOCKBACK||e.mode()==CatalogArtifactEffects.Mode.DISPEL;
     }
     private static double urgency(HunterEntity actor,CatalogArtifactEffects.Effect e,LivingEntity target){
         if(NpcArtifactSupport.supports(e))return NpcArtifactSupport.urgency(actor,e,target);

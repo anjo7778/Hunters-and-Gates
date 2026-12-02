@@ -94,13 +94,7 @@ public final class CatalogArtifactEffects {
                 var target=PowerTargets.aimed(player,8);
                 yield applyStatus(target,e);
             }
-            case KNOCKBACK -> {
-                var target=PowerTargets.aimed(player,6);
-                if(target==null)yield false;
-                Vec3 before=target.getDeltaMovement();
-                target.knockback(e.amount(),player.getX()-target.getX(),player.getZ()-target.getZ());
-                yield target.getDeltaMovement().distanceToSqr(before)>1e-8;
-            }
+            case KNOCKBACK -> applyKnockback(player,PowerTargets.aimed(player,6),e);
             case SELF_STATUS -> applyStatus(player,e);
             case CLEANSE,HEAL,THAW,FIRE_REDUCE,AIR_RESTORE -> applyRecovery(player,e);
             case ALLY_HEAL -> {
@@ -142,14 +136,7 @@ public final class CatalogArtifactEffects {
             }
             case DISPEL -> {
                 var foe=dispelTarget(player);
-                if(foe==null)yield false;
-                int removed=0;
-                for(var effect:dispellable(foe)){
-                    if(removed>=(int)e.amount()||!eligible(player)||!validHostile(player,foe))break;
-                    var current=foe.getEffect(effect.getEffect());
-                    if(current==effect&&foe.removeEffect(effect.getEffect()))removed++;
-                }
-                yield removed>0;
+                yield applyDispel(foe,e,()->eligible(player)&&validHostile(player,foe));
             }
         };
     }
@@ -237,6 +224,31 @@ public final class CatalogArtifactEffects {
             .sorted(Comparator.comparingInt(MobEffectInstance::getDuration).reversed()
                 .thenComparing(e->net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(e.getEffect().value()).toString()))
             .toList();
+    }
+    /** Share the reviewed finite vanilla buff whitelist, never arbitrary power state. */
+    public static int dispellableCount(LivingEntity foe){
+        return foe==null||!foe.isAlive()||foe.isRemoved()?0:dispellable(foe).size();
+    }
+    public static boolean applyDispel(LivingEntity foe,Effect e,java.util.function.BooleanSupplier stillAuthorized){
+        if(foe==null||e==null||e.mode()!=Mode.DISPEL||stillAuthorized==null
+                ||foe.level().isClientSide||foe.getServer()==null||!foe.getServer().isSameThread()
+                ||!foe.isAlive()||foe.isRemoved()||!stillAuthorized.getAsBoolean())return false;
+        int removed=0;
+        for(var effect:dispellable(foe)){
+            if(removed>=(int)e.amount()||!stillAuthorized.getAsBoolean())break;
+            var current=foe.getEffect(effect.getEffect());
+            if(current==effect&&foe.removeEffect(effect.getEffect()))removed++;
+        }
+        return removed>0;
+    }
+    public static boolean applyKnockback(LivingEntity actor,LivingEntity foe,Effect e){
+        if(actor==null||foe==null||actor==foe||e==null||e.mode()!=Mode.KNOCKBACK
+                ||!actor.isAlive()||!foe.isAlive()||foe.isRemoved()||actor.level()!=foe.level()
+                ||actor.level().isClientSide||actor.getServer()==null||!actor.getServer().isSameThread()
+                ||actor.distanceToSqr(foe)>36)return false;
+        Vec3 before=foe.getDeltaMovement();
+        foe.knockback(e.amount(),actor.getX()-foe.getX(),actor.getZ()-foe.getZ());
+        return foe.getDeltaMovement().distanceToSqr(before)>1e-8;
     }
     private static LivingEntity dispelTarget(ServerPlayer player){
         var foe=PowerTargets.aimed(player,8);

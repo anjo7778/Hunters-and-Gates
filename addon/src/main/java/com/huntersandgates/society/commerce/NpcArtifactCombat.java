@@ -52,6 +52,16 @@ final class NpcArtifactCombat {
                 :effect.amount()-foe.getRemainingFireTicks();
             return benefit>=20?24+benefit/1000D:0;
         }
+        if(mode==CatalogArtifactEffects.Mode.KNOCKBACK){
+            if(!validTarget(hunter,foe)||foe.distanceToSqr(hunter)>9||hunter.getHealth()>hunter.getMaxHealth()*.65)return 0;
+            // Only emergency spacing; do not routinely push enemies out of melee reach.
+            return 54+effect.amount()*.1;
+        }
+        if(mode==CatalogArtifactEffects.Mode.DISPEL){
+            if(!validTarget(hunter,foe))return 0;
+            int count=CatalogArtifactEffects.dispellableCount(foe);
+            return count>0?38+Math.min(count,effect.amount()):0;
+        }
         if(status==null)return 0;
         double score=0;
         if(mode==CatalogArtifactEffects.Mode.SELF_STATUS){
@@ -81,6 +91,11 @@ final class NpcArtifactCombat {
         if(urgency(hunter,effect,foe)<=0)return false;
         if(effect.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||effect.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE)
             return CatalogArtifactEffects.applyElemental(foe,effect);
+        if(effect.mode()==CatalogArtifactEffects.Mode.KNOCKBACK)
+            return CatalogArtifactEffects.applyKnockback(hunter,foe,effect);
+        if(effect.mode()==CatalogArtifactEffects.Mode.DISPEL)
+            return CatalogArtifactEffects.applyDispel(foe,effect,()->validTarget(hunter,foe)
+                &&hunter.isAlive()&&!TournamentService.protectedEntity(hunter)&&!TournamentSuppression.limited(hunter));
         return CatalogArtifactEffects.applyStatus(effect.mode()==CatalogArtifactEffects.Mode.SELF_STATUS?hunter:foe,effect);
     }
     private NpcArtifactCombat(){}

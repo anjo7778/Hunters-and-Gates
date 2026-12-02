@@ -132,7 +132,7 @@ public final class CommerceState {
         "catalog_ember_ward","catalog_tidal_pendant","catalog_windstep_ring","catalog_feather_charm","catalog_bastion_ring","catalog_valor_band",
         "catalog_suppression_bracelet","catalog_snare_seal","catalog_hunters_mark",
         "catalog_field_medic_charm","catalog_purity_seal","catalog_scouts_beacon","catalog_iron_covenant",
-        "catalog_frostbind_sigil","catalog_emberfang_seal");
+        "catalog_frostbind_sigil","catalog_emberfang_seal","catalog_kinetic_gauntlet","catalog_nullstone_relic");
     record ArtifactDeadline(UUID hunter,String family){}
     final LinkedHashMap<ArtifactDeadline,Long> npcArtifactDeadlines=new LinkedHashMap<>();
     final java.util.Set<UUID> activatingArtifacts=new java.util.HashSet<>();

@@ -759,15 +759,19 @@ public final class CommerceService {
             ItemStack item = decode(lot.stack, server);
             if(item.isEmpty())continue;
             boolean armorCandidate=item.getItem() instanceof ArmorItem;
+            boolean artifactCandidate=EquipmentMarketValue.profile(item)
+                .filter(p->p.kind()==com.huntersandgates.equipment.EquipmentPriceRules.Kind.ARTIFACT).isPresent();
             if(armorCandidate){
                 if(!OwnedArmor.wantsPurchase(server,data,state,hunter,item))continue;
+            }else if(artifactCandidate){
+                if(!NpcArtifactUse.wantsPurchase(server,data,state,hunter,item))continue;
             }else if(!weapon(item)||!roleCompatible(hunter,item))continue;
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
             long appraisal=marketValue(item,data);
             if(appraisal<=0)continue;
             long maximum = CommerceRules.npcBidLimit(hunter.marketGold, appraisal, hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
-            if(!armorCandidate){
+            if(!armorCandidate&&!artifactCandidate){
                 if(equipped!=null&&!prefersSword(item,decode(equipped.stack,server)))continue;
                 // Wait for an already owned compatible weapon to be evaluated.
                 if(state.lots.values().stream().anyMatch(own->own.owner.equals(owner)&&own.status==LotStatus.STORED

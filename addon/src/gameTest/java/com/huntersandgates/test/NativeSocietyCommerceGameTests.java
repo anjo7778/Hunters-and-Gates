@@ -1040,6 +1040,80 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcExceptionalDispelConsumesRealOwnedRelicWithoutRemovingUnreviewedEffects(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Nullstone owner",1000,"Fighter");
+            var relic=com.huntersandgates.equipment.CatalogArtifactContent.find("nullstone_relic").orElseThrow();
+            helper.assertTrue(relic.discoveryOnly(),"Exceptional item remains discovery only");
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(relic.item()));
+            var hunter=f.materialize(buyer);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Actual monster");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded native enemy");
+                hunter.setNoAi(false);hunter.setTarget(foe);
+                var fx=net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE;
+                foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(fx,200,0));
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack)
+                    &&foe.hasEffect(fx),"Unreviewed protection is not a dispel target");
+                var strength=net.minecraft.world.effect.MobEffects.DAMAGE_BOOST;
+                var speed=net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;
+                foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(strength,200,0));
+                foe.addEffect(new net.minecraft.world.effect.MobEffectInstance(speed,300,0));
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&!foe.hasEffect(strength)&&!foe.hasEffect(speed)&&foe.hasEffect(fx)
+                    &&relic.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==relic.charges()-1,
+                    "One paid charge removes only reviewed finite buffs, no innate power mutation");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Persistent family cooldown");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void autonomousNpcArtifactPurchaseUsesRealFundsAndRejectsDuplicateFamily(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Recovery reserve buyer",1000,"Fighter");var hunter=f.materialize(buyer);
+            var d=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+            var stronger=com.huntersandgates.equipment.CatalogArtifactContent.find("lifeweaver_pendant").orElseThrow();
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(d.item()));
+            var offer=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(offer.ok(),"Actual recovery artifact deposited");
+            var lot=f.state.lot(offer.id());
+            var decision=CommerceService.class.getDeclaredMethod("autonomousBid",MinecraftServer.class,
+                HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class);
+            decision.setAccessible(true);
+            buyer.marketGold=60;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(lot.bidder==null&&buyer.marketGold==60,"Native bid ceiling is respected");
+            buyer.marketGold=1000;
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(CommerceState.Owner.hunter(buyer.hunterId).equals(lot.bidder)&&buyer.marketGold==980,"Real artifact bid funded");
+            for(int i=0;i<8&&lot.status==CommerceState.LotStatus.AUCTION;i++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED&&!lot.equipped
+                &&lot.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                &&PlayerGuildFunds.balance(seller.player)+buyer.marketGold==2000,
+                "Exact reserve transfer conserves native gold");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(stronger.item()));
+            var duplicate=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
+            helper.assertTrue(duplicate.ok(),"Separate same-family variant offered");
+            decision.invoke(null,f.server,f.data,f.state,buyer,f.cycle);
+            helper.assertTrue(f.state.lot(duplicate.id()).bidder==null&&buyer.marketGold==980,
+                "An existing usable recovery reserve blocks redundant purchases");
+            hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
+                "Purchased real reserve can pay an actual recovery effect");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

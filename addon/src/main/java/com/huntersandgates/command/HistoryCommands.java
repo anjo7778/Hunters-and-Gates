@@ -3,6 +3,9 @@ package com.huntersandgates.command;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.history.ChronicleStorage;
+import com.huntersandgates.history.HistoricalLegacy;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.history.NativeChronicleRuntime;
 import com.huntersandgates.history.WorldChronicle;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -37,6 +40,11 @@ public final class HistoryCommands {
                         .then(Commands.argument("page", IntegerArgumentType.integer(1,
                                 (WorldChronicle.MAX_EVENTS + ROWS - 1) / ROWS))
                                 .executes(context -> archive(context.getSource(), IntegerArgumentType.getInteger(context, "page")))))
+                .then(Commands.literal("legacy")
+                        .executes(context -> legacy(context.getSource(), null))
+                        .then(Commands.argument("hunter", StringArgumentType.greedyString())
+                                .executes(context -> legacy(context.getSource(),
+                                        StringArgumentType.getString(context, "hunter")))))
                 .then(Commands.literal("enable_existing")
                         .requires(source -> source.getEntity() instanceof ServerPlayer player && CountryServer.canEdit(player))
                         .then(Commands.argument("baseline", StringArgumentType.word())
@@ -79,7 +87,7 @@ public final class HistoryCommands {
                     " failed capture attempt(s); the chronology may be incomplete.");
         if (history.archivedCount() == WorldChronicle.MAX_EVENTS)
             say(source, "Archive capacity reached. Native simulation remains active; pending history is retained.");
-        say(source, "Read disclosed records with /hunterhistory archive [page].");
+        say(source, "Read /hunterhistory archive [page] or /hunterhistory legacy [public Hunter name].");
         return 1;
     }
 
@@ -103,6 +111,50 @@ public final class HistoryCommands {
             say(source, "Cycle " + record.cycle() + " | " + provenance + " | " +
                     record.kind().name().toLowerCase(Locale.ROOT).replace('_', ' '));
         }
+        return 1;
+    }
+
+    private static int legacy(CommandSourceStack source, String name) {
+        var found = NativeChronicleRuntime.configured(source.getServer());
+        var services = SocietyServices.state(source.getServer());
+        if (found.isEmpty() || services == null) {
+            say(source, "No readable public history is available.");
+            return 0;
+        }
+        var civic = services.civic();
+        CivicState.Registration person;
+        if (name == null && source.getEntity() instanceof ServerPlayer player) {
+            person = civic.registration(player.getUUID());
+        } else {
+            if (name == null || name.length() > 80) return 0;
+            var matches = civic.registrations().stream()
+                    .filter(value -> !value.concealed() &&
+                            value.status() != CivicState.LicenseStatus.UNREGISTERED &&
+                            value.name().equalsIgnoreCase(name.strip()))
+                    .limit(2).toList();
+            if (matches.size() != 1) {
+                say(source, "No unique disclosed Hunter matches that name.");
+                return 0;
+            }
+            person = matches.getFirst();
+        }
+        if (person == null || person.concealed() || person.status() == CivicState.LicenseStatus.UNREGISTERED) {
+            say(source, "No disclosed Hunter legacy is available.");
+            return 0;
+        }
+        var view = HistoricalLegacy.view(found.get(), person.id(), id -> {
+            var current = civic.registration(id);
+            return current != null && !current.concealed() &&
+                    current.status() != CivicState.LicenseStatus.UNREGISTERED;
+        });
+        if (view.isEmpty()) {
+            say(source, "No retained public historical achievements or career transitions yet.");
+            return 0;
+        }
+        var legacy = view.get();
+        say(source, person.name() + " | " + (legacy.legendary() ? "Recognized historical legend" : "Recorded Hunter legacy"));
+        say(source, "Retained public achievements: " + legacy.achievements() + " | Recorded career: " + legacy.career());
+        say(source, "Historical recognition is not a rank, stat boost or additional native reward.");
         return 1;
     }
 

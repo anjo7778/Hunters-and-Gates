@@ -23,7 +23,25 @@ public final class AppearanceProfiles {
             "sans_appearance", () -> AttachmentType.builder(() -> "")
                     .serialize(Codec.STRING).copyOnDeath().build());
 
+    public static final Supplier<AttachmentType<String>> SANS_EYE = ATTACHMENTS.register(
+            "sans_eye_settings", () -> AttachmentType.builder(() -> "")
+                    .serialize(Codec.STRING).copyOnDeath().build());
+
     private AppearanceProfiles() {}
+
+    public static SansEyeSettings eyeSettings(Player player) {
+        if(!player.hasData(SANS_EYE))return SansEyeSettings.DEFAULT;
+        return SansEyeSettings.decode(player.getData(SANS_EYE)).orElse(SansEyeSettings.DEFAULT);
+    }
+
+    public static SansEyeSettings changeEye(ServerPlayer player, UnaryOperator<SansEyeSettings> edit) {
+        if(!canCustomize(player))throw new IllegalStateException("A living, awakened Sans-family hunter is required.");
+        if(player.hasData(SANS_EYE)&&SansEyeSettings.decode(player.getData(SANS_EYE)).isEmpty())
+            throw new IllegalStateException("Saved eye version is not recognized; original data preserved.");
+        SansEyeSettings next=Objects.requireNonNull(edit.apply(eyeSettings(player)));
+        player.setData(SANS_EYE,next.encode());
+        return next;
+    }
 
     public static boolean canCustomize(ServerPlayer player) {
         return player.isAlive() && !player.isRemoved() && !player.isSpectator()

@@ -357,3 +357,59 @@ authored, not verified on this exact head. A dedicated native succession
 fixture, rendered history, actual guild leadership, crises and monster
 events, Phase 3.16 founding integration, archival compaction and acceptance
 remain pending. No release or main/managed-pack changes.
+
+## Native monster crisis observation checkpoint
+
+Configured history now polls the already-existing, healthy Monster Society
+save through its existing read accessor. The bounded importer examines up
+to four incident entries per history tick using a round-robin cursor. It
+does not create monster data, spawn entities, change ecology, dispatch
+Hunters, clear crises, or award anything.
+
+Only detected incidents enter the archive. Regional affiliation is resolved
+from the incident anchor against existing country geography; unmapped
+incidents are not given invented countries. The public phase comes from
+the native ledger's reportedPhase projection, not concealed monster
+population, territories or internal phase. Native recovery and resolution
+observations additionally require actual native clearance and the ledger's
+canResolve check. Reclamation without native clearance is not resolution.
+
+Each public observation is keyed to the persistent incident UUID, native
+civil episode and observed milestone. The initial episode may record the
+existence of native responder records; they are cumulative at the source,
+so later episodes do not infer a fresh deployment from them. A reopened
+civil episode gets a separate root. Records contain country affiliation,
+milestone, public provenance and causal references only; no coordinates,
+creature IDs, Hunter IDs or undiscovered territory information are emitted.
+
+Monster world days are not Hunter Society simulation cycles. The importer
+dates a record at its first actual observation in the configured native
+chronology and never fabricates the original occurrence date. Already
+retained or queued identical source identities retain their dates across
+reload. A previously resolved incident first observed after opt-in can
+therefore have a root and a resolution observation in the same cycle,
+without fictitious intervening combat or recovery. The public story
+projection permits these explicitly typed native observations to reference
+their exact root directly; ordinary generic crisis claims still require
+their original causal progression.
+
+This is a bounded snapshot/milestone importer, not a complete lossless
+native event journal. It can miss transient phases between observations;
+its stage is the highest recorded milestone of an episode, not live danger
+or proof of city reconstruction. Capacity, geography or incompatible
+replay can block a capture. The runtime logs a session warning and exposes
+it through `/hunterhistory status`; the native crisis owner continues.
+`/hunterhistory crises <country index> [page]` reads anonymous historical
+episodes and explicitly labels the highest recorded milestone.
+
+Four focused JUnit fixtures exercise the actual MonsterDisasters and
+MonsterSocietyState model: undisclosed incident exclusion, native response
+and verified recovery, save/reload replay and first-observation dates,
+reopened episodes, late observation without fictional chapters, bounded
+polling and unmapped geography. They are authored, not yet demonstrated
+passing in the latest source. An actual game-world breach, evacuation,
+native response, recovery, rendered archive, and long-run retention
+acceptance remain necessary. Phase 3.16 founding handoff, actual awakening
+and guild-leadership event producers, broader story objectives and
+archival compaction also remain pending. Main, releases and managed pack
+are unchanged.

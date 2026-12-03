@@ -45,6 +45,7 @@ public final class ModernRuntimeCostProbe {
     public static void beginTick(MinecraftServer server) {
         if (!armed || server.overworld() == null || !ModernWorldServer.enabled(server.overworld())) return;
         long began = System.nanoTime();
+        NativeFlightStallObservation.tickStarting(server.overworld().getGameTime(), began);
         synchronized (LOCK) {
             if (TICK.get() != null) { unbalancedContexts++; TICK.remove(); activeTicks = Math.max(0, activeTicks - 1); }
             Session session = SERVERS.get(server);
@@ -60,6 +61,7 @@ public final class ModernRuntimeCostProbe {
     public static void endTick(MinecraftServer server) {
         Tick tick = TICK.get(); if (tick == null || tick.server != server) return;
         long elapsed = Math.max(0, System.nanoTime() - tick.began);
+        NativeFlightStallObservation.tickFinished(tick.gameTick, tick.began + elapsed);
         TICK.remove();
         synchronized (LOCK) {
             activeTicks--;

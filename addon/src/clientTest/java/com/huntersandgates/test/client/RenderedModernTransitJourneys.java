@@ -162,6 +162,7 @@ public final class RenderedModernTransitJourneys {
     public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal,
             boolean observeAirGeometry){
         h=harness;ui=terminal;mc=h.mc();
+        NativeFlightStallObservation.arm(mc.gameDirectory.toPath().resolve("modern-evidence"));
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
             if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
                     &&pendingEndpoint.level()==level)releaseEndpoint();
@@ -292,7 +293,9 @@ public final class RenderedModernTransitJourneys {
             var leg=ride.legs.get(index);var trip=TransportService.trip(p.server,ride.ticket);var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
             if(trip==null||!trip.materialized()||!simulator.isRiding(p.getUUID(),leg.vehicle))return false;
             require(trip.vehicle().equals(PrivateAirService.recordId(p.serverLevel(),leg.vehicle)),"The actual native passenger identity differs from the paid ticket");
-            leg.startTick=leg.lastTick=p.serverLevel().getGameTime();leg.previous=p.position();sample(p,leg);return true;
+            leg.startTick=leg.lastTick=p.serverLevel().getGameTime();leg.previous=p.position();sample(p,leg);
+            if(airMode(ride))NativeFlightStallObservation.begin(ride.name,ride.ticket.toString(),leg.vehicle,leg.startTick);
+            return true;
         });
         h.action("show actual native passenger view for "+name,()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
         h.capture(ride.name+"_leg"+(index+1)+"_boarded",false,()->nativeScene(ride.legs.get(index)));
@@ -432,6 +435,7 @@ public final class RenderedModernTransitJourneys {
 
     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
     void abandonEndpointExploration(){
+        NativeFlightStallObservation.abandon();
         stopWalking();
         var server=mc.getSingleplayerServer();
         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
@@ -872,7 +876,9 @@ public final class RenderedModernTransitJourneys {
         Leg leg=ride.legs.get(index);if(leg.arrived)return true;
         Trip trip=TransportService.trip(p.server,ride.ticket);require(trip!=null,"A native passenger ticket disappeared");long now=p.serverLevel().getGameTime();
         if(trip.status()==Status.ARRIVED||trip.leg()>index){
-            leg.arrived=true;leg.endTick=now;sample(p,leg);return true;
+            leg.arrived=true;leg.endTick=now;sample(p,leg);
+            if(airMode(ride))NativeFlightStallObservation.arrived(ride.ticket.toString(),leg.vehicle);
+            return true;
         }
         require(!trip.terminal()&&trip.materialized()&&trip.leg()==index,"Physical native trip became a nonphysical or failed outcome");
         var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();
@@ -884,6 +890,7 @@ public final class RenderedModernTransitJourneys {
         leg.maximumRawHeadDistance=Math.max(leg.maximumRawHeadDistance,Math.sqrt(separation));
         double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
         if(airMode(ride)){
+            NativeFlightStallObservation.position(now,simulator.getCurrentMillis(),p.getX(),p.getY(),p.getZ(),head.x(),head.y(),head.z());
             Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());
             double error=p.position().distanceTo(rider);
             leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);

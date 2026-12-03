@@ -20,6 +20,7 @@ record SocietyActionForm(Kind kind,String prompt) {
             case "tournament_arena_create" -> new SocietyActionForm(Kind.OPTIONAL_TEXT,"Arena name (optional)");
             case "tournament_create" -> new SocietyActionForm(Kind.TEXT,"Tournament rules");
             case "tournament_enroll" -> new SocietyActionForm(Kind.TEXT,"Hunter UUID");
+            case "tournament_enroll_selected" -> new SocietyActionForm(Kind.CONFIRM,"Review this exact Hunter and event before confirming enrollment.");
             case "academy_enroll","academy_exam","academy_withdraw" -> new SocietyActionForm(Kind.CONFIRM,"Review the exact personal academy course before confirming.");
             case "accept_offer" -> new SocietyActionForm(Kind.CONFIRM,"Review this exact server quote before payment.");
             case "branch_open_region" -> new SocietyActionForm(Kind.CONFIRM,"Review the exact regional office and its native guild costs.");

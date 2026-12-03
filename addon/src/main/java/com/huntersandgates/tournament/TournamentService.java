@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -123,6 +124,10 @@ public final class TournamentService {
                 case "tournament_create" -> { owner(player); yield create(player, state, target, value); }
                 case "tournament_start" -> { owner(player); yield start(player.server, uuid(target)); }
                 case "tournament_enroll" -> { owner(player); yield enrollNpc(player.server, state, uuid(target), uuid(value)); }
+                case "tournament_enroll_selected" -> {
+                    owner(player);
+                    yield enrollSelectedNpc(player, state, target, value);
+                }
                 case "tournament_frequency" -> {
                     owner(player); state.configure(state.enabled(), Integer.parseInt(value.strip()));
                     yield ok("NPC event proposals now occur every " + state.eventIntervalDays() + " society days at available loaded venues.");
@@ -211,6 +216,64 @@ public final class TournamentService {
         var entrant = TournamentSocietyBridge.npc(server, profile); var actor = TournamentSocietyBridge.loaded(server, entrant);
         String issue = entryIssue(server, event, entrant, actor); if (!issue.isEmpty()) return no(issue);
         return state.enroll(id, entrant) ? ok(entrant.name() + " accepted a local tournament entry.") : no("This Hunter does not meet the event's eligibility or already has a commitment.");
+    }
+    /** The UI submits only the exact server-projected pair; a name or client rank is never an identity. */
+    private static Result enrollSelectedNpc(ServerPlayer player, TournamentState state, String target, String value) {
+        if (!value.isEmpty()) return no("Choose a listed Hunter and confirm without entering a value.");
+        String[] pair = target.split("/", -1);
+        if (pair.length != 2) return no("Choose an exact Hunter entry from Tournament Management.");
+        UUID eventId = uuid(pair[0]), hunterId = uuid(pair[1]);
+        if (!target.equals(eventId + "/" + hunterId)) return no("Choose an exact Hunter entry from Tournament Management.");
+        Event event = state.event(eventId);
+        var profile = com.nexshey.huntersociety.data.HunterSocietySavedData.get(player.server.overworld()).getHunterProfile(hunterId);
+        if (eligibleNpc(player, state, event, profile) == null)
+            return no("This disclosed local Hunter is no longer eligible for that event. Refresh Tournament Management.");
+        // This remains the existing authoritative admission path used by organizer commands.
+        return enrollNpc(player.server, state, eventId, hunterId);
+    }
+    /** Pure native eligibility observation shared by candidate display and fresh confirmation. */
+    private static Entrant eligibleNpc(ServerPlayer viewer, TournamentState state, Event event,
+                                      com.nexshey.huntersociety.data.SocietyHunterProfile profile) {
+        if (event == null || profile == null || !TournamentSocietyBridge.publicVisible(viewer.server, profile.hunterId)) return null;
+        try {
+            Entrant entrant = TournamentSocietyBridge.npc(viewer.server, profile);
+            LivingEntity actor = TournamentSocietyBridge.loaded(viewer.server, entrant);
+            if (actor == null || actor.isRemoved() || actor.isInvisibleTo(viewer)
+                    || !state.canEnroll(event.id(), entrant) || !entryIssue(viewer.server, event, entrant, actor).isEmpty()) return null;
+            return entrant;
+        } catch (IllegalArgumentException | IllegalStateException unavailable) {
+            return null;
+        }
+    }
+    private static void npcEntryRows(ServerPlayer viewer, TournamentState state, Event event,
+                                     SocietyDirectory.Projection rows) {
+        if (!CountryServer.canEdit(viewer)) return;
+        String title = "NPC entry · " + event.name();
+        String closed = !state.enabled() ? "NPC enrollment is paused while tournament scheduling is disabled."
+                : event.status() != Status.ENROLLMENT ? "NPC enrollment is closed; this event has already left registration."
+                : event.entrants().size() >= event.rules().capacity() ? "NPC enrollment is full for this event."
+                : state.revision() == Long.MAX_VALUE ? "Tournament records are preserved; further enrollment is unavailable." : "";
+        if (!closed.isEmpty()) {
+            rows.add(row("enroll_" + event.id(), title, List.of(closed)));
+            return;
+        }
+        var candidates = new ArrayList<Entrant>();
+        var seen = new HashSet<UUID>();
+        ServerLevel level = TournamentArena.level(viewer.server, event.arena());
+        if (level != null) for (var profile : TournamentSocietyBridge.candidates(level, event.arena())) {
+            if (!seen.add(profile.hunterId)) continue;
+            Entrant entrant = eligibleNpc(viewer, state, event, profile);
+            if (entrant != null) candidates.add(entrant);
+        }
+        rows.add(row("enroll_" + event.id(), title, List.of(
+                candidates.isEmpty() ? "No eligible disclosed Hunters in this loaded-area sample. Refresh when Hunters arrive at the venue."
+                        : candidates.size() + " eligible local Hunters in this loaded-area sample. Select one to review entry.",
+                "Only willing, licensed Hunters free of conflicting assignments are offered. Refresh to check current availability.")));
+        for (Entrant entrant : candidates) rows.add(row(event.id() + "/" + entrant.id(), "NPC entry · " + entrant.name(),
+                List.of("Event: " + event.name(),
+                        "Registered rank: " + entrant.registeredRank() + " · Event ceiling: " + event.rules().cap(),
+                        "Opening or cancelling the review does not enroll or reserve this Hunter."),
+                button("enroll_selected", "Review NPC entry", "Confirm this exact Hunter's entry. Native willingness, availability, license and equipment are rechecked.")));
     }
     public static Result start(MinecraftServer server, UUID id) {
         var saved = data(server); if (!saved.healthy()) return no("Tournament records are unavailable.");
@@ -637,9 +700,7 @@ public final class TournamentService {
                     "Venue " + event.arena().x() + ", " + event.arena().y() + ", " + event.arena().z(),
                     event.champion() == null ? "No champion declared." : "Champion: " + publicName(player.server, event, event.champion())), actions).withCard(bracketView(player.server,event)));
             rows.section(Section.ORGANIZER);
-            if (event.active() && CountryServer.canEdit(player)) rows.add(row("enroll_" + event.id(), "NPC entry · " + event.name(),
-                    List.of("Use /huntertournament enroll " + event.id() + " <Hunter UUID> for a willing local Hunter.",
-                            "NPCs retain their native identities and cannot accept conflicting raids or contracts while entered.")));
+            if (event.active()) npcEntryRows(player, state, event, rows);
             rows.section(Section.BOUTS);
             for (Match match : event.matches()) rows.add(row(match.id().toString(), "Round " + (match.round() + 1) + " · Bout " + (match.slot() + 1),
                     List.of(publicName(player.server, event, match.first()) + " vs " + publicName(player.server, event, match.second()),

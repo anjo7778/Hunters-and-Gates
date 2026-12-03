@@ -1387,3 +1387,53 @@ world-screenshot milestone labels for native screen captures. Its required
 milestones now use the actual `native screen captured` events. An independently
 recorded, explicitly failed-run transcript tests the 50 observed academy/guild
 steps so synthetic verifier fixtures cannot hide a client/validator mismatch.
+
+### Complete rendered checkpoint and final organizer route
+
+Candidate `4bd0b821` (hosted merge `ff2603ae`, tree
+`955eb73ad07c6d098635cc03ab416e8dc62f8451`) passed the complete source gates in
+run `47067516389`: 423 Java tests, 451 native GameTests, 290 optional-absence
+tests, 3,276 rendered-client checks and 374 main screenshot records. The
+separate city regression passed 485 native tests and 58 rendered checks with
+actual save/rejoin; both independent generation-order seeds and the disabled
+diagnostic control passed. Compatibility and Windows delivery also passed.
+Independent review verified all 413 recorded capture PNG hashes in artifact
+`15700803558`, inspected the 19 new academy/guild journey frames, and confirmed
+the native portrait, phone arrows and unobscured arena. Actual world reopening
+retained three earned certificates and the native officer appointment.
+
+The final source inventory found one remaining organizer interface gap: NPC
+tournament enrollment still required a command despite an existing native
+handler. This checkpoint is retained as successful evidence for its exact
+tree. Completing that route requires a fresh source-matched run; it must not
+inherit acceptance merely because the earlier complete journey passed.
+
+Tournament Management now projects an owner-only selection of eligible disclosed
+native Hunters already loaded near each registration venue. Each candidate has
+an exact event/Hunter target, public registered rank and confirmation action.
+The review requires no identifier typing. Browsing and cancellation do not
+reserve the Hunter or mutate the event. Confirmation repeats current owner,
+disclosure, native willingness, availability, license, physical identity,
+equipment, venue, capacity and event-state checks before calling the existing
+authoritative enrollment operation. The command route remains compatible.
+Candidate discovery retains the native bounded loaded-area sample and labels
+empty, full, paused and closed states accurately.
+
+A focused native test covers that real owner-authorized Portal route and its
+fresh/stale denial cases. The rendered walkthrough extends the existing
+packet-created training event with an existing naturally willing, disclosed,
+locally licensed Hunter. Native materialization is an explicit fixture operation;
+the interface never spawns or moves a candidate. Three actual captures must show
+the received candidate, cancelled review and exact two-entrant receipt. The
+original player withdrawal must leave only that NPC, whose unchanged event is
+then checked after the actual world save/rejoin. The verifier binds the captured
+identities to measured native state and rejects fabricated matches, additional
+entrants, changed wallets/progression, input-based substitution and reordered
+confirmation or persistence evidence.
+
+Local production, native-test and client-test compilation passed, as did 24
+focused Java tests and all 347 Python tests. The new source adds four Java cases,
+one native GameTest and eleven verifier rejection tests. Source review corrected
+the walkthrough's search locator to the actual `Search society records` field
+before runtime submission. Full current-source native and rendered execution,
+immutable alpha.7 publication and verified pack activation remain required.

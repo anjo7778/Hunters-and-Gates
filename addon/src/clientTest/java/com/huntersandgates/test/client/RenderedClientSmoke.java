@@ -980,6 +980,8 @@ public final class RenderedClientSmoke {
                 NativeGuildAdministrationClientProbe.beforeSave(p);
             }
         });
+        if (ModList.get().isLoaded("hunter_society"))
+            serverAction("save actual native tournament enrollment before disconnect",NativeTournamentEnrollmentClientProbe::beforeSave);
         serverAction("refill independent reconnect combat after limiter proof", p -> {
             if (ModList.get().isLoaded("hunter_society")) NativeTournamentClientProbe.reconnectCombatReady(p);
             refill(p);
@@ -1023,6 +1025,7 @@ public final class RenderedClientSmoke {
             serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
             serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
             serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
+            serverAction("native tournament enrollment survives actual reconnect",NativeTournamentEnrollmentClientProbe::afterReconnect);
             serverAction("native guild administration survives actual reconnect",NativeGuildAdministrationClientProbe::afterReconnect);
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
             serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
@@ -1258,12 +1261,23 @@ public final class RenderedClientSmoke {
         action("enter tournament through authenticated widget", () -> clickSocietyRowAction(NativeTournamentClientProbe.eventId().toString(), "Enter"));
         societyApplied("tournament entry");
         serverAction("tournament entry packet enrolls actual player without new gold", NativeTournamentClientProbe::entered);
+        nativeTournamentEnrollmentPlan();
         action("inspect entered tournament record", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
         waitTicks("render enrolled tournament record", 3);
         screenCapture("society_tournaments");
-        action("open actual entrant list for tournament",()->clickSocietyRowAction(NativeTournamentClientProbe.eventId().toString(),"Open bracket"));
+        action("open actual entrant list for tournament",()->{
+            tournamentEnrollmentReceipt=societyScreen().snapshot();
+            clickSocietyRowAction(NativeTournamentClientProbe.eventId().toString(),"Open bracket");
+        });
         action("unstarted event does not fabricate bracket results",()->check(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen view
                 &&!view.showingBracket()&&view.displays(NativeTournamentClientProbe.eventId().toString()),"Enrollment should show real entrants, not an invented draw"));
+        action("verify actual native tournament enrollment receipt",()->{
+            NativeTournamentEnrollmentClientProbe.receivedReceipt(tournamentEnrollmentReceipt);
+            check(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen view
+                    &&view.displays(NativeTournamentEnrollmentClientProbe.eventId())&&!view.showingBracket(),
+                    "The selected NPC receipt must display the same actual undrawn event");
+        });
+        screenCapture("society_tournament_npc_receipt");
         screenCapture("society_tournament_entrants");
         action("return to actual tournament directory",()->clickWidget("Back to directory"));
         action("resize tournaments to desktop layout", () -> {
@@ -1281,6 +1295,7 @@ public final class RenderedClientSmoke {
         });
         societyApplied("tournament withdrawal");
         serverAction("tournament withdrawal releases entry without minting prizes", NativeTournamentClientProbe::withdrawn);
+        serverAction("player tournament withdrawal preserves the native NPC entry",NativeTournamentEnrollmentClientProbe::playerWithdrawn);
         serverAction("prepare isolated limiter neutral gear and retain original loadout",NativeTournamentClientProbe::prepareClientLease);
         serverAwait("independent limiter fixture waits for prior native combat effects to expire",NativeTournamentClientProbe::leaseEffectsSettled);
         serverAction("issue isolated E limiter through real server network", NativeTournamentClientProbe::beginClientLease);
@@ -1611,6 +1626,56 @@ public final class RenderedClientSmoke {
     }
     private void restoreInterfaceRecordSize(String name){
         action("restore ordinary "+name+" viewport",()->mc.screen.resize(mc,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight()));
+    }
+
+    private SocietyScreen tournamentEnrollmentDirectory;
+    private SocietyView.Snapshot tournamentEnrollmentReceipt;
+    private void nativeTournamentEnrollmentPlan() {
+        serverFixture("prepare actual willing native tournament candidate",NativeTournamentEnrollmentClientProbe::prepare);
+        serverAwait("native tournament candidate remains loaded and eligible",NativeTournamentEnrollmentClientProbe::ready);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.ORGANIZER);
+        action("filter exact native tournament candidate",()->{
+            editWidget("Search society records").setValue(NativeTournamentEnrollmentClientProbe.hunterName());clickWidget("Filter");
+        });
+        waitFor("exact native tournament candidate snapshot arrives",()->societyReady(SocietyView.Page.TOURNAMENTS)
+                &&societyScreen().snapshot().status().equals("loaded")
+                &&societyScreen().snapshot().rows().stream().anyMatch(row->row.id().equals(NativeTournamentEnrollmentClientProbe.target())));
+        action("verify disclosed native tournament candidate snapshot",()->{
+            tournamentEnrollmentDirectory=societyScreen();
+            NativeTournamentEnrollmentClientProbe.receivedCandidate(tournamentEnrollmentDirectory.snapshot());
+            scrollSocietyRow(NativeTournamentEnrollmentClientProbe.target());
+        });
+        waitTicks("render native tournament candidate control",3);
+        screenCapture("society_tournament_npc_candidates");
+        action("review selected native tournament entry",this::reviewNativeTournamentEntry);
+        serverAction("native tournament entry review conserves state",NativeTournamentEnrollmentClientProbe::reviewed);
+        screenCapture("society_tournament_npc_review");
+        action("cancel selected native tournament entry",()->clickWidget("Cancel"));
+        serverAction("cancelled native tournament entry conserves state",NativeTournamentEnrollmentClientProbe::cancelled);
+        action("reopen selected native tournament entry",this::reviewNativeTournamentEntry);
+        action("confirm selected native tournament entry",()->clickWidget("Confirm action"));
+        societyApplied("native NPC tournament entry");
+        serverAction("native tournament entry packet enrolls exact Hunter",NativeTournamentEnrollmentClientProbe::applied);
+        action("clear native tournament candidate filter after enrollment",()->{editWidget("Search society records").setValue("");clickWidget("Filter");});
+        waitFor("unfiltered tournament snapshot after native enrollment arrives",()->societyReady(SocietyView.Page.TOURNAMENTS)
+                &&societyScreen().snapshot().status().equals("loaded"));
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.EVENTS);
+    }
+    private void reviewNativeTournamentEntry() {
+        clickSocietyRowAction(NativeTournamentEnrollmentClientProbe.target(),NativeTournamentEnrollmentClientProbe.LABEL);
+        check(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review
+                        &&review.reviews(tournamentEnrollmentDirectory,NativeTournamentEnrollmentClientProbe.target(),NativeTournamentEnrollmentClientProbe.LABEL)
+                        &&!tournamentEnrollmentDirectory.pending()
+                        &&widgets(mc.screen.children()).stream().noneMatch(EditBox.class::isInstance),
+                "Native NPC entry must review the exact received choice without submitting or requiring an identifier input");
+    }
+    private boolean nativeTournamentCandidateVisible() {
+        var list=societyList();
+        var entry=(GuiEventListener)((List<?>)list.children()).get(societyRowIndex(NativeTournamentEnrollmentClientProbe.target()));
+        return widgets(List.of(entry)).stream().anyMatch(widget->widget.active&&widget.visible
+                &&widget.getMessage().getString().equals(NativeTournamentEnrollmentClientProbe.LABEL)
+                &&widget.getX()>=list.getX()&&widget.getRight()<=list.getRight()
+                &&widget.getY()>=list.getY()&&widget.getBottom()<=list.getBottom());
     }
 
     private SocietyScreen guildAdministrationDirectory;
@@ -3397,10 +3462,26 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                        if(name.equals("society_tournament_npc_candidates")){
+                            check(screen.section()==com.huntersandgates.society.network.SocietyDirectory.Section.ORGANIZER
+                                            &&!screen.pending()&&nativeTournamentCandidateVisible(),
+                                    "Native NPC candidate capture must show the exact visible owner control");
+                            NativeTournamentEnrollmentClientProbe.receivedCandidate(screen.snapshot());
+                            capture.putAll(NativeTournamentEnrollmentClientProbe.candidateFrame());
+                            capture.put("section",screen.section().name());capture.put("candidate_visible",true);
+                        }
                     } else if (mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review) {
                         capture.put("screen","huntersgates_society_review");
                         capture.put("action",review.getTitle().getString());
                         capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                        if(name.equals("society_tournament_npc_review")){
+                            boolean exact=review.reviews(tournamentEnrollmentDirectory,NativeTournamentEnrollmentClientProbe.target(),NativeTournamentEnrollmentClientProbe.LABEL);
+                            boolean input=widgets(review.children()).stream().anyMatch(EditBox.class::isInstance);
+                            check(exact&&!input&&!tournamentEnrollmentDirectory.pending(),"NPC review capture must retain the unchanged selected owner action without an input box");
+                            capture.putAll(NativeTournamentEnrollmentClientProbe.candidateFrame());
+                            capture.put("section",tournamentEnrollmentDirectory.section().name());
+                            capture.put("review_matches",exact);capture.put("input_present",input);
+                        }
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy){
                         capture.put("screen","huntersgates_player_academy");capture.put("ready",academy.ready());
                         capture.put("certificates",academy.showingCertificates());capture.put("certificate_count",academy.certificateCount());
@@ -3463,6 +3544,11 @@ public final class RenderedClientSmoke {
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket){
                         capture.put("screen","huntersgates_tournament_bracket");capture.put("drawn_bracket",bracket.showingBracket());
                         capture.put("gui_width",bracket.width);capture.put("gui_height",bracket.height);
+                        if(name.equals("society_tournament_npc_receipt")){
+                            check(bracket.displays(NativeTournamentEnrollmentClientProbe.eventId())&&!bracket.showingBracket(),
+                                    "Native NPC receipt must retain the actual selected undrawn event");
+                            capture.putAll(NativeTournamentEnrollmentClientProbe.receiptFrame());
+                        }
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.GuildAdministrationScreen guild){
                         capture.put("screen","huntersgates_guild_administration");capture.put("guild_id",guild.guildId());
                         capture.put("tab",guild.activeTab());capture.put("ready",guild.ready());
@@ -3692,6 +3778,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) evidence.put("player_academy",NativePlayerAcademyClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("guild_administration",NativeGuildAdministrationClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("tournament_npc_enrollment",NativeTournamentEnrollmentClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

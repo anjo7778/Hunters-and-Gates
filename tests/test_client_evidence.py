@@ -12,6 +12,7 @@ import zlib
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
 from interface_journey_fixtures import add_interface_journeys
+from tournament_enrollment_fixtures import add_tournament_enrollment
 
 
 def png_fixture():
@@ -394,6 +395,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
         add_interface_journeys(self.result)
+        add_tournament_enrollment(self.result)
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}

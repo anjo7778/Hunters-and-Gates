@@ -11,6 +11,7 @@ from uuid import UUID
 
 from compatibility import scrub
 from verify_interface_journeys import INTERFACE_FRAMES, verify_interface_journeys
+from verify_tournament_enrollment import NPC_ENROLLMENT_FRAMES, verify_tournament_enrollment
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -94,6 +95,7 @@ PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARK
                "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
 PLAYER_ACADEMY_FRAMES = {"society_player_course": False, "society_player_certificates": True}
 FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map", "society_hunter_dossier"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys() | INTERFACE_FRAMES
+FLAT_DASHBOARDS |= NPC_ENROLLMENT_FRAMES
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 NATIVE_COMBAT_FRAMES = {"native_combat_hud_page1": 1, "native_combat_hud_page2": 2}
@@ -599,6 +601,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
+    verify_tournament_enrollment(result, screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)

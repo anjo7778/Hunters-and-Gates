@@ -35,4 +35,12 @@ final class SocietyNetworkUxTest {
         assertEquals(Page.values().length,java.util.Arrays.stream(Page.values()).map(p->SocietyPageProfile.of(p).heading()).distinct().count());
         assertEquals(Page.values().length,java.util.Arrays.stream(Page.values()).map(p->SocietyPageProfile.of(p).inspector()).distinct().count());
     }
+    @Test void selectedNpcEnrollmentRequiresExplicitReviewWithoutAnEditableIdentity(){
+        var form=SocietyActionForm.of("tournament_enroll_selected");
+        assertEquals(SocietyActionForm.Kind.CONFIRM,form.kind());
+        assertFalse(form.hasInput());
+        assertTrue(form.valid(""));
+        assertEquals(SocietyActionForm.Kind.TEXT,SocietyActionForm.of("tournament_enroll").kind(),
+                "The existing explicit-UUID command form remains compatible");
+    }
 }

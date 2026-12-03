@@ -84,8 +84,10 @@ OPERATIONS_CHECKS = {
 }
 FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
 PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARKET",
+               "phone_inbox": "INBOX", "phone_contacts": "CONTACTS", "phone_rankings": "RANKINGS",
+               "phone_alerts": "ALERTS", "phone_market_wide": "MARKET",
                "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
-FLAT_DASHBOARDS |= PHONE_PAGES.keys()
+FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"}
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
@@ -215,11 +217,16 @@ def verify_incident_operations(response, screenshots, checks):
     flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
              "owner_recall_packet", "withdrawal_held_for_debrief",
              "picker_positive_native_projection", "picker_review_dismissed",
-             "scheduler_owned_incident", "native_debrief_released")
+             "scheduler_owned_incident", "native_debrief_released",
+             "picker_controlled_primary", "picker_background_restored")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
     withdrawn = response.get("withdrawn_hunters")
+    roster, power, required_power, candidates = (response.get(key) for key in
+        ("picker_initial_roster", "picker_initial_power", "picker_required_power", "picker_native_candidate_count"))
     if (any(response.get(flag) is not True for flag in flags)
+            or any(type(value) is not int for value in (roster, power, required_power, candidates))
+            or not 1 <= roster < 24 or not 0 < power < required_power or not 2 <= candidates <= 12
             or not OPERATIONS_CHECKS.issubset(checks)
             or type(assigned) is not int or not 0 <= assigned <= 24
             or type(physical) is not int or not 1 <= physical <= 32
@@ -300,9 +307,22 @@ def verify(evidence=EVIDENCE, expected=None):
         frame = screenshots[name]
         if (frame.get("screen") != "huntersgates_phone" or frame.get("page") != page
                 or frame.get("construct_kind") != -2 or frame.get("non_pausing") is not True
-                or frame.get("gui_scale") != (0 if name == "phone_map_auto" else 2)
-                or any(type(frame.get(key)) is not int or frame[key] < 1 for key in ("gui_width", "gui_height"))):
+                or frame.get("gui_scale") != (0 if name == "phone_map_auto" else 1 if name == "phone_market_wide" else 2)
+                or frame.get("civic_ready") is not True or frame.get("civic_font_loaded") is not True
+                or frame.get("selected_tab_highlight") is not True
+                or frame.get("desktop_phone") is not (name == "phone_market_wide")
+                or type(frame.get("visible_line_capacity")) is not int or not 1 <= frame["visible_line_capacity"] <= 32
+                or any(type(frame.get(key)) is not int or frame[key] < 1 for key in ("gui_width", "gui_height"))
+                or name == "phone_market_wide" and (frame["gui_width"] < 640 or frame["gui_height"] < 340)):
             raise ValueError("Missing actual smartphone tab or scale capture: " + name)
+    regional = screenshots["phone_regional_map"]
+    if (regional.get("screen") != "huntersgates_phone_regional_map" or regional.get("construct_kind") != -2
+            or regional.get("non_pausing") is not True or regional.get("civic_ready") is not True
+            or regional.get("civic_font_loaded") is not True or regional.get("gui_scale") != 2
+            or type(regional.get("site_count")) is not int or regional["site_count"] != phone["map_sites"]
+            or type(regional.get("selected_site")) is not int or regional["selected_site"] != 0
+            or any(type(regional.get(key)) is not int or regional[key] < 1 for key in ("gui_width", "gui_height"))):
+        raise ValueError("Missing actual smartphone regional map and saved sites.")
     response = result.get("monster_response", {})
     if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
         raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")

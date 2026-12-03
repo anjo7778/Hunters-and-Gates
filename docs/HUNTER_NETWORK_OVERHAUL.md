@@ -995,3 +995,70 @@ hashes, native receipt fields and negative verifier cases are added.
 No production economy, transaction rules, release or pack pin changes.
 Actual Minecraft execution is still required; this checkpoint does not
 supply a new positive framebuffer or certify Revision 23's recall fix.
+
+
+## Phone civic presentation — separate final-polish checkpoint
+
+The inspected successful foundation artifact still used vanilla buttons and
+bitmap text on its eight phone applications. This follow-up reuses the
+already licensed scoped Inter typography and the existing CivicTheme native
+button implementation, including exact selected-app highlighting, with
+compact two-row app navigation and a desktop sidebar. The record panel,
+scroll controls and footer are geometrically separated using actual logical
+font height. Tiny viewports provide a safe resize/close fallback. The
+regional map reuses the same font and chrome but still depicts only actual
+saved city sites and direct horizontal guidance, not roads or schedules.
+All original app labels, bound item/owner, read-only projections, quote
+correlation, native market and wallet actions and save/rejoin tests remain.
+No new assets, network protocol, or production service rules are added.
+
+OpenJDK 21 independently compiled PhoneCivicLayout (exact Git blob
+ e1843bcf6bdcc6887ffa78851ee23bf97254c45f): 20,351,604 standalone
+geometry assertions passed at viewport samples every three pixels from
+0–1920 by 0–1080, with font heights 9, 11, 16 and 32. Matching bounded
+JUnit cases are authored. Require all eight actual app captures, desktop
+and automatic GUI scale, the actual schematic site map, scoped font and
+selected-tab proof. This checkpoint is stacked on the consolidated PR
+#145 source; do not move its head, declare native acceptance, or replace
+expanded Phase 7 app implementations based on this foundation-only polish.
+
+
+## Final acceptance follow-up — deterministic native picker setup
+
+Revision 23 exact merged checkout 2d6098b0744b649e1ddb3b75b5c194a7a024530e
+passed 450 full and 290 optional-Society-absent GameTests and the actual
+rendered-client job 143924214533 in workflow 47009748185. Downloaded artifact
+15680693764 and independently checked all 332 screenshot hashes. The report
+contains 2,903 passing checks, 12 real candidates, one added Hunter, six
+physical responders withdrawn, no remaining physical responders on the
+receipt, actual scheduler ownership, debrief release and scene isolation.
+This supersedes the earlier single successful recall test with a real
+scheduler-owned lifecycle proof, not an assertion of combined acceptance.
+
+Combined PR #145 run 47018877913, rendered job 143955243766, failed at
+prepare positive native Hunter candidate projection in merged checkout
+88c064dbe3d951e519c5a7fa4b0dbcb9057ae21c. Original artifact 15681181376
+has all 320 recorded screenshot hashes intact. The last live frame already
+has five actual responders. The fixture added a reserve only after native
+selection, but the production projection correctly rejects an already
+sufficient roster, capacity exhaustion, blocked crossing or unavailable
+landing. The failure did not capture power or the rejection reason, so
+none of these individual causes is claimed proven.
+
+Prepare the actual low-strength primary guild before tagging the escape,
+using the same native guild/profile/recovery setup as the regional native
+GameTest. Temporarily reserve background guild profiles only in this
+throwaway integrated test world and restore their original recovery state
+before the ordinary generic dispatch. Require native power recalculation,
+measured initial strength below the actual pinned gate requirement, genuine
+scheduler selection and at least two actual candidates. No mutation to
+already selected responders, production eligibility, country policy,
+response strength/capacity, queue, callback or scheduler. Retain the
+primary unit's genuine history through native settlement and debrief;
+remove optional reserve identities only if never assigned. Capture bounded
+preflight evidence and reject missing isolation/restoration or insufficient
+candidate evidence. Existing positive selection, review dismissal, actual
+owner dispatch, physical withdrawal, injury conservation and debrief
+release gates are unchanged. This is a candidate test-fixture correction,
+not new verified gameplay. It stacks on the phone civic polish checkpoint;
+require exact combined native/rendered and city verification before release.

@@ -1,0 +1,47 @@
+name: Phase 3.17 generated loaded park memorial diagnostic
+on:
+  push:
+    branches: ['diagnostic/phase317-loaded-memorial-geometry']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-generated-memorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify synthetic generated-history evidence contracts
+        run: python -m unittest discover -s tests -p test_generated_history_evidence.py -v
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Verify pinned native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise generated civilian facilities, real fire, autonomous arrival, automatic plaque and reopen
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PgeneratedHistoryMemorialSmoke=true runModernClientSmoke
+      - name: Independently verify native evacuation, causal historical identities, plaque text and original frames
+        run: python tools/verify_generated_history_memorial.py --expected-source "$GITHUB_SHA" --expected-seed 24
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - name: Preserve generated-world evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase317-loaded-memorial-${{ github.sha }}
+          path: addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14

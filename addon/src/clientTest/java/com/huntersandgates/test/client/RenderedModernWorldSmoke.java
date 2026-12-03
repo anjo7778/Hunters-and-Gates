@@ -493,19 +493,38 @@ public final class RenderedModernWorldSmoke {
                     &&fire!=null&&!fire.employees().isEmpty();
         });
         serverAwait("verify actual generated park before incident",p->verifyFacility(p,FacilityKind.PARK));
-        serverAction("observe empty original park memorial corner",p->{
-            var park=selected.get(FacilityKind.PARK);var b=park.footprint();var level=p.serverLevel();
+        serverAction("position native observer at the original generated park corner",p->{
+            var park=selected.get(FacilityKind.PARK);var b=park.footprint();
             memorialBase=new BlockPos(b.minX()+7,park.groundY()+1,b.minZ()+7);
             memorialFire=new BlockPos(b.minX()+16,park.groundY()+1,b.minZ()+16);
-            check(level.hasChunkAt(memorialBase)&&level.hasChunkAt(memorialFire)
-                    &&level.getBlockState(memorialBase).isAir()&&level.getBlockState(memorialBase.above()).isAir()
-                    &&level.getBlockState(memorialBase.below()).equals(ModernFacilityTemplates.block(park,
-                    memorialBase.getX(),memorialBase.getY()-1,memorialBase.getZ()))
-                    &&level.getBlockState(memorialFire).isAir()&&level.getBlockState(memorialFire.below()).is(Blocks.SMOOTH_STONE),
-                    "Original generated park geometry differs");
+            positionMemorialObserver(p);
+        });
+        waitFor("original generated park observer synchronized",this::viewReady);
+        serverAwait("observe empty original park memorial corner",p->{
+            var park=selected.get(FacilityKind.PARK);var level=p.serverLevel();
+            // A completed construction receipt does not guarantee its chunks
+            // remain loaded after explicit exploration. Observe the original
+            // corner only once the real nearby client has loaded both cells.
+            boolean baseLoaded=level.hasChunkAt(memorialBase),fireLoaded=level.hasChunkAt(memorialFire);
+            var preflight=new LinkedHashMap<String,Object>();
+            preflight.put("base_loaded",baseLoaded);preflight.put("fire_loaded",fireLoaded);
+            preflight.put("base_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()));
+            preflight.put("fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()));
+            serviceEvidence=Map.of("geometry_preflight",Map.copyOf(preflight));
+            if(!baseLoaded||!fireLoaded)return false;
+            var base=level.getBlockState(memorialBase);var sign=level.getBlockState(memorialBase.above());
+            var ground=level.getBlockState(memorialBase.below());
+            var template=ModernFacilityTemplates.block(park,memorialBase.getX(),memorialBase.getY()-1,memorialBase.getZ());
+            var fire=level.getBlockState(memorialFire);var fireGround=level.getBlockState(memorialFire.below());
+            preflight.put("base_state",base.toString());preflight.put("sign_state",sign.toString());
+            preflight.put("ground_state",ground.toString());preflight.put("template_ground",String.valueOf(template));
+            preflight.put("fire_state",fire.toString());preflight.put("fire_ground",fireGround.toString());
+            serviceEvidence=Map.of("geometry_preflight",Map.copyOf(preflight));
+            check(base.isAir()&&sign.isAir()&&ground.equals(template)&&fire.isAir()&&fireGround.is(Blocks.SMOOTH_STONE),
+                    "Original generated park geometry differs: "+preflight);
             memorialReceipt=CityChronicleSource.identity(park.identity(),WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED);
             check(NativeChronicleRuntime.configured(p.server).orElseThrow().archivedEvent(memorialReceipt).isEmpty(),"Unexpected prior memorial");
-            positionMemorialObserver(p);
+            return true;
         });
         capture("history_memorial_before",false,()->memorialClientReady(false));
         serverAction("place actual fire stimulus and schedule native fire tick",p->{
@@ -515,11 +534,13 @@ public final class RenderedModernWorldSmoke {
             check(level.setBlock(memorialFire,Blocks.FIRE.defaultBlockState(),3)&&level.getBlockState(memorialFire).is(Blocks.FIRE),"Native fire was not placed");
             level.scheduleTick(memorialFire,Blocks.FIRE,1);
             var park=selected.get(FacilityKind.PARK);
-            serviceEvidence=Map.of("park",park.id(),"park_identity",park.identity().toString(),"country",park.countryId(),"city",park.cityId(),
-                    "fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()),
-                    "memorial_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()),
-                    "stimulus_cycle",CityLifeService.cycle(p.server),"actual_fire_placed",true,
-                    "stimulus_game_tick",level.getGameTime(),"player",p.getUUID().toString());
+            var e=new LinkedHashMap<>(serviceEvidence);
+            e.put("park",park.id());e.put("park_identity",park.identity().toString());e.put("country",park.countryId());e.put("city",park.cityId());
+            e.put("fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()));
+            e.put("memorial_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()));
+            e.put("stimulus_cycle",CityLifeService.cycle(p.server));e.put("actual_fire_placed",true);
+            e.put("stimulus_game_tick",level.getGameTime());e.put("player",p.getUUID().toString());
+            serviceEvidence=Map.copyOf(e);
         });
         serverAwait("observe native incident and archived fire root",p->{
             var state=CityLifeService.state(p.server);var park=selected.get(FacilityKind.PARK);

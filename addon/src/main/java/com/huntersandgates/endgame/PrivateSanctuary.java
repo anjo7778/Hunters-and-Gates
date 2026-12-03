@@ -256,11 +256,16 @@ public final class PrivateSanctuary {
             if(Math.floorMod((long)player.tickCount+player.getId(),40)==0)emergencyExit(player);
             return;
         }
-        // Recheck the physical owner signature after login and while loaded; a
-        // mismatched chunk/ledger snapshot must not become another owner's residence.
-        if(Math.floorMod((long)player.tickCount+player.getId(),40)==0
-                &&!SanctuaryLayout.signatureMatches(player.serverLevel(),plot)){
-            SanctuaryFacilities.close(player);emergencyExit(player);return;
+        // Native reconnect can expose the owner before all four marker chunks.
+        // Keep every facility closed until the complete signature is available;
+        // loaded wrong markers still reject at the existing recovery poll.
+        var signature=SanctuaryLayout.signature(player.serverLevel(),plot);
+        if(signature!=SanctuaryLayout.Signature.MATCH){
+            SanctuaryFacilities.close(player);
+            if(signature==SanctuaryLayout.Signature.MISMATCH
+                    &&Math.floorMod((long)player.tickCount+player.getId(),40)==0){
+                emergencyExit(player);return;
+            }
         }
         if(!plot.contains(player.getX(),player.getY(),player.getZ())){
             SanctuaryFacilities.close(player);
@@ -269,7 +274,7 @@ public final class PrivateSanctuary {
                 player.connection.teleport(destination.x,destination.y,destination.z,0,0);
                 player.fallDistance=0;player.setDeltaMovement(Vec3.ZERO);
             }else if(Math.floorMod((long)player.tickCount+player.getId(),40)==0)emergencyExit(player);
-        }else SanctuaryFacilities.tick(player,plot);
+        }else if(signature==SanctuaryLayout.Signature.MATCH)SanctuaryFacilities.tick(player,plot);
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){NEXT_PREPARE.remove(event.getServer());}
 }

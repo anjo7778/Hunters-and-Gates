@@ -199,6 +199,7 @@ public final class SystemSanctuaryGameTests {
                 com.huntersandgates.endgame.SanctuaryFacilities.close(player);
                 helper.assertTrue(displays.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),
                     "Closing private facilities retires their real physical displays");
+                SanctuarySignatureControls.run(helper,target,origin);
                 combatPractice(helper,fixture,target,plot);
                 fixture.state().Player=false;
                 helper.assertTrue(PrivateSanctuary.leave(player)&&player.serverLevel()==home

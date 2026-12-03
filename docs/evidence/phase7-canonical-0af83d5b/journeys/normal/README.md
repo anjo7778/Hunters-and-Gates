@@ -101,3 +101,14 @@ certify every old observer.
 No source, deadline, timetable, physics, or runtime state was changed by these
 analyses. The separate hosted diagnostic is intended to collect missing native
 state while preserving the original journey and limits.
+
+## Appended correction to the earlier static passenger audit
+
+The frozen passenger audit's suggestion that an absent client chunk could
+prevent the passenger Rot packet through `LocalPlayer.tick`'s `hasChunkAt`
+condition is withdrawn. The exact pinned override returns constant `true`.
+Read the [explicit source-dispatch correction](../../../phase7-road-tick-diagnostic-preflight/client-has-chunk-dispatch-correction.md)
+and its bytecode/source receipt before interpreting that earlier static audit.
+The actual packet cadence remains unobserved. This corrects source reasoning;
+it changes no original observations and proves no cause of either journey's
+plateau. All original audit and guide bytes are retained unchanged.

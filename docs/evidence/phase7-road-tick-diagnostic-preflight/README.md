@@ -118,3 +118,21 @@ the same native inventory as the original failed canonical job. The original
 timber denial was not reproduced, its failed guard was not observed, and no
 cause or repair is demonstrated. The normal road-observation job remained
 pending when this native outcome was retained. No retry was performed.
+
+## Authoritative source correction: read before the earlier passenger audit
+
+The earlier static passenger audit and frozen interpretation guide contain a
+withdrawn explanation of the client's `hasChunkAt` condition. Read the
+[explicit dispatch correction](client-has-chunk-dispatch-correction.md) before
+using those records. In the pinned client, inherited `hasChunkAt` dispatches to
+`ClientLevel.hasChunk`, which returns constant `true`. An absent client chunk
+therefore cannot suppress the passenger Rot packet through that condition.
+Packet/tick cadence during the observed plateaus remains unrecorded; the old
+claim must not be used as a current causal mechanism.
+
+The correction and its receipt retain exact pinned source/bytecode hashes;
+`client-dispatch-correction-sources.zip` preserves all seven referenced source
+and bytecode files. Original audit and guide bytes remain unchanged for
+provenance. This appended source-analysis correction changes no observer,
+parser, workflow, fixture, timing, or native state, and establishes no gameplay
+cause. The hosted road observer is server-only and is unaffected.

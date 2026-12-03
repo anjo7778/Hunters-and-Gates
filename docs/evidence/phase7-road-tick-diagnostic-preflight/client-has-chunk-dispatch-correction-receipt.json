@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "explicit_static_analysis_correction",
+  "correction_path": "/tmp/phase7-road-passenger-audit-0af/client-has-chunk-dispatch-correction.md",
+  "correction_sha256": "d8cdcc8348acbddcc5b822364f932b3a52f1497efafad0f09dde2cc52aea609a",
+  "corrected_audit_sha256": "589cce88fa8930a5369ddad496255a0509c72d3f49d6057bb97a5c15fa5bf455",
+  "corrected_guide_sha256": "8b970df42ada953b5b7fb89ab36a70f43ceb5baa344617aac67412d10392055c",
+  "scope": "No gameplay evidence, production change or cause inferred",
+  "sources": {
+    "LocalPlayer.java": {
+      "sha256": "3b2fefe879002cfe64da769ce487fbe87607f815585669721595d90a808c5308",
+      "bytes": 47678
+    },
+    "LevelReader.java": {
+      "sha256": "ce010773b33b4564a244b6ffb1e2800c92142943b84e1976dc201bc292d41bc2",
+      "bytes": 8618
+    },
+    "Level.java": {
+      "sha256": "7f5e1a7a08b97eccf025c4e09e4f4d4a80d2278b1f0a65a6edcbb35fc551eda7",
+      "bytes": 47885
+    },
+    "ClientLevel.java": {
+      "sha256": "132ad35732523a1fdc2101644ddc11269ad47c90b2560858fed80b6fba813d7e",
+      "bytes": 45494
+    },
+    "ClientChunkCache.java": {
+      "sha256": "2c93e1c36d3201e6575a585d2c06a35fbf4dd8772e478b035f34940ab6095d83",
+      "bytes": 10091
+    },
+    "native-passenger-tracking.javap": {
+      "sha256": "bcce1603363d341fc587d4340fd20706c2515258c8070642eef94462efc7678e",
+      "bytes": 1054816
+    },
+    "native-client-chunk-dispatch.javap": {
+      "sha256": "416a53d4fc564c250eb94d9ff35f7c86e9b7fe8b769f0ed9ef0d4d12fb3553a6",
+      "bytes": 280451
+    }
+  },
+  "mapped_jar": {
+    "path": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/compiledWithNeoForge_fef72f02bb55cea04f56c911240f75fb54a6e5a0_output.jar",
+    "sha256": "c358c856fca79f6b90c32f5484b088cc5cb56119345219288399a4283a6feb79"
+  }
+}

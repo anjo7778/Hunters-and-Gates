@@ -1,0 +1,50 @@
+{
+  "scope": "Append-only source-analysis correction; no runtime observation, code/fixture/workflow/timing change or causal claim",
+  "previous_local_checkpoint": "f8d5ed73801cdc43a90b63b08b35843cd97c605b",
+  "previous_remote_checkpoint": "b5a59d0429b43f0dd59c6206f56182cb7c6b3346",
+  "previous_tree": "743c0d86f5e2ad6f186a2f4e0c1037948bf156fa",
+  "correction": "Pinned ClientLevel.hasChunk returns constant true, so client chunk absence cannot gate passenger Rot through inherited hasChunkAt",
+  "original_audit_and_guide_bytes_unchanged": true,
+  "all_other_prior_tracked_paths_unchanged": true,
+  "appended_documentation": [
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/README.md",
+      "prior_bytes": 5984,
+      "prior_sha256": "2c343e01e5c85732d196e15cb57e265386ff7e896e2c3110a42d87d6d78c57fc",
+      "new_bytes": 6707,
+      "new_sha256": "b8627abdfe2b2ec3dc5ee73011f51450291f462c5e2d581030e25e95fef1ec6c",
+      "original_bytes_preserved_as_prefix": true
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/README.md",
+      "prior_bytes": 7364,
+      "prior_sha256": "983ec491118c946e2d9ef2e975fb6e19e7e3ac2bbe3cb0f56146727a9d9be4ad",
+      "new_bytes": 8480,
+      "new_sha256": "5c44c20e015d0d2a51c1333acc39578ebda3dd7ae0f44213d22477e68fea87cd",
+      "original_bytes_preserved_as_prefix": true
+    }
+  ],
+  "new_files_excluding_this_receipt": [
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/client-has-chunk-dispatch-correction.md",
+      "bytes": 2859,
+      "sha256": "d8cdcc8348acbddcc5b822364f932b3a52f1497efafad0f09dde2cc52aea609a"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/client-has-chunk-dispatch-correction-receipt.json",
+      "bytes": 1831,
+      "sha256": "d0d660570455e464ed31f26a2d4f9778326a812f29d1c82bbe4d88418979772c"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/client-dispatch-correction-sources.zip",
+      "bytes": 219172,
+      "sha256": "3223c4c3031c87a29b0ce0bc4e30db87f299bbe6625114cdff385637ba216e19"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/client-dispatch-correction-sources.members.json",
+      "bytes": 947,
+      "sha256": "43c50668397a923d80b30b75d627142705bb9522308514786f41c46e77d588e9"
+    }
+  ],
+  "manifest_scope": "Earlier checkpoint manifests bind README versions at their original commit; this receipt binds the appended current documentation while preserving all previous README bytes and original evidence."
+}

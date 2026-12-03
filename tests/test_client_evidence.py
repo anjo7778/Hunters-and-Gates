@@ -411,7 +411,8 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def test_recall_evidence_requires_actual_owner_and_retained_debrief(self):
         good = deepcopy(self.result)
-        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0)):
+        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0),
+                           ("scheduler_owned_incident", False), ("native_debrief_released", False)):
             self.result = deepcopy(good); self.result["monster_response"][key] = value; self.save()
             with self.assertRaisesRegex(ValueError, "emergency dispatch"):
                 client.verify(self.evidence, "abc123")

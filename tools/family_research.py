@@ -165,9 +165,10 @@ def verified_asset(root, key, index, checked=None):
             or hashlib.sha256(file.read_bytes()).hexdigest() != record["sha256"]):
         fail("Research asset integrity mismatch: " + key)
     if section == "assets":
-        from verify_asset_library import original_asset_allowed
+        from verify_asset_library import original_asset_allowed, font_asset_allowed
         original = original_asset_allowed(record, path.as_posix())
-        if record.get("license_verified") is not True or (not original and record.get("license") not in {"MIT", "CC0-1.0"}):
+        font = font_asset_allowed(record, path.as_posix())
+        if record.get("license_verified") is not True or (not original and not font and record.get("license") not in {"MIT", "CC0-1.0"}):
             fail("Unverified research asset permission: " + key)
         if not original:
             for field in ("source_url", "license_evidence"):

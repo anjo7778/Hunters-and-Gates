@@ -26,6 +26,10 @@ public final class HuntersGates {
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         PowerProfiles.ATTACHMENTS.register(modBus);
         AppearanceProfiles.ATTACHMENTS.register(modBus);
+        com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
+        com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);
+        modBus.addListener(com.huntersandgates.phone.PhoneNetwork::register);
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);

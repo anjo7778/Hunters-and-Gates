@@ -81,7 +81,16 @@ class FamilyResearchTests(unittest.TestCase):
         manifest = research.load(ROOT / "asset-library/manifest.json")
         index = research.asset_index(manifest)
         originals = [key for key, (_, record) in index.items() if record.get("license") == "PROJECT-ORIGINAL"]
-        self.assertEqual(len(originals), 4)
+        self.assertEqual(set(originals), {
+            "assets:huntersgates/gui/civic_detail.png",
+            "assets:huntersgates/gui/civic_panorama.png",
+            "assets:huntersgates/gui/civic_theme.png",
+            "assets:huntersgates/lang/en_us.json",
+            "assets:huntersgates/phone/smartphone.json",
+            "assets:typography/inter/provider",
+            "assets:typography/orbitron/provider",
+            "assets:typography/rajdhani/provider",
+        })
         for key in originals:
             self.assertEqual(research.verified_asset(ROOT, key, index)[1]["license"], "PROJECT-ORIGINAL")
         forged = self.manifest["assets"][0]

@@ -177,11 +177,12 @@ def validate_assets(root,manifest,owned_records,baseline):
             all_keys.add(key);all_paths.add(path)
             if not SHA.fullmatch(record.get('sha256',''))or not destination.is_file()or digest(destination.read_bytes())!=record['sha256']:fail('Asset provenance hash mismatch: '+str(path))
             if section=='assets':
-                # Main's four narrowly recorded project-original civic/locale
-                # assets retain their provenance when entering family authoring.
-                from verify_asset_library import original_asset_allowed
+                # Reviewed civic/locale resources and the three exact licensed
+                # typefaces retain their provenance when entering family authoring.
+                from verify_asset_library import original_asset_allowed, font_asset_allowed
                 original=original_asset_allowed(record,path)
-                if (not original and record.get('license')not in {'MIT','CC0-1.0'})or record.get('license_verified')is not True:fail('Unverified asset permission: '+key)
+                font=font_asset_allowed(record,path)
+                if (not original and not font and record.get('license')not in {'MIT','CC0-1.0'})or record.get('license_verified')is not True:fail('Unverified asset permission: '+key)
                 if not original:
                     for field in('source_url','license_evidence'):
                         if not isinstance(record.get(field),str)or not record[field].startswith('https://'):fail('Asset needs permanent source/license evidence: '+key)

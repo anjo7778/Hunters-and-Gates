@@ -73,6 +73,7 @@ public final class SansEyeClientProbe {
     private volatile boolean serverRejoined,restored;
     private volatile String savedSettings="",rejoinedSettings="";
     private final Set<String> captured=new HashSet<>();
+    private final Map<String,Map<String,Object>> readiness=new LinkedHashMap<>();
 
     private record Wire(SansEyeStateNetwork.State state,long sequence,int epoch,long tick){}
     private record Layer(long frame,String renderer,AbstractClientPlayer player){}
@@ -89,7 +90,10 @@ public final class SansEyeClientProbe {
         }
     }
     private static final class Window {
+        final String reason;
         long first,last;int samples,layerFrames,drawFrames,castFrames;double minimum=1;
+        Map<String,Object> firstLayerGap=Map.of(),firstGeometryGap=Map.of(),firstOpacityGap=Map.of();
+        Window(String reason){this.reason=reason;}
         void observe(long frame,Draw draw){
             if(frame==last)return;if(samples++==0)first=frame;last=frame;
             if(draw!=null&&draw.frame==frame&&draw.layerCalls>0){
@@ -99,6 +103,16 @@ public final class SansEyeClientProbe {
         }
         Map<String,Object> data(){return Map.of("first_frame",first,"last_frame",last,"samples",samples,
                 "layer_frames",layerFrames,"draw_frames",drawFrames,"cast_frames",castFrames,"minimum_opacity",minimum);}
+        void diagnose(long frame,Draw draw,Wire wire){
+            boolean current=draw!=null&&draw.frame==frame;
+            if((!current||draw.layerCalls<1)&&firstLayerGap.isEmpty())firstLayerGap=gap(frame,draw,wire);
+            if((!current||draw.quads==0)&&firstGeometryGap.isEmpty())firstGeometryGap=gap(frame,draw,wire);
+            if((!current||draw.opacity<.749999)&&firstOpacityGap.isEmpty())firstOpacityGap=gap(frame,draw,wire);
+        }
+        private static Map<String,Object> gap(long frame,Draw draw,Wire wire){
+            return Map.of("frame",frame,"matching_draw",draw!=null&&draw.frame==frame,
+                    "draw",draw==null?Map.of():draw.data(),"wire",wireData(wire));
+        }
     }
 
     public static void plan(Host host){
@@ -166,7 +180,10 @@ public final class SansEyeClientProbe {
             self.lastDraw=draw;
         }
         if(self.window!=null&&(!self.pulseWindow||self.window.samples>0
-                ||draw!=null&&draw.frame==frame&&draw.quads>0&&!draw.cast.isEmpty()))self.window.observe(frame,draw);
+                ||draw!=null&&draw.frame==frame&&draw.quads>0&&!draw.cast.isEmpty())){
+            self.window.observe(frame,draw);
+            self.window.diagnose(frame,draw,self.wire);
+        }
     }
     private Map<String,Object> cast(){
         if(mc.level==null||mc.player==null)return Map.of();
@@ -270,17 +287,18 @@ public final class SansEyeClientProbe {
                 &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals("TRANSCENDENT"));
     }
     private void beginWindow(Host host,String reason){host.action("begin rendered Eye window "+reason,()->{
-        window=new Window();pulseWindow=reason.equals("cast-only native pulse");
+        window=new Window(reason);pulseWindow=reason.equals("cast-only native pulse");
     });}
     private void capture(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){
         beginWindow(host,name);arm(host,name,visible,hasCast,condition);host.awaitCapture(PREFIX+name);
     }
     private void arm(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){
-        host.armFrameCapture(PREFIX+name,SOURCE,()->ready(visible,hasCast)&&condition.getAsBoolean(),()->{
+        host.armFrameCapture(PREFIX+name,SOURCE,()->ready(name,visible,hasCast)&&condition.getAsBoolean(),()->{
             captured.add(name);return details(name);
         });
     }
-    private boolean ready(boolean visible,boolean hasCast){
+    private boolean ready(String name,boolean visible,boolean hasCast){
+        observeReadiness(name,visible,hasCast);
         var draw=lastDraw;
         if(!view||wire==null||window==null||draw==null||draw.frame!=SansCastClient.frame()||window.last!=draw.frame||window.samples<2
                 ||window.layerFrames!=window.samples||draw.layerCalls<1||draw.cast.isEmpty()==hasCast||(draw.quads>0)!=visible)return false;
@@ -293,6 +311,54 @@ public final class SansEyeClientProbe {
             if(hasCast&&(draw.sourceId!=(Integer)draw.cast.get("id")||!draw.kind.equals("BLASTER")))return false;
         }
         return true;
+    }
+    /** Bounded observations only: none of these diagnostics participates in admission or rendering. */
+    private void observeReadiness(String name,boolean visible,boolean hasCast){
+        var draw=lastDraw;var state=wire==null?null:wire.state();
+        var predicates=new LinkedHashMap<String,Boolean>();
+        predicates.put("view_active",view);predicates.put("wire_present",wire!=null);predicates.put("window_present",window!=null);
+        predicates.put("draw_present",draw!=null);predicates.put("draw_current_frame",draw!=null&&draw.frame==SansCastClient.frame());
+        predicates.put("window_matches_draw_frame",window!=null&&draw!=null&&window.last==draw.frame);
+        predicates.put("window_has_two_samples",window!=null&&window.samples>=2);
+        predicates.put("every_window_sample_has_layer",window!=null&&window.layerFrames==window.samples);
+        predicates.put("current_layer_called",draw!=null&&draw.layerCalls>=1);
+        predicates.put("cast_presence_matches",draw!=null&&draw.cast.isEmpty()!=hasCast);
+        predicates.put("submitted_visibility_matches",draw!=null&&(draw.quads>0)==visible);
+        predicates.put("native_payment_present",!hasCast||!payment.isEmpty());
+        predicates.put("core_alpha_present",!visible||draw!=null&&draw.coreArgb>>>24!=0);
+        predicates.put("core_center_present",!visible||draw!=null&&draw.center.size()==3);
+        predicates.put("head_transform_present",!visible||draw!=null&&draw.head.length==16);
+        predicates.put("current_opacity_positive",!visible||draw!=null&&draw.opacity>0);
+        predicates.put("decoded_side_matches_draw",!visible||draw!=null&&state!=null&&draw.side.equals(state.side().name().toLowerCase(Locale.ROOT)));
+        predicates.put("decoded_steady_matches_draw",!visible||draw!=null&&state!=null&&draw.steady==state.steady());
+        predicates.put("current_steady_opacity",!visible||state!=null&&(!state.steady()||draw!=null&&draw.opacity>=.749999));
+        predicates.put("whole_window_steady_opacity",!visible||state!=null&&(!state.steady()||window!=null&&window.minimum>=.749999));
+        predicates.put("native_cast_identity_matches",!visible||!hasCast||draw!=null&&Objects.equals(draw.cast.get("id"),draw.sourceId));
+        predicates.put("native_cast_kind_matches",!visible||!hasCast||draw!=null&&draw.kind.equals("BLASTER"));
+        if(readiness.size()<32||readiness.containsKey(name))readiness.put(name,Map.of("frame",SansCastClient.frame(),
+                "expected_visible",visible,"expected_cast",hasCast,"predicates",Map.copyOf(predicates)));
+    }
+    private static Map<String,Object> wireData(Wire value){
+        if(value==null)return Map.of();var state=value.state();
+        return Map.of("sequence",value.sequence(),"world_epoch",value.epoch(),"received_tick",value.tick(),
+                "entity_id",state.entityId(),"owner",state.owner().toString(),"pulses",state.pulses(),"steady",state.steady(),
+                "argb",state.argb(),"side",state.side().name().toLowerCase(Locale.ROOT));
+    }
+    /** Included in failure receipts even when no armed Eye framebuffer was accepted. */
+    public static Map<String,Object> diagnostic(){
+        var self=instance;if(self==null)return Map.of("planned",false);
+        var out=new LinkedHashMap<String,Object>();out.put("planned",true);out.put("frame",SansCastClient.frame());
+        out.put("view",self.view);out.put("world_epoch",self.epoch);out.put("client_tick",self.mc.level==null?-1:self.mc.level.getGameTime());
+        out.put("screen",self.mc.screen==null?"none":self.mc.screen.getClass().getName());out.put("settings",self.appliedSettings);
+        out.put("wire",wireData(self.wire));out.put("last_draw",self.lastDraw==null?Map.of():self.lastDraw.data());
+        out.put("readiness",Map.copyOf(self.readiness));out.put("window_reason",self.window==null?"none":self.window.reason);
+        out.put("window",self.window==null?Map.of():self.window.data());
+        out.put("first_window_gaps",self.window==null?Map.of():Map.of("layer",self.window.firstLayerGap,
+                "geometry",self.window.firstGeometryGap,"steady_opacity",self.window.firstOpacityGap));
+        var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);
+        out.put("live_cue",cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
+                "source_id",cue.sourceId(),"side",cue.side().name().toLowerCase(Locale.ROOT),"steady",cue.steady(),"argb",cue.argb()));
+        return Map.copyOf(out);
     }
     private int age(){return lastDraw==null||lastDraw.cast.isEmpty()?-1:(Integer)lastDraw.cast.get("age");}
     private Map<String,Object> details(String name){

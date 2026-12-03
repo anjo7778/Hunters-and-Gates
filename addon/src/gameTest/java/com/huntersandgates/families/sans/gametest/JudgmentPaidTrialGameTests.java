@@ -64,6 +64,7 @@ public final class JudgmentPaidTrialGameTests {
         // Stage those exact authored opponents before removing transfer protection:
         // one room chunk may start AI while another is still awaiting its first tick.
         stageGuardians(guardians);
+        completeNativeChunkDependencies(player,guardians);
         fixture.acknowledgeNativeTeleports();
         h.assertTrue(!player.isChangingDimension()&&!player.getAbilities().invulnerable,
                 "Native teleport acknowledgement ends dimension-transfer protection");
@@ -104,6 +105,25 @@ public final class JudgmentPaidTrialGameTests {
                 h.assertTrue(!player.level().dimension().equals(JudgmentHall.DIMENSION),"Leave recovers the actual journaled Overworld location");
             }finally{cleanup.run();}
         }).thenSucceed();
+    }
+
+    private static void completeNativeChunkDependencies(net.minecraft.server.level.ServerPlayer player,
+            java.util.Collection<net.minecraft.world.entity.Mob> guardians){
+        // Pinned ChunkMap.prepareEntityTickingChunk requires FULL chunks in a
+        // radius-two neighbourhood. The real Hall ticket owns that footprint,
+        // but GameTest can exhaust 240 ticks in less than half a wall-clock second
+        // before its asynchronous generation has finished. Complete only those
+        // native dependencies during fixture preparation; the assertion below
+        // still waits for actual entity ticking and never advances a mob itself.
+        var occupied=new java.util.HashSet<net.minecraft.world.level.ChunkPos>();
+        occupied.add(player.chunkPosition());guardians.forEach(m->occupied.add(m.chunkPosition()));
+        var required=new java.util.TreeSet<Long>();
+        for(var chunk:occupied)for(int x=chunk.x-2;x<=chunk.x+2;x++)for(int z=chunk.z-2;z<=chunk.z+2;z++)
+            required.add(net.minecraft.world.level.ChunkPos.asLong(x,z));
+        for(long key:required)player.serverLevel().getChunk(net.minecraft.world.level.ChunkPos.getX(key),
+                net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
+        LOGGER.info("JUDGMENT_PAID_TRIAL_NATIVE completed {} native FULL dependencies for {} occupied room chunks",
+                required.size(),occupied.size());
     }
 
     private static void stageGuardians(java.util.Collection<net.minecraft.world.entity.Mob> guardians){

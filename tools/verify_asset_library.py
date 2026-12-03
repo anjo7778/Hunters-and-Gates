@@ -12,8 +12,8 @@ NOTICES = {"FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney
 ART_SUFFIXES = {".json", ".png", ".ogg", ".obj", ".mtl"}
 FAMILY_PATH = re.compile(r"(?:addon/src/main/resources/assets/huntersgates/families/|asset-library/families/)([a-z][a-z0-9_]*)/")
 
-# Text-only Minecraft localization is not third-party art. Admit just the
-# authored Osteoforge keybind table, never arbitrary files under lang/.
+# Text-only Minecraft localization is not third-party art. Admit the exact
+# reviewed control/item table, never arbitrary files under lang/.
 OSTEOFORGE_LANG = PREFIX + "assets/huntersgates/lang/en_us.json"
 OSTEOFORGE_KEYS = {
     'key.categories.huntersgates',
@@ -35,6 +35,7 @@ OSTEOFORGE_KEYS = {
     'key.huntersgates.soul_right',
     'key.huntersgates.soul_up',
     'message.huntersgates.soul_control_inputs',
+    'item.huntersgates.smartphone',
 }
 
 
@@ -129,15 +130,28 @@ ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
 ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
 ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
-                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
-
-NOTICES.update({ORIGINAL_SOURCE: "Civic-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt"})
+                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png",
+                  *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
+FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
+              for family in ("Inter", "Rajdhani", "Orbitron")}
+NOTICES.update({PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt",
+                ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "Inter": "Inter-OFL.txt",
+                "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
 
 
 def original_asset_allowed(record, path):
     source=record.get('source')
-    allowed=ORIGINAL_PATHS if source==ORIGINAL_SOURCE else {ORIGINAL_TEXT_PATH} if source==ORIGINAL_TEXT_SOURCE else set()
+    allowed=(ORIGINAL_PATHS if source==ORIGINAL_SOURCE else PHONE_PATHS if source==PHONE_SOURCE
+             else {ORIGINAL_TEXT_PATH} if source==ORIGINAL_TEXT_SOURCE else set())
     return path in allowed and record.get('license')=='PROJECT-ORIGINAL' and record.get('license_verified') is True
+
+
+def font_asset_allowed(record, path):
+    source=record.get('source')
+    return (isinstance(source,str) and source in FONT_PATHS and path==FONT_PATHS[source]
+            and record.get('license')=='OFL-1.1' and record.get('license_verified') is True)
 
 
 def verify(root=ROOT, jar=None):
@@ -152,16 +166,19 @@ def verify(root=ROOT, jar=None):
         parts = safe_relative(path)
         family = family_owner(root, "assets", item)
         if (not path.startswith((PREFIX + "assets/huntersgates/", "asset-library/sources/")) and family is None
-                or parts.suffix.lower() not in ART_SUFFIXES or path.lower() in tracked):
+                or parts.suffix.lower() not in ART_SUFFIXES | {".ttf"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
         source = item.get("source")
-        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE}
-        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else {ORIGINAL_TEXT_PATH}
+        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE, PHONE_SOURCE}
+        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else PHONE_PATHS if source == PHONE_SOURCE else {ORIGINAL_TEXT_PATH}
+        font_source = isinstance(source,str) and source in FONT_PATHS
         if (item.get("license_verified") is not True or not isinstance(source,str) or not source.strip()
                 or family is None and source not in NOTICES
                 or original and (path not in allowed_original_paths or item.get("license") != "PROJECT-ORIGINAL")
-                or not original and item.get("license") not in {"MIT", "CC0-1.0"}):
+                or (font_source and not font_asset_allowed(item,path))
+                or (not original and not font_source and item.get("license") not in {"MIT", "CC0-1.0"})
+                or (parts.suffix.lower() == ".ttf" and not font_source)):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):
             if not isinstance(item.get(field), str) or not item[field].strip():

@@ -17,5 +17,6 @@
   "key.huntersgates.soul_down": "Move Soul Down",
   "message.huntersgates.soul_control_inputs": "Soul Control inputs \u00b7 Release: %s",
   "key.huntersgates.appearance": "Open Appearance",
-  "key.categories.huntersgates": "Hunters & Gates"
+  "key.categories.huntersgates": "Hunters & Gates",
+  "item.huntersgates.smartphone": "Smartphone"
 }

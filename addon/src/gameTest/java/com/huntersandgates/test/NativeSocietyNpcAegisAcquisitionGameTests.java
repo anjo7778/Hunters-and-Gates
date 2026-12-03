@@ -130,6 +130,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
     static final class Fixture extends NativeSocietyGodAcquisitionGameTests.Fixture {
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
         Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
@@ -142,7 +143,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         Lot frame,core,alternative;
         UUID originalDrop;
         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
-        int afterPhase,altarStrikes,npcRefusals,navigationSteps,protectedIncomingHits;
+        int afterPhase,altarStrikes,npcRefusals,navigationSteps,protectedIncomingHits,peakFixtureTickets,navigationTicketsReleased;
         long lastNavigationTick=Long.MIN_VALUE;
         double largestNavigationStep;
         boolean copiedDropDenied,missingRosterDenied,nativeReturn,wardObserved,staleBearerDenied,tradeObserved;
@@ -226,9 +227,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 // these same native bodies loaded until their own combat move;
                 // never recreate a helper after chunk unload or native removal.
                 force(body.chunkPosition().x,body.chunkPosition().z);
+                originalEntryChunks.add(body.chunkPosition().toLong());
                 body.setInvulnerable(true); // Controlled helper survival, never boss state or damage.
             }
             helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
+            helper.assertTrue(originalEntryChunks.size()<=4,"The native radius-bounded helper entry occupies at most four pinned chunks");
             for(var body:nativeHelpers)if(body!=raidBody)body.setNoAi(true);
             admittedParty=NativeAegisDiscovery.npcParty(raidBody,instance.id());
             helper.assertTrue(admittedParty!=null
@@ -334,6 +337,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&copiedBodyDenied&&discardedBodyWitnessDenied&&staleSessionDenied&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()))
                     &&gateAbsent(),
                 "Unloaded gate access needs the original private body/session witness and every current native roster/participant fact; tags or stale authority cannot restore it");
+            LogUtils.getLogger().info("HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate={} body={} instance={} loaded=false forced=false removal={} negative_controls=passed",
+                gate.getUUID(),raidBody.getUUID(),instance.id(),gate.getRemovalReason());
         }
         boolean moveWithinOriginalParty(Vec3 position)throws Exception{
             // Native entry transition tracking intentionally retires helpers
@@ -350,7 +355,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             long now=home.getGameTime();if(lastNavigationTick==now)return false;
             double step=Math.min(4,distance);
             Vec3 next=hunter.player.position().add(delta.scale(step/distance));
-            var chunk=new ChunkPos(BlockPos.containing(next));force(chunk.x,chunk.z);
+            var chunk=new ChunkPos(BlockPos.containing(next));releaseOldNavigationTickets(chunk.toLong());force(chunk.x,chunk.z);
             if(!dungeon.areEntitiesLoaded(chunk.toLong())||!dungeon.isPositionEntityTicking(BlockPos.containing(next)))return false;
             super.move(next);
             // Keep this exact original body in the prepared footprint, so its
@@ -360,6 +365,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             raidBody.getNavigation().stop();raidBody.teleportTo(next.x,next.y,next.z);raidBody.setDeltaMovement(Vec3.ZERO);
             lastNavigationTick=now;navigationSteps++;largestNavigationStep=Math.max(largestNavigationStep,step);
             return distance<=4;
+        }
+        @Override void force(int x,int z){
+            super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
+        }
+        void releaseOldNavigationTickets(long destination){
+            var retained=new java.util.HashSet<Long>(originalEntryChunks);
+            retained.add(destination);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
+            if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
+                for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
+            helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");
+            for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
+                var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
+            }
         }
         @Override void fight(long now)throws Exception{
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
@@ -610,6 +628,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("helper_survival_control","exact_native_body_incoming_damage_cancellation");
             row.put("helper_survival_interventions",protectedIncomingHits);row.put("helper_survival_damage_types",List.copyOf(protectedDamageTypes));
             row.put("fixture_loaded_chunks",tickets.size());
+            row.put("peak_fixture_loaded_chunks",peakFixtureTickets);row.put("original_helper_entry_chunks",originalEntryChunks.size());
+            row.put("navigation_tickets_released",navigationTicketsReleased);
             row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
             row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
             row.put("native_spawn_admission_witness",admittedParty!=null);row.put("original_source_gate",gate.getStringUUID());

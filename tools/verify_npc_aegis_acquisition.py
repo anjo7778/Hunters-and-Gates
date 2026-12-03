@@ -53,7 +53,10 @@ def verify_evidence(row: dict) -> dict:
     require(type(damage_types) is list and 1 <= len(damage_types) <= 64
             and all(type(value) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", value) for value in damage_types)
             and len(set(damage_types)) == len(damage_types), "Missing actual controlled helper damage observations")
-    shared.integer(row, "fixture_loaded_chunks", 1, 16)
+    current_chunks = shared.integer(row, "fixture_loaded_chunks", 1, 16)
+    shared.integer(row, "peak_fixture_loaded_chunks", current_chunks, 16)
+    shared.integer(row, "original_helper_entry_chunks", 1, 4)
+    shared.integer(row, "navigation_tickets_released", 0, 16_000)
     shared.integer(row, "controlled_navigation_steps", 1, 16_000)
     require(shared.positive(row, "maximum_player_navigation_step") <= 4,
             "Controlled navigation must preserve the original native party through bounded per-tick movement")

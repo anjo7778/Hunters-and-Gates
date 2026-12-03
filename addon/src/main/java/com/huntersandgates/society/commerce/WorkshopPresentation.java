@@ -92,8 +92,14 @@ public final class WorkshopPresentation {
     private static boolean canReach(HunterEntity body,ServerLevel level,BlockPos target,boolean pylon){
         if(level.getChunkSource().getChunkNow(target.getX()>>4,target.getZ()>>4)==null
                 ||body.distanceToSqr(target.getX()+.5,target.getY()+.5,target.getZ()+.5)>12.25D)return false;
-        var hit=level.clip(new ClipContext(body.getEyePosition(),Vec3.atCenterOf(target),
-            ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+        var eye=body.getEyePosition();var point=Vec3.atCenterOf(target);
+        var origin=BlockPos.containing(eye);
+        // A short ray may cross a chunk corner. Check the whole horizontal
+        // rectangle is already loaded before asking vanilla to clip it.
+        for(int cx=Math.min(origin.getX(),target.getX())>>4;cx<=Math.max(origin.getX(),target.getX())>>4;cx++)
+            for(int cz=Math.min(origin.getZ(),target.getZ())>>4;cz<=Math.max(origin.getZ(),target.getZ())>>4;cz++)
+                if(level.getChunkSource().getChunkNow(cx,cz)==null)return false;
+        var hit=level.clip(new ClipContext(eye,point,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
         return hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(target)
             ||pylon&&hit.getBlockPos().equals(target.above());
     }

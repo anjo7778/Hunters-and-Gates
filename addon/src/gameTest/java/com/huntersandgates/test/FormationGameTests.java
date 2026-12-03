@@ -29,6 +29,9 @@ public final class FormationGameTests {
             var player=fixture.player;var target=enemy(h);var counts=new HashSet<Integer>();
             for(var skill:PowerCatalog.get().abilities().values()){
                 if(!skill.family().equals("sans")||PowerSustain.autonomous(skill)||skill.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.BEAM&&s.integer("node_count",0)>0))continue;
+                if(skill.id().equals("sans_blastermination")){
+                    fixture.state().Level=81;fixture.state().prevLevel=81;PowerProfiles.ensureAwakening(player);
+                }
                 PowerCombat.clear(player);fixture.state().MP=HunterMana.maximum(player);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;
                 HunterAbilityRegistry.cast(player,PowerAbilities.byId(skill.id()).name());var controller=only(h,player);
                 int expected=skill.steps().getFirst().integer("node_count",0);counts.add(expected);
@@ -45,6 +48,52 @@ public final class FormationGameTests {
             }
             h.assertTrue(counts.containsAll(Set.of(2,4,8,16,24,32,64)),"Progressive allocation counts are exercised in Minecraft");
             PowerCombat.clear(player);target.discard();
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    public static void blasterminationUsesActualStaggeredMovingClippedRays(GameTestHelper h){
+        try(var fixture=prepare(h,PowerMastery.MASTER)){
+            var player=fixture.player;var target=enemy(h);var id="sans_blastermination";
+            try{
+                fixture.state().Level=81;fixture.state().prevLevel=81;PowerProfiles.ensureAwakening(player);
+                fixture.state().MP=HunterMana.maximum(player);
+                var ability=PowerCatalog.get().abilities().get(id);
+                double before=HunterMana.current(player);
+                int cost=HunterMana.cost(player,PowerAbilities.byId(id).cost());
+                HunterAbilityRegistry.cast(player,ability.name());
+                var formation=only(h,player);
+                h.assertTrue(cost>0&&HunterMana.current(player)==before-cost&&AbilityCooldowns.isOnCooldown(player,"huntersgates",id),
+                        "All twelve rays use one real native payment and cooldown");
+                for(int i=0;i<35;i++)formation.tick();
+                h.assertTrue(formation.firingNodes()==0,"Every skull telegraphs before its own fire window");
+                formation.tick();
+                h.assertTrue(formation.firingNodes()==1&&target.getHealth()<target.getMaxHealth(),"First ray fires and hits through actual native geometry");
+                var first=formation.visualNodes().getFirst().direction();
+                formation.tick();formation.tick();
+                h.assertTrue(formation.firingNodes()==2,"The second ray begins two ticks later");
+                h.assertTrue(first.distanceToSqr(formation.visualNodes().getFirst().direction())>.0001,
+                        "The authoritative ray direction changes during its own sweep");
+                for(int i=38;i<58;i++)formation.tick();
+                h.assertTrue(formation.firingNodes()==12&&PowerCombat.activeConstructs(player)==1,
+                        "The entire twelve-node formation overlaps in one shared native controller");
+                // Cover occupies the whole aperture of this formation's firing lane.
+                // Rather than asserting a Z boundary for rays that may turn away
+                // from the wall, compare each synchronized segment to its real
+                // server block trace at the same origin and direction.
+                for(int x=0;x<16;x++)for(int y=2;y<12;y++)h.setBlock(new BlockPos(x,y,11),Blocks.STONE);
+                formation.tick();formation.tick();
+                int clipped=0;
+                for(var node:formation.visualNodes())if(node.length()>0){
+                    var unclipped=node.position().add(node.direction().scale(32));
+                    var end=PowerCombat.blockedEnd(h.getLevel(),formation,node.position(),unclipped);
+                    h.assertTrue(Math.abs(node.position().distanceTo(end)-node.length())<.02,
+                            "Rendered sweep length must agree with actual loaded-terrain clipping");
+                    if(node.length()<31.9)clipped++;
+                }
+                h.assertTrue(clipped>0,"At least one actual sweep ray encounters the newly placed cover");
+                PowerCombat.clear(player);h.assertTrue(formation.isRemoved(),"Owner cleanup immediately retires the sweeping formation");
+            }finally{target.discard();PowerCombat.clear(player);}
         }
         h.succeed();
     }

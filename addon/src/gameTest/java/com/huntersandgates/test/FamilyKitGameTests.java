@@ -216,6 +216,18 @@ public final class FamilyKitGameTests {
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
                 if(extensionEvidence!=null)extensionEvidence.afterCast();
+                if(ability.id().equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)){
+                    // The aimed centre is an intentional safe gap. Move the controlled
+                    // opponent into a real, already marked first-wave cell; never
+                    // create synthetic damage or change the production hit geometry.
+                    var fields=h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,
+                            actor.getBoundingBox().inflate(32),f->f.ownedBy(actor)&&f.sourceAbility().equals(ability.id()));
+                    h.assertTrue(fields.size()==1,"Cataclysm must allocate one actual controller");
+                    var first=fields.getFirst().visualNodes().subList(0,8).stream()
+                            .filter(n->n.enabled()&&n.length()==0).findFirst().orElseThrow();
+                    target.setPos(first.position().x,first.position().y,first.position().z);
+                    target.setDeltaMovement(Vec3.ZERO);
+                }
                 if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD&&s.text("bone_pattern","").equals("blue"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
                     h.runAfterDelay(activation,()->target.move(MoverType.SELF,new Vec3(.65,0,0)));
@@ -272,9 +284,13 @@ public final class FamilyKitGameTests {
                             :target.getHealth()<beforeTarget||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
                     case FIELD -> spec.text("mode","").equals("firebreak")?!h.getLevel().getEntitiesOfClass(PowerFieldEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty():target.getHealth()<beforeTarget;
                     case FIELD_ACTION -> spec.text("mode","").equals("kindle")?PowerMarks.has(actor,target,"fire"):actor.getHealth()>beforeHealth;
-                    case DOMAIN -> target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
+                    case DOMAIN -> spec.text("mode","").equals("soul_dominion")
+                            ?PowerOperations.controlled(target,"soul_dominion")&&target.getAttribute(Attributes.MOVEMENT_SPEED).getModifier(ResourceLocation.fromNamespaceAndPath("huntersgates","sans_dominion_control"))!=null
+                            :target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
                     case BUFF,TRANSFORMATION -> value(Attributes.ATTACK_DAMAGE)!=beforeAttack||value(Attributes.MOVEMENT_SPEED)!=beforeSpeed||value(Attributes.ARMOR)!=beforeArmor||value(Attributes.SCALE)!=beforeScale||value(Attributes.ATTACK_SPEED)!=beforeAttackSpeed;
-                    case AURA,HEAL -> actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);
+                    case AURA,HEAL -> ability.id().equals("sans_skeletal_reconstruction")
+                             ?actor.getHealth()>beforeHealth
+                             :actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);
                     case REPAIR -> actor.getMainHandItem().getDamageValue()<beforeRepair;
                     case TELEPORT,DASH,PORTAL,PHASE -> actor.position().distanceToSqr(start)>.1;
                     case ANCHOR -> PowerOperations.activeCount(actor)>0;

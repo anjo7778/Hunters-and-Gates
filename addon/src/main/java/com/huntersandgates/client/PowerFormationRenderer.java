@@ -25,7 +25,13 @@ public final class PowerFormationRenderer extends EntityRenderer<PowerFormationE
                     node.age(),entity.chargeTicks(),appearance,entity.visualOwner());
             skull.presentAutonomous(entity.isAutonomous());
             pose.pushPose();var delta=node.position().subtract(entity.position());pose.translate(delta.x,delta.y,delta.z);
-            if(node.kind()==PowerConstructEntity.BONE)pose.scale(1.8f,1.8f,1.8f);
+            if(node.kind()==PowerConstructEntity.BONE){
+                // A marked Cataclysm cell is a small ground-level warning;
+                // only the synchronized active window displays the full eruption.
+                if(entity.sourceAbility().equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)&&node.length()==0)
+                    pose.scale(.65f,.28f,.65f);
+                else pose.scale(1.8f,1.8f,1.8f);
+            }
             skullRenderer.render(skull,skull.getYRot(),partial,pose,buffers,light);pose.popPose();
             drawn++;if(node.kind()==PowerConstructEntity.BLASTER&&node.length()>0)firing++;
         }

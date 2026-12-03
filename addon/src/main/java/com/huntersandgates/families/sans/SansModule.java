@@ -24,6 +24,7 @@ public final class SansModule implements FamilyModule {
         bus.addListener(ColossusMenuNetwork::register);
         com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansReconstruction.class);
     }
     /** Native funded entry for the level-50 development candidate. */
     private static final class ColossusHandler implements Handler {
@@ -42,6 +43,6 @@ public final class SansModule implements FamilyModule {
                     &&e.spawnFunded(new ColossusLeaseAnchor(COLOSSUS_ANCHOR.get(),e.level(),ColossusRegistration.BODY::get));
         }
     }
-    @Override public void afterExecution(LivingEntity actor,PowerCatalog.Ability ability){SansCastMotions.start(actor,ability);}
-    @Override public void clearFeedback(LivingEntity actor){SansCastMotions.clear(actor);}
+    @Override public void afterExecution(LivingEntity actor,PowerCatalog.Ability ability){SansReconstruction.otherCast(actor,ability);SansCastMotions.start(actor,ability);}
+    @Override public void clearFeedback(LivingEntity actor){SansReconstruction.clear(actor);SansCastMotions.clear(actor);}
 }

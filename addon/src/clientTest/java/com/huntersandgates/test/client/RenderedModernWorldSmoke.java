@@ -577,7 +577,7 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
-        evidence.put("fixture",TAXI_DIAGNOSTIC?"modern_taxi_diagnostic":FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
+        evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());

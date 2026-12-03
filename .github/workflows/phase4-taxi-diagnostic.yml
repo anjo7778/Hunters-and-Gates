@@ -1,4 +1,4 @@
-name: Diagnostic native border taxi only
+name: Diagnostic border taxi after original bus
 on:
   push:
     branches: ['diagnostic/phase4-taxi-road']
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          timeout --signal=TERM --kill-after=30s 33m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PmodernTaxiDiagnostic=true runModernClientSmoke 2>&1 | tee ../taxi-diagnostic.log
+          timeout --signal=TERM --kill-after=30s 33m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PmodernTaxiDiagnostic=true -PmodernTaxiBusPreparation=true runModernClientSmoke 2>&1 | tee ../taxi-diagnostic.log
       - name: Check diagnostic identity without claiming full acceptance
         run: |
           python - <<'PY'
@@ -42,14 +42,15 @@ jobs:
           from pathlib import Path
           r = json.loads(Path('addon/build/modern-test-world/modern-evidence/result.json').read_text())
           assert r['source_commit'] == os.environ['GITHUB_SHA']
-          assert r['fixture'] == 'modern_taxi_diagnostic' and r['status'] == 'diagnostic_passed'
+          assert r['fixture'] == 'modern_taxi_after_bus_diagnostic' and r['status'] == 'diagnostic_passed'
           assert r['world']['identities']['construction'] == 'fa9dfc61379ce161d221b647fe7304b76f97ae1d320b8df4d515a0d1c15deb24'
-          assert set(r['journeys']) == {'border_taxi_journey'}
+          assert set(r['journeys']) == {'road_navigation', 'bus_journey', 'border_taxi_journey'}
+          assert r['journeys']['bus_journey']['mode'] == 'BUS' and r['journeys']['bus_journey']['road_distance'] == 210
           t = r['journeys']['border_taxi_journey']
           assert t['mode'] == 'TAXI' and t['origin'] == 'f/0/1/bus_terminal/0' and t['destination'] == 'f/1/0/rail_station/0'
           assert t['road_distance'] == 1743 and t['gold_before'] - t['gold_after'] == t['fare'] == 14
           assert t['observed_distance'] >= .7 * t['road_distance'] and t['native_ticks'] > 20
-          print('DIAGNOSTIC ONLY: the original paid native taxi route completed; all other journeys/reload/final acceptance remain separate.')
+          print('DIAGNOSTIC ONLY: the original real bus preparation and paid native taxi route completed; all other journeys/reload/final acceptance remain separate.')
           PY
       - name: Preserve bounded original diagnostic evidence
         if: always()

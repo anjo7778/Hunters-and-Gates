@@ -127,7 +127,10 @@ public final class RenderedModernRoadJourneys {
 
     /** Diagnostic only; reuses the unmodified real route, terminal, payment and
      * passenger journey. The root report cannot certify complete Phase4. */
-    public void appendTaxiDiagnostic(){appendJourney(taxi,true);}
+    public void appendTaxiDiagnostic(){
+        if(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation"))appendJourney(bus,false);
+        appendJourney(taxi,true);
+    }
 
     /** Queue before the root harness's one common native save checkpoint. */
     public void appendJourneysAndGallery(){

@@ -11,7 +11,7 @@ import net.solocraft.network.SololevelingModVariables;
 public final class NativeGateClearObservation {
     public interface Listener {
         void published(LevelAccessor world, String gate, String queued);
-        void consumed(LevelAccessor world, Entity gate, String before, String after);
+        void consumed(LevelAccessor world, Entity gate, String before, String after, String eventClass);
         void settlement(ServerPlayer player, boolean after);
     }
 
@@ -36,9 +36,9 @@ public final class NativeGateClearObservation {
         }
     }
 
-    public static void consumed(LevelAccessor world, Entity gate, String before, String after) {
+    public static void consumed(LevelAccessor world, Entity gate, String before, String after, String eventClass) {
         var listener = current;
-        if (listener != null) listener.consumed(world, gate, before, after);
+        if (listener != null) listener.consumed(world, gate, before, after, eventClass);
     }
 
     public static void settlement(ServerPlayer player, boolean after) {

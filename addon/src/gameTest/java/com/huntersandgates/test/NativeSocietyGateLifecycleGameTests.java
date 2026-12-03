@@ -80,6 +80,7 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final String NEIGHBORS = "huntersgates_native_gate_neighbors";
     private static final String RED = "huntersgates_native_red_gate_journey";
     private static final String HANDOFF = "huntersgates_native_gate_clear_handoff_diagnostic";
+    private static final String CONSUMPTION_CADENCE = "huntersgates_native_gate_consumption_cadence_diagnostic";
     private static final ResourceLocation DUNGEON = ResourceLocation.parse("slrdungeons:blood_catacombs");
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
@@ -102,6 +103,11 @@ public final class NativeSocietyGateLifecycleGameTests {
     @AfterBatch(batch = HANDOFF)
     public static void restoreHandoffRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
 
+    @BeforeBatch(batch = CONSUMPTION_CADENCE)
+    public static void prepareConsumptionCadenceRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
+    @AfterBatch(batch = CONSUMPTION_CADENCE)
+    public static void restoreConsumptionCadenceRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
+
     @GameTest(template = "empty", batch = DEADLINE, timeoutTicks = 12_000)
     public static void savedNativeDeadlineExpiresOnNativeTicksAndSpawnsOneRealBreak(GameTestHelper helper) {
         run(helper, false, false);
@@ -122,11 +128,21 @@ public final class NativeSocietyGateLifecycleGameTests {
         run(helper, true, false, true);
     }
 
+    @GameTest(template = "empty", batch = CONSUMPTION_CADENCE, timeoutTicks = 30_000)
+    public static void nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption(GameTestHelper helper) {
+        run(helper, true, false, false, true);
+    }
+
     private static void run(GameTestHelper helper, boolean red, boolean neighbors) {
         run(helper, red, neighbors, false);
     }
 
     private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption) {
+        run(helper, red, neighbors, forceNativeConsumption, false);
+    }
+
+    private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption,
+                            boolean alignNativeConsumption) {
         Fixture[] current = {null};
         boolean[] closed = {false};
         long started = System.nanoTime();
@@ -152,6 +168,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (!capitalReady(helper.getLevel())) return;
                     current[0] = new Fixture(helper);
                     current[0].forceNativeConsumption = forceNativeConsumption;
+                    current[0].alignNativeConsumption = alignNativeConsumption;
                     if (red) current[0].startRed(); else current[0].startDeadline();
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
@@ -199,6 +216,10 @@ public final class NativeSocietyGateLifecycleGameTests {
         int forcedGateTick = -1;
         long forcedEntryAge = -1;
         boolean forceNativeConsumption, attemptedEarlyNativeCleanup;
+        int alignedGateTick = -1;
+        long alignedEntryAge = -1;
+        boolean alignNativeConsumption;
+        String nativeConsumptionEventClass;
         Portal1Entity activeGate;
         ServerLevel dungeon;
         UUID instanceId;
@@ -547,6 +568,21 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (originalGate != gate || originalGate.tickCount % 20 != 0
                             || overworld.getGameTime() - enteredAt < 20) return false;
                 }
+                if (alignNativeConsumption) {
+                    // The real GameTest return runs after entity ticks and before
+                    // Society's server-post settlement. Align one tick before
+                    // ordinary cleanup; never invoke that consumer from here.
+                    Entity originalGate = overworld.getEntity(gate.getUUID());
+                    CompoundTag session = hunter.player.getPersistentData();
+                    long enteredAt = session.getLong("hs_active_gate_entered_at");
+                    long entryAge = overworld.getGameTime() - enteredAt;
+                    if (originalGate != gate || originalGate.tickCount % 20 != 19
+                            || !session.hasUUID("hs_active_gate") || !gate.getUUID().equals(session.getUUID("hs_active_gate"))
+                            || !session.getBoolean("hs_active_gate_entered") || !session.contains("hs_active_gate_entered_at")
+                            || entryAge < 20) return false;
+                    alignedGateTick = originalGate.tickCount;
+                    alignedEntryAge = entryAge;
+                }
                 observeGateEvent("before-native-return", null, null);
                 hunter.player.setPos(portals.getFirst().position());
                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
@@ -590,6 +626,14 @@ public final class NativeSocietyGateLifecycleGameTests {
                                     && nativeProfileClears() == nativeProfileClearsBefore + 1,
                             "The mature real return attempts the original cleanup at actual publication and retains exactly one native profile credit");
                 }
+                if (alignNativeConsumption) {
+                    helper.assertTrue(alignedGateTick % 20 == 19 && alignedEntryAge >= 20
+                                    && !attemptedEarlyNativeCleanup && nativeMarkCalls == 1 && nativePublications == 1
+                                    && nativeConsumptions == 1 && nativeSettlementStarts == 1 && nativeSettlementFinishes == 1
+                                    && "net.neoforged.neoforge.event.tick.EntityTickEvent$Post".equals(nativeConsumptionEventClass)
+                                    && nativeProfileClears() == nativeProfileClearsBefore + 1,
+                            "The aligned real return retains exactly one native profile credit through original entity-tick token consumption");
+                }
                 com.mojang.logging.LogUtils.getLogger().info(
                         "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",
                         DUNGEON, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);
@@ -626,6 +670,9 @@ public final class NativeSocietyGateLifecycleGameTests {
             values.put("gate", gate.getUUID());
             values.put("player", hunter.player.getUUID());
             values.put("forceNativeConsumption", forceNativeConsumption);
+            values.put("alignNativeConsumption", alignNativeConsumption);
+            values.put("alignedGateTick", alignedGateTick);
+            values.put("alignedEntryAge", alignedEntryAge);
             values.put("gateRemoved", gate.isRemoved());
             values.put("rawRaidOccupied", gate.getPersistentData().getBoolean("hs_raid_occupied"));
             values.put("hasActiveGate", session.hasUUID("hs_active_gate"));
@@ -646,6 +693,7 @@ public final class NativeSocietyGateLifecycleGameTests {
             values.put("markCalls", nativeMarkCalls);
             values.put("publications", nativePublications);
             values.put("consumptions", nativeConsumptions);
+            values.put("nativeConsumptionEventClass", nativeConsumptionEventClass);
             values.put("settlementStarts", nativeSettlementStarts);
             values.put("settlementFinishes", nativeSettlementFinishes);
             com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_GATE_TRANSITION {}", values);
@@ -675,11 +723,13 @@ public final class NativeSocietyGateLifecycleGameTests {
             }
         }
 
-        @Override public void consumed(net.minecraft.world.level.LevelAccessor world, Entity body, String before, String after) {
+        @Override public void consumed(net.minecraft.world.level.LevelAccessor world, Entity body, String before, String after,
+                                       String eventClass) {
             if (!(world instanceof net.minecraft.world.level.ServerLevelAccessor access)
                     || access.getLevel().getServer() != server || gate == null || !gate.getUUID().equals(body.getUUID())) return;
             if (net.solocraft.util.GateCompletionTokens.contains(before, gate.getStringUUID())
                     && !net.solocraft.util.GateCompletionTokens.contains(after, gate.getStringUUID())) nativeConsumptions++;
+            nativeConsumptionEventClass = eventClass;
             observeGateEvent("native-consumption", before, after);
         }
 
@@ -742,9 +792,13 @@ public final class NativeSocietyGateLifecycleGameTests {
             values.put("nativeMarkCalls", nativeMarkCalls);
             values.put("nativePublications", nativePublications);
             values.put("nativeConsumptions", nativeConsumptions);
+            values.put("nativeConsumptionEventClass", nativeConsumptionEventClass);
             values.put("nativeSettlementStarts", nativeSettlementStarts);
             values.put("nativeSettlementFinishes", nativeSettlementFinishes);
             values.put("forceNativeConsumption", forceNativeConsumption);
+            values.put("alignNativeConsumption", alignNativeConsumption);
+            values.put("alignedGateTick", alignedGateTick);
+            values.put("alignedEntryAge", alignedEntryAge);
             values.put("attemptedEarlyNativeCleanup", attemptedEarlyNativeCleanup);
             values.put("forcedGateTick", forcedGateTick);
             values.put("forcedEntryAge", forcedEntryAge);

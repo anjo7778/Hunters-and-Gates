@@ -12,10 +12,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  four-native-cases:
+  native-context:
+    name: native-${{ matrix.profile }}
     if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase7-native-transition-20261203'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [modern-cadence, full-city]
+    env:
+      DIAGNOSTIC_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -28,7 +36,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Pin exact source and four-case diagnostic inputs
+      - name: Pin exact source and diagnostic profile inputs
         run: |
           git log -1 --format=%H
           python - <<'PY'
@@ -42,16 +50,48 @@ jobs:
           head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           assert head == os.environ['GITHUB_SHA'], 'Checkout is not the pushed source'
           subprocess.run(['git', 'diff', '--exit-code', 'HEAD'], check=True)
+          profile = os.environ['DIAGNOSTIC_PROFILE']
+          assert profile in ('modern-cadence', 'full-city'), 'Unknown diagnostic profile'
+          modern = profile == 'modern-cadence'
           cases = [
-              {'name': 'originalCollectorWalksChopsAndListsFiniteOriginalOak', 'batch': 'huntersgates_native_timber', 'timeout_ticks': 1000},
-              {'name': 'postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls', 'batch': 'huntersgates_native_timber_post_control_isolation', 'timeout_ticks': 1000},
               {'name': 'nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath', 'batch': 'huntersgates_native_red_gate_journey', 'timeout_ticks': 30000},
-              {'name': 'nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement', 'batch': 'huntersgates_native_gate_clear_handoff_diagnostic', 'timeout_ticks': 30000},
+              {'name': 'nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption', 'batch': 'huntersgates_native_gate_consumption_cadence_diagnostic', 'timeout_ticks': 30000},
+          ] if modern else []
+          excluded = [] if modern else [
+              'nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement',
+              'nativeCompletedReturnRemainsCreditedAfterOriginalTokenConsumption',
           ]
-          expression = '^(?:originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement)$'
+          expression = ('^(?:' + '|'.join(case['name'] for case in cases) + ')$') if modern else (
+              '^(?!(?:' + '|'.join(excluded) + ')$).+$')
+          # Original city run47190209551/job144553304320: exact17 native IDs and
+          # versions, not filenames. The three transport mods belong only to modern.
+          expected_mods = {
+              'curios': '9.5.1+1.21.1', 'epicfight': '21.17.3.1', 'epicparcool': '21.0.0',
+              'geckolib': '4.9.5', 'hunter_society': '0.17.0.14',
+              'huntersgates': '0.6.0-alpha.1', 'huntersgates_test': '0.6.0-alpha.1',
+              'lostcities': '1.21-8.4.8', 'minecraft': '1.21.1', 'neoforge': '21.1.259',
+              'parcool': '3.4.3.3', 'playeranimator': '2.0.4+1.21.1',
+              'slrdungeons': '0.34.1-beta', 'slrforge': '1.0.0', 'sls': '1.2.0',
+              'sololeveling': '1.3.3', 'wom': '2.0.178',
+          }
+          if modern:
+              expected_mods.update({'automobility': '0.5.0.b', 'mtr': '4.1.0-beta.2', 'simpleplanes': '5.3.9'})
+          city_baseline = None if modern else {
+              'run_id': 47190209551, 'job_id': 144553304320,
+              'source_commit': '56d2b098cba0545f1a461c052e045c56b00a6b3e',
+              'native_xml_sha256': '181e08071c2f060ee89ae5f50eae18de9f0df272bbd1a6dabd1dc55766e5bdc5',
+              'identity_sha256': '23ba3f67eade33712d26cc9caa76ba91eb33d40172e5f007d356355701ad9096',
+              'identity_encoding': 'Sorted (classname,name) pairs; JSON separators comma/colon, ensure_ascii=True, UTF-8',
+              'runtime_log_sha256': '4f5dd31da724e412f6694b91f6f00a1e5caf92d0201cab7021a0a232de5b5982',
+          }
           (destination / 'selection.json').write_text(json.dumps({
-              'diagnostic_only': True, 'full_acceptance': False, 'filter': expression, 'cases': cases,
-              'batch_policy': 'Four distinct native batches; no specified execution order.',
+              'diagnostic_only': True, 'full_acceptance': False, 'profile': profile,
+              'filter': expression, 'cases': cases, 'excluded_case_names': excluded,
+              'expected_case_count': 2 if modern else 714,
+              'expected_registered_count': 773 if modern else 716,
+              'expected_runtime_id_versions': expected_mods, 'original_city_baseline': city_baseline,
+              'case_contract': 'Original natural red plus real-cadence diagnostic' if modern else 'All original714 city identities; exclude only two added gate diagnostics',
+              'batch_policy': 'Original native batch scheduling; no specified execution order.',
               'original_per_test_bounds': 'Unchanged; no clock, retry or timeout adjustment.',
           }, indent=2) + '\n')
           source_paths = [
@@ -64,17 +104,19 @@ jobs:
               'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java',
               'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java',
               'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java',
               'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
+              '.github/workflows/city-client.yml', 'tools/fetch_addon_dependencies.py',
           ]
           (destination / 'source.json').write_text(json.dumps({
               'schema': 1, 'diagnostic_only': True, 'full_acceptance': False,
-              'source_commit': head,
+              'source_commit': head, 'profile': profile,
               'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
               'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
               'ref': os.environ['GITHUB_REF'],
               'files': [{'path': name, 'bytes': Path(name).stat().st_size,
                          'sha256': hashlib.sha256(Path(name).read_bytes()).hexdigest()} for name in source_paths],
-              'scope': 'Selected native mechanism diagnostics only; not original PR193 or full acceptance.',
+              'scope': 'Native diagnostic profile only; not original PR193 or full acceptance.',
           }, indent=2) + '\n')
           init = Path(os.environ['RUNNER_TEMP']) / 'phase7-native-transition.gradle'
           init.write_text('''import groovy.json.JsonOutput
@@ -100,11 +142,13 @@ jobs:
           (destination / 'diagnostic-init.gradle').write_bytes(init.read_bytes())
           # Keep the original hosted native defaults: no heap, worker, processor
           # or parallelism override. The init file only opts in and records inputs.
-          command = ['./gradlew', '--no-daemon', '-I', str(init), '-PfullPackRuntime=true',
-                     '-PcityRuntime=true', '-PtransportRuntime=true', '-PgameTestFilter=' + expression,
-                     'runGameTestServer']
+          command = ['./gradlew', '--no-daemon', '-I', str(init),
+                     '-PfullPackRuntime=true', '-PcityRuntime=true']
+          if modern:
+              command.append('-PtransportRuntime=true')
+          command.extend(['-PgameTestFilter=' + expression, 'runGameTestServer'])
           (destination / 'command.json').write_text(json.dumps({
-              'source_commit': head, 'working_directory': 'addon', 'argv': command,
+              'source_commit': head, 'profile': profile, 'working_directory': 'addon', 'argv': command,
               'timber_property': {'huntersgates.timberDiagnostic': 'true'},
               'runtime_defaults': 'Original build.gradle and gradle.properties; no resource tuning.',
           }, indent=2) + '\n')
@@ -113,7 +157,7 @@ jobs:
         id: dependencies
         shell: bash
         run: python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$RUNNER_TEMP/phase7-native-transition-dependencies.log"
-      - name: Run four selected native diagnostic cases
+      - name: Run native diagnostic profile
         id: native
         run: |
           python - <<'PY'
@@ -135,7 +179,7 @@ jobs:
                   sys.stdout.buffer.flush()
               code = process.wait()
           (destination / 'native-exit.json').write_text(json.dumps({
-              'source_commit': command['source_commit'], 'started_utc': started,
+              'source_commit': command['source_commit'], 'profile': command['profile'], 'started_utc': started,
               'finished_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'returncode': code, 'diagnostic_only': True, 'full_acceptance': False,
           }, indent=2) + '\n')
@@ -160,13 +204,21 @@ jobs:
           import xml.etree.ElementTree as ET
           destination = Path('addon/build/phase7-native-transition-evidence')
           destination.mkdir(parents=True, exist_ok=True)
-          expected_names = [
-              'originalcollectorwalkschopsandlistsfiniteoriginaloak',
-              'postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols',
-              'nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath',
-              'nativecompletedreturnexposescleanupbeforematuresocietysettlement',
-          ]
           errors, logs, copies = [], [], []
+          selection = {}
+          try:
+              selection = json.loads((destination / 'selection.json').read_text())
+          except (OSError, ValueError) as failure:
+              errors.append('No readable original selection record: ' + str(failure))
+          profile = os.environ['DIAGNOSTIC_PROFILE']
+          if selection.get('profile') != profile: errors.append('Selection profile differs from job profile')
+          expected_count = selection.get('expected_case_count')
+          expected_registered = selection.get('expected_registered_count')
+          expected_names = [case['name'].lower() for case in selection.get('cases', [])]
+          excluded_names = [name.lower() for name in selection.get('excluded_case_names', [])]
+          expected_mods = selection.get('expected_runtime_id_versions', {})
+          expected_filter = selection.get('filter')
+          city_baseline = selection.get('original_city_baseline')
           def record(path):
               raw = path.read_bytes()
               return {'file': path.name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
@@ -198,9 +250,10 @@ jobs:
                            'compressed_bytes': target.stat().st_size,
                            'compressed_sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
           (destination / 'originals.json').write_text(json.dumps({
-              'schema': 1, 'source_commit': os.environ['GITHUB_SHA'], 'logs': logs, 'copies': copies,
+              'schema': 1, 'source_commit': os.environ['GITHUB_SHA'], 'profile': profile, 'logs': logs, 'copies': copies,
           }, indent=2) + '\n')
           rows, xml_error = [], None
+          identities, identity_digest = [], None
           xml = destination / 'native.xml'
           if xml.is_file():
               try:
@@ -212,8 +265,15 @@ jobs:
                                    'time': case.get('time'), 'issues': issues})
                   identities = [(r['classname'], r['name']) for r in rows]
                   if len(set(identities)) != len(identities): errors.append('Duplicate native testcase identities')
-                  if Counter(r['name'] for r in rows) != Counter(expected_names): errors.append('Actual native XML is not the exact four-case selection')
+                  if len(rows) != expected_count: errors.append('Actual native XML count differs from diagnostic profile')
+                  if expected_names and Counter(r['name'] for r in rows) != Counter(expected_names): errors.append('Actual native XML is not the exact named selection')
+                  if any(r['name'] in excluded_names for r in rows): errors.append('Excluded added diagnostic appeared in original city suite')
                   if any(not r['classname'] for r in rows): errors.append('Missing native testcase classname')
+                  if any(not r['name'] for r in rows): errors.append('Missing native testcase name')
+                  if all(isinstance(value, str) and value for identity in identities for value in identity):
+                      identity_digest = hashlib.sha256(json.dumps(sorted(identities), separators=(',', ':'), ensure_ascii=True).encode('utf-8')).hexdigest()
+                  if profile == 'full-city' and (not city_baseline or identity_digest != city_baseline.get('identity_sha256')):
+                      errors.append('Actual city identities differ from the original714-case XML')
                   for suite in root.iter():
                       if suite.tag in ('testsuite', 'testsuites'):
                           if 'tests' in suite.attrib and int(suite.get('tests')) != len(list(suite.iter('testcase'))): errors.append('XML declared testcase count differs')
@@ -224,6 +284,11 @@ jobs:
                   errors.append('Original native XML cannot be interpreted')
           else:
               errors.append('No original native XML; no native completion claimed')
+          (destination / 'native-identities.json').write_text(json.dumps({
+              'schema': 1, 'source_commit': os.environ['GITHUB_SHA'], 'profile': profile,
+              'identities': identities, 'identity_sha256': identity_digest,
+              'original_city_baseline': city_baseline,
+          }, indent=2) + '\n')
           actual_mods, selections, completions = [], [], []
           latest = destination / 'native-latest.log.gz'
           if latest.is_file():
@@ -245,14 +310,14 @@ jobs:
               if current: blocks.append(current)
               if len(blocks) == 1: actual_mods = blocks[0]
               else: errors.append('Expected one complete actual loaded-mod list')
-              expected_mods = set('automobility curios epicfight epicparcool geckolib hunter_society huntersgates huntersgates_test lostcities minecraft mtr neoforge parcool playeranimator simpleplanes slrdungeons slrforge sls sololeveling wom'.split())
-              if {m['id'] for m in actual_mods} != expected_mods or len(actual_mods) != 20: errors.append('Actual loaded mods differ from the full city/transport profile')
+              if {m['id']: m['version'] for m in actual_mods} != expected_mods or len(actual_mods) != len(expected_mods):
+                  errors.append('Actual loaded mod IDs/versions differ from the original pinned profile')
               selections = [{'selected': int(n), 'registered': int(total), 'expression': expression}
                             for n, total, expression in re.findall(r'HG_DIAGNOSTIC_ONLY: (\d+) of (\d+) native tests selected by (.*?); this is not a full acceptance run', text)]
-              expected_filter = '^(?:originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement)$'
-              if not selections or any(s['selected'] != 4 or s['expression'] != expected_filter for s in selections): errors.append('Native selection witness differs from the literal diagnostic filter')
+              if not selections or any(s['selected'] != expected_count or s['registered'] != expected_registered or s['expression'] != expected_filter for s in selections):
+                  errors.append('Native selection witness differs from exact filter or expected registry counts')
               completions = [int(n) for n in re.findall(r'(\d+) GAME TESTS COMPLETE', text)]
-              if completions != [4]: errors.append('Native server did not report exactly four completed cases')
+              if completions != [expected_count]: errors.append('Native server did not report the exact completed profile count')
           else:
               errors.append('No original native server log; actual mod/selection evidence unavailable')
           actual_head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True)
@@ -262,15 +327,17 @@ jobs:
           failing = [r for r in rows if r['issues']]
           passed = not errors and not failing and native_exit is not None and native_exit['returncode'] == 0
           result = {'schema': 1, 'diagnostic_only': True, 'full_acceptance': False,
-                    'source_commit': os.environ['GITHUB_SHA'], 'actual_checkout': head,
+                    'source_commit': os.environ['GITHUB_SHA'], 'actual_checkout': head, 'profile': profile,
                     'native_step_outcome': os.environ['NATIVE_STEP_OUTCOME'],
                     'dependency_step_outcome': os.environ['DEPENDENCY_STEP_OUTCOME'],
-                    'native_process': native_exit, 'expected_cases': expected_names, 'actual_cases': rows,
+                    'native_process': native_exit, 'expected_cases': expected_names, 'expected_case_count': expected_count,
+                    'excluded_case_names': excluded_names, 'actual_cases': rows,
+                    'actual_identity_sha256': identity_digest, 'original_city_baseline': city_baseline,
                     'exact_selected_case_receipt': not errors, 'all_diagnostic_cases_passed': passed,
                     'nonpassing_cases': failing, 'xml_error': xml_error, 'evidence_errors': errors,
                     'actual_mods': actual_mods, 'native_selection_witnesses': selections,
                     'native_completion_counts': completions,
-                    'scope': 'Four selected mechanism cases only; cannot replace full acceptance or reinterpret the failed original source.'}
+                    'scope': 'Diagnostic profile and integrity only; cannot replace full acceptance or reinterpret the failed original source.'}
           (destination / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
           print(json.dumps({'diagnostic_only': True, 'cases': len(rows), 'nonpassing': len(failing),
                             'all_diagnostic_cases_passed': passed, 'evidence_errors': errors}))
@@ -279,7 +346,7 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: phase7-native-transition-diagnostic-${{ github.sha }}
+          name: phase7-native-transition-${{ matrix.profile }}-${{ github.sha }}
           path: |
             addon/build/phase7-native-transition-evidence/*.json
             addon/build/phase7-native-transition-evidence/*.gz

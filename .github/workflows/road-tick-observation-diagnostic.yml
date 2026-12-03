@@ -1,0 +1,901 @@
+# Isolated diagnostic only. Canonical PR 182, original source, commands and limits remain unchanged.
+name: Frozen road ticking and timber failure diagnostics
+'on':
+  pull_request:
+    branches:
+    - checkpoint/phase7-road-tick-observation-base-20261203
+    paths:
+    - .github/workflows/road-tick-observation-diagnostic.yml
+    - .github/diagnostics/phase7-road-tick-observation.patch
+    - .github/diagnostics/phase7-timber-post-control-failure.patch
+permissions:
+  contents: read
+concurrency:
+  group: phase7-road-tick-observation-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  full-normal-road-observation:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'diagnostic/phase7-road-tick-observation-20261203'
+      && github.base_ref == 'checkpoint/phase7-road-tick-observation-base-20261203' && github.event.pull_request.base.sha
+      == 'c06c855fe504dd147797d0734e96931e8edc6443'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      HG_DIAGNOSTIC_KIND: normal
+      HG_DIAGNOSTIC_OUTPUT: ${{ github.workspace }}/test-results/full-normal-road-observation
+      HG_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      HG_DIAGNOSTIC_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 3
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+      with:
+        distribution: temurin
+        java-version: '21'
+    - name: Authenticate all 3186 frozen originals and apply only this job's reviewed patch
+      id: authenticate
+      run: |
+        python - <<'PY'
+        FROZEN = 'c06c855fe504dd147797d0734e96931e8edc6443'
+        TREE = 'd2b95aa9ea7d647999abc0ed5baaa5ddb59e1782'
+        ORIGINAL_MERGE = '0af83d5b4d257212cba9ea43060d36f7b6908955'
+        WORKFLOW = '.github/workflows/road-tick-observation-diagnostic.yml'
+        SPECS = {'normal': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-road-tick-observation.patch',
+                    'patch_sha256': 'd20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508',
+                    'before': {'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf'},
+                    'after': {'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java': '87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a',
+                              'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10'},
+                    'numstat': '160\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java\n'
+                               '5\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java\n',
+                    'scope': 'Original full normal seed-24 journey with bounded read-only road observations; '
+                             'diagnostic only, not canonical acceptance',
+                    'command': "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' "
+                               './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke',
+                    'job_timeout_minutes': 60,
+                    'process_timeout_minutes': 48,
+                    'fixture_wall_seconds': 2700,
+                    'ordinary_step_wall_seconds': 240,
+                    'runtime': 'addon/build/modern-test-world'},
+         'native': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-timber-post-control-failure.patch',
+                    'patch_sha256': '518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b',
+                    'before': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': '486ec7fc3525068a9dcd7118fcc90a75bb18b1f55297ee01248857b206b75e38'},
+                    'after': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': 'd093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85'},
+                    'numstat': '128\t0\t'
+                               'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java\n',
+                    'scope': 'One original full-modern native command with timber observations only after unchanged '
+                             'assertions fail; diagnostic only, not canonical acceptance',
+                    'command': './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true test runGameTestServer',
+                    'job_timeout_minutes': 35,
+                    'fixture_timeout_ticks': 1000,
+                    'internal_timeout_ticks': 950,
+                    'retired_permission_replay_ticks': 100,
+                    'expected_native_cases': 746,
+                    'runtime': 'addon/build/gametest-world'}}
+
+        from pathlib import Path
+        import gzip, hashlib, json, os, shutil, stat, subprocess
+
+        def git(*args):
+            return subprocess.check_output(['git', *args])
+
+        def tree(ref):
+            result = {}
+            for entry in git('ls-tree', '-rz', '--full-tree', ref).split(b'\0'):
+                if entry:
+                    metadata, name = entry.split(b'\t', 1)
+                    mode, kind, oid = metadata.decode('ascii').split(' ')
+                    result[name.decode('utf-8')] = {'mode': mode, 'kind': kind, 'git_blob': oid}
+            return result
+
+        def read_file(name, mode):
+            p = Path(name)
+            actual = p.lstat()
+            if mode == '120000':
+                assert stat.S_ISLNK(actual.st_mode), ('Expected symlink', name)
+                return os.fsencode(os.readlink(p))
+            assert mode in ('100644', '100755') and stat.S_ISREG(actual.st_mode), ('Expected regular file', name)
+            assert bool(actual.st_mode & 0o111) == (mode == '100755'), ('Executable mode changed', name)
+            return p.read_bytes()
+
+        def inspect_files(entries):
+            result = {}
+            for name, entry in sorted(entries.items()):
+                assert entry['kind'] == 'blob', ('Unexpected tracked object type', name, entry)
+                data = read_file(name, entry['mode'])
+                oid = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                assert oid == entry['git_blob'], ('Tracked worktree bytes changed', name)
+                result[name] = {**entry, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+            return result
+
+        def target_hashes(spec, baseline):
+            return {name: hashlib.sha256(read_file(name, baseline[name]['mode'] if name in baseline else '100644')).hexdigest()
+                    for name in spec['after']}
+
+        kind = os.environ['HG_DIAGNOSTIC_KIND']
+        spec = SPECS[kind]
+        output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        provenance = {'schema': 1, 'frozen_source': FROZEN, 'frozen_tree': TREE,
+                      'original_ci_merge': ORIGINAL_MERGE, 'diagnostic_commit': os.environ['GITHUB_SHA'],
+                      'diagnostic_head': os.environ['HG_DIAGNOSTIC_HEAD'], 'diagnostic_base': os.environ['HG_DIAGNOSTIC_BASE'],
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                      'github_job': os.environ['GITHUB_JOB'], 'diagnostic_kind': kind,
+                      'active_patch': spec['patch'], 'scope': spec['scope'], 'command': spec['command'],
+                      'job_timeout_minutes': spec['job_timeout_minutes'],
+                      'process_timeout_minutes': spec.get('process_timeout_minutes'),
+                      'fixture_wall_seconds': spec.get('fixture_wall_seconds'),
+                      'ordinary_step_wall_seconds': spec.get('ordinary_step_wall_seconds'),
+                      'fixture_timeout_ticks': spec.get('fixture_timeout_ticks'),
+                      'internal_timeout_ticks': spec.get('internal_timeout_ticks'),
+                      'retired_permission_replay_ticks': spec.get('retired_permission_replay_ticks'),
+                      'filter': None, 'heap_override': None, 'canonical_acceptance': False,
+                      'stdout': 'Original direct GitHub job stream; no tee or extra Gradle-output copy',
+                      'full_job_log_retention': 'Fetch completed original full job log through GitHub API after this job finishes'}
+
+        receipt = {**provenance, 'status': 'not_authenticated'}
+        try:
+            assert all(item['reviewed'] for item in SPECS.values()), 'A diagnostic patch is still unreviewed'
+            assert git('rev-parse', 'HEAD').decode().strip() == os.environ['GITHUB_SHA'], 'Unexpected checkout'
+            assert os.environ['HG_DIAGNOSTIC_BASE'] == FROZEN, 'Unexpected PR base'
+            assert git('rev-parse', FROZEN + '^{tree}').decode().strip() == TREE, 'Frozen tree differs'
+            receipt['diagnostic_tree'] = git('rev-parse', 'HEAD^{tree}').decode().strip()
+            assert git('rev-parse', os.environ['HG_DIAGNOSTIC_HEAD'] + '^{tree}').decode().strip() == receipt['diagnostic_tree'], 'PR merge differs from diagnostic head'
+            baseline, candidate = tree(FROZEN), tree('HEAD')
+            allowed = {WORKFLOW} | {item['patch'] for item in SPECS.values()}
+            assert len(baseline) == 3186, 'Frozen original inventory differs'
+            assert not (allowed & baseline.keys()), 'Diagnostic paths must be new'
+            assert candidate.keys() - baseline.keys() == allowed, 'Unexpected added paths'
+            assert baseline.keys() <= candidate.keys(), 'Original tracked file removed'
+            assert all(candidate[name] == entry for name, entry in baseline.items()), 'Original file mode/blob differs from frozen source'
+            subprocess.run(['git', 'diff', '--cached', '--quiet', 'HEAD'], check=True)
+            assert not git('ls-files', '--others', '--exclude-standard').strip(), 'Unexpected untracked files before authentication'
+            manifest = inspect_files(candidate)
+            data = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
+            (output / 'authenticated-files.json.gz').write_bytes(gzip.compress(data, mtime=0))
+            receipt['authenticated_manifest_sha256'] = hashlib.sha256(data).hexdigest()
+            receipt['original_files_authenticated'] = len(baseline)
+            receipt['allowed_new_paths'] = sorted(allowed)
+            receipt['all_patch_sha256'] = {item['patch']: hashlib.sha256(Path(item['patch']).read_bytes()).hexdigest() for item in SPECS.values()}
+            assert receipt['all_patch_sha256'] == {item['patch']: item['patch_sha256'] for item in SPECS.values()}, 'Stored patch differs from its reviewed exact diff'
+            receipt['target_before_sha256'] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in spec['before']}
+            assert receipt['target_before_sha256'] == spec['before'], 'Original target hashes differ'
+            changed, added = sorted(spec['before']), sorted(set(spec['after']) - set(spec['before']))
+            assert set(changed) <= baseline.keys(), 'An expected original target is absent'
+            assert not (set(added) & baseline.keys()), 'An expected added helper already exists in the baseline'
+            assert all(not Path(name).exists() for name in added), 'An added helper already exists in the worktree'
+            assert git('apply', '--numstat', spec['patch']).decode() == spec['numstat'], 'Patch changes unexpected paths or lines'
+            subprocess.run(['git', 'apply', '--check', '--whitespace=error', spec['patch']], check=True)
+            subprocess.run(['git', 'apply', '--whitespace=error', spec['patch']], check=True)
+            assert git('diff', '--name-only', 'HEAD').decode().splitlines() == changed, 'Patch changed another tracked file'
+            assert git('ls-files', '--others', '--exclude-standard').decode().splitlines() == added, 'Patch added another untracked file'
+            receipt['target_after_sha256'] = target_hashes(spec, baseline)
+            assert receipt['target_after_sha256'] == spec['after'], 'Patched targets are not the reviewed diagnostic source'
+            inspect_files({name: entry for name, entry in candidate.items() if name not in spec['before']})
+            (output / 'reviewed-observation.patch').write_bytes(Path(spec['patch']).read_bytes())
+            (output / 'applied-tracked-source.diff').write_bytes(git('diff', '--binary', 'HEAD', '--', *changed))
+            for name in spec['after']:
+                destination = output / 'source-before-run' / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(name, destination)
+            receipt['status'] = 'authenticated_and_patched'
+        except Exception as error:
+            receipt['error'] = repr(error)
+            raise
+        finally:
+            (output / 'source-authentication.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        PY
+    - name: Install native display and software OpenGL
+      id: display
+      run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+    - name: Prepare verified complete native runtime
+      id: dependencies
+      run: python tools/fetch_addon_dependencies.py --full-pack
+    - name: Run the original complete normal journey once
+      id: command
+      working-directory: addon
+      run: |
+        set +e
+        timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
+        diagnostic_status=$?
+        set -e
+        printf '%s\n' "$diagnostic_status" > "$HG_DIAGNOSTIC_OUTPUT/command-exit-code.txt"
+        exit "$diagnostic_status"
+    - name: Run the unchanged strict journey verifier after original command success
+      id: verify
+      run: |
+        set +e
+        python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+        diagnostic_status=$?
+        set -e
+        printf '%s\n' "$diagnostic_status" > "$HG_DIAGNOSTIC_OUTPUT/verifier-exit-code.txt"
+        exit "$diagnostic_status"
+    - name: Collect original bounded scrubbed client diagnostics
+      id: collect
+      if: always()
+      run: python tools/verify_modern_smoke.py --collect-only
+    - name: Always retain complete original results, runtime logs, exit statuses and source proof
+      if: always()
+      env:
+        HG_AUTHENTICATE_OUTCOME: ${{ steps.authenticate.outcome }}
+        HG_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+        HG_COMMAND_OUTCOME: ${{ steps.command.outcome }}
+        HG_DISPLAY_OUTCOME: ${{ steps.display.outcome }}
+        HG_VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        HG_COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+      run: |
+        python - <<'PY'
+        FROZEN = 'c06c855fe504dd147797d0734e96931e8edc6443'
+        TREE = 'd2b95aa9ea7d647999abc0ed5baaa5ddb59e1782'
+        ORIGINAL_MERGE = '0af83d5b4d257212cba9ea43060d36f7b6908955'
+        WORKFLOW = '.github/workflows/road-tick-observation-diagnostic.yml'
+        SPECS = {'normal': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-road-tick-observation.patch',
+                    'patch_sha256': 'd20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508',
+                    'before': {'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf'},
+                    'after': {'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java': '87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a',
+                              'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10'},
+                    'numstat': '160\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java\n'
+                               '5\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java\n',
+                    'scope': 'Original full normal seed-24 journey with bounded read-only road observations; '
+                             'diagnostic only, not canonical acceptance',
+                    'command': "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' "
+                               './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke',
+                    'job_timeout_minutes': 60,
+                    'process_timeout_minutes': 48,
+                    'fixture_wall_seconds': 2700,
+                    'ordinary_step_wall_seconds': 240,
+                    'runtime': 'addon/build/modern-test-world'},
+         'native': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-timber-post-control-failure.patch',
+                    'patch_sha256': '518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b',
+                    'before': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': '486ec7fc3525068a9dcd7118fcc90a75bb18b1f55297ee01248857b206b75e38'},
+                    'after': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': 'd093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85'},
+                    'numstat': '128\t0\t'
+                               'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java\n',
+                    'scope': 'One original full-modern native command with timber observations only after unchanged '
+                             'assertions fail; diagnostic only, not canonical acceptance',
+                    'command': './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true test runGameTestServer',
+                    'job_timeout_minutes': 35,
+                    'fixture_timeout_ticks': 1000,
+                    'internal_timeout_ticks': 950,
+                    'retired_permission_replay_ticks': 100,
+                    'expected_native_cases': 746,
+                    'runtime': 'addon/build/gametest-world'}}
+
+        from pathlib import Path
+        import gzip, hashlib, json, os, shutil, stat, subprocess
+
+        def git(*args):
+            return subprocess.check_output(['git', *args])
+
+        def tree(ref):
+            result = {}
+            for entry in git('ls-tree', '-rz', '--full-tree', ref).split(b'\0'):
+                if entry:
+                    metadata, name = entry.split(b'\t', 1)
+                    mode, kind, oid = metadata.decode('ascii').split(' ')
+                    result[name.decode('utf-8')] = {'mode': mode, 'kind': kind, 'git_blob': oid}
+            return result
+
+        def read_file(name, mode):
+            p = Path(name)
+            actual = p.lstat()
+            if mode == '120000':
+                assert stat.S_ISLNK(actual.st_mode), ('Expected symlink', name)
+                return os.fsencode(os.readlink(p))
+            assert mode in ('100644', '100755') and stat.S_ISREG(actual.st_mode), ('Expected regular file', name)
+            assert bool(actual.st_mode & 0o111) == (mode == '100755'), ('Executable mode changed', name)
+            return p.read_bytes()
+
+        def inspect_files(entries):
+            result = {}
+            for name, entry in sorted(entries.items()):
+                assert entry['kind'] == 'blob', ('Unexpected tracked object type', name, entry)
+                data = read_file(name, entry['mode'])
+                oid = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                assert oid == entry['git_blob'], ('Tracked worktree bytes changed', name)
+                result[name] = {**entry, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+            return result
+
+        def target_hashes(spec, baseline):
+            return {name: hashlib.sha256(read_file(name, baseline[name]['mode'] if name in baseline else '100644')).hexdigest()
+                    for name in spec['after']}
+
+        kind = os.environ['HG_DIAGNOSTIC_KIND']
+        spec = SPECS[kind]
+        output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        provenance = {'schema': 1, 'frozen_source': FROZEN, 'frozen_tree': TREE,
+                      'original_ci_merge': ORIGINAL_MERGE, 'diagnostic_commit': os.environ['GITHUB_SHA'],
+                      'diagnostic_head': os.environ['HG_DIAGNOSTIC_HEAD'], 'diagnostic_base': os.environ['HG_DIAGNOSTIC_BASE'],
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                      'github_job': os.environ['GITHUB_JOB'], 'diagnostic_kind': kind,
+                      'active_patch': spec['patch'], 'scope': spec['scope'], 'command': spec['command'],
+                      'job_timeout_minutes': spec['job_timeout_minutes'],
+                      'process_timeout_minutes': spec.get('process_timeout_minutes'),
+                      'fixture_wall_seconds': spec.get('fixture_wall_seconds'),
+                      'ordinary_step_wall_seconds': spec.get('ordinary_step_wall_seconds'),
+                      'fixture_timeout_ticks': spec.get('fixture_timeout_ticks'),
+                      'internal_timeout_ticks': spec.get('internal_timeout_ticks'),
+                      'retired_permission_replay_ticks': spec.get('retired_permission_replay_ticks'),
+                      'filter': None, 'heap_override': None, 'canonical_acceptance': False,
+                      'stdout': 'Original direct GitHub job stream; no tee or extra Gradle-output copy',
+                      'full_job_log_retention': 'Fetch completed original full job log through GitHub API after this job finishes'}
+
+        import xml.etree.ElementTree as ET
+        runtime = Path(spec['runtime'])
+        result = {**provenance, 'outcomes': {name.removeprefix('HG_').removesuffix('_OUTCOME').lower(): value
+                  for name, value in os.environ.items() if name.startswith('HG_') and name.endswith('_OUTCOME')},
+                  'retained_files': {}, 'missing_files': []}
+
+        def hash_file(p):
+            return hashlib.sha256(p.read_bytes()).hexdigest()
+
+        def retain(source, destination, compress=False):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            data = source.read_bytes()
+            destination.write_bytes(gzip.compress(data, mtime=0) if compress else data)
+            result['retained_files'][str(destination.relative_to(output))] = {
+                'original_path': str(source), 'original_bytes': len(data), 'original_sha256': hashlib.sha256(data).hexdigest(),
+                'retained_bytes': destination.stat().st_size, 'retained_sha256': hash_file(destination),
+                'compression': 'gzip; complete original bytes' if compress else 'unchanged original bytes'}
+
+        def copy_tree(source, destination):
+            if source.is_dir():
+                for p in sorted(source.rglob('*')):
+                    if p.is_file():
+                        retain(p, destination / p.relative_to(source))
+            else:
+                result['missing_files'].append(str(source))
+
+        def counts(report):
+            cases = ET.parse(report).getroot().findall('.//testcase')
+            return {'tests': len(cases), 'failed': sum(c.find('failure') is not None for c in cases),
+                    'errors': sum(c.find('error') is not None for c in cases),
+                    'skipped': sum(c.find('skipped') is not None for c in cases)}, cases
+
+        try:
+            for label in ['command', 'verifier']:
+                p = output / (label + '-exit-code.txt')
+                result[label + '_exit_code'] = int(p.read_text().strip()) if p.is_file() else None
+            if kind == 'normal':
+                copy_tree(runtime / 'modern-evidence', output / 'original-modern-evidence')
+                report = output / 'original-modern-evidence/result.json'
+                if report.is_file():
+                    observed = json.loads(report.read_text())
+                    result['original_report'] = {key: observed.get(key) for key in ['status', 'source_commit', 'current_step', 'error', 'recorded_at', 'watchdog']}
+                    result['original_check_count'] = len(observed.get('checks', []))
+                    result['original_screenshot_count'] = len(observed.get('screenshots', {}))
+                    result['original_png_count'] = len(list((output / 'original-modern-evidence').rglob('*.png')))
+            else:
+                for name in ['gametest-results.xml', 'gametest-results.partial.xml']:
+                    source = runtime / name
+                    if source.is_file():
+                        retain(source, output / 'original-native' / name)
+                    else:
+                        result['missing_files'].append(str(source))
+                copy_tree(runtime / 'road-evidence', output / 'original-road-evidence')
+                copy_tree(Path('addon/build/test-results/test'), output / 'original-unit-results')
+                report = output / 'original-native/gametest-results.xml'
+                if report.is_file():
+                    result['native'], cases = counts(report)
+                    result['timber_case_count'] = sum(c.get('name', '').lower() == 'originalcollectorwalkschopsandlistsfiniteoriginaloak' for c in cases)
+                    result['native_failed_cases'] = [{'classname': c.get('classname'), 'name': c.get('name'),
+                        'failures': [{'tag': element.tag, 'attributes': element.attrib, 'text': element.text}
+                                     for element in c if element.tag in ('failure', 'error', 'skipped')]}
+                        for c in cases if any(c.find(tag) is not None for tag in ('failure', 'error', 'skipped'))]
+                latest = runtime / 'logs/latest.log'
+                if latest.is_file():
+                    result['timber_failure_observation_count'] = latest.read_text(errors='replace').count('HG_TIMBER_POST_CONTROL_FAILURE ')
+            log_sources = []
+            for folder in ['logs', 'crash-reports']:
+                directory = runtime / folder
+                log_sources += sorted(p for p in directory.rglob('*') if p.is_file()) if directory.is_dir() else []
+            log_sources += sorted(p for p in runtime.glob('*gc.log*') if p.is_file())
+            for source in log_sources:
+                destination = output / 'original-runtime-logs' / source.relative_to(runtime)
+                compressed = source.suffix != '.gz'
+                if compressed:
+                    destination = destination.with_name(destination.name + '.gz')
+                retain(source, destination, compressed)
+            for name in ['logs/latest.log', 'logs/debug.log']:
+                if not (runtime / name).is_file():
+                    result['missing_files'].append(str(runtime / name))
+            baseline, candidate = tree(FROZEN), tree('HEAD')
+            result['target_sha256'] = {}
+            for name in spec['after']:
+                p = Path(name)
+                if p.is_file():
+                    retain(p, output / 'source-after-run' / name)
+                    result['target_sha256'][name] = hash_file(p)
+            patch = Path(spec['patch'])
+            if patch.is_file():
+                retain(patch, output / 'reviewed-observation.patch')
+                result['patch_sha256'] = hash_file(patch)
+            result['tracked_worktree_diff'] = git('diff', '--name-only', 'HEAD').decode().splitlines()
+            result['untracked_worktree_files'] = git('ls-files', '--others', '--exclude-standard').decode().splitlines()
+            if os.environ['HG_AUTHENTICATE_OUTCOME'] == 'success':
+                assert result['target_sha256'] == spec['after'], 'Diagnostic source changed during execution'
+                assert target_hashes(spec, baseline) == spec['after'], 'Diagnostic target mode changed during execution'
+                assert result['tracked_worktree_diff'] == sorted(spec['before']), 'Another original tracked file changed during execution'
+                assert result['untracked_worktree_files'] == sorted(set(spec['after']) - set(spec['before'])), 'Another untracked file appeared during execution'
+                inspect_files({name: entry for name, entry in candidate.items() if name not in spec['before']})
+                result['unchanged_tracked_files_reverified'] = len(candidate) - len(spec['before'])
+                assert result['patch_sha256'] == spec['patch_sha256'], 'Reviewed patch changed during execution'
+            if os.environ['HG_COMMAND_OUTCOME'] == 'success':
+                assert result['command_exit_code'] == 0, 'Successful command lacks original zero exit status'
+                if kind == 'native':
+                    assert result.get('native') == {'tests': 746, 'failed': 0, 'errors': 0, 'skipped': 0}, 'Incomplete original full-modern inventory'
+                    assert result.get('timber_case_count') == 1, 'Original timber case missing or duplicated'
+                    assert result.get('timber_failure_observation_count') == 0, 'A successful original timber assertion must not invoke its failure observer'
+                else:
+                    assert result.get('original_report', {}).get('source_commit') == os.environ['GITHUB_SHA'], 'Original report source mismatch'
+            if os.environ.get('HG_VERIFY_OUTCOME') == 'success':
+                assert result['verifier_exit_code'] == 0, 'Successful verifier lacks original zero exit status'
+            result['collection_status'] = 'complete'
+        except Exception as error:
+            result['collection_status'] = 'failed'
+            result['collection_error'] = repr(error)
+            raise
+        finally:
+            result['artifact_file_sha256'] = {str(p.relative_to(output)): hash_file(p)
+                for p in sorted(output.rglob('*')) if p.is_file() and p != output / 'diagnostic-receipt.json'}
+            (output / 'diagnostic-receipt.json').write_text(json.dumps(result, indent=2) + '\n')
+        PY
+    - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      if: always()
+      with:
+        name: huntersgates-full-normal-road-observation-${{ github.sha }}
+        path: test-results/full-normal-road-observation/
+        if-no-files-found: warn
+        retention-days: 14
+  full-modern-timber-failure-observation:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'diagnostic/phase7-road-tick-observation-20261203'
+      && github.base_ref == 'checkpoint/phase7-road-tick-observation-base-20261203' && github.event.pull_request.base.sha
+      == 'c06c855fe504dd147797d0734e96931e8edc6443'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HG_DIAGNOSTIC_KIND: native
+      HG_DIAGNOSTIC_OUTPUT: ${{ github.workspace }}/test-results/full-modern-timber-failure-observation
+      HG_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      HG_DIAGNOSTIC_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 3
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+      with:
+        distribution: temurin
+        java-version: '21'
+    - name: Authenticate all 3186 frozen originals and apply only this job's reviewed patch
+      id: authenticate
+      run: |
+        python - <<'PY'
+        FROZEN = 'c06c855fe504dd147797d0734e96931e8edc6443'
+        TREE = 'd2b95aa9ea7d647999abc0ed5baaa5ddb59e1782'
+        ORIGINAL_MERGE = '0af83d5b4d257212cba9ea43060d36f7b6908955'
+        WORKFLOW = '.github/workflows/road-tick-observation-diagnostic.yml'
+        SPECS = {'normal': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-road-tick-observation.patch',
+                    'patch_sha256': 'd20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508',
+                    'before': {'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf'},
+                    'after': {'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java': '87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a',
+                              'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10'},
+                    'numstat': '160\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java\n'
+                               '5\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java\n',
+                    'scope': 'Original full normal seed-24 journey with bounded read-only road observations; '
+                             'diagnostic only, not canonical acceptance',
+                    'command': "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' "
+                               './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke',
+                    'job_timeout_minutes': 60,
+                    'process_timeout_minutes': 48,
+                    'fixture_wall_seconds': 2700,
+                    'ordinary_step_wall_seconds': 240,
+                    'runtime': 'addon/build/modern-test-world'},
+         'native': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-timber-post-control-failure.patch',
+                    'patch_sha256': '518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b',
+                    'before': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': '486ec7fc3525068a9dcd7118fcc90a75bb18b1f55297ee01248857b206b75e38'},
+                    'after': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': 'd093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85'},
+                    'numstat': '128\t0\t'
+                               'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java\n',
+                    'scope': 'One original full-modern native command with timber observations only after unchanged '
+                             'assertions fail; diagnostic only, not canonical acceptance',
+                    'command': './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true test runGameTestServer',
+                    'job_timeout_minutes': 35,
+                    'fixture_timeout_ticks': 1000,
+                    'internal_timeout_ticks': 950,
+                    'retired_permission_replay_ticks': 100,
+                    'expected_native_cases': 746,
+                    'runtime': 'addon/build/gametest-world'}}
+
+        from pathlib import Path
+        import gzip, hashlib, json, os, shutil, stat, subprocess
+
+        def git(*args):
+            return subprocess.check_output(['git', *args])
+
+        def tree(ref):
+            result = {}
+            for entry in git('ls-tree', '-rz', '--full-tree', ref).split(b'\0'):
+                if entry:
+                    metadata, name = entry.split(b'\t', 1)
+                    mode, kind, oid = metadata.decode('ascii').split(' ')
+                    result[name.decode('utf-8')] = {'mode': mode, 'kind': kind, 'git_blob': oid}
+            return result
+
+        def read_file(name, mode):
+            p = Path(name)
+            actual = p.lstat()
+            if mode == '120000':
+                assert stat.S_ISLNK(actual.st_mode), ('Expected symlink', name)
+                return os.fsencode(os.readlink(p))
+            assert mode in ('100644', '100755') and stat.S_ISREG(actual.st_mode), ('Expected regular file', name)
+            assert bool(actual.st_mode & 0o111) == (mode == '100755'), ('Executable mode changed', name)
+            return p.read_bytes()
+
+        def inspect_files(entries):
+            result = {}
+            for name, entry in sorted(entries.items()):
+                assert entry['kind'] == 'blob', ('Unexpected tracked object type', name, entry)
+                data = read_file(name, entry['mode'])
+                oid = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                assert oid == entry['git_blob'], ('Tracked worktree bytes changed', name)
+                result[name] = {**entry, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+            return result
+
+        def target_hashes(spec, baseline):
+            return {name: hashlib.sha256(read_file(name, baseline[name]['mode'] if name in baseline else '100644')).hexdigest()
+                    for name in spec['after']}
+
+        kind = os.environ['HG_DIAGNOSTIC_KIND']
+        spec = SPECS[kind]
+        output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        provenance = {'schema': 1, 'frozen_source': FROZEN, 'frozen_tree': TREE,
+                      'original_ci_merge': ORIGINAL_MERGE, 'diagnostic_commit': os.environ['GITHUB_SHA'],
+                      'diagnostic_head': os.environ['HG_DIAGNOSTIC_HEAD'], 'diagnostic_base': os.environ['HG_DIAGNOSTIC_BASE'],
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                      'github_job': os.environ['GITHUB_JOB'], 'diagnostic_kind': kind,
+                      'active_patch': spec['patch'], 'scope': spec['scope'], 'command': spec['command'],
+                      'job_timeout_minutes': spec['job_timeout_minutes'],
+                      'process_timeout_minutes': spec.get('process_timeout_minutes'),
+                      'fixture_wall_seconds': spec.get('fixture_wall_seconds'),
+                      'ordinary_step_wall_seconds': spec.get('ordinary_step_wall_seconds'),
+                      'fixture_timeout_ticks': spec.get('fixture_timeout_ticks'),
+                      'internal_timeout_ticks': spec.get('internal_timeout_ticks'),
+                      'retired_permission_replay_ticks': spec.get('retired_permission_replay_ticks'),
+                      'filter': None, 'heap_override': None, 'canonical_acceptance': False,
+                      'stdout': 'Original direct GitHub job stream; no tee or extra Gradle-output copy',
+                      'full_job_log_retention': 'Fetch completed original full job log through GitHub API after this job finishes'}
+
+        receipt = {**provenance, 'status': 'not_authenticated'}
+        try:
+            assert all(item['reviewed'] for item in SPECS.values()), 'A diagnostic patch is still unreviewed'
+            assert git('rev-parse', 'HEAD').decode().strip() == os.environ['GITHUB_SHA'], 'Unexpected checkout'
+            assert os.environ['HG_DIAGNOSTIC_BASE'] == FROZEN, 'Unexpected PR base'
+            assert git('rev-parse', FROZEN + '^{tree}').decode().strip() == TREE, 'Frozen tree differs'
+            receipt['diagnostic_tree'] = git('rev-parse', 'HEAD^{tree}').decode().strip()
+            assert git('rev-parse', os.environ['HG_DIAGNOSTIC_HEAD'] + '^{tree}').decode().strip() == receipt['diagnostic_tree'], 'PR merge differs from diagnostic head'
+            baseline, candidate = tree(FROZEN), tree('HEAD')
+            allowed = {WORKFLOW} | {item['patch'] for item in SPECS.values()}
+            assert len(baseline) == 3186, 'Frozen original inventory differs'
+            assert not (allowed & baseline.keys()), 'Diagnostic paths must be new'
+            assert candidate.keys() - baseline.keys() == allowed, 'Unexpected added paths'
+            assert baseline.keys() <= candidate.keys(), 'Original tracked file removed'
+            assert all(candidate[name] == entry for name, entry in baseline.items()), 'Original file mode/blob differs from frozen source'
+            subprocess.run(['git', 'diff', '--cached', '--quiet', 'HEAD'], check=True)
+            assert not git('ls-files', '--others', '--exclude-standard').strip(), 'Unexpected untracked files before authentication'
+            manifest = inspect_files(candidate)
+            data = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
+            (output / 'authenticated-files.json.gz').write_bytes(gzip.compress(data, mtime=0))
+            receipt['authenticated_manifest_sha256'] = hashlib.sha256(data).hexdigest()
+            receipt['original_files_authenticated'] = len(baseline)
+            receipt['allowed_new_paths'] = sorted(allowed)
+            receipt['all_patch_sha256'] = {item['patch']: hashlib.sha256(Path(item['patch']).read_bytes()).hexdigest() for item in SPECS.values()}
+            assert receipt['all_patch_sha256'] == {item['patch']: item['patch_sha256'] for item in SPECS.values()}, 'Stored patch differs from its reviewed exact diff'
+            receipt['target_before_sha256'] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in spec['before']}
+            assert receipt['target_before_sha256'] == spec['before'], 'Original target hashes differ'
+            changed, added = sorted(spec['before']), sorted(set(spec['after']) - set(spec['before']))
+            assert set(changed) <= baseline.keys(), 'An expected original target is absent'
+            assert not (set(added) & baseline.keys()), 'An expected added helper already exists in the baseline'
+            assert all(not Path(name).exists() for name in added), 'An added helper already exists in the worktree'
+            assert git('apply', '--numstat', spec['patch']).decode() == spec['numstat'], 'Patch changes unexpected paths or lines'
+            subprocess.run(['git', 'apply', '--check', '--whitespace=error', spec['patch']], check=True)
+            subprocess.run(['git', 'apply', '--whitespace=error', spec['patch']], check=True)
+            assert git('diff', '--name-only', 'HEAD').decode().splitlines() == changed, 'Patch changed another tracked file'
+            assert git('ls-files', '--others', '--exclude-standard').decode().splitlines() == added, 'Patch added another untracked file'
+            receipt['target_after_sha256'] = target_hashes(spec, baseline)
+            assert receipt['target_after_sha256'] == spec['after'], 'Patched targets are not the reviewed diagnostic source'
+            inspect_files({name: entry for name, entry in candidate.items() if name not in spec['before']})
+            (output / 'reviewed-observation.patch').write_bytes(Path(spec['patch']).read_bytes())
+            (output / 'applied-tracked-source.diff').write_bytes(git('diff', '--binary', 'HEAD', '--', *changed))
+            for name in spec['after']:
+                destination = output / 'source-before-run' / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(name, destination)
+            receipt['status'] = 'authenticated_and_patched'
+        except Exception as error:
+            receipt['error'] = repr(error)
+            raise
+        finally:
+            (output / 'source-authentication.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        PY
+    - name: Prepare verified complete native runtime
+      id: dependencies
+      run: python tools/fetch_addon_dependencies.py --full-pack
+    - name: Run the original unfiltered full-modern native command once
+      id: command
+      working-directory: addon
+      run: |
+        set +e
+        ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer
+        diagnostic_status=$?
+        set -e
+        printf '%s\n' "$diagnostic_status" > "$HG_DIAGNOSTIC_OUTPUT/command-exit-code.txt"
+        exit "$diagnostic_status"
+    - name: Always retain complete original results, runtime logs, exit statuses and source proof
+      if: always()
+      env:
+        HG_AUTHENTICATE_OUTCOME: ${{ steps.authenticate.outcome }}
+        HG_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+        HG_COMMAND_OUTCOME: ${{ steps.command.outcome }}
+      run: |
+        python - <<'PY'
+        FROZEN = 'c06c855fe504dd147797d0734e96931e8edc6443'
+        TREE = 'd2b95aa9ea7d647999abc0ed5baaa5ddb59e1782'
+        ORIGINAL_MERGE = '0af83d5b4d257212cba9ea43060d36f7b6908955'
+        WORKFLOW = '.github/workflows/road-tick-observation-diagnostic.yml'
+        SPECS = {'normal': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-road-tick-observation.patch',
+                    'patch_sha256': 'd20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508',
+                    'before': {'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf'},
+                    'after': {'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java': '87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a',
+                              'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java': 'f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10'},
+                    'numstat': '160\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java\n'
+                               '5\t0\t'
+                               'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java\n',
+                    'scope': 'Original full normal seed-24 journey with bounded read-only road observations; '
+                             'diagnostic only, not canonical acceptance',
+                    'command': "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' "
+                               './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke',
+                    'job_timeout_minutes': 60,
+                    'process_timeout_minutes': 48,
+                    'fixture_wall_seconds': 2700,
+                    'ordinary_step_wall_seconds': 240,
+                    'runtime': 'addon/build/modern-test-world'},
+         'native': {'reviewed': True,
+                    'patch': '.github/diagnostics/phase7-timber-post-control-failure.patch',
+                    'patch_sha256': '518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b',
+                    'before': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': '486ec7fc3525068a9dcd7118fcc90a75bb18b1f55297ee01248857b206b75e38'},
+                    'after': {'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java': 'd093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85'},
+                    'numstat': '128\t0\t'
+                               'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java\n',
+                    'scope': 'One original full-modern native command with timber observations only after unchanged '
+                             'assertions fail; diagnostic only, not canonical acceptance',
+                    'command': './gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true '
+                               '-PtransportRuntime=true test runGameTestServer',
+                    'job_timeout_minutes': 35,
+                    'fixture_timeout_ticks': 1000,
+                    'internal_timeout_ticks': 950,
+                    'retired_permission_replay_ticks': 100,
+                    'expected_native_cases': 746,
+                    'runtime': 'addon/build/gametest-world'}}
+
+        from pathlib import Path
+        import gzip, hashlib, json, os, shutil, stat, subprocess
+
+        def git(*args):
+            return subprocess.check_output(['git', *args])
+
+        def tree(ref):
+            result = {}
+            for entry in git('ls-tree', '-rz', '--full-tree', ref).split(b'\0'):
+                if entry:
+                    metadata, name = entry.split(b'\t', 1)
+                    mode, kind, oid = metadata.decode('ascii').split(' ')
+                    result[name.decode('utf-8')] = {'mode': mode, 'kind': kind, 'git_blob': oid}
+            return result
+
+        def read_file(name, mode):
+            p = Path(name)
+            actual = p.lstat()
+            if mode == '120000':
+                assert stat.S_ISLNK(actual.st_mode), ('Expected symlink', name)
+                return os.fsencode(os.readlink(p))
+            assert mode in ('100644', '100755') and stat.S_ISREG(actual.st_mode), ('Expected regular file', name)
+            assert bool(actual.st_mode & 0o111) == (mode == '100755'), ('Executable mode changed', name)
+            return p.read_bytes()
+
+        def inspect_files(entries):
+            result = {}
+            for name, entry in sorted(entries.items()):
+                assert entry['kind'] == 'blob', ('Unexpected tracked object type', name, entry)
+                data = read_file(name, entry['mode'])
+                oid = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                assert oid == entry['git_blob'], ('Tracked worktree bytes changed', name)
+                result[name] = {**entry, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+            return result
+
+        def target_hashes(spec, baseline):
+            return {name: hashlib.sha256(read_file(name, baseline[name]['mode'] if name in baseline else '100644')).hexdigest()
+                    for name in spec['after']}
+
+        kind = os.environ['HG_DIAGNOSTIC_KIND']
+        spec = SPECS[kind]
+        output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        provenance = {'schema': 1, 'frozen_source': FROZEN, 'frozen_tree': TREE,
+                      'original_ci_merge': ORIGINAL_MERGE, 'diagnostic_commit': os.environ['GITHUB_SHA'],
+                      'diagnostic_head': os.environ['HG_DIAGNOSTIC_HEAD'], 'diagnostic_base': os.environ['HG_DIAGNOSTIC_BASE'],
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                      'github_job': os.environ['GITHUB_JOB'], 'diagnostic_kind': kind,
+                      'active_patch': spec['patch'], 'scope': spec['scope'], 'command': spec['command'],
+                      'job_timeout_minutes': spec['job_timeout_minutes'],
+                      'process_timeout_minutes': spec.get('process_timeout_minutes'),
+                      'fixture_wall_seconds': spec.get('fixture_wall_seconds'),
+                      'ordinary_step_wall_seconds': spec.get('ordinary_step_wall_seconds'),
+                      'fixture_timeout_ticks': spec.get('fixture_timeout_ticks'),
+                      'internal_timeout_ticks': spec.get('internal_timeout_ticks'),
+                      'retired_permission_replay_ticks': spec.get('retired_permission_replay_ticks'),
+                      'filter': None, 'heap_override': None, 'canonical_acceptance': False,
+                      'stdout': 'Original direct GitHub job stream; no tee or extra Gradle-output copy',
+                      'full_job_log_retention': 'Fetch completed original full job log through GitHub API after this job finishes'}
+
+        import xml.etree.ElementTree as ET
+        runtime = Path(spec['runtime'])
+        result = {**provenance, 'outcomes': {name.removeprefix('HG_').removesuffix('_OUTCOME').lower(): value
+                  for name, value in os.environ.items() if name.startswith('HG_') and name.endswith('_OUTCOME')},
+                  'retained_files': {}, 'missing_files': []}
+
+        def hash_file(p):
+            return hashlib.sha256(p.read_bytes()).hexdigest()
+
+        def retain(source, destination, compress=False):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            data = source.read_bytes()
+            destination.write_bytes(gzip.compress(data, mtime=0) if compress else data)
+            result['retained_files'][str(destination.relative_to(output))] = {
+                'original_path': str(source), 'original_bytes': len(data), 'original_sha256': hashlib.sha256(data).hexdigest(),
+                'retained_bytes': destination.stat().st_size, 'retained_sha256': hash_file(destination),
+                'compression': 'gzip; complete original bytes' if compress else 'unchanged original bytes'}
+
+        def copy_tree(source, destination):
+            if source.is_dir():
+                for p in sorted(source.rglob('*')):
+                    if p.is_file():
+                        retain(p, destination / p.relative_to(source))
+            else:
+                result['missing_files'].append(str(source))
+
+        def counts(report):
+            cases = ET.parse(report).getroot().findall('.//testcase')
+            return {'tests': len(cases), 'failed': sum(c.find('failure') is not None for c in cases),
+                    'errors': sum(c.find('error') is not None for c in cases),
+                    'skipped': sum(c.find('skipped') is not None for c in cases)}, cases
+
+        try:
+            for label in ['command', 'verifier']:
+                p = output / (label + '-exit-code.txt')
+                result[label + '_exit_code'] = int(p.read_text().strip()) if p.is_file() else None
+            if kind == 'normal':
+                copy_tree(runtime / 'modern-evidence', output / 'original-modern-evidence')
+                report = output / 'original-modern-evidence/result.json'
+                if report.is_file():
+                    observed = json.loads(report.read_text())
+                    result['original_report'] = {key: observed.get(key) for key in ['status', 'source_commit', 'current_step', 'error', 'recorded_at', 'watchdog']}
+                    result['original_check_count'] = len(observed.get('checks', []))
+                    result['original_screenshot_count'] = len(observed.get('screenshots', {}))
+                    result['original_png_count'] = len(list((output / 'original-modern-evidence').rglob('*.png')))
+            else:
+                for name in ['gametest-results.xml', 'gametest-results.partial.xml']:
+                    source = runtime / name
+                    if source.is_file():
+                        retain(source, output / 'original-native' / name)
+                    else:
+                        result['missing_files'].append(str(source))
+                copy_tree(runtime / 'road-evidence', output / 'original-road-evidence')
+                copy_tree(Path('addon/build/test-results/test'), output / 'original-unit-results')
+                report = output / 'original-native/gametest-results.xml'
+                if report.is_file():
+                    result['native'], cases = counts(report)
+                    result['timber_case_count'] = sum(c.get('name', '').lower() == 'originalcollectorwalkschopsandlistsfiniteoriginaloak' for c in cases)
+                    result['native_failed_cases'] = [{'classname': c.get('classname'), 'name': c.get('name'),
+                        'failures': [{'tag': element.tag, 'attributes': element.attrib, 'text': element.text}
+                                     for element in c if element.tag in ('failure', 'error', 'skipped')]}
+                        for c in cases if any(c.find(tag) is not None for tag in ('failure', 'error', 'skipped'))]
+                latest = runtime / 'logs/latest.log'
+                if latest.is_file():
+                    result['timber_failure_observation_count'] = latest.read_text(errors='replace').count('HG_TIMBER_POST_CONTROL_FAILURE ')
+            log_sources = []
+            for folder in ['logs', 'crash-reports']:
+                directory = runtime / folder
+                log_sources += sorted(p for p in directory.rglob('*') if p.is_file()) if directory.is_dir() else []
+            log_sources += sorted(p for p in runtime.glob('*gc.log*') if p.is_file())
+            for source in log_sources:
+                destination = output / 'original-runtime-logs' / source.relative_to(runtime)
+                compressed = source.suffix != '.gz'
+                if compressed:
+                    destination = destination.with_name(destination.name + '.gz')
+                retain(source, destination, compressed)
+            for name in ['logs/latest.log', 'logs/debug.log']:
+                if not (runtime / name).is_file():
+                    result['missing_files'].append(str(runtime / name))
+            baseline, candidate = tree(FROZEN), tree('HEAD')
+            result['target_sha256'] = {}
+            for name in spec['after']:
+                p = Path(name)
+                if p.is_file():
+                    retain(p, output / 'source-after-run' / name)
+                    result['target_sha256'][name] = hash_file(p)
+            patch = Path(spec['patch'])
+            if patch.is_file():
+                retain(patch, output / 'reviewed-observation.patch')
+                result['patch_sha256'] = hash_file(patch)
+            result['tracked_worktree_diff'] = git('diff', '--name-only', 'HEAD').decode().splitlines()
+            result['untracked_worktree_files'] = git('ls-files', '--others', '--exclude-standard').decode().splitlines()
+            if os.environ['HG_AUTHENTICATE_OUTCOME'] == 'success':
+                assert result['target_sha256'] == spec['after'], 'Diagnostic source changed during execution'
+                assert target_hashes(spec, baseline) == spec['after'], 'Diagnostic target mode changed during execution'
+                assert result['tracked_worktree_diff'] == sorted(spec['before']), 'Another original tracked file changed during execution'
+                assert result['untracked_worktree_files'] == sorted(set(spec['after']) - set(spec['before'])), 'Another untracked file appeared during execution'
+                inspect_files({name: entry for name, entry in candidate.items() if name not in spec['before']})
+                result['unchanged_tracked_files_reverified'] = len(candidate) - len(spec['before'])
+                assert result['patch_sha256'] == spec['patch_sha256'], 'Reviewed patch changed during execution'
+            if os.environ['HG_COMMAND_OUTCOME'] == 'success':
+                assert result['command_exit_code'] == 0, 'Successful command lacks original zero exit status'
+                if kind == 'native':
+                    assert result.get('native') == {'tests': 746, 'failed': 0, 'errors': 0, 'skipped': 0}, 'Incomplete original full-modern inventory'
+                    assert result.get('timber_case_count') == 1, 'Original timber case missing or duplicated'
+                    assert result.get('timber_failure_observation_count') == 0, 'A successful original timber assertion must not invoke its failure observer'
+                else:
+                    assert result.get('original_report', {}).get('source_commit') == os.environ['GITHUB_SHA'], 'Original report source mismatch'
+            if os.environ.get('HG_VERIFY_OUTCOME') == 'success':
+                assert result['verifier_exit_code'] == 0, 'Successful verifier lacks original zero exit status'
+            result['collection_status'] = 'complete'
+        except Exception as error:
+            result['collection_status'] = 'failed'
+            result['collection_error'] = repr(error)
+            raise
+        finally:
+            result['artifact_file_sha256'] = {str(p.relative_to(output)): hash_file(p)
+                for p in sorted(output.rglob('*')) if p.is_file() and p != output / 'diagnostic-receipt.json'}
+            (output / 'diagnostic-receipt.json').write_text(json.dumps(result, indent=2) + '\n')
+        PY
+    - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      if: always()
+      with:
+        name: huntersgates-full-modern-timber-failure-observation-${{ github.sha }}
+        path: test-results/full-modern-timber-failure-observation/
+        if-no-files-found: warn
+        retention-days: 14

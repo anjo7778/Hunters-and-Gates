@@ -152,12 +152,13 @@ final class SansRefinementClientProbe implements FamilyClientProbe {
         int frames;DeniedScreen(){super(Component.literal("Sans: True Authority refinement"));}
         public boolean isPauseScreen(){return false;}
         public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
+            // Native Screen.render must blur its background before this receipt text.
+            super.render(g,mouseX,mouseY,partial);
             frames++;g.fillGradient(0,0,width,height,0xff071525,0xff163248);int y=height/2-40;
             g.drawCenteredString(font,title,width/2,y,0xffe6f4ff);
             g.drawCenteredString(font,"Native Sans true Authority qualification is unavailable.",width/2,y+24,0xffffd88a);
             g.drawCenteredString(font,"Actual selected cast denied: no mana, cooldown, source, or bonus.",width/2,y+44,0xffb5d2c2);
             g.drawCenteredString(font,"The original learned finite skill remains available.",width/2,y+64,0xffb5d2c2);
-            super.render(g,mouseX,mouseY,partial);
         }
     }
 }

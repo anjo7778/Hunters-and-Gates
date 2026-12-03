@@ -3508,8 +3508,16 @@ public final class RenderedClientSmoke {
                     image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     LOG.info("Icon fixture dimensions {}x{} sampled colors {}",image.getWidth(),image.getHeight(),colors.size());
                 }
-                check(image.getWidth()>=640&&image.getHeight()>=360
-                        &&((iconFrame||societyFrame)?colors.size()>=3:flatDashboard?colors.size()>=5&&contrastCells>=6&&activeRows>=2&&activeColumns>=2:colors.size()>32),"Framebuffer is too small or blank");
+                boolean framebufferReady=image.getWidth()>=640&&image.getHeight()>=360
+                        &&((iconFrame||societyFrame)?colors.size()>=3:flatDashboard?colors.size()>=5&&contrastCells>=6&&activeRows>=2&&activeColumns>=2:colors.size()>32);
+                if(!framebufferReady){
+                    LOG.error("Rejected framebuffer {}: dimensions={}x{}, sampledColors={}, sampleStride={}, flatDashboard={}, contrastCells={}, activeRows={}, activeColumns={}, rowMask={}, columnMask={}, gui={}x{}, screen={}",
+                            name,image.getWidth(),image.getHeight(),colors.size(),stride,flatDashboard,contrastCells,activeRows,activeColumns,
+                            contrastRows,contrastColumns,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight(),
+                            mc.screen==null?"none":mc.screen.getClass().getName());
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                }
+                check(framebufferReady,"Framebuffer is too small or blank");
                 if(name.equals("bone_barrage")||name.equals("gaster_blaster")||name.equals("gaster_beam")){
                     check(name.equals("bone_barrage")?frameCrimsonBone:frameCrimsonBlaster,
                             "Actual cast did not synchronize the saved Crimson palette");

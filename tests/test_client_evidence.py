@@ -229,6 +229,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "details": details, "confirming_dispatch": confirming,
                 "confirming_recall": name == "society_command_recall_review",
                 "hunter_picker": name == "society_command_hunter_picker",
+                "command_feedback": "NONE" if name in {"society_command_live_terrain", "society_command_hunter_picker",
+                    "society_command_dispatch_review"} else "ACCEPTED",
                 "picker_candidates": 2 if name == "society_command_hunter_picker" else 0,
                 "picker_selected": name == "society_command_hunter_picker",
                 "picker_request_available": name == "society_command_hunter_picker",
@@ -373,6 +375,9 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, field, bad in (
                 ("society_command_live_terrain", "terrain_samples", 0),
                 ("society_command_hunter_picker", "hunter_picker", False),
+                ("society_command_hunter_picker", "command_feedback", "ACCEPTED"),
+                ("society_command_dispatch_receipt", "command_feedback", "UNKNOWN"),
+                ("society_command_recall_receipt", "command_feedback", "REJECTED"),
                 ("society_command_hunter_picker", "picker_candidates", 13),
                 ("society_command_hunter_picker", "picker_candidates", 0),
                 ("society_command_hunter_picker", "picker_selected", False),

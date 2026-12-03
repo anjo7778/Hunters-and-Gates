@@ -326,8 +326,12 @@ public final class LifeService {
         return academy.instructors().stream().anyMatch(id->{
             var teacher=data.getHunterProfile(id);
             var registration=services.civic().registration(id);
+            // Native isAvailable() is combat eligibility: the career hook deliberately excludes instructors.
+            // Teaching uses the same raw idle/fatigue checks as native academy lessons, without admitting raids.
             return teacher!=null&&publishedInstructor(server,state,country,id)&&rawIdle(teacher)
-                    &&teacher.isAvailable()&&registration!=null&&registration.status()
+                    &&teacher.combatFatigue<=85&&!teacher.hasIndependentWorldActivity()
+                    &&!teacher.hasActivePublicContractReservation(server.overworld().getGameTime())
+                    &&registration!=null&&registration.status()
                     ==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE;
         });
     }

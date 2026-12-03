@@ -133,6 +133,31 @@ public final class TransportState {
                 && (options.internationalTravel || route.mode != Mode.INTERNATIONAL_RAIL);
     }
 
+    /** Bounded read-only failure evidence. Retain raw ownership keys as well as the effective route cells.
+     * This diagnostic never reopens a closure, loads a chunk or changes a ticket. */
+    public Map<String,String> roadAvailabilityDiagnostics(Route route) {
+        if (route == null) return Map.of("routeStatus","missing","routeAvailabilityReason","missing_route",
+                "routeClosureCount","0","routeClosureSources","[]","routeClosedCells","[]");
+        Set<String> edges=Set.copyOf(route.roadEdges());
+        List<String> sources=new ArrayList<>();
+        Set<String> cells=new LinkedHashSet<>();
+        int count=0;
+        for(String source:closedRoadEdges){
+            int cell=source.indexOf("cell/");
+            String effective=cell>=0?source.substring(cell):source;
+            if(!edges.contains(effective))continue;
+            count++;
+            if(sources.size()<16)sources.add(source);
+            if(cells.size()<16)cells.add(effective);
+        }
+        String reason=route.status()!=ServiceStatus.READY&&route.status()!=ServiceStatus.PROVISIONED?"service_status":
+                count>0?"road_closure":!options.internationalTravel()&&route.mode()==Mode.INTERNATIONAL_RAIL?
+                "international_disabled":"available";
+        return Map.of("routeStatus",route.status().name(),"routeAvailabilityReason",reason,
+                "routeClosureCount",Integer.toString(count),"routeClosureSources",sources.toString(),
+                "routeClosedCells",cells.toString());
+    }
+
     /** Earliest-arrival planning on registered services. Ties are stable by ID; transfers are explicit legs. */
     public List<Route> itinerary(String origin, String destination, long now, long budget, Set<Mode> allowed) {
         identifier(origin); identifier(destination);

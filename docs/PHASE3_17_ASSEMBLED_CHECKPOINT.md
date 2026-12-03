@@ -33,3 +33,13 @@ The independent dispatcher, generated city repair and autonomous evacuation/memo
 4. Do not merge, publish or activate until the exact candidate passes all applicable gates and the actual released bytes are checked.
 
 No new full CI run is requested by this checkpoint. It is a review-only integration branch, not an alternative release route.
+
+## December 2 follow-up — passed dispatcher diagnostics and current road blocker
+
+- [Native treatment 47003248789](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47003248789), exact source `9f688e120e2cc63fe5bcd15bd1718cd37bb17660`: 1/1 selected required GameTest and two release-history gate tests passed; uploaded XML/source artifact 15674446478.
+- [Native rescue 47005081335](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47005081335), exact source `617f6e01046d17aab2c58e7a3283e0687177eca3`: 1/1 selected required GameTest and two release-history gate tests passed; artifact 15673868853. Fixture relocation is not autonomous generated routing.
+- #108 exact PR checkout `4ed08894bc47723c4353efc6bc27ac1ee4f9984f` coastal ferry job 143887966508 passed 179 checks/9 screenshots. Its rendered-journeys job 143887966488 failed at the existing 240-second border taxi 256 m checkpoint.
+- Downloaded the original failed artifact 15674869953; archive SHA-256 `441174acf9bc1ed830b94fef9d0e68f6d851fa97e32a0f86a07925f8b22865fe` matches GitHub metadata. Actual report has 294 completed checks and 21 screenshots. Taxi projected progress 139.29/1743 m, speed zero, route unavailable, loaded pavement and clearance true, signal clear. The other stopped native vehicle reports reciprocal blocking, no passengers and no active trip; exact closure source and vehicle registration status were not in the old diagnostic. This does not prove an orphan vehicle, erroneous road closure or the correct gameplay fix.
+- Added read-only bounded route-closure ownership and blocking-vehicle registration/incident diagnostics plus a unit regression on this review checkpoint. No change to route admission, incident closure, traffic movement, native vehicle ownership, or acceptance deadlines. Compile and tests on this new source remain pending. No restart of existing CI.
+- Phase 3.16 checkpoint 63 still documents guarded original-world activation. No starting-era guard is removed or assumed ready.
+

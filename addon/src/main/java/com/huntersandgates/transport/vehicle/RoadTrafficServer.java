@@ -597,6 +597,28 @@ public final class RoadTrafficServer {
                     Drive otherDrive=ACTIVE.getOrDefault(level,Map.of()).get(other.getUUID());
                     Trip otherTrip=otherDrive==null?null:state.trip(otherDrive.tripId());
                     result.put("blockingTrip",otherTrip==null?"none":otherTrip.id()+"/"+otherTrip.actor()+"/"+otherTrip.status()+"/route="+otherTrip.currentRoute());
+                    result.put("blockingActiveDrive",Boolean.toString(otherDrive!=null));
+                    var tag=other.getPersistentData();
+                    if(tag.hasUUID(AutomobilityAdapter.VEHICLE_TAG)){
+                        var registration=state.vehicle(tag.getUUID(AutomobilityAdapter.VEHICLE_TAG));
+                        result.put("blockingRegistration",tag.getUUID(AutomobilityAdapter.VEHICLE_TAG).toString());
+                        result.put("blockingRegistrationStatus",registration==null?"missing":registration.status().name());
+                        if(registration!=null){
+                            result.put("blockingRegistrationOwnerKind",registration.owner().kind().name());
+                            result.put("blockingRegistrationTrip",String.valueOf(registration.trip()));
+                            result.put("blockingRegistrationMatchesEntity",Boolean.toString(registration.entityId().equals(other.getUUID())));
+                        }
+                    }else result.put("blockingRegistration","untagged");
+                    if(tag.hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)){
+                        UUID incidentId=tag.getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT);
+                        result.put("blockingAccident",incidentId.toString());
+                        var city=CityLifeService.state(level.getServer());
+                        var incident=city==null?null:city.incident(incidentId);
+                        if(incident!=null){
+                            result.put("blockingAccidentStatus",incident.status().name());
+                            result.put("blockingAccidentResolved",Boolean.toString(incident.nativeResolved()));
+                        }
+                    }
                 }
             }
         }
@@ -611,6 +633,7 @@ public final class RoadTrafficServer {
         var target=lookAhead(drive.path,progress,auto);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());
         result.put("progress",progress+"/"+drive.path.distance());result.put("target",targetPos.toString());
         result.put("routeAvailable",Boolean.toString(state.available(route)));
+        result.putAll(state.roadAvailabilityDiagnostics(route));
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
         result.put("clear",Boolean.toString(AutomobilityAdapter.clearRoad(level,RoadConstructionServer.planFor(level).orElse(null),targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));

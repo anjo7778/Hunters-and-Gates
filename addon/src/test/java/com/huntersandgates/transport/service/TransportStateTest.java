@@ -39,6 +39,32 @@ final class TransportStateTest {
         s.clearIncidentClosures(one);assertFalse(s.available(s.route("a")));s.closeRoad("cell/0/0",true);s.clearIncidentClosures(two);assertFalse(s.available(s.route("a")));
         s.closeRoad("cell/0/0",false);assertTrue(s.available(s.route("a")));
     }
+    @Test void roadAvailabilityDiagnosticRetainsExactClosureOwnershipWithoutMutation(){
+        var s=state();
+        UUID one=UUID.randomUUID(),two=UUID.randomUUID();
+        String a="incident/"+one+"/cell/0/0",b="incident/"+two+"/cell/0/0";
+        s.closeRoad(a,true);s.closeRoad(b,true);s.closeRoad("cell/0/0",true);
+        s.closeRoad("cell/9/9",true);
+        long revision=s.changes();
+        var facts=s.roadAvailabilityDiagnostics(s.route("a"));
+        assertEquals("road_closure",facts.get("routeAvailabilityReason"));
+        assertEquals("READY",facts.get("routeStatus"));
+        assertEquals("3",facts.get("routeClosureCount"));
+        assertEquals(List.of(a,b,"cell/0/0").toString(),facts.get("routeClosureSources"));
+        assertEquals("[cell/0/0]",facts.get("routeClosedCells"));
+        assertFalse(s.available(s.route("a")));assertEquals(revision,s.changes());
+        s.clearIncidentClosures(one);
+        assertEquals("2",s.roadAvailabilityDiagnostics(s.route("a")).get("routeClosureCount"));
+        s.clearIncidentClosures(two);s.closeRoad("cell/0/0",false);
+        assertEquals("available",s.roadAvailabilityDiagnostics(s.route("a")).get("routeAvailabilityReason"));
+        assertTrue(s.available(s.route("a")));
+        assertEquals("missing_route",s.roadAvailabilityDiagnostics(null).get("routeAvailabilityReason"));
+        assertEquals("service_status",s.roadAvailabilityDiagnostics(s.route("a").withStatus(ServiceStatus.CLOSED,"verified")).get("routeAvailabilityReason"));
+        for(int i=0;i<20;i++)s.closeRoad("incident/"+new UUID(0,i)+"/cell/0/0",true);
+        var bounded=s.roadAvailabilityDiagnostics(s.route("a"));
+        assertEquals("20",bounded.get("routeClosureCount"));
+        assertEquals(16,bounded.get("routeClosureSources").split(", ").length);
+    }
     @Test void oneAuthoritativeTravelerCannotBookTwoActiveTickets(){
         var s=state();s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");assertFalse(s.canBook(ACTOR,List.of(s.route("b")),0));
         assertThrows(IllegalStateException.class,()->s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,""));

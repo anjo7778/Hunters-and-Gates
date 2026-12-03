@@ -41,8 +41,56 @@ class Phase6ArtTests(unittest.TestCase):
                 "parent":"minecraft:item/generated",
                 "textures":{"layer0":"minecraft:item/"+texture}})
             self.assertEqual(translations["item.huntersgates."+item],"Argentite "+kind.title()+" Blade")
-        self.assertEqual(definitions[prefix+"lang/en_us.json"]["sha256"],
-                         hashlib.sha256((ROOT/(prefix+"lang/en_us.json")).read_bytes()).hexdigest())
+        # The combined city/equipment tree has one shared first-party
+        # language asset. Keep the hash check and require exactly one
+        # provenance record rather than duplicate an asset across manifests.
+        self.assert_language_record(ROOT, manifest, prefix+"lang/en_us.json")
+
+    def assert_language_record(self, root, phase6, path):
+        library=json.loads((root/"asset-library/manifest.json").read_text())
+        generated=[entry for entry in phase6["generated_definitions"] if entry["path"]==path]
+        tracked=[entry for entry in library["assets"] if entry["path"]==path]
+        self.assertEqual(len(generated)+len(tracked),1,"The language asset requires one unique provenance record")
+        if tracked:
+            record=tracked[0]
+            self.assertEqual(record["source"],"Hunters & Gates original smartphone resources")
+            self.assertEqual(record["license"],"PROJECT-ORIGINAL")
+            self.assertIs(record["license_verified"],True)
+            self.assertEqual(record["author"],"Hunters & Gates project")
+            self.assertIn("Phase 6 equipment translations",record["purpose"])
+        else:
+            record=generated[0]
+            self.assertEqual(record["provenance"],"First-party Phase 6 Minecraft model, blockstate or translation definition")
+        self.assertEqual(record["sha256"],hashlib.sha256((root/path).read_bytes()).hexdigest())
+
+    def test_shared_language_record_rejects_missing_duplicate_changed_and_unlicensed_assets(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/"asset-library").mkdir()
+            path="addon/src/main/resources/assets/huntersgates/lang/en_us.json"
+            actual=root/path
+            actual.parent.mkdir(parents=True)
+            actual.write_bytes(b'{"item.huntersgates.argentite_sword_blade":"Argentite Sword Blade"}')
+            digest=hashlib.sha256(actual.read_bytes()).hexdigest()
+            generated={"path":path,"sha256":digest,
+                       "provenance":"First-party Phase 6 Minecraft model, blockstate or translation definition"}
+            shared={"path":path,"sha256":digest,"source":"Hunters & Gates original smartphone resources",
+                    "license":"PROJECT-ORIGINAL","license_verified":True,"author":"Hunters & Gates project",
+                    "purpose":"Includes the Phase 6 equipment translations."}
+            def verify(records, definitions):
+                (root/"asset-library/manifest.json").write_text(json.dumps({"assets":records}))
+                self.assert_language_record(root,{"generated_definitions":definitions},path)
+            verify([], [generated])
+            verify([shared], [])
+            for records,definitions in (([],[]),([shared],[generated]),([shared,shared],[]),
+                                        ([],[generated,generated]),([dict(shared,license_verified=False)],[]),
+                                        ([dict(shared,sha256="0"*64)],[]),([dict(shared,source="Other")],[])):
+                with self.subTest(records=records,definitions=definitions),self.assertRaises(AssertionError):
+                    verify(records,definitions)
+            actual.write_text("{}")
+            with self.assertRaises(AssertionError):
+                verify([shared],[])
 
     def test_baked_weapon_geometry_reproduces_source_face_records(self):
         catalog=json.loads((ROOT/"asset-library/phase6-weapon-faces.json").read_text())

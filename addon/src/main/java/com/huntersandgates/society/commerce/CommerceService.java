@@ -1742,6 +1742,7 @@ public final class CommerceService {
         var reviewed=EquipmentMarketValue.appraisal(stack,anchor->HunterMarketManager.resaleValue(anchor,data.hunterMarketState()));
         return reviewed.isPresent()?reviewed.getAsLong():nativeValue(stack,data);
     }
+    private static boolean sameItem(Lot lot, ItemStack stack, MinecraftServer server) { return decode(lot.stack,server).is(stack.getItem()); }
     private static long nativeValue(ItemStack stack, HunterSocietySavedData data) { return Math.clamp(HunterMarketManager.resaleValue(stack, data.hunterMarketState()), 1, CommerceState.MAX_PRICE); }
     private static CompoundTag encode(ItemStack stack, MinecraftServer server) { return (CompoundTag) stack.save(server.registryAccess()); }
     private static ItemStack decode(CompoundTag tag, MinecraftServer server) { return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.parseOptional(server.registryAccess(), tag); }

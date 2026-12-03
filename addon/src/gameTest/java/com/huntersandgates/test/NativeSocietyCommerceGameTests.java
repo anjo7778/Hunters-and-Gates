@@ -109,6 +109,19 @@ public final class NativeSocietyCommerceGameTests {
                     &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
                     &&hunter.marketGold+PlayerGuildFunds.balance(seller.player)==1500,
                     "No repeated purchase and no money creation");
+            // A second component-distinct sword of the same registered item
+            // type is not another needed weapon while the owned one is equipped.
+            lot.equipped=true;
+            var alternate=markedSword();alternate.setDamageValue(12);
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,alternate.copy());
+            var duplicate=CommerceService.openFixedPrice(seller.player,f.data,f.state,1,3);
+            helper.assertTrue(duplicate.ok(),"A second real original is independently listed");
+            helper.assertTrue(!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,duplicate.id(),1).ok()
+                &&hunter.marketGold==999&&f.state.payments().isEmpty()
+                &&f.state.lot(duplicate.id()).owner.equals(CommerceState.Owner.player(seller.player.getUUID()))
+                &&f.state.lot(duplicate.id()).status==CommerceState.LotStatus.FIXED_PRICE
+                &&ItemStack.matches(alternate,ItemStack.parseOptional(f.server.registryAccess(),f.state.lot(duplicate.id()).stack)),
+                "Already-equipped item type denies a redundant purchase without moving either original or money");
         }helper.succeed();
     }
 

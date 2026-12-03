@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-03T13:45:22.224923+00:00",
+  "scope": "Provisional two-job workflow syntax/commands check; road patch is pending, no source authentication dry run or game executed",
+  "frozen_source": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "frozen_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "workflow_sha256": "12d83e6718030e94c54728731bc35ee63c345a1fdd79c7054edf996030b0c6d6",
+  "shell_syntax": "passed for every run step",
+  "yaml_roundtrip": "passed",
+  "normal_command_exact": "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke",
+  "native_command_exact": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer",
+  "timeouts_minutes": {
+    "normal": 60,
+    "native": 35
+  },
+  "original_tracked_worktree_changed": false,
+  "remote_changes": false,
+  "road_reviewed": false
+}

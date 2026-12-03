@@ -1,0 +1,107 @@
+{
+  "native/applied-tracked-source.diff": {
+    "bytes": 14051,
+    "sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/applied-tracked-source.diff"
+  },
+  "native/authenticated-files.json.gz": {
+    "bytes": 229732,
+    "sha256": "6e542eb79a9b69deb85f39e5ff7a4fb878231fabb47f796b5a0e0f23d6522900",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/authenticated-files.json.gz"
+  },
+  "native/authentication-step.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/authentication-step.log"
+  },
+  "native/collection-step.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/collection-step.log"
+  },
+  "native/diagnostic-receipt.json": {
+    "bytes": 4310,
+    "sha256": "67a79454c28147ab3c2106291f635acd308f7a94118d6dcce2c5a020d97226ac",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/diagnostic-receipt.json"
+  },
+  "native/reviewed-observation.patch": {
+    "bytes": 14051,
+    "sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/reviewed-observation.patch"
+  },
+  "native/source-after-run/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": {
+    "bytes": 47932,
+    "sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/source-after-run/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java"
+  },
+  "native/source-authentication.json": {
+    "bytes": 2587,
+    "sha256": "f7a5c305a828e62ddb2441fab96441d850e7c6388e2d6a4792f6f7bb6a341160",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/source-authentication.json"
+  },
+  "native/source-before-run/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": {
+    "bytes": 47932,
+    "sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/native/source-before-run/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java"
+  },
+  "normal/applied-tracked-source.diff": {
+    "bytes": 3339,
+    "sha256": "783233134f9931b5dff4dbeb635735374377e0abd14724be679ecb5113f41cfa",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/applied-tracked-source.diff"
+  },
+  "normal/authenticated-files.json.gz": {
+    "bytes": 229732,
+    "sha256": "6e542eb79a9b69deb85f39e5ff7a4fb878231fabb47f796b5a0e0f23d6522900",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/authenticated-files.json.gz"
+  },
+  "normal/authentication-step.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/authentication-step.log"
+  },
+  "normal/collection-step.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/collection-step.log"
+  },
+  "normal/diagnostic-receipt.json": {
+    "bytes": 5492,
+    "sha256": "622017064801c418e4cc96898ae0d206e420ea35e82531e687c9756a369af42e",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/diagnostic-receipt.json"
+  },
+  "normal/reviewed-observation.patch": {
+    "bytes": 15771,
+    "sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/reviewed-observation.patch"
+  },
+  "normal/source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": {
+    "bytes": 11780,
+    "sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java"
+  },
+  "normal/source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+    "bytes": 52676,
+    "sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/source-after-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java"
+  },
+  "normal/source-authentication.json": {
+    "bytes": 2820,
+    "sha256": "9df424280c22df066d4190597332d24ff998de07978ca4bfdac1ece45a02ff97",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/source-authentication.json"
+  },
+  "normal/source-before-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": {
+    "bytes": 11780,
+    "sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/source-before-run/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java"
+  },
+  "normal/source-before-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+    "bytes": 52676,
+    "sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/normal/source-before-run/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java"
+  },
+  "receipt.json": {
+    "bytes": 2876,
+    "sha256": "85c12a56c798a75ce44a167ff0531bcddff565fa1e4da028f01b3a86d0aae87e",
+    "original_local_source": "/tmp/phase7-road-tick-workflow-auth-dry-run/receipt.json"
+  }
+}

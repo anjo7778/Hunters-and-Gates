@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "clarifies_guide_sha256": "8b970df42ada953b5b7fb89ab36a70f43ceb5baa344617aac67412d10392055c",
+  "clarification_path": "/tmp/phase7-road-passenger-audit-0af/road-ticking-interpretation-clarification.md",
+  "clarification_sha256": "b7391466cbeb46694283d6df67c6933a6fbe696388e1b29891dda89c1bbcaa42",
+  "observer_commit": "9bfda3f7bd5cfe1824ef7e5d8cdf798b3e0fc35f",
+  "source_archive_sha256": "b17edd589987514ff6916a4cabb4b0eb4971e772f3dd883f9da5963175bdd6c8",
+  "sources": {
+    "ChunkMap.java": {
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "bytes": 60373
+    },
+    "GenerationChunkHolder.java": {
+      "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+      "bytes": 13192
+    },
+    "ChunkHolder.java": {
+      "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+      "bytes": 14918
+    },
+    "ChunkStatus.java": {
+      "sha256": "5123a811948713a8343c01d3ca6e17fed24cf3936304b2e3a32510df48e94ebf",
+      "bytes": 5822
+    }
+  }
+}

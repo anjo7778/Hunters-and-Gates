@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-12-03T13:47:18.926995+00:00",
+  "scope": "Only exact embedded authentication and always-collector Python/shell executed on disposable worktrees; all display/dependency/game/verifier steps skipped; no game or JVM",
+  "candidate_commit": "671e32958f4a813857c69c7865697fe338367453",
+  "candidate_tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+  "frozen_source": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "workflow_sha256": "2eb0da1f2dbea211176a22950f1a3bb7fc61bc7cb6f8deda9c8812fac9b88b91",
+  "jobs": {
+    "full-normal-road-observation": {
+      "kind": "normal",
+      "temporary_worktree": "/tmp/phase7-road-tick-auth-normal",
+      "auth_exit_code": 0,
+      "collector_exit_code": 0,
+      "auth_status": "authenticated_and_patched",
+      "original_files_authenticated": 3186,
+      "applied_patch": ".github/diagnostics/phase7-road-tick-observation.patch",
+      "target_after_sha256": {
+        "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10"
+      },
+      "untouched_tracked_files_reverified": 3188,
+      "runtime_command": "not run",
+      "worktree_restored_clean": true,
+      "receipt_hashes": {
+        "source-authentication.json": "9df424280c22df066d4190597332d24ff998de07978ca4bfdac1ece45a02ff97",
+        "diagnostic-receipt.json": "622017064801c418e4cc96898ae0d206e420ea35e82531e687c9756a369af42e",
+        "authenticated-files.json.gz": "6e542eb79a9b69deb85f39e5ff7a4fb878231fabb47f796b5a0e0f23d6522900"
+      }
+    },
+    "full-modern-timber-failure-observation": {
+      "kind": "native",
+      "temporary_worktree": "/tmp/phase7-road-tick-auth-native",
+      "auth_exit_code": 0,
+      "collector_exit_code": 0,
+      "auth_status": "authenticated_and_patched",
+      "original_files_authenticated": 3186,
+      "applied_patch": ".github/diagnostics/phase7-timber-post-control-failure.patch",
+      "target_after_sha256": {
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85"
+      },
+      "untouched_tracked_files_reverified": 3188,
+      "runtime_command": "not run",
+      "worktree_restored_clean": true,
+      "receipt_hashes": {
+        "source-authentication.json": "f7a5c305a828e62ddb2441fab96441d850e7c6388e2d6a4792f6f7bb6a341160",
+        "diagnostic-receipt.json": "67a79454c28147ab3c2106291f635acd308f7a94118d6dcce2c5a020d97226ac",
+        "authenticated-files.json.gz": "6e542eb79a9b69deb85f39e5ff7a4fb878231fabb47f796b5a0e0f23d6522900"
+      }
+    }
+  },
+  "completed_at_utc": "2026-12-03T13:47:22.584444+00:00"
+}

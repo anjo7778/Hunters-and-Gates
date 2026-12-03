@@ -1,0 +1,19 @@
+{
+  "id": 15725965085,
+  "name": "huntersgates-modern-journeys-0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "size_in_bytes": 12007235,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15725965085",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15725965085/zip",
+  "expired": false,
+  "created_at": "2026-12-03T13:22:22Z",
+  "expires_at": "2026-12-17T13:22:20Z",
+  "updated_at": "2026-12-03T13:22:22Z",
+  "digest": "sha256:a9e573ac798e6f4acd71e33e948ec3a70d69c360feecd2e373e4e03fa3d7db75",
+  "workflow_run": {
+    "id": 47106925587,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "checkpoint/phase7-completion-20261203",
+    "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443"
+  }
+}

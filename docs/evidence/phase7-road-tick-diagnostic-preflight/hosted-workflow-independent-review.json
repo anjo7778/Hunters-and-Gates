@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only static workflow/source/exit/artifact review; no diagnostic run, local game, ref mutation, or acceptance claim by reviewer",
+  "candidate_commit": "671e32958f4a813857c69c7865697fe338367453",
+  "candidate_tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+  "frozen_source": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "frozen_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "workflow": {
+    "path": "/tmp/phase7-road-tick-hosted-diagnostic/.github/workflows/road-tick-observation-diagnostic.yml",
+    "sha256": "2eb0da1f2dbea211176a22950f1a3bb7fc61bc7cb6f8deda9c8812fac9b88b91"
+  },
+  "original_workflow": {
+    "path": "/tmp/phase7-road-tick-hosted-diagnostic/.github/workflows/modern-world.yml",
+    "sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51"
+  },
+  "dry_run_receipt_reviewed": {
+    "path": "/tmp/phase7-road-tick-workflow-auth-dry-run/receipt.json",
+    "sha256": "85c12a56c798a75ce44a167ff0531bcddff565fa1e4da028f01b3a86d0aae87e"
+  },
+  "result": "pass",
+  "checks": {
+    "exact_three_added_paths": true,
+    "all3186_frozen_original_modes_blobs_and_worktree_bytes_guarded": true,
+    "only_job_own_patch_applied": true,
+    "both_authentication_blocks_identical": true,
+    "both_always_collectors_identical": true,
+    "commands_byte_identical_to_original": true,
+    "job_bounds_original_normal60_native35": true,
+    "normal_process48_fixture45_ordinary_step240_preserved": true,
+    "one_original_runtime_command_each": true,
+    "no_heap_override_filter_retry_or_forced_runtime_state": true,
+    "original_exit_status_propagates": true,
+    "always_retained_original_logs_result_source_exit_receipt": true,
+    "success_only_complete_native_inventory_guard": true,
+    "collector_complete_not_canonical_acceptance": true,
+    "only_diagnostic_and_compatibility_pr_triggers_match_new_paths": true,
+    "original_powers_definition_and_path_filters_unchanged": true,
+    "no_publication_job_or_write_permissions": true
+  },
+  "limitations": [
+    "Static review plus author dry-run receipts; no game executed by reviewer.",
+    "Completed original full job stream still must be fetched through GitHub after completion; artifact collection alone does not contain Gradle stdout.",
+    "Job hard cancellation/timeout can still limit always-step execution; original GitHub job logs remain the independent receipt."
+  ]
+}

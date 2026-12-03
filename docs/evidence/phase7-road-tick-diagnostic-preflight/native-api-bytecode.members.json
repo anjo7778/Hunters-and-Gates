@@ -1,0 +1,32 @@
+{
+  "phase7-road-native-automobile.javap": {
+    "bytes": 340862,
+    "sha256": "e3ac794db7b45ae0db0e972c32dca21191365e00cf098e055b410d3fcca23bdd",
+    "original_local_source": "/tmp/phase7-road-native-automobile.javap"
+  },
+  "phase7-road-native-packet-mixin.javap": {
+    "bytes": 2367,
+    "sha256": "2e4677b49aa075641e5c8fdaea73f61afe2f0ca88ced6d1caad36877422ea642",
+    "original_local_source": "/tmp/phase7-road-native-packet-mixin.javap"
+  },
+  "phase7-road-native-public-api.javap": {
+    "bytes": 696279,
+    "sha256": "716c48a99b8f72dac8200a4791d049209d289ca5ec5805a18a90e1f6ceb5058f",
+    "original_local_source": "/tmp/phase7-road-native-public-api.javap"
+  },
+  "phase7-road-native-section-values.javap": {
+    "bytes": 32776,
+    "sha256": "611d92ca5faa461776d9df596b3c96ce769707392022b23725e200f677790318",
+    "original_local_source": "/tmp/phase7-road-native-section-values.javap"
+  },
+  "phase7-road-native-tick-lifecycle.javap": {
+    "bytes": 160840,
+    "sha256": "06f2465654e489ac164b0f75e9811a0ef293e7a6a5cdd278dee549456dde2687",
+    "original_local_source": "/tmp/phase7-road-native-tick-lifecycle.javap"
+  },
+  "phase7-timber-post-control-entity-getters.javap": {
+    "bytes": 970775,
+    "sha256": "7ee69bd2500ebaf4e1f2d7c6851cb4150db1fdb2a32c5801a8e3b4f1fd0cc9b8",
+    "original_local_source": "/tmp/phase7-timber-post-control-entity-getters.javap"
+  }
+}

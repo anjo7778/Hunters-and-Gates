@@ -1,0 +1,513 @@
+{
+  "reviewed_at_utc": "2026-12-03T13:35:53.481207+00:00",
+  "scope": "Read-only source/retained native wait semantics audit; no game, JVM, retry, clock/schedule/admission/timing-budget change. Native IDs remain decimal strings; tick/millisecond arithmetic uses exact Python integers.",
+  "source_commit": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "source_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "prior_source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "result_provenance": {
+    "path": "/tmp/phase7-journeys-0af83d5b/normal-artifact/result.json",
+    "bytes": 567094,
+    "sha256": "7dc821593733c6d21d195f4ff6caa76a85e1338ba8eef3cc9fd6c3385e80fdbc"
+  },
+  "prior_result_provenance": {
+    "path": "/tmp/phase7-modern-journeys-fd144/result.json",
+    "bytes": 702425,
+    "sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf"
+  },
+  "watchdog_original": {
+    "reason": "total",
+    "step_sequence": 793,
+    "step_elapsed_ms": 2672,
+    "total_elapsed_ms": 2700035,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 2700000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "waits": [
+    {
+      "journey": "international_train",
+      "route_id": "1752635760023450680",
+      "origin_platform": "1297692641953293173",
+      "destination_platform": "349785476577113503",
+      "boarded_vehicle": "-852451801196246863",
+      "entry_native_millis": 1796302503589,
+      "boarded_native_millis": 1796302822839,
+      "entry_server_tick": 17639,
+      "boarded_server_tick": 24024,
+      "progress_samples": 158,
+      "native_span_millis": 319250,
+      "server_tick_span": 6385,
+      "observed_wall_span_millis": 319245,
+      "clock_offset_values": [
+        1796301621639
+      ],
+      "clock_errors": [],
+      "native_budget_millis": 2207100,
+      "deadline_recomputed_exactly": true,
+      "boarded_before_native_deadline": true,
+      "schedule_entry_final_identical_except_activity": true,
+      "prior_schedule_values_equal": true,
+      "prior_native_span_millis": 360750,
+      "entry_schedule_phase_mod1200000": 903589,
+      "boarded_schedule_phase_mod1200000": 22839,
+      "entry_fleet": [
+        {
+          "on_route": false,
+          "next_route": "1752635760023450680",
+          "head": [
+            -653.0,
+            84.0,
+            -191.5
+          ],
+          "next_platform": "1297692641953293173",
+          "current_route": "0",
+          "siding": "8248959863999699466",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": -1,
+          "vehicle": "-852451801196246863"
+        },
+        {
+          "on_route": true,
+          "next_route": "-6559616033806009160",
+          "head": [
+            422.3456839092575,
+            84.01209780748482,
+            -96.46147267705113
+          ],
+          "next_platform": "349785476577113503",
+          "current_route": "-6559616033806009160",
+          "siding": "-8594823580184363147",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": -1,
+          "vehicle": "-8032396838921686760"
+        }
+      ],
+      "final_fleet": [
+        {
+          "on_route": true,
+          "next_route": "1752635760023450680",
+          "head": [
+            -775.5,
+            84.0,
+            -444.5
+          ],
+          "next_platform": "349785476577113503",
+          "current_route": "1752635760023450680",
+          "siding": "8248959863999699466",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": 1,
+          "vehicle": "-852451801196246863"
+        },
+        {
+          "on_route": false,
+          "next_route": "9105535374381168281",
+          "head": [
+            271.5,
+            84.0,
+            147.0
+          ],
+          "next_platform": "349785476577113503",
+          "current_route": "0",
+          "siding": "-8594823580184363147",
+          "current_platform": "349785476577113503",
+          "door_multiplier": -1,
+          "vehicle": "-8032396838921686760"
+        }
+      ]
+    },
+    {
+      "journey": "return_train",
+      "route_id": "1752635760023450680",
+      "origin_platform": "349785476577113503",
+      "destination_platform": "1297692641953293173",
+      "boarded_vehicle": "-8032396838921686760",
+      "entry_native_millis": 1796302901289,
+      "boarded_native_millis": 1796303423589,
+      "entry_server_tick": 25593,
+      "boarded_server_tick": 36039,
+      "progress_samples": 258,
+      "native_span_millis": 522300,
+      "server_tick_span": 10446,
+      "observed_wall_span_millis": 522293,
+      "clock_offset_values": [
+        1796301621639
+      ],
+      "clock_errors": [],
+      "native_budget_millis": 1803300,
+      "deadline_recomputed_exactly": true,
+      "boarded_before_native_deadline": true,
+      "schedule_entry_final_identical_except_activity": true,
+      "prior_schedule_values_equal": true,
+      "prior_native_span_millis": 525150,
+      "entry_schedule_phase_mod1200000": 101289,
+      "boarded_schedule_phase_mod1200000": 623589,
+      "entry_fleet": [
+        {
+          "on_route": true,
+          "next_route": "0",
+          "head": [
+            423.49591308782703,
+            84.00004275948349,
+            -111.54320763804624
+          ],
+          "next_platform": "1297692641953293173",
+          "current_route": "1752635760023450680",
+          "siding": "8248959863999699466",
+          "current_platform": "349785476577113503",
+          "door_multiplier": -1,
+          "vehicle": "-852451801196246863"
+        },
+        {
+          "on_route": false,
+          "next_route": "9105535374381168281",
+          "head": [
+            271.5,
+            84.0,
+            147.0
+          ],
+          "next_platform": "349785476577113503",
+          "current_route": "0",
+          "siding": "-8594823580184363147",
+          "current_platform": "349785476577113503",
+          "door_multiplier": -1,
+          "vehicle": "-8032396838921686760"
+        }
+      ],
+      "final_fleet": [
+        {
+          "on_route": false,
+          "next_route": "1752635760023450680",
+          "head": [
+            -653.0,
+            84.0,
+            -191.5
+          ],
+          "next_platform": "1297692641953293173",
+          "current_route": "0",
+          "siding": "8248959863999699466",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": -1,
+          "vehicle": "-852451801196246863"
+        },
+        {
+          "on_route": true,
+          "next_route": "1752635760023450680",
+          "head": [
+            423.5,
+            84.0,
+            -140.5
+          ],
+          "next_platform": "1297692641953293173",
+          "current_route": "9105535374381168281",
+          "siding": "-8594823580184363147",
+          "current_platform": "349785476577113503",
+          "door_multiplier": 1,
+          "vehicle": "-8032396838921686760"
+        }
+      ]
+    },
+    {
+      "journey": "metro_transfer_leg1",
+      "route_id": "-198766831421999288",
+      "origin_platform": "-801053733763195754",
+      "destination_platform": "349785476577113503",
+      "boarded_vehicle": "-8032396838921686760",
+      "entry_native_millis": 1796303506039,
+      "boarded_native_millis": 1796303751839,
+      "entry_server_tick": 37688,
+      "boarded_server_tick": 42604,
+      "progress_samples": 122,
+      "native_span_millis": 245800,
+      "server_tick_span": 4916,
+      "observed_wall_span_millis": 245801,
+      "clock_offset_values": [
+        1796301621639
+      ],
+      "clock_errors": [],
+      "native_budget_millis": 2207100,
+      "deadline_recomputed_exactly": true,
+      "boarded_before_native_deadline": true,
+      "schedule_entry_final_identical_except_activity": true,
+      "prior_schedule_values_equal": true,
+      "prior_native_span_millis": 247300,
+      "entry_schedule_phase_mod1200000": 706039,
+      "boarded_schedule_phase_mod1200000": 951839,
+      "entry_fleet": [
+        {
+          "on_route": false,
+          "next_route": "1752635760023450680",
+          "head": [
+            -653.0,
+            84.0,
+            -191.5
+          ],
+          "next_platform": "1297692641953293173",
+          "current_route": "0",
+          "siding": "8248959863999699466",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": -1,
+          "vehicle": "-852451801196246863"
+        },
+        {
+          "on_route": true,
+          "next_route": "1752635760023450680",
+          "head": [
+            -775.5,
+            83.90981144683708,
+            -379.62179600000036
+          ],
+          "next_platform": "349785476577113503",
+          "current_route": "1752635760023450680",
+          "siding": "-8594823580184363147",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": -1,
+          "vehicle": "-8032396838921686760"
+        }
+      ],
+      "final_fleet": [
+        {
+          "on_route": false,
+          "next_route": "1752635760023450680",
+          "head": [
+            -653.0,
+            84.0,
+            -191.5
+          ],
+          "next_platform": "1297692641953293173",
+          "current_route": "0",
+          "siding": "8248959863999699466",
+          "current_platform": "1297692641953293173",
+          "door_multiplier": -1,
+          "vehicle": "-852451801196246863"
+        },
+        {
+          "on_route": true,
+          "next_route": "-198766831421999288",
+          "head": [
+            287.5,
+            84.0,
+            -204.5
+          ],
+          "next_platform": "349785476577113503",
+          "current_route": "-198766831421999288",
+          "siding": "-8594823580184363147",
+          "current_platform": "-801053733763195754",
+          "door_multiplier": -1,
+          "vehicle": "-8032396838921686760"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "samples": 538,
+    "all_exact_50_native_ms_per_server_tick": true,
+    "common_native_clock_offset": 1796301621639,
+    "current_common_three_waits_native_millis": 1087350,
+    "prior_common_three_waits_native_millis": 1133200,
+    "difference_current_minus_prior_native_millis": -45850,
+    "conclusion": "No concrete native wait, timetable mutation, route binding or ticket-reservation inconsistency is established by these records; the common three native waits are 45.850 seconds shorter than fd144."
+  },
+  "component_schedules": [
+    {
+      "max_vehicles": 1,
+      "serves_itinerary": true,
+      "active_at_entry": true,
+      "siding": "-8594823580184363147",
+      "repeat_millis": 1200000,
+      "circuit_millis": 593584,
+      "manual": false,
+      "path_sections": 108,
+      "routes": [
+        {
+          "platforms": [
+            "349785476577113503",
+            "1297692641953293173"
+          ],
+          "route": "9105535374381168281"
+        },
+        {
+          "platforms": [
+            "1297692641953293173",
+            "349785476577113503",
+            "1297692641953293173"
+          ],
+          "route": "1752635760023450680"
+        },
+        {
+          "platforms": [
+            "1297692641953293173",
+            "349785476577113503",
+            "-801053733763195754"
+          ],
+          "route": "-6559616033806009160"
+        },
+        {
+          "platforms": [
+            "-801053733763195754",
+            "349785476577113503",
+            "-801053733763195754"
+          ],
+          "route": "-198766831421999288"
+        },
+        {
+          "platforms": [
+            "-801053733763195754",
+            "349785476577113503",
+            "6247665638814907509"
+          ],
+          "route": "-8190216567910285895"
+        },
+        {
+          "platforms": [
+            "6247665638814907509",
+            "349785476577113503",
+            "6247665638814907509"
+          ],
+          "route": "-6016711426091239933"
+        },
+        {
+          "platforms": [
+            "6247665638814907509",
+            "349785476577113503"
+          ],
+          "route": "-3587424178615406583"
+        }
+      ],
+      "repeat_infinitely": false,
+      "depot": "3880334489139034694",
+      "vehicle": "-8032396838921686760",
+      "departures": [
+        0,
+        600000
+      ],
+      "use_real_time": false,
+      "maximum_gap_millis": 600000
+    },
+    {
+      "max_vehicles": 1,
+      "serves_itinerary": true,
+      "active_at_entry": false,
+      "siding": "8248959863999699466",
+      "repeat_millis": 1200000,
+      "circuit_millis": 189780,
+      "manual": false,
+      "path_sections": 32,
+      "routes": [
+        {
+          "platforms": [
+            "1297692641953293173",
+            "349785476577113503",
+            "1297692641953293173"
+          ],
+          "route": "1752635760023450680"
+        }
+      ],
+      "repeat_infinitely": false,
+      "depot": "-1114539464198311276",
+      "vehicle": "-852451801196246863",
+      "departures": [
+        0,
+        200000,
+        400000,
+        600000,
+        800000,
+        1000000
+      ],
+      "use_real_time": false,
+      "maximum_gap_millis": 200000
+    }
+  ],
+  "source_semantics": [
+    "A ticket books the authoritative ledger and charges once; registered native route interval 1 makes departureCycle eligibility immediate. It does not reserve a native departure, modify the timetable or create a train.",
+    "NativeServiceSequencer appends each public A-B-A service and explicit shortest platform connectors. The 593584 ms mixed circuit contains seven route segments, including repositioning; the 189780 ms circuit contains only the shared public round trip.",
+    "NativeTrainDispatch allows only one on-route train/boat per physically connected generated component. Its readiness flag means automatic vehicle/path availability, not that the native timetable slot is currently due.",
+    "After a successful native start, SingleTrackDispatch rotates to the next ready siding. That can intentionally keep an empty component waiting until the selected siding reaches a native schedule opportunity. The same-native-millisecond claim prevents simultaneous starts; ticket identities are not consulted.",
+    "Pinned Siding.matchDeparture tests existing repeated slots only; a canceled startup does not create a new departure. The observed 600000 ms and 200000 ms gaps are actual realized native slots, not inferred from configured frequency.",
+    "MtrServerClockMixin calls the original native 50 ms simulation quantum per non-threaded native tick. All retained waits show the same exact nativeMillis minus 50 times serverTick offset. This sampling-window relationship is not a blanket 20 TPS or CPU claim.",
+    "NativeTimetableBound freezes the component timetable, adds conservative residual plus one fair rotation, and rounds to 50 ms. All three recorded bounds recompute exactly.",
+    "CityFixtureWatchdog checks the original total 45-minute deadline before native schedule and stall expiry. Individual native bounds never extend that total. The actual final reason is total at 2,700,035 ms, 2.672 s into the metro 256 m movement step."
+  ],
+  "source_hashes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeServiceSequencer.java",
+      "sha256": "de84f6226d280a3a399fb543212f9f0862d78e8f379e2df1e04732b2319c56e0",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "sha256": "8c096261e0b3d709c13e6303543c0f1808b5453d749db908a85d7e21db7ff94f",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java",
+      "sha256": "c8c539333bb202515275d11516c8cecc20796aba42693c3f14c268c25ee33988",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/SingleTrackDispatch.java",
+      "sha256": "4bac90c0caa92cea4d6f4611a03ff0a6eab0f32b05de967532f87941e0935627",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "sha256": "5955701b64d4f47ecddc2164ff5b5df06a0b7028d5a0cb1355d16770f68a6d0e",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrTrainDepartureMixin.java",
+      "sha256": "4033745086b27ea67bedcd8b8d3a04d572a3421501b57fb6064bcf283bb117d9",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrServerClockMixin.java",
+      "sha256": "697ec238a81aab4b2b1d1ab1467af2196960329917c804ee406f84fa87dbe9ca",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClock.java",
+      "sha256": "0e49ac15bfdaf3d62e058ee5d140b0bd8c05318e106051873f44c4d49240a4aa",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "sha256": "e2d4c0375232ff9b8c1735153aa91284e13380c926778c594ea26a7e15622b5b",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "identical_to_fd144": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "identical_to_fd144": true
+    }
+  ],
+  "workflows_and_addon_build_identical_to_prior": true,
+  "client_source_difference_scope": "RenderedModernTransitJourneys changes since fd144 are additions for the FLIGHT/charter observer; that branch was not reached in this outcome. Other main changes are the native landmark readiness mixin and its registration; GameTest/docs changes do not execute in this rendered fixture.",
+  "inferences_and_limits": [
+    "Return boarding phase 623,589 ms is consistent with the mixed depot 600,000 ms slot followed by approximately 23,589 ms of native depot/platform movement; the exact dispatch claim/start tick is not recorded, so this is not a proven full delay decomposition.",
+    "Return wait entry shows the direct train already moving away from the return origin with doors closed. The records do not prove which earlier door opportunity was missed or why.",
+    "The metro wait entry shows the mixed vehicle still serving the public rail route; final boarding matches the requested metro origin/route while the same vehicle continues its seven-segment itinerary.",
+    "Existing NativeTimetableObservation.getHeadPositionAndTiltAngle may refresh PathData caches and consume shared RNG. It is unchanged from fd144; no causal effect on these waits is established and it must not be described as transitively pure.",
+    "A two-second schedule reading is sampled evidence, not every native dispatch tick. Other-world IDs must not be compared as rounded JavaScript numbers.",
+    "Forge separately owns complete wall-time step allocation; this audit does not attribute world/setup/travel elapsed intervals to CPU or change any acceptance budget."
+  ],
+  "pinned_bytecode_audits": {
+    "/tmp/phase7-forge-flight-mtr-core.javap": "aafbf58b2e61ef7ed9b8119e07b4a37aa36da3a985efa622ea6964c11530d6fa",
+    "/tmp/phase7-flight-timetable-purity.javap": "d474ff05e6e2fd61d63007778113f29da991a1faefec4519c615a184dbed132f",
+    "/tmp/phase7-flight-PathData.javap": "166042517098aeb52f16dc90f21772d7b10c38dc6425c4ef0c325c1605598f4b"
+  }
+}

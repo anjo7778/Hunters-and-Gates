@@ -1,0 +1,341 @@
+{
+  "scope": "Append-only completion of original 0af canonical evidence and isolated PR189 preflight; no canonical source or acceptance change",
+  "previous_local_checkpoint": "7047fa5e4384d46d11d723370492de59d9fed33b",
+  "previous_remote_checkpoint": "bb6299c1271e357ead33c632fad0140c6416e8b7",
+  "all_prior_tracked_file_bytes_unchanged": true,
+  "prior_tracked_file_count": 3678,
+  "canonical_actual_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "canonical_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "canonical_final": "9/11 validation jobs success; native-modern and normal journey failed; release skipped",
+  "normal_original_zip_complete": true,
+  "normal_original_member_count": 41,
+  "normal_original_png_payload_count": 38,
+  "normal_original_failure": "45-minute total deadline, 2700035ms; metro leg1 movement step2672ms;793 completed checks",
+  "pr189_launch_receipt_status": "Both game jobs pending as of retained2026-12-03T13:50:38Z observation; no game result inferred",
+  "pr189_compatibility": "Separate pinned alpha.5 artifact smoke1/1 pass; no source-built or rendered acceptance",
+  "pr189_native_append": "Completed2026-12-03T13:57:46Z;746/746 native,648/648 JUnit,zero failure observations; non-reproduction only",
+  "pr189_normal_status": "Pending when the separate completed native outcome was retained; no road outcome inferred",
+  "new_records_excluding_this_manifest": [
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/COMPLETED.md",
+      "bytes": 3220,
+      "sha256": "723aaa92f14a40b9d061431d4832e461075f4ab534fc6680c77514fabc9fe48b"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/completion-retention-manifest.json",
+      "bytes": 16263,
+      "sha256": "89307fed90973d81dc537add1ba5c94e4f2cd147f4294fe542571500294b746a"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/README.md",
+      "bytes": 5984,
+      "sha256": "2c343e01e5c85732d196e15cb57e265386ff7e896e2c3110a42d87d6d78c57fc"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/analysis/native-counter-plateau-comparison.json",
+      "bytes": 83439,
+      "sha256": "e9ee0ad48ea73286cf482efeaac878ed862bf7bed661a3fcca48dffd6165c9e0"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/analysis/native-wait-semantics-review.json",
+      "bytes": 20175,
+      "sha256": "2c318cfb34001f0d4216024b22acb211db79b4c2aa9e723959aa2225c935082d"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/analysis/passenger-tracking-audit.members.json",
+      "bytes": 5356,
+      "sha256": "94f24fea2f46c325ac8f80d5d022c5365bc72e613557ac19e3116408818b107c"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/analysis/passenger-tracking-audit.zip",
+      "bytes": 365394,
+      "sha256": "3cb996c51f9cbaf125610ce63b428cdd2099cfb83dc77154ae2440ed408d8740"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/analysis/passenger-tracking-review.json",
+      "bytes": 15333,
+      "sha256": "589cce88fa8930a5369ddad496255a0509c72d3f49d6057bb97a5c15fa5bf455"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/frames/border_taxi_moving.png",
+      "bytes": 548165,
+      "sha256": "c58a448ae7e77cabe8d42497540c78ca501446ed05fd23211d58f06d51edcf96"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/frames/bus_moving.png",
+      "bytes": 412756,
+      "sha256": "c884f851ce278f0b557f72beb52f4b6692be49df29162c96d90bfdf71f78225e"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/frames/metro_transfer_leg1_moving.png",
+      "bytes": 335611,
+      "sha256": "b6488ae445a69f26fdeb6ad9c43205a286477658e3e7d7fd554b601424cbfdb1"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/job-original.log.gz",
+      "bytes": 184655,
+      "sha256": "269eb0ded786949a70964f985e96f797b6a02d0fb36bb8a6f3fc7573ba6cb1af"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-artifact-15725965085.zip",
+      "bytes": 12007235,
+      "sha256": "a9e573ac798e6f4acd71e33e948ec3a70d69c360feecd2e373e4e03fa3d7db75"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-artifact-api-metadata.json",
+      "bytes": 818,
+      "sha256": "85f03c30f3016667d8e44e87a21e70a2d2769c5af2b0d341be3ffd394c4ab810"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-fd144-comparison.json.gz",
+      "bytes": 26778,
+      "sha256": "01f953b0e09f9248723944ae0c8c32dda2722e214a534db7be5ec31d430b97b4"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-native-timetable-log-observations.json.gz",
+      "bytes": 54977,
+      "sha256": "52f71b0258e783b45e99ad5bba3bde7d00d5703b430a957c7715a444ea6ae00c"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-original-receipt.json",
+      "bytes": 16664,
+      "sha256": "ee8e5d88210f9ae81ad9ae322973c8865d5aa38813a7ea873e3cfb7e5bcafc49"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-original-step-native-timing.json.gz",
+      "bytes": 32487,
+      "sha256": "c97be1a6f6e37b85fc13fc78ab59417e6ea12b7c12b6912ccc1101432e08a57a"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-original-visual-review.json",
+      "bytes": 14551,
+      "sha256": "3ff61f70a2c9f8e4650c6f0b8e8a47cc2e223ff9316c0b52d5ae530668f265c1"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-road-log-observations.json.gz",
+      "bytes": 17394,
+      "sha256": "0cd3a528344573c8d85a4093a3ea0a4b2bb28335b21d4c8144af25c762abed09"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-strict-verifier-invocation.json",
+      "bytes": 1579,
+      "sha256": "8ccb497c2de047198d6f2d8740c67474f8b5fec9306d19d0f373e2d6ec535360"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/normal-strict-verifier.log",
+      "bytes": 1534,
+      "sha256": "44f4d082ccec4d609f9ec211fc1b43f8863ca2e3d6f7af9deb181aa4a8c617c7"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/original/diagnostic-latest.log.txt.gz",
+      "bytes": 15133,
+      "sha256": "d3e3db393ba5bb6b817647c6be3ce294ef995607fb12bd90ddc739b95a8f2bdd"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/original/diagnostic-watchdog-modern-smoke.txt.gz",
+      "bytes": 2824,
+      "sha256": "65b27742a76fe71be4d44c3c1d99dbe13e6bfc0f97cd5c4ec4cbfd3e296f66e1"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/journeys/normal/original/result.json.gz",
+      "bytes": 50161,
+      "sha256": "12a6f7cf4761b3b5589a8bb08671dffa10bcb06e538ce36082f2b2325bef590b"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-0af83d5b/source/final-matrix-job-metadata.json",
+      "bytes": 33762,
+      "sha256": "5bb0d06fc56e7c9fd1b759a4f64c4038b872a827ea4ae95b163499e65a330db8"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/README.md",
+      "bytes": 7364,
+      "sha256": "983ec491118c946e2d9ef2e975fb6e19e7e3ac2bbe3cb0f56146727a9d9be4ad"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/authentication-dry-run-receipt.json",
+      "bytes": 2876,
+      "sha256": "85c12a56c798a75ce44a167ff0531bcddff565fa1e4da028f01b3a86d0aae87e"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/authentication-dry-run.members.json",
+      "bytes": 6228,
+      "sha256": "39213cf4eac9ab50b0ab8c0867fbce385fd936085f0abc0ba383bc49ee0d0180"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/authentication-dry-run.zip",
+      "bytes": 541790,
+      "sha256": "7f2215eb7d789ee9fa5ba87acc736618e1f0c10dfa7cdf400fb44395d55af1c5"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/compatibility/api-metadata.json",
+      "bytes": 3355,
+      "sha256": "2f097a50611490ce3f1db2ea90b86860749032526b5f90cd75a082f97d179261"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/compatibility/archive-members.json",
+      "bytes": 838,
+      "sha256": "4c1b0c9823d252a8a2f275e941ec5c5a6ca3ba1c346b5cc3c1cdcb7bf5da5358"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/compatibility/archive-original.zip",
+      "bytes": 105923,
+      "sha256": "6ed196a559e6efadb927ef464d08f3cc16caf382fdd89422b001e3c1a8b64802"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/compatibility/independent-verification.json",
+      "bytes": 1058,
+      "sha256": "5f2e4591e36d82ce2517638ea6c4177c18a2f72c749650eb2c0a0d1232c17956"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/compatibility/job-original.log.gz",
+      "bytes": 24549,
+      "sha256": "cab6e7b48fa072b96814c3d0a5ba461a2b9384f4f7bc39e5faee4c31943f2749"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/compatibility/original-byte-receipt.json",
+      "bytes": 1264,
+      "sha256": "c9014c6deed619ec3d51b4834e0b09a21c579f9263a0df4cfe220f6de2ef1623"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/hosted-workflow-independent-review.json",
+      "bytes": 2418,
+      "sha256": "c4f64761aea6d4928175188f1e3c60d351c685bf27d69850f177322010e79e16"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/README.md",
+      "bytes": 2435,
+      "sha256": "254ecabf694df8380aa6784317146de516063c76f3063ea98018bc8616a57c9e"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/api-metadata.json",
+      "bytes": 5892,
+      "sha256": "91f311f69f0d9fce5abf82dd85c3222c0614f564faee35d788341c3d8858b748"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/archive-members.json",
+      "bytes": 30703,
+      "sha256": "c32b2b7f93ea6de15918acf8ab4bb8168862d10df4e21a71fec03c80262a76e9"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/archive-original.zip",
+      "bytes": 563464,
+      "sha256": "a3841404bd645b69a303477ea9dfc9aa91a1c4bc389ee80aea91608083f63c07"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/independent-verification.json",
+      "bytes": 1202,
+      "sha256": "efcb5377fca54430824ca29758c23fcb1a765fc95f2b9921c20576e9ec2cd39f"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/job-original.log.gz",
+      "bytes": 104298,
+      "sha256": "3502903beeb9c7780a16feba606acc44f10fd2a9168af95b4b695c51e5d8ef52"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/original-byte-receipt.json",
+      "bytes": 32590,
+      "sha256": "657a991dcabf3fb48d9c0fd6588e940ed82a85a7d7e61caadada0fa164e7cfb8"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native/root-xml-source-review.json",
+      "bytes": 876,
+      "sha256": "623e237bbc108de6a28f18c7052d5589515b4433a239291a6c8aa8ac79e22381"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native-api-bytecode.members.json",
+      "bytes": 1382,
+      "sha256": "31ad3e2b6870aff3975f6927a6a508dc17db7e3aed286ed65f314737f57e9963"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/native-api-bytecode.zip",
+      "bytes": 304219,
+      "sha256": "a3c7afec8213879a66d93efa353d2741fe95cfa7927ca7bfef148cc23f67c628"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/parse_road_ticking.py",
+      "bytes": 21155,
+      "sha256": "9a813ec4a4522efda32dcf2231f08e367bfffea8a9837adbf9a6b679f5052e59"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/parser-preparation-receipt.json",
+      "bytes": 2019,
+      "sha256": "4980ea5b622db73f2cff3ce5db4b7b2cd1230e895ed5bb63fb1424661f44ceb5"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-hosted-execution-receipt.json",
+      "bytes": 10524,
+      "sha256": "e566caefe7a118915a00a93b2ee0dbc3feb62793c9ce82a4b71bbc3c6614ed03"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-observer-compile-initial.log.gz",
+      "bytes": 983,
+      "sha256": "15bd9b98ac0de4372d93144003d1979713be3c464708b0ebd20af81d8f62c426"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-observer-compile.log.gz",
+      "bytes": 583,
+      "sha256": "3628f0661a05f4d8c36ce367252ebc1b64fee624bd160450ef02d9fe0fdfa507"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-observer-independent-review.json",
+      "bytes": 7489,
+      "sha256": "ca12cb62f504f99999e3f174f8c8b05144df331a228ecce4e773dee4b3d33f08"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-observer-source-receipt.json",
+      "bytes": 1679,
+      "sha256": "f0638bbfb7ba892700bda576d1574a170297974c97735034f23558f9bdf82321"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-observer.patch.gz",
+      "bytes": 4700,
+      "sha256": "7a29423eb3dfcbcf717e7b8d118cacbe53f2abacad88c51e80e3c9e3ad746303"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/phase7-road-tick-workflow-skeleton-validation.json",
+      "bytes": 1027,
+      "sha256": "afa75a1e82f75f986a4d771c45248782bd83e9062c9cb725df5718a6fe952ffb"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/reviewed-hosted-workflow.members.json",
+      "bytes": 900,
+      "sha256": "6e5b64d5d968ec6336e212998e9d232428b7ab506dd27b7be16f5cc1c0f275a7"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/reviewed-hosted-workflow.zip",
+      "bytes": 16968,
+      "sha256": "20b3082abd68e4a6f98273faa841b9d02bf99ec14f92a23c55434411598906a9"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/reviewed-road-source.members.json",
+      "bytes": 727,
+      "sha256": "af9cc711e76bc837e7103f75af66c8e094067c9c080c31b86679fa898950dd70"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/reviewed-road-source.zip",
+      "bytes": 17401,
+      "sha256": "6eaa7dd1bbfdb9ad52acdf28023750c849d16c53d5b10e4ba6e2a2443fb44aa1"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/road-ticking-interpretation-clarification-receipt.json",
+      "bytes": 1054,
+      "sha256": "64eb1b3e46d239648babb623f853f02be5daa48efc3ec6942fd878e5086a7369"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/road-ticking-interpretation-clarification.md",
+      "bytes": 2986,
+      "sha256": "b7391466cbeb46694283d6df67c6933a6fbe696388e1b29891dda89c1bbcaa42"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/road-ticking-interpretation-guide-receipt.json",
+      "bytes": 1886,
+      "sha256": "9ba477cd72d8efbfce00aea37a320cd71be3d1b13f6f946013954f113825b1e7"
+    },
+    {
+      "path": "docs/evidence/phase7-road-tick-diagnostic-preflight/road-ticking-interpretation-guide.md",
+      "bytes": 11884,
+      "sha256": "8b970df42ada953b5b7fb89ab36a70f43ceb5baa344617aac67412d10392055c"
+    }
+  ],
+  "new_bytes_excluding_this_manifest": 16120937
+}

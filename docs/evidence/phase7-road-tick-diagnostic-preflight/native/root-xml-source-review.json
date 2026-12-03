@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "verified_nonreproduction_no_repair_claim",
+  "xml_sha256": "acc47e962c6f690474e1ae0763cc1dcc859aa2cb18c42e42fc33daa53e3478c0",
+  "native": {
+    "tests": 746,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "same_inventory_as_original_failed_0af": true,
+  "timber_case": {
+    "classname": "huntersgates:empty",
+    "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+    "time": "1.455"
+  },
+  "runtime_failure_markers": {
+    "artifact/original-runtime-logs/logs/latest.log.gz": 0,
+    "artifact/original-runtime-logs/logs/debug.log.gz": 0
+  },
+  "authenticated_originals": 3186,
+  "diagnostic_commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+  "source_before_after_match": true,
+  "original_command_exit": 0,
+  "limits": "The original denial did not recur; no failed eligibility/navigation condition was observed."
+}

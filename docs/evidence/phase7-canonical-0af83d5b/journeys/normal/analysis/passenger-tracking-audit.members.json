@@ -1,0 +1,117 @@
+{
+  "ChunkMap.java": {
+    "bytes": 60373,
+    "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ChunkMap.java"
+  },
+  "ChunkSource.java": {
+    "bytes": 1629,
+    "sha256": "a0b77978f6a1381008df59e0f9df1a5294bedf1e79545a781a3ba3e469d001eb",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ChunkSource.java"
+  },
+  "ChunkTrackingView.java": {
+    "bytes": 4928,
+    "sha256": "9ea85d7c3e6d7c4a809b55e775f4326b6d5531c2b0e57565d59706e13fb90130",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ChunkTrackingView.java"
+  },
+  "ClientChunkCache.java": {
+    "bytes": 10091,
+    "sha256": "2c93e1c36d3201e6575a585d2c06a35fbf4dd8772e478b035f34940ab6095d83",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ClientChunkCache.java"
+  },
+  "ClientPacketListener.java": {
+    "bytes": 126873,
+    "sha256": "f7b2e614e700416651bc933f51691cf0079965a7e3088acfa488d6014591ddde",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ClientPacketListener.java"
+  },
+  "DistanceManager.java": {
+    "bytes": 23492,
+    "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/DistanceManager.java"
+  },
+  "Entity.java": {
+    "bytes": 139369,
+    "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/Entity.java"
+  },
+  "LevelReader.java": {
+    "bytes": 8618,
+    "sha256": "ce010773b33b4564a244b6ffb1e2800c92142943b84e1976dc201bc292d41bc2",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/LevelReader.java"
+  },
+  "LocalPlayer.java": {
+    "bytes": 47678,
+    "sha256": "3b2fefe879002cfe64da769ce487fbe87607f815585669721595d90a808c5308",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/LocalPlayer.java"
+  },
+  "Player.java": {
+    "bytes": 93155,
+    "sha256": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/Player.java"
+  },
+  "PlayerChunkSender.java": {
+    "bytes": 5550,
+    "sha256": "96f54c9b24714b919046e30e0f9c17c74de6a1b440256bb78d77e2036ee67ccb",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/PlayerChunkSender.java"
+  },
+  "RenderedModernRoadJourneys.java": {
+    "bytes": 52330,
+    "sha256": "bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/RenderedModernRoadJourneys.java"
+  },
+  "RenderedModernTransitJourneys.java": {
+    "bytes": 63397,
+    "sha256": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/RenderedModernTransitJourneys.java"
+  },
+  "RenderedModernWorldSmoke.java": {
+    "bytes": 54876,
+    "sha256": "42b3cc514ec301b29bc715f2cae507ba507ba7fd284c1bf6fc1c0b94a58720c8",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/RenderedModernWorldSmoke.java"
+  },
+  "ServerChunkCache.java": {
+    "bytes": 22621,
+    "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ServerChunkCache.java"
+  },
+  "ServerGamePacketListenerImpl.java": {
+    "bytes": 96669,
+    "sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ServerGamePacketListenerImpl.java"
+  },
+  "ServerPlayer.java": {
+    "bytes": 92555,
+    "sha256": "8e0aef1d589ae453b70ff98d6c8be37fd80c4f9480a68c468a0876c25f2ca969",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/ServerPlayer.java"
+  },
+  "native-autopilot.javap": {
+    "bytes": 29118,
+    "sha256": "5a567e880357b02a97e3ce2b6edc708226ece55b84298ec20ced2552d1d8876f",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/native-autopilot.javap"
+  },
+  "native-counter-plateau-comparison.json": {
+    "bytes": 83439,
+    "sha256": "e9ee0ad48ea73286cf482efeaac878ed862bf7bed661a3fcca48dffd6165c9e0",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/native-counter-plateau-comparison.json"
+  },
+  "native-passenger-tracking.javap": {
+    "bytes": 1054816,
+    "sha256": "bcce1603363d341fc587d4340fd20706c2515258c8070642eef94462efc7678e",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/native-passenger-tracking.javap"
+  },
+  "passenger-tracking-review.json": {
+    "bytes": 15333,
+    "sha256": "589cce88fa8930a5369ddad496255a0509c72d3f49d6057bb97a5c15fa5bf455",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/passenger-tracking-review.json"
+  },
+  "road-ticking-interpretation-guide-receipt.json": {
+    "bytes": 1886,
+    "sha256": "9ba477cd72d8efbfce00aea37a320cd71be3d1b13f6f946013954f113825b1e7",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/road-ticking-interpretation-guide-receipt.json"
+  },
+  "road-ticking-interpretation-guide.md": {
+    "bytes": 11884,
+    "sha256": "8b970df42ada953b5b7fb89ab36a70f43ceb5baa344617aac67412d10392055c",
+    "original_local_source": "/tmp/phase7-road-passenger-audit-0af/road-ticking-interpretation-guide.md"
+  }
+}

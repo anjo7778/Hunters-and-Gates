@@ -1,0 +1,12 @@
+{
+  "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": {
+    "bytes": 11780,
+    "sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "original_local_source": "/tmp/phase7-road-tick-observer-source/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java"
+  },
+  "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+    "bytes": 52676,
+    "sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+    "original_local_source": "/tmp/phase7-road-tick-observer-source/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java"
+  }
+}

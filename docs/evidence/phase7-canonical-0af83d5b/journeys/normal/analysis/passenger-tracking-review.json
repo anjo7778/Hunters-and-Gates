@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "scope": "Read-only original road passenger/position/chunk tracking audit. No source changes, game runs, tickets, preloads, packet injection, clock writes or causal repair claim.",
+  "source": {
+    "head": "c06c855fe504dd147797d0734e96931e8edc6443",
+    "ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+    "tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+    "production_sources_compared_to_exact_merge": true
+  },
+  "original_reports": {
+    "fd144": {
+      "path": "/tmp/phase7-modern-journeys-fd144/result.json",
+      "sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf",
+      "last_retained_road_snapshots": {
+        "bus_road": {
+          "observed_tick": 3314,
+          "native_entity": "22dd72d4-febf-3348-bef1-173988afb9c3",
+          "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "body_position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ],
+          "passenger_position": [
+            -850.1097500345081,
+            72.2125,
+            -349.1373467297356
+          ],
+          "body_chunk_xz": [
+            -54,
+            -22
+          ],
+          "passenger_chunk_xz": [
+            -54,
+            -22
+          ],
+          "nativeTicks": "526",
+          "controller": "null",
+          "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]"
+        },
+        "border_taxi_road": {
+          "observed_tick": 9355,
+          "native_entity": "72e84a61-2019-3aaa-a3a0-1caaa4ad4d7b",
+          "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "body_position": [
+            395.9703716358205,
+            72.0,
+            -98.09259055081674
+          ],
+          "passenger_position": [
+            396.2598822388701,
+            72.2125,
+            -97.63954959160677
+          ],
+          "body_chunk_xz": [
+            24,
+            -7
+          ],
+          "passenger_chunk_xz": [
+            24,
+            -7
+          ],
+          "nativeTicks": "5405",
+          "controller": "null",
+          "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]"
+        }
+      }
+    },
+    "0af83": {
+      "path": "/tmp/phase7-journeys-0af83d5b/normal-artifact/result.json",
+      "sha256": "7dc821593733c6d21d195f4ff6caa76a85e1338ba8eef3cc9fd6c3385e80fdbc",
+      "last_retained_road_snapshots": {
+        "bus_road": {
+          "observed_tick": 5840,
+          "native_entity": "22dd72d4-febf-3348-bef1-173988afb9c3",
+          "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "body_position": [
+            -849.5166852428462,
+            72.0,
+            -351.5048993485576
+          ],
+          "passenger_position": [
+            -850.1097500345081,
+            72.2125,
+            -349.1373467297356
+          ],
+          "body_chunk_xz": [
+            -54,
+            -22
+          ],
+          "passenger_chunk_xz": [
+            -54,
+            -22
+          ],
+          "nativeTicks": "526",
+          "controller": "null",
+          "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]"
+        },
+        "border_taxi_road": {
+          "observed_tick": 15412,
+          "native_entity": "f94e39cf-6911-3b24-a1a1-b6c7cffab433",
+          "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "body_position": [
+            421.07393244958035,
+            72.0,
+            -99.33835788044324
+          ],
+          "passenger_position": [
+            421.5793729902294,
+            72.2125,
+            -99.15507569399722
+          ],
+          "body_chunk_xz": [
+            26,
+            -7
+          ],
+          "passenger_chunk_xz": [
+            26,
+            -7
+          ],
+          "nativeTicks": "4684",
+          "controller": "null",
+          "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da, aa99526e-da80-4e02-b589-be9c364b7cec]"
+        }
+      }
+    }
+  },
+  "local_source_copies": {
+    "ChunkMap.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ChunkMap.java",
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "bytes": 60373
+    },
+    "ChunkSource.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ChunkSource.java",
+      "sha256": "a0b77978f6a1381008df59e0f9df1a5294bedf1e79545a781a3ba3e469d001eb",
+      "bytes": 1629
+    },
+    "ChunkTrackingView.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ChunkTrackingView.java",
+      "sha256": "9ea85d7c3e6d7c4a809b55e775f4326b6d5531c2b0e57565d59706e13fb90130",
+      "bytes": 4928
+    },
+    "ClientChunkCache.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ClientChunkCache.java",
+      "sha256": "2c93e1c36d3201e6575a585d2c06a35fbf4dd8772e478b035f34940ab6095d83",
+      "bytes": 10091
+    },
+    "ClientPacketListener.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ClientPacketListener.java",
+      "sha256": "f7b2e614e700416651bc933f51691cf0079965a7e3088acfa488d6014591ddde",
+      "bytes": 126873
+    },
+    "DistanceManager.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/DistanceManager.java",
+      "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+      "bytes": 23492
+    },
+    "Entity.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/Entity.java",
+      "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+      "bytes": 139369
+    },
+    "LevelReader.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/LevelReader.java",
+      "sha256": "ce010773b33b4564a244b6ffb1e2800c92142943b84e1976dc201bc292d41bc2",
+      "bytes": 8618
+    },
+    "LocalPlayer.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/LocalPlayer.java",
+      "sha256": "3b2fefe879002cfe64da769ce487fbe87607f815585669721595d90a808c5308",
+      "bytes": 47678
+    },
+    "Player.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/Player.java",
+      "sha256": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+      "bytes": 93155
+    },
+    "PlayerChunkSender.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/PlayerChunkSender.java",
+      "sha256": "96f54c9b24714b919046e30e0f9c17c74de6a1b440256bb78d77e2036ee67ccb",
+      "bytes": 5550
+    },
+    "RenderedModernRoadJourneys.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/RenderedModernRoadJourneys.java",
+      "sha256": "bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf",
+      "bytes": 52330
+    },
+    "RenderedModernTransitJourneys.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/RenderedModernTransitJourneys.java",
+      "sha256": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+      "bytes": 63397
+    },
+    "RenderedModernWorldSmoke.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/RenderedModernWorldSmoke.java",
+      "sha256": "42b3cc514ec301b29bc715f2cae507ba507ba7fd284c1bf6fc1c0b94a58720c8",
+      "bytes": 54876
+    },
+    "ServerChunkCache.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ServerChunkCache.java",
+      "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "bytes": 22621
+    },
+    "ServerGamePacketListenerImpl.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ServerGamePacketListenerImpl.java",
+      "sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754",
+      "bytes": 96669
+    },
+    "ServerPlayer.java": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/ServerPlayer.java",
+      "sha256": "8e0aef1d589ae453b70ff98d6c8be37fd80c4f9480a68c468a0876c25f2ca969",
+      "bytes": 92555
+    },
+    "native-autopilot.javap": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/native-autopilot.javap",
+      "sha256": "5a567e880357b02a97e3ce2b6edc708226ece55b84298ec20ced2552d1d8876f",
+      "bytes": 29118
+    },
+    "native-passenger-tracking.javap": {
+      "path": "/tmp/phase7-road-passenger-audit-0af/native-passenger-tracking.javap",
+      "sha256": "bcce1603363d341fc587d4340fd20706c2515258c8070642eef94462efc7678e",
+      "bytes": 1054816
+    }
+  },
+  "pinned_external_sources": {
+    "/tmp/phase7-forestry-build/moddev/artifacts/neoforge-21.1.259-sources.jar": {
+      "sha256": "b17edd589987514ff6916a4cabb4b0eb4971e772f3dd883f9da5963175bdd6c8",
+      "bytes": 9400903
+    },
+    "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/compiledWithNeoForge_fef72f02bb55cea04f56c911240f75fb54a6e5a0_output.jar": {
+      "sha256": "c358c856fca79f6b90c32f5484b088cc5cb56119345219288399a4283a6feb79",
+      "bytes": 22926568
+    },
+    "/workspace/scratch/848ad0b8d481/phase7-forge/addon/.runtime-libs/automobility-0.5.0.b+1.21.1-neoforge-hg1.jar": {
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e",
+      "bytes": 1238327
+    },
+    "/tmp/phase7-road-native-automobile.javap": {
+      "sha256": "e3ac794db7b45ae0db0e972c32dca21191365e00cf098e055b410d3fcca23bdd",
+      "bytes": 340862
+    },
+    "/tmp/phase7-timber-post-control-diagnostic/addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": {
+      "sha256": "2d98c37e804e9dc5b254eed2cc7282eaa67e26a534140645f9a33cddc8267b71",
+      "bytes": 70542
+    },
+    "/tmp/phase7-timber-post-control-diagnostic/addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": {
+      "sha256": "35894c532346b6e45c70f0362eb0043fae9950a0d91d555717b166225a60b458",
+      "bytes": 5316
+    }
+  },
+  "plateau_comparison": {
+    "path": "/tmp/phase7-road-passenger-audit-0af/native-counter-plateau-comparison.json",
+    "sha256": "e9ee0ad48ea73286cf482efeaac878ed862bf7bed661a3fcca48dffd6165c9e0"
+  },
+  "findings": [
+    {
+      "fact": "The road fixture performs ordinary native menu boarding, preserves original body UUID, and rejects endpoint exploration or fixture relocation while riding. Only camera/GUI settings change during the road ride.",
+      "sources": [
+        "RenderedModernRoadJourneys.java:168-228,291,315-350,439-459,592-595",
+        "RenderedModernWorldSmoke.java:468-473"
+      ]
+    },
+    {
+      "fact": "The physical counter approach requires the native pending teleport-ack field to be null before boarding. That does not establish its value throughout later travel.",
+      "sources": [
+        "RenderedModernRoadJourneys.java:507-516"
+      ]
+    },
+    {
+      "fact": "controller=null is expected with this front attachment: native AutopilotFrontAttachment.canDrive is constant false and CityAutopilotAttachment inherits it. Native positionRider uses the real indexed frame seat independently of controller status.",
+      "sources": [
+        "native-autopilot.javap:canDrive,isProvidingAlternativeInputs",
+        "/tmp/phase7-road-native-automobile.javap:getControllingPassenger,positionRider",
+        "CityAutopilotAttachment.java:class declaration"
+      ]
+    },
+    {
+      "fact": "Eligible client passenger ticks send move-player Rot and PlayerInput regardless of local vehicle control. Only MoveVehicle needs local control. The outer LocalPlayer.tick condition is actual client hasChunkAt(playerXZ).",
+      "sources": [
+        "LocalPlayer.java:200-215",
+        "native-passenger-tracking.javap:LocalPlayer.tick offsets0-172",
+        "ChunkSource.java:27-29",
+        "ClientChunkCache.java:73-82"
+      ]
+    },
+    {
+      "fact": "The server move-player passenger branch, after its pending teleport guard, keeps current server XYZ, applies rotation, and calls chunkSource.move(player). No controller predicate is used on that branch.",
+      "sources": [
+        "ServerGamePacketListenerImpl.java:857-877,988-1005",
+        "native-passenger-tracking.javap:ServerGamePacketListenerImpl.handleMovePlayer offsets85-230"
+      ]
+    },
+    {
+      "fact": "ChunkMap.move compares the server current section with player.lastSectionPos and updates DistanceManager player membership and ticking tickets when they differ. Separately, ChunkMap.tick updates chunk tracking views from actual player.chunkPosition every tick. Client-view center and ticking-ticket membership are distinct observations.",
+      "sources": [
+        "ChunkMap.java:965-1064,1121-1145",
+        "DistanceManager.java:227-258",
+        "ServerPlayer.java:1819-1833"
+      ]
+    },
+    {
+      "fact": "The last retained bus snapshot is at a current observed plateau; body and actual passenger share chunk(-54,-22). Both exact body and passenger positions match old fd144. The earlier long plateau logs do not retain passenger positions, lastSectionPos, client own-chunk state or pending teleport ack. No deterministic player-section mismatch is established.",
+      "sources": [
+        "original_reports.fd144.last_retained_road_snapshots.bus_road",
+        "original_reports.0af83.last_retained_road_snapshots.bus_road"
+      ]
+    },
+    {
+      "fact": "Road loadedAhead=true reads native hasChunk and is not proof of entity ticking. Native ServerChunkCache.hasChunk compares a visible holder ticket level with FULL; it does not wait for entity-ticking readiness.",
+      "sources": [
+        "RoadTrafficServer.java:739-742,797",
+        "ServerChunkCache.java:256-260"
+      ]
+    },
+    {
+      "fact": "Old fd144 already contains the exact bus body position and nativeTicks220 plateau. Retained repeated-counter interval is200worldticks/9.9961792s, versus1616/80.800118s now. Old taxi has no adjacent equal counter in56samples; shorter gaps cannot be excluded.",
+      "sources": [
+        "native-counter-plateau-comparison.json"
+      ]
+    }
+  ],
+  "minimal_observation_recommendations": [
+    "Append to the existing 100-native-tick server road observation, keeping its owner thread, original conditions and movement unchanged: player UUID, position, computed SectionPos, getLastSectionPos, getChunkTrackingView center/viewDistance, getCamera identity, vehicle/rootVehicle/passenger relationships, and raw pending teleport-ack field. Use plain fields/pure getters only.",
+    "Keep body ticking eligibility, section status, tick-list membership, range/frozen/removed/parent guards distinct, per physical_forestry native lifecycle audit. Observe the current player actual chunk and remembered section chunk separately; loadedAhead is insufficient.",
+    "On the existing client polling/render thread, retain bounded request/completion timestamps, original client player/body UUID and position, their chunk coordinates, actual hasChunkAt(own player position), client tickCount, and tracking storage center if the current accessor is available. Do not call ChunkMap.move, force passenger positioning, or request/load a chunk.",
+    "Treat any single old/current section mismatch as transient until repeated samples show persistence. Existing records cannot prove receipt/cadence of individual riding packets; no instrumentation should pretend a position snapshot measures packets."
+  ],
+  "limitations": [
+    "The full normal run failed the original total45-minute bound; this audit neither accepts the itinerary nor identifies a flight cause.",
+    "No direct measurements of the missing player/ticking fields exist in the original plateau logs.",
+    "No native method is invoked against a live world in this audit; compiled bytecode and exact source were inspected only."
+  ]
+}

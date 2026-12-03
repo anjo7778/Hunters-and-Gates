@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-03T13:35:00.290413+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47106925587,
+  "job_id": 144255096625,
+  "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "actual_ci_merge_sha": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "source_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "job_conclusion": "failure",
+  "artifact_id": 15725965085,
+  "artifact_zip_bytes": 12007235,
+  "artifact_zip_sha256": "a9e573ac798e6f4acd71e33e948ec3a70d69c360feecd2e373e4e03fa3d7db75",
+  "job_log_bytes": 2499612,
+  "job_log_sha256": "445208c07b5bbc85603bb0945379ea90e8740511c2b6ec01929ebc89f69d1a07",
+  "result_bytes": 567094,
+  "result_sha256": "7dc821593733c6d21d195f4ff6caa76a85e1338ba8eef3cc9fd6c3385e80fdbc",
+  "result_status": "failed",
+  "recorded_at": "2026-12-03T13:22:18.735845143Z",
+  "error": "Disposable city fixture watchdog: total deadline exceeded",
+  "watchdog": {
+    "reason": "total",
+    "step_sequence": 793,
+    "step_elapsed_ms": 2672,
+    "total_elapsed_ms": 2700035,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 2700000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "current_step": "metro_transfer leg 1 native movement checkpoint 256m",
+  "strict_verifier": {
+    "argv": [
+      "python",
+      "tools/verify_modern_journeys.py",
+      "--evidence",
+      "/tmp/phase7-journeys-0af83d5b/normal-artifact",
+      "--expected-source",
+      "0af83d5b4d257212cba9ea43060d36f7b6908955",
+      "--expected-seed",
+      "24"
+    ],
+    "started_utc": "2026-12-03T13:23:48.675541+00:00",
+    "finished_utc": "2026-12-03T13:23:48.790205+00:00",
+    "exit_code": 1,
+    "source_proof": [
+      {
+        "path": "tools/verify_modern_ferry.py",
+        "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_modern_journeys.py",
+        "sha256": "2cf48dda59951ddda5da550fdf17dad210dee48e922752763c95e52f222cdd41",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_modern_smoke.py",
+        "sha256": "f2b858546a7b6d3f4527df43072c058e91f390f3c99d8bcd79c1db78ba247705",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_native_timetable.py",
+        "sha256": "816ad8394e122af6907c46c157b996975213e4ed3d6314a2f0ddc27391eec886",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_native_clock_pause.py",
+        "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_city_smoke.py",
+        "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+        "working_bytes_identical": true
+      }
+    ],
+    "log_sha256": "44f4d082ccec4d609f9ec211fc1b43f8863ca2e3d6f7af9deb181aa4a8c617c7",
+    "terminal_error": "ValueError: The modern-world run did not finish successfully.",
+    "hosted_strict_verifier_status": "skipped after original exercise failure"
+  },
+  "original_files": [
+    {
+      "path": "airport.png",
+      "bytes": 589532,
+      "sha256": "d9970070acd8dd0051e9b5547e949a62d27805eede0caa5a58d723ca47038898"
+    },
+    {
+      "path": "border_taxi_boarded.png",
+      "bytes": 381464,
+      "sha256": "b04bbb32a627dceb26ed02e340df7f206df34025a2aebe9f29de5f91326ec7d0"
+    },
+    {
+      "path": "border_taxi_moving.png",
+      "bytes": 548165,
+      "sha256": "c58a448ae7e77cabe8d42497540c78ca501446ed05fd23211d58f06d51edcf96"
+    },
+    {
+      "path": "border_taxi_paid_ticket.png",
+      "bytes": 112821,
+      "sha256": "6c60f2d36d3a1a98334bfd7f20f087a41f93ba729eee6488a140c0bea469660e"
+    },
+    {
+      "path": "bus_boarded.png",
+      "bytes": 574801,
+      "sha256": "46318722fa1f399b075b02fa0bbdc65ed45b8282e3f57adf621eec383bf81184"
+    },
+    {
+      "path": "bus_moving.png",
+      "bytes": 412756,
+      "sha256": "c884f851ce278f0b557f72beb52f4b6692be49df29162c96d90bfdf71f78225e"
+    },
+    {
+      "path": "bus_paid_ticket.png",
+      "bytes": 128869,
+      "sha256": "5f0ff3dcb2df12047364853c0d109ae1485d9590f0b0d9fb9fddec883ae1f7cf"
+    },
+    {
+      "path": "bus_terminal.png",
+      "bytes": 83974,
+      "sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a"
+    },
+    {
+      "path": "creation.png",
+      "bytes": 44984,
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "bytes": 262038,
+      "sha256": "36885b35bc9b17112d0fdfcde9c69bd53546515248645b8886fb13c66d76187f"
+    },
+    {
+      "path": "diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 21260,
+      "sha256": "a204ad4d583bb4885d52d54b2d90ae1a1023cb17321127754e9f87db58461ed6"
+    },
+    {
+      "path": "hospital.png",
+      "bytes": 1190655,
+      "sha256": "27369564c07e3523978ba9550aada6e33e7b723846e7f5ad6c4fa9b5ea9b8715"
+    },
+    {
+      "path": "hospital_treatment.png",
+      "bytes": 104093,
+      "sha256": "94d747339ea009e5cd854ed7efd75122ba46331c721ee851cb1a2a0d7479f1a8"
+    },
+    {
+      "path": "international_train_leg1_arrival.png",
+      "bytes": 187455,
+      "sha256": "e084c0e50e153d58ef7616f4adb3f26fcad1d6fa321da4ddcfd9f143b1683682"
+    },
+    {
+      "path": "international_train_leg1_boarded.png",
+      "bytes": 265283,
+      "sha256": "532cf2e73888c207c4748321be7a31bcc7b5763138a5598eb8f189319b14e59e"
+    },
+    {
+      "path": "international_train_leg1_moving.png",
+      "bytes": 336192,
+      "sha256": "06686efbbd23c1037d7e1d8349554cb70b2588e3ff9dca88c9e539a89af88475"
+    },
+    {
+      "path": "international_train_ticket.png",
+      "bytes": 121087,
+      "sha256": "73d9cb6fb57d0c768d20bfd97f48b256861060956609dd587283c3c478398819"
+    },
+    {
+      "path": "metro_transfer_leg1_boarded.png",
+      "bytes": 234662,
+      "sha256": "c9b3ce7789888418f4ed7c79402eeb98a5ae718b3cf4a1c19a27aa3faa574223"
+    },
+    {
+      "path": "metro_transfer_leg1_moving.png",
+      "bytes": 335611,
+      "sha256": "b6488ae445a69f26fdeb6ad9c43205a286477658e3e7d7fd554b601424cbfdb1"
+    },
+    {
+      "path": "metro_transfer_ticket.png",
+      "bytes": 122298,
+      "sha256": "e3576764864aec57b85ebe1fbc413d05dad1c9aef85e5f411d39e504fbb933a2"
+    },
+    {
+      "path": "parking.png",
+      "bytes": 845447,
+      "sha256": "365f7909d980173340465eda10253497e80df5a50535e9034e8e53dbc7ab505f"
+    },
+    {
+      "path": "penthouse.png",
+      "bytes": 114202,
+      "sha256": "886e8ed477b612568511068536eddfad803b776f3d52a13741680db9f7fa410e"
+    },
+    {
+      "path": "property_offer.png",
+      "bytes": 98614,
+      "sha256": "19c1e9000b7f13a6aaa534b08283183ed45a938d856fd91ed4441f55111f8634"
+    },
+    {
+      "path": "property_owned.png",
+      "bytes": 113785,
+      "sha256": "2c7d69a6a11452094a34be1cdbb74f4da08d1e5477e9b2476644cd6a943336f5"
+    },
+    {
+      "path": "rail_station.png",
+      "bytes": 200517,
+      "sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629"
+    },
+    {
+      "path": "result.json",
+      "bytes": 567094,
+      "sha256": "7dc821593733c6d21d195f4ff6caa76a85e1338ba8eef3cc9fd6c3385e80fdbc"
+    },
+    {
+      "path": "return_train_leg1_arrival.png",
+      "bytes": 235909,
+      "sha256": "1c8379d75b496247e5139642033979dd00a68d1d5911516203e5956c989a937e"
+    },
+    {
+      "path": "return_train_leg1_boarded.png",
+      "bytes": 250518,
+      "sha256": "18512221f02336788c5d83000a220f99dd11d763decf0172cd56ce0015431f28"
+    },
+    {
+      "path": "return_train_leg1_moving.png",
+      "bytes": 374099,
+      "sha256": "87a94520fdf0d2d56d5c00afebc832434186696388c02b7b724c269dc5a7eab8"
+    },
+    {
+      "path": "return_train_ticket.png",
+      "bytes": 118079,
+      "sha256": "f93d7e87b5f771e84237a47fe1798ba07946fd9408f1978fd0881bd6885e81b7"
+    },
+    {
+      "path": "road_directions_active.png",
+      "bytes": 129795,
+      "sha256": "c5655a941c2c2fb9b2ffbe7a5387f0ac8da89809a155c7df24b23807a3921de2"
+    },
+    {
+      "path": "shop_purchase.png",
+      "bytes": 78841,
+      "sha256": "b7ae1807759811d14c161893d45c2eb30f6129bf7ecc188119d51e263dd40644"
+    },
+    {
+      "path": "supermarket.png",
+      "bytes": 182176,
+      "sha256": "c1a2e3235b51ad477582e6926cc11c75d00075aaa7d75c7628e1d35505c55e7f"
+    },
+    {
+      "path": "training_center.png",
+      "bytes": 377219,
+      "sha256": "12945338f10c84e9bf96a113ea56349f9e1ce2d67e8219e4a2f224f4525db0c2"
+    },
+    {
+      "path": "training_systems.png",
+      "bytes": 104028,
+      "sha256": "e594ee25cb5a975a73265445527ef6304907318809527e1c6b27f83fb41b3c6a"
+    },
+    {
+      "path": "vehicle_ambulance.png",
+      "bytes": 617804,
+      "sha256": "845e93cd5cf31cdf6efe71b51191ce9b4f1350263d05b0afe83e93cab59b7e9b"
+    },
+    {
+      "path": "vehicle_city_bus.png",
+      "bytes": 611685,
+      "sha256": "080bda917f74c9738d0b0f54ddf4e41a4cc521b3c16890bcc2bd345ae96540fc"
+    },
+    {
+      "path": "vehicle_city_car.png",
+      "bytes": 520943,
+      "sha256": "d42f8dee2efc95679d9a10bf87f7267aac0ff6ca29f489cb509a249258818fcf"
+    },
+    {
+      "path": "vehicle_city_taxi.png",
+      "bytes": 619345,
+      "sha256": "0742a76ea3fd8dcd1d3fec16e9d0842ac1d6088c9af297b264e07fb95c37fb87"
+    },
+    {
+      "path": "vehicle_delivery_van.png",
+      "bytes": 615554,
+      "sha256": "4e6dff9f15f4bf1b7cf205f131ab6c4f3beb4f8afc2c20f7861b3a7796f3f895"
+    },
+    {
+      "path": "vehicle_freight_truck.png",
+      "bytes": 615613,
+      "sha256": "d0ec21f75804cdcaba5a988535d239dfff0ba6a920924f6ff4eb046d921e11f1"
+    }
+  ],
+  "completed_check_count": 793,
+  "check_log_reconciliation": {
+    "completed_armed_names_present": 792,
+    "native_beta_warning_acknowledgement_has_separate_notice": true,
+    "only_additional_armed_step_is_current_incomplete_step": true
+  },
+  "retained_completed_journey_receipts": [
+    {
+      "name": "bus_journey",
+      "ticket": "57780879-4850-44d1-a24a-838834357d20",
+      "origin": "f/0/1/bus_stop/0",
+      "destination": "f/0/1/bus_terminal/0",
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "native_vehicle": "14678042-9ee9-30fc-9229-1f7e8fc44cf4",
+      "native_entity": "22dd72d4-febf-3348-bef1-173988afb9c3",
+      "native_ticks": 3468,
+      "fare": 1,
+      "observed_distance": 183.83064238075943,
+      "road_distance": 210
+    },
+    {
+      "name": "border_taxi_journey",
+      "ticket": "f4542556-96f2-4ac9-a7a0-4370385cd72a",
+      "origin": "f/0/1/bus_terminal/0",
+      "destination": "f/1/0/rail_station/0",
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "native_vehicle": "4e0d24ae-2338-3ccc-b7b7-9dcdd00cf745",
+      "native_entity": "f94e39cf-6911-3b24-a1a1-b6c7cffab433",
+      "native_ticks": 9059,
+      "fare": 14,
+      "observed_distance": 1703.884621420373,
+      "road_distance": 1743
+    },
+    {
+      "name": "international_train_journey",
+      "ticket": "f46010e6-fcf8-40e0-a48d-aa57c4474251",
+      "origin": "f/0/1/rail_station/0",
+      "destination": "f/1/0/rail_station/0",
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "legs": [
+        {
+          "native_vehicle": "-852451801196246863",
+          "native_model": "light_rail_3r_rht",
+          "start_tick": 24027,
+          "arrival_tick": 25410,
+          "travelled_metres": 1556.1900740283522,
+          "maximum_observed_step": 15.92264459462626,
+          "origin_platform": "1297692641953293173",
+          "destination_platform": "349785476577113503",
+          "native_route": "1752635760023450680"
+        }
+      ],
+      "paid": 2
+    },
+    {
+      "name": "return_train_journey",
+      "ticket": "55ed6005-8da4-4236-96da-d585c1ee8089",
+      "origin": "f/1/0/rail_station/0",
+      "destination": "f/0/1/rail_station/0",
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "legs": [
+        {
+          "native_vehicle": "-8032396838921686760",
+          "native_model": "light_rail_3r_rht",
+          "start_tick": 36041,
+          "arrival_tick": 37451,
+          "travelled_metres": 1561.864561558446,
+          "maximum_observed_step": 16.206113882219288,
+          "origin_platform": "349785476577113503",
+          "destination_platform": "1297692641953293173",
+          "native_route": "1752635760023450680"
+        }
+      ],
+      "paid": 2
+    }
+  ],
+  "native_wait_progress_readings": 538,
+  "all_three_rail_boarding_waits_completed": true,
+  "metro_scope": "Actual first leg boarding and moving capture are present; metro first leg arrival and the rest of the itinerary did not complete. Top-level native_waits.metro_transfer retains the completed boarding wait.",
+  "flight_scope": {
+    "flight_observer_log_records": 0,
+    "flight_observer_report_records": [],
+    "completed_flight_journeys": [],
+    "claim": "Flight was not reached; this run provides no new aircraft availability or flight-failure cause."
+  },
+  "reopen_scope": "Same-world final reload was not reached. No conserved saved-state acceptance is claimed from this run.",
+  "observer_protection_last_report": {
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "active": true,
+    "entry_ability_invulnerable": false,
+    "cancelled_mob_damage_events": 0,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "entry_game_mode": "survival",
+    "entity_or_ability_state_modified": false,
+    "entry_server_tick": 1955,
+    "entry_entity_invulnerable": false,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative."
+  },
+  "visual_scope": {
+    "all_38_original_pngs_directly_inspected": true,
+    "original_capture_decoder_hash_checks": 38,
+    "complete_visual_acceptance": false,
+    "issues": "Several early facility views are only sky, absent buildings, or cutaway terrain. Native vehicle meshes and train/metro passenger frames are visible; see exact per-frame visual review."
+  },
+  "related_receipts": [
+    {
+      "path": "normal-strict-verifier-invocation.json",
+      "bytes": 1579,
+      "sha256": "8ccb497c2de047198d6f2d8740c67474f8b5fec9306d19d0f373e2d6ec535360"
+    },
+    {
+      "path": "normal-strict-verifier.log",
+      "bytes": 1534,
+      "sha256": "44f4d082ccec4d609f9ec211fc1b43f8863ca2e3d6f7af9deb181aa4a8c617c7"
+    },
+    {
+      "path": "normal-original-step-native-timing.json",
+      "bytes": 612810,
+      "sha256": "1e1b8ba63b30a8270471646b62b33dc29200d0c405fbf49e159e42ab5ccc3d84"
+    },
+    {
+      "path": "normal-fd144-comparison.json",
+      "bytes": 198350,
+      "sha256": "83896e962844e6b5f08d4f566c6e91039fe39ec1d392bfa8931df30ca47ff8a9"
+    },
+    {
+      "path": "normal-original-visual-review.json",
+      "bytes": 14551,
+      "sha256": "3ff61f70a2c9f8e4650c6f0b8e8a47cc2e223ff9316c0b52d5ae530668f265c1"
+    },
+    {
+      "path": "normal-native-timetable-log-observations.json",
+      "bytes": 2253589,
+      "sha256": "936993d336fa12c833f5df6c7d3a9d4093b203d57755aa605b71ec97a36b69b1"
+    },
+    {
+      "path": "normal-road-log-observations.json",
+      "bytes": 186782,
+      "sha256": "8e930a13f377b0fa7d74ea059ae472b8174570fb4b5c440b567ef3da88a567e9"
+    },
+    {
+      "path": "initial-source-proof.json",
+      "bytes": 3163,
+      "sha256": "f69fc1bdb033126644e07b5f770254b2ba57570c7a440ca99dc5ce9de3dcb006"
+    },
+    {
+      "path": "rendered-profile-source-equivalence.json",
+      "bytes": 2828,
+      "sha256": "f4fbecd7d3b65a26b3a1f30ba499df4d3efee8a8fe3422d0cfc03f350108919a"
+    }
+  ],
+  "limitations": [
+    "This exact normal journey gate failed. Partial completed records and visually present models do not substitute for the full itinerary or strict verifier success.",
+    "The original45-minute fixture watchdog ended the run; the48-minute process wrapper and60-minute job bound were unchanged. The current step had only2672ms elapsed.",
+    "Wall-phase differences and tick elapsed histograms are descriptive accounting, not CPU attribution. The final watchdog shows a normally waiting server tick boundary, not the previously observed Farwatch getChunk stack.",
+    "No source, refs, native timetable, fleet departure, physics, clocks, waits, readiness checks or original assertions were modified during retention or verification.",
+    "The temporary Mob-damage observation guard remains active in the last completed failed report. Because normal cleanup/reopen was not reached, this receipt does not claim post-failure removal or saved-state verification."
+  ]
+}

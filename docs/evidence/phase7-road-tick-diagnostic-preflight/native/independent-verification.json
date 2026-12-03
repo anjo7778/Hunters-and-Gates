@@ -1,0 +1,35 @@
+{
+  "source_commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+  "source_tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+  "head": "6b5745366d889acde621fe042265ec2802fbad38",
+  "frozen_source": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "run_id": 47119723152,
+  "job_id": 144300190181,
+  "artifact_id": 15730161425,
+  "authenticated_original_files": 3186,
+  "authenticated_candidate_files": 3189,
+  "target_sha256": "d093982735736649e77e642cb2d433d100c393849f77ba3f69c685e7431d4f85",
+  "native_xml_sha256": "acc47e962c6f690474e1ae0763cc1dcc859aa2cb18c42e42fc33daa53e3478c0",
+  "native": {
+    "tests": 746,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "same_native_inventory_as_original_failed_0af": true,
+  "timber_case_count": 1,
+  "timber_case_seconds": [
+    "1.455"
+  ],
+  "timber_failure_observation_count": 0,
+  "native_failures": [],
+  "unit_cases": 648,
+  "unit_failures": 0,
+  "unit_errors": 0,
+  "unit_skips": 0,
+  "command_exit_code": 0,
+  "collection_status": "complete",
+  "classification": "non-reproduction; original failure-only observer was not invoked; no causal repair demonstrated",
+  "canonical_acceptance": false,
+  "retained_artifact_files_verified": 152
+}

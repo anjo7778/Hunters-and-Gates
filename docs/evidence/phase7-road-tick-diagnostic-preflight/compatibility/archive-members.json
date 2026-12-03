@@ -1,0 +1,32 @@
+[
+  {
+    "path": "installer.log",
+    "bytes": 481270,
+    "sha256": "905f721963fab55d266b764135c95c96896721ed7509d929e0b8e54e8131e317"
+  },
+  {
+    "path": "junit.xml",
+    "bytes": 138,
+    "sha256": "f91a010e8d752de196ad541a467093fc068ea4c20c8f739348fa2a55aa065681"
+  },
+  {
+    "path": "logs/debug.log",
+    "bytes": 523418,
+    "sha256": "08ad41c3562e737f8ca96a8c75a48c3fa63c397062577cfb532e2ead09af4bbc"
+  },
+  {
+    "path": "logs/latest.log",
+    "bytes": 51401,
+    "sha256": "2cd59d5de5c46d8283908ab66495fc7716fd9808cfa84ff0c50bb1865c98f919"
+  },
+  {
+    "path": "result.json",
+    "bytes": 2358,
+    "sha256": "8ab590a3bb5dd105750be425c3a4be7155c5ebd2803b247e63202ab9997c9a5c"
+  },
+  {
+    "path": "server-console.log",
+    "bytes": 45024,
+    "sha256": "67810326339a7a0738233de2f71be64661725126c3ced27b7d96abc4698ec9d7"
+  }
+]

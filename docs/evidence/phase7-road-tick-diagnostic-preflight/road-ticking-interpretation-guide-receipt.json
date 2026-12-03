@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "observer_commit": "9bfda3f7bd5cfe1824ef7e5d8cdf798b3e0fc35f",
+  "workflow_commit": "671e32958f4a813857c69c7865697fe338367453",
+  "guide": {
+    "path": "/tmp/phase7-road-passenger-audit-0af/road-ticking-interpretation-guide.md",
+    "sha256": "8b970df42ada953b5b7fb89ab36a70f43ceb5baa344617aac67412d10392055c"
+  },
+  "scope": "Static interpretation guide only; no subsequent run result or cause claimed",
+  "sources": {
+    "/tmp/phase7-road-tick-observer-source/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": {
+      "sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+      "bytes": 11780
+    },
+    "/tmp/phase7-road-tick-observer-source/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+      "bytes": 52676
+    },
+    "/tmp/phase7-road-tick-hosted-diagnostic/.github/workflows/road-tick-observation-diagnostic.yml": {
+      "sha256": "2eb0da1f2dbea211176a22950f1a3bb7fc61bc7cb6f8deda9c8812fac9b88b91",
+      "bytes": 61883
+    },
+    "/tmp/phase7-road-native-tick-lifecycle.javap": {
+      "sha256": "06f2465654e489ac164b0f75e9811a0ef293e7a6a5cdd278dee549456dde2687",
+      "bytes": 160840
+    },
+    "/tmp/phase7-timber-post-control-entity-getters.javap": {
+      "sha256": "7ee69bd2500ebaf4e1f2d7c6851cb4150db1fdb2a32c5801a8e3b4f1fd0cc9b8",
+      "bytes": 970775
+    },
+    "/tmp/phase7-road-passenger-audit-0af/passenger-tracking-review.json": {
+      "sha256": "589cce88fa8930a5369ddad496255a0509c72d3f49d6057bb97a5c15fa5bf455",
+      "bytes": 15333
+    },
+    "/tmp/phase7-road-passenger-audit-0af/native-counter-plateau-comparison.json": {
+      "sha256": "e9ee0ad48ea73286cf482efeaac878ed862bf7bed661a3fcca48dffd6165c9e0",
+      "bytes": 83439
+    }
+  }
+}

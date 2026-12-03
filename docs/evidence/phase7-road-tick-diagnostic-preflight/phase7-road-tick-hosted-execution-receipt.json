@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-03 13:50:38 UTC",
+  "scope": "Isolated PR189 diagnosis, pending; no canonical acceptance or repair claim",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 189,
+  "pr_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/189",
+  "canonical_pr": 182,
+  "canonical_head": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "canonical_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "canonical_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "canonical_final": "9/11; modern745/746 timber commission failed; normal2700035ms total deadline at metro1 movement",
+  "base_branch": "checkpoint/phase7-road-tick-observation-base-20261203",
+  "head_branch": "diagnostic/phase7-road-tick-observation-20261203",
+  "remote_head": "6b5745366d889acde621fe042265ec2802fbad38",
+  "local_reviewed_head": "671e32958f4a813857c69c7865697fe338367453",
+  "tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+  "actual_ci_merge": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+  "merge_parents": [
+    "c06c855fe504dd147797d0734e96931e8edc6443",
+    "6b5745366d889acde621fe042265ec2802fbad38"
+  ],
+  "diagnostic_run": 47119723152,
+  "compatibility_run": 47119723305,
+  "files": [
+    {
+      "path": ".github/diagnostics/phase7-road-tick-observation.patch",
+      "sha": "1522f679d12bb9e471b16d02f9408081b5932dee",
+      "sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+      "bytes": 15771
+    },
+    {
+      "path": ".github/diagnostics/phase7-timber-post-control-failure.patch",
+      "sha": "196ebd94f52be01bafc98fec314664b71c78198f",
+      "sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+      "bytes": 14051
+    },
+    {
+      "path": ".github/workflows/road-tick-observation-diagnostic.yml",
+      "sha": "d284837646f68604c0d796eaad4b0d250d007738",
+      "sha256": "2eb0da1f2dbea211176a22950f1a3bb7fc61bc7cb6f8deda9c8812fac9b88b91",
+      "bytes": 61883
+    }
+  ],
+  "initial_jobs": [
+    {
+      "id": 144300190181,
+      "name": "full-modern-timber-failure-observation",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T13:49:12Z",
+          "completed_at": "2026-12-03T13:49:15Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T13:49:15Z",
+          "completed_at": "2026-12-03T13:49:20Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T13:49:20Z",
+          "completed_at": "2026-12-03T13:49:21Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T13:49:21Z",
+          "completed_at": "2026-12-03T13:49:21Z"
+        },
+        {
+          "name": "Authenticate all 3186 frozen originals and apply only this job's reviewed patch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T13:49:21Z",
+          "completed_at": "2026-12-03T13:49:23Z"
+        },
+        {
+          "name": "Prepare verified complete native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T13:49:23Z",
+          "completed_at": "2026-12-03T13:49:26Z"
+        },
+        {
+          "name": "Run the original unfiltered full-modern native command once",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 7,
+          "started_at": "2026-12-03T13:49:26Z",
+          "completed_at": null
+        },
+        {
+          "name": "Always retain complete original results, runtime logs, exit statuses and source proof",
+          "status": "pending",
+          "conclusion": null,
+          "number": 8,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "pending",
+          "conclusion": null,
+          "number": 16,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "pending",
+          "conclusion": null,
+          "number": 17,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "pending",
+          "conclusion": null,
+          "number": 18,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": 144300191270,
+      "name": "full-normal-road-observation",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T13:49:12Z",
+          "completed_at": "2026-12-03T13:49:14Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T13:49:14Z",
+          "completed_at": "2026-12-03T13:49:16Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T13:49:16Z",
+          "completed_at": "2026-12-03T13:49:16Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T13:49:16Z",
+          "completed_at": "2026-12-03T13:49:16Z"
+        },
+        {
+          "name": "Authenticate all 3186 frozen originals and apply only this job's reviewed patch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T13:49:16Z",
+          "completed_at": "2026-12-03T13:49:17Z"
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T13:49:17Z",
+          "completed_at": "2026-12-03T13:49:27Z"
+        },
+        {
+          "name": "Prepare verified complete native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T13:49:27Z",
+          "completed_at": "2026-12-03T13:49:32Z"
+        },
+        {
+          "name": "Run the original complete normal journey once",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 8,
+          "started_at": "2026-12-03T13:49:32Z",
+          "completed_at": null
+        },
+        {
+          "name": "Run the unchanged strict journey verifier after original command success",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Collect original bounded scrubbed client diagnostics",
+          "status": "pending",
+          "conclusion": null,
+          "number": 10,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Always retain complete original results, runtime logs, exit statuses and source proof",
+          "status": "pending",
+          "conclusion": null,
+          "number": 11,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "pending",
+          "conclusion": null,
+          "number": 12,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "pending",
+          "conclusion": null,
+          "number": 22,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "pending",
+          "conclusion": null,
+          "number": 23,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "pending",
+          "conclusion": null,
+          "number": 24,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    }
+  ],
+  "road_observer_source_commit": "9bfda3f7bd5cfe1824ef7e5d8cdf798b3e0fc35f",
+  "road_observer_source_tree": "ec691630bdee22ac57e00fc2faaa4c18891d84ec",
+  "timber_observer_source_commit": "ccaea2ab7bdb33264cefdb16c2471a7d3120c697",
+  "validation": {
+    "original_files": 3186,
+    "road_compile": "PASS; initial19s, final10s; no game",
+    "road_independent_review": "ca12cb62f504f99999e3f174f8c8b05144df331a228ecce4e773dee4b3d33f08",
+    "workflow_two_auth_collect_dryruns": "85c12a56c798a75ce44a167ff0531bcddff565fa1e4da028f01b3a86d0aae87e",
+    "syntax": "All bash and embedded Python passed"
+  },
+  "limits": {
+    "normal_fixture_seconds": 2700,
+    "ordinary_step_seconds": 240,
+    "normal_process_minutes": 48,
+    "normal_job_minutes": 60,
+    "native_job_minutes": 35,
+    "filters": null,
+    "heap_override": null,
+    "reruns": 0,
+    "canonical_refs_changed": false
+  }
+}

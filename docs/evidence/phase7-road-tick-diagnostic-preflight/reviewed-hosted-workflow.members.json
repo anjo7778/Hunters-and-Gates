@@ -1,0 +1,17 @@
+{
+  ".github/diagnostics/phase7-road-tick-observation.patch": {
+    "bytes": 15771,
+    "sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+    "original_local_source": "/tmp/phase7-road-tick-hosted-diagnostic/.github/diagnostics/phase7-road-tick-observation.patch"
+  },
+  ".github/diagnostics/phase7-timber-post-control-failure.patch": {
+    "bytes": 14051,
+    "sha256": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b",
+    "original_local_source": "/tmp/phase7-road-tick-hosted-diagnostic/.github/diagnostics/phase7-timber-post-control-failure.patch"
+  },
+  ".github/workflows/road-tick-observation-diagnostic.yml": {
+    "bytes": 61883,
+    "sha256": "2eb0da1f2dbea211176a22950f1a3bb7fc61bc7cb6f8deda9c8812fac9b88b91",
+    "original_local_source": "/tmp/phase7-road-tick-hosted-diagnostic/.github/workflows/road-tick-observation-diagnostic.yml"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": 47119723305,
+  "job_id": 144300190970,
+  "artifact_id": 15728345300,
+  "commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+  "tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+  "api_job_conclusion": "success",
+  "python_tests": 466,
+  "compatibility_cases": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "status": "pass",
+  "stages": {
+    "manifest": "pass",
+    "mod_downloads": "pass",
+    "loader_install": "pass",
+    "startup": "pass",
+    "tick_save_shutdown": "pass"
+  },
+  "client_gameplay": "not_tested",
+  "loaded_mod_count": 9,
+  "pinned_powers_artifact_sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+  "scope": "Manifest-pinned dedicated-server compatibility smoke; this does not execute or accept the source-built Phase 7 diagnostic addon or rendered gameplay",
+  "result_sha256": "8ab590a3bb5dd105750be425c3a4be7155c5ebd2803b247e63202ab9997c9a5c",
+  "junit_sha256": "f91a010e8d752de196ad541a467093fc068ea4c20c8f739348fa2a55aa065681",
+  "pinned_powers_artifact_version": "0.5.0-alpha.5"
+}

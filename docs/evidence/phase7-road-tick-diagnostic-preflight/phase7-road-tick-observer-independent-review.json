@@ -1,0 +1,117 @@
+{
+  "reviewed_at_utc": "2026-12-03T13:47:02.561505+00:00",
+  "reviewer": "physical_forestry independent read-only review",
+  "status": "pass",
+  "base_commit": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "base_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "equivalent_canonical_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "candidate_commit": "9bfda3f7bd5cfe1824ef7e5d8cdf798b3e0fc35f",
+  "candidate_tree": "ec691630bdee22ac57e00fc2faaa4c18891d84ec",
+  "source_files": [
+    {
+      "path": "/tmp/phase7-road-tick-observer-source/addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java",
+      "bytes": 11780,
+      "sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a"
+    },
+    {
+      "path": "/tmp/phase7-road-tick-observer-source/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "bytes": 52676,
+      "sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10"
+    }
+  ],
+  "original_glue_sha256": "bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf",
+  "original_glue_lines_preserved_verbatim_in_order": true,
+  "numstat": "160\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java\n5\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+  "original_require_call_count": 55,
+  "modified_require_call_count": 55,
+  "cadence": "Only the existing100-world-tick road diagnostic slot. Original assertions, readiness, deadlines, control inputs and physics unchanged.",
+  "bounds": {
+    "existing_visible_holders": 25,
+    "holder_radius": 2,
+    "generation_states_output_per_holder": 16,
+    "direct_passengers": 8,
+    "parent_chain": 4
+  },
+  "pure_api_findings": [
+    "ServerLevel increments tickCount before NeoForge Pre cancellation and before the native vehicle tick body; tickPassenger increments before rideTick.",
+    "EntityTickList.contains is ID-key membership; active/iterated comparisons add exact object-reference identity.",
+    "isPositionEntityTicking combines cached entity-manager visibility and the distance-manager ticking-ticket range; tracked UUID and loaded terrain are weaker observations.",
+    "Visible holder and distance-manager lookup are existing map/field reads. No chunk request or ticket mutation.",
+    "Full/block/entity futures are existing field references. getFullStatus is explicitly labeled ticket-requested status. oldTicketLevel is raw reflected data.",
+    "getAllFutures only copies static status entries and existing AtomicReferenceArray future references; no producer request or scheduling.",
+    "Future status/getNow(null) never waits or installs continuations; ChunkResult.isSuccess is a constant value read, without error supplier invocation.",
+    "Cached callback class is loaded with initialize=false. currentSectionKey/currentSection are reflected fields, and EntitySection.getStatus is a field return.",
+    "Player lastSectionPos/tracking view/pending teleport are cached reads; coordinate and view-containment checks are arithmetic.",
+    "Parent/passenger graphs are explicitly bounded. No recursive getRootVehicle/isEntityFrozen call.",
+    "No native tick, admission, movement, control, ticket, chunk preparation/load, callback, lease, goal evaluation, or state repair was added."
+  ],
+  "limits": [
+    "No road-observer game run belongs to this review; no runtime cause is established.",
+    "Raw future states may complete concurrently between reads; the observer is not an atomic native transaction.",
+    "Reflection/allocation/JSON/logging overhead is unmeasured and not claimed zero.",
+    "Driver commandUntil can refresh independently during LevelTickEvent.Post; stopReason/input may retain their last physical tick values.",
+    "One original body reference per finite Ride supports exact object identity; no global body registry was added.",
+    "Read errors are recorded as bounded observation_error; missing fields must not be interpreted as false gates."
+  ],
+  "pinned_jars": [
+    {
+      "path": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache/caches/neoformruntime/intermediate_results/compiledWithNeoForge_fef72f02bb55cea04f56c911240f75fb54a6e5a0_output.jar",
+      "bytes": 22926568,
+      "sha256": "c358c856fca79f6b90c32f5484b088cc5cb56119345219288399a4283a6feb79"
+    },
+    {
+      "path": "/workspace/scratch/848ad0b8d481/phase7-forge/addon/.runtime-libs/automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+      "bytes": 1238327,
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e"
+    }
+  ],
+  "pinned_class_sha256": {
+    "net/minecraft/server/level/ServerLevel.class": "19b42e51848fd27df3683dacf694baa5126ee9f0665f12afdc65f82493a1e5a3",
+    "net/minecraft/server/level/ChunkMap.class": "3fe2bcc86035b0f34273d5d1f16663cfb08d5a674bfae40e658b0203c1d98084",
+    "net/minecraft/server/level/ChunkHolder.class": "26247eb84cbf8a1dc4b822ec868a3667094eb96c5b37bf97f2a7beccbf6ba6a8",
+    "net/minecraft/server/level/GenerationChunkHolder.class": "cbe986c366351e6f111e78f43f432e5eb0cd2666aa5264c17c6c30416d2b3b78",
+    "net/minecraft/world/level/entity/EntityTickList.class": "99d802fcaac08dafa860d1e47ce519a0362bc4bef4262098d2922d8446365efd",
+    "net/minecraft/world/level/entity/PersistentEntitySectionManager$Callback.class": "a676e90fa5b2a274e94f3d60d7bc8032edfd42373c9b41416e00a6d2e620cf50",
+    "net/minecraft/world/level/entity/EntitySection.class": "3ab72209dd0a1a13d2f80ed62aae33839a1ec0468b7c58094eee6ca14c0a9e20",
+    "net/minecraft/world/TickRateManager.class": "c3b9501c4c894424e4e08848d6450c6e4d69c73cd74bc6d78a602ff8ed8bc7ae",
+    "net/minecraft/server/level/ChunkResult$Success.class": "dd1177ea6bcaa9a50a05d9d43fd45693cddda142a8e74103c74893b8712289af",
+    "net/minecraft/server/level/ChunkResult$Fail.class": "8461d2e7c5c80020f382851155b0aa273ba3c7edfba5a6e02c716b88b78e16ed",
+    "io/github/foundationgames/automobility/entity/AutomobileEntity.class": "ebeea327b02e480f2690170e24aebf967b2079f19345c3170a78eb193e91d619",
+    "io/github/foundationgames/automobility/mixin/ServerGamePacketListenerImplMixin.class": "cb34a5a2f2d82ab9b7980e8e7abda61bad89f8893ae85a2a552e554ec5a9f5ea"
+  },
+  "native_bytecode_audits": [
+    {
+      "path": "/tmp/phase7-road-native-public-api.javap",
+      "bytes": 696279,
+      "sha256": "716c48a99b8f72dac8200a4791d049209d289ca5ec5805a18a90e1f6ceb5058f"
+    },
+    {
+      "path": "/tmp/phase7-road-native-tick-lifecycle.javap",
+      "bytes": 160840,
+      "sha256": "06f2465654e489ac164b0f75e9811a0ef293e7a6a5cdd278dee549456dde2687"
+    },
+    {
+      "path": "/tmp/phase7-road-native-automobile.javap",
+      "bytes": 340862,
+      "sha256": "e3ac794db7b45ae0db0e972c32dca21191365e00cf098e055b410d3fcca23bdd"
+    },
+    {
+      "path": "/tmp/phase7-road-native-packet-mixin.javap",
+      "bytes": 2367,
+      "sha256": "2e4677b49aa075641e5c8fdaea73f61afe2f0ca88ced6d1caad36877422ea642"
+    },
+    {
+      "path": "/tmp/phase7-road-native-section-values.javap",
+      "bytes": 32776,
+      "sha256": "611d92ca5faa461776d9df596b3c96ce769707392022b23725e200f677790318"
+    },
+    {
+      "path": "/tmp/phase7-timber-post-control-entity-getters.javap",
+      "bytes": 970775,
+      "sha256": "7ee69bd2500ebaf4e1f2d7c6851cb4150db1fdb2a32c5801a8e3b4f1fd0cc9b8"
+    }
+  ],
+  "source_modified_by_reviewer": false,
+  "game_launched_by_reviewer": false,
+  "ref_mutation_by_reviewer": false
+}

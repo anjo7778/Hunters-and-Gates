@@ -1,0 +1,2457 @@
+{
+  "schema": 1,
+  "scope": "Consecutive original logged same-vehicle nativeTicks values; no interpolation between records or causal attribution",
+  "runs": {
+    "fd144": {
+      "original_log_path": "/tmp/phase7-modern-journey-job-144153245098.log",
+      "sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64",
+      "road_observations": [
+        {
+          "line": 2584,
+          "utc": "2026-12-03T09:49:54.2134861Z",
+          "journey": "bus",
+          "world_tick": 2508,
+          "travelled": 0.0,
+          "nativeTicks": 59,
+          "position": "-823.5, 72.0, -480.5",
+          "driverStop": "commanded_stop",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2585,
+          "utc": "2026-12-03T09:49:59.3119982Z",
+          "journey": "bus",
+          "world_tick": 2609,
+          "travelled": 22.151395810826212,
+          "nativeTicks": 160,
+          "position": "-813.2934221853021, 72.0, -464.82193024980546",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2590,
+          "utc": "2026-12-03T09:50:04.5158256Z",
+          "journey": "bus",
+          "world_tick": 2714,
+          "travelled": 41.25421590310663,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2591,
+          "utc": "2026-12-03T09:50:09.5144154Z",
+          "journey": "bus",
+          "world_tick": 2814,
+          "travelled": 41.25421590310663,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2592,
+          "utc": "2026-12-03T09:50:14.5120048Z",
+          "journey": "bus",
+          "world_tick": 2914,
+          "travelled": 41.25421590310663,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2594,
+          "utc": "2026-12-03T09:50:43.9124366Z",
+          "journey": "bus",
+          "world_tick": 3014,
+          "travelled": 49.58877912489019,
+          "nativeTicks": 237,
+          "position": "-809.2443549901278, 72.0, -439.41352146433024",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2595,
+          "utc": "2026-12-03T09:50:48.9129031Z",
+          "journey": "bus",
+          "world_tick": 3114,
+          "travelled": 88.59276282502499,
+          "nativeTicks": 337,
+          "position": "-820.5204973019196, 72.0, -408.5780225507928",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2596,
+          "utc": "2026-12-03T09:50:53.9149231Z",
+          "journey": "bus",
+          "world_tick": 3214,
+          "travelled": 125.82275324314726,
+          "nativeTicks": 437,
+          "position": "-849.5687664046927, 72.0, -396.55374826738114",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2597,
+          "utc": "2026-12-03T09:50:58.9142324Z",
+          "journey": "bus",
+          "world_tick": 3314,
+          "travelled": 170.88202489068453,
+          "nativeTicks": 526,
+          "position": "-849.5166852428462, 72.0, -351.5048993485576",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2699,
+          "utc": "2026-12-03T09:51:23.4121955Z",
+          "journey": "border_taxi",
+          "world_tick": 3804,
+          "travelled": 10.698467610548871,
+          "nativeTicks": 44,
+          "position": "-852.7807967190572, 72.0, -341.8168616634187",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2704,
+          "utc": "2026-12-03T09:51:29.2129870Z",
+          "journey": "border_taxi",
+          "world_tick": 3920,
+          "travelled": 71.60670306527183,
+          "nativeTicks": 160,
+          "position": "-791.880543666226, 72.0, -341.5008229768773",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2705,
+          "utc": "2026-12-03T09:51:34.2122200Z",
+          "journey": "border_taxi",
+          "world_tick": 4021,
+          "travelled": 110.80632072682008,
+          "nativeTicks": 261,
+          "position": "-777.3184196881501, 72.0, -314.9255277873425",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2706,
+          "utc": "2026-12-03T09:51:39.2118824Z",
+          "journey": "border_taxi",
+          "world_tick": 4121,
+          "travelled": 121.8814164715485,
+          "nativeTicks": 282,
+          "position": "-777.5141835910229, 72.0, -303.8525423061909",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2709,
+          "utc": "2026-12-03T09:52:30.5149249Z",
+          "journey": "border_taxi",
+          "world_tick": 4224,
+          "travelled": 133.07301860395452,
+          "nativeTicks": 305,
+          "position": "-776.8799939870917, 72.0, -292.7193530651474",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2710,
+          "utc": "2026-12-03T09:52:35.6119962Z",
+          "journey": "border_taxi",
+          "world_tick": 4325,
+          "travelled": 173.60324888482677,
+          "nativeTicks": 406,
+          "position": "-738.4928975765739, 72.0, -286.4613545140862",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2711,
+          "utc": "2026-12-03T09:52:40.6160188Z",
+          "journey": "border_taxi",
+          "world_tick": 4425,
+          "travelled": 222.08980715058763,
+          "nativeTicks": 496,
+          "position": "-690.0935825173254, 71.0, -286.49974098665757",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2712,
+          "utc": "2026-12-03T09:52:45.6120341Z",
+          "journey": "border_taxi",
+          "world_tick": 4525,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 596,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2713,
+          "utc": "2026-12-03T09:52:50.6139429Z",
+          "journey": "border_taxi",
+          "world_tick": 4625,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 696,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2714,
+          "utc": "2026-12-03T09:52:55.7121116Z",
+          "journey": "border_taxi",
+          "world_tick": 4727,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 798,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2715,
+          "utc": "2026-12-03T09:53:00.7121070Z",
+          "journey": "border_taxi",
+          "world_tick": 4828,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 899,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2716,
+          "utc": "2026-12-03T09:53:05.7150869Z",
+          "journey": "border_taxi",
+          "world_tick": 4928,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 999,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "pedestrian_in_crossing"
+        },
+        {
+          "line": 2717,
+          "utc": "2026-12-03T09:53:10.7119613Z",
+          "journey": "border_taxi",
+          "world_tick": 5028,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 1099,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2718,
+          "utc": "2026-12-03T09:53:15.8119837Z",
+          "journey": "border_taxi",
+          "world_tick": 5129,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 1200,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2719,
+          "utc": "2026-12-03T09:53:20.7120177Z",
+          "journey": "border_taxi",
+          "world_tick": 5229,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 1300,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2720,
+          "utc": "2026-12-03T09:53:25.8139519Z",
+          "journey": "border_taxi",
+          "world_tick": 5330,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 1401,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2722,
+          "utc": "2026-12-03T09:54:09.2129048Z",
+          "journey": "border_taxi",
+          "world_tick": 5430,
+          "travelled": 223.0676466502997,
+          "nativeTicks": 1501,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2724,
+          "utc": "2026-12-03T09:54:13.9132464Z",
+          "journey": "border_taxi",
+          "world_tick": 5537,
+          "travelled": 262.61028088398785,
+          "nativeTicks": 1608,
+          "position": "-649.7518332464218, 70.0, -286.5000285772747",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2725,
+          "utc": "2026-12-03T09:54:19.0123953Z",
+          "journey": "border_taxi",
+          "world_tick": 5638,
+          "travelled": 303.53407879883787,
+          "nativeTicks": 1709,
+          "position": "-609.048411255106, 69.5, -286.5000352603782",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2726,
+          "utc": "2026-12-03T09:54:24.1140149Z",
+          "journey": "border_taxi",
+          "world_tick": 5739,
+          "travelled": 303.53407879883787,
+          "nativeTicks": 1810,
+          "position": "-609.048411255106, 69.5, -286.5000352603782",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2727,
+          "utc": "2026-12-03T09:54:29.0169416Z",
+          "journey": "border_taxi",
+          "world_tick": 5839,
+          "travelled": 303.53407879883787,
+          "nativeTicks": 1910,
+          "position": "-609.048411255106, 69.5, -286.5000352603782",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2728,
+          "utc": "2026-12-03T09:54:34.0120075Z",
+          "journey": "border_taxi",
+          "world_tick": 5939,
+          "travelled": 303.53407879883787,
+          "nativeTicks": 2010,
+          "position": "-609.048411255106, 69.5, -286.5000352603782",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2729,
+          "utc": "2026-12-03T09:54:39.0125661Z",
+          "journey": "border_taxi",
+          "world_tick": 6039,
+          "travelled": 303.53407879883787,
+          "nativeTicks": 2110,
+          "position": "-609.048411255106, 69.5, -286.5000352603782",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2730,
+          "utc": "2026-12-03T09:54:44.0139263Z",
+          "journey": "border_taxi",
+          "world_tick": 6140,
+          "travelled": 344.63942405466884,
+          "nativeTicks": 2211,
+          "position": "-568.0475993876901, 69.0, -286.500032164903",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2731,
+          "utc": "2026-12-03T09:54:49.0129178Z",
+          "journey": "border_taxi",
+          "world_tick": 6240,
+          "travelled": 398.4247692513929,
+          "nativeTicks": 2311,
+          "position": "-514.2622541909661, 69.0, -286.5000307880545",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2732,
+          "utc": "2026-12-03T09:54:54.0128917Z",
+          "journey": "border_taxi",
+          "world_tick": 6340,
+          "travelled": 436.9721504647255,
+          "nativeTicks": 2411,
+          "position": "-506.4602858042556, 69.0, -253.86002268392818",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2733,
+          "utc": "2026-12-03T09:54:59.1119695Z",
+          "journey": "border_taxi",
+          "world_tick": 6441,
+          "travelled": 491.3300505002388,
+          "nativeTicks": 2512,
+          "position": "-506.49954954712825, 69.0, -199.50243572807088",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2735,
+          "utc": "2026-12-03T09:55:04.1189448Z",
+          "journey": "border_taxi",
+          "world_tick": 6542,
+          "travelled": 545.6448347886375,
+          "nativeTicks": 2613,
+          "position": "-506.5000332550375, 69.0, -145.18765144694993",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2736,
+          "utc": "2026-12-03T09:55:09.3139050Z",
+          "journey": "border_taxi",
+          "world_tick": 6644,
+          "travelled": 600.5681008408045,
+          "nativeTicks": 2715,
+          "position": "-506.50003385312084, 68.5, -90.34360181440064",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2737,
+          "utc": "2026-12-03T09:55:14.3128962Z",
+          "journey": "border_taxi",
+          "world_tick": 6744,
+          "travelled": 643.1229633901983,
+          "nativeTicks": 2794,
+          "position": "-506.50003386881673, 68.0, -47.84143947709748",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2738,
+          "utc": "2026-12-03T09:55:19.3121987Z",
+          "journey": "border_taxi",
+          "world_tick": 6844,
+          "travelled": 652.7990363565052,
+          "nativeTicks": 2894,
+          "position": "-506.50003712393465, 68.0, -38.1653665107928",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2739,
+          "utc": "2026-12-03T09:55:24.3119798Z",
+          "journey": "border_taxi",
+          "world_tick": 6946,
+          "travelled": 684.4921988505952,
+          "nativeTicks": 2996,
+          "position": "-493.66699542690293, 68.0, -14.515442671860699",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2740,
+          "utc": "2026-12-03T09:55:29.3120824Z",
+          "journey": "border_taxi",
+          "world_tick": 7046,
+          "travelled": 736.1097423536014,
+          "nativeTicks": 3096,
+          "position": "-442.0608603916735, 68.0, -14.504604440199888",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2742,
+          "utc": "2026-12-03T09:55:34.4139748Z",
+          "journey": "border_taxi",
+          "world_tick": 7147,
+          "travelled": 773.4838534785357,
+          "nativeTicks": 3197,
+          "position": "-412.8204717986715, 68.0, -0.5983886722175271",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2743,
+          "utc": "2026-12-03T09:55:39.4119245Z",
+          "journey": "border_taxi",
+          "world_tick": 7248,
+          "travelled": 820.4652397308125,
+          "nativeTicks": 3298,
+          "position": "-366.1982603596519, 68.0, 1.4908546660040307",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2744,
+          "utc": "2026-12-03T09:55:44.4118850Z",
+          "journey": "border_taxi",
+          "world_tick": 7348,
+          "travelled": 874.2480810479528,
+          "nativeTicks": 3398,
+          "position": "-312.4154212801584, 68.0, 1.5000486650689948",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2745,
+          "utc": "2026-12-03T09:55:49.4143589Z",
+          "journey": "border_taxi",
+          "world_tick": 7448,
+          "travelled": 928.0468077258474,
+          "nativeTicks": 3498,
+          "position": "-258.616694602466, 68.0, 1.4999673638936497",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2746,
+          "utc": "2026-12-03T09:55:54.4138046Z",
+          "journey": "border_taxi",
+          "world_tick": 7548,
+          "travelled": 981.7574199036962,
+          "nativeTicks": 3598,
+          "position": "-204.90608242461718, 68.0, 1.499967895637998",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2748,
+          "utc": "2026-12-03T09:55:59.5118874Z",
+          "journey": "border_taxi",
+          "world_tick": 7649,
+          "travelled": 1036.0269618229277,
+          "nativeTicks": 3699,
+          "position": "-150.63654050538577, 68.0, 1.4999678997187484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2749,
+          "utc": "2026-12-03T09:56:04.5139596Z",
+          "journey": "border_taxi",
+          "world_tick": 7750,
+          "travelled": 1090.3053868011839,
+          "nativeTicks": 3800,
+          "position": "-96.35811552712954, 68.0, 1.499967903167677",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2750,
+          "utc": "2026-12-03T09:56:09.5128823Z",
+          "journey": "border_taxi",
+          "world_tick": 7850,
+          "travelled": 1144.0556527571089,
+          "nativeTicks": 3900,
+          "position": "-42.607849571204554, 68.0, 1.499967865320026",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2751,
+          "utc": "2026-12-03T09:56:14.6138533Z",
+          "journey": "border_taxi",
+          "world_tick": 7951,
+          "travelled": 1198.3548450068838,
+          "nativeTicks": 4001,
+          "position": "11.691342678570333, 68.0, 1.4999678674934744",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2754,
+          "utc": "2026-12-03T09:56:19.6117392Z",
+          "journey": "border_taxi",
+          "world_tick": 8051,
+          "travelled": 1253.4263791798107,
+          "nativeTicks": 4101,
+          "position": "65.46937820007759, 74.0, 1.4999678560413703",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2757,
+          "utc": "2026-12-03T09:56:24.6119309Z",
+          "journey": "border_taxi",
+          "world_tick": 8151,
+          "travelled": 1308.4408906598612,
+          "nativeTicks": 4201,
+          "position": "119.26329907467323, 80.0, 1.4999679083232087",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2758,
+          "utc": "2026-12-03T09:56:29.6126774Z",
+          "journey": "border_taxi",
+          "world_tick": 8251,
+          "travelled": 1362.6524957937095,
+          "nativeTicks": 4301,
+          "position": "172.99510541250663, 75.98000000044703, 1.4999679354017799",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2759,
+          "utc": "2026-12-03T09:56:34.6139817Z",
+          "journey": "border_taxi",
+          "world_tick": 8352,
+          "travelled": 1417.317490455479,
+          "nativeTicks": 4402,
+          "position": "227.26083346893745, 73.0, 1.4999678740441749",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2760,
+          "utc": "2026-12-03T09:56:39.7119597Z",
+          "journey": "border_taxi",
+          "world_tick": 8453,
+          "travelled": 1471.6678398381573,
+          "nativeTicks": 4503,
+          "position": "281.5354445843931, 72.5, 1.4999678772666978",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2762,
+          "utc": "2026-12-03T09:56:44.7118170Z",
+          "journey": "border_taxi",
+          "world_tick": 8553,
+          "travelled": 1523.5614551691108,
+          "nativeTicks": 4603,
+          "position": "333.25324263341446, 72.0, 0.6066091937459407",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2764,
+          "utc": "2026-12-03T09:56:49.7119761Z",
+          "journey": "border_taxi",
+          "world_tick": 8653,
+          "travelled": 1546.469168902288,
+          "nativeTicks": 4703,
+          "position": "354.3919461882206, 72.0, -5.983766547251562",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2765,
+          "utc": "2026-12-03T09:56:54.7120787Z",
+          "journey": "border_taxi",
+          "world_tick": 8753,
+          "travelled": 1546.469168902288,
+          "nativeTicks": 4803,
+          "position": "354.3919461882206, 72.0, -5.983766547251562",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2766,
+          "utc": "2026-12-03T09:56:59.7119284Z",
+          "journey": "border_taxi",
+          "world_tick": 8853,
+          "travelled": 1546.469168902288,
+          "nativeTicks": 4903,
+          "position": "354.3919461882206, 72.0, -5.983766547251562",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2767,
+          "utc": "2026-12-03T09:57:04.7139460Z",
+          "journey": "border_taxi",
+          "world_tick": 8953,
+          "travelled": 1546.469168902288,
+          "nativeTicks": 5003,
+          "position": "354.3919461882206, 72.0, -5.983766547251562",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2768,
+          "utc": "2026-12-03T09:57:09.7135232Z",
+          "journey": "border_taxi",
+          "world_tick": 9053,
+          "travelled": 1548.231900494761,
+          "nativeTicks": 5103,
+          "position": "356.1541667035145, 72.0, -5.942021821564837",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2769,
+          "utc": "2026-12-03T09:57:14.7129024Z",
+          "journey": "border_taxi",
+          "world_tick": 9154,
+          "travelled": 1581.8143561824018,
+          "nativeTicks": 5204,
+          "position": "378.7179980623933, 72.0, -21.585076644537555",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2770,
+          "utc": "2026-12-03T09:57:19.8119715Z",
+          "journey": "border_taxi",
+          "world_tick": 9255,
+          "travelled": 1634.831285494169,
+          "nativeTicks": 5305,
+          "position": "378.4974717120553, 72.0, -74.59885956543951",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2771,
+          "utc": "2026-12-03T09:57:24.8130647Z",
+          "journey": "border_taxi",
+          "world_tick": 9355,
+          "travelled": 1673.3086336760036,
+          "nativeTicks": 5405,
+          "position": "395.9703716358205, 72.0, -98.09259055081674",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        }
+      ],
+      "summary": {
+        "border_taxi": {
+          "record_count": 56,
+          "first_world_tick": 3804,
+          "last_world_tick": 9355,
+          "nativeTicks_first": 44,
+          "nativeTicks_last": 5405,
+          "world_span": 5551,
+          "nativeTicks_span": 5361,
+          "consecutive_equal_counter_groups": [],
+          "observed_equal_counter_world_ticks_sum": 0
+        },
+        "bus": {
+          "record_count": 9,
+          "first_world_tick": 2508,
+          "last_world_tick": 3314,
+          "nativeTicks_first": 59,
+          "nativeTicks_last": 526,
+          "world_span": 806,
+          "nativeTicks_span": 467,
+          "consecutive_equal_counter_groups": [
+            {
+              "samples": 3,
+              "first_line": 2590,
+              "last_line": 2592,
+              "first_utc": "2026-12-03T09:50:04.5158256Z",
+              "last_utc": "2026-12-03T09:50:14.5120048Z",
+              "first_world_tick": 2714,
+              "last_world_tick": 2914,
+              "world_ticks": 200,
+              "wall_ms": 9996.1792,
+              "nativeTicks": 220,
+              "position": "-808.7801602489901, 72.0, -447.73497230995764",
+              "position_unchanged": true,
+              "travelled_first": 41.25421590310663,
+              "travelled_last": 41.25421590310663,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            }
+          ],
+          "observed_equal_counter_world_ticks_sum": 200
+        }
+      }
+    },
+    "0af83": {
+      "original_log_path": "/tmp/phase7-journeys-0af83d5b/normal-job-144255096625-original.log",
+      "sha256": "445208c07b5bbc85603bb0945379ea90e8740511c2b6ec01929ebc89f69d1a07",
+      "road_observations": [
+        {
+          "line": 2598,
+          "utc": "2026-12-03T12:48:20.3790007Z",
+          "journey": "bus",
+          "world_tick": 2507,
+          "travelled": 0.3137136994219561,
+          "nativeTicks": 85,
+          "position": "-823.5680642757039, 72.0, -480.1937590171484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2599,
+          "utc": "2026-12-03T12:48:25.3800079Z",
+          "journey": "bus",
+          "world_tick": 2608,
+          "travelled": 28.792817482747196,
+          "nativeTicks": 186,
+          "position": "-809.018636097418, 72.0, -460.14740846399457",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2604,
+          "utc": "2026-12-03T12:48:30.4789435Z",
+          "journey": "bus",
+          "world_tick": 2710,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2605,
+          "utc": "2026-12-03T12:48:35.4879950Z",
+          "journey": "bus",
+          "world_tick": 2811,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2606,
+          "utc": "2026-12-03T12:48:40.5819265Z",
+          "journey": "bus",
+          "world_tick": 2911,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2607,
+          "utc": "2026-12-03T12:48:45.5819438Z",
+          "journey": "bus",
+          "world_tick": 3013,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2608,
+          "utc": "2026-12-03T12:48:50.6790830Z",
+          "journey": "bus",
+          "world_tick": 3114,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2609,
+          "utc": "2026-12-03T12:48:55.6789846Z",
+          "journey": "bus",
+          "world_tick": 3215,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2610,
+          "utc": "2026-12-03T12:49:00.7789610Z",
+          "journey": "bus",
+          "world_tick": 3316,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2611,
+          "utc": "2026-12-03T12:49:05.8804032Z",
+          "journey": "bus",
+          "world_tick": 3418,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2612,
+          "utc": "2026-12-03T12:49:10.8819796Z",
+          "journey": "bus",
+          "world_tick": 3518,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2613,
+          "utc": "2026-12-03T12:49:15.8798947Z",
+          "journey": "bus",
+          "world_tick": 3618,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2614,
+          "utc": "2026-12-03T12:49:20.8810011Z",
+          "journey": "bus",
+          "world_tick": 3719,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2615,
+          "utc": "2026-12-03T12:49:25.9799218Z",
+          "journey": "bus",
+          "world_tick": 3821,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2616,
+          "utc": "2026-12-03T12:49:31.0830147Z",
+          "journey": "bus",
+          "world_tick": 3922,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2617,
+          "utc": "2026-12-03T12:49:36.1790086Z",
+          "journey": "bus",
+          "world_tick": 4023,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2618,
+          "utc": "2026-12-03T12:49:41.0789595Z",
+          "journey": "bus",
+          "world_tick": 4123,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2619,
+          "utc": "2026-12-03T12:49:46.1789682Z",
+          "journey": "bus",
+          "world_tick": 4225,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2620,
+          "utc": "2026-12-03T12:49:51.2790615Z",
+          "journey": "bus",
+          "world_tick": 4326,
+          "travelled": 41.254336990705085,
+          "nativeTicks": 220,
+          "position": "-808.7801602489901, 72.0, -447.73497230995764",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2621,
+          "utc": "2026-12-03T12:49:56.2819283Z",
+          "journey": "bus",
+          "world_tick": 4426,
+          "travelled": 73.40326133446189,
+          "nativeTicks": 282,
+          "position": "-809.5467240005053, 72.0, -415.60307644411097",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2622,
+          "utc": "2026-12-03T12:50:01.2814066Z",
+          "journey": "bus",
+          "world_tick": 4526,
+          "travelled": 100.30738593454234,
+          "nativeTicks": 363,
+          "position": "-832.2201520637616, 72.0, -409.13655307127055",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2623,
+          "utc": "2026-12-03T12:50:06.2810824Z",
+          "journey": "bus",
+          "world_tick": 4627,
+          "travelled": 100.30738593454234,
+          "nativeTicks": 363,
+          "position": "-832.2201520637616, 72.0, -409.13655307127055",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2624,
+          "utc": "2026-12-03T12:50:11.2799073Z",
+          "journey": "bus",
+          "world_tick": 4727,
+          "travelled": 100.30738593454234,
+          "nativeTicks": 363,
+          "position": "-832.2201520637616, 72.0, -409.13655307127055",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2625,
+          "utc": "2026-12-03T12:50:16.3789659Z",
+          "journey": "bus",
+          "world_tick": 4828,
+          "travelled": 109.03977204976653,
+          "nativeTicks": 380,
+          "position": "-840.9442560094911, 72.0, -409.2519894332726",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2626,
+          "utc": "2026-12-03T12:50:21.3790725Z",
+          "journey": "bus",
+          "world_tick": 4929,
+          "travelled": 146.77952188782723,
+          "nativeTicks": 481,
+          "position": "-849.6069981780298, 72.0, -375.60739680974694",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2627,
+          "utc": "2026-12-03T12:50:26.4799558Z",
+          "journey": "bus",
+          "world_tick": 5031,
+          "travelled": 154.73634365039152,
+          "nativeTicks": 496,
+          "position": "-849.5196285578492, 72.0, -367.65108233400247",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2628,
+          "utc": "2026-12-03T12:50:31.5788190Z",
+          "journey": "bus",
+          "world_tick": 5132,
+          "travelled": 154.73634365039152,
+          "nativeTicks": 496,
+          "position": "-849.5196285578492, 72.0, -367.65108233400247",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2629,
+          "utc": "2026-12-03T12:50:36.5810103Z",
+          "journey": "bus",
+          "world_tick": 5233,
+          "travelled": 154.73634365039152,
+          "nativeTicks": 496,
+          "position": "-849.5196285578492, 72.0, -367.65108233400247",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2630,
+          "utc": "2026-12-03T12:50:41.7789774Z",
+          "journey": "bus",
+          "world_tick": 5335,
+          "travelled": 154.73634365039152,
+          "nativeTicks": 496,
+          "position": "-849.5196285578492, 72.0, -367.65108233400247",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2632,
+          "utc": "2026-12-03T12:50:46.7840722Z",
+          "journey": "bus",
+          "world_tick": 5436,
+          "travelled": 170.8829104323398,
+          "nativeTicks": 526,
+          "position": "-849.5166852428462, 72.0, -351.5048993485576",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2633,
+          "utc": "2026-12-03T12:50:51.7820223Z",
+          "journey": "bus",
+          "world_tick": 5537,
+          "travelled": 170.8829104323398,
+          "nativeTicks": 526,
+          "position": "-849.5166852428462, 72.0, -351.5048993485576",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2634,
+          "utc": "2026-12-03T12:50:56.8789476Z",
+          "journey": "bus",
+          "world_tick": 5638,
+          "travelled": 170.8829104323398,
+          "nativeTicks": 526,
+          "position": "-849.5166852428462, 72.0, -351.5048993485576",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2635,
+          "utc": "2026-12-03T12:51:01.8800184Z",
+          "journey": "bus",
+          "world_tick": 5739,
+          "travelled": 170.8829104323398,
+          "nativeTicks": 526,
+          "position": "-849.5166852428462, 72.0, -351.5048993485576",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2636,
+          "utc": "2026-12-03T12:51:06.9789625Z",
+          "journey": "bus",
+          "world_tick": 5840,
+          "travelled": 170.8829104323398,
+          "nativeTicks": 526,
+          "position": "-849.5166852428462, 72.0, -351.5048993485576",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2738,
+          "utc": "2026-12-03T12:51:39.8820054Z",
+          "journey": "border_taxi",
+          "world_tick": 6444,
+          "travelled": 28.225582240608297,
+          "nativeTicks": 85,
+          "position": "-832.265997178332, 72.0, -341.4476402668438",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2743,
+          "utc": "2026-12-03T12:51:44.9789686Z",
+          "journey": "border_taxi",
+          "world_tick": 6546,
+          "travelled": 44.885237165317996,
+          "nativeTicks": 116,
+          "position": "-815.6064199039672, 72.0, -341.496299547518",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2744,
+          "utc": "2026-12-03T12:51:49.9786905Z",
+          "journey": "border_taxi",
+          "world_tick": 6646,
+          "travelled": 44.885237165317996,
+          "nativeTicks": 116,
+          "position": "-815.6064199039672, 72.0, -341.496299547518",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2745,
+          "utc": "2026-12-03T12:51:54.9814893Z",
+          "journey": "border_taxi",
+          "world_tick": 6747,
+          "travelled": 44.885237165317996,
+          "nativeTicks": 116,
+          "position": "-815.6064199039672, 72.0, -341.496299547518",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2746,
+          "utc": "2026-12-03T12:52:00.0830191Z",
+          "journey": "border_taxi",
+          "world_tick": 6849,
+          "travelled": 44.885237165317996,
+          "nativeTicks": 116,
+          "position": "-815.6064199039672, 72.0, -341.496299547518",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2747,
+          "utc": "2026-12-03T12:52:05.2809423Z",
+          "journey": "border_taxi",
+          "world_tick": 6952,
+          "travelled": 44.885237165317996,
+          "nativeTicks": 116,
+          "position": "-815.6064199039672, 72.0, -341.496299547518",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2748,
+          "utc": "2026-12-03T12:52:10.2816175Z",
+          "journey": "border_taxi",
+          "world_tick": 7052,
+          "travelled": 64.28804838155885,
+          "nativeTicks": 152,
+          "position": "-796.2036107674281, 72.0, -341.50130993657217",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2749,
+          "utc": "2026-12-03T12:52:15.2809797Z",
+          "journey": "border_taxi",
+          "world_tick": 7152,
+          "travelled": 103.19532451394743,
+          "nativeTicks": 252,
+          "position": "-777.1218325092087, 72.0, -319.53275482960635",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2751,
+          "utc": "2026-12-03T12:52:38.0801798Z",
+          "journey": "border_taxi",
+          "world_tick": 7253,
+          "travelled": 118.8818851471079,
+          "nativeTicks": 282,
+          "position": "-777.5141835910229, 72.0, -303.8525423061909",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2752,
+          "utc": "2026-12-03T12:52:43.1799567Z",
+          "journey": "border_taxi",
+          "world_tick": 7355,
+          "travelled": 118.8818851471079,
+          "nativeTicks": 282,
+          "position": "-777.5141835910229, 72.0, -303.8525423061909",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2753,
+          "utc": "2026-12-03T12:52:48.2810228Z",
+          "journey": "border_taxi",
+          "world_tick": 7455,
+          "travelled": 157.03289968677282,
+          "nativeTicks": 380,
+          "position": "-752.0624457151212, 72.0, -286.2675282883583",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2754,
+          "utc": "2026-12-03T12:52:53.2881634Z",
+          "journey": "border_taxi",
+          "world_tick": 7556,
+          "travelled": 173.29119036383727,
+          "nativeTicks": 411,
+          "position": "-735.8056612405295, 72.0, -286.48037720999884",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2755,
+          "utc": "2026-12-03T12:52:58.2792329Z",
+          "journey": "border_taxi",
+          "world_tick": 7656,
+          "travelled": 173.29119036383727,
+          "nativeTicks": 411,
+          "position": "-735.8056612405295, 72.0, -286.48037720999884",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2756,
+          "utc": "2026-12-03T12:53:03.2790043Z",
+          "journey": "border_taxi",
+          "world_tick": 7757,
+          "travelled": 173.29119036383727,
+          "nativeTicks": 411,
+          "position": "-735.8056612405295, 72.0, -286.48037720999884",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2757,
+          "utc": "2026-12-03T12:53:08.2810170Z",
+          "journey": "border_taxi",
+          "world_tick": 7857,
+          "travelled": 205.6168195535468,
+          "nativeTicks": 471,
+          "position": "-703.4800825737441, 72.0, -286.50090350759916",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2760,
+          "utc": "2026-12-03T12:53:13.2789574Z",
+          "journey": "border_taxi",
+          "world_tick": 7957,
+          "travelled": 205.6168195535468,
+          "nativeTicks": 471,
+          "position": "-703.4800825737441, 72.0, -286.50090350759916",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2765,
+          "utc": "2026-12-03T12:53:18.3807450Z",
+          "journey": "border_taxi",
+          "world_tick": 8059,
+          "travelled": 220.07363757673372,
+          "nativeTicks": 507,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2767,
+          "utc": "2026-12-03T12:53:23.5801172Z",
+          "journey": "border_taxi",
+          "world_tick": 8161,
+          "travelled": 220.07363757673372,
+          "nativeTicks": 609,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2768,
+          "utc": "2026-12-03T12:53:28.5791330Z",
+          "journey": "border_taxi",
+          "world_tick": 8262,
+          "travelled": 220.07363757673372,
+          "nativeTicks": 710,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2769,
+          "utc": "2026-12-03T12:53:33.5800691Z",
+          "journey": "border_taxi",
+          "world_tick": 8362,
+          "travelled": 220.07363757673372,
+          "nativeTicks": 810,
+          "position": "-689.1157430179187, 71.0, -286.4997165502144",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2770,
+          "utc": "2026-12-03T12:53:38.6802814Z",
+          "journey": "border_taxi",
+          "world_tick": 8464,
+          "travelled": 224.95906579826996,
+          "nativeTicks": 912,
+          "position": "-684.3887980427396, 70.5, -286.49976679968796",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2772,
+          "utc": "2026-12-03T12:53:43.6789925Z",
+          "journey": "border_taxi",
+          "world_tick": 8564,
+          "travelled": 274.19353222341823,
+          "nativeTicks": 1012,
+          "position": "-635.2157178384784, 70.0, -286.50003378339215",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2773,
+          "utc": "2026-12-03T12:53:48.6831045Z",
+          "journey": "border_taxi",
+          "world_tick": 8664,
+          "travelled": 285.4718384692221,
+          "nativeTicks": 1033,
+          "position": "-623.9374115926746, 70.0, -286.50003332252896",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2774,
+          "utc": "2026-12-03T12:53:53.7792283Z",
+          "journey": "border_taxi",
+          "world_tick": 8766,
+          "travelled": 285.4718384692221,
+          "nativeTicks": 1033,
+          "position": "-623.9374115926746, 70.0, -286.50003332252896",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2775,
+          "utc": "2026-12-03T12:53:58.7789853Z",
+          "journey": "border_taxi",
+          "world_tick": 8866,
+          "travelled": 289.824906105712,
+          "nativeTicks": 1041,
+          "position": "-619.5843439561847, 70.0, -286.5000329938815",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2776,
+          "utc": "2026-12-03T12:54:03.7800799Z",
+          "journey": "border_taxi",
+          "world_tick": 8966,
+          "travelled": 300.58710678045054,
+          "nativeTicks": 1141,
+          "position": "-609.048411255106, 69.5, -286.5000352603782",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2777,
+          "utc": "2026-12-03T12:54:08.7802010Z",
+          "journey": "border_taxi",
+          "world_tick": 9066,
+          "travelled": 305.95451245580216,
+          "nativeTicks": 1241,
+          "position": "-603.6810055797544, 69.5, -286.50003485515026",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2778,
+          "utc": "2026-12-03T12:54:13.8811720Z",
+          "journey": "border_taxi",
+          "world_tick": 9169,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2779,
+          "utc": "2026-12-03T12:54:18.8813910Z",
+          "journey": "border_taxi",
+          "world_tick": 9269,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2780,
+          "utc": "2026-12-03T12:54:23.8821081Z",
+          "journey": "border_taxi",
+          "world_tick": 9369,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2781,
+          "utc": "2026-12-03T12:54:28.9791240Z",
+          "journey": "border_taxi",
+          "world_tick": 9470,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2782,
+          "utc": "2026-12-03T12:54:33.9805897Z",
+          "journey": "border_taxi",
+          "world_tick": 9570,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2783,
+          "utc": "2026-12-03T12:54:39.0791934Z",
+          "journey": "border_taxi",
+          "world_tick": 9672,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2784,
+          "utc": "2026-12-03T12:54:44.1802065Z",
+          "journey": "border_taxi",
+          "world_tick": 9774,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2785,
+          "utc": "2026-12-03T12:54:49.2821152Z",
+          "journey": "border_taxi",
+          "world_tick": 9876,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2786,
+          "utc": "2026-12-03T12:54:54.2789527Z",
+          "journey": "border_taxi",
+          "world_tick": 9976,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2787,
+          "utc": "2026-12-03T12:54:59.2810837Z",
+          "journey": "border_taxi",
+          "world_tick": 10076,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2788,
+          "utc": "2026-12-03T12:55:04.3793370Z",
+          "journey": "border_taxi",
+          "world_tick": 10178,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2789,
+          "utc": "2026-12-03T12:55:09.3821579Z",
+          "journey": "border_taxi",
+          "world_tick": 10279,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2790,
+          "utc": "2026-12-03T12:55:14.3792318Z",
+          "journey": "border_taxi",
+          "world_tick": 10379,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2791,
+          "utc": "2026-12-03T12:55:19.4790679Z",
+          "journey": "border_taxi",
+          "world_tick": 10480,
+          "travelled": 318.0529041249728,
+          "nativeTicks": 1270,
+          "position": "-591.6448834662881, 69.0, -286.5000339464484",
+          "driverStop": "clear",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2792,
+          "utc": "2026-12-03T12:55:24.4801915Z",
+          "journey": "border_taxi",
+          "world_tick": 10580,
+          "travelled": 321.5073797699486,
+          "nativeTicks": 1284,
+          "position": "-588.1904078213139, 69.0, -286.5000363073729",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2793,
+          "utc": "2026-12-03T12:55:29.4789488Z",
+          "journey": "border_taxi",
+          "world_tick": 10681,
+          "travelled": 333.8199907835995,
+          "nativeTicks": 1319,
+          "position": "-575.877796807663, 69.0, -286.50003537779673",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2794,
+          "utc": "2026-12-03T12:55:34.5799559Z",
+          "journey": "border_taxi",
+          "world_tick": 10782,
+          "travelled": 333.8199907835995,
+          "nativeTicks": 1319,
+          "position": "-575.877796807663, 69.0, -286.50003537779673",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2795,
+          "utc": "2026-12-03T12:55:39.5804216Z",
+          "journey": "border_taxi",
+          "world_tick": 10883,
+          "travelled": 333.8199907835995,
+          "nativeTicks": 1319,
+          "position": "-575.877796807663, 69.0, -286.50003537779673",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2796,
+          "utc": "2026-12-03T12:55:44.6811709Z",
+          "journey": "border_taxi",
+          "world_tick": 10985,
+          "travelled": 333.8199907835995,
+          "nativeTicks": 1319,
+          "position": "-575.877796807663, 69.0, -286.50003537779673",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2797,
+          "utc": "2026-12-03T12:55:49.7807786Z",
+          "journey": "border_taxi",
+          "world_tick": 11086,
+          "travelled": 333.8199907835995,
+          "nativeTicks": 1319,
+          "position": "-575.877796807663, 69.0, -286.50003537779673",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2798,
+          "utc": "2026-12-03T12:55:54.7800241Z",
+          "journey": "border_taxi",
+          "world_tick": 11186,
+          "travelled": 333.8199907835995,
+          "nativeTicks": 1319,
+          "position": "-575.877796807663, 69.0, -286.50003537779673",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2799,
+          "utc": "2026-12-03T12:55:59.7800680Z",
+          "journey": "border_taxi",
+          "world_tick": 11286,
+          "travelled": 366.11079934206356,
+          "nativeTicks": 1381,
+          "position": "-543.586988249199, 69.0, -286.5000329399085",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2800,
+          "utc": "2026-12-03T12:56:04.7803079Z",
+          "journey": "border_taxi",
+          "world_tick": 11387,
+          "travelled": 366.11079934206356,
+          "nativeTicks": 1381,
+          "position": "-543.586988249199, 69.0, -286.5000329399085",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2801,
+          "utc": "2026-12-03T12:56:09.8809846Z",
+          "journey": "border_taxi",
+          "world_tick": 11488,
+          "travelled": 366.11079934206356,
+          "nativeTicks": 1381,
+          "position": "-543.586988249199, 69.0, -286.5000329399085",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2802,
+          "utc": "2026-12-03T12:56:14.8829348Z",
+          "journey": "border_taxi",
+          "world_tick": 11588,
+          "travelled": 366.11079934206356,
+          "nativeTicks": 1381,
+          "position": "-543.586988249199, 69.0, -286.5000329399085",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2803,
+          "utc": "2026-12-03T12:56:19.8800040Z",
+          "journey": "border_taxi",
+          "world_tick": 11689,
+          "travelled": 366.11079934206356,
+          "nativeTicks": 1381,
+          "position": "-543.586988249199, 69.0, -286.5000329399085",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2804,
+          "utc": "2026-12-03T12:56:24.9790769Z",
+          "journey": "border_taxi",
+          "world_tick": 11790,
+          "travelled": 405.3147470480978,
+          "nativeTicks": 1470,
+          "position": "-506.25172296825264, 69.0, -282.47982714104063",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2805,
+          "utc": "2026-12-03T12:56:29.9789473Z",
+          "journey": "border_taxi",
+          "world_tick": 11891,
+          "travelled": 452.9251531473284,
+          "nativeTicks": 1571,
+          "position": "-506.51772670291825, 69.0, -234.9474945804526",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2806,
+          "utc": "2026-12-03T12:56:34.9789231Z",
+          "journey": "border_taxi",
+          "world_tick": 11991,
+          "travelled": 480.3577904695631,
+          "nativeTicks": 1622,
+          "position": "-506.4992273313056, 69.0, -207.51486773959977",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2809,
+          "utc": "2026-12-03T12:56:40.0789677Z",
+          "journey": "border_taxi",
+          "world_tick": 12091,
+          "travelled": 495.9579434985029,
+          "nativeTicks": 1651,
+          "position": "-506.49984352130053, 69.0, -191.91471472325807",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2812,
+          "utc": "2026-12-03T12:56:44.9799823Z",
+          "journey": "border_taxi",
+          "world_tick": 12191,
+          "travelled": 528.2789880627448,
+          "nativeTicks": 1711,
+          "position": "-506.50003281684815, 69.0, -159.59367016056518",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2813,
+          "utc": "2026-12-03T12:56:50.1815507Z",
+          "journey": "border_taxi",
+          "world_tick": 12293,
+          "travelled": 546.5490283960158,
+          "nativeTicks": 1745,
+          "position": "-506.5000336658511, 69.0, -141.3236298272942",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2815,
+          "utc": "2026-12-03T12:56:55.0790626Z",
+          "journey": "border_taxi",
+          "world_tick": 12393,
+          "travelled": 576.1130949848945,
+          "nativeTicks": 1800,
+          "position": "-506.50003082762913, 69.0, -111.75956323841558",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2816,
+          "utc": "2026-12-03T12:57:00.1789162Z",
+          "journey": "border_taxi",
+          "world_tick": 12493,
+          "travelled": 623.9978613795571,
+          "nativeTicks": 1889,
+          "position": "-506.5000294954954, 68.5, -63.8825471709107",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2817,
+          "utc": "2026-12-03T12:57:05.0829886Z",
+          "journey": "border_taxi",
+          "world_tick": 12593,
+          "travelled": 623.9978613795571,
+          "nativeTicks": 1889,
+          "position": "-506.5000294954954, 68.5, -63.8825471709107",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2818,
+          "utc": "2026-12-03T12:57:10.1820987Z",
+          "journey": "border_taxi",
+          "world_tick": 12694,
+          "travelled": 649.6503889907557,
+          "nativeTicks": 1966,
+          "position": "-506.50003220048603, 68.0, -38.26947658235377",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2819,
+          "utc": "2026-12-03T12:57:15.1802235Z",
+          "journey": "border_taxi",
+          "world_tick": 12794,
+          "travelled": 649.6503889907557,
+          "nativeTicks": 2066,
+          "position": "-506.50003220048603, 68.0, -38.26947658235377",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2820,
+          "utc": "2026-12-03T12:57:20.1812966Z",
+          "journey": "border_taxi",
+          "world_tick": 12895,
+          "travelled": 666.5254618772798,
+          "nativeTicks": 2167,
+          "position": "-506.00964335086724, 68.0, -21.431657372378027",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2821,
+          "utc": "2026-12-03T12:57:25.2789989Z",
+          "journey": "border_taxi",
+          "world_tick": 12996,
+          "travelled": 706.2825670589027,
+          "nativeTicks": 2268,
+          "position": "-468.843679111315, 68.0, -14.445572822596258",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2823,
+          "utc": "2026-12-03T12:57:30.2815945Z",
+          "journey": "border_taxi",
+          "world_tick": 13097,
+          "travelled": 755.9251391445022,
+          "nativeTicks": 2369,
+          "position": "-419.6206054488259, 68.0, -12.866734487973368",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2824,
+          "utc": "2026-12-03T12:57:35.3789912Z",
+          "journey": "border_taxi",
+          "world_tick": 13199,
+          "travelled": 791.591879963345,
+          "nativeTicks": 2471,
+          "position": "-391.9794646412952, 68.0, 1.7534957822576698",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2825,
+          "utc": "2026-12-03T12:57:40.3799087Z",
+          "journey": "border_taxi",
+          "world_tick": 13299,
+          "travelled": 845.0135344848906,
+          "nativeTicks": 2571,
+          "position": "-338.55975752907335, 68.0, 1.499935055800931",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2826,
+          "utc": "2026-12-03T12:57:45.3810618Z",
+          "journey": "border_taxi",
+          "world_tick": 13399,
+          "travelled": 898.8410750016423,
+          "nativeTicks": 2671,
+          "position": "-284.73221702492765, 68.0, 1.4999691427189226",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2827,
+          "utc": "2026-12-03T12:57:50.3809456Z",
+          "journey": "border_taxi",
+          "world_tick": 13499,
+          "travelled": 952.6585009083004,
+          "nativeTicks": 2771,
+          "position": "-230.91479111827016, 68.0, 1.499965401851637",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2829,
+          "utc": "2026-12-03T12:57:55.3800479Z",
+          "journey": "border_taxi",
+          "world_tick": 13599,
+          "travelled": 1006.4138122781964,
+          "nativeTicks": 2871,
+          "position": "-177.15947974837422, 68.0, 1.4999653642335802",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2830,
+          "utc": "2026-12-03T12:58:00.3789825Z",
+          "journey": "border_taxi",
+          "world_tick": 13700,
+          "travelled": 1060.7274603828641,
+          "nativeTicks": 2972,
+          "position": "-122.84583164370656, 68.0, 1.499965367227884",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2831,
+          "utc": "2026-12-03T12:58:05.4791624Z",
+          "journey": "border_taxi",
+          "world_tick": 13800,
+          "travelled": 1114.5105413183423,
+          "nativeTicks": 3072,
+          "position": "-69.06275070822835, 68.0, 1.4999653319624435",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2832,
+          "utc": "2026-12-03T12:58:10.4790603Z",
+          "journey": "border_taxi",
+          "world_tick": 13900,
+          "travelled": 1168.309507606909,
+          "nativeTicks": 3172,
+          "position": "-15.263784419661762, 68.0, 1.4999653607819678",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2833,
+          "utc": "2026-12-03T12:58:15.4791451Z",
+          "journey": "border_taxi",
+          "world_tick": 14001,
+          "travelled": 1223.2471988775048,
+          "nativeTicks": 3273,
+          "position": "39.08251516901845, 71.0, 1.4999653163600615",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2835,
+          "utc": "2026-12-03T12:58:20.4806289Z",
+          "journey": "border_taxi",
+          "world_tick": 14101,
+          "travelled": 1278.3267666993258,
+          "nativeTicks": 3373,
+          "position": "92.90925102316731, 77.0, 1.4999653689956032",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2836,
+          "utc": "2026-12-03T12:58:25.5790760Z",
+          "journey": "border_taxi",
+          "world_tick": 14202,
+          "travelled": 1333.4660345755688,
+          "nativeTicks": 3474,
+          "position": "147.2763178833663, 78.90000000223517, 1.4999653866198142",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2837,
+          "utc": "2026-12-03T12:58:30.5820601Z",
+          "journey": "border_taxi",
+          "world_tick": 14303,
+          "travelled": 1388.5606542016938,
+          "nativeTicks": 3575,
+          "position": "201.57426791273946, 73.0, 1.4999653917002775",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2838,
+          "utc": "2026-12-03T12:58:35.5791157Z",
+          "journey": "border_taxi",
+          "world_tick": 14404,
+          "travelled": 1442.8674872900917,
+          "nativeTicks": 3676,
+          "position": "255.88110100113744, 73.0, 1.4999653965065423",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2839,
+          "utc": "2026-12-03T12:58:40.6792543Z",
+          "journey": "border_taxi",
+          "world_tick": 14504,
+          "travelled": 1496.7938348314794,
+          "nativeTicks": 3776,
+          "position": "309.6553749927222, 72.0, 1.499965360041654",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2841,
+          "utc": "2026-12-03T12:58:45.7838391Z",
+          "journey": "border_taxi",
+          "world_tick": 14607,
+          "travelled": 1538.5748479354545,
+          "nativeTicks": 3879,
+          "position": "349.54628495606124, 72.0, -5.985694008835645",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2842,
+          "utc": "2026-12-03T12:58:50.8792753Z",
+          "journey": "border_taxi",
+          "world_tick": 14708,
+          "travelled": 1543.1420871479136,
+          "nativeTicks": 3980,
+          "position": "354.11335662558326, 72.0, -6.001257471856962",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2844,
+          "utc": "2026-12-03T12:58:55.7788512Z",
+          "journey": "border_taxi",
+          "world_tick": 14808,
+          "travelled": 1543.1420871479136,
+          "nativeTicks": 4080,
+          "position": "354.11335662558326, 72.0, -6.001257471856962",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2845,
+          "utc": "2026-12-03T12:59:00.7788630Z",
+          "journey": "border_taxi",
+          "world_tick": 14908,
+          "travelled": 1543.1420871479136,
+          "nativeTicks": 4180,
+          "position": "354.11335662558326, 72.0, -6.001257471856962",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2846,
+          "utc": "2026-12-03T12:59:05.8789728Z",
+          "journey": "border_taxi",
+          "world_tick": 15008,
+          "travelled": 1543.1420871479136,
+          "nativeTicks": 4280,
+          "position": "354.11335662558326, 72.0, -6.001257471856962",
+          "driverStop": "commanded_stop",
+          "signalReason": "red_phase"
+        },
+        {
+          "line": 2847,
+          "utc": "2026-12-03T12:59:10.7810012Z",
+          "journey": "border_taxi",
+          "world_tick": 15108,
+          "travelled": 1562.907466754511,
+          "nativeTicks": 4380,
+          "position": "373.5617974730296, 72.0, -7.120984590373363",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2848,
+          "utc": "2026-12-03T12:59:15.8786513Z",
+          "journey": "border_taxi",
+          "world_tick": 15209,
+          "travelled": 1606.7434518568682,
+          "nativeTicks": 4481,
+          "position": "378.5086251762199, 72.0, -49.53223089401254",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2849,
+          "utc": "2026-12-03T12:59:20.9870722Z",
+          "journey": "border_taxi",
+          "world_tick": 15310,
+          "travelled": 1655.069397311919,
+          "nativeTicks": 4582,
+          "position": "380.89874965848475, 72.0, -97.06310044660677",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        },
+        {
+          "line": 2850,
+          "utc": "2026-12-03T12:59:26.0806789Z",
+          "journey": "border_taxi",
+          "world_tick": 15412,
+          "travelled": 1695.908350835911,
+          "nativeTicks": 4684,
+          "position": "421.07393244958035, 72.0, -99.33835788044324",
+          "driverStop": "clear",
+          "signalReason": "clear"
+        }
+      ],
+      "summary": {
+        "border_taxi": {
+          "record_count": 90,
+          "first_world_tick": 6444,
+          "last_world_tick": 15412,
+          "nativeTicks_first": 85,
+          "nativeTicks_last": 4684,
+          "world_span": 8968,
+          "nativeTicks_span": 4599,
+          "consecutive_equal_counter_groups": [
+            {
+              "samples": 14,
+              "first_line": 2778,
+              "last_line": 2791,
+              "first_utc": "2026-12-03T12:54:13.8811720Z",
+              "last_utc": "2026-12-03T12:55:19.4790679Z",
+              "first_world_tick": 9169,
+              "last_world_tick": 10480,
+              "world_ticks": 1311,
+              "wall_ms": 65597.8959,
+              "nativeTicks": 1270,
+              "position": "-591.6448834662881, 69.0, -286.5000339464484",
+              "position_unchanged": true,
+              "travelled_first": 318.0529041249728,
+              "travelled_last": 318.0529041249728,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear",
+                "red_phase"
+              ]
+            },
+            {
+              "samples": 6,
+              "first_line": 2793,
+              "last_line": 2798,
+              "first_utc": "2026-12-03T12:55:29.4789488Z",
+              "last_utc": "2026-12-03T12:55:54.7800241Z",
+              "first_world_tick": 10681,
+              "last_world_tick": 11186,
+              "world_ticks": 505,
+              "wall_ms": 25301.0753,
+              "nativeTicks": 1319,
+              "position": "-575.877796807663, 69.0, -286.50003537779673",
+              "position_unchanged": true,
+              "travelled_first": 333.8199907835995,
+              "travelled_last": 333.8199907835995,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 5,
+              "first_line": 2743,
+              "last_line": 2747,
+              "first_utc": "2026-12-03T12:51:44.9789686Z",
+              "last_utc": "2026-12-03T12:52:05.2809423Z",
+              "first_world_tick": 6546,
+              "last_world_tick": 6952,
+              "world_ticks": 406,
+              "wall_ms": 20301.9737,
+              "nativeTicks": 116,
+              "position": "-815.6064199039672, 72.0, -341.496299547518",
+              "position_unchanged": true,
+              "travelled_first": 44.885237165317996,
+              "travelled_last": 44.885237165317996,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 5,
+              "first_line": 2799,
+              "last_line": 2803,
+              "first_utc": "2026-12-03T12:55:59.7800680Z",
+              "last_utc": "2026-12-03T12:56:19.8800040Z",
+              "first_world_tick": 11286,
+              "last_world_tick": 11689,
+              "world_ticks": 403,
+              "wall_ms": 20099.936,
+              "nativeTicks": 1381,
+              "position": "-543.586988249199, 69.0, -286.5000329399085",
+              "position_unchanged": true,
+              "travelled_first": 366.11079934206356,
+              "travelled_last": 366.11079934206356,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 3,
+              "first_line": 2754,
+              "last_line": 2756,
+              "first_utc": "2026-12-03T12:52:53.2881634Z",
+              "last_utc": "2026-12-03T12:53:03.2790043Z",
+              "first_world_tick": 7556,
+              "last_world_tick": 7757,
+              "world_ticks": 201,
+              "wall_ms": 9990.8409,
+              "nativeTicks": 411,
+              "position": "-735.8056612405295, 72.0, -286.48037720999884",
+              "position_unchanged": true,
+              "travelled_first": 173.29119036383727,
+              "travelled_last": 173.29119036383727,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 2,
+              "first_line": 2751,
+              "last_line": 2752,
+              "first_utc": "2026-12-03T12:52:38.0801798Z",
+              "last_utc": "2026-12-03T12:52:43.1799567Z",
+              "first_world_tick": 7253,
+              "last_world_tick": 7355,
+              "world_ticks": 102,
+              "wall_ms": 5099.7769,
+              "nativeTicks": 282,
+              "position": "-777.5141835910229, 72.0, -303.8525423061909",
+              "position_unchanged": true,
+              "travelled_first": 118.8818851471079,
+              "travelled_last": 118.8818851471079,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 2,
+              "first_line": 2773,
+              "last_line": 2774,
+              "first_utc": "2026-12-03T12:53:48.6831045Z",
+              "last_utc": "2026-12-03T12:53:53.7792283Z",
+              "first_world_tick": 8664,
+              "last_world_tick": 8766,
+              "world_ticks": 102,
+              "wall_ms": 5096.1238,
+              "nativeTicks": 1033,
+              "position": "-623.9374115926746, 70.0, -286.50003332252896",
+              "position_unchanged": true,
+              "travelled_first": 285.4718384692221,
+              "travelled_last": 285.4718384692221,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 2,
+              "first_line": 2757,
+              "last_line": 2760,
+              "first_utc": "2026-12-03T12:53:08.2810170Z",
+              "last_utc": "2026-12-03T12:53:13.2789574Z",
+              "first_world_tick": 7857,
+              "last_world_tick": 7957,
+              "world_ticks": 100,
+              "wall_ms": 4997.9404,
+              "nativeTicks": 471,
+              "position": "-703.4800825737441, 72.0, -286.50090350759916",
+              "position_unchanged": true,
+              "travelled_first": 205.6168195535468,
+              "travelled_last": 205.6168195535468,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 2,
+              "first_line": 2816,
+              "last_line": 2817,
+              "first_utc": "2026-12-03T12:57:00.1789162Z",
+              "last_utc": "2026-12-03T12:57:05.0829886Z",
+              "first_world_tick": 12493,
+              "last_world_tick": 12593,
+              "world_ticks": 100,
+              "wall_ms": 4904.0724,
+              "nativeTicks": 1889,
+              "position": "-506.5000294954954, 68.5, -63.8825471709107",
+              "position_unchanged": true,
+              "travelled_first": 623.9978613795571,
+              "travelled_last": 623.9978613795571,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            }
+          ],
+          "observed_equal_counter_world_ticks_sum": 3230
+        },
+        "bus": {
+          "record_count": 34,
+          "first_world_tick": 2507,
+          "last_world_tick": 5840,
+          "nativeTicks_first": 85,
+          "nativeTicks_last": 526,
+          "world_span": 3333,
+          "nativeTicks_span": 441,
+          "consecutive_equal_counter_groups": [
+            {
+              "samples": 17,
+              "first_line": 2604,
+              "last_line": 2620,
+              "first_utc": "2026-12-03T12:48:30.4789435Z",
+              "last_utc": "2026-12-03T12:49:51.2790615Z",
+              "first_world_tick": 2710,
+              "last_world_tick": 4326,
+              "world_ticks": 1616,
+              "wall_ms": 80800.118,
+              "nativeTicks": 220,
+              "position": "-808.7801602489901, 72.0, -447.73497230995764",
+              "position_unchanged": true,
+              "travelled_first": 41.254336990705085,
+              "travelled_last": 41.254336990705085,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 5,
+              "first_line": 2632,
+              "last_line": 2636,
+              "first_utc": "2026-12-03T12:50:46.7840722Z",
+              "last_utc": "2026-12-03T12:51:06.9789625Z",
+              "first_world_tick": 5436,
+              "last_world_tick": 5840,
+              "world_ticks": 404,
+              "wall_ms": 20194.8903,
+              "nativeTicks": 526,
+              "position": "-849.5166852428462, 72.0, -351.5048993485576",
+              "position_unchanged": true,
+              "travelled_first": 170.8829104323398,
+              "travelled_last": 170.8829104323398,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 4,
+              "first_line": 2627,
+              "last_line": 2630,
+              "first_utc": "2026-12-03T12:50:26.4799558Z",
+              "last_utc": "2026-12-03T12:50:41.7789774Z",
+              "first_world_tick": 5031,
+              "last_world_tick": 5335,
+              "world_ticks": 304,
+              "wall_ms": 15299.0216,
+              "nativeTicks": 496,
+              "position": "-849.5196285578492, 72.0, -367.65108233400247",
+              "position_unchanged": true,
+              "travelled_first": 154.73634365039152,
+              "travelled_last": 154.73634365039152,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            },
+            {
+              "samples": 3,
+              "first_line": 2622,
+              "last_line": 2624,
+              "first_utc": "2026-12-03T12:50:01.2814066Z",
+              "last_utc": "2026-12-03T12:50:11.2799073Z",
+              "first_world_tick": 4526,
+              "last_world_tick": 4727,
+              "world_ticks": 201,
+              "wall_ms": 9998.5007,
+              "nativeTicks": 363,
+              "position": "-832.2201520637616, 72.0, -409.13655307127055",
+              "position_unchanged": true,
+              "travelled_first": 100.30738593454234,
+              "travelled_last": 100.30738593454234,
+              "driverStops": [
+                "clear"
+              ],
+              "signalReasons": [
+                "clear"
+              ]
+            }
+          ],
+          "observed_equal_counter_world_ticks_sum": 2525
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "prepared_and_syntax_reviewed_not_run_on_future_job",
+  "parser": {
+    "path": "/tmp/phase7-road-passenger-audit-0af/parse_road_ticking.py",
+    "sha256": "9a813ec4a4522efda32dcf2231f08e367bfffea8a9837adbf9a6b679f5052e59",
+    "lines": 366
+  },
+  "scope": "Analysis-only scratch utility; no production, fixture, workflow, native runtime or refs modified",
+  "limits": {
+    "input_bytes": 134217728,
+    "line_bytes": 1048576,
+    "each_marker_rows": 4096,
+    "behavior_at_limit": "Fail explicitly, preserve partial outputs, never claim all input parsed"
+  },
+  "preservation": [
+    "Read original log only; capture SHA256 and metadata before/after",
+    "Every matching original line retained with line number, byte offset, UTC, original JSON/map, line bytes and SHA256",
+    "Malformed observations retained and flagged; invalid UTF8 raw bytes retained as base64 only in output file",
+    "Every decoded row and derived state retained, with no sampling or silent truncation",
+    "Separate body-counter and position plateau groups require same original object-reference checks and increasing world time"
+  ],
+  "future_distinction": {
+    "generation_full_key": "minecraft:full",
+    "accessible_promotion_key": "full_future",
+    "holder_scope": "Visible cached holders; native dependency builder uses updating holders; no identity correspondence assumed"
+  },
+  "no_claims": [
+    "No client packet cadence/camera/client-own-chunk inference",
+    "No CPU, deadlock or production-cause attribution",
+    "No gameplay or canonical acceptance from parser success"
+  ],
+  "planned_command": [
+    "python",
+    "/tmp/phase7-road-passenger-audit-0af/parse_road_ticking.py",
+    "--log",
+    "/tmp/phase7-road-ticking-hosted-47119723152/job-original.log",
+    "--out",
+    "/tmp/phase7-road-ticking-hosted-47119723152/parsed-road-ticking",
+    "--expected-source",
+    "b0ada4506523ddc34c010594822a7609f20cd4ff",
+    "--run-id",
+    "47119723152",
+    "--job-id",
+    "144300191270"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "base_commit": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "base_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "paths": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": {
+      "after_sha256": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+      "bytes": 11780,
+      "before_sha256": null
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "after_sha256": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10",
+      "bytes": 52676,
+      "before_sha256": "bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf",
+      "all_original_lines_preserved_in_order": true
+    }
+  },
+  "patch_sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+  "patch_numstat": "160\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java\n5\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java\n",
+  "compile_log_sha256": "c110862be649f87bc3ef621479d1ec14c89773338c7cc576e29353e424aaba79",
+  "new_game_runs": 0,
+  "source_scope": "Only clientTest observation; original normal45-minute fixture,240-second ordinary steps,48-minute process,60-minute job unchanged",
+  "bounds": {
+    "server_observation_world_tick_interval": 100,
+    "existing_visible_holders": 25,
+    "generation_states_per_holder": 16,
+    "direct_passengers": 8,
+    "parent_chain": 4
+  },
+  "frozen_commit": "9bfda3f7bd5cfe1824ef7e5d8cdf798b3e0fc35f",
+  "frozen_tree": "ec691630bdee22ac57e00fc2faaa4c18891d84ec",
+  "compiled_observer_at_frozen_hash": true
+}

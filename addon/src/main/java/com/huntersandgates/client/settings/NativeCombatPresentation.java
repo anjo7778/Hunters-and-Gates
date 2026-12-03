@@ -1,6 +1,11 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.NativeHunterAccess;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -11,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
  * Restyles only the draw sites of SLR 1.3.3's existing HUD, keeping the
  * native render event, visibility, placement, slots, cooldowns and actions.
  */
+@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT)
 public final class NativeCombatPresentation {
     private NativeCombatPresentation(){}
     private static final String NATIVE="sololeveling";
@@ -19,6 +25,12 @@ public final class NativeCombatPresentation {
     private static int skillFrames,vitalBars,screenInits;
     private static int lastPage;
     private static Font lastHudFont;
+    private static float lastHealth,lastMaximumHealth,lastMana,lastMaximumMana;
+    /** Same-frame observations only; no historical or synthetic HUD success. */
+    @SubscribeEvent public static void frameStart(RenderFrameEvent.Pre event){
+        skillFrames=vitalBars=lastPage=0;lastHudFont=null;
+        lastHealth=lastMaximumHealth=lastMana=lastMaximumMana=Float.NaN;
+    }
     public static Font scopedFont(Minecraft mc){
         // Do not replace mc.font. Missing custom font -> original native font.
         return CivicTypography.loaded("inter")?CivicTypography.body():mc.font;
@@ -64,6 +76,8 @@ public final class NativeCombatPresentation {
         int textY=y+Math.max(0,(h-font.lineHeight)/2);
         g.fill(x+2,textY,x+Math.min(w-1,font.width(fitted)+6),Math.min(y+h,textY+font.lineHeight),0xd0101e2e);
         g.drawString(font,fitted,x+3,textY,CivicStyle.TEXT,false);
+        if("HP".equals(label)){lastHealth=value;lastMaximumHealth=max;}
+        if("MP".equals(label)){lastMana=value;lastMaximumMana=max;}
         vitalBars++;
     }
     /**
@@ -76,6 +90,7 @@ public final class NativeCombatPresentation {
         if(!NATIVE.equals(texture.getNamespace())||u!=0||v!=0||w!=tw||h!=th
                 ||!NativeCombatLayout.skillStrip(g.guiWidth(),g.guiHeight()))return false;
         if(BACKGROUND.equals(texture.getPath())&&w==162&&h==22){
+            g.flush();
             CivicTheme.surface(g,x,y,w,h,CivicStyle.PANEL,CivicStyle.EDGE);
             for(int i=1;i<8;i++)g.fill(x+i*20,y+1,x+i*20+1,y+h-1,CivicStyle.EDGE);
             var mc=Minecraft.getInstance();
@@ -91,14 +106,14 @@ public final class NativeCombatPresentation {
                 }
                 skillFrames++;
             }
-            return true;
+            g.flush();return true;
         }
         if(FRAME.equals(texture.getPath())&&w==22&&h==22){
             // Transparent center: retain the original icon and cooldown overlay.
-            int c=CivicStyle.ACCENT;
+            g.flush();int c=CivicStyle.ACCENT;
             g.fill(x,y,x+w,y+1,c);g.fill(x,y+h-1,x+w,y+h,c);
             g.fill(x,y+1,x+1,y+h-1,c);g.fill(x+w-1,y+1,x+w,y+h-1,c);
-            return true;
+            g.flush();return true;
         }
         return false;
     }
@@ -113,4 +128,8 @@ public final class NativeCombatPresentation {
     public static int vitalBars(){return vitalBars;}
     public static int screenInits(){return screenInits;}
     public static int lastPage(){return lastPage;}
+    public static float health(){return lastHealth;}
+    public static float maxHealth(){return lastMaximumHealth;}
+    public static float mana(){return lastMana;}
+    public static float maxMana(){return lastMaximumMana;}
 }

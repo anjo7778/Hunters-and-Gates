@@ -205,7 +205,8 @@ public final class LifeState {
             var c=next.certificates().isEmpty()?null:next.certificates().getLast();
             valid=c!=null&&expected.exam(c.country(),c.awarded(),c.verifiedClears()).equals(next);
         }
-        if(!valid)return false;
+        if(!valid||next.enrollment()!=null&&!academies.containsKey(next.enrollment().country())
+                ||next.certificates().stream().anyMatch(c->!academies.containsKey(c.country())))return false;
         playerAcademies.put(player,next);changes++;return true;
     }
     public int untrackedPopulation() { return untrackedPopulation; }

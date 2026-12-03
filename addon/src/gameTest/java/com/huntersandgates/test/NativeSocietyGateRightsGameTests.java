@@ -239,6 +239,80 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void licensedPorterCollectsOnlyItsOwnExistingNativeStockOncePerDay(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            var guild=f.guilds.createGuild("Porter duty fixture "+UUID.randomUUID().toString().substring(0,8),
+                    UUID.randomUUID(),"Autonomous fixture master");
+            helper.assertTrue(guild!=null,"Actual native NPC guild exists");
+            f.createdGuilds.add(guild);guild.level=10;
+            var nativeGuild=new SocietyGuildProfile(guild.id,"hg_porter_duty_"+guild.id,GuildStrategy.ECONOMIC,1_000_000,90);
+            nativeGuild.targetRosterSize=50;f.data.putProfile(nativeGuild);f.countries.registerGuild(guild.id,0);
+            f.data.getOrCreateGuildEconomyAccount(guild.id).treasury=1_000_000;
+            Entity gate=f.gate(),unclaimed=f.gate();
+            helper.assertTrue(GateOperationsManager.claimForNpc(f.server,guild,nativeGuild,gate)
+                    &&GateOperationsManager.isOwnedBy(gate,guild),"Native guild owns the original Gate");
+            var op=f.operation(gate);int rank=op.gateRank;
+            // Seed the already-extracted native counter, not a synthetic extraction or simulated reward.
+            op.stored=9;op.sessionCrystals=9;int reserve=op.reserve;
+            var porter=new SocietyHunterProfile(UUID.randomUUID(),null,"Native licensed porter","E","Fighter");
+            porter.joinGuild(guild.id,0);
+            guild.hunters.add(new net.solocraft.guild.GuildHunter(porter.hunterId,porter.name,porter.rank,porter.hunterClass));
+            f.data.putHunterProfile(porter);
+            var life=SocietyServices.state(f.server).life();
+            life.enroll(porter.hunterId,com.huntersandgates.society.life.LifeState.Career.PORTER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(porter.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(porter.hunterId,false,porter.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body=(net.solocraft.entity.HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                helper.assertTrue(body!=null,"Native Hunter factory exists");
+                int before=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank);
+                long treasury=GuildTreasuryManager.balance(guild,f.data);
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,porter.hunterId,f.cycle());
+                helper.assertTrue(op.stored==9&&life.person(porter.hunterId).workDays()==0,
+                        "An absent body cannot collect stock or earn work credit");
+                body.setPos(gate.getX()+1.75,gate.getY(),gate.getZ()+1);
+                body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(porter,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Actual licensed porter is materialized");
+                porter.presenceEntityId=body.getUUID();
+                helper.assertTrue(body.distanceToSqr(unclaimed)<body.distanceToSqr(gate)
+                        &&body.hasLineOfSight(gate),"A nearer unrelated Gate does not hide the visible owned Gate");
+                f.state.gateRights().configure(f.key(gate),0,Restriction.GOVERNMENT,f.cycle());
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,porter.hunterId,f.cycle());
+                helper.assertTrue(op.stored==9&&life.person(porter.hunterId).workDays()==0,
+                        "A restricted Gate cannot be worked by the autonomous porter");
+                f.state.gateRights().makePublic(f.key(gate));
+                helper.assertTrue(com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank)==before
+                        &&com.huntersandgates.immersion.NativeMiningWork.eligiblePorter(f.server,guild,body,0),
+                        "The public licensed native body has current work authority");
+                // Empty fixture city state intentionally has no commissioned freight route.
+                // The real duty owner must fall back to the original guild storage.
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,porter.hunterId,f.cycle());
+                int delivered=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank)-before;
+                helper.assertTrue(delivered==9&&op.stored==0&&op.reserve==reserve
+                        &&life.person(porter.hunterId).workDays()==1
+                        &&GuildTreasuryManager.balance(guild,f.data)==treasury,
+                        "Actual local duty transfers exactly the original stock and records one work day without a freight charge");
+                op.stored=4;
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,porter.hunterId,f.cycle());
+                helper.assertTrue(op.stored==4&&life.person(porter.hunterId).workDays()==1
+                        &&com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank)==before+9,
+                        "Same-day duty replay cannot collect another batch or award another work receipt");
+                f.cycle(f.cycle()+1);f.state.conceal(porter.hunterId,true);
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,porter.hunterId,f.cycle());
+                helper.assertTrue(op.stored==4&&life.person(porter.hunterId).workDays()==1
+                        &&f.data.getGateMiningOperation(unclaimed.getUUID())==null,
+                        "Concealed worker cannot collect next day and unrelated Gate stays unclaimed");
+            } finally {
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(porter);
+                guild.hunters.removeIf(h->porter.hunterId.equals(h.id));
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void recoveredGuildMaterialEscrowListsAndSettlesExactlyOnce(GameTestHelper helper) throws Exception {
         withReadyFixture(helper,f->{
             var guild=f.guilds.createGuild("Material sale fixture "+UUID.randomUUID().toString().substring(0,8),

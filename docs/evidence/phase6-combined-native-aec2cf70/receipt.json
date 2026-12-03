@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "derived_original_combined_native_failure_review",
+  "source_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "source_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+  "canonical_parent": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "canonical_parent_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+  "run_id": 47191698485,
+  "job_id": 144558654587,
+  "artifact_id": 15767579477,
+  "artifact_zip_bytes": 23945,
+  "artifact_zip_sha256": "22d4b891bc1a6f1c2bb06f5f2fc4f413be608f3ebcf7b1a6e5e2bde86dc0b041",
+  "status": "FAIL_ONE_NATIVE_LANDMARK_CASE",
+  "full_native": {
+    "cases": 846,
+    "passed": 845,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_case_keys": 0,
+    "failed_case": {
+      "classname": "huntersgates:empty",
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "time": "0.391"
+    },
+    "failure_message": "(4383667, -60, -5794002) Native landmark must eventually finish, rather than being deferred forever",
+    "selected_cases_passed": [
+      "sanctuarydimensiondefinitionplotidentityandreturncheckpointarebounded",
+      "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+      "nativetankerusespaidwornmacethroughnativemelee"
+    ]
+  },
+  "remaining_job_steps": {
+    "city_only_isolation": "skipped_due_to_full_native_failure",
+    "without_society": "skipped_due_to_full_native_failure",
+    "restored_full_isolation": "skipped_due_to_full_native_failure",
+    "canonical_funds_collector": "success",
+    "artifact_upload": "success"
+  },
+  "funds": {
+    "original_observation_lines": 21,
+    "all_original_lines_retained": true,
+    "discarded_lines": 0,
+    "native_observation_ticks": 76,
+    "npc_gold_after_purchase": 980,
+    "seller_gold_before_claim": "0.0",
+    "seller_gold_after_claim": "20.0",
+    "live_payable_after_claim": "0",
+    "claim_ok": true,
+    "all_observed_live_funded_totals": 1000,
+    "source_scope": "The original Tanker funds failure did not recur; its old cause remains unproved."
+  },
+  "landmark": {
+    "observation_bound": 2300,
+    "test_timeout": 2400,
+    "xml_seconds": 0.391,
+    "prior36cd_pass_real_ticks": 2248,
+    "prior36cd_xml_seconds": 0.758,
+    "priorf918_xml_seconds": 0.45,
+    "pending_state_at_timeout": "not recorded",
+    "cause": "not established",
+    "scope": "Same adjacent batch order and narrow prior tick margin are observed; no performance/global-state/integration cause is asserted."
+  },
+  "combined_candidate_acceptance": false,
+  "release_acceptance": false
+}

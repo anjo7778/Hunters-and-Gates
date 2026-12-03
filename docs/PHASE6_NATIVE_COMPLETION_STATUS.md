@@ -63,6 +63,36 @@ natural reconnect timing. Ordinary native travel and the original rendered
 reconnect assertions remain separate. The exact reviewed five-file port is now
 in the correction candidate; its final combined-source gates remain required.
 
+## Current combined correction replay
+
+The exact native-only wrapper `aec2cf708859576dfc4e46733d5f4bac5488fa8b`
+retains all 3,963 original entries from canonical correction checkpoint
+`7d2602b8eb7800b7226f89d3e9e0d9c203000618` and copies the entire existing
+native job without changing its commands or bounds. Its
+[original run 47191698485](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47191698485)
+**failed one of 846 cases**: the original landmark did not finish before its
+2,300-observation assertion. Both Sanctuary cases and the Tanker mace case
+passed. All 21 original money observations end with the real seller claim to
+20 gold and the original NPC at 980. The later city-only, Society-absent and
+restored-full steps were skipped, not accepted. The
+[original artifact, complete hosted log and independent reviews](evidence/phase6-combined-native-aec2cf70/README.md)
+preserve that failure and its source binding.
+
+The earlier `36cd0064` landmark pass used 2,248 observations. The pinned native
+GameTest server has no normal 50 ms pacing. The failed XML records 0.391 seconds,
+while the prior passing XML records 0.758 seconds; neither report identifies
+which chunk or pending task remained unavailable at the failed assertion.
+Source `f106179c` in
+[run 47197210369](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47197210369)
+adds bounded, read-only holder, future and original-ticket observations before
+the unchanged assertion. It retains the original 2,300/2,400-observation test
+bounds and 35-minute job. No landmark production repair is claimed.
+
+The complete Python suite on canonical `7d2602b` separately passed **584/584**
+tests in 84.173 seconds. Its [source-bound receipt](evidence/phase6-python-7d2602/receipt.json)
+and [original output](evidence/phase6-python-7d2602/original.log) are retained.
+This tooling result does not replace native, rendered or final-source gates.
+
 ## Remaining transport and final-source gates
 
 The isolated `0b7851a` journey also failed the unchanged 75-minute total deadline,
@@ -78,9 +108,30 @@ time for 2,664 server ticks/133.2 native seconds. The existing HEAD/RETURN cost
 probe excludes outer event-loop work. These observations do not identify the
 expensive call path. The read-only stack observer at `701f13f`, in
 [run 47180204992](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47180204992),
+also failed the original 75-minute total deadline: 993 checks/46 captures,
+empty reload and 1,051.985 seconds of charter waiting. Its
+[original report, bounded logs and all 32 stack samples](evidence/phase6-rail-701f13f/README.md)
+are retained. All samples have active, unchanged heartbeat boundaries; 31 show
+ordinary player movement waiting for native FULL chunk admission and one shows
+a native Society dry-spawn read waiting for FULL. These instantaneous consumer
+stacks do not identify the delayed producer or prove a continuous whole-gap
+stack.
+
+The original observer omitted pinned native development task names: active
+mailboxes and noise tasks temporarily replace their numbered worker names.
+That selection limitation is explicit in the evidence. Source `a9898336`, in
+[run 47196296582](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47196296582),
+corrects only the fixed task-name selection and bounded category counts. It
 retains the original full journey, seed, native motion/clock, 8 GiB heap, display
 settings and 75/78/90-minute fixture/shell/job limits. No performance repair or
-complete journey pass is claimed at this checkpoint.
+complete journey pass is claimed.
+
+A separate public-service classification defect is under review: generated MTR
+routes retain `PROVISIONED`, while the shared public-passenger predicate demanded
+`READY` before charter fleet inspection. A proposed correction admits only the
+registered native public route shape while preserving unfinished-road and
+private-route denial. Its unit/native custody controls, actual charter flight
+and final combined acceptance remain to be qualified.
 
 All final-source build/native/optional-absence, genuine player and NPC,
 two-provider workshop, rendered client/city/modern travel and independent

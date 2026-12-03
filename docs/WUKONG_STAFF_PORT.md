@@ -9,3 +9,7 @@ The separate GitHub workflow clones the exact public source and compiles the act
 ## Registry and configuration compatibility
 
 Five exact upstream item/tab, entity, sound, particle and effect registries now migrate to NeoForge deferred holders and vanilla registry keys. Original registration IDs and holder subtypes are retained; original config names and defaults are unchanged. Entity validation rejects malformed IDs. These transformations were checked against six pinned upstream source blobs; this is not Java compilation or native gameplay verification. Item constructors, native animation/event APIs, resource rights and staff-only runtime reachability remain open. Existing dormant spell-related source/registry identities do not authorize any playable spells.
+
+## Native animation item-state migration
+
+The pinned staff animation, charged-attack, scale-attack, renderer, entrypoint and passive source transformations now migrate old stack NBT to 1.21.1 custom data and separate transient visual scaling/translation from server inventory state. The original scale interpolation and event times are unchanged. The effect timer decrements on server post-tick only; the server is the sole writer of the admitted spin flag. The legacy empty secondary tick callback is removed. Source transformations were checked on six exact upstream blobs; this does not establish native compilation, full animation API compatibility, renderer lifecycle cleanup, packet/stance/dodge correctness or gameplay equivalence. No playable build or third-party asset distribution is enabled.

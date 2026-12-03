@@ -21,6 +21,7 @@ public final class SocietyActionScreen extends Screen {
     private final List<String> details;
     private final SocietyActionForm form;
     private final Card card;
+    private final String fixedValue;
     public boolean reviews(SocietyScreen origin,String record,String label){
         return parent==origin&&target.equals(record)&&action.label().equals(label);
     }
@@ -31,9 +32,14 @@ public final class SocietyActionScreen extends Screen {
     private int x,y,w,h,visibleLines,detailPage;
     private SocietyReviewLayout geometry;
     SocietyActionScreen(SocietyScreen parent,Action action,String target,String title,List<String> details,SocietyActionForm form,Card card){
+        this(parent,action,target,title,details,form,card,"");
+    }
+    SocietyActionScreen(SocietyScreen parent,Action action,String target,String title,List<String> details,SocietyActionForm form,Card card,String fixedValue){
         super(Component.literal(action.label()));
+        if(fixedValue==null||fixedValue.length()>128||!fixedValue.isEmpty()&&form.kind()!=SocietyActionForm.Kind.CONFIRM)
+            throw new IllegalArgumentException("Invalid fixed review value");
         this.parent=parent;this.action=action;this.target=target;this.title=title;
-        this.details=List.copyOf(details);this.form=form;this.card=card;
+        this.details=List.copyOf(details);this.form=form;this.card=card;this.fixedValue=fixedValue;
     }
     @Override protected void init(){
         font=CivicTypography.body();
@@ -86,7 +92,7 @@ public final class SocietyActionScreen extends Screen {
     private void submit(){
         if(minecraft==null||geometry==null||!geometry.ready||!form.valid(value))return;
         var client=minecraft;client.setScreen(parent);
-        parent.submitAction(action,target,form.hasInput()?value.strip():"");
+        parent.submitAction(action,target,form.hasInput()?value.strip():fixedValue);
     }
     @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float partialTick){
         CivicTheme.background(g,width,height);CivicTheme.panel(g,x,y,w,h,false);

@@ -21,6 +21,11 @@ public final class RaidRegroupPolicy {
     /** No new pursuit when one assault Hunter is critical or at least half are strained.
      * Never interrupt an existing engagement or dismiss incomplete/immediate hostile evidence. */
     public static boolean defer(List<Hunter> assault,List<Enemy> enemies){
+        return defer(assault,enemies,false);
+    }
+
+    /** A verified withdrawal order may defer another distant pursuit even before exhaustion. */
+    public static boolean defer(List<Hunter> assault,List<Enemy> enemies,boolean withdraw){
         if(assault==null||assault.size()<2||assault.size()>6||enemies==null||enemies.isEmpty()
                 ||enemies.size()>MAX_ENEMIES)return false;
         var seen=new HashSet<UUID>();int strained=0;boolean critical=false;
@@ -29,7 +34,7 @@ public final class RaidRegroupPolicy {
             critical|=hunter.healthPercent()<=20;
             if(hunter.healthPercent()<=35||hunter.fatigue()>=85)strained++;
         }
-        if(!critical&&2*strained<assault.size())return false;
+        if(!withdraw&&!critical&&2*strained<assault.size())return false;
         for(var enemy:enemies)
             if(enemy==null||!seen.add(enemy.id())||!enemy.reviewed()||enemy.immediate())return false;
         return true;

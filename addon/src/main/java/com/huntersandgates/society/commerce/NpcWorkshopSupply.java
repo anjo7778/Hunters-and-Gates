@@ -118,8 +118,10 @@ final class NpcWorkshopSupply {
         if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)
                 ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return denied(detail,"outstanding-purchase");
         var level=server.overworld();
-        if(!(level.getEntity(worker.presenceEntityId) instanceof HunterEntity actor)
-                ||!NpcWorkshopAdmission.eligibleWorker(actor).filter(worker.hunterId::equals).isPresent())return denied(detail,"live-worker");
+        if(!(level.getEntity(worker.presenceEntityId) instanceof HunterEntity actor))
+            return denied(detail,"worker-not-visible");
+        if(!NpcWorkshopAdmission.eligibleWorker(actor).filter(worker.hunterId::equals).isPresent())
+            return denied(detail,"worker-not-eligible");
         var bay=NpcWorkshopAdmission.assignedBay(actor).orElse(null);if(bay==null)return denied(detail,"assigned-bay");
         var stationPos=bay.station();var pylonPos=bay.pylon();
         if(actor.distanceToSqr(stationPos.getX()+.5,stationPos.getY()+.5,stationPos.getZ()+.5)>36D

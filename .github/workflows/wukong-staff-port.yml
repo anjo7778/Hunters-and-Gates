@@ -26,12 +26,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify separate Wukong custody codec
+      - name: Verify Wukong custody codec and dormant timer projection
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/wukong-state-test"
-          javac -d "$RUNNER_TEMP/wukong-state-test" addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongState.java wukong-port-compile/tests/OsteoforgeWukongStateTest.java
+          javac -d "$RUNNER_TEMP/wukong-state-test" addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongState.java addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukongProjection.java wukong-port-compile/tests/OsteoforgeWukongStateTest.java wukong-port-compile/tests/OsteoforgeWukongProjectionTest.java
           java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongStateTest
+          java -Xmx256m -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongProjectionTest
       - name: Prepare exact upstream source (not published)
         shell: bash
         run: |

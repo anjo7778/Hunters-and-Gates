@@ -308,6 +308,13 @@ def verify_native_combat_interface(screenshots, checks):
     for name, page in NATIVE_COMBAT_FRAMES.items():
         frame = screenshots.get(name, {})
         values = frame.get("native_hud_values", {})
+        badges = frame.get("native_skill_badges", {})
+        expected_slot, expected_skill = ("1", "huntersgates:bone_barrage") if page == 1 else ("16", "huntersgates:gaster_blaster")
+        if (not isinstance(badges, dict) or not 1 <= len(badges) <= 8
+                or badges.get(expected_slot) != expected_skill
+                or any(key not in {str(i) for i in range((page-1)*8+1,page*8+1)}
+                       or not isinstance(skill,str) or not skill.startswith("huntersgates:") for key, skill in badges.items())):
+            raise ValueError("Invalid actual native combat interface skill badges: " + name)
         if (frame.get("construct_kind") != -1 or frame.get("native_scoped_font") is not True
                 or frame.get("native_state_matches") is not True
                 or type(frame.get("native_skill_page")) is not int or frame["native_skill_page"] != page

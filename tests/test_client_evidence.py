@@ -312,7 +312,8 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, page in client.NATIVE_COMBAT_FRAMES.items():
             self.result["screenshots"][name].update({"construct_kind": -1, "native_skill_page": page,
                 "native_skill_strips": 1, "native_vital_bars": 2, "native_scoped_font": True,
-                "native_state_matches": True, "native_hud_values": {"hp": 20, "max_hp": 20, "mp": 100, "max_mp": 1000}})
+                "native_state_matches": True, "native_hud_values": {"hp": 20, "max_hp": 20, "mp": 100, "max_mp": 1000},
+                "native_skill_badges": {"1":"huntersgates:bone_barrage"} if page==1 else {"16":"huntersgates:gaster_blaster"}})
         for name, page in client.NATIVE_EQUIPPED_FRAMES.items():
             self.result["screenshots"][name].update({"construct_kind": -2, "screen": "sololeveling_equipped_abilities",
                 "native_skill_page": page, "native_scoped_font": True, "native_menu_instance": True})
@@ -504,6 +505,8 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, key, bad in (("native_combat_hud_page1", "native_skill_page", 2),
                 ("native_combat_hud_page2", "native_vital_bars", 0),
                 ("native_combat_hud_page1", "native_skill_strips", 2),
+                ("native_combat_hud_page2", "native_skill_badges", {"1":"huntersgates:bone_barrage"}),
+                ("native_combat_hud_page1", "native_skill_badges", {}),
                 ("native_combat_hud_page1", "native_scoped_font", False),
                 ("native_combat_hud_page2", "native_state_matches", False),
                 ("native_equipped_slots_page2", "native_menu_instance", False),

@@ -2551,6 +2551,8 @@ public final class RenderedClientSmoke {
         return mc.player!=null&&mc.screen==null&&vars!=null&&vars.combatmode
                 &&NativeCombatPresentation.lastPage()==page&&NativeCombatPresentation.skillFrames()==1
                 &&NativeCombatPresentation.vitalBars()==2&&NativeCombatPresentation.customHudFontUsed()
+                &&(page==1?"huntersgates:bone_barrage".equals(NativeCombatPresentation.drawnBadges().get("1"))
+                        :"huntersgates:gaster_blaster".equals(NativeCombatPresentation.drawnBadges().get("16")))
                 &&Float.isFinite(NativeCombatPresentation.mana())&&Float.isFinite(NativeCombatPresentation.maxMana())
                 &&NativeCombatPresentation.maxMana()>0&&NativeCombatPresentation.mana()>=0
                 &&NativeCombatPresentation.mana()==(float)Math.max(0d,vars.MP)
@@ -3006,6 +3008,7 @@ public final class RenderedClientSmoke {
                     capture.put("native_hud_values",Map.of("hp",NativeCombatPresentation.health(),"max_hp",NativeCombatPresentation.maxHealth(),
                             "mp",NativeCombatPresentation.mana(),"max_mp",NativeCombatPresentation.maxMana()));
                     capture.put("native_state_matches",true);
+                    capture.put("native_skill_badges",NativeCombatPresentation.drawnBadges());
                 }
                 if(directionalCapture(name)){
                     var draw=SansFacingAudit.current(directionalSkull);

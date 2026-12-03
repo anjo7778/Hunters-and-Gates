@@ -20,10 +20,14 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -224,15 +228,88 @@ public final class NativeSocietySquadGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
+    @GameTest(template = "retreat_lane", batch = "huntersgates_squad", timeoutTicks = 40)
     public static void retreatKeepsNativeCoverPositionWhileAllowingRangedPower(GameTestHelper helper) {
+        // The dedicated template covers the unchanged sixteen-block combat lane.
+        // Native GameTest preparation now owns every lane chunk before its forty-
+        // tick clock starts. RetreatLanePreparationMixin also waits for actual
+        // entity IO; FULL terrain and entity-ticking status alone do not prove it.
+        Map<Long, Boolean> originalTickets = new LinkedHashMap<>();
+        helper.testInfo.addListener(new GameTestListener() {
+            @Override public void testStructureLoaded(GameTestInfo info) { }
+            @Override public void testPassed(GameTestInfo info, GameTestRunner runner) {
+                restoreRetreatTickets(helper.getLevel(), originalTickets);
+            }
+            @Override public void testFailed(GameTestInfo info, GameTestRunner runner) {
+                restoreRetreatTickets(helper.getLevel(), originalTickets);
+            }
+            @Override public void testAddedForRerun(GameTestInfo original, GameTestInfo retry, GameTestRunner runner) {
+                restoreRetreatTickets(helper.getLevel(), originalTickets);
+            }
+        });
+        BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+        helper.assertTrue(helper.testInfo.getStructureBounds().contains(Vec3.atCenterOf(origin.offset(1, 13, 0)))
+                        && helper.testInfo.getStructureBounds().contains(Vec3.atCenterOf(origin.offset(4, 18, 20))),
+                "Native GameTest preparation covers the complete original combat lane");
+        ChunkPos first = new ChunkPos(origin.offset(1, 14, 0));
+        ChunkPos last = new ChunkPos(origin.offset(4, 14, 20));
+        try {
+            for (int x = first.x; x <= last.x; x++) for (int z = first.z; z <= last.z; z++) {
+                long key = ChunkPos.asLong(x, z);
+                boolean wasForced = helper.getLevel().getForcedChunks().contains(key);
+                originalTickets.put(key, wasForced);
+                if (!wasForced) helper.getLevel().setChunkForced(x, z, true);
+                helper.getLevel().getChunk(x, z);
+            }
+            helper.assertTrue(originalTickets.size() <= 6, "Only the bounded combat lane receives fixture tickets");
+            helper.assertTrue(originalTickets.values().stream().allMatch(Boolean::booleanValue),
+                    "The native structure prepared every combat-lane ticket before the test clock started");
+            long preparationTick = helper.getTick();
+            boolean[] decisionStarted = {false};
+            // Register once, before the native scheduler iterates its callbacks.
+            // Only readiness may wait; the decision/assertions run exactly once.
+            helper.onEachTick(() -> {
+                if (!decisionStarted[0]) awaitRetreatLane(helper, originalTickets, preparationTick, decisionStarted);
+            });
+        } catch (RuntimeException | Error failure) {
+            restoreRetreatTickets(helper.getLevel(), originalTickets);
+            throw failure;
+        }
+    }
+
+    private static void awaitRetreatLane(GameTestHelper helper, Map<Long, Boolean> originalTickets,
+            long preparationTick, boolean[] decisionStarted) {
+        var level = helper.getLevel();
+        long ready = originalTickets.keySet().stream().filter(key -> level.areEntitiesLoaded(key)
+                && level.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(0))).count();
+        if (ready != originalTickets.size()) {
+            if (helper.getTick() - preparationTick >= 30) {
+                decisionStarted[0] = true;
+                int required = originalTickets.size();
+                restoreRetreatTickets(level, originalTickets);
+                helper.fail("Native combat lane entity loading/ticking was not ready before actors: "
+                        + ready + "/" + required);
+                return;
+            }
+            return;
+        }
+        decisionStarted[0] = true;
+        System.out.println("HG_RETREAT_PREPARED chunks=" + ready + " waitedTicks="
+                + (helper.getTick() - preparationTick));
         try (var hunter = fixture(helper, "Fighter"); var cover = fixture(helper, "Tanker");
              var lane = longRangeLane(helper, hunter)) {
             team(hunter, cover);
             cover.hunter().setPos(hunter.hunter().position().add(0, 0, 8));
             hunter.hunter().setHealth(hunter.hunter().getMaxHealth() * .2f);
+            var nearby = level.getEntitiesOfClass(HunterEntity.class, hunter.hunter().getBoundingBox().inflate(30));
+            helper.assertTrue(nearby.contains(hunter.hunter()) && nearby.contains(cover.hunter())
+                            && cover.hunter().isAlive() && cover.hunter().getHealth() == cover.hunter().getMaxHealth()
+                            && hunter.profile().presenceGroupId.equals(cover.profile().presenceGroupId),
+                    "The native team query sees the injured hunter and its actual healthy frontline teammate");
+            System.out.println("HG_RETREAT_BEFORE " + retreatSnapshot(helper, hunter, cover));
             HunterCombatMovementManager.tick(hunter.hunter());
             Vec3 destination = destination(hunter);
+            System.out.println("HG_RETREAT_AFTER " + retreatSnapshot(helper, hunter, cover));
             helper.assertTrue(intent(hunter).equals(HunterCombatMovementManager.Intent.RETREAT.name())
                             && destination.distanceTo(hunter.target().position())
                             > cover.hunter().distanceTo(hunter.target()),
@@ -245,8 +322,20 @@ public final class NativeSocietySquadGameTests {
             helper.assertTrue(intent(hunter).equals(HunterCombatMovementManager.Intent.RETREAT.name())
                             && destination(hunter).equals(destination),
                     "The ranged cast preserves the native cover destination and retreat intent");
+        } finally {
+            restoreRetreatTickets(level, originalTickets);
         }
         helper.succeed();
+    }
+
+    private static void restoreRetreatTickets(ServerLevel level, Map<Long, Boolean> originalTickets) {
+        for (var entry : originalTickets.entrySet()) {
+            if (!entry.getValue()) {
+                ChunkPos chunk = new ChunkPos(entry.getKey());
+                level.setChunkForced(chunk.x, chunk.z, false);
+            }
+        }
+        originalTickets.clear();
     }
 
     @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
@@ -323,16 +412,22 @@ public final class NativeSocietySquadGameTests {
     private static TestLane longRangeLane(GameTestHelper helper, NativeSocietyCombatGameTests.Fixture fixture) {
         var level = helper.getLevel();
         var original = new LinkedHashMap<BlockPos, BlockState>();
+        var lane = new TestLane(level, original);
         BlockPos origin = helper.absolutePos(BlockPos.ZERO);
-        for (int x = 1; x <= 4; x++) for (int z = 0; z <= 20; z++) for (int y = 13; y <= 18; y++) {
-            BlockPos position = origin.offset(x, y, z);
-            level.getChunkAt(position); // Test setup loads its complete lane; production casts never do this.
-            original.put(position, level.getBlockState(position));
-            level.setBlock(position, (y == 13 ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 3);
+        try {
+            for (int x = 1; x <= 4; x++) for (int z = 0; z <= 20; z++) for (int y = 13; y <= 18; y++) {
+                BlockPos position = origin.offset(x, y, z);
+                level.getChunkAt(position); // Test setup loads its complete lane; production casts never do this.
+                original.put(position, level.getBlockState(position));
+                level.setBlock(position, (y == 13 ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 3);
+            }
+            fixture.hunter().setPos(origin.getX() + 2.5, origin.getY() + 14, origin.getZ() + 1.5);
+            fixture.target().setPos(fixture.hunter().position().add(0, 0, 16));
+            return lane;
+        } catch (RuntimeException | Error failure) {
+            lane.close();
+            throw failure;
         }
-        fixture.hunter().setPos(origin.getX() + 2.5, origin.getY() + 14, origin.getZ() + 1.5);
-        fixture.target().setPos(fixture.hunter().position().add(0, 0, 16));
-        return new TestLane(level, original);
     }
 
     private record TestLane(ServerLevel level, Map<BlockPos, BlockState> original) implements AutoCloseable {
@@ -414,6 +509,28 @@ public final class NativeSocietySquadGameTests {
 
     private static String intent(NativeSocietyCombatGameTests.Fixture fixture) {
         return fixture.hunter().getPersistentData().getString(HunterCombatMovementManager.TAG_INTENT);
+    }
+
+    private static String retreatSnapshot(GameTestHelper helper,
+            NativeSocietyCombatGameTests.Fixture hunter, NativeSocietyCombatGameTests.Fixture cover) {
+        var level = helper.getLevel();
+        var tag = hunter.hunter().getPersistentData();
+        return "origin=" + helper.absolutePos(BlockPos.ZERO) + " tick=" + level.getGameTime()
+                + " hunter=" + hunter.hunter().position() + " cover=" + cover.hunter().position()
+                + " target=" + hunter.target().position()
+                + " coverVisible=" + level.getEntitiesOfClass(HunterEntity.class,
+                        hunter.hunter().getBoundingBox().inflate(30)).contains(cover.hunter())
+                + " hunterLoaded=" + level.areEntitiesLoaded(hunter.hunter().chunkPosition().toLong())
+                + " coverLoaded=" + level.areEntitiesLoaded(cover.hunter().chunkPosition().toLong())
+                + " hunterTicking=" + level.isPositionEntityTicking(hunter.hunter().blockPosition())
+                + " coverTicking=" + level.isPositionEntityTicking(cover.hunter().blockPosition())
+                + " health=" + hunter.hunter().getHealth() + "/" + hunter.hunter().getMaxHealth()
+                + " coverHealth=" + cover.hunter().getHealth() + "/" + cover.hunter().getMaxHealth()
+                + " sameGroup=" + hunter.profile().presenceGroupId.equals(cover.profile().presenceGroupId)
+                + " intent=" + intent(hunter) + " destination=" + destination(hunter)
+                + " lastCommand=" + tag.getLong(HunterCombatMovementManager.TAG_LAST_MOVE_COMMAND)
+                + " nextThink=" + tag.getLong(HunterCombatMovementManager.TAG_NEXT_THINK)
+                + " intentUntil=" + tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL);
     }
 
     private static Vec3 destination(NativeSocietyCombatGameTests.Fixture fixture) {

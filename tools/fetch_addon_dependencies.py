@@ -7,24 +7,29 @@ from pathlib import Path
 import packlib
 
 
-REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024})  # Native gameplay and optional Lost Cities compile APIs.
+REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707, 388908})  # Native gameplay and optional city/transport compile APIs.
 
 
 def dependencies(root: Path, lock: dict) -> list[dict]:
     extra = packlib.read_json(root / "addon" / "dependencies.lock.json")
-    if extra.get("schema") != 1 or extra.get("minecraft") != lock["minecraft"]:
+    if type(extra.get("schema")) is not int or extra["schema"] != 1 or extra.get("minecraft") != lock["minecraft"]:
         raise packlib.PackError("Unsupported addon dependency lock.")
-    combined = {m["projectID"]: m for m in lock["mods"]}
-    for mod in extra.get("mods", []):
-        name = packlib.relative(mod["filename"])
-        if len(name.parts) != 1 or name.suffix != ".jar":
-            raise packlib.PackError("Invalid addon dependency filename.")
-        if (not packlib.HEX.fullmatch(mod["sha256"]) or type(mod["size"]) is not int
-                or not 0 < mod["size"] <= packlib.MAX_FILE):
-            raise packlib.PackError("Invalid addon dependency hash or size.")
-        packlib.checked_url(mod["url"])
+    combined = {m["projectID"]: m for m in lock["mods"] + lock.get("external_runtime", [])}
+    additions = extra.get("mods")
+    if not isinstance(additions, list) or len(additions) > 150:
+        raise packlib.PackError("Invalid addon dependency list.")
+    seen = set()
+    for mod in additions:
+        if isinstance(mod, dict) and "fileID" in mod:
+            packlib._curseforge(mod)
+        else:
+            packlib._external_runtime(mod)
+        if mod["projectID"] in seen:
+            raise packlib.PackError("Duplicate addon dependency project.")
+        seen.add(mod["projectID"])
         existing = combined.get(mod["projectID"])
-        if existing is not None and any(existing[key] != mod[key] for key in ("filename", "sha256", "size")):
+        identity = ("filename", "url", "sha256", "size", "side", "fileID", "runtimeGroup", "sourceArtifact", "compatibilityPatch")
+        if existing is not None and any(existing.get(key) != mod.get(key) for key in identity):
             raise packlib.PackError("Pack and addon dependency locks disagree: " + mod["name"])
         combined[mod["projectID"]] = mod
     result = list(combined.values())
@@ -38,7 +43,7 @@ def prepare(root: Path, full_pack: bool = False) -> list[Path]:
     _, lock = packlib.validate(root)
     selected = [m for m in dependencies(root, lock) if full_pack or m["projectID"] in REQUIRED_PROJECTS]
     if not REQUIRED_PROJECTS.issubset({m["projectID"] for m in selected}):
-        raise packlib.PackError("Pinned native gameplay and optional city compile dependencies are required for development.")
+        raise packlib.PackError("Pinned native gameplay and optional city/transport compile dependencies are required for development.")
 
     destination = packlib.inside(root, root / "addon" / ".runtime-libs")
     cache = packlib.inside(root, root / "addon" / ".runtime-cache")

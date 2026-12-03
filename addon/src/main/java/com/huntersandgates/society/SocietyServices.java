@@ -40,12 +40,17 @@ public final class SocietyServices {
         long lifeBefore = state.life().changes();
         long civicBefore = state.civic().changes();
         long commerceBefore = state.commerce().changes();
+        long cityBefore = state.cityLife().changes();
+        long transportBefore = state.transport().changes();
         long cycle = Math.max(0, data.getSimulationCycle());
         LifeService.advance(server, data, state.life(), cycle, DOMAIN_BUDGET);
         CivicService.advance(server, data, state.civic(), cycle, DOMAIN_BUDGET);
         CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET);
+        com.huntersandgates.citylife.CityLifeService.advance(server,data,state.cityLife(),cycle,DOMAIN_BUDGET);
+        com.huntersandgates.transport.service.TransportService.advance(server,data,cycle,DOMAIN_BUDGET);
         com.huntersandgates.society.commerce.WorkshopScheduler.tick(server,data,state.commerce(),cycle);
         if (lifeBefore != state.life().changes() || civicBefore != state.civic().changes()
-                || commerceBefore != state.commerce().changes()) data.setDirty();
+                || commerceBefore != state.commerce().changes() || cityBefore != state.cityLife().changes()
+                || transportBefore != state.transport().changes()) data.setDirty();
     }
 }

@@ -1,0 +1,54 @@
+package com.huntersandgates.city.infrastructure;
+
+import com.huntersandgates.country.CountryModel.Country;
+import com.huntersandgates.transport.RoadNetworkPlan;
+import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
+import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
+import java.util.*;
+
+/** Bounded raw-terrain harbor admission. Water membership is sampled, never inferred from a city label. */
+public final class CoastalSurvey {
+    public static final int MAX_SAMPLES_PER_CITY=24;
+    public record Site(SiteKey city,InfrastructurePlan.Footprint footprint,int waterY,List<CityTerrainSurvey.Sample> samples){
+        public Site{
+            Objects.requireNonNull(city);Objects.requireNonNull(footprint);samples=List.copyOf(samples);
+            if(footprint.width()!=64||footprint.depth()!=32||waterY<63||waterY>128||samples.size()!=9)throw new IllegalArgumentException("Invalid harbor admission");
+            List<int[]> points=points(footprint);for(int i=0;i<9;i++){var sample=samples.get(i);int[] p=points.get(i);
+                if(sample.x()!=p[0]||sample.z()!=p[1]||sample.surfaceHeight()!=waterY||sample.surfaceHeight()-sample.oceanFloorHeight()<4)
+                    throw new IllegalArgumentException("Harbor admission does not describe its exact wet footprint");}
+        }
+    }
+    private CoastalSurvey(){}
+    public static List<Site> survey(List<Country> countries,CitySitePlan cities,CityTerrainSurvey.Result terrain,
+                                     RoadNetworkPlan roads,CityTerrainSurvey.Sampler sampler){
+        List<Site> result=new ArrayList<>();Map<Integer,Country> owners=new HashMap<>();for(var country:countries)owners.put(country.id(),country);
+        for(var city:cities.sites()){
+            if(!terrain.admitted(city.countryId(),city.cityId()))continue;
+            var owner=owners.get(city.countryId());Map<Long,CityTerrainSurvey.Sample> cache=new LinkedHashMap<>();
+            Site found=null;int[][] directions={{0,-1},{1,0},{0,1},{-1,0},{-1,-1},{1,1},{1,-1},{-1,1}};
+            outer:for(int distance:new int[]{192,320,448})for(int[] direction:directions){
+                int x=Math.floorDiv(city.centerX()+direction[0]*distance-32,16)*16,z=Math.floorDiv(city.centerZ()+direction[1]*distance-16,16)*16;
+                var box=new InfrastructurePlan.Footprint(x,z,x+63,z+31);
+                if(!owner.bounds().contains(x-16,z-16)||!owner.bounds().contains(x+79,z+47)||InfrastructurePlan.intersectsRoad(box,roads,16))continue;
+                if(cities.sites().stream().anyMatch(c->box.minX()<=c.maxChunkX()*16+31&&box.maxX()>=c.minChunkX()*16-16&&box.minZ()<=c.maxChunkZ()*16+31&&box.maxZ()>=c.minChunkZ()*16-16))continue;
+                if(result.stream().anyMatch(s->s.footprint.intersects(box,128)))continue;
+                var points=points(box);int[] center=points.get(4);
+                var sample=sample(center[0],center[1],cache,sampler);if(sample==null)break outer;
+                if(sample.surfaceHeight()-sample.oceanFloorHeight()<4||sample.surfaceHeight()<63||sample.surfaceHeight()>128)continue;
+                List<CityTerrainSurvey.Sample> grid=new ArrayList<>();boolean suitable=true;
+                for(int[] point:points){var next=sample(point[0],point[1],cache,sampler);if(next==null){suitable=false;break;}grid.add(next);if(next.surfaceHeight()!=sample.surfaceHeight()||next.surfaceHeight()-next.oceanFloorHeight()<4){suitable=false;break;}}
+                if(suitable){found=new Site(new SiteKey(city.countryId(),city.cityId()),box,sample.surfaceHeight(),grid);break outer;}
+                if(cache.size()>=MAX_SAMPLES_PER_CITY)break outer;
+            }
+            if(found!=null)result.add(found);
+        }
+        return List.copyOf(result);
+    }
+    private static CityTerrainSurvey.Sample sample(int x,int z,Map<Long,CityTerrainSurvey.Sample> cache,CityTerrainSurvey.Sampler sampler){
+        long key=((long)x<<32)|(z&0xffffffffL);var sample=cache.get(key);if(sample!=null)return sample;
+        if(cache.size()>=MAX_SAMPLES_PER_CITY)return null;var heights=sampler.sample(x,z);
+        sample=new CityTerrainSurvey.Sample(x,z,heights.oceanFloorHeight(),heights.surfaceHeight());cache.put(key,sample);return sample;
+    }
+    private static List<int[]> points(InfrastructurePlan.Footprint b){List<int[]> result=new ArrayList<>();for(int z:new int[]{b.minZ(),(b.minZ()+b.maxZ())/2,b.maxZ()})for(int x:new int[]{b.minX(),(b.minX()+b.maxX())/2,b.maxX()})result.add(new int[]{x,z});return result;}
+}

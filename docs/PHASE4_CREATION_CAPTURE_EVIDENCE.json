@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "purpose": "Retain the actual rendered basis for integrating modern-world capture with the existing flat CountryScreen dashboard policy. This is not ferry or generation-order acceptance.",
+  "remote_coastal_attempts": [
+    {
+      "source_commit": "c1946121343853a633267eebccb883a68bcf55f1",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46821009651/job/143254439422",
+      "artifact_id": 15575424968,
+      "artifact_zip_sha256": "6c6cc0f689e7260a64ebf25469591c91f08b960cd936bcc35c68c3abca74b9bb",
+      "status": "failed",
+      "current_step": "creation screenshot captured",
+      "error": "java.lang.IllegalStateException: Framebuffer lacks the expected real rendered detail",
+      "retained_creation_image": false,
+      "world_created": false,
+      "journeys": 0
+    },
+    {
+      "source_commit": "8dd724bf6a8dec5a6a52b10c464af6e8212b7f42",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46821015814/job/143254460642",
+      "artifact_id": 15576240636,
+      "artifact_zip_sha256": "853fd0e3f9fe7207196b7e02aabf55484a88b7a7dcf9f43f89f4724ade881087",
+      "status": "failed",
+      "current_step": "creation screenshot captured",
+      "error": "java.lang.IllegalStateException: Framebuffer lacks the expected real rendered detail",
+      "retained_creation_image": false,
+      "world_created": false,
+      "journeys": 0
+    }
+  ],
+  "actual_local_creation_diagnostic": {
+    "base_commit": "66b244a5a1e0141592957528b841e7ef7f02be81",
+    "smoke_source_sha256": "f3d1b262c448b01cd9ca23f9edbea827fd4096ee76a6bbdb373431695943cbd2",
+    "source_scope": "Base plus diagnostic-only source diff: preserve PNG and metrics before the unchanged greater-than-32-color assertion.",
+    "declared_source": "local-dirty-66b244a-creation-diagnostic",
+    "original_png_sha256": "8306a8cec587baa0f116acdfb076dec457152e80c626a3871e793cecbacfcc8f",
+    "png_bytes": 45013,
+    "width": 1280,
+    "height": 720,
+    "sampled_colors": 14,
+    "world_frame": 0,
+    "screen": "CountryScreen",
+    "creation": true,
+    "physical_cities": true,
+    "result_status": "draft_applied",
+    "old_scene_guard_rejected": true,
+    "existing_java_dashboard_contrast_passed": true,
+    "independent_decoded_dashboard_contrast_passed": true,
+    "independent_scene_color_guard_rejected": true,
+    "visual_review": "Original unmodified PNG has crisp country creation text, regional city count 3, Physical cities: On, and the saved-for-this-world message.",
+    "client_scope": "Real native menus only; no world created, no ticket, movement, alighting, return or reopen.",
+    "gradle_exit_code": 0,
+    "smoke_result": "failed as intended at unchanged color guard",
+    "launcher_notes": "Two earlier launcher-only attempts ended before Minecraft: incorrect build directory, then the enforced minimum heap. Corrected native client used supported 3072MiB heap and stopped normally.",
+    "log_sha256": "e0b552d8734d1fd762227df9b7072ceca71a8aa475128f42ca0115abef78f5a5"
+  },
+  "independent_exact_source_city_creation": {
+    "source_commit": "c1946121343853a633267eebccb883a68bcf55f1",
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46821009651/job/143254439454",
+    "artifact_id": 15574863986,
+    "artifact_zip_sha256": "3e86c26d1f5b938dece5ee236d0a1c10972e479aa97277106f2b33c63c62164e",
+    "png_sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4",
+    "width": 960,
+    "height": 540,
+    "sampled_colors": 15,
+    "world_frame": 0,
+    "creation": true,
+    "physical_cities": true,
+    "result_status": "draft_applied",
+    "city_checks": 58,
+    "city_screenshots": 5,
+    "scope": "Existing city fixture passed using the same flat creation-screen contract; it is separate from modern-world and ferry acceptance."
+  },
+  "corrected_contract": {
+    "creation_only": "Exact creation.png / CountryScreen / huntersgates_countries / CREATION / creation=true / physical_cities=true / draft_applied / integer world_frame=0. Java also requires no active level and the exact requested country configuration.",
+    "pixel_policy": "Use existing CityFramebufferDetail and independently decoded 48-cell distributed contrast only in this creation context. No caller-controlled dashboard flag.",
+    "retained_guards": "Other world, terminal and native journey frames retain greater than 32 sampled colors. Modern dimensions remain at least 960x540. PNG hash, dimensions, sampled-color equality and all gameplay/reopen gates remain required.",
+    "failure_retention": "Original attempted PNG and bounded frame metadata are retained before rejection; rejected captures are not inserted into successful screenshot receipts."
+  },
+  "verification": {
+    "compiled_base_commit": "66b244a5a1e0141592957528b841e7ef7f02be81",
+    "compiled_source_scope": "Base with the Java smoke and two Python paths modified; the unchanged shared framebuffer helper hash is also recorded. No clean-head or rendered-success claim.",
+    "source_sha256": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "93a4a670ec167d2f8ea5e2311560f57465319625f953e97fd9eaaa75938c9c13",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+      "tools/verify_city_smoke.py": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "tests/test_modern_evidence.py": "df1c07e00a7c54de9f880fdd47f7ae6c9ab730690ed5c447745e3b0f04f825c5"
+    },
+    "client_compile": {
+      "task": "clientTestClasses",
+      "exit_code": 0,
+      "gradle_seconds": 9,
+      "profile": "fullPackRuntime=true, cityRuntime=true, transportRuntime=true",
+      "log_sha256": "f3a1667907d742ddc67f21c76728bcd28f894cde3e49780671a3e9b2e70f33b4",
+      "compiled_smoke_class_sha256": "1d6d1a777fdd649bd1dd8fdcbb6b089d242ca431a6a8e87c13c4403c70e67c06"
+    },
+    "python_contract_tests": {
+      "command": "PYTHONPATH=tools:tests python -B -m unittest test_city_evidence test_modern_evidence test_modern_ferry test_modern_generation_order test_modern_journeys -v",
+      "passed": 68,
+      "failed": 0,
+      "new_cases": 6,
+      "coverage": "Decoded low-palette positive; missing, wrong and incorrectly typed creation context; blank or localized contrast; false dimensions/hash/color counts; same dashboard rejected for world and terminal frames."
+    },
+    "post_change_actual_render": "Pending fresh exact-source CI. The original diagnostic used the old rejection, not the corrected acceptance branch.",
+    "modern_ferry_and_independent_order_acceptance": "Pending; no old or partial run is promoted to success."
+  }
+}

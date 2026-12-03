@@ -187,6 +187,7 @@ public final class NativeHunterAccess {
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */
     public static boolean isValidTarget(Entity caster, Entity target) {
         if(caster==null||target==null)return false;
+        if(!com.huntersandgates.citylife.TrainingService.allowedTarget(caster,target))return false;
         if(caster instanceof net.solocraft.entity.HunterEntity hunter
                 && com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
                 && (!(target instanceof net.minecraft.world.entity.LivingEntity livingTarget)

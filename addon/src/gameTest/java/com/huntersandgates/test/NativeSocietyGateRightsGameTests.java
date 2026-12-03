@@ -16,6 +16,8 @@ import com.huntersandgates.society.civic.GateRightsState.Mode;
 import com.huntersandgates.society.civic.GateRightsState.Ownership;
 import com.huntersandgates.society.civic.GateRightsState.Restriction;
 import com.huntersandgates.society.gate.GateAccessService;
+import com.huntersandgates.society.gate.GateAssessmentService;
+import com.huntersandgates.phone.DeviceSociety;
 import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
 import com.nexshey.huntersociety.data.GateMiningOperation;
 import com.nexshey.huntersociety.data.GuildStrategy;
@@ -139,6 +141,40 @@ public final class NativeSocietyGateRightsGameTests {
             throw new IllegalStateException("Native gate-rights fixture failed: " + failure, failure);
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void phoneDetectorUsesOnlyTheRecordedPublicGateAssessment(GameTestHelper helper) {
+        withReadyFixture(helper,f->{
+            var visitor=f.player(true);
+            Entity gate=f.gate();
+            int actual=DungeonExpansionCompatibility.gateRank(gate);
+            int reported=actual>1?actual-1:2;
+            var assessment=new CompoundTag();
+            assessment.putInt("schema",1);assessment.putInt("initial",reported);assessment.putInt("reported",reported);
+            assessment.putBoolean("verified",false);assessment.putLong("observed_at",-1);
+            assessment.putString("observer","");
+            gate.getPersistentData().put(GateAssessmentService.KEY,assessment);
+            helper.assertTrue(visitor.player.hasLineOfSight(gate),"The native detector fixture observes an actual nearby unobstructed portal");
+            String observed=DeviceSociety.publicGateEstimate(visitor.player,gate);
+            helper.assertTrue(observed.equals("Provisional "+DungeonExpansionCompatibility.rankLabel(reported)+"-rank")
+                            &&assessment.equals(gate.getPersistentData().getCompound(GateAssessmentService.KEY)),
+                    "A real gate's provisional public record is shown without revealing true rank or changing the assessment");
+            visitor.player.setPos(gate.getX()+33,gate.getY(),gate.getZ());
+            helper.assertTrue(DeviceSociety.publicGateEstimate(visitor.player,gate).equals("rank unmeasured"),
+                    "An existing public record cannot be queried beyond the physical detector range");
+            f.near(visitor.player,gate);
+            assessment.putInt("schema",2);
+            helper.assertTrue(DeviceSociety.publicGateEstimate(visitor.player,gate).equals("rank unmeasured")
+                            &&gate.getPersistentData().getCompound(GateAssessmentService.KEY).equals(assessment),
+                    "Unknown persisted assessment schema is not overwritten or replaced with true rank");
+            assessment.putInt("schema",1);assessment.putInt("reported",actual);
+            assessment.putBoolean("verified",true);assessment.putLong("observed_at",Math.max(0,helper.getLevel().getGameTime()));
+            assessment.putString("observer",visitor.player.getUUID().toString());
+            helper.assertTrue(DeviceSociety.publicGateEstimate(visitor.player,gate)
+                            .equals("Field-verified "+DungeonExpansionCompatibility.rankLabel(actual)+"-rank"),
+                    "A previously field-confirmed assessment is labeled as verified without exposing its observer");
+        });
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
@@ -626,7 +662,7 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     /** Scoped real-native fixtures; private access only registers test identities or controls native completion boundaries. */
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final MinecraftServer server;
         final HunterSocietySavedData data;

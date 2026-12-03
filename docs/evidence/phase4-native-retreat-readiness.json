@@ -1,0 +1,171 @@
+{
+  "artifacts": {
+    "phase4-native-retreat-readiness.log.gz": {
+      "bytes": 10171,
+      "sha256": "4f07999a9b30985543a232e9942e0479dc0d5593f266acf4dc149f1754455a46"
+    },
+    "phase4-native-retreat-readiness.xml": {
+      "bytes": 1522,
+      "sha256": "f0b8153e692b57674bca1604ba81d3fb7b7bd4a68c77b57fac50e6438b26b18b"
+    }
+  },
+  "change": {
+    "actor_creation": "Only after every exact lane chunk is natively entity-loaded and entity-ticking.",
+    "cleanup": "Before mutation, a native test listener registers pass/fail/timeout/rerun cleanup. Only fixture-added forced flags are removed. Try-with-resources restores actors/lane, and partial lane construction restores recorded blocks on exception.",
+    "maximum_lane_chunks": 6,
+    "native_decision": "The real team query must contain both actual Hunters, with healthy cover and matching group. One native movement tick and the original retreat/Shortcut/ranged-power assertion sequence then run once.",
+    "original_test_timeout_ticks": 40,
+    "production_behavior_changed": false,
+    "readiness_tick_limit": 30,
+    "scheduler": "Readiness callbacks are registered once before native callback-map iteration; a decision guard is set before any assertion sequence. No assertion retry or clock manipulation."
+  },
+  "diagnosis": {
+    "old_fixture": "The sixteen-block combat lane loaded FULL terrain but did not own entity-ticking tickets beyond the eight-block test template. At the failed origin the cover position crosses into the neighboring chunk.",
+    "pinned_native_should_retreat": "At 20% health with low fatigue the native predicate requires more than one visible teammate and a different healthy frontline Hunter. inspectTeam obtains that context from the real 30-block entity query.",
+    "positive_control": {
+      "change": "Observation-only before/after output, original fixture and assertions.",
+      "passed": 12,
+      "result": "Actual loaded/ticking/query membership true; original native RETREAT succeeded. This was not claimed as a fix.",
+      "run": "phase4-native-focused-18",
+      "tests": 12
+    }
+  },
+  "failure_preserved": {
+    "artifact_id": 15576320233,
+    "artifact_sha256": "05159ff540adb577a38df8367335b44d303298a7bfaf4ed80c22b3c92de115f4",
+    "candidate": "c1946121343853a633267eebccb883a68bcf55f1",
+    "diagnostic_limit": "The failed run did not record entity-query membership. The readiness explanation is supported by the pinned native predicate, the boundary-crossing setup, and subsequent observations; it is not a captured historical query result.",
+    "failure": "retreatkeepsnativecoverpositionwhileallowingrangedpower: Native retreat chooses cover behind the healthy frontline teammate",
+    "full_native_tests": 558,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46821009651/job/143254439516",
+    "origin": [
+      5050650,
+      -60,
+      -2630377
+    ],
+    "passed": 557,
+    "retained_directory": "/workspace/scratch/c8e16ef8422a/phase4-evidence/ci-c194612/native-modern"
+  },
+  "same_tree_ci_control": {
+    "artifact_id": 15576851298,
+    "artifact_sha256": "5470ee1a61d6dd190450d1e8c62e997e9a1cea72ad368af8c1754e7b3ce215d6",
+    "artifact_source": "8dd724bf6a8dec5a6a52b10c464af6e8212b7f42",
+    "candidate": "c1946121343853a633267eebccb883a68bcf55f1",
+    "full_native_passed": 558,
+    "full_native_tests": 558,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46821015814/job/143254460880",
+    "note": "This separate unchanged-source full run passed. Both its success and the push failure are retained; the focused readiness fix does not overwrite either result.",
+    "retained_directory": "/workspace/scratch/c8e16ef8422a/phase4-evidence/ci-c194612/native-modern-pr",
+    "tree": "553b02119ec61ba21bd545062d9537e1d24d0fb5",
+    "without_society_passed": 374,
+    "without_society_tests": 374
+  },
+  "schema": 1,
+  "scope": "The original twelve native Society squad integration cases. This is fixture preparation evidence, not a replacement for complete native, rendered, or independent-world acceptance.",
+  "source": {
+    "base_commit": "12a8a0938e981115e3fc1cebf1c7315909cbbc1a",
+    "base_tree": "c1a6936c81c5cea943cda950828e8633810cb4d5",
+    "compiled_manifest": {
+      "bytes": 288063,
+      "path": "/workspace/scratch/c8e16ef8422a/phase4-native-focused-19-compiled.json",
+      "sha256": "5e5156970eb6d5bc87e368372ad9a272655d48aae9cbfccc19a776e11943814a"
+    },
+    "compiled_outputs": 1319,
+    "fixture": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietySquadGameTests.java": {
+        "bytes": 32350,
+        "sha256": "b17f21ef995566606043b320ae78810c534bd7e84f5d2401f25870a435a111bf"
+      }
+    },
+    "native_society_jar": {
+      "bytes": 2664252,
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+    },
+    "source_inputs_verified": 646,
+    "source_manifest": {
+      "bytes": 131842,
+      "path": "/workspace/scratch/c8e16ef8422a/phase4-native-focused-19-source.json",
+      "sha256": "685295e20071fd3189194388c58c112f092e803ede799c72ac25f346d4db4d79"
+    }
+  },
+  "status": "focused_native_passed",
+  "validation": {
+    "full_profile_holders": 85,
+    "gradle_exit_code": 0,
+    "gradle_seconds": 35,
+    "native_cases": [
+      {
+        "name": "noreadynativedecisionstillofferscustomfallback",
+        "status": "passed",
+        "xml_seconds": "0.215"
+      },
+      {
+        "name": "missingorneutraltargetcannotopenthefallbackwindow",
+        "status": "passed",
+        "xml_seconds": "0.007"
+      },
+      {
+        "name": "offensivereplacementpaysonceandsharesnativeglobalpacing",
+        "status": "passed",
+        "xml_seconds": "0.007"
+      },
+      {
+        "name": "nativeescapekeepsretreatimpulseandmovementaftermath",
+        "status": "passed",
+        "xml_seconds": "0.008"
+      },
+      {
+        "name": "emptynativeloadoutstillofferscustomfallback",
+        "status": "passed",
+        "xml_seconds": "0.005"
+      },
+      {
+        "name": "nativetanktauntsthreatawayfrombacklinerbeforecustomoffense",
+        "status": "passed",
+        "xml_seconds": "0.008"
+      },
+      {
+        "name": "nativeteamtargetadoptionfeedscustomoffense",
+        "status": "passed",
+        "xml_seconds": "0.008"
+      },
+      {
+        "name": "retreatkeepsnativecoverpositionwhileallowingrangedpower",
+        "status": "passed",
+        "xml_seconds": "0.04"
+      },
+      {
+        "name": "nativedefensekeepsitsselectedactionandownresourcepayment",
+        "status": "passed",
+        "xml_seconds": "0.004"
+      },
+      {
+        "name": "nativehealerrepairsweakestteammatebeforereadycustomoffense",
+        "status": "passed",
+        "xml_seconds": "0.006"
+      },
+      {
+        "name": "freshnativefrontlineapproachcanuseshortcut",
+        "status": "passed",
+        "xml_seconds": "0.007"
+      },
+      {
+        "name": "tankprotectionandbacklinespacingrejectoffensiveshortcut",
+        "status": "passed",
+        "xml_seconds": "0.054"
+      }
+    ],
+    "native_seconds": 1.168,
+    "observations": [
+      "HG_RETREAT_PREPARED chunks=2 waitedTicks=0",
+      "HG_RETREAT_BEFORE origin=BlockPos{x=10735355, y=-60, z=903721} tick=48 hunter=(1.07353575E7, -46.0, 903722.5) cover=(1.07353575E7, -46.0, 903730.5) target=(1.07353575E7, -46.0, 903738.5) coverVisible=true hunterLoaded=true coverLoaded=true hunterTicking=true coverTicking=true health=17.694904/88.47452 coverHealth=95.37452/95.37452 sameGroup=true intent= destination=(0.0, 0.0, 0.0) lastCommand=0 nextThink=0 intentUntil=0",
+      "HG_RETREAT_AFTER origin=BlockPos{x=10735355, y=-60, z=903721} tick=48 hunter=(1.07353575E7, -46.0, 903722.5) cover=(1.07353575E7, -46.0, 903730.5) target=(1.07353575E7, -46.0, 903738.5) coverVisible=true hunterLoaded=true coverLoaded=true hunterTicking=true coverTicking=true health=17.694904/88.47452 coverHealth=95.37452/95.37452 sameGroup=true intent=RETREAT destination=(1.07353561E7, -46.0, 903727.3) lastCommand=48 nextThink=70 intentUntil=77"
+    ],
+    "review": "Independent read-only checkpoint review confirmed bounded preparation, scheduler safety, one decision, and ticket/terrain cleanup.",
+    "tasks": [
+      "clientTestClasses",
+      "verifyGameTestRuntimeIsolation",
+      "runGameTestServer"
+    ]
+  }
+}

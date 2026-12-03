@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "local-rendered-capture-checkpoint",
+  "source_commit": "eabcbbdf81de5f33e2d95524a1d6d78cbd6429b8",
+  "source_tree": "ee564a7654bd63ab2bfe09fdf94d4898c2318265",
+  "source_worktree_clean": true,
+  "status": "passed",
+  "strict_verifier_passed": true,
+  "strict_verifier_command": "GITHUB_SHA=eabcbbdf81de5f33e2d95524a1d6d78cbd6429b8 python tools/verify_client_smoke.py",
+  "checks": 2462,
+  "screenshot_count": 309,
+  "expanded_ability_count": 216,
+  "capture_report_sha256": "50dc27351240fdf0516fee700a643173401a50a8e34cf09f2174012a5ded566b",
+  "screenshots": {
+    "tournament_arena.png": {
+      "sha256": "5b4070938f2735fe678338e455ab50ad781987633b78e1bef76007abac5811c7",
+      "width": 960,
+      "height": 540
+    },
+    "society_tournaments_tablet.png": {
+      "sha256": "b624cee665488a925b54df1aaffdd21d9c7fd7dff47b3818b0403dd00ded42ba",
+      "width": 960,
+      "height": 540
+    },
+    "society_tournaments.png": {
+      "sha256": "9685246e17e5f7ab50a90a05d56af96d6cef3c41fba08a67756b79047da9242b",
+      "width": 960,
+      "height": 540
+    },
+    "society_tournaments_wide.png": {
+      "sha256": "fdb0e36cc13923f13e8bd9319e18fdd9f63c3be3a1cb7c3127494cc590b35b7a",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "tournament_observations": {
+    "arena_uuid": "aa330180-f702-4dd1-b8fe-cdd5945b990c",
+    "event_uuid": "63ace8e9-b1cb-49f2-a78d-d0541f15164c",
+    "arena_packet": true,
+    "create_packet": true,
+    "enter_packet": true,
+    "withdraw_packet": true,
+    "license_country": 5,
+    "venue_country": 5,
+    "wallet_before": 10000,
+    "wallet_after": 10000,
+    "prepared_ranks": {
+      "previous_rank": 6.0,
+      "hunter_rank": 6.0,
+      "actual_rank": "S",
+      "level": 1.0,
+      "rank_number": 6.0,
+      "registered_rank": "S",
+      "system_player": false
+    },
+    "entered_ranks": {
+      "previous_rank": 6.0,
+      "hunter_rank": 6.0,
+      "actual_rank": "S",
+      "level": 1.0,
+      "rank_number": 6.0,
+      "registered_rank": "S",
+      "system_player": false
+    },
+    "client_cap_packet": true,
+    "client_clear_packet": true,
+    "uncapped_mana": 11000.0,
+    "uncapped_intelligence": 100.0,
+    "spent_mana": 275.0,
+    "limited_client": {
+      "hud_mana": 1000.0,
+      "speed": 0.12,
+      "maximum_mana": 1000.0,
+      "effective_intelligence": 5.0,
+      "mana": 275.0
+    },
+    "restored_client": {
+      "hud_mana": 11000.0,
+      "speed": 0.6000000014901161,
+      "maximum_mana": 11000.0,
+      "effective_intelligence": 100.0,
+      "mana": 275.0
+    },
+    "reconnect_refill_after_proof": true,
+    "arena_capture": {
+      "world_geometry_verified": true,
+      "camera_type": "FIRST_PERSON",
+      "announcements_clear": true,
+      "native_announcement_state": {
+        "queued": 0,
+        "active": false
+      }
+    }
+  },
+  "integrated_monster_observations": {
+    "gallery_fixture": "Explicit test-only native guard and living core per species; these are not fabricated gate events.",
+    "owner_found_command": true,
+    "save_rejoin_verified": true,
+    "exceptional_model_rendered": true,
+    "rendered_species": [
+      "INSECTOID",
+      "GOBLIN",
+      "ORC",
+      "UNDEAD",
+      "DRAGON",
+      "FUNGAL",
+      "DEMON",
+      "BEAST"
+    ],
+    "saved_health_fraction": 0.825,
+    "injury_retained_after_reprojection": true,
+    "owner_projection_command": true,
+    "same_survivor_identity": true,
+    "distinct_species_models": true
+  },
+  "integrated_monster_response": {
+    "public_association_card_rendered": true,
+    "native_escape_observed": true
+  }
+}

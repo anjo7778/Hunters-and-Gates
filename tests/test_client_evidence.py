@@ -407,6 +407,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        self.result["checks"] += sorted(client.PHONE_CHECKS)
+        for name,page in client.PHONE_PAGES.items():
+            self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
+                "gui_width":480,"gui_height":270,"construct_kind":-2})
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}

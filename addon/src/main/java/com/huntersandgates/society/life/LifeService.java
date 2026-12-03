@@ -319,9 +319,21 @@ public final class LifeService {
         if (!services.life().playerConversation(hunterId, player.getUUID(), Math.max(0, data.getSimulationCycle())))
             return "You have already spent time together today.";
         p.adjustPlayerOpinion(player.getUUID(), 1); data.setDirty();
+        com.huntersandgates.phone.PhoneChatService.recordConversation(player,hunterId,Math.max(0,data.getSimulationCycle()));
         return boundedName(p.name) + " remembers your conversation.";
     }
 
+    /** Local meeting admission uses only the real loaded native body. No pathfinding, reservation of duties or tracking. */
+    public static boolean nearbyMeetingContact(ServerPlayer player,UUID hunterId) {
+        MinecraftServer server=player.getServer();requireThread(server);
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator())return false;
+        var data=HunterSocietySavedData.get(server.overworld());var p=data.getHunterProfile(hunterId);
+        if(p==null||!rawIdle(p))return false;
+        HunterEntity entity=loadedIdentity(server,data,p);
+        return entity!=null&&entity.isAlive()&&!entity.isRemoved()&&entity.level()==player.level()
+                &&player.distanceToSqr(entity)<=24*24&&player.hasLineOfSight(entity)
+                &&!entity.isInvisibleTo(player)&&entity.getTarget()==null;
+    }
     private static HunterEntity loadedIdentity(MinecraftServer server, HunterSocietySavedData data, SocietyHunterProfile p) {
         if (p.presenceEntityId == null) return null;
         for (var level : server.getAllLevels()) {

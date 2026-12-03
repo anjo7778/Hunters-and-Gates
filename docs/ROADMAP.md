@@ -2,7 +2,8 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.4` release.
+The repository manifest/lock pin the verified `0.5.0-alpha.5` release;
+[Phase 5 verification](PHASE5_VERIFICATION.md) records its publication and activation.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
 and Story) are accepted future work, not implemented;
@@ -15,7 +16,8 @@ integration. The shutdown corrections passed at source
 `a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64` and its identical-tree PR checkout.
 The [acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds that closure, the earlier
 successful source and the intervening shutdown failures to their own evidence.
-Later infrastructure retains the subphases below. The active pack is unchanged.
+Later infrastructure retains the subphases below. This optional city foundation
+does not add Lost Cities to the managed pack.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -1507,23 +1509,34 @@ that a new world provides usable facilities and services without manual
 construction or configuration. Mod declarations, downloaded schematics,
 algorithm tests and server boot alone do not pass these gates.
 
-## 5. Tournaments and suppression — implemented in source; final acceptance pending
+## 5. Tournaments and suppression — implemented and verified in alpha.5
 
-Implemented for source version `0.5.0-alpha.5`. The
-[Phase 5 guide and acceptance matrix](PHASE5_TOURNAMENTS.md) describe the physical
-bout lifecycle, verified entry, suppression, tournament interface, finite funded
-prizes and sponsorship integration. Combined Java, native, absent-Society and
-Python checks passed locally and native acceptance also passed in hosted CI.
-Final rendered-client, integrated-city and release acceptance remains pending;
-the managed pack still selects `0.5.0-alpha.4` until separate publication and
-activation.
+Published in `0.5.0-alpha.5` and selected by the pack definition. The
+[Phase 5 guide and acceptance matrix](PHASE5_TOURNAMENTS.md) describe physical
+bouts, assessed entry, temporary suppression, the tournament interface, funded
+prizes and sponsorship integration. The [verification record](PHASE5_VERIFICATION.md)
+records the verified source, published bytes and activation review.
 
-Official tournaments use knockout/surrender/ring-out rules and effect cleanup.
-Separate genuine newcomer events from rank-limited open events. A powerful player
-can enter the latter with enforced effective-power limits. Suppression must cover
-damage, health, mana, speed, defenses, equipment, summons and lingering effects,
-and cannot create healing/mana by toggling. Concealment is a separate information
-effect. Releasing the limiter during an eligible event disqualifies the entrant.
+The integrated candidate `2281b764cdd2798c8d3dc84de77c1b27dc648867` passed
+309 Java tests, 433 native GameTests, 281 tests without optional Hunter Society,
+467 city-native GameTests, 249 Python tests, all 76 required method checks and
+38 licensed assets locally. Its exact-head hosted workflow passed all core,
+rendered and city gates. Complete client8 verification recorded 2,462 checks,
+309 original captures and a real save/rejoin, with the Monster Society gallery
+and persistence checks retained. Source PR #46 is merged; release source
+`e5af6e83639a168f9cc7299a0aeb35e7fe5e845d` has the same verified tree.
+Release workflow 46819386983 passed all six prerequisite jobs and publication;
+the public JAR's size and SHA-256 were independently verified. The manifest and
+lock select `0.5.0-alpha.5`. [Activation PR #50](https://github.com/anjo7778/Hunters-and-Gates/pull/50)
+requires published-pack compatibility and Windows delivery checks before merge.
+
+Official tournaments use knockout, surrender and ring-out rules with effect
+cleanup. Genuine newcomer events and rank-limited open events have distinct
+admission checks. Stronger eligible players can enter open divisions with
+enforced limits on damage, health, mana, movement, defenses, equipment, summons
+and lingering effects. Removing a limiter cannot refill health or mana.
+Concealment changes public information separately. Releasing a limiter during
+an active bout disqualifies its participant.
 
 ### Hunter evaluations and international competitions
 
@@ -1531,11 +1544,13 @@ Provides official rank assessment and reassessment, competitive training,
 academy events and national/international tournaments. Independent Hunters can
 enter without guild membership. Recorded results determine rankings, titles,
 sponsorship eligibility and funded prizes. Event rules match entrants without
-scaling the entire world to the player. Equipment eligibility, summons and
-lingering effects remain subject to suppression. Physical arenas provide
-spectator galleries and medical recovery; the owner can configure competition
-frequency. Simulated outcomes and repeatable training cannot mint rare items
-or bypass normal progression.
+scaling the entire world to the player. Guild championships use one representative
+per native guild in individual bouts. Equipment eligibility, summons and
+lingering effects remain subject to suppression. The owner explicitly builds
+and registers physical arenas with spectator galleries and medical recovery;
+city generation does not automatically place these venues. The owner can
+configure competition frequency. Simulated outcomes and repeatable training
+cannot mint rare items or bypass normal progression.
 
 ## 6. Advanced gates, equipment, endgame and System services — planned
 

@@ -22,8 +22,8 @@ import net.solocraft.network.SololevelingModVariables;
  * excludes NeoForge FakePlayer from its capability, and vanilla's convenience
  * mock hardcodes creative mode (which makes native casts free).
  */
-final class TestHunters implements AutoCloseable {
-    final ServerPlayer player;
+public final class TestHunters implements AutoCloseable {
+    public final ServerPlayer player;
     private final EmbeddedChannel channel;
 
     private TestHunters(GameTestHelper helper) {
@@ -48,7 +48,7 @@ final class TestHunters implements AutoCloseable {
         helper.assertTrue(!player.isCreative() && !player.isSpectator(), "Fixture must pay native mana");
     }
 
-    static TestHunters unawakened(GameTestHelper helper) {
+    public static TestHunters unawakened(GameTestHelper helper) {
         return new TestHunters(helper);
     }
 
@@ -60,7 +60,7 @@ final class TestHunters implements AutoCloseable {
         return fixture;
     }
 
-    SololevelingModVariables.PlayerVariables state() {
+    public SololevelingModVariables.PlayerVariables state() {
         return player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null)
                 .orElseThrow(() -> new AssertionError("Native capability unexpectedly disappeared"));
     }

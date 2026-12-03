@@ -1,0 +1,9 @@
+Hunters & Gates — original smartphone resources
+
+First-party smartphone localization and cuboid model definitions were authored for the project. The model references vanilla Minecraft block textures by resource identifier; no vanilla or third-party texture files are redistributed here. No separate license grant is asserted. Exact paths and SHA-256 hashes are recorded in the asset manifest.
+
+The Phase 7.9 credential models additionally reference existing vanilla item textures by identifier. They are first-party item model definitions; no texture binaries are copied.
+
+Phase 7.10 device models also reference existing vanilla item textures only. Their recipe and behavior definitions are original project work.
+
+The detailed Phase 7 device collection uses first-party cuboid geometry and an original opaque 32x32 RGB color palette. It replaces the provisional vanilla-reference models; no third-party textures are incorporated.

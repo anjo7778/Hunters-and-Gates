@@ -104,6 +104,7 @@ public final class RenderedModernTransitJourneys {
         int diagnosticSamples;
         final ArrayDeque<Map<String,Object>> boardingDecisions=new ArrayDeque<>();
         NativeTimetableObservation nativeObserver;
+        NativeAirTimetableObservation airWaitObserver;
         CompletableFuture<NativeTimetableObservation.Reading> nativePending;
         NativeTimetableObservation.Reading nativeReading;
         final List<Map<String,Object>> nativeProgress=new ArrayList<>();
@@ -586,8 +587,12 @@ public final class RenderedModernTransitJourneys {
             if(leg.nativeReading!=null)require(reading.serverTick()>=leg.nativeReading.serverTick()&&reading.nativeMillis()>=leg.nativeReading.nativeMillis(),"Native surface observation moved backwards");
             require(leg.nativeProgress.size()<4096,"Native surface wait observation bound exceeded");
             if(leg.nativeFirstObservedAt==0)leg.nativeFirstObservedAt=reading.observedAtNanos();
-            leg.nativeProgress.add(Map.of("server_tick",reading.serverTick(),"native_millis",reading.nativeMillis(),
-                    "wall_elapsed_millis",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L,"riding_native_vehicle",reading.ridingVehicle()));
+            var progress=new LinkedHashMap<String,Object>();progress.put("server_tick",reading.serverTick());progress.put("native_millis",reading.nativeMillis());
+            progress.put("wall_elapsed_millis",(reading.observedAtNanos()-leg.nativeFirstObservedAt)/1_000_000L);progress.put("riding_native_vehicle",reading.ridingVehicle());
+            if(airMode(ride))progress.put("native_fleet",reading.fleet().stream().map(body->{
+                var compact=new LinkedHashMap<String,Object>();for(String key:List.of("vehicle","siding","on_route","path_sections","models"))compact.put(key,body.get(key));return Map.copyOf(compact);
+            }).toList());
+            leg.nativeProgress.add(Map.copyOf(progress));
             leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put("progress",List.copyOf(leg.nativeProgress));
             facts.put("schedule_revalidations",leg.nativeProgress.size());facts.put("final_schedules",reading.schedules());
             facts.put("final_fleet",reading.fleet());facts.put("final_client_visibility",reading.clientVisibility());
@@ -603,11 +608,15 @@ public final class RenderedModernTransitJourneys {
         // server read queued after this fixture step completes.
         if(leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))return true;
         long now=System.nanoTime();
-        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=2_000_000_000L)){
+        if(leg.nativePending==null&&(leg.nativeReading==null||now-leg.nativeRequestedAt>=(airMode(ride)?5_000_000_000L:2_000_000_000L))){
             var server=mc.getSingleplayerServer();require(server!=null&&mc.player!=null,"Native surface wait lost its actual server/player");
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
             leg.nativePending=server.submit(()->{
                 var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
+                if(airMode(ride)){
+                    if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
+                    return leg.airWaitObserver.read(player,requested);
+                }
                 if(leg.nativeObserver==null)leg.nativeObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,
                         ride.filter.equals("FERRY")?org.mtr.core.data.TransportMode.BOAT:org.mtr.core.data.TransportMode.TRAIN);
                 return leg.nativeObserver.read(player,requested);
@@ -618,7 +627,7 @@ public final class RenderedModernTransitJourneys {
     /** Test-only observation: scheduled TRAIN/BOAT waits use the frozen native
      * deadline and the existing 240s guard without native-clock advance.
      * This permits a progressing scheduled wait to exceed 240s wall time. */
-    private static boolean boundedNativeWait(Ride ride){return ride.filter.equals("FERRY")||ride.filter.equals("RAIL")||ride.filter.equals("METRO");}
+    private static boolean boundedNativeWait(Ride ride){return ride.filter.equals("FERRY")||ride.filter.equals("RAIL")||ride.filter.equals("METRO")||airMode(ride);}
     private void stopWalking(){mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);}
     private boolean nativeScene(Leg leg){
         if(mc.player==null||mc.level==null||mc.screen!=null||leg.vehicle==0||!VehicleRidingMovement.isRiding(leg.vehicle))return false;
@@ -836,7 +845,7 @@ public final class RenderedModernTransitJourneys {
         result.put("legs",ride.legs.stream().map(l->{Map<String,Object> values=new LinkedHashMap<>();values.put("mode",l.route.mode().name());values.put("origin",l.origin.id());values.put("destination",l.destination.id());
             values.put("native_vehicle",Long.toString(l.vehicle));values.put("native_model",l.nativeModel);values.put("door",l.door);values.put("alighting",l.alighting);values.put("start_tick",l.startTick);values.put("arrival_tick",l.endTick);
             if(!l.nativeWait.isEmpty())values.put("native_wait",l.nativeWait);
-            if(ride.filter.equals("RAIL")||ride.filter.equals("METRO")){
+            if(ride.filter.equals("RAIL")||ride.filter.equals("METRO")||airMode(ride)){
                 values.put("origin_platform",Long.toString(l.originPlatform));values.put("destination_platform",Long.toString(l.destinationPlatform));
                 values.put("native_route",Long.toString(l.nativeRoute));
             }

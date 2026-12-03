@@ -18,6 +18,7 @@ from uuid import UUID
 
 import verify_modern_smoke as foundation
 import verify_native_timetable
+import verify_air_timetable
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require
 
 MODELS = {
@@ -350,6 +351,8 @@ def validate_journeys(result):
                 if index:
                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
                             "The paid native rail transfer changes its actual connecting platform.")
+            elif mode == "FLIGHT":
+                verify_air_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet)
             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
             number(leg.get("maximum_observed_step"), 0, distance, "Native maximum step")

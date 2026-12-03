@@ -7,6 +7,7 @@ from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_modern_journeys as gate
+from test_air_timetable import wait_for_leg
 
 
 def identity(index):
@@ -100,6 +101,11 @@ def synthetic():
                 legs[-1].update(origin_platform=platforms[0], destination_platform=platforms[1], native_route="71",
                     native_wait=rail_wait(start, origin=platforms[0], destination=platforms[1]),
                     alighting={"native_vehicle": "123", "destination_platform": platforms[1]})
+            elif mode == "FLIGHT":
+                platforms=("12","11") if name=="private_charter" else ("11","12")
+                legs[-1].update(origin_platform=platforms[0],destination_platform=platforms[1],native_route="71",
+                    alighting={"native_vehicle":"123","destination_platform":platforms[1]})
+                legs[-1]["native_wait"]=wait_for_leg(legs[-1])
         journeys[name + "_journey"] = {"ticket": ticket, "origin": origin, "destination": destination,
             "paid": 100, "gold_before": 800000, "gold_after": 799900, "start_tick": 100, "arrival_tick": 1000,
             "route_preload_requests": 0, "endpoint_chunk_requests": 10, "legs": legs,
@@ -147,6 +153,16 @@ def synthetic():
 
 
 class ModernJourneyGateTests(unittest.TestCase):
+    def test_public_flight_and_charter_require_their_actual_bound_air_wait(self):
+        changes=[lambda leg:leg.pop("native_wait"),lambda leg:leg["native_wait"].update(policy="finite_native_train_rotation_v1"),
+            lambda leg:leg["native_wait"].update(deadline_native_millis=9_999_999),lambda leg:leg.update(origin_platform="99"),
+            lambda leg:leg["native_wait"]["schedules"][0].update(max_vehicles=1)]
+        for name in ("passenger_flight","private_charter"):
+            for change in changes:
+                with self.subTest(journey=name,change=change):
+                    result=synthetic();change(result["journeys"][name+"_journey"]["legs"][0])
+                    with self.assertRaises(ValueError):gate.validate_journeys(result)
+
     def test_every_paid_rail_leg_requires_its_bound_train_wait(self):
         changes = [lambda leg: leg.pop("native_wait"),
             lambda leg: leg["native_wait"].pop("native_transport_mode"),

@@ -1980,6 +1980,133 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    /** Controlled original-stock fixture exercises real native insertion,
+     * timed manufacturing, disk checkpoints and reopening. It does not
+     * substitute for the separate city deed / assigned NPC acceptance. */
+    @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch="equipment_workshop_checkpoint",timeoutTicks=500)
+    public static void nativeWorkshopCheckpointCollectsAndReopensRealStation(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var level=helper.getLevel();var f=new Fixture(helper);var actor=TestHunters.awakened(helper);
+        try{
+            var buyer=f.hunter("Controlled workshop owner",1000);
+            var player=actor.player;
+            for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
+            var station=helper.absolutePos(new BlockPos(3,2,3));var pylon=station.east();
+            player.setYRot(0F);player.setPos(station.getX()+.5,station.getY(),station.getZ()-1.5);
+            var furnishing=Class.forName("com.huntersandgates.society.commerce.WorkshopCityFurnishing");
+            var place=furnishing.getDeclaredMethod("place",net.minecraft.server.level.ServerLevel.class,BlockPos.class,ResourceLocation.class);
+            place.setAccessible(true);
+            helper.assertTrue((Boolean)place.invoke(null,level,station,ResourceLocation.parse("slrforge:mana_anvil"))
+                    &&(Boolean)place.invoke(null,level,pylon,ResourceLocation.parse("slrforge:mana_pylon")),
+                "Public furnishing's actual native no-player placement creates both controllers");
+            var anvil=level.getBlockEntity(station);var power=level.getBlockEntity(pylon);
+            helper.assertTrue(anvil!=null&&power!=null,"Actual native controller pair");
+            var menu=NativeForgePowerGameTests.menu(helper,player,station,1);
+            if(!"SHAPING".equals(((Enum<?>)anvil.getClass().getMethod("mode").invoke(anvil)).name()))
+                helper.assertTrue(menu.clickMenuButton(player,0),"Actual shaping mode");
+            var recipe=ResourceLocation.parse("huntersgates:forgeworks/shaping/argentite_sword_blade");
+            var stage=com.huntersandgates.equipment.NativeStationWorkPlan.requirements(recipe).orElseThrow();
+            var stock=NativeForgePowerGameTests.stack(helper,"huntersgates:argentite_ingot").copyWithCount(3);
+            var pattern=NativeForgePowerGameTests.stack(helper,stage.pattern());
+            // Exactly one controlled original material stack and one real
+            // donor pattern are moved into the existing ownership ledger.
+            var originals=new ArrayList<CommerceState.Lot>();
+            var lotsField=CommerceState.class.getDeclaredField("lots");lotsField.setAccessible(true);
+            var lots=(java.util.Map<UUID,CommerceState.Lot>)lotsField.get(f.state);
+            for(var stack:List.of(stock,pattern)){
+                player.setItemSlot(EquipmentSlot.MAINHAND,stack.copy());
+                var actual=player.getMainHandItem();
+                var lot=new CommerceState.Lot(UUID.randomUUID(),CommerceState.Owner.hunter(buyer.hunterId),
+                    (CompoundTag)actual.save(level.registryAccess()),actual.getHoverName().getString(),f.cycle);
+                lot.stockCountry=0;lots.put(lot.id,lot);originals.add(lot);
+                player.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+            }
+            var jobId=UUID.randomUUID();
+            var root=f.state.toTag();var rows=root.getList("lots",Tag.TAG_COMPOUND);
+            for(var entry:rows){
+                var row=(CompoundTag)entry;row.putString("status","WORKSHOP_RESERVED");row.putUUID("workshop_for",jobId);
+            }
+            var row=new CompoundTag();row.putUUID("id",jobId);row.putUUID("hunter",buyer.hunterId);
+            row.putUUID("presence",UUID.randomUUID());row.putUUID("deed_owner",UUID.randomUUID());
+            row.putString("facility","controlled-workshop");row.putString("infrastructure","controlled-infrastructure");
+            row.putLong("version",0);row.putInt("country",0);row.putLong("station",station.asLong());
+            row.putLong("pylon",pylon.asLong());row.putLong("seed",1);row.putLong("observed",level.getGameTime());
+            row.putString("recipe",stage.recipe());row.putString("item",stage.output());
+            var debits=new net.minecraft.nbt.ListTag();
+            for(int i=0;i<originals.size();i++){
+                var original=originals.get(i);var debit=new CompoundTag();debit.putUUID("lot",original.id);
+                debit.putInt("count",i==0?2:1);debit.putBoolean("pattern",i==1);debit.put("snapshot",original.stack.copy());debits.add(debit);
+            }
+            row.put("debits",debits);var jobs=new net.minecraft.nbt.ListTag();jobs.add(row);root.put("workshop_jobs",jobs);
+
+            // Fuel before installing the controlled claim. No direct mana write.
+            var fueled=NativeForgePowerGameTests.feedPylon(helper,player,pylon);
+            var reservation=CommerceState.fromTag(root);
+            var jobType=Class.forName("com.huntersandgates.society.commerce.WorkshopReservations$Job");
+            var lifecycle=Class.forName("com.huntersandgates.society.commerce.WorkshopNativeTransfer");
+            var jobField=CommerceState.class.getDeclaredField("workshopJobs");jobField.setAccessible(true);
+            var job=((java.util.Map<UUID,?>)jobField.get(reservation)).get(jobId);
+            var begin=lifecycle.getDeclaredMethod("stageRevalidated",net.minecraft.server.level.ServerLevel.class,jobType,
+                com.huntersandgates.equipment.NativeStationWorkPlan.Plan.class);
+            var collect=lifecycle.getDeclaredMethod("collect",net.minecraft.server.level.ServerLevel.class,jobType);
+            var settle=lifecycle.getDeclaredMethod("settleCaptured",net.minecraft.server.level.ServerLevel.class,jobType,long.class);
+            var reopen=lifecycle.getDeclaredMethod("reopen",net.minecraft.server.level.ServerLevel.class,UUID.class);
+            var observe=lifecycle.getDeclaredMethod("observe",net.minecraft.server.level.ServerLevel.class,jobType);
+            for(var method:List.of(begin,collect,settle,reopen,observe))method.setAccessible(true);
+            var services=f.carrier.hg$getServices();
+            var active=new SocietyServicesState(services.life(),reservation,services.civic(),services.policyRevision());
+            var plan=com.huntersandgates.equipment.NativeStationWorkPlan.plan(level,recipe,List.of(stock),pattern).orElseThrow();
+            final boolean[] closed={false};
+            Runnable cleanup=()->{
+                if(!closed[0]){closed[0]=true;actor.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+            };
+            helper.startSequence().thenWaitUntil(()->helper.assertTrue(fueled.getAsBoolean()
+                    &&NativeForgePowerGameTests.integer(power,"storedMana")>=stage.mana(),"Physical Pylon absorbed actual fuel"))
+                .thenExecute(()->{
+                    try{
+                        f.carrier.hg$setServices(active);f.data.setDirty();level.getDataStorage().save();
+                        helper.assertTrue(!f.data.isDirty(),"Initial native Society file saved");
+                        helper.assertTrue((Boolean)begin.invoke(null,level,job,plan),"Exact native staging and both persisted checkpoint readbacks");
+                        helper.assertTrue(!(Boolean)begin.invoke(null,level,job,plan),"Staging cannot repeat");
+                    }catch(Exception failure){cleanup.run();helper.assertTrue(false,"Native staging checkpoint: "+failure);}
+                })
+                .thenWaitUntil(()->{
+                    try{helper.assertTrue("READY".equals(observe.invoke(null,level,job).toString()),
+                        "Actual timed native processing, pattern retention and exact mana debit");}
+                    catch(ReflectiveOperationException failure){helper.assertTrue(false,"Native observation: "+failure);}
+                })
+                .thenExecute(()->{
+                    try{
+                        helper.assertTrue((Boolean)collect.invoke(null,level,job),"Capture actual native output and reusable pattern to persisted receipt");
+                        helper.assertTrue(!(Boolean)collect.invoke(null,level,job),"Cannot collect actual output twice");
+                        var key=new com.huntersandgates.society.commerce.IndustrialKnowledge.Key(1,0,stage.recipe(),stage.output());
+                        helper.assertTrue(reservation.productionEvidence(key).isEmpty(),"No credit before settlement");
+                        long cycle=Math.max(f.cycle, f.data.getSimulationCycle());
+                        helper.assertTrue((Boolean)settle.invoke(null,level,job,cycle),"Settle exact native capture and hold original stock");
+                        helper.assertTrue(reservation.lot(jobId).status==CommerceState.LotStatus.WORKSHOP_SETTLED
+                            &&reservation.lot(originals.get(0).id).stack.getInt("count")==1
+                            &&reservation.lot(originals.get(1).id).stack.equals(originals.get(1).stack),
+                            "Actual output, surplus and original pattern retained under settlement hold");
+                        // Reload the real serialized society extension before reopening.
+                        var reloaded=CommerceState.fromTag(reservation.toTag());
+                        f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
+                        helper.assertTrue((Boolean)reopen.invoke(null,level,jobId),"Verified empty native machines reopen from reloaded held receipt");
+                        helper.assertTrue(!(Boolean)reopen.invoke(null,level,jobId),"Reopen cannot replay");
+                        helper.assertTrue(reloaded.lot(jobId).status==CommerceState.LotStatus.STORED
+                            &&reloaded.lot(originals.get(1).id).status==CommerceState.LotStatus.STORED
+                            &&ItemStack.matches(ItemStack.parseOptional(level.registryAccess(),reloaded.lot(jobId).stack),
+                                NativeForgePowerGameTests.stack(helper,stage.output()))
+                            &&reloaded.productionEvidence(key).orElseThrow().completedOrders()==1,
+                            "One actual finished product and one production event after reopening");
+                        helper.assertTrue(!com.huntersandgates.society.commerce.WorkshopAccess.denies(level,station,false),
+                            "Settled native workstation is reusable");
+                    }catch(Exception failure){helper.assertTrue(false,"Native collection/reopen checkpoint: "+failure);}
+                    finally{cleanup.run();}
+                }).thenSucceed();
+        }catch(Exception|AssertionError failure){actor.close();f.close();throw failure;}
+    }
+
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState previous;final Tag quarantine;final CommerceState state;final long cycle;

@@ -143,18 +143,51 @@ public final class SocietyView {
         public int slots(int round){return round<0||round>=rounds()?0:Integer.highestOneBit(entrants.size()-1)>>round;}
         public BracketBout bout(int round,int slot){return bouts.stream().filter(b->b.round()==round&&b.slot()==slot).findFirst().orElse(null);}
     }
-    public record GuildMember(String name,String rank,String grade) {
-        public GuildMember {boundedText(name,80);boundedText(rank,16);boundedText(grade,32);}
+    public record GuildMember(String name,String rank,String grade,String managementTarget) {
+        public GuildMember(String name,String rank,String grade){this(name,rank,grade,"");}
+        public GuildMember {
+            boundedText(name,80);boundedText(rank,16);boundedText(grade,32);boundedText(managementTarget,36);
+            if(!managementTarget.isEmpty()&&(!managementTarget.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                    ||!java.util.Set.of("MEMBER","OFFICER","VICE_MASTER").contains(grade)))
+                throw new IllegalArgumentException("Invalid guild management identity");
+        }
+    }
+    public record GuildRegion(int country,String name,String relation,boolean travel,boolean emergency,boolean office,boolean mayOpen){
+        public GuildRegion{
+            boundedText(name,128);boundedText(relation,32);
+            if(country<0||country>=32||name.isBlank()||relation.isBlank()||mayOpen&&(!travel||office))
+                throw new IllegalArgumentException("Invalid guild regional status");
+        }
+    }
+    /** Owner-only native aggregates, not a financial entitlement or new logistics simulation. */
+    public record GuildAdministration(int home,String homeName,int roster,int target,int teams,int available,int recovering,int committed,
+                                      long dailySalary,long officeUpkeep,List<GuildRegion> regions){
+        public GuildAdministration {
+            boundedText(homeName,128);regions=List.copyOf(regions);
+            if(home< -1||home>=32||roster<0||roster>50||target< -1||target>50||teams<0||teams>10000
+                    ||available<0||recovering<0||committed<0||(long)available+recovering+committed>roster
+                    ||dailySalary<0||officeUpkeep<0||officeUpkeep>75||regions.size()>31
+                    ||home<0&&(!homeName.isEmpty()||!regions.isEmpty())||home>=0&&homeName.isBlank()
+                    ||regions.stream().anyMatch(r->r.country()==home)
+                    ||regions.stream().map(GuildRegion::country).distinct().count()!=regions.size())
+                throw new IllegalArgumentException("Invalid owner guild administration view");
+        }
     }
     public record GuildOffice(int country,String name,boolean funded,String lastRecruitment,boolean mayClose) {
         public GuildOffice {boundedText(name,128);boundedText(lastRecruitment,256);if(country<0||country>31)throw new IllegalArgumentException("Invalid office country");}
     }
     /** Treasury and management grades are exclusively projected to the actual native guild owner. */
-    public record GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices) implements Card {
+    public record GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices,
+                             GuildAdministration administration) implements Card {
+        public GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices){
+            this(leader,politics,owner,treasury,members,offices,null);
+        }
         public GuildPanel {
             boundedText(leader,160);boundedText(politics,256);members=List.copyOf(members);offices=List.copyOf(offices);
             if(members.size()>50||offices.size()>3||(owner?treasury<0:treasury!=-1)
-                    ||!owner&&(members.stream().anyMatch(m->!m.grade().isEmpty())||offices.stream().anyMatch(GuildOffice::mayClose))
+                    ||!owner&&(administration!=null||members.stream().anyMatch(m->!m.grade().isEmpty()||!m.managementTarget().isEmpty())||offices.stream().anyMatch(GuildOffice::mayClose))
+                    ||members.stream().filter(m->!m.managementTarget().isEmpty()).map(GuildMember::managementTarget).distinct().count()
+                        !=members.stream().filter(m->!m.managementTarget().isEmpty()).count()
                     ||offices.stream().map(GuildOffice::country).distinct().count()!=offices.size())throw new IllegalArgumentException("Invalid guild view");
         }
     }

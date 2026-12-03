@@ -126,6 +126,30 @@ public final class NativeSocietyGuildGameTests {
             var rows=com.huntersandgates.society.SocietyPortal.handle(stranger.player,request).rows();
             helper.assertTrue(rows.stream().anyMatch(row->row.id().equals(guild.id.toString())&&row.card().equals(foreign)),
                     "Public guild directory receives the same authorized dashboard after paging");
+            var administration=own.administration();
+            helper.assertTrue(administration!=null&&administration.roster()==2
+                    &&administration.target()==50&&administration.dailySalary()==40
+                    &&administration.officeUpkeep()==25
+                    &&administration.regions().stream().anyMatch(region->region.country()==1&&region.office()&&!region.mayOpen()),
+                    "Owner administration reports native roster, salaries and funded regional office");
+            helper.assertTrue(foreign.administration()==null&&foreign.members().stream().allMatch(member->member.managementTarget().isEmpty()),
+                    "Public dashboard cannot expose administrative records or targets");
+            visible.status=HunterLifeStatus.ACTIVE;
+            visible.injuryDaysRemaining=0;
+            var refreshed=GuildOrganizationService.dashboard(owner.player,f.data,f.commerce,civic,guild.id);
+            helper.assertTrue(refreshed.members().getFirst().managementTarget().equals(visible.hunterId.toString()),
+                    "Actual disclosed available member has an exact administrative target");
+            var rank=visible.rank;long salary=visible.dailySalary;
+            helper.assertTrue(!GuildOrganizationService.assignMemberGrade(stranger.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.OFFICER).ok()
+                    &&!GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,hidden.hunterId,"MEMBER",GuildMemberGrade.OFFICER).ok(),
+                    "Foreign ownership and concealed member requests are denied");
+            helper.assertTrue(GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.OFFICER).ok()
+                    &&visible.guildGrade==GuildMemberGrade.OFFICER
+                    &&!GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.MEMBER).ok(),
+                    "Native owner changes an available officer grade once; stale expected grade cannot replay");
+            helper.assertTrue(visible.rank.equals(rank)&&visible.dailySalary==salary
+                    &&guild.ownerUUID.equals(owner.player.getUUID())&&GuildTreasuryManager.balance(guild,f.data)==balance,
+                    "Administrative grade leaves combat rank, salary, ownership and treasury untouched");
             helper.assertTrue(!GuildOrganizationService.closeBranch(stranger.player,f.data,f.commerce,guild.id,1).ok()
                     &&GuildTreasuryManager.balance(guild,f.data)==balance,"Reading a guild cannot authorize a foreign close or spend");
         }helper.succeed();

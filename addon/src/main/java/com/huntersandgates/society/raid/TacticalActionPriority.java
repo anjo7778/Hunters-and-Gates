@@ -3,8 +3,12 @@ package com.huntersandgates.society.raid;
 /** Bounded preferences for real admitted power actions; does not execute, aim, spend or estimate exact damage. */
 public final class TacticalActionPriority {
     public record Situation(int healthPercent, int targetHealthPercent, int fatigue,
-                            int distanceBlocks, int nearbyHostiles, boolean chargedGuard) {
+                            int distanceBlocks, int nearbyHostiles, boolean chargedGuard, ObservedRaidThreat threat) {
+        public Situation(int healthPercent,int targetHealthPercent,int fatigue,int distanceBlocks,int nearbyHostiles,boolean chargedGuard) {
+            this(healthPercent,targetHealthPercent,fatigue,distanceBlocks,nearbyHostiles,chargedGuard,ObservedRaidThreat.UNKNOWN);
+        }
         public Situation {
+            java.util.Objects.requireNonNull(threat);
             if (healthPercent < 0 || healthPercent > 100 || targetHealthPercent < 0 || targetHealthPercent > 100
                     || fatigue < 0 || fatigue > 100 || distanceBlocks < 0 || distanceBlocks > 64
                     || nearbyHostiles < 1 || nearbyHostiles > 4) throw new IllegalArgumentException("Invalid tactical observation");
@@ -36,6 +40,7 @@ public final class TacticalActionPriority {
             if (a.area() && s.nearbyHostiles() >= 2) score += 18 * (s.nearbyHostiles() - 1);
             if (a.control() && s.distanceBlocks() <= 5) score += 12;
         }
+        score += s.threat().preference(s,a);
         // Conserve resources against a nearly defeated target and when already tired.
         int costWeight = s.targetHealthPercent() <= 20 ? 3 : s.fatigue() >= 65 ? 2 : s.fatigue() >= 40 ? 1 : 0;
         return score - costWeight * a.fatigueCost();

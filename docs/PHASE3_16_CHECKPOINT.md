@@ -1879,6 +1879,49 @@ justify it.
   authoritative outcome resolution, reinforcement/extraction and physical
   state transfer remain open. No main merge, publication or activation.
 
+## Fifty-fourth slice: visible enemy tactical intelligence and strict raid evidence
+
+- Loaded managed Hunter combat now observes the current actual visible
+  hostile's armor and attack attributes, whether it implements the native
+  ranged-attack interface, and whether its current Mob target is the Hunter.
+  Missing or nonfinite attributes are unknown, not zero. No extra scan,
+  chunk load, hidden enemy information, inferred resistance or armor bypass.
+  Actual line of sight, native hostility, legal targets and tactical policy
+  remain required. Existing admitted ability priorities receive a bounded
+  additive protection/control preference for close focused heavy threats
+  or a focused ranged-capable threat. Armored opponents can favor control
+  as a tactical option, not a claim of vulnerability. Nearly defeated
+  targets preserve the previous resource-conservation policy. No native
+  cast, resource, timing, reward, damage, status or target authority changes.
+- Executed Java 21 standalone: 200,504 observation and extreme-input
+  cases; 13,973 contextual bonuses and 99,921 unaffordable action checks
+  passed. Exact tested ObservedRaidThreat blob
+  `09f2c8fbb577d26343766ca906e9c6fd2b22cc87` and TacticalActionPriority
+  blob `90b82961a6d5c8c0ff8afb22c80121ff10255904`.
+  Added corresponding JUnit and a real Husk/native Hunter GameTest for
+  read-only observation, actual target changes and action preference.
+  Native test and transformed runtime remain unverified.
+- Corrected the evidence collector's documented annotation failure:
+  permit the exact @SuppressWarnings("unchecked") annotation between
+  @GameTest and its method, retain exact source counts, unique method
+  names and fail-closed behavior for unsupported annotations. Include
+  NativeSocietyEncounterGameTests and NativeSocietyCombatGameTests in
+  the release-rechecked evidence domains. Five standalone Python parser
+  tests passed; inspected all 13 current source domains before this
+  slice (118 annotated methods, all matched uniquely). A new regression
+  adds one native combat case. Full Python tests and real XML collector
+  verification are required on the new source.
+- At initial inspection checkpoint 50–53 server runs were queued.
+  Preserve their evidence and do not interpret earlier gameplay results
+  as acceptance of new source. Local pinned native JAR retrieval still
+  fails DNS resolution. The existing native symbol inventory confirms
+  gateRank, gateInfo and redGate, but not a reviewed gate-to-dungeon
+  instance/enemy-pool binding or lawful interior scouting record.
+  The new observation applies only to current loaded visible enemies;
+  persistent, disclosed gate-specific scouting and offscreen enemy
+  profiles remain open. No omniscient enemy lists or fabricated dungeon
+  data, no outcome replacement, main merge, publication or activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

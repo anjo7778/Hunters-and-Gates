@@ -10,6 +10,7 @@ import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.society.raid.NativeTacticalReadiness;
 import com.huntersandgates.society.raid.ForecastTechnique;
 import com.huntersandgates.society.raid.TacticalActionPriority;
+import com.huntersandgates.society.raid.ObservedRaidThreat;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
 import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
 import com.nexshey.huntersociety.combat.HunterSkillLibrary;
@@ -327,7 +328,26 @@ public final class NativeSocietyPowerBridge {
             count+=nearby.size();
         }
         return new TacticalActionPriority.Situation(healthPercent(hunter),healthPercent(target),fatigue,
-                (int)Math.clamp(Math.round(hunter.distanceTo(target)),0,64),count,PowerCombat.kineticEnergy(hunter)>=1);
+                (int)Math.clamp(Math.round(hunter.distanceTo(target)),0,64),count,PowerCombat.kineticEnergy(hunter)>=1,
+                observedThreat(hunter,target));
+    }
+
+    /** Query only the actual current visible hostile, never an unloaded dungeon or inferred boss. */
+    public static ObservedRaidThreat observeCurrentThreat(HunterEntity hunter){
+        if(hunter==null||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread())
+            return ObservedRaidThreat.UNKNOWN;
+        var target=hunter.getTarget();
+        if(!validTarget(hunter,target)||!PowerCombat.hasLoadedLineOfSight(hunter,target))return ObservedRaidThreat.UNKNOWN;
+        return observedThreat(hunter,target);
+    }
+
+    private static ObservedRaidThreat observedThreat(HunterEntity hunter,LivingEntity target){
+        var armor=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        var attack=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        return ObservedRaidThreat.capture(armor==null?Double.NaN:armor.getValue(),
+                attack==null?Double.NaN:attack.getValue(),hunter.getMaxHealth(),
+                target instanceof net.minecraft.world.entity.monster.RangedAttackMob,
+                target instanceof net.minecraft.world.entity.Mob mob&&mob.getTarget()==hunter);
     }
 
     private static int healthPercent(LivingEntity entity){

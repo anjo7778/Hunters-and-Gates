@@ -198,6 +198,37 @@ public final class NativeSocietyCombatGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tacticalThreatUsesActualVisibleHostileAttributes(GameTestHelper helper){
+        try(var f=fixture(helper,PowerFamily.SANS)){
+            var hunter=f.hunter();var target=f.target();
+            var armor=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+            var attack=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+            helper.assertTrue(armor!=null&&attack!=null,"Actual Husk exposes native armor and attack attributes");
+            armor.setBaseValue(20);attack.setBaseValue(hunter.getMaxHealth()/2.0);
+            target.setTarget(hunter);
+            var before=f.profile().save();
+            var threat=NativeSocietyPowerBridge.observeCurrentThreat(hunter);
+            helper.assertTrue(threat.armor()==20&&threat.attackPercent()==50&&!threat.rangedCapable()
+                            &&threat.targetingHunter()&&before.equals(f.profile().save()),
+                    "Visible hostile observation reads native armor, attack attribute and target without changing the Hunter");
+            var situation=new com.huntersandgates.society.raid.TacticalActionPriority.Situation(100,100,0,4,1,false,threat);
+            var protection=new com.huntersandgates.society.raid.TacticalActionPriority.Action(8,false,false,false,true,false,false,false);
+            var offense=new com.huntersandgates.society.raid.TacticalActionPriority.Action(8,true,false,false,false,false,false,true);
+            helper.assertTrue(com.huntersandgates.society.raid.TacticalActionPriority.score(situation,protection)>
+                            com.huntersandgates.society.raid.TacticalActionPriority.score(situation,offense),
+                    "Confirmed close focused threat increases protection preference rather than inventing armor penetration");
+            target.setTarget(null);
+            helper.assertTrue(!NativeSocietyPowerBridge.observeCurrentThreat(hunter).targetingHunter(),
+                    "The observation follows the current actual hostile target");
+            hunter.setTarget(null);
+            helper.assertTrue(NativeSocietyPowerBridge.observeCurrentThreat(hunter).equals(
+                            com.huntersandgates.society.raid.ObservedRaidThreat.UNKNOWN),
+                    "No currently visible hostile means no intelligence is inferred");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void kineticRequiresAConfirmedNativeGuardSource(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.KINETIC)) {
             var state = NativePowerStorage.state(fixture.hunter()).orElseThrow();

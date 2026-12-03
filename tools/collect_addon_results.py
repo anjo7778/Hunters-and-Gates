@@ -17,12 +17,17 @@ SOCIETY_TESTS = {
     "life": "NativeSocietyLifeGameTests", "lineage": "NativeSocietyLineageGameTests",
     "civic": "NativeSocietyCivicGameTests", "commerce": "NativeSocietyCommerceGameTests",
     "guild": "NativeSocietyGuildGameTests", "wire": "SocietyWireGameTests",
+    "encounters": "NativeSocietyEncounterGameTests", "raid_combat": "NativeSocietyCombatGameTests",
     "tournament": "NativeSocietyTournamentGameTests",
     "tournament_sponsorship": "NativeSocietyTournamentSponsorshipGameTests",
     "tournament_suppression": "TournamentSuppressionGameTests",
 }
 _JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
-_GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
+# Only the reviewed unchecked-generics annotation may occur between these.
+# Other annotations or declaration shapes still fail the exact-count check.
+_GAME_METHOD = re.compile(
+    r'@GameTest\s*\([^)]*\)\s*(?:@SuppressWarnings\s*\(\s*"unchecked"\s*\)\s*)?'
+    r'public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(')
 
 
 def society_methods(root: Path) -> dict[str, list[str]]:

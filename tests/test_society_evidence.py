@@ -69,6 +69,21 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_sponsorship"], "NativeSocietyTournamentSponsorshipGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_suppression"], "TournamentSuppressionGameTests")
 
+    def test_raid_suites_are_required_and_unchecked_annotation_is_counted(self):
+        self.assertEqual(evidence.SOCIETY_TESTS["encounters"], "NativeSocietyEncounterGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["raid_combat"], "NativeSocietyCombatGameTests")
+        path = self.sources / (evidence.SOCIETY_TESTS["encounters"] + ".java")
+        path.write_text(path.read_text().removesuffix("}") +
+                        '@GameTest(template="empty") @SuppressWarnings("unchecked") public static void newRaidRegression(GameTestHelper helper) {}\n}')
+        result = self.coverage()
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual(result["domains"]["encounters"]["missing"], ["newraidregression"])
+        self.report(self.native, self.native_names + ["newraidregression"])
+        self.assertEqual(self.coverage()["status"], "pass")
+        path.write_text(path.read_text().replace('@SuppressWarnings("unchecked")', '@Disabled'))
+        self.assertEqual(self.coverage()["status"], "fail")
+        self.assertIn("unsupported annotated GameTest", self.coverage()["error"])
+
     def test_missing_tournament_regression_fails_even_with_many_unrelated_passing_cases(self):
         for domain in ("tournament", "tournament_sponsorship", "tournament_suppression"):
             missing = self.methods[domain][0]

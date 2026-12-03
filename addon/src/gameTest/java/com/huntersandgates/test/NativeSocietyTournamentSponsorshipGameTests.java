@@ -13,7 +13,7 @@ import com.huntersandgates.tournament.TournamentState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
@@ -42,8 +42,8 @@ public final class NativeSocietyTournamentSponsorshipGameTests {
         services.life().settings(false, true);
         services.life().enroll(sponsor.hunterId, LifeState.Career.RESEARCHER, LifeState.Specialty.GENERAL, "Study", false, 25, false, cycle, 0, 0);
         services.life().observe(sponsor.hunterId, cycle, 0, 0, true, false, 0, LifeState.Routine.AVAILABLE);
-        try (var applicant = TestHunters.awakened(helper)) {
-            UUID identity = applicant.player.getUUID(); applicant.state().golds = 77;
+        try (var applicant = TestHunters.awakened(helper); var money = new WorldMoneyWitness(helper)) {
+            UUID identity = applicant.player.getUUID(); money.fund(applicant,77);
             var profile = nativeData.getOrCreatePlayerProfile(identity); profile.publicReputation = 0; profile.soloGateClears = 0; profile.partyGateClears = 0;
             services.civic().observe(identity, true, "Arena applicant", 0, "E", CivicState.LicenseStatus.ACTIVE, cycle);
             helper.assertTrue(!CommerceService.requestSponsorship(applicant.player, nativeData, services.commerce(), sponsor.hunterId).ok()
@@ -60,14 +60,14 @@ public final class NativeSocietyTournamentSponsorshipGameTests {
                 helper.assertTrue(tournaments.resolve(event, match.id(), identity, TournamentState.Outcome.KNOCKOUT, i * 10L + 2, true), "Fixture records one distinct official result");
             }
             helper.assertTrue(TournamentService.sponsorshipEligible(server, identity) && profile.publicReputation == 0
-                    && profile.soloGateClears == 0 && PlayerGuildFunds.balance(applicant.player) == 77,
+                    && profile.soloGateClears == 0 && WorldCredits.balance(applicant.player) == 77,
                     "Recorded arena eligibility changes no native rank, gate counter or wallet");
             services.civic().conceal(identity, true);
             helper.assertTrue(!TournamentService.sponsorshipEligible(server, identity), "A public sponsor cannot use a currently concealed result");
             services.civic().conceal(identity, false);
             var funded = CommerceService.requestSponsorship(applicant.player, nativeData, services.commerce(), sponsor.hunterId);
-            helper.assertTrue(funded.ok() && sponsor.marketGold == 9500 && PlayerGuildFunds.balance(applicant.player) == 77,
-                    "Eligible arena results unlock a campaign funded by precisely 500 existing sponsor gold");
+            helper.assertTrue(funded.ok() && sponsor.marketGold == 9500 && WorldCredits.balance(applicant.player) == 77,
+                    "Eligible arena results unlock a campaign funded by precisely 500 existing sponsor Credits");
             var contract = services.commerce().contracts().stream().filter(c -> c.id.equals(funded.id())).findFirst().orElseThrow();
             helper.assertTrue(contract.escrow == 500 && contract.status == CommerceState.ContractStatus.ACTIVE
                     && !CommerceService.requestSponsorship(applicant.player, nativeData, services.commerce(), sponsor.hunterId).ok() && sponsor.marketGold == 9500,
@@ -78,7 +78,7 @@ public final class NativeSocietyTournamentSponsorshipGameTests {
             profile.soloGateClears = 1; // Existing native-counter fixture boundary, not an extra production reward.
             CommerceService.advance(server, nativeData, services.commerce(), cycle + 2, 8);
             helper.assertTrue(CommerceService.claimProceeds(applicant.player, nativeData, services.commerce()).ok()
-                    && sponsor.marketGold + PlayerGuildFunds.balance(applicant.player) == 10_077
+                    && sponsor.marketGold + WorldCredits.balance(applicant.player) == 10_077
                     && contract.escrow == 0 && contract.status == CommerceState.ContractStatus.COMPLETED,
                     "The existing recorded-clear contract transfers the finite escrow and conserves both native wallets");
             CommerceService.advance(server, nativeData, services.commerce(), cycle + 2, 8);

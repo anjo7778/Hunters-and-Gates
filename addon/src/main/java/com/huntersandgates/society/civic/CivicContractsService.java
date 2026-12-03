@@ -7,7 +7,7 @@ import com.huntersandgates.society.civic.CivicState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.List;
 import java.util.UUID;
@@ -27,11 +27,11 @@ final class CivicContractsService {
         if (!mayRead(player,pending)) return fail("This private case is not available to you.");
         long cycle = Math.max(0,SocietyServices.nativeData(server).getSimulationCycle());
         UUID id = CivicState.derived(player.getUUID(),"investigation_bounty:" + caseId,cycle);
-        if (amount < 1 || amount > 1_000_000 || !state.contracts().canFund(id,cycle)) return fail("Choose 1–1,000,000 gold for one available investigation contract.");
+        if (amount < 1 || amount > 1_000_000 || !state.contracts().canFund(id,cycle)) return fail("Choose 1–1,000,000 Credits for one available investigation contract.");
         Bounty bounty = new Bounty(id,player.getUUID(),caseId,amount,cycle,Status.OPEN,null,-1);
-        if (!PlayerGuildFunds.spend(player,amount)) return fail("You do not have enough native gold for this investigation bounty.");
+        if (!WorldCredits.spend(player,amount)) return fail("You do not have enough Credits for this investigation bounty.");
         state.contracts().funded(bounty); SocietyServices.changed(server);
-        return ok("Funded " + amount + " gold for actual investigation work. The verdict does not affect the reward.",id);
+        return ok("Funded " + amount + " Credits for actual investigation work. The verdict does not affect the reward.",id);
     }
     static CivicService.ContractResult refund(ServerPlayer player,UUID id) {
         var server = player.getServer(); CountryServer.requireThread(server); var services = SocietyServices.state(server);
@@ -42,10 +42,10 @@ final class CivicContractsService {
         Investigation investigation = services.civic().investigation(bounty.caseId());
         if (bounty.status() == Status.OPEN && investigation != null && investigation.reviewedCycle() >= bounty.createdCycle()
                 && investigation.investigator() != null) return fail("That investigation has been worked; its funded reward belongs to the investigator.");
-        if (PlayerGuildFunds.balance(player) > 9_007_199_254_740_991L - bounty.amount()) return fail("Your native wallet cannot receive this exact refund yet.");
         long cycle = Math.max(0,SocietyServices.nativeData(server).getSimulationCycle());
-        PlayerGuildFunds.add(player,bounty.amount()); services.civic().contracts().settled(id,Status.REFUNDED,null,cycle);
-        SocietyServices.changed(server); return ok("Returned the unspent investigation escrow to your native wallet.",id);
+        if (!WorldCredits.add(player,bounty.amount())) return fail("Your Credits account cannot receive this refund yet; the escrow is retained.");
+        services.civic().contracts().settled(id,Status.REFUNDED,null,cycle);
+        SocietyServices.changed(server); return ok("Returned the unspent investigation escrow to your Credits account.",id);
     }
     static void advance(MinecraftServer server,HunterSocietySavedData data,CivicState state,long cycle) {
         for (Bounty bounty : state.contracts().bounties()) {
@@ -102,14 +102,14 @@ final class CivicContractsService {
         List<UUID> witnesses = CivicEvents.witnesses(player.serverLevel(),player,body.position()).stream()
                 .filter(w -> !w.equals(player.getUUID()) && !w.equals(officialId)).limit(8).toList();
         Bribe payment = new Bribe(id,player.getUUID(),officialId,caseId,200,cycle,witnesses,false);
-        if (!PlayerGuildFunds.spend(player,200)) return fail("This corrupt official asks for 200 native gold.");
+        if (!WorldCredits.spend(player,200)) return fail("This corrupt official asks for 200 Credits.");
         official.marketGold += 200; state.contracts().bribed(payment); state.resolve(caseId,true,cycle);
         int country = state.registration(officialId).country();
         for (UUID witness : witnesses) {
             state.report(CivicState.derived(id,"bribed_official",cycle),officialId,country,Offense.BRIBERY,witness,Source.WITNESS,cycle);
             state.report(CivicState.derived(id,"bribe_payer",cycle),player.getUUID(),country,Offense.BRIBERY,witness,Source.WITNESS,cycle);
         }
-        SocietyServices.changed(server); return ok("The official took 200 gold and dismissed the case. Witnessed corruption can reopen it and lead to new warrants.",id);
+        SocietyServices.changed(server); return ok("The official took 200 Credits and dismissed the case. Witnessed corruption can reopen it and lead to new warrants.",id);
     }
     private static boolean receptive(ServerPlayer player,HunterSocietySavedData data,CivicState state,UUID id) {
         SocietyHunterProfile profile = data.getHunterProfile(id); Registration registration = state.registration(id);

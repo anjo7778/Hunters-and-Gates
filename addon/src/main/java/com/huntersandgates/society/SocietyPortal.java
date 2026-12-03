@@ -308,7 +308,7 @@ public final class SocietyPortal {
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
                 viewer.getMainHandItem().copy(), viewer.getOffhandItem().copy(),
                 viewer.getInventory().items.stream().map(ItemStack::copy).toList(),preview));
-        return new Outcome(true, "Review the " + quoted.fee() + " gold offer below. Payment starts only when you accept.");
+        return new Outcome(true, "Review the " + quoted.fee() + " Credits offer below. Payment starts only when you accept.");
     }
     private static Outcome acceptOffer(ServerPlayer viewer, SocietyServicesState state, UUID id) {
         Offer offered = OFFERS.get(viewer);
@@ -383,7 +383,7 @@ public final class SocietyPortal {
                     var nativeGuild = GuildSavedData.get(viewer.server.overworld()).getGuild(organization.guildId());
                     boolean owns = nativeGuild != null && viewer.getUUID().equals(nativeGuild.ownerUUID);
                     var guildActions = new ArrayList<Action>();
-                    if (owns) guildActions.add(action("branch_open", "Open regional office", "Enter a country name. Costs 500 guild gold plus 25 gold per active day."));
+                    if (owns) guildActions.add(action("branch_open", "Open regional office", "Enter a country name. Costs 500 guild Credits plus 25 Credits per active day."));
                     if (organization.maySponsor()) guildActions.add(action("guild_sponsor", "Business sponsorship", "Ask this economic guild to fund a future recorded native gate clear."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
                             List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
@@ -407,7 +407,7 @@ public final class SocietyPortal {
                         actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));
                     }
                     if (actions.size() < 4 && registration != null)
-                        actions.add(action("intelligence", "Report · 25 gold", "A local broker compiles disclosed records. Same-day repeats are free."));
+                        actions.add(action("intelligence", "Report · 25 Credits", "A local broker compiles disclosed records. Same-day repeats are free."));
                     String rank = NativeSocietyPresentationBridge.publicStatus(viewer.getServer(), profile.hunterId)
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
@@ -487,14 +487,14 @@ public final class SocietyPortal {
                 result.section(Section.CASES);
                 for (var investigation : CivicService.reviewableCases(viewer, state.civic())) {
                     var actions = new ArrayList<Action>();
-                    if (investigation.canFund()) actions.add(action("case_fund", "Fund investigation", "Enter gold for independent case work. Payment never depends on conviction."));
-                    if (investigation.canBribe()) actions.add(action("case_bribe", "Offer bribe · 200", "Pay 200 gold to a nearby receptive official. Witnesses can expose corruption."));
+                    if (investigation.canFund()) actions.add(action("case_fund", "Fund investigation", "Enter Credits for independent case work. Payment never depends on conviction."));
+                    if (investigation.canBribe()) actions.add(action("case_bribe", "Offer bribe · 200", "Pay 200 Credits to a nearby receptive official. Witnesses can expose corruption."));
                     result.add(row(investigation.id().toString(), "Case · " + investigation.subject(),
                             List.of(display(investigation.offense()) + " · " + display(investigation.status()),
                                     countryName(viewer, investigation.country()), "Visible to the subject, actual witnesses and world owner."), actions));
                 }
                 for (var bounty : CivicService.bounties(viewer, state.civic())) result.add(row(bounty.id().toString(), "Investigation contract",
-                        List.of(bounty.amount() + " gold · " + display(bounty.status()), "Assigned recipient: " + bounty.recipient()),
+                        List.of(bounty.amount() + " Credits · " + display(bounty.status()), "Assigned recipient: " + bounty.recipient()),
                         bounty.canRefund() ? List.of(action("case_refund", "Refund unused funds", "Return your unspent investigation funding.")) : List.of()));
                 for (var sanction : CivicService.guildSanctions(viewer.server, state.civic())) result.add(row("sanction-" + sanction.guild(),
                         "Guild sanction · " + sanction.name(), List.of(sanction.reason(), sanction.cases() + " supported cases across "
@@ -557,7 +557,7 @@ public final class SocietyPortal {
         }
         Offer offered = OFFERS.get(viewer);
         if (offered != null && viewer.server.overworld().getGameTime() > offered.expires()) { OFFERS.remove(viewer); offered = null; }
-        if (offered != null) result.pinQuote(row(offered.id().toString(), "Service offer · " + offered.fee() + " gold",
+        if (offered != null) result.pinQuote(row(offered.id().toString(), "Service offer · " + offered.fee() + " Credits",
                 List.of(offered.detail(), offered.days() + " society days · materials, if required, are additional",
                         "This quote expires after one minute of active world time."),
                 List.of(action("accept_offer", "Accept service", "Pay the quoted amount and begin this service."),
@@ -569,15 +569,15 @@ public final class SocietyPortal {
         var commerce = CommerceService.snapshot(viewer, data, state.commerce());
         if (page == Page.MARKET) {
             result.section(Section.PAYMENTS);
-            result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
+            result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " Credits ready to collect",
                     "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
-                    ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
+                    ? List.of(action("proceeds_claim", "Collect Credits", "Collect your settled sales and outbid refunds.")) : List.of()));
             result.section(Section.AUCTIONS);
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
-                if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));
+                if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a Credits amount. The bid is funded from your Credits account."));
                 if (auction.ownSeller() && auction.currentBid() == 0) actions.add(action("auction_cancel", "Cancel auction", "Unbid lots can be withdrawn and claimed."));
-                result.add(row(auction.id().toString(), auction.title(), List.of("Reserve " + auction.reserve() + " gold · funded bid " + auction.currentBid(),
+                result.add(row(auction.id().toString(), auction.title(), List.of("Reserve " + auction.reserve() + " Credits · funded bid " + auction.currentBid(),
                         "Closes on society day " + auction.endsCycle() + (auction.ownSeller() ? " · your auction" : "")), actions));
             }
             result.section(Section.WAREHOUSE);
@@ -585,7 +585,7 @@ public final class SocietyPortal {
                     List.of("Your item is ready to collect with its saved components."), List.of(action("lot_claim", "Collect item", "Keep one inventory slot empty."))));
         } else {
             result.section(Section.INSURANCE);
-            result.add(row("insurance", "Hunter insurance", List.of("350 gold for seven society days of coverage.",
+            result.add(row("insurance", "Hunter insurance", List.of("350 Credits for seven society days of coverage.",
                     "One actual death claim, limited by collected reserves; premium is nonrefundable."),
                     List.of(action("insurance", "Review coverage", "Review the premium before accepting coverage."))));
             result.section(Section.ORDERS);
@@ -597,7 +597,7 @@ public final class SocietyPortal {
             result.section(Section.CONTRACTS);
             for (var contract : commerce.contractRows()) result.add(row(contract.id().toString(), "Your " + display(contract.title()) + " contract",
                     List.of(display(contract.status()) + " · through society day " + contract.endsCycle(),
-                            contract.unusedRetainer() + " gold in unused retainer"), contract.mayCancel()
+                            contract.unusedRetainer() + " Credits in unused retainer"), contract.mayCancel()
                             ? List.of(action("contract_cancel", "Cancel contract", "End this contract and return its refundable unused retainer.")) : List.of())
                     .withCard(new ServiceContract(ServiceKind.valueOf(contract.title()),ServiceStatus.valueOf(contract.status()),
                             contract.endsCycle(),contract.unusedRetainer())));
@@ -606,7 +606,7 @@ public final class SocietyPortal {
                 var publicRegistration = state.civic().registration(specialist.id());
                 if (publicRegistration != null && publicRegistration.concealed()) continue;
                 var actions = new ArrayList<Action>();
-                if (specialist.profession().equalsIgnoreCase("ENCHANTER")) actions.add(action("enchant", "Enchant quote", "Hold compatible equipment and an enchanted book. Review actual material and gold costs."));
+                if (specialist.profession().equalsIgnoreCase("ENCHANTER")) actions.add(action("enchant", "Enchant quote", "Hold compatible equipment and an enchanted book. Review actual material and Credits costs."));
                 if (specialist.profession().equalsIgnoreCase("ALCHEMIST")) actions.add(action("brew", "Brewing quote", "Hold a native brewing input, reagent in your off hand, and blaze powder in inventory."));
                 if (specialist.canRepair()) actions.add(action("repair", "Repair quote", "Hold a damaged item and its repair material in your off hand."));
                 if (specialist.canCraft()) actions.add(action("commission", "Commission quote", "Enter the output item's name. Bring the recipe ingredients."));
@@ -615,7 +615,7 @@ public final class SocietyPortal {
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
                 String profession=safe(specialist.profession(),128);
                 var record=row(specialist.id().toString(),specialist.name(),List.of(profession,
-                        "Services use native gold, real materials and available working time."),actions);
+                        "Services use Credits, real materials and available working time."),actions);
                 result.add(profession.isBlank()?record:record.withCard(new Provider(profession)));
             }
             if (result.isEmpty()) result.add(row("services", "Specialist services", List.of("Available specialists appear here as their careers develop."), List.of()));
@@ -710,7 +710,7 @@ public final class SocietyPortal {
     private static long amount(String text) {
         try { long amount = Long.parseLong(text.replace(",", "")); if (amount > 0) return amount; }
         catch (NumberFormatException ignored) {}
-        throw new IllegalArgumentException("Enter a positive whole amount of gold first.");
+        throw new IllegalArgumentException("Enter a positive whole amount of Credits first.");
     }
     private static Outcome outcome(CommerceService.Result result) { return new Outcome(result.ok(), result.message()); }
     private static Action action(String verb, String label, String hint) { return new Action(safe(verb, 40), safe(label, 40), safe(hint, 256)); }

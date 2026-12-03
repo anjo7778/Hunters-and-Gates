@@ -12,7 +12,6 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import com.nexshey.huntersociety.ranker.RankerCareerManager;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -29,6 +28,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Disposable local examiner and native-clear test seam; enrollment/exams only use real UI packets. */
 public final class NativePlayerAcademyClientProbe {
+    private static WorldMoneyClientWitness money;
     private static final Map<String,Object> evidence=new LinkedHashMap<>();
     private static final List<Map<String,Object>> courses=new ArrayList<>();
     private static final Map<BlockPos,BlockState> platform=new LinkedHashMap<>();
@@ -47,6 +47,7 @@ public final class NativePlayerAcademyClientProbe {
     public static Vec3 returnPosition(){return previous;}
 
     public static void prepare(ServerPlayer player){
+        money = new WorldMoneyClientWitness(player, evidence);
         require(student==null&&CountryServer.canEdit(player),"Personal academy fixture needs its fresh isolated integrated owner");
         var services=SocietyServices.state(player.server);var countries=CountryServer.data(player.server);
         require(services!=null&&countries.healthy()&&player.level().dimension().equals(Level.OVERWORLD)
@@ -132,7 +133,7 @@ public final class NativePlayerAcademyClientProbe {
         current.put("civic_before",civicBefore);current.put("civic_after",civicAfter);
         current.put("native_before",nativeBefore);current.put("native_after",nativeAfter);
         current.put("recorded_clears",civicAfter-civicBefore);current.put("ready_for_exam",true);
-        examWallet=PlayerGuildFunds.balance(player);examRank=NativeHunterAccess.rank(player);examSkills=List.copyOf(NativeHunterAccess.learned(player));
+        examWallet=money.balance(player);examRank=NativeHunterAccess.rank(player);examSkills=List.copyOf(NativeHunterAccess.learned(player));
         examNative=nativeAfter;examCivic=civicAfter;identity(player);
     }
 
@@ -154,7 +155,7 @@ public final class NativePlayerAcademyClientProbe {
         unchangedRewards(player);
         current.put("certificate_count",profile.certificates().size());current.put("certificate_revision",profile.revision());
         current.put("awarded",certificate.awarded());current.put("verified_clears",certificate.verifiedClears());
-        current.put("wallet_before_exam",examWallet);current.put("wallet_after_exam",PlayerGuildFunds.balance(player));
+        current.put("wallet_before_exam",examWallet);current.put("wallet_after_exam",money.balance(player));
         current.put("rank_before_exam",examRank);current.put("rank_after_exam",NativeHunterAccess.rank(player));
         current.put("native_after_exam",nativeClears(player));current.put("civic_after_exam",civicClears(player));
         current.put("learned_skills_unchanged",true);current.put("exam_packet",true);current.put("no_exam_rewards",true);
@@ -183,6 +184,7 @@ public final class NativePlayerAcademyClientProbe {
     }
 
     public static void afterReconnect(ServerPlayer player){
+        money.afterRejoin(player);
         require(saved!=null&&student.equals(player.getUUID())&&profile(player).equals(saved)
                 &&saved.certificates().size()==3&&saved.enrollment()==null&&nativeClears(player)==savedNative&&civicClears(player)==savedCivic,
                 "Actual world close and rejoin must preserve all three certificates and native evidence without duplication");
@@ -204,9 +206,9 @@ public final class NativePlayerAcademyClientProbe {
         return profile==null?0:profile.soloGateClears+profile.partyGateClears;
     }
     private static void unchangedRewards(ServerPlayer player){
-        require(PlayerGuildFunds.balance(player)==examWallet&&Objects.equals(NativeHunterAccess.rank(player),examRank)
+        require(money.balance(player)==examWallet&&Objects.equals(NativeHunterAccess.rank(player),examRank)
                 &&NativeHunterAccess.learned(player).equals(examSkills)&&nativeClears(player)==examNative&&civicClears(player)==examCivic,
-                "An examination must not change the native wallet, rank, abilities or earned clear counters");
+                "An examination must not change the public Credits account, rank, abilities or earned clear counters");
     }
     private static void identity(ServerPlayer player){
         var citizen=CountryServer.data(player.server).state().citizen(player.getUUID());

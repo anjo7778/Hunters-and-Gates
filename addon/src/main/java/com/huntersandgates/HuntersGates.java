@@ -17,8 +17,14 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class HuntersGates {
     public static final String ID = "huntersgates";
 
-    public HuntersGates(IEventBus modBus) {
+    public HuntersGates(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,
+                com.huntersandgates.currency.WorldCurrencyConfig.SPEC, com.huntersandgates.currency.WorldCurrencyConfig.FILE);
         PowerProfiles.ATTACHMENTS.register(modBus);
+        com.huntersandgates.food.FoodItems.ITEMS.register(modBus);
+        com.huntersandgates.food.FoodStaples.BLOCKS.register(modBus);
+        com.huntersandgates.food.FoodStaples.ITEMS.register(modBus);
+        modBus.addListener(com.huntersandgates.food.FoodNetwork::register);
         com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
         com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);

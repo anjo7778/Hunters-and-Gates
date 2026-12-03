@@ -27,7 +27,7 @@ import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
 import com.nexshey.huntersociety.gate.GateRaidPartyManager;
 import com.nexshey.huntersociety.gameplay.HunterSocietyGameRules;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -146,7 +146,7 @@ public final class NativeSocietyGateRightsGameTests {
         withReadyFixture(helper, f -> {
             var visitor = f.player(true);
             Entity gate = f.gate();
-            long wallet = PlayerGuildFunds.balance(visitor.player);
+            long wallet = WorldCredits.balance(visitor.player);
             helper.assertTrue(f.state.gateRights().grants().isEmpty()
                             && f.guilds.getGuildForPlayer(visitor.player.getUUID()) == null
                             && GateAccessService.authorize(visitor.player, gate, Mode.SOLO).allowed()
@@ -158,7 +158,7 @@ public final class NativeSocietyGateRightsGameTests {
                             && session.getString("hs_active_gate_party_type").equals("SOLO")
                             && !session.hasUUID("hs_active_gate_guild")
                             && !session.getBoolean("hs_active_gate_permit_refund_pending")
-                            && !GateOperationsManager.isOwnedGate(gate) && PlayerGuildFunds.balance(visitor.player) == wallet,
+                            && !GateOperationsManager.isOwnedGate(gate) && WorldCredits.balance(visitor.player) == wallet,
                     "The actual native public solo action begins freely without inventing guild membership or ownership");
             finish(visitor.player, f.guilds);
             f.assertNoEntry(visitor.player, gate, wallet, "Native cleanup closes the unconfirmed public transaction without a charge");
@@ -173,7 +173,7 @@ public final class NativeSocietyGateRightsGameTests {
             GuildData guild = f.guild(owner);
             Entity gate = f.gate();
             f.claim(owner, guild, gate);
-            visitor.state().golds = 200_000;
+            f.money.fund(visitor,200_000);
             visitor.player.getInventory().add(new ItemStack(Items.EMERALD, 7));
             ListTag inventory = visitor.player.getInventory().save(new ListTag()).copy();
             CompoundTag ownership = f.operation(gate).save();
@@ -207,7 +207,7 @@ public final class NativeSocietyGateRightsGameTests {
             GuildData guild = f.guild(owner);
             Entity gate = f.gate();
             f.claim(owner, guild, gate);
-            long wallet = PlayerGuildFunds.balance(visitor.player);
+            long wallet = WorldCredits.balance(visitor.player);
             int prompts = prompts().size();
             helper.assertTrue(Boolean.TRUE.equals(GateEntryManager.beforeGateEntry(helper.getLevel(), gate, visitor.player))
                             && prompts().size() == prompts,
@@ -240,7 +240,7 @@ public final class NativeSocietyGateRightsGameTests {
             f.claim(owner, guild, gate);
             Ownership ownership = f.ownership(gate);
             int gateRank = DungeonExpansionCompatibility.gateRank(gate);
-            long wallet = PlayerGuildFunds.balance(visitor.player);
+            long wallet = WorldCredits.balance(visitor.player);
             helper.assertTrue(GateAccessService.grant(owner.player, gate, visitor.player.getUUID(), Mode.SOLO, 3).ok()
                             && GateEntryManager.buildSnapshot(visitor.player, gate, "").getBoolean("soloAllowed"),
                     "The independent visitor satisfies the unchanged native solo assessment and receives lawful entry");
@@ -251,7 +251,7 @@ public final class NativeSocietyGateRightsGameTests {
                             && !session.hasUUID("hs_active_gate_guild") && !session.getBoolean("hs_active_gate_entered")
                             && gate.getPersistentData().getBoolean("hs_gate_entry_pending"),
                     "The real native solo action and portal interaction create the independent pending transaction");
-            helper.assertTrue(PlayerGuildFunds.balance(visitor.player) == wallet && !GateEntryManager.isOccupied(gate),
+            helper.assertTrue(WorldCredits.balance(visitor.player) == wallet && !GateEntryManager.isOccupied(gate),
                     "A naturally qualified solo starts free and does not claim occupancy before confirmation");
 
             // A boundary contract: no dungeon generation or combat is simulated by this invocation.
@@ -287,7 +287,7 @@ public final class NativeSocietyGateRightsGameTests {
             GuildData guild = f.guild(owner);
             Entity gate = f.gate();
             f.claim(owner, guild, gate);
-            visitor.state().golds = 200_000;
+            f.money.fund(visitor,200_000);
             helper.assertTrue(GateAccessService.grant(owner.player, gate, visitor.player.getUUID(), Mode.SOLO, 3).ok(),
                     "The native owner grants entry without granting solo capability or free payment");
             var snapshot = GateEntryManager.buildSnapshot(visitor.player, gate, "");
@@ -298,15 +298,17 @@ public final class NativeSocietyGateRightsGameTests {
             var session = visitor.player.getPersistentData();
             helper.assertTrue(session.hasUUID("hs_active_gate") && session.getBoolean("hs_active_gate_permit_refund_pending")
                             && session.getLong("hs_active_gate_permit_cost") == cost
-                            && PlayerGuildFunds.balance(visitor.player) == 200_000 - cost,
+                            && WorldCredits.UNIT.equals(session.getString(WorldCredits.PERMIT_UNIT_TAG))
+                            && WorldCredits.balance(visitor.player) == 200_000 - cost,
                     "The real native action debits exactly its original solo fee and retains its pending refund checkpoint");
             finish(visitor.player, f.guilds);
-            helper.assertTrue(PlayerGuildFunds.balance(visitor.player) == 200_000
+            helper.assertTrue(WorldCredits.balance(visitor.player) == 200_000
                             && !session.hasUUID("hs_active_gate") && !session.getBoolean("hs_active_gate_permit_refund_pending")
+                            && !session.contains(WorldCredits.PERMIT_UNIT_TAG)
                             && GateOperationsManager.isOwnedBy(gate, guild),
                     "Native cleanup refunds the failed unconfirmed entry once and preserves the owner's rights");
             finish(visitor.player, f.guilds);
-            helper.assertTrue(PlayerGuildFunds.balance(visitor.player) == 200_000,
+            helper.assertTrue(WorldCredits.balance(visitor.player) == 200_000,
                     "Native cleanup replay cannot duplicate the refund");
         });
     }
@@ -321,7 +323,7 @@ public final class NativeSocietyGateRightsGameTests {
             GuildData nextGuild = f.guild(buyer);
             Entity gate = f.gate();
             f.claim(owner, guild, gate);
-            visitor.state().golds = 200_000;
+            f.money.fund(visitor,200_000);
             f.grant(owner, visitor, gate, Mode.BOTH, 2);
             helper.assertTrue(GateAccessService.revoke(owner.player, gate, visitor.player.getUUID()).ok()
                             && !GateAccessService.authorize(visitor.player, gate, Mode.SOLO).allowed(),
@@ -386,7 +388,7 @@ public final class NativeSocietyGateRightsGameTests {
                             && !GateAccessService.authorizeParty(leader.player, gate).allowed(),
                     "The transformed native successful-ready result is denied when any member loses entry permission");
             GateEntryManager.handleAction(leader.player, gate.getUUID().toString(), "start_player_party");
-            f.assertNoEntry(leader.player, gate, PlayerGuildFunds.balance(leader.player),
+            f.assertNoEntry(leader.player, gate, WorldCredits.balance(leader.player),
                     "A stale ready-party action cannot start a raid using only the leader's permission");
             f.grant(owner, member, gate, Mode.PARTY, 3);
             member.player.setPos(gate.getX() + 65, gate.getY(), gate.getZ());
@@ -397,14 +399,14 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(!GateRaidPartyManager.validateStart(leader.player, gate).allowed(),
                     "A valid grant still cannot convert a native not-ready failure into success");
             GateRaidPartyManager.toggleReady(member.player, gate);
-            long wallet = PlayerGuildFunds.balance(leader.player);
+            long wallet = WorldCredits.balance(leader.player);
             GateEntryManager.handleAction(leader.player, gate.getUUID().toString(), "start_player_party");
             var session = leader.player.getPersistentData();
             helper.assertTrue(session.hasUUID("hs_active_gate") && session.getUUID("hs_active_gate").equals(gate.getUUID())
                             && session.getString("hs_active_gate_party_type").equals("PLAYER_PARTY")
                             && gate.getPersistentData().getBoolean("hs_gate_entry_pending")
                             && !session.getBoolean("hs_active_gate_permit_refund_pending")
-                            && PlayerGuildFunds.balance(leader.player) == wallet,
+                            && WorldCredits.balance(leader.player) == wallet,
                     "The actual native start action begins the unchanged player-party transaction for two ready permitted humans");
         });
     }
@@ -425,7 +427,7 @@ public final class NativeSocietyGateRightsGameTests {
                             && GateRaidPartyManager.isReady(gate, leader.player.getUUID())
                             && GateEntryManager.buildSnapshot(leader.player, gate, "").getBoolean("soloAllowed"),
                     "The native fixture is a ready one-human lobby whose independent leader is capable of natural solo entry");
-            long wallet = PlayerGuildFunds.balance(leader.player);
+            long wallet = WorldCredits.balance(leader.player);
             helper.assertTrue(!GateRaidPartyManager.validateStart(leader.player, gate).allowed(),
                     "A PARTY-only grant cannot exploit the native single-member lobby exception");
             GateEntryManager.handleAction(leader.player, gate.getUUID().toString(), "start_player_party");
@@ -438,7 +440,7 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(leader.player.getPersistentData().hasUUID("hs_active_gate")
                             && gate.getUUID().equals(leader.player.getPersistentData().getUUID("hs_active_gate"))
                             && gate.getPersistentData().getBoolean("hs_gate_entry_pending")
-                            && PlayerGuildFunds.balance(leader.player) == wallet,
+                            && WorldCredits.balance(leader.player) == wallet,
                     "Mode correction preserves the native singleton entry option for a naturally qualified, lawfully permitted leader");
         });
     }
@@ -466,12 +468,12 @@ public final class NativeSocietyGateRightsGameTests {
                     "Both independently recorded permissions are required for a pre-existing overlap");
             Entity associationGate = f.gate();
             f.state.gateRights().configure(f.key(associationGate), 0, Restriction.ASSOCIATION, f.cycle());
-            long beforeRequest = PlayerGuildFunds.balance(visitor.player);
+            long beforeRequest = WorldCredits.balance(visitor.player);
             helper.assertTrue(GateAccessService.requestAssociationPermit(visitor.player, associationGate, Mode.SOLO).ok()
                             && GateAccessService.authorize(visitor.player, associationGate, Mode.SOLO).allowed()
-                            && PlayerGuildFunds.balance(visitor.player) == beforeRequest,
+                            && WorldCredits.balance(visitor.player) == beforeRequest,
                     "A registered independent Hunter obtains actual Association entry permission without money or guild membership changes");
-            long wallet = PlayerGuildFunds.balance(visitor.player);
+            long wallet = WorldCredits.balance(visitor.player);
             CompoundTag serialized = f.data.save(new CompoundTag(), helper.getLevel().registryAccess());
             HunterSocietySavedData loaded = load(serialized, helper.getLevel().registryAccess());
             var loadedServices = ((SocietyServicesCarrier) (Object) loaded).hg$getServices();
@@ -567,11 +569,11 @@ public final class NativeSocietyGateRightsGameTests {
             visitor.player.setServerLevel(nether);
             try {
                 var before = visitor.player.getPersistentData().copy();
-                long wallet = PlayerGuildFunds.balance(visitor.player);
+                long wallet = WorldCredits.balance(visitor.player);
                 String feedback = GateEntryManager.startRemoteMatchmaking(visitor.player, gate.getUUID().toString());
                 helper.assertTrue(!GateAccessService.authorize(visitor.player, gate, Mode.PARTY).allowed()
                                 && before.equals(visitor.player.getPersistentData())
-                                && PlayerGuildFunds.balance(visitor.player) == wallet
+                                && WorldCredits.balance(visitor.player) == wallet
                                 && !gate.getPersistentData().getBoolean("hs_gate_entry_pending")
                                 && !GateEntryManager.isOccupied(gate),
                         "The actual native remote-matchmaking API cannot create finder/reservation/raid state across dimensions: " + feedback);
@@ -627,6 +629,7 @@ public final class NativeSocietyGateRightsGameTests {
 
     /** Scoped real-native fixtures; private access only registers test identities or controls native completion boundaries. */
     private static final class Fixture implements AutoCloseable {
+        final WorldMoneyWitness money;
         final GameTestHelper helper;
         final MinecraftServer server;
         final HunterSocietySavedData data;
@@ -649,7 +652,7 @@ public final class NativeSocietyGateRightsGameTests {
 
         @SuppressWarnings("unchecked")
         Fixture(GameTestHelper helper) throws Exception {
-            this.helper = helper;
+            this.helper = helper;money=new WorldMoneyWitness(helper);
             server = helper.getLevel().getServer();
             data = HunterSocietySavedData.get(server.overworld());
             guilds = GuildSavedData.get(server.overworld());
@@ -684,7 +687,7 @@ public final class NativeSocietyGateRightsGameTests {
             result.state().HunterRank = qualified ? 4 : 1;
             result.state().ranking = qualified ? "B" : "E";
             result.state().Level = qualified ? 60 : 1;
-            result.state().golds = 10_000;
+            money.fund(result,10_000);
             data.getOrCreatePlayerProfile(result.player.getUUID());
             countries.enroll(result.player.getUUID(), true, "", result.player.getX(), result.player.getZ(), true, null, cycle());
             CivicService.registerPlayer(result.player);
@@ -790,7 +793,7 @@ public final class NativeSocietyGateRightsGameTests {
 
         void assertNoEntry(ServerPlayer player, Entity gate, long wallet, String reason) {
             var tag = player.getPersistentData();
-            helper.assertTrue(PlayerGuildFunds.balance(player) == wallet && !tag.hasUUID("hs_active_gate")
+            helper.assertTrue(WorldCredits.balance(player) == wallet && !tag.hasUUID("hs_active_gate")
                             && !tag.getBoolean("hs_active_gate_permit_refund_pending")
                             && tag.getList("hs_active_gate_helpers", Tag.TAG_COMPOUND).isEmpty()
                             && !gate.getPersistentData().getBoolean("hs_gate_entry_pending")
@@ -834,7 +837,7 @@ public final class NativeSocietyGateRightsGameTests {
                 carrier.hg$setServices(previous);
                 carrier.hg$setQuarantinedServices(quarantine);
                 data.setDirty();
-                guilds.markDirty();
+                guilds.markDirty();money.close();
             }
         }
     }

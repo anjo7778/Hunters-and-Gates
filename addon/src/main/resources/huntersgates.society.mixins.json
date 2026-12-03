@@ -4,6 +4,10 @@
   "package": "com.huntersandgates.society.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "PlayerGuildFundsMixin",
+    "GuildDisbandCreditsMixin",
+    "RankerBonusCreditsMixin",
+    "GatePermitCreditsMixin",
     "SocietyHunterProfileMixin",
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",

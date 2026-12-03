@@ -8,7 +8,7 @@ import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceState;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -23,6 +23,7 @@ import net.minecraft.world.item.component.CustomData;
 
 /** Test-only funding and held-item fixture; all purchases/registration use real client widgets. */
 public final class NativeSocietyServicesClientProbe {
+    private static WorldMoneyClientWitness money;
     private static final Map<String, Object> evidence = new LinkedHashMap<>();
     private static UUID auction, contract, academyTeacher, academyPupil, archiveReport;
     private static String academyRecord,academyName;
@@ -45,10 +46,11 @@ public final class NativeSocietyServicesClientProbe {
     public static Map<String, Object> evidence() { return Map.copyOf(evidence); }
 
     public static void prepare(ServerPlayer player) {
+        money = new WorldMoneyClientWitness(player, evidence);
         var services = SocietyServices.state(player.server);
         require(services != null, "Native society services must be readable before the UI test");
         originalCareers = services.life().autonomousCareers();
-        PlayerGuildFunds.add(player, 10_000); wallet = PlayerGuildFunds.balance(player);
+        require(WorldCredits.add(player, 10_000), "Explicit test funding must reach the public Credits account"); wallet = money.balance(player);
         original = new ItemStack(Items.DIAMOND_SWORD); original.setDamageValue(87);
         original.enchant(player.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
                 .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS),2);
@@ -56,8 +58,8 @@ public final class NativeSocietyServicesClientProbe {
         CompoundTag serial = new CompoundTag(); serial.putString("fixture_serial", "one-service-original");
         original.set(DataComponents.CUSTOM_DATA, CustomData.of(serial));
         player.setItemInHand(InteractionHand.MAIN_HAND, original.copy());
-        evidence.put("fixture", "Test-only 10000 gold funding and one marked damaged sword; all actions use authenticated UI packets.");
-        evidence.put("wallet_before", wallet);
+        evidence.put("fixture", "Test-only 10000 Credits funding and one marked damaged sword; all actions use authenticated UI packets.");
+        evidence.put("wallet_before", wallet); evidence.put("world_credits_before", wallet);
     }
     public static void prepareAcademy(ServerPlayer player){
         var server=player.getServer();var services=SocietyServices.state(server);
@@ -121,7 +123,7 @@ public final class NativeSocietyServicesClientProbe {
         var state = SocietyServices.state(player.server).commerce();
         var lots = state.lots().stream().filter(l -> l.owner.equals(CommerceState.Owner.player(player.getUUID()))
                 && l.status == CommerceState.LotStatus.AUCTION && l.title.contains("Society escrow verification")).toList();
-        require(lots.size() == 1 && player.getMainHandItem().isEmpty() && PlayerGuildFunds.balance(player) == wallet,
+        require(lots.size() == 1 && player.getMainHandItem().isEmpty() && money.balance(player) == wallet,
                 "The native auction packet must escrow the original item once without charging the seller");
         var lot = lots.getFirst(); auction = lot.id;
         require(ItemStack.matches(original, ItemStack.parseOptional(player.registryAccess(), lot.stack)),
@@ -167,22 +169,22 @@ public final class NativeSocietyServicesClientProbe {
         require(second!=null&&second.status==CommerceState.LotStatus.CLAIMED&&second.stack.isEmpty()&&copies==1
                         &&first!=null&&first.status==CommerceState.LotStatus.AUCTION&&first.bidder==null
                         &&ItemStack.matches(original,ItemStack.parseOptional(player.registryAccess(),first.stack))
-                        &&PlayerGuildFunds.balance(player)==wallet,
-                "Collecting the comparison item must conserve both original stacks and native gold");
+                        &&money.balance(player)==wallet,
+                "Collecting the comparison item must conserve both original stacks and Credits");
         evidence.put("comparison_returned_count",copies);
     }
     public static void quoteReviewed(ServerPlayer player) {
-        require(PlayerGuildFunds.balance(player) == wallet, "Reviewing an insurance quote charged the native wallet");
+        require(money.balance(player) == wallet, "Reviewing an insurance quote charged the public Credits account");
         evidence.put("quote_before_payment", true);
     }
     public static void insurancePaid(ServerPlayer player) {
         var state = SocietyServices.state(player.server).commerce();
         var matches = state.contracts().stream().filter(c -> c.customer.equals(CommerceState.Owner.player(player.getUUID()))
                 && c.kind == CommerceState.ContractKind.INSURANCE && c.status == CommerceState.ContractStatus.ACTIVE).toList();
-        require(matches.size() == 1 && PlayerGuildFunds.balance(player) == wallet - 350,
-                "Accepting the displayed quote must pay exactly 350 native gold for one policy");
+        require(matches.size() == 1 && money.balance(player) == wallet - 350,
+                "Accepting the displayed quote must pay exactly 350 Credits for one policy");
         contract = matches.getFirst().id; evidence.put("contract_uuid", contract.toString());
-        evidence.put("premium", 350); evidence.put("wallet_after", PlayerGuildFunds.balance(player));
+        evidence.put("premium", 350); evidence.put("wallet_after", money.balance(player));
         evidence.put("service_packet", true);
         evidence.put("contract_ends",matches.getFirst().endsCycle);
         evidence.put("contract_retainer",matches.getFirst().escrow);
@@ -195,7 +197,7 @@ public final class NativeSocietyServicesClientProbe {
                 &&nativeRecord.status==CommerceState.ContractStatus.ACTIVE
                 &&nativeRecord.endsCycle==((Number)evidence.get("contract_ends")).longValue()
                 &&nativeRecord.escrow==((Number)evidence.get("contract_retainer")).longValue()
-                &&PlayerGuildFunds.balance(player)==wallet-350,
+                &&money.balance(player)==wallet-350,
                 "Reading the contract and dismissing its action must conserve native terms and wallet");
         evidence.put("contract_read_only",true);
     }
@@ -221,6 +223,7 @@ public final class NativeSocietyServicesClientProbe {
         SocietyServices.changed(player.server);
     }
     public static void afterReconnect(ServerPlayer player) {
+        money.afterRejoin(player);
         var state = SocietyServices.state(player.server);
         require(state != null && state.policyRevision() == policyRevision && state.life().autonomousCareers() == savedCareers,
                 "Society settings did not survive actual world closure and rejoin");
@@ -230,7 +233,7 @@ public final class NativeSocietyServicesClientProbe {
                 && ItemStack.matches(original, ItemStack.parseOptional(player.registryAccess(), lot.stack)),
                 "Real world save/rejoin lost or duplicated the escrowed item");
         require(state.commerce().contracts().stream().anyMatch(c -> c.id.equals(contract))
-                && PlayerGuildFunds.balance(player) == wallet - 350, "Contract and paid native balance did not survive rejoin");
+                && money.balance(player) == wallet - 350, "Contract and paid native balance did not survive rejoin");
         registered(player);
         evidence.put("save_rejoin_verified", true); evidence.put("reconnected_policy_revision", state.policyRevision());
     }

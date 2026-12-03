@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "purpose": "isolated-currency-development-only",
+  "integrationAllowed": false,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "java": 21,
+  "verifiedAt": "2026-12-03",
+  "sourceCommit": "4d9579a572d2238004f6be621b68845e730c3c11",
+  "verification": "Downloaded the original external JAR; verified publisher size and SHA-512; computed SHA-256; inspected NeoForge metadata and javap signatures. Native gameplay is a separate gate.",
+  "mods": [
+    {
+      "name": "Lightman's Currency",
+      "modId": "lightmanscurrency",
+      "modVersion": "1.21-2.3.0.6",
+      "projectId": "wvMc8AJt",
+      "versionId": "XMHRtEIk",
+      "filename": "lightmanscurrency-1.21-2.3.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/wvMc8AJt/versions/XMHRtEIk/lightmanscurrency-1.21-2.3.0.6.jar",
+      "sha256": "eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4",
+      "sha512": "47ed278271e852ce76cee225b3c8dd762fce4c5a26c4351e449d5553578cd416c056627423597a9cac89228a240c2addf91748d2c5134b902d7da12e41e292a8",
+      "size": 8073221,
+      "loader": "neoforge",
+      "minecraft": "1.21.1",
+      "side": "both",
+      "source": "https://modrinth.com/mod/lightmans-currency/version/XMHRtEIk",
+      "projectSource": "https://github.com/Lightman314/LightmansCurrency/tree/LC-1.21.1",
+      "projectLicense": {
+        "id": "Apache-2.0"
+      },
+      "requiredDependencies": [
+        {
+          "modId": "neoforge",
+          "versionRange": "[21.1.197,)"
+        },
+        {
+          "modId": "minecraft",
+          "versionRange": "[1.21.1,1.21.2)"
+        }
+      ],
+      "optionalDependencies": [
+        {
+          "modId": "curios",
+          "projectId": "vvuO3ImH"
+        },
+        {
+          "modId": "patchouli",
+          "projectId": "nU0bVIaL"
+        }
+      ]
+    }
+  ],
+  "currency": {
+    "chain": "main",
+    "baseCoin": "lightmanscurrency:coin_copper",
+    "creditsPerBaseUnit": 1,
+    "backend": "lightmanscurrency",
+    "storage": "personal-bank-only",
+    "globalBalanceCap": 1000000000000000,
+    "nativeExactMaximum": 214748364799999
+  }
+}

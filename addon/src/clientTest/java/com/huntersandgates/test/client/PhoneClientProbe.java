@@ -4,7 +4,6 @@ import com.huntersandgates.client.PhoneScreen;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.phone.PhoneItems;
 import com.huntersandgates.phone.PhoneNetwork;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -23,13 +22,14 @@ final class PhoneClientProbe {
     private static ItemStack oldMain,oldOff,valid;
     private static UUID owner;
     private static long wallet;
+    private static WorldMoneyClientWitness money;
     private static int sites;
     private PhoneClientProbe(){}
     private static void require(boolean condition,String message){
         if(!condition)throw new IllegalStateException(message);
     }
     private static long wallet(ServerPlayer p){
-        return ModList.get().isLoaded("hunter_society")?PlayerGuildFunds.balance(p):0;
+        return money.balance(p);
     }
     private static boolean bound(ItemStack stack,UUID id){
         var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
@@ -39,6 +39,7 @@ final class PhoneClientProbe {
         require(p.server.isSingleplayer()&&PhoneNetwork.connected(p)&&p.isAlive()&&!p.isSpectator(),
                 "Phone acceptance needs the real connected singleplayer owner");
         EVIDENCE.clear();owner=p.getUUID();oldMain=p.getMainHandItem().copy();oldOff=p.getOffhandItem().copy();
+        money=new WorldMoneyClientWitness(p,EVIDENCE);
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(PhoneItems.SMARTPHONE.get()));
         p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
         p.containerMenu.broadcastChanges();
@@ -61,7 +62,7 @@ final class PhoneClientProbe {
         require(result.getResult().consumesAction()&&bound(stack,owner)
                 &&p.getCooldowns().isOnCooldown(PhoneItems.SMARTPHONE.get()),
                 "Real registered use must bind the owner, succeed and start the native cooldown");
-        require(wallet(p)==wallet,"Opening the phone cannot spend or mint native gold");
+        require(wallet(p)==wallet,"Opening the phone cannot spend or mint Credits or private System Gold");
         valid=stack.copy();p.containerMenu.broadcastChanges();
         EVIDENCE.put(hand==InteractionHand.MAIN_HAND?"main_hand_use":"off_hand_use",true);
     }
@@ -70,13 +71,15 @@ final class PhoneClientProbe {
         require(!screen.isPauseScreen(),"Phone must not pause the world");
         require(view.map().available()&&sites>0&&view.map().sites().size()==sites,
                 "Phone map must receive the actual saved regional sites");
+        require(view.bank().available()&&view.bank().wallet()==wallet,
+                "The standalone public Credits bank must report the actual account with or without Society");
         if(ModList.get().isLoaded("hunter_society")){
             require(view.feed().available()&&view.bank().available()&&view.bank().wallet()==wallet
                     &&view.inbox().available()&&view.market().available(),
-                    "Phone must receive real Society records and the exact native wallet");
+                    "Phone must receive real Society records and the exact Credits account");
         }else{
-            require(!view.feed().available()&&!view.bank().available()&&!view.market().available(),
-                    "Absent Society cannot fabricate wallet or news records");
+            require(!view.feed().available()&&!view.market().available(),
+                    "Absent Society retains its public Credits bank without fabricating Society news or market records");
         }
         EVIDENCE.put("native_wallet",wallet);EVIDENCE.put("map_sites",sites);
         EVIDENCE.put("authenticated_payload",true);EVIDENCE.put("non_pausing",true);
@@ -105,6 +108,7 @@ final class PhoneClientProbe {
         }
     }
     static void rejoined(ServerPlayer p){
+        money.afterRejoin(p);
         require(owner.equals(p.getUUID())&&bound(p.getMainHandItem(),owner)
                 &&p.getMainHandItem().getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY)
                 .equals(valid.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY)),
@@ -114,6 +118,7 @@ final class PhoneClientProbe {
         p.containerMenu.broadcastChanges();EVIDENCE.put("owner_rejoined",true);
     }
     static void cleanup(ServerPlayer p){
+        money.balance(p);
         require(bound(p.getOffhandItem(),owner),"Restore only the disposable phone fixture");
         p.setItemInHand(InteractionHand.MAIN_HAND,oldMain);p.setItemInHand(InteractionHand.OFF_HAND,oldOff);
         p.containerMenu.broadcastChanges();EVIDENCE.put("fixture_restored",true);

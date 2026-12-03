@@ -17,9 +17,15 @@ ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civi
                   *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
 PHONE_SOURCE = "Hunters & Gates original smartphone resources"
 PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
+FOOD_SOURCE = "Hunters & Gates original food resources"
+FOOD_PATHS = {PREFIX + "assets/huntersgates/models/item/" + name + ".json" for name in
+              ("edible_monster_cut", "hunter_breakfast", "high_protein_meal", "mana_infused_meal",
+               "dungeon_ration", "monster_steak", "pre_raid_feast", "coffee_beans", "coffee", "fries")}
+FOOD_PATHS.add(PREFIX + "assets/huntersgates/blockstates/coffee_crop.json")
+FOOD_PATHS.update(PREFIX + "assets/huntersgates/models/block/coffee_crop_age" + str(age) + ".json" for age in range(8))
 FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
               for family in ("Inter", "Rajdhani", "Orbitron")}
-NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
+NOTICES = {FOOD_SOURCE: "Food-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
            "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"}
 
 
@@ -39,8 +45,8 @@ def verify(root=ROOT, jar=None):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
         source = item.get("source")
-        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE, PHONE_SOURCE}
-        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else PHONE_PATHS if source == PHONE_SOURCE else {ORIGINAL_TEXT_PATH}
+        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE, PHONE_SOURCE, FOOD_SOURCE}
+        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else PHONE_PATHS if source == PHONE_SOURCE else FOOD_PATHS if source == FOOD_SOURCE else {ORIGINAL_TEXT_PATH}
         font_source = item.get("source") in FONT_PATHS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
                 or (original and (path not in allowed_original_paths or item.get("license") != "PROJECT-ORIGINAL"))

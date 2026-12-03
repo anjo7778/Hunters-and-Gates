@@ -1,5 +1,7 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.currency.WorldCredits;
+
 import com.huntersandgates.society.*;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceState;
@@ -207,9 +209,10 @@ public final class NativeSocietyPortalGameTests {
         var data = SocietyServices.nativeData(helper.getLevel().getServer());
         var carrier = (SocietyServicesCarrier) (Object) data;
         var previous = carrier.hg$getServices(); var quarantine = carrier.hg$getQuarantinedServices();
-        try (var buyer = TestHunters.awakened(helper); var stranger = TestHunters.awakened(helper)) {
+        try (var buyer = TestHunters.awakened(helper); var stranger = TestHunters.awakened(helper);
+             var money = new WorldMoneyWitness(helper)) {
             carrier.hg$setServices(new SocietyServicesState()); carrier.hg$setQuarantinedServices(null);
-            buyer.state().golds = 1000; stranger.state().golds = 1000;
+            money.fund(buyer,1000); money.fund(stranger,1000);
             var insurance = SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(2,0,Page.SERVICES,0,"browse","insurance",""));
             helper.assertTrue(insurance.total()==1&&insurance.rows().getFirst().id().equals("insurance"),"Insurance section contains the actual policy offer only");
             var invalidSection=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(3,0,Page.SERVICES,0,"browse","auctions",""));
@@ -220,20 +223,20 @@ public final class NativeSocietyPortalGameTests {
             helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7
                             &&preview.subject()==null&&preview.offhand()==null,
                     "Quote projection exposes only real insurance terms, not the customer's inventory");
-            helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 gold") && buyer.state().golds == 1000,
-                    "Reviewing a real service exposes the exact price without spending gold");
+            helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 Credits") && WorldCredits.balance(buyer.player) == 1000,
+                    "Reviewing a real service exposes the exact price without spending Credits");
             var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders","no matching records"));
-            helper.assertTrue(filtered.total()==1&&filtered.rows().getFirst().id().equals(offer.id())&&buyer.state().golds==1000,
+            helper.assertTrue(filtered.total()==1&&filtered.rows().getFirst().id().equals(offer.id())&&WorldCredits.balance(buyer.player)==1000,
                     "Pending authenticated quote survives section and text filtering without charging");
             var privateView=SocietyPortal.handle(stranger.player,new SocietyNetwork.Request(4,0,Page.SERVICES,0,"browse","orders",""));
             helper.assertTrue(privateView.rows().stream().noneMatch(row->row.id().equals(offer.id())),"Quote cannot leak to another customer");
             var impersonation = SocietyPortal.handle(stranger.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
-            helper.assertTrue(impersonation.status().equals("denied") && stranger.state().golds == 1000,
+            helper.assertTrue(impersonation.status().equals("denied") && WorldCredits.balance(stranger.player) == 1000,
                     "Another connection cannot accept a customer's quote");
             var accepted = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
             var repeated = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
             helper.assertTrue(accepted.status().equals("applied") && repeated.status().equals("denied")
-                            && buyer.state().golds == 650 && carrier.hg$getServices().commerce().contracts().size() == 1,
+                            && WorldCredits.balance(buyer.player) == 650 && carrier.hg$getServices().commerce().contracts().size() == 1,
                     "One acceptance pays one quoted premium; replay never creates another charge or contract");
             var contracts=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(5,0,Page.SERVICES,0,"browse","contracts",""));
             helper.assertTrue(contracts.total()==1&&contracts.rows().getFirst().title().toLowerCase(java.util.Locale.ROOT).contains("insurance"),

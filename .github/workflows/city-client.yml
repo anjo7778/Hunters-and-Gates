@@ -28,7 +28,9 @@ jobs:
       - name: Install virtual display and software OpenGL
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified optional city fixture
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_currency_test.py
       - name: Verify optional city runtime and existing-world isolation
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runGameTestServer
@@ -85,7 +87,9 @@ jobs:
       - name: Install virtual display and software OpenGL
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified optional city fixture
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_currency_test.py
       - name: Compare actual generation in two independent worlds
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 30m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PcityAuditSeed=${{ matrix.seed }} runCityTerrainAudit
@@ -126,7 +130,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Prepare the same pinned optional runtime
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_currency_test.py
       - name: Generate forward control in an ordinary fresh city-disabled world
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlForward

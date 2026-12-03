@@ -1,6 +1,13 @@
 package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.citylife.CityLifeState;
+import com.huntersandgates.history.CityChronicleSource;
+import com.huntersandgates.history.CivicChronicleSource;
+import com.huntersandgates.history.NativeChronicleRuntime;
+import com.huntersandgates.history.WorldChronicle;
+import com.huntersandgates.transport.service.TransportState;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
@@ -71,6 +78,7 @@ public final class RenderedModernWorldSmoke {
     private static final String WORLD="hunters-gates-modern-smoke";
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
     private static final boolean HISTORY_REPAIR_ONLY=Boolean.getBoolean("huntersgates.generatedHistoryRepairSmoke");
+    private static final boolean HISTORY_MEMORIAL_ONLY=Boolean.getBoolean("huntersgates.generatedHistoryMemorialSmoke");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
     private static final long TOTAL_LIMIT=2_700_000_000_000L,STEP_LIMIT=240_000_000_000L;
@@ -115,6 +123,10 @@ public final class RenderedModernWorldSmoke {
     private Set<Long> savedFleet=Set.of();
     private int breadBefore;
     private String purchased;
+    private BlockPos memorialFire,memorialBase;
+    private UUID memorialIncident,memorialRoot,memorialClosure,memorialReceipt;
+    private Set<UUID> priorMemorialIncidents=Set.of(),priorMemorialTrips=Set.of();
+    private Map<String,Object> evacuationEvidence=Map.of();
     private BlockPos historyRepairPoint;
     private net.minecraft.world.level.block.state.BlockState historyRepairOriginal;
     private UUID historyRepairJob,historyRepairStarted,historyRepairFinal;
@@ -225,6 +237,7 @@ public final class RenderedModernWorldSmoke {
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
         if(HISTORY_REPAIR_ONLY){planGeneratedHistoryRepair();return;}
+        if(HISTORY_MEMORIAL_ONLY){planGeneratedHistoryMemorial();return;}
 
         for(FacilityKind kind:List.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,FacilityKind.AIRPORT,
                 FacilityKind.PENTHOUSE,FacilityKind.TRAINING_CENTER,FacilityKind.HOSPITAL,FacilityKind.SUPERMARKET,FacilityKind.PARKING)){
@@ -448,6 +461,184 @@ public final class RenderedModernWorldSmoke {
     private boolean historyRepairClientBlock(boolean damaged){
         return viewReady()&&mc.level.hasChunkAt(historyRepairPoint)&&(damaged?mc.level.getBlockState(historyRepairPoint).isAir():
                 mc.level.getBlockState(historyRepairPoint).equals(historyRepairOriginal));
+    }
+
+    /** Actual generated households, native fire tick and evacuation scheduler, automatic park memorial.
+     * The fixture controls only the fire stimulus and observer, never jobs, civilians, closure or history. */
+    private void planGeneratedHistoryMemorial(){
+        serverAwait("native society initialized for generated memorial",p->
+                com.nexshey.huntersociety.guild.NpcGuildBootstrap.isComplete(p.server)
+                        &&SocietyServices.nativeData(p.server).isWorldAgeInitialized());
+        serverAction("enable history through real memorial owner command",p->{
+            NativeHistoryClientProbe.absent(p);NativeHistoryClientProbe.enable(p);
+            var park=selected.get(FacilityKind.PARK);
+            selected.put(FacilityKind.PARK,infrastructure.facilities().stream().filter(f->f.kind()==FacilityKind.PARK
+                    &&f.countryId()==park.countryId()&&f.cityId()==park.cityId())
+                    .min(Comparator.comparing(InfrastructurePlan.Facility::id)).orElseThrow());
+        });
+        for(FacilityKind kind:List.of(FacilityKind.APARTMENT,FacilityKind.SCHOOL,FacilityKind.GOVERNMENT,
+                FacilityKind.HOTEL,FacilityKind.HOSPITAL,FacilityKind.CLINIC,FacilityKind.FIRE_STATION,FacilityKind.PARK)){
+            serverAction("select generated memorial service "+kind,p->select(p,kind));
+            serverAwait("explore generated memorial service "+kind,this::explore);
+            serverAwait("wait for registered generated service "+kind,p->{
+                var facility=selected.get(kind);var state=CityLifeService.state(p.server);
+                return InfrastructureServer.isReady(p.serverLevel(),facility.id())&&state!=null&&state.property(facility.id())!=null;
+            });
+        }
+        serverAwait("require generated living civilians and staffed fire service",p->{
+            var state=CityLifeService.state(p.server);var park=selected.get(FacilityKind.PARK);
+            var fire=state.business(selected.get(FacilityKind.FIRE_STATION).id());
+            return state.civilians().stream().anyMatch(c->c.country()==park.countryId()&&c.city()==park.cityId()&&c.health()>0)
+                    &&fire!=null&&!fire.employees().isEmpty();
+        });
+        serverAwait("verify actual generated park before incident",p->verifyFacility(p,FacilityKind.PARK));
+        serverAction("observe empty original park memorial corner",p->{
+            var park=selected.get(FacilityKind.PARK);var b=park.footprint();var level=p.serverLevel();
+            memorialBase=new BlockPos(b.minX()+7,park.groundY()+1,b.minZ()+7);
+            memorialFire=new BlockPos(b.minX()+16,park.groundY()+1,b.minZ()+16);
+            check(level.hasChunkAt(memorialBase)&&level.hasChunkAt(memorialFire)
+                    &&level.getBlockState(memorialBase).isAir()&&level.getBlockState(memorialBase.above()).isAir()
+                    &&level.getBlockState(memorialBase.below()).equals(ModernFacilityTemplates.block(park,
+                    memorialBase.getX(),memorialBase.getY()-1,memorialBase.getZ()))
+                    &&level.getBlockState(memorialFire).isAir()&&level.getBlockState(memorialFire.below()).is(Blocks.SMOOTH_STONE),
+                    "Original generated park geometry differs");
+            memorialReceipt=CityChronicleSource.identity(park.identity(),WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED);
+            check(NativeChronicleRuntime.configured(p.server).orElseThrow().archivedEvent(memorialReceipt).isEmpty(),"Unexpected prior memorial");
+            positionMemorialObserver(p);
+        });
+        capture("history_memorial_before",false,()->memorialClientReady(false));
+        serverAction("place actual fire stimulus and schedule native fire tick",p->{
+            var level=p.serverLevel();var state=CityLifeService.state(p.server);
+            priorMemorialIncidents=state.incidents().stream().map(i->i.id()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            priorMemorialTrips=SocietyServices.state(p.server).transport().trips().stream().map(t->t.id()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            check(level.setBlock(memorialFire,Blocks.FIRE.defaultBlockState(),3)&&level.getBlockState(memorialFire).is(Blocks.FIRE),"Native fire was not placed");
+            level.scheduleTick(memorialFire,Blocks.FIRE,1);
+            var park=selected.get(FacilityKind.PARK);
+            serviceEvidence=Map.of("park",park.id(),"park_identity",park.identity().toString(),"country",park.countryId(),"city",park.cityId(),
+                    "fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()),
+                    "memorial_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()),
+                    "stimulus_cycle",CityLifeService.cycle(p.server),"actual_fire_placed",true);
+        });
+        serverAwait("observe native incident and archived fire root",p->{
+            var state=CityLifeService.state(p.server);var park=selected.get(FacilityKind.PARK);
+            var incident=state.incidents().stream().filter(i->!priorMemorialIncidents.contains(i.id())
+                    &&i.kind()==CityLifeState.IncidentKind.FIRE&&i.source().equals("native-fire:"+memorialFire.asLong())
+                    &&i.country()==park.countryId()&&i.city()==park.cityId()).findFirst().orElse(null);
+            if(incident==null)return false;
+            memorialIncident=incident.id();memorialRoot=CityChronicleSource.rootId(incident.id(),CityChronicleSource.IncidentType.FIRE);
+            memorialClosure=CityChronicleSource.closureId(incident.id());
+            var history=NativeChronicleRuntime.configured(p.server).orElseThrow();
+            var root=history.archivedEvent(memorialRoot).orElse(null);if(root==null)return false;
+            check(root.kind()==WorldChronicle.Kind.CITY_FIRE_REPORTED&&root.causes().isEmpty()
+                    &&root.origin()==WorldChronicle.Origin.COMMITTED&&root.visibility()==WorldChronicle.Visibility.PUBLIC
+                    &&root.subjects().isEmpty(),"Invalid archived fire root");
+            var details=new LinkedHashMap<>(serviceEvidence);details.put("incident",incident.id().toString());
+            details.put("root_id",root.id().toString());details.put("root_cycle",root.cycle());details.put("region",root.region().toString());
+            details.put("history_seed",Long.toString(history.seed()));serviceEvidence=Map.copyOf(details);return true;
+        });
+        serverAwait("observe autonomous emergency ticket and living civilian safe arrival",p->{
+            var state=CityLifeService.state(p.server);var incident=state.incident(memorialIncident);
+            check(incident!=null,"Native incident disappeared");
+            if(incident.affected().isEmpty()||incident.hospital().isEmpty()||incident.shelter().isEmpty())return false;
+            for(var trip:SocietyServices.state(p.server).transport().trips()){
+                if(priorMemorialTrips.contains(trip.id())||trip.actor().kind()!=TransportState.ActorKind.CIVILIAN
+                        ||!incident.affected().contains(trip.actor().id())||trip.purpose()!=TransportState.Purpose.EMERGENCY
+                        ||trip.status()!=TransportState.Status.ARRIVED||trip.origin().equals(trip.destination())
+                        ||!(trip.destination().equals(incident.hospital())||trip.destination().equals(incident.shelter())))continue;
+                var person=state.civilian(trip.actor().id());
+                if(person==null||person.health()<=0||person.trip()!=null||!person.location().equals(trip.destination()))continue;
+                check(trip.paid()==0&&trip.completedCycle()>=trip.createdCycle(),"Invalid emergency journey accounting");
+                var e=new LinkedHashMap<String,Object>();e.put("trip",trip.id().toString());e.put("civilian",person.id().toString());
+                e.put("origin",trip.origin());e.put("destination",trip.destination());e.put("health",person.health());e.put("paid",trip.paid());
+                e.put("created_cycle",trip.createdCycle());e.put("completed_cycle",trip.completedCycle());e.put("routes",trip.routes());
+                e.put("affected_count",incident.affected().size());e.put("hospital",incident.hospital());e.put("shelter",incident.shelter());
+                evacuationEvidence=Map.copyOf(e);return true;
+            }
+            return false;
+        });
+        serverAwait("observe native incident closure and automatic installed memorial",p->{
+            var incident=CityLifeService.state(p.server).incident(memorialIncident);
+            if(incident==null||incident.status()!=CityLifeState.IncidentStatus.CLOSED||!incident.nativeResolved()
+                    ||p.serverLevel().getBlockState(memorialFire).is(Blocks.FIRE)||!memorialServerReady(p,false))return false;
+            var history=NativeChronicleRuntime.configured(p.server).orElseThrow();
+            var closure=history.archivedEvent(memorialClosure).orElseThrow();var receipt=history.archivedEvent(memorialReceipt).orElseThrow();
+            var e=new LinkedHashMap<>(serviceEvidence);e.put("evacuation",evacuationEvidence);
+            e.put("closure_id",closure.id().toString());e.put("closure_cycle",closure.cycle());e.put("closure_cause",closure.causes().getFirst().toString());
+            e.put("memorial_id",receipt.id().toString());e.put("memorial_cycle",receipt.cycle());e.put("memorial_cause",receipt.causes().getFirst().toString());
+            e.put("native_incident_closed",true);e.put("fire_absent",true);e.put("waxed_both_faces",true);
+            e.put("inscription",memorialLines(closure.cycle()));serviceEvidence=Map.copyOf(e);positionMemorialObserver(p);return true;
+        });
+        capture("history_memorial_installed",false,()->memorialClientReady(true));
+        serverAction("save native evacuation closure and original memorial",p->p.server.saveEverything(false,true,true));
+        action("close generated memorial world normally",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("generated memorial integrated server stopped",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
+        waitTicks("generated memorial closed-world interval",80);
+        action("reopen same generated memorial world",()->{reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Generated memorial reopen failed");});});
+        waitFor("generated memorial world rejoined",this::joined);
+        action("retain original memorial observer",()->{check(playerId.equals(mc.player.getUUID()),"Observer changed");reloading=false;});
+        serverAction("reselect original generated park and world identities",p->{
+            check(currentIdentities(p).equals(identities),"Saved physical world plans changed");
+            infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();select(p,FacilityKind.PARK);
+        });
+        serverAwait("explore saved park through normal chunk requests",this::explore);
+        serverAwait("verify same memorial closure and evacuation after actual reopen",p->{
+            if(!InfrastructureServer.isReady(p.serverLevel(),selected.get(FacilityKind.PARK).id())||!memorialServerReady(p,true))return false;
+            var incident=CityLifeService.state(p.server).incident(memorialIncident);
+            var trip=SocietyServices.state(p.server).transport().trip(UUID.fromString((String)evacuationEvidence.get("trip")));
+            check(incident!=null&&incident.nativeResolved()&&incident.status()==CityLifeState.IncidentStatus.CLOSED
+                    &&trip!=null&&trip.status()==TransportState.Status.ARRIVED&&trip.actor().id().toString().equals(evacuationEvidence.get("civilian"))
+                    &&trip.destination().equals(evacuationEvidence.get("destination")),"Reopened native incident or evacuation differs");
+            reloadEvidence=Map.of("identities",currentIdentities(p),"incident",memorialIncident.toString(),"trip",trip.id().toString(),
+                    "root_id",memorialRoot.toString(),"closure_id",memorialClosure.toString(),"memorial_id",memorialReceipt.toString(),
+                    "waxed_both_faces",true,"player",p.getUUID().toString());
+            positionMemorialObserver(p);return true;
+        });
+        capture("history_memorial_reopened",false,()->memorialClientReady(true));
+        action("finish generated memorial world normally",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("generated memorial final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
+    }
+
+    private static List<String> memorialLines(long cycle){return List.of("City remembrance","City fire","Response closed","Cycle "+cycle);}
+
+    private void positionMemorialObserver(ServerPlayer p){
+        observed=selected.get(FacilityKind.PARK);
+        viewpoint=new Vec3(memorialBase.getX()+.5,memorialBase.getY()+.05,memorialBase.getZ()+3.1);
+        p.setGameMode(GameType.SPECTATOR);p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,180,5);
+    }
+
+    private boolean memorialServerReady(ServerPlayer p,boolean reopened){
+        var history=NativeChronicleRuntime.configured(p.server).orElse(null);if(history==null)return false;
+        var root=history.archivedEvent(memorialRoot).orElse(null);var closure=history.archivedEvent(memorialClosure).orElse(null);
+        var receipt=history.archivedEvent(memorialReceipt).orElse(null);if(root==null||closure==null||receipt==null)return false;
+        var region=CivicChronicleSource.countryRegion(history.seed(),selected.get(FacilityKind.PARK).countryId());
+        check(root.kind()==WorldChronicle.Kind.CITY_FIRE_REPORTED&&closure.kind()==WorldChronicle.Kind.CITY_CLOSED_OBSERVED
+                &&receipt.kind()==WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED&&root.cycle()<=closure.cycle()&&closure.cycle()<=receipt.cycle()
+                &&root.causes().isEmpty()&&closure.causes().equals(List.of(root.id()))&&receipt.causes().equals(List.of(closure.id())),"Invalid memorial causality");
+        for(var e:List.of(root,closure,receipt))check(e.region().equals(region)&&e.origin()==WorldChronicle.Origin.COMMITTED
+                &&e.visibility()==WorldChronicle.Visibility.PUBLIC&&e.subjects().isEmpty(),"Invalid public memorial provenance");
+        var level=p.serverLevel();if(!level.hasChunkAt(memorialBase))return false;
+        check(level.getBlockState(memorialBase).is(Blocks.POLISHED_DEEPSLATE)&&level.getBlockState(memorialBase.above()).is(Blocks.OAK_SIGN)
+                &&level.getBlockEntity(memorialBase.above()) instanceof SignBlockEntity,"Archived memorial lacks original physical plaque");
+        var sign=(SignBlockEntity)level.getBlockEntity(memorialBase.above());
+        check(sign.isWaxed()&&sign.getPersistentData().hasUUID("huntersgates:history_memorial")
+                &&sign.getPersistentData().getUUID("huntersgates:history_memorial").equals(closure.id()),"Invalid original plaque marker");
+        var lines=memorialLines(closure.cycle());
+        for(int i=0;i<lines.size();i++)check(sign.getFrontText().getMessage(i,false).getString().equals(lines.get(i))
+                &&sign.getBackText().getMessage(i,false).getString().equals(lines.get(i)),"Invalid original plaque text");
+        if(reopened)check(root.cycle()==((Number)serviceEvidence.get("root_cycle")).longValue()
+                &&closure.cycle()==((Number)serviceEvidence.get("closure_cycle")).longValue()
+                &&receipt.cycle()==((Number)serviceEvidence.get("memorial_cycle")).longValue(),"Historical receipt changed on reopen");
+        return true;
+    }
+
+    private boolean memorialClientReady(boolean expected){
+        if(!viewReady()||!mc.level.hasChunkAt(memorialBase))return false;
+        if(!expected)return mc.level.getBlockState(memorialBase).isAir()&&mc.level.getBlockState(memorialBase.above()).isAir();
+        if(!mc.level.getBlockState(memorialBase).is(Blocks.POLISHED_DEEPSLATE)
+                ||!(mc.level.getBlockEntity(memorialBase.above()) instanceof SignBlockEntity sign))return false;
+        var lines=memorialLines(((Number)serviceEvidence.get("closure_cycle")).longValue());
+        for(int i=0;i<lines.size();i++)if(!sign.getFrontText().getMessage(i,false).getString().equals(lines.get(i)))return false;
+        return true;
     }
 
     /** Separate natural-coast gate: genuine paid outbound/return rides and the same saved native fleet. */
@@ -693,14 +884,14 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
-        evidence.put("fixture",FERRY_ONLY?"coastal_ferry":HISTORY_REPAIR_ONLY?"generated_history_repair":orderProbe==null?"modern_complete":"modern_generation_order");
+        evidence.put("fixture",FERRY_ONLY?"coastal_ferry":HISTORY_REPAIR_ONLY?"generated_history_repair":HISTORY_MEMORIAL_ONLY?"generated_history_memorial":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
-        evidence.put("scope",HISTORY_REPAIR_ONLY?"Generated workshop, controlled native explosion, autonomous normal scheduler, causal archive and actual save/reopen. No job insertion, direct repair helper or native clock override.":orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
+        evidence.put("scope",HISTORY_MEMORIAL_ONLY?"Generated park and population, controlled native fire, autonomous emergency arrival and closure, automatic memorial and same-world reopen. No artificial incident, trip, closure or plaque insertion.":HISTORY_REPAIR_ONLY?"Generated workshop, controlled native explosion, autonomous normal scheduler, causal archive and actual save/reopen. No job insertion, direct repair helper or native clock override.":orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);
         evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));

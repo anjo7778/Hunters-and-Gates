@@ -28,6 +28,16 @@ final class NpcRefining {
             &&ItemStack.matches(item.copyWithCount(1),new ItemStack(Items.COAL));
     }
     static boolean isInput(ItemStack item){return item!=null&&!item.isEmpty()&&(metal(item)!=null||plainFuel(item));}
+    /** Only reviewed plain raw metal may cross recovered-material custody.
+     * Never admit a monster drop, arbitrary tag item, processed product or fuel. */
+    static boolean isRecoveredRaw(ItemStack item){
+        return metal(item)!=null&&item.getCount()<=64
+            &&ItemStack.matches(item,new ItemStack(item.getItem(),item.getCount()));
+    }
+    static boolean wantsRecoveredRaw(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                     SocietyHunterProfile profile,ItemStack offered){
+        return profile!=null&&isRecoveredRaw(offered)&&wantsPurchase(server,data,state,profile,offered);
+    }
     private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
     private static CompoundTag encode(MinecraftServer server,ItemStack stack){return stack.isEmpty()?new CompoundTag():(CompoundTag)stack.save(server.registryAccess());}
     static boolean working(CommerceState state,UUID hunter){

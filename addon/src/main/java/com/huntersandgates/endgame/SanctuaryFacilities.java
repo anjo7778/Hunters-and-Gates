@@ -35,7 +35,7 @@ public final class SanctuaryFacilities {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> PRACTICE=ATTACHMENTS.register("sanctuary_practice",
-        ()->AttachmentType.builder(CompoundTag::new).serialize(CompoundTag.CODEC).copyOnDeath().build());
+        ()->AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
     private static final String DISPLAY_OWNER="huntersgates:sanctuary_display_owner";
     private record Gallery(int plot,List<String> labels,List<Display.TextDisplay> bodies){}
     private static final Map<ServerPlayer,Gallery> GALLERIES=new WeakHashMap<>();

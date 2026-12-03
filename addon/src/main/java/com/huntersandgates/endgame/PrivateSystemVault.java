@@ -30,7 +30,7 @@ public final class PrivateSystemVault {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> DATA=ATTACHMENTS.register("private_system_vault",
-        ()->AttachmentType.builder(CompoundTag::new).serialize(CompoundTag.CODEC).copyOnDeath().build());
+        ()->AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
     // One active menu container per actual ServerPlayer object. No UUID-global
     // inventory copy or cross-player access. Closing/replacing a menu releases it.
     private static final WeakHashMap<ServerPlayer,VaultContainer> ACTIVE=new WeakHashMap<>();

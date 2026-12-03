@@ -1,0 +1,54 @@
+{
+  "base_commit": "7f6068169e476e0b16d19682658c8e569bf31b07",
+  "scope": "Activation-only migration for the five additionally authorized synchronous fixtures; no other maps or original assertions/calls/budgets changed",
+  "paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+      "sha256": "eba73261caabf703813a9baa76d489cff54b9a1eb438df873ca0f82601630106",
+      "original_assertion_statements_verbatim": 0,
+      "game_test_annotations_unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2",
+      "original_assertion_statements_verbatim": 184,
+      "game_test_annotations_unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java",
+      "sha256": "d4e3086a98c9927f33d7eba3c7ff5e8075f2fae2f30e497a69b8b97fba5fb453",
+      "original_assertion_statements_verbatim": 9,
+      "game_test_annotations_unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java",
+      "sha256": "fc192c6bbc924f67ca8639e79a18fb577ea2a66139d014f4f5ad9d2b379a7ae3",
+      "original_assertion_statements_verbatim": 20,
+      "game_test_annotations_unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+      "sha256": "4000818d049515f5855567ea995a1e45c0171389917c9f461cc48b71bf045793",
+      "original_assertion_statements_verbatim": 32,
+      "game_test_annotations_unchanged": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportOwnershipGameTests.java",
+      "sha256": "ad6d3581e41205029f8132614a9326ea24222f93c125480ff1661bf553ec640d",
+      "original_assertion_statements_verbatim": 34,
+      "game_test_annotations_unchanged": true
+    }
+  ],
+  "diff_numstat": [
+    "11\t4\taddon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+    "2\t6\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+    "3\t6\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java",
+    "6\t7\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java",
+    "5\t9\taddon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+    "1\t6\taddon/src/gameTest/java/com/huntersandgates/test/NativeTransportOwnershipGameTests.java"
+  ],
+  "compile_log": "/tmp/phase7-road-hook-followup-compile.log",
+  "compile_log_sha256": "51f75c354fe54108d8285d2d5530088392780e241aefd27d9e96ba14ca106ba7",
+  "compile_success": true,
+  "native_game_launched": false
+}

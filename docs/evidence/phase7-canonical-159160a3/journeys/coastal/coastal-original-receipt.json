@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-03T12:24:00.418401+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47101146169,
+  "job_id": 144234939948,
+  "head_sha": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d",
+  "actual_ci_merge_sha": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "source_tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "artifact_id": 15716708685,
+  "artifact_zip_bytes": 2831864,
+  "artifact_zip_sha256": "8058fae7f50604ce8c2c55f0d52b023b57f65b75878dca8b817d63e8dc0012ff",
+  "job_log_sha256": "a1a380ef250779940cf6fb7e74d7a505ee7c01cfeee6b91cb9e6beaf6e6e50da",
+  "result_sha256": "580ef15f1f0377e8e5f917edb2e6c53c79541d1ff27c88d49402ef295ff662e4",
+  "result_status": "passed",
+  "recorded_at": "2026-12-03T12:16:41.809234749Z",
+  "strict_verifier": {
+    "argv": [
+      "python",
+      "tools/verify_modern_ferry.py",
+      "--evidence",
+      "/tmp/phase7-journeys-159160a3/coastal-artifact",
+      "--expected-source",
+      "159160a3edd2928cfd28da425a2a2082cf5001e0",
+      "--expected-seed",
+      "70",
+      "--countries",
+      "8",
+      "--country-size",
+      "4096",
+      "--regionals",
+      "3",
+      "--require-clock-pause"
+    ],
+    "exit_code": 0,
+    "output": {
+      "ferry_journeys": 2,
+      "seed": 70,
+      "source": "159160a3edd2928cfd28da425a2a2082cf5001e0"
+    },
+    "original_source_proof": [
+      {
+        "path": "tools/verify_modern_ferry.py",
+        "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+        "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_modern_journeys.py",
+        "git_blob": "d41f845b81d683f2d79be275a9f94cc53f74d734",
+        "sha256": "2cf48dda59951ddda5da550fdf17dad210dee48e922752763c95e52f222cdd41",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_modern_smoke.py",
+        "git_blob": "4cce9e86c94e71e412e01145580077044e5e7fde",
+        "sha256": "f2b858546a7b6d3f4527df43072c058e91f390f3c99d8bcd79c1db78ba247705",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_native_timetable.py",
+        "git_blob": "287739528f0b0a893fa99f4a77567cc9204625d8",
+        "sha256": "816ad8394e122af6907c46c157b996975213e4ed3d6314a2f0ddc27391eec886",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_native_clock_pause.py",
+        "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+        "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "tools/verify_city_smoke.py",
+        "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+        "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+        "working_bytes_identical": true
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "git_blob": "fb0e3b2165201f54ba8307ec6e762f1d0d1e3243",
+        "sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51",
+        "working_bytes_identical": true
+      },
+      {
+        "path": "addon/build.gradle",
+        "git_blob": "d22db2ed3516020a99651956bd5cecbc0a42ef7a",
+        "sha256": "ef45e4dc4bf7e880d402600fed3ff452d69d613c6fac99afe9247b8621cac4e5",
+        "working_bytes_identical": true
+      }
+    ]
+  },
+  "original_files": [
+    {
+      "path": "coastal_ferry_leg1_arrival.png",
+      "bytes": 442139,
+      "sha256": "d296ca2d9a8552addfeaf68c435ae14af5c9f82f50cee1e11157c3a111255730"
+    },
+    {
+      "path": "coastal_ferry_leg1_boarded.png",
+      "bytes": 365684,
+      "sha256": "894d36ffb10222ef4d9db4250a8ae408b56b1f31c323dde8ab6f9329f35c75a3"
+    },
+    {
+      "path": "coastal_ferry_leg1_moving.png",
+      "bytes": 376578,
+      "sha256": "0639a1322be8f698b6a4b3600ac9f9e2729eefb83b9222d764e8749ebcbcd475"
+    },
+    {
+      "path": "coastal_ferry_ticket.png",
+      "bytes": 107354,
+      "sha256": "7d264ecde0618aeecfc06a637caa3ecbe38b2f02164cfef3b1f3fdb2a6895bd2"
+    },
+    {
+      "path": "creation.png",
+      "bytes": 45013,
+      "sha256": "8306a8cec587baa0f116acdfb076dec457152e80c626a3871e793cecbacfcc8f"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "bytes": 261686,
+      "sha256": "6018643aa0199d155650dca182a33c3216effe5adbe6ae0698442170d32db46b"
+    },
+    {
+      "path": "result.json",
+      "bytes": 258713,
+      "sha256": "580ef15f1f0377e8e5f917edb2e6c53c79541d1ff27c88d49402ef295ff662e4"
+    },
+    {
+      "path": "return_ferry_leg1_arrival.png",
+      "bytes": 411621,
+      "sha256": "94f4fb2691f569e174d6484ebf9cd1703b3911f672127fe2063aaba87c5432c5"
+    },
+    {
+      "path": "return_ferry_leg1_boarded.png",
+      "bytes": 613742,
+      "sha256": "d4922fc3d42220e9498233b057d3408937bc975a2990bf758042516e24fe7b38"
+    },
+    {
+      "path": "return_ferry_leg1_moving.png",
+      "bytes": 472645,
+      "sha256": "bb0e255d939ed5806a2a1ea4a74e9a89d4bc2e134ac4bd39837430b779d9e596"
+    },
+    {
+      "path": "return_ferry_ticket.png",
+      "bytes": 88719,
+      "sha256": "f3fa78aad534834e62b967b43f56bc79cf4994bd9a791446537402ecb5479bf3"
+    }
+  ],
+  "journeys": [
+    {
+      "name": "coastal_ferry_journey",
+      "ticket": "21565ea5-699e-4d49-ba5a-1eccb2a88756",
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "paid": 2,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "endpoint_chunk_requests": 24,
+      "route_preload_requests": 0,
+      "native_vehicle": "180085978010784941",
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "-5828817464105971391",
+      "destination_platform": "4450085392904826858",
+      "native_wait_ticks": 1099,
+      "boarding_tick": 1616,
+      "arrival_tick": 2112,
+      "travelled_metres": 130.75017891197064,
+      "sample_count": 13,
+      "native_platform_validation": true
+    },
+    {
+      "name": "return_ferry_journey",
+      "ticket": "cc5cf871-3ea6-4434-9475-48d081c890eb",
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "paid": 2,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "endpoint_chunk_requests": 24,
+      "route_preload_requests": 0,
+      "native_vehicle": "8980188620056200359",
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "4450085392904826858",
+      "destination_platform": "-5828817464105971391",
+      "native_wait_ticks": 2922,
+      "boarding_tick": 5303,
+      "arrival_tick": 5780,
+      "travelled_metres": 127.92097319775357,
+      "sample_count": 13,
+      "native_platform_validation": true
+    }
+  ],
+  "clock_pause": {
+    "native_head_after": [
+      2951.224431910212,
+      63.0,
+      -1582.8400278171493
+    ],
+    "kind": "controlled_integrated_server_pause_v1",
+    "maximum_client_passenger_separation": 7.702257506455116,
+    "requested_wall_millis": 24000,
+    "server_position_before": [
+      2957.7854252410743,
+      63.5,
+      -1578.8365122110697
+    ],
+    "native_vehicle": "8980188620056200359",
+    "native_millis_after": 1796299828860,
+    "server_tick_after": 5470,
+    "observed_wall_millis": 24000,
+    "server_position_after": [
+      2957.7854252410743,
+      63.5,
+      -1578.8365122110697
+    ],
+    "world_frames": 346,
+    "maximum_client_head_separation": 1.3664820221531624,
+    "native_millis_before": 1796299828860,
+    "allowed_distance": 48.0,
+    "native_head_before": [
+      2951.224431910212,
+      63.0,
+      -1582.8400278171493
+    ],
+    "server_tick_before": 5470,
+    "ticket": "cc5cf871-3ea6-4434-9475-48d081c890eb",
+    "original_observations": 24
+  },
+  "reload": {
+    "wallet": 999996,
+    "identities": {
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3",
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7"
+    },
+    "native_millis_delta": 3500,
+    "game_tick_delta": 70,
+    "native_fleet": [
+      "180085978010784941",
+      "4877884533193314360",
+      "8978007307972208670",
+      "8980188620056200359"
+    ],
+    "city_terrain_resampled": false
+  },
+  "observer_protection": {
+    "cancelled_mob_damage_events": 0,
+    "entry_entity_invulnerable": false,
+    "saved_ability_invulnerable": false,
+    "exit_server_tick": 5900,
+    "saved_game_mode": "survival",
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "saved_entity_invulnerable": false,
+    "entry_ability_invulnerable": true,
+    "entity_or_ability_state_modified": false,
+    "entry_server_tick": 137,
+    "removed_before_checkpoint": true,
+    "active": false,
+    "entry_game_mode": "spectator",
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "reopened_original_state_verified": true
+  },
+  "passenger_reload": {
+    "arrived_count": 2,
+    "route_preload_requests": 0,
+    "duplicate_ticket_count": 0,
+    "tickets": [
+      "21565ea5-699e-4d49-ba5a-1eccb2a88756",
+      "cc5cf871-3ea6-4434-9475-48d081c890eb"
+    ]
+  },
+  "checks_count": 179,
+  "visual_inspection": {
+    "all_nine_original_pngs_inspected": true,
+    "creation": "Visible saved new-world physical-city settings, regional sites3.",
+    "tickets": "Both original CityTerminal confirmations show actual 2-gold ticket reservations and wallet 999998 then 999996.",
+    "outbound": "Original player and wooden native ferry at generated platform, original player/ferry separated from dock over water, then player alighted on destination platform.",
+    "return": "Original player and wooden native ferry at return platform, actual boat/player over water away from terminal, then original player on the first dock.",
+    "scope": "Original unmodified 1280x720 framebuffers; motion, identity, distance and native pause are established by paired original receipts and the unchanged verifier, not by a still image alone."
+  },
+  "endpoint_log_interval_seconds": 216.998047,
+  "maximum_recorded_completed_server_tick_nanos": 61577572554,
+  "limitations": [
+    "Success applies to this exact coastal fixture, source, seed and profile; the normal journey startup failure remains separate.",
+    "This one passed run does not establish a general performance improvement or CPU attribution; it retains a 61.577572554-second maximum completed server tick.",
+    "The preexisting scoped customer Mob-damage observer was removed before checkpoint and original state verified on reopen. No unrelated native damage or world policy was bypassed.",
+    "No deadline, fleet schedule, native clock, physics, source or ref was changed during verification."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "verifier": "tools/verify_phase2_appearance.py:verify",
+  "status": "pass",
+  "expected_source": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "elapsed_seconds": 3.614,
+  "scope": "Unchanged original verifier, default synthetic profile, explicit downloaded-evidence and expected-source arguments; no game invocation."
+}

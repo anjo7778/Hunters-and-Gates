@@ -1,0 +1,74 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "/workspace/scratch/848ad0b8d481/phase7/tools/compare_city_order_control.py",
+    "--forward",
+    "/tmp/phase7-canonical-47101146169-wood/city-disabled-order-control/artifact/city-order-control-forward/city-order-control-evidence/result.json",
+    "--reverse",
+    "/tmp/phase7-canonical-47101146169-wood/city-disabled-order-control/artifact/city-order-control-reverse/city-order-control-evidence/result.json",
+    "--expected-source",
+    "159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "--output",
+    "/tmp/phase7-canonical-47101146169-wood/city-disabled-order-control/independent-verifier.json"
+  ],
+  "exit_code": 0,
+  "unchanged_script_sha256": "33ed65c506b9a7d2aeb6d238a89b79a4c39612f9c08ad538364c2d49c966ac40",
+  "matches_original_hosted_comparison": true,
+  "original_comparison_scalar_fields": {
+    "all_block_counts_equal": false,
+    "all_block_hashes_equal": false,
+    "base_height_and_feature_inputs_equal": true,
+    "base_height_samples_equal": true,
+    "captures_validated": true,
+    "city_audit_acceptance": false,
+    "explicit_full_requests": 196,
+    "feature_pipeline_equal": true,
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "matched_manifest_chunks": 98,
+    "normal_worlds_distinct": true,
+    "request_order_reversed": true,
+    "same_runtime": true,
+    "schema": 1,
+    "scope": "City-disabled normal-world control only; does not pass or replace the strict city-world audit.",
+    "seed": 3,
+    "source_identity": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "status": "diagnostic_completed"
+  },
+  "original_comparison_keys": [
+    "all_block_counts_equal",
+    "all_block_hashes_equal",
+    "base_height_and_feature_inputs_equal",
+    "base_height_fingerprints",
+    "base_height_samples_equal",
+    "block_differences",
+    "captures_validated",
+    "chunk_count_deltas_reverse_minus_forward",
+    "city_audit_acceptance",
+    "different_block_ids",
+    "differing_count_chunks",
+    "differing_hash_chunks",
+    "explicit_full_requests",
+    "feature_pipeline_equal",
+    "feature_pipeline_fingerprints",
+    "hash_mismatches_with_equal_counts",
+    "hash_scope",
+    "matched_manifest_chunks",
+    "normal_worlds_distinct",
+    "request_order_reversed",
+    "same_runtime",
+    "schema",
+    "scope",
+    "seed",
+    "source_identity",
+    "status"
+  ],
+  "evidence_sources": {
+    "forward": {
+      "source_identity": "159160a3edd2928cfd28da425a2a2082cf5001e0"
+    },
+    "reverse": {
+      "source_identity": "159160a3edd2928cfd28da425a2a2082cf5001e0"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "recorded_at_utc": "2026-12-03T12:21:04.669426+00:00",
+  "source": {
+    "pr": 182,
+    "head": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d",
+    "ci_merge": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+    "run_id": 47101146169,
+    "compatibility_run_id": 47101146185,
+    "api_commit_and_parent_tree_verified": true,
+    "metadata_files": [
+      {
+        "path": "metadata-first.json",
+        "bytes": 12323,
+        "sha256": "60713ab8deb8dbec856826462062d80b3122118423dbb8d333e935d2dbbc173b"
+      },
+      {
+        "path": "rendered-final-metadata.json",
+        "bytes": 10947,
+        "sha256": "cdae763d568f883391a36fe84e23c1397529e35e52fc392950e6693160c97bc4"
+      }
+    ],
+    "verifier_sources": {
+      "path": "verified-source-files.json",
+      "bytes": 13235,
+      "sha256": "6475d4cf22c283bb48b0c22777d4ad41cf6a4575c97753976b4f4c6b73602827"
+    },
+    "all_tracked_tools_byte_and_executable_mode_equal_to_tested_tree": true,
+    "tracked_tools_count": 50
+  },
+  "method": "Downloaded original hosted artifacts and decoded complete job logs. Rechecked every extracted member against the immutable original ZIP after unchanged strict verifier calls. No local game, CI rerun, source change, or ref mutation.",
+  "results": {
+    "client": {
+      "job": 144234939951,
+      "conclusion": "success",
+      "strict_verifiers": "pass",
+      "checks": 2922,
+      "declared_captures": 336,
+      "all_original_pngs": 380,
+      "receipt": {
+        "path": "client/verified-receipt.json",
+        "bytes": 69761,
+        "sha256": "c1bc7b5396d1a583bb2974589e019a3d417e2ad6163fb47f9464c2facc18e378"
+      }
+    },
+    "cities": {
+      "job": 144234939972,
+      "conclusion": "success",
+      "strict_verifier": "pass",
+      "checks": 58,
+      "captures": 5,
+      "native_cases": 698,
+      "native_failures_errors_skips": 0,
+      "receipt": {
+        "path": "cities/verified-receipt.json",
+        "bytes": 37711,
+        "sha256": "e00d1ed6a0c6afa85ca0b3a368554ce6509e3f7891fd88dffb862c4c9ae1c2ce"
+      }
+    },
+    "compatibility": {
+      "run": 47101146185,
+      "job": 144234938796,
+      "conclusion": "success",
+      "server_smoke_cases": 1,
+      "runtime": "pinned alpha.5 release, not newly compiled source",
+      "receipt": {
+        "path": "compatibility/verified-receipt.json",
+        "bytes": 7423,
+        "sha256": "fd28c7ca52572b3e27923b126c2f26e54513fa550d81b60f0d67bd51a1af324e"
+      }
+    }
+  },
+  "selected_original_frames_inspected": 11,
+  "all_frame_payloads_retained_in_original_archives": true,
+  "city_visual_caveat": "roads_status at world_frame746 contains detached-looking distant upper slabs, while regional_skyline at frame694 has the same observer position and aim. No causal explanation or production fix is inferred. Strict original block/support/persistence tests pass; human_visual_acceptance remains not_claimed.",
+  "not_aggregate_phase7_acceptance": "These three successful jobs do not change the separate native-modern partial-activation fixture failure or the normal-journey pre-fixture startup failure, and do not imply an unexecuted flight pass.",
+  "key_original_frames_for_root_review": [
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phase7_forge_raised.png",
+      "bytes": 99109,
+      "sha256": "d735a2ffd0b614afad74db97beaf65d4750c56aac1e92d2092c027121973f79d",
+      "inspected_by_physical_forestry": true
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phase7_forge_impact.png",
+      "bytes": 97547,
+      "sha256": "6cc70ed943a8083ee1b5ba0de6cc9776dd73b0e62437d02f88f9c4ea4ff99ea6",
+      "inspected_by_physical_forestry": true
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phase7_forge_recovery.png",
+      "bytes": 98196,
+      "sha256": "44fc14ba3b52778538ee353cd263f2a66651b2187e7535515ba722cc754bcabc",
+      "inspected_by_physical_forestry": true
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phone_bank.png",
+      "bytes": 74751,
+      "sha256": "13b8df93abd66c3b743d7662ba53f75449331dfb47e102d2f687506831825d21",
+      "inspected_by_physical_forestry": false
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phone_market.png",
+      "bytes": 74617,
+      "sha256": "d66c644bc7bb592066f505b7c0bdbd65d52a8a6983139a692e77a7f339e21636",
+      "inspected_by_physical_forestry": false
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/society_market.png",
+      "bytes": 31881,
+      "sha256": "598657c9bc9e669cbc45784376461756de2ca4195a8aa88255e4779638edac80",
+      "inspected_by_physical_forestry": false
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/society_rejoined_claim.png",
+      "bytes": 31738,
+      "sha256": "91d605f6e7e747512dfd6a36e2538be1373bcc769ae528e17bf61fb91ed8fc35",
+      "inspected_by_physical_forestry": true
+    },
+    {
+      "absolute_path": "/tmp/phase7-canonical-159160a3-rendered/cities/artifact/city_rejoined.png",
+      "bytes": 564940,
+      "sha256": "10202017ef458205e747701e1de5b721e233f9a5e937ee9b91687f95fd9d504f",
+      "inspected_by_physical_forestry": true
+    }
+  ]
+}

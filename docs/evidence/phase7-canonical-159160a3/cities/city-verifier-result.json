@@ -1,0 +1,10 @@
+{
+  "verifier": "tools/verify_city_smoke.py:verify",
+  "status": "pass",
+  "source": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "checks": 58,
+  "declared_screenshots": 5,
+  "explicit_chunk_requests": 15,
+  "elapsed_seconds": 2.687,
+  "scope": "Unchanged original verifier with explicit downloaded-evidence and expected-source arguments; no collector or game invocation."
+}

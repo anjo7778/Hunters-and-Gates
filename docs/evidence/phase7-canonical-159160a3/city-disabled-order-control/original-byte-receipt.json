@@ -1,0 +1,24 @@
+{
+  "artifact_id": 15716550207,
+  "zip_sha256": "a4a93bf606c07f0431e5a0707ab3b8d915038fa11e440093527e9d87af87e94b",
+  "zip_bytes": 59755,
+  "members": [
+    {
+      "path": "city-order-control-forward/city-order-control-evidence/result.json",
+      "bytes": 206679,
+      "sha256": "73b558eccf156bf50af0af32d0a345636e7e055929d8d86f3e6f9b0761447931"
+    },
+    {
+      "path": "city-order-control-reverse/city-order-control-evidence/result.json",
+      "bytes": 207281,
+      "sha256": "b9ca6fe16397f22bcb394c8ed4fb51ef8a920a4abaa0ae1ab6ba38209c404738"
+    },
+    {
+      "path": "city-order-control-comparison.json",
+      "bytes": 75813,
+      "sha256": "bd677ff5b895a2e8ef907af59f683c508141c77f0d0bd0492eb0ef749807925d"
+    }
+  ],
+  "job_log_sha256": "76d7c7538156fca9ad58d531995dd220e064ce3958905eeec7d769f181a5d19e",
+  "job_log_bytes": 193227
+}

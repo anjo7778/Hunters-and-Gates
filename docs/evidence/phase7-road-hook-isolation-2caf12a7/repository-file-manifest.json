@@ -1,0 +1,86 @@
+{
+  "recorded_at_utc": "2026-12-03T12:33:28.418079+00:00",
+  "scope": "All retained files in this directory except this self-referential manifest; full original member manifests remain separately preserved.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4343,
+      "sha256": "bd2cbea6a13237680417c53776bdbfb3579386142b3bc88ec9f4be9b27615344"
+    },
+    {
+      "path": "final-reviewed-source.zip",
+      "bytes": 55316,
+      "sha256": "0eac7177d5702aa7958baad86b6ce8bc99ed4fc11938e4a2ff90d37ce28fc22a"
+    },
+    {
+      "path": "followup-compile.log.gz",
+      "bytes": 613,
+      "sha256": "b7eef6c0537d43582f22df3931bf923956f0d4fb41365c997a4e76d1a87a2e15"
+    },
+    {
+      "path": "followup-independent-review.json",
+      "bytes": 3450,
+      "sha256": "6e58cc458c44d41c2fddb78301ab299372be00a644684701015fa2b15805f120"
+    },
+    {
+      "path": "followup-source-receipt.json",
+      "bytes": 2858,
+      "sha256": "f8b362a3936795b99a5696063326b53f523848ec85337741432d8179033dcc38"
+    },
+    {
+      "path": "followup-test-only.patch.gz",
+      "bytes": 3989,
+      "sha256": "3fc5809c8ba55b60c8db2fad5c7f524922d74026fa4856aff2d35898fa4dbbc6"
+    },
+    {
+      "path": "initial-compile.log.gz",
+      "bytes": 1054,
+      "sha256": "dd35e6c9ab231c0476ae7fc6dc94885598ae6ab1c4e977c5ceb4682c7a2787a0"
+    },
+    {
+      "path": "initial-independent-review.json",
+      "bytes": 3169,
+      "sha256": "74a47e060cd6d4f7313ee65e1fe6df0c5b9be07909b29d5dc922c0daa897eaf5"
+    },
+    {
+      "path": "initial-source-receipt.json",
+      "bytes": 1642,
+      "sha256": "d64fcad90932b2a8515a6ad899d6d8069a5cfb49bd6861234322379cf2ec424a"
+    },
+    {
+      "path": "initial-test-only.patch.gz",
+      "bytes": 3737,
+      "sha256": "939f35e71fb91b92c958aa6ea1901bb0af19cbd8be0695ddf972371d29ba9431"
+    },
+    {
+      "path": "lossless-artifact-packing.json",
+      "bytes": 2418,
+      "sha256": "652d8e780eb80db526e415545f4f633333a82b20fa7d6568addb3579624c11a6"
+    },
+    {
+      "path": "native-results/native-game-tests.xml",
+      "bytes": 86390,
+      "sha256": "4913849559a04712d5d6f8b5633691fdcb6b4ca63e3adc16e44702c88ec5af58"
+    },
+    {
+      "path": "native-results/native-run.log.gz",
+      "bytes": 62094,
+      "sha256": "b4bfd997e63926a951b17019d7d3b60f2bbb0e9f0aeff259bf565f0320ee6bbb"
+    },
+    {
+      "path": "native-results/receipt.json",
+      "bytes": 4137,
+      "sha256": "9387cc73ce898f07f99bdb1810493e403b0bc687a474216b31a3f11801f78b15"
+    },
+    {
+      "path": "native-source-receipt.json",
+      "bytes": 3113,
+      "sha256": "0ced0d1faf1f854169a81ce9465940eb4ac48a0f1774c5b5ab59ce53783e3c1d"
+    },
+    {
+      "path": "source-and-equivalent-tree-verification.json",
+      "bytes": 4436,
+      "sha256": "201e06bf91421df5a91ee039993eb3a06415708f70e04a56c5bdcdd1ad2ac149"
+    }
+  ]
+}

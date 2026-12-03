@@ -1,0 +1,88 @@
+{
+  "current_source": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "baseline_source": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "unchanged_launch_files": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "baseline_git_blob": "fb0e3b2165201f54ba8307ec6e762f1d0d1e3243",
+      "current_git_blob": "fb0e3b2165201f54ba8307ec6e762f1d0d1e3243",
+      "identical_bytes": true,
+      "sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51"
+    },
+    {
+      "path": "addon/build.gradle",
+      "baseline_git_blob": "d22db2ed3516020a99651956bd5cecbc0a42ef7a",
+      "current_git_blob": "d22db2ed3516020a99651956bd5cecbc0a42ef7a",
+      "identical_bytes": true,
+      "sha256": "ef45e4dc4bf7e880d402600fed3ff452d69d613c6fac99afe9247b8621cac4e5"
+    }
+  ],
+  "original_logs": [
+    {
+      "role": "current",
+      "path": "/tmp/phase7-journeys-159160a3/normal-job-144234939876-original.log",
+      "sha256": "80c1c1ab227ed05db3a23b1167255197ac7224ee8e2ada31460dbc5a3e849056",
+      "observed_bootstrap_records": {
+        "ModLauncher running:": [
+          "2026-12-03T12:01:34.7587538Z [12:01:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.259, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430, --username, HG_Modern_Test, --width, 1280, --height, 720]"
+        ],
+        "ModLauncher 11.0.5": [
+          "2026-12-03T12:01:34.7590253Z [12:01:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure"
+        ],
+        "GL info:": [
+          "2026-12-03T12:01:35.1585189Z [12:01:35] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa"
+        ]
+      }
+    },
+    {
+      "role": "prior_canonical",
+      "path": "/tmp/phase7-modern-journey-job-144153245098.log",
+      "sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64",
+      "observed_bootstrap_records": {
+        "ModLauncher running:": [
+          "2026-12-03T09:42:53.0120988Z [09:42:52] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.259, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430, --username, HG_Modern_Test, --width, 1280, --height, 720]"
+        ],
+        "ModLauncher 11.0.5": [
+          "2026-12-03T09:42:53.0122546Z [09:42:52] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure"
+        ],
+        "GL info:": [
+          "2026-12-03T09:42:53.8135129Z [09:42:53] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa"
+        ]
+      }
+    },
+    {
+      "role": "prior_observation_diagnostic",
+      "path": "/tmp/phase7-flight-hosted-47090594198/job-original.log",
+      "sha256": "09620dd5dbc6332500576c269f8b0cd52a6e892d3f1c7e80864786699e8073bd",
+      "observed_bootstrap_records": {
+        "ModLauncher running:": [
+          "2026-12-03T10:56:59.2726158Z [10:56:59] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.259, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430, --username, HG_Modern_Test, --width, 1280, --height, 720]"
+        ],
+        "ModLauncher 11.0.5": [
+          "2026-12-03T10:56:59.2736230Z [10:56:59] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure"
+        ],
+        "GL info:": [
+          "2026-12-03T10:57:01.7723770Z [10:57:01] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa"
+        ]
+      }
+    }
+  ],
+  "changed_non_evidence_paths": [
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkTestControl.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkTestMixin.java",
+    "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json",
+    "addon/src/main/java/com/huntersandgates/mixin/NativeLandmarkReadinessMixin.java",
+    "addon/src/main/resources/huntersgates.mixins.json"
+  ],
+  "classification": "Initial Minecraft/NeoForge loading-window failure; no journey fixture result exists.",
+  "source_review": "No changed method targets the classes in the failure stack. NativeLandmarkReadinessMixin has no static initializer and intercepts only native server-level raiseTick. Its mixin declaration is discovered at startup, so this review does not establish absence of indirect timing effects or a specific root cause for the unavailable union filesystem.",
+  "claims_excluded": [
+    "No journey, flight, ferry, or landmark acceptance inferred.",
+    "No claim that this is caused by GPU capability, the gameplay patch, cache corruption, or a known transient race.",
+    "No retry, dependency, renderer, deadline, or source alteration performed."
+  ]
+}

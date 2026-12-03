@@ -1,0 +1,63 @@
+{
+  "commit": "2caf12a744ab891aab7a2576066dbac01281c2d9",
+  "tree": "341282e043c5b89c8b7d851ba66d012cd2a64a37",
+  "review": "Independent read-only static review; no JVM or source edits",
+  "scope": "Control plus five authorized synchronous service fixtures",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+      "sha256": "eba73261caabf703813a9baa76d489cff54b9a1eb438df873ca0f82601630106",
+      "assertion_count": 0,
+      "assertions_identical": true,
+      "game_test_annotations_identical": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2",
+      "assertion_count": 184,
+      "assertions_identical": true,
+      "game_test_annotations_identical": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java",
+      "sha256": "d4e3086a98c9927f33d7eba3c7ff5e8075f2fae2f30e497a69b8b97fba5fb453",
+      "assertion_count": 9,
+      "assertions_identical": true,
+      "game_test_annotations_identical": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java",
+      "sha256": "fc192c6bbc924f67ca8639e79a18fb577ea2a66139d014f4f5ad9d2b379a7ae3",
+      "assertion_count": 20,
+      "assertions_identical": true,
+      "game_test_annotations_identical": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+      "sha256": "4000818d049515f5855567ea995a1e45c0171389917c9f461cc48b71bf045793",
+      "assertion_count": 32,
+      "assertions_identical": true,
+      "game_test_annotations_identical": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportOwnershipGameTests.java",
+      "sha256": "ad6d3581e41205029f8132614a9326ea24222f93c125480ff1661bf553ec640d",
+      "assertion_count": 34,
+      "assertions_identical": true,
+      "game_test_annotations_identical": true
+    }
+  ],
+  "assertion_total": 279,
+  "findings": [
+    "activationOnly supplies only the same Modern enabled receipt on the current owning server thread. CITY and ROAD retain the original Map.get result exactly.",
+    "All lexical scope owners close synchronously; the callback usage creates and closes its activation inside that individual onEachTick callback, not across ticks.",
+    "The public full-plan open still rejects null city/road inputs; nested scopes and wrong-thread use remain rejected.",
+    "No ModernWorldServer.ACTIVE shared-map write remains in the five migrated fixtures. Existing unrelated fixture state restoration is unchanged.",
+    "The prior navigation fixture still supplies its road plan through its original map; no claim is made that all fixture state is now thread-local. Native ModernWorldgenMixin checks ModernWorldServer.enabled before quarantine/construction, so asynchronous generation cannot receive this activation-only scope.",
+    "All original assertion calls and GameTest annotations are exactly preserved; no deadlines, production guard or runtime policy changed."
+  ],
+  "result": "PASS; no concrete blocker found",
+  "limits": [
+    "Compilation and native mixin/profile execution belong to the root/author validation lane and are not claimed by this static review."
+  ]
+}

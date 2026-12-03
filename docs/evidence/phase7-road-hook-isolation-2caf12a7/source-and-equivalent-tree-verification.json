@@ -1,0 +1,94 @@
+{
+  "recorded_at_utc": "2026-12-03T12:31:45.534437+00:00",
+  "original_hosted_base": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "initial_local_commit": "7f6068169e476e0b16d19682658c8e569bf31b07",
+  "tested_local_commit": "2caf12a744ab891aab7a2576066dbac01281c2d9",
+  "tested_tree": "341282e043c5b89c8b7d851ba66d012cd2a64a37",
+  "root_integrated_commit": "f8d1d494def48c84264753647eaec6bbb4bd78f6",
+  "root_integrated_tree": "341282e043c5b89c8b7d851ba66d012cd2a64a37",
+  "immutable_git_trees_and_full_diff_equal": true,
+  "root_future_head_not_asserted": true,
+  "changed_paths_only_development_gametest": true,
+  "paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+      "sha256": "db40a3c4f25f69c57655ff9a044eb4caf68d1e326bd959365294bcf38e497be8",
+      "git_blob": "8a6c87ea33479af69413b81895e6becf0e9d4cbf",
+      "bytes": 32832
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+      "sha256": "eba73261caabf703813a9baa76d489cff54b9a1eb438df873ca0f82601630106",
+      "git_blob": "44b3855ce72edc8649c8e3b1f425826a20790619",
+      "bytes": 2712
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2",
+      "git_blob": "417f89a6e85294fb70707d659cfd0ecc2a8663ba",
+      "bytes": 116975
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java",
+      "sha256": "d4e3086a98c9927f33d7eba3c7ff5e8075f2fae2f30e497a69b8b97fba5fb453",
+      "git_blob": "bacc9ed05e3b1f9ae85a6b818c595a9989ff0a6f",
+      "bytes": 8049
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNavigationGameTests.java",
+      "sha256": "fc192c6bbc924f67ca8639e79a18fb577ea2a66139d014f4f5ad9d2b379a7ae3",
+      "git_blob": "e23179169876d7380dfb417070bdf72c19f38c91",
+      "bytes": 16834
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+      "sha256": "4000818d049515f5855567ea995a1e45c0171389917c9f461cc48b71bf045793",
+      "git_blob": "829106f59c0b30415352b987dd3d3d0a4e1b5971",
+      "bytes": 23481
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportOwnershipGameTests.java",
+      "sha256": "ad6d3581e41205029f8132614a9326ea24222f93c125480ff1661bf553ec640d",
+      "git_blob": "5d83c0feb5ce5c9c7aa8e6be69a28d761e6ff530",
+      "bytes": 21329
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookCityTestMixin.java",
+      "sha256": "1332b3ead688f08b183de5bdd509de03ae77efa1ad8783de6346be9ad2f47e13",
+      "git_blob": "1f16bff41aaaff6d89f6bb2fe14939d9c148e5fe",
+      "bytes": 1458
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookModernTestMixin.java",
+      "sha256": "9ff239bd93e272262af9616a68106ab502c1af14197233fb53cb73af73b11d4b",
+      "git_blob": "95e4af533783b94394842da567d5aed675178bdb",
+      "bytes": 1032
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookRoadTestMixin.java",
+      "sha256": "c4d60bb0aae7b8a951a86e6122522df326fe517e3c7167fbc16b00202e515fbf",
+      "git_blob": "7d36ee58b7287e587537eb49786f60fcb5ef39f4",
+      "bytes": 1484
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json",
+      "sha256": "bfe42c430927dc76a4dd85de5d5a3db70001fc788e82d79d55ff1c8f6c8a1ce2",
+      "git_blob": "a09b2c130e4a41095a209d333e4a627b91e39f2d",
+      "bytes": 333
+    }
+  ],
+  "final_reviewed_source_archive": {
+    "path": "final-reviewed-source.zip",
+    "bytes": 55316,
+    "sha256": "0eac7177d5702aa7958baad86b6ce8bc99ed4fc11938e4a2ff90d37ce28fc22a"
+  },
+  "native_xml": {
+    "path": "native-results/native-game-tests.xml",
+    "bytes": 86390,
+    "sha256": "4913849559a04712d5d6f8b5633691fdcb6b4ca63e3adc16e44702c88ec5af58"
+  },
+  "independently_parsed_cases": 746,
+  "failure_error_skip_count": 0,
+  "native_log_uncompressed_sha256": "c451ece611221818b8f67afb0ccff8120c00cde26e114c085dac0b749034f87d",
+  "scope": "Exact immutable tree equivalence and original local native receipt only. No hosted or optional-absence/rendered pass is inferred for the corrected source."
+}

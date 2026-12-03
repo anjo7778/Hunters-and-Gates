@@ -1,0 +1,41 @@
+{
+  "transformations": [
+    {
+      "original_repository_path": "phase7-road-hook-isolation-2caf12a7/initial-compile.log",
+      "retained_repository_path": "phase7-road-hook-isolation-2caf12a7/initial-compile.log.gz",
+      "uncompressed_bytes": 3024,
+      "uncompressed_sha256": "c9af7d58aa87dc6efdd645ba4c6b317431d8f009cc3d4d462a7808137d5fef00",
+      "compressed_bytes": 1054,
+      "compressed_sha256": "dd35e6c9ab231c0476ae7fc6dc94885598ae6ab1c4e977c5ceb4682c7a2787a0",
+      "transform": "Lossless gzip; original trailing whitespace and patch context bytes preserved."
+    },
+    {
+      "original_repository_path": "phase7-road-hook-isolation-2caf12a7/followup-compile.log",
+      "retained_repository_path": "phase7-road-hook-isolation-2caf12a7/followup-compile.log.gz",
+      "uncompressed_bytes": 1146,
+      "uncompressed_sha256": "51f75c354fe54108d8285d2d5530088392780e241aefd27d9e96ba14ca106ba7",
+      "compressed_bytes": 613,
+      "compressed_sha256": "b7eef6c0537d43582f22df3931bf923956f0d4fb41365c997a4e76d1a87a2e15",
+      "transform": "Lossless gzip; original trailing whitespace and patch context bytes preserved."
+    },
+    {
+      "original_repository_path": "phase7-road-hook-isolation-2caf12a7/initial-test-only.patch",
+      "retained_repository_path": "phase7-road-hook-isolation-2caf12a7/initial-test-only.patch.gz",
+      "uncompressed_bytes": 16030,
+      "uncompressed_sha256": "06028be1083b095111bb40550a3b9f4ea200ddd70c58aa30d2af46b47a8fda4b",
+      "compressed_bytes": 3737,
+      "compressed_sha256": "939f35e71fb91b92c958aa6ea1901bb0af19cbd8be0695ddf972371d29ba9431",
+      "transform": "Lossless gzip; original trailing whitespace and patch context bytes preserved."
+    },
+    {
+      "original_repository_path": "phase7-road-hook-isolation-2caf12a7/followup-test-only.patch",
+      "retained_repository_path": "phase7-road-hook-isolation-2caf12a7/followup-test-only.patch.gz",
+      "uncompressed_bytes": 15781,
+      "uncompressed_sha256": "876acb331c30840a60066c1f67d1f3cd04c8be9b77d2270aa9d7a64072650102",
+      "compressed_bytes": 3989,
+      "compressed_sha256": "3fc5809c8ba55b60c8db2fad5c7f524922d74026fa4856aff2d35898fa4dbbc6",
+      "transform": "Lossless gzip; original trailing whitespace and patch context bytes preserved."
+    }
+  ],
+  "reason": "Preserve original bytes without rendering their native whitespace as authored documentation whitespace changes."
+}

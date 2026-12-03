@@ -1,0 +1,212 @@
+{
+  "recorded_at_utc": "2026-12-03T12:21:04.669426+00:00",
+  "source": {
+    "pr": 182,
+    "head": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d",
+    "ci_merge": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+    "run_id": 47101146169,
+    "compatibility_run_id": 47101146185,
+    "api_commit_and_parent_tree_verified": true,
+    "metadata_files": [
+      {
+        "path": "metadata-first.json",
+        "bytes": 12323,
+        "sha256": "60713ab8deb8dbec856826462062d80b3122118423dbb8d333e935d2dbbc173b"
+      },
+      {
+        "path": "rendered-final-metadata.json",
+        "bytes": 10947,
+        "sha256": "cdae763d568f883391a36fe84e23c1397529e35e52fc392950e6693160c97bc4"
+      }
+    ],
+    "verifier_sources": {
+      "path": "verified-source-files.json",
+      "bytes": 13235,
+      "sha256": "6475d4cf22c283bb48b0c22777d4ad41cf6a4575c97753976b4f4c6b73602827"
+    },
+    "all_tracked_tools_byte_and_executable_mode_equal_to_tested_tree": true,
+    "tracked_tools_count": 50
+  },
+  "method": "Downloaded original hosted artifacts and decoded complete job logs. Rechecked every extracted member against the immutable original ZIP after unchanged strict verifier calls. No local game, CI rerun, source change, or ref mutation.",
+  "job_id": 144234938796,
+  "job_conclusion": "success",
+  "archive": {
+    "artifact": {
+      "id": 15714989568,
+      "name": "neoforge-1.21.1-results-47101146185",
+      "size_in_bytes": 107361,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15714989568",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15714989568/zip",
+      "expired": false,
+      "created_at": "2026-12-03T12:02:39Z",
+      "expires_at": "2026-12-10T12:02:38Z",
+      "updated_at": "2026-12-03T12:02:39Z",
+      "digest": "sha256:7bf3ef3f8d17f4757967698b0e686a9949e777a7e42229b95305f72eae15aaa9",
+      "workflow_run": {
+        "id": 47101146185,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d"
+      }
+    },
+    "archive": {
+      "path": "compatibility/original-artifact-15714989568.zip",
+      "bytes": 107361,
+      "sha256": "7bf3ef3f8d17f4757967698b0e686a9949e777a7e42229b95305f72eae15aaa9"
+    },
+    "member_count": 6,
+    "png_count": 0,
+    "every_member_rechecked_equal_to_original_zip_after_verifiers": true,
+    "members": {
+      "installer.log": {
+        "bytes": 481267,
+        "sha256": "f966fcb0e5f39b7971ac76f59c7d9a67dc0304c84fcf92e5f69b95855957dbde"
+      },
+      "junit.xml": {
+        "bytes": 138,
+        "sha256": "2bbf77d7c45f5f8473fff3a321afef8e544e6b83edcaaf1a9afbd00daa073bd8"
+      },
+      "logs/debug.log": {
+        "bytes": 524376,
+        "sha256": "998f24b0a35c793c0217a0deb1e6ca2aafc91956293d75ec55c6f0cd24a92d12"
+      },
+      "logs/latest.log": {
+        "bytes": 52379,
+        "sha256": "a263b4ee4282e5afd35c794d6498277b39701f78c188e6d9cce8e44ed08c7abc"
+      },
+      "result.json": {
+        "bytes": 2358,
+        "sha256": "9e365fed9d9b44717fa0aae347795309f0af43e7b339f8fa85dcce7a1335eb27"
+      },
+      "server-console.log": {
+        "bytes": 45715,
+        "sha256": "4b31eb62292596e6351363b01fe771cbfa7eab02dd2ee09a297eb41b15c24d20"
+      }
+    },
+    "full_original_job_log": {
+      "path": "compatibility/job-original.log",
+      "bytes": 124764,
+      "sha256": "66ee53b76340533131a2ca7965496071f29f238abc9af1848e825e36aece240c"
+    },
+    "lossless_compressed_original_job_log": {
+      "path": "compatibility/job-original.log.gz",
+      "bytes": 24819,
+      "sha256": "c145d5d7c87a76201c3815dd4b21b121f03b89a5e41fe49ef6863592f46c7c38"
+    }
+  },
+  "original_result": {
+    "schema": 1,
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "status": "pass",
+    "stages": {
+      "manifest": "pass",
+      "mod_downloads": "pass",
+      "loader_install": "pass",
+      "startup": "pass",
+      "tick_save_shutdown": "pass"
+    },
+    "client_gameplay": "not_tested",
+    "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+    "commit": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "mods": [
+      {
+        "name": "GeckoLib",
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+        "mod_ids": [
+          "geckolib"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Solo Leveling: Reawakening [SLR]",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+        "mod_ids": [
+          "sololeveling"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR | Solo Leveling: System",
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+        "mod_ids": [
+          "sls"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR: Forgeworks",
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+        "mod_ids": [
+          "slrforge"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "[SLR] Dungeon Expansion",
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+        "mod_ids": [
+          "slrdungeons"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR | Solo Leveling: Hunter Society",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "mod_ids": [
+          "hunter_society"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Epic Fight",
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+        "mod_ids": [
+          "epicfight"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Curios API",
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+        "mod_ids": [
+          "curios"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Hunters & Gates powers",
+        "sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+        "mod_ids": [
+          "huntersgates"
+        ],
+        "side": "both"
+      }
+    ],
+    "elapsed_seconds": 73.48
+  },
+  "xml": {
+    "path": "compatibility/artifact/junit.xml",
+    "bytes": 138,
+    "sha256": "2bbf77d7c45f5f8473fff3a321afef8e544e6b83edcaaf1a9afbd00daa073bd8",
+    "testcases": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime_addon": "huntersgates-0.5.0-alpha.5.jar",
+  "runtime_addon_sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+  "observed_console": {
+    "ready": "12:02:21 UTC Done (12.185s)!",
+    "save_and_stop": "12:02:36 UTC Saving game, Saved game, Stopping server",
+    "world_chunk_save_end": "12:02:37 UTC"
+  },
+  "scope": "Pinned pack-definition dedicated-server startup, 15 seconds after ready, save and clean shutdown. This workflow downloads the lockfile release addon and does not build the current implementation.",
+  "limits": [
+    "Not runtime evidence for newly compiled Phase 7 source at159160a3.",
+    "No client gameplay/rendering or saved-world reopening is tested here.",
+    "Current-source rendered and native results are recorded separately."
+  ]
+}

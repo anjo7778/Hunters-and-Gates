@@ -1,0 +1,9 @@
+{
+  "job_id": 144234938796,
+  "run_id": 47101146185,
+  "source": "Complete decoded GitHub job log returned by fetch_workflow_job_logs",
+  "characters": 124762,
+  "bytes": 124764,
+  "sha256": "66ee53b76340533131a2ca7965496071f29f238abc9af1848e825e36aece240c",
+  "compressed_sha256": "c145d5d7c87a76201c3815dd4b21b121f03b89a5e41fe49ef6863592f46c7c38"
+}

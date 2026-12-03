@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-03T12:07:37.156767+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47101146169,
+  "job_id": 144234939876,
+  "head_sha": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d",
+  "actual_ci_merge_sha": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "source_tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "artifact_id": 15716370310,
+  "artifact_zip_sha256": "329b5b630369d260a9ab6d605295c3dab84272ceb5ae01b71d67da41ec068e25",
+  "artifact_zip_bytes": 5206,
+  "files": [
+    {
+      "path": "normal-artifact/diagnostic-crash-2026-12-03_12.01.44-client.txt.txt",
+      "bytes": 15999,
+      "sha256": "7282f636ad8e7ca876720b85d61e281de3d3e171b1125a43459db01828530f5d"
+    },
+    {
+      "path": "normal-artifact/diagnostic-latest.log.txt",
+      "bytes": 7005,
+      "sha256": "4b3f017f5cd030bb2c7825970cfb68a6c32393342d7444e57fb45abbbf10abe2"
+    }
+  ],
+  "job_log_sha256": "80c1c1ab227ed05db3a23b1167255197ac7224ee8e2ada31460dbc5a3e849056",
+  "strict_verifier": {
+    "argv": [
+      "python",
+      "tools/verify_modern_journeys.py",
+      "--evidence",
+      "/tmp/phase7-journeys-159160a3/normal-artifact",
+      "--expected-source",
+      "159160a3edd2928cfd28da425a2a2082cf5001e0",
+      "--expected-seed",
+      "24"
+    ],
+    "exit_code": 1,
+    "original_tool_sources": [
+      {
+        "path": "tools/verify_modern_journeys.py",
+        "frozen_sha256": "2cf48dda59951ddda5da550fdf17dad210dee48e922752763c95e52f222cdd41",
+        "working_sha256": "2cf48dda59951ddda5da550fdf17dad210dee48e922752763c95e52f222cdd41",
+        "identical": true
+      },
+      {
+        "path": "tools/verify_modern_smoke.py",
+        "frozen_sha256": "f2b858546a7b6d3f4527df43072c058e91f390f3c99d8bcd79c1db78ba247705",
+        "working_sha256": "f2b858546a7b6d3f4527df43072c058e91f390f3c99d8bcd79c1db78ba247705",
+        "identical": true
+      },
+      {
+        "path": "tools/verify_native_timetable.py",
+        "frozen_sha256": "816ad8394e122af6907c46c157b996975213e4ed3d6314a2f0ddc27391eec886",
+        "working_sha256": "816ad8394e122af6907c46c157b996975213e4ed3d6314a2f0ddc27391eec886",
+        "identical": true
+      },
+      {
+        "path": "tools/verify_city_smoke.py",
+        "frozen_sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+        "working_sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+        "identical": true
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "frozen_sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51",
+        "working_sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51",
+        "identical": true
+      },
+      {
+        "path": "addon/build.gradle",
+        "frozen_sha256": "ef45e4dc4bf7e880d402600fed3ff452d69d613c6fac99afe9247b8621cac4e5",
+        "working_sha256": "ef45e4dc4bf7e880d402600fed3ff452d69d613c6fac99afe9247b8621cac4e5",
+        "identical": true
+      }
+    ],
+    "log": "normal-strict-verifier.log"
+  },
+  "outcome": "startup_failure_before_fixture",
+  "first_exception": "FileSystemNotFoundException in securejarhandler UnionFileSystemProvider.getFileSystem during NeoForge earlydisplay SimpleBufferBuilder$Format.<clinit>",
+  "result_json_present": false,
+  "png_count": 0,
+  "flight_observer_log_records": 0,
+  "scope": "No normal journey, flight availability or landmark behavior acceptance can be inferred from this startup failure. No retries or source changes performed by this observer.",
+  "original_checkout_proof": {
+    "job_log_line": 137,
+    "log_timestamp": "2026-12-03T11:59:17.1868285Z",
+    "git_log_head": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "reusable_workflow_line": 35
+  }
+}

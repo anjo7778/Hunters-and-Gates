@@ -1,0 +1,106 @@
+{
+  "recorded_at_utc": "2026-12-03T12:28:22.922092+00:00",
+  "source_commit": "2caf12a744ab891aab7a2576066dbac01281c2d9",
+  "source_tree": "341282e043c5b89c8b7d851ba66d012cd2a64a37",
+  "source_files_unchanged_since_launch": true,
+  "profile": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "filter": null
+  },
+  "unfiltered": true,
+  "fresh_world": true,
+  "testcase_count": 746,
+  "failure_error_skip_cases": [],
+  "selected_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "publicmistakenassessmentpersistswhilenativerankfeesandentryremainauthoritative",
+      "time": "0.028"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativeterminaldirectionspersistrerouteandstopwithoutmovingorloadingtraveler",
+      "time": "0.321"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+      "time": "0.896"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "densemixedcitytiersfitbeforesavingwithoutchangingfeasibletiersorsteepeningroads",
+      "time": "2.9"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "newworldhooksreserveroadsbeforenativebuildingsandkeepoldcitypolicyuntouched",
+      "time": "0.003"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "phonefixedpricecheckoutsharesnativestockandrejectsstalequotes",
+      "time": "0.252"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "physicalinsurancecounterbindsquoteandchargesoriginalwalletexactlyonce",
+      "time": "0.269"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "physicalauctionusesoriginalescrowandrejectsotherfacilitypages",
+      "time": "0.23"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "phonefixedpricelistingpaysselleronceandpreservesoriginalacrossreload",
+      "time": "0.03"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+      "time": "0.784"
+    }
+  ],
+  "xml_original_path": "/tmp/phase7-road-hook-isolation/addon/build/gametest-world/gametest-results.xml",
+  "xml_sha256": "4913849559a04712d5d6f8b5633691fdcb6b4ca63e3adc16e44702c88ec5af58",
+  "xml_bytes": 86390,
+  "log_original_path": "/tmp/phase7-road-hook-full-modern-native.log",
+  "log_sha256": "c451ece611221818b8f67afb0ccff8120c00cde26e114c085dac0b749034f87d",
+  "log_bytes": 2919125,
+  "compressed_log_sha256": "b4bfd997e63926a951b17019d7d3b60f2bbb0e9f0aeff259bf565f0320ee6bbb",
+  "original_crash_batch_seen": true,
+  "failure_only_red_snapshot_count": 0,
+  "landmark_messages": [
+    "[07:27:54] [Server thread/INFO] [co.hu.te.NativeLandmarkReadinessGameTests$Fixture/]: HG_NATIVE_LANDMARK_UNREADY age=650 base=BlockPos{x=1408008, y=80, z=1408008} ticket=true builds=0",
+    "[07:27:54] [Server thread/INFO] [co.hu.te.NativeLandmarkReadinessGameTests$Fixture/]: HG_NATIVE_LANDMARK_READY originalBuilderOnce=true realFullReady=true ticketThroughBuild=true markRaised=true resetCleanup=true exceptionCleanup=true"
+  ],
+  "scope": "One original full-modern native suite on the frozen two-commit test-only correction; no filter, retry, deadline/production assertion change, or rendered acceptance claim.",
+  "exit_code": 0,
+  "game_and_gradle_process_completed": true,
+  "world_event_and_transport_ownership_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "publicmistakenassessmentpersistswhilenativerankfeesandentryremainauthoritative",
+      "time": "0.028"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+      "time": "0.482"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativetwobossdungeonrevealsordinaryhiddenroomwithoutearlyclearorduplicateinstance",
+      "time": "0.316"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication",
+      "time": "0.829"
+    }
+  ]
+}

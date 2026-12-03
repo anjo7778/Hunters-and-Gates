@@ -1,0 +1,93 @@
+{
+  "source_commit": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "job_id": 144234939917,
+  "observed_failure": "Chunk-generation process crash, no final native XML and no absence execution",
+  "fatal_exception": "IllegalStateException: Modern generation has no initialized failure boundary",
+  "fatal_thread": "Worker-Main-2",
+  "fatal_chunk": [
+    82021,
+    303617
+  ],
+  "fatal_chunk_block_min": [
+    1312336,
+    4857872
+  ],
+  "game_test_origin": [
+    1312325,
+    -59,
+    4857442
+  ],
+  "offset_from_game_test_origin": [
+    11,
+    430
+  ],
+  "last_announced_batch": "huntersgates_lostcities_isolation:0 (39 tests)",
+  "landmark_batch_announcement_count": 0,
+  "landmark_fixture_marker_count": 0,
+  "landmark_fixture_fixed_bases": [
+    [
+      1408008,
+      80,
+      1408008
+    ],
+    [
+      1410056,
+      80,
+      1408008
+    ],
+    [
+      1412104,
+      80,
+      1408008
+    ]
+  ],
+  "observed_first_writer_error": "The isolated first-writer failure at12:03:37 is intentionally exercised by failedCarversWriterRemainsQuarantinedBeforeAnyNewAdmission; it is distinct from the12:04:03 ModernGenerationQuarantine missing-context crash.",
+  "source_findings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+      "range": "325-337",
+      "fact": "Published snapshots city/roads/modern maps, publishes city and roads, then writes ModernWorldServer.ACTIVE=true. It does not initialize ModernGenerationQuarantine or a modern FEATURES coordinator. disable removes only ACTIVE; close restores the exact previous three map values. It is used by two native road/grade hook tests in the current isolation batch."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernWorldServer.java",
+      "range": "55-61",
+      "fact": "Real modern activation initializes ModernGenerationQuarantine before publishing ACTIVE=true, then sets canonical policies and initializes component plans."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernGenerationQuarantine.java",
+      "range": "35-46",
+      "fact": "ModernGenerationQuarantine has its own level-keyed ACTIVE map. initialize sets this entry only after native SavedData/failure-marker checks; requireUsable throws the exact observed message when absent. Other clearing happens only on unload/stop."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java",
+      "range": "125-127",
+      "fact": "With no coordinator session and no canonical-features flag, FEATURES directly invokes its original native call. The road-hook fixture changes ACTIVE but does not set canonical-features, permitting exactly the native passthrough seen in the crash."
+    }
+  ],
+  "inference": "The existing fixture creates a level-wide partial-activation window visible to asynchronous native FEATURES workers. The observed missing-boundary crash is consistent with that window. Source identifies the only ModernWorldServer map manipulation in the announced isolation batch; the complete log does not identify which of those two hook methods was active at the precise worker read.",
+  "landmark_limit": "The new landmark test never ran. Production landmark readiness can retain an asynchronous native claim longer, but the artifact has no original pending-claim position or request ownership evidence. It does not prove that a landmark requested this chunk or caused the overlap.",
+  "fix_boundary": "Do not relax production fail-closed quarantine. Any correction should make this hook fixture isolated from actual concurrent world generation or provide a complete, safely restored native context; merely adding an uninitialized dummy/quarantine bypass or changing timing/deadlines would not establish the intended ownership contract.",
+  "source_hashes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+      "sha256": "7d50ef4ef282499103fdba52680ab965c192f5a2a79543e177dfe25e9a843d54",
+      "unchanged_from_original_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernGenerationQuarantine.java",
+      "sha256": "bf410ae84f91a965f895974cbfd719d163b4d1783a6f281816e9452a1b3c8c32",
+      "unchanged_from_original_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernWorldServer.java",
+      "sha256": "2ea31db5ba0054f5ad9304be70b3d0d03ed8df25d5aa88010b8e4351302261e3",
+      "unchanged_from_original_fd144": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java",
+      "sha256": "ec7d024faedd601b046115a1a756a3c252905fc74646313a54489f5c8dd3f157",
+      "unchanged_from_original_fd144": true
+    }
+  ]
+}

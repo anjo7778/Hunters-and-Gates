@@ -1,0 +1,77 @@
+{
+  "recorded_at_utc": "2026-12-03T12:28:14.776215+00:00",
+  "source_commit": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "source_tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "reviewer": "root agent; direct original-image inspection reported in collaboration message",
+  "count": 10,
+  "scope": "Only these ten original frames; no unviewed frame counted and no broader human visual acceptance.",
+  "observations": {
+    "ui": "Visible and readable without clipping in the viewed bank/market frames.",
+    "forge": "Raised/recovery hand poses and impact contact particles were visible in the original three frames.",
+    "rejoined_city": "Visible supported foreground buildings remain in the rejoined skyline.",
+    "bounded_city_observation": "roads_status alone has detached-looking distant upper slabs. No cause, permanent geometry defect, or culling explanation is established by the viewed frames."
+  },
+  "human_visual_acceptance": "not_claimed",
+  "files": [
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phase7_forge_raised.png",
+      "durable_relative_path": "client/frames/phase7_forge_raised.png",
+      "bytes": 99109,
+      "sha256": "d735a2ffd0b614afad74db97beaf65d4750c56aac1e92d2092c027121973f79d"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phase7_forge_impact.png",
+      "durable_relative_path": "client/frames/phase7_forge_impact.png",
+      "bytes": 97547,
+      "sha256": "6cc70ed943a8083ee1b5ba0de6cc9776dd73b0e62437d02f88f9c4ea4ff99ea6"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phase7_forge_recovery.png",
+      "durable_relative_path": "client/frames/phase7_forge_recovery.png",
+      "bytes": 98196,
+      "sha256": "44fc14ba3b52778538ee353cd263f2a66651b2187e7535515ba722cc754bcabc"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phone_bank.png",
+      "durable_relative_path": "client/frames/phone_bank.png",
+      "bytes": 74751,
+      "sha256": "13b8df93abd66c3b743d7662ba53f75449331dfb47e102d2f687506831825d21"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/phone_market.png",
+      "durable_relative_path": "client/frames/phone_market.png",
+      "bytes": 74617,
+      "sha256": "d66c644bc7bb592066f505b7c0bdbd65d52a8a6983139a692e77a7f339e21636"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/society_market.png",
+      "durable_relative_path": "client/frames/society_market.png",
+      "bytes": 31881,
+      "sha256": "598657c9bc9e669cbc45784376461756de2ca4195a8aa88255e4779638edac80"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/client/artifact/society_rejoined_claim.png",
+      "durable_relative_path": "client/frames/society_rejoined_claim.png",
+      "bytes": 31738,
+      "sha256": "91d605f6e7e747512dfd6a36e2538be1373bcc769ae528e17bf61fb91ed8fc35"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/cities/artifact/regional_skyline.png",
+      "durable_relative_path": "cities/frames/regional_skyline.png",
+      "bytes": 425522,
+      "sha256": "d056b38863dbde97aa792515e21959e9bcb325d7369f6d8c4b4f8db5bdeef9a6"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/cities/artifact/roads_status.png",
+      "durable_relative_path": "cities/frames/roads_status.png",
+      "bytes": 501790,
+      "sha256": "db43ee238c5aef6eb479dfee5dceaab97cdd114300e4d46aab578847ffaa5711"
+    },
+    {
+      "original_absolute_path": "/tmp/phase7-canonical-159160a3-rendered/cities/artifact/city_rejoined.png",
+      "durable_relative_path": "cities/frames/city_rejoined.png",
+      "bytes": 564940,
+      "sha256": "10202017ef458205e747701e1de5b721e233f9a5e937ee9b91687f95fd9d504f"
+    }
+  ]
+}

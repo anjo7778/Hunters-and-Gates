@@ -1,0 +1,23 @@
+{
+  "transformations": [
+    {
+      "original_repository_path": "phase7-canonical-159160a3/journeys/normal/original/diagnostic-crash-2026-12-03_12.01.44-client.txt.txt",
+      "retained_repository_path": "phase7-canonical-159160a3/journeys/normal/original/diagnostic-crash-2026-12-03_12.01.44-client.txt.txt.gz",
+      "uncompressed_bytes": 15999,
+      "uncompressed_sha256": "7282f636ad8e7ca876720b85d61e281de3d3e171b1125a43459db01828530f5d",
+      "compressed_bytes": 2715,
+      "compressed_sha256": "499c5a25f7b88cfa20814a0d8293b30498e090aac542c9eba52b0685e42a3cc1",
+      "transform": "Lossless gzip; original trailing whitespace and patch context bytes preserved."
+    },
+    {
+      "original_repository_path": "phase7-canonical-159160a3/journeys/normal/original/diagnostic-latest.log.txt",
+      "retained_repository_path": "phase7-canonical-159160a3/journeys/normal/original/diagnostic-latest.log.txt.gz",
+      "uncompressed_bytes": 7005,
+      "uncompressed_sha256": "4b3f017f5cd030bb2c7825970cfb68a6c32393342d7444e57fb45abbbf10abe2",
+      "compressed_bytes": 2143,
+      "compressed_sha256": "8eabfd3b6fb041d5d21bae8870b3b40b7997dc64ccb13258f68fc0ef0eb09bfb",
+      "transform": "Lossless gzip; original trailing whitespace and patch context bytes preserved."
+    }
+  ],
+  "reason": "Preserve original bytes without rendering their native whitespace as authored documentation whitespace changes."
+}

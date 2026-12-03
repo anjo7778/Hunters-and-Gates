@@ -1,0 +1,15 @@
+{
+  "artifact_id": 15716001120,
+  "zip_sha256": "20b86596322533f3386185b98daeca2e6d9c056a26141d21b94218c2ee6fe5c6",
+  "zip_bytes": 269,
+  "members": [
+    {
+      "path": "source.json",
+      "bytes": 167,
+      "sha256": "aad8fd1022751f886f9c53626ad3a837494021242c3f0ffc895a959ae9720721"
+    }
+  ],
+  "job_log_sha256": "d2d5ac97b32407e9b8d736beccc5ac52fd8b145913f368f6a5e0351ee295370c",
+  "job_log_bytes": 1489834,
+  "compressed_log_sha256": "df98d429e1fe5a16f3fb30d2e7b5f20256b5a8eb7c35d29cfe5fff4857b0a744"
+}

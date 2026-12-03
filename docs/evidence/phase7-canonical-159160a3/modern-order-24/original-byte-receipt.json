@@ -1,0 +1,45 @@
+{
+  "artifact_id": 15717707876,
+  "zip_sha256": "665f905ed7abd5a7a6cc0c68f8bf7776a9bd14a591f49e057479a339ba4132fd",
+  "zip_bytes": 180702,
+  "members": [
+    {
+      "path": "modern-order-24-forward/modern-evidence/creation.png",
+      "bytes": 44984,
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d"
+    },
+    {
+      "path": "modern-order-24-forward/modern-evidence/diagnostic-latest.log.txt",
+      "bytes": 262076,
+      "sha256": "0deffde6d3e035601d04fe8bc2be1f4446a0466bf3d6c79fe8471f188d033f0c"
+    },
+    {
+      "path": "modern-order-24-forward/modern-evidence/result.json",
+      "bytes": 447869,
+      "sha256": "11c698304cda9e742fdf39d0a64d7035e252182c1d02f41422e9796adf1a04db"
+    },
+    {
+      "path": "modern-order-24-reverse/modern-evidence/creation.png",
+      "bytes": 44984,
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d"
+    },
+    {
+      "path": "modern-order-24-reverse/modern-evidence/diagnostic-latest.log.txt",
+      "bytes": 261434,
+      "sha256": "171477fd458d24155bd8cdb17dd689c1e9710593f369f9d1eeeef3206b615222"
+    },
+    {
+      "path": "modern-order-24-reverse/modern-evidence/result.json",
+      "bytes": 447854,
+      "sha256": "28d79b77ab78e86c8a83055fdc460dcf979c127bb86353fc3d61cddba4172b5f"
+    },
+    {
+      "path": "modern-order-24-comparison.json",
+      "bytes": 4517,
+      "sha256": "3ecabc098510017396358bc98c3d30bd301eecca0b0803d82ab6ae62f7c16d88"
+    }
+  ],
+  "job_log_sha256": "74a327ace2b47a714065c56effca41552a0f874fe4a5543ae8c2c456b849cc89",
+  "job_log_bytes": 818483,
+  "compressed_log_sha256": "55e4b12f26362ba9bec45cd7bb8465693a09ed6506a1d7b78dda484c9f185a8d"
+}

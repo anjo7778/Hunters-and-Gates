@@ -1,0 +1,122 @@
+{
+  "observed_at_utc": "2026-12-03T12:19:44.669Z",
+  "artifact": {
+    "id": 15716766346,
+    "name": "huntersgates-city-order-23-159160a3edd2928cfd28da425a2a2082cf5001e0",
+    "size_in_bytes": 2577671,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15716766346",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15716766346/zip",
+    "expired": false,
+    "created_at": "2026-12-03T12:11:36Z",
+    "expires_at": "2026-12-10T12:11:34Z",
+    "updated_at": "2026-12-03T12:11:36Z",
+    "digest": "sha256:207ca0beb0b7dac7fd6eaebca487e9479bebda46515fc196b99e93d047049776",
+    "workflow_run": {
+      "id": 47101146169,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "checkpoint/phase7-completion-20261203",
+      "head_sha": "ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d"
+    }
+  },
+  "job": {
+    "id": 144234939918,
+    "name": "city-smoke / independent-city-orders (23)",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47101146169,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified optional city fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Compare actual generation in two independent worlds",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Require actual terrain and generation-order evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Summarize retained generation failures without granting acceptance",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Upload independent-world evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      }
+    ]
+  }
+}

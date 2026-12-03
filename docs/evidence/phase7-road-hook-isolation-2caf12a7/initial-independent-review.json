@@ -1,0 +1,49 @@
+{
+  "commit": "7f6068169e476e0b16d19682658c8e569bf31b07",
+  "tree": "02d69269109ac0bc96c5fef1534aabba2e230352",
+  "review": "read-only source review; no compiler or game launched",
+  "original_assertion_count": 29,
+  "current_assertion_count": 33,
+  "all_original_assertions_verbatim_and_in_order": true,
+  "changed_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+      "sha256": "db40a3c4f25f69c57655ff9a044eb4caf68d1e326bd959365294bcf38e497be8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+      "sha256": "e28763195802fdd48eadbacabb75d2e5ec1280625b40fa20db87fdf0f75d753a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookCityTestMixin.java",
+      "sha256": "1332b3ead688f08b183de5bdd509de03ae77efa1ad8783de6346be9ad2f47e13"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookModernTestMixin.java",
+      "sha256": "9ff239bd93e272262af9616a68106ab502c1af14197233fb53cb73af73b11d4b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookRoadTestMixin.java",
+      "sha256": "c4d60bb0aae7b8a951a86e6122522df326fe517e3c7167fbc16b00202e515fbf"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json",
+      "sha256": "bfe42c430927dc76a4dd85de5d5a3db70001fc788e82d79d55ff1c8f6c8a1ce2"
+    }
+  ],
+  "findings": [
+    "All six changed paths are in the development GameTest source/resource set; ordinary client and production jar configurations do not load huntersgates_test.",
+    "Plain ThreadLocal is not inherited by the new worker. open requires the native owning server thread and rejects nested scope. Scope lookups require exact level identity.",
+    "Each of the five wrappers calls original Map.get exactly once before returning the scoped value; no shared activation or plan map is modified.",
+    "The reviewed five target methods contain one Map.get each and retain their original boolean, Optional, city-factor and road-grade computations.",
+    "The actual native LostCities City/BuildingInfo hooks still execute with the same generated plan objects and original assertions.",
+    "Resource metadata registers these test mixins in all GameTest profiles. Targets are unconditional addon-owned classes and newly added controls/wrappers have no direct optional-mod types.",
+    "Try-with-resources removes the scope after normal or exceptional hook execution, while the constructor performs all fallible plan reflection before publishing the scope.",
+    "The worker probes original immutable-map/query values without requesting chunks or queuing server work. Its wait is bounded at 5 seconds; a timeout still closes the scope."
+  ],
+  "limits": [
+    "Source review does not replace compilation, mixin application or native optional-profile gates.",
+    "The worker check proves absence of this scope on one real background thread; it is not a complete world-generation run."
+  ],
+  "result": "PASS; no concrete source-level blocker found"
+}

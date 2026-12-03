@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/848ad0b8d481/phase7/tools/verify_modern_journeys.py", line 413, in <module>
+    main()
+  File "/workspace/scratch/848ad0b8d481/phase7/tools/verify_modern_journeys.py", line 409, in main
+    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/848ad0b8d481/phase7/tools/verify_modern_journeys.py", line 389, in verify
+    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/848ad0b8d481/phase7/tools/verify_modern_smoke.py", line 199, in verify
+    result = json.loads(_read_file(evidence / "result.json", 64, 2_000_000),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/848ad0b8d481/phase7/tools/verify_city_smoke.py", line 116, in _read_file
+    require(not path.is_symlink() and path.is_file(), "Missing regular evidence file: " + path.name)
+  File "/workspace/scratch/848ad0b8d481/phase7/tools/verify_city_smoke.py", line 89, in require
+    raise ValueError(message)
+ValueError: Missing regular evidence file: result.json

@@ -1,0 +1,9 @@
+{
+  "verifier": "tools/verify_client_smoke.py:verify",
+  "status": "pass",
+  "source": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "checks": 2922,
+  "declared_screenshots": 336,
+  "elapsed_seconds": 0.085,
+  "scope": "Unchanged original verifier with explicit downloaded-evidence and expected-source arguments; no collector or game invocation."
+}

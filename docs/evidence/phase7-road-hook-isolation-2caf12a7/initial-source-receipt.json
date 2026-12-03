@@ -1,0 +1,36 @@
+{
+  "base": "159160a3edd2928cfd28da425a2a2082cf5001e0",
+  "base_tree": "f610952e87e2af6e55ecf41988c20bccd7c112f1",
+  "scope": "Initial six-path test-only road-hook query isolation",
+  "all_original_assertions_verbatim": 29,
+  "unchanged_case_annotations": true,
+  "paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+      "sha256": "db40a3c4f25f69c57655ff9a044eb4caf68d1e326bd959365294bcf38e497be8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeRoadHookTestControl.java",
+      "sha256": "e28763195802fdd48eadbacabb75d2e5ec1280625b40fa20db87fdf0f75d753a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookCityTestMixin.java",
+      "sha256": "1332b3ead688f08b183de5bdd509de03ae77efa1ad8783de6346be9ad2f47e13"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookModernTestMixin.java",
+      "sha256": "9ff239bd93e272262af9616a68106ab502c1af14197233fb53cb73af73b11d4b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeRoadHookRoadTestMixin.java",
+      "sha256": "c4d60bb0aae7b8a951a86e6122522df326fe517e3c7167fbc16b00202e515fbf"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json",
+      "sha256": "bfe42c430927dc76a4dd85de5d5a3db70001fc788e82d79d55ff1c8f6c8a1ce2"
+    }
+  ],
+  "compile_log": "/tmp/phase7-road-hook-compile.log",
+  "compile_log_sha256": "c9af7d58aa87dc6efdd645ba4c6b317431d8f009cc3d4d462a7808137d5fef00",
+  "native_game_launched": false
+}

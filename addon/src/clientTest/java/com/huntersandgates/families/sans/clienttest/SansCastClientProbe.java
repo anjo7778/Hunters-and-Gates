@@ -80,6 +80,8 @@ public final class SansCastClientProbe implements FamilyClientProbe {
             if(draw!=null&&draw.generation()>sample.previous&&draw.source().equals(ability.id())&&!SansCastClient.active(player))
                 host.check(false,"Original caster cue expired before verified motion capture: "+ability.id()
                         +"; draw_generation="+draw.generation()+"; draw_frame="+draw.frame()+"; current_frame="+SansCastClient.frame()
+                        +"; draw_elapsed_ticks="+draw.elapsed()+"; duration_ticks="+draw.gesture().durationTicks()
+                        +"; draw_renderer="+draw.renderer()+"; camera="+Minecraft.getInstance().options.getCameraType().name()
                         +"; motion="+SansCastClient.motion(player.getUUID()).orElse(null));
             return false;
         });

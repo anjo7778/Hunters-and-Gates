@@ -4318,6 +4318,13 @@ public final class RenderedClientSmoke {
         if(diagnostic!=null)diagnostic.observe(captureSource,captureMinimumAge,frameConstructAge,
                 frameSourceConstructAge,frameSourceVisualAge,frameVisibleSourceConstructAge,
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
+        // A short native caster cue needs multiple actual world frames before
+        // any competing readback/PNG encoding can consume its remaining life.
+        // The armed capture above removes itself only after proving that motion.
+        if(captureSource!=null&&armedFamilyFrames.values().stream()
+                .anyMatch(request->request.casterView()&&request.source().equals(captureSource))){
+            captureRejected(CaptureBlocker.FAMILY_CONDITION);return;
+        }
         try {
         if(mc.getOverlay()!=null)return;
         boolean appearanceCapture=captureName.equals("appearance_studio");
@@ -5044,7 +5051,7 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve(name+".png"));var capture=new LinkedHashMap<String,Object>();
                 capture.put("filename",name+".png");capture.put("width",image.getWidth());capture.put("height",image.getHeight());capture.put("sampled_colors",colors.size());
                 capture.put("world_frame",worldFrames);capture.put("source_ability",request.source());capture.put("construct_kind",-1);capture.put("construct_age",0);
-                capture.put("viewpoint","test-only native third-person viewport; actual production caster model");
+                capture.put("viewpoint","test-only "+mc.options.getCameraType().name()+" viewport; actual production world render");
                 capture.put("close_caster_view",request.casterView());
                 capture.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name+".png")))));
                 var details=request.details().get();check(details!=null&&details.size()<=16,"Unbounded short-phase metadata");capture.put("family_phase",Map.copyOf(details));

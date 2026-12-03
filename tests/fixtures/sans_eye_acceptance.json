@@ -10,7 +10,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 100,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -69,7 +69,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 110,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -149,7 +149,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 120,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -208,7 +208,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 130,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -303,7 +303,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 140,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -372,7 +372,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 150,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -452,7 +452,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 160,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -511,7 +511,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 170,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -591,7 +591,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 180,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -686,7 +686,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 190,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -781,7 +781,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 200,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -871,7 +871,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 210,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -951,7 +951,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 220,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -1025,7 +1025,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 230,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",
@@ -1105,7 +1105,7 @@
       "source_ability": "sans_twin_blasters",
       "construct_kind": -1,
       "world_frame": 240,
-      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "viewpoint": "test-only THIRD_PERSON_FRONT viewport; actual production world render",
       "close_caster_view": false,
       "family_phase": {
         "probe": "sans_eye",

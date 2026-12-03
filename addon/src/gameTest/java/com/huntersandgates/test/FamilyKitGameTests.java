@@ -42,6 +42,10 @@ public final class FamilyKitGameTests {
     private static final Map<String,String> PLAYER_NATIVE_QUALIFICATION_DENIED=new LinkedHashMap<>();
     private static boolean listening;
     private FamilyKitGameTests() {}
+    private static boolean usesMovementLane(PowerCatalog.Ability ability){
+        return ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
+                ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"));
+    }
     @GameTestGenerator public static Collection<TestFunction> kits(){
         if(!listening){NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingIncomingDamageEvent.class,e->DAMAGE.put(e.getEntity(),e.getAmount()));listening=true;}
         List<TestFunction> tests=new ArrayList<>();int index=0;
@@ -50,12 +54,17 @@ public final class FamilyKitGameTests {
             boolean opposing=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
                     .anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);
             boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
+            boolean movement=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).anyMatch(FamilyKitGameTests::usesMovementLane);
+            // Successful GameTests discard every non-player inside their own
+            // bounds. Reserve the whole pursuit lane so a neighbouring test's
+            // cleanup cannot remove this trial's paid native caster or target.
+            String template=large||movement?"huntersgates:formation_arena":"huntersgates:empty";
             int deadline=150+PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
                     .mapToInt(a->Math.max(a.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+22).max().orElse(40),
                             com.huntersandgates.test.extensions.FamilyGameTestProbes.observationBudget(a))+30
                             +com.huntersandgates.test.extensions.FamilyGameTestProbes.preparationBudget(a)).sum();
-            tests.add(new TestFunction(opposing?PvpBatchFixture.ENABLED_BATCH:batch,"huntersgates:family_player_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline+(opposing?70:0),large?4:0,true,h->new Trial(h,id,false).start()));
-            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,true).start()));
+            tests.add(new TestFunction(opposing?PvpBatchFixture.ENABLED_BATCH:batch,"huntersgates:family_player_"+id,template,deadline+(opposing?70:0),large?4:0,true,h->new Trial(h,id,false).start()));
+            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,template,deadline,large?4:0,true,h->new Trial(h,id,true).start()));
         }
         return tests;
     }
@@ -137,13 +146,15 @@ public final class FamilyKitGameTests {
                     else{fixture.state().MP=HunterMana.maximum(actor);HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(preparation.id()).name());}
                     preparedField=index;h.runAfterDelay(110,()->run(index));return;
                 }
-                if(npc&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
-                        ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"))){
+                if(npc&&usesMovementLane(ability)){
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
                     boolean dashImpact=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.DASH)
                             &&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.AREA_ATTACK);
                     if(dashImpact)distance=(int)(ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.DASH).mapToDouble(s->s.number("range",7)).sum()
                             +ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.AREA_ATTACK).mapToDouble(s->s.number("radius",5)).min().orElse(5)-1);
+                    h.assertTrue(h.getBounds().contains(h.absoluteVec(new Vec3(.5,1.5,1.5)))
+                                    &&h.getBounds().contains(h.absoluteVec(new Vec3(distance+5.5,5.5,1.5))),
+                            "The complete native movement lane must fit its allocated GameTest arena: "+ability.id());
                     // Stay inside this test column; a long Z path crosses the
                     // next row's real GameTest block and correctly fails LOS.
                     for(int x=0;x<=distance+5;x++){

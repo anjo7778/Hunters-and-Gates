@@ -46,6 +46,9 @@ class SansEyeEvidenceTests(unittest.TestCase):
     def test_native_view_and_frame_source_are_required(self):
         for field, value in (("source_ability", "gaster_blaster"), ("construct_kind", True),
                              ("construct_kind", -2), ("viewpoint", "test-only invented head"),
+                             ("viewpoint", "test-only FIRST_PERSON viewport; actual production world render"),
+                             ("viewpoint", "test-only THIRD_PERSON_BACK viewport; actual production world render"),
+                             ("viewpoint", "test-only native third-person viewport; actual production caster model"),
                              ("close_caster_view", True), ("close_caster_view", 0)):
             with self.subTest(field=field, value=value):
                 self.reject(lambda result: self.frame(result).update({field: value}))

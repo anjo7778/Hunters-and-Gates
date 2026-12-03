@@ -12,7 +12,7 @@ from uuid import UUID
 
 PREFIX = "probe_sans_twin_blasters_eye_"
 SOURCE = "sans_twin_blasters"
-VIEWPOINT = "test-only native third-person viewport; actual production caster model"
+VIEWPOINT = "test-only THIRD_PERSON_FRONT viewport; actual production world render"
 RESTORED_CHECK = "Sans eye client fixture restored"
 SAVED_CHECK = "Sans eye settings survive actual save and rejoin"
 INT_MAX = 2**31 - 1

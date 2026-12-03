@@ -891,17 +891,21 @@ public final class NativeSocietyCommerceGameTests {
             var before=f.state.toTag();
             helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                 &&before.equals(f.state.toTag()),"Full health denies payment and cooldown");
-            hunter.setHealth(Math.max(1,hunter.getMaxHealth()-10));
+            hunter.setHealth(Math.max(1F,Math.min(hunter.getMaxHealth()-10F,hunter.getMaxHealth()*.75F)));
             float prior=hunter.getHealth();long now=f.server.overworld().getGameTime();
-            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
-                &&hunter.getHealth()>prior&&hunter.getHealth()<=prior+8.001F
+            helper.assertTrue(prior<=hunter.getMaxHealth()*.8F&&hunter.getMaxHealth()-prior>=8F,
+                "Fixture crosses the actual native NPC recovery threshold with enough missing health");
+            boolean activated=com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter);
+            helper.assertTrue(activated&&hunter.getHealth()>prior&&hunter.getHealth()<=prior+8.001F
                 &&highLot.status==CommerceState.LotStatus.CLAIMED&&highLot.stack.isEmpty(),
-                "Real missing-health recovery uses the stronger owned artifact's final charge");
+                "Real missing-health recovery uses the stronger owned artifact's final charge: activated="+activated
+                    +", before="+prior+", after="+hunter.getHealth()+"/"+hunter.getMaxHealth()
+                    +", low="+lowLot.status+", high="+highLot.status+", highStack="+highLot.stack);
             helper.assertTrue(ItemStack.matches(low,ItemStack.parseOptional(f.server.registryAccess(),lowLot.stack))
                 &&f.state.npcArtifactReadyAt(buyer.hunterId,greater.key())==now+greater.cooldown()
                 &&greater.key().equals(mercy.key())&&buyer.marketGold==balance,
                 "Other grade shares the same saved family deadline, with no extra money or item grant");
-            hunter.setHealth(Math.max(1,hunter.getMaxHealth()-10));
+            hunter.setHealth(Math.max(1F,Math.min(hunter.getMaxHealth()-10F,hunter.getMaxHealth()*.75F)));
             prior=hunter.getHealth();
             helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
                 &&hunter.getHealth()==prior&&ItemStack.matches(low,ItemStack.parseOptional(f.server.registryAccess(),lowLot.stack)),
@@ -1136,10 +1140,15 @@ public final class NativeSocietyCommerceGameTests {
                     &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
                     "Actual finite paid ward arms against a nearby hostile");
                 hunter.invulnerableTime=0;
-                hunter.hurt(foe.damageSources().mobAttack(foe),10000);
-                helper.assertTrue(hunter.isAlive()&&hunter.getHealth()>=1
-                    &&!com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter),
-                    "Native eligible fatal hit spends the single ward before death");
+                hunter.setInvulnerable(false);
+                hunter.setAbsorptionAmount(0F);
+                float beforeHit=hunter.getHealth();
+                boolean accepted=hunter.hurt(foe.damageSources().mobAttack(foe),10000);
+                boolean stillArmed=com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter);
+                helper.assertTrue(hunter.isAlive()&&hunter.getHealth()>=1&&!stillArmed,
+                    "Native eligible fatal hit spends the single ward before death: accepted="+accepted
+                        +", before="+beforeHit+", after="+hunter.getHealth()+", stillArmed="+stillArmed
+                        +", alive="+hunter.isAlive());
                 helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),
                     "Shared persistent family deadline denies rearming");
             }finally{foe.discard();com.huntersandgates.equipment.SoulAnchorWard.forgetNative(hunter);}

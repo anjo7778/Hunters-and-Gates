@@ -56,6 +56,17 @@ public final class NativeTaczDuty {
                     &&!Boolean.TRUE.equals(a.inventory().invoke(gun,item));
         }catch(ReflectiveOperationException|RuntimeException error){disable(error);return false;}
     }
+    /** The native item registry alone does not distinguish definitions in TaCZ. */
+    public static boolean sameDefinition(ItemStack original,ItemStack actual){
+        var a=api();
+        if(a==null||original==null||actual==null||original.isEmpty()||actual.isEmpty()
+                ||original.getCount()!=1||actual.getCount()!=1||!actual.is(original.getItem())
+                ||!a.gun().isInstance(original.getItem()))return false;
+        try{
+            return a.id().invoke(original.getItem(),original) instanceof ResourceLocation id
+                    &&id.equals(a.id().invoke(actual.getItem(),actual));
+        }catch(ReflectiveOperationException|RuntimeException error){disable(error);return false;}
+    }
     public static boolean managed(Entity actor){return actor!=null&&actor.getPersistentData().getBoolean(PROVENANCE);}
     public static boolean permitsImpact(Entity actor,Entity target){
         if(!managed(actor))return true;

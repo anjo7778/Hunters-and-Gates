@@ -77,6 +77,8 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
+        if(com.huntersandgates.immersion.DutyItemProjection.marked(held))
+            return fail("A temporary NPC equipment view cannot be offered as an independent warehouse item.");
         var printed=PrintedCollectible.read(held);
         boolean duty=DutyArmamentService.accepted(held);
         if(duty&&state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED&&l.dutyArmament).count()>=DutyArmamentPolicy.MAX_LOTS)

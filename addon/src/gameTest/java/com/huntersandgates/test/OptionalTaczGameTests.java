@@ -35,6 +35,57 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class OptionalTaczGameTests {
     @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=60)
+    public static void exactOptionalDutyItemIdentityAndWarehouseViewRoundTrip(GameTestHelper helper)throws Exception{
+        var projectionId=UUID.randomUUID();
+        var ordinary=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAPER,3);
+        ordinary.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Original test item"));
+        var view=com.huntersandgates.immersion.DutyItemProjection.attach(ordinary,projectionId);
+        helper.assertTrue(!view.isEmpty()&&!com.huntersandgates.immersion.DutyItemProjection.marked(ordinary)
+                &&com.huntersandgates.immersion.DutyItemProjection.matches(view,projectionId)
+                &&com.huntersandgates.immersion.DutyItemProjection.detach(view,UUID.randomUUID()).isEmpty(),
+                "Temporary view requires its exact lot identity and never modifies the original");
+        helper.assertTrue(net.minecraft.world.item.ItemStack.matches(ordinary,
+                com.huntersandgates.immersion.DutyItemProjection.detach(view,projectionId)),
+                "Detaching a view preserves native count and custom components");
+        if(!ModList.get().isLoaded("tacz")){
+            helper.assertTrue(!Boolean.getBoolean("huntersgates.requireTacz")
+                    &&!com.huntersandgates.immersion.NativeTaczDuty.ready(),
+                    "Optional absence leaves the native adapter unavailable");
+            helper.succeed();return;
+        }
+        helper.assertTrue(com.huntersandgates.immersion.NativeTaczDuty.ready(),"Actual pinned duty item ABI links");
+        var api=Class.forName("com.tacz.guns.api.TimelessAPI");
+        var builder=Class.forName("com.tacz.guns.api.item.builder.GunItemBuilder");
+        var index=(java.util.Set<?>)api.getMethod("getAllCommonGunIndex").invoke(null);
+        var ids=new java.util.ArrayList<ResourceLocation>();
+        for(Object value:index)if(value instanceof java.util.Map.Entry<?,?> row&&row.getKey() instanceof ResourceLocation id)ids.add(id);
+        ids.sort(java.util.Comparator.comparing(ResourceLocation::toString));
+        var firstByItem=new java.util.HashMap<net.minecraft.world.item.Item,net.minecraft.world.item.ItemStack>();
+        net.minecraft.world.item.ItemStack first=null,second=null;
+        for(var id:ids){
+            Object instance=builder.getMethod("create").invoke(null);
+            builder.getMethod("setId",ResourceLocation.class).invoke(instance,id);
+            var item=(net.minecraft.world.item.ItemStack)builder.getMethod("build").invoke(instance);
+            if(!com.huntersandgates.immersion.NativeTaczDuty.accepted(item))continue;
+            var previous=firstByItem.putIfAbsent(item.getItem(),item);
+            if(previous!=null&&!com.huntersandgates.immersion.NativeTaczDuty.sameDefinition(previous,item)){
+                first=previous;second=item;break;
+            }
+        }
+        helper.assertTrue(first!=null&&second!=null,"Pinned mod has distinct actual native definitions sharing one item registry identity");
+        helper.assertTrue(first.is(second.getItem())&&!com.huntersandgates.immersion.NativeTaczDuty.sameDefinition(first,second),
+                "Native definition identity prevents unrelated replacement entering the same lot");
+        var nativeView=com.huntersandgates.immersion.DutyItemProjection.attach(first,projectionId);
+        var saved=(net.minecraft.nbt.CompoundTag)nativeView.save(helper.getLevel().registryAccess());
+        var restored=net.minecraft.world.item.ItemStack.parseOptional(helper.getLevel().registryAccess(),saved);
+        helper.assertTrue(com.huntersandgates.immersion.NativeTaczDuty.sameDefinition(first,restored)
+                &&com.huntersandgates.immersion.DutyItemProjection.matches(restored,projectionId)
+                &&net.minecraft.world.item.ItemStack.matches(first,com.huntersandgates.immersion.DutyItemProjection.detach(restored,projectionId)),
+                "Native view keeps its exact source through NBT and never leaks its temporary marker into the warehouse");
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=60)
     public static void actualOptionalTaczEventAndDamageProvenance(GameTestHelper helper) throws Exception {
         boolean loaded=ModList.get().isLoaded("tacz");
         if(!loaded){

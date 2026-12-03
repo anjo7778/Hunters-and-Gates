@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.immersion.NativeTaczDuty;
+import com.huntersandgates.immersion.DutyItemProjection;
 import com.huntersandgates.immersion.ProfessionDutyService;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.tournament.TournamentService;
@@ -28,7 +29,7 @@ import static com.huntersandgates.society.commerce.CommerceState.*;
 public final class DutyArmamentService {
     private static final String VIEW="huntersgates:duty_armament_view";
     private DutyArmamentService(){}
-    public static boolean accepted(ItemStack item){return NativeTaczDuty.accepted(item);}
+    public static boolean accepted(ItemStack item){return !DutyItemProjection.marked(item)&&NativeTaczDuty.accepted(item);}
     private static boolean civilianRole(MinecraftServer server,CityLifeState city,CityLifeState.Civilian person){
         if(person==null||person.health()<=0||!DutyArmamentPolicy.profession(person.job().name()))return false;
         var workplace=city.property(person.workplace());var business=city.business(person.workplace());
@@ -135,7 +136,9 @@ public final class DutyArmamentService {
             if(!lot.dutyArmament||lot.status!=LotStatus.STORED||!lot.owner.equals(owner))continue;
             var original=ItemStack.parseOptional(level.registryAccess(),lot.stack);
             if(!accepted(original))continue;
-            body.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            ItemStack view=DutyItemProjection.attach(original,lot.id);
+            if(view.isEmpty())continue;
+            body.setItemSlot(EquipmentSlot.MAINHAND,view);
             body.setDropChance(EquipmentSlot.MAINHAND,0f);
             body.getPersistentData().putUUID(VIEW,lot.id);
             if(!NativeTaczDuty.draw(body))release(body);
@@ -153,12 +156,25 @@ public final class DutyArmamentService {
         var original=ItemStack.parseOptional(level.registryAccess(),lot.stack);
         var held=body.getMainHandItem();
         if(original.isEmpty())return false;
-        if(held.isEmpty()||!held.is(original.getItem())){
-            // Never restore an actual missing/broken item from a stale projection.
+        boolean same=NativeTaczDuty.sameDefinition(original,held);
+        if(!NativeTaczDuty.ready())return false;
+        boolean tagged=DutyItemProjection.matches(held,lot.id);
+        // An unmarked legacy view may be retired only when the original
+        // definition and complete native item are still identical.
+        boolean legacy=!DutyItemProjection.marked(held)&&ItemStack.matches(original,held);
+        if(!same||!tagged&&!legacy){
+            // A replacement is not the original asset. Do not overwrite it
+            // or copy its components into the original warehouse lot.
+            if(tagged){
+                var detached=DutyItemProjection.detach(held,lot.id);
+                if(!detached.isEmpty())body.setItemSlot(EquipmentSlot.MAINHAND,detached);
+            }
             lot.stack=new CompoundTag();lot.status=LotStatus.CLAIMED;
             body.getPersistentData().remove(VIEW);state.changed();SocietyServices.changed(level.getServer());return false;
         }
-        var current=(CompoundTag)held.save(level.registryAccess());
+        var exact=tagged?DutyItemProjection.detach(held,lot.id):held.copy();
+        if(exact.isEmpty())return false;
+        var current=(CompoundTag)exact.save(level.registryAccess());
         if(!current.equals(lot.stack)){lot.stack=current;state.changed();SocietyServices.changed(level.getServer());}
         return true;
     }
@@ -172,7 +188,20 @@ public final class DutyArmamentService {
     /** Native body NBT may retain a view after rejoin. The warehouse is authoritative. */
     public static void discardStaleView(Entity entity){
         if(entity instanceof Mob body&&body.getPersistentData().hasUUID(VIEW)){
-            body.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+            UUID id=body.getPersistentData().getUUID(VIEW);
+            ItemStack held=body.getMainHandItem();
+            boolean matching=DutyItemProjection.matches(held,id);
+            // Existing unreleased development saves may lack a view marker.
+            // Only an exact warehouse match authorizes clearing that old hand.
+            if(!matching&&!DutyItemProjection.marked(held)&&body.level() instanceof ServerLevel level){
+                var services=SocietyServices.state(level.getServer());
+                var lot=services==null?null:services.commerce().lots.get(id);
+                if(lot!=null&&lot.dutyArmament&&lot.status==LotStatus.STORED){
+                    var original=ItemStack.parseOptional(level.registryAccess(),lot.stack);
+                    matching=NativeTaczDuty.sameDefinition(original,held)&&ItemStack.matches(original,held);
+                }
+            }
+            if(matching)body.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
             body.getPersistentData().remove(VIEW);
         }
     }

@@ -47,6 +47,9 @@ public final class NativeDungeonMaterialWork {
     private static final String EXACT="exact";
     private record Walk(UUID item,UUID instance,Path path,long started){}
     private static final Map<HunterEntity,Walk> WALKS=new WeakHashMap<>();
+    private record Mining(UUID instance,com.huntersandgates.equipment.GateDepositPlan.Placement placement,
+                          ItemStack tool,long started){}
+    private static final Map<HunterEntity,Mining> MINING=new WeakHashMap<>();
     private static final class Budget {
         long tick=Long.MIN_VALUE;int used;
         boolean take(long now){
@@ -217,6 +220,101 @@ public final class NativeDungeonMaterialWork {
         return guildId;
     }
 
+    private static final int ORE_REACH=3;
+    private static boolean readyMiner(HunterEntity miner,ServerLevel level){
+        if(miner==null||miner.level()!=level||!level.getServer().isSameThread()
+                ||!miner.isAlive()||miner.isRemoved()||miner.isNoAi()||!miner.onGround()
+                ||miner.getTarget()!=null||miner.isOnFire()||miner.isPassenger()
+                ||miner.getLastDamageSource()!=null||miner.isInWater()
+                ||!miner.getNavigation().isDone()||!HunterPresenceManager.isSocietyCombatant(miner)
+                ||TournamentService.protectedEntity(miner)
+                ||!miner.getMainHandItem().is(net.minecraft.tags.ItemTags.PICKAXES)
+                ||!level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING))return false;
+        return true;
+    }
+
+    /** Same actual native claim, unanimous roster, assigned crew and local licensed body.
+     * No caller-supplied guild, rank, tool or loot can authorize extraction. */
+    public static UUID oreOwner(HunterEntity miner,UUID id,com.huntersandgates.equipment.GateDepositPlan.Placement placement){
+        if(miner==null||id==null||placement==null||!(miner.level() instanceof ServerLevel level)
+                ||!readyMiner(miner,level))return null;
+        var server=level.getServer();var data=SocietyServices.nativeData(server);
+        var services=ProfessionDutyService.existingServices(data);
+        var profile=HunterPresenceManager.profileFor(data,miner);
+        if(services==null||profile==null||profile.hunterId==null||profile.canonical
+                ||profile.status!=HunterLifeStatus.ACTIVE||profile.retirementRequested||profile.injuryDaysRemaining>0
+                ||!miner.getUUID().equals(profile.presenceEntityId)||profile.slrGuildId==null
+                ||CommerceService.securityReserved(profile.hunterId)
+                ||profile.hasActivePublicContractReservation(server.overworld().getGameTime()))return null;
+        var person=services.life().person(profile.hunterId);
+        if(person==null||person.career()!=LifeState.Career.GATE_MINER
+                ||ProfessionDutyService.publicDuty(services,profile.hunterId)!=ProfessionDutyService.Duty.GATE_RESOURCES
+                ||!services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle()))return null;
+        var journey=services.cityLife().hunterJourney(profile.hunterId);
+        if(journey!=null&&!journey.terminal())return null;
+        var instance=DungeonInstanceSavedData.get(level).getInstance(id).orElse(null);
+        if(instance==null||!instance.completed()||!instance.participants().contains(profile.hunterId)
+                ||!profile.slrGuildId.equals(guildForInstance(level,id))||!inside(level,id,miner)
+                ||level.players().stream().anyMatch(player->inside(level,id,player)))return null;
+        var proof=claim(level,id,profile.slrGuildId);
+        if(proof==null)return null;
+        var operation=data.getGateMiningOperation(proof.getUUID("gate"));
+        var gate=server.overworld().getEntity(proof.getUUID("gate"));
+        var receipt=com.huntersandgates.equipment.GateDepositLedger.get(server).receipt(id).orElse(null);
+        if(operation==null||!operation.active||!operation.crewIds.contains(profile.hunterId)
+                ||operation.claimedAtTick!=proof.getLong("claim")||receipt==null||receipt.nativeThreat()!=operation.gateRank
+                ||gate==null||gate.getPersistentData().getBoolean("hs_gate_entry_pending")
+                ||gate.getPersistentData().getBoolean("hs_live_npc_raid"))return null;
+        var cell=placement.cell();var pos=new BlockPos(cell.x(),cell.y(),cell.z());
+        if(!inside(level,id,pos)||!DungeonMaterialPolicy.within(miner.getEyePosition().distanceToSqr(
+                net.minecraft.world.phys.Vec3.atCenterOf(pos)),ORE_REACH)
+                ||!MonsterTerrain.loadedArea(level,pos,1)||TournamentService.protectedBlock(level,pos)
+                ||!com.huntersandgates.equipment.NativeGateDepositContext.originalOreCandidates(level,id).contains(placement))return null;
+        var block=level.getBlockState(pos);var tool=miner.getMainHandItem();
+        if(!tool.isCorrectToolForDrops(block)||block.getDestroySpeed(level,pos)<0)return null;
+        var hit=level.clip(new net.minecraft.world.level.ClipContext(miner.getEyePosition(),
+                net.minecraft.world.phys.Vec3.atCenterOf(pos),net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                net.minecraft.world.level.ClipContext.Fluid.NONE,miner));
+        if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK||!hit.getBlockPos().equals(pos))return null;
+        return profile.slrGuildId;
+    }
+
+    /** One nearby deposit at a time. Start and finish on separate native ticks;
+     * native AI, equipment, damage, claim or access changes cancel the attempt. */
+    private static void mineTick(HunterEntity miner,ServerLevel level,HunterSocietySavedData data,
+                                 com.nexshey.huntersociety.data.SocietyHunterProfile profile){
+        if(!readyMiner(miner,level)||profile.slrGuildId==null){MINING.remove(miner);return;}
+        long now=level.getGameTime();var old=MINING.get(miner);
+        if(old!=null){
+            if(!ItemStack.matches(old.tool(),miner.getMainHandItem())
+                    ||oreOwner(miner,old.instance(),old.placement())==null
+                    ||now<old.started()||now-old.started()>120){MINING.remove(miner);return;}
+            if(now-old.started()<40)return;
+            MINING.remove(miner);
+            miner.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            CommerceService.extractOriginalOre(miner,old.instance(),old.placement());
+            return;
+        }
+        if(!BUDGETS.computeIfAbsent(level.getServer(),ignored->new Budget()).take(now))return;
+        for(var op:data.allGateMiningOperations().stream().limit(128).toList()){
+            if(op==null||!op.active||op.gateId==null||!profile.slrGuildId.equals(op.guildId)
+                    ||!op.crewIds.contains(profile.hunterId))continue;
+            var gate=level.getServer().overworld().getEntity(op.gateId);
+            if(gate==null)continue;
+            final UUID instance;
+            try{instance=UUID.fromString(gate.getPersistentData().getString("slr_datapack_gate_instance"));}
+            catch(IllegalArgumentException invalid){continue;}
+            for(var placement:com.huntersandgates.equipment.NativeGateDepositContext.originalOreCandidates(level,instance)){
+                var c=placement.cell();
+                if(!DungeonMaterialPolicy.within(miner.getEyePosition().distanceToSqr(
+                        net.minecraft.world.phys.Vec3.atCenterOf(new BlockPos(c.x(),c.y(),c.z()))),ORE_REACH))continue;
+                if(oreOwner(miner,instance,placement)==null)continue;
+                MINING.put(miner,new Mining(instance,placement,miner.getMainHandItem().copy(),now));
+                miner.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                return;
+            }
+        }
+    }
     private static void release(HunterEntity collector){
         Walk walk=WALKS.remove(collector);
         // Native AI may replace our path; never stop the replacement.
@@ -250,12 +348,17 @@ public final class NativeDungeonMaterialWork {
     public static void tick(HunterEntity collector,ServerLevel level){
         if(!level.getServer().isSameThread())return;
         if(level.dimension().equals(Level.OVERWORLD)||!collector.isAlive()||collector.isRemoved()){
-            release(collector);return;
+            MINING.remove(collector);release(collector);return;
         }
         var data=SocietyServices.nativeData(level.getServer());var services=ProfessionDutyService.existingServices(data);
-        if(services==null){release(collector);return;}
+        if(services==null){MINING.remove(collector);release(collector);return;}
         var profile=HunterPresenceManager.profileFor(data,collector);
         var person=profile==null||profile.hunterId==null?null:services.life().person(profile.hunterId);
+        if(person!=null&&person.career()==LifeState.Career.GATE_MINER
+                &&services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle())){
+            release(collector);mineTick(collector,level,data,profile);return;
+        }
+        MINING.remove(collector);
         if(person==null||person.career()!=LifeState.Career.MATERIAL_COLLECTOR
                 ||!services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle())){
             release(collector);return;
@@ -306,6 +409,7 @@ public final class NativeDungeonMaterialWork {
     }
     public static void stopped(MinecraftServer server){
         WALKS.keySet().removeIf(body->body.getServer()==server);
+        MINING.keySet().removeIf(body->body.getServer()==server);
         BUDGETS.remove(server);
     }
 }

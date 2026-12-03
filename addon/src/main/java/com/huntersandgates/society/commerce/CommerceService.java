@@ -368,6 +368,56 @@ public final class CommerceService {
         drop.discard();state.changed();data.setDirty();return true;
     }
 
+    /** Actual finite ore removal and native loot -> existing original-material lot.
+     * All ordinary denials occur before removal; never emit a second ground drop.
+     * Independent chunk and SavedData writes still require crash qualification. */
+    public static boolean extractOriginalOre(HunterEntity miner,UUID instance,
+            com.huntersandgates.equipment.GateDepositPlan.Placement placement){
+        var guild=com.huntersandgates.immersion.NativeDungeonMaterialWork.oreOwner(miner,instance,placement);
+        if(guild==null)return false;
+        var level=(ServerLevel)miner.level();var server=level.getServer();thread(server);
+        var data=SocietyServices.nativeData(server);var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var state=services.commerce();var c=placement.cell();
+        var source=com.huntersandgates.immersion.DungeonMaterialPolicy.oreSource(instance,c.x(),c.y(),c.z());
+        if(state.lots.size()>=CommerceState.MAX_LOTS||!state.canRecoverMaterial(source)
+                ||state.lots.values().stream().filter(l->l.owner.equals(Owner.guild(guild))
+                    &&l.status!=LotStatus.CLAIMED).count()>=16)return false;
+        var pos=new net.minecraft.core.BlockPos(c.x(),c.y(),c.z());var block=level.getBlockState(pos);
+        var tool=miner.getMainHandItem().copy();
+        var drops=net.minecraft.world.level.block.Block.getDrops(block,level,pos,null,miner,tool);
+        var rawId=net.minecraft.resources.ResourceLocation.parse(placement.metal().rawId());
+        var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        if(!registry.containsKey(rawId)||drops.size()!=1)return false;
+        var stack=drops.getFirst();
+        // Do not accept silk touch, changed datapack outputs, or unrelated components.
+        if(stack.isEmpty()||stack.getCount()>Math.min(4,stack.getMaxStackSize())
+                ||!stack.is(registry.get(rawId))
+                ||!ItemStack.matches(stack,new ItemStack(stack.getItem(),stack.getCount()))
+                ||!com.huntersandgates.immersion.NativeDungeonMaterialWork.material(stack))return false;
+        var encoded=encode(stack,server);long cycle=data.getSimulationCycle();
+        if(encoded.isEmpty()||encoded.toString().length()>65_536||cycle<0)return false;
+        var profile=HunterPresenceManager.profileFor(data,miner);
+        if(profile==null||!guild.equals(com.huntersandgates.immersion.NativeDungeonMaterialWork.oreOwner(miner,instance,placement))
+                ||!ItemStack.matches(tool,miner.getMainHandItem())||!block.equals(level.getBlockState(pos))
+                ||!state.canRecoverMaterial(source)||state.lots.size()>=CommerceState.MAX_LOTS
+                ||state.lots.values().stream().filter(l->l.owner.equals(Owner.guild(guild))
+                    &&l.status!=LotStatus.CLAIMED).count()>=16)return false;
+        var lot=new Lot(CommerceState.materialLotId(source),Owner.guild(guild),encoded,name(stack),cycle);
+        lot.dungeonMaterialSource=source;
+        lot.stockCountry=RegionalFreightService.residence(server,lot.owner);
+        var ledger=com.huntersandgates.equipment.GateDepositLedger.get(server);
+        if(!ledger.originalCandidate(instance,c)||!ledger.retireOriginal(level.dimension().location().toString(),c))return false;
+        // Retire first, and never restore an uncertain candidate after an interrupted mutation.
+        if(!level.destroyBlock(pos,false,miner)||!level.getBlockState(pos).isAir())return false;
+        if(!state.canRecoverMaterial(source))return false;
+        state.lots.put(lot.id,lot);state.changed();data.setDirty();
+        if(services.life().recordProfessionalWork(profile.hunterId,cycle))data.setDirty();
+        if(ItemStack.matches(tool,miner.getMainHandItem()))
+            miner.getMainHandItem().hurtAndBreak(1,miner,EquipmentSlot.MAINHAND);
+        return true;
+    }
+
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
     public static Result bid(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id, long amount) {
         thread(player.server); Lot lot = state.lots.get(id);

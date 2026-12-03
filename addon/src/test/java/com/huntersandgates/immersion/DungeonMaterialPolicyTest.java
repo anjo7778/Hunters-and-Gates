@@ -22,6 +22,17 @@ final class DungeonMaterialPolicyTest {
         assertTrue(DungeonMaterialPolicy.expired(10,210));
         assertTrue(DungeonMaterialPolicy.expired(10,9));
     }
+    @Test void originalOreIdentityIsStableAndBounded(){
+        var instance=UUID.randomUUID();
+        var a=DungeonMaterialPolicy.oreSource(instance,12,80,-3);
+        assertEquals(a,DungeonMaterialPolicy.oreSource(instance,12,80,-3));
+        assertNotEquals(a,DungeonMaterialPolicy.oreSource(instance,13,80,-3));
+        assertNotEquals(a,DungeonMaterialPolicy.oreSource(instance,12,81,-3));
+        assertNotEquals(a,DungeonMaterialPolicy.oreSource(instance,12,80,-4));
+        assertNotEquals(a,DungeonMaterialPolicy.oreSource(UUID.randomUUID(),12,80,-3));
+        assertThrows(IllegalArgumentException.class,()->DungeonMaterialPolicy.oreSource(null,0,0,0));
+        assertThrows(IllegalArgumentException.class,()->DungeonMaterialPolicy.oreSource(instance,30_000_001,0,0));
+    }
     @Test void onlyOneBoundedProvenNativeGuildCanOwnAutonomousDungeonWork(){
         UUID guild=UUID.randomUUID(),other=UUID.randomUUID(),a=UUID.randomUUID(),b=UUID.randomUUID();
         assertNull(DungeonMaterialPolicy.unanimousGuild(List.of(),id->guild));

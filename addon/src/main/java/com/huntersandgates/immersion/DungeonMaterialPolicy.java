@@ -17,6 +17,14 @@ public final class DungeonMaterialPolicy {
     public static boolean expired(long started,long now){
         return started<0||now<started||now-started>=MAX_PATH_TICKS;
     }
+    /** Global deposit receipt identity plus original coordinate. Disjoint from entity UUIDs
+     * by a domain-separated name. No day, miner, metal or random nonce can reset it. */
+    public static UUID oreSource(UUID instance,int x,int y,int z){
+        if(instance==null||Math.abs((long)x)>30_000_000L||Math.abs((long)z)>30_000_000L||y<-2048||y>2047)
+            throw new IllegalArgumentException("Invalid original ore identity");
+        return UUID.nameUUIDFromBytes(("huntersgates:original-ore:"+instance+":"+x+":"+y+":"+z)
+            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
     private DungeonMaterialPolicy(){}
     public static UUID unanimousGuild(Iterable<UUID> participants,Function<UUID,UUID> nativeGuild){
         if(participants==null||nativeGuild==null)return null;

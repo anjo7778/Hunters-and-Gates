@@ -7,6 +7,19 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class DungeonMaterialEscrowTest {
+    @Test void originalOreCannotRecoverAgainAfterClaimPruneAndReload(){
+        UUID instance=UUID.randomUUID();
+        UUID source=com.huntersandgates.immersion.DungeonMaterialPolicy.oreSource(instance,11,80,-9);
+        var state=new CommerceState();
+        var lot=new CommerceState.Lot(CommerceState.materialLotId(source),CommerceState.Owner.player(UUID.randomUUID()),
+                new CompoundTag(),"Claimed original ore",5);
+        lot.dungeonMaterialSource=source;lot.status=CommerceState.LotStatus.CLAIMED;
+        state.lots.put(lot.id,lot);
+        assertTrue(state.pruneClaimedLots());
+        var restored=CommerceState.fromTag(state.toTag());
+        assertFalse(restored.canRecoverMaterial(com.huntersandgates.immersion.DungeonMaterialPolicy.oreSource(instance,11,80,-9)));
+        assertTrue(restored.canRecoverMaterial(com.huntersandgates.immersion.DungeonMaterialPolicy.oreSource(instance,12,80,-9)));
+    }
     @Test void claimedMaterialRetainsSourceAfterWarehousePruneAndSave(){
         var state=new CommerceState();UUID source=UUID.randomUUID(),buyer=UUID.randomUUID();
         var lot=new CommerceState.Lot(CommerceState.materialLotId(source),CommerceState.Owner.player(buyer),

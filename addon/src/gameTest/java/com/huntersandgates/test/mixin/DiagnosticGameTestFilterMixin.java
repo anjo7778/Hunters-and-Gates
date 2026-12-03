@@ -15,7 +15,9 @@ public abstract class DiagnosticGameTestFilterMixin {
     private static void hg$selectDiagnosticTests(CallbackInfoReturnable<Collection<TestFunction>> callback) {
         String expression=System.getProperty("huntersgates.gameTestFilter", "");
         if(expression.isEmpty())return;
-        if(expression.length()>1024)throw new IllegalArgumentException("Diagnostic GameTest filter is too large");
+        // The exact required Phase 6 list now has 22 named cases. Retain a
+        // finite test-only bound while admitting the expanded literal filter.
+        if(expression.length()>4096)throw new IllegalArgumentException("Diagnostic GameTest filter is too large");
         var pattern=java.util.regex.Pattern.compile(expression,java.util.regex.Pattern.CASE_INSENSITIVE);
         var selected=callback.getReturnValue().stream().filter(t->pattern.matcher(t.testName()).find()).toList();
         if(selected.isEmpty())throw new IllegalArgumentException("Diagnostic GameTest filter selected no native tests: "+expression);

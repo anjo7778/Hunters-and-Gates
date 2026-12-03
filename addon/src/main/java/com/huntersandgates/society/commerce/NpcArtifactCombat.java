@@ -66,6 +66,7 @@ final class NpcArtifactCombat {
         double score=0;
         if(mode==CatalogArtifactEffects.Mode.SELF_STATUS){
             if(!CatalogArtifactEffects.statusAvailable(hunter,effect))return 0;
+            if(NpcArtifactMobility.jumpEffect(effect))return NpcArtifactMobility.jumpReady(hunter)?20+effect.amplifier()+effect.ticks()/12000D:0;
             if(status.equals(MobEffects.FIRE_RESISTANCE)&&!hunter.fireImmune()&&hunter.getRemainingFireTicks()>=40)score=72;
             else if(status.equals(MobEffects.WATER_BREATHING)&&hunter.isUnderWater()
                     &&hunter.getMaxAirSupply()>0&&hunter.getAirSupply()<=hunter.getMaxAirSupply()/2)score=92;

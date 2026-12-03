@@ -12,7 +12,9 @@
     "EpicBodyContourMixin",
     "EpicAppearanceModelMixin",
     "CameraPositionInvoker",
-    "CameraClearanceMixin"
+    "CameraClearanceMixin",
+    "ForgeNativeHandLayerMixin",
+    "ForgeEpicHandLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

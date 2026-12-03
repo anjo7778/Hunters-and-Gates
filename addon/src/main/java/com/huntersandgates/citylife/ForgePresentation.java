@@ -27,7 +27,7 @@ import net.solocraft.entity.HunterEntity;
 /** Bounded local presentation of completed native crafting. No weapon equips,
  * attacks, extra drops, inventory changes, teleportation or remote entity materialization. */
 public final class ForgePresentation {
-    private static final double REACH_SQUARED=3.5*3.5;
+    private static final double WORKSTATION_REACH_SQUARED=1.5*1.5;
     private static final int APPROACH_RADIUS=8,MAX_PATH_NODES=32;
     private static final long APPROACH_TICKS=160;
     private record Sequence(UUID owner,String facility,BlockPos anvil,long next,int remaining,Path approach,long deadline){}
@@ -65,8 +65,10 @@ public final class ForgePresentation {
         return block.is(Blocks.ANVIL)||block.is(Blocks.CHIPPED_ANVIL)||block.is(Blocks.DAMAGED_ANVIL);
     }
     private static boolean reachableAnvil(ServerLevel level,HunterEntity body,InfrastructurePlan.Facility facility,BlockPos pos){
-        return body.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos))<=REACH_SQUARED
-                &&existingAnvil(level,facility,pos);
+        // A hand-held tool needs the adjacent station on the same floor. The
+        // wider network visual safety radius is not a physical work position.
+        return body.position().distanceToSqr(Vec3.atBottomCenterOf(pos))<=WORKSTATION_REACH_SQUARED
+                &&Math.abs(body.getY()-pos.getY())<=.5&&existingAnvil(level,facility,pos);
     }
     private static boolean safeStand(ServerLevel level,InfrastructurePlan.Facility facility,BlockPos pos){
         if(!facility.usableBounds().contains(Vec3.atBottomCenterOf(pos))

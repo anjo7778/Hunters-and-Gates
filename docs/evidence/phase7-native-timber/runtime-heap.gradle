@@ -1,0 +1,9 @@
+allprojects {
+    tasks.withType(JavaExec).configureEach {
+        if (name == 'runGameTestServer') {
+            minHeapSize = '256m'
+            maxHeapSize = '1536m'
+            jvmArgs '-XX:ActiveProcessorCount=2'
+        }
+    }
+}

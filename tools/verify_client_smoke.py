@@ -57,6 +57,8 @@ PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_paymen
              "phone_safety":"SAFETY","phone_travel":"TRAVEL","phone_map_detail":"MAP_DETAIL",
              "phone_messages":"MESSAGES","phone_preferences":"PREFERENCES"}
 REQUIRED |= PHONE_PAGES.keys()
+FORGE_FRAMES = ("phase7_forge_raised", "phase7_forge_impact", "phase7_forge_recovery")
+REQUIRED.update(FORGE_FRAMES)
 PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
               "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
               "restore held item and verify no money created",
@@ -837,6 +839,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     verify_phone(screenshots,result.get("checks",[]))
+    verify_forge_visual(result, screenshots)
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
     return result
@@ -904,6 +907,69 @@ def verify_tournaments(tournaments, screenshots, checks):
             or not math.isclose(restored["effective_intelligence"], tournaments["uncapped_intelligence"], abs_tol=.001)
             or restored["speed"] <= .12):
         raise ValueError("Tournament native client and HUD limits must apply and clear without refilling spent mana.")
+
+
+def verify_forge_visual(result, screenshots):
+    """Require real same-actor, same-station mesh observations and distinct original frames."""
+    proof = result.get("phase7_forge_visual")
+    if not isinstance(proof, dict):
+        raise ValueError("Missing forge visual fixture evidence.")
+    actor, anvil, attempts = (proof.get(k) for k in ("actor_uuid", "anvil", "attempts"))
+    if (proof.get("scope") != "controlled_native_visual_only"
+            or proof.get("original_item_retained") is not True or proof.get("fixture_cleaned") is not True
+            or proof.get("original_hand_item") != "minecraft:iron_sword"
+            or anvil != [0, 81, 4] or type(attempts) is not int or not 1 <= attempts <= 30):
+        raise ValueError("Invalid forge visual fixture scope or cleanup.")
+    def valid_uuid(value):
+        try:
+            return isinstance(value, str) and str(UUID(value)) == value and UUID(value).int != 0
+        except (ValueError, AttributeError, TypeError):
+            return False
+    if not valid_uuid(actor) or not valid_uuid(proof.get("completed_strike_uuid")):
+        raise ValueError("Missing native forge actor or completed strike.")
+    hashes, last_frame = set(), -1
+    def smooth(t):
+        t = max(0, min(1, t))
+        return t*t*(3-2*t)
+    for name in FORGE_FRAMES:
+        frame = screenshots.get(name, {})
+        draw = frame.get("forge_visual")
+        if (not isinstance(draw, dict) or draw.get("mesh_submitted") is not True
+                or draw.get("actor_uuid") != actor or draw.get("anvil") != anvil
+                or not valid_uuid(draw.get("hammer_uuid")) or draw["hammer_uuid"] == actor
+                or draw["hammer_uuid"] != proof["completed_strike_uuid"]
+                or draw.get("original_held_item_retained") is not True
+                or frame.get("viewpoint") != "controlled first-person workstation view"
+                or frame.get("construct_kind") != -1):
+            raise ValueError("Missing correlated actual forge mesh: "+name)
+        attachment, joint, offset = (draw.get(k) for k in ("attachment","joint","palm_offset"))
+        joints = {"native_humanoid": {"right_arm", "left_arm"}, "epic_fight_tool_joint": {"Tool_R", "Tool_L"}}
+        if (attachment not in joints or joint not in joints[attachment]
+                or type(offset) not in (int,float) or not math.isfinite(offset) or not 0 <= offset <= .14):
+            raise ValueError("Forge tool is not attached to a current native hand: "+name)
+        age, partial, angle = (draw.get(k) for k in ("age","partial","angle"))
+        if (type(age) is not int or not 0 <= age < 10
+                or type(partial) not in (int,float) or not 0 <= partial <= 1.001
+                or type(angle) not in (int,float) or not math.isfinite(angle)):
+            raise ValueError("Invalid forge animation timing: "+name)
+        t = age+partial
+        expected = -35+80*smooth(t/4) if t <= 4 else 45-25*smooth((t-4)/2) if t <= 6 else 20-55*smooth((t-6)/4)
+        if (abs(angle-expected) > .05
+                or name.endswith("raised") and not (age <= 2 and angle <= 10)
+                or name.endswith("impact") and not (age == 4 and angle >= 30)
+                or name.endswith("recovery") and not (age >= 7 and angle < 10)):
+            raise ValueError("Forge frame does not show required keyframe: "+name)
+        index, sha = frame.get("world_frame"), frame.get("sha256")
+        if (type(index) is not int or index <= last_frame or not isinstance(sha,str)
+                or not re.fullmatch(r"[0-9a-f]{64}",sha) or sha in hashes):
+            raise ValueError("Repeated or unordered forge framebuffer evidence.")
+        last_frame=index
+        hashes.add(sha)
+    required={"prepare original native smith and supported anvil for rendered visual",
+              "watch actual synchronized forge renderer","restore original workstation and remove disposable smith"}
+    required.update(name+" screenshot saved" for name in FORGE_FRAMES)
+    if not required.issubset(result.get("checks", [])):
+        raise ValueError("Missing actual forge visual lifecycle checks.")
 
 
 def verify_phone(screenshots, checks):

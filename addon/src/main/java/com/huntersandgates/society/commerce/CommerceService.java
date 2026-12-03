@@ -184,6 +184,111 @@ public final class CommerceService {
             return fail("The Hunter does not need or cannot afford the listed equipment.");
         return placeFixedPurchase(server,data,state,lot,Owner.hunter(hunterId),expected,data.getSimulationCycle(),null);
     }
+
+    /** One deliberate timber commission may select or fund its collector's actual
+     * local tool. This does not broaden combat weapon purchases or invent a loadout. */
+    public static Result prepareTimberAxe(HunterEntity body){
+        if(body==null||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())
+            return fail("The actual collector must be available on the server.");
+        var server=level.getServer();var profile=TimberService.eligible(body);
+        if(profile==null||!body.getNavigation().isDone()||!body.getOffhandItem().isEmpty())
+            return fail("Use an available material collector with idle native navigation and an empty off hand.");
+        var data=SocietyServices.nativeData(server);var services=SocietyServices.state(server);
+        if(services==null)return fail("The original marketplace warehouse is unavailable.");
+        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);
+        int country=RegionalFreightService.residence(server,owner);long cycle=data.getSimulationCycle();
+        if(country<0||cycle<0)return fail("The collector's current home market is unavailable.");
+        Lot equipped=null,stored=null;boolean ownsAxe=false,outstanding=false;
+        for(Lot lot:state.lots.values()){
+            if(lot.status==LotStatus.AUCTION&&owner.equals(lot.bidder)
+                    ||lot.status==LotStatus.IN_TRANSIT&&owner.equals(lot.owner))outstanding=true;
+            if(!owner.equals(lot.owner)||lot.status==LotStatus.CLAIMED)continue;
+            if(lot.equipped&&lot.armorSlot.isEmpty()){
+                if(equipped!=null)return fail("The collector's existing equipment custody must be resolved first.");
+                equipped=lot;
+            }
+            ItemStack original=decode(lot.stack,server);
+            if(!original.is(net.minecraft.tags.ItemTags.AXES))continue;
+            ownsAxe=true;
+            if(stored==null&&lot.status==LotStatus.STORED&&!lot.equipped&&ordinaryTimberToolLot(lot,country)
+                    &&cycle>=lot.ownedSinceCycle&&ordinaryTimberAxe(original))stored=lot;
+        }
+        if(equipped!=null){
+            ItemStack original=decode(equipped.stack,server);
+            if(equipped.status!=LotStatus.STORED||!ordinaryTimberToolLot(equipped,country)
+                    ||!ordinaryTimberAxe(original)||cycle<equipped.ownedSinceCycle
+                    ||!"minecraft:iron_axe".equals(profile.mainWeaponId))
+                return fail("The collector's selected original weapon is retained; it cannot be replaced by a timber tool.");
+            return drawTimberAxe(body,data,state,profile,equipped);
+        }
+        if(body.getPersistentData().hasUUID(OWNED_VIEW)||!body.getMainHandItem().isEmpty())
+            return fail("The collector must sheath their current native item before selecting an original timber tool.");
+        if(stored==null){
+            // A paid tool in another custody owner is not a reason to buy a second one.
+            if(ownsAxe||outstanding)return fail("Wait for the collector's existing original tool or funded purchase to become available.");
+            if(state.lots.size()>=CommerceState.MAX_LOTS)
+                return fail("The original-item warehouse is full; no tool purchase was made.");
+            for(Lot offer:state.lots.values()){
+                if(offer.owner.equals(owner)||offer.status!=LotStatus.FIXED_PRICE||offer.equipped
+                        ||offer.owner.kind()!=Kind.PLAYER&&offer.owner.kind()!=Kind.HUNTER
+                        ||offer.owner.kind()==Kind.HUNTER&&data.getHunterProfile(offer.owner.id())==null
+                        ||!ordinaryTimberToolLot(offer,country)||offer.bids!=0
+                        ||cycle<offer.openedCycle||cycle>=offer.endsCycle||offer.reserve<1
+                        ||offer.reserve>CommerceState.MAX_PRICE)continue;
+                var original=decode(offer.stack,server);
+                if(!ordinaryTimberAxe(original)||!listingEligible(original,true))continue;
+                long value=regionalMarketValue(server,data,state,owner,original,cycle);
+                if(value<=0||offer.reserve>CommerceRules.npcBidLimit(profile.marketGold,value,profile.greed))continue;
+                if(stored==null||offer.reserve<stored.reserve)stored=offer;
+            }
+            if(stored==null)return fail("No affordable local original iron axe is offered at a fixed price.");
+            var paid=placeFixedPurchase(server,data,state,stored,owner,stored.reserve,cycle,null);
+            if(!paid.ok())return paid;
+        }
+        // Payment and ownership already belong to the normal market. A later
+        // failed draw retains that same paid original in storage, without refunds or copies.
+        if(SocietyServices.nativeData(server)!=data||SocietyServices.state(server)!=services
+                ||TimberService.eligible(body)!=profile||!body.getNavigation().isDone()
+                ||!body.getMainHandItem().isEmpty()||!body.getOffhandItem().isEmpty()
+                ||body.getPersistentData().hasUUID(OWNED_VIEW)||state.lot(stored.id)!=stored
+                ||!stored.owner.equals(owner)||stored.status!=LotStatus.STORED||stored.equipped
+                ||!ordinaryTimberToolLot(stored,country)||!ordinaryTimberAxe(decode(stored.stack,server)))
+            return fail("The original axe remains owned in its current custody; its native draw was deferred.");
+        stored.precedingWeapon=profile.mainWeaponId==null?"":profile.mainWeaponId;
+        profile.mainWeaponId="minecraft:iron_axe";profile.weaponLoadoutAssigned=true;
+        stored.equipped=true;stored.lastActionCycle=cycle;state.changed();data.setDirty();
+        return drawTimberAxe(body,data,state,profile,stored);
+    }
+    private static boolean ordinaryTimberToolLot(Lot lot,int country){
+        return lot.stockCountry==country&&!lot.uniqueAegis&&!lot.dutyArmament
+                &&lot.dungeonMaterialSource==null&&!lot.materialProcessed&&lot.pressShop.isEmpty()
+                &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.accessorySlot.isEmpty()
+                &&lot.bidder==null&&lot.bid==0&&!lot.regionalBid&&lot.freight==null
+                &&lot.workshopFor==null&&lot.refining==null&&lot.refiningFor==null;
+    }
+    private static boolean ordinaryTimberAxe(ItemStack original){
+        if(original.getCount()!=1||!original.is(Items.IRON_AXE)||!original.isDamageableItem()
+                ||original.getDamageValue()>=original.getMaxDamage()-1)return false;
+        var plain=new ItemStack(Items.IRON_AXE);plain.setDamageValue(original.getDamageValue());
+        return ItemStack.isSameItemSameComponents(original,plain);
+    }
+    private static Result drawTimberAxe(HunterEntity body,HunterSocietySavedData data,CommerceState state,
+                                      SocietyHunterProfile profile,Lot tool){
+        var server=body.level().getServer();var original=decode(tool.stack,server);var persistent=body.getPersistentData();
+        if(persistent.hasUUID(OWNED_VIEW)){
+            if(!tool.id.equals(persistent.getUUID(OWNED_VIEW))||!ItemStack.matches(original,body.getMainHandItem()))
+                return fail("The collector's current physical item does not match the selected original axe.");
+        }else if(!body.getMainHandItem().isEmpty()||!equipOwned(body,EquipmentSlot.MAINHAND,"minecraft:iron_axe"))
+            return fail("The paid original axe remains selected in storage until its native hand is available.");
+        var services=SocietyServices.state(server);
+        if(SocietyServices.nativeData(server)!=data||services==null||services.commerce()!=state
+                ||data.getHunterProfile(profile.hunterId)!=profile||state.lot(tool.id)!=tool
+                ||!tool.owner.equals(Owner.hunter(profile.hunterId))||tool.status!=LotStatus.STORED||!tool.equipped
+                ||!persistent.hasUUID(OWNED_VIEW)||!tool.id.equals(persistent.getUUID(OWNED_VIEW))
+                ||!ItemStack.matches(original,body.getMainHandItem()))
+            return fail("The original axe draw did not retain its exact custody.");
+        return ok("The collector's original iron axe is ready; any purchase used their native wallet and the seller's funded payable.",tool.id);
+    }
     /** Only the native daily workshop procurement decision calls this
      * exact-lot boundary; the existing auction/fixed-price escrow owns payment. */
     static boolean purchaseWorkshopSupply(MinecraftServer server,HunterSocietySavedData data,CommerceState state,

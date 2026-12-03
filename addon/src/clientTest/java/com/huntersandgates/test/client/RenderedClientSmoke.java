@@ -188,6 +188,7 @@ public final class RenderedClientSmoke {
     // Accessed only by the owning integrated server thread. Keep only the exact
     // native actors created by our explicit fixtures out of background cleanup.
     private final Set<UUID> protectedNativeHunters = new HashSet<>();
+    private static final boolean FORGE_ONLY=Boolean.getBoolean("huntersgates.forgeVisualOnly");
     private boolean inTick;
     private boolean finished;
     private boolean reloading;
@@ -236,6 +237,7 @@ public final class RenderedClientSmoke {
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
             Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
+            com.huntersandgates.client.ForgeHammerRenderer.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
@@ -245,6 +247,7 @@ public final class RenderedClientSmoke {
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
             NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);NativeHandLifecycleProbe.serverTick(player);
+            ForgeHammerClientProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
                     .forEach(net.minecraft.world.entity.Entity::discard);
@@ -359,6 +362,12 @@ public final class RenderedClientSmoke {
             playerId = mc.player.getUUID(); creating = false;
             mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");
         });
+        if(FORGE_ONLY){
+            serverAction("prepare bounded forge diagnostic arena",this::prepareArena);
+            waitTicks("settle native startup before forge diagnostic",160);
+            forgePlan();
+            return;
+        }
         settingsPlan();
         countryPlan();
         waitTicks("settle native startup and tutorial before short-lived casts", 160);
@@ -763,6 +772,7 @@ public final class RenderedClientSmoke {
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
         if (ModList.get().isLoaded("hunter_society")) {societyPlan();phonePlan();}
+        forgePlan();
         action("prepare actual Green Slime render camera", () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
         serverAction("spawn licensed Green Slime for rendered mesh proof", p -> {
             clearTargets(p);
@@ -2227,6 +2237,20 @@ public final class RenderedClientSmoke {
         serverAction("restore disposable gear health and position",p->{NativeHandLifecycleProbe.restore(p);resetPosition(p);});
     }
 
+    private void forgePlan(){
+        serverFixture("prepare original native smith and supported anvil for rendered visual",p->{
+            resetPosition(p);ForgeHammerClientProbe.prepare(p);
+        });
+        action("watch actual synchronized forge renderer",ForgeHammerClientProbe::watch);
+        screenshot("phase7_forge_raised",-1);
+        // After the first warmed frame, the render observer chains the two
+        // remaining captures itself so all phases belong to one actual strike.
+        waitFor("phase7_forge_impact screenshot saved",()->screenshots.containsKey("phase7_forge_impact"));
+        waitFor("phase7_forge_recovery screenshot saved",()->screenshots.containsKey("phase7_forge_recovery"));
+        action("stop forge visual frame observation",ForgeHammerClientProbe::stopWatching);
+        serverAction("restore original workstation and remove disposable smith",ForgeHammerClientProbe::finish);
+    }
+
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
     private void pressMapping(String name, java.util.function.Supplier<KeyMapping> mapping) {
         action(name + " down", () -> mapping.get().setDown(true));
@@ -2240,7 +2264,7 @@ public final class RenderedClientSmoke {
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
-        } else mc.options.setCameraType(name.equals("tournament_arena") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
+        } else mc.options.setCameraType(name.equals("tournament_arena")||name.startsWith("phase7_forge_") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
         captureKind = kind;
@@ -2586,6 +2610,7 @@ public final class RenderedClientSmoke {
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
         if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if (captureName.startsWith("phase7_forge_")&&!ForgeHammerClientProbe.frameReady(mc,captureName)) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
@@ -2681,6 +2706,10 @@ public final class RenderedClientSmoke {
                     capture.put("world_geometry_verified", true);
                     capture.put("announcements_clear", true);
                     capture.put("native_announcement_state", Map.of("active", announcements.active(), "queued", announcements.queued()));
+                }
+                if(name.startsWith("phase7_forge_")){
+                    capture.put("forge_visual",ForgeHammerClientProbe.frameEvidence(name));
+                    capture.put("viewpoint","controlled first-person workstation view");
                 }
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (isNpcBeamCapture(name)) {
@@ -2822,6 +2851,11 @@ public final class RenderedClientSmoke {
                     return;
                 }
             }
+            if(name.equals("phase7_forge_raised")||name.equals("phase7_forge_impact")){
+                beginCapture(name.equals("phase7_forge_raised")?"phase7_forge_impact":"phase7_forge_recovery",-1);
+                captureAfterFrames=worldFrames; // Same already-settled viewpoint and original strike.
+                return;
+            }
             captureName = null;
             captureSource = null;
             restoreLootCamera();
@@ -2929,6 +2963,7 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
+            evidence.put("diagnostic_scope",FORGE_ONLY?"forge_visual_only":"canonical_full_client");
             evidence.put("status", status);
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
@@ -2976,6 +3011,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
             evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
             evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
+            evidence.put("phase7_forge_visual",ForgeHammerClientProbe.evidence());
             evidence.put("monster_society",MonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());

@@ -24,16 +24,20 @@ import net.solocraft.network.SololevelingModVariables;
  */
 public final class TestHunters implements AutoCloseable {
     public final ServerPlayer player;
+    private final Connection connection;
+    private final CommonListenerCookie cookie;
     private final EmbeddedChannel channel;
+    private boolean joinedNativeServer;
+    private boolean closed;
 
     private TestHunters(GameTestHelper helper) {
         var level = helper.getLevel();
         var profile = new GameProfile(UUID.randomUUID(), "HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
-        var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
+        cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
-        var connection = new Connection(PacketFlow.SERVERBOUND);
+        connection = new Connection(PacketFlow.SERVERBOUND);
         channel = new EmbeddedChannel(connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
@@ -52,6 +56,29 @@ public final class TestHunters implements AutoCloseable {
         return new TestHunters(helper);
     }
 
+    /** Opt in only when a fixture needs the real online session owner as well
+     * as a native player body. The original negotiated transport is retained. */
+    public void joinNativeServer() {
+        var server = player.getServer();
+        if (closed || server == null || !server.isSameThread())
+            throw new IllegalStateException("A live fixture must join on its native server thread");
+        var players = server.getPlayerList();
+        if (joinedNativeServer) {
+            if (players.getPlayer(player.getUUID()) == player && !player.hasDisconnected()) return;
+            throw new IllegalStateException("The fixture's original native login is no longer current");
+        }
+        if (players.getPlayer(player.getUUID()) != null)
+            throw new IllegalStateException("The fixture identity already has an online session");
+        // Also cover cleanup if a native login callback fails after registration.
+        joinedNativeServer = true;
+        players.placeNewPlayer(connection, player, cookie);
+        player.setGameMode(GameType.SURVIVAL);
+        player.getAbilities().instabuild = false;
+        player.getAbilities().invulnerable = false;
+        if (players.getPlayer(player.getUUID()) != player || player.hasDisconnected())
+            throw new IllegalStateException("Native login did not retain the fixture's original player");
+    }
+
     static TestHunters awakened(GameTestHelper helper) {
         var fixture = unawakened(helper);
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
@@ -67,7 +94,15 @@ public final class TestHunters implements AutoCloseable {
 
     @Override
     public void close() {
-        player.discard();
-        channel.finishAndReleaseAll();
+        if (closed) return;
+        closed = true;
+        try {
+            var server = player.getServer();
+            if (joinedNativeServer && server != null && server.getPlayerList().getPlayer(player.getUUID()) == player)
+                server.getPlayerList().remove(player);
+        } finally {
+            try { player.discard(); }
+            finally { channel.finishAndReleaseAll(); }
+        }
     }
 }

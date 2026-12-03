@@ -1,7 +1,6 @@
 # Phase 7 — smartphone development checkpoint
 
-This is an isolated, unverified Phase 7.1/7.4 source candidate, not a released or activated feature.
-The roadmap remains the accepted authority. Do not merge over the other Phase 2–6 lanes.
+See [Phase 7 implemented scope and completion gates](PHASE7_COMPLETION.md) for the current status and exact-source acceptance authority. This document preserves the historical development checkpoints below; statements about missing features or pending tests apply to their recorded revisions. The roadmap remains the requirements authority, and this history does not authorize release or activation.
 
 ## First playable slice
 

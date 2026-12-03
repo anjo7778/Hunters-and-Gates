@@ -34,6 +34,7 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def forgeVisualOnly = providers.gradleProperty('forgeVisualOnly').map { it.toBoolean() }.getOrElse(false)
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
@@ -180,8 +181,9 @@ neoForge {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
-            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(forgeVisualOnly ? 'forge-client-test-world' : 'client-test-world').get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            systemProperty 'huntersgates.forgeVisualOnly', String.valueOf(forgeVisualOnly)
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         cityClientSmoke {
@@ -368,7 +370,7 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
-        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        def directory = layout.buildDirectory.dir(forgeVisualOnly ? 'forge-client-test-world' : 'client-test-world').get().asFile
         delete directory
         directory.mkdirs()
         // Avoid first-launch accessibility prompts and retain the simulated input

@@ -674,7 +674,7 @@ public final class NativeSocietyCityLifeGameTests {
                 var point=fixture.workshop.entrance().relative(Direction.SOUTH,3);
                 fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
-                var anvil=point.relative(Direction.EAST,1);var farther=point.relative(Direction.SOUTH,2);
+                var anvil=point.relative(Direction.EAST,1);var farther=point.relative(Direction.SOUTH).relative(Direction.EAST);
                 fixture.level.setBlock(anvil.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 fixture.level.setBlock(farther.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 fixture.level.setBlock(anvil,Blocks.ANVIL.defaultBlockState(),3);

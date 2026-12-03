@@ -115,8 +115,9 @@ public final class NativeForgeWorkstationJourneyGameTests {
                         // a newly added body visible or ticking synchronously.
                         boolean ready=required.stream().allMatch(chunk->level.areEntitiesLoaded(chunk.toLong())
                                 &&level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),point.getY(),chunk.getMiddleBlockZ())));
-                        if(!ready){helper.assertTrue(++preparing[0]<40,
-                                "The explicit workshop corridor must finish native entity IO before the unchanged walking clock starts");return;}
+                        // Preparation shares the unchanged 240-tick GameTest deadline.
+                        // Native entity IO may legitimately take over 40 ticks.
+                        if(!ready){preparing[0]++;return;}
                         // syncIdentity alone is not presence admission: native
                         // reconciliation correctly retires unanchored bodies.
                         helper.assertTrue(HunterPresenceManager.anchorProfileAt(server,smith,point,UUID.randomUUID()),
@@ -139,7 +140,7 @@ public final class NativeForgeWorkstationJourneyGameTests {
                         return;
                     }
                     var observation=walk[0];var body=observation.body();var original=observation.original();
-                    if(++ticks[0]>=200)helper.fail("Native smith did not complete an anvil strike; position="+body.position()+" pathDone="+body.getNavigation().isDone()+" strike="+strike[0]);
+                    if(++ticks[0]>=200)helper.fail("Native smith did not complete an anvil strike; preparationTicks="+preparing[0]+" position="+body.position()+" pathDone="+body.getNavigation().isDone()+" strike="+strike[0]);
                     helper.assertTrue(body.isAlive()&&!body.isRemoved(),
                             "The original native smith remains alive; removal="+body.getRemovalReason()+" anchored="+smith.presenceAnchored+" presence="+smith.presenceEntityId);
                     helper.assertTrue(level.getEntity(body.getUUID())==body,
@@ -156,9 +157,11 @@ public final class NativeForgeWorkstationJourneyGameTests {
                     for(var hammer:hammers){
                         if(hammer.age()<ForgeHammerEntity.IMPACT_TICK)continue;
                         helper.assertTrue(body.position().distanceToSqr(original)>4
+                                &&body.position().distanceToSqr(Vec3.atBottomCenterOf(anvil))<=1.5*1.5
+                                &&Math.abs(body.getY()-anvil.getY())<=.5
                                 &&body.getEyePosition().distanceToSqr(Vec3.atCenterOf(anvil))<=3.5*3.5
                                 &&body.getNavigation().isDone(),
-                                "The original body actually walked into anvil reach before its timed cosmetic impact");
+                                "The original body actually walked beside the anvil on the same floor before its timed cosmetic impact");
                         helper.assertTrue(ItemStack.matches(observation.hand(),body.getMainHandItem())&&smith.marketGold==observation.gold()
                                 &&services.commerce().lots().stream().filter(l->l.owner.id().equals(smith.hunterId)).count()==observation.stock()
                                 &&level.getBlockState(anvil).is(Blocks.ANVIL),

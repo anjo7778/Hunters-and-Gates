@@ -38,7 +38,7 @@ public final class PrivateSystemArchive {
     public static boolean observe(ServerPlayer player){
         if(!eligible(player))return false;
         ServerLevel level=player.serverLevel();
-        if(level.dimension().equals(Level.OVERWORLD)||level.dimension().equals(Level.NETHER)
+        if(PrivateSanctuary.isSanctuary(level)||level.dimension().equals(Level.OVERWORLD)||level.dimension().equals(Level.NETHER)
                 ||level.dimension().equals(Level.END))return false;
         final UUID id;
         try{id=UUID.fromString(player.getPersistentData().getString(INSTANCE));}
@@ -82,6 +82,7 @@ public final class PrivateSystemArchive {
         event.getDispatcher().register(Commands.literal("huntersystem")
             .then(Commands.literal("vault").executes(c->PrivateSystemVault.open(c.getSource().getPlayerOrException())?1:0))
             .then(PrivateSystemObjectives.commands())
+            .then(PrivateSanctuary.commands())
             .then(Commands.literal("archive")
                 .executes(c->show(c.getSource().getPlayerOrException(),1))
                 .then(Commands.argument("page",IntegerArgumentType.integer(1,SystemArchiveLedger.MAX_PER_PLAYER/PAGE_SIZE))

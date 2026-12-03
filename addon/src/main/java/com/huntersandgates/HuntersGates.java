@@ -21,6 +21,7 @@ public final class HuntersGates {
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemVault.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemObjectives.ATTACHMENTS.register(modBus);
+        com.huntersandgates.endgame.PrivateSanctuary.ATTACHMENTS.register(modBus);
         com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
         com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);
@@ -68,6 +69,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemArchive.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemVault.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSanctuary.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.ArtifactCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.SkillRunestoneCommands.class);
         if (ModList.get().isLoaded("hunter_society")) {

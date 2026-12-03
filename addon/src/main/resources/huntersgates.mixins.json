@@ -6,7 +6,7 @@
   "mixins": ["PlayerPhaseMixin", "TournamentManaMixin", "TournamentNativeStatsMixin", "TournamentTargetMixin", "TournamentSkillDispatchMixin", "TournamentSkillRegistryMixin", "NativeActionCastMixin",
     "NativeMeleePerceptionMixin", "NativeRangedPerceptionMixin", "NativeBowPerceptionMixin", "NativeCrossbowPerceptionMixin",
     "NativeCachedRangedPerceptionMixin", "NativeLookGoalPerceptionMixin",
-    "NativeNavigationPerceptionMixin", "NativeClimberPerceptionMixin", "NativeLookControlPerceptionMixin", "NativeMobAimPerceptionMixin",
+    "NativeNavigationPerceptionMixin", "NativeGroundNavigationPerceptionMixin", "NativeClimberPerceptionMixin", "NativeLookControlPerceptionMixin", "NativeMobAimPerceptionMixin",
     "NativeLeapPerceptionMixin", "NativeBlazePerceptionMixin", "NativeEndermanPerceptionMixin", "NativeEndermanLookPerceptionMixin", "NativeEndermanAggroPerceptionMixin",
     "EpicChasePerceptionMixin", "EpicAttackPerceptionMixin"],
   "injectors": {"defaultRequire": 1}

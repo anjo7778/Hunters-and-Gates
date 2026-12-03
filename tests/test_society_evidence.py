@@ -400,5 +400,49 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertFalse((self.result.parent / "intelligence-benchmark-without_optional_society.json").exists())
 
 
+
+    def test_failure_summary_retains_scrubbed_bounded_assertions_without_changing_counts(self):
+        root = ET.Element("testsuite")
+        for index in range(18):
+            case = ET.SubElement(root, "testcase", name="case_" + str(index),
+                                 classname="huntersgates:empty")
+            if index == 0:
+                ET.SubElement(case, "failure", message="Expected last-seen navigation; secret=hidden-value")
+            elif index == 1:
+                ET.SubElement(case, "error").text = "Native path error " + "x" * 2000
+            else:
+                ET.SubElement(case, "failure", message="failure_" + str(index))
+        ET.SubElement(root, "testcase", name="passed", classname="huntersgates:empty")
+        ET.SubElement(ET.SubElement(root, "testcase", name="skipped"), "skipped")
+        ET.ElementTree(root).write(self.native, encoding="utf-8")
+        result = evidence.counts([self.native])
+        self.assertEqual({key: result[key] for key in ("status", "tests", "failed", "skipped")},
+                         {"status": "fail", "tests": 20, "failed": 18, "skipped": 1})
+        details = result["failure_details"]
+        self.assertEqual(len(details), 16)
+        self.assertEqual(result["failure_details_omitted"], 2)
+        self.assertEqual(details[0], {"test": "case_0", "classname": "huntersgates:empty",
+                                     "kind": "failure",
+                                     "message": "Expected last-seen navigation; secret=[REDACTED]"})
+        self.assertEqual(details[1]["kind"], "error")
+        self.assertTrue(details[1]["message"].startswith("Native path error "))
+        self.assertEqual(len(details[1]["message"]), 1500)
+        self.assertEqual(details[-1]["test"], "case_15")
+
+    def test_failure_summary_preserves_pass_not_run_and_invalid_report_verdicts(self):
+        self.assertEqual(evidence.counts([]), {"status": "not_run", "tests": 0, "failed": 0, "skipped": 0})
+        self.report(self.native, ["passed"])
+        self.assertEqual(evidence.counts([self.native]),
+                         {"status": "pass", "tests": 1, "failed": 0, "skipped": 0})
+        self.absent.write_text("<invalid", encoding="utf-8")
+        self.report(self.native, ["failed"], problem="failure")
+        result = evidence.counts([self.native, self.absent])
+        self.assertEqual({key: result[key] for key in ("status", "tests", "failed", "skipped")},
+                         {"status": "error", "tests": 1, "failed": 1, "skipped": 0})
+        self.assertEqual(result["invalid_reports"], [self.absent.name])
+        self.assertEqual(result["failure_details"][0]["message"], "")
+        self.assertEqual(result["failure_details_omitted"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

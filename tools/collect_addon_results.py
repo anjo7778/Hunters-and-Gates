@@ -200,6 +200,7 @@ def counts(files: list[Path]) -> dict:
         return {"status": "not_run", "tests": 0, "failed": 0, "skipped": 0}
     total = failed = skipped = 0
     invalid = []
+    failure_details = []
     for path in files:
         try:
             document = ET.parse(path).getroot()
@@ -210,12 +211,28 @@ def counts(files: list[Path]) -> dict:
         total += len(cases)
         failed += sum(case.find("failure") is not None or case.find("error") is not None for case in cases)
         skipped += sum(case.find("skipped") is not None for case in cases)
+        for case in cases:
+            if len(failure_details) >= 16:
+                break
+            problem = case.find("failure")
+            if problem is None:
+                problem = case.find("error")
+            if problem is None:
+                continue
+            failure_details.append({
+                "test": scrub(case.get("name", ""))[:256],
+                "classname": scrub(case.get("classname", ""))[:256],
+                "kind": problem.tag,
+                "message": scrub(problem.get("message") or "".join(problem.itertext()))[:1500],
+            })
     status = "error" if invalid else "fail" if failed else "pass" if total > skipped else "not_run"
     result = {"status": status, "tests": total, "failed": failed, "skipped": skipped}
     if invalid:
         result["invalid_reports"] = invalid
+    if failed:
+        result["failure_details"] = failure_details
+        result["failure_details_omitted"] = failed - len(failure_details)
     return result
-
 
 def collect(root: Path) -> dict:
     build = root / "addon" / "build"

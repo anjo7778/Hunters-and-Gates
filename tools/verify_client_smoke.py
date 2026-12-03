@@ -342,7 +342,8 @@ def verify_monster_intelligence(record, screenshots, checks, world_frames):
     if type(record) is not dict or any(record.get(key) is not True for key in (
             "ordinary_ai", "native_tick_owner", "world_settings_unchanged", "native_cooldown",
             "can_see_caster_at_cast", "reaction_pending", "native_attributes_unchanged",
-            "outcome_verified", "cleanup_complete", "screenshot_captured")):
+            "outcome_verified", "cleanup_complete", "screenshot_captured",
+            "fixture_mana_restored", "fixture_regeneration_restored")):
         raise ValueError("Monster intelligence lacks its actual native combat and cleanup proof.")
     if record.get("ability") != "gaster_blaster" or record.get("observer_type") != "minecraft:cave_spider":
         raise ValueError("Monster intelligence must exercise the reviewed real paid encounter.")
@@ -376,6 +377,8 @@ def verify_monster_intelligence(record, screenshots, checks, world_frames):
     if (number("mana_cost") <= 0 or number("mana_after") < 0
             or abs(number("mana_before") - number("mana_after") - number("mana_cost")) > .0001):
         raise ValueError("Monster intelligence must pay exactly one actual quoted mana cost.")
+    if number("fixture_mana_before") < 0 or number("fixture_mana_before") != number("fixture_mana_after"):
+        raise ValueError("Monster intelligence cleanup must preserve the preceding fixture's native resource proof.")
     for attribute in ("movement_speed", "attack_damage", "max_health"):
         if number(attribute + "_before") <= 0 or number(attribute + "_before") != number(attribute + "_after"):
             raise ValueError("Monster intelligence may not modify native combat attributes for the reaction.")

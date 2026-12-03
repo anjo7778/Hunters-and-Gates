@@ -22,6 +22,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.CaveSpiderRenderer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -57,6 +58,8 @@ public final class NativeIntelligenceClientProbe {
     private static Vec3 previousPosition;
     private static float previousYaw, previousPitch, previousHealth;
     private static boolean previousNoGravity;
+    private static double previousMana, previousMp;
+    private static Tag previousManaRefresh;
     private static long preparedAt, spawnedAt, castAt = -1, lastSample = -1;
     private static long pendingAt = -1, dodgeAt = -1, firstObservedAt = -1;
     private static UUID cueOpponentId;
@@ -101,13 +104,16 @@ public final class NativeIntelligenceClientProbe {
         previousFamily = PowerProfiles.family(player).orElseThrow();
         previousPosition = player.position(); previousYaw = player.getYRot(); previousPitch = player.getXRot();
         previousNoGravity = player.isNoGravity(); previousHealth = player.getHealth();
+        var vars = variables(player);
+        previousMana = vars.Mana; previousMp = vars.MP;
+        Tag refresh = player.getPersistentData().get("cd_mana_refresh");
+        previousManaRefresh = refresh == null ? null : refresh.copy();
         PowerProfiles.assignForTest(player, PowerFamily.SANS);
         AbilityCooldowns.clear(player, "huntersgates", ABILITY);
         player.setNoGravity(true);
         player.setHealth(player.getMaxHealth());
         player.connection.teleport(ORIGIN.x, ORIGIN.y, ORIGIN.z, 0, 0);
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
-        var vars = variables(player);
         vars.Mana = HunterMana.maximum(player); vars.MP = vars.Mana;
         CooldownManager.set(player, "mana_refresh", 12000);
         vars.syncPlayerVariables(player);
@@ -117,6 +123,7 @@ public final class NativeIntelligenceClientProbe {
         record.put("observer_type", "minecraft:cave_spider");
         record.put("fixture", "isolated 37 by 37 stone arena; native AI and gravity; test-only 100 HP survival pool; original movement and attack attributes");
         record.put("fixture_max_health", 100); record.put("ordinary_ai", true);
+        record.put("fixture_mana_before", previousMp);
         record.put("native_tick_owner", true); record.put("world_settings_unchanged", true);
         record.put("screenshot", SCREENSHOT);
         serverEvidence = Map.copyOf(record);
@@ -470,8 +477,24 @@ public final class NativeIntelligenceClientProbe {
         player.setHealth(Math.min(previousHealth, player.getMaxHealth()));
         player.connection.teleport(previousPosition.x, previousPosition.y, previousPosition.z, previousYaw, previousPitch);
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
+        // This disposable encounter supplied its own test funding. Its paid
+        // cast is already verified; restore the previous fixture's resource
+        // state so later no-refill and reconnect proofs retain their meaning.
+        var vars = variables(player);
+        vars.Mana = previousMana; vars.MP = previousMp;
+        if (previousManaRefresh == null) player.getPersistentData().remove("cd_mana_refresh");
+        else player.getPersistentData().put("cd_mana_refresh", previousManaRefresh.copy());
+        vars.syncPlayerVariables(player);
         active = false;
         var record = new LinkedHashMap<>(serverEvidence);
+        record.put("fixture_mana_after", HunterMana.current(player));
+        record.put("fixture_mana_restored", vars.Mana == previousMana && vars.MP == previousMp
+                && HunterMana.current(player) == previousMp);
+        record.put("fixture_regeneration_restored", java.util.Objects.equals(previousManaRefresh,
+                player.getPersistentData().get("cd_mana_refresh")));
+        require(Boolean.TRUE.equals(record.get("fixture_mana_restored"))
+                        && Boolean.TRUE.equals(record.get("fixture_regeneration_restored")),
+                "The intelligence encounter must restore its prior native mana and regeneration fixture");
         record.put("cleanup_complete", observer.isRemoved()
                 && player.serverLevel().getEntity(constructId) == null);
         require(Boolean.TRUE.equals(record.get("cleanup_complete")), "The temporary encounter retained its native body or attack");

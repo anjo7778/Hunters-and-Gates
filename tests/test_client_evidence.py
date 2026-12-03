@@ -259,6 +259,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "caster_identified_from_cue": True,
             "outcome_opponent_uuids": ["11111111-1111-4111-8111-111111111111"],
             "fixture_max_health": 100, "mana_before": 400, "mana_after": 350, "mana_cost": 50,
+            "fixture_mana_before": 275, "fixture_mana_after": 275,
             "movement_speed_before": .3, "movement_speed_after": .3,
             "attack_damage_before": 2, "attack_damage_after": 2,
             "max_health_before": 100, "max_health_after": 100, "health_before": 100, "health_after": 100,
@@ -275,7 +276,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "screenshot": "intelligence_combat"}
         intelligence.update({key: True for key in ("ordinary_ai", "native_tick_owner", "world_settings_unchanged",
             "native_cooldown", "can_see_caster_at_cast", "reaction_pending", "native_attributes_unchanged",
-            "outcome_verified", "cleanup_complete", "screenshot_captured")})
+            "outcome_verified", "cleanup_complete", "screenshot_captured",
+            "fixture_mana_restored", "fixture_regeneration_restored")})
         native_frame = {"observer_uuid": intelligence["observer_uuid"], "construct_uuid": intelligence["construct_uuid"],
             "observer_renderer": "CaveSpiderRenderer", "construct_renderer": "PowerConstructRenderer",
             "observer_position": [1, 64, 10], "lateral_displacement": 1, "beam_length": 24,
@@ -726,7 +728,9 @@ class ClientEvidenceTests(unittest.TestCase):
         original = deepcopy(self.result)
         for field, value in (("ordinary_ai", False), ("mana_after", 400), ("maximum_lateral_displacement", 0),
                              ("maximum_client_lateral_displacement", float("nan")), ("movement_speed_after", .6),
-                             ("dodges", 0), ("cue_exposures", 1), ("cleanup_complete", False)):
+                             ("dodges", 0), ("cue_exposures", 1), ("cleanup_complete", False),
+                             ("fixture_mana_after", 350), ("fixture_mana_restored", False),
+                             ("fixture_regeneration_restored", False)):
             with self.subTest(field=field):
                 self.result = deepcopy(original); self.result["monster_intelligence"][field] = value; self.save()
                 with self.assertRaisesRegex(ValueError, "Monster intelligence"):

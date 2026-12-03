@@ -21,7 +21,7 @@ conceptual behavior or future content item implemented.
 
 **Advanced Raids / Phase 3.16.10 remains the owner dependency for individual
 offscreen enemy combat.** The installed Hunter Society
-`HunterLifeSimulation.resolveLiveRaids` resolves aggregate raid operations. It
+`IndependentHunterWorldRuntime.resolveLiveRaids` resolves aggregate raid operations. It
 does not provide the stable individual enemy identities and committed per-enemy
 action/outcome events needed to give each offscreen enemy a durable mind and a
 verified combat history.
@@ -88,7 +88,7 @@ the roadmap alone.
 | 6.9.4 | Bounded learning, retention, decay and replay protection | Versioned `MonsterMind` records and `MonsterIntelligenceSavedData` preserve bounded knowledge, provenance, receipts, selected retention and fair expiry. Schema 2 compacts expired encounter knowledge into dormant development records that retain traits, experience, morale and the replay floor; schema 1 migrates, while corrupt/future native NBT is preserved read-only. |
 | 6.9.5 | Pack communication, leadership and morale | `GroupCommunication` and `GroupTactics` supply bounded local reports, actual-member roles, cohesion and command changes. Runtime reports require visible/heard eligible allies and witnessed losses. |
 | 6.9.6 | NPC Hunter opposition and existing expedition interfaces | Common monster perception applies to players and NPC Hunters. Native Hunter profiles gain private bounded knowledge, existing-skill preference, verified survivor debriefs and paid academy knowledge transfer through existing owners. Individual offscreen enemy combat still depends on the Advanced Raids owner described above. |
-| 6.9.7 | Dungeon alarms, preparations, defense and retreat | `NativeDungeonIntelligence` requires a real native instance and tracked encounter population, retains only visited locations and yields to native ability/state ownership. Native encounter acceptance is pending. |
+| 6.9.7 | Dungeon alarms, preparations, defense and retreat | `NativeDungeonIntelligence` requires a real native instance and tracked encounter population, retains only visited locations and yields to native ability/state ownership. Its three native encounter scenarios passed the focused intelligence run; final full-profile acceptance remains separate. |
 | 6.9.8 | Adaptive bosses and real advanced-power counterplay | Exact reviewed boss/creature adapters retain native phase controllers and movement locks. Actual implemented attacks provide counterplay cues. Advanced Sans techniques and additional encounter-specific counters require their separate runtime definitions. |
 | 6.9.9 | Existing Monster Society strategy and knowledge transmission | Existing colony, expedition, diplomacy and campaign owners use authenticated bounded knowledge, witnessed return reports and actual delivery timing. The saturated society checkpoint remains within the existing byte ceiling. |
 | 6.9.10 | Compatible summons and autonomous power metadata | Existing paid summon leases retain their owner, targets, duration and combat costs. `OwnedSummonIntelligence` gives eligible lease-owned summons private temporary cognition; resummoning does not copy a dismissed mind. The advanced Sans coordinator remains separate power runtime work. |
@@ -186,8 +186,11 @@ a newly added regression, even if it contains many unrelated passing cases.
 | `NativePerceptionIntelligenceGameTests` | 2 | Full and without optional Society |
 | `NativeLifecycleIntelligenceGameTests` | 2 | Full and without optional Society |
 
-These 42 full-profile and 33 absence-profile cases are source requirements, not
-a claim of passing native runs. The common native fixtures cover:
+These 42 full-profile and 33 absence-profile cases define the current source
+requirements. The focused runs recorded below passed all 42 intelligence cases
+and all 33 cases applicable without optional Society; the complete profiles
+still require matching final reports.
+The common native fixtures cover:
 
 - Real forward sight, an opaque wall, a rear blind spot and bounded hearing.
 - The same native visibility geometry for a survival player and an NPC Hunter.
@@ -243,25 +246,48 @@ geometry. They are not evidence of normal-tick movement or successful attack
 avoidance. Controlled observation and NBT fixtures do not substitute for
 actual paid attack, native damage-event or world-rejoin evidence.
 
-The latest completed local Java unit run passed **456 tests**. The latest
-completed full Python discovery passed **364 tests**, including the expanded
-client attribution checks, **24 society evidence tests and 18 release tests**.
-The Python run preceded the final scalar/history consistency tightening in the
-client verifier, which still requires fresh verification. Unit/tooling results
-do not establish that the new native gameplay fixtures or rendered client have
-passed. The current **42 full-profile and 33 absence-profile native requirements
-remain pending acceptance** until their actual reports are recorded.
+The latest completed local Java unit run passed **456 tests**, and client and
+GameTest sources compile. Complete Python discovery passed **366 tests**,
+including **26 society evidence tests, 18 release tests and 62 client evidence
+tests**. The client verifier includes the updated scalar/history consistency
+and fixture cleanup requirements. Tooling checks do not establish that rendered
+gameplay or persistent world rejoin has passed.
 
-A local focused native run of checkpoint `8fb71189` passed **all 37 then-current
-intelligence scenarios** with zero failures. This includes the actual paid movement and
-resolved attack outcomes, native commitment sequence, physical identity
-regressions, dormant development and all 16 workload configurations. This
-diagnostic profile is a preflight. That checkpoint also passed the complete
-hosted native suite, the separate run without optional Society, evidence
-collection and verified packaging in workflow `47143525609`. The next candidate
-adds the perception and lifecycle regressions listed above and needs fresh
-acceptance evidence; the checkpoint's rendered-client probe failed and is being
-corrected without weakening its required physical proof.
+The current candidate passed **all 42 focused native intelligence scenarios**
+with zero failures. A separate focused run without optional Hunter Society
+passed **all 33 applicable scenarios**, with zero failures or skips. This
+includes actual paid movement and resolved attack
+outcomes, native commitment ownership, physical identity and lifecycle
+regressions, dormant development, all 16 workload configurations, and both
+ground and wall-climber lost-sight/reacquisition scenarios. The ground regression
+identified a native `GroundPathNavigation` entity-path override that bypassed the
+base perception hook. That exact override now applies the same visibility gate;
+the scenario's hidden-path, remembered-position and actual-movement assertions
+were retained. These focused profiles are preflights; they do not substitute
+for the complete native suite, full optional-dependency run or rendered client.
+
+The current candidate also passed the **complete local native suite with cities
+enabled: all 528 required tests, with zero failures**. That run includes the
+corrected ground-navigation perception gate and the existing squad-cover
+scenario with its teammate query fixture corrected. It verifies the complete
+city-enabled native profile; fresh hosted base-profile and absence-profile
+acceptance, rendered client cleanup and persistent rejoin remain pending.
+
+Earlier checkpoint `8fb71189` passed the complete hosted native suite, the
+separate run without optional Society, evidence collection and verified
+packaging in workflow `47143525609`. Checkpoint `26a191b4` subsequently passed
+493 of 494 full native cases; its one failure exposed the ground-navigation
+bypass described above, and its absence and packaging steps did not run.
+Compatibility workflow `47149265300` passed. The corrected candidate still
+requires complete hosted base-profile and absence-profile reports for final acceptance.
+
+Checkpoint `26a191b4` also completed the rendered intelligence combat encounter,
+its actual rendered screenshot and all 16 preset measurements. The overall
+client scenario later failed an existing limiter reconnect check because the
+disposable combat probe had left its fixture mana state behind. The probe now
+restores the original native `Mana`, `MP` and exact regeneration tag after its
+paid-cast proof. This cleanup fix awaits fresh rendered CI; complete client
+acceptance and persistent world rejoin remain pending.
 
 ### Required native workload measurements
 

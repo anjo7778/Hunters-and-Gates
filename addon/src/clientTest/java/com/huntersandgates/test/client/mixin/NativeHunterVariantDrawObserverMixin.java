@@ -1,6 +1,6 @@
 package com.huntersandgates.test.client.mixin;
 
-import com.huntersandgates.client.epic.NativeHunterVariantAccessor;
+import com.huntersandgates.client.epic.mixin.NativeHunterVariantAccessor;
 import com.huntersandgates.client.epic.NativeHunterVariantLayer;
 import com.huntersandgates.test.client.NativeNpcLocomotionClientProbe;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

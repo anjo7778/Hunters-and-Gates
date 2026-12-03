@@ -1,4 +1,4 @@
-package com.huntersandgates.client.epic;
+package com.huntersandgates.client.epic.mixin;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.solocraft.client.renderer.HunterRenderer;

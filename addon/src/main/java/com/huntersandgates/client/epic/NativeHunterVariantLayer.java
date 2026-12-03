@@ -1,5 +1,7 @@
 package com.huntersandgates.client.epic;
 
+import com.huntersandgates.client.epic.mixin.NativeHunterRendererInvoker;
+import com.huntersandgates.client.epic.mixin.NativeHunterVariantAccessor;
 import com.huntersandgates.integration.epic.NativeHumanLocomotionPatch;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HumanoidModel;

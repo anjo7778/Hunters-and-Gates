@@ -9,31 +9,37 @@ permissions:
   contents: read
 
 jobs:
-  native-modern-funds:
+  optional-absence-isolation:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - name: Require the exact branch-only observation scope
+          fetch-depth: 3
+      - name: Require exact observation and optional-helper exclusion scope
         env:
           BASE_SOURCE: 2978b98cfd25ae67502e6a6187fcdcc910671f3a
         run: |
           python - <<'PY'
-          import os, subprocess
+          import os, pathlib, subprocess
           expected = {
               'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java',
               'addon/src/gameTest/java/com/huntersandgates/test/NativeWeaponFundsObservation.java',
+              'addon/build.gradle',
               '.github/workflows/phase6-native-weapon-funds.yml',
           }
           actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-          assert actual == os.environ['GITHUB_SHA'], (actual, os.environ['GITHUB_SHA'])
+          assert actual == os.environ['GITHUB_SHA']
           assert os.environ['GITHUB_REF'] == 'refs/heads/diagnostic/phase6-native-weapon-funds-20261203'
           changed = set(subprocess.check_output(['git', 'diff', '--name-only', os.environ['BASE_SOURCE'], 'HEAD'], text=True).splitlines())
           assert changed == expected, changed
-          print('Exact diagnostic source:', actual, '; production source unchanged from', os.environ['BASE_SOURCE'])
+          before = subprocess.check_output(['git', 'show', os.environ['BASE_SOURCE'] + ':addon/build.gradle'], text=True)
+          anchor = "            java.exclude '**/NativeSociety*GameTests.java'\n"
+          assert before.count(anchor) == 1
+          assert pathlib.Path('addon/build.gradle').read_text() == before.replace(
+              anchor, anchor + "            java.exclude '**/NativeWeaponFundsObservation.java'\n")
+          print('Exact diagnostic source:', actual, '; one optional-helper exclusion; production Java unchanged')
           PY
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -44,67 +50,77 @@ jobs:
           java-version: '21'
       - name: Verify the original pinned complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise all 846 original native modern cases with bounded funds observations
+      - name: Compile and link the full profile without launching Minecraft
         working-directory: addon
         run: |
           set -euo pipefail
-          mkdir -p build/native-weapon-funds-evidence
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer 2>&1 | tee build/native-weapon-funds-evidence/native-command.log
-      - name: Preserve original XML, bounded observations and exact source
+          mkdir -p build/funds-profile-isolation
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation 2>&1 | tee build/funds-profile-isolation/full-before.log
+      - name: Compile and link the Society-absent profile against its actual runtime
+        working-directory: addon
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true verifyGameTestRuntimeIsolation 2>&1 | tee build/funds-profile-isolation/without-society.log
+      - name: Reject implicit compilation of excluded Society holders and the helper
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          full = Path('addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz')
+          absent = Path('addon/build/classes/java/gameTest-pack-cities-transport-no-society-no-tacz')
+          assert full.is_dir() and absent.is_dir()
+          assert list(full.rglob('NativeWeaponFundsObservation.class')), 'Full helper was not compiled'
+          assert list(full.rglob('NativeSocietyCommerceGameTests$Fixture.class')), 'Full fixture was not compiled'
+          forbidden = list(absent.rglob('NativeWeaponFundsObservation*.class')) + list(absent.rglob('NativeSociety*GameTests*.class'))
+          assert not forbidden, [str(path) for path in forbidden]
+          print('Separate output directories retain the full helper/fixture and contain no implicit absent-profile Society holder/helper.')
+          PY
+      - name: Restore and relink the full profile without inheriting absent outputs
+        working-directory: addon
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation 2>&1 | tee build/funds-profile-isolation/full-after.log
+      - name: Preserve original compiler logs and exact profile evidence
         if: always()
         run: |
           python - <<'PY'
-          import hashlib, json, os, pathlib, shutil, xml.etree.ElementTree as ET
-          target = pathlib.Path('addon/build/native-weapon-funds-evidence')
+          import hashlib, json, os
+          from pathlib import Path
+          target = Path('addon/build/funds-profile-isolation')
           target.mkdir(parents=True, exist_ok=True)
           source = {
               'source_commit': os.environ['GITHUB_SHA'],
               'production_base': '2978b98cfd25ae67502e6a6187fcdcc910671f3a',
-              'scope': 'Read-only paid Tanker mace fund observations; all original native assertions and bounds retained',
-              'original_failed_run': 47162755180,
-              'original_failed_job': 144454493517,
-              'original_failed_artifact': 15756196821,
-              'original_failed_zip_sha256': '1764937f25bfc06358c9aa55e48c9db35e7db1b90f89ac3d4774c1ed55109cc8',
+              'separate_passing_native_source': '36cd0064198b8e5fd1f3884f46fac709f129c0ff',
+              'scope': 'Full/absent/full compilation and original reflective holder isolation only; no Minecraft launch or native acceptance replay',
           }
-          original = pathlib.Path('addon/build/gametest-world/gametest-results.xml')
-          if original.is_file():
-              shutil.copyfile(original, target / 'full-native.xml')
-              cases = list(ET.parse(original).iter('testcase'))
-              source['cases'] = len(cases)
-              source['failures'] = sum(c.find('failure') is not None for c in cases)
-              source['errors'] = sum(c.find('error') is not None for c in cases)
-              source['skipped'] = sum(c.find('skipped') is not None for c in cases)
-              source['target_cases'] = [ET.tostring(c, encoding='unicode') for c in cases if c.get('name') == 'nativetankerusespaidwornmacethroughnativemelee']
-          command = target / 'native-command.log'
-          lines = command.read_text(errors='replace').splitlines() if command.is_file() else []
-          selected = [line for line in lines if 'HG_NATIVE_WEAPON_FUNDS' in line]
-          (target / 'funds-observations.log').write_text('\n'.join(selected) + '\n')
-          source['observation_lines'] = len(selected)
-          snapshots, parse_errors = [], []
-          for line in selected:
-              if 'HG_NATIVE_WEAPON_FUNDS ' in line:
-                  try:
-                      snapshots.append(json.loads(line.split('HG_NATIVE_WEAPON_FUNDS ', 1)[1]))
-                  except (ValueError, TypeError) as error:
-                      parse_errors.append(str(error)[:512])
-          source['observation_snapshots'] = len(snapshots)
-          source['observation_parse_errors'] = parse_errors
-          source['observation_unavailable_lines'] = sum('HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE' in line for line in selected)
-          (target / 'funds-observations.json').write_text(json.dumps(snapshots, indent=2) + '\n')
-          source['files'] = [{'name': path.name, 'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in sorted(target.iterdir()) if path.is_file() and path.name != 'source.json']
+          profiles = {}
+          for profile in ('pack-cities-transport-society-no-tacz', 'pack-cities-transport-no-society-no-tacz'):
+              root = Path('addon/build/classes/java') / ('gameTest-' + profile)
+              classes = sorted(root.rglob('*.class')) if root.is_dir() else []
+              selected = [path for path in classes if path.name == 'NativeWeaponFundsObservation.class' or path.name == 'NativeSocietyCommerceGameTests$Fixture.class']
+              forbidden = [path for path in classes if path.name.startswith('NativeWeaponFundsObservation') or path.name.startswith('NativeSociety') and 'GameTests' in path.name]
+              profiles[profile] = {
+                  'output_exists': root.is_dir(), 'class_count': len(classes),
+                  'selected': [{'path': str(path.relative_to(root)), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} for path in selected],
+                  'society_holder_or_helper_count': len(forbidden),
+              }
+          source['profiles'] = profiles
+          source['linked_holder_lines'] = [
+              line for path in sorted(target.glob('*.log'))
+              for line in path.read_text(errors='replace').splitlines()
+              if 'Linked ' in line and 'GameTest holders' in line
+          ]
+          source['files'] = [
+              {'name': path.name, 'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+              for path in sorted(target.iterdir()) if path.is_file() and path.name != 'source.json'
+          ]
           (target / 'source.json').write_text(json.dumps(source, indent=2) + '\n')
           print(json.dumps(source, indent=2))
-          assert source.get('cases') == 846, 'The original complete native test set did not finish'
-          assert len(source.get('target_cases', [])) == 1, 'The original Tanker mace case was not exercised exactly once'
-          assert source.get('failures') == 0 and source.get('errors') == 0 and source.get('skipped') == 0, 'The original native test set did not pass completely'
-          assert snapshots, 'No actual bounded JSON snapshot was emitted'
-          assert not parse_errors, 'A bounded JSON snapshot could not be decoded'
-          assert source['observation_unavailable_lines'] == 0, 'An original native funds observation was unavailable'
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: huntersgates-native-weapon-funds-${{ github.sha }}
-          path: addon/build/native-weapon-funds-evidence/
+          name: huntersgates-funds-optional-isolation-${{ github.sha }}
+          path: addon/build/funds-profile-isolation/
           if-no-files-found: warn
           retention-days: 14

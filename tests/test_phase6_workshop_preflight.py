@@ -1,11 +1,12 @@
 import tempfile
+import re
 import unittest
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_phase6_workshop_preflight import REQUIRED, TEST_ROOT, methods, verify_report
+from verify_phase6_workshop_preflight import REQUIRED, TEST_ROOT, methods, verify_report, diagnostic_filter, MAX_FILTER_LENGTH
 from audit_phase6_callback import summarize
 
 
@@ -50,6 +51,28 @@ class WorkshopPreflightTest(unittest.TestCase):
             path.write_text("")
             with self.assertRaises(ValueError):
                 methods(root)
+
+    def test_exact_expanded_native_selection_fits_test_mod_and_keeps_every_case(self):
+        root = Path(__file__).resolve().parents[1]
+        expected = methods(root)
+        expression = diagnostic_filter(expected)
+        mixin = (root / "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java").read_text()
+        bound = re.search(r"expression\.length\(\)>(\d+)", mixin)
+        self.assertIsNotNone(bound)
+        self.assertEqual(int(bound.group(1)), MAX_FILTER_LENGTH)
+        self.assertLessEqual(len(expression), MAX_FILTER_LENGTH)
+        pattern = re.compile(expression, re.IGNORECASE)
+        for name in expected:
+            self.assertIsNotNone(pattern.search(name))
+            self.assertIsNotNone(pattern.search("huntersgates:" + name))
+            self.assertIsNone(pattern.search(name + "_unrelated"))
+        self.assertIsNone(pattern.search("unrelated_native_test"))
+        with self.assertRaises(ValueError):
+            diagnostic_filter([])
+        with self.assertRaises(ValueError):
+            diagnostic_filter(["same", "same"])
+        with self.assertRaises(ValueError):
+            diagnostic_filter(["x" * MAX_FILTER_LENGTH])
 
     def test_callback_metadata_is_bounded_and_excludes_non_target_code(self):
         disassembly = """public final class Example {

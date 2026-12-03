@@ -139,31 +139,46 @@ public final class NativeSocietyPowerBridge {
     }
 
     /**
-     * Read-only snapshot of up to two currently ready, reviewed NPC starter
-     * techniques. The forecast cannot cast on the native character; its
-     * simulated cooldown and fatigue are separate local planning values.
+     * Read-only snapshot of reviewed NPC starter techniques and conservative
+     * native Healer-class support. Forecast cooldowns, recovery and fatigue
+     * are separate local planning values; no native resource or cast is paid.
      */
     public static ForecastTechnique.Loadout raidForecastLoadout(net.minecraft.server.MinecraftServer server,
                                                                  SocietyHunterProfile profile){
         var empty=ForecastTechnique.Loadout.EMPTY;
         if(server==null||!server.isSameThread()||server.overworld()==null||profile==null
                 ||profile.hunterId==null||profile.status!=HunterLifeStatus.ACTIVE||profile.retirementRequested
-                ||profile.injuryDaysRemaining!=0||profile.combatFatigue<0||profile.combatFatigue>100
-                ||HunterSocietySavedData.get(server.overworld()).getHunterProfile(profile.hunterId)!=profile)return empty;
-        if(!((Object)profile instanceof NativeGrowthCarrier owner))return empty;
+                ||profile.injuryDaysRemaining!=0||profile.combatFatigue<0||profile.combatFatigue>100)return empty;
+        var data=HunterSocietySavedData.get(server.overworld());
+        if(data.getHunterProfile(profile.hunterId)!=profile||data.getPlayerProfile(profile.hunterId)!=null
+                ||server.getPlayerList().getPlayer(profile.hunterId)!=null)return empty;
+        // The actual native class supports allies in loaded gameplay. No
+        // native skill deadline/target is assumed offscreen: this is a
+        // deliberately provisional local support capability, not Heal Beam
+        // execution or authorization to modify native injury or health.
+        int supportCost=fatigueCost(profile,"MEDIUM");
+        var classSupport="healer".equalsIgnoreCase(profile.hunterClass)&&supportCost>=2
+                &&supportCost<=100-profile.combatFatigue
+                &&!PowerCatalog.get().abilities().containsKey("native_healer_support")
+                ?new ForecastTechnique("native_healer_support",ForecastTechnique.Kind.ALLY_HEAL,
+                        supportCost,400,0,0,8):null;
+        var classOnly=classSupport==null?empty:ForecastTechnique.Loadout.of(List.of(classSupport),globalDelay(profile));
+        if(!((Object)profile instanceof NativeGrowthCarrier owner))return classOnly;
         var state=owner.hg$getPowers();var growth=owner.hg$getGrowth();
         if(state==null||growth==null||owner.hg$getPendingPowers()!=null||owner.hg$getQuarantinedPowers()!=null
                 ||owner.hg$getQuarantinedGrowth()!=null||!profile.hunterId.equals(state.hunterId())
-                ||!profile.hunterId.equals(growth.hunterId())||!PowerPolicyServer.healthy(server))return empty;
+                ||!profile.hunterId.equals(growth.hunterId())||!PowerPolicyServer.healthy(server))return classOnly;
         var family=PowerCatalog.get().families().get(state.familyId());
-        if(family==null||!family.enabled()||!family.npcUse())return empty;
+        if(family==null||!family.enabled()||!family.npcUse())return classOnly;
         var mastery=PowerPolicyServer.policy(server).npcMasteryFor(state.familyId())
                 .effective(state.earnedMastery(),growth.nativeMasteryPotential());
         long now=server.overworld().getGameTime();
         var selected=new java.util.EnumMap<ForecastTechnique.Kind,ForecastTechnique>(ForecastTechnique.Kind.class);
-        var preference=Comparator.comparingInt(ForecastTechnique::reach).reversed()
+        var preference=Comparator.comparingInt(ForecastTechnique::recovery).reversed()
+                .thenComparing(Comparator.comparingInt(ForecastTechnique::reach).reversed())
                 .thenComparingInt(ForecastTechnique::cost).thenComparingInt(ForecastTechnique::cooldown)
                 .thenComparing(ForecastTechnique::id);
+        if(classSupport!=null)selected.put(classSupport.kind(),classSupport);
         for(var ability:ABILITIES.getOrDefault(state.familyId(),List.of())){
             if(!ability.tier().equals("awakening")||mastery.ordinal()<ability.requiredMastery().ordinal()
                     ||!state.ready(ability.id(),now))continue;
@@ -171,6 +186,7 @@ public final class NativeSocietyPowerBridge {
             if(cost<2||cost>100-profile.combatFatigue)continue;
             ForecastTechnique.Kind kind=null;
             double range=32;
+            int recovery=0;
             boolean supported=true;
             for(var step:ability.steps()){
                 ForecastTechnique.Kind stepKind;
@@ -182,16 +198,25 @@ public final class NativeSocietyPowerBridge {
                     case CHAIN -> {stepKind=ForecastTechnique.Kind.ATTACK;stepRange=step.number("range",18);}
                     case AREA_ATTACK -> {stepKind=ForecastTechnique.Kind.ATTACK;stepRange=step.number("radius",5);}
                     case BARRIER -> {stepKind=ForecastTechnique.Kind.PROTECTION;stepRange=0;}
+                    case HEAL -> {
+                        stepKind=ForecastTechnique.Kind.SELF_HEAL;stepRange=0;
+                        double amount=step.number("heal",4),radius=step.number("radius",0);
+                        // Current zero-radius heals always include the actor.
+                        // Do not infer distant allies, cleanse or mixed effects.
+                        if(ability.steps().size()!=1||classSupport!=null||radius!=0
+                                ||!Double.isFinite(amount)||amount<=0||amount>8){supported=false;}
+                        else recovery=(int)Math.clamp(Math.ceil(amount*2),1,16);
+                    }
                     default -> {supported=false;stepKind=null;stepRange=0;}
                 }
                 if(!supported||kind!=null&&kind!=stepKind){supported=false;break;}
                 kind=stepKind;range=Math.min(range,stepRange);
             }
-            // Do not approximate guard energy, movement, healing, summons,
-            // conditional control or player-only Authorities as guaranteed casts.
+            // Do not approximate guard energy, movement, summons, conditional
+            // control, unsupported group healing or Authorities as real casts.
             if(!supported||kind==null||!Double.isFinite(range)||range<0)continue;
-            int reach=kind==ForecastTechnique.Kind.PROTECTION?0:(int)Math.round(Math.clamp(range,1,32)*100/32);
-            var candidate=new ForecastTechnique(ability.id(),kind,cost,cooldown(ability),reach,0);
+            int reach=kind==ForecastTechnique.Kind.ATTACK?(int)Math.round(Math.clamp(range,1,32)*100/32):0;
+            var candidate=new ForecastTechnique(ability.id(),kind,cost,cooldown(ability),reach,0,recovery);
             var existing=selected.get(kind);
             if(existing==null||preference.compare(candidate,existing)<0)selected.put(kind,candidate);
         }

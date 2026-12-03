@@ -1830,6 +1830,55 @@ justify it.
   remain open; no live offscreen cast or outcome replacement is claimed.
   No main merge, publication or Test Studio activation.
 
+## Fifty-third slice: coordinated forecast healing and squad triage (3.16.10)
+
+- The catalog's HEAL operator always includes the caster and defaults to
+  radius zero. Only a pure, single-step zero-radius heal with a positive,
+  reviewed amount is adapted; it contributes self-only predicted recovery,
+  not a guessed distant-ally heal or cleansing effect. It still requires
+  actual saved native family, earned mastery, readiness, injury and fatigue
+  checks. Native Healer-class characters may instead contribute provisional
+  ally-only support, based on their actual registered role, not a fabricated
+  custom power assignment or assertion of a ready native Heal Beam. The
+  initial local estimate uses the existing MEDIUM fatigue cost, 400-tick
+  cooldown and eight condition units. Catalog self healing contributes twice
+  its configured amount up to sixteen forecast condition units. This is
+  provisional balance, not native health restoration.
+- At most one recovery capability per Hunter, in addition to one attack and
+  one protection. Self treatments reserve their own valid targets before
+  sorted squad healers select the lowest positive condition (UUID breaks
+  ties) among the actual occupied roster. Treat only condition 1..75, never
+  revive, never over-heal or double-treat a recipient per turn. Each healer
+  spends its single action and local fatigue/cooldowns; it cannot attack or
+  supply simultaneous generic cover. Withdrawal and incapacitation do not
+  heal. Incoming modeled pressure still applies on the same turn. No
+  actual Minecraft heal, resource expenditure, injury change or loot occurs.
+- Schema 3 preserves the recovery amount, target eligibility and simulated
+  cooldowns. The older schema-1 and schema-2 shapes remain canonical and are
+  not retroactively given healing. The new total bound is 24 KiB (maximum
+  50 Hunters and three reviewed techniques each); previous byte caps remain.
+- Actual standalone Java 21 execution on the exact three core source files:
+  5,000 randomized triage scenarios, 97,529 observed steps, 2,471,571
+  decisions, 76,421 modeled treatments (43,296 ally and 33,125 self),
+  430,621 withdrawal decisions, 1,287,184 unavailable/no-target
+  opportunities; independent triage oracle, condition conservation, native
+  forecast cooldown replay, and all 16,479 truncations of the maximum
+  tested three-technique roster passed. All previous 10,000 technique
+  scenarios and 10,000 generic forecast scenarios passed unchanged.
+  Tested blobs: ExpeditionProgress `d669f280830b7e0d9e0fac0d9174ebfcd3796930`,
+  ForecastTechnique `098b99ddefb5def213b1db9bca24bca2ae5eebc0`,
+  ForecastTriage `a3a9f75a4793762c95b8fbaa66731ede3e4d3929`.
+  Added JUnit and native profile fixture coverage; native adapter compilation
+  and gameplay execution remain unverified on this source.
+- Verified actual checkpoint-48 server run 46994354183 passed 478/478 full-pack
+  and 282/282 optional-Society-absent GameTests. Its collector still logged
+  an unsupported annotation inventory in NativeSocietyCommerceGameTests.java,
+  so do not infer complete evidence coverage or release readiness. Newer
+  checkpoint 50–52 runs were queued at the beginning of this session.
+- Enemy-specific scouting evidence, native heal/ability execution and
+  authoritative outcome resolution, reinforcement/extraction and physical
+  state transfer remain open. No main merge, publication or activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

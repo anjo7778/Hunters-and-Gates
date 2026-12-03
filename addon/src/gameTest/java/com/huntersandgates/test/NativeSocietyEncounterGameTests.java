@@ -160,6 +160,50 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void forecastRecoveryKeepsActualNativeClassAndPowerOwnershipSeparate(GameTestHelper helper){
+        try(var f=fixture(helper)){
+            var healer=f.add("S","Healer",12000,1);
+            var fighter=f.add("S","Fighter",12000,1);
+            var server=helper.getLevel().getServer();long now=server.overworld().getGameTime();
+            var healerOwner=carrier(healer);var fighterOwner=carrier(fighter);
+            var priorHealer=healerOwner.hg$getPowers();var priorFighter=fighterOwner.hg$getPowers();
+            var pendingHealer=healerOwner.hg$getPendingPowers();var pendingFighter=fighterOwner.hg$getPendingPowers();
+            var quarantineHealer=healerOwner.hg$getQuarantinedPowers();var quarantineFighter=fighterOwner.hg$getQuarantinedPowers();
+            try{
+                for(var profile:List.of(healer,fighter)){
+                    profile.status=HunterLifeStatus.ACTIVE;profile.injuryDaysRemaining=0;profile.combatFatigue=0;
+                    carrier(profile).hg$setPendingPowers(null);carrier(profile).hg$setQuarantinedPowers(null);
+                }
+                healerOwner.hg$setPowers(null);
+                fighterOwner.hg$setPowers(new com.huntersandgates.society.NativePowerState(fighter.hunterId,"healing",0,java.util.Map.of()));
+                var beforeHealer=healer.save();var beforeFighter=fighter.save();
+                var team=com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,healer);
+                var self=com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,fighter);
+                var kind=com.huntersandgates.society.raid.ForecastTechnique.Kind.ALLY_HEAL;
+                helper.assertTrue(team.skills().size()==1&&team.skills().getFirst().kind()==kind
+                                &&team.skills().getFirst().id().equals("native_healer_support")
+                                &&team.skills().getFirst().recovery()==8&&beforeHealer.equals(healer.save()),
+                        "Registered native Healer class contributes bounded estimated ally support without assigning a power");
+                helper.assertTrue(self.skills().stream().filter(s->s.kind().heals()).count()==1
+                                &&self.skills().stream().anyMatch(s->s.kind()==com.huntersandgates.society.raid.ForecastTechnique.Kind.SELF_HEAL
+                                        &&s.id().equals("healing_1")&&s.recovery()==16)
+                                &&beforeFighter.equals(fighter.save()),
+                        "Actual bound zero-radius healing ability contributes self recovery only; native resources remain unchanged");
+                fighterOwner.hg$setPowers(new com.huntersandgates.society.NativePowerState(fighter.hunterId,"healing",now+1000,java.util.Map.of()));
+                helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,fighter).skills().isEmpty(),
+                        "Native custom cooldown cannot be bypassed to acquire healing");
+                healer.combatFatigue=100;
+                helper.assertTrue(com.huntersandgates.society.NativeSocietyPowerBridge.raidForecastLoadout(server,healer).skills().isEmpty(),
+                        "Exhausted native Healer cannot supply recovery");
+            }finally{
+                healerOwner.hg$setPowers(priorHealer);healerOwner.hg$setPendingPowers(pendingHealer);healerOwner.hg$setQuarantinedPowers(quarantineHealer);
+                fighterOwner.hg$setPowers(priorFighter);fighterOwner.hg$setPendingPowers(pendingFighter);fighterOwner.hg$setQuarantinedPowers(quarantineFighter);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeHighThreatTeamSelectionUsesAllMembersAndEarnedNumericPower(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             String[] roles = {"Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin", "Tanker", "Fighter", "Mage"};

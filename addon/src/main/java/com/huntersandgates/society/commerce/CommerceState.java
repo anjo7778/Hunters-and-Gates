@@ -3,6 +3,7 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.immersion.PublicityOrder;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -17,6 +18,8 @@ import net.minecraft.nbt.Tag;
  */
 public final class CommerceState {
     public static final int MAX_LOTS = 512;
+    /** Never evict a recovery receipt just because its item was sold. */
+    public static final int MAX_MATERIAL_SOURCES = 65_536;
     public static final int MAX_ORDERS = 256;
     public static final int MAX_PAYMENTS = 1024;
     public static final int MAX_CONTRACTS = 512;
@@ -134,6 +137,7 @@ public final class CommerceState {
     }
 
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
+    private final LinkedHashSet<UUID> retiredMaterialSources = new LinkedHashSet<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Contract> contracts = new LinkedHashMap<>();
@@ -151,6 +155,33 @@ public final class CommerceState {
     public static UUID materialLotId(UUID dropId) {
         return UUID.nameUUIDFromBytes(("dungeon-material:"+Objects.requireNonNull(dropId))
                 .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+    public boolean materialRecovered(UUID source) {
+        return source!=null&&(retiredMaterialSources.contains(source)
+                ||lots.containsKey(materialLotId(source)));
+    }
+    int materialSourceCount(){
+        return retiredMaterialSources.size()+(int)lots.values().stream()
+                .filter(lot->lot.dungeonMaterialSource!=null).count();
+    }
+    boolean canRecoverMaterial(UUID source){
+        return source!=null&&!materialRecovered(source)&&materialSourceCount()<MAX_MATERIAL_SOURCES;
+    }
+    /** Compact claimed lots into source-only receipts rather than erase their replay boundary. */
+    boolean pruneClaimedLots(){
+        boolean changed=false;
+        var iterator=lots.values().iterator();
+        while(iterator.hasNext()){
+            Lot lot=iterator.next();
+            if(lot.status!=LotStatus.CLAIMED)continue;
+            if(lot.dungeonMaterialSource!=null){
+                if(retiredMaterialSources.size()>=MAX_MATERIAL_SOURCES
+                        &&!retiredMaterialSources.contains(lot.dungeonMaterialSource))continue;
+                retiredMaterialSources.add(lot.dungeonMaterialSource);
+            }
+            iterator.remove();changed=true;
+        }
+        return changed;
     }
     public long changes() { return changes; }
     public List<Lot> lots() { return List.copyOf(lots.values()); }
@@ -187,6 +218,13 @@ public final class CommerceState {
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
+        if(!retiredMaterialSources.isEmpty()){
+            ListTag receipts=new ListTag();
+            for(UUID source:retiredMaterialSources){
+                CompoundTag receipt=new CompoundTag();receipt.putUUID("source",source);receipts.add(receipt);
+            }
+            root.put("retired_material_sources",receipts);
+        }
         ListTag paymentTags = new ListTag();
         for (Payment payment : payments.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", payment.id); tag.put("owner", ownerTag(payment.owner));
@@ -282,6 +320,18 @@ public final class CommerceState {
             if (lot.status != LotStatus.CLAIMED && lot.stack.isEmpty()) throw new IllegalArgumentException("Live lot lost its item");
             uniquePut(state.lots, lot.id, lot);
         }
+        if(root.contains("retired_material_sources")){
+            for(Tag entry:list(root,"retired_material_sources",MAX_MATERIAL_SOURCES)){
+                CompoundTag receipt=(CompoundTag)entry;
+                if(!receipt.getAllKeys().equals(java.util.Set.of("source")))
+                    throw new IllegalArgumentException("Invalid material recovery receipt");
+                UUID source=uuid(receipt,"source");
+                if(state.lots.containsKey(materialLotId(source))||!state.retiredMaterialSources.add(source))
+                    throw new IllegalArgumentException("Duplicate material recovery identity");
+            }
+        }
+        if(state.materialSourceCount()>MAX_MATERIAL_SOURCES)
+            throw new IllegalArgumentException("Material recovery receipt capacity exceeded");
         for (Tag entry : list(root, "payments", MAX_PAYMENTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Payment payment = new Payment(uuid(tag, "id"), owner(tag, "owner"), number(tag, "amount", 1, MAX_PRICE), string(tag, "reason", 96));

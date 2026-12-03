@@ -117,7 +117,7 @@ public final class CommerceService {
                 ||state.lots.values().stream().filter(l->l.owner.equals(Owner.guild(guild))
                 &&l.status!=LotStatus.CLAIMED).count()>=16)return false;
         UUID id=CommerceState.materialLotId(drop.getUUID());
-        if(state.lots.containsKey(id))return false;
+        if(!state.canRecoverMaterial(drop.getUUID()))return false;
         var stack=drop.getItem().copy();
         var encoded=encode(stack,server);long cycle=data.getSimulationCycle();
         if(encoded.isEmpty()||encoded.toString().length()>65_536||cycle<0)return false;
@@ -1121,7 +1121,7 @@ public final class CommerceService {
     }
     private static long cappedAdd(long before, long amount) { return before > Long.MAX_VALUE - amount ? Long.MAX_VALUE : before + amount; }
     private static void prune(CommerceState state) {
-        boolean changed = state.lots.values().removeIf(l -> l.status == LotStatus.CLAIMED);
+        boolean changed = state.pruneClaimedLots();
         changed |= state.orders.values().removeIf(o -> o.status == OrderStatus.CLAIMED);
         // Retain recent sponsor history; completed contracts can only be pruned after their cooldown window.
         if (state.pendingCycle >= 60) changed |= state.contracts.values().removeIf(c -> c.status != ContractStatus.ACTIVE && state.pendingCycle - c.createdCycle > 60);

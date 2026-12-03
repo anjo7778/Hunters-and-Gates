@@ -1088,3 +1088,13 @@ acceptance additionally opens the real insurance quote and purchased contract,
 reads both action panels, dismisses a real contract cancellation review, and
 checks exact native terms and wallet conservation. Native compilation and
 actual rendered execution remain pending. No release or pack pin change.
+
+Independent local verification used the SHA256-verified compiled Revision 23
+addon artifact (workflow artifact 15678987394) as the classpath. Exact Git
+blobs 253c07c7dd1f3d50977d84e27f3fdecd44d1e5d5 (SocietyView.java) and
+d5560950542345ea4bf5dcc6d77ae942724f18f5 (ServiceRecordData.java) compiled
+with OpenJDK 21; the standalone selection and typed-contract harness passed
+573 assertions, covering all supported kinds, healthy Services-only scope,
+foreign/duplicate/stale records, actual offered actions, all contract kinds
+and states, and negative/null terms. This is real local model compilation
+against a prior addon, not full native source compilation or GUI execution.

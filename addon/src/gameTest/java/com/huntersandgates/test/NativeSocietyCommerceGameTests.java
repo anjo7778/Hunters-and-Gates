@@ -2291,6 +2291,92 @@ public final class NativeSocietyCommerceGameTests {
         }catch(Exception|AssertionError failure){actor.close();f.close();throw failure;}
     }
 
+    /** Controlled stock fixture, real native Pylon ticking and actual save
+     * readback. Independent of the separate assigned-city admission test. */
+    @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch="equipment_workshop_fuel",timeoutTicks=160)
+    public static void nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var level=helper.getLevel();var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
+        final boolean[] closed={false};
+        Runnable cleanup=()->{
+            if(!closed[0]){closed[0]=true;seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+        };
+        try{
+            var buyer=f.hunter("Native fuel custodian",1000);
+            var player=seller.player;
+            for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
+            var station=helper.absolutePos(new BlockPos(3,2,3));var pylon=station.east();
+            player.setYRot(0F);player.setPos(station.getX()+.5,station.getY(),station.getZ()-1.5);
+            NativeForgePowerGameTests.place(helper,player,station,"slrforge:mana_anvil");
+            NativeForgePowerGameTests.place(helper,player,pylon,"slrforge:mana_pylon");
+            var source=level.getBlockEntity(pylon);
+            helper.assertTrue(source!=null&&NativeForgePowerGameTests.integer(source,"storedMana")==0,"Actual empty native Pylon");
+            // Move the original test stack from physical hands into the
+            // controlled owner ledger. No synthetic mana or output fixture.
+            var stock=NativeForgePowerGameTests.stack(helper,"sololeveling:mana_crystal_s").copyWithCount(2);
+            helper.assertTrue(stock.getMaxStackSize()>=2,"Native fuel has a real multi-unit stack");
+            player.setItemSlot(EquipmentSlot.MAINHAND,stock.copy());
+            var lot=new CommerceState.Lot(UUID.randomUUID(),CommerceState.Owner.hunter(buyer.hunterId),
+                (CompoundTag)player.getMainHandItem().save(level.registryAccess()),"Actual purchased fuel fixture",f.cycle);
+            player.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);lot.stockCountry=0;
+            var lotsField=CommerceState.class.getDeclaredField("lots");lotsField.setAccessible(true);
+            ((java.util.Map<UUID,CommerceState.Lot>)lotsField.get(f.state)).put(lot.id,lot);
+            var fuel=Class.forName("com.huntersandgates.society.commerce.WorkshopFuel");
+            var chargeType=Class.forName(fuel.getName()+"$Charge");var phaseType=Class.forName(fuel.getName()+"$Phase");
+            var constructor=chargeType.getDeclaredConstructor(UUID.class,UUID.class,UUID.class,String.class,String.class,
+                int.class,BlockPos.class,BlockPos.class,CompoundTag.class,int.class,int.class,long.class,long.class,phaseType,int.class);
+            constructor.setAccessible(true);
+            Object intent=java.lang.Enum.valueOf((Class)phaseType,"INTENT");UUID id=UUID.randomUUID();
+            Object charge=constructor.newInstance(id,buyer.hunterId,lot.id,"controlled-workshop","a".repeat(64),0,
+                station,pylon,lot.stack,0,50,level.getGameTime(),f.cycle,intent,-1);
+            var lifecycle=Class.forName("com.huntersandgates.society.commerce.WorkshopFuelTransfer");
+            var begin=lifecycle.getDeclaredMethod("beginPhysical",net.minecraft.server.level.ServerLevel.class,CommerceState.class,chargeType);
+            var advance=lifecycle.getDeclaredMethod("advance",net.minecraft.server.level.ServerLevel.class,chargeType);
+            begin.setAccessible(true);advance.setAccessible(true);
+            var field=CommerceState.class.getDeclaredField("workshopFuel");field.setAccessible(true);
+            var cached=NativeForgePowerGameTests.stationInventory(source);
+            f.data.setDirty();level.getDataStorage().save();
+            helper.assertTrue((Boolean)begin.invoke(null,level,f.state,charge),"Persist exact crystal intent and insert actual native Pylon fuel");
+            helper.assertTrue(!(Boolean)begin.invoke(null,level,f.state,charge)
+                &&lot.status==CommerceState.LotStatus.WORKSHOP_FUEL&&lot.stack.getInt("count")==2
+                &&ItemStack.matches(cached.getStackInSlot(0),stock.copyWithCount(1))
+                &&cached.extractItem(0,1,false).isEmpty(),
+                "One actual crystal inserted; originals held and cached extraction denied");
+            // Controlled split-save fixture: an older Society INTENT with the
+            // actual machine insertion witness retained. This is not process-kill proof.
+            var older=f.state.toTag();
+            older.getList("workshop_fuel",Tag.TAG_COMPOUND).getCompound(0).putString("phase","INTENT");
+            var restored=CommerceState.fromTag(older);
+            var services=f.carrier.hg$getServices();
+            f.carrier.hg$setServices(new SocietyServicesState(services.life(),restored,services.civic(),services.policyRevision()));
+            var map=(java.util.Map<UUID,Object>)field.get(restored);
+            helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),
+                "Recover the positive insertion witness without inserting a second crystal");
+            helper.startSequence().thenIdle(25).thenExecute(()->{
+                try{
+                    int charged=NativeForgePowerGameTests.integer(source,"storedMana");
+                    helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
+                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
+                    var remaining=restored.lot(lot.id);
+                    helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
+                        "Only one original fuel unit was consumed; surplus remains held");
+                    var reloaded=CommerceState.fromTag(restored.toTag());
+                    f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
+                    var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
+                    helper.assertTrue((Boolean)advance.invoke(null,level,receipt),"Reopen the actual empty charged Pylon after verified settled save");
+                    helper.assertTrue(!(Boolean)advance.invoke(null,level,receipt)
+                        &&reloaded.lot(lot.id).status==CommerceState.LotStatus.STORED
+                        &&reloaded.lot(lot.id).stack.getInt("count")==1
+                        &&NativeForgePowerGameTests.integer(source,"storedMana")==charged
+                        &&!com.huntersandgates.society.commerce.WorkshopAccess.denies(level,pylon,false),
+                        "No repeated burn or lost surplus, unchanged native charge, workshop released");
+                }catch(Exception failure){helper.assertTrue(false,"Native fuel checkpoint: "+failure);}
+                finally{cleanup.run();}
+            }).thenSucceed();
+        }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
+    }
+
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState previous;final Tag quarantine;final CommerceState state;final long cycle;

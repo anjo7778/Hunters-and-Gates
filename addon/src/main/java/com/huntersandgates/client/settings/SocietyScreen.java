@@ -350,6 +350,10 @@ public final class SocietyScreen extends Screen {
                 inspect.active=!pending&&snapshot!=null&&snapshot.healthy()&&snapshot.rows().stream().filter(r->r.id().equals(row.id())).count()==1;
                 actions.add(inspect);
             }
+            if(page==Page.ACADEMY&&row.card() instanceof PlayerAcademy){
+                var detail=CivicTheme.button(Component.literal("Open courses"),ignored->openDetails(row)).bounds(0,0,104,ACTION_HEIGHT).build();
+                detail.active=!pending&&snapshot!=null&&snapshot.healthy();actions.add(detail);
+            }
             if(ServiceRecordData.supports(snapshot,row)){
                 var detail=CivicTheme.button(Component.literal("Service details"),ignored->openDetails(row)).bounds(0,0,104,ACTION_HEIGHT).build();
                 detail.setTooltip(Tooltip.create(Component.literal("Read this exact service record and review its offered native actions.")));

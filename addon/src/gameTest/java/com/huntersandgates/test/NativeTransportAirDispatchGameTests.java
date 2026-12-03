@@ -153,7 +153,7 @@ public final class NativeTransportAirDispatchGameTests {
         });
     }
     private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
-    @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=100)
+    @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=2000)
     @SuppressWarnings("unchecked")
     public static void nativeRiderRegistryWithoutPassengerRecordsCannotOverrideVanillaCollision(GameTestHelper helper)throws Exception {
         var fixture=new Fixture(helper);var observer=TestHunters.unawakened(helper);var player=observer.player;
@@ -172,7 +172,13 @@ public final class NativeTransportAirDispatchGameTests {
             public void testAddedForRerun(GameTestInfo a,GameTestInfo b,GameTestRunner runner){cleanup.run();}
         });
         org.mtr.MTR.updateRidingEntity(player,false);
-        helper.startSequence().thenIdle(2).thenExecute(()->{
+        // MTR processes registration asynchronously. Closing while UPDATE_DATA
+        // is queued can install these exact depot identities after deletion.
+        // Observe completion through the original owner before testing/retiring it.
+        helper.startSequence().thenWaitUntil(()->helper.assertTrue(
+                RailInfrastructureServer.nativeReady(fixture.level),
+                "The original managed native registration must complete before rider denial"))
+                .thenExecute(()->{
             helper.assertTrue(RailInfrastructureServer.planFor(fixture.level).isPresent()
                             &&com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$ridingPlayers().containsKey(player.getUUID()),
                     "The real managed native network and MTR rider registry exist before testing denial");
@@ -182,7 +188,11 @@ public final class NativeTransportAirDispatchGameTests {
             helper.assertTrue(!player.noPhysics,"A current native registry entry without an admitted canonical passenger record cannot override vanilla collision");
             org.mtr.MTR.updateRidingEntity(player,true);player.doTick();
             helper.assertTrue(!player.noPhysics&&!player.isNoGravity(),"Original native dismissal restores ordinary movement without a private cleanup owner");
-        }).thenSucceed();
+            long nativeClock=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
+            cleanup.run();fixture.assertRetired(helper);
+            helper.assertTrue(nativeClock==MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis(),
+                    "Exact native cleanup cannot advance the simulator clock");
+        }).thenIdle(2).thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
     }
 
     private static final class Fixture implements AutoCloseable {
@@ -248,6 +258,21 @@ public final class NativeTransportAirDispatchGameTests {
             }
             com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_START tick={} native_millis={} registration={} fleet={}",
                     tick,simulator.getCurrentMillis(),RailInfrastructureServer.status(level),values);
+        }
+        void assertRetired(GameTestHelper helper) {
+            helper.assertTrue(closed&&active.get(level)==previous,
+                    "Cleanup restores the exact previous managed network owner");
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+            for(var stop:plan.stops())if(stop.depot()) {
+                long id=MtrNativeAdapter.stableId("depot/"+stop.id());
+                helper.assertTrue(!simulator.depotIdMap.containsKey(id)
+                                &&simulator.depots.stream().noneMatch(depot->depot.getId()==id),
+                        "Retired fixture depots stay absent from native storage and its index");
+                helper.assertTrue(simulator.sidings.stream().noneMatch(siding->siding.containsPos(stop.inside())&&siding.containsPos(stop.entrance())),
+                        "Retired fixture sidings cannot remain in the native simulator");
+            }
+            helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute),
+                    "Retired fixture passenger route stays absent");
         }
         public void close() {
             if(closed)return;closed=true;

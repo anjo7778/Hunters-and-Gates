@@ -168,7 +168,7 @@ public final class RenderedModernTransitJourneys {
                 cases++;
             }
         require(cases==54,"All finite native A320 geometry comparison cases must run");
-        h.receipt("air_pose_math",Map.of("cases",cases,"points_per_case",3,"maximum_error",maximumError,"tolerance",1e-5,
+        h.nativeJourneyEvidence("air_pose_math",Map.of("cases",cases,"points_per_case",3,"maximum_error",maximumError,"tolerance",1e-5,
                 "scope","Geometry equivalence only; no native journey or movement acceptance"));
     }
 

@@ -93,6 +93,17 @@ class FerryEvidenceContractTest(unittest.TestCase):
     def test_distinct_paid_return_tickets_require_native_door_movement_and_reload(self):
         self.assertEqual(2, gate.validate(fixture(), "a" * 40, 23)["ferry_journeys"])
 
+    def test_geometry_diagnostics_are_separate_from_actual_journey_receipts(self):
+        value = fixture()
+        geometry = {"cases": 54, "points_per_case": 3, "maximum_error": 0,
+                    "scope": "Geometry equivalence only; no native journey or movement acceptance"}
+        value["journeys"]["air_pose_math"] = geometry
+        with self.assertRaisesRegex(ValueError, "exactly the two actual native journeys"):
+            gate.validate(value, "a" * 40, 23)
+        del value["journeys"]["air_pose_math"]
+        value["native_journey_observations"] = {"air_pose_math": geometry}
+        self.assertEqual(2, gate.validate(value, "a" * 40, 23)["ferry_journeys"])
+
     def test_semantically_false_success_records_are_rejected(self):
         changes = (
             lambda r: r.update(fixture="modern_complete"),

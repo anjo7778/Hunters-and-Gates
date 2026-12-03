@@ -218,3 +218,27 @@ payments, and the existing camp reward selector/drop fallback. Native camp
 planning, combat outcomes, timing, loot and cleanup remain authoritative. The
 guard does not invent ownership for an identical empty replacement on unclaimed
 land or rewrite ambiguous historical monster-ledger entries.
+
+
+## Final candidate fixture corrections
+
+The first `49ba6d9` combined CI cohort retained two failed gates. The coastal
+client completed 180 checks and nine captures, but its independent verifier
+correctly rejected the extra `air_pose_math` journey entry. The unchanged
+54-case geometry comparison now publishes through the existing read-only
+`native_journey_observations` channel. The ferry verifier still requires exactly
+two actual journeys and their reload; a regression rejects geometry entries in
+that journey set.
+
+The native-modern suite executed 588 cases with two aircraft identity failures.
+The new registry-denial fixture was retiring a network while original MTR
+registration operations could still be queued. It now observes the original
+network becoming ready before exercising denial and closing its exact owner.
+It verifies removal from both native depot storage and indexes, the original
+route, and owned sidings immediately and two real ticks later. Cleanup must not
+advance native time or alter the prior network. The fixture has a bounded
+2,000-tick allowance for native registration; production schedules, flight
+physics, passenger predicates and all approved client wait limits are unchanged.
+These corrections require new native and rendered CI receipts; the original
+failed cohort remains a failed cohort, and neither change declares Phase 4
+complete.

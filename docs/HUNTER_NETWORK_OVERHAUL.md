@@ -995,3 +995,29 @@ hashes, native receipt fields and negative verifier cases are added.
 No production economy, transaction rules, release or pack pin changes.
 Actual Minecraft execution is still required; this checkpoint does not
 supply a new positive framebuffer or certify Revision 23's recall fix.
+
+
+## Phone civic presentation — separate final-polish checkpoint
+
+The inspected successful foundation artifact still used vanilla buttons and
+bitmap text on its eight phone applications. This follow-up reuses the
+already licensed scoped Inter typography and the existing CivicTheme native
+button implementation, including exact selected-app highlighting, with
+compact two-row app navigation and a desktop sidebar. The record panel,
+scroll controls and footer are geometrically separated using actual logical
+font height. Tiny viewports provide a safe resize/close fallback. The
+regional map reuses the same font and chrome but still depicts only actual
+saved city sites and direct horizontal guidance, not roads or schedules.
+All original app labels, bound item/owner, read-only projections, quote
+correlation, native market and wallet actions and save/rejoin tests remain.
+No new assets, network protocol, or production service rules are added.
+
+OpenJDK 21 independently compiled PhoneCivicLayout (exact Git blob
+ e1843bcf6bdcc6887ffa78851ee23bf97254c45f): 20,351,604 standalone
+geometry assertions passed at viewport samples every three pixels from
+0–1920 by 0–1080, with font heights 9, 11, 16 and 32. Matching bounded
+JUnit cases are authored. Require all eight actual app captures, desktop
+and automatic GUI scale, the actual schematic site map, scoped font and
+selected-tab proof. This checkpoint is stacked on the consolidated PR
+#145 source; do not move its head, declare native acceptance, or replace
+expanded Phase 7 app implementations based on this foundation-only polish.

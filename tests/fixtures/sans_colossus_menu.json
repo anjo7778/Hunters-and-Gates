@@ -1,0 +1,1264 @@
+{
+  "synthetic_fixture": "Unit-test data only; never actual rendered-client acceptance evidence.",
+  "checks": [
+    "Colossus menu fixture restored"
+  ],
+  "screenshots": {
+    "probe_sans_gaster_colossus_menu_roster": {
+      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
+      "render_frame": 100,
+      "family_screen": {
+        "page": "ROSTER",
+        "gui_width": 320,
+        "gui_height": 180,
+        "widgets": [
+          {
+            "label": "Roster",
+            "x": 14,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Orders",
+            "x": 88,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Attacks",
+            "x": 162,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Recovery",
+            "x": 236,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Selected 1: follow / 85% HP",
+            "x": 14,
+            "y": 80,
+            "width": 292,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Colossus 2: Dormant / 55% HP",
+            "x": 14,
+            "y": 101,
+            "width": 292,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Colossus 3: Locked",
+            "x": 14,
+            "y": 122,
+            "width": 292,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Refresh",
+            "x": 14,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Revert",
+            "x": 112,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Close",
+            "x": 210,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          }
+        ],
+        "capacity": 2,
+        "selected": 0,
+        "active": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "health_bps": 8500,
+            "phase": "follow",
+            "active": true,
+            "orders": true
+          },
+          {
+            "slot": 1,
+            "health_bps": 5500,
+            "phase": "Dormant",
+            "active": false,
+            "orders": false
+          },
+          {
+            "slot": 2,
+            "health_bps": -1,
+            "phase": "Locked",
+            "active": false,
+            "orders": false
+          }
+        ],
+        "baseline": "1:0:1:25:NORMAL:DISABLED",
+        "draft": "1:0:1:25:NORMAL:DISABLED",
+        "packet_sequence": 0,
+        "packet_session": 1
+      },
+      "construct_kind": -2,
+      "source_ability": "sans_gaster_colossus",
+      "viewpoint": "actual production family management screen"
+    },
+    "probe_sans_gaster_colossus_menu_orders": {
+      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
+      "render_frame": 110,
+      "family_screen": {
+        "page": "ORDERS",
+        "gui_width": 320,
+        "gui_height": 180,
+        "widgets": [
+          {
+            "label": "Roster",
+            "x": 14,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Orders",
+            "x": 88,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Attacks",
+            "x": 162,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Recovery",
+            "x": 236,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Follow",
+            "x": 14,
+            "y": 80,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Guard",
+            "x": 112,
+            "y": 80,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Attack aimed",
+            "x": 210,
+            "y": 80,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Hold",
+            "x": 14,
+            "y": 101,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Ride",
+            "x": 112,
+            "y": 101,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Land",
+            "x": 210,
+            "y": 101,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Dismiss Colossus",
+            "x": 14,
+            "y": 122,
+            "width": 292,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Refresh",
+            "x": 14,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Revert",
+            "x": 112,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Close",
+            "x": 210,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          }
+        ],
+        "capacity": 2,
+        "selected": 0,
+        "active": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "health_bps": 8500,
+            "phase": "follow",
+            "active": true,
+            "orders": true
+          },
+          {
+            "slot": 1,
+            "health_bps": 5500,
+            "phase": "Dormant",
+            "active": false,
+            "orders": false
+          },
+          {
+            "slot": 2,
+            "health_bps": -1,
+            "phase": "Locked",
+            "active": false,
+            "orders": false
+          }
+        ],
+        "baseline": "1:0:1:25:NORMAL:DISABLED",
+        "draft": "1:0:1:25:NORMAL:DISABLED",
+        "packet_sequence": 0,
+        "packet_session": 1
+      },
+      "construct_kind": -2,
+      "source_ability": "sans_gaster_colossus",
+      "viewpoint": "actual production family management screen"
+    },
+    "probe_sans_gaster_colossus_menu_attacks": {
+      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
+      "render_frame": 120,
+      "family_screen": {
+        "page": "ATTACKS",
+        "gui_width": 320,
+        "gui_height": 180,
+        "widgets": [
+          {
+            "label": "Roster",
+            "x": 14,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Orders",
+            "x": 88,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Attacks",
+            "x": 162,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Recovery",
+            "x": 236,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Claw",
+            "x": 14,
+            "y": 80,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Bite",
+            "x": 162,
+            "y": 80,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Tail sweep",
+            "x": 14,
+            "y": 101,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Ground slam",
+            "x": 162,
+            "y": 101,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Gaster beam (4% mana)",
+            "x": 14,
+            "y": 122,
+            "width": 292,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Refresh",
+            "x": 14,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Revert",
+            "x": 112,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Close",
+            "x": 210,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          }
+        ],
+        "capacity": 2,
+        "selected": 0,
+        "active": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "health_bps": 8500,
+            "phase": "follow",
+            "active": true,
+            "orders": true
+          },
+          {
+            "slot": 1,
+            "health_bps": 5500,
+            "phase": "Dormant",
+            "active": false,
+            "orders": false
+          },
+          {
+            "slot": 2,
+            "health_bps": -1,
+            "phase": "Locked",
+            "active": false,
+            "orders": false
+          }
+        ],
+        "baseline": "1:0:1:25:NORMAL:DISABLED",
+        "draft": "1:0:1:25:NORMAL:DISABLED",
+        "packet_sequence": 0,
+        "packet_session": 1
+      },
+      "construct_kind": -2,
+      "source_ability": "sans_gaster_colossus",
+      "viewpoint": "actual production family management screen"
+    },
+    "probe_sans_gaster_colossus_menu_recovery": {
+      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
+      "render_frame": 130,
+      "family_screen": {
+        "page": "RECOVERY",
+        "gui_width": 320,
+        "gui_height": 180,
+        "widgets": [
+          {
+            "label": "Roster",
+            "x": 14,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Orders",
+            "x": 88,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Attacks",
+            "x": 162,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Recovery",
+            "x": 236,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Auto repair: OFF",
+            "x": 14,
+            "y": 80,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Auto rebuild: ON",
+            "x": 162,
+            "y": 80,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Repair: NORMAL",
+            "x": 14,
+            "y": 101,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Beam: DISABLED",
+            "x": 162,
+            "y": 101,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Mana reserve: 25%",
+            "x": 14,
+            "y": 122,
+            "width": 192,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Apply",
+            "x": 210,
+            "y": 122,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Refresh",
+            "x": 14,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Revert",
+            "x": 112,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Close",
+            "x": 210,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          }
+        ],
+        "capacity": 2,
+        "selected": 0,
+        "active": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "health_bps": 8500,
+            "phase": "follow",
+            "active": true,
+            "orders": true
+          },
+          {
+            "slot": 1,
+            "health_bps": 5500,
+            "phase": "Dormant",
+            "active": false,
+            "orders": false
+          },
+          {
+            "slot": 2,
+            "health_bps": -1,
+            "phase": "Locked",
+            "active": false,
+            "orders": false
+          }
+        ],
+        "baseline": "1:0:1:25:NORMAL:DISABLED",
+        "draft": "1:0:1:25:NORMAL:DISABLED",
+        "packet_sequence": 0,
+        "packet_session": 1
+      },
+      "construct_kind": -2,
+      "source_ability": "sans_gaster_colossus",
+      "viewpoint": "actual production family management screen"
+    },
+    "probe_sans_gaster_colossus_menu_dormant": {
+      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
+      "render_frame": 140,
+      "family_screen": {
+        "page": "ROSTER",
+        "gui_width": 320,
+        "gui_height": 180,
+        "widgets": [
+          {
+            "label": "Roster",
+            "x": 14,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Orders",
+            "x": 88,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Attacks",
+            "x": 162,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Recovery",
+            "x": 236,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Colossus 1: follow / 85% HP",
+            "x": 14,
+            "y": 80,
+            "width": 292,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Selected 2: Dormant / 55% HP",
+            "x": 14,
+            "y": 101,
+            "width": 292,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Colossus 3: Locked",
+            "x": 14,
+            "y": 122,
+            "width": 292,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Refresh",
+            "x": 14,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Revert",
+            "x": 112,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Close",
+            "x": 210,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          }
+        ],
+        "capacity": 2,
+        "selected": 1,
+        "active": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "health_bps": 8500,
+            "phase": "follow",
+            "active": true,
+            "orders": true
+          },
+          {
+            "slot": 1,
+            "health_bps": 5500,
+            "phase": "Dormant",
+            "active": false,
+            "orders": false
+          },
+          {
+            "slot": 2,
+            "health_bps": -1,
+            "phase": "Locked",
+            "active": false,
+            "orders": false
+          }
+        ],
+        "baseline": "1:0:0:26:NORMAL:DISABLED",
+        "draft": "1:0:0:26:NORMAL:DISABLED",
+        "packet_sequence": 5,
+        "packet_session": 1
+      },
+      "construct_kind": -2,
+      "source_ability": "sans_gaster_colossus",
+      "viewpoint": "actual production family management screen"
+    },
+    "probe_sans_gaster_colossus_menu_reopened": {
+      "screen_class": "com.huntersandgates.families.sans.client.ColossusMenuScreen",
+      "render_frame": 150,
+      "family_screen": {
+        "page": "RECOVERY",
+        "gui_width": 320,
+        "gui_height": 180,
+        "widgets": [
+          {
+            "label": "Roster",
+            "x": 14,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Orders",
+            "x": 88,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Attacks",
+            "x": 162,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Recovery",
+            "x": 236,
+            "y": 57,
+            "width": 70,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Auto repair: OFF",
+            "x": 14,
+            "y": 80,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Auto rebuild: OFF",
+            "x": 162,
+            "y": 80,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Repair: NORMAL",
+            "x": 14,
+            "y": 101,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Beam: DISABLED",
+            "x": 162,
+            "y": 101,
+            "width": 144,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Mana reserve: 26%",
+            "x": 14,
+            "y": 122,
+            "width": 192,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Apply",
+            "x": 210,
+            "y": 122,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Refresh",
+            "x": 14,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          },
+          {
+            "label": "Revert",
+            "x": 112,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": false,
+            "visible": true
+          },
+          {
+            "label": "Close",
+            "x": 210,
+            "y": 153,
+            "width": 94,
+            "height": 18,
+            "active": true,
+            "visible": true
+          }
+        ],
+        "capacity": 2,
+        "selected": 1,
+        "active": 1,
+        "slots": [
+          {
+            "slot": 0,
+            "health_bps": 8500,
+            "phase": "follow",
+            "active": true,
+            "orders": true
+          },
+          {
+            "slot": 1,
+            "health_bps": 5500,
+            "phase": "Dormant",
+            "active": false,
+            "orders": false
+          },
+          {
+            "slot": 2,
+            "health_bps": -1,
+            "phase": "Locked",
+            "active": false,
+            "orders": false
+          }
+        ],
+        "baseline": "1:0:0:26:NORMAL:DISABLED",
+        "draft": "1:0:0:26:NORMAL:DISABLED",
+        "packet_sequence": 0,
+        "acceptance": {
+          "command_open": true,
+          "locked_packet_rejected": true,
+          "dormant_packet_selected": true,
+          "paid_second_source": true,
+          "selected_hold_packet": true,
+          "selected_dismiss_packet": true,
+          "no_redirect": true,
+          "revert_local": true,
+          "apply_packet": true,
+          "saved_reopen": true,
+          "stale_settings_rejected": true,
+          "stale_source_rejected": true,
+          "foreign_token_rejected": true,
+          "replay_rejected": true,
+          "source_uuids": [
+            "11111111-1111-4111-8111-111111111111",
+            "22222222-2222-4222-8222-222222222222"
+          ],
+          "receipt_ids": [
+            "33333333-3333-4333-8333-333333333333",
+            "44444444-4444-4444-8444-444444444444"
+          ],
+          "paid_amounts": [
+            180,
+            180
+          ],
+          "native_max_mana": 1000,
+          "initial_settings": "1:0:1:25:NORMAL:DISABLED",
+          "saved_settings": "1:0:0:26:NORMAL:DISABLED",
+          "responses": [
+            {
+              "case": "apply",
+              "action": "SAVE",
+              "request_sequence": 1,
+              "response_sequence": 1,
+              "request_session": 1,
+              "response_session": 1,
+              "success": true,
+              "message": "Recovery preferences saved.",
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:0:25:NORMAL:DISABLED"
+            },
+            {
+              "case": "stale_settings",
+              "action": "SAVE",
+              "request_sequence": 2,
+              "response_sequence": 2,
+              "request_session": 1,
+              "response_session": 1,
+              "success": false,
+              "message": "Settings changed elsewhere. Review the refreshed values.",
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "stale_source",
+              "action": "HOLD",
+              "request_sequence": 3,
+              "response_sequence": 3,
+              "request_session": 1,
+              "response_session": 1,
+              "success": false,
+              "message": "Selected Colossus changed. Review the refreshed roster.",
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "select_first",
+              "action": "SELECT_1",
+              "request_sequence": 4,
+              "response_sequence": 4,
+              "request_session": 1,
+              "response_session": 1,
+              "success": true,
+              "message": "Selected Colossus 1.",
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "select_dormant",
+              "action": "SELECT_2",
+              "request_sequence": 5,
+              "response_sequence": 5,
+              "request_session": 1,
+              "response_session": 1,
+              "success": true,
+              "message": "Selected Colossus 2.",
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "locked_slot",
+              "action": "SELECT_3",
+              "request_sequence": 6,
+              "response_sequence": 6,
+              "request_session": 1,
+              "response_session": 1,
+              "success": false,
+              "message": "That Colossus slot has not been unlocked.",
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "second_ready",
+              "action": "REFRESH",
+              "request_sequence": 1,
+              "response_sequence": 1,
+              "request_session": 2,
+              "response_session": 2,
+              "success": true,
+              "message": "Refreshed.",
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "selected_hold",
+              "action": "HOLD",
+              "request_sequence": 2,
+              "response_sequence": 2,
+              "request_session": 2,
+              "response_session": 2,
+              "success": true,
+              "message": "Order accepted: hold",
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "foreign_barrier",
+              "action": "REFRESH",
+              "request_sequence": 3,
+              "response_sequence": 3,
+              "request_session": 2,
+              "response_session": 2,
+              "success": true,
+              "message": "Refreshed.",
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "replay",
+              "action": "FOLLOW",
+              "request_sequence": 3,
+              "response_sequence": 3,
+              "request_session": 2,
+              "response_session": 2,
+              "success": false,
+              "message": "Request refused: REPLAY",
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "selected_dismiss",
+              "action": "DISMISS",
+              "request_sequence": 4,
+              "response_sequence": 4,
+              "request_session": 2,
+              "response_session": 2,
+              "success": true,
+              "message": "Order accepted: dismiss",
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            },
+            {
+              "case": "no_redirect",
+              "action": "HOLD",
+              "request_sequence": 5,
+              "response_sequence": 5,
+              "request_session": 2,
+              "response_session": 2,
+              "success": false,
+              "message": "Selected Colossus changed. Review the refreshed roster.",
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED"
+            }
+          ],
+          "command_opens": 3,
+          "foreign_reply_count": 0,
+          "received_states": [
+            {
+              "session": 1,
+              "sequence": 0,
+              "open": true,
+              "success": true,
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:1:25:NORMAL:DISABLED",
+              "message": "Select a Colossus. Recovery settings apply to all."
+            },
+            {
+              "session": 1,
+              "sequence": 1,
+              "open": false,
+              "success": true,
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:0:25:NORMAL:DISABLED",
+              "message": "Recovery preferences saved."
+            },
+            {
+              "session": 1,
+              "sequence": 2,
+              "open": false,
+              "success": false,
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Settings changed elsewhere. Review the refreshed values."
+            },
+            {
+              "session": 1,
+              "sequence": 3,
+              "open": false,
+              "success": false,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Selected Colossus changed. Review the refreshed roster."
+            },
+            {
+              "session": 1,
+              "sequence": 4,
+              "open": false,
+              "success": true,
+              "selected": 0,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Selected Colossus 1."
+            },
+            {
+              "session": 1,
+              "sequence": 5,
+              "open": false,
+              "success": true,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Selected Colossus 2."
+            },
+            {
+              "session": 1,
+              "sequence": 6,
+              "open": false,
+              "success": false,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "That Colossus slot has not been unlocked."
+            },
+            {
+              "session": 2,
+              "sequence": 0,
+              "open": true,
+              "success": true,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Select a Colossus. Recovery settings apply to all."
+            },
+            {
+              "session": 2,
+              "sequence": 1,
+              "open": false,
+              "success": true,
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Refreshed."
+            },
+            {
+              "session": 2,
+              "sequence": 2,
+              "open": false,
+              "success": true,
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Order accepted: hold"
+            },
+            {
+              "session": 2,
+              "sequence": 3,
+              "open": false,
+              "success": true,
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Refreshed."
+            },
+            {
+              "session": 2,
+              "sequence": 3,
+              "open": false,
+              "success": false,
+              "selected": 1,
+              "active": 2,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Request refused: REPLAY"
+            },
+            {
+              "session": 2,
+              "sequence": 4,
+              "open": false,
+              "success": true,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Order accepted: dismiss"
+            },
+            {
+              "session": 2,
+              "sequence": 5,
+              "open": false,
+              "success": false,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Selected Colossus changed. Review the refreshed roster."
+            },
+            {
+              "session": 3,
+              "sequence": 0,
+              "open": true,
+              "success": true,
+              "selected": 1,
+              "active": 1,
+              "encoded": "1:0:0:26:NORMAL:DISABLED",
+              "message": "Select a Colossus. Recovery settings apply to all."
+            }
+          ]
+        },
+        "packet_session": 3
+      },
+      "construct_kind": -2,
+      "source_ability": "sans_gaster_colossus",
+      "viewpoint": "actual production family management screen"
+    }
+  },
+  "rendered_frames": 400
+}

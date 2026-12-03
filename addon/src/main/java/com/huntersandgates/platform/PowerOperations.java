@@ -191,6 +191,22 @@ public final class PowerOperations {
         return target.getType()==EntityType.IRON_GOLEM;
     }
     private static boolean heal(LivingEntity actor,PowerCatalog.Step spec,PowerEngine.StepLease lease){
+        // This player-only heal is a paid percentage of real max health, not a
+        // fixed eight-point legacy heal. Only the canonical committed cast may heal.
+        if("sans_soul_restoration".equals(lease.abilityId())){
+            if(!(actor instanceof ServerPlayer)||!lease.valid(actor)||!actor.isAlive()
+                    ||com.huntersandgates.families.sans.SansTechniqueRules.restoration(actor.getHealth(),actor.getMaxHealth())<=0)return false;
+            return com.huntersandgates.power.NativeCastCommits.afterCommit(actor,lease,receipt->{
+                if(receipt.paymentKind()!=com.huntersandgates.power.NativeCastCommits.PaymentKind.PLAYER_MANA
+                        ||receipt.paidAmount()<=0||!lease.valid(actor)||!actor.isAlive())return;
+                float before=actor.getHealth();
+                float amount=com.huntersandgates.families.sans.SansTechniqueRules.restoration(before,actor.getMaxHealth());
+                if(amount<=0)return;
+                actor.heal(amount);
+                com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,lease.abilityId(),actor.getHealth()-before);
+                show(actor,lease.abilityId(),PowerEffectEntity.BURST,actor.position().add(0,1,0),actor.getEyePosition(),2,25);
+            });
+        }
         boolean changed=false;for(var ally:PowerTargets.allies(actor,spec.number("radius",0))){
             if(!lease.valid(actor))break;
             float before=ally.getHealth();ally.heal((float)Math.min(8,spec.number("heal",4)));changed|=ally.getHealth()>before;

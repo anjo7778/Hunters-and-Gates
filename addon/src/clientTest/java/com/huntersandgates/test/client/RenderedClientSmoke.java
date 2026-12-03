@@ -220,6 +220,10 @@ public final class RenderedClientSmoke {
     private String galleryInput;
     private int galleryInputStart;
     private String captureSource;
+    private net.minecraft.client.gui.screens.Screen familyCaptureScreen;
+    private java.util.function.Supplier<Map<String,Object>> familyScreenDetails;
+    private BooleanSupplier familyScreenReady;
+    private String familyCaptureAbility;
     private final Set<String> galleryCasts=new HashSet<>();
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
     private final Map<String,Set<String>> galleryNativeModels=new LinkedHashMap<>();
@@ -456,6 +460,11 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
+        // This legacy fixture tests a finite pulse. Progressive now correctly
+        // stays lit at the separately seeded Transcendent stage.
+        action("select cast-only Eye for transient fixture",()->mc.getConnection().sendCommand("hunterappearance eye mode cast_only"));
+        serverAwait("cast-only Eye saved for transient fixture",p->AppearanceProfiles.eyeSettings(p).mode()==com.huntersandgates.appearance.SansEyeSettings.Mode.CAST_ONLY);
+        waitFor("cast-only Eye decoded for transient fixture",com.huntersandgates.families.sans.clienttest.SansEyeClientProbe::legacyPulseOnlyReady);
         // Software OpenGL can miss a seven-tick beam while reading a prior
         // screenshot. Slow only the disposable shader fixture's simulation
         // clock; do not change the ability's actual tick durations or cooldowns.
@@ -554,6 +563,8 @@ public final class RenderedClientSmoke {
         screenshot("kinetic_release", -1);
 
         planFamilyGallery();
+        com.huntersandgates.families.sans.clienttest.SansCastClientProbe.planEyeAcceptance(
+                familyProbeHost(PowerCatalog.get().abilities().get(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE)));
         planFormationPerformance();
         prepareFamily(PowerFamily.SANS);
         if (ModList.get().isLoaded("hunter_society")) {
@@ -624,6 +635,8 @@ public final class RenderedClientSmoke {
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
         if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.beforeSave(
+                familyProbeHost(PowerCatalog.get().abilities().get(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE)));
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -677,6 +690,8 @@ public final class RenderedClientSmoke {
         serverAction("appearance palette survives actual reconnect", p -> {
             check(AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")), "Crimson did not survive actual save/reconnect");
         });
+        com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.afterRejoin(
+                familyProbeHost(PowerCatalog.get().abilities().get(com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.SOURCE)));
         serverAction("countries and player residence survive actual reconnect", p -> {
             var snapshot = CountryServer.snapshot(p);
             check(snapshot.healthy() && snapshot.config().equals(createdCountries)
@@ -1080,7 +1095,7 @@ public final class RenderedClientSmoke {
                 if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
                 resetPosition(p);p.removeAllEffects();p.clearFire();p.setTicksFrozen(0);p.setHealth(p.getMaxHealth()*.5f);
                 galleryBaseScale=p.getAttributeValue(Attributes.SCALE);
-                vars(p).Player=skill.tier().equals("authority");vars(p).Level=vars(p).Player?100:PowerEvolution.playerOnly(skill)?50:1;vars(p).prevLevel=vars(p).Level;
+                vars(p).Player=skill.tier().equals("authority");vars(p).Level=PowerEvolution.minimumLevel(skill);vars(p).prevLevel=vars(p).Level;
                 vars(p).PskillPage=1;vars(p).combatmode=true;
                 PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
                 grantFixtureMastery(p,skill.family());
@@ -1095,7 +1110,7 @@ public final class RenderedClientSmoke {
                 // flight; preserve production speed/lifetime and required age.
                 var projectile=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE).findFirst().orElse(null);
                 boolean projectileWindow=projectile!=null&&skill.steps().stream().allMatch(s->s==projectile||s.type()==PowerCatalog.Operator.BARRIER);
-                spawnTarget(p,PowerEvolution.playerOnly(skill)?15:projectileWindow?Math.min(14,projectile.number("range",14)):5);
+                spawnTarget(p,skill.id().equals("sans_gaster_colossus")?15:projectileWindow?Math.min(14,projectile.number("range",14)):5);
                 target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))target(p).setPos(.5,81,12);
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"))){
@@ -1238,6 +1253,23 @@ public final class RenderedClientSmoke {
                     throw new IllegalArgumentException("Family probe captures must be scoped to their own ability");
                 action("family probe capture "+name,()->{beginCapture(name,kind);captureSource=source;captureMinimumAge=minimumAge;captureAfterFrames=worldFrames+1;});
                 waitFor("family probe frame saved "+name,()->screenshots.containsKey(name));
+            }
+            @Override public void awaitCapture(String name){
+                if(!name.equals("family_"+skill.id())&&!name.startsWith("probe_"+skill.id()+"_"))
+                    throw new IllegalArgumentException("Family capture prerequisite must belong to its own ability");
+                waitFor("family prerequisite frame saved "+name,()->screenshots.containsKey(name));
+            }
+            @Override public void captureScreen(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
+                if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_"))
+                    throw new IllegalArgumentException("Family screen capture must belong to its own ability");
+                waitFor("prior capture finished before "+name,()->captureName==null);
+                action("family screen capture "+name,()->{
+                    check(mc.screen!=null,"Family screen is absent: "+name);beginCapture(name,-2);
+                    familyCaptureScreen=mc.screen;familyScreenDetails=java.util.Objects.requireNonNull(details);
+                    familyScreenReady=java.util.Objects.requireNonNull(ready);
+                    familyCaptureAbility=source;
+                });
+                waitFor("family screen frame saved "+name,()->screenshots.containsKey(name));
             }
             @Override public void observeFrames(Consumer<RenderLevelStageEvent> observer){action("install family frame observation",()->familyFrameObservers.add(observer));}
             @Override public void armFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
@@ -1922,6 +1954,7 @@ public final class RenderedClientSmoke {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
         } else mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
+        familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;
         captureName = name;
         captureKind = kind;
         captureMinimumAge = isNpcBeamCapture(name) ? 0
@@ -2446,7 +2479,8 @@ public final class RenderedClientSmoke {
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
-        if(guiCapture ? !(mc.screen instanceof PowerSettingsScreen||mc.screen instanceof CountryScreen||mc.screen instanceof SocietyScreen||isNativeHubScreen()) : appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
+        if(familyScreenReady!=null&&!familyScreenReady.getAsBoolean())return;
+        if(guiCapture ? !(familyScreenDetails!=null&&mc.screen==familyCaptureScreen||mc.screen instanceof PowerSettingsScreen||mc.screen instanceof CountryScreen||mc.screen instanceof SocietyScreen||isNativeHubScreen()) : appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
                 (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
@@ -2753,6 +2787,7 @@ public final class RenderedClientSmoke {
                 capture.put("sampled_colors", colors.size());
                 if (mc.player != null) capture.put("client_actor_scale", mc.player.getAttributeValue(Attributes.SCALE));
                 capture.put("world_frame", worldFrames);
+                capture.put("render_frame", renderedFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
                 capture.put("client_actor_scale",mc.player==null?1:mc.player.getAttributeValue(Attributes.SCALE));
@@ -2801,7 +2836,14 @@ public final class RenderedClientSmoke {
                     capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
                 }
                 if (guiCapture) {
-                    if (mc.screen instanceof PowerSettingsScreen screen) {
+                    if(familyScreenDetails!=null){
+                        check(mc.screen==familyCaptureScreen,"Family screen changed during its framebuffer capture");
+                        var details=familyScreenDetails.get();check(details!=null&&details.size()<=16,"Unbounded family screen evidence");
+                        capture.put("screen_class",mc.screen.getClass().getName());
+                        capture.put("source_ability",familyCaptureAbility);
+                        capture.put("family_screen",Map.copyOf(details));
+                        capture.put("viewpoint","actual production family management screen");
+                    } else if (mc.screen instanceof PowerSettingsScreen screen) {
                         capture.put("screen", "huntersgates_settings");
                         capture.put("page", screen.page().name());
                         capture.put("creation", screen.isCreationDraft());
@@ -2831,6 +2873,7 @@ public final class RenderedClientSmoke {
                 screenshots.put(name, Map.copyOf(capture));
             }
             captureName = null;
+            familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;
             restoreLootCamera();
         } catch (Throwable error) { fail(error); }
     }
@@ -2901,6 +2944,7 @@ public final class RenderedClientSmoke {
             evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
             evidence.put("fixture", "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect; the final native window fixture also restores its test-only System flag");
             evidence.put("human_visual_acceptance", "not_claimed");
+            evidence.put("rendered_frames",renderedFrames);
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
             evidence.put("family_probe_checks",familyProbeChecks);

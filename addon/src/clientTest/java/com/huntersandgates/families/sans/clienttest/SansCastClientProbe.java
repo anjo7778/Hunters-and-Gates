@@ -14,10 +14,13 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     private static final Set<String> SKILLS=Set.of("sans_twin_blasters","sans_bone_spikes","sans_blue_soul","sans_soul_slam");
     private static final class Sample {volatile boolean wasVanilla,captured;long previous;SansCastClient.Draw draw;}
     private final Map<String,Sample> samples=new HashMap<>();
+    private final ColossusMenuClientProbe menu=new ColossusMenuClientProbe();
+    /** Run after all ordinary gallery firing captures, before later performance fixtures. */
+    public static void planEyeAcceptance(Host host){SansEyeClientProbe.plan(host);}
     public String familyId(){return "sans";}
     public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id());}
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
-        if(ColossusSkillRules.ID.equals(ability.id()))return;
+        if(ColossusSkillRules.ID.equals(ability.id())){menu.beforeCast(host);return;}
         var sample=new Sample();samples.put(ability.id(),sample);boolean nativeRig=!ability.id().equals("sans_blue_soul");
         host.serverAction("prepare native caster render mode "+ability.id(),player->{
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);sample.wasVanilla=patch.isVanillaMode();
@@ -48,6 +51,7 @@ public final class SansCastClientProbe implements FamilyClientProbe {
             host.action("assert production Colossus renderer",()->host.check(
                     com.huntersandgates.client.FamilyRenderAudit.snapshot().getOrDefault(ability.id(),Set.of()).contains("sans:colossus_body"),
                     "Actual original skeletal dragon was drawn by its production renderer"));
+            menu.plan(host);
             return;
         }
         var sample=samples.get(ability.id());

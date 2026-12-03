@@ -52,11 +52,17 @@ final class ManagedFamilyFixture implements AutoCloseable {
         try{profile.getClass().getField("combatFatigue").setInt(profile,0);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
     }
     void allowNativeDecisions(){nativeTag("TAG_LAST_DECISION",hunter.level().getGameTime()-20);}
-    boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability){
+    boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability){return prepareForAbility(ability,target);}
+    boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability,LivingEntity trialTarget){
         if(ability.steps().stream().noneMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.TELEPORT
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.PORTAL
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike")
                 ||com.huntersandgates.platform.extensions.FamilyModules.nativeMovement(ability.family(),s)))return true;
+        // Ordinary AI may clear its target between scheduled preparation attempts.
+        // Trial owns a different target from this fixture's original target; restore
+        // only that still-valid controlled opponent, then let native tactics decide.
+        if(!SocietyPowerAccess.validTarget(hunter,trialTarget))return false;
+        if(hunter.getTarget()!=trialTarget)hunter.setTarget(trialTarget);
         try{
             boolean impact=ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH)
                     &&ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.AREA_ATTACK);

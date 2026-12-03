@@ -1098,3 +1098,45 @@ with OpenJDK 21; the standalone selection and typed-contract harness passed
 foreign/duplicate/stale records, actual offered actions, all contract kinds
 and states, and negative/null terms. This is real local model compilation
 against a prior addon, not full native source compilation or GUI execution.
+
+
+## Personal academy practical qualification and certificates
+
+Player academy courses are now an actual authenticated workflow rather than a
+placeholder. The three sequential qualifications use 1, 3 and 5 *new*
+Association-recorded, disclosed native gate clears respectively. A living,
+awakened, actively licensed player must be in their registered Overworld
+region with a currently available published instructor to enroll or take an
+exam. Concealed/unrecorded clears do not count. The server captures the actual
+counter at enrollment; no retrospective credit, client-submitted count, rank,
+XP, power, gold or tuition is invented. Examination certifies the practical
+record, not a simulated fighting technique or a new native power unlock.
+Withdrawal preserves earned certificates and a future course begins at a
+fresh baseline. Explicit optimistic per-player course identity rejects stale
+requests and duplicate enrollment or examination. This is a no-tuition
+practical course design; instructor-led ability training remains distinct.
+
+Player qualifications live inside the existing native LifeState save (schema
+2 with strict schema-1 migration). Each personal record has a bounded serial,
+up to three sequential certificates and at most one enrollment. A full
+registry preserves existing records; malformed/future records are rejected
+by the existing outer quarantine. Academy region references, counter/day
+chronology, duplicate IDs and capacity are validated. The bounded wire
+protocol advances to 12. A dedicated Your courses section provides a native
+progress dashboard, exact action confirmation and personal certificate
+history, alongside the existing NPC mentorship workflow. No new service
+ledger, native rank or economy rules are introduced.
+
+The exact PlayerAcademyProgress Git blob b8b47379c57094c0b41852837d159f350f3e9ed2
+was compiled independently with OpenJDK 21. A standalone harness passed
+4,072,326 assertions over all 64 region identifiers, 101 baseline counts,
+five starting days, all three courses, premature/foreign/rollback/replayed
+exams, withdrawal, exact fresh baselines and long-counter boundaries. This
+is not full native compilation or codec execution. JUnit and actual native
+GameTest source exercise the pinned RankerCareerManager clear recorder,
+all three actual portal examinations, replay denial, native wallet/rank/clear
+conservation and native SavedData save/load. Rendered source requires the
+actual fresh personal course and certificate pages without manufacturing
+an award. Positive exam rendering is not claimed by this empty-state client
+proof; exact hosted native, rendered and integrated verification is required.
+The original service checkpoint and its pending CI are not changed.

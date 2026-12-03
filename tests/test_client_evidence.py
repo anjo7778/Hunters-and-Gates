@@ -228,6 +228,10 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update({"screen": "huntersgates_incident_live_operations",
                 "construct_kind": -2, "details": details, "confirming_dispatch": confirming,
                 "confirming_recall": name == "society_command_recall_review",
+                "hunter_picker": name == "society_command_hunter_picker",
+                "picker_candidates": 2 if name == "society_command_hunter_picker" else 0,
+                "picker_selected": name == "society_command_hunter_picker",
+                "picker_request_available": name == "society_command_hunter_picker",
                 "terrain_samples": 50, "physical_responders": 2 if settled else 0, "on_map_responders": 2 if settled else 0,
                 "sampled_tick": 100 + index, "dispatch_status": "WITHDRAWN" if withdrawn else "DISPATCHED" if settled else "READY",
                 "assigned_hunters": 2 if settled else 0, "withdrawn_hunters": 2 if withdrawn else 0})
@@ -368,6 +372,11 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         for name, field, bad in (
                 ("society_command_live_terrain", "terrain_samples", 0),
+                ("society_command_hunter_picker", "hunter_picker", False),
+                ("society_command_hunter_picker", "picker_candidates", 13),
+                ("society_command_hunter_picker", "picker_candidates", 0),
+                ("society_command_hunter_picker", "picker_selected", False),
+                ("society_command_live_terrain", "picker_request_available", True),
                 ("society_command_dispatch_review", "confirming_dispatch", False),
                 ("society_command_dispatch_receipt", "assigned_hunters", 3),
                 ("society_command_dispatch_receipt", "on_map_responders", 0),

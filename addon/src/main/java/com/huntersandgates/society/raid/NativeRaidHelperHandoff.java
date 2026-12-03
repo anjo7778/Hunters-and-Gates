@@ -108,8 +108,19 @@ public final class NativeRaidHelperHandoff {
             if(p==null||body.level()!=viewer.level()||body.isNoAi()||body.distanceToSqr(viewer)>256
                     ||!access.includes(body,false)||p.combatFatigue<0||p.combatFatigue>100
                     ||!body.getPersistentData().contains("hs_raid_slot",Tag.TAG_INT))return List.of();
-            int slot=body.getPersistentData().getInt("hs_raid_slot");
-            if(slot<0||helpers.putIfAbsent(slot,new LivingHelper(body,slot,p.combatFatigue))!=null)return List.of();
+            var runtime=body.getPersistentData();
+            // The initialized loaded native AI owns current fatigue. A saved profile
+            // can lag behind it while a physical helper is still in combat.
+            if(runtime.contains(HunterCombatAIManager.TAG_AI_INITIALIZED)
+                    &&!runtime.contains(HunterCombatAIManager.TAG_AI_INITIALIZED,Tag.TAG_BYTE))return List.of();
+            int fatigue=p.combatFatigue;
+            if(runtime.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)){
+                if(!runtime.contains(HunterCombatAIManager.TAG_FATIGUE,Tag.TAG_INT))return List.of();
+                fatigue=runtime.getInt(HunterCombatAIManager.TAG_FATIGUE);
+                if(fatigue<0||fatigue>100)return List.of();
+            }
+            int slot=runtime.getInt("hs_raid_slot");
+            if(slot<0||helpers.putIfAbsent(slot,new LivingHelper(body,slot,fatigue))!=null)return List.of();
         }
         return List.copyOf(helpers.values());
     }

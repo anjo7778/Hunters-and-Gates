@@ -26,7 +26,7 @@ final class NpcWorkshopSupply {
         var key=ResourceLocation.parse(id);
         return BuiltInRegistries.ITEM.containsKey(key)?new ItemStack(BuiltInRegistries.ITEM.get(key)):ItemStack.EMPTY;
     }
-    private static boolean qualified(SocietyHunterProfile worker,NativeStationWorkPlan.Stage stage){
+    static boolean qualified(SocietyHunterProfile worker,NativeStationWorkPlan.Stage stage){
         var result=registered(stage.output());
         var reviewed=EquipmentMarketValue.profile(result).orElse(null);
         return reviewed!=null&&!reviewed.unique()&&!reviewed.grade().discoveryOnly()

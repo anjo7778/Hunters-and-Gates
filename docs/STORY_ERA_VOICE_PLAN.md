@@ -25,8 +25,9 @@ invented past raid victories. Unsupported save versions remain untouched.
 The voice presentation supports optional resource-pack recordings, complete
 text fallback, private playback, bounded queues, cancellation and persistent
 client audio preferences. It supplies stable NPC voice-assignment and cache-key
-contracts. It does not yet connect those contracts to every NPC or synthesize
-dynamic speech. No new spoken recordings or voice models are bundled.
+contracts. The assignment ledger is not yet connected to native NPC save data;
+current journal dialogue uses explicit voice-role profiles. Dynamic speech is
+not implemented. No new spoken recordings or voice models are bundled.
 
 The seven-arc catalogue and four starting-era introductions are authored in
 `CampaignCatalog`. The later five arcs are specifications awaiting their real
@@ -156,6 +157,11 @@ line identifiers from `CampaignCatalog`. Resource packs define matching
 `sounds.json` entries and corresponding OGG files; an absent entry falls back
 to the displayed text. Plain catalogue voice roles map to namespaced profiles,
 including `huntersgates:narrator` and `huntersgates:system`.
+
+Optional recordings currently share the line's text-derived playback window,
+normally 6–40 seconds. Clips longer than that window can be cut short. The
+production voice pass must check each recording against that timing; explicit
+recording-duration metadata is not read by this implementation.
 
 The first cast covers the journal narrator, System, expedition leader,
 Association speaker and Architect role. Distinct profile IDs are not a claim

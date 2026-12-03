@@ -16,7 +16,7 @@ Those installed resources and native cinematic owners remain in their own mod. T
 
 ## Integration API
 
-Call StoryVoiceClient.register() once from client setup. Do not load that class on a dedicated server.
+StoryClient calls StoryVoiceClient.register() during client login. Registration is idempotent, and logout clears playback without adding duplicate listeners on the next connection. This class must remain client-only and must not be loaded on a dedicated server.
 
 Explicit journal playback calls:
 
@@ -26,6 +26,8 @@ Explicit journal playback calls:
         "huntersgates:expedition_lead", optionalSoundId);
 
 Use an empty optionalSoundId for an unrecorded line. A new explicit replay or next-line selection should increase playbackRevision for that scene. A duplicate scene/line/revision is intentionally suppressed. Refreshing the journal or receiving a status update must not trigger playback.
+
+Optional recordings currently share the line's text-derived playback window, clamped to 120–800 client ticks (normally 6–40 seconds). The adapter stops its audio instance when that window ends, so longer clips can be cut short. Production voice acceptance must check each recording against that timing; this implementation does not read explicit recording-duration metadata.
 
 Call cancelScene(sceneId) when the story screen closes or a scene is skipped. clear() cancels all of this adapter's speech. Disconnects, world changes, and a changed local player identity also clear playback. Only this adapter's own SoundInstance is stopped; native music, other dialogue, and sound effects remain under their existing owners.
 
@@ -55,7 +57,7 @@ VoiceCatalog describes identities and provider/model/version references. The fiv
 
 These are routing identities; they are not five newly generated recordings. Resource existence is checked separately. The journal projects stable sound IDs of the form huntersgates:story.SCENE.LINE, so a matching resource pack can supply recordings without changing server code. The narrator/system labels in the authored catalog are mapped to namespaced profile IDs during projection.
 
-VoiceAssignments assigns a profile from a sorted candidate set using the world seed and NPC UUID, then retains the chosen ID. Its immutable snapshot/restore contract is ready for the owning NPC save domain to persist. Adding a profile, changing a name, changing candidate order, or removing an old profile must not reroll an existing assignment. Unknown restored IDs remain intact and resolve to subtitles if unavailable. This change does not yet wire that ledger into every native civilian/hunter entity.
+VoiceAssignments assigns a profile from a sorted candidate set using the world seed and NPC UUID, then retains the chosen ID. Its immutable snapshot/restore contract is ready for the owning NPC save domain to persist. Adding a profile, changing a name, changing candidate order, or removing an old profile must not reroll an existing assignment. Unknown restored IDs remain intact and resolve to subtitles if unavailable. The assignment ledger is not yet connected to native NPC save data; current journal dialogue uses explicit voice-role profiles.
 
 VoiceCacheKey includes provider, model, version, profile identity and locale, requested locale, and normalized spoken text in length-prefixed SHA-256 input. Unicode normalization and equivalent language-tag spellings are canonicalized; punctuation and meaningful whitespace remain significant. This is a content key contract, not an implemented runtime TTS cache. A future cache must also bound storage, commit completed files atomically, cancel expired requests, and version any speaking parameters or pronunciation dictionaries.
 

@@ -19,8 +19,9 @@ Gson 2.10.1 and JUnit 5.11.4. All **17 pure campaign tests passed**, with zero
 skips or failures. The [source-bound receipt](evidence/story-campaign/pure-rules.json)
 records Git blob/SHA-256 identities and both process exit codes.
 This is component verification, not native or rendered gameplay acceptance.
-The combined branch still requires compilation and real native/rendered
-acceptance for the integration that consumes it.
+The [consolidated verification receipt](evidence/story-era-voice/verification.json)
+records successful compilation of the combined branch and 47 targeted tests.
+It also tracks the remaining native and rendered acceptance separately.
 
 ## One world history, four starting contexts
 

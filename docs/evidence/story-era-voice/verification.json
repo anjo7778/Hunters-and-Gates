@@ -83,8 +83,41 @@
     ]
   },
   "native_game_tests": {
-    "status": "running",
-    "fixture_scope": "Explicit prepared native players, journal attachments and native offer/return state; not an earned temple playthrough."
+    "status": "focused_passed_full_regression_incomplete",
+    "full_pack_process_exit_code": 137,
+    "full_pack_elapsed": "4m 27s",
+    "completed_native_report": false,
+    "scope": "Full normal native suite started but process was killed before completion; this is not a native acceptance pass.",
+    "focused_story_check": {
+      "status": "passed",
+      "exit_code": 0,
+      "test_count": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "full_pack_runtime": true,
+      "actual_game_jvm_max_heap": "1G",
+      "gradle_daemon_max_heap": "512m",
+      "elapsed": "28s",
+      "report": "focused-native.xml",
+      "report_sha256": "2c06b954dd7643b03ead4690a020c5516521d9ca62f44c3771dc0a5fe49a3e10",
+      "selector_property": "huntersgates.gameTestFilter",
+      "selector": "existingsystemandacceptedordeclinedtempleremaindistinct,gatediscoveryrequiresitsrealaudienceinstanceandlocalpresence,newnativeevidencedoesnotreportanunavailablechoiceasaccepted,observerpreservesnativeprogressionandsavedreceipts,returntrialabsencedoesnotinventeligibilityorera,returntrialentryneedsadmittedoccupantinsidetherecordedhall,staleandunstartedchoicescannotcreateastoryreceipt,startingjournalpreservespowerandnativeprogressionandserializes,unreadablejournalisretainedandcannotbereinitialized",
+      "selection_owner": "Existing development-only JudgmentGameTestSelectionMixin; no production or normal CI registration changes.",
+      "configuration": "External Gradle init kept all baseline test classes/resources, selected the nine Story methods, copied hash-validated pinned full-pack configuration to a disposable world, and bounded the actual game JVM heap.",
+      "test_names": [
+        "existingsystemandacceptedordeclinedtempleremaindistinct",
+        "gatediscoveryrequiresitsrealaudienceinstanceandlocalpresence",
+        "newnativeevidencedoesnotreportanunavailablechoiceasaccepted",
+        "observerpreservesnativeprogressionandsavedreceipts",
+        "returntrialabsencedoesnotinventeligibilityorera",
+        "returntrialentryneedsadmittedoccupantinsidetherecordedhall",
+        "staleandunstartedchoicescannotcreateastoryreceipt",
+        "startingjournalpreservespowerandnativeprogressionandserializes",
+        "unreadablejournalisretainedandcannotbereinitialized"
+      ],
+      "scope": "Native fixtures verify observation, state boundaries and persistence; this is not an earned encounter or rendered client playthrough."
+    }
   },
   "rendered_story_ui_and_audible_playback": {
     "status": "pending"

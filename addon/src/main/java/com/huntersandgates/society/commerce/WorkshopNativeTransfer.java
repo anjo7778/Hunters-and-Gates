@@ -289,5 +289,36 @@ final class WorkshopNativeTransfer {
             SocietyServices.changed(server);return false;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
     }
+    /** Visual evidence only: actual occupied native inputs, exact finished
+     * output, or completed extraction receipt. Elapsed time merely limits
+     * repeated motion if a native machine stalls. */
+    static WorkshopMotionPlan.Action presentation(ServerLevel level,WorkshopReservations.Job job){
+        if(level==null||job==null||!level.getServer().isSameThread())return null;
+        var services=SocietyServices.state(level.getServer());
+        if(services==null)return null;
+        var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
+        if(transfer==null||!WorkshopReservations.currentOriginals(state,job))return null;
+        if(transfer.phase()==WorkshopTransfers.Phase.LOADED){
+            var observation=observe(level,job);
+            if(observation==Observation.READY)return WorkshopMotionPlan.Action.INSPECT;
+            if(observation==Observation.PROCESSING
+                    &&WorkshopMotionPlan.processingWindow(transfer.started(),transfer.duration(),level.getGameTime()))
+                return "SHAPING".equals(transfer.mode())?WorkshopMotionPlan.Action.SHAPE:WorkshopMotionPlan.Action.ASSEMBLE;
+            return null;
+        }
+        if(transfer.phase()!=WorkshopTransfers.Phase.CAPTURED)return null;
+        var receipt=state.workshopCaptures.get(job.id());
+        if(receipt==null||!receipt.equals(WorkshopMachineCustody.captured(level,job))
+                ||level.getGameTime()<receipt.collectedAt()
+                ||level.getGameTime()-receipt.collectedAt()>100
+                ||!NativeWorkshopIsolation.isolated(level,job.station(),job.pylon(),0))return null;
+        try{
+            var station=WorkshopMachineCustody.anvil(level,job);var pylon=WorkshopMachineCustody.pylon(level,job);
+            var handler=inventory(station);
+            return layout(station,handler,transfer)&&empty(handler)
+                &&transfer.initialMana()-integer(pylon,"storedMana")==transfer.manaCost()
+                ?WorkshopMotionPlan.Action.COLLECT:null;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
+    }
     private WorkshopNativeTransfer(){}
 }

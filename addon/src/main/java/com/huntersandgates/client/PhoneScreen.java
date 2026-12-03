@@ -31,6 +31,7 @@ public final class PhoneScreen extends Screen {
     private PhonePreferences.View preferences;
     private PhoneMarket.View market;
     private PhoneMarket.Category marketCategory=PhoneMarket.Category.ALL;
+    private PhoneMarket.RarityFilter marketRarity=PhoneMarket.RarityFilter.ANY;
     private String marketQuery="";
     private List<Integer> marketMatches=List.of();
     private PhoneEstate.View estate;
@@ -103,7 +104,7 @@ public final class PhoneScreen extends Screen {
         }).bounds(left+frameWidth-112,top+frameHeight-51,104,20).build());
         marketBrowse=addRenderableWidget(Button.builder(Component.literal("Search / filter"),ignored->{
             if(!busy()&&tab==Tab.MARKET)
-                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketQuery));
+                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketRarity,marketQuery));
         }).bounds(left+8,top+frameHeight-51,bankW,20).build());
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left+12+bankW,top+frameHeight-51,bankW,20).build());
@@ -251,9 +252,9 @@ public final class PhoneScreen extends Screen {
         marketPending=true;update();
         PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(token,originalIndex,action,amount,days));
     }
-    void marketFilter(PhoneMarket.Category category,String query){
+    void marketFilter(PhoneMarket.Category category,PhoneMarket.RarityFilter rarity,String query){
         if(busy()||tab!=Tab.MARKET)return;
-        marketCategory=category;marketQuery=query;page=scroll=0;update();
+        marketCategory=category;marketRarity=rarity;marketQuery=query;page=scroll=0;update();
     }
     void receiveMarket(PhoneNetwork.MarketReply reply) {
         if (!marketPending || market.token() == null || !market.token().equals(reply.token())) return;
@@ -296,7 +297,7 @@ public final class PhoneScreen extends Screen {
     }
     private void update() {
         if(up==null)return;
-        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketQuery);
+        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketRarity,marketQuery);
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
@@ -424,11 +425,17 @@ public final class PhoneScreen extends Screen {
             case MARKET -> {
                 var r = market.rows().get(marketMatches.get(page));
                 add(content,marketCategory.label()+" · "+(page+1)+" / "+count()+" matches",0xffa8bdd5);
+                if(marketRarity!=PhoneMarket.RarityFilter.ANY)add(content,"Native rarity filter: "+marketRarity.label(),0xffa8bdd5);
                 if(!marketQuery.isBlank())add(content,"Search: "+marketQuery,0xffa8bdd5);
                 add(content, r.title() + " ×" + r.quantity(), 0xffe5f1ff);
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if (r.maxDamage() > 0) add(content, "Durability " + (r.maxDamage() - r.damage()) + "/" + r.maxDamage(), 0xffa8bdd5);
+                if(r.shop()==null){
+                    add(content,"Native item rarity: "+r.preview().rarity().label(),0xffd2deed);
+                    for(var e:r.preview().enchantments())add(content,(e.stored()?"Stored: ":"Enchantment: ")+e.id()+" "+e.level(),0xff91dbb8);
+                    if(r.preview().partial())add(content,"Additional enchantments omitted from this bounded preview.",0xffa8bdd5);
+                }
                 if(r.action()==PhoneMarket.Action.BUY_SHOP){
                     add(content,r.shop().address(),0xffa8bdd5);
                     add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);

@@ -150,7 +150,7 @@ public final class PhoneNetwork {
                     PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
         Open withPreferences(PhonePreferences.View preferences){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v16"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v17"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -300,7 +300,15 @@ public final class PhoneNetwork {
             long reserve=b.readVarLong(),bid=b.readVarLong(),next=b.readVarLong(),debit=b.readVarLong(),ends=cycle(b);
             boolean owned=b.readBoolean(),leading=b.readBoolean();var action=marketAction(b);
             var shop=b.readBoolean()?new PhoneMarket.Shop(b.readUtf(PhoneMarket.MAX_TITLE),b.readVarLong(),b.readVarInt()):null;
-            rows.add(new PhoneMarket.Row(title,item,quantity,damage,maxDamage,status,reserve,bid,next,debit,ends,owned,leading,action,shop));
+            int rarity=b.readUnsignedByte();
+            if(rarity>=PhoneMarket.NativeRarity.values().length)throw new DecoderException("Invalid native item rarity");
+            boolean partial=b.readBoolean();
+            int enchantCount=count(b,PhoneMarket.MAX_ENCHANTMENTS,true);
+            var enchantments=new ArrayList<PhoneMarket.EnchantmentLine>(enchantCount);
+            for(int e=0;e<enchantCount;e++)enchantments.add(new PhoneMarket.EnchantmentLine(
+                    b.readUtf(PhoneMarket.MAX_ENCHANTMENT_ID),b.readVarInt(),b.readBoolean()));
+            var preview=new PhoneMarket.Preview(PhoneMarket.NativeRarity.values()[rarity],enchantments,partial);
+            rows.add(new PhoneMarket.Row(title,item,quantity,damage,maxDamage,status,reserve,bid,next,debit,ends,owned,leading,action,shop,preview));
         }
         UUID token = b.readBoolean() ? b.readUUID() : null;
         return new PhoneMarket.View(available, total, rows, token, b.readUtf(PhoneMarket.MAX_MESSAGE));
@@ -314,6 +322,11 @@ public final class PhoneNetwork {
             b.writeVarLong(r.endsCycle()); b.writeBoolean(r.owned()); b.writeBoolean(r.leading()); b.writeByte(r.action().ordinal());
             b.writeBoolean(r.shop()!=null);
             if(r.shop()!=null){b.writeUtf(r.shop().address(),PhoneMarket.MAX_TITLE);b.writeVarLong(r.shop().unitPrice());b.writeVarInt(r.shop().maximum());}
+            b.writeByte(r.preview().rarity().ordinal());b.writeBoolean(r.preview().partial());
+            b.writeVarInt(r.preview().enchantments().size());
+            for(var e:r.preview().enchantments()){
+                b.writeUtf(e.id(),PhoneMarket.MAX_ENCHANTMENT_ID);b.writeVarInt(e.level());b.writeBoolean(e.stored());
+            }
         }
         b.writeBoolean(view.token() != null); if (view.token() != null) b.writeUUID(view.token());
         b.writeUtf(view.message(), PhoneMarket.MAX_MESSAGE);
@@ -336,7 +349,7 @@ public final class PhoneNetwork {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
     public record MarketReply(UUID token, PhoneMarket.View market, PhoneBank.View bank) implements CustomPacketPayload {
-        public static final Type<MarketReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_reply_v3"));
+        public static final Type<MarketReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_reply_v4"));
         public static final StreamCodec<RegistryFriendlyByteBuf, MarketReply> CODEC = new StreamCodec<>() {
             public MarketReply decode(RegistryFriendlyByteBuf b) { return new MarketReply(b.readUUID(), readMarket(b), readBank(b)); }
             public void encode(RegistryFriendlyByteBuf b, MarketReply p) {

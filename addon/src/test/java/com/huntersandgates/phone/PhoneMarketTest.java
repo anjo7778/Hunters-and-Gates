@@ -96,6 +96,21 @@ final class PhoneMarketTest {
         assertEquals(PhoneMarket.Action.BUY_FIXED_PRICE,view.rows().get(PhoneMarket.matchingRows(view,PhoneMarket.Category.FIXED_PRICE,"diamond").getFirst()).action());
         assertEquals(PhoneMarket.Category.ALL,PhoneMarket.Category.OWNED.next());
     }
+    @Test void serverProjectedRarityAndEnchantmentsFilterOriginalRows(){
+        var preview=new PhoneMarket.Preview(PhoneMarket.NativeRarity.RARE,
+                List.of(new PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)),false);
+        var rare=new PhoneMarket.Row("Original blade","minecraft:diamond_sword",1,7,1561,"FIXED_PRICE",150,0,0,0,7,
+                false,false,PhoneMarket.Action.BUY_FIXED_PRICE,null,preview);
+        var view=new PhoneMarket.View(true,2,List.of(bid(100,105,105),rare),UUID.randomUUID(),"");
+        assertEquals(List.of(1),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.RARE,"sharpness"));
+        assertEquals(List.of(0),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.UNKNOWN,""));
+        assertTrue(PhoneMarket.matchingRows(view,PhoneMarket.Category.AUCTIONS,PhoneMarket.RarityFilter.RARE,"").isEmpty());
+        assertEquals(preview,view.expired("Reopen").rows().get(1).preview());
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.EnchantmentLine("bad id",3,false));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.EnchantmentLine("minecraft:sharpness",256,false));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Preview(PhoneMarket.NativeRarity.UNKNOWN,preview.enchantments(),false));
+        assertEquals(PhoneMarket.RarityFilter.ANY,PhoneMarket.RarityFilter.UNKNOWN.next());
+    }
     @Test void rejectOwnedBidAndForeignClaim() {
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,
                 "AUCTION",100,0,100,100,9,true,false,PhoneMarket.Action.BID_MINIMUM));

@@ -1,9 +1,11 @@
 package com.huntersandgates.client.settings;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.society.network.SocietyNetwork;
 import com.huntersandgates.society.network.SocietyView.Page;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.api.distmarker.Dist;
@@ -21,6 +23,10 @@ public final class SocietyClient {
         bindReplies();
         Minecraft.getInstance().setScreen(new SocietyScreen(parent,page));
     }
+    public static void openAtFacility(Screen parent,String facility,String title,Page page,List<Page> pages) {
+        bindReplies();
+        Minecraft.getInstance().setScreen(new SocietyScreen(parent,page,facility,title,pages));
+    }
     private static void bindReplies() {
         SocietyNetwork.setClientReceiver(reply -> {
             var current = Minecraft.getInstance().screen;
@@ -37,7 +43,9 @@ public final class SocietyClient {
     static void request(SocietyScreen screen, String verb, String target, String value) {
         long id = REQUESTS.incrementAndGet();
         screen.waiting(id);
-        PacketDistributor.sendToServer(new SocietyNetwork.Request(id, screen.revision(), screen.page(), screen.offset(), verb, target, value));
+        var action=new SocietyNetwork.Request(id, screen.revision(), screen.page(), screen.offset(), verb, target, value);
+        if(screen.facility().isEmpty())PacketDistributor.sendToServer(action);
+        else PacketDistributor.sendToServer(new CityTerminalNetwork.InstitutionRequest(screen.facility(),action));
     }
     @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) { SocietyNetwork.setClientReceiver(null); }
 }

@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source_commit": "606122ad74fd23ac8cbfa87b12eb8e461e952801",
+  "source_tree": "d4abe6943feba684de244bc13609fa51b0e908a3",
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "1c60650812973963d82e968c6f75705a721a93bae84946cff5c9a08805c6e99f",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java": "5bc28350243b8fae3661896a65256eb7c15d61f0701c50ee7bcf7c27e83e47b0",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "35894c532346b6e45c70f0362eb0043fae9950a0d91d555717b166225a60b458",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": "51d8c4dc40731ffe51cb68126f66555947a4928fb57b5516bc4abeabe6eae33a"
+  },
+  "status": "focused_native_passed_final_acceptance_pending",
+  "executions": [
+    {
+      "id": "original-corner-negative",
+      "scope": "Original zero-offset corner sampler with corrected c910daf sweep; native opposite long corner deadlock at580ticks.",
+      "tests": 1,
+      "failures": 1,
+      "cases": [
+        {
+          "name": "opposingnativetaxistraversethesamesurveyedrightangle",
+          "seconds": 1.494,
+          "failed": true
+        }
+      ],
+      "recorded_source": {
+        "base_source": "8d32c2a",
+        "scope": "Current corrected diagonal sweep with unchanged zero-offset corner sampler; real forward/reverse native taxis using actual Path.sample/project and production lookAhead on64m+64m right angle",
+        "tests": 1,
+        "failed": 1,
+        "bound_driving_ticks": 580,
+        "native_collisions_observed": 0,
+        "source_sha256": {
+          "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "9cb88b4631a76087965e39863c7d553515b00a9e283057828b5cd62f78c0ebfd",
+          "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "35894c532346b6e45c70f0362eb0043fae9950a0d91d555717b166225a60b458",
+          "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": "51d8c4dc40731ffe51cb68126f66555947a4928fb57b5516bc4abeabe6eae33a",
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java": "527d494ba2bff1b992d6a4bf7af8b916919f18262edefc482976dc72f4a7df11"
+        }
+      },
+      "historical_fixture": "phase4-native-corner-606122a-original-corner-negative-fixture.java.gz"
+    },
+    {
+      "id": "wide-miter-six-controls",
+      "scope": "Preliminary >=16m-only miter sampler:5native cases passed; exact saved short S tail deadlocked at580ticks.",
+      "tests": 6,
+      "failures": 1,
+      "cases": [
+        {
+          "name": "citybusfitsbothphysicalroadcornersandparkswithoutteleporting",
+          "seconds": 2.174,
+          "failed": false
+        },
+        {
+          "name": "nativelongframefollowstwophysicalroadcornersandpersistsparked",
+          "seconds": 1.635,
+          "failed": false
+        },
+        {
+          "name": "nativechauffeurcrossesgradedslabswithoutignoringroaddamageorobstacles",
+          "seconds": 1.007,
+          "failed": false
+        },
+        {
+          "name": "nativebusreachesitsactualparkingapproachwithoutextendingroadthroughtheterminal",
+          "seconds": 3.212,
+          "failed": false
+        },
+        {
+          "name": "opposingnativetaxistraversethesamesurveyedrightangle",
+          "seconds": 1.263,
+          "failed": false
+        },
+        {
+          "name": "opposingnativetaxistraversethesavedshortcornerandterminal",
+          "seconds": 1.684,
+          "failed": true
+        }
+      ],
+      "recorded_source": {
+        "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "fd0d7ebdcb24a82ee729f0dc1bf01072b820dc23692f115c955c07e0d8e6733b",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java": "bbc950e90fe9ba78a4822b9ef706ecd1997a497f65529c5eba4098a54527a53a"
+      },
+      "historical_fixture": "phase4-native-corner-606122a-wide-miter-six-controls-fixture.java.gz"
+    },
+    {
+      "id": "truncated-u-diagnostic",
+      "scope": "Truncated4/1/80m context creates different initial heading/turn history; off-pavement failure is fixture-boundary diagnostic, not proven full-world production failure.",
+      "tests": 1,
+      "failures": 1,
+      "cases": [
+        {
+          "name": "opposingnativetaxistraversethesavedonemetreuturn",
+          "seconds": 0.714,
+          "failed": true
+        }
+      ],
+      "historical_fixture": "phase4-native-corner-606122a-truncated-u-diagnostic-fixture.java.gz"
+    },
+    {
+      "id": "full-approach-u-control",
+      "scope": "Real56m prior/49m following shape, translated flat-pavement handling fixture; unchanged U fallback passes403ticks.",
+      "tests": 1,
+      "failures": 0,
+      "cases": [
+        {
+          "name": "opposingnativetaxistraversethesavedonemetreuturn",
+          "seconds": 1.486,
+          "failed": false
+        }
+      ],
+      "recorded_source": {
+        "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "fd0d7ebdcb24a82ee729f0dc1bf01072b820dc23692f115c955c07e0d8e6733b",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java": "5bc28350243b8fae3661896a65256eb7c15d61f0701c50ee7bcf7c27e83e47b0"
+      },
+      "historical_fixture": "phase4-native-corner-606122a-full-approach-u-control-fixture.java.gz"
+    },
+    {
+      "id": "final-three-positive",
+      "scope": "Final606122a source: all3 native opposing-taxi cases pass; native collisions0, same bodies, continuous motion and normal parking.",
+      "tests": 3,
+      "failures": 0,
+      "cases": [
+        {
+          "name": "opposingnativetaxistraversethesavedshortcornerandterminal",
+          "seconds": 1.846,
+          "failed": false
+        },
+        {
+          "name": "opposingnativetaxistraversethesamesurveyedrightangle",
+          "seconds": 2.739,
+          "failed": false
+        },
+        {
+          "name": "opposingnativetaxistraversethesavedonemetreuturn",
+          "seconds": 2.374,
+          "failed": false
+        }
+      ],
+      "recorded_source": {
+        "source_commit": "606122ad74fd23ac8cbfa87b12eb8e461e952801",
+        "source_sha256": {
+          "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "1c60650812973963d82e968c6f75705a721a93bae84946cff5c9a08805c6e99f",
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java": "5bc28350243b8fae3661896a65256eb7c15d61f0701c50ee7bcf7c27e83e47b0",
+          "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "35894c532346b6e45c70f0362eb0043fae9950a0d91d555717b166225a60b458",
+          "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": "51d8c4dc40731ffe51cb68126f66555947a4928fb57b5516bc4abeabe6eae33a"
+        },
+        "native_passed": 3,
+        "scope": "Three actual native handling cases; exact-grade U and final combined controls remain pending"
+      }
+    }
+  ],
+  "final_native_driving_ticks": {
+    "long_right_angle": 267,
+    "saved_short_s_tail": 155,
+    "saved_short_u_with_real_approach": 403
+  },
+  "final_command": "gradle --no-daemon --offline -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=opposingNativeTaxisTraverse runGameTestServer",
+  "pending": [
+    "Exact saved U neighborhood and half-block grades native control (provenance retained separately; current U execution uses flat pavement).",
+    "Pure lane continuity and S/U/terminal boundary regression checks (planned, not yet written).",
+    "Final combined Java/client compilation and native bus/corner/terminal/grade/spacing controls on606122a.",
+    "New actual complete normal rendered journey, then final full acceptance/release gates."
+  ],
+  "live_processes": "No local Gradle or Minecraft process owned by this task remains running at checkpoint.",
+  "files": {
+    "phase4-native-corner-606122a-final-three-positive.log.gz": {
+      "bytes": 13085,
+      "sha256": "07ee5711ffe0d52d051c367d0932fbe5be87e7417ffdcaf311d003b9d14ea66f"
+    },
+    "phase4-native-corner-606122a-final-three-positive.xml": {
+      "bytes": 503,
+      "sha256": "5b7ffb9355ce6fbe11d65c7ea0614c23eb8a384162ad6a0f25e9b0d3870b9b69"
+    },
+    "phase4-native-corner-606122a-full-approach-u-control-fixture.java.gz": {
+      "bytes": 3524,
+      "sha256": "145803af633f300e2daea28eaca55a0b4c5a1840ed6479f05c514ec12b5f3b6e"
+    },
+    "phase4-native-corner-606122a-full-approach-u-control.log.gz": {
+      "bytes": 11174,
+      "sha256": "3f72d668623bdf45d2905f03526799145919b4631f9524d222cbe2c54565355a"
+    },
+    "phase4-native-corner-606122a-full-approach-u-control.xml": {
+      "bytes": 266,
+      "sha256": "81587ee1b37286b1c59a1fe8812818156e2973687a5e51fdd4b398798135c6f2"
+    },
+    "phase4-native-corner-606122a-original-corner-negative-fixture.java.gz": {
+      "bytes": 2904,
+      "sha256": "2b77c4b3e15728ed02d7859f102e75708e5694e99c21958bb101568883cfa866"
+    },
+    "phase4-native-corner-606122a-original-corner-negative.log.gz": {
+      "bytes": 12497,
+      "sha256": "7712708177d2e58a0d94a4e169bdb95327bff14a0e93890da211c7564f30f2cc"
+    },
+    "phase4-native-corner-606122a-original-corner-negative.xml": {
+      "bytes": 11641,
+      "sha256": "65bf1589670a7b9d7557538cd7ba2417babaa2ef3091df5d1fbf76eb59138feb"
+    },
+    "phase4-native-corner-606122a-truncated-u-diagnostic-fixture.java.gz": {
+      "bytes": 3411,
+      "sha256": "8006491004ab3f1a5056e5a50806a71ec898e6bb1315ca26ad083cfef78b010b"
+    },
+    "phase4-native-corner-606122a-truncated-u-diagnostic.log.gz": {
+      "bytes": 11236,
+      "sha256": "a4be3d2a4369629fe772dfe6026b8a00c4591f9278016a69a1de8bfcb576b016"
+    },
+    "phase4-native-corner-606122a-truncated-u-diagnostic.xml": {
+      "bytes": 1423,
+      "sha256": "485980e95e90307ae78fa2eb6e2efb992eb8f4ed4c8eb6528e0a2a535e725e3a"
+    },
+    "phase4-native-corner-606122a-wide-miter-six-controls-fixture.java.gz": {
+      "bytes": 3286,
+      "sha256": "c7d33d6b16c0f07a44121606ad109fdc6218767adf35cb48428faac3fa7c6eac"
+    },
+    "phase4-native-corner-606122a-wide-miter-six-controls.log.gz": {
+      "bytes": 14727,
+      "sha256": "28d09f2afbf40b7fa04a29196dbe211b840c034d97172e8a32dc6e12d44d2add"
+    },
+    "phase4-native-corner-606122a-wide-miter-six-controls.xml": {
+      "bytes": 12489,
+      "sha256": "831d47f9fe7d2b204767a97bb2245a498e25a8157c504324adddc43207e51682"
+    }
+  }
+}

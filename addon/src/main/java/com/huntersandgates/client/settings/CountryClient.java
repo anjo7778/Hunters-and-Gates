@@ -61,6 +61,8 @@ public final class CountryClient {
         var owner = Minecraft.getInstance().getGameProfile().getId();
         if (config != null) NewWorldCountryHandoff.stage(path, owner, config);
         NewWorldCityHandoff.stage(path, owner, cities);
+        com.huntersandgates.city.infrastructure.NewWorldInfrastructureHandoff.stage(path, owner,
+                cities && com.huntersandgates.city.infrastructure.ModernWorldServer.available());
     }
 
     public static void cancelCreation(CreateWorldScreen world) {
@@ -68,6 +70,7 @@ public final class CountryClient {
         CREATION_CITIES.remove(world);
         NewWorldCountryHandoff.cancel();
         NewWorldCityHandoff.cancel();
+        com.huntersandgates.city.infrastructure.NewWorldInfrastructureHandoff.cancel();
         LostCitiesIntegration.clearNewWorldSelection();
     }
 

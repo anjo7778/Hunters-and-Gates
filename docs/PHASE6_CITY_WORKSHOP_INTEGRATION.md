@@ -1,0 +1,21 @@
+# Phase 6 / Phase 4 / Phase 7 combined workshop source candidate
+
+Parents:
+- Equipment and native workshop candidate PR #133: `ed035b8c4493d5658fbdc28c767e726dfb05cb53`, tree `694db2c8b9d51a8ad3146e7ff3d44a43fb136f59`.
+- Original physical city / property / smartphone candidate PR #61: `70e3a78a135e0e048f15cc06b1c7ffd2468cf871`, tree `2a86f7415511b4075e0731692ef684141ee5e7bc`.
+- Actual common base `e5af6e83639a168f9cc7299a0aeb35e7fe5e845d`, tree `ee564a7654bd63ab2bfe09fdf94d4898c2318265`.
+
+The recursive three-way file reconciliation preserves all non-conflicting blob identities and file modes, including source additions/deletions, binary assets, optional city and transport domains, both rendered and native acceptance fixtures, and dependency integrity verification. There are 23 shared changed paths. Two additional asset manifest paths are deliberately changed to bind the reconciled language file. No active branch is rewritten.
+
+## Reconciled policy
+
+- The native Society server tick retains civic/life/commerce and city/transport work, then advances the bounded experimental workshop coordinator. Registration, mixins, the existing optional-runtime Gradle profiles and mapped JUnit dependencies are retained. The combined city fixture is compiled with the actual Phase 4 source and its native XML result is required by the existing evidence collector.
+- The single native commerce state supports fixed-price listings as well as auction, transit, refining and held native workshop stock. Fixed-price purchases keep native funded escrow and validate lawful regional NPC freight before debiting; the original lot is transferred exactly once and retains its acquisition age. Selected accessories, physical owned views, reserved or held stock, and unique Aegis originals cannot enter the ordinary fixed-price lane. The native Aegis token path stays distinct.
+- Existing city vanilla blacksmith supply and crafting remain intact, but do not compete with active refining or native workshop transactions. Their original regional stock is checked; procurement and original output retain the local stock country. Existing market pricing, artifact logic and physical workshop admission are preserved. This does not yet furnish every city workshop or prove autonomous material acquisition.
+- Both client visual test paths, all 53 discoverable Society commerce native cases, the required workshop-city acceptance, both asset license allowlists and the strict release gates are retained. No test success is inferred from source reconciliation.
+- The existing verified city first-party pack pin (0.5.0-alpha.5) is retained; the independent Curios pin is incorporated from Phase 6. The city source candidate version 0.6.0-alpha.1 is unchanged. No new release checksum or publication is invented. This integration branch is not an installable combined release.
+- The 595 equipment translations and 10 independent city/device translations have zero duplicate keys. Their exact original SHA-256 values were checked before reconciliation. All 605 keys are present in the combined language file, SHA-256 `d350adff6996f0756314f12ee841fd7e13ca7c5c7cc57f3e39afbe9d866ca04d`. The existing project-original language record now covers the shared file; the redundant Phase 6 generated-definition record is removed only for that one path to preserve the strict duplicate-asset prohibition. Other records and original notices remain. The release resource allowlist includes the native workshop mixin configuration.
+
+## Acceptance gates
+
+This is an isolated two-parent source candidate, not a release or completed gameplay integration. Prior PR #133 exact-source CI was pending at the beginning of this reconciliation. The earlier native admission, artifact, persistence and reopening fixes still require actual test evidence; the combined city fixture is controlled native infrastructure evidence, not natural world generation or an autonomous commute demonstration. Run the complete build, unit tests, native GameTests, optional-Society-absent tests, rendered client and cities, actual restart/fault-injection and Windows durability tests before enabling workshop autonomy. Keep the experimental switch off outside disposable test worlds. Reconcile any newer main/Phase 4/7 changes before promotion. No merge to main, pack release or Test Studio activation.

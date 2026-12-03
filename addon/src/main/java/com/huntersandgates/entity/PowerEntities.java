@@ -13,6 +13,9 @@ public final class PowerEntities {
             "power_construct", () -> EntityType.Builder.<PowerConstructEntity>of(PowerConstructEntity::new, MobCategory.MISC)
                     .sized(.4f, .4f).clientTrackingRange(8).updateInterval(1).noSave().noSummon()
                     .build(HuntersGates.ID + ":power_construct"));
+    public static final DeferredHolder<EntityType<?>,EntityType<MedicalStretcherEntity>> STRETCHER=TYPES.register(
+            "medical_stretcher",()->EntityType.Builder.<MedicalStretcherEntity>of(MedicalStretcherEntity::new,MobCategory.MISC)
+                    .sized(2.3f,.75f).clientTrackingRange(6).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":medical_stretcher"));
     private PowerEntities() {}
     public static final DeferredHolder<EntityType<?>,EntityType<PowerEffectEntity>> EFFECT=TYPES.register(
             "power_effect",()->EntityType.Builder.<PowerEffectEntity>of(PowerEffectEntity::new,MobCategory.MISC)

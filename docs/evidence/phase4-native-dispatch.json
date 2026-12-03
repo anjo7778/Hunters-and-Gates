@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "scope": "Exact source snapshots and focused native regressions. This is not final clean-commit CI, the complete native suite, rendered passenger acceptance, or independent world-order acceptance.",
+  "latest_snapshot_head": "970a396e8e18e5f6aaf06cd51d2b451203f14b7b",
+  "latest_snapshot_dirty_files": 42,
+  "transport_source_bytes_match_focused_11": true,
+  "aircraft_source_bytes_match_focused_9": true,
+  "source_inputs": {
+    "addon/build.gradle": {
+      "bytes": 33467,
+      "sha256": "95a25d40f4482df7ce427877d56f92001254624e22eaa1e3d370f3d8383dbf18"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAircraftGameTests.java": {
+      "bytes": 33707,
+      "sha256": "d3f35f047df25dcd49513e798b4c259cc6e9df3a876db0881b52fe50c1152b0b"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportNpcMtrGameTests.java": {
+      "bytes": 27836,
+      "sha256": "0a46b4990527336daf716903ff41a7c6c82059f75057726b7c3cf4f3ca7b092d"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportDispatchGameTests.java": {
+      "bytes": 8580,
+      "sha256": "2de8928968d419016ab4bd7d4fb629c7caa40983c13fdc3ab1f9d3de6084edd7"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructurePlan.java": {
+      "bytes": 16951,
+      "sha256": "84d7d55331baa452d73c632719d9f4b9bb7457f738d5e0bdc01db9ff957fdcc3"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java": {
+      "bytes": 19071,
+      "sha256": "8c096261e0b3d709c13e6303543c0f1808b5453d749db908a85d7e21db7ff94f"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java": {
+      "bytes": 4037,
+      "sha256": "c8c539333bb202515275d11516c8cecc20796aba42693c3f14c268c25ee33988"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/SingleTrackDispatch.java": {
+      "bytes": 4209,
+      "sha256": "4bac90c0caa92cea4d6f4611a03ff0a6eab0f32b05de967532f87941e0935627"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrTrainDepartureMixin.java": {
+      "bytes": 1202,
+      "sha256": "4033745086b27ea67bedcd8b8d3a04d572a3421501b57fb6064bcf283bb117d9"
+    },
+    "addon/src/main/resources/huntersgates.transport.mixins.json": {
+      "bytes": 468,
+      "sha256": "89a13e8e7f4fecedf157ca72e808f618a2683be5d60e835c0398ca7650abd20a"
+    },
+    "addon/src/test/java/com/huntersandgates/transport/service/SingleTrackDispatchTest.java": {
+      "bytes": 3946,
+      "sha256": "71f94f9cb2f30746d8e51e868ee2f58d722ec2cb9306ab7f3c4ab35c5ca8222c"
+    }
+  },
+  "runs": [
+    {
+      "label": "phase4-native-focused-9",
+      "source_scope": "970a396e8e18e5f6aaf06cd51d2b451203f14b7b plus exact35-path dirty snapshot; not a clean-commit acceptance or a real rendered/world-order result",
+      "status": "failed",
+      "tests": 8,
+      "failed": 1,
+      "unit_tests": 285,
+      "unit_failures": 0,
+      "client_compilation": "passed",
+      "artifacts": {
+        "phase4-native-focused-9-compiled.json": {
+          "bytes": 196731,
+          "sha256": "fcf86cee3faaf6372ab43fa3c22e4bc086bb2ca60caf4cce4ce8b71490fbf4f7"
+        },
+        "phase4-native-focused-9-dirty-source.tar.gz": {
+          "bytes": 109509,
+          "sha256": "e9d43990e7fc971f5965f0a30a44bac3ef94f56e0e90e41e0d9a23b8b41b2119"
+        },
+        "phase4-native-focused-9-source.json": {
+          "bytes": 96452,
+          "sha256": "740b130d22e7190dc914a31bca2d2306832dc1cd4a6bde0e177f5d061a46d769"
+        },
+        "phase4-native-focused-9-tracked.patch": {
+          "bytes": 87366,
+          "sha256": "d0c3efbc6498b2033b43b8ce07eb3d3f5ee3565f6180bd2dcacec38008bfb719"
+        },
+        "phase4-native-focused-9.log": {
+          "bytes": 117841,
+          "sha256": "3c4002f79baeec3cf229082e775306bdc6dd36a14d6a70ab39492ad9be5472f4"
+        },
+        "phase4-native-focused-9.xml": {
+          "bytes": 1412,
+          "sha256": "3b773778326ae0dc259f0e63b7772108502eae8ddd648ae54ac5a99e2012b217"
+        }
+      },
+      "cases": [
+        {
+          "failures": [
+            "(-12160068, -60, -5344502) Actual civilian MTR journey timed out: phase=5, returned=true, departed_depots=1; see HG_NATIVE_NPC_MTR_DIAGNOSTICS for native fleet history"
+          ],
+          "name": "civilianwalksboardsactualtrainrejoinssavednativerideandleavesatitsrealplatform",
+          "seconds": "22.138",
+          "status": "failed"
+        },
+        {
+          "failures": [],
+          "name": "nativechauffeurcrossesgradedslabswithoutignoringroaddamageorobstacles",
+          "seconds": "1.649",
+          "status": "passed"
+        },
+        {
+          "failures": [],
+          "name": "fullactivationbindseveryphysicalcomponentandunknownfieldsremainpreserved",
+          "seconds": "0.005",
+          "status": "passed"
+        },
+        {
+          "failures": [],
+          "name": "actualferrydoorwayshavedryreachablequaysatbothnativestoppingends",
+          "seconds": "0.8",
+          "status": "passed"
+        },
+        {
+          "failures": [],
+          "name": "nativefeatureboundsfollowchunkreceiversandpreservelocalheightmapaccess",
+          "seconds": "0.036",
+          "status": "passed"
+        },
+        {
+          "failures": [],
+          "name": "nativeprivatehelicopterliftsturnsandlandsonthegeneratedhelipad",
+          "seconds": "1.153",
+          "status": "passed"
+        },
+        {
+          "failures": [],
+          "name": "nativeprivateplanetakesoffburnsrealfuelandlandsfromthegeneratedairport",
+          "seconds": "2.284",
+          "status": "passed"
+        },
+        {
+          "failures": [],
+          "name": "twonativeferrydepotsshareonerouteandeachreturnswithoutopposingtraffic",
+          "seconds": "2.091",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "phase4-native-focused-10",
+      "source_scope": "970a396e8e18e5f6aaf06cd51d2b451203f14b7b plus exact35-path dirty snapshot; native NPC-only diagnostic, not complete native suite or rendered/world-order acceptance",
+      "status": "passed",
+      "tests": 1,
+      "failed": 0,
+      "unit_tests": 285,
+      "unit_failures": 0,
+      "client_compilation": "passed",
+      "artifacts": {
+        "phase4-native-focused-10-compiled.json": {
+          "bytes": 196723,
+          "sha256": "f4ee3fafca1bae2573ec34a6229dca368bb3cf5677d014747df5588437aa95ff"
+        },
+        "phase4-native-focused-10-dirty-source.tar.gz": {
+          "bytes": 110225,
+          "sha256": "04041468dd139b82fd4143c4fb2c7ea872682907dac18c5b0060d895c92feb37"
+        },
+        "phase4-native-focused-10-source.json": {
+          "bytes": 96299,
+          "sha256": "bcf05136113046862c671b462323e513ecf6d27b2a4a70422c07e5a5a2e0ed8b"
+        },
+        "phase4-native-focused-10-tracked.patch": {
+          "bytes": 89864,
+          "sha256": "ec88eaaeaf63a63eab1baff7f98f2a3d5d8104da6c7e28bbeb6ef9bc796dcf94"
+        },
+        "phase4-native-focused-10.log": {
+          "bytes": 82160,
+          "sha256": "7b3ac6f27b408ed3c620946eb0a10be318b197a7edaa6ba3b080153dc73b8c74"
+        },
+        "phase4-native-focused-10.xml": {
+          "bytes": 299,
+          "sha256": "24ea02a10f2825562d655b9e90fc8607d2d69856c0d95d61e85844e26db526e3"
+        }
+      },
+      "cases": []
+    },
+    {
+      "label": "phase4-native-focused-11",
+      "source_scope": "970a396e8e18e5f6aaf06cd51d2b451203f14b7b plus exact42-path dirty snapshot; three isolated native guard/attachment checks plus real NPC/ferry journey diagnostic, not a full native suite or actual rendered generation-order acceptance",
+      "status": "passed",
+      "tests": 5,
+      "failed": 0,
+      "unit_tests": 285,
+      "unit_failures": 0,
+      "client_compilation": "passed",
+      "artifacts": {
+        "phase4-native-focused-11-compiled.json": {
+          "bytes": 316050,
+          "sha256": "43df8b89996d1d223f67ee3ef71d5a8c01034965464e0fb542e6a78c9697952b"
+        },
+        "phase4-native-focused-11-dirty-source.tar.gz": {
+          "bytes": 133332,
+          "sha256": "dcfff4fdef75173b32695847168658cc833bb19e38e7a91ad6e1554144b4ba9c"
+        },
+        "phase4-native-focused-11-source.json": {
+          "bytes": 122931,
+          "sha256": "5b1a231091fb4b66f6d67bdcfcb42426b05b41731ece7a351ae7bc60e91dd221"
+        },
+        "phase4-native-focused-11-tracked.patch": {
+          "bytes": 94439,
+          "sha256": "4a2edf6002fa75b80aef85f4003281d4398dba1b7eb0d28b6fab382200fced03"
+        },
+        "phase4-native-focused-11.log": {
+          "bytes": 93238,
+          "sha256": "e58e12a4005cfec41257fb873c2db71ff684eeec1a2a4a547a8e9f4ce8408fca"
+        },
+        "phase4-native-focused-11.xml": {
+          "bytes": 831,
+          "sha256": "9efd1139b4b5fcf412df52ba5140ce6334f24342447a5c400dd2816fcbf4b674"
+        }
+      },
+      "cases": [
+        {
+          "name": "civilianwalksboardsactualtrainrejoinssavednativerideandleavesatitsrealplatform",
+          "xml_seconds": 10.649
+        },
+        {
+          "name": "nativefeaturebaselinerejectsmissingmismatchedandcorruptsavedoriginals",
+          "xml_seconds": 0.024
+        },
+        {
+          "name": "nativefeatureouterreadskeeporiginalcarversaftermutationandattachmentreload",
+          "xml_seconds": 0.047
+        },
+        {
+          "name": "nativefeatureboundsfollowchunkreceiversandpreservelocalheightmapaccess",
+          "xml_seconds": 0.02
+        },
+        {
+          "name": "twonativeferrydepotsshareonerouteandeachreturnswithoutopposingtraffic",
+          "xml_seconds": 2.43
+        }
+      ]
+    }
+  ],
+  "initial_departure_evidence": {
+    "native_circuit_ms": [
+      81250,
+      133897
+    ],
+    "before_first_eligible_change": {
+      "run": "phase4-native-focused-10",
+      "next_native_slots_ms_at_ready": [
+        30833,
+        147500
+      ],
+      "original_train_return_tick": 5639,
+      "other_next_native_slot_ms_at_return": 82516,
+      "complete_native_sequence_tick": 7290
+    },
+    "after_first_eligible_change": {
+      "run": "phase4-native-focused-11",
+      "next_native_slots_ms_at_ready": [
+        30933,
+        147600
+      ],
+      "original_train_return_tick": 2255,
+      "other_next_native_slot_ms_at_return": 35150,
+      "complete_native_sequence_tick": 2958
+    },
+    "interpretation": "The first actual eligible native slot now claims an unused component. Occupancy, native timetable/movement/doors, same-quantum reservation, and strict rotation after successful startup remain enforced."
+  },
+  "civilian_assertions": [
+    "Actual original civilian walks onto native platform and boards the real MTR train",
+    "One real fare and one live biography/body",
+    "Saved ticket and entity state restore the exact native riding binding",
+    "Actual native movement and open destination doors precede arrival",
+    "Original native train physically returns to its own siding",
+    "Other depot receives a real subsequent departure",
+    "At most one owned native vehicle on the shared component at every observed tick"
+  ],
+  "ferry_assertions": [
+    "Two actual automatically configured native BOAT depots",
+    "Both original vessel IDs complete native circuits and return to their own sidings",
+    "At most one active vessel on the shared bidirectional native route",
+    "Remote Minecraft terrain is not loaded by offscreen native dispatch"
+  ],
+  "helicopter_grounding_evidence": {
+    "run": "phase4-native-focused-9",
+    "first_contact_native_tick": 86,
+    "first_contact_moved_squared": 0.23767115325586588,
+    "first_contact_native_velocity_squared": 0.0,
+    "first_contact_normal_storage_stopped_predicate": false,
+    "settled_native_tick": 92,
+    "settled_moved_squared": 0.0,
+    "settled_normal_storage_stopped_predicate": true,
+    "post_flight_exact_native_nbt_fuel_luggage_uuid_storage_recollection": "passed",
+    "production_stop_predicate_changed_by_fixture_fix": false
+  },
+  "limits": [
+    "One active vehicle per connected generated TRAIN or BOAT component; no generated passing sections",
+    "Natural-water admission, physical coastal boarding and actual rendered journeys require their separate gates",
+    "Native aircraft fixture readiness waits on actual entity-chunk IO; flight/lifecycle operation limits remain independent",
+    "Complete final-source acceptance and pack activation remain separate"
+  ]
+}

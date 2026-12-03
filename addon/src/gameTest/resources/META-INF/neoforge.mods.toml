@@ -11,6 +11,9 @@ description='''Development-only tests. This mod is excluded from the production 
 [[mixins]]
 config="huntersgates.game_test.city.mixins.json"
 
+[[mixins]]
+config="huntersgates.game_test.diagnostic.mixins.json"
+
 [[dependencies.huntersgates_test]]
 modId="huntersgates"
 type="required"

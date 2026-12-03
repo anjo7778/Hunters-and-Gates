@@ -27,12 +27,62 @@ class AssetTests(unittest.TestCase):
             manifest.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
 
+    def test_medical_siren_is_original_tracked_vorbis_with_subtitle(self):
+        relative = "addon/src/main/resources/assets/huntersgates/sounds/medical/ambulance_siren.ogg"
+        data = (ROOT / relative).read_bytes()
+        self.assertTrue(data.startswith(b"OggS"))
+        self.assertIn(b"\x01vorbis", data[:128])
+        manifest = json.loads((ROOT / "asset-library/manifest.json").read_text())
+        records = [entry for entry in manifest["assets"] if entry["path"] == relative]
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["license"], "PROJECT-ORIGINAL")
+        base = ROOT / "addon/src/main/resources/assets/huntersgates"
+        sound = json.loads((base / "sounds.json").read_text())["ambulance_siren"]
+        self.assertEqual(sound["sounds"], ["huntersgates:medical/ambulance_siren"])
+        self.assertIn(sound["subtitle"], json.loads((base / "lang/en_us.json").read_text()))
+
+    def test_original_device_models_have_distinct_geometry_and_valid_palette_faces(self):
+        base = ROOT / "addon/src/main/resources/assets/huntersgates"
+        palette = (base / "textures/item/device_palette.png").read_bytes()
+        self.assertEqual(palette[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(int.from_bytes(palette[16:20], "big"), 32)
+        self.assertEqual(int.from_bytes(palette[20:24], "big"), 32)
+        names = ("smartphone", "smartwatch", "hunter_license", "passport", "bank_card",
+                 "vehicle_key", "hunter_scanner", "gate_detector")
+        geometries = set()
+        for name in names:
+            model = json.loads((base / "models/item" / (name + ".json")).read_text())
+            self.assertEqual(model["textures"]["palette"], "huntersgates:item/device_palette")
+            self.assertGreaterEqual(len(model["elements"]), 10)
+            self.assertIn("firstperson_lefthand", model["display"])
+            self.assertIn("thirdperson_lefthand", model["display"])
+            geometries.add(json.dumps(model["elements"], sort_keys=True))
+            for part in model["elements"]:
+                self.assertTrue(all(0 <= lo < hi <= 16 for lo, hi in zip(part["from"], part["to"])))
+                self.assertEqual(set(part["faces"]), {"north","south","east","west","up","down"})
+                for face in part["faces"].values():
+                    self.assertEqual(face["texture"], "#palette")
+                    self.assertTrue(all(0 <= v <= 16 for v in face["uv"]))
+        self.assertEqual(len(geometries), len(names))
+
     def test_weapon_meshes_are_reproducible(self):
         for i,name in enumerate(("sword_golden","claymore","sword_2")):
             source=ROOT/"asset-library/sources/quaternius"
             actual=convert((source/(name+".obj")).read_text(),(source/(name+".mtl")).read_text())
             expected=ROOT/f"addon/src/main/resources/assets/huntersgates/meshes/spirit_blade_{i}.json"
             self.assertEqual(actual,expected.read_text())
+
+    def test_modern_original_notice_cannot_authorize_a_donor_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            manifest=root/"asset-library/manifest.json"
+            data=json.loads(manifest.read_text())
+            data["assets"][0]["source"]=assets.MODERN_SOURCE
+            data["assets"][0]["license"]="PROJECT-ORIGINAL"
+            manifest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
 
     def test_permission_and_integrity_fail_closed(self):
         with tempfile.TemporaryDirectory() as temp:

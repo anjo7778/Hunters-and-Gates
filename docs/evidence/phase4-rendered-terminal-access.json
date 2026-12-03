@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "status": "client_compilation_passed_rendered_followup_pending",
+  "scope": "Shared rendered fixture physical counter access. This record does not claim the corrected ordinary GUI interactions or later paid journeys have completed.",
+  "original_failures": [
+    {
+      "lane": "push",
+      "provenance": {
+        "head": "10b651879c8214ca2a36457981e4989610bbcec9",
+        "run": 46814400475,
+        "job": 143232295339,
+        "artifact": 15573394055,
+        "archive_sha256": "1bed41333ee0cfd9e069f6770af880adae564c467d989526b72eb4c4bd268aac"
+      },
+      "tested_source_commit": "10b651879c8214ca2a36457981e4989610bbcec9",
+      "step": "bus departure authenticated menu opened",
+      "client_screen": "none",
+      "watchdog": {
+        "reason": "step",
+        "step_sequence": 148,
+        "step_elapsed_ms": 240089,
+        "total_elapsed_ms": 743355,
+        "step_limit_ms": 240000,
+        "total_limit_ms": 2700000,
+        "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+        "evidence_scope": "last completed report; no post-timeout world queries"
+      },
+      "server_stack": "TIMED_WAITING in native waitUntilNextTick; no busy generation operation in this sample",
+      "files": {
+        "workflow-job.log": {
+          "bytes": 326143,
+          "sha256": "4730c7502fe416591fd3677c92630c84a8e610116cf4663e69dbfe7860dd0341"
+        },
+        "result.json": {
+          "bytes": 46444,
+          "sha256": "8a82cc56523413f4cb87fe4dde0c955e46e9cdbd12a159fa910b9b42b1018f4d"
+        },
+        "diagnostic-watchdog-modern-smoke.txt": {
+          "bytes": 25938,
+          "sha256": "d1a1b962ecfb1a9e88896dc3d031b5619e3ef13358adee31daaf579988154063"
+        }
+      }
+    },
+    {
+      "lane": "pr",
+      "provenance": {
+        "candidate_head": "10b651879c8214ca2a36457981e4989610bbcec9",
+        "tested_pr_merge": "e9a458a5e19bee84fbf5eefbf2a4cf6193de6b6a",
+        "run": 46814404705,
+        "job": 143232309974,
+        "artifact": 15573832346,
+        "archive_sha256": "560bb4da79e7239b0201a27095adba62b5614e19602a9d4cd6e3be99d7fae213"
+      },
+      "tested_source_commit": "e9a458a5e19bee84fbf5eefbf2a4cf6193de6b6a",
+      "step": "HOSPITAL authenticated native menu opened",
+      "client_screen": "none",
+      "watchdog": {
+        "reason": "step",
+        "step_sequence": 116,
+        "step_elapsed_ms": 240028,
+        "total_elapsed_ms": 710386,
+        "step_limit_ms": 240000,
+        "total_limit_ms": 2700000,
+        "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+        "evidence_scope": "last completed report; no post-timeout world queries"
+      },
+      "server_stack": "TIMED_WAITING in native waitUntilNextTick; no busy generation operation in this sample",
+      "files": {
+        "workflow-job.log": {
+          "bytes": 323006,
+          "sha256": "7ec937ccdb667200447a0ecdbfafcfc4d24ad31be8b8b6d8eefaa2b3415b34b2"
+        },
+        "result.json": {
+          "bytes": 42881,
+          "sha256": "c3630607ec8e8808bf3e0bf909a5f80658c0cb122fe0b3e97026c3bfd0f489c3"
+        },
+        "diagnostic-watchdog-modern-smoke.txt": {
+          "bytes": 22265,
+          "sha256": "6304283047e306520b07a85b874f7a53e3b48d45072614eeaee865882d91167a"
+        }
+      }
+    }
+  ],
+  "evidence_limit": "The old reports did not retain the actual failed observer pose or block-hit result. Falling or an unfinished teleport acknowledgement was not directly observed; the source unconditionally used unverified terrain two blocks outside the completed footprint and did not check either physical precondition.",
+  "correction": [
+    "One shared helper now serves property, shop, hospital, training and all journey/vehicle counters",
+    "A bounded five-cell search selects an existing dry sturdy collision-free public forecourt cell inside the completed reservation with a clear native block outline ray",
+    "Server/client actual grounded pose, native interaction range, original block ray and native teleport acknowledgement are required before exactly one ordinary useItemOn call",
+    "No replacement blocks, direct menu opening, auth bypass, range relaxation, or watchdog extension",
+    "Bounded actual client/server pose, floor, velocity, ray, held-item, click-result and acknowledgement diagnostics remain available for any further failure"
+  ],
+  "compile_evidence": {
+    "name": "phase4-native-focused-14",
+    "snapshot_head": "c99bc0f7aab7299d3c992b7580d54bf8caaec129",
+    "snapshot_dirty_files": 14,
+    "client_compilation": "passed",
+    "source_inputs": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+        "bytes": 43554,
+        "sha256": "26456f921556d2965cd672b00f3a688a677e70c497532edad1def63430671b7d"
+      },
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+        "bytes": 49504,
+        "sha256": "2f66bb8232ab9b568855433bbe475fa6b8e1b4a9fcfd98fa1baa271d40e1f462"
+      }
+    },
+    "artifacts": {
+      "phase4-native-focused-14-compiled.json": {
+        "bytes": 319380,
+        "sha256": "a1ab34ffd6264e8285683b2206f1e2ea66fcb2f011404a31080e88186691a34e"
+      },
+      "phase4-native-focused-14-dirty-source.tar.gz": {
+        "bytes": 57623,
+        "sha256": "168bd3bae08a4240124fa92b6fc4752318274eb69e93c7510d9085d3fb8a8349"
+      },
+      "phase4-native-focused-14-source.json": {
+        "bytes": 116211,
+        "sha256": "fb06cb9d0dc825683a5902c6254b723e3a5c7bcd09a72ee9c604bbe1c74032bd"
+      },
+      "phase4-native-focused-14-tracked.patch": {
+        "bytes": 44373,
+        "sha256": "9dec6fdd53c094dbb3f008a1d055aba88fa7ee4ecc43c661ef16fdce21566525"
+      },
+      "phase4-native-focused-14.log": {
+        "bytes": 103709,
+        "sha256": "8236541ce19ecbf9ca0c1905dcfc4c9653587d0458a73ae7729f6c3f47d7d439"
+      },
+      "phase4-native-focused-14.log.gz": {
+        "bytes": 12345,
+        "sha256": "544f8ada17baf7bee07360128416ef651c978688111355cc3c72e8ffd600b04d"
+      },
+      "phase4-native-focused-14.xml": {
+        "bytes": 1175,
+        "sha256": "65fb803af0ef2c28a85a1104aced4e703525e87e92fdcdcd42d7e6fa0457b808"
+      }
+    }
+  },
+  "remaining_gate": "A subsequent exact-source rendered normal journey run must open the real menus, make every original paid transaction and complete all native journeys/save-reopen assertions."
+}

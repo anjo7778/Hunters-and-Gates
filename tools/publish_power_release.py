@@ -85,15 +85,33 @@ def inspect_jar(data: bytes, version: str) -> None:
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
                 elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
-                                 "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "huntersgates.lostcities.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt",
-                                 "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt",
-                                 "META-INF/licenses/Polyy-CC0.txt", "META-INF/licenses/MedievalItems-CC0.txt",
-                                 "META-INF/licenses/ZaddyVoxel-CC0.txt", "META-INF/licenses/QuaterniusMonsters-CC0.txt", "META-INF/licenses/Cleannrooster-MIT.txt",
+                                 "huntersgates.mixins.json",
+                                 "huntersgates.society.mixins.json",
+                                 "huntersgates.client.mixins.json",
+                                 "huntersgates.lostcities.mixins.json",
+                                 "META-INF/licenses/FxUndertale-MIT.txt",
+                                 "META-INF/licenses/Kenney-CC0.txt",
+                                 "META-INF/licenses/Quaternius-CC0.txt",
+                                 "META-INF/licenses/Wings-MIT.txt",
+                                 "META-INF/licenses/Civic-Original.txt",
+                                 "META-INF/licenses/Polyy-CC0.txt",
+                                 "META-INF/licenses/MedievalItems-CC0.txt",
+                                 "META-INF/licenses/ZaddyVoxel-CC0.txt",
+                                 "META-INF/licenses/QuaterniusMonsters-CC0.txt",
+                                 "META-INF/licenses/Cleannrooster-MIT.txt",
                                  "data/minecraft/tags/block/mineable/pickaxe.json",
                                  "data/minecraft/tags/block/needs_iron_tool.json",
                                  "data/minecraft/tags/block/needs_diamond_tool.json",
                                  "data/minecraft/tags/item/axes.json",
-                                 "data/curios/tags/item/ring.json", "data/curios/tags/item/necklace.json", "data/curios/tags/item/back.json"}:
+                                 "data/curios/tags/item/ring.json",
+                                 "data/curios/tags/item/necklace.json",
+                                 "data/curios/tags/item/back.json",
+                                 "huntersgates.transport.mixins.json",
+                                 "huntersgates.aircraft.mixins.json",
+                                 "huntersgates.modern.mixins.json",
+                                 "META-INF/licenses/Smartphone-Original.txt",
+                                 "META-INF/licenses/Modern-Original.txt",
+                                 "huntersgates.workshop.mixins.json"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             # Curios is an external dependency. Permit only our three exact,
@@ -270,9 +288,14 @@ def release_body(record: dict) -> str:
             f"Source commit: `{record['source_sha']}`\n\n"
             f"SHA-256: `{record['sha256']}`\n\nSize: {record['size']} bytes.\n\n"
             f"Passed {record['tests']['unit_tests']} unit tests and {record['tests']['native_integration']} native Minecraft GameTests. "
-            "Publication also requires the rendered singleplayer client job to pass on this source. "
-            "Its separate artifact records native keybinding/network checks and framebuffer captures. "
+            "Publication also requires ordinary rendered singleplayer, city native/rendered checks, "
+            "complete modern paid passenger and private-aircraft journeys, the coastal ferry with its native clock-pause check, "
+            "and independent city/modern generation-order jobs on this source. "
+            "Their separate artifacts retain native identities, actual save/reopen records and original framebuffer captures. "
             "Physical combat input and visual polish remain separate playtests.\n\n"
+            f"[Phase 4 player guide](https://github.com/{REPOSITORY}/blob/{record['source_sha']}/docs/PHASE4_PLAYER_GUIDE.md) "
+            f"and [current acceptance and activation record](https://github.com/{REPOSITORY}/blob/main/docs/PHASE4_ACCEPTANCE.md). "
+            "Managed installation uses the separately accepted pack manifest and lock on main.\n\n"
             "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
             "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
 

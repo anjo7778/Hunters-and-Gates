@@ -12,7 +12,19 @@ ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
                   PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+MODERN_SOURCE = "Hunters & Gates original modern transport"
+MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
+                for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
+MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
+MODERN_PATHS.add(PREFIX + "assets/huntersgates/sounds/medical/ambulance_siren.ogg")
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
+               PREFIX + "assets/huntersgates/models/item/smartphone.json",
+               PREFIX + "assets/huntersgates/textures/item/device_palette.png"}
+PHONE_PATHS.update(PREFIX + "assets/huntersgates/models/item/" + name + ".json"
+                   for name in ("hunter_license", "passport", "bank_card", "vehicle_key", "smartwatch", "hunter_scanner", "gate_detector"))
+PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS}
+NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -34,9 +46,9 @@ def verify(root=ROOT, jar=None):
                 or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
-        original = item.get("source") == ORIGINAL_SOURCE
+        original = item.get("source") in PROJECT_ORIGINALS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
-                or (original and (path not in ORIGINAL_PATHS or item.get("license") != "PROJECT-ORIGINAL"))
+                or (original and (path not in PROJECT_ORIGINALS[item["source"]] or item.get("license") != "PROJECT-ORIGINAL"))
                 or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):

@@ -1337,12 +1337,6 @@
       "purpose": "Registered equipment prototype resource mapping"
     },
     {
-      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "df0312a57febc8239ac490f8fca85b683c3f254b2ad0da1f98a1a3008a3ab55c",
-      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
-      "purpose": "Registered equipment prototype resource mapping"
-    },
-    {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_ingot.json",
       "sha256": "fa00b4e6be8bdd23f3bf9d987232a2654fc6bc11788dc904b82b660bd63ffd93",
       "provenance": "First-party Phase 6 Minecraft resource definition",

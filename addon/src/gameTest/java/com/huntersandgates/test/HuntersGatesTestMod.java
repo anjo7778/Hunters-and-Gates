@@ -23,7 +23,18 @@ public final class HuntersGatesTestMod {
 
     public HuntersGatesTestMod(IEventBus bus) {
         try {
-            GlobalTestReporter.replaceWith(new JUnitLikeTestReporter(new File("gametest-results.xml")));
+            GlobalTestReporter.replaceWith(new JUnitLikeTestReporter(new File("gametest-results.xml")) {
+                @Override public void onTestFailed(net.minecraft.gametest.framework.GameTestInfo test) {
+                    super.onTestFailed(test);
+                    com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_FAILURE {}", test.getTestName(), test.getError());
+                    // A later native crash must not hide earlier concrete failures.
+                    // The partial file is diagnostic only; release gates consume the final report.
+                    try { save(new File("gametest-results.partial.xml")); }
+                    catch (javax.xml.transform.TransformerException error) {
+                        throw new IllegalStateException("Could not retain the native failure report", error);
+                    }
+                }
+            });
         } catch (ParserConfigurationException exception) {
             throw new IllegalStateException("Cannot initialize native GameTest XML reporter", exception);
         }

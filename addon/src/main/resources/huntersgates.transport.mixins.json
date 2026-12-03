@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.transport.service.mixin",
+  "plugin": "com.huntersandgates.transport.service.mixin.MtrMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MtrMainAccessor",
+    "MtrSimulatorsAccessor",
+    "MtrServerClockMixin",
+    "MtrVehicleSnapshotClockMixin",
+    "MtrPassengerPacketMixin",
+    "MtrTrainDepartureMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "MtrClientClockMixin",
+    "MtrClientVehicleClockMixin",
+    "MtrClientRidingAccessor"
+  ]
+}

@@ -19,6 +19,14 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
+        com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);
+        com.huntersandgates.phone.PhoneProfiles.ATTACHMENTS.register(modBus);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.phone.PhoneProfiles.class);
+        modBus.addListener(com.huntersandgates.phone.PhoneNetwork::register);
+        com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
+        com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
+        com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);
+        if (ModList.get().isLoaded("mtr")) com.huntersandgates.transport.service.RailInfrastructureServer.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.equipment.EquipmentContent.register(modBus);
         com.huntersandgates.equipment.BattleAxeContent.register(modBus);
@@ -45,6 +53,7 @@ public final class HuntersGates {
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);
+        modBus.addListener(com.huntersandgates.city.ui.CityTerminalNetwork::register);
         modBus.addListener(com.huntersandgates.tournament.network.TournamentNetwork::register);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         NeoForge.EVENT_BUS.register(PowerProfiles.class);

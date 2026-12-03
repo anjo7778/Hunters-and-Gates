@@ -72,19 +72,20 @@ final class WorkshopNativeTransfer {
                 plan.inputs().stream().map(stack->encode(level,stack)).toList(),encode(level,plan.pattern()),
                 encode(level,new ItemStack(BuiltInRegistries.ITEM.get(id))));
             if(!layout(station,handler,transfer)||!WorkshopTransfers.begin(state,job,transfer))return false;
-            // Dirty marking is a save request, not a cross-file atomic commit.
-            // Both controller markers and the intent survive ordinary saves;
-            // split-save mismatches remain denied and require reconciliation.
-            SocietyServices.changed(server);
+            // Persist and read back the actual original locks before the first
+            // physical write. A failed checkpoint never authorizes staging.
+            if(!WorkshopSaveCheckpoint.society(level,state))return quarantine(level,state,job);
             if(!WorkshopMachineCustody.mark(level,state,job))return quarantine(level,state,job);
+            var source=WorkshopMachineCustody.pylon(level,job);
+            if(!WorkshopSaveCheckpoint.machines(level,station,source))return quarantine(level,state,job);
             for(int slot=0;slot<handler.getSlots();slot++){
                 var expected=decode(level,transfer.insertion(slot));
                 if(!expected.isEmpty()&&!handler.insertReserved(state,job,slot,expected))
                     return quarantine(level,state,job);
             }
-            if(!exactInventory(level,handler,transfer,false)||!WorkshopTransfers.loaded(state,job.id()))
-                return quarantine(level,state,job);
-            SocietyServices.changed(server);return true;
+            if(!exactInventory(level,handler,transfer,false)||!WorkshopSaveCheckpoint.machines(level,station,source)
+                    ||!WorkshopTransfers.loaded(state,job.id()))return quarantine(level,state,job);
+            return WorkshopSaveCheckpoint.society(level,state)||quarantine(level,state,job);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){
             if(state.workshopTransfers.containsKey(job.id()))return quarantine(level,state,job);
             return false;
@@ -153,14 +154,18 @@ final class WorkshopNativeTransfer {
                     ||!pattern.isEmpty()&&!ItemStack.matches(handler.extractItem(transfer.patternSlot(),pattern.getCount(),true),pattern))
                 return false;
             if(!WorkshopCollection.begin(state,job))return false;
-            SocietyServices.changed(server);
+            if(!WorkshopSaveCheckpoint.society(level,state))return quarantine(level,state,job);
             var actual=handler.extractReserved(state,job,transfer.outputSlot());
             if(!ItemStack.matches(actual,expected))return quarantine(level,state,job);
             var recovered=pattern.isEmpty()?ItemStack.EMPTY:handler.extractReserved(state,job,transfer.patternSlot());
             if(!ItemStack.matches(recovered,pattern)||!empty(handler))return quarantine(level,state,job);
             var receipt=new WorkshopCollection.Capture(job.id(),encode(level,actual),encode(level,recovered),level.getGameTime());
             if(!WorkshopCollection.capture(state,job,receipt))return quarantine(level,state,job);
-            SocietyServices.changed(server);return true;
+            SocietyServices.changed(server);
+            // A captured receipt is unavailable stock. Even if a chunk
+            // checkpoint fails, settlement will recheck actual empty machines.
+            return WorkshopSaveCheckpoint.machines(level,station,WorkshopMachineCustody.pylon(level,job))
+                &&WorkshopSaveCheckpoint.society(level,state);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){
             var current=state.workshopTransfers.get(job.id());
             if(current!=null&&current.phase()==WorkshopTransfers.Phase.COLLECTING)return quarantine(level,state,job);
@@ -168,9 +173,8 @@ final class WorkshopNativeTransfer {
         }
     }
     /**
-     * Candidate settlement, deliberately not scheduled. The caller must
-     * establish ordered persistence before enabling this path in gameplay.
-     * The closed receipt and machine markers remain; no automatic reopening.
+     * Candidate settlement, deliberately not scheduled. Ordered checkpoints gate all physical writes.
+     * The closed receipt and machine markers remain until checked reopening.
      */
     static boolean settleCaptured(ServerLevel level,WorkshopReservations.Job job,long cycle){
         if(level==null||job==null||!level.getServer().isSameThread())return false;
@@ -187,8 +191,43 @@ final class WorkshopNativeTransfer {
             var handler=inventory(station);
             if(!layout(station,handler,transfer)||!empty(handler)
                     ||transfer.initialMana()-integer(pylon,"storedMana")!=transfer.manaCost())return false;
-            if(!WorkshopCollection.settle(state,job,cycle))return false;
-            SocietyServices.changed(server);return true;
+            if(!WorkshopSaveCheckpoint.machines(level,station,pylon)
+                    ||!WorkshopSaveCheckpoint.society(level,state)
+                    ||!WorkshopCollection.settle(state,job,cycle))return false;
+            // Settled output and unused stock are still held, not tradeable.
+            return WorkshopSaveCheckpoint.society(level,state);
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
+    }
+    /**
+     * Repeatable cleanup of a previously settled, still-held site. An
+     * interrupted marker removal is safe to recheck; a foreign marker,
+     * nonempty machine, or failed persisted checkpoint denies release.
+     */
+    static boolean reopen(ServerLevel level,UUID jobId){
+        if(level==null||jobId==null||!level.getServer().isSameThread())return false;
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var state=services.commerce();var receipt=state.workshopClosed.get(jobId);
+        if(!WorkshopCollection.currentHeld(state,receipt))return false;
+        var station=WorkshopMachineCustody.anvil(level,receipt.station());
+        var pylon=WorkshopMachineCustody.pylon(level,receipt.pylon());
+        if(!WorkshopMachineCustody.matchingOrAbsent(station,jobId)
+                ||!WorkshopMachineCustody.matchingOrAbsent(pylon,jobId)
+                ||!NativeWorkshopIsolation.isolated(level,receipt.station(),receipt.pylon(),0))return false;
+        try{
+            var handler=inventory(station);
+            if(handler==null||!empty(handler)||integer(pylon,"storedMana")!=receipt.remainingMana())return false;
+            if(!WorkshopSaveCheckpoint.society(level,state)
+                    ||!WorkshopSaveCheckpoint.machines(level,station,pylon)
+                    ||!WorkshopMachineCustody.clearSettled(level,state,receipt)
+                    ||!WorkshopSaveCheckpoint.machines(level,station,pylon)
+                    ||!WorkshopCollection.releaseSettled(state,receipt))return false;
+            if(WorkshopSaveCheckpoint.society(level,state))return true;
+            // Native server-thread call has not returned to market processing.
+            // If final readback fails, re-hold exactly those unchanged lots.
+            if(!WorkshopCollection.restoreHold(state,receipt))
+                throw new IllegalStateException("Cannot restore unconfirmed workshop stock hold");
+            SocietyServices.changed(server);return false;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
     }
     private WorkshopNativeTransfer(){}

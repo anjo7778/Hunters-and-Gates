@@ -22,6 +22,21 @@ final class DutySupplyService {
     private static final String VIEW="huntersgates:duty_supply_view";
     private DutySupplyService(){}
     static boolean projected(Mob body){return body.getPersistentData().hasUUID(VIEW);}
+    /** Main-hand authority has already been checked by the duty owner. Native
+     * feed happens later inside the entity tick, so reject a changed source now. */
+    static void beforeNativeTick(Mob body,ServerLevel level,Owner owner,CommerceState state){
+        if(projected(body))capture(body,level,owner,state);
+        var view=projected(body)?body.getOffhandItem():ItemStack.EMPTY;
+        if(!NativeTaczDuty.permitsNativeReplenishmentTick(body,view))DutyArmamentService.release(body);
+    }
+    /** Called only after the main-hand duty authority has been validated. */
+    static boolean retainNativeHand(Mob body,ServerLevel level,Owner owner,CommerceState state){
+        if(!projected(body))return false;
+        if(capture(body,level,owner,state)&&NativeTaczDuty.supplyReady()
+                &&NativeTaczDuty.compatibleSupply(body.getMainHandItem(),body.getOffhandItem())
+                &&NativeTaczDuty.nativeInventoryOwnsView(body,body.getOffhandItem()))return true;
+        release(body);return false;
+    }
     static void tick(Mob body,ServerLevel level,Owner owner,CommerceState state){
         if(projected(body)&&!capture(body,level,owner,state))return;
         if(!NativeTaczDuty.supplyReady()){release(body);return;}

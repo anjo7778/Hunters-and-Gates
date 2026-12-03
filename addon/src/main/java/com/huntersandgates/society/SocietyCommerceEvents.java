@@ -17,6 +17,11 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 public final class SocietyCommerceEvents {
     private SocietyCommerceEvents() {}
     @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void beforeTick(EntityTickEvent.Pre event){
+        if(!event.getEntity().level().isClientSide()&&ModList.get().isLoaded("hunter_society"))
+            DutyArmamentService.beforeNativeTick(event.getEntity());
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tick(EntityTickEvent.Post event) {
         if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society")){
             CommerceService.entityTick(event.getEntity());

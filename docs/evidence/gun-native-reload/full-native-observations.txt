@@ -1,0 +1,7 @@
+[00:58:23] [Server thread/INFO] [co.hu.te.NativeSocietyDutyReloadGameTests$Scenario/]: HG_NATIVE_PAID_DUTY gun=m700 purchased=3 actualProjectiles=3 nativeReload=true saveReopen=true staleBodyRejoin=true finiteExhaustion=true ticks=412
+[00:59:02] [Server thread/INFO] [co.hu.te.NativeSocietyDutyReloadGameTests$Scenario/]: HG_NATIVE_PAID_DUTY gun=m1911 purchased=10 actualProjectiles=10 nativeReload=true saveReopen=true staleBodyRejoin=true finiteExhaustion=true ticks=610
+[01:01:03] [Server thread/INFO] [co.hu.te.NativeSocietyDutyHunterGameTests$Fixture/]: HG_NATIVE_DUTY_HUNTER idleEquipmentTicks=8 combatEquipmentTicks=8 exactGun=true exactSupply=true roleRevocation=true staleBody=true transferredLot=true raidPriority=true armorUnchanged=true
+[01:01:38] [Server thread/INFO] [co.hu.te.NativeSocietyGateLifecycleGameTests$Fixture/]: HG_NATIVE_RED_GATE_JOURNEY dungeon=slrdungeons:blood_catacombs instance=031137f5-8c34-4349-a296-f6b8aa1b3f4d chunks=5 killedNativeBodies=8 entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true nativeClearReceiptObserved=true nativeClearReceiptConsumed=false sourceGateRemoved=false elapsedNativeTicks=55
+[01:01:55] [Server thread/INFO] [minecraft/GameTestServer]: ========= 618 GAME TESTS COMPLETE IN 8.610 min ======================
+[01:01:55] [Server thread/INFO] [minecraft/GameTestServer]: All 618 required tests passed :)
+BUILD SUCCESSFUL in 9m 28s

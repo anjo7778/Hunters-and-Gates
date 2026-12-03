@@ -65,6 +65,7 @@ import net.solocraft.init.SololevelingModEntities;
 import net.solocraft.init.SololevelingModGameRules;
 import net.solocraft.guild.GuildGateHelper;
 import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.util.GateCompletionTokens;
 
 /**
  * Actual native lifecycle owners, with bounded fixture preparation. The deadline
@@ -109,6 +110,165 @@ public final class NativeSocietyGateLifecycleGameTests {
     @GameTest(template = "empty", batch = RED, timeoutTicks = 30_000)
     public static void nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath(GameTestHelper helper) {
         run(helper, true, false);
+    }
+
+    private static final String COLLECTOR="huntersgates_native_collector_post_admission";
+    @BeforeBatch(batch=COLLECTOR)
+    public static void prepareCollectorRegion(ServerLevel level){NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);}
+    @AfterBatch(batch=COLLECTOR)
+    public static void restoreCollectorRegion(ServerLevel level){NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);}
+
+    /** Controlled post-admission fixture. The native generator/entry and encounter
+     * activation remain player-specific; do not count this as an autonomous raid. */
+    @GameTest(template="empty",batch=COLLECTOR,timeoutTicks=12_000)
+    public static void admittedCollectorTransfersExactOriginalDropAndDeniesReplay(GameTestHelper helper){
+        Fixture[] current={null};boolean[] done={false};long started=System.nanoTime();
+        BlockPos origin=new BlockPos(26_008,81,26_008);
+        Runnable close=()->{
+            if(done[0])return;done[0]=true;
+            if(current[0]!=null)current[0].close();
+        };
+        helper.testInfo.addListener(new GameTestListener(){
+            public void testStructureLoaded(GameTestInfo info){}
+            public void testPassed(GameTestInfo info,GameTestRunner runner){close.run();}
+            public void testFailed(GameTestInfo info,GameTestRunner runner){close.run();}
+            public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){close.run();}
+        });
+        helper.onEachTick(()->{
+            if(done[0])return;
+            try{
+                helper.assertTrue(System.nanoTime()-started<TimeUnit.SECONDS.toNanos(90),"Bounded post-admission fixture preparation");
+                if(current[0]==null){
+                    if(!capitalReady(helper.getLevel()))return;
+                    current[0]=new Fixture(helper);
+                    current[0].dungeon=current[0].nativeDungeonLevel();
+                    current[0].force(origin);
+                    return;
+                }
+                Fixture f=current[0];var chunk=new ChunkPos(origin);
+                if(!f.dungeon.areEntitiesLoaded(chunk.toLong())||!f.dungeon.isPositionEntityTicking(origin))return;
+                checkCollectorBridge(f,origin);
+                close.run();helper.succeed();
+            }catch(Throwable failure){
+                try{close.run();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+                if(failure instanceof RuntimeException runtime)throw runtime;
+                if(failure instanceof Error fatal)throw fatal;
+                throw new IllegalStateException("Native collector fixture failed",failure);
+            }
+        });
+    }
+
+    private static void checkCollectorBridge(Fixture f,BlockPos origin)throws Exception{
+        var helper=f.helper;var c=f.civic;var level=f.dungeon;
+        var registry=DungeonInstanceSavedData.get(level);UUID id=UUID.randomUUID();
+        var guild=c.guilds.createGuild("Collector fixture "+id.toString().substring(0,8),UUID.randomUUID(),"Autonomous collector fixture");
+        helper.assertTrue(guild!=null,"Actual native guild exists");
+        c.createdGuilds.add(guild);guild.level=10;
+        var guildProfile=new com.nexshey.huntersociety.data.SocietyGuildProfile(guild.id,"hg_collector_"+id,
+                com.nexshey.huntersociety.data.GuildStrategy.ECONOMIC,1_000_000,90);
+        guildProfile.targetRosterSize=50;c.data.putProfile(guildProfile);c.countries.registerGuild(guild.id,0);
+        c.data.getOrCreateGuildEconomyAccount(guild.id).treasury=1_000_000;
+        Entity nativeGate=c.gate();
+        helper.assertTrue(com.nexshey.huntersociety.gate.GateOperationsManager.claimForNpc(f.server,guild,guildProfile,nativeGate),
+                "Native guild claim exists on the actual loaded Gate");
+        nativeGate.getPersistentData().putString("slr_datapack_gate_instance",id.toString());
+        var life=com.huntersandgates.society.SocietyServices.state(f.server).life();
+        var profiles=new ArrayList<com.nexshey.huntersociety.data.SocietyHunterProfile>();
+        var bodies=new ArrayList<Entity>();var blocks=new LinkedHashMap<BlockPos,BlockState>();
+        try{
+            for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)for(int y=-1;y<=3;y++){
+                BlockPos pos=origin.offset(x,y,z);blocks.put(pos,level.getBlockState(pos));
+                level.setBlock(pos,y==-1?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState(),3);
+            }
+            for(int i=0;i<2;i++){
+                var profile=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,
+                        i==0?"Collector fixture fighter":"Collector fixture worker","E","Fighter");
+                profile.joinGuild(guild.id,0);profiles.add(profile);c.data.putHunterProfile(profile);
+                guild.hunters.add(new net.solocraft.guild.GuildHunter(profile.hunterId,profile.name,profile.rank,profile.hunterClass));
+                life.enroll(profile.hunterId,i==0?com.huntersandgates.society.life.LifeState.Career.HUNTER:
+                                com.huntersandgates.society.life.LifeState.Career.MATERIAL_COLLECTOR,
+                        com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,c.cycle(),0,0);
+                life.observe(profile.hunterId,c.cycle(),0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                c.countries.enroll(profile.hunterId,false,"",c.fixtureOrigin.getX(),c.fixtureOrigin.getZ(),true,null,c.cycle());
+                c.state.observe(profile.hunterId,false,profile.name,0,"E",com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,c.cycle());
+                var body=SololevelingModEntities.HUNTER.get().create(level);
+                helper.assertTrue(body!=null,"Actual native Hunter body factory");
+                body.setPos(Vec3.atBottomCenterOf(origin.offset(i==0?-2:1,0,0)));
+                body.setNoAi(true);body.setNoGravity(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(profile,body,level.getGameTime());
+                helper.assertTrue(level.addFreshEntity(body),"Real native worker body is loaded");
+                profile.presenceEntityId=body.getUUID();bodies.add(body);
+            }
+            var fighter=(net.solocraft.entity.HunterEntity)bodies.get(0);
+            var worker=(net.solocraft.entity.HunterEntity)bodies.get(1);
+            var workerProfile=profiles.get(1);
+            var creation=registry.create(id,DUNGEON,level.dimension(),7L,10,level.getGameTime());
+            helper.assertTrue(creation.success(),"Native SavedData admits controlled post-entry fixture record");
+            var instance=registry.getInstance(id).orElseThrow();
+            helper.assertTrue(instance.addRoom("fixture",DUNGEON,net.minecraft.world.level.block.Rotation.NONE,
+                    new DungeonInstanceSavedData.Bounds(origin.offset(-4,-1,-4),origin.offset(4,3,4))),
+                    "Native room record bounds the physical test area");
+            for(var profile:profiles)helper.assertTrue(instance.addParticipant(profile.hunterId),"Controlled native roster has exact guild member");
+            helper.assertTrue(guild.id.equals(com.huntersandgates.immersion.NativeDungeonMaterialWork.guildForInstance(level,id)),
+                    "Actual native roster and claim prove one autonomous guild");
+            var encounterResult=instance.createEncounter("fixture",ResourceLocation.parse("minecraft:skeleton"),false,1,0);
+            helper.assertTrue(encounterResult.success(),"Native encounter record created for the controlled fixture");
+            var encounter=instance.encounter("fixture").orElseThrow();
+            var mob=net.minecraft.world.entity.EntityType.SKELETON.create(level);
+            helper.assertTrue(mob!=null,"Actual native living body available");
+            mob.setPos(Vec3.atBottomCenterOf(origin));mob.setNoAi(true);mob.setNoGravity(true);
+            mob.getPersistentData().putString("slr_dungeon_instance",id.toString());
+            mob.getPersistentData().putString("slr_dungeon_encounter","fixture");
+            helper.assertTrue(level.addFreshEntity(mob),"Native tracked mob body loaded");bodies.add(mob);
+            encounter.activate();helper.assertTrue(encounter.trackMob(mob.getUUID()),"Native encounter tracks exact original body");
+            var damage=level.damageSources().mobAttack(fighter);
+            // Explicit post-entry fixture event inputs, not a claim of native
+            // NPC-only encounter generation, actual combat, or automatic exit.
+            com.huntersandgates.immersion.NativeDungeonMaterialWork.beforeNativeDeath(
+                    new net.neoforged.neoforge.event.entity.living.LivingDeathEvent(mob,damage));
+            var original=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE,3);
+            original.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Exact collector fixture stock"));
+            var drop=new net.minecraft.world.entity.item.ItemEntity(level,origin.getX()+.5,origin.getY()+.25,origin.getZ()+.5,original.copy());
+            drop.setNoGravity(true);
+            com.huntersandgates.immersion.NativeDungeonMaterialWork.observeDrops(
+                    new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(mob,damage,List.of(drop),true));
+            helper.assertTrue(level.addFreshEntity(drop),"Original fixture drop joins the real native level");bodies.add(drop);
+            var services=com.huntersandgates.society.SocietyServices.state(f.server);var commerce=services.commerce();
+            var lotId=com.huntersandgates.society.commerce.CommerceState.materialLotId(drop.getUUID());
+            helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.collectDungeonMaterial(worker,drop)
+                    &&commerce.lot(lotId)==null,"An uncleared instance never authorizes collection");
+            // The fixture supplies the native post-completion boundary. The
+            // production collector never calls these setters.
+            encounter.markCompleted();instance.setCompleted(true);
+            c.state.conceal(workerProfile.hunterId,true);
+            helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.collectDungeonMaterial(worker,drop)
+                    &&!drop.isRemoved(),"Concealed worker cannot acquire the stock");
+            c.state.conceal(workerProfile.hunterId,false);
+            UUID foreign=UUID.randomUUID();instance.addParticipant(foreign);
+            helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.collectDungeonMaterial(worker,drop)
+                    &&!drop.isRemoved(),"An unproven participant invalidates the guild-only work boundary");
+            instance.removeParticipant(foreign);
+            helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.collectDungeonMaterial(worker,drop),
+                    "Admitted active licensed collector moves the exact original local drop into native guild escrow");
+            var lot=commerce.lot(lotId);
+            helper.assertTrue(drop.isRemoved()&&lot!=null
+                    &&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.guild(guild.id))
+                    &&lot.dungeonMaterialSource.equals(drop.getUUID())
+                    &&net.minecraft.world.item.ItemStack.matches(original,net.minecraft.world.item.ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                    &&life.person(workerProfile.hunterId).workDays()==1,
+                    "Exactly one original count, component identity and work receipt survive collection");
+            helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.collectDungeonMaterial(worker,drop)
+                    &&commerce.lots().size()==1&&life.person(workerProfile.hunterId).workDays()==1,
+                    "Replaying the removed original cannot duplicate stock or work");
+            var restored=com.huntersandgates.society.commerce.CommerceState.fromTag(commerce.toTag());
+            helper.assertTrue(restored.materialRecovered(drop.getUUID())&&restored.lot(lotId).stack.equals(lot.stack),
+                    "Exact native escrow and source receipt survive codec reload");
+        }finally{
+            for(Entity body:bodies)if(!body.isRemoved())body.discard();
+            registry.remove(id);
+            for(var profile:profiles)c.data.allHunterProfiles().remove(profile);
+            blocks.forEach((pos,state)->level.setBlock(pos,state,3));
+        }
     }
 
     private static void run(GameTestHelper helper, boolean red, boolean neighbors) {
@@ -185,6 +345,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         long tickStarted;
         int stage;
         boolean closed;
+        boolean nativeClearReceiptObserved;
 
         Fixture(GameTestHelper helper) throws Exception {
             this.helper = helper;
@@ -515,16 +676,29 @@ public final class NativeSocietyGateLifecycleGameTests {
                 helper.assertTrue(portals.size() == 1, "Native completion creates exactly one scoped actual return portal");
                 hunter.player.setPos(portals.getFirst().position());
                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
+                // Pinned SLR 1.3.3 writes this receipt synchronously in
+                // DungeonDimensionPlayerLeavesDimensionProcedure.execute.
+                // IsGateClearedProcedure.onEntityTick then discards the source
+                // gate and consumes its token with GateCompletionTokens.remove
+                // every 20 entity ticks. Observe the authentic receipt before
+                // waiting for Hunter Society's later session cleanup.
+                String receipt = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                nativeClearReceiptObserved = GateCompletionTokens.contains(receipt, gate.getStringUUID())
+                        && receipt.indexOf(gate.getStringUUID()) == receipt.lastIndexOf(gate.getStringUUID());
+                helper.assertTrue(nativeClearReceiptObserved,
+                        "The actual scoped return emits exactly one native clear receipt for the original Gate UUID");
                 stage = 3;
             }
             if (stage == 3) {
                 if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                boolean receiptPending = GateCompletionTokens.contains(cleared, gate.getStringUUID());
+                boolean receiptConsumed = gate.isRemoved() && !cleared.contains(gate.getStringUUID());
                 helper.assertTrue(!hunter.state().dungeoning
                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
                                 && !instance.participants().contains(hunter.player.getUUID())
                                 && hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100
-                                && cleared.contains(gate.getStringUUID())
+                                && nativeClearReceiptObserved && (receiptPending || receiptConsumed)
                                 && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
@@ -533,13 +707,17 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 +" nativeInstanceTag="+hunter.player.getPersistentData().getString("slr_dungeon_instance")
                                 +" participant="+instance.participants().contains(hunter.player.getUUID())
                                 +" distanceSquared="+hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin))
-                                +" cleared="+cleared.contains(gate.getStringUUID())
+                                +" receiptObserved="+nativeClearReceiptObserved
+                                +" receiptPending="+receiptPending
+                                +" receiptConsumed="+receiptConsumed
+                                +" sourceGateRemoved="+gate.isRemoved()
                                 +" uniqueClear="+(cleared.indexOf(gate.getStringUUID())==cleared.lastIndexOf(gate.getStringUUID()))
                                 +" instanceRetired="+DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 +" occupied="+GateEntryManager.isOccupied(gate));
                 com.mojang.logging.LogUtils.getLogger().info(
-                        "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",
-                        DUNGEON, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);
+                        "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true nativeClearReceiptObserved={} nativeClearReceiptConsumed={} sourceGateRemoved={} elapsedNativeTicks={}",
+                        DUNGEON, instanceId, dungeonTickets.size(), killed.size(), nativeClearReceiptObserved,
+                        receiptConsumed, gate.isRemoved(), overworld.getGameTime() - tickStarted);
                 return true;
             }
             return false;

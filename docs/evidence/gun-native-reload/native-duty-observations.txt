@@ -1,0 +1,3 @@
+[00:51:24] [Server thread/INFO] [co.hu.te.NativeSocietyDutyReloadGameTests$Scenario/]: HG_NATIVE_PAID_DUTY gun=m700 purchased=3 actualProjectiles=3 nativeReload=true saveReopen=true staleBodyRejoin=true finiteExhaustion=true ticks=393
+[00:51:52] [Server thread/INFO] [co.hu.te.NativeSocietyDutyReloadGameTests$Scenario/]: HG_NATIVE_PAID_DUTY gun=m1911 purchased=10 actualProjectiles=10 nativeReload=true saveReopen=true staleBodyRejoin=true finiteExhaustion=true ticks=599
+[00:51:52] [Server thread/INFO] [co.hu.te.NativeSocietyDutyHunterGameTests$Fixture/]: HG_NATIVE_DUTY_HUNTER idleEquipmentTicks=8 combatEquipmentTicks=8 exactGun=true exactSupply=true roleRevocation=true staleBody=true transferredLot=true raidPriority=true armorUnchanged=true

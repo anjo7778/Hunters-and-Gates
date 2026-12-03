@@ -12,16 +12,20 @@ import net.solocraft.network.SololevelingModVariables;
 import net.solocraft.util.JobChangeQuestManager;
 import java.util.Optional;
 
-/** Reads real native identity and quest state. Does not register, assign, finish or bypass a native job. */
+/** Native Vessel identity and quest state. Selection authority remains in SLR's Job Change manager. */
 public final class JudgmentNativeAccess {
     public static final ResourceLocation SOUL_WARDEN=ResourceLocation.fromNamespaceAndPath("huntersgates","soul_warden");
+    private static final Vessel DEFINITION=Vessel.of(SOUL_WARDEN,Vessel.Kind.MONARCH,"Soul Warden","Soul Warden",
+            "Awaken Sans, complete the native Job Change requirements and all six chambers of the Trial of Judgment.");
     private JudgmentNativeAccess(){}
+    /** The native contributed-vessel API is registered before data pack loading, on both sides. */
+    static void register(){VesselRegistry.register(DEFINITION);}
     public record View(boolean ownsSans,boolean system,boolean vacant,boolean selectionPending,boolean nativePointsMet,
                        boolean nativeFinished,boolean soulWarden,int level,int jobLevel){}
     public static Vessel definition(){
-        // SLR 1.3.3 exposes only RULER/MONARCH kinds. Presentation choice is
-        // provisional and must pass native behavior review before registration.
-        return Vessel.of(SOUL_WARDEN,Vessel.Kind.MONARCH,"Soul Warden","Soul Warden","Keeper of the Trial of Judgment.");
+        // SLR's MONARCH type provides the contributed presentation; the stable
+        // namespaced identity does not match any built-in Monarch or its skills.
+        return DEFINITION;
     }
     public static Optional<View> view(ServerPlayer player){
         if(player==null||player.getServer()==null||!player.getServer().isSameThread()||!player.isAlive()||player.isRemoved()||player.isSpectator())return Optional.empty();

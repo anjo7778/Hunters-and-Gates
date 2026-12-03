@@ -20,13 +20,24 @@ public final class JudgmentProgressCommands {
                 .then(Commands.literal("status").executes(c->status(c.getSource())))
                 .then(Commands.literal("enter").executes(c->enter(c.getSource())))
                 .then(Commands.literal("leave").executes(c->leave(c.getSource(),false)))
-                .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true))));
+                .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true)))
+                .then(Commands.literal("claim").executes(c->claim(c.getSource()))));
     }
     private static int enter(CommandSourceStack source)throws CommandSyntaxException{
         tell(source,JudgmentHall.enter(source.getPlayerOrException()));return 1;
     }
     private static int leave(CommandSourceStack source,boolean abandon)throws CommandSyntaxException{
         tell(source,JudgmentHall.leave(source.getPlayerOrException(),abandon));return 1;
+    }
+    private static int claim(CommandSourceStack source)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        if(!JudgmentVesselClaim.ready(owner)){
+            source.sendFailure(Component.literal("Soul Warden is locked. Complete the native Job Change and the Judgment Hall trial, then return to the Overworld."));return 0;
+        }
+        // Open the already-authorized native selection UI. No free job command,
+        // no forced choice and no operator-only selection reset.
+        net.solocraft.util.JobChangeQuestManager.requestSelectionScreen(owner);
+        tell(source,"Select Soul Warden in the native Vessel screen. Native claim limits apply.");return 1;
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
@@ -59,7 +70,8 @@ public final class JudgmentProgressCommands {
         tell(source,"Native job threshold: level "+job.jobLevel()+" (current "+job.level()+"); selection pending="+job.selectionPending()+", native points met="+job.nativePointsMet());
         tell(source,"Trial certificates: "+save.certified()+"/3; completed chambers in current attempt: "+save.chambers()+"/6.");
         tell(source,JudgmentHall.status(owner));
-        tell(source,"/hunterjudgment enter | leave | abandon. Native job claims and higher trials are not enabled by this encounter candidate.");
+        tell(source,"Soul Warden: "+(job.soulWarden()?"native Vessel owned":JudgmentVesselClaim.ready(owner)?"eligible to select":"locked"));
+        tell(source,"/hunterjudgment enter | leave | abandon | claim. Higher trials/evolutions remain locked pending their native integration.");
         return 1;
     }
     private static void tell(CommandSourceStack source,String text){source.sendSuccess(()->Component.literal(text),false);}

@@ -1,4 +1,43 @@
-# Sans Colossus combat core — component checkpoint
+# Sans Colossus combat core — integration status and checkpoint history
+
+## Current integration status — 2026-12-02
+
+Integration source `6b37c95728996733e5cfc771d4da6bed1aec2ff7` combines
+the registered native Colossus, earned three-slot roster, owner management menu,
+six additional Sans techniques, and saved Eye of Judgment modes. Sans has 43 registered abilities; the
+three Colossus slots are instances of one ability. The management screen has
+four pages: Roster, Orders, Attacks and Recovery.
+
+The full-pack Java 21 Gradle build and all four source sets compiled. Verification
+passed **241 JVM tests**, **499 full-pack Minecraft GameTests**, **295 GameTests
+with Hunter Society absent**, and **239 Python tests**. The native executable
+sources last changed at `e634d4c2`; its complete tree is identical to the tested
+`39fc4dd4` tree. The subsequent `6b37c957` integration adds client-test code and
+its evidence verifier without changing production, JVM-test or GameTest sources.
+Generated-content verification reported 74 families and 296 abilities with no
+drift; all 67 licensed asset records and required notices were verified.
+
+Actual registered menu packet dispatch now passes, including owner tokens,
+selection, settings, replay, dormant slots and replacement-source rejection.
+Scripted native encounters earn the second and third certificates through real
+damage and upkeep; the dual-source case consumes actual native mana potions.
+The new client fixtures require six management-menu captures and fifteen Eye
+captures, including actual save/rejoin. Their current rendered acceptance is
+tracked in [development PR 69](https://github.com/anjo7778/Hunters-and-Gates/pull/69)
+and remains a required promotion gate. The older published `686157f` source passed
+its own rendered contract (3,650 checks, 444 screenshots, 296 abilities); that
+result does not cover these newly added client fixtures.
+
+Natural-world mastery playthrough, crowded multi-body balance, playable native
+Osteoforge, Job/Authority trials and full-family acceptance remain unfinished.
+This is a development integration, with release and Test Studio promotion pending.
+
+Earlier checkpoints below record the state at each original implementation
+stage. Their one-body limits, unregistered components, separate branches and
+pending local compilation describe those stages, not the current integration.
+Checkpoint eleven and the current verification receipt supersede those statuses.
+
+## First implementation checkpoint — historical
 
 This PR adds a dependency-free Java 21 combat scheduler, not a registered Minecraft summon or a completed Colossus. It is scoped to the Sans lead branch. The existing shared wolf/stag summon bodies and family extension controllers have finite lifetimes; the latter also have a four-block registration bound. Do not reuse those finite lifetimes for a sustained dragon or weaken the bounds of unrelated families.
 
@@ -73,3 +112,134 @@ Added native survival GameTest for level 49/50, actual exact payment, insufficie
 This follow-up branches from the exact seventh checkpoint c5bc344d8e289cfee9cfc6377b863f21a7b5b52f without changing its running workflow. It adds `/huntercolossus menu` on compatible clients: three pages for orders, explicit aimed attacks (including riding) and recovery preferences, real server health/mana percentage/status refreshed every two seconds, and an explicit Apply/Revert settings draft. The server rejects stale settings baselines, unknown save versions, non-Sans users, foreign menu tokens, replayed requests, arbitrary action/target strings and excessive request cadence. The existing owner anchor and native scheduler remain the sole execution and payment owners. No packet creates a summon, grants mana, changes mastery or accepts client damage/positions. The menu supports the current one-body runtime only; no additional summon challenge is granted.
 
 The dependency-free menu protocol and its checks were compiled and executed in Java 21: **4,065 assertions passed**, exact local Git blobs 88037ada74370c61a43f6f5a2391861e04e63749 and e8b98cc077fd5bfb0dfe9eb69391630e1bebbc52. This validates parsing, bounded fields, sequencing, replay, rate limiting and expiry; it does not prove actual networking or GUI rendering. Native compilation, actual menu save, denied-owner packet and rendered-client checks on this follow-up remain required. Neither the current Colossus PR nor this branch has been merged or released by this checkpoint.
+
+## Ninth checkpoint — earned simultaneous Colossus capacity
+
+Stacked on the verified one-body commit c5bc344d8e289cfee9cfc6377b863f21a7b5b52f (workflow 46933472020 passed native and rendered gates). The new roster preserves v1/v2 health as slot 1, independently saves up to three health fractions and permanent sequential certificates, never saves live entities or native payment tokens, and fails closed on unknown versions. Effective capacity above one requires earned Transcendent mastery. Pending slots reserve before native join callbacks; every additional body is a distinct full native 18% paid cast using the existing native cooldown and the shared construct budgets. The sole capacity exception is scoped to the exact funded Colossus handler, not other families. A shared scheduler debits 1% per body per second and staggers beams, retains stable slot cooldowns, and retires newest bodies when combined upkeep cannot be paid.
+
+Proposed certificate objectives: first, 60 actual paid combat seconds plus 10 confirmed hits against 3 distinct naturally encountered hostile targets; second, 120 paid combat seconds per dragon with both alive and recently fighting, at least 20 confirmed hits (minimum 5 per dragon) across 5 distinct hostiles. Idle casts, neutral targets, farm-tagged targets, other summons, and repeated same-tick receipts do not count. Unfinished progress is session-local and resets on relevant dismissal/logout; earned certificates persist. The owner can view all slot health/status and select an active slot with `/huntercolossus select <1|2|3>`. Menu branch #62 is deliberately separate and will need a roster-aware selector when integrated.
+
+Local Java 21 actual checks: 5,211 roster/certificate checks and 3,665 original combat-controller checks passed; exact committed roster, mastery and checks blobs bd0eb4bbfd34cc54f5deaa802c7c6efe3e943572, 7f7b24a9a5c0dfdf741e803bd3f1d5afc40443a8, 5e1a8d4fc0e48ada007a870c237d92393cd76976; changed combat controller blob 94b175ef3cc4eb73ee327bfb0b71a56138113a21. Native multi-body GameTest uses a restored earned-certificate save fixture, not manufactured runtime payment. Full native challenge playthrough, menu integration, save/rejoin and actual multi-body rendered acceptance remain unverified. No release or Test Studio changes.
+
+## Tenth checkpoint — management of the earned roster
+
+The management and mastery sources are reconciled. `/huntercolossus menu` now
+shows a Roster page with the three stable slots, each slot's own saved health and
+live phase, the earned simultaneous capacity, and the server-owned selection.
+Earned dormant slots can be inspected; locked slots cannot be selected. Orders,
+aimed attacks, riding and dismissal use only the selected active paid source.
+A dormant selection does not silently redirect commands to a sibling. Recovery
+preferences retain their existing owner-wide scope and are labeled as shared.
+
+Menu protocol version 2 sends exactly three bounded display records. The
+server remembers the selected slot and source UUID it last showed, and refuses
+an order if external selection, dismissal or replacement changed that source.
+Client packets cannot supply a target/source UUID, arbitrary slot index, health, capacity,
+damage or payment. Existing menu tokens, sequence/rate checks, settings baseline,
+owner/eligibility checks and the native anchor's execution/payment checks remain
+in force. Opening or selecting a roster slot grants no summon or certificate.
+
+Actual local Java 21 compilation and execution: **4,096 menu protocol checks
+passed**, including source replacement, stale selection, dormant targets,
+capacity/order/health bounds and the existing replay/expiry cases. The native
+paid multi-body fixture now additionally checks the roster snapshot, locked
+selection, independent third-source Hold/Dismiss, no redirect after dismissal,
+unchanged native mana and preservation of an unknown save version. Those new
+Minecraft assertions passed in the combined 489-test run at `f61ff9cf`.
+At that checkpoint actual menu packets and rendered GUI interaction were still
+unverified; checkpoint eleven adds the packet coverage and client scenarios.
+No release pins or Test Studio instance were changed by checkpoint ten.
+
+### Tenth-checkpoint verification commands — historical
+
+Run with Java 21, Gradle 9.2.1 and the hash-pinned full-pack dependencies:
+
+```text
+# From addon/; the local run used an isolated populated Gradle cache and --offline.
+gradle --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava runGameTestServer
+# From the repository root.
+python -m unittest discover -s tests -v
+python tools/family_content.py generate --check
+```
+
+The JVM XML reports 234 tests with zero failures, errors or skips. The fresh
+`addon/build/gametest-world/gametest-results.xml` contains 489 cases with zero
+failures or errors; the server reported all 489 required tests passed. Generated
+content verification reported no changed outputs. The rendered client was not
+run locally because this environment has no Xvfb display runner; hosted or
+interactive client verification must still exercise the current source.
+
+## Eleventh checkpoint — native earning and registered packet acceptance
+
+The first certificate case starts with one slot and earns the second through a
+paid cast, actual hostile damage and sixty paid combat seconds. Idle upkeep and
+a farm-tagged hostile do not manufacture progress. The dual case restores only
+the previously earned second-slot prerequisite, waits through the ordinary native
+summon cooldown, and sustains two separately paid sources. It requires 120 paid
+combat seconds per source, at least five spaced hits per body, twenty total hits
+and five targets. Four native mana potions are the only supplied restoration
+inventory; actual item use must consume each used potion and restore exactly its
+native amount without overfilling. A pre-completion checkpoint meets the hit and
+target objectives while still refusing the certificate on duration. Losing
+either source clears unfinished dual progress. Earned capacity survives
+dismissal and cast-session cleanup, and certification creates no free summon.
+These are deliberately scripted native encounters, not a natural-world playthrough.
+
+Two packet GameTests open the real owner command, encode and decode Minecraft's
+registered payload envelopes, dispatch through the native server listener, and
+observe responses actually emitted by the mock transport. They exercise foreign
+and superseded tokens, replay/rate limits, locked/dormant selection, stale saved
+settings, actual paid source replacement and packet-driven orders/dismissal.
+The three-slot certificate fixture used by other roster tests remains explicitly
+separate from this earning evidence.
+
+Two hosted `686157f` builds exposed an older NPC fixture losing its controlled
+target between native movement retries. The test-only correction reacquires only
+the still-valid Trial target before the ordinary native decision. Positive and
+negative native regressions require real paid movement/decoys and reject missing,
+removed or neutral targets. Production behavior, retry budgets and existing
+outcome assertions are unchanged.
+
+Current verification commands, with Java 21 and the pinned full-pack dependencies:
+
+```text
+gradle --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava runGameTestServer
+gradle --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer
+python -m unittest discover -s tests -v
+python tools/family_content.py generate --check
+python tools/verify_asset_library.py
+```
+
+The full native XML contains 499 passing cases; the optional-dependency-absent
+XML contains 295. The JVM XML contains 241 tests with zero failures, errors or
+skips, and the Python runner reports 239 passing tests. The new client evidence
+contracts have adversarial parser tests and compile with the pinned runtime.
+Actual client execution must still load their mixins, interact with the menu,
+submit Eye vertices, capture real PNGs and complete the real save/rejoin sequence.
+Local graphical execution is blocked by the runtime's denial of Unix display
+sockets; the hosted Xvfb workflow provides that execution environment.
+
+## Twelfth checkpoint — real menu input timing
+
+The first hosted attempt on `fd1cbd62` reached the real Roster, Orders, Attacks
+and Recovery captures, then stopped at the Apply click. The screen's normal
+two-second refresh started between the fixture's separate readiness and input
+steps, temporarily disabling the button. The captured controls fit their real
+480-by-270 GUI; this was an input scheduling race in the fixture.
+
+Client-test correction `86f8679d` checks readiness and performs the actual mouse
+or packet input in one client-thread polling call. A pending refresh continues
+the existing wait. Active/layout guards, one send per action, correlated real
+responses, all capture requirements and existing timeouts remain intact.
+Production behavior is unchanged. The corrected fixture compiles against the
+pinned runtime; its 28 menu-contract and 60 broader client-evidence tests pass.
+The development PR tracks the required new graphical execution, including the
+two remaining menu captures and Eye scenarios not reached by the first attempt.
+
+### Reconciled protocol-3 candidate
+
+Retains the newer PR 69 native earning, actual packet and rendered menu/Eye acceptance fixtures, and the PR 72 viewed-slot/source UUID echo guard. The registered packet and rendered probes now submit the v3 source fields. An additional native regression sends the retired source UUID after the replacement has already been shown; the delayed order must not act on the replacement. Dormant orders are refused at the stricter displayed-source boundary. The synthetic verifier fixture reflects that denial; no observed screenshots or runtime receipts are claimed for this source. All exact-source verification gates remain required.
+
+### Protocol-3 rendered request pacing
+
+Hosted retry 46959040661 failed at the actual `select_dormant` response with `Request refused: RATE_LIMIT`. Production uses four native server world ticks between admitted requests; the existing client fixture could submit the next request once four client ticks elapsed, while the integrated server was behind. This test-only follow-up passively observes every actual menu request at the server handler and samples the same owner's world clock on real server ticks. The existing atomic click/packet poll now also waits for the unchanged native request interval. No server tick, sequence, rate limit, menu state, packet response, or proof is synthesized. All original response/capture and native negative assertions remain enabled. Exact-source build and rendered validation are still required.

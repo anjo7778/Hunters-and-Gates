@@ -28,11 +28,11 @@ final class ColossusNativeRuntime {
     private ColossusNativeRuntime(ServerPlayer owner,ServerLevel level){
         this.owner=owner;this.level=level;this.session=PowerCombat.castSession(owner);
     }
-    static Optional<ColossusNativeRuntime> open(ServerPlayer owner,LeasedFamilyController source,int earnedLimit){
+    static Optional<ColossusNativeRuntime> open(ServerPlayer owner,LeasedFamilyController source,int earnedLimit,int slot){
         if(owner==null||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||!paidSource(owner,level,source))return Optional.empty();
         var runtime=new ColossusNativeRuntime(owner,level);
-        return runtime.admit(source,earnedLimit)?Optional.of(runtime):Optional.empty();
+        return runtime.admit(source,earnedLimit,slot)?Optional.of(runtime):Optional.empty();
     }
     private boolean thread(){return level.getServer().isSameThread();}
     private boolean validOwner(){
@@ -52,10 +52,10 @@ final class ColossusNativeRuntime {
     private boolean validSource(UUID id){
         return validOwner()&&id!=null&&paidSource(owner,level,sources.get(id));
     }
-    boolean admit(LeasedFamilyController source,int earnedLimit){
+    boolean admit(LeasedFamilyController source,int earnedLimit,int slot){
         if(advancing||!validOwner()||!paidSource(owner,level,source))return false;
         UUID id=source.getUUID();
-        if(sources.containsKey(id)||!combat.admitPaid(id,earnedLimit,level.getGameTime()))return false;
+        if(sources.containsKey(id)||!combat.admitPaid(id,earnedLimit,slot,level.getGameTime()))return false;
         sources.put(id,source);return true;
     }
     /** Only actual native mana is queried and debited; there is no shadow balance or free-cast fallback. */
@@ -80,6 +80,7 @@ final class ColossusNativeRuntime {
             // Revalidate even on a repeated tick; a revoked source cannot survive until the next debit.
             for(UUID id:List.copyOf(sources.keySet()))if(!validSource(id))retire(id);
             for(UUID id:combat.advance(level.getGameTime(),Set.copyOf(sources.keySet()),earnedLimit,mana))retire(id);
+            ColossusSessions.paidUpkeep(owner,this,combat.takePaidUpkeep(),level.getGameTime());
         }finally{advancing=false;}
     }
     boolean command(UUID id,ColossusCombatController.Command command){

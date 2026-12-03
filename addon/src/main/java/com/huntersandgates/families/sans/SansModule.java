@@ -21,8 +21,8 @@ public final class SansModule implements FamilyModule {
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
         SansCastMotions.register(bus);ColossusRegistration.register(bus);ColossusRecoveryStore.register(bus);
-        com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
         bus.addListener(ColossusMenuNetwork::register);
+        com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
     }
     /** Native funded entry for the level-50 development candidate. */

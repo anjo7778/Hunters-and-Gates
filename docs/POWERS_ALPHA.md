@@ -1,7 +1,7 @@
 # Hunter powers — 0.4.0-alpha.1 starter-kit alpha
 
-The source now implements all 74 requested families: 149 starter skills and 74
-player-only Authorities. [Every kit and its evidence](FAMILY_STATUS.md) is listed
+The source implements development kits for all 74 requested families.
+[Every kit, its current ability count and its evidence](FAMILY_STATUS.md) is listed
 in the implementation table. [The engine contract](POWER_PLATFORM.md) documents
 the actual scope, bounds and limitations. The installed profile follows the
 verified `pack.lock.json` release pin, rather than an arbitrary development JAR.
@@ -30,8 +30,25 @@ tournament, expanded society-growth or parkour roadmap.
    still uses the native registry, costs and cooldowns. `/hunterpowers help`
    gives first-use guidance.
 
-All families have an Authority unlock at native System ownership plus native
-level 100. The addon never grants the System, levels, rank or a separate XP pool.
+### Switching ability hotbar pages
+
+The ability hotbar already has **two pages of eight slots**. In the pinned
+SLR 1.3.3, **Skill Page 1 / 2** defaults to **Z**; use the current assignment
+shown under Controls → Solo Leveling Keybinds if you have remapped it.
+Enable native **Toggle Combat Mode** to use the skill bar. Number keys 1–8
+cast the corresponding skill on the active page.
+
+The page switch changes the ability bar and preserves the vanilla item slots.
+Page one holds equipped slots 1–8; page two holds slots 9–16. For example,
+`/hunterpowers equip 9 gaster_blaster` places a learned, owned Gaster Blaster
+in the first visible slot of page two. `/hunterpowers status` shows the active
+page and equipped skills. Both pages share the same native mana pool, and an
+ability keeps its cooldown when changing pages or equipped slots.
+
+Legacy true Authorities retain native System ownership plus native level 100
+gates. Current policy has 16 Authority candidates; the other 58 historical
+Authority IDs are Master signatures, as tracked in [family status](FAMILY_STATUS.md).
+The addon never grants the System, levels, rank or a separate XP pool.
 NPC hunters have saved independent hidden human potential at or below X and use
 native cooldowns without a fabricated player-capability mana pool. Player-only
 Authorities cannot be learned/cast by NPCs. Wider society growth and expanded
@@ -48,7 +65,7 @@ The original seven ids/names are retained: `bone_barrage`, `shortcut`,
 `gaster_blaster`, `lightning_mantle`, `arc_lightning`, `spirit_arsenal`, and
 `kinetic_release`. Existing learned skills, equipped choices and cooldown keys
 remain compatible. Arsenal Guard and Impact Brace extend the original families.
-The full 223-skill table is data-driven; it is not a promise that each fictional
+The skill catalogue is data-driven; it is not a promise that each fictional
 family already has every possible move or final encounter balance.
 
 Sans uses extracted MIT FxUndertale model/texture/animation/audio assets without

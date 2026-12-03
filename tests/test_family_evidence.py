@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from family_evidence import catalog_at,verify_gameplay
+from family_evidence import catalog_at,verify_gameplay,PLAYER_ONLY_ADDITIONS
 
 
 class FamilyEvidenceTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class FamilyEvidenceTests(unittest.TestCase):
         for family in families:
             kit=[a for a in self.catalog["abilities"] if a["family"]==family]
             self.evidence["players"][family]=[a["id"] for a in kit]
-            self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority" and a["id"]!="sans_gaster_colossus"]
+            self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority" and a["id"] not in PLAYER_ONLY_ADDITIONS]
 
     def test_complete_exact_kit_matrix_is_required(self):
         self.assertEqual(verify_gameplay(self.catalog,self.evidence,"test")["families"],74)

@@ -33,4 +33,40 @@ class SansEyeSettingsTest {
         assertEquals(0,SansEyePulse.opacity(new SansEyePulse.Cue(SansEyePulse.Kind.BONE,0xE6FF303D,121,121,1,
                 SansEyeSettings.Side.LEFT,true),0));
     }
+    @Test void steadyModesKeepTheirBaselineThroughActualCastSelection(){
+        for(var mode:new SansEyeSettings.Mode[]{SansEyeSettings.Mode.ALWAYS_ON,
+                SansEyeSettings.Mode.COMBAT_ONLY,SansEyeSettings.Mode.PROGRESSIVE}){
+            boolean steady=mode.steady(true,true);
+            for(int phase:new int[]{0,43,119}){
+                var idle=SansEyePulse.selectForSettings(null,steady,0xE6FF303D,SansEyeSettings.Side.RIGHT,phase,1);
+                for(int age:new int[]{0,1,30,31}){
+                    var cast=new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,0xE6FF303D,age,31,2);
+                    var selected=SansEyePulse.selectForSettings(cast,steady,0xE6FF303D,SansEyeSettings.Side.RIGHT,phase,1);
+                    assertTrue(selected.steady());
+                    assertEquals(SansEyeSettings.Side.RIGHT,selected.side());
+                    assertEquals(age<31?SansEyePulse.Kind.BLASTER:SansEyePulse.Kind.BONE,selected.kind());
+                    assertEquals(age<31?2:1,selected.sourceId());
+                    for(double partial:new double[]{0,.5,1}){
+                        assertEquals(SansEyePulse.opacity(idle,partial),SansEyePulse.opacity(selected,partial));
+                        assertTrue(SansEyePulse.opacity(selected,partial)>.5);
+                    }
+                }
+            }
+        }
+    }
+    @Test void castOnlySelectionKeepsNativeAgeTintAndExpiry(){
+        for(boolean steady:new boolean[]{SansEyeSettings.Mode.CAST_ONLY.steady(true,true),
+                SansEyeSettings.Mode.PROGRESSIVE.steady(false,false)}){
+            var cast=new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,0xE6FF303D,0,31,2);
+            var selected=SansEyePulse.selectForSettings(cast,steady,0xE632ADFF,SansEyeSettings.Side.RIGHT,43,1);
+            assertEquals(cast.withSide(SansEyeSettings.Side.RIGHT),selected);
+            assertEquals(0, SansEyePulse.opacity(selected,0));
+            assertNull(SansEyePulse.selectForSettings(null,steady,0xE632ADFF,SansEyeSettings.Side.RIGHT,43,1));
+            var expired=new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,0xE6FF303D,31,31,2);
+            assertNull(SansEyePulse.selectForSettings(expired,steady,0xE632ADFF,SansEyeSettings.Side.RIGHT,43,1));
+        }
+        var cast=new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,0xE6FF303D,0,31,2);
+        assertEquals(cast.argb(),SansEyePulse.selectForSettings(cast,true,0xE632ADFF,
+                SansEyeSettings.Side.RIGHT,43,1).argb());
+    }
 }

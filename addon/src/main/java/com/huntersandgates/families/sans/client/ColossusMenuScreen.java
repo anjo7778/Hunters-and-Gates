@@ -15,10 +15,10 @@ import static com.huntersandgates.families.sans.ColossusRenewal.Settings;
 
 /** Owner status and explicit orders. Settings remain a local draft until Apply. */
 public final class ColossusMenuScreen extends Screen {
-    private enum Page { ORDERS, ATTACKS, RECOVERY }
+    private enum Page { ROSTER, ORDERS, ATTACKS, RECOVERY }
     private ColossusMenuNetwork.State state;
     private Settings baseline,draft;
-    private Page page=Page.ORDERS;
+    private Page page=Page.ROSTER;
     private String status;
     private int left,top,panel,nextSequence,pending,waiting,since=40;
     private boolean stale,compact,automatic;
@@ -34,14 +34,18 @@ public final class ColossusMenuScreen extends Screen {
         compact=width<268||height<178;
         if(compact){button("Close",width/2-40,Math.max(0,height-22),80,18,this::onClose);return;}
         panel=Math.min(390,width-12);left=(width-panel)/2;top=(height-174)/2;
-        int x=left+8,w=panel-16,third=(w-8)/3,half=(w-4)/2;
+        int x=left+8,w=panel-16,third=(w-8)/3,half=(w-4)/2,tabWidth=(w-12)/4;
         int i=0;
         for(Page tab:Page.values()){
             String name=tab.name().substring(0,1)+tab.name().substring(1).toLowerCase(java.util.Locale.ROOT);
-            var b=button(name,x+i++*(third+4),top+54,third,18,()->{page=tab;clearWidgets();init();});
+            var b=button(name,x+i++*(tabWidth+4),top+54,tabWidth,18,()->{page=tab;clearWidgets();init();});
             b.active=page!=tab;
         }
-        if(page==Page.ORDERS){
+        if(page==Page.ROSTER){
+            action("",Action.SELECT_1,x,top+77,w);
+            action("",Action.SELECT_2,x,top+98,w);
+            action("",Action.SELECT_3,x,top+119,w);
+        }else if(page==Page.ORDERS){
             action("Follow",Action.FOLLOW,x,top+77,third);
             action("Guard",Action.GUARD,x+third+4,top+77,third);
             action("Attack aimed",Action.ATTACK,x+2*(third+4),top+77,third);
@@ -76,12 +80,22 @@ public final class ColossusMenuScreen extends Screen {
     private void action(String label,Action action,int x,int y,int w){
         orders.put(action,button(label,x,y,w,18,()->request(action,false)));
     }
-    private void change(Settings next){if(!stale&&pending==0){draft=next;status="Unsaved changes.";update();}}
+    private void change(Settings next){if(!stale&&pending==0){draft=next;status="Unsaved shared recovery changes.";update();}}
     private boolean available(){return !stale&&pending==0&&since>=4;}
     private void update(){
         if(compact)return;boolean available=available();
-        orders.forEach((action,b)->b.active=available&&(action==Action.DISMISS?state.dismiss():state.orders())
-                &&(action!=Action.GASTER_BEAM||baseline.permitsBeam(true)));
+        var roster=state.roster();
+        var selected=roster.selected()<0?null:roster.slots().get(roster.selected());
+        orders.forEach((action,b)->{
+            int slot=action.selection();
+            if(slot>=0){
+                var view=roster.slots().get(slot);
+                String health=view.healthBps()<0?"":(" / "+Math.round(view.healthBps()/100.0)+"% HP");
+                b.setMessage(Component.literal((roster.selected()==slot?"Selected ":"Colossus ")+(slot+1)+": "+view.phase()+health));
+                b.active=available&&slot<roster.capacity()&&slot!=roster.selected();
+            }else b.active=available&&selected!=null&&(action==Action.DISMISS?selected.active():selected.orders())
+                    &&(action!=Action.GASTER_BEAM||baseline.permitsBeam(true));
+        });
         if(refresh!=null)refresh.active=available;
         if(revert!=null)revert.active=available&&!draft.equals(baseline);
         if(repair!=null){
@@ -101,7 +115,9 @@ public final class ColossusMenuScreen extends Screen {
         update();
         try{
             PacketDistributor.sendToServer(new ColossusMenuNetwork.Request(state.token(),pending,action.name(),
-                    action==Action.SAVE?baseline.encode():"",action==Action.SAVE?draft.encode():""));
+                    action==Action.SAVE?baseline.encode():"",action==Action.SAVE?draft.encode():"",
+                    com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource(action)?state.roster().selected():-1,
+                    com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource(action)?state.viewedSource():null));
         }catch(RuntimeException disconnected){
             pending=0;stale=true;status="Connection unavailable. Reopen menu.";update();
         }
@@ -141,10 +157,14 @@ public final class ColossusMenuScreen extends Screen {
         g.fill(left,top,left+panel,top+174,0xFF101824);
         g.renderOutline(left,top,panel,174,0xFF455D72);
         g.fill(left+1,top+1,left+panel-1,top+3,0xFFE24E60);
-        g.drawString(font,"SANS / GASTER COLOSSUS",left+8,top+7,0xFFF2F5FF,false);
-        g.drawString(font,font.plainSubstrByWidth(state.phase(),panel-16),left+8,top+19,0xFFB9C7DB,false);
+        var roster=state.roster();
+        var selected=roster.selected()<0?null:roster.slots().get(roster.selected());
+        g.drawString(font,"SANS / COLOSSI "+roster.activeCount()+" / "+roster.capacity(),left+8,top+7,0xFFF2F5FF,false);
+        String phase=selected==null?"Locked: level 50 / Advanced":"Colossus "+(roster.selected()+1)+": "+selected.phase();
+        if(page==Page.RECOVERY)phase="Recovery preferences apply to every Colossus.";
+        g.drawString(font,font.plainSubstrByWidth(phase,panel-16),left+8,top+19,0xFFB9C7DB,false);
         int half=(panel-20)/2;
-        bar(g,left+8,top+32,half,"Health",state.healthBps(),0xFFDB5665);
+        bar(g,left+8,top+32,half,selected==null?"Health":"Slot "+(roster.selected()+1)+" health",selected==null?-1:selected.healthBps(),0xFFDB5665);
         bar(g,left+12+half,top+32,half,"Native mana",state.manaBps(),0xFF52A9D9);
         g.drawString(font,font.plainSubstrByWidth(status==null?"":status,panel-16),left+8,top+140,0xFFC9D5E5,false);
         super.render(g,mouseX,mouseY,partial);

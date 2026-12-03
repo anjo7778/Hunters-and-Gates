@@ -8393,6 +8393,64 @@
       ]
     },
     {
+      "id": "sans_bone_lance",
+      "family": "sans",
+      "name": "Hunter Bone Lance",
+      "summary": "Bone Lance \u2014 Sans",
+      "detail": "Level 15 and beginner mastery. Fire one fast bone that pierces up to three eligible hostiles and stops at cover. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 80,
+      "tier": "mastery",
+      "npc_mastery": "beginner",
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 1,
+          "damage": 7,
+          "speed": 1.5,
+          "spread": 0,
+          "visual": "sans_bone",
+          "pierce": 3,
+          "lifetime": 50
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_vortex",
+      "family": "sans",
+      "name": "Hunter Bone Vortex",
+      "summary": "Bone Vortex \u2014 Sans",
+      "detail": "Level 55 and advanced mastery. Rotate a finite bone field while a nearby soul vortex draws in valid enemies. Leave the radius or break the source to escape. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 12,
+          "bone_pattern": "storm",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 8,
+          "charge_ticks": 14,
+          "duration_ticks": 80,
+          "damage": 3
+        },
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 6,
+          "duration_ticks": 80,
+          "pulse_ticks": 20,
+          "damage": 2,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
       "id": "sans_gaster_colossus",
       "family": "sans",
       "name": "Hunter Gaster Colossus",
@@ -8409,6 +8467,88 @@
           "handler": "sans:gaster_colossus",
           "damage": 18,
           "range": 48
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_crush",
+      "family": "sans",
+      "name": "Hunter Soul Crush",
+      "summary": "Soul Crush \u2014 Sans",
+      "detail": "Level 55 and advanced mastery. Compress one aimed hostile soul with a damaging burst and a short, expiring movement binding. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "soul_lock",
+          "range": 14,
+          "duration_ticks": 30,
+          "damage": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_grip",
+      "family": "sans",
+      "name": "Hunter Soul Grip",
+      "summary": "Soul Grip \u2014 Sans",
+      "detail": "Level 41 and advanced mastery. Pull an aimed eligible hostile for a short interval. Native collision and line-of-sight protections apply. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "pull",
+          "range": 14,
+          "duration_ticks": 50,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_impact",
+      "family": "sans",
+      "name": "Hunter Soul Impact",
+      "summary": "Soul Impact \u2014 Sans",
+      "detail": "Level 35 and intermediate mastery. A close-range magical burst knocks back eligible hostile targets. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "area_attack",
+          "radius": 6,
+          "damage": 7,
+          "knockback": 1.2,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_restoration",
+      "family": "sans",
+      "name": "Hunter Soul Restoration",
+      "summary": "Soul Restoration \u2014 Sans",
+      "detail": "Level 38 and intermediate mastery. After confirmed native mana payment, heal up to 15% of your actual maximum health. No overheal, ally heal or free repeat. Native SLR mana band and cooldown.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 600,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 1,
+          "radius": 0
         }
       ]
     }

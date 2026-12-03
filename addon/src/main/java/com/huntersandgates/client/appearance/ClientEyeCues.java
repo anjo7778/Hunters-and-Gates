@@ -67,12 +67,11 @@ public final class ClientEyeCues {
         if(snapshot==null)return cue!=null&&cue.valid()?cue:null; // legacy cast-only clients/servers
         var state=snapshot.state();
         if(!state.pulses())return null;
-        if(cue!=null&&cue.valid())return cue.withSide(state.side());
         long age=level.getGameTime()-snapshot.received();
-        if(!state.steady()||age<0||age>45)return null;
+        boolean steady=state.steady()&&age>=0&&age<=45;
         // Stable head-local shimmer, not a spawned construct or a world light source.
         int phase=(int)Math.floorMod(level.getGameTime(),120L);
-        return new SansEyePulse.Cue(SansEyePulse.Kind.BONE,state.argb(),phase,121,player.getId(),state.side(),true);
+        return SansEyePulse.selectForSettings(cue,steady,state.argb(),state.side(),phase,player.getId());
     }
 
     private static SansEyePulse.Cue sample(Entity e){

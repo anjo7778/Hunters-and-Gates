@@ -1,0 +1,1190 @@
+{
+  "synthetic_fixture": "Unit-test data only; never actual rendered-client acceptance evidence.",
+  "world_frames": 300,
+  "checks": [
+    "Sans eye client fixture restored",
+    "Sans eye settings survive actual save and rejoin"
+  ],
+  "screenshots": {
+    "probe_sans_twin_blasters_eye_progressive_learning": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 100,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "progressive_learning",
+        "settings": "1:progressive:left",
+        "combat": true,
+        "mastery": "BEGINNER",
+        "commands": [
+          "hunterappearance eye mode progressive",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1000,
+        "wire": {
+          "sequence": 1,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": false,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 200
+        },
+        "draw": {
+          "frame": 1000,
+          "world_tick": 201,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 0,
+          "steady": false,
+          "kind": "NONE",
+          "source_id": 0,
+          "side": "none",
+          "opacity": 0,
+          "core_argb": 0,
+          "center": [],
+          "head_matrix": [],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 999,
+          "last_frame": 1000,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 0,
+          "cast_frames": 0,
+          "minimum_opacity": 0
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_progressive_transcendent": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 110,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "progressive_transcendent",
+        "settings": "1:progressive:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode progressive",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1050,
+        "wire": {
+          "sequence": 2,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 210
+        },
+        "draw": {
+          "frame": 1050,
+          "world_tick": 211,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 11,
+          "side": "left",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1049,
+          "last_frame": 1050,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 0,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_cast_only_idle": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 120,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "cast_only_idle",
+        "settings": "1:cast_only:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode cast_only",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1100,
+        "wire": {
+          "sequence": 3,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": false,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 220
+        },
+        "draw": {
+          "frame": 1100,
+          "world_tick": 221,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 0,
+          "steady": false,
+          "kind": "NONE",
+          "source_id": 0,
+          "side": "none",
+          "opacity": 0,
+          "core_argb": 0,
+          "center": [],
+          "head_matrix": [],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1099,
+          "last_frame": 1100,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 0,
+          "cast_frames": 0,
+          "minimum_opacity": 0
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_cast_only_active": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 130,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "cast_only_active",
+        "settings": "1:cast_only:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode cast_only",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1150,
+        "wire": {
+          "sequence": 4,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": false,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 230
+        },
+        "draw": {
+          "frame": 1150,
+          "world_tick": 231,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": false,
+          "kind": "BLASTER",
+          "source_id": 41,
+          "side": "left",
+          "opacity": 0.5,
+          "core_argb": 1946103869,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {
+            "id": 41,
+            "age": 4,
+            "lifetime": 36,
+            "source": "sans_twin_blasters"
+          },
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1149,
+          "last_frame": 1150,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 2,
+          "minimum_opacity": 0.4
+        },
+        "native_cast": {
+          "receipt_id": "00000002-2222-4222-8222-222222222222",
+          "actor": "11111111-1111-4111-8111-111111111111",
+          "source": "sans_twin_blasters",
+          "payment": "PLAYER_MANA",
+          "paid_amount": 80,
+          "borrowed": false,
+          "mana_before": 1000.0,
+          "mana_after": 920.0,
+          "native_max_mana": 1000.0
+        },
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_cast_only_expired": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 140,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "cast_only_expired",
+        "settings": "1:cast_only:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode cast_only",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1200,
+        "wire": {
+          "sequence": 5,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": false,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 240
+        },
+        "draw": {
+          "frame": 1200,
+          "world_tick": 241,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 0,
+          "steady": false,
+          "kind": "NONE",
+          "source_id": 0,
+          "side": "none",
+          "opacity": 0,
+          "core_argb": 0,
+          "center": [],
+          "head_matrix": [],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1199,
+          "last_frame": 1200,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 0,
+          "cast_frames": 0,
+          "minimum_opacity": 0
+        },
+        "native_cast": {
+          "receipt_id": "00000002-2222-4222-8222-222222222222",
+          "actor": "11111111-1111-4111-8111-111111111111",
+          "source": "sans_twin_blasters",
+          "payment": "PLAYER_MANA",
+          "paid_amount": 80,
+          "borrowed": false,
+          "mana_before": 1000.0,
+          "mana_after": 920.0,
+          "native_max_mana": 1000.0
+        },
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_combat_only_on": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 150,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "combat_only_on",
+        "settings": "1:combat_only:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode combat_only",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1250,
+        "wire": {
+          "sequence": 6,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 250
+        },
+        "draw": {
+          "frame": 1250,
+          "world_tick": 251,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 11,
+          "side": "left",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1249,
+          "last_frame": 1250,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 0,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_combat_only_off": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 160,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "combat_only_off",
+        "settings": "1:combat_only:left",
+        "combat": false,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode combat_only",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1300,
+        "wire": {
+          "sequence": 7,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": false,
+          "steady": false,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 260
+        },
+        "draw": {
+          "frame": 1300,
+          "world_tick": 261,
+          "renderer": "native_humanoid",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 0,
+          "steady": false,
+          "kind": "NONE",
+          "source_id": 0,
+          "side": "none",
+          "opacity": 0,
+          "core_argb": 0,
+          "center": [],
+          "head_matrix": [],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1299,
+          "last_frame": 1300,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 0,
+          "cast_frames": 0,
+          "minimum_opacity": 0
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_always_on_before": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 170,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "always_on_before",
+        "settings": "1:always_on:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode always_on",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1350,
+        "wire": {
+          "sequence": 8,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 270
+        },
+        "draw": {
+          "frame": 1350,
+          "world_tick": 271,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 11,
+          "side": "left",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1349,
+          "last_frame": 1350,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 0,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_always_on_start": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 180,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "always_on_start",
+        "settings": "1:always_on:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode always_on",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1400,
+        "wire": {
+          "sequence": 9,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 280
+        },
+        "draw": {
+          "frame": 1400,
+          "world_tick": 281,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BLASTER",
+          "source_id": 42,
+          "side": "left",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {
+            "id": 42,
+            "age": 1,
+            "lifetime": 36,
+            "source": "sans_twin_blasters"
+          },
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1349,
+          "last_frame": 1400,
+          "samples": 4,
+          "layer_frames": 4,
+          "draw_frames": 4,
+          "cast_frames": 2,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {
+          "receipt_id": "00000003-2222-4222-8222-222222222222",
+          "actor": "11111111-1111-4111-8111-111111111111",
+          "source": "sans_twin_blasters",
+          "payment": "PLAYER_MANA",
+          "paid_amount": 80,
+          "borrowed": false,
+          "mana_before": 1000.0,
+          "mana_after": 920.0,
+          "native_max_mana": 1000.0
+        },
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_always_on_end": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 190,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "always_on_end",
+        "settings": "1:always_on:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode always_on",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1450,
+        "wire": {
+          "sequence": 10,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 290
+        },
+        "draw": {
+          "frame": 1450,
+          "world_tick": 291,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BLASTER",
+          "source_id": 42,
+          "side": "left",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {
+            "id": 42,
+            "age": 34,
+            "lifetime": 36,
+            "source": "sans_twin_blasters"
+          },
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1349,
+          "last_frame": 1450,
+          "samples": 68,
+          "layer_frames": 68,
+          "draw_frames": 68,
+          "cast_frames": 66,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {
+          "receipt_id": "00000003-2222-4222-8222-222222222222",
+          "actor": "11111111-1111-4111-8111-111111111111",
+          "source": "sans_twin_blasters",
+          "payment": "PLAYER_MANA",
+          "paid_amount": 80,
+          "borrowed": false,
+          "mana_before": 1000.0,
+          "mana_after": 920.0,
+          "native_max_mana": 1000.0
+        },
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_always_on_after": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 200,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "always_on_after",
+        "settings": "1:always_on:left",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode always_on",
+          "hunterappearance eye side left"
+        ],
+        "captured_frame": 1500,
+        "wire": {
+          "sequence": 11,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "left",
+          "received_tick": 300
+        },
+        "draw": {
+          "frame": 1500,
+          "world_tick": 301,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 11,
+          "side": "left",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1349,
+          "last_frame": 1500,
+          "samples": 72,
+          "layer_frames": 72,
+          "draw_frames": 72,
+          "cast_frames": 68,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {
+          "receipt_id": "00000003-2222-4222-8222-222222222222",
+          "actor": "11111111-1111-4111-8111-111111111111",
+          "source": "sans_twin_blasters",
+          "payment": "PLAYER_MANA",
+          "paid_amount": 80,
+          "borrowed": false,
+          "mana_before": 1000.0,
+          "mana_after": 920.0,
+          "native_max_mana": 1000.0
+        },
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_always_on_right": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 210,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "always_on_right",
+        "settings": "1:always_on:right",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode always_on",
+          "hunterappearance eye side right"
+        ],
+        "captured_frame": 1550,
+        "wire": {
+          "sequence": 12,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "right",
+          "received_tick": 310
+        },
+        "draw": {
+          "frame": 1550,
+          "world_tick": 311,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 11,
+          "side": "right",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            -0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1549,
+          "last_frame": 1550,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 0,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_off_active": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 220,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "off_active",
+        "settings": "1:off:right",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode off",
+          "hunterappearance eye side right"
+        ],
+        "captured_frame": 1600,
+        "wire": {
+          "sequence": 13,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": false,
+          "steady": false,
+          "argb": -419483587,
+          "side": "right",
+          "received_tick": 320
+        },
+        "draw": {
+          "frame": 1600,
+          "world_tick": 321,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 0,
+          "steady": false,
+          "kind": "NONE",
+          "source_id": 0,
+          "side": "none",
+          "opacity": 0,
+          "core_argb": 0,
+          "center": [],
+          "head_matrix": [],
+          "cast": {
+            "id": 43,
+            "age": 4,
+            "lifetime": 36,
+            "source": "sans_twin_blasters"
+          },
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1599,
+          "last_frame": 1600,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 0,
+          "cast_frames": 2,
+          "minimum_opacity": 0
+        },
+        "native_cast": {
+          "receipt_id": "00000004-2222-4222-8222-222222222222",
+          "actor": "11111111-1111-4111-8111-111111111111",
+          "source": "sans_twin_blasters",
+          "payment": "PLAYER_MANA",
+          "paid_amount": 80,
+          "borrowed": false,
+          "mana_before": 1000.0,
+          "mana_after": 920.0,
+          "native_max_mana": 1000.0
+        },
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_saved_before": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 230,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "saved_before",
+        "settings": "1:always_on:right",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [
+          "hunterappearance eye mode always_on",
+          "hunterappearance eye side right"
+        ],
+        "captured_frame": 1650,
+        "wire": {
+          "sequence": 14,
+          "world_epoch": 1,
+          "entity_id": 11,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "right",
+          "received_tick": 330
+        },
+        "draw": {
+          "frame": 1650,
+          "world_tick": 331,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 11,
+          "side": "right",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            -0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1649,
+          "last_frame": 1650,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 0,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {},
+        "save": {}
+      }
+    },
+    "probe_sans_twin_blasters_eye_saved_rejoined": {
+      "source_ability": "sans_twin_blasters",
+      "construct_kind": -1,
+      "world_frame": 240,
+      "viewpoint": "test-only native third-person viewport; actual production caster model",
+      "close_caster_view": false,
+      "family_phase": {
+        "probe": "sans_eye",
+        "case": "saved_rejoined",
+        "settings": "1:always_on:right",
+        "combat": true,
+        "mastery": "TRANSCENDENT",
+        "commands": [],
+        "captured_frame": 1700,
+        "wire": {
+          "sequence": 15,
+          "world_epoch": 2,
+          "entity_id": 12,
+          "owner": "11111111-1111-4111-8111-111111111111",
+          "pulses": true,
+          "steady": true,
+          "argb": -419483587,
+          "side": "right",
+          "received_tick": 340
+        },
+        "draw": {
+          "frame": 1700,
+          "world_tick": 341,
+          "renderer": "epicfight_native",
+          "player": "11111111-1111-4111-8111-111111111111",
+          "layer_calls": 1,
+          "quads": 2,
+          "steady": true,
+          "kind": "BONE",
+          "source_id": 12,
+          "side": "right",
+          "opacity": 0.8,
+          "core_argb": -1191235523,
+          "center": [
+            -0.125,
+            -0.21875,
+            -0.2535
+          ],
+          "head_matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "cast": {},
+          "camera": "third_person_front"
+        },
+        "window": {
+          "first_frame": 1699,
+          "last_frame": 1700,
+          "samples": 2,
+          "layer_frames": 2,
+          "draw_frames": 2,
+          "cast_frames": 0,
+          "minimum_opacity": 0.75
+        },
+        "native_cast": {},
+        "save": {
+          "saved_settings": "1:always_on:right",
+          "rejoined_settings": "1:always_on:right",
+          "disconnected": true,
+          "world_changed": true,
+          "server_player_changed": true,
+          "old_epoch": 1,
+          "new_epoch": 2
+        }
+      }
+    }
+  }
+}

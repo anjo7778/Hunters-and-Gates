@@ -5,7 +5,7 @@ public final class SansEyePulse {
     private SansEyePulse() {}
     public enum Kind { BONE, SHORTCUT, BLASTER }
 
-    /** Ages are synchronized by the actual cast entity, not a new client timer. */
+    /** Cast ages follow the actual entity; steady presentation uses synchronized world time. */
     public record Cue(Kind kind,int argb,int age,int lifetime,int sourceId,
                       SansEyeSettings.Side side,boolean steady) {
         public Cue(Kind kind,int argb,int age,int lifetime,int sourceId){
@@ -27,6 +27,15 @@ public final class SansEyePulse {
         if(a.kind()!=b.kind())return a.kind().ordinal()>b.kind().ordinal()?a:b;
         if(a.age()!=b.age())return a.age()<b.age()?a:b;
         return a.sourceId()>=b.sourceId()?a:b;
+    }
+
+    /** A steady mode keeps its world-time shimmer during casts while retaining the cast's identity and tint. */
+    public static Cue selectForSettings(Cue cast,boolean steady,int argb,SansEyeSettings.Side side,
+                                       int phase,int playerId) {
+        boolean hasCast=cast!=null&&cast.valid();
+        if(!steady)return hasCast?cast.withSide(side):null;
+        return new Cue(hasCast?cast.kind():Kind.BONE,hasCast?cast.argb():argb,
+                phase,121,hasCast?cast.sourceId():playerId,side,true);
     }
 
     public static double opacity(Cue cue,double partialTick) {

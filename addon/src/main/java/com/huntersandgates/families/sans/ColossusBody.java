@@ -68,6 +68,7 @@ public final class ColossusBody extends PathfinderMob {
         entityData.set(PALETTE,AppearanceProfiles.saved(actor).encode());face(actor.getLookAngle());
         assemblyUntil=level.getGameTime()+22;publish("assemble",assemblyUntil,null);return true;
     }
+    boolean combatReady(){return live()&&level().getGameTime()>=assemblyUntil;}
     private boolean live(){
         return source!=null&&owner!=null&&owner.isAlive()&&!owner.isRemoved()&&!isRemoved()&&isAlive()
                 &&owner.level()==level()&&source.level()==level()&&!source.isRemoved()
@@ -194,7 +195,8 @@ public final class ColossusBody extends PathfinderMob {
     private Vec3 followGoal(){
         Vec3 back=owner.getLookAngle().multiply(1,0,1).normalize();
         if(back.lengthSqr()<.1)back=new Vec3(0,0,1);
-        return owner.position().subtract(back.scale(5)).add(0,.8,0);
+        double side=source.slot()==0?0:source.slot()==1?4.5:-4.5;
+        return owner.position().subtract(back.scale(5)).add(-back.z*side,.8,back.x*side);
     }
     private void land(){
         if(landPosition==null){
@@ -315,10 +317,14 @@ public final class ColossusBody extends PathfinderMob {
             showUntil=e.level().getGameTime()+6;publish("beam_fire",showUntil,shot);
             for(var target:e.level().getEntitiesOfClass(LivingEntity.class,new AABB(vec(shot.mouth()),vec(shot.end())).inflate(.1),this::hostile).stream().limit(16).toList()){
                 if(!live()||!e.valid())break;AABB b=target.getBoundingBox();
+                float before=target.getHealth()+target.getAbsorptionAmount();
+                boolean witness=masteryTarget(target);
                 if(shot.hits(new ColossusBeamGeometry.Box(vec(new Vec3(b.minX,b.minY,b.minZ)),vec(new Vec3(b.maxX,b.maxY,b.maxZ))))
                         &&FormationCombatBudget.mayHit(owner,target.getUUID())
-                        &&PowerTargets.hit(owner,target,PowerEngine.damage(owner,e.step().number("damage",0)),e.step(),e.lease()))
+                        &&PowerTargets.hit(owner,target,PowerEngine.damage(owner,e.step().number("damage",0)),e.step(),e.lease())){
                     FormationCombatBudget.hit(owner,target.getUUID());
+                    if(witness&&live()&&e.valid())source.confirmedHit(target.getUUID(),Math.max(0,before-target.getHealth()-target.getAbsorptionAmount()),e.level().getGameTime());
+                }
             }
             return;
         }
@@ -335,13 +341,23 @@ public final class ColossusBody extends PathfinderMob {
             float damage=(float)Math.min(1024,base+Math.sqrt(Math.max(0,NativeHunterAccess.strength(owner)))*.65);
             if(!Float.isFinite(damage)||damage<=0)continue;
             float before=target.getHealth()+target.getAbsorptionAmount();
+            boolean witness=masteryTarget(target);
             var type=e.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK);
             if(target.hurt(new DamageSource(type,this,owner),damage)){
                 FormationCombatBudget.hit(owner,target.getUUID());
-                if(live()&&e.valid())PowerMasteryEvents.damage(owner,target,e.step(),e.abilityId(),
-                        Math.max(0,before-target.getHealth()-target.getAbsorptionAmount()),true);
+                if(live()&&e.valid()){
+                    double actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
+                    PowerMasteryEvents.damage(owner,target,e.step(),e.abilityId(),actual,true);
+                    if(witness)source.confirmedHit(target.getUUID(),actual,e.level().getGameTime());
+                }
             }
         }
+    }
+    /** Only naturally encountered actual attacking mobs contribute to the earned summon certificates. */
+    private boolean masteryTarget(LivingEntity target){
+        return hostile(target)&&target instanceof Mob mob&&(mob.getTarget()==owner||mob.getTarget()==this)
+                &&!target.getPersistentData().contains("huntersgates_summoner")
+                &&!target.getPersistentData().getBoolean("huntersgates_mastery_farm");
     }
     private void publish(String phase,long until,ColossusBeamGeometry.Beam beam){
         if(level().isClientSide)return;CompoundTag tag=new CompoundTag();tag.putString("phase",phase);tag.putLong("until",until);

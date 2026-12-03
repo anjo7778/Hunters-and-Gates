@@ -23,13 +23,24 @@ final class WorkshopCollection {
         @Override public CompoundTag output(){return output.copy();}
         @Override public CompoundTag pattern(){return pattern.copy();}
     }
-    record Closed(UUID job,UUID hunter,UUID outputLot,BlockPos station,BlockPos pylon,long cycle){
+    record Closed(UUID job,UUID hunter,UUID outputLot,BlockPos station,BlockPos pylon,long cycle,
+                  int country,int remainingMana,Map<UUID,CompoundTag> held){
         Closed{
             Objects.requireNonNull(job);Objects.requireNonNull(hunter);Objects.requireNonNull(outputLot);
             station=Objects.requireNonNull(station).immutable();pylon=Objects.requireNonNull(pylon).immutable();
-            if(!outputLot.equals(job)||cycle<0||station.getY()!=pylon.getY()
+            var snapshots=new LinkedHashMap<UUID,CompoundTag>();
+            held.forEach((id,stack)->snapshots.put(Objects.requireNonNull(id),stack.copy()));
+            held=Collections.unmodifiableMap(snapshots);
+            if(!held.containsKey(outputLot)||held.isEmpty()||held.size()>WorkshopReservations.MAX_DEBITS+1
+                ||held.values().stream().anyMatch(CompoundTag::isEmpty)||country<0||country>31
+                ||remainingMana<0||remainingMana>10000||!outputLot.equals(job)||cycle<0||station.getY()!=pylon.getY()
                 ||Math.abs((long)station.getX()-pylon.getX())+Math.abs((long)station.getZ()-pylon.getZ())!=1)
                 throw new IllegalArgumentException("Invalid closed workshop receipt");
+        }
+        @Override public Map<UUID,CompoundTag> held(){
+            var result=new LinkedHashMap<UUID,CompoundTag>();
+            held.forEach((id,stack)->result.put(id,stack.copy()));
+            return Collections.unmodifiableMap(result);
         }
     }
     private static boolean within(BlockPos a,BlockPos b,int radius){
@@ -99,13 +110,18 @@ final class WorkshopCollection {
         var product=new Lot(job.id(),Owner.hunter(job.hunter()),capture.output(),
             title.substring(0,Math.min(160,title.length())),cycle);
         product.stockCountry=job.country();product.lastActionCycle=cycle;
-        var receipt=new Closed(job.id(),job.hunter(),product.id,job.station(),job.pylon(),cycle);
+        var held=new LinkedHashMap<UUID,CompoundTag>();
+        remaining.forEach((id,stack)->{if(!stack.isEmpty())held.put(id,stack);});
+        held.put(product.id,product.stack);
+        var receipt=new Closed(job.id(),job.hunter(),product.id,job.station(),job.pylon(),cycle,job.country(),
+            transfer.initialMana()-transfer.manaCost(),held);
         if(!state.recordProduction(job.production(),cycle))return false;
         for(var entry:remaining.entrySet()){
             var lot=state.lots.get(entry.getKey());
             if(entry.getValue().isEmpty()){state.lots.remove(lot.id);continue;}
-            lot.stack=entry.getValue();lot.status=LotStatus.STORED;lot.workshopFor=null;lot.lastActionCycle=cycle;
+            lot.stack=entry.getValue();lot.status=LotStatus.WORKSHOP_SETTLED;lot.workshopFor=job.id();lot.lastActionCycle=cycle;
         }
+        product.status=LotStatus.WORKSHOP_SETTLED;product.workshopFor=job.id();
         state.lots.put(product.id,product);
         state.workshopCaptures.remove(job.id());state.workshopTransfers.remove(job.id());state.workshopJobs.remove(job.id());
         state.workshopClosed.put(job.id(),receipt);state.changed();return true;
@@ -123,7 +139,13 @@ final class WorkshopCollection {
         for(var receipt:state.workshopClosed.values()){
             var row=new CompoundTag();row.putUUID("job",receipt.job());row.putUUID("hunter",receipt.hunter());
             row.putUUID("output_lot",receipt.outputLot());row.putLong("station",receipt.station().asLong());
-            row.putLong("pylon",receipt.pylon().asLong());row.putLong("cycle",receipt.cycle());list.add(row);
+            row.putLong("pylon",receipt.pylon().asLong());row.putLong("cycle",receipt.cycle());
+            row.putInt("country",receipt.country());row.putInt("remaining_mana",receipt.remainingMana());
+            var held=new ListTag();
+            receipt.held().forEach((id,stack)->{
+                var slot=new CompoundTag();slot.putUUID("lot",id);slot.put("stack",stack);held.add(slot);
+            });
+            row.put("held",held);list.add(row);
         }
         return list;
     }
@@ -153,15 +175,50 @@ final class WorkshopCollection {
         for(var entry:rows(root,"workshop_closed",MAX_CLOSED)){
             var row=(CompoundTag)entry;
             for(var key:List.of("station","pylon","cycle"))require(row,key,Tag.TAG_LONG);
+            require(row,"country",Tag.TAG_INT);require(row,"remaining_mana",Tag.TAG_INT);
+            var held=new LinkedHashMap<UUID,CompoundTag>();
+            for(var value:rows(row,"held",WorkshopReservations.MAX_DEBITS+1)){
+                var slot=(CompoundTag)value;require(slot,"stack",Tag.TAG_COMPOUND);
+                if(held.putIfAbsent(slot.getUUID("lot"),slot.getCompound("stack"))!=null)
+                    throw new IllegalArgumentException("Repeated settled workshop lot");
+            }
             var receipt=new Closed(row.getUUID("job"),row.getUUID("hunter"),row.getUUID("output_lot"),
-                BlockPos.of(row.getLong("station")),BlockPos.of(row.getLong("pylon")),row.getLong("cycle"));
+                BlockPos.of(row.getLong("station")),BlockPos.of(row.getLong("pylon")),row.getLong("cycle"),
+                row.getInt("country"),row.getInt("remaining_mana"),held);
             if(state.workshopJobs.containsKey(receipt.job())||state.workshopClosed.containsKey(receipt.job())
                     ||state.workshopJobs.values().stream().anyMatch(job->overlaps(receipt,job))
                     ||protects(state,receipt.station(),false)||protects(state,receipt.pylon(),false)
                     ||protects(state,receipt.pylon().above(),false))
                 throw new IllegalArgumentException("Conflicting closed workshop receipt");
             state.workshopClosed.put(receipt.job(),receipt);
+            if(!currentHeld(state,receipt))throw new IllegalArgumentException("Unmatched settled workshop stock");
         }
+        for(var lot:state.lots.values())if(lot.status==LotStatus.WORKSHOP_SETTLED){
+            var receipt=state.workshopClosed.get(lot.workshopFor);
+            if(receipt==null||!receipt.held().containsKey(lot.id))
+                throw new IllegalArgumentException("Orphan settled workshop stock");
+        }
+    }
+    /** The exact closed receipt is the only authority for releasing held lots. */
+    static boolean currentHeld(CommerceState state,Closed receipt){
+        if(receipt==null||!receipt.equals(state.workshopClosed.get(receipt.job())))return false;
+        for(var entry:receipt.held().entrySet()){
+            var lot=state.lots.get(entry.getKey());
+            if(lot==null||lot.status!=LotStatus.WORKSHOP_SETTLED||!receipt.job().equals(lot.workshopFor)
+                    ||!lot.owner.equals(Owner.hunter(receipt.hunter()))||lot.stockCountry!=receipt.country()
+                    ||lot.uniqueAegis||lot.equipped||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null
+                    ||!lot.accessorySlot.isEmpty()||lot.bidder!=null||lot.regionalBid||lot.freight!=null
+                    ||lot.refining!=null||lot.refiningFor!=null||!lot.stack.equals(entry.getValue()))return false;
+        }
+        return true;
+    }
+    /** Call only after verifying the settled save and empty, unmarked native machines on disk. */
+    static boolean releaseSettled(CommerceState state,Closed receipt){
+        if(!currentHeld(state,receipt))return false;
+        for(var id:receipt.held().keySet()){
+            var lot=state.lots.get(id);lot.status=LotStatus.STORED;lot.workshopFor=null;
+        }
+        state.workshopClosed.remove(receipt.job());state.changed();return true;
     }
     private static boolean overlaps(Closed closed,WorkshopReservations.Job job){
         var a=Set.of(closed.station(),closed.pylon(),closed.pylon().above());

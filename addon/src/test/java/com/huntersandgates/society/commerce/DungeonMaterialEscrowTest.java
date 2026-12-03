@@ -7,6 +7,35 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class DungeonMaterialEscrowTest {
+    @Test void paidLocalOreHandoffMovesExactStackAndRetainsPermanentSource(){
+        UUID source=UUID.randomUUID(),hunter=UUID.randomUUID();
+        var state=new CommerceState();var exact=new CompoundTag();
+        exact.putString("id","huntersgates:raw_mithril");exact.putInt("count",3);
+        var lot=new CommerceState.Lot(CommerceState.materialLotId(source),CommerceState.Owner.hunter(hunter),
+                exact,"Recovered mithril",1);
+        lot.dungeonMaterialSource=source;lot.stockCountry=2;lot.ownedSinceCycle=4;lot.endsCycle=4;
+        state.lots.put(lot.id,lot);
+        assertFalse(state.handoffRecoveredOre(lot,2,5)); // no funded bid observed
+        lot.bids=1;
+        assertFalse(state.handoffRecoveredOre(lot,1,5));
+        assertFalse(state.handoffRecoveredOre(lot,2,4));
+        lot.status=CommerceState.LotStatus.IN_TRANSIT;
+        assertFalse(state.handoffRecoveredOre(lot,2,5));
+        lot.status=CommerceState.LotStatus.STORED;
+        lot.materialProcessed=true;
+        assertFalse(state.handoffRecoveredOre(lot,2,5));
+        lot.materialProcessed=false;
+        assertTrue(state.handoffRecoveredOre(lot,2,5));
+        assertFalse(state.handoffRecoveredOre(lot,2,5));
+        assertNull(state.lot(lot.id));assertEquals(1,state.lots.size());
+        var destination=state.lots.values().iterator().next();
+        assertEquals(exact,destination.stack);assertEquals(lot.owner,destination.owner);
+        assertEquals(2,destination.stockCountry);assertEquals(4,destination.ownedSinceCycle);
+        assertNull(destination.dungeonMaterialSource);assertFalse(state.canRecoverMaterial(source));
+        var restored=CommerceState.fromTag(state.toTag());
+        assertEquals(exact,restored.lot(destination.id).stack);assertEquals(1,restored.materialSourceCount());
+        assertFalse(restored.canRecoverMaterial(source));
+    }
     @Test void originalOreCannotRecoverAgainAfterClaimPruneAndReload(){
         UUID instance=UUID.randomUUID();
         UUID source=com.huntersandgates.immersion.DungeonMaterialPolicy.oreSource(instance,11,80,-9);

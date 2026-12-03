@@ -2735,6 +2735,35 @@ justify it.
   remains a blocker to genuinely autonomous NPC interior creation and
   lawful portal interaction. No release or Test Studio activation.
 
+## Checkpoint 74: focused native entry, exit and settlement contract audit
+
+- Autonomous NPC dungeon entry and exit remain blocked on the actual pinned
+  upstream actor/participant contract. The broad raid-content inventory has
+  a class-wide reference budget; earlier methods can consume it before
+  return requests, cleanup or settlement methods are reached.
+- Added a separate read-only focused inventory of ten known lifecycle class
+  identities across the same SHA-256-verified native dependencies, including
+  the actual DatapackDungeonGateHandler by unique simple class name.
+  Missing/ambiguous class identities fail the audit rather than guessing
+  packages. Per-method symbolic-reference limits preserve later method
+  coverage and explicitly report omissions. Only declarations, descriptors
+  and member references are emitted, not native instructions or literals.
+- The existing broad content audit is unchanged by default. The new
+  --lifecycle-only option and branch-scoped, read-only GitHub Actions job
+  produce the focused artifact without a second full-pack validation.
+- Three local Python unit tests passed: class discovery/ambiguity, separate
+  per-method budgets including late return/cleanup and literal exclusion,
+  and actual method-name matching with bounded declarations. The committed
+  module and tests match locally tested blobs
+  f033184403e9e456e6dbfd4ee13a8a04194cd5d1 and
+  af3fd30b0b0e79eebe698014f2ecc78e1bc084f8.
+- This is audit preparation, not a working NPC entry or exit implementation.
+  Pinned native artifacts are not available locally; the focused audit must
+  run on the exact locked dependencies and its results must be reviewed
+  before adding new mutation or settlement hooks. The existing checkpoint
+  70 server validation was still queued on inspection. No gameplay,
+  dependency, release, main or Test Studio changes.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

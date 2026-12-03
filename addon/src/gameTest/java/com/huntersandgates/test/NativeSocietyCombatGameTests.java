@@ -183,12 +183,12 @@ public final class NativeSocietyCombatGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60)
+    @GameTest(template = "empty", batch = "huntersgates_tracking_loss", timeoutTicks = 60)
     public static void nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration(GameTestHelper helper) {
         trackingLoss(helper, false);
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60)
+    @GameTest(template = "empty", batch = "huntersgates_tracking_reentry", timeoutTicks = 60)
     public static void nativeTrackingCleanupCannotInvalidateANewerActorSession(GameTestHelper helper) {
         trackingLoss(helper, true);
     }

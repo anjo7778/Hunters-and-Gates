@@ -197,6 +197,7 @@ public final class NpcArtifactUse {
             case ALLY_HEAL,ALLY_CLEANSE,ALLY_STATUS -> role.contains("heal")||role.contains("support");
             case TARGET_STATUS,TARGET_FREEZE,TARGET_IGNITE,KNOCKBACK,DISPEL -> !role.contains("heal");
             case SELF_STATUS -> NpcArtifactMobility.jumpEffect(e)?NpcArtifactMobility.jumpReady(actor)
+                :NpcArtifactVision.supports(e)?NpcArtifactVision.prepare(actor)!=null
                 :!e.status().equals(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST)
                 &&!e.status().equals(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)
                 ||(!role.contains("heal")&&!role.contains("mage")&&!role.contains("archer")&&!role.contains("ranger"));
@@ -272,10 +273,15 @@ public final class NpcArtifactUse {
         try{
             long now=server.overworld().getGameTime();
             if(now<0)return false;
+            // Existing native night vision can notice another actual threat
+            // without spending a second artifact charge.
+            if(!jumping&&NpcArtifactVision.noticeActive(hunter))return false;
             LivingEntity target=jumping||safeIdle?null:NpcArtifactCombat.target(hunter);
             if(target!=null&&NpcAegisEscrow.activate(hunter,data,state,profile,target,now))return true;
             java.util.List<HunterEntity> nearby=null;
             java.util.List<LivingEntity> summons=null;
+            boolean surveyedDarkness=false;
+            LivingEntity approachingThreat=null;
             Choice choice=null;
             // One loaded search per distinct existing compass range per decision.
             var surveys=new java.util.HashMap<Double,java.util.Optional<ScoutReport>>();
@@ -294,7 +300,10 @@ public final class NpcArtifactUse {
                 }
                 var effect=definition.effect();
                 LivingEntity recipient=target;
-                if(NpcArtifactSupport.supports(effect)){
+                if(NpcArtifactVision.supports(effect)){
+                    if(!surveyedDarkness){approachingThreat=NpcArtifactVision.prepare(hunter);surveyedDarkness=true;}
+                    recipient=approachingThreat;
+                }else if(NpcArtifactSupport.supports(effect)){
                     if(nearby==null)nearby=NpcArtifactSupport.nearby(hunter);
                     recipient=NpcArtifactSupport.choose(hunter,effect,nearby);
                 }else if(effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY){

@@ -33,6 +33,7 @@ REQUIRED = {
         "npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline",
         "npcSoulAnchorPaysForOneNativeFatalHitWard",
         "npcNavigationJumpUsesOriginalAccessoryAndNativeVelocity",
+        "npcNightVisionPaysOnlyForActualDarkApproachingNativeThreat",
         "autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork",
         "autonomousRefiningConsumesOneUnitFromMultistackOwnedLots",
     ),

@@ -289,7 +289,15 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         p.write_json(self.root / 'addon/dependencies.lock.json', extra)
         valid = deepcopy(self.lock)
-        self.assertEqual(len(dependencies.dependencies(self.root, valid)), 7)
+        # Phase 2 adds the two reviewed traversal pins; activated external
+        # runtime artifacts must still be deduplicated by exact project ID.
+        combined = dependencies.dependencies(self.root, valid)
+        self.assertEqual(len(combined), 9)
+        self.assertEqual({m['projectID'] for m in combined},
+                         {1, 918614, 405076, 269024, 658286, 266707, 388908, 482378, 1259252})
+        by_project = {m['projectID']: m for m in combined}
+        for pin in extra['mods']:
+            self.assertEqual(by_project[pin['projectID']], pin)
         changed = deepcopy(valid)
         changed['external_runtime'][0]['runtimeGroup'] = None
         with self.assertRaisesRegex(p.PackError, 'locks disagree'):

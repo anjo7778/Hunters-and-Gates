@@ -40,6 +40,29 @@ class WorkshopSupplySelectionTest {
             List.of(local,remote),10,"SHAPING",50,false).getFirst();
         assertTrue(supplied.offers().isEmpty());assertFalse(supplied.fuelNeeded());
     }
+    @Test void expensiveLocalPreferenceCannotHideCompleteAffordableRoute(){
+        var local=offer(INGOT,2,8,true);
+        var remote=offer(INGOT,2,2,false);
+        var pattern=offer(PATTERN,1,4,true);
+        var fuel=offer(FUEL,1,4,true);
+        var all=List.of(local,remote,pattern,fuel);
+        var affordable=WorkshopSupplySelection.plans(List.of(SHAPING),Map.of(),all,10,"SHAPING",0,true).getFirst();
+        assertEquals(10,affordable.price());assertEquals(Set.of(remote,pattern,fuel),Set.copyOf(affordable.offers()));
+        assertTrue(WorkshopSupplySelection.plans(List.of(SHAPING),Map.of(),all,9,"SHAPING",0,true).isEmpty());
+        var localFirst=WorkshopSupplySelection.plans(List.of(SHAPING),Map.of(),all,16,"SHAPING",0,true).getFirst();
+        assertEquals(Set.of(local,pattern,fuel),Set.copyOf(localFirst.offers()));
+    }
+    @Test void oneCheapUnitCannotStrandAnOtherwiseAffordableBundle(){
+        var single=offer(INGOT,1,2,true);var bundle=offer(INGOT,2,3,true);
+        var pattern=offer(PATTERN,1,1,true);
+        var plan=WorkshopSupplySelection.plans(List.of(SHAPING),Map.of(),List.of(single,bundle,pattern),4,"SHAPING",50,false).getFirst();
+        assertEquals(4,plan.price());assertEquals(Set.of(bundle,pattern),Set.copyOf(plan.offers()));
+        assertEquals(3,plan.missing());assertFalse(plan.fuelNeeded());
+        assertTrue(WorkshopSupplySelection.plans(List.of(SHAPING),Map.of(PATTERN,1),List.of(single,single),10,"SHAPING",50,false).isEmpty(),
+            "One real lot cannot appear as two independent offers");
+        assertTrue(WorkshopSupplySelection.plans(List.of(SHAPING),Map.of(PATTERN,1),List.of(single),10,"SHAPING",50,false).isEmpty(),
+            "One insufficient original is never counted twice");
+    }
     @Test void fuelCrystalIsAdditionalToAnyCrystalConsumedByRecipe(){
         var stage=NativeStationWorkPlan.stages().stream().filter(s->s.inputs().contains(FUEL)).findFirst().orElseThrow();
         int required=Collections.frequency(stage.inputs(),FUEL);

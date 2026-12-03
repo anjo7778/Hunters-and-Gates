@@ -23,7 +23,7 @@ public final class PrivateSystemArchive {
     private static final int PAGE_SIZE=8;
     private static final String INSTANCE="slr_dungeon_instance";
     private PrivateSystemArchive(){}
-    private static boolean eligible(ServerPlayer player){
+    static boolean eligible(ServerPlayer player){
         return player!=null&&player.getServer()!=null&&player.getServer().isSameThread()
             &&player.isAlive()&&!player.isRemoved()&&!player.isSpectator()&&!player.getAbilities().instabuild
             &&NativeHunterAccess.isAwakened(player)&&NativeHunterAccess.isSystemPlayer(player)
@@ -76,6 +76,7 @@ public final class PrivateSystemArchive {
     }
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         event.getDispatcher().register(Commands.literal("huntersystem")
+            .then(Commands.literal("vault").executes(c->PrivateSystemVault.open(c.getSource().getPlayerOrException())?1:0))
             .then(Commands.literal("archive")
                 .executes(c->show(c.getSource().getPlayerOrException(),1))
                 .then(Commands.argument("page",IntegerArgumentType.integer(1,SystemArchiveLedger.MAX_PER_PLAYER/PAGE_SIZE))

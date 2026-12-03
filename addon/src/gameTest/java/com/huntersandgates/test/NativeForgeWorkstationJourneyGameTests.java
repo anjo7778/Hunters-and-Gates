@@ -27,7 +27,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
-import net.solocraft.init.SololevelingModEntities;
 
 /** Elapsed native movement and strike proof. No direct tick calls, position
  * changes after setup, replacement actor, fabricated products or extra wages.
@@ -36,6 +35,7 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class NativeForgeWorkstationJourneyGameTests {
     private NativeForgeWorkstationJourneyGameTests(){}
+    private record Walk(HunterEntity body,Vec3 original,ItemStack hand,long gold,long stock){}
 
     @GameTest(template="empty",batch="huntersgates_native_forge_workstation_journey",timeoutTicks=240)
     @SuppressWarnings("unchecked")
@@ -75,11 +75,11 @@ public final class NativeForgeWorkstationJourneyGameTests {
 
             BlockPos point=fixture.workshop.entrance().relative(Direction.SOUTH,6);
             BlockPos anvil=point.relative(Direction.EAST,6);
-            List<ChunkPos> forced=new ArrayList<>();
+            List<ChunkPos> required=new ArrayList<>(),forced=new ArrayList<>();
             cleanup.add(()->{for(var chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);});
             for(int cx=(point.getX()-4)>>4;cx<=(point.getX()+10)>>4;cx++)
                 for(int cz=(point.getZ()-4)>>4;cz<=(point.getZ()+4)>>4;cz++){
-                    var chunk=new ChunkPos(cx,cz);
+                    var chunk=new ChunkPos(cx,cz);required.add(chunk);
                     if(!level.getForcedChunks().contains(chunk.toLong())){
                         level.setChunkForced(cx,cz,true);forced.add(chunk);
                     }
@@ -98,31 +98,54 @@ public final class NativeForgeWorkstationJourneyGameTests {
             observer.player.setPos(Vec3.atBottomCenterOf(point.relative(Direction.SOUTH,2)));
             observer.player.setNoGravity(true);
             level.addNewPlayer(observer.player);fixture.registerPlayer(observer.player);
-            var body=(HunterEntity)SololevelingModEntities.HUNTER.get().create(level);
-            helper.assertTrue(body!=null,"Native Hunter entity is available");
-            body.setPos(Vec3.atBottomCenterOf(point));body.setNoAi(false);body.setOnGround(true);
-            HunterPresenceManager.syncIdentity(smith,body,level.getGameTime());
-            helper.assertTrue(level.addFreshEntity(body),"The actual original smith body is loaded");
-            smith.presenceEntityId=body.getUUID();
+            Walk[] walk={null};Vec3[] last={null};int[] preparing={0},ticks={0};UUID[] strike={null};
             cleanup.add(()->{
-                for(var hammer:level.getEntitiesOfClass(ForgeHammerEntity.class,body.getBoundingBox().inflate(12)))
-                    if(hammer.ownedBy(body))hammer.discard();
-                body.discard();ForgePresentation.stopped(server);
+                // Clear the actual native presence before dropping the profile,
+                // including a partially initialized factory result on failure.
+                if(smith.presenceEntityId!=null&&level.getEntity(smith.presenceEntityId) instanceof HunterEntity body)
+                    for(var hammer:level.getEntitiesOfClass(ForgeHammerEntity.class,body.getBoundingBox().inflate(12)))
+                        if(hammer.ownedBy(body))hammer.discard();
+                HunterPresenceManager.clearProfile(server,smith);ForgePresentation.stopped(server);
             });
-            var original=body.position();var hand=body.getMainHandItem().copy();long gold=smith.marketGold;
-            long stock=services.commerce().lots().stream().filter(l->l.owner.id().equals(smith.hunterId)).count();
-            ForgePresentation.begin(server,data,smith);
-            helper.assertTrue(body.position().equals(original)&&!body.getNavigation().isDone()
-                    &&body.getNavigation().getPath()!=null&&body.getNavigation().getPath().canReach(),
-                    "The ordinary presentation requests real native navigation without moving the body immediately");
-            Vec3[] last={original};int[] ticks={0};UUID[] strike={null};
             helper.onEachTick(()->{
                 if(finished[0])return;
                 try{
+                    if(walk[0]==null){
+                        // Forcing a chunk schedules entity IO; it does not make
+                        // a newly added body visible or ticking synchronously.
+                        boolean ready=required.stream().allMatch(chunk->level.areEntitiesLoaded(chunk.toLong())
+                                &&level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),point.getY(),chunk.getMiddleBlockZ())));
+                        if(!ready){helper.assertTrue(++preparing[0]<40,
+                                "The explicit workshop corridor must finish native entity IO before the unchanged walking clock starts");return;}
+                        // syncIdentity alone is not presence admission: native
+                        // reconciliation correctly retires unanchored bodies.
+                        helper.assertTrue(HunterPresenceManager.anchorProfileAt(server,smith,point,UUID.randomUUID()),
+                                "The native presence owner accepts the actual workshop anchor");
+                        var nativeBody=smith.presenceEntityId==null?null:level.getEntity(smith.presenceEntityId);
+                        helper.assertTrue(nativeBody instanceof HunterEntity,
+                                "The native presence factory materializes the original smith beside the real observer");
+                        var body=(HunterEntity)nativeBody;
+                        helper.assertTrue(smith.presenceAnchored&&!smith.presenceAmbient&&!body.isNoAi()
+                                &&HunterPresenceManager.profileFor(data,body)==smith,
+                                "Native presence admission retains an anchored identity and enabled original AI");
+                        body.setOnGround(true); // Initial contact with the explicit supported fixture floor.
+                        var observation=new Walk(body,body.position(),body.getMainHandItem().copy(),smith.marketGold,
+                                services.commerce().lots().stream().filter(l->l.owner.id().equals(smith.hunterId)).count());
+                        walk[0]=observation;last[0]=observation.original();
+                        ForgePresentation.begin(server,data,smith);
+                        helper.assertTrue(body.position().equals(observation.original())&&!body.getNavigation().isDone()
+                                &&body.getNavigation().getPath()!=null&&body.getNavigation().getPath().canReach(),
+                                "The ordinary presentation requests real native navigation without moving the body immediately");
+                        return;
+                    }
+                    var observation=walk[0];var body=observation.body();var original=observation.original();
                     if(++ticks[0]>=200)helper.fail("Native smith did not complete an anvil strike; position="+body.position()+" pathDone="+body.getNavigation().isDone()+" strike="+strike[0]);
-                    helper.assertTrue(level.getEntity(body.getUUID())==body&&body.isAlive()
-                            &&HunterPresenceManager.profileFor(data,body)==smith,
-                            "The same real loaded Hunter is responsible for the work");
+                    helper.assertTrue(body.isAlive()&&!body.isRemoved(),
+                            "The original native smith remains alive; removal="+body.getRemovalReason()+" anchored="+smith.presenceAnchored+" presence="+smith.presenceEntityId);
+                    helper.assertTrue(level.getEntity(body.getUUID())==body,
+                            "The native entity manager retains the exact original loaded smith UUID");
+                    helper.assertTrue(HunterPresenceManager.profileFor(data,body)==smith&&body.getUUID().equals(smith.presenceEntityId),
+                            "The same authoritative native profile owns the original smith body");
                     helper.assertTrue(body.position().distanceToSqr(last[0])<=4,
                             "No discontinuous relocation substitutes for ordinary walking");
                     last[0]=body.position();
@@ -136,8 +159,8 @@ public final class NativeForgeWorkstationJourneyGameTests {
                                 &&body.getEyePosition().distanceToSqr(Vec3.atCenterOf(anvil))<=3.5*3.5
                                 &&body.getNavigation().isDone(),
                                 "The original body actually walked into anvil reach before its timed cosmetic impact");
-                        helper.assertTrue(ItemStack.matches(hand,body.getMainHandItem())&&smith.marketGold==gold
-                                &&services.commerce().lots().stream().filter(l->l.owner.id().equals(smith.hunterId)).count()==stock
+                        helper.assertTrue(ItemStack.matches(observation.hand(),body.getMainHandItem())&&smith.marketGold==observation.gold()
+                                &&services.commerce().lots().stream().filter(l->l.owner.id().equals(smith.hunterId)).count()==observation.stock()
                                 &&level.getBlockState(anvil).is(Blocks.ANVIL),
                                 "Walking and forging presentation preserve original equipment, stock, wallet and workstation");
                         strike[0]=hammer.getUUID();

@@ -1337,24 +1337,47 @@ public final class CommerceService {
     }
     private record SupplyUse(Lot lot,ItemStack exact,int count){}
     private static int storedSupply(MinecraftServer server,CommerceState state,Owner owner,Item item){
-        int total=0;
+        int total=0,country=RegionalFreightService.residence(server,owner);
         for(var lot:state.lots.values()){
-            if(!OrdinaryWorkshopStock.available(lot,owner,RegionalFreightService.residence(server,owner)))continue;
+            if(!OrdinaryWorkshopStock.available(lot,owner,country))continue;
             ItemStack stack=decode(lot.stack,server);
             if(productionSupply(stack)&&stack.is(item))total+=stack.getCount();
         }
         return total;
     }
     private static void selectSupply(MinecraftServer server,CommerceState state,Owner owner,Item item,int needed,List<SupplyUse> out){
+        int country=RegionalFreightService.residence(server,owner);
         for(var lot:state.lots.values()){
             if(needed==0)return;
-            if(!OrdinaryWorkshopStock.available(lot,owner,RegionalFreightService.residence(server,owner)))continue;
+            if(!OrdinaryWorkshopStock.available(lot,owner,country))continue;
             var stack=decode(lot.stack,server);
             if(!productionSupply(stack)||!stack.is(item))continue;
             int take=Math.min(needed,stack.getCount());
             out.add(new SupplyUse(lot,stack,take));needed-=take;
         }
         if(needed!=0)throw new IllegalStateException("Supply changed on the native server thread");
+    }
+    private static CraftingInput woodGrid(Item input){
+        return CraftingInput.of(1,input==Items.OAK_PLANKS?2:1,input==Items.OAK_PLANKS
+                ?List.of(new ItemStack(input),new ItemStack(input)):List.of(new ItemStack(input)));
+    }
+    /** The current datapack remains authoritative both before a wood purchase
+     * and when consuming the exact owned originals. */
+    private static ItemStack workshopWoodProduct(MinecraftServer server,Item input,CraftingInput grid){
+        if(input!=Items.OAK_LOG&&input!=Items.OAK_PLANKS)return ItemStack.EMPTY;
+        var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace(input==Items.OAK_PLANKS?"stick":"oak_planks"));
+        if(holder.isEmpty()||!(holder.get().value() instanceof net.minecraft.world.item.crafting.CraftingRecipe recipe)
+                ||recipe.isSpecial()||!recipe.matches(grid,server.overworld()))return ItemStack.EMPTY;
+        var result=recipe.assemble(grid,server.registryAccess());
+        var expected=new ItemStack(input==Items.OAK_PLANKS?Items.STICK:Items.OAK_PLANKS,4);
+        return ItemStack.matches(result,expected)&&recipe.getRemainingItems(grid).stream().allMatch(ItemStack::isEmpty)
+                ?result:ItemStack.EMPTY;
+    }
+    private static boolean suppliesWorkshopSticks(MinecraftServer server,Item input){
+        if(input==Items.STICK)return true;
+        if(input!=Items.OAK_LOG&&input!=Items.OAK_PLANKS)return false;
+        return !workshopWoodProduct(server,Items.OAK_PLANKS,woodGrid(Items.OAK_PLANKS)).isEmpty()
+                &&(input!=Items.OAK_LOG||!workshopWoodProduct(server,Items.OAK_LOG,woodGrid(Items.OAK_LOG)).isEmpty());
     }
     /** One exact ordinary crafting step using the existing owned warehouse.
      * Native recipes must match and return the expected plain output with no remainders. */
@@ -1363,19 +1386,14 @@ public final class CommerceService {
         boolean planks=storedSupply(server,state,owner,Items.OAK_PLANKS)>=2;
         Item input=planks?Items.OAK_PLANKS:Items.OAK_LOG;
         int needed=planks?2:1;
-        if(storedSupply(server,state,owner,input)<needed)return false;
-        var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace(planks?"stick":"oak_planks"));
-        if(holder.isEmpty()||!(holder.get().value() instanceof net.minecraft.world.item.crafting.CraftingRecipe recipe)
-                ||recipe.isSpecial())return false;
+        if(storedSupply(server,state,owner,input)<needed||!suppliesWorkshopSticks(server,input))return false;
         var uses=new ArrayList<SupplyUse>();
         selectSupply(server,state,owner,input,needed,uses);
         var gridItems=new ArrayList<ItemStack>();
         for(var use:uses)for(int i=0;i<use.count();i++)gridItems.add(use.exact().copyWithCount(1));
         var grid=CraftingInput.of(1,needed,gridItems);
-        if(!recipe.matches(grid,server.overworld()))return false;
-        var result=recipe.assemble(grid,server.registryAccess());
-        var expected=new ItemStack(planks?Items.STICK:Items.OAK_PLANKS,4);
-        if(!ItemStack.matches(result,expected)||recipe.getRemainingItems(grid).stream().anyMatch(item->!item.isEmpty()))return false;
+        var result=workshopWoodProduct(server,input,grid);
+        if(result.isEmpty())return false;
         var remainders=new ArrayList<CompoundTag>();
         for(var use:uses){
             var rest=use.exact().copy();rest.shrink(use.count());
@@ -1438,21 +1456,32 @@ public final class CommerceService {
             int shortage=needed==Items.IRON_INGOT?recipe.iron()-iron:recipe.sticks()-sticks;
             // Use owned original wood before buying another batch. Each native
             // conversion is one decision; no free logs, sticks or work credit.
-            if(needed==Items.STICK&&processWorkshopWood(server,data,state,owner,cycle))return;
+            if(needed==Items.STICK){
+                Item ownedWood=storedSupply(server,state,owner,Items.OAK_PLANKS)>=2?Items.OAK_PLANKS:Items.OAK_LOG;
+                if(storedSupply(server,state,owner,ownedWood)>=(ownedWood==Items.OAK_PLANKS?2:1)
+                        &&suppliesWorkshopSticks(server,ownedWood)){
+                    // A full warehouse blocks conversion; it does not justify
+                    // buying duplicate wood while the first owned batch waits.
+                    processWorkshopWood(server,data,state,owner,cycle);return;
+                }
+            }
             if(incomingWorkshopSupply(server,state,owner,needed))return;
             // Prefer direct stock, then a paid plain wooden intermediate.
             var alternatives=needed==Items.STICK?List.of(Items.STICK,Items.OAK_PLANKS,Items.OAK_LOG):List.of(needed);
-            for(Item alternative:alternatives)for(var lot:state.lots.values()){
-                if(lot.status!=LotStatus.FIXED_PRICE||lot.owner.equals(owner)||lot.equipped
-                        ||lot.reserve<1||cycle<lot.openedCycle||cycle>=lot.endsCycle
-                        ||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null||lot.freight!=null||lot.regionalBid)continue;
-                var material=decode(lot.stack,server);
-                if(!material.is(alternative)||!productionSupply(material))continue;
-                // A single plank cannot complete the reviewed stick recipe.
-                if(alternative==Items.OAK_PLANKS&&storedSupply(server,state,owner,Items.OAK_PLANKS)+material.getCount()<2)continue;
-                long limit=CommerceRules.npcBidLimit(smith.marketGold,nativeValue(material,data),smith.greed);
-                if(lot.reserve>limit)continue;
-                if(placeFixedPurchase(server,data,state,lot,owner,lot.reserve,cycle,null).ok())return;
+            for(Item alternative:alternatives){
+                if(needed==Items.STICK&&!suppliesWorkshopSticks(server,alternative))continue;
+                for(var lot:state.lots.values()){
+                    if(lot.status!=LotStatus.FIXED_PRICE||lot.owner.equals(owner)||lot.equipped
+                            ||lot.reserve<1||cycle<lot.openedCycle||cycle>=lot.endsCycle
+                            ||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null||lot.freight!=null||lot.regionalBid)continue;
+                    var material=decode(lot.stack,server);
+                    if(!material.is(alternative)||!productionSupply(material))continue;
+                    // A single plank cannot complete the reviewed stick recipe.
+                    if(alternative==Items.OAK_PLANKS&&storedSupply(server,state,owner,Items.OAK_PLANKS)+material.getCount()<2)continue;
+                    long limit=CommerceRules.npcBidLimit(smith.marketGold,nativeValue(material,data),smith.greed);
+                    if(lot.reserve>limit)continue;
+                    if(placeFixedPurchase(server,data,state,lot,owner,lot.reserve,cycle,null).ok())return;
+                }
             }
             // Funded municipal supplier shipments are an existing city simulation
             // abstraction. Transfer finite registered workshop stock, not free items.

@@ -23,7 +23,10 @@ final class OrdinaryWorkshopStockTest {
             l->l.dutyArmament=true,l->l.dungeonMaterialSource=UUID.randomUUID(),l->l.materialProcessed=true,
             l->l.pressShop="shop",l->l.armorSlot="head",l->l.armorViewEntity=UUID.randomUUID(),
             l->l.accessorySlot="ring",l->l.bidder=other,l->l.bid=1,l->l.regionalBid=true,
-            l->l.workshopFor=UUID.randomUUID(),l->l.refiningFor=UUID.randomUUID());
+            l->l.freight=new RegionalFreightRouting.Transit(new RegionalFreightRouting.Leg(2,3,1),0,1),
+            l->l.workshopFor=UUID.randomUUID(),l->l.refiningFor=UUID.randomUUID(),
+            l->l.refining=new RefiningJob(UUID.randomUUID(),
+                    new IndustrialKnowledge.Key(7,2,"minecraft:iron_ingot","minecraft:iron_ingot"),1,0));
         for(var restriction:restrictions){
             var blocked=new Lot(UUID.randomUUID(),owner,plain,"Original log",1);blocked.stockCountry=2;
             restriction.accept(blocked);assertFalse(OrdinaryWorkshopStock.available(blocked,owner,2));

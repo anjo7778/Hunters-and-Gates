@@ -905,16 +905,47 @@ public final class NativeSocietyCityLifeGameTests {
                 var iron=new ItemStack(Items.IRON_INGOT,2);
                 seller.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,iron.copy());
                 var ironOffer=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(seller.player,data,ledger,1,3);
-                helper.assertTrue(ironOffer.ok()&&com.huntersandgates.society.commerce.CommerceService.buyFixedPriceHunter(
-                        server,data,ledger,smith.hunterId,ironOffer.id(),1).ok(),"Smith owns the exact paid original iron lot");
+                helper.assertTrue(ironOffer.ok()&&seller.player.getMainHandItem().isEmpty(),"Original iron enters native escrow");
+                step.invoke(null,server,data,ledger,smith,cycle);
+                helper.assertTrue(ledger.lot(ironOffer.id()).owner.equals(owner)&&smith.marketGold==999
+                        &&ItemStack.matches(iron,ItemStack.parseOptional(server.registryAccess(),ledger.lot(ironOffer.id()).stack)),
+                        "Autonomous procurement buys the exact original iron from the native wallet");
                 var original=new ItemStack(Items.OAK_LOG,2);
                 seller.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,original.copy());
                 var offered=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(seller.player,data,ledger,1,3);
                 helper.assertTrue(offered.ok()&&seller.player.getMainHandItem().isEmpty(),"Plain wood enters actual finite escrow");
+                // A changed datapack must not make the smith repeatedly buy unusable wood.
+                // Restore the original registry before every later native decision.
+                var recipes=server.getRecipeManager();var originals=java.util.List.copyOf(recipes.getRecipes());
+                for(String absent:java.util.List.of("minecraft:oak_planks","minecraft:stick")){
+                    try{
+                        recipes.replaceRecipes(originals.stream().filter(r->!r.id().toString().equals(absent)).toList());
+                        step.invoke(null,server,data,ledger,smith,cycle);
+                        helper.assertTrue(ledger.lot(offered.id()).owner.equals(
+                                com.huntersandgates.society.commerce.CommerceState.Owner.player(seller.player.getUUID()))
+                                &&ItemStack.matches(original,ItemStack.parseOptional(server.registryAccess(),ledger.lot(offered.id()).stack))
+                                &&smith.marketGold==999,"Missing "+absent+" leaves original wood and native wallet untouched");
+                    }finally{recipes.replaceRecipes(originals);}
+                }
                 step.invoke(null,server,data,ledger,smith,cycle);
                 var bought=ledger.lot(offered.id());
                 helper.assertTrue(bought.owner.equals(owner)&&ItemStack.matches(original,ItemStack.parseOptional(server.registryAccess(),bought.stack))
                         &&smith.marketGold==998,"Native daily decision buys exact real wood at the listed price, without abstract delivery");
+                seller.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.OAK_LOG));
+                var duplicate=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(seller.player,data,ledger,1,3);
+                helper.assertTrue(duplicate.ok(),"A second real seller offer remains available for the transit control");
+                var receivedStatus=bought.status;
+                try{
+                    // Negative custody fixture, not a simulated freight arrival.
+                    bought.status=com.huntersandgates.society.commerce.CommerceState.LotStatus.IN_TRANSIT;
+                    step.invoke(null,server,data,ledger,smith,cycle);
+                    helper.assertTrue(smith.marketGold==998&&ledger.lot(duplicate.id()).owner.equals(
+                            com.huntersandgates.society.commerce.CommerceState.Owner.player(seller.player.getUUID()))
+                            &&ItemStack.matches(original,ItemStack.parseOptional(server.registryAccess(),bought.stack)),
+                            "An already funded original shipment blocks duplicate purchasing and premature consumption");
+                }finally{bought.status=receivedStatus;}
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.cancelFixedPrice(
+                        seller.player,data,ledger,duplicate.id(),1).ok(),"The untouched duplicate offer can be cancelled by its original seller");
                 java.util.function.ToIntFunction<net.minecraft.world.item.Item> count=item->ledger.lots().stream()
                         .filter(l->l.owner.equals(owner)&&l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.STORED)
                         .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).filter(stack->stack.is(item)).mapToInt(ItemStack::getCount).sum();

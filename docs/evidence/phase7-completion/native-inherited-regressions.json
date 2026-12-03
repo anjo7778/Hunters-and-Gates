@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source_commit": "d4444b3037d82079fdb0db5098f0ff1fad638426",
+  "source_tree": "74aaab6cddc7f9bb778a1e22c0af56573bf4d34e",
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true
+  },
+  "tests": [
+    "industrialmaterialusesonlyexactregisterednativerecipes",
+    "recoveredguildmaterialescrowlistsandsettlesexactlyonce",
+    "blacksmithwalkstoactualanvilandcompletestimedstrike",
+    "npcnightvisionpaysonlyforactualdarkapproachingnativethreat"
+  ],
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "report_sha256": "fe75848a62622c9bb2e0235f4385a205358896970ef8dd27229758d184e64060",
+  "scope": "Four previously failing native cases only; not complete final-source acceptance."
+}

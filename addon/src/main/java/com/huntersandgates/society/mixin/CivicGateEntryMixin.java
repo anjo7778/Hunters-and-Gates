@@ -1,6 +1,9 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.gate.GateAccessService;
+import com.huntersandgates.society.raid.NativeRaidRecon;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.huntersandgates.society.civic.GateRightsState.Mode;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
@@ -28,6 +31,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.gate.GateEntryManager", remap = false)
 public abstract class CivicGateEntryMixin {
+    @WrapMethod(method="confirmActiveEntry(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/entity/Entity;Lnet/solocraft/guild/GuildSavedData;J)V",remap=false,require=1)
+    private static void hg$openReconnaissance(ServerPlayer player,Entity gate,GuildSavedData guilds,long now,Operation<Void> original){
+        boolean pending=player!=null&&player.getServer()!=null&&player.getServer().isSameThread()
+                &&!player.getPersistentData().getBoolean("hs_active_gate_entered");
+        original.call(player,gate,guilds,now);
+        if(pending)NativeRaidRecon.confirmed(player,gate,now);
+    }
+
+    @Inject(method="tickRaidSquad(Lnet/minecraft/server/level/ServerPlayer;J)V",at=@At("RETURN"),require=1)
+    private static void hg$observeRaidHostiles(ServerPlayer player,long now,CallbackInfo callback){
+        NativeRaidRecon.observeSquad(player,now);
+    }
+
+    @Inject(method="finishRaid(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",at=@At("RETURN"),require=1)
+    private static void hg$closeReconnaissance(ServerPlayer player,GuildSavedData guilds,CallbackInfo callback){
+        NativeRaidRecon.finished(player);
+    }
+
     @Inject(method = "beforeGateEntry(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Ljava/lang/Boolean;", at = @At("HEAD"), cancellable = true)
     private static void huntersgates$civicGateEntry(LevelAccessor level, Entity gate, Entity actor, CallbackInfoReturnable<Boolean> callback) {
         if (level == null || level.isClientSide() || !(actor instanceof ServerPlayer player)

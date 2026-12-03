@@ -27,6 +27,7 @@ public final class GateCommands {
                 .executes(context -> status(context.getSource()))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
                 .then(Commands.literal("help").executes(context -> help(context.getSource())))
+                .then(Commands.literal("raidintel").executes(context -> raidIntel(context.getSource())))
                 .then(Commands.literal("raidplan")
                         .then(Commands.literal("nearby").executes(context -> nearbyRaidPlan(context.getSource())))
                         .then(Commands.argument("threat", IntegerArgumentType.integer(1,9))
@@ -83,6 +84,11 @@ public final class GateCommands {
         } catch(IllegalArgumentException unavailable){return fail(source,unavailable.getMessage());}
     }
 
+    private static int raidIntel(CommandSourceStack source) throws CommandSyntaxException {
+        for(String line:com.huntersandgates.society.raid.NativeRaidRecon.describe(source.getPlayerOrException()))success(source,line);
+        return 1;
+    }
+
     private static int nearbyRaidPlan(CommandSourceStack source) throws CommandSyntaxException {
         var player=source.getPlayerOrException();
         var gate=GateAccessService.nearestGate(player);
@@ -114,6 +120,7 @@ public final class GateCommands {
         success(source, "/huntergates [status] shows the gate owner, restrictions and your entry permissions.");
         success(source, "/huntergates raidplan <1-9> gives the guild master a conservative NPC roster estimate, not raid authorization.");
         success(source, "/huntergates raidplan nearby assesses saved NPC squads against a visible nearby Gate's native rank and hypothetical threats.");
+        success(source, "/huntergates raidintel shows actual hostile sightings made by your current confirmed raid helpers.");
         success(source, "/huntergates permit <solo|party|both> requests Association permission for one world day, subject to eligibility.");
         success(source, "/huntergates grant <player> <solo|party|both> <days:1-30> grants temporary entry; /huntergates revoke <player> removes a grant you control. The recipient must be online.");
         success(source, "Guild masters manage permissions for their guild's gate. The world owner manages Association/government gate permissions.");

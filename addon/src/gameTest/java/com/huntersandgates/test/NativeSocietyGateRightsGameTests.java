@@ -322,6 +322,81 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void nativeRaidReconnaissanceObservesOnlyCurrentOwnedHelperTargets(GameTestHelper helper) {
+        withReadyFixture(helper,f->{
+            var viewer=f.player(true);var foreign=f.player(true);
+            var guild=f.guild(viewer);var gate=f.gate();
+            gate.setPos(gate.getX(),250,gate.getZ());f.near(viewer.player,gate);
+            var profile=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),guild.id,"HG recon Hunter","S","Fighter");
+            profile.level=65;profile.power=10000;profile.awakeningPower=10000;profile.powerCeiling=20000;profile.potential=50;
+            profile.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+            profile.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+            f.data.putHunterProfile(profile);
+            var row=new net.solocraft.guild.GuildHunter(profile.hunterId,profile.name,profile.rank,profile.hunterClass);
+            row.status="idle";guild.hunters.add(row);
+            var session=viewer.player.getPersistentData();
+            net.minecraft.world.entity.monster.Husk target=null;
+            try{
+                var begin=GateEntryManager.class.getDeclaredMethod("beginRaid",ServerPlayer.class,Entity.class,
+                        GuildData.class,List.class,String.class,GuildSavedData.class,long.class);
+                begin.setAccessible(true);
+                begin.invoke(null,viewer.player,gate,guild,List.of(row),"GUILD_PARTY",f.guilds,0L);
+                helper.assertTrue(session.hasUUID("hs_active_gate")&&!session.getBoolean("hs_active_gate_entered"),
+                        "Actual native admission first creates the pending raid session");
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,helper.getLevel().getGameTime())==null,
+                        "Pending entry cannot open reconnaissance");
+                // Controlled native confirmation boundary, not a generated interior.
+                viewer.player.setPos(gate.getX(),gate.getY()+40,gate.getZ());
+                long now=helper.getLevel().getGameTime();
+                confirm(viewer.player,gate,f.guilds,now);
+                var report=com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now);
+                helper.assertTrue(report!=null&&report.sightings().isEmpty()&&report.session().gate().equals(gate.getUUID()),
+                        "Actual native entry confirmation creates an empty session-private record");
+                var spawn=GateEntryManager.class.getDeclaredMethod("spawnRaidHelpers",ServerPlayer.class,GuildSavedData.class);
+                spawn.setAccessible(true);spawn.invoke(null,viewer.player,f.guilds);
+                var roster=session.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+                helper.assertTrue(roster.size()==1&&roster.getCompound(0).hasUUID("id"),
+                        "The actual native helper transaction supplies a physical roster");
+                var body=(net.solocraft.entity.HunterEntity)helper.getLevel().getEntity(roster.getCompound(0).getUUID("id"));
+                helper.assertTrue(body!=null&&body.isAlive(),"The native helper body is loaded");
+                body.setPos(viewer.player.getX()+2,viewer.player.getY(),viewer.player.getZ());body.setNoGravity(true);body.setNoAi(false);
+                target=net.minecraft.world.entity.EntityType.HUSK.create(helper.getLevel());
+                helper.assertTrue(target!=null,"Native hostile fixture exists");
+                target.setNoAi(true);target.setNoGravity(true);target.setPos(body.getX()+2,body.getY(),body.getZ());
+                helper.assertTrue(helper.getLevel().addFreshEntity(target),"Actual hostile body enters loaded level");
+                body.setTarget(target);
+                var tick=GateEntryManager.class.getDeclaredMethod("tickRaidSquad",ServerPlayer.class,long.class);
+                tick.setAccessible(true);
+                long sampleTick=now+(20-now%20)%20;
+                var before=profile.save();
+                tick.invoke(null,viewer.player,sampleTick);
+                report=com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,sampleTick);
+                helper.assertTrue(report!=null&&report.sightings().size()==1&&report.sightings().getFirst().entity().equals(target.getUUID())
+                                &&report.sightings().getFirst().type().equals("minecraft:husk")
+                                &&report.sightings().getFirst().nativeThreatPercent()==100,
+                        "Native squad tick records only the actually selected and visible hostile");
+                byte[] evidence=session.getByteArray(com.huntersandgates.society.raid.NativeRaidRecon.KEY).clone();
+                tick.invoke(null,viewer.player,sampleTick);
+                helper.assertTrue(java.util.Arrays.equals(evidence,session.getByteArray(com.huntersandgates.society.raid.NativeRaidRecon.KEY))
+                                &&before.equals(profile.save()),
+                        "Repeated sighting neither duplicates an enemy nor changes the native Hunter profile");
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(foreign.player,sampleTick)==null,
+                        "Another player cannot obtain this session's reconnaissance");
+                f.near(viewer.player,gate);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,sampleTick)==null,
+                        "A surface return near the origin immediately hides the report");
+                finish(viewer.player,f.guilds);
+                helper.assertTrue(!session.contains(com.huntersandgates.society.raid.NativeRaidRecon.KEY),
+                        "Native session completion releases the scoped report");
+            }finally{
+                if(target!=null)target.discard();
+                if(session.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);
+                f.data.allHunterProfiles().removeIf(p->p.hunterId.equals(profile.hunterId));
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void allowedPaidSoloRetainsNativePendingDebitAndAbortRefund(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(false);

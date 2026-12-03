@@ -2221,6 +2221,52 @@ justify it.
   actual creature definitions, room/instance ownership and generated
   encounters. No main merge, publication or Test Studio activation.
 
+## Sixty-first slice: observed raid enemy reconnaissance and native elevated-threat tactics
+
+- Inspected the hash-matched native SLHS-1.0.11 GateEntryManager control flow
+  locally. The native tick confirms entry, checks return/transition state,
+  ensures helpers, then calls tickRaidSquad. Its existing helper rows carry
+  actual entity and profile UUIDs, with hs_raid_helper and hs_party_owner
+  on the helper. Hook only the new normally returned confirmation and
+  the existing squad tick; do not add a new combat loop or dungeon scan.
+- Persist a private bounded first-sighting ledger on the native player
+  session, bound to exact player UUID, gate UUID, native start/entry
+  ticks and current dimension. Require confirmed entry and a valid
+  interior-distance check for Overworld sessions; no report near the
+  origin. No adoption of preexisting sessions, and no overwrite of
+  malformed evidence during a session. Native finish releases it.
+  Sample at most eight actual helper rows each 20 ticks, with exact
+  owner/profile/native entity identity, current actual hostile target,
+  bounded distance, concealment and loaded line of sight. Store at most
+  32 distinct hostile bodies with observed type, first-seen tick,
+  max-health, armor/attack attribute and ranged capability. No inferred
+  death or hidden content disclosure. /huntergates raidintel shows only
+  the issuing player's current report and at most twelve sightings.
+- Actual pinned DungeonExpansionCompatibility.mobThreatMultiplier uses
+  the native expansion mob rank and tier (normal, elite, mini-boss, boss)
+  and falls back to neutral on unsupported content. Use only this public
+  composite rating (100–189%), not an inference of a specific boss tier,
+  damage multiplier or special phase. An elevated focused threat adds
+  a bounded 0–17 protection preference on the existing opted-in custom
+  tactical path; ordinary targets, wounded-target conservation and
+  native cost/cooldown/target checks retain their previous behavior.
+- Executed Java 21 locally against exact RaidReconLedger
+  `352d33e07d6faa8b0a3d2c4cf563bdb91268a5b5` and ObservedRaidThreat
+  `8e7123b9c44c39fdc929c996ca6992a221631a95`:
+  5,000 sessions, 160,000 distinct modeled first sightings, 5,000 capacity
+  cases, 40,000 save/reload rounds, 80,000 malformed checkpoint rejections
+  and 100,000 tactical action samples; 2,620,004 assertions passed,
+  including 5,282 nonzero elevated-threat bonuses. These are standalone
+  model tests, not actual native raids. Added JUnit, native controlled
+  confirmation/helper-spawn/tick fixture and gate-rights/recon evidence
+  domain (14 source methods). Native execution still required.
+- At initial check, checkpoints 54–60 and full pinned dungeon inventory
+  were queued. The other two pinned dependency JARs are not locally
+  available. This is session-private physical reconnaissance from actual
+  helper targets, not autonomous unobserved interior exploration, a
+  shared content descriptor, a boss-phase simulator, or actual rescue.
+  No main merge, release or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

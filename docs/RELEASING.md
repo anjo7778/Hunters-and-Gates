@@ -26,6 +26,14 @@ pack's lock schema.
    The rendered-client gate retains both Phase 2 appearance and Phase 3.17
    history/phone/rejoin verification. The publisher depends on the separate
    release-history-rules job as well as the existing addon gates.
+   It must additionally require both rendered generated-world history profiles
+   on the exact release commit: native workshop damage and autonomous repair,
+   and native emergency evacuation, incident closure and a generated park
+   memorial. Both independently verify original framebuffer hashes, causal
+   records and actual world reopen. They are separate disposable worlds with
+   the original fixture/process/job limits, not replacements for transport
+   acceptance or the earlier history-rules job. A prior diagnostic artifact
+   cannot satisfy this release gate.
    Retain the current tournament and monster-society evidence gates
    when integrating a new source; a Phase 4 release cannot omit concurrent main
    features.

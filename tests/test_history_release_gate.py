@@ -23,7 +23,8 @@ class HistoryReleaseGateTests(unittest.TestCase):
         self.assertIsNotNone(needs)
         self.assertEqual(
             set(needs.group(1).replace(" ", "").split(",")),
-            {"build-and-test", "client-smoke", "city-smoke", "modern-smoke", "release-history-rules"},
+            {"build-and-test", "client-smoke", "city-smoke", "modern-smoke", "release-history-rules",
+             "release-generated-history"},
         )
         self.assertIn("python tools/verify_history_client.py", client)
         self.assertIn("python tools/verify_phase2_appearance.py", client)
@@ -36,3 +37,31 @@ class HistoryReleaseGateTests(unittest.TestCase):
         executed = set(re.findall(r'(?m)^          java (?:-Xmx512m )?-cp "\$out" (\w+Smoke)$', history))
         self.assertEqual(len(sources), 13)
         self.assertEqual(sources, executed)
+
+    def test_publication_requires_both_generated_world_checks_on_exact_source(self):
+        powers = (ROOT / ".github/workflows/powers.yml").read_text(encoding="utf-8")
+        gate = (ROOT / ".github/workflows/generated-history-release.yml").read_text(encoding="utf-8")
+        self.assertRegex(
+            powers,
+            r"(?m)^  release-generated-history:\n    if: startsWith\(github.ref, 'refs/heads/release/huntersgates-v'\)\n    uses: \./\.github/workflows/generated-history-release.yml$",
+        )
+        self.assertRegex(gate, r"(?m)^  workflow_call:\s*$")
+        self.assertNotIn("continue-on-error", gate)
+        self.assertNotIn("contents: write", gate)
+        self.assertNotIn("download-artifact", gate)
+        for job, prop, timeout, process, verifier in (
+            ("generated-repair", "generatedHistoryRepairSmoke", 45, 35, "verify_generated_history_repair.py"),
+            ("generated-memorial", "generatedHistoryMemorialSmoke", 60, 48, "verify_generated_history_memorial.py"),
+        ):
+            with self.subTest(job=job):
+                match = re.search(r"(?ms)^  " + job + r":\n(.*?)(?=^  [a-z][a-z-]*:\n|\Z)", gate)
+                self.assertIsNotNone(match)
+                job_source = match.group(1)
+                self.assertIn("timeout-minutes: " + str(timeout), job_source)
+                self.assertIn("ref: ${{ github.sha }}", job_source)
+                self.assertIn("-PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true", job_source)
+                self.assertIn("-P" + prop + "=true runModernClientSmoke", job_source)
+                self.assertIn("timeout --signal=TERM --kill-after=30s " + str(process) + "m", job_source)
+                self.assertIn('python tools/' + verifier + ' --expected-source "$GITHUB_SHA" --expected-seed 24', job_source)
+                self.assertNotRegex(job_source, r"(?m)^        if: (?!always\(\))")
+                self.assertNotIn("|| true", job_source)

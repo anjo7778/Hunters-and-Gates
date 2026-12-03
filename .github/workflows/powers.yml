@@ -32,6 +32,9 @@ on:
       - 'tools/verify_history_client.py'
       - 'tools/history-smoke/**'
       - '.github/workflows/history-rules.yml'
+      - '.github/workflows/generated-history-release.yml'
+      - 'tools/verify_generated_history_repair.py'
+      - 'tools/verify_generated_history_memorial.py'
       - 'tools/verify_asset_library.py'
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'
@@ -50,6 +53,10 @@ jobs:
   release-history-rules:
     if: startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     uses: ./.github/workflows/history-rules.yml
+
+  release-generated-history:
+    if: startsWith(github.ref, 'refs/heads/release/huntersgates-v')
+    uses: ./.github/workflows/generated-history-release.yml
 
   client-smoke:
     uses: ./.github/workflows/client.yml
@@ -120,7 +127,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, release-history-rules]
+    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, release-history-rules, release-generated-history]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -6,6 +6,18 @@ import com.huntersandgates.monster.NativeMonsterIncident;
 import com.huntersandgates.monster.EmergencyDispatchQueue;
 import com.huntersandgates.monster.IncidentOperationsService;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.nexshey.huntersociety.data.GuildStrategy;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
+import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.ArrayList;
+import java.util.List;
+import net.solocraft.guild.GuildHunter;
+import net.solocraft.guild.GuildSavedData;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.UUID;
@@ -23,6 +35,9 @@ public final class NativeSocietyMonsterClientProbe {
     private static boolean droveFixtureResponse, responseSceneActive, responseSceneIsolated;
     private static int assigned,physical,withdrawn;
     private static boolean ownerRecallObserved,withdrawalHeld;
+    private static boolean pickerPositiveProjection,pickerReviewDismissed;
+    private static UUID pickerFixtureGuild;
+    private static final List<UUID> pickerFixtureHunters=new ArrayList<>();
     private static String outcome="";
     private static final int RANK=5;
     private NativeSocietyMonsterClientProbe() {}
@@ -33,7 +48,9 @@ public final class NativeSocietyMonsterClientProbe {
             Map.entry("native_request_consumed",nativeRequestConsumed),Map.entry("dispatch_outcome",outcome),
             Map.entry("additional_hunters",assigned),Map.entry("physical_responders",physical),
             Map.entry("response_scene_isolated",responseSceneIsolated),Map.entry("owner_recall_packet",ownerRecallObserved),
-            Map.entry("withdrawal_held_for_debrief",withdrawalHeld),Map.entry("withdrawn_hunters",withdrawn)); }
+            Map.entry("withdrawal_held_for_debrief",withdrawalHeld),Map.entry("withdrawn_hunters",withdrawn),
+            Map.entry("picker_positive_native_projection",pickerPositiveProjection),
+            Map.entry("picker_review_dismissed",pickerReviewDismissed)); }
     public static void prepare(ServerPlayer player) {
         incident=UUID.randomUUID();responseSceneActive=true;responseSceneIsolated=false;
         escapee=SololevelingModEntities.GOBLIN_CLUB.get().create(player.serverLevel());
@@ -93,11 +110,71 @@ public final class NativeSocietyMonsterClientProbe {
         return NativeMonsterGateBridge.responseView(player.server,incident);
     }
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
-    /** Merely viewing the real native candidate projection must not enqueue an assignment. */
+    /** Use the native projection; only if it has fewer than two candidates,
+     * add ordinary disposable native profiles in the already loaded test world.
+     * No candidate packet, authorization, roster or receipt is fabricated. */
+    public static void preparePickerCandidates(ServerPlayer player){
+        require(player.server.isSameThread()&&pickerFixtureGuild==null&&pickerFixtureHunters.isEmpty(),
+                "Picker fixture must be prepared exactly once on the native server thread");
+        var saved=MonsterSocietyServer.existingData(player.server);
+        require(saved!=null,"The reported native breach must exist before preparing candidates");
+        var record=saved.state().disasters().incident(incident).orElseThrow();
+        var current=response(player);
+        require(current.status()==EmergencyDispatchQueue.Status.READY&&current.canRequest(),
+                "Positive picker acceptance requires an unconsumed native response");
+        var choices=NativeMonsterGateBridge.reinforcementChoices(player.server,record);
+        if(choices.size()<2){
+            var countrySaved=CountryServer.data(player.server);
+            var countries=countrySaved.state();
+            int country=countries.countryAt(escapee.getX(),escapee.getZ());
+            require(countrySaved.healthy()&&country>=0,"The disposable breach must have a real registered country");
+            var data=HunterSocietySavedData.get(player.server.overworld());
+            var guilds=GuildSavedData.get(player.server.overworld());
+            var guild=guilds.createGuild("HG picker fixture "+UUID.randomUUID(),UUID.randomUUID(),"HG test");
+            require(guild!=null,"Native disposable guild creation failed");
+            pickerFixtureGuild=guild.id;
+            data.putProfile(new SocietyGuildProfile(guild.id,"hg_picker_fixture",GuildStrategy.BALANCED,1000000,50));
+            countries.registerGuild(guild.id,country);
+            for(int i=0;i<3;i++){
+                var profile=new SocietyHunterProfile(UUID.randomUUID(),guild.id,"HG picker Hunter "+(i+1),"S","Fighter");
+                profile.createdCycle=data.getSimulationCycle();
+                profile.level=65;profile.potential=50;profile.awakeningPower=100;profile.powerCeiling=200;
+                profile.status=HunterLifeStatus.ACTIVE;profile.operationalState=HunterOperationalState.IDLE;
+                data.putHunterProfile(profile);NativeSocietyGrowthBridge.enroll(profile);profile.power=100;
+                var member=new GuildHunter(profile.hunterId,profile.name,profile.rank,profile.hunterClass);
+                member.status="idle";guild.hunters.add(member);guild.teams.getFirst().memberIds.add(profile.hunterId);
+                pickerFixtureHunters.add(profile.hunterId);
+            }
+            data.setDirty();guilds.markDirty();countrySaved.setDirty();
+            choices=NativeMonsterGateBridge.reinforcementChoices(player.server,record);
+        }
+        require(choices.size()>=2,"Actual native eligibility projection did not produce two selectable Hunters");
+        pickerPositiveProjection=true;
+    }
+    /** Merely viewing and dismissing the exact targeted review must not enqueue an assignment. */
     public static void pickerUnchanged(ServerPlayer player){
         var current=response(player);
         require(current.status()==EmergencyDispatchQueue.Status.READY&&current.canRequest(),
                 "Opening and closing the Hunter picker must leave the native queue ready");
+        require(pickerPositiveProjection,"Positive native candidate projection was not verified");
+        pickerReviewDismissed=true;
+        if(pickerFixtureGuild!=null){
+            var data=HunterSocietySavedData.get(player.server.overworld());
+            var guilds=GuildSavedData.get(player.server.overworld());
+            var record=MonsterSocietyServer.existingData(player.server).state().disasters().incident(incident).orElseThrow();
+            // Refuse cleanup rather than erase a real native assignment or result.
+            for(UUID id:pickerFixtureHunters){
+                var profile=data.getHunterProfile(id);
+                require(profile!=null&&!current.roster().contains(id)&&!record.responders().contains(id)
+                                &&profile.presenceGroupId==null&&profile.raids==0&&profile.wins==0,
+                        "A disposable picker candidate acquired actual native work; do not erase it");
+            }
+            for(UUID id:pickerFixtureHunters)HunterPresenceManager.clearProfile(player.server,data.getHunterProfile(id));
+            data.allHunterProfiles().removeIf(profile->pickerFixtureHunters.contains(profile.hunterId));
+            data.removeProfile(pickerFixtureGuild);data.removeGuildEconomyAccount(pickerFixtureGuild);
+            guilds.deleteGuild(pickerFixtureGuild);data.setDirty();guilds.markDirty();
+            pickerFixtureHunters.clear();pickerFixtureGuild=null;
+        }
     }
     /** A dismissed client confirmation must not have queued any native command. */
     public static void reviewDismissed(ServerPlayer player){

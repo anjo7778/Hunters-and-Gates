@@ -1,6 +1,7 @@
 package com.huntersandgates.society.raid;
 
 import java.util.*;
+import java.util.function.BiPredicate;
 
 /** Select close living casualty/carrier pairs for the existing native assault follow branch. */
 public final class RaidCasualtyTransport {
@@ -20,7 +21,13 @@ public final class RaidCasualtyTransport {
     private RaidCasualtyTransport(){}
 
     public static List<Pair> select(List<Member> assault,boolean nativeQuiet){
-        if(!nativeQuiet||assault==null||assault.size()<2||assault.size()>MAX_ASSAULT)return List.of();
+        return select(assault,nativeQuiet,(patient,carrier)->true);
+    }
+
+    /** Match the most living casualties before preferring the more urgent patients.
+     * The caller supplies loaded-world eligibility for each otherwise legal edge. */
+    public static List<Pair> select(List<Member> assault,boolean nativeQuiet,BiPredicate<UUID,UUID> eligible){
+        if(eligible==null||!nativeQuiet||assault==null||assault.size()<2||assault.size()>MAX_ASSAULT)return List.of();
         var seen=new HashSet<UUID>();var patients=new ArrayList<Member>();var carriers=new ArrayList<Member>();
         for(var member:assault){
             if(member==null||!seen.add(member.id()))return List.of();
@@ -29,15 +36,49 @@ public final class RaidCasualtyTransport {
             else if(member.health()>=65&&member.fatigue()<=50)carriers.add(member);
         }
         patients.sort(Comparator.comparingInt(Member::health).thenComparing(Member::id));
-        var result=new ArrayList<Pair>();
+        var options=new ArrayList<List<Member>>();
         for(var patient:patients){
-            var carrier=carriers.stream().filter(c->c.leaderDistanceSquared()<=patient.leaderDistanceSquared()
-                    &&c.distance(patient)<=6.25).min(Comparator.comparingDouble((Member c)->c.distance(patient))
-                    .thenComparing(Comparator.comparingInt(Member::health).reversed())
-                    .thenComparingInt(Member::fatigue).thenComparing(Member::id)).orElse(null);
-            if(carrier!=null){result.add(new Pair(patient.id(),carrier.id()));carriers.remove(carrier);}
+            options.add(carriers.stream().filter(c->c.leaderDistanceSquared()<=patient.leaderDistanceSquared()
+                    &&c.distance(patient)<=6.25&&eligible.test(patient.id(),c.id()))
+                    .sorted(Comparator.comparingDouble((Member c)->c.distance(patient))
+                            .thenComparing(Comparator.comparingInt(Member::health).reversed())
+                            .thenComparingInt(Member::fatigue).thenComparing(Member::id)).toList());
         }
-        return List.copyOf(result);
+        // At most six assault members total, with disjoint patient/carrier sets.
+        // Exhaustive matching is bounded; do not greedily consume a unique carrier.
+        var best=new ArrayList<Pair>();
+        match(patients,options,0,new HashSet<>(),new ArrayList<>(),best);
+        return List.copyOf(best);
+    }
+
+    private static void match(List<Member> patients,List<List<Member>> options,int index,
+                              Set<UUID> used,List<Pair> current,List<Pair> best){
+        if(index==patients.size()){
+            if(prefer(current,best,patients)){
+                best.clear();best.addAll(current);
+            }
+            return;
+        }
+        var patient=patients.get(index);
+        for(var carrier:options.get(index))if(used.add(carrier.id())){
+            current.add(new Pair(patient.id(),carrier.id()));
+            match(patients,options,index+1,used,current,best);
+            current.removeLast();used.remove(carrier.id());
+        }
+        match(patients,options,index+1,used,current,best);
+    }
+
+    private static boolean prefer(List<Pair> current,List<Pair> best,List<Member> patients){
+        if(current.size()!=best.size())return current.size()>best.size();
+        // When equally many can be carried, prefer the more critically wounded.
+        for(var patient:patients){
+            boolean a=current.stream().anyMatch(p->p.casualty().equals(patient.id()));
+            boolean b=best.stream().anyMatch(p->p.casualty().equals(patient.id()));
+            if(a!=b)return a;
+        }
+        // Equal patient sets keep the first deterministic, distance/health/fatigue
+        // ordered assignment visited by the bounded search.
+        return false;
     }
 
     /** Never keep a casualty attached once the native quiet follow condition is lost. */

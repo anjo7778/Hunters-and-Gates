@@ -1,0 +1,66 @@
+name: Phase 4 native return diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase4-native-return']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase4-native-return-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-return-observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Confirm unchanged production and record diagnostic source
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess,json,os
+          base='407ecd30f39627e47b728de0aa95a514f75cf48e'
+          changed=subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()
+          assert set(changed)=={'.github/workflows/phase4-native-return-diagnostic.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java'}
+          out=Path('test-results/native-return');out.mkdir(parents=True)
+          (out/'provenance.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'production_parent':base,'changed_paths':changed,'scope':'DIAGNOSTIC ONLY; original standalone native suite and assertions, read-only gate entry/blocked-escape/return observations. Not full Phase4 acceptance.'},indent=2)+'\n')
+          PY
+      - name: Prepare the same pinned standalone native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise original native suite with unchanged required assertions
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true runGameTestServer 2>&1 | tee ../test-results/native-return/native.log
+      - name: Preserve original native reports and observations on every outcome
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase4-native-return-${{ matrix.trial }}-${{ github.sha }}
+          path: |
+            test-results/native-return/
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/gametest-results.partial.xml
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/crash-reports/
+          if-no-files-found: error
+          retention-days: 7

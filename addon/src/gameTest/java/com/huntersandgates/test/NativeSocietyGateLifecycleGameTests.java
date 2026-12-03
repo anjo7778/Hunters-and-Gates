@@ -176,6 +176,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         final Set<UUID> fixtureIncidents = new HashSet<>();
         TestHunters hunter;
         Entity gate;
+        String actorTagBeforeReturn, portalTagBeforeReturn, clearsBeforeReturn;
         Portal1Entity activeGate;
         ServerLevel dungeon;
         UUID instanceId;
@@ -435,6 +436,10 @@ public final class NativeSocietyGateLifecycleGameTests {
             helper.assertTrue(hunter.player.getPersistentData().hasUUID("hs_active_gate")
                             && gate.getUUID().equals(hunter.player.getPersistentData().getUUID("hs_active_gate")),
                     "The real native entry action authorizes this registered survival Hunter: " + action + ", snapshot=" + snapshot);
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_ENTRY_SNAPSHOT gate={} actorTag={} instance={} procedural={}",
+                    gate.getUUID(), hunter.player.getPersistentData().getString("dungeon_tag"),
+                    hunter.player.getPersistentData().getString("slr_dungeon_instance"),
+                    hunter.player.getPersistentData().getBoolean("slr_procedural_dungeon"));
             tickStarted = overworld.getGameTime();
         }
 
@@ -486,6 +491,10 @@ public final class NativeSocietyGateLifecycleGameTests {
                         "The native red-gate Answers save/load round trip preserves its decision and lockout");
                 dungeon.getGameRules().getRule(SlrGameRules.SURPRISE_RED_GATE_PERCENT).set(0, server);
                 server.getCommands().performPrefixedCommand(hunter.player.createCommandSourceStack(), "slr escape");
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_BLOCKED_ESCAPE_SNAPSHOT gate={} actorTag={} instance={} procedural={}",
+                        gate.getUUID(), hunter.player.getPersistentData().getString("dungeon_tag"),
+                        hunter.player.getPersistentData().getString("slr_dungeon_instance"),
+                        hunter.player.getPersistentData().getBoolean("slr_procedural_dungeon"));
                 helper.assertTrue(hunter.player.serverLevel() == dungeon && SurpriseRedGates.holds(hunter.player)
                                 && decisionBefore.equals(decision(instanceId)),
                         "The native red-gate command hook blocks early escape and does not reroll an existing instance when the chance changes");
@@ -512,6 +521,11 @@ public final class NativeSocietyGateLifecycleGameTests {
                 if (portals.isEmpty()) return false;
                 helper.assertTrue(portals.size() == 1, "Native completion creates exactly one scoped actual return portal");
                 hunter.player.setPos(portals.getFirst().position());
+                actorTagBeforeReturn = hunter.player.getPersistentData().getString("dungeon_tag");
+                portalTagBeforeReturn = portals.getFirst().getPersistentData().getString("dungeon_tag");
+                clearsBeforeReturn = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_RETURN_BEFORE gate={} instance={} actorTag={} portalTag={} nativeCompleted={} nativeBoss={} priorClears={}",
+                        gate.getUUID(), instanceId, actorTagBeforeReturn, portalTagBeforeReturn, instance.completed(), hunter.state().BossKilled, clearsBeforeReturn);
                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
                 stage = 3;
             }
@@ -534,7 +548,11 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 + ", clearOccurrences=" + (cleared.contains(gate.getStringUUID())
                                         ? cleared.indexOf(gate.getStringUUID()) + "/" + cleared.lastIndexOf(gate.getStringUUID()) : "none")
                                 + ", instancePresent=" + DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isPresent()
-                                + ", occupied=" + GateEntryManager.isOccupied(gate));
+                                + ", occupied=" + GateEntryManager.isOccupied(gate)
+                                + ", actorTagBeforeReturn=" + actorTagBeforeReturn
+                                + ", portalTagBeforeReturn=" + portalTagBeforeReturn
+                                + ", clearsBeforeReturn=" + clearsBeforeReturn
+                                + ", clearsAfterReturn=" + cleared);
                 com.mojang.logging.LogUtils.getLogger().info(
                         "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",
                         DUNGEON, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);

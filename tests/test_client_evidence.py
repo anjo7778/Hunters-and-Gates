@@ -303,6 +303,19 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"]["firing_"+key].update({"source_ability":key,
                 "construct_kind":2 if sans else 4,"construct_age":step.get("charge_ticks",16),
                 "beam_length":step.get("range",24),"render_component":"legacy_construct_2" if sans else "beam_firing"})
+        self.result["checks"] += ["native modern vitals and first skill page actually render",
+            "native modern vitals and second skill page actually render",
+            "actual native equipped abilities menu and scoped font", "switch actual native equipped menu to second page",
+            "native equipped menu retains second page and font",
+            "opening native skill pages preserves actual equipment and combat mode",
+            "restore original native custom HUD preference", "restore original native legacy HUD preference"]
+        for name, page in client.NATIVE_COMBAT_FRAMES.items():
+            self.result["screenshots"][name].update({"construct_kind": -1, "native_skill_page": page,
+                "native_skill_strips": 1, "native_vital_bars": 2, "native_scoped_font": True,
+                "native_state_matches": True, "native_hud_values": {"hp": 20, "max_hp": 20, "mp": 100, "max_mp": 1000}})
+        for name, page in client.NATIVE_EQUIPPED_FRAMES.items():
+            self.result["screenshots"][name].update({"construct_kind": -2, "screen": "sololeveling_equipped_abilities",
+                "native_skill_page": page, "native_scoped_font": True, "native_menu_instance": True})
         for name, page in client.SOCIETY_PAGES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
@@ -485,6 +498,25 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
+
+    def test_native_combat_interface_requires_real_draws_and_pages(self):
+        good = deepcopy(self.result)
+        for name, key, bad in (("native_combat_hud_page1", "native_skill_page", 2),
+                ("native_combat_hud_page2", "native_vital_bars", 0),
+                ("native_combat_hud_page1", "native_skill_strips", 2),
+                ("native_combat_hud_page1", "native_scoped_font", False),
+                ("native_combat_hud_page2", "native_state_matches", False),
+                ("native_equipped_slots_page2", "native_menu_instance", False),
+                ("native_equipped_slots_page1", "native_skill_page", 2)):
+            self.result = deepcopy(good); self.result["screenshots"][name][key] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "native combat interface"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["native_combat_hud_page1"]["native_hud_values"]["max_mp"] = 0
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native combat interface"):
+            client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_personal_academy_does_not_invent_exam_credit(self):
         good = deepcopy(self.result)

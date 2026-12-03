@@ -170,13 +170,20 @@ public final class NativeSocietyExpandedWeaponGameTests {
             String originalRank = profile.rank;
             long originalXp = profile.xp;
             long originalCeiling = profile.powerCeiling;
+            var funds = new NativeWeaponFundsObservation(f, seller, profile, itemId, role);
+            funds.observe("before_purchase", f.state);
             var lot = f.sellToNpc(seller, profile, original);
+            funds.lot(lot.id);
+            funds.observe("after_purchase", f.state);
             helper.assertTrue(profile.marketGold == 980 && seller.player.getMainHandItem().isEmpty(),
                     "The native transaction pays for one original weapon before any compatibility evidence");
             helper.assertTrue(lot.equipped && profile.mainWeaponId.equals(BuiltInRegistries.ITEM.getKey(original.getItem()).toString()),
                     "Ordinary paid ownership automatically selects the reviewed original through production role admission");
             var hunter = f.materialize(profile);
+            funds.body(hunter);
+            funds.observe("before_initial_native_draw", f.state);
             HunterEquipmentManager.setRaidReady(hunter, profile);
+            funds.observe("after_initial_native_draw", f.state);
             helper.assertTrue(ItemStack.matches(original, hunter.getMainHandItem()),
                     "The actual native drawer uses the sole paid item with its full wear and component identity");
 
@@ -209,6 +216,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
             hunter.setYHeadRot(0);
             long skillsBefore = profile.combatSkillsUsed;
             long started = level.getGameTime();
+            funds.beginNativeTicks(started);
             int[] nativeHits = {0};
             float[] damage = {0};
             double[] attackAttribute = {0};
@@ -231,6 +239,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
             helper.onEachTick(() -> {
                 if (closed[0]) return;
                 try {
+                    funds.tick();
                     helper.assertTrue(hunter.isAlive() && !hunter.isRemoved() && target.isAlive(),
                             "The exact anchored owner and hostile remain alive throughout actual native decision ticks");
                     helper.assertTrue(level.getGameTime() - started < 700,
@@ -253,11 +262,15 @@ public final class NativeSocietyExpandedWeaponGameTests {
                                     && profile.powerCeiling == originalCeiling,
                             "Using the native weapon preserves its existing wear and cannot grant rank, level or potential");
                     hunter.setTarget(null);
+                    funds.observe("before_native_sheath", f.state);
                     HunterEquipmentManager.clearHands(hunter);
+                    funds.observe("after_native_sheath", f.state);
                     helper.assertTrue(hunter.getMainHandItem().isEmpty() && lot.equipped
                                     && ItemStack.matches(original, ItemStack.parseOptional(f.server.registryAccess(), lot.stack)),
                             "Native sheath captures the same pre-worn paid item and removes its physical view");
+                    funds.observe("before_deserialization", f.state);
                     var restored = CommerceState.fromTag(f.state.toTag());
+                    funds.observe("after_deserialization_before_install", restored);
                     helper.assertTrue(restored.lot(lot.id).owner.equals(lot.owner) && restored.lot(lot.id).equipped
                                     && restored.lot(lot.id).stack.equals(lot.stack),
                             "One original owner, selected slot, wear and components survive native saved-data serialization");
@@ -267,21 +280,33 @@ public final class NativeSocietyExpandedWeaponGameTests {
                     var services = f.carrier.hg$getServices();
                     f.carrier.hg$setServices(new SocietyServicesState(services.life(), restored, services.civic(),
                             services.policyRevision(), services.cityLife(), services.transport()));
+                    funds.observe("after_restored_state_install", restored);
                     var restoredLot = restored.lot(lot.id);
+                    funds.observe("before_restored_native_draw", restored);
                     HunterEquipmentManager.setRaidReady(hunter, profile);
+                    funds.observe("after_restored_native_draw", restored);
                     helper.assertTrue(ItemStack.matches(original, hunter.getMainHandItem()),
                             "The next unchanged native draw uses deserialized worn custody rather than an item-ID default");
                     // A real broken item is consumed through vanilla's existing
                     // durability operation, separate from the observed AI hit.
+                    funds.observe("before_native_break", restored);
                     hunter.getMainHandItem().hurtAndBreak(hunter.getMainHandItem().getMaxDamage(), hunter, EquipmentSlot.MAINHAND);
+                    funds.observe("after_native_break", restored);
                     helper.assertTrue(hunter.getMainHandItem().isEmpty(), "Vanilla durability consumes the physical original");
+                    funds.observe("before_broken_native_sheath", restored);
                     HunterEquipmentManager.clearHands(hunter);
+                    funds.observe("after_broken_native_sheath", restored);
+                    funds.observe("before_broken_native_redraw", restored);
                     HunterEquipmentManager.setRaidReady(hunter, profile);
+                    funds.observe("after_broken_native_redraw", restored);
                     helper.assertTrue(restoredLot.status == CommerceState.LotStatus.CLAIMED && restoredLot.stack.isEmpty() && !restoredLot.equipped
                                     && hunter.getMainHandItem().isEmpty() && profile.mainWeaponId.isBlank(),
                             "Later native redraw cannot recreate the consumed original from a remembered item ID");
-                    helper.assertTrue(CommerceService.claimProceeds(seller.player, f.data, restored).ok()
-                                    && seller.state().golds + profile.marketGold == 1000,
+                    funds.observe("before_native_claim", restored);
+                    var claim = CommerceService.claimProceeds(seller.player, f.data, restored);
+                    funds.observe("after_native_claim", restored, java.util.Map.of("claim_ok", claim.ok(), "claim_message", claim.message()));
+                    helper.assertTrue(claim.ok(), "The original funded sale has payable proceeds in the restored native escrow");
+                    helper.assertTrue(seller.state().golds + profile.marketGold == 1000,
                             "The original funded transaction conserves actual native gold");
                     com.mojang.logging.LogUtils.getLogger().info(
                             "HG_NATIVE_MELEE_COMPAT item={} role={} automaticSelection=true nativeHits={} healthDamage={} nativeAttackAttribute={} nativeSkill={} originalWear={} redrawExact=true brokenRegrowth=false",
@@ -289,6 +314,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
                     close.run();
                     helper.succeed();
                 } catch (Throwable failure) {
+                    funds.failed(failure);
                     try { close.run(); } catch (Throwable cleanupFailure) { failure.addSuppressed(cleanupFailure); }
                     if (failure instanceof RuntimeException runtime) throw runtime;
                     throw new IllegalStateException("Native melee compatibility", failure);

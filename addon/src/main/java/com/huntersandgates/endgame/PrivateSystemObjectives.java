@@ -26,7 +26,7 @@ public final class PrivateSystemObjectives {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> DATA=ATTACHMENTS.register("private_system_objectives",
-        ()->AttachmentType.builder(CompoundTag::new).serialize(CompoundTag.CODEC).copyOnDeath().build());
+        ()->AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
     private static final String HIDDEN_DUNGEON="huntersgates:buried_annex";
     private PrivateSystemObjectives(){}
     private static long now(ServerPlayer player){return player.getServer().overworld().getGameTime();}

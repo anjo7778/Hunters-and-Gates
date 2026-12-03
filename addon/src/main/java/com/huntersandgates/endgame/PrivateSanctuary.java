@@ -49,7 +49,7 @@ public final class PrivateSanctuary {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=
         DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,HuntersGates.ID);
     public static final Supplier<AttachmentType<CompoundTag>> RETURN=ATTACHMENTS.register("sanctuary_return",
-        ()->AttachmentType.builder(CompoundTag::new).serialize(CompoundTag.CODEC).copyOnDeath().build());
+        ()->AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC).copyOnDeath().build());
     private static final Map<MinecraftServer,Long> NEXT_PREPARE=new WeakHashMap<>();
     private static final ThreadLocal<ServerPlayer> TRAVEL=new ThreadLocal<>();
     private PrivateSanctuary(){}

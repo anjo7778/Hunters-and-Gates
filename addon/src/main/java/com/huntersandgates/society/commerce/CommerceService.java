@@ -7,6 +7,7 @@ import com.huntersandgates.immersion.ProfessionDutyService;
 import com.huntersandgates.immersion.PublicityOrder;
 import com.huntersandgates.immersion.CollectorMarketPolicy;
 import com.huntersandgates.immersion.PrintedCollectible;
+import com.huntersandgates.immersion.IndustrialMaterialWork;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -749,8 +750,9 @@ public final class CommerceService {
                            Lot lot, Owner bidder, long amount, long cycle,ServerPlayer presentPlayer) {
         if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
-        if(lot.dungeonMaterialSource!=null&&bidder.kind()!=Kind.PLAYER)
-            return fail("This material shipment is available to player buyers; native industrial orders are not admitted yet.");
+        if(lot.dungeonMaterialSource!=null&&bidder.kind()!=Kind.PLAYER
+                &&!eligibleIndustrialBid(server,data,state,lot,bidder,amount,cycle))
+            return fail("Only an available native engineer with a matching workshop recipe and budget can buy this material.");
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
@@ -814,6 +816,12 @@ public final class CommerceService {
             Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
+            if(lot.dungeonMaterialSource!=null){
+                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+                if(next>0&&eligibleIndustrialBid(server,data,state,lot,owner,next,cycle)
+                        &&placeBid(server,data,state,lot,owner,next,cycle).ok())return;
+                continue;
+            }
             if(lot.dutyArmament){
                 long next=CommerceRules.nextBid(lot.reserve,lot.bid);
                 if(next>0&&DutyArmamentService.eligibleBid(server,data,state,lot,owner,next,cycle)
@@ -841,6 +849,45 @@ public final class CommerceService {
         CityPressService.buyForHunter(server,data,state,hunter,cycle);
     }
 
+    private static boolean eligibleIndustrialBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                                Lot lot,Owner buyer,long amount,long cycle){
+        if(buyer.kind()!=Kind.HUNTER||lot.dungeonMaterialSource==null||lot.materialProcessed
+                ||lot.owner.kind()!=Kind.GUILD||amount<=0)return false;
+        var profile=data.getHunterProfile(buyer.id());
+        if(profile==null||amount>IndustrialMaterialWork.budget(profile.marketGold))return false;
+        if(state.lots.values().stream().anyMatch(other->other!=lot&&other.dungeonMaterialSource!=null
+                &&other.status!=LotStatus.CLAIMED&&(buyer.equals(other.owner)||buyer.equals(other.bidder))))return false;
+        if(!IndustrialMaterialWork.available(server,data,profile,cycle))return false;
+        return !IndustrialMaterialWork.plan(server,decode(lot.stack,server)).isEmpty();
+    }
+
+    /** After real auction settlement, one work receipt transforms the original source lot in place.
+     * An unavailable worker or changed native recipe does not consume the original materials. */
+    private static void maintainIndustrialMaterial(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Lot lot,
+                                                    SocietyHunterProfile hunter,long cycle){
+        if(hunter==null||cycle!=data.getSimulationCycle()||cycle<0||cycle>Long.MAX_VALUE-3
+                ||cycle<=lot.endsCycle||!canWork(server,hunter))return;
+        ItemStack original=decode(lot.stack,server);
+        if(original.isEmpty())return;
+        if(!lot.materialProcessed){
+            if(IndustrialMaterialWork.available(server,data,hunter,cycle)){
+                ItemStack output=IndustrialMaterialWork.plan(server,original);
+                if(!output.isEmpty()){
+                    CompoundTag exact=encode(output,server);
+                    if(exact.isEmpty()||exact.toString().length()>65_536)return;
+                    var services=SocietyServices.state(server);
+                    if(services==null||!services.life().recordProfessionalWork(hunter.hunterId,cycle))return;
+                    lot.stack=exact;lot.title=name(output);lot.materialProcessed=true;lot.endsCycle=cycle;
+                    state.changed();return;
+                }
+            }
+            // If a recipe, career or workplace becomes unavailable, preserve the original
+            // purchased stack and permit ordinary player resale after a bounded holding period.
+            if(cycle-lot.endsCycle<7)return;
+        }else if(cycle-lot.endsCycle<2)return;
+        startAuction(lot,nativeValue(original,data),3,cycle);state.changed();
+    }
+
     /** The original recovered material is the sale. No supplier stock or treasury gold is minted.
      * An unsold lot returns to storage with a short cooldown before its next listing. */
     private static void maintainGuildMaterial(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Lot lot,long cycle){
@@ -859,6 +906,9 @@ public final class CommerceService {
     private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
+        if(lot.dungeonMaterialSource!=null){
+            maintainIndustrialMaterial(server,data,state,lot,hunter,cycle);return;
+        }
         if(lot.dutyArmament||!lot.pressShop.isEmpty())return; // separate exact duty view or physical counter
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
         if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }

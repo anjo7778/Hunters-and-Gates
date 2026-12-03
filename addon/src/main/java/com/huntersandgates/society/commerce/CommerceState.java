@@ -55,6 +55,8 @@ public final class CommerceState {
         public boolean dutyArmament;
         /** Native drop identity; a material lot keeps its exact source through sale and claim. */
         public UUID dungeonMaterialSource;
+        /** The sole source lot has been transformed by an admitted native workshop recipe. */
+        public boolean materialProcessed;
         // A fixed-price consignment remains the original NPC-owned exact item lot.
         public String pressShop = "";
         public String precedingWeapon = "";
@@ -181,6 +183,7 @@ public final class CommerceState {
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
             if(lot.dungeonMaterialSource!=null)tag.putUUID("dungeon_material_source",lot.dungeonMaterialSource);
+            if(lot.materialProcessed)tag.putBoolean("material_processed",true);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -255,11 +258,15 @@ public final class CommerceState {
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
             lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
             lot.dutyArmament=tag.contains("duty_armament")&&flag(tag,"duty_armament");
-            if(lot.dungeonMaterialSource!=null&&(!lot.id.equals(materialLotId(lot.dungeonMaterialSource))
-                    ||lot.owner.kind()!=Kind.GUILD&&lot.owner.kind()!=Kind.PLAYER
+            lot.materialProcessed=tag.contains("material_processed")&&flag(tag,"material_processed");
+            if(lot.materialProcessed&&lot.dungeonMaterialSource==null
+                    ||lot.dungeonMaterialSource!=null&&(!lot.id.equals(materialLotId(lot.dungeonMaterialSource))
+                    ||lot.owner.kind()==Kind.CIVILIAN
                     ||lot.bidder!=null&&lot.bidder.kind()!=Kind.PLAYER
+                        &&(lot.bidder.kind()!=Kind.HUNTER||lot.owner.kind()!=Kind.GUILD||lot.materialProcessed)
                     ||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty()
-                    ||lot.owner.kind()==Kind.GUILD&&lot.status==LotStatus.CLAIMED))
+                    ||lot.owner.kind()==Kind.GUILD&&(lot.materialProcessed||lot.status==LotStatus.CLAIMED)
+                    ||lot.owner.kind()==Kind.HUNTER&&lot.status==LotStatus.CLAIMED))
                 throw new IllegalArgumentException("Invalid native dungeon material lot");
             if(lot.dutyArmament&&(lot.equipped||!lot.pressShop.isEmpty())
                     ||(lot.owner.kind()==Kind.CIVILIAN||lot.bidder!=null&&lot.bidder.kind()==Kind.CIVILIAN)&&!lot.dutyArmament)

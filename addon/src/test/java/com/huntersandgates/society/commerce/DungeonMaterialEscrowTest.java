@@ -21,5 +21,10 @@ final class DungeonMaterialEscrowTest {
         lot.dutyArmament=true;assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(state.toTag()));
         lot.dutyArmament=false;lot.owner=CommerceState.Owner.player(UUID.randomUUID());
         assertEquals(source,CommerceState.fromTag(state.toTag()).lot(lot.id).dungeonMaterialSource);
+        lot.owner=CommerceState.Owner.hunter(UUID.randomUUID());lot.materialProcessed=true;
+        var product=CommerceState.fromTag(state.toTag()).lot(lot.id);
+        assertTrue(product.materialProcessed);assertEquals(lot.owner,product.owner);assertEquals(source,product.dungeonMaterialSource);
+        lot.owner=CommerceState.Owner.guild(guild);
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(state.toTag()));
     }
 }

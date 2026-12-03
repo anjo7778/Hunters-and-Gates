@@ -9,6 +9,7 @@ import re
 import subprocess
 import zipfile
 
+from audit_raid_lifecycle import audit_lifecycle
 from audit_society_bootstrap import pinned_jar
 from fetch_addon_dependencies import dependencies
 
@@ -85,12 +86,17 @@ def symbols(output: str) -> list[str]:
     return result
 
 
-def audit(root: Path) -> str:
+def audit(root: Path, lifecycle_only: bool = False) -> str:
     lock = json.loads((root / "pack.lock.json").read_text(encoding="utf-8"))
     entries = {entry["projectID"]: entry for entry in dependencies(root, lock)}
     paths = {project: pinned_jar(root, entries[project]) for project in REQUIRED}
     classpath = os.pathsep.join(str(path) for path in paths.values())
     report = ["Pinned raid-content inventory: symbols only; not a verified scouting, spawn, or settlement contract."]
+    if lifecycle_only:
+        for project, path in paths.items():
+            report.append(f"\n## {path.name} SHA-256 {entries[project]['sha256']}")
+        report.extend(audit_lifecycle(paths, classpath))
+        return "\n".join(report) + "\n"
     for project, path in paths.items():
         report.append(f"\n## {path.name} SHA-256 {entries[project]['sha256']}")
         names, omitted = selected(path, REQUIRED[project])
@@ -109,8 +115,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--lifecycle-only", action="store_true", help="Inspect exact raid entry/return/settlement contract classes only")
     args = parser.parse_args()
-    report = audit(args.root.resolve())
+    report = audit(args.root.resolve(), args.lifecycle_only)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
     print(f"Wrote bounded raid-content symbol inventory: {args.output}")

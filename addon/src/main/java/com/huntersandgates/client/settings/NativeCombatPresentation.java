@@ -22,13 +22,15 @@ public final class NativeCombatPresentation {
     private static final String NATIVE="sololeveling";
     private static final String BACKGROUND="textures/screens/icon_background.png";
     private static final String FRAME="textures/screens/icon_frame.png";
+    private static final String TEMPLATE="textures/screens/icon_template.png";
+    private static final java.util.Map<String,String> drawnBadges=new java.util.LinkedHashMap<>();
     private static int skillFrames,vitalBars,screenInits;
     private static int lastPage;
     private static Font lastHudFont;
     private static float lastHealth,lastMaximumHealth,lastMana,lastMaximumMana;
     /** Same-frame observations only; no historical or synthetic HUD success. */
     @SubscribeEvent public static void frameStart(RenderFrameEvent.Pre event){
-        skillFrames=vitalBars=lastPage=0;lastHudFont=null;
+        skillFrames=vitalBars=lastPage=0;lastHudFont=null;drawnBadges.clear();
         lastHealth=lastMaximumHealth=lastMana=lastMaximumMana=Float.NaN;
     }
     public static Font scopedFont(Minecraft mc){
@@ -81,9 +83,9 @@ public final class NativeCombatPresentation {
         vitalBars++;
     }
     /**
-     * Only the original background and selected-slot frame textures are
-     * replaced by first-party procedural chrome. Native icons and every
-     * cooldown/locked cover are still drawn by the original blit.
+     * The original background and selected-slot frames use first-party chrome.
+     * Iconless Hunter & Gates skills receive a mnemonic in their actual slot.
+     * Native icons and every cooldown/locked cover retain the original blit.
      */
     public static boolean skillChrome(GuiGraphics g,ResourceLocation texture,int x,int y,float u,float v,
                                       int w,int h,int tw,int th){
@@ -108,6 +110,30 @@ public final class NativeCombatPresentation {
             }
             g.flush();return true;
         }
+        if(TEMPLATE.equals(texture.getPath())&&w==20&&h==20){
+            var mc=Minecraft.getInstance();
+            if(mc.player==null||!NativeHunterAccess.isAvailable(mc.player))return false;
+            int slot=NativeCombatLayout.drawnSlot(g.guiWidth(),g.guiHeight(),x,y,NativeHunterAccess.skillPage(mc.player));
+            if(slot==0)return false;
+            String skill=NativeHunterAccess.equipped(mc.player,slot);
+            if(skill==null||skill.isEmpty())return false;
+            var ability=net.solocraft.api.skill.HunterAbilityRegistry.byName(skill).orElse(null);
+            if(ability==null||ability.icon()!=null||!HuntersGates.ID.equals(ability.id().getNamespace()))return false;
+            var definition=com.huntersandgates.power.PowerAbilities.byId(ability.id().getPath());
+            if(definition==null)return false;
+            String mnemonic=NativeCombatLayout.skillBadge(ability.id().getPath());
+            if(mnemonic.isEmpty())return false;
+            Font font=hudFont(mc);
+            int color=definition.color().getColor()==null?CivicStyle.ACCENT:(0xff000000|definition.color().getColor());
+            g.flush();
+            CivicTheme.surface(g,x,y,w,h,CivicStyle.HEADER,CivicStyle.EDGE);
+            g.fill(x+2,y+2,x+w-2,y+4,color);
+            String fitted=CivicTheme.clip(font,mnemonic,w-4);
+            g.drawString(font,fitted,x+(w-font.width(fitted))/2,y+6,CivicStyle.TEXT,false);
+            g.flush();
+            drawnBadges.put(Integer.toString(slot),ability.id().toString());
+            return true;
+        }
         if(FRAME.equals(texture.getPath())&&w==22&&h==22){
             // Transparent center: retain the original icon and cooldown overlay.
             g.flush();int c=CivicStyle.ACCENT;
@@ -123,6 +149,20 @@ public final class NativeCombatPresentation {
             value=CivicTheme.clip(f,value,NativeCombatLayout.selectedLabelWidth(g.guiWidth()));
         }
         return g.drawString(f,value,x,y,color,shadow);
+    }
+    public static java.util.Map<String,String> drawnBadges(){return java.util.Map.copyOf(drawnBadges);}
+    /** Pinned equipped screen has 97 logical pixels between skill text and Change. */
+    public static int fitEquippedLabel(GuiGraphics g,Font font,net.minecraft.network.chat.Component label,int x,int y,int color,boolean shadow){
+        final int limit=97;
+        if(font.width(label)<=limit)return g.drawString(font,label,x,y,color,shadow);
+        String prefix=font.plainSubstrByWidth(label.getString(),limit);
+        var style=label.getStyle();
+        var fitted=net.minecraft.network.chat.Component.literal(prefix+"…").setStyle(style);
+        while(font.width(fitted)>limit&&!prefix.isEmpty()){
+            prefix=prefix.substring(0,prefix.offsetByCodePoints(prefix.length(),-1));
+            fitted=net.minecraft.network.chat.Component.literal(prefix+"…").setStyle(style);
+        }
+        return font.width(fitted)<=limit?g.drawString(font,fitted,x,y,color,shadow):0;
     }
     public static int skillFrames(){return skillFrames;}
     public static int vitalBars(){return vitalBars;}

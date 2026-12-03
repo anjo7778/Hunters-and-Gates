@@ -28,6 +28,7 @@ REQUIRED = {
         "nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness",
         "npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline",
         "npcSoulAnchorPaysForOneNativeFatalHitWard",
+        "npcNavigationJumpUsesOriginalAccessoryAndNativeVelocity",
         "autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork",
         "autonomousRefiningConsumesOneUnitFromMultistackOwnedLots",
     ),

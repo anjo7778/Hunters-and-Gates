@@ -1421,6 +1421,65 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcNavigationJumpUsesOriginalAccessoryAndNativeVelocity(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Navigation accessory owner",1000,"Fighter");
+            var minor=com.huntersandgates.equipment.CatalogArtifactContent.find("springheel_ring").orElseThrow();
+            var major=com.huntersandgates.equipment.CatalogArtifactContent.find("skyrunner_band").orElseThrow();
+            var low=f.sellToNpc(seller,buyer,new ItemStack(minor.item()));
+            var high=f.sellToNpc(seller,buyer,new ItemStack(major.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setHealth(hunter.getMaxHealth());
+            var origin=helper.absolutePos(new BlockPos(2,2,2));var step=origin.east().above();
+            var level=helper.getLevel();
+            for(var p:List.of(origin,step))for(int dy=0;dy<5;dy++)
+                level.setBlock(p.above(dy),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+            level.setBlock(origin.below(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+            level.setBlock(step.below(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+            hunter.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);
+            hunter.setOnGround(true);hunter.fallDistance=0;hunter.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            var jump=net.minecraft.world.entity.LivingEntity.class.getDeclaredMethod("jumpFromGround");jump.setAccessible(true);
+            var original=high.stack.copy();var originalLow=low.stack.copy();
+            long balance=buyer.marketGold;
+            hunter.getNavigation().stop();
+            jump.invoke(hunter);
+            double ordinary=hunter.getDeltaMovement().y;
+            helper.assertTrue(ordinary>0&&original.equals(high.stack)&&originalLow.equals(low.stack),
+                "Real native jump without an elevated path spends no finite charge");
+            var path=new net.minecraft.world.level.pathfinder.Path(List.of(
+                new net.minecraft.world.level.pathfinder.Node(origin.getX(),origin.getY(),origin.getZ()),
+                new net.minecraft.world.level.pathfinder.Node(step.getX(),step.getY(),step.getZ())),step,true);
+            helper.assertTrue(hunter.getNavigation().moveTo(path,1.0),"Native navigator accepts a controlled real two-node path");
+            path.setNextNodeIndex(1);
+            hunter.setOnGround(true);hunter.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&original.equals(high.stack),
+                "Ordinary commerce tick cannot spend a navigation artifact in advance");
+            level.setBlock(origin.above(3),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+            jump.invoke(hunter);
+            helper.assertTrue(original.equals(high.stack)&&!hunter.hasEffect(net.minecraft.world.effect.MobEffects.JUMP),
+                "Low ceiling refuses paid boost without canceling ordinary native jumping");
+            level.setBlock(origin.above(3),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+            hunter.setOnGround(true);hunter.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            long now=f.server.overworld().getGameTime();
+            jump.invoke(hunter);
+            var effect=hunter.getEffect(net.minecraft.world.effect.MobEffects.JUMP);
+            helper.assertTrue(effect!=null&&effect.getAmplifier()==1&&effect.getDuration()==major.effect().ticks()
+                &&hunter.getDeltaMovement().y>ordinary+.1
+                &&major.remaining(ItemStack.parseOptional(f.server.registryAccess(),high.stack))==major.charges()-1
+                &&originalLow.equals(low.stack)&&buyer.marketGold==balance,
+                "Actual native ground jump consumes stronger owned ring and computes its boosted vertical velocity");
+            var charged=high.stack.copy();
+            hunter.removeEffect(net.minecraft.world.effect.MobEffects.JUMP);
+            hunter.setOnGround(true);hunter.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            jump.invoke(hunter);
+            helper.assertTrue(charged.equals(high.stack)&&originalLow.equals(low.stack)
+                &&!hunter.hasEffect(net.minecraft.world.effect.MobEffects.JUMP)
+                &&CommerceState.fromTag(f.state.toTag()).npcArtifactReadyAt(buyer.hunterId,minor.key())==now+major.cooldown(),
+                "Both variants share a persisted deadline and cannot spend twice");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
     public static void npcEmergencyBlinkPaysOnlyForClearLoadedRetreat(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var buyer=f.hunter("Retreat accessory owner",1000,"Fighter");

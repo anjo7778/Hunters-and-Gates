@@ -17,6 +17,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
@@ -53,7 +56,8 @@ public final class PrivateSystemVault {
                 int slot=row.getInt("slot");
                 if(slot<0||slot>=size||!seen.add(slot))return Optional.empty();
                 var stack=ItemStack.parseOptional(player.registryAccess(),row.getCompound("stack"));
-                if(stack.isEmpty()||stack.getCount()>stack.getMaxStackSize())return Optional.empty();
+                if(stack.isEmpty()||stack.getCount()>stack.getMaxStackSize()
+                    ||!stack.save(player.registryAccess()).equals(row.getCompound("stack")))return Optional.empty();
                 slots.set(slot,stack);
             }
             return Optional.of(new Decoded(size,List.copyOf(slots)));
@@ -80,14 +84,29 @@ public final class PrivateSystemVault {
         var size=capacity(decoded.size(),NativeHunterAccess.level(player));
         var container=new VaultContainer(player,size,decoded.stacks());
         ACTIVE.put(player,container);
-        container.persist(); // Creation/expansion only; no items moved here.
-        var opened=player.openMenu(new SimpleMenuProvider((id,inventory,viewer)->
-            size==BASE_SLOTS?ChestMenu.threeRows(id,inventory,container):ChestMenu.sixRows(id,inventory,container),
-            Component.literal("System Vault")));
-        if(opened.isEmpty()){
-            ACTIVE.remove(player,container);return false;
+        boolean opened=false;
+        try{
+            container.persist(); // Creation/expansion only; no items moved here.
+            opened=player.openMenu(new SimpleMenuProvider((id,inventory,viewer)->
+                size==BASE_SLOTS?ChestMenu.threeRows(id,inventory,container):ChestMenu.sixRows(id,inventory,container),
+                Component.literal("System Vault"))).isPresent();
+            return opened;
+        }finally{
+            if(!opened)ACTIVE.remove(player,container);
         }
-        return true;
+    }
+
+    // Every actual slot mutation is already written to the player's attachment.
+    // Do not retain a stale server-player/container pair across disconnect or clone,
+    // or write old contents over the new native player's copy-on-death attachment.
+    @SubscribeEvent public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event){
+        if(event.getEntity() instanceof ServerPlayer player)ACTIVE.remove(player);
+    }
+    @SubscribeEvent public static void cloned(PlayerEvent.Clone event){
+        if(event.getOriginal() instanceof ServerPlayer original)ACTIVE.remove(original);
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){
+        ACTIVE.keySet().removeIf(player->player.getServer()==event.getServer());
     }
 
     private static final class VaultContainer extends SimpleContainer {

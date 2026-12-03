@@ -59,13 +59,14 @@ public final class NativeTransportAirDispatchGameTests {
                         var head=vehicle.getHeadPositionAndTiltAngle().position();
                         track.minX=Math.min(track.minX,head.x());track.maxX=Math.max(track.maxX,head.x());track.maxY=Math.max(track.maxY,head.y());
                         var extra=vehicle.vehicleExtraData;
-                        if(vehicle.getIsOnRoute()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0) {
-                            long platform=extra.getThisPlatformId();
+                        boolean atOrigin=NativePlatformArrival.matches(vehicle,origin);
+                        boolean atDestination=NativePlatformArrival.matches(vehicle,destination);
+                        if(atOrigin||atDestination) {
                             // The native connector can expose the public service as nextRoute at its first open origin.
                             boolean publicBoarding=extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute;
-                            if(track.stage==0&&platform==origin.getId()&&publicBoarding)track.stage=1;
-                            else if(track.stage==1&&platform==destination.getId()&&extra.getThisRouteId()==fixture.publicRoute)track.stage=2;
-                            else if(track.stage==2&&platform==origin.getId())track.stage=3;
+                            if(track.stage==0&&atOrigin&&publicBoarding)track.stage=1;
+                            else if(track.stage==1&&atDestination&&extra.getThisRouteId()==fixture.publicRoute)track.stage=2;
+                            else if(track.stage==2&&atOrigin)track.stage=3;
                         }
                         if(track.stage==3) {
                             helper.assertTrue(track.maxY>380&&track.maxX-track.minX>1000,"One original native aircraft physically flies the full A-B-A route");
@@ -113,12 +114,14 @@ public final class NativeTransportAirDispatchGameTests {
             if(origin==null||destination==null)return;
             for(var vehicle:fleet.values()){
                 var extra=vehicle.vehicleExtraData;long siding=extra.getSidingId();if(validated.contains(siding))continue;
-                if(!predictions.containsKey(siding)&&vehicle.isMoving()
-                        &&NativeAirArrivalPreview.servesNextStop(vehicle,origin.getId(),simulator.routeIdMap.get(fixture.publicRoute))){
-                    eligibleSamples[0]++;
+                if(!predictions.containsKey(siding)&&vehicle.isMoving()){
                     String before=org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString();
                     String extraBefore=org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString();
-                    long clock=simulator.getCurrentMillis();var read=NativeAirArrivalPreview.read(vehicle,origin);
+                    long clock=simulator.getCurrentMillis();
+                    boolean serves=NativeAirArrivalPreview.servesNextStop(vehicle,origin.getId(),
+                            simulator.routeIdMap.get(fixture.publicRoute),simulator.depotIdMap.get(extra.getDepotId()));
+                    if(serves)eligibleSamples[0]++;
+                    var read=serves?NativeAirArrivalPreview.read(vehicle,origin):null;
                     helper.assertTrue(clock==simulator.getCurrentMillis()
                                     &&before.equals(org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString())
                                     &&extraBefore.equals(org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString()),
@@ -130,8 +133,8 @@ public final class NativeTransportAirDispatchGameTests {
                     }
                 }
                 var prediction=predictions.get(siding);
-                if(prediction!=null&&prediction.vehicle()==vehicle.getId()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0
-                        &&extra.getThisPlatformId()==origin.getId()&&extra.getNextPlatformId()==destination.getId()
+                if(prediction!=null&&prediction.vehicle()==vehicle.getId()&&NativePlatformArrival.matches(vehicle,origin)
+                        &&extra.getNextPlatformId()==destination.getId()
                         &&(extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute)){
                     var actual=vehicle.getVehicleCarsAndPositions();helper.assertTrue(actual.size()==prediction.cars().size(),"Original native consist is unchanged");
                     for(int i=0;i<actual.size();i++){

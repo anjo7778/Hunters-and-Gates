@@ -2,7 +2,7 @@
   "repository": "anjo7778/Hunters-and-Gates",
   "source_head": "49ba6d9b9bf1572615988ecba347857b8190ab91",
   "local_head_for_context": "5dee938926b8cdad729f57f4684826698c27ea73",
-  "state": "source reconciliation applied; consolidated Java, native and rendered validation pending",
+  "state": "Original source reconciliation applied; combined landmark/rider and three AIR cases passed on recorded later snapshots; rendered journey acceptance remains pending",
   "files": [
     {
       "path": ".github/workflows/modern-world.yml",
@@ -385,11 +385,54 @@
       "scope": "isolated candidate validators; synthetic controls do not prove native movement",
       "applied_shared_source_passed": true
     },
-    "java_compilation": "pending root consolidated build",
-    "junit": "pending root consolidated build",
-    "native_landmark_air": "pending",
+    "java_compilation": "Consolidated main, native and client v12/v15/v16 snapshots passed; v17 main, optional-absence GameTest and client compilation also passed with staged-save and asynchronous endpoint candidates",
+    "junit": "Seven NativePassengerObservationTest cases passed in v12; the full v15 run passed 753 runnable cases with one Windows-only skip",
+    "native_landmark_air": {
+      "v12": {
+        "cases": 58,
+        "passed": 56,
+        "failures": 2,
+        "landmark": "pass",
+        "rider_registry_negative": "pass",
+        "both_air_positive_cases": "failed fixed fixture identity collision",
+        "receipt": "docs/evidence/phase6-exceptional-objectives-v12/receipt.json"
+      },
+      "v14": {
+        "cases": 4,
+        "passed": 1,
+        "failures": 3,
+        "receipt": "docs/evidence/phase6-air-red-gate-v14/receipt.json",
+        "scope": "v12 compiled production plus standalone current diagnostic holders; no final-source acceptance"
+      },
+      "v16": {
+        "cases": 3,
+        "passed": 3,
+        "failures": 0,
+        "exit": 0,
+        "receipt": "docs/evidence/phase6-native-air-v16/receipt.json"
+      }
+    },
     "rendered_journey": "pending",
     "registration_and_preservation_checks": "passed",
-    "git_diff_check": "passed"
-  }
+    "git_diff_check": "passed",
+    "jar_inspection": {
+      "status": "pass",
+      "bytes": 6774201,
+      "sha256": "ae4ddb608ac441f210d294c62a799fb6c52e4302263f375a976c17698a29160b",
+      "receipt": "docs/evidence/phase6-tooling-v16/receipt.json",
+      "published": false
+    }
+  },
+  "later_source_repairs": [
+    {
+      "scope": "AIR fixture isolation, native queued cleanup and immutable-path/native-platform observation",
+      "receipt": "docs/evidence/phase6-native-air-v16/receipt.json",
+      "validation": "actual native 3/3 pass; full launch source and compiled hashes retained"
+    },
+    {
+      "scope": "Asynchronous native endpoint exploration and staged generation-order save",
+      "status": "v17 compilation passed; hosted rendered replay pending",
+      "documentation": "docs/PHASE6_MODERN_FIXTURE_REPAIRS.md"
+    }
+  ]
 }

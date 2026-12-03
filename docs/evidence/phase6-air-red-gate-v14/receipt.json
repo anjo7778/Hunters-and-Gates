@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "release_acceptance": false,
+  "native_process_exit": 3,
+  "cases": 4,
+  "passed": 1,
+  "failed": 3,
+  "runtime_scope": "Original v12 compiled production/runtime and current AIR/red-gate holders compiled standalone; exact launch manifest retained. This was a targeted diagnostic, not full current-source acceptance.",
+  "source_context": "The runtime predates paid material research, recipe-ID and treasury-fixture corrections, the native return-token fixture repair, and final AIR observer corrections.",
+  "failures": [
+    {
+      "name": "nativeairarrivalpreviewmatchesactualbogiearrivalwithoutadvancingormutatingthevehicle",
+      "message": "(11476511, -60, -9904593) Native usable arrival not validated; ready=63993 eligible=1 read=1 validatedSidings=1"
+    },
+    {
+      "name": "bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock",
+      "message": "(11476524, -60, -9904593) Original paired native aircraft did not sustain A-B-A service from both unchanged max-two sidings"
+    },
+    {
+      "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+      "message": "(11476537, -60, -9904593) The actual scoped native return restores the original world and clears the same native session once: dungeoning=false, instanceTag=, retainedParticipant=false, position=(603.5, 80.0, 344.5), fixture=BlockPos{x=600, y=80, z=344}, savedReturn=BlockPos{x=603, y=80, z=344}, standingBlocks=[Block{minecraft:stone}, Block{minecraft:air}, Block{minecraft:air}], clearedFirst=-1, clearedLast=-1, registeredInstance=false, occupied=false"
+    }
+  ],
+  "findings": {
+    "red_gate": "All return/session/position conditions passed; GatesCleared no longer contained the gate UUID. Pinned IsGateClearedProcedure discards the original gate and consumes its completion token on its normal entity tick.",
+    "air": "Both sidings physically flew. Preview qualified only one siding; roundtrip missed finite final platform metadata. Subsequent observer repairs require actual original path/stop/outgoing-route evidence with all original two-siding/two-cycle/64000 bounds retained."
+  },
+  "files": {
+    "phase6-air-red-gate-v14.xml": {
+      "sha256": "62901c5957dbc4b22747947733f91dacf4f228bcc8bd7cd523807c68d3a6b7f2",
+      "bytes": 1487,
+      "original_sha256": "62901c5957dbc4b22747947733f91dacf4f228bcc8bd7cd523807c68d3a6b7f2",
+      "original_bytes": 1487
+    },
+    "phase6-air-red-gate-v14.log.gz": {
+      "sha256": "475640e508c6900d97da7dcf7b5a33b298e0b4c9dfd772269300e2fd1e0d1516",
+      "bytes": 20864,
+      "original_sha256": "2e027161d01a33c0711a72edb52acf33736a2b27c83f776b04b5481d180ee303",
+      "original_bytes": 585054
+    },
+    "phase6-air-red-gate-v14-compiled.json.gz": {
+      "sha256": "b0e5837f8de5325613eefee10c51954ca909058d2368da44284d93f1c1a8ea66",
+      "bytes": 169173,
+      "original_sha256": "877a1cfb0d1e7094561780db528bc5e33c86897e9b227ef561a4e5d2cb5966ec",
+      "original_bytes": 621736
+    }
+  }
+}

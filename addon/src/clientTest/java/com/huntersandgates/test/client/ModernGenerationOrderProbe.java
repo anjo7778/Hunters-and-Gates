@@ -12,6 +12,9 @@ import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RailInfrastructureServer;
 import com.huntersandgates.worldgen.WorldCityServer;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.MessageDigest;
@@ -30,7 +33,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.DistanceManager;
+import net.minecraft.server.level.Ticket;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.util.SortedArraySet;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -43,6 +50,7 @@ final class ModernGenerationOrderProbe {
     static final int MAX_CHUNKS=384, MIN_COLD_DISTANCE=16;
     static final String HASH_SCOPE="all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded";
     private static final TicketType<ChunkPos> RETAIN=TicketType.create("huntersgates_modern_order",Comparator.comparingLong(ChunkPos::toLong));
+    private static final MethodHandle NATIVE_TICKETS=nativeTicketReader();
     private static final Set<FacilityKind> KINDS=Set.of(FacilityKind.RAIL_STATION,FacilityKind.BUS_TERMINAL,
             FacilityKind.AIRPORT,FacilityKind.HELIPAD,FacilityKind.PARKING,FacilityKind.PENTHOUSE,
             FacilityKind.TRAINING_CENTER,FacilityKind.SUPERMARKET);
@@ -55,13 +63,18 @@ final class ModernGenerationOrderProbe {
     private List<InfrastructurePlan.Facility> facilities=List.of();
     private Set<Long> watched=Set.of();
     private final Set<Long> loaded=ConcurrentHashMap.newKeySet();
+    private final Set<Long> unloadedAfterRelease=ConcurrentHashMap.newKeySet();
+    private Set<Long> nativeUnknownRequestTargets=Set.of();
     private final List<ChunkPos> requested=new ArrayList<>(),retained=new ArrayList<>();
     private final List<Long> requestNanos=new ArrayList<>();
     private final Map<String,Object> scans=new LinkedHashMap<>();
     private final Map<Block,byte[]> blockIds=new IdentityHashMap<>();
     private int scanIndex,minimumSpawnDistance,minimumPlayerDistance;
-    private boolean fresh,cold,finished,stopped;
-    private long started;
+    private boolean fresh,cold,finished,nativeReleaseSettled,stopped;
+    private long started,releasedAtTick,lastNativePostTick,nativeUnloadWaitTicks;
+    private int holdersBeforeRelease,holdersAfterRelease,fullChunksAfterRelease;
+    private List<List<Integer>> nativeUnloadedManifest=List.of();
+    private List<Map<String,Object>> nativeRetainedManifest=List.of();
     private Map<String,Object> costs=Map.of();
     private Map<String,Object> featureOrder=Map.of(),releasedFeatureOrder=Map.of();
 
@@ -105,7 +118,15 @@ final class ModernGenerationOrderProbe {
                 "road_base_height_calls",construction.baseHeightCalls(),"road_sample_nanos",construction.terrainNanos(),
                 "facilities_planned",plan.facilities().size(),"road_vertices",vertices.size());
     }
-    void observe(ServerLevel owner,ChunkPos chunk){if(level==owner&&watched.contains(chunk.toLong()))loaded.add(chunk.toLong());}
+    void observe(ServerLevel owner,ChunkPos chunk){if(level==owner&&watched.contains(chunk.toLong())){
+        loaded.add(chunk.toLong());if(finished)unloadedAfterRelease.remove(chunk.toLong());
+    }}
+    void observeUnload(ServerLevel owner,ChunkPos chunk){
+        if(level==owner&&finished&&watched.contains(chunk.toLong()))unloadedAfterRelease.add(chunk.toLong());
+    }
+    void observeNativePostTick(ServerLevel owner){
+        if(level==owner&&finished&&level.getGameTime()>releasedAtTick)lastNativePostTick=level.getGameTime();
+    }
     void begin(ServerPlayer player){
         requireLevel(player);check(fresh&&!cold,"Fresh modern order binding failed");
         ChunkPos spawn=new ChunkPos(level.getSharedSpawnPos()),observer=player.chunkPosition();
@@ -153,14 +174,39 @@ final class ModernGenerationOrderProbe {
         }
     }
     Map<String,Object> finish(ServerPlayer player){
-        requireLevel(player);check(cold&&requested.size()==manifest.size()&&scans.size()==manifest.size(),"Incomplete modern order generation or full-height scans");
+        requireLevel(player);check(cold&&!finished&&requested.size()==manifest.size()&&scans.size()==manifest.size(),"Incomplete or repeated modern order generation or full-height scans");
         check(identities(level).equals(identities),"A frozen plan changed during modern generation");
         for(var f:facilities)check(InfrastructureServer.isReady(level,f.id()),"Actual facility completion missing: "+f.id());
         featureOrder=ModernFeatureCoordinator.diagnostics(level);
+        holdersBeforeRelease=level.getChunkSource().getLoadedChunksCount();holdersAfterRelease=holdersBeforeRelease;
+        fullChunksAfterRelease=manifest.size();releasedAtTick=level.getGameTime();lastNativePostTick=releasedAtTick;
         finished=true;release();return evidence();
     }
+    Map<String,Object> afterNativeUnload(ServerPlayer player){
+        requireLevel(player);check(finished&&retained.isEmpty(),"Modern unload observation preceded completed scans and ticket release");
+        nativeUnloadWaitTicks=lastNativePostTick-releasedAtTick;
+        check(nativeUnloadWaitTicks>=0,"Native modern world time moved backwards during unload");
+        if(nativeUnloadWaitTicks==0)return evidence();
+        var nativeRetention=nativeRetention();var unloaded=new ArrayList<List<Integer>>();
+        var stillRetained=new ArrayList<Map<String,Object>>();
+        fullChunksAfterRelease=0;
+        for(var p:manifest){boolean full=level.getChunkSource().getChunkNow(p.x,p.z)!=null;
+            if(full)fullChunksAfterRelease++;
+            if(!full&&!nativeUnknownRequestTargets.contains(p.toLong())&&unloadedAfterRelease.contains(p.toLong()))unloaded.add(List.of(p.x,p.z));
+            else if(nativeRetention.containsKey(p.toLong()))stillRetained.add(nativeRetention.get(p.toLong()));
+        }
+        nativeUnloadedManifest=List.copyOf(unloaded);nativeRetainedManifest=List.copyOf(stillRetained);
+        holdersAfterRelease=level.getChunkSource().getLoadedChunksCount();
+        // Releasing our tickets does not run the native unload/save queue. Let
+        // ordinary server ticks process it before the same final full save.
+        // Other original owners may still retain a target; observe their actual
+        // ticket coverage and leave both those chunks and tickets untouched.
+        nativeReleaseSettled=unloaded.size()+stillRetained.size()==manifest.size();
+        return evidence();
+    }
+    boolean readyForFinalSave(){return nativeReleaseSettled;}
     Map<String,Object> stopped(){
-        check(finished&&level!=null&&WorldCityServer.planFor(level).isEmpty()&&!ModernWorldServer.enabled(level),"Modern world did not shut down and release its active plans");
+        check(finished&&nativeReleaseSettled&&level!=null&&WorldCityServer.planFor(level).isEmpty()&&!ModernWorldServer.enabled(level),"Modern world did not settle released targets, shut down and release its active plans");
         check(Files.isRegularFile(level.getServer().getWorldPath(LevelResource.ROOT).resolve("level.dat")),"Modern order did not save its actual level");
         releasedFeatureOrder=ModernFeatureCoordinator.diagnostics(level);
         check(releasedFeatureOrder.get("active_sessions").equals(0),"Modern FEATURES retained a closed world");
@@ -173,6 +219,12 @@ final class ModernGenerationOrderProbe {
         value.put("minimum_spawn_distance_chunks",minimumSpawnDistance);value.put("minimum_player_distance_chunks",minimumPlayerDistance);
         value.put("manifest",manifest.stream().map(p->List.of(p.x,p.z)).toList());value.put("request_order",requested.stream().map(p->List.of(p.x,p.z)).toList());
         value.put("explicit_full_requests",requested.size());value.put("retained_tickets",retained.size());value.put("hash_scope",HASH_SCOPE);
+        value.put("native_release_settled",nativeReleaseSettled);value.put("native_manifest_unload_events",unloadedAfterRelease.size());
+        value.put("native_unloaded_manifest",nativeUnloadedManifest);value.put("native_retained_manifest",nativeRetainedManifest);
+        value.put("native_unknown_request_manifest",manifest.stream().filter(p->nativeUnknownRequestTargets.contains(p.toLong())).map(p->List.of(p.x,p.z)).toList());
+        value.put("native_max_loaded_ticket_level",ChunkLevel.MAX_LEVEL);
+        value.put("native_full_chunks_after_release",fullChunksAfterRelease);value.put("native_unload_wait_ticks",nativeUnloadWaitTicks);
+        value.put("native_chunk_holders_before_release",holdersBeforeRelease);value.put("native_chunk_holders_after_release",holdersAfterRelease);
         value.put("facilities",facilities.stream().map(f->Map.of("id",f.id(),"kind",f.kind().name(),"country",f.countryId(),"city",f.cityId(),"complete",InfrastructureServer.isReady(level,f.id())||stopped)).toList());
         value.put("chunks",Map.copyOf(scans));value.put("planning_cost",costs);value.put("full_request_nanos",List.copyOf(requestNanos));value.put("elapsed_nanos",System.nanoTime()-started);
         value.put("feature_order_policy",ModernFeatureOrder.POLICY);value.put("outer_terrain_policy",ModernTerrainBaseline.POLICY);
@@ -181,6 +233,36 @@ final class ModernGenerationOrderProbe {
         return Map.copyOf(value);
     }
     private void requireLevel(ServerPlayer player){check(level==player.serverLevel()&&level.getServer().isSameThread(),"Modern probe used another world or thread");}
+    @SuppressWarnings("unchecked")
+    private Map<Long,Map<String,Object>> nativeRetention(){
+        var retainedByNative=new LinkedHashMap<Long,Map<String,Object>>();
+        var unknownTargets=new java.util.HashSet<Long>();
+        try{
+            // Pinned 1.21.1 read-only observation: never add, remove or refresh
+            // a native ticket. Check Chebyshev propagation using ChunkLevel.
+            var tickets=(Long2ObjectOpenHashMap<SortedArraySet<Ticket<?>>>)NATIVE_TICKETS.invoke(
+                    level.getChunkSource().chunkMap.getDistanceManager());
+            for(var entry:tickets.long2ObjectEntrySet())for(var ticket:entry.getValue()){
+                check(ticket.getType()!=RETAIN,"Modern order retained an original fixture ticket after release");
+                int ticketLevel=ticket.getTicketLevel();var origin=new ChunkPos(entry.getLongKey());
+                for(var p:manifest)if(ChunkLevel.isLoaded(ticketLevel+distance(p,origin))){
+                    // Our FULL requests also create UNKNOWN tickets. They prove
+                    // neither an external owner nor completed native unloading.
+                    if(ticket.getType()==TicketType.UNKNOWN)unknownTargets.add(p.toLong());
+                    else if(!retainedByNative.containsKey(p.toLong()))retainedByNative.put(p.toLong(),Map.of(
+                            "chunk",List.of(p.x,p.z),"ticket_source",List.of(origin.x,origin.z),
+                            "ticket_type",ticket.getType().toString(),"ticket_level",ticketLevel));
+                }
+            }
+        }catch(RuntimeException|Error failure){throw failure;}
+        catch(Throwable failure){throw new IllegalStateException("Cannot observe original native ticket ownership",failure);}
+        nativeUnknownRequestTargets=Set.copyOf(unknownTargets);return retainedByNative;
+    }
+    private static MethodHandle nativeTicketReader(){
+        try{return MethodHandles.privateLookupIn(DistanceManager.class,MethodHandles.lookup())
+                .findGetter(DistanceManager.class,"tickets",Long2ObjectOpenHashMap.class);}
+        catch(ReflectiveOperationException failure){throw new ExceptionInInitializerError(failure);}
+    }
     private static int minimumOriginDistance(InfrastructurePlan.Facility f){var b=f.footprint();int min=Integer.MAX_VALUE;
         for(int z=Math.floorDiv(b.minZ(),16);z<=Math.floorDiv(b.maxZ(),16);z++)for(int x=Math.floorDiv(b.minX(),16);x<=Math.floorDiv(b.maxX(),16);x++)min=Math.min(min,Math.max(Math.abs(x),Math.abs(z)));return min;}
     private static int distance(ChunkPos a,ChunkPos b){return Math.max(Math.abs(a.x-b.x),Math.abs(a.z-b.z));}

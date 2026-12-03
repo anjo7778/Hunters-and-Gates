@@ -195,7 +195,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         UUID instanceId;
         DungeonInstanceSavedData.Instance observedInstance;
         CompoundTag decisionBefore;
-        boolean hidden, objectiveAccepted;
+        boolean hidden, objectiveAccepted, nativeReturnClearObserved;
         ResourceLocation selectedDungeon=DUNGEON;
         double lifetime;
         long tickStarted;
@@ -617,12 +617,21 @@ public final class NativeSocietyGateLifecycleGameTests {
                             "An unrelated native System owner cannot read the other participant's archive");
                     }
                 } finally {hunter.state().Player=originalSystem;}
+                String beforeReturn = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                helper.assertTrue(!beforeReturn.contains(gate.getStringUUID()),
+                        "The original gate has no completion token before its actual return interaction");
                 hunter.player.setPos(portals.getFirst().position());
                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
+                String nativeClear = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                nativeReturnClearObserved = nativeClear.contains(gate.getStringUUID())
+                        && nativeClear.indexOf(gate.getStringUUID()) == nativeClear.lastIndexOf(gate.getStringUUID());
+                helper.assertTrue(nativeReturnClearObserved,
+                        "The actual scoped native return emits the original gate's completion token exactly once");
                 stage = 3;
             }
             if (stage == 3) {
-                if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")) return false;
+                if (hunter.player.serverLevel() != overworld || hunter.player.getPersistentData().hasUUID("hs_active_gate")
+                        || !gate.isRemoved()) return false;
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
                 var returnTarget = BlockPos.containing(hunter.state().DunX + 3,
                         hunter.state().DunY, hunter.state().DunZ);
@@ -641,15 +650,19 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
                                 && !instance.participants().contains(hunter.player.getUUID())
                                 && hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100
-                                && cleared.contains(gate.getStringUUID())
-                                && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())
+                                // IsGateClearedProcedure owns the next real entity
+                                // tick: it discards this gate and consumes exactly
+                                // its transient completion token. It is not a
+                                // permanent clear-history ledger.
+                                && nativeReturnClearObserved && gate.isRemoved()
+                                && !cleared.contains(gate.getStringUUID())
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
                         "The actual scoped native return restores the original world and clears the same native session once: "
                                 + returnState);
                 com.mojang.logging.LogUtils.getLogger().info(
-                        hidden?"HG_NATIVE_HIDDEN_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true nativeSeal=true objective=true nativeReturn=true elapsedNativeTicks={}":
-                            "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",
+                        hidden?"HG_NATIVE_HIDDEN_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true nativeSeal=true objective=true nativeReturn=true nativeClearOnce=true nativeClearConsumed=true elapsedNativeTicks={}":
+                            "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true nativeClearOnce=true nativeClearConsumed=true elapsedNativeTicks={}",
                         selectedDungeon, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);
                 return true;
             }

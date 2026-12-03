@@ -85,10 +85,31 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                                 &&reloaded.state().disasters().incident(f.incident).orElseThrow().confirmedLosses()==1,
                         "The existing native SavedData retains exact personal progress and the original world casualty together");
             }).thenIdle(25).thenExecute(()->{
-                h.assertTrue(f.plan().equals(f.completed)&&f.state.disasters().incident(f.incident).orElseThrow().confirmedLosses()==1,
-                        "Further real server ticks cannot replay either objective completion or disaster casualty");
-                h.assertTrue(f.state.objectives().individuals()==1&&f.state.objectives().history(f.individual).isEmpty(),
-                        "One conserved individual has one plan, without a second faction, copied creature or repeated objective");
+                // A terminal personal objective may legitimately move into the
+                // bounded history when ordinary observation starts another
+                // pursuit or recovery. Its exact completion is immutable in
+                // either location; requiring it to stay current would prohibit
+                // the independent decisions this feature is intended to allow.
+                var plans=new ArrayList<>(f.state.objectives().history(f.individual));
+                plans.add(f.plan());
+                var original=plans.stream().filter(p->p.sequence()==f.completed.sequence()).toList();
+                long victimPlans=plans.stream().filter(p->f.target.getUUID().equals(p.target())).count();
+                long casualties=f.state.disasters().incident(f.incident).orElseThrow().confirmedLosses();
+                String replay="original="+f.completed+" retained="+plans+" victimPlans="+victimPlans
+                        +" casualties="+casualties;
+                h.assertTrue(original.size()==1&&original.getFirst().equals(f.completed)
+                                &&victimPlans==1&&casualties==1,
+                        "Further real server ticks retain exactly one unchanged original completion and casualty: "+replay);
+                h.assertTrue(f.state.objectives().individuals()==1
+                                &&f.state.elite(f.home).orElseThrow().id().equals(f.individual)
+                                &&plans.stream().allMatch(p->p.individual().equals(f.individual)&&p.home().equals(f.home))
+                                &&f.state.objectives().history(f.individual).size()<=EliteObjectives.MAX_HISTORY,
+                        "Later decisions belong to the same conserved individual and bounded history: "+replay);
+                var reloaded=MonsterSocietySavedData.load(f.saved.save(new CompoundTag(),f.level.registryAccess()),f.level.registryAccess());
+                h.assertTrue(reloaded.healthy(f.level.getSeed())&&Arrays.equals(f.state.encode(),reloaded.state().encode()),
+                        "Original completion and any subsequent legitimate decision retain their exact existing native checkpoint");
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_OBJECTIVE_REPLAY originalSequence={} currentSequence={} retainedPlans={} originalVictimPlans={} casualties={}",
+                        f.completed.sequence(),f.plan().sequence(),plans.size(),victimPlans,casualties);
             }).thenSucceed();
     }
     private static void cleanup(GameTestHelper h,Runnable task){

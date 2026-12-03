@@ -119,6 +119,13 @@ class FerryEvidenceContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Frozen native ferry wait"):
             gate.validate(value, "a" * 40, 23)
 
+    def test_unrelated_air_geometry_receipt_cannot_expand_the_exact_ferry_profile(self):
+        value = fixture()
+        value["journeys"]["air_pose_math"] = {"cases": 54, "points_per_case": 3,
+                                             "maximum_error": 0.0, "tolerance": 1e-5}
+        with self.assertRaisesRegex(ValueError, "exactly the two actual native journeys"):
+            gate.validate(value, "a" * 40, 23)
+
     def test_ci_cli_rejects_missing_clock_pause_before_inspecting_images(self):
         # All ordinary journey/reopen metadata passes, but this run never
         # performed the pause. Exercise the real CLI flag through both layers.

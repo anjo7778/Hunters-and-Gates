@@ -152,6 +152,21 @@ public final class SystemSanctuaryGameTests {
                     body->body.getPersistentData().hasUUID("huntersgates:sanctuary_display_owner")
                         &&body.getPersistentData().getUUID("huntersgates:sanctuary_display_owner").equals(player.getUUID()));
                 helper.assertTrue(displays.size()==3,"Exactly three physical read-only owner trophy displays exist");
+                for(var trophy:displays){
+                    var bounds=trophy.getBoundingBoxForCulling();
+                    helper.assertTrue(!trophy.noCulling&&!bounds.hasNaN()&&bounds.getXsize()>0&&bounds.getYsize()>0
+                        &&bounds.getZsize()>0&&bounds.contains(trophy.position())
+                        &&bounds.getCenter().distanceToSqr(trophy.position())<1,
+                        "Actual native trophy culling bounds follow the placed body instead of the default world-origin box");
+                    var nativeTag=trophy.saveWithoutId(new CompoundTag());
+                    var transform=com.mojang.math.Transformation.EXTENDED_CODEC.parse(
+                        net.minecraft.nbt.NbtOps.INSTANCE,nativeTag.get("transformation")).getOrThrow();
+                    float captionWidth=(nativeTag.getInt("line_width")+2)*.025f*transform.getScale().x;
+                    helper.assertTrue(Float.isFinite(captionWidth)&&captionWidth>0&&captionWidth<bounds.getXsize()
+                        &&displays.stream().filter(other->other!=trophy)
+                            .noneMatch(other->bounds.intersects(other.getBoundingBoxForCulling())),
+                        "Native caption scale fits its finite nonoverlapping pedestal bounds");
+                }
                 var display=net.minecraft.world.entity.EntityType.TEXT_DISPLAY.create(target);
                 helper.assertTrue(display!=null,"Native text display factory exists");
                 display.setPos(player.getX(),player.getY()+2,player.getZ());
@@ -164,12 +179,21 @@ public final class SystemSanctuaryGameTests {
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,raw);
                 var lab=com.huntersandgates.endgame.SanctuaryFacilities.labReport(player).orElseThrow();
                 helper.assertTrue(lab.stream().anyMatch(line->line.contains("huntersgates:mithril_ingot"))
-                    &&net.minecraft.world.item.ItemStack.matches(player.getMainHandItem(),raw),
+                    &&net.minecraft.world.item.ItemStack.matches(player.getMainHandItem(),raw)
+                    &&com.huntersandgates.endgame.SanctuaryFacilities.atLaboratory(player),
                     "Actual laboratory previews a native recipe without consuming or creating items");
+                int research=server.getCommands().getDispatcher().execute(
+                    "huntersystem sanctuary facilities lab research",player.createCommandSourceStack());
+                helper.assertTrue(research==(net.neoforged.fml.ModList.get().isLoaded("hunter_society")?1:0)
+                    &&net.minecraft.world.item.ItemStack.matches(player.getMainHandItem(),raw),
+                    "Actual owned laboratory opens paid research only with its optional specialist owner, without consuming a preview sample");
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,priorHand);
                 helper.assertTrue(!com.huntersandgates.endgame.SanctuaryFacilities.beginCourse(player),
                     "A player away from the physical start cannot start movement practice");
                 player.setPos(plot.x()+3.5,64,plot.z()-1.5);
+                helper.assertTrue(!com.huntersandgates.endgame.SanctuaryFacilities.atLaboratory(player)
+                    &&server.getCommands().getDispatcher().execute("huntersystem sanctuary facilities lab research",player.createCommandSourceStack())==0,
+                    "The laboratory service cannot be opened from the remote training area");
                 helper.assertTrue(com.huntersandgates.endgame.SanctuaryFacilities.beginCourse(player),
                     "The owner can start timed native movement practice at the actual training area");
                 com.huntersandgates.endgame.SanctuaryFacilities.close(player);

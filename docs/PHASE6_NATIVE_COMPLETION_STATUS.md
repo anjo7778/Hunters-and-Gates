@@ -1,123 +1,138 @@
-# Phase 6 native completion acceptance
+# Phase 6 native completion candidate
 
-This record follows the isolated `integration/phase6-native-completion-20261203`
-candidate. The branch preserves the reviewed native history integration and the
-existing Phase 6 stack. It does not change the active pack, publish a release,
-or declare that Phase 6 has passed all acceptance gates.
+Work is on `integration/phase6-native-completion-20261203`, reviewed through
+[draft PR #183](https://github.com/anjo7778/Hunters-and-Gates/pull/183). The
+candidate preserves the reviewed history integration and Phase 6 stack.
+Phase 6 is still in acceptance: the active pack, published releases and other
+workspaces have not been changed by this candidate.
 
-## Implemented and exercised
+## Implemented behavior
 
-- Native gate preparation now retains only an authenticated, bounded pending
-  entry across the original biome poll. Removing that one fix reproduces the
-  rejected entry; the corrected original callback admits its actual participant.
-- New worlds use the native unlimited player-level setting. Existing explicitly
-  saved caps round-trip unchanged; there is no second XP, stat, or mana owner.
-- The private sanctuary has owner-scoped native target and sparring sessions,
-  nonlethal containment, exact original vault custody, and recovery/cleanup
-  checks. The native entry/combat/recovery journey passed. Rendered client and
-  actual reconnect acceptance is a separate gate.
-- Thirty-six exact ordinary melee weapons have bounded tournament admission.
-  Assigned noncanonical native Fighter/MELEE and Tanker/HEAVY loadouts may
-  automatically select paid originals. Actual native attacks, original wear,
-  redraw/save/reload, and unsupported-role denial are tested. NPC reach,
-  knockback, new animation contracts, and ranged weapon mechanics are not
-  inferred from held-weapon damage.
-- An actual paid autonomous workshop cycle completed through ordinary native
-  scheduler and machine ticks and reopened without duplicate output. The
-  production activation policy is still subject to its remaining qualification.
-- Society checkpoint serialization now fails on an unrepresentable native NBT
-  string instead of publishing the native convenience writer's lossy fallback.
-  Valid compressed output remains byte-for-byte compatible with native NBT.
-- Exceptional creatures now persist individual observed-threat and recovery
-  objectives inside the existing conserved ecology checkpoint. The native
-  fixture exercised ordinary observation, pathfinding, actual attacks, a
-  cancelled lethal event, the subsequently accepted death, the original
-  casualty consequence, reload and replay denial. No extra faction or
-  progression owner was introduced.
-- Genuine God acquisition passed in a dedicated fresh world: public native
-  opening and admission, original room generation and ore, the original boss
-  and protection intervals, actual attacks, one death/drop and one picked-up
-  core. Independent crystal and treasure rolls legitimately returned NONE;
-  persisted receipts and exact native inventory survived file reload without
-  rerolls or duplicate acquisition.
+- **Native gates and progression:** authenticated bounded entry preparation
+  survives the original biome poll. New worlds use the native unlimited player
+  level setting; explicit saved caps remain intact. Advanced admission,
+  original generation and native return owners remain authoritative.
+- **Private System services:** owner-scoped archive, original-item vault,
+  residence, movement course, nonlethal native combat practice, trophy gallery
+  and a physical laboratory. Paid material research uses the held original
+  sample, real coal, native gold and the existing specialist commission owner.
+  Its discovery goes into the existing private archive after verified work and
+  ordered existing-owner checkpoints. Cancellation, file failure, recipe
+  changes, privacy and replay controls preserve custody.
+- **Independent exceptional entities:** conserved elites persist their own
+  observed-threat and recovery objectives inside the existing ecology owner.
+  Native navigation, actual accepted attacks and confirmed deaths produce
+  personal progress and the original disaster consequences. A completed
+  objective may enter bounded history when a legitimate next decision begins;
+  the original completion and casualty cannot duplicate.
+- **Equipment and commerce:** reviewed original melee equipment can enter
+  bounded tournaments and paid native NPC selection. Exact original wear,
+  ownership, unsupported-role denial, crafting, refining and market settlement
+  remain covered. There is no new player XP, mana, rank or stat owner.
+- **Native workshop persistence:** strict compressed NBT writing rejects the
+  convenience writer's lossy oversized-string fallback. Successful ordinary
+  scheduler/machine ticks and original-file reopening are exercised. The
+  coordinator remains explicitly default-off until actual interrupted native
+  server recovery is qualified; its activation is not counted as delivered yet.
+- **Compatibility repairs:** reviewed native landmark tickets, original AIR
+  departures/passenger handling, optional-mod boundaries and bounded native
+  client observations are integrated without replacing unrelated registrations.
 
-## Completed diagnostic receipts
+## Completed evidence
 
-These receipts identify their exact compiled classes and resources. They were
-captured while the integration work was uncommitted and therefore make no
-claim that a final source commit or release has passed.
+Local diagnostics preserve their original XML/logs and exact compiled artifacts.
+They identify their own tested source snapshot; they do not certify a later
+commit or a release. The full profiles below are distinct from filtered tests.
 
-| Scope | Completed result | Receipt |
+| Scope | Completed result | Original evidence |
 | --- | --- | --- |
-| Final automatic NPC selection and ordinary tournament admission | 23 required native tests passed, no missing, duplicate, failed, or skipped cases | [Native admission](evidence/phase6-native-melee-admission-v7.json) |
-| Combined mandatory workshop, entry, cap, custody, and melee regressions | Exactly all 50 required native tests passed in a fresh disposable world, including the workshop after the strict writer change | [Combined native preflight](evidence/phase6-native-preflight-v8.json) |
-| Strict Society persistence and valid-format compatibility | 736 JUnit cases: 735 passed, zero failed, one explicitly Windows-only test skipped on Linux | [Strict writer](evidence/phase6-atomic-save-strict-writer.json) |
-| Python tooling and acceptance checks | 488 passed in the v8 diagnostic run | Retained local test log; the final source must rerun its current suite |
-| Genuine native God acquisition | One required dedicated native case passed; original boss, 46 native attack attempts, 36 positive hits, one real death and original core pickup | [God acquisition v11](evidence/phase6-native-god-acquisition-v11/result.json) |
-| Independent exceptional objectives | Seven objective JUnit cases and the actual native objective/combat/reload case passed | [Exceptional objectives v12](evidence/phase6-exceptional-objectives-v12/receipt.json) |
-| Complete optional-Society-absent runtime | All 410 native tests passed, zero failures/errors/skips; 76 isolated holders, ten SHA-verified runtime jars and no Hunter Society runtime | [Optional absence v13](evidence/phase6-optional-absence-v13/receipt.json) |
+| Complete native core profile, with Society and without city/transport runtime | **732/732 passed**, zero failures/errors/skips, exit 0 | [Core v18](evidence/phase6-full-core-v18/receipt.json) |
+| Complete native profile without optional Hunter Society | **410/410 passed**, zero failures/errors/skips, exit 0; ten verified dependency jars and 76 isolated holders | [Absence v17](evidence/phase6-optional-absence-v17/receipt.json) |
+| Combined mandatory preflight plus research, sanctuary, red-gate and material fixes | **58/58 passed**, including all then-required 51 methods and the three new paid-research cases | [Research/preflight v15](evidence/phase6-paid-material-research-v15/receipt.json) |
+| Original AIR behavior and passive observation | **3/3 passed**; both original sidings completed two real round trips, both previews matched actual arrivals, and the passenger negative control passed | [AIR v16](evidence/phase6-native-air-v16/receipt.json) |
+| Genuine God acquisition | One dedicated fresh-world case passed through original boss combat/death/drop, one original core pickup, native file reload and replay denial; independent crystal and treasure rolls legitimately returned NONE | [God v11](evidence/phase6-native-god-acquisition-v11/result.json) |
+| Automatic paid NPC selection and ordinary tournament admission | **23/23 required native cases passed** | [Admission v7](evidence/phase6-native-melee-admission-v7.json) |
+| Java unit suite | **754 total: 753 passed**, zero failures/errors, one explicit Windows-only skip on Linux | [Combined build v15](evidence/phase6-paid-material-research-v15/receipt.json) |
+| Python acceptance/tooling suite | **511/511 passed**; later focused restart and generation-order controls are recorded separately | [Tooling v16](evidence/phase6-tooling-v16/receipt.json) |
+| Actual Windows provider/restart and native qualification at commit `d2f3155f` | **9/9 checkpoint units and 51/51 required native cases passed**; actual NTFS sharing-lock denial/recovery and both exact Unicode child paths verified | [Windows checkpoint](evidence/phase6-windows-save-restart-d2f3155f/receipt.json) |
+| Diagnostic assembled JAR | Strict packaging inspection passed for the recorded v15 bytes; this artifact was not published | [Packaging inspection](evidence/phase6-tooling-v16/receipt.json) |
 
-The later v12 combined diagnostic ran 58 native cases: 56 passed, including all
-51 currently mandatory preflight cases, while two additional AIR tests failed
-before flight because their disposable fixture reused an existing native
-identity. The fixture now uses unique owned identities and ordered cleanup;
-the repaired positive cases still require execution. This 58-case diagnostic
-is not the complete native suite. Its Java build ran 750 JUnit cases: 749
-passed and one explicitly Windows-only case was skipped.
+The current mandatory preflight now includes the three verified research
+methods: **54 exact names**, with a 2,946-byte selector under the unchanged
+4,096-byte limit. Old 50- and 51-case receipts remain evidence for their own
+source, not proof that the newer 54-case gate executed.
 
-The first rendered v7 attempt was terminated by the host with exit signal 9
-after 952 recorded checks and 78 captures in the main report. Its status was
-still `running`; it did not reach sanctuary scenes and is not a successful
-rendered-client or reconnect result. A second local run with a smaller heap
-and bounded software-renderer workers was also terminated by the host, after
-172 checks and 14 captures. Neither attempt changes the acceptance deadline
-or establishes rendered success.
+Research fixtures drive the original commission work processor with controlled
+day arguments. They establish transaction/work-processing and persistence
+behavior, not spontaneous passage of live server days. See the detailed
+[research scope](PHASE6_PAID_MATERIAL_RESEARCH.md).
 
-The hosted client on PR #183's `05738461` checkpoint reached 2,666 checks and
-301 captures. It entered the sanctuary and deposited the exact worn original
-through the native vault menu, then failed the existing 120-second capture
-deadline: all 3,587 frame attempts were rejected because the native chest
-screen was missing from the capture allowlist. The narrow correction requires
-the exact sanctuary capture, synchronized owner/scene/original stack and the
-same native menu object; unrelated chest screens remain ineligible. All 66
-client-verifier cases pass, but a completed rendered rerun is still required.
-See the [original hosted receipt](evidence/phase6-sanctuary-client-05738461/receipt.json).
+## Preserved failures and subsequent repairs
 
-On that same checkpoint, actual Windows execution passed all 50 then-required
-native cases and eight of nine checkpoint JUnit cases. The failed child JVM
-could not open its Unicode path before attempting a save. The harness now
-transports the path as ASCII Base64 and decodes explicit UTF-8, with exact
-canonical-path receipts after both original-file reads. Production persistence,
-real file locks, abrupt exit and recovery assertions remain unchanged. Actual
-Windows rerun is required; Linux results cannot replace it. See the
-[original Windows qualification](evidence/phase6-windows-save-restart-05738461/manifest.json).
+The earlier hosted Windows child failed before saving because its Unicode
+filename did not reach the worker correctly. Explicit ASCII Base64 transport,
+UTF-8 decoding and exact canonical-path receipts repaired that harness; the
+later actual Windows qualification above passed. Production native-format and
+real file-lock assertions stayed intact.
 
-Hosted core, city and modern suites also exposed a wrong vanilla wool recipe
-identifier and a fixture assertion against the player-guild treasury instead
-of the native NPC-guild treasury. City/modern additionally exposed a red-gate
-return failure. The ferry watchdog stopped while synchronously loading a
-coastal endpoint chunk, before payment or travel. These failures are retained
-and require their own repairs and reruns; they are not covered by the earlier
-mandatory preflight or by an unrelated landmark fix.
+The hosted client first reached the sanctuary and made the actual worn-item
+vault deposit, but rejected the native chest screen at capture. The narrow
+screen/menu/owner/original-item guard repair passed in the later hosted run.
+That run reached **2,670 checks and 302 captures**, then timed out at trophy
+readiness. Its original image shows visible overlapping captions whose native
+zero-sized displays retained a stale culling box. Finite native bounds and
+smaller captions now pass the actual native sanctuary test; the full rendered
+rerun remains required. No withdrawal or reconnect result is inferred from
+this incomplete run. [Original client evidence](evidence/phase6-sanctuary-client-d2f3155f/receipt.json).
+
+The red-gate fixture had treated the native clear-marker work queue as a
+permanent ledger. It now observes exactly one marker immediately after the
+real portal interaction, then requires the original gate's removal and marker
+consumption alongside all player/session/instance return checks. Core and
+combined native runs passed this actual lifecycle. The exceptional-objective
+fixture similarly now checks the exact original completion in current or
+bounded history, without forbidding a legitimate next objective.
+
+Original AIR fixture identity reuse and observation errors are retained. The
+correction gives each fixture its own native IDs and ordered cleanup, recognizes
+actual finite-route final stops through the existing native arrival observer,
+and reads original immutable-path route metadata for a first pickup preview.
+The original aircraft model, capacity, motion, clock and 64,000-tick assertion
+bound stayed unchanged. Both positive cases and the negative control passed.
+
+The original hosted ferry and seed-29 ordering failures are preserved separately.
+A later old-source replay completed the actual paid ferry journeys and reload;
+its strict report failed because a ferry profile also emitted an unrelated AIR
+calibration key. Profile-specific calibration now preserves the unchanged
+three-key ferry verifier. Seed 29 also passed a later old-source replay,
+confirming its earlier heap failure was workload-sensitive. Bounded native
+endpoint futures and explicit tick/unload/other-owner observations address the
+observed synchronous-load and save-retention risks. These latest client fixture
+changes still need hosted execution. [Modern fixture record](PHASE6_MODERN_FIXTURE_REPAIRS.md).
+
+The complete local 825-case combined attempt exhausted its 1,200 MiB heap while
+serializing native chunks after 281 partial pass markers. It produced no final
+XML and was stopped; it is **not acceptance evidence**. Full combined acceptance
+must come from the larger canonical hosted runner. The two local rendered
+attempts likewise ended with host memory termination and were never counted
+as passes. [Original combined failure](evidence/phase6-full-combined-v16-incomplete/receipt.json).
 
 ## Remaining completion gates
 
-1. Complete and exercise paid laboratory research using actual materials,
-   native specialist work, existing commission escrow and the private System
-   archive. Recipe inspection alone does not establish the accepted active
-   research capability.
-2. Revalidate all changed source together, including the already exercised
-   genuine God acquisition and independent exceptional objectives. Earlier
-   diagnostic manifests identify their own compiled artifacts, not a later
-   candidate commit.
-3. Complete the full rendered client, including sanctuary, original vault
-   transfers, save/reconnect, and the native upper-gate scenes; inspect the
-   original captures and require all strict verifiers.
-4. Run the complete native and optional-Society-absent suites and the required
-   city/transport compatibility checks on the reconciled source. The 51-case
-   preflight is not a substitute for these suites.
-5. Execute the actual Windows lock/restart and native workshop qualification;
-   Linux skips are not Windows evidence.
-6. Reconcile necessary reviewed upstream fixes without rewriting concurrent
-   work, then require the exact final source's hosted acceptance and any
-   publication/activation gates before changing the active pack.
+1. Execute all six actual workshop interruption/reopen pairs on the same native
+   saved worlds, including exact owner/body/item identity, mana, payment,
+   held-versus-available custody and replay controls. Qualify both selected
+   providers through the dedicated workflow before deciding the production
+   default; preserve safe quarantine where an original transaction is ambiguous.
+2. Complete the full rendered client with original sanctuary captures, vault
+   withdrawal, combat/movement practice, safe return and both genuine reconnect
+   sequences. Require all strict client/appearance/history verifiers and inspect
+   the original captures.
+3. Require current-source full core, combined city/transport, 54-case Windows
+   qualification and required rendered journey/order compatibility gates. Earlier
+   diagnostics or a successful old-source replay cannot replace these results.
+4. Only after the final source passes its gates, reconcile current repository
+   refs and follow the existing version/publication/activation policy. Version
+   `0.6.0-alpha.1` was unused at the recorded audit and needs a fresh collision
+   check before any release ref is created. No release or active-pack change
+   follows merely from committing this draft.

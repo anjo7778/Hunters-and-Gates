@@ -101,7 +101,9 @@ public final class NativeSocietyWorkshopSchedulerGameTests {
         });
     }
 
-    private static final class Fixture implements AutoCloseable {
+    // Shared only with the dedicated-server interruption fixture. Normal
+    // GameTests still restore their original world through close().
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final ServerLevel level;
         final MinecraftServer server;

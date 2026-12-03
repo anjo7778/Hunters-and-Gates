@@ -1,0 +1,25 @@
+{
+  "status": "PASS_DIAGNOSTIC",
+  "source_scope": "Uncommitted v15 production assembly and v16 working tooling; not a final-source release certificate",
+  "python": {
+    "tests": 511,
+    "passed": 511,
+    "failures": 0,
+    "seconds": 88.622,
+    "log_sha256": "f1672e0e8f3c1ce53b4fe5f34a836abd8fdcfeea78ae1756846847c80a03bfa0",
+    "compressed_log_sha256": "fc718028bfbb52472ca2710d2605af18ba25f441f832f93e3075cc0658f63819"
+  },
+  "jar_inspection": {
+    "status": "PASS",
+    "validator": "tools/publish_power_release.py:inspect_jar",
+    "version": "0.6.0-alpha.1",
+    "bytes": 6774201,
+    "sha256": "ae4ddb608ac441f210d294c62a799fb6c52e4302263f375a976c17698a29160b",
+    "published": false
+  },
+  "source_sha256": {
+    "tools/publish_power_release.py": "99c95fb9e539c6f670855106250378c9b5b765f74bba3e6bf223b2596a95f797",
+    "tests/test_power_release.py": "2a212f9607e69706b69c9f7720fca9d5c6c40e0b07d3e96531dc992bf9cd8519",
+    "tools/verify_phase6_workshop_preflight.py": "26090bdad3abc2eb41ca5296b22ab51d5e5156bd731c3b3ada30beaa015210fe"
+  }
+}

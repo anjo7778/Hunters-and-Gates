@@ -485,6 +485,19 @@ public final class CommerceService {
         }
         List<Integer> slots = emptySlots(player);
         if (slots.size() < stacks.size()) return fail("Keep " + stacks.size() + " inventory slots empty to collect the commission.");
+        if(order.assay!=null){
+            var services=SocietyServices.state(player.server);
+            if(services==null||services.commerce()!=state||SocietyServices.nativeData(player.server)!=data)
+                return fail("The original assay owner is unavailable; its escrow is preserved.");
+            // Cancelled originals remain recoverable through ordinary commerce,
+            // even when the System is locked or its private archive is unavailable.
+            // Persist the completed authoritative order before its archive
+            // receipt, so a restart cannot roll it back to earlier paid work
+            // while retaining a receipt for a different completion cycle.
+            if(order.status==OrderStatus.READY&&(!WorkshopSaveCheckpoint.society(player.server.overworld(),state)
+                    ||!com.huntersandgates.endgame.PrivateMaterialResearch.archiveCompleted(player,state,order)))
+                return fail("The private research receipt could not be checkpointed. The completed original output remains in escrow for retry.");
+        }
         for (int i = 0; i < stacks.size(); i++) player.getInventory().setItem(slots.get(i), stacks.get(i));
         order.inputs.clear(); order.outputs.clear(); order.status = OrderStatus.CLAIMED;
         state.changed(); data.setDirty(); return ok("Commission collected.", id);
@@ -570,12 +583,26 @@ public final class CommerceService {
     /** Uses the actual native recipe, ingredients, result components and container remainders. */
     public static Result commissionRecipe(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
                                           UUID specialistId, ResourceLocation recipeId) {
-        thread(player.server);prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId);
+        return commissionRecipe(player,data,state,specialistId,recipeId,false);
+    }
+    /** Explicit paid research through the same original recipe, wallet, ingredients and specialist work owner. */
+    public static Result commissionAssay(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                         UUID specialistId,ResourceLocation recipeId){
+        return commissionRecipe(player,data,state,specialistId,recipeId,true);
+    }
+    private static Result commissionRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                           UUID specialistId,ResourceLocation recipeId,boolean assay){
+        thread(player.server);
+        if(assay&&(SocietyServices.nativeData(player.server)!=data
+                ||!com.huntersandgates.endgame.PrivateMaterialResearch.canCommission(player,state,recipeId)))
+            return fail("This private assay is already recorded, reserved or unavailable. No original material or gold was taken.");
+        prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId,assay);
         if(!prepared.quote.available())return fail(prepared.quote.message());
         long fee=prepared.quote.fee();int days=prepared.quote.days();
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialistId,prepared.title,prepared.inputs,prepared.outputs,fee,days,data.getSimulationCycle());
         order.profession=profession(player.server,data.getHunterProfile(specialistId));
         order.production=prepared.production;
+        if(assay)order.assay=com.huntersandgates.equipment.MaterialAssay.forRecipe(recipeId.toString(),data.getSimulationCycle()).orElseThrow();
         if(!PlayerGuildFunds.spend(player,fee))return fail("This commission costs "+fee+" gold in labor, plus its ingredients.");
         for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
         state.orders.put(order.id,order);state.changed();data.setDirty();
@@ -585,14 +612,30 @@ public final class CommerceService {
     public static Quote quoteRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
         thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId).quote;
     }
+    public static Quote quoteAssay(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId){
+        thread(player.server);
+        if(SocietyServices.nativeData(player.server)!=data
+                ||!com.huntersandgates.endgame.PrivateMaterialResearch.canCommission(player,state,recipeId))
+            return new Quote(false,"This private assay is already recorded, reserved or unavailable.",0,0);
+        return prepareCraft(player,data,state,specialistId,recipeId,true).quote;
+    }
     private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
+        return prepareCraft(player,data,state,specialistId,recipeId,false);
+    }
+    private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId,boolean assay) {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
+        if(assay){
+            var services=SocietyServices.state(player.server);
+            var registration=services==null?null:services.civic().registration(specialistId);
+            if(services==null||services.commerce()!=state||registration!=null&&registration.concealed())
+                return craftFailure("Choose a publicly available blacksmith or equipment engineer.");
+        }
         if (state.orders.size() >= CommerceState.MAX_ORDERS || (activeOrders(state, specialistId) >= 3||WorkshopReservations.working(state,specialistId))
                 ||NpcRefining.working(state,specialistId))return craftFailure("This workshop's commission queue is full or busy refining its own stock.");
         if(NativeRefiningCommission.approved(recipeId)){
             if(!canRepair(player.server,specialist))return craftFailure("Choose an available blacksmith or equipment engineer for metal refining.");
-            var plan=NativeRefiningCommission.prepare(player,recipeId).orElse(null);
+            var plan=(assay?NativeRefiningCommission.prepareHeld(player,recipeId):NativeRefiningCommission.prepare(player,recipeId)).orElse(null);
             if(plan==null)return craftFailure("Bring one exact raw mineral and one coal; the native smelting recipe must be available.");
             var result=plan.output();int rarity=result.getRarity().ordinal();
             if(rarity>0&&specialist.professionalReputation<rarity*15)
@@ -603,7 +646,7 @@ public final class CommerceService {
             long fee=CommerceRules.workFee(nativeValue(result,data),days);
             var inputs=plan.inputs().stream().map(stack->encode(stack,player.server)).toList();
             return new PreparedCraft(new Quote(true,"Refining one actual raw mineral with one coal, plus labor. Native smelting: "+plan.cookingTicks()+" ticks; offscreen work uses normal society days."+industryLabel(industry),
-                fee,days),trim("Refine "+name(result),160),inputs,List.of(encode(result,player.server)),plan.used(),industry.key());
+                fee,days),trim((assay?"Material assay: ":"Refine ")+name(result),160),inputs,List.of(encode(result,player.server)),plan.used(),industry.key());
         }
         var holder = player.server.getRecipeManager().byKey(recipeId);
         if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe) || recipe.isSpecial())
@@ -1751,6 +1794,19 @@ public final class CommerceService {
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
         if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if(order.publicity!=null){workPublicity(server,data,state,order,cycle);return;}
+        if(order.assay!=null){
+            var services=SocietyServices.state(server);
+            if(services==null||services.commerce()!=state||SocietyServices.nativeData(server)!=data
+                    ||!order.assay.validEscrow(order.status.name(),order.completedWork,order.requiredWork,
+                        order.lastWorkCycle,order.inputs.size(),order.outputs.size()))return;
+            if(order.completedWork+1>=order.requiredWork){
+                var raw=decode(order.inputs.getFirst(),server);var fuel=decode(order.inputs.get(1),server);
+                var output=decode(order.outputs.getFirst(),server);
+                if(raw.getCount()!=1||fuel.getCount()!=1||output.getCount()!=1
+                        ||NativeRefiningCommission.refine(server.overworld(),ResourceLocation.parse(order.assay.recipe()),raw,fuel)
+                            .filter(nativeOutput->ItemStack.matches(nativeOutput,output)).isEmpty())return;
+            }
+        }
         SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
         if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
             payment(state, Owner.player(order.player), order.fee, "Cancelled commission labor refund");

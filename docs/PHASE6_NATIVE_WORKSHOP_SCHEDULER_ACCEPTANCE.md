@@ -101,7 +101,11 @@ the real Windows sharing-lock case. Its child-JVM restart case failed before
 the checkpoint operation because the child could not open the Unicode target.
 The test-only filename transport repair and preserved original failed artifact
 are documented in [PHASE6_WINDOWS_SAVE_RESTART.md](PHASE6_WINDOWS_SAVE_RESTART.md).
-The complete Windows qualification remains pending a new exact-source run.
+The subsequent actual Windows run at exact source `d2f3155f` passed all nine
+checkpoint units and all 51 then-required native cases. Independent XML/hash
+validation and both children's exact original Unicode path receipts are retained
+in `evidence/phase6-windows-save-restart-d2f3155f/receipt.json`. This qualifies
+that tested checkpoint; later paid laboratory research is outside its scope.
 The abrupt-exit case covers a failed Society file checkpoint, not every
 independent machine/Society write boundary.
 
@@ -148,11 +152,11 @@ above.
 
 ## Qualification that these tests do not establish
 
-- **Windows provider behavior:** the first actual Windows Server 2025/NTFS job
-  established its tested open-file sharing-lock denial and recovery, but its
-  separate-JVM checkpoint recovery did not execute successfully. The repair
-  still needs a new actual Windows run. One qualified host also does not
-  establish every Windows filesystem or target installation's save latency.
+- **Windows provider behavior:** the actual Windows Server 2025/NTFS repair
+  run established its tested sharing-lock denial/recovery and failed-checkpoint
+  separate-JVM recovery at source `d2f3155f`. One qualified host does not
+  establish every Windows filesystem or target installation's save latency,
+  and its receipt does not qualify later changed source.
 - **Killed-process recovery:** a controlled older journal and a serialized reload
   exercise recovery logic, but are not a process termination and restart at every
   Society/chunk write boundary. Exact item identities, available versus held

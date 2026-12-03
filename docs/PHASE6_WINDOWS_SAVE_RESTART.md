@@ -1,5 +1,11 @@
 # Windows native save and restart qualification
 
+The repaired harness completed the actual Windows qualification at source
+`d2f3155f9788fe245b84a0679cbe8a2825f9f8dd`: all nine required checkpoint
+units and all 51 then-required native cases passed without skips or duplicates.
+Both actual child JVMs read the same original Unicode filename. This receipt
+covers that checkpoint, before the subsequent paid laboratory research work.
+
 The first actual Windows job for PR #183 did **not** qualify the complete save
 and restart path. At exact source
 `05738461fe233bff07ff08f79282ada89981d8f3`, all 50 required native cases and
@@ -84,11 +90,31 @@ skipped, missing, duplicate, or unexpected case.
 
 ## Validation status
 
-The repair passed source review and whitespace validation. A new Java
-compilation and an actual Windows run are still required; the original
-Windows artifact does not validate this changed test. The first run's native
-50-case pass and Windows lock pass remain evidence for their original source
-only. A later expanded native matrix must be qualified at its own exact head.
+The hosted repair run `47072327778`, job `144134838902`, passed compilation,
+all nine checkpoint units, all 51 required native cases, and the strict
+exact-source Windows verifier. Its original result records source
+`d2f3155f9788fe245b84a0679cbe8a2825f9f8dd` and tree
+`c42cc03ef0a42a38dd9ea24da56cec83dfa7caa2`. The actual host was Windows
+Server 2025 with Java 21.0.13.1 and `WindowsFileSystemProvider` on NTFS.
+The sharing-lock case again reported `denied_then_recovered`, with original
+bytes preserved.
+
+Independent inspection revalidated every unit XML, native XML, report hash,
+and artifact SHA-256. The 51 expected native identities were resolved from
+the exact tested commit's Java source, rather than a later working tree. The
+two `HG_WORKSHOP_RESTART_PATH` receipts decode to the same canonical
+`world-save-世界-å/society.dat` path for `fail_then_halt` and
+`read_then_retry`. The passing test still requires exit 73 for the first child,
+byte-exact original preservation, and a successful native retry in the second.
+
+The complete original artifact, qualification, all XML, compressed job log,
+source hashes and independent receipt are retained in
+[`evidence/phase6-windows-save-restart-d2f3155f/`](evidence/phase6-windows-save-restart-d2f3155f/receipt.json).
+Artifact `15702658098` has SHA-256
+`0fa9ebf97165dd2953d6c1d1ea80b540a3eee15e79971e82df989bfd793f67d6`.
+The earlier failed artifact remains unchanged. The successful result does not
+qualify subsequent paid laboratory research changes or a different native
+matrix; those require execution at their own exact checkpoint.
 
 Even a completed checkpoint restart test would cover failure and retry of
 the native Society file. It does not establish physical power-loss ordering

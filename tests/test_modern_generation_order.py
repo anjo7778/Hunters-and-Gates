@@ -18,6 +18,9 @@ def synthetic(direction):
         "minimum_spawn_distance_chunks":30,"minimum_player_distance_chunks":30,"manifest":manifest,
         "request_order":manifest if direction=="forward" else list(reversed(manifest)),"explicit_full_requests":96,
         "retained_tickets":0,"hash_scope":gate.HASH_SCOPE,"feature_order_policy":gate.FEATURE_POLICY,"outer_terrain_policy":gate.TERRAIN_POLICY,
+        "native_release_settled":True,"native_manifest_unload_events":96,"native_full_chunks_after_release":0,
+        "native_unloaded_manifest":manifest,"native_retained_manifest":[],"native_unknown_request_manifest":[],"native_max_loaded_ticket_level":44,
+        "native_unload_wait_ticks":20,"native_chunk_holders_before_release":400,"native_chunk_holders_after_release":60,
         "feature_light_policy":gate.LIGHT_POLICY,
         "feature_order":{"policy":gate.FEATURE_POLICY,"failed":False,"completed_features":108,"admitted_features":108,
                          "native_decorators":108,"observed_block_reads":10000,"observed_block_writes":1000,
@@ -100,6 +103,59 @@ class ModernOrderGateTests(unittest.TestCase):
                      lambda r:r["identities"].update(rail="d"*64)):
             reverse=synthetic("reverse")["generation_order"];edit(reverse)
             with self.assertRaises(ValueError):gate.compare(forward,reverse)
+
+    def test_release_without_observed_native_unload_cannot_satisfy_save_lifecycle(self):
+        changes=[lambda o:o.update(native_release_settled=False),
+                 lambda o:o.update(native_manifest_unload_events=95),
+                 lambda o:o.update(native_manifest_unload_events=97),
+                 lambda o:o.update(native_full_chunks_after_release=1),
+                 lambda o:o.update(native_unload_wait_ticks=0),
+                 lambda o:o.pop("native_unload_wait_ticks"),
+                 lambda o:o.update(native_chunk_holders_before_release=95),
+                 lambda o:o.update(native_chunk_holders_after_release=-1)]
+        for change in changes:
+            with self.subTest(change=change):
+                report=synthetic("forward");change(report["generation_order"])
+                with self.assertRaises(ValueError):gate.validate(report,SOURCE,24,"forward")
+        # Native player/spawn holders are legitimate; only our exact cold
+        # manifest must unload, not every chunk belonging to the real world.
+        report=synthetic("forward")
+        report["generation_order"]["native_chunk_holders_after_release"]=500
+        gate.validate(report,SOURCE,24,"forward")
+
+    def test_original_native_retention_is_preserved_but_fixture_or_foreign_coverage_is_denied(self):
+        report=synthetic("forward");order=report["generation_order"]
+        order["native_unloaded_manifest"]=order["manifest"][1:]
+        order["native_retained_manifest"]=[{"chunk":[30,30],"ticket_source":[30,30],"ticket_type":"player","ticket_level":31}]
+        order["native_manifest_unload_events"]=95;order["native_full_chunks_after_release"]=1
+        gate.validate(report,SOURCE,24,"forward")
+        changes=[lambda o:o["native_retained_manifest"][0].update(ticket_type="huntersgates_modern_order"),
+                 lambda o:o["native_retained_manifest"][0].update(ticket_type="unknown"),
+                 lambda o:o["native_retained_manifest"][0].update(ticket_source=[0,0]),
+                 lambda o:o["native_retained_manifest"][0].update(chunk=[30,31]),
+                 lambda o:o["native_retained_manifest"][0].update(ticket_level=45),
+                 lambda o:o.update(native_manifest_unload_events=94),
+                 lambda o:o.update(native_full_chunks_after_release=2),
+                 lambda o:o.update(native_max_loaded_ticket_level=45),
+                 lambda o:o.update(native_max_loaded_ticket_level=44.0)]
+        for change in changes:
+            with self.subTest(change=change):
+                changed=deepcopy(report);change(changed["generation_order"])
+                with self.assertRaises(ValueError):gate.validate(changed,SOURCE,24,"forward")
+
+    def test_old_unload_witness_cannot_cover_an_unresolved_native_reload(self):
+        report=synthetic("forward");order=report["generation_order"]
+        order["native_unknown_request_manifest"]=[[30,30]]
+        with self.assertRaisesRegex(ValueError,"old unload witness"):
+            gate.validate(report,SOURCE,24,"forward")
+        # A real original owner still retains the target; its native save is
+        # legitimate even while a separate UNKNOWN request overlaps it.
+        order["native_unloaded_manifest"]=order["manifest"][1:]
+        order["native_retained_manifest"]=[{"chunk":[30,30],"ticket_source":[30,30],"ticket_type":"player","ticket_level":31}]
+        gate.validate(report,SOURCE,24,"forward")
+        order["native_unknown_request_manifest"]=[[0,0]]
+        with self.assertRaisesRegex(ValueError,"old unload witness"):
+            gate.validate(report,SOURCE,24,"forward")
 
 
 if __name__ == "__main__":unittest.main()

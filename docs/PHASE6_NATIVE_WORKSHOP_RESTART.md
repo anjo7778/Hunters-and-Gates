@@ -1,0 +1,122 @@
+# Phase 6 native workshop process restart qualification
+
+## Boundary and current status
+
+The production coordinator remains explicitly opt-in. The ordinary native
+scheduler, paid original custody, strict compressed-NBT save and actual Windows
+file-provider qualification already have their own retained receipts. Those
+checks did not establish recovery after terminating a running native world at
+each independently saved Society/controller boundary.
+
+This harness fills that specific acceptance gap. Source and evidence controls
+are implemented; **no successful six-cut native run is claimed by this document
+until original process reports are retained**. Enabling the production default
+requires actual successful Linux and Windows results and a subsequent explicit
+source change with the opt-out and optional-runtime behavior verified.
+
+## Existing owners and controlled setup
+
+The first process reuses the existing scheduler fixture: one actual native
+Blacksmith body/profile, one original public workshop deed and physical city
+template, three paid original lots (three ingots, one reusable donor pattern and
+one donor crystal). The original supplier receives three native gold and the
+specialist pays three; their native wallets remain 503 and 997 respectively.
+This is controlled input setup, not an assertion about autonomous procurement.
+
+Before enabling ordinary ticks, the fixture writes its exact country and
+infrastructure objects through their existing native DataStorage files. It
+saves the original worker through native entity regions, the supplier through
+native PlayerDataStorage, the fixture's chunk tickets and the actual level.dat.
+The same production entity/server/block-entity callbacks then perform all
+furnishing, fuel absorption, staging, work, extraction, settlement and reopening.
+The harness never calls a native machine tick, assembles an output, assigns
+mana, changes the clock or creates a refund.
+
+The second process uses the ordinary dedicated-server loader. Minecraft's
+GameTestServer constructs fresh PrimaryLevelData and is therefore unsuitable
+for this proof. The dedicated loader reopens the same level.dat, regions,
+entity files, playerdata and saved owners. Resume binds the infrastructure
+fixture cache to the exact loaded SavedData instance. It does not call fixture
+preparation, create a plan, restore stock from the observation manifest or
+spawn a replacement worker. A missing owner, original worker or original paid
+lot fails the test.
+
+## Six actual interruption points
+
+| Cut | Successful existing save barrier | Required recovery |
+| --- | --- | --- |
+| `furnishing_intent` | Society saved the incomplete furnishing authorization; no native placement has occurred. | The original incomplete site stays protected. All three original lots survive unchanged; no controller, mana, product or refund appears. |
+| `fuel_witness` | The native controller pair saved the actual inserted crystal and positive witness while Society still says INTENT. | Recover the same insertion and actual absorption. Consume the crystal once, then complete one real native craft. |
+| `staged_witness` | The native pair saved the original inserted materials/pattern and staged witness while Society still says INTENT. | Recognize the existing staged inputs; never insert again. Complete one real native craft. |
+| `collecting_intent` | Society saved COLLECTING before native extraction. | The saved pair may still contain staged inputs or earlier native progress. Ordinary native ticks must reach actual READY before one extraction; no additional test-only completed-output checkpoint is inserted. |
+| `capture_witness` | The native pair saved the complete actual extraction receipt and empty anvil while Society still says COLLECTING. | Recover that original receipt, settle once and reopen without manufacturing or extracting another output. |
+| `released_markers` | The native pair saved empty controllers after matching custody markers were removed; Society still holds the settled output. | Repeat checked reopening and release only the original held lots. |
+
+The test-mod mixin observes successful returns from WorkshopSaveCheckpoint; it
+does not alter production methods. At the selected boundary it retains actual
+disk controller NBT and native-owner hashes, writes an observation receipt and
+calls Runtime.halt(73). No graceful shutdown or fixture teardown runs. The
+separate host launches a new JVM in the same directory and checks the exact
+original files before reopening. The recorded process identity includes PID
+and start time.
+
+The original world clock can lag a later Society/chunk checkpoint. Recovery
+must wait for ordinary native ticks to catch up with saved transaction times.
+The server's tick rate is 100 ticks per second to bound wall time; every actual
+server/entity/block tick still executes and game time is never reassigned.
+
+## Custody and evidence acceptance
+
+Each successful productive recovery must retain the same worker, owner,
+reservation (where one existed at interruption), original lot identities,
+country and physical controllers. Exactly two original ingots and one crystal
+are consumed; one ingot and the original reusable pattern remain, one actual
+native output becomes available, and the existing production owner records
+exactly one completed order. Actual remaining mana equals the single observed
+native crystal charge minus one recipe cost. Neither wallet changes, no combat
+XP or pending payment appears, and another 300 real ticks cannot replay work.
+The blocked furnishing case retains its original state for 400 ticks.
+
+The host/verifier require all six distinct fresh-world interruption/recovery
+pairs, expected process exits, exact non-skipped native XML and recorded Java,
+OS, filesystem provider and file-store type. They retain original interrupted
+level.dat, Society/country/infrastructure/player files and worker/controller
+region bytes, plus source/compiled/runtime hashes and full console logs.
+
+`verified_pre_shutdown_owner_sha256` describes the native snapshot read back
+when recovery passes. `after_resume_owner_sha256` describes files after native
+GameTest completion and graceful shutdown; those paths may be rewritten by
+normal shutdown and are not asserted byte-identical to the earlier snapshot.
+This distinction does not weaken the exact custody readback before success.
+
+The manifest labels an uncommitted local diagnostic explicitly. Hosted
+qualification requires a clean checkout of the exact PR head, all six cuts and
+the requested actual Linux or Windows provider. A source review, partial matrix,
+timed-out JVM or killed host process cannot produce a complete acceptance.
+
+## Invocation
+
+From `addon/`, using the pinned Java 21 toolchain:
+
+```text
+gradlew --no-daemon --max-workers=4 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true prepareWorkshopRestartRun prepareWorkshopRestartEnvironment
+```
+
+From the repository root, an uncommitted local diagnostic:
+
+```text
+python tools/run_workshop_restart.py --java /absolute/path/to/jdk-21/bin/java
+```
+
+For an exact committed hosted run, supply `--source <40-character-HEAD>` and a
+new `--output` directory. The independent verifier consumes that directory's
+`host-result.json` with `--source` and `--require-os Linux` or `Windows`.
+`--cut <name>` is available for local diagnosis; it cannot satisfy the six-cut
+gate. The dedicated workflow runs both real providers sequentially within each
+job. No existing player directory, other checkout or shared cache is cleaned;
+only the reproducible launch template is refreshed and every test run receives
+a new owned UUID directory.
+
+This establishes abrupt-process recovery on the recorded local file provider.
+It does not promise hardware power-loss atomicity across independent files,
+arbitrary network filesystems or corrupted/foreign checkpoint recovery.

@@ -83,6 +83,11 @@ REQUIRED = {
     "NativeSocietyExceptionalObjectiveGameTests": (
         "exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload",
     ),
+    "NativeSocietyMaterialResearchGameTests": (
+        "paidMaterialAssayConsumesOriginalsAndArchivesOnceAfterNativeWork",
+        "unfundedCancelledAndInvalidRecipeAssaysPreserveOriginalCustody",
+        "privateResearchArchiveMigratesClearsAndQuarantinesDuplicateOrForeignReceipts",
+    ),
     "UniqueAegisGameTests": ("worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions",),
 }
 

@@ -5,9 +5,14 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.util.ArrayList;
 import java.util.List;
+import org.mtr.core.data.Depot;
+import org.mtr.core.data.PathData;
+import org.mtr.core.data.Platform;
+import org.mtr.core.data.Route;
 import org.mtr.core.data.TransportMode;
 import org.mtr.core.data.Vehicle;
 import org.mtr.core.data.VehicleCar;
+import org.mtr.core.data.VehicleExtraData;
 import org.mtr.core.tool.Utilities;
 import org.mtr.libraries.it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 
@@ -18,7 +23,7 @@ import org.mtr.libraries.it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 public final class NativeAirArrivalPreview {
     public record Car(VehicleCar definition, List<Vehicle.BogiePosition> bogies) {}
     public record Reading(long vehicle, boolean reversed, double remaining, List<Car> cars) {}
-    private static final MethodHandle POSITION, PADDING;
+    private static final MethodHandle POSITION, PADDING, STOP_PLATFORM, NEXT_PLATFORM, OUTGOING_ROUTE;
     static {
         try {
             var access = MethodHandles.privateLookupIn(Vehicle.class, MethodHandles.lookup());
@@ -26,6 +31,10 @@ public final class NativeAirArrivalPreview {
                     VehicleCar.class, "getCouplingPadding1", MethodType.methodType(double.class, boolean.class));
             POSITION = access.findVirtual(Vehicle.class, "getPositionAndTiltAngle",
                     MethodType.methodType(Vehicle.PositionAndTiltAngle.class, double.class, DoubleArrayList.class));
+            var stopInfo = MethodHandles.privateLookupIn(VehicleExtraData.VehiclePlatformRouteInfo.class, MethodHandles.lookup());
+            STOP_PLATFORM = stopInfo.findGetter(VehicleExtraData.VehiclePlatformRouteInfo.class, "thisPlatform", Platform.class);
+            NEXT_PLATFORM = stopInfo.findGetter(VehicleExtraData.VehiclePlatformRouteInfo.class, "nextPlatform", Platform.class);
+            OUTGOING_ROUTE = stopInfo.findGetter(VehicleExtraData.VehiclePlatformRouteInfo.class, "thisRoute", Route.class);
         } catch (ReflectiveOperationException changed) {
             throw new ExceptionInInitializerError(changed);
         }
@@ -34,11 +43,33 @@ public final class NativeAirArrivalPreview {
     /** A route's final return to its first platform is not another departure.
      * Read the original native route, including its real connector into service,
      * rather than steering toward an aircraft which is about to enter its depot. */
-    public static boolean servesNextStop(Vehicle vehicle,long platform,org.mtr.core.data.Route route) {
-        if(route==null||route.getRoutePlatforms().isEmpty()||vehicle.vehicleExtraData.getNextPlatformId()!=platform)return false;
-        var last=route.getRoutePlatforms().getLast().getPlatform();if(last==null)return false;
-        var extra=vehicle.vehicleExtraData;
-        return extra.getThisRouteId()==route.getId()?last.getId()!=platform:extra.getNextRouteId()==route.getId();
+    public static boolean servesNextStop(Vehicle vehicle,long platform,Route route,Depot depot) {
+        if(vehicle==null||depot==null||route==null||platform==0||!vehicle.isValid()||!vehicle.isMoving()
+                ||vehicle.getTransportMode()!=TransportMode.AIRPLANE||route.getRoutePlatforms().isEmpty()
+                ||vehicle.vehicleExtraData.getDepotId()!=depot.getId())return false;
+        double progress=Utilities.getJsonObjectFromData(vehicle).get("railProgress").getAsDouble();
+        if(!Double.isFinite(progress))return false;
+        PathData next=null;
+        for(var entry:vehicle.vehicleExtraData.immutablePath){
+            if(entry.getDwellTime()<=0||entry.getSavedRailBaseId()==0||entry.getStopIndex()<0
+                    ||!Double.isFinite(entry.getEndDistance())||entry.getEndDistance()<=progress+.01)continue;
+            if(next==null||entry.getEndDistance()<next.getEndDistance())next=entry;
+        }
+        if(next==null||next.getSavedRailBaseId()!=platform)return false;
+        // Display this/next IDs can advance before the actual first pickup, and
+        // the same public A-B-A route ends at A without another departure. Read
+        // the original next physical stop's outgoing route from its own depot.
+        // This native getter only reads the cached route list; it does not move
+        // the vehicle's stop cursor or consume any clock/physics operation.
+        var info=depot.getVehiclePlatformRouteInfo(next.getStopIndex());
+        try{
+            var at=(Platform)STOP_PLATFORM.invokeExact(info);
+            var after=(Platform)NEXT_PLATFORM.invokeExact(info);
+            var outgoing=(Route)OUTGOING_ROUTE.invokeExact(info);
+            return at!=null&&at.getId()==platform&&after!=null&&after.getId()!=platform
+                    &&outgoing!=null&&outgoing.getId()==route.getId()
+                    &&at.containsPos(next.getOrderedPosition1())&&at.containsPos(next.getOrderedPosition2());
+        }catch(Throwable changed){throw new IllegalStateException("Cannot read pinned native stop/departure identity",changed);}
     }
     public static Reading read(Vehicle vehicle, org.mtr.core.data.Platform target) {
         if (vehicle.getTransportMode() != TransportMode.AIRPLANE || !vehicle.isValid() || !vehicle.isMoving()) return null;

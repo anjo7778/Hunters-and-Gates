@@ -58,6 +58,47 @@ def validate(report, source, seed, direction):
     requests = coordinates(order.get("request_order"), "Actual FULL requests")
     require(requests == (manifest if direction == "forward" else list(reversed(manifest))), "Actual generation did not follow the declared opposite request order.")
     require(order.get("explicit_full_requests") == len(manifest) and order.get("retained_tickets") == 0, "Modern exploration repeated targets or leaked retention tickets.")
+    require(order.get("native_release_settled") is True,
+            "Modern target ticket release did not settle through ordinary native ticks.")
+    unloaded = order.get("native_unloaded_manifest")
+    retained = order.get("native_retained_manifest")
+    require(type(unloaded) is list and type(retained) is list
+            and len(unloaded) + len(retained) == len(manifest),
+            "Native unloaded/retained target coverage is incomplete.")
+    def position(value, label):
+        require(type(value) is list and len(value) == 2
+                and all(type(v) is int and -4096 <= v <= 4096 for v in value), label + " is invalid.")
+        return tuple(value)
+    unloaded_positions = [position(p, "Native unloaded target") for p in unloaded]
+    retained_positions = []
+    # Pinned 1.21.1: FULL level 33 plus its original dependency radius 11.
+    integer(order.get("native_max_loaded_ticket_level"), 44, 44, "Pinned native ticket propagation policy")
+    for item in retained:
+        item = mapping(item, "Original native retained target")
+        target = position(item.get("chunk"), "Native retained target")
+        origin = position(item.get("ticket_source"), "Original native ticket source")
+        owner = item.get("ticket_type")
+        require(type(owner) is str and re.fullmatch(r"[A-Za-z0-9_:./-]{1,160}", owner) is not None
+                and owner not in {"huntersgates_modern_order", "unknown"},
+                "Fixture retention or its expiring native request cannot count as another native owner.")
+        level = integer(item.get("ticket_level"), 0, 44, "Original native ticket level")
+        require(level + max(abs(target[0] - origin[0]), abs(target[1] - origin[1])) <= 44,
+                "Native ticket does not cover the claimed retained target.")
+        retained_positions.append(target)
+    require(len(set(unloaded_positions + retained_positions)) == len(manifest)
+            and set(unloaded_positions + retained_positions) == set(manifest),
+            "Native release coverage contains a missing, duplicated or foreign target.")
+    pending = order.get("native_unknown_request_manifest")
+    require(type(pending) is list and len(pending) <= len(manifest), "Native pending request observation is missing or unbounded.")
+    pending_positions = [position(p, "Native pending request target") for p in pending]
+    require(len(set(pending_positions)) == len(pending_positions) and set(pending_positions) <= set(manifest)
+            and set(pending_positions).isdisjoint(unloaded_positions),
+            "An old unload witness cannot cover a fresh unresolved native request.")
+    integer(order.get("native_manifest_unload_events"), len(unloaded), len(manifest), "Original native manifest unload events")
+    integer(order.get("native_full_chunks_after_release"), 0, len(retained), "Remaining FULL targets held by native owners")
+    integer(order.get("native_unload_wait_ticks"), 1, 2**63 - 1, "Actual native ticks after manifest ticket release")
+    integer(order.get("native_chunk_holders_before_release"), len(manifest), 1_000_000, "Visible native holders before release")
+    integer(order.get("native_chunk_holders_after_release"), 0, 1_000_000, "Visible native holders after manifest unload")
     require(order.get("hash_scope") == HASH_SCOPE, "Full-height block comparison scope changed.")
     require(order.get("feature_order_policy") == FEATURE_POLICY, "Modern native FEATURES ordering policy is absent or changed.")
     require(order.get("outer_terrain_policy") == TERRAIN_POLICY, "Original native outer terrain policy is absent or changed.")

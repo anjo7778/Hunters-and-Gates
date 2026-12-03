@@ -24,3 +24,7 @@ side="BOTH"
 [[mixins]]
 config="huntersgates.game_test.landmark.mixins.json"
 requiredMods=["slrdungeons"]
+
+[[mixins]]
+config="huntersgates.game_test.workshop_restart.mixins.json"
+requiredMods=["hunter_society", "slrforge"]

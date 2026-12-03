@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.worldgen.CityGenerationCoordinator;
 import com.huntersandgates.test.NativeTimetableBound;
 import com.huntersandgates.test.NativeAirArrivalPreview;
 import com.huntersandgates.test.BoardingApproachPath;
@@ -18,11 +19,19 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.ChunkResult;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import org.mtr.client.CustomResourceLoader;
 import org.mtr.client.MinecraftClientData;
 import org.mtr.client.VehicleRidingMovement;
@@ -44,11 +53,14 @@ public final class RenderedModernTransitJourneys {
     private static final long MOVEMENT_OBSERVATION_NANOS=10_000_000_000L;
     private static final int MAX_BOARDING_DECISIONS=16;
     private static final long BOARDING_DECISION_NANOS=2_000_000_000L;
+    private static final TicketType<UUID> ENDPOINT_TICKET=TicketType.create(
+            "huntersgates_client_endpoint",Comparator.<UUID>naturalOrder());
     private static final Set<Mode> RAIL=EnumSet.of(Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL);
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
+    private EndpointRequest pendingEndpoint;
     private final List<Ride> completed=new ArrayList<>();
     private final Ride train=new Ride("international_train","RAIL",RAIL,1,false);
     private final Ride returnTrain=new Ride("return_train","RAIL",RAIL,1,false);
@@ -136,10 +148,17 @@ public final class RenderedModernTransitJourneys {
     }
     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
     private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
+    private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
+            CompletableFuture<ChunkResult<ChunkAccess>> future,long tick,long started){}
 
-    public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal){
+    public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal,
+            boolean observeAirGeometry){
         h=harness;ui=terminal;mc=h.mc();
-        h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
+            if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
+                    &&pendingEndpoint.level()==level)releaseEndpoint();
+        });
+        if(observeAirGeometry)h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
     }
     private void verifyAirPoseMath(){
         require(mc.level==null,"Air geometry comparison must precede the fresh world");
@@ -310,7 +329,9 @@ public final class RenderedModernTransitJourneys {
     }
 
     private void select(ServerPlayer p,Ride ride,Ride reverse){
-        require(!inJourney,"A prior native journey remains active");var facilities=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();
+        require(!inJourney,"A prior native journey remains active");
+        require(pendingEndpoint==null&&exploration.isEmpty(),"A prior endpoint request remains active");
+        var facilities=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();
         List<Candidate> pairs=new ArrayList<>();
         if(reverse!=null)pairs.add(new Candidate(reverse.destination,reverse.origin,1));
         else{
@@ -339,8 +360,56 @@ public final class RenderedModernTransitJourneys {
         ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);
     }
     private boolean explore(ServerPlayer p){
-        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");ChunkPos next=exploration.poll();if(next==null)return true;
-        require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");p.serverLevel().getChunk(next.x,next.z);return exploration.isEmpty();
+        require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
+        var level=p.serverLevel();
+        if(pendingEndpoint==null){
+            ChunkPos next=exploration.peek();if(next==null)return true;
+            require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
+            var source=(CityGenerationCoordinator.ChunkSourceAccess)level.getChunkSource();
+            UUID owner=UUID.randomUUID();int ticketLevel=ChunkLevel.byStatus(ChunkStatus.FULL);
+            source.huntersgates$distanceManager().addTicket(ENDPOINT_TICKET,next,ticketLevel,owner);
+            try{
+                // Both public getChunk and getChunkFuture managed-block the server
+                // thread. Use the existing native invoker so ordinary world ticks
+                // continue while the original city/FEATURES dependency graph runs.
+                // Its temporary UNKNOWN ticket expires after one tick; this one
+                // fixture-owned ticket retains only the admitted endpoint FULL.
+                pendingEndpoint=new EndpointRequest(level,next,owner,
+                        source.huntersgates$requestChunk(next.x,next.z,ChunkStatus.FULL,true),
+                        level.getGameTime(),System.nanoTime());
+            }catch(RuntimeException|Error failure){
+                source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,next,ticketLevel,owner);
+                throw failure;
+            }
+            return false;
+        }
+        var request=pendingEndpoint;
+        require(request.level()==level,"Endpoint exploration cannot change its native world");
+        if(!request.future().isDone())return false;
+        try{
+            var result=request.future().join();var chunk=result==null?null:result.orElse(null);
+            require(chunk!=null&&chunk.getPos().equals(request.position())
+                            &&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),
+                    "The original native endpoint request did not complete the exact FULL chunk: "+request.position());
+            require(request.position().equals(exploration.remove()),"Native endpoint exploration order changed");
+            LOG.info("HG_NATIVE_ENDPOINT_FULL chunk={} nativeTicks={} elapsedMillis={} explicitRequests={}",
+                    request.position(),level.getGameTime()-request.tick(),
+                    (System.nanoTime()-request.started())/1_000_000,explicitRequests);
+            return exploration.isEmpty();
+        }finally{releaseEndpoint();}
+    }
+
+    private void releaseEndpoint(){
+        var request=pendingEndpoint;if(request==null)return;pendingEndpoint=null;
+        var source=(CityGenerationCoordinator.ChunkSourceAccess)request.level().getChunkSource();
+        source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,request.position(),
+                ChunkLevel.byStatus(ChunkStatus.FULL),request.owner());
+    }
+
+    /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
+    void abandonEndpointExploration(){
+        var server=mc.getSingleplayerServer();
+        if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
     }
 
     /** Inspect immutable native resources to aim ordinary walking. This never
@@ -482,7 +551,8 @@ public final class RenderedModernTransitJourneys {
                     return MtrJourneyServer.fleet(simulator,plan).values().stream()
                             .filter(v->v.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE
                                     &&(!ride.charter||v.getId()==ride.charterAircraft)
-                                    &&NativeAirArrivalPreview.servesNextStop(v,leg.originPlatform,simulator.routeIdMap.get(leg.nativeRoute)))
+                                    &&NativeAirArrivalPreview.servesNextStop(v,leg.originPlatform,simulator.routeIdMap.get(leg.nativeRoute),
+                                            simulator.depotIdMap.get(v.vehicleExtraData.getDepotId())))
                             .map(v->NativeAirArrivalPreview.read(v,simulator.platformIdMap.get(leg.originPlatform))).filter(Objects::nonNull)
                             .min(Comparator.comparingDouble(NativeAirArrivalPreview.Reading::remaining)
                                     .thenComparingLong(NativeAirArrivalPreview.Reading::vehicle)).orElse(null);

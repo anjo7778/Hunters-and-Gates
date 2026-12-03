@@ -35,6 +35,11 @@ public final class PrivateSystemArchive {
         var ledger=SystemArchiveLedger.get(player.getServer());
         return ledger.healthy()?Optional.of(ledger.own(player.getUUID())):Optional.empty();
     }
+    public static Optional<List<com.huntersandgates.equipment.MaterialAssay.Discovery>> ownResearch(ServerPlayer player){
+        if(!eligible(player))return Optional.empty();
+        var ledger=SystemArchiveLedger.get(player.getServer());
+        return ledger.healthy()?Optional.of(ledger.ownResearch(player.getUUID())):Optional.empty();
+    }
     public static boolean observe(ServerPlayer player){
         if(!eligible(player))return false;
         ServerLevel level=player.serverLevel();
@@ -85,6 +90,7 @@ public final class PrivateSystemArchive {
             .then(PrivateSanctuary.commands())
             .then(Commands.literal("archive")
                 .executes(c->show(c.getSource().getPlayerOrException(),1))
+                .then(Commands.literal("research").executes(c->PrivateMaterialResearch.showArchive(c.getSource().getPlayerOrException())))
                 .then(Commands.argument("page",IntegerArgumentType.integer(1,SystemArchiveLedger.MAX_PER_PLAYER/PAGE_SIZE))
                     .executes(c->show(c.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(c,"page"))))));
     }

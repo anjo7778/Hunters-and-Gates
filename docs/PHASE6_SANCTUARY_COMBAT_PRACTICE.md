@@ -165,3 +165,38 @@ The residence image was visually reviewed: the real glazed roof, walls,
 lighting, floor and owner avatar are visible; native HUD and a new-skill
 announcement cover part of the left side. It proves this observed scene,
 not the uncompleted combat, vault image, return or reconnect sequence.
+
+### Subsequent hosted vault capture and trophy bounds repair
+
+The next hosted run, PR head `d2f3155f` and tested merge
+`c4e9c7fef21cc29093d070aad712fb7b1afc6efa`, passed the exact native vault
+capture. Its original PNG shows the six-row System Vault with one worn sword
+in slot zero. The synchronized screen/menu identity, original serial/hash,
+inventory debit and storage count all passed. The original capture was
+visually reviewed and is preserved without alteration.
+
+That run then failed at the trophy readiness step. Its original failure
+frame visibly contains all three native trophy captions, overlapping above
+the pedestals. The pinned native `Display` implementation explains why the
+strict probe still waited: default zero width and height set `noCulling` but
+leave `getBoundingBoxForCulling()` at its initial origin. The native renderer
+honors `noCulling` and draws the text; the probe's explicit frustum test sees
+the stale world-origin box instead of the placed body.
+
+The authored native gallery now supplies finite two-block-wide, one-block-high
+culling bounds and a half-scale native `Transformation`. This both places the
+computed bounds at each actual pedestal and fits the caption width within the
+two-block spacing. Exact transient admission, owner identity, label contents,
+gallery lifetime, and the existing exact-ID/frustum/three-frame probe remain
+unchanged. The native sanctuary journey additionally checks that the actual
+computed boxes are positive, contain their placed bodies, remain local to
+those bodies, do not overlap adjacent pedestal bounds, and contain the native
+caption width after decoding the serialized transformation.
+
+The actual vault image, residence image, later failure image, complete failed
+result, diagnostic log and runtime-source hashes are preserved in
+[`evidence/phase6-sanctuary-client-d2f3155f/`](evidence/phase6-sanctuary-client-d2f3155f/receipt.json).
+This is artifact `15702347899`, run `47072327477`, job `144134808422`.
+The display repair still requires the next native and full rendered runs.
+The blocked run did not reach combat, return, either reconnect, or withdrawal;
+there is no withdrawal screenshot to count as evidence.

@@ -57,6 +57,11 @@ public final class SanctuaryFacilities {
         for(int i=0;i<3;i++)if(near(p,laboratory(plot,i),4.5)&&p.level().getBlockState(laboratory(plot,i)).is(Blocks.BLUE_STAINED_GLASS))return true;
         return false;
     }
+    /** The current loaded, signed owner plot and actual physical laboratory panels. */
+    public static boolean atLaboratory(ServerPlayer p){
+        var plot=PrivateSanctuary.facilitiesPlot(p).orElse(null);
+        return plot!=null&&nearLab(p,plot);
+    }
     private static List<String> labels(ServerPlayer p){
         var archive=PrivateSystemArchive.ownEntries(p);
         var objectives=PrivateSystemObjectives.own(p);
@@ -91,6 +96,13 @@ public final class SanctuaryFacilities {
                 var text=new com.google.gson.JsonObject();text.addProperty("text",labels.get(i));
                 var tag=body.saveWithoutId(new CompoundTag());
                 tag.putString("text",text.toString());tag.putString("billboard","center");tag.putInt("line_width",140);
+                // Native zero-sized displays disable culling and leave their
+                // culling box at its initial origin. Author real world bounds;
+                // half-scale text also fits the two-block pedestal spacing.
+                tag.putFloat("width",2);tag.putFloat("height",1);
+                tag.put("transformation",com.mojang.math.Transformation.EXTENDED_CODEC.encodeStart(
+                    net.minecraft.nbt.NbtOps.INSTANCE,new com.mojang.math.Transformation(
+                        null,null,new org.joml.Vector3f(.5f),null)).getOrThrow());
                 body.load(tag);
                 body.setPos(pedestal.getX()+.5,66.0,pedestal.getZ()+.5);
                 body.getPersistentData().putUUID(DISPLAY_OWNER,p.getUUID());
@@ -127,7 +139,10 @@ public final class SanctuaryFacilities {
     private static int showLab(ServerPlayer p){
         var report=labReport(p);if(report.isEmpty())return 0;
         p.sendSystemMessage(Component.literal("[System] Native laboratory inspection"));
-        report.orElseThrow().forEach(s->p.sendSystemMessage(Component.literal(s)));return 1;
+        report.orElseThrow().forEach(s->p.sendSystemMessage(Component.literal(s)));
+        p.sendSystemMessage(Component.literal("[Paid material research]").withStyle(s->s.withUnderlined(true)
+            .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND,
+                "/huntersystem sanctuary facilities lab research"))));return 1;
     }
     private static OptionalLong best(ServerPlayer p){
         if(!p.hasData(PRACTICE))return OptionalLong.empty();
@@ -196,12 +211,12 @@ public final class SanctuaryFacilities {
                 +" Melee target/sparring: sanctuary facilities combat."));
             var record=best(p);if(record.isPresent())p.sendSystemMessage(Component.literal("Best movement practice: "+record.getAsLong()+" world ticks."));
             return 1;
-        }).then(Commands.literal("lab").executes(c->showLab(c.getSource().getPlayerOrException())))
+        }).then(Commands.literal("lab").executes(c->showLab(c.getSource().getPlayerOrException())).then(PrivateMaterialResearch.commands()))
           .then(Commands.literal("gallery").executes(c->refreshGallery(c.getSource().getPlayerOrException())?1:0))
           .then(Commands.literal("practice").executes(c->beginCourse(c.getSource().getPlayerOrException())?1:0))
           .then(SanctuaryCombatPractice.commands());
     }
-    public static void close(ServerPlayer p){removeGallery(p);COURSES.remove(p);SanctuaryCombatPractice.close(p);}
+    public static void close(ServerPlayer p){removeGallery(p);COURSES.remove(p);SanctuaryCombatPractice.close(p);PrivateMaterialResearch.close(p);}
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
         if(event.getEntity() instanceof ServerPlayer p)close(p);
     }

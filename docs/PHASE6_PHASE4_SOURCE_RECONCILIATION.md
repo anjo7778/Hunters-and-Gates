@@ -9,11 +9,11 @@ upstream Git blob identities, prior combined-source hashes and applied hashes
 are recorded in
 [`phase6-phase4-source-reconciliation.json`](evidence/phase6-phase4-source-reconciliation.json).
 
-This is a source reconciliation receipt. The Phase 6 v7 and v8 native receipts
-precede these changes and do not certify the newly combined native or rendered
-transport behavior. The imported upstream component reports describe their
-own source snapshots; combined-source compilation, native tests and complete
-rendered journey acceptance remain distinct requirements.
+This records the original source reconciliation and its subsequent combined
+validation. The Phase 6 v7 and v8 receipts precede these changes. Later v12
+landmark/rider cases and the v16 three-case AIR run passed on their recorded
+source and compiled snapshots. Complete rendered journey acceptance remains a
+separate requirement; none of these native receipts substitutes for it.
 
 ## Native changes
 
@@ -138,8 +138,52 @@ candidate and again against the applied combined source. TOML/JSON parsing,
 conditional mixin registration, preservation checks and `git diff --check`
 also passed. These are validator and source checks, not live journey results.
 
-The new `NativePassengerObservationTest` contains seven JVM controls. Its
-execution, Java/client compilation, the native landmark and three AIR cases,
-and complete rendered journey remain pending the consolidated root-owned
-validation run. Source additions alone do not close Phase 4 or Phase 6 release
-acceptance.
+## Combined validation and subsequent repairs
+
+The v12 consolidated main, native and client compilation passed, including all
+seven `NativePassengerObservationTest` controls. The original v12 native report
+contains 56 passes and two failures. The generated landmark case and the rider
+registry negative both passed; both AIR positives failed because their fixed
+fixture identities collided. That original failed report remains in
+[`phase6-exceptional-objectives-v12`](evidence/phase6-exceptional-objectives-v12/receipt.json).
+
+The AIR fixtures now use bounded, independently owned native identities and
+await the original simulator's queued cleanup before ending. They retain both
+original sidings, authored max-two vehicle pools, public routes and geometry.
+The next v14 diagnostic exposed two observation errors: display platform
+metadata misses the native final stop, and display next-platform metadata does
+not reliably describe the next actual immutable-path dwell. Its three failures
+and one negative-control pass are retained in
+[`phase6-air-red-gate-v14`](evidence/phase6-air-red-gate-v14/receipt.json).
+
+The corrected roundtrip observer uses the existing strict
+`NativePlatformArrival` check. The read-only preview identifies the next
+original path dwell and its original depot route metadata, then compares that
+forecast with actual native bogie arrival. Before/after serialized vehicle and
+path data and the native clock must remain equal across each preview read.
+This changes the fixture observer, not the original dispatch, timetable,
+capacity, speed or aircraft motion.
+
+The fresh v16 AIR run passed exactly all three required cases with native exit
+0. Both original sidings completed two actual A–B–A cycles; both preview
+arrivals were validated; the registry-only rider denial passed. The unchanged
+64,000-tick observation bound and 65,000-tick GameTest bound remain enforced.
+Original XML, log, compilation log and the full source/compiled manifest are
+retained in
+[`phase6-native-air-v16`](evidence/phase6-native-air-v16/receipt.json).
+
+The packaging inspector now permits the exact conditional Dungeons mixin
+configuration introduced by this reconciliation. Inspection of the actual v15
+JAR passed at 6,774,201 bytes with SHA-256
+`ae4ddb608ac441f210d294c62a799fb6c52e4302263f375a976c17698a29160b`;
+the receipt is in
+[`phase6-tooling-v16`](evidence/phase6-tooling-v16/receipt.json). This JAR was
+not published by these checks.
+
+The original 35-file receipt retains the hashes from application. Later source
+repairs are recorded separately, with their own launch manifests; its original
+candidate hashes are not rewritten to imply that earlier evidence tested later
+files. Rendered paid transport, complete framebuffer evidence, normal saves
+and the pending modern fixture reruns remain required. Their distinct hosted
+failures and bounded fixture candidates are described in
+[`PHASE6_MODERN_FIXTURE_REPAIRS.md`](PHASE6_MODERN_FIXTURE_REPAIRS.md).

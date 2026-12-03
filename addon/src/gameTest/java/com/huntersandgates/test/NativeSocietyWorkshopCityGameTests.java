@@ -227,12 +227,20 @@ public final class NativeSocietyWorkshopCityGameTests {
             helper.assertTrue(com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,facility.id()),
                 "An empty loaded original pair has no outstanding physical custody");
             var city=services.cityLife();
-            helper.assertTrue(city.registerFacility("f/0/0/house/0","HOUSE",0,0,"Controlled civilian household"),
-                "Register controlled household for the native deed transfer");
+            // The real city population contract commissions 12 households in
+            // apartments; HOUSE /0 intentionally generates none (only /1 does).
+            // Keep this controlled ledger fixture on the ordinary registration
+            // boundary, never insert a fabricated Civilian into the saved map.
+            helper.assertTrue(city.registerFacility("f/0/0/apartment/0","APARTMENT",0,0,"Controlled civilian residence")
+                &&city.households().size()==12&&city.civilians().size()==24,
+                "Real city registration funds twelve households and 24 civilian identities");
             var owner=city.civilians().stream().filter(c->c.job()!=com.huntersandgates.citylife.CityLifeState.Job.STUDENT
-                &&c.job()!=com.huntersandgates.citylife.CityLifeState.Job.RETIRED).findFirst().orElseThrow();
-            helper.assertTrue(city.employ(owner.id(),facility.id())&&city.creditCivilian(owner.id(),10_000),
-                "Controlled funded worker uses the real city business ledger");
+                &&c.job()!=com.huntersandgates.citylife.CityLifeState.Job.RETIRED).findFirst().orElseThrow(
+                    ()->new IllegalStateException("Registered apartment has no employable civilian"));
+            long householdCapital=city.totalGold();
+            helper.assertTrue(city.employ(owner.id(),facility.id())&&city.spendPublic(0,10_000)
+                    &&city.creditCivilian(owner.id(),10_000)&&city.totalGold()==householdCapital,
+                "Controlled worker receives transferred existing civic funds through native ledger boundaries");
             var locationField=owner.getClass().getDeclaredField("location");locationField.setAccessible(true);locationField.set(owner,facility.id());
             var routineField=owner.getClass().getDeclaredField("routine");routineField.setAccessible(true);
             routineField.set(owner,com.huntersandgates.citylife.CityLifeState.Routine.WORKING);

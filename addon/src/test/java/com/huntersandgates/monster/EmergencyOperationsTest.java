@@ -110,6 +110,22 @@ final class EmergencyOperationsTest {
         assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,1,List.of(),List.of(responder),
                 IncidentOperationsView.Dispatch.READY,true,0,List.of(),1,0,"z".repeat(64)));
     }
+    @Test void missingNativeIncidentRequiresCompleteHistoryAndOneOriginalOpenOperation(){
+        var id=UUID.randomUUID();var held=UUID.randomUUID();var active=UUID.randomUUID();var dead=UUID.randomUUID();
+        var op=UUID.randomUUID();var history=List.of(held,active,dead);
+        var evidence=List.of(new WithdrawalRecoveryPlan.Participant(held,WithdrawalRecoveryPlan.State.HELD),
+                new WithdrawalRecoveryPlan.Participant(active,WithdrawalRecoveryPlan.State.ACTIVE),
+                new WithdrawalRecoveryPlan.Participant(dead,WithdrawalRecoveryPlan.State.DEAD));
+        var original=new WithdrawalRecoveryPlan.Operation(op,id,7,"GATE_BREAK","ACTIVE","REAL_SLR_DUNGEON_BREAK");
+        var plan=WithdrawalRecoveryPlan.recover(id,7,true,history,evidence,List.of(original)).orElseThrow();
+        assertEquals(op,plan.operation());assertEquals(history,plan.historical());assertEquals(List.of(active),plan.active());
+        assertTrue(WithdrawalRecoveryPlan.recover(id,7,false,history,evidence,List.of(original)).isEmpty());
+        assertTrue(WithdrawalRecoveryPlan.recover(id,7,true,history,evidence,List.of(original,original)).isEmpty());
+        assertTrue(WithdrawalRecoveryPlan.recover(id,7,true,history,evidence,List.of(new WithdrawalRecoveryPlan.Operation(
+                op,id,7,"GATE_BREAK","SUCCESS","REAL_SLR_DUNGEON_BREAK_RESOLVED"))).isEmpty());
+        assertTrue(WithdrawalRecoveryPlan.recover(id,7,true,history,List.of(evidence.getFirst(),
+                new WithdrawalRecoveryPlan.Participant(active,WithdrawalRecoveryPlan.State.UNVERIFIED),evidence.getLast()),List.of(original)).isEmpty());
+    }
     @Test void staleAndOverCapacityResponseObservationsFailClosed(){
         var q=new EmergencyDispatchQueue();var ids=new ArrayList<UUID>();
         for(int i=0;i<EmergencyDispatchQueue.MAX_INCIDENTS;i++){

@@ -881,3 +881,33 @@ rejection tests. Native compile and gameplay verification of this
 checkpoint are still required. Preserve queued PR #115 and #109
 exact-source candidates; this checkpoint is a descendant, not a
 release or pack change.
+
+## Revision 20 checkpoint — recovery of cleared native debrief after restart
+
+The actual pinned native tick discovers missing transient incidents only
+through surviving tagged creatures. If the last native threat died before
+the original clearance tick and the server stopped, a withdrawn profile
+could remain held forever because there is no transient incident left to
+settle. Recover only a positively recorded and already-cleared ecology
+incident with a loaded origin, nearby living player, no tracked live
+threat, at least one actual held native identity, complete provable
+historical participants below the ledger's truncation limit, and exactly
+one original ACTIVE native GATE_BREAK record. Refuse existing transient
+incidents, ambiguous/settled records, unproven participants and unknown
+history. Use the verified package-private pinned native constructor and
+restore the original operation, guild and team identity through accessors.
+No new operation, artificial clearance, force-loaded chunk or duplicate
+settlement is created. The ordinary native tick still controls clearance
+timing, the actual injury/reward settlement and delayed release. The
+existing post-resolution hold release stays unchanged.
+
+Exact standalone Java 21 WithdrawalRecoveryPlan blob
+d07d926de592898d7d7a7f86339b80f870bd3f58 passed 150,001 assertions.
+Add native reconstruction/previous-success rejection and original
+operation settlement tests to the recall scenario, along with a pure
+model regression. Native compilation and gameplay remain pending.
+PR #93 has completed every required native, rendered, city and
+compatibility job successfully; PR #109 passed compatibility and
+advanced through compilation/unit testing into native execution.
+Retain the exact active #109 and #115 candidates. This is a saved
+descendant checkpoint, not a released build.

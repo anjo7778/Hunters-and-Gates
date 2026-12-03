@@ -15,6 +15,11 @@ public interface MonsterGateIncidentAccessor extends NativeMonsterIncident {
     @Accessor("origin") BlockPos hg$monsterOrigin();
     @Accessor("rank") int hg$monsterRank();
     @Accessor("guildId") UUID hg$monsterGuild();
+    @Accessor("guildId") void hg$monsterSetGuild(UUID value);
+    @Accessor("teamId") void hg$monsterSetTeam(UUID value);
+    @Accessor("operationId") void hg$monsterSetOperation(UUID value);
+    @Accessor("guildName") void hg$monsterSetGuildName(String value);
+    @Accessor("teamName") void hg$monsterSetTeamName(String value);
     @Accessor("responders") List<UUID> hg$monsterResponders();
     @Accessor("historicalResponders") List<UUID> hg$monsterHistoricalResponders();
     @Accessor("resolved") boolean hg$monsterResolved();

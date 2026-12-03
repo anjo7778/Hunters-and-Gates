@@ -33,10 +33,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.gate.GateBreakResponseManager", remap = false)
 public abstract class MonsterGateBreakMixin {
-    @Shadow @Final private static Map<UUID,?> INCIDENTS;
+    @Shadow @Final private static Map<UUID,Object> INCIDENTS;
     @Inject(method="tick",at=@At("RETURN"))
     private static void hg$reconcileWithdrawals(MinecraftServer server,CallbackInfo callback){
-        NativeWithdrawalService.reconcileResolved(server,INCIDENTS.keySet());
+        NativeWithdrawalService.reconcileResolved(server,INCIDENTS);
     }
     @Inject(method = "tagEscapedMob", at = @At("RETURN"))
     private static void hg$recordActualEscape(Mob mob, UUID incident, int rank, String name, BlockPos origin, CallbackInfo ci) {

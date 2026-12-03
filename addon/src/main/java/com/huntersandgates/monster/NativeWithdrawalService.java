@@ -8,7 +8,8 @@ import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -127,15 +128,73 @@ public final class NativeWithdrawalService {
         if(record==null||!record.nativeResolved()||!saved.state().disasters().canResolve(saved.state(),record.id()))return;
         for(UUID member:record.responders())release(data,record.id(),data.getHunterProfile(member));
     }
-    /** On restart the native transient incident can be gone already. Only a persistent,
-     * genuinely resolved ledger record with no remaining native incident can release a hold. */
-    public static void reconcileResolved(MinecraftServer server,Set<UUID> nativeIncidents){
+    /** Rehydrate a lost native transient incident only when the original, open
+     * operation and every historical participant can be identified without guessing.
+     * The actual native scheduler still owns clearance, injury, reward and linger. */
+    public static boolean recoverClearedIncident(MinecraftServer server,Map<UUID,Object> nativeIncidents,UUID id){
+        if(server==null||id==null||!server.isSameThread()||nativeIncidents.containsKey(id))return false;
+        var saved=MonsterSocietyServer.existingData(server);if(saved==null)return false;
+        var ledger=saved.state().disasters();var record=ledger.incident(id).orElse(null);
+        if(record==null||!record.detected()||record.nativeResolved()||record.members().isEmpty()
+                ||!ledger.canResolve(saved.state(),id))return false;
+        var level=server.overworld();var a=record.anchor();var origin=new BlockPos(a.x(),a.y(),a.z());
+        if(!level.hasChunkAt(origin)||level.players().stream().noneMatch(p->p.isAlive()&&p.blockPosition().distSqr(origin)<=96d*96d)
+                ||!NativeMonsterGateBridge.loadedThreats(level,id,List.of()).isEmpty())return false;
+        var data=HunterSocietySavedData.get(level);var history=record.responders();
+        var evidence=new ArrayList<WithdrawalRecoveryPlan.Participant>();
+        for(UUID member:history){
+            var profile=data.getHunterProfile(member);var state=WithdrawalRecoveryPlan.State.UNVERIFIED;
+            if(profile!=null){
+                var hold=reservation(profile);
+                if(held(profile)){
+                    if(hold!=null&&id.equals(hold.incident())&&!profile.presenceAnchored&&profile.presenceEntityId==null
+                            &&profile.presenceGroupId==null&&profile.status!=HunterLifeStatus.RETIRED)
+                        state=WithdrawalRecoveryPlan.State.HELD;
+                }else if(profile.status==HunterLifeStatus.DEAD)state=WithdrawalRecoveryPlan.State.DEAD;
+                else if(profile.status!=HunterLifeStatus.RETIRED&&id.equals(profile.presenceGroupId))
+                    state=WithdrawalRecoveryPlan.State.ACTIVE;
+            }
+            evidence.add(new WithdrawalRecoveryPlan.Participant(member,state));
+        }
+        if(evidence.stream().noneMatch(p->p.state()==WithdrawalRecoveryPlan.State.HELD))return false;
+        // Refuse truncated or inconsistent history rather than risk touching another assignment.
+        if(data.allHunterProfiles().stream().anyMatch(p->p!=null&&id.equals(p.presenceGroupId)&&!history.contains(p.hunterId)))return false;
+        var records=data.operationHistory().stream().filter(java.util.Objects::nonNull).toList();
+        var operations=records.stream().map(o->new WithdrawalRecoveryPlan.Operation(o.id,o.gateId,o.gateRank,o.type,o.outcome,o.note)).toList();
+        var plan=WithdrawalRecoveryPlan.recover(id,record.rank(),true,history,evidence,operations).orElse(null);
+        if(plan==null)return false;
+        var original=records.stream().filter(o->plan.operation().equals(o.id)).findFirst().orElseThrow();
+        try{
+            // The pinned package-private Incident constructor is the same native
+            // constructor used for ordinary persisted-break discovery. The gate
+            // UUID equals the incident UUID in that native contract.
+            var type=Class.forName("com.nexshey.huntersociety.gate.GateBreakResponseManager$Incident");
+            var ctor=type.getDeclaredConstructor(UUID.class,UUID.class,BlockPos.class,int.class,String.class,long.class);
+            ctor.setAccessible(true);
+            Object restored=ctor.newInstance(id,id,origin,record.rank(),original.gateName==null?record.name():original.gateName,level.getGameTime());
+            if(!(restored instanceof NativeMonsterIncident view))return false;
+            view.hg$monsterSetOperation(original.id);view.hg$monsterSetGuild(original.guildId);view.hg$monsterSetTeam(original.teamId);
+            view.hg$monsterSetGuildName(original.guildName);view.hg$monsterSetTeamName(original.teamName);
+            view.hg$monsterHistoricalResponders().addAll(plan.historical());
+            view.hg$monsterResponders().addAll(plan.active());
+            return nativeIncidents.putIfAbsent(id,restored)==null;
+        }catch(ReflectiveOperationException|RuntimeException failure){
+            com.mojang.logging.LogUtils.getLogger().warn("Cannot restore recorded emergency debrief {}",id,failure);
+            return false;
+        }
+    }
+    /** Run after the original native discovery/tick. Existing native incidents
+     * always take precedence. Resume at most one missing cleared incident per pass. */
+    public static void reconcileResolved(MinecraftServer server,Map<UUID,Object> nativeIncidents){
         if(server==null||!server.isSameThread()||server.overworld().getGameTime()%100!=0)return;
         var saved=MonsterSocietyServer.existingData(server);if(saved==null)return;
         var data=HunterSocietySavedData.get(server.overworld());var ledger=saved.state().disasters();
+        boolean recovered=false;
         for(var incident:ledger.incidents()){
-            if(!incident.nativeResolved()||nativeIncidents.contains(incident.id())||!ledger.canResolve(saved.state(),incident.id()))continue;
-            for(UUID member:incident.responders())release(data,incident.id(),data.getHunterProfile(member));
+            if(nativeIncidents.containsKey(incident.id())||!ledger.canResolve(saved.state(),incident.id()))continue;
+            if(incident.nativeResolved()){
+                for(UUID member:incident.responders())release(data,incident.id(),data.getHunterProfile(member));
+            }else if(!recovered)recovered=recoverClearedIncident(server,nativeIncidents,incident.id());
         }
     }
 }

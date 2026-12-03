@@ -372,8 +372,26 @@ public final class NativeSocietyMonsterGateGameTests {
                         "Reconstructed incident retains held historical identity without redeploying it");
                 resolve(f,nativeIncident);
                 helper.assertTrue(!view.hg$monsterResolved()&&wounded.wins==0,"Recall is not clearance and does not award victory");
+                var recovered=new HashMap<UUID,Object>();
+                helper.assertTrue(!com.huntersandgates.monster.NativeWithdrawalService.recoverClearedIncident(f.server,recovered,id),
+                        "A still-live threat cannot reconstruct a clearance debrief");
+                var originalOperation=f.society.operationHistory().stream().filter(o->id.equals(o.gateId)&&"GATE_BREAK".equals(o.type)).findFirst().orElseThrow();
+                var operationId=originalOperation.id;int operations=f.society.operationHistory().size();
                 mob.kill();NativeMonsterGateBridge.tick(f.server);
+                originalOperation.outcome="SUCCESS";
+                helper.assertTrue(!com.huntersandgates.monster.NativeWithdrawalService.recoverClearedIncident(f.server,recovered,id),
+                        "A previously successful native record cannot be replayed");
+                originalOperation.outcome="ACTIVE";
+                helper.assertTrue(com.huntersandgates.monster.NativeWithdrawalService.recoverClearedIncident(f.server,recovered,id)
+                        &&!com.huntersandgates.monster.NativeWithdrawalService.recoverClearedIncident(f.server,recovered,id),
+                        "Restore the missing actual native incident exactly once from its original open operation");
+                nativeIncident=recovered.get(id);view=(NativeMonsterIncident)nativeIncident;
+                helper.assertTrue(view.hg$monsterHistoricalResponders().contains(wounded.hunterId)
+                        &&!view.hg$monsterResponders().contains(wounded.hunterId),"Recovered native history preserves the held identity");
                 resolve(f,nativeIncident);resolve(f,nativeIncident);
+                helper.assertTrue(f.society.operationHistory().size()==operations&&f.society.operationHistory().stream()
+                                .anyMatch(o->operationId.equals(o.id)&&"SUCCESS".equals(o.outcome)),
+                        "Settlement updates the original native operation rather than inventing another");
                 helper.assertTrue(view.hg$monsterResolved()&&wounded.wins==1&&wounded.raids==1
                         &&wounded.status==HunterLifeStatus.INJURED&&wounded.injuryDaysRemaining>0
                         &&com.huntersandgates.monster.NativeWithdrawalService.held(wounded),

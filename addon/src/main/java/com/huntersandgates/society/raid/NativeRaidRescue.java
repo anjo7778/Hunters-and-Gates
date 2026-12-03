@@ -122,7 +122,11 @@ public final class NativeRaidRescue {
                                 &&!body.isPassenger()&&body.getPassengers().isEmpty()&&!body.getPersistentData().contains(KEY)));
             }catch(IllegalArgumentException invalid){return;}
         }
-        for(var pair:RaidCasualtyTransport.select(candidates,true)){
+        // Validate loaded visibility before matching, so an obstructed preferred
+        // carrier cannot consume another patient's only eligible alternative.
+        var pairs=RaidCasualtyTransport.select(candidates,true,(patient,carrier)->
+                PowerCombat.hasLoadedLineOfSight(byId.get(carrier).body(),byId.get(patient).body()));
+        for(var pair:pairs){
             var patient=byId.get(pair.casualty()).body();var carrier=byId.get(pair.carrier()).body();
             if(patient.getTarget()!=null||carrier.getTarget()!=null||patient.isPassenger()||carrier.isPassenger()
                     ||!patient.getPassengers().isEmpty()||!carrier.getPassengers().isEmpty()

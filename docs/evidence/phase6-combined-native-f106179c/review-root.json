@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "independent_root_artifact_review",
+  "source_commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "source_tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+  "run_id": 47197210369,
+  "job_id": 144578538057,
+  "artifact_id": 15772776506,
+  "artifact_bytes": 45397,
+  "artifact_sha256": "5bf92a18da1bf0ad997cede7ab7233dda1ee57749390ea8e0244224dadbe1d17",
+  "profiles": {
+    "full": {
+      "native_cases": 846,
+      "unique_cases": 846,
+      "failed_errors_or_skips": 0,
+      "snapshot_count": 6,
+      "observations": [
+        0,
+        1,
+        128,
+        512,
+        1024,
+        1206
+      ],
+      "completion_observation": 1206,
+      "native_game_delta": 1205,
+      "elapsed_nanos_at_terminal_read_start": 316065396,
+      "total_capture_nanos": 4370192,
+      "terminal_capture_nanos": 810459,
+      "original_ticket_present_before_finish": true,
+      "original_ticket_released_at_finish": true,
+      "no_modern_feature_sessions_in_captured_snapshots": true,
+      "terminal_getChunkNow_full_chunks": 25
+    },
+    "without-society": {
+      "native_cases": 498,
+      "unique_cases": 498,
+      "failed_errors_or_skips": 0,
+      "snapshot_count": 4,
+      "observations": [
+        0,
+        1,
+        128,
+        469
+      ],
+      "completion_observation": 469,
+      "native_game_delta": 468,
+      "elapsed_nanos_at_terminal_read_start": 190476753,
+      "total_capture_nanos": 5028896,
+      "terminal_capture_nanos": 551810,
+      "original_ticket_present_before_finish": true,
+      "original_ticket_released_at_finish": true,
+      "no_modern_feature_sessions_in_captured_snapshots": true,
+      "terminal_getChunkNow_full_chunks": 25
+    }
+  },
+  "limits": [
+    "Read-only observer instrumentation is present; this is not uninstrumented final-source acceptance.",
+    "The original AEC failure remains failed and its delayed task/cause remains unidentified.",
+    "Snapshots are non-atomic; latest holder status and target status are not future completion.",
+    "Full hosted log retrieval returned Transport closed for root and peer; artifact originals and job/step outcomes are available.",
+    "Measured capture_nanos excludes per-observation dispatch and final serialization/file/output overhead.",
+    "Terminal getChunkNow FULL and generation-future completion are distinct from holder full-access futures, some of which remain pending."
+  ],
+  "verified_member_crc_count": 11,
+  "members": [
+    {
+      "name": "full-landmark-pending-observations.json",
+      "bytes": 157780,
+      "sha256": "4b1a0387519757fe0c4fd2774c78cddeb0ceb94c7d62b2ae86c7c09fa2e770d2"
+    },
+    {
+      "name": "full-native.xml",
+      "bytes": 98383,
+      "sha256": "6a245a80fdd281f1fe32bde1fcd8cf7afb89acf6ed2604b116ca8aeb061f59b6"
+    },
+    {
+      "name": "full-coarse-survey-cost.json",
+      "bytes": 1066,
+      "sha256": "3a6150401c4a6201d0654fb9d4c4ed1993687e2b7dd3859de66871bf8c45e354"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "96d7d6c60cfab9388f801f1001b65dab6222dbbfd02cccccd50b4abb8982a3f3"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "bytes": 64999,
+      "sha256": "363fee7433573d3387c4584f842d36054508d438ab0273b4b8e7bd0ef178f35d"
+    },
+    {
+      "name": "source.json",
+      "bytes": 167,
+      "sha256": "63b14b9b49fe0167155f17772fceb65baa02b48e177c5895a01f977a49b3feb0"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "bytes": 1314,
+      "sha256": "fd1823ffe8c9a1c6c4cb2efc05a4f424723e91dc969133f7cbb39119ea4bfcff"
+    },
+    {
+      "name": "without-society-coarse-survey-cost.json",
+      "bytes": 1068,
+      "sha256": "03e5befebfa6971013825a6ccf0d2690b74a54215f8c69e7d77a664485b95940"
+    },
+    {
+      "name": "without-society-landmark-pending-observations.json",
+      "bytes": 86382,
+      "sha256": "5cd927a458ef8d51be84ec1db42632d569adafee6ca1f95be601028412edab27"
+    },
+    {
+      "name": "without-society.xml",
+      "bytes": 56141,
+      "sha256": "38b6bf93491e620d35e27ca00cb20ddfad81d3fb291617dbe335bec0dcd2fda0"
+    },
+    {
+      "name": "without-society-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "5f694da0d5d8e4b535e44dec0f6256585bb2c928d8a5498e1a9836c0f9116b33"
+    }
+  ]
+}

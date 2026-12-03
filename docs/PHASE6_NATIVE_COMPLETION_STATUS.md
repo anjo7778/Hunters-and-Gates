@@ -1,11 +1,17 @@
 # Phase 6 native completion candidate
 
-## Current acceptance state — 2026-12-03
+## Qualification checkpoint — 2026-12-03
 
-**Candidate: 0.6.0-alpha.2. Active pack: 0.5.0-alpha.7. Phase 6 is not yet
-accepted, released or activated.** [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
-remains a draft at `2978b98cfd25ae67502e6a6187fcdcc910671f3a`. Its executed
-merge `f9182fa891d68eddec50366dff4e50169483ae5e` has the identical tree
+**Release target: 0.6.0-alpha.2.** This document records the component
+qualification assembled before final-source acceptance, publication and pack
+activation. Those are separate gates; a passing result below applies only to
+its named source. [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
+tracks the exact combined-source runs and merge decision. The active pack at
+this checkpoint is `0.5.0-alpha.7`.
+
+The initial combined trial used head
+`2978b98cfd25ae67502e6a6187fcdcc910671f3a`. Its executed merge
+`f9182fa891d68eddec50366dff4e50169483ae5e` has the identical tree
 `8d513c2ae5ea43ff0ee097f210125e3af34fdb73`. Main was independently checked at
 `e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28` after that trial completed.
 
@@ -85,8 +91,20 @@ which chunk or pending task remained unavailable at the failed assertion.
 Source `f106179c` in
 [run 47197210369](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47197210369)
 adds bounded, read-only holder, future and original-ticket observations before
-the unchanged assertion. It retains the original 2,300/2,400-observation test
-bounds and 35-minute job. No landmark production repair is claimed.
+the unchanged assertion. That instrumented replay passed **846/846 full-runtime
+cases and 498/498 cases without Society**, with no failures, errors or skips;
+both runtime isolation steps also passed. The landmark completed after 1,206
+and 469 observations respectively. Both terminal snapshots show one native
+build, all 25 chunks available through `getChunkNow`, cleared pending state and
+release of the original ticket. Separate holder full-access futures remained
+pending in 14 and ten cells, so those fields are not equated with generation
+`FULL` completion. Measured snapshot capture totals were 4.370192 and 5.028896
+milliseconds, excluding dispatch and final serialization/output overhead.
+The [complete original artifact and independent reviews](evidence/phase6-combined-native-f106179c/README.md)
+retain these distinctions and the unavailable full-log retrieval. The original
+2,300-observation assertion, 2,400-tick timeout and 35-minute job are unchanged.
+The earlier AEC cause remains unidentified; no landmark production repair or
+uninstrumented final-source pass is claimed by this replay.
 
 The complete Python suite on canonical `7d2602b` separately passed **584/584**
 tests in 84.173 seconds. Its [source-bound receipt](evidence/phase6-python-7d2602/receipt.json)
@@ -126,12 +144,27 @@ retains the original full journey, seed, native motion/clock, 8 GiB heap, displa
 settings and 75/78/90-minute fixture/shell/job limits. No performance repair or
 complete journey pass is claimed.
 
-A separate public-service classification defect is under review: generated MTR
-routes retain `PROVISIONED`, while the shared public-passenger predicate demanded
-`READY` before charter fleet inspection. A proposed correction admits only the
-registered native public route shape while preserving unfinished-road and
-private-route denial. Its unit/native custody controls, actual charter flight
-and final combined acceptance remain to be qualified.
+A separate public-service classification correction is qualified at source
+`88275d79c8d4fda3ed1c30e97b1f2c65145c74ea`. Generated MTR services retain
+`PROVISIONED` after their actual native network becomes ready, while the shared
+public-passenger predicate previously demanded `READY` before charter fleet
+inspection. The correction admits only the six native passenger modes with one
+`mtr/` link and its exact `/0` or `/1` route identity. It preserves each original
+status, unfinished-road denial, private/rescue exclusions, current route and
+endpoint readiness, closures, border policy, actual aircraft/door/occupancy
+checks, payment and exclusive boarding custody.
+
+The [focused original run and independent reviews](evidence/phase6-public-service-88275d79/README.md)
+passed **815 ordinary unit tests and exactly two native saved-reservation
+controls**, with zero failures, skips, missing or duplicate cases. The original
+`READY` control and added `PROVISIONED` control retain their 100-tick limits,
+native NBT, guest/foreign/wrong-aircraft denials, cancellation and refund checks.
+Nine source hashes match the reviewed commit; the original hosted receipt also
+retains three compiled-class and fifteen runtime JAR hash/size records. Only
+the three reviewed canonical source/test files are ported, without the focused
+diagnostic workflow. These controls do not establish actual charter offers,
+rendered boarding, movement, phone travel or full-journey save/reopen. Those
+behaviors remain in the unchanged final combined-source gates.
 
 All final-source build/native/optional-absence, genuine player and NPC,
 two-provider workshop, rendered client/city/modern travel and independent

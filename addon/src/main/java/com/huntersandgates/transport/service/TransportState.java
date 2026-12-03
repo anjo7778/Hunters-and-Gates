@@ -170,14 +170,26 @@ public final class TransportState {
     }
 
     /** Public passenger routes cannot borrow a private vehicle reservation,
-     * a rescue subsidy, or another customer's exclusive charter. */
+     * a rescue subsidy, or another customer's exclusive charter. Generated MTR
+     * services retain PROVISIONED: native network and endpoint readiness is
+     * checked by their callers, independently of unexplored corridor terrain.
+     * Unfinished road services still require READY. */
     public static boolean publicPassengerRoute(Route r){
-        return r!=null&&r.status()==ServiceStatus.READY
+        return r!=null&&(r.status()==ServiceStatus.READY||provisionedNativePassengerRoute(r))
                 &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
                         Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
                 &&!r.id().startsWith("rescue/")&&!r.id().startsWith("charter/")
                 &&!r.id().startsWith("owned/")&&!r.id().startsWith("ownedwalk/")
                 &&!MedicalPickup.privateRoute(r.id());
+    }
+    private static boolean provisionedNativePassengerRoute(Route r){
+        if(r.status()!=ServiceStatus.PROVISIONED
+                ||!Set.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                        Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
+                ||r.roadEdges().size()!=1)return false;
+        String link=r.roadEdges().getFirst();
+        return link.startsWith("mtr/")&&link.length()>4
+                &&(r.id().equals(link+"/0")||r.id().equals(link+"/1"));
     }
     /** Earliest-arrival planning on registered services. Ties are stable by ID; transfers are explicit legs. */
     public List<Route> itinerary(String origin, String destination, long now, long budget, Set<Mode> allowed) {

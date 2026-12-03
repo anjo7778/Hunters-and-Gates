@@ -774,6 +774,7 @@ public final class RenderedClientSmoke {
         serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
+            serverAwait("real native scheduler owns the reported breach",NativeSocietyMonsterClientProbe::awaitSchedulerResponse);
             openSocietyPlan("monster response"); societyPage(SocietyView.Page.ASSOCIATION);
             action("show actual native monster response card",() -> scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
             waitTicks("render public monster response card",3);
@@ -865,7 +866,7 @@ public final class RenderedClientSmoke {
             waitFor("owner request receives actual native status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("QUEUED","DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
-            serverAction("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
+            serverAwait("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
             waitFor("live client can refresh native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&!operations.pending());
             action("refresh current native responder positions",()->clickWidget("Refresh"));

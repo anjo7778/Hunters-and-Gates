@@ -2,7 +2,10 @@
 
 Head: `feature/sans-authority-god`
 
-Base: `integration/sans-playable-completion`
+Base: `main`
+
+Published review: [draft PR #196](https://github.com/anjo7778/Hunters-and-Gates/pull/196).
+Its description and required checks identify the current source and CI results.
 
 ## Why
 
@@ -24,6 +27,8 @@ lineage, item custody, separate trials and a post-Authority God quest.
 - Claimed Authority unlocks Dominion, Final Judgment and Corridor. Earned God
   qualification plus claimed Ascension unlocks Armageddon and the second Corridor
   pair. Final Judgment retains one captured victim and one finite damage budget.
+  Armageddon observes eligible hostiles and applies its finite exposure budget
+  separately to each victim.
 - Server menu readouts and the client Judgment/profile controls use the actual
   earned requirements. All four trials also expose reward-free practice entry.
 - The existing world owner stores fragment custody, consumption and distinct
@@ -32,25 +37,43 @@ lineage, item custody, separate trials and a post-Authority God quest.
   continuous trial. Corrupt journals are retained and quarantined.
 
 Native rank, level, job, legacy `sans_authority`, learned ownership and ordinary
-resource rules remain owned by their existing systems. This does not publish a
-release, change the installed pack pin or include the separate Motion Lab work.
-The Wukong/Osteoforge changes remain on the integration branch; this PR is stacked
-on its published `ba834946d` commit.
+resource rules remain owned by their existing systems. The follow-up integrates
+the accepted native Sans/Wukong/Osteoforge work from `main`. The separately
+released base Sans pack does not include this earned Authority/God follow-up.
+Publishing or activating this follow-up and the separate Motion Lab cinematic
+port remain outside this draft PR's completed work.
 
 ## Validation
 
-- 579 Java unit tests passed with zero failures, errors or skips.
-- 22 focused native tests passed with the full mod pack loaded, including paid
-  execution of all four roots, cleanup, resource checks and actual Hall mechanics.
-- Production, native test and client test sources compile; development JAR builds.
-- 13 asset provenance tests pass; 79 records and notices match the actual JAR;
-  canonical source generation has no stale outputs.
-- The exact scope, native XML and reproduction selector are in
-  [the validation record](verification/sans-authority-god/README.md).
+Validation is source-bound; historical pass counts do not certify a later edit.
+The [original record](verification/sans-authority-god/README.md),
+[continued native acceptance](verification/sans-authority-god/continued-validation.md)
+[completed second hosted round](verification/sans-authority-god/continued-hosted-second-round.md)
+and [completed third hosted round](verification/sans-authority-god/continued-hosted-third-round.md)
+retain their own identities, complete results and observed failures.
+The [native inventory correction](verification/sans-authority-god/continued-native-inventory-fix.md)
+records the separately reproduced starter-item race and its passing 768-case
+unfiltered run, including native tablet preservation and exact hand restoration.
 
-The full unfiltered native suite did not complete locally; hosted full-pack
-acceptance remains required. There is no claim of a complete human progression
-playthrough, natural God quest completion, or rendered cinematic acceptance.
+The native God-quest case earns all ten goals from actual paid actions across
+three encounters, after disclosed prior Authority qualification. The separate
+Coordination case starts its measured room with empty proof after a disclosed
+two-room prefix on the same admitted attempt. Existing full-pack and optional-mod
+configurations exercise these cases alongside the wider native suite.
+
+The second hosted round established a full rendered client pass, all four paid
+Authority sources and their cleanup, and separately a verified packaged JAR.
+Its native-preparation and observer-arrival failures prompted further fixture
+corrections. The third round passed both complete hosted workflows, including
+the physical camera and all four paid Authority roots. Its independent local
+starter-item race led to the separately verified inventory correction above.
+Current exact-source gates are tracked in the published PR, separately from
+those historical passes.
+
+These fixtures do not establish a complete natural human progression through
+Authority and Ascension, an actual server-process restart of the earned journal,
+crowded-combat balance or acceptance of a new cinematic timeline. Rendered-client
+prerequisites include disclosed synthetic earlier mastery, room and God evidence.
 
 ## Review
 

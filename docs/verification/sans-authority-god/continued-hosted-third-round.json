@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "record_type": "historical_third_completed_hosted_round",
+  "record_complete": true,
+  "date": "2026-12-03",
+  "overall": "recorded hosted gates passed; separate local same-source regression retained",
+  "sources": {
+    "push_head": "0ee42f6f937070a0a2e30a615c4abd38458454f5",
+    "push_tree": "5895501d7f03ee18fd087e54f067ec0ea851c301",
+    "pr_merge": "838ff9ebb7a8ec26bc411ffc4947bb4a0e2f71df",
+    "pr_merge_tree": "92455d8cbd5f1fa8194fdd081092ce2d8352438a",
+    "pr_base": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "push_and_pr_trees_identical": false,
+    "pr_base_scope": "PR198 activated the previously verified base pack; PR199 updated release documentation. The Authority follow-up remains unactivated."
+  },
+  "runs": {
+    "push": 47220765505,
+    "pr": 47220780280,
+    "compatibility_pr": 47220780174
+  },
+  "counts_are_per_corresponding_suite_not_summed": true,
+  "passed_on_push_and_pr": {
+    "java_units": 585,
+    "full_pack_native": 734,
+    "without_optional_society_native": 490,
+    "city_enabled_native": 768,
+    "failures_errors_skips": 0,
+    "god_quest_coordination_and_entity_departure_each_once_in_native_suites": true,
+    "packaging": "passed",
+    "city_rendered": {"checks": 58, "pngs": 5, "actual_save_rejoin": true},
+    "city_order_seeds": [3, 23],
+    "original_staff": "passed_required_native_and_rendered_validators"
+  },
+  "packages": {
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "size": 16940567,
+    "sha256": "37ca5cb5bc9b8b0ec760ccb3af7837dbe26b301168d1ef3a44b5b8dc57b78b66",
+    "both_source_receipts_and_checksum_files_verified": true,
+    "byte_identical_to_fully_inspected_65f8c303_jar": true,
+    "production_and_bundled_provider_inspection_basis": "Exact byte identity to the previously fully inspected JAR",
+    "verified_assets": 79,
+    "authority_release_or_activation_claimed": false
+  },
+  "full_rendered_client": {
+    "push": {
+      "source_commit": "0ee42f6f937070a0a2e30a615c4abd38458454f5",
+      "strict_whole_client": "passed",
+      "strict_authority": "passed",
+      "physical_arrival_checks": "passed",
+      "checks": 5524,
+      "screenshots": 636,
+      "abilities": 322,
+      "authority_phase_pngs": 6,
+      "images_independently_inspected": 7,
+      "observer_arrival": {
+        "phase": "final_supported_viewpoint",
+        "position": [1008.5, 86.0, -14.0],
+        "distance_squared": 0.0,
+        "normal_gravity": true,
+        "on_ground": true,
+        "owner_target_and_support_observed": true
+      },
+      "paid_receipts": {
+        "sans_absolute_dominion": {"opening_paid": 4125.0, "upkeep_paid": 0.0, "cleanup_verified": true},
+        "sans_final_judgment": {"opening_paid": 4125.0, "upkeep_paid": 0.0, "cleanup_verified": true},
+        "sans_infinite_corridor": {"opening_paid": 1375.0, "upkeep_paid": 138.0, "cleanup_verified": true},
+        "sans_gaster_armageddon": {"opening_paid": 4125.0, "upkeep_paid": 3300.0, "cleanup_verified": true}
+      },
+      "all_receipts_native_survival_paid_once_and_cooldown_retained": true,
+      "all_sources_owner_and_owner_profile_removed": true,
+      "terrain_and_observer_native_state_preserved": true,
+      "native_claim_capacity_unchanged": true,
+      "native_claim_counts_before_claim_after_cleanup": [0, 1, 0],
+      "final_judgment": {
+        "damage_budget_scope": "captured_victim",
+        "eligible_unselected_hostile_shared_intersections": 48,
+        "captured_target_unchanged": true,
+        "bystander_damage": 0.0
+      },
+      "armageddon": {
+        "source_age_at_completion": 261,
+        "elapsed_wall_ms": 13137,
+        "damage_budget_scope": "per_victim",
+        "upkeep_bills": 12,
+        "observed_native_ray_segments": 1440,
+        "off_ray_hostile_intersections": 0,
+        "off_ray_hostile_damage": 0.0
+      }
+    },
+    "pr": {
+      "source_commit": "838ff9ebb7a8ec26bc411ffc4947bb4a0e2f71df",
+      "job_id": 144662130796,
+      "status": "success",
+      "hosted_strict_whole_client": "passed",
+      "hosted_strict_authority": "passed_as_required_by_whole_client",
+      "checks": 5524,
+      "screenshots": 636,
+      "abilities": 322,
+      "acceptance_claimed": true,
+      "source_binding": "Actual checkout and reusable workflow log both identify the PR merge",
+      "verification_basis": "Current-source strict hosted validators and artifact API metadata; full ZIP download/independent receipt and image inspection not repeated"
+    }
+  },
+  "other_gates": {
+    "city_staff_compatibility_jobs_succeeded": 11,
+    "jobs_failed": 0,
+    "both_city_native_xml_source_binding_and_artifact_digests_independently_checked": true,
+    "city_visual_and_staff_basis": "Required current CI validators; no redundant full image/staff artifact audit",
+    "disabled_city_controls": "diagnostic_only",
+    "compatibility_pr": "passed_required_CI_stages; checkout commit not independently verified"
+  },
+  "artifacts": {
+    "push_native": {"id": 15782653010, "sha256": "18e3527ec27406f486695c9bcb80a8757fdf57b85d32b2d2384e9252b6aa6c5e"},
+    "pr_native": {"id": 15783565362, "sha256": "d6e7cee4616ed97384c691cc5232d068de6c0bf553bada567ce5787dcd654a37"},
+    "push_addon": {"id": 15782558102, "sha256": "7538907db487c1780b985bc265718930df25dfc5fa54ef9fcf9a389493ff61f9"},
+    "pr_addon": {"id": 15783830171, "sha256": "398b57e0d6b88ad2994f080a0bd02f339a6077d25ffa6e366a0e0bdf81698ac4"},
+    "push_client": {"id": 15782508417, "size": 111763505, "sha256": "7792ab239f638042f834b9f956984a87e022f46293d0230b69d85a70a5817cfe", "digest_basis": "independently recomputed"},
+    "pr_client": {"id": 15783626747, "size": 111624550, "sha256": "ac9a4c088a4da6b1182123e6db252d472cc12941b8733466d0bcf60ffd7c74e5", "digest_basis": "GitHub artifact API; ZIP not independently downloaded"},
+    "push_city": {"id": 15782018243, "sha256": "0c57846653908b226617f25aac0f95b5b9ed83e33efabf751563aa2fcbc0648e"},
+    "pr_city": {"id": 15782522294, "sha256": "b820cc67e4542c7a149a7ee4a4cc82a336ecbbece725b25fe7241e4d0d316358"}
+  },
+  "independent_local_failure": {
+    "source_commit": "0ee42f6f937070a0a2e30a615c4abd38458454f5",
+    "suite": "fresh unfiltered full city native",
+    "executed": 768,
+    "passed": 767,
+    "failures": 1,
+    "case": "godQuestRequiresThreeRealPaidEncountersAndPersistsTheirNativeEvidence",
+    "retirement_age": 20,
+    "finding": "Native periodic tablet delivery changed the initially empty selected hand; unchanged production original-hand checks retired the paid source before its 22-tick handoff."
+  },
+  "separate_inventory_correction": {
+    "record": "continued-native-inventory-fix.md",
+    "local_tested_commit": "c9dfe1af1f6bc203a719e4bb0f875172a5271771",
+    "equivalent_source_commit": "9d08c9a2774342c1be1f57bb6d973a36c50046e1",
+    "exact_shared_tree": "d6ff029eff451018038825379d9538640a322aa9",
+    "fresh_unfiltered_city_native_passed": 768,
+    "failures_errors_skips": 0,
+    "native_tablet_preserved_and_production_original_hand_restoration_observed": true,
+    "covered_by_this_hosted_round": false
+  },
+  "limits": [
+    "Hosted passes retain the independent same-source local tablet failure; later fixes need their own source-bound evidence.",
+    "Prior mastery/room witnesses and rendered God observations are disclosed fixtures; complete natural human progression and a Sans server restart remain untested.",
+    "Actual production phases and paid gameplay do not establish human visual/cinematic acceptance; overlapping targets obscure much of the fixed-view Final Judgment bone.",
+    "Disabled-city controls are diagnostic. City scope excludes driveability, full connectivity and every scheduler order; staff excludes Sans provider admission, and compatibility excludes client gameplay."
+  ]
+}

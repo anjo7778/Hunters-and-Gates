@@ -4,6 +4,12 @@ This page preserves the earlier validation record and its original counts.
 The [December 3 continuation](continued-validation.md) records the integrated
 tree, the later full Python regression, and two additional native acceptance
 cases. Its results do not retroactively change the historical run below.
+The later [native inventory correction](continued-native-inventory-fix.md)
+records a separate full-suite regression and the verified fixture repair.
+The [third hosted round](continued-hosted-third-round.md) preserves both complete
+passing workflows on the preceding source without erasing that local failure.
+Current source and required CI gates are tracked in
+[draft PR #196](https://github.com/anjo7778/Hunters-and-Gates/pull/196).
 
 Gameplay source: `6198a7584069e0c2f9603b5dad0117db08b4f550`, based on the
 separate integration branch at `ba834946de63adba2d929dbf4ba7d1e4f60ea379`.

@@ -108,11 +108,26 @@ stores no shadow native job, duplicate family owner, second inventory or currenc
 The focused component suite exercises explicit start, no retroactive credit,
 hostile pressure, one credit per encounter, minimum cadence, replay rejection,
 all six branches/forms/defense, bounded canonical persistence and one-time claim.
-The GameTest helper supplies disclosed synthetic server observations to exercise
-the real journal and eligibility path; it is not proof of a natural-world player
-completing the quest. Its observations use the actual current server clock and
-the real start/observe/claim APIs; it contains no production qualification flag.
-Native integration, actual save/rejoin and a full physical combat journey require
-their own exact-source acceptance evidence. This document describes the authored
-rules and verification scope; test pass results belong to the build and GameTest
-logs for the exact source under test.
+The qualification helper supplies disclosed synthetic server observations to
+exercise the real journal and eligibility path. Its observations use the actual
+current server clock and real start/observe/claim APIs; it contains no production
+qualification flag. This helper also prepares the rendered owner's prerequisites.
+
+A separate native God-quest case starts with an empty quest journal after
+disclosed prior Authority qualification. It earns the six branches across three
+encounters, all three forms and native defense through actual paid casts, native
+weapon colliders, a real guard and actual hostile wounds healed. Native mana
+potions supply finite replenishment; no ability cooldown is cleared. Its initial
+neutral hand equipment leaves ordinary native item deliveries free to enter
+other inventory slots, and production cleanup must restore that original hand.
+The [continued validation record](verification/sans-authority-god/continued-validation.md)
+describes the distinction between these two fixtures. The separately
+[verified native inventory correction](verification/sans-authority-god/continued-native-inventory-fix.md)
+records why the neutral starting hand is necessary and its full-suite result.
+
+Controlled opponents and prior qualification do not establish a complete natural
+human progression through the higher trials. Native SavedData serialization is
+not an actual server-process restart. This document describes the authored rules
+and fixture scope; pass results belong to the build and GameTest logs for the
+exact source under test, as tracked in
+[draft PR #196](https://github.com/anjo7778/Hunters-and-Gates/pull/196).

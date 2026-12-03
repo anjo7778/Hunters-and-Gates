@@ -1,4 +1,4 @@
-# Phase 4 activation draft: 0.6.0-alpha.1
+# Combined Phase 2 / 3.17 / 4 activation draft: 0.6.0-alpha.1
 
 These files prepare the managed pack definition for review. They are inactive:
 the root `manifest.json` and `pack.lock.json` still select `0.5.0-alpha.5`.
@@ -13,8 +13,8 @@ The final Windows upgrade/rollback baseline is the published `0.5.0-alpha.5`.
 
 | File | Purpose |
 | --- | --- |
-| `manifest.candidate.json` | Pack version `0.6.0-alpha.1`, the existing seven CurseForge entries, and the exact Lost Cities and MTR entries from the dependency lock |
-| `pack.lock.template.json` | Schema 3 definition with nine CurseForge artifacts, two reviewed external runtimes, the intended addon release identity, and the existing override hashes |
+| `manifest.candidate.json` | Pack version `0.6.0-alpha.1`, the existing seven CurseForge entries and five additional reviewed city, transport and combat/traversal entries |
+| `pack.lock.template.json` | Schema 3 definition with twelve CurseForge artifacts, two reviewed external runtimes, the intended addon release identity, and the existing override hashes |
 | `activation.json` | Provenance, actual local runtime hash checks, published Studio evidence, pending fields, and remaining acceptance gates |
 
 The addon's `size` and `sha256` are deliberately `null`. The production validator
@@ -32,7 +32,7 @@ temporary development JAR, or earlier version can stand in for the final release
 
 The manifest contains only real CurseForge project/file pairs. Automobility and
 Simple Planes belong to `external_runtime`; the addon belongs to `first_party`.
-The resulting managed installation has twelve mod artifacts. Existing baseline
+The resulting draft managed installation has fifteen mod artifacts (twelve CurseForge, two external, one first-party). Existing baseline
 dependencies and configuration override bytes remain the same.
 
 All four locally pinned runtime archives were checked against their exact size
@@ -41,6 +41,29 @@ and running the reviewed transformation reproduced the installed archive exactly
 The candidate runtime/override structure and the development dependency merge
 passed using a temporary validation copy with no first-party entry. That check
 does not validate a future addon artifact or replace Minecraft acceptance.
+
+## Phase 3.17 combined dependency reconciliation
+
+The previous Phase 4 template omitted the three reviewed Phase 2 development
+dependencies. This isolated reconciliation, based on `fd0de89697666164922662347d378b5e652fe390`,
+copies the exact project/file IDs, download URLs, sizes, digests, sides and
+source metadata from addon lock blob `44d19da1083de102479a92f90601d25aa70420df`:
+
+| Mod | CurseForge project / file |
+| --- | --- |
+| Weapons of Miracles | 918614 / 8829395 |
+| ParCool | 482378 / 7760593 |
+| Epic ParCool | 1259252 / 7490217 |
+
+Every existing active pack pin and previously reviewed external runtime entry
+is retained exactly. The earlier local/runtime validation above describes the
+predecessor, not this expanded candidate. The new independent template test
+requires the exact union of the development and active runtime dependencies,
+real matching manifest pairs and configuration hashes, and rejection of an
+unpublished null-sized/null-hash first-party release. No actual downloads or
+installed-pack changes are made. Reconcile any newer accepted main or Phase 2
+activation before final promotion; the intended 0.6.0-alpha.1 version is still
+provisional until the release source is reviewed.
 
 ## Studio prerequisite completed
 

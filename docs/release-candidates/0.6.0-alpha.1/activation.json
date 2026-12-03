@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "inactive_draft_awaiting_exact_addon_release_and_final_acceptance",
+  "status": "inactive_combined_phase2_phase317_phase4_draft_awaiting_exact_release_and_final_acceptance",
   "version": "0.6.0-alpha.1",
   "definition_base_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
   "live_definition_unchanged": {
@@ -12,10 +12,10 @@
     "first_party[0].sha256"
   ],
   "planned_artifacts": {
-    "curseforge": 9,
+    "curseforge": 12,
     "external_runtime": 2,
     "first_party": 1,
-    "total": 12
+    "total": 15
   },
   "provenance": {
     "dependency_lock_sha256": "66ea0d707ac34550aa61af7342d27414627611a4a4d1d895db77d77b721861af",
@@ -61,9 +61,9 @@
     }
   ],
   "validation": {
-    "runtime_and_override_definition": "passed with first_party empty in a temporary validation copy",
-    "full_pending_template": "correctly rejected: Missing mod hash / size.",
-    "native_dependency_merge": "passed with exact same pinned runtime groups",
+    "runtime_and_override_definition": "predecessor template passed with first_party empty; updated combined template requires fresh validation",
+    "full_pending_template": "still intentionally has null release hash and size; must be rejected",
+    "native_dependency_merge": "predecessor template passed; current exact source pin metadata reconciled, new Python test pending",
     "downloads_performed": false,
     "profile_modified": false,
     "addon_release_verified": false,
@@ -113,6 +113,7 @@
     "pack.lock.json"
   ],
   "remaining_gates": [
+    "Reconcile final accepted main/Phase 2 activation before publishing; verify the exact combined template including Weapons of Miracles, ParCool and Epic ParCool; retain all newly accepted runtime dependencies.",
     "Reviewed final source with complete unit and native suites, including optional-runtime absence",
     "Actual rendered ordinary/city/modern journeys, coastal ferry and independent generation evidence on final source",
     "Published exact 0.6.0-alpha.1 addon JAR with matching release tag, size, SHA-256, sole mod identity/version and workflow receipt",
@@ -126,5 +127,53 @@
     "source_addon_version": "0.5.0-alpha.5",
     "combined_candidate_version": "0.6.0-alpha.1",
     "reason": "Preserve the published and activated Phase 5 alpha.5 release, including its interface and monster-society changes, while completing Phase 4. The final combined source must pass their current acceptance gates too."
+  },
+  "reconciled_dependency_candidate": {
+    "source_commit": "fd0de89697666164922662347d378b5e652fe390",
+    "dependency_lock_git_blob": "44d19da1083de102479a92f90601d25aa70420df",
+    "added_reviewed_project_ids": [
+      918614,
+      482378,
+      1259252
+    ],
+    "added_pins": [
+      {
+        "name": "Weapons of Miracles",
+        "projectID": 918614,
+        "fileID": 8829395,
+        "filename": "WeaponsOfMiracles-2.0.178.jar",
+        "url": "https://edge.forgecdn.net/files/8829/395/WeaponsOfMiracles-2.0.178.jar",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+        "size": 20941584,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/weapons-of-miracles-epicfight/files/8829395"
+      },
+      {
+        "name": "ParCool",
+        "projectID": 482378,
+        "fileID": 7760593,
+        "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "url": "https://edge.forgecdn.net/files/7760/593/ParCool-1.21.1-3.4.3.3-NF.jar",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+        "size": 1146864,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/parcool/files/7760593"
+      },
+      {
+        "name": "Epic ParCool",
+        "projectID": 1259252,
+        "fileID": 7490217,
+        "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "url": "https://edge.forgecdn.net/files/7490/217/epic%20x%20parcool-neoforge-21.0.0-1.21.1.jar",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+        "size": 387088,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/official-epic-fight-x-parcool/files/7490217"
+      }
+    ],
+    "scope": "Exact reviewed source pin metadata copied; previous Phase 4 verification records remain predecessor evidence. No artifact downloads, installed pack changes, new release verification, or production activation in this checkpoint.",
+    "active_manifest_git_blob": "580fb9ccdb32375d15c092253c166626fe3ca8cb",
+    "active_pack_lock_git_blob": "f5f17f4d0557f68f2b605706b5edf74d4cdac120",
+    "validation_status": "structural_review_only_pending_python_and_installed_pack_checks"
   }
 }

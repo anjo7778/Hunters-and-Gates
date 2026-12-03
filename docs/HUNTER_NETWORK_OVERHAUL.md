@@ -1228,3 +1228,51 @@ checks same-frame draw observations and native resource values, and
 restores the original HUD preferences. Strict framebuffer checks and
 negative evidence cases are authored. Exact integrated build, native
 rendered execution, visual inspection and release remain required.
+
+
+## Final candidate native failure correction
+
+The #157 and original #160 native jobs failed two required tests out of 451.
+Original #157 artifact 15686936389 (archive SHA-256
+3be54cc44d8075d306492a4eda688b43fffc386dc85da5da29dbc814e01938e9)
+identifies academy initial enrollment eligibility and guild administration
+aggregate assertions. The reports did not include the failing individual
+preconditions or measured totals, so the exact root causes are not proven.
+Isolate only the academy test's country cache with the same two-country
+fixture seam already used by native guild/life tests, restore it in finally,
+and explicitly verify actual student registration/residence and instructor
+availability. Establish distinct native salary and recruitment target fixture
+values after native setup and independently verify exact roster, team,
+salary, office and privacy values. Preserve the actual three-course native
+clear/exam/save-load, ownership/grade and no-extra-reward assertions.
+
+Original #160 rendered artifact 15687221749 (archive SHA-256
+1bda0fa03e92cd5d3c6da2e120eb6ee376a2caf573ba98b1ae5605f605081ad2)
+records checkout a0d44a210c336ec40adf901ad3a465fe185bca77, client journey
+passed, 3,047 checks, 8,302 world frames and 355 hash-matched actual PNGs.
+The evidence verifier correctly rejected equipped menu captures because the
+final generic Hub metadata branch overwrote their screen identity. Move
+native EquippedAbilitiesScreen into the mutually exclusive classification;
+no evidence requirement is waived and no prior JSON is changed.
+Visual inspection of the actual frames and predecessor #137 shows existing
+contributed ability slots rendered as empty templates because PowerAbilities
+registers a null icon. The exact native 1.3.3 getSkillTexture fallback uses
+icon_template.png. Substitute only this texture at the native page's exact
+slot draw positions, only for an actual registered Hunter & Gates ability
+without its own icon. Compact mnemonic and registered color are rendered in
+that slot, before existing cooldown/selection overlays. Other native icons,
+empty slots, casting, and input remain unchanged. These are compact readable
+mnemonics, not a unique illustrated artwork set. Native equipped-menu skill
+name components are fitted to the original column, with original tooltips
+and controls retained. Both new HUD captures require actual badge identity
+in the correct native slot in that same frame.
+
+Independent local OpenJDK 21 compilation of revised exact layout blob
+569c0b6149bada18278c1513f44fa75241291f1f passed 3,915,845 assertions,
+covering all viewport widths 0..1920, heights in 27-pixel increments,
+both native pages, every slot position, off-position rejection, resource
+fill bounds, and valid/invalid skill mnemonics. Native testing of the
+new badge and fixture changes is required. The original failure artifacts
+are retained. Update the existing #160 PR rather than create a new lane;
+no release, version or pack pin changes. Do not claim native acceptance
+of this updated head from the older rendered result.

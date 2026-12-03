@@ -103,6 +103,29 @@ public final class CommerceService {
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
     }
 
+    /** Move one actual proven dungeon drop to the existing exact guild item escrow.
+     * A stable source UUID prevents a saved or repeated observation creating another lot. */
+    public static boolean collectDungeonMaterial(HunterEntity collector,net.minecraft.world.entity.item.ItemEntity drop){
+        UUID guild=com.huntersandgates.immersion.NativeDungeonMaterialWork.collectionOwner(collector,drop);
+        if(guild==null)return false;
+        var server=((ServerLevel)collector.level()).getServer();thread(server);
+        var data=SocietyServices.nativeData(server);var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var state=services.commerce();
+        if(state.lots.size()>=CommerceState.MAX_LOTS
+                ||state.lots.values().stream().filter(l->l.owner.equals(Owner.guild(guild))
+                &&l.status!=LotStatus.CLAIMED).count()>=16)return false;
+        UUID id=UUID.nameUUIDFromBytes(("dungeon-material:"+drop.getUUID()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        if(state.lots.containsKey(id))return false;
+        var stack=drop.getItem().copy();
+        var encoded=encode(stack,server);long cycle=data.getSimulationCycle();
+        if(encoded.isEmpty()||encoded.toString().length()>65_536||cycle<0)return false;
+        var profile=HunterPresenceManager.profileFor(data,collector);
+        if(profile==null||!services.life().recordProfessionalWork(profile.hunterId,cycle))return false;
+        state.lots.put(id,new Lot(id,Owner.guild(guild),encoded,name(stack),cycle));
+        drop.discard();state.changed();data.setDirty();return true;
+    }
+
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
     public static Result bid(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id, long amount) {
         thread(player.server); Lot lot = state.lots.get(id);

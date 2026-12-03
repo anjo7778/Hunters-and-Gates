@@ -135,6 +135,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final java.util.Map<String,java.util.Map<String,Long>> checkpointReads=new LinkedHashMap<>();
+        java.util.Map<String,Object> firstMeleeGuardFailure=java.util.Map.of();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
@@ -402,14 +403,72 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             return candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
                 .orElseThrow(()->new IllegalStateException("No clear bounded approach to original native altar "+altar.getUUID()+" at "+altar.position()+": "+status()));
         }
+        record MeleeApproach(Vec3 npc,Vec3 player){}
+        MeleeApproach npcMeleeApproach(){
+            var candidates=new ArrayList<MeleeApproach>();
+            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                    new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
+                    new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
+                Vec3 npc=boss.position().add(offset).add(0,height,0);
+                if(!lair.bounds().contains(BlockPos.containing(npc))||npc.distanceToSqr(boss.position())>=9
+                        ||!dungeon.noCollision(raidBody,raidBody.getBoundingBox().move(npc.subtract(raidBody.position()))))continue;
+                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(npc.add(0,raidBody.getEyeHeight(),0),boss.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,raidBody));
+                if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)continue;
+                for(var playerOffset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
+                        new Vec3(.71,0,.71),new Vec3(-.71,0,.71),new Vec3(.71,0,-.71),new Vec3(-.71,0,-.71))){
+                    var player=npc.add(playerOffset);
+                    if(lair.bounds().contains(BlockPos.containing(player))
+                            &&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position()))))
+                        candidates.add(new MeleeApproach(npc,player));
+                }
+            }
+            return candidates.stream().min(java.util.Comparator.comparingDouble(candidate->candidate.player().distanceToSqr(hunter.player.position())))
+                .orElseThrow(()->new IllegalStateException("No clear bounded original NPC melee approach to "+boss.position()+": "+status()));
+        }
+        boolean approachForNpcMelee(boolean expectProtected)throws Exception{
+            var god=(DungeonMobEntity)boss;
+            boolean protectedBefore=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
+            boolean openBefore=DivineAltars.isOpen(god);
+            Vec3 priorPlayer=hunter.player.position(),priorNpc=raidBody.position();
+            var approach=npcMeleeApproach();
+            if(!moveWithinOriginalParty(approach.player()))return false;
+            raidBody.teleportTo(approach.npc().x,approach.npc().y,approach.npc().z);raidBody.setDeltaMovement(Vec3.ZERO);
+            String positions="npc="+raidBody.position()+" player="+hunter.player.position()+" boss="+boss.position()+" "+status();
+            boolean inside=lair.bounds().contains(raidBody.blockPosition())&&lair.bounds().contains(hunter.player.blockPosition());
+            boolean visible=raidBody.hasLineOfSight(boss),withinReach=raidBody.distanceToSqr(boss)<9;
+            var actualParty=NativeAegisDiscovery.npcParty(raidBody,instance.id());
+            boolean admitted=admittedParty.equals(actualParty);
+            boolean protectedNow=GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody));
+            if(firstMeleeGuardFailure.isEmpty()&&(!inside||!visible||!withinReach||!admitted||protectedNow!=expectProtected)){
+                var facts=new LinkedHashMap<String,Object>();
+                facts.put("inside_original_room",inside);facts.put("actual_helper_line_of_sight",visible);
+                facts.put("actual_distance_squared",raidBody.distanceToSqr(boss));facts.put("actual_native_admission",admitted);
+                facts.put("expected_protected",expectProtected);facts.put("native_protected",protectedNow);
+                facts.put("altar_open",DivineAltars.isOpen(god));facts.put("prior_native_protected",protectedBefore);facts.put("prior_altar_open",openBefore);
+                facts.put("prior_player",priorPlayer.toString());facts.put("prior_npc",priorNpc.toString());facts.put("positions",positions);
+                facts.put("actual_party",String.valueOf(actualParty));facts.put("native_profile_status",finderProfile.status.name());
+                facts.put("native_operational_state",finderProfile.operationalState.name());facts.put("helper_no_ai",raidBody.isNoAi());
+                firstMeleeGuardFailure=java.util.Map.copyOf(facts);
+                LogUtils.getLogger().info("HG_NPC_FIRST_MELEE_GUARD_FAILURE {}",new GsonBuilder().create().toJson(firstMeleeGuardFailure));
+            }
+            helper.assertTrue(inside,
+                "Both real original party bodies remain inside the actual boss room: "+positions);
+            helper.assertTrue(visible,"The actual original NPC has unchanged native melee line of sight: "+positions);
+            helper.assertTrue(withinReach,"The actual original NPC remains within unchanged three-block melee reach: "+positions);
+            helper.assertTrue(admitted,
+                "Actual original native helper admission remains valid immediately before melee: "+positions);
+            return true;
+        }
         @Override void fight(long now)throws Exception{
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
             var god=(DungeonMobEntity)boss;
             if(!ordinaryMeleeRefused){
                 if(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)))return;
-                raidBody.teleportTo(boss.getX()+2.2,boss.getY(),boss.getZ());raidBody.setDeltaMovement(Vec3.ZERO);
-                helper.assertTrue(raidBody.hasLineOfSight(boss)&&raidBody.distanceToSqr(boss)<9,"The refused NPC attack has ordinary reach");
+                if(!approachForNpcMelee(true))return;
+                helper.assertTrue(GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
+                    "The actual native God protection is still closed at the original refused NPC attack");
                 raidBody.doHurtTarget(boss);npcRefusals++;
                 helper.assertTrue(boss.getHealth()==initialBossHealth&&nativeHits==0
                     &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),
@@ -428,12 +487,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 return;
             }
             if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;
-            var approach=attackPosition();if(!moveWithinOriginalParty(approach.add(0,0,1)))return;
-            raidBody.teleportTo(approach.x,approach.y,approach.z);raidBody.setDeltaMovement(Vec3.ZERO);
-            helper.assertTrue(lair.bounds().contains(raidBody.blockPosition())&&raidBody.hasLineOfSight(boss)
-                    &&raidBody.distanceToSqr(boss)<9&&admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody,instance.id()))
-                    &&!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
-                "Real NPC melee is permitted only by the untouched native altar window and original admitted helper body");
+            if(!approachForNpcMelee(false))return;
+            helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),
+                "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
         @Override boolean afterDrops(long now)throws Exception{
@@ -774,4 +830,3 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
     }
     private NativeSocietyNpcAegisAcquisitionGameTests(){}
 }
-

@@ -18,6 +18,10 @@ public final class DungeonMaterialEvents {
         if(ModList.get().isLoaded("hunter_society")&&!event.getEntity().level().isClientSide())
             NativeDungeonMaterialWork.observeDrops(event);
     }
+    @SubscribeEvent
+    public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){
+        if(ModList.get().isLoaded("hunter_society"))NativeDungeonMaterialWork.stopped(event.getServer());
+    }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void tick(EntityTickEvent.Post event){
         if(ModList.get().isLoaded("hunter_society")&&event.getEntity() instanceof HunterEntity hunter

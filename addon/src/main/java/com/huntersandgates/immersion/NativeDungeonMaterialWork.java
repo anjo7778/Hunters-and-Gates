@@ -1,6 +1,17 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.monster.MonsterTerrain;
+import com.huntersandgates.power.PowerCombat;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.AABB;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.gate.GateAccessService;
@@ -34,6 +45,17 @@ import net.solocraft.guild.GuildSavedData;
 public final class NativeDungeonMaterialWork {
     private static final String PROOF="huntersgates:dungeon_material_proof";
     private static final String EXACT="exact";
+    private record Walk(UUID item,UUID instance,Path path,long started){}
+    private static final Map<HunterEntity,Walk> WALKS=new WeakHashMap<>();
+    private static final class Budget {
+        long tick=Long.MIN_VALUE;int used;
+        boolean take(long now){
+            if(tick!=now){tick=now;used=0;}
+            if(used>=2)return false;
+            used++;return true;
+        }
+    }
+    private static final Map<MinecraftServer,Budget> BUDGETS=new WeakHashMap<>();
     public static final TagKey<Item> MATERIALS=TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"dungeon_materials"));
     private NativeDungeonMaterialWork(){}
@@ -91,9 +113,11 @@ public final class NativeDungeonMaterialWork {
                 &&now.getLong("claim")==proof.getLong("claim");
     }
     private static boolean inside(ServerLevel level,UUID instanceId,net.minecraft.world.entity.Entity body){
+        return inside(level,instanceId,body.blockPosition());
+    }
+    private static boolean inside(ServerLevel level,UUID instanceId,BlockPos pos){
         var instance=DungeonInstanceSavedData.get(level).getInstance(instanceId).orElse(null);
         if(instance==null)return false;
-        var pos=body.blockPosition();
         return instance.rooms().stream().anyMatch(room->{
             var bounds=room.bounds();var min=bounds.min();
             return pos.getX()>=min.getX()&&(long)pos.getX()< (long)min.getX()+bounds.sizeX()
@@ -158,10 +182,15 @@ public final class NativeDungeonMaterialWork {
     /** A real licensed local collector must already be present in the native cleared room.
      * Never teleport, recruit into combat, or cross a player/foreign guild's loot boundary. */
     public static UUID collectionOwner(HunterEntity collector,ItemEntity drop){
+        return workTarget(collector,drop,DungeonMaterialPolicy.PICKUP_RANGE);
+    }
+    private static UUID workTarget(HunterEntity collector,ItemEntity drop,int range){
         if(collector==null||drop==null||!(collector.level() instanceof ServerLevel level)
-                ||drop.level()!=level||!level.getServer().isSameThread()||collector.isRemoved()
+                ||drop.level()!=level||level.dimension().equals(Level.OVERWORLD)
+                ||!level.getServer().isSameThread()||collector.isRemoved()
                 ||!collector.isAlive()||collector.getTarget()!=null||collector.isOnFire()||collector.isPassenger()
-                ||drop.isRemoved()||collector.distanceToSqr(drop)>16||!collector.hasLineOfSight(drop)
+                ||collector.getLastDamageSource()!=null||collector.isInWater()
+                ||drop.isRemoved()||!DungeonMaterialPolicy.within(collector.distanceToSqr(drop),range)||!collector.hasLineOfSight(drop)
                 ||hasAssignedOwner(drop)||!material(drop.getItem())
                 ||!drop.getPersistentData().contains(PROOF))return null;
         var proof=drop.getPersistentData().getCompound(PROOF);
@@ -176,28 +205,107 @@ public final class NativeDungeonMaterialWork {
                 ||!instance.participants().contains(profile.hunterId)
                 ||!HunterPresenceManager.isSocietyCombatant(collector)||TournamentService.protectedEntity(collector)
                 ||CommerceService.securityReserved(profile.hunterId)
+                ||profile.hasActivePublicContractReservation(level.getServer().overworld().getGameTime())
                 ||!inside(level,instanceId,collector)||!inside(level,instanceId,drop)
                 ||level.getEntity(drop.getUUID())!=drop)return null;
         var person=services.life().person(profile.hunterId);
         if(person==null||person.career()!=LifeState.Career.MATERIAL_COLLECTOR
                 ||ProfessionDutyService.publicDuty(services,profile.hunterId)!=ProfessionDutyService.Duty.GATE_RESOURCES
                 ||!services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle()))return null;
+        var journey=services.cityLife().hunterJourney(profile.hunterId);
+        if(journey!=null&&!journey.terminal())return null;
         return guildId;
     }
 
-    /** One bounded check per loaded collector, without forcing dungeon chunks. */
+    private static void release(HunterEntity collector){
+        Walk walk=WALKS.remove(collector);
+        // Native AI may replace our path; never stop the replacement.
+        if(walk!=null&&collector.getNavigation().getPath()==walk.path())collector.getNavigation().stop();
+    }
+
+    private static boolean safeNode(ServerLevel level,HunterEntity collector,UUID instance,BlockPos pos){
+        if(!inside(level,instance,pos)||!inside(level,instance,pos.above())
+                ||pos.getY()<=level.getMinBuildHeight()||pos.getY()+2>=level.getMaxBuildHeight()
+                ||!level.getWorldBorder().isWithinBounds(pos)||!MonsterTerrain.loadedArea(level,pos,1)
+                ||TournamentService.protectedBlock(level,pos))return false;
+        var floor=level.getBlockState(pos.below());
+        if(!floor.isFaceSturdy(level,pos.below(),Direction.UP)
+                ||floor.is(Blocks.MAGMA_BLOCK)||floor.is(Blocks.CACTUS)||floor.is(Blocks.POWDER_SNOW)
+                ||floor.is(Blocks.CAMPFIRE)||floor.is(Blocks.SOUL_CAMPFIRE)
+                ||!level.getFluidState(pos).isEmpty()||!level.getFluidState(pos.above()).isEmpty())return false;
+        AABB box=collector.getBoundingBox().move(pos.getX()+.5-collector.getX(),
+                pos.getY()-collector.getY(),pos.getZ()+.5-collector.getZ());
+        return !TournamentService.protectedArea(level,box)
+                &&PowerCombat.isLoadedAndUnobstructed(level,collector,box);
+    }
+    private static boolean safePath(ServerLevel level,HunterEntity collector,UUID instance,Path path){
+        if(path==null||!path.canReach()||!DungeonMaterialPolicy.validPathSize(path.getNodeCount()))return false;
+        for(int i=Math.max(0,path.getNextNodeIndex());i<path.getNodeCount();i++)
+            if(!safeNode(level,collector,instance,path.getNodePos(i)))return false;
+        return true;
+    }
+
+    /** Only already-admitted physical collectors may walk to proven nearby drops.
+     * No entry, recruitment, chunk tickets, native travel override or credit for walking alone. */
     public static void tick(HunterEntity collector,ServerLevel level){
-        if(level.dimension().equals(Level.OVERWORLD)||!level.getServer().isSameThread())return;
+        if(!level.getServer().isSameThread())return;
+        if(level.dimension().equals(Level.OVERWORLD)||!collector.isAlive()||collector.isRemoved()){
+            release(collector);return;
+        }
         var data=SocietyServices.nativeData(level.getServer());var services=ProfessionDutyService.existingServices(data);
-        if(services==null)return;
+        if(services==null){release(collector);return;}
         var profile=HunterPresenceManager.profileFor(data,collector);
-        var person=profile==null?null:services.life().person(profile.hunterId);
+        var person=profile==null||profile.hunterId==null?null:services.life().person(profile.hunterId);
         if(person==null||person.career()!=LifeState.Career.MATERIAL_COLLECTOR
-                ||!services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle()))return;
-        var drops=level.getEntitiesOfClass(ItemEntity.class,collector.getBoundingBox().inflate(4),
+                ||!services.life().canRecordProfessionalWork(profile.hunterId,data.getSimulationCycle())){
+            release(collector);return;
+        }
+        long now=level.getGameTime();var navigation=collector.getNavigation();
+        Walk walk=WALKS.get(collector);
+        if(walk!=null){
+            if(navigation.getPath()!=walk.path()){WALKS.remove(collector);return;}
+            var entity=level.getEntity(walk.item());
+            if(!(entity instanceof ItemEntity item)||collector.isNoAi()
+                    ||workTarget(collector,item,DungeonMaterialPolicy.SEARCH_RANGE)==null
+                    ||!item.getPersistentData().getCompound(PROOF).getUUID("instance").equals(walk.instance())){
+                release(collector);return;
+            }
+            if(collectionOwner(collector,item)!=null){
+                release(collector);CommerceService.collectDungeonMaterial(collector,item);return;
+            }
+            if(navigation.isDone()||DungeonMaterialPolicy.expired(walk.started(),now)
+                    ||!safePath(level,collector,walk.instance(),walk.path()))release(collector);
+            return;
+        }
+        var drops=level.getEntitiesOfClass(ItemEntity.class,
+                collector.getBoundingBox().inflate(DungeonMaterialPolicy.SEARCH_RANGE),
                 item->item.getPersistentData().contains(PROOF));
-        for(var drop:drops.stream().sorted(Comparator.comparingDouble((ItemEntity item)->collector.distanceToSqr(item))
-                .thenComparing(ItemEntity::getUUID)).limit(8).toList())
+        var nearby=drops.stream().sorted(Comparator.comparingDouble((ItemEntity item)->collector.distanceToSqr(item))
+                .thenComparing(ItemEntity::getUUID)).limit(8).toList();
+        // Prioritize a real pickup before requesting any navigation.
+        for(var drop:nearby)if(collectionOwner(collector,drop)!=null){
             if(CommerceService.collectDungeonMaterial(collector,drop))return;
+        }
+        if(collector.isNoAi()||!collector.onGround()||!navigation.isDone()
+                ||collector.getTarget()!=null||collector.getLastDamageSource()!=null)return;
+        double follow=collector.getAttributeValue(Attributes.FOLLOW_RANGE);
+        if(!Double.isFinite(follow)||follow<=0||follow>48
+                ||!MonsterTerrain.loadedArea(level,collector.blockPosition(),(int)Math.ceil(follow)+16))return;
+        for(var drop:nearby){
+            if(workTarget(collector,drop,DungeonMaterialPolicy.SEARCH_RANGE)==null
+                    ||collectionOwner(collector,drop)!=null)continue;
+            UUID instance=drop.getPersistentData().getCompound(PROOF).getUUID("instance");
+            BlockPos goal=drop.blockPosition();
+            if(!safeNode(level,collector,instance,goal))continue;
+            if(!BUDGETS.computeIfAbsent(level.getServer(),ignored->new Budget()).take(now))return;
+            Path path=navigation.createPath(goal,0);
+            if(safePath(level,collector,instance,path)&&navigation.moveTo(path,.8)
+                    &&navigation.getPath()==path)WALKS.put(collector,new Walk(drop.getUUID(),instance,path,now));
+            return; // at most one path search per worker checkpoint
+        }
+    }
+    public static void stopped(MinecraftServer server){
+        WALKS.keySet().removeIf(body->body.getServer()==server);
+        BUDGETS.remove(server);
     }
 }

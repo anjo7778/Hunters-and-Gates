@@ -31,7 +31,7 @@ public final class NativeAbstractGuildRaid {
     public static boolean begin(ServerLevel level,Entity gate,HunterSocietySavedData data,boolean observed){
         var previous=SCOPE.get();
         if(previous!=null){previous.invalidateAll();return false;}
-        if(!validLevel(level,gate)||observed||!NativeTacticalReadiness.enabled(level.getServer(),data)
+        if(!validLevel(level,gate)||observed||NativeRaidContent.hasGeneratedBinding(gate)||!NativeTacticalReadiness.enabled(level.getServer(),data)
                 ||GateWorldRuntime.isLiveNpcRaid(gate)
                 ||com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime.isLiveIndependentRaid(gate))return false;
         var scope=new RaidAdmissionScope<Entity>();scope.offer(gate);SCOPE.set(scope);return true;
@@ -92,7 +92,9 @@ public final class NativeAbstractGuildRaid {
     /** Read only the forecast still owned by this exact unobserved native settlement. */
     public static ExpeditionProgress.State settlementForecast(ServerLevel level,Entity gate,GuildSavedData guilds,
             HunterSocietySavedData data,int rank,long now,boolean observed){
-        if(!validLevel(level,gate)||observed||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
+        if(!validLevel(level,gate)||observed)return null;
+        if(NativeRaidContent.hasGeneratedBinding(gate)){revoke(gate);return null;}
+        if(!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
         var current=capture(level,gate,guilds,data);
         if(current==null||rank!=current.rank()||now<current.due()
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
@@ -142,6 +144,7 @@ public final class NativeAbstractGuildRaid {
     private static Occupation capture(ServerLevel level,Entity gate,GuildSavedData guilds,HunterSocietySavedData data) {
         if(level==null||gate==null||gate.level()!=level||gate.isRemoved()||guilds==null
                 ||!NativeTacticalReadiness.enabled(level.getServer(),data)||!GateWorldRuntime.isLiveNpcRaid(gate))return null;
+        if(NativeRaidContent.hasGeneratedBinding(gate))return null;
         var tags=gate.getPersistentData();
         if(!tags.contains(STARTED,Tag.TAG_LONG)||!tags.contains(RANK,Tag.TAG_INT)||!tags.contains(DUE,Tag.TAG_LONG)
                 ||tags.contains(RED)&&!tags.contains(RED,Tag.TAG_BYTE))return null;

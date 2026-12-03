@@ -5,7 +5,6 @@ import java.nio.file.Path;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
-import net.minecraft.nbt.NbtUtils;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,7 +13,7 @@ class AtomicSocietySaveTest {
     @TempDir Path directory;
     private static CompoundTag snapshot(int value){
         var data=new CompoundTag();data.putInt("checkpoint",value);
-        var root=new CompoundTag();root.put("data",data);return NbtUtils.addCurrentDataVersion(root);
+        var root=new CompoundTag();root.put("data",data);root.putInt("DataVersion",1);return root;
     }
     @Test void completeNativeNbtIsAtomicallyReplacedWithoutSidecarLedger()throws Exception{
         var file=directory.resolve("society.dat");

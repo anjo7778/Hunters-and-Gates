@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -34,6 +35,55 @@ FLAGS = (
     "funded_npc_escrow_reloaded", "restored_npc_escrow_reloaded", "npc_ledger_reloaded_before_use",
     "conditional_native_return_recovery", "original_frame_held_until_recovery",
 )
+
+
+def verify_melee_geometry(row: dict) -> None:
+    require = shared.require
+    require(row.get("npc_melee_geometry_policy") == "recheck_native_geometry_within_original_combat_budget",
+            "Unavailable native melee geometry must use ordinary rechecks inside the original combat budget")
+    shared.integer(row, "native_combat_tick_limit", 10_000, 10_000)
+    shared.integer(row, "native_npc_attack_limit", 400, 400)
+    observations = shared.integer(row, "npc_melee_geometry_unavailable_observations", 0, 10_000)
+    recoveries = shared.integer(row, "npc_melee_geometry_recoveries", 0, observations)
+    first = row.get("first_unavailable_melee_geometry")
+    require(type(first) is dict, "Missing first unavailable native melee geometry observation")
+    if observations == 0:
+        require(first == {} and recoveries == 0, "Unobserved native geometry waits must not be invented")
+        shared.integer(row, "first_melee_geometry_recovery_elapsed_ticks", -1, -1)
+        return
+    first_tick = shared.integer(first, "elapsed_ticks", row["gate_unload_elapsed_ticks"], row["native_elapsed_ticks"])
+    shared.integer(first, "combat_elapsed_ticks", 0, min(9_999, first_tick))
+    require(first.get("npc_body") == row["npc_raid_body"] and first.get("boss") == row["boss"],
+            "Native geometry waits must retain the exact original helper and boss bodies")
+    require(first.get("boss_alive") is True and first.get("boss_no_ai") is False and first.get("npc_body_loaded") is True,
+            "Unavailable geometry must not replace or immobilize the original live encounter")
+    require(type(first.get("altar_open")) is bool and type(first.get("native_protected")) is bool,
+            "The actual native protection state must be disclosed separately from geometry")
+    for key in ("npc_position", "player_position", "boss_position", "boss_eye", "lair_min", "lair_max"):
+        value = first.get(key)
+        require(type(value) is list and len(value) == 3
+                and all(type(component) in (int, float) and math.isfinite(component) for component in value),
+                "Missing finite original native geometry: " + key)
+    require(all(type(component) is int for key in ("lair_min", "lair_max") for component in first[key])
+            and all(low <= high for low, high in zip(first["lair_min"], first["lair_max"])),
+            "Original native boss-room bounds must retain their observed block coordinates")
+    for key in ("npc_eye_height", "player_eye_height"):
+        shared.positive(first, key)
+    counts = first.get("candidates")
+    require(type(counts) is dict, "Missing bounded candidate rejection counts")
+    shared.integer(counts, "npc_positions", 24, 24)
+    shared.integer(counts, "candidate_pairs", 0, 0)
+    npc_counts = [shared.integer(counts, key, 0, 24) for key in
+                  ("npc_outside_room", "npc_outside_reach", "npc_collision", "npc_eye_ray_blocked", "npc_positions_clear")]
+    player_counts = [shared.integer(counts, key, 0, 192) for key in ("player_outside_room", "player_collision")]
+    require(sum(npc_counts) == 24 and sum(player_counts) == 8 * npc_counts[-1],
+            "An empty native search must account for the unchanged 24 by 8 candidate geometry")
+    if recoveries:
+        shared.integer(row, "first_melee_geometry_recovery_elapsed_ticks", first_tick + 1, row["native_elapsed_ticks"])
+    else:
+        # Native winning AI can finish an encounter during a wait. Passing the
+        # full original death/drop/custody route does not invent a search recovery.
+        shared.integer(row, "first_melee_geometry_recovery_elapsed_ticks", -1, -1)
 
 
 def verify_evidence(row: dict) -> dict:
@@ -105,6 +155,7 @@ def verify_evidence(row: dict) -> dict:
                   "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     values = [shared.exact_uuid(row.get(key), key) for key in identities]
     require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
+    verify_melee_geometry(row)
     require(row.get("discovery_finder") == row["npc_profile"]
             and row.get("final_owner") == row["native_player_participant"],
             "The original NPC discoverer and final funded owner lineage do not agree")

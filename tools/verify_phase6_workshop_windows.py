@@ -21,7 +21,7 @@ UNIT_REQUIRED = {
     "com.huntersandgates.society.AtomicSocietySaveProviderTest": (
         "failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()",
         "realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()",
-        "windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal()",
+        "nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry()",
         "failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()",
     ),
     "com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest": (

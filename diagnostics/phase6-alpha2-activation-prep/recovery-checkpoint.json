@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "INCOMPLETE_SNAPSHOT_ONLY_NO_ALPHA2_RELEASE_PIN",
+  "source_candidate": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "active_definition": "e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28",
+  "recovery": "Seven original prepared text files restored exactly from functions store; ten baseline/helper files refetched from exact immutable source and matched to previously recorded SHA-256 values after environment reset.",
+  "source_release_or_activation_dispatched": false,
+  "alpha2_pin_available": false,
+  "old_alpha7_first_party_pin_unchanged": true,
+  "intended_installed_archives": 16,
+  "files": {
+    "finalize_activation.py": {
+      "sha256": "d037ccb40b1e50eab907aba9e68f42584d46fd6c323604920d72a781807ccd36",
+      "characters": 8253
+    },
+    "README.md": {
+      "sha256": "d520fa4e1e373ec0644f9e0f8bcb6f628faec46a014f1b8c004b681286cdd71b",
+      "characters": 7218
+    },
+    "provenance.json": {
+      "sha256": "559545bd15e3f19a320aa0286253c9c1c69c9399cbc1839c2f7903526a79ba51",
+      "characters": 1833
+    },
+    "dependency-pins.json": {
+      "sha256": "af2dad983087ffad94da2b218541ad94c0afc9ed2907451602ac8946c238b14d",
+      "characters": 3037
+    },
+    "runtime-additions.INCOMPLETE.patch": {
+      "sha256": "052673946e8f533ed0aa9c19fbea1b0cd6d64ba35d5ea2285dd5d04df51fe69c",
+      "characters": 4467
+    },
+    "incomplete/manifest.incomplete.json": {
+      "sha256": "a51c7059d63df042188facce58db0019f1da4d0df0087e41808ccde4bf56e882",
+      "characters": 1500
+    },
+    "incomplete/pack.lock.incomplete.json": {
+      "sha256": "63dd0ac29b7ddfe453ab2cc931d3918a35c4e44642b59627b109040dc77aa010",
+      "characters": 9065
+    },
+    "base/manifest.json": {
+      "sha256": "f158e94039db5760f35e090a3fcb3c992be51aceeb2f7885162e1d5a41c34da6",
+      "characters": 1236
+    },
+    "base/pack.lock.json": {
+      "sha256": "ad97896ecf0ca80105663d1eef5209c4c4a3400122f60b53d061802fe65c68a9",
+      "characters": 5863
+    },
+    "base/overrides/config/fml.toml": {
+      "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7",
+      "characters": 1551
+    },
+    "base/overrides/config/neoforge-client.toml": {
+      "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0",
+      "characters": 578
+    },
+    "base/overrides/config/neoforge-common.toml": {
+      "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4",
+      "characters": 772
+    },
+    "base/overrides/config/neoforge-server.toml": {
+      "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f",
+      "characters": 1177
+    },
+    "base/overrides/config/slrdungeons-common.toml": {
+      "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1",
+      "characters": 7628
+    },
+    "base/overrides/config/hunter_society/skin_library.json": {
+      "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573",
+      "characters": 603
+    },
+    "vendor/packlib.py": {
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "characters": 36561
+    },
+    "vendor/patch_automobility.py": {
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
+      "characters": 2059
+    }
+  }
+}

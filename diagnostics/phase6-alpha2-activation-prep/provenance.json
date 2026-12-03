@@ -1,0 +1,47 @@
+{
+  "status": "INCOMPLETE_NOT_FOR_INSTALL_OR_COMMIT",
+  "active_pack": "0.5.0-alpha.7",
+  "intended_pack": "0.6.0-alpha.2",
+  "active_main_commit": "e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28",
+  "first_party_alpha7_retained": true,
+  "alpha2_release_pin_available": false,
+  "planned_installed_archive_count": 16,
+  "preserved_cf_records": 10,
+  "added_cf_pairs": [
+    [
+      269024,
+      9730707
+    ],
+    [
+      266707,
+      8371973
+    ],
+    [
+      309927,
+      6529130
+    ]
+  ],
+  "external_runtime_project_identities": [
+    658286,
+    388908
+  ],
+  "preserved_overrides": {
+    "overrides/config/fml.toml": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7",
+    "overrides/config/neoforge-client.toml": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0",
+    "overrides/config/neoforge-common.toml": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4",
+    "overrides/config/neoforge-server.toml": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f",
+    "overrides/config/slrdungeons-common.toml": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1",
+    "overrides/config/hunter_society/skin_library.json": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+  },
+  "baseline_files": {
+    "manifest.json": "f158e94039db5760f35e090a3fcb3c992be51aceeb2f7885162e1d5a41c34da6",
+    "pack.lock.json": "ad97896ecf0ca80105663d1eef5209c4c4a3400122f60b53d061802fe65c68a9"
+  },
+  "studio_delivery_commit": "597ce243ebad10f3e7d4a1bfc654cb1532f4e937",
+  "delivery_code_sha256": {
+    "packlib.py": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+    "patch_automobility.py": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+  },
+  "release_acceptance": false,
+  "activation_acceptance": false
+}

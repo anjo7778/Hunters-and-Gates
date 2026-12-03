@@ -1,0 +1,22 @@
+{
+  "_comment": "Optional curated Hunter skins. Put the PNG in a resource pack/mod and reference its full texture ResourceLocation. Wide/classic 64x64 skins only. Restart after editing.",
+  "example_do_not_copy_unless_texture_exists": [
+    {
+      "id": "my_pack:modern_female_01",
+      "texture": "my_pack:textures/entity/hunters/modern_female_01.png",
+      "presentation": "female",
+      "model": "wide",
+      "styles": [
+        "casual",
+        "street"
+      ],
+      "classes": [
+        "assassin",
+        "ranger"
+      ],
+      "minRank": 1,
+      "maxRank": 6
+    }
+  ],
+  "skins": []
+}

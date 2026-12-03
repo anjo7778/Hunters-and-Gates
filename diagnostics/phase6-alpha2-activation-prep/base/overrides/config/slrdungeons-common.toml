@@ -1,0 +1,186 @@
+#Dungeon Expansion content switches
+[dungeons]
+	#Master switch. When false our creatures stop spawning and our gates stop binding.
+	#The data pack files stay loaded, so SoloCraft's own content is untouched either way.
+	enableCustomDungeons = true
+	#Verbose logging: dungeon selection, generation, spawns, boss phases, star rolls,
+	#and shadow extraction attempts.
+	debugMode = false
+	#Once a hunter has taken the System - which happens when the Architect falls
+	#at the end of the Double Dungeon - opening SoloCraft's status panel opens
+	#this addon's violet one instead. Turn this off to keep their panel; the
+	#addon's own screen is still reachable, it simply stops taking their place.
+	#Client-side only, and it does nothing before the Architect is dead.
+	replaceTheirSystem = true
+	#Datapack gates render as loose purple panels because SoloCraft dresses them in
+	#gate_zero_purple, a texture drawn for a different model. Setting the synced
+	#texture field to its own portalgate2 restores the vortex; our four Red Gate
+	#dungeons get portalgatered instead. Turn this off to leave every gate exactly
+	#as SoloCraft spawns it.
+	fixDatapackGateTexture = true
+	#Our creatures ignore damage that has no attacker behind it - lava, fire,
+	#freezing, drowning, suffocation, falls. Rooms are built out of their theme,
+	#so without this a Flame Wyrm burns to death in its own forge and a player
+	#walks into a room that cleared itself. /kill and falling out of the world
+	#still work, and any hit from a player, shadow, summon or other mob lands
+	#normally.
+	creaturesIgnoreDungeonHazards = true
+
+#Global balance multipliers, applied on top of the calibrated tables
+[balance]
+	# Default: 1.0
+	# Range: 0.1 ~ 20.0
+	globalMobHealthMultiplier = 1.0
+	# Default: 1.0
+	# Range: 0.1 ~ 20.0
+	globalMobDamageMultiplier = 1.0
+	# Default: 1.0
+	# Range: 0.1 ~ 20.0
+	bossHealthMultiplier = 1.0
+	# Default: 1.0
+	# Range: 0.1 ~ 20.0
+	bossDamageMultiplier = 1.0
+	#A gate to one of this addon's dungeons that nobody clears in twenty
+	#minutes tears, and that dungeon's creatures spill into the world at its
+	#own level. SoloCraft already does this for its own portals and excludes
+	#datapack gates by name, so without this ours expire in silence.
+	#The vanilla-side `soloDungeonBreak` gamerule turns this off as well.
+	dungeonBreakEnabled = true
+	#Multiplies how many creatures escape: 4 at E rank rising to 16 at S.
+	#Lower it on a server that cannot afford the entity count.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	dungeonBreakScale = 1.0
+	#Jeju: a colony of ants takes an island on a clock - the
+	#`slrJejuEventMinutes` gamerule, three hours by default - and holds it:
+	#one island per world, its coordinates broadcast, ants replenishing for
+	#as long as the Ant King holds the mountain. The island is raised far out
+	#at sea, 3,000 to 7,000 blocks from 0,0, never on existing land. A broken
+	#Beru gate no longer raises it. `/slrdungeons jeju` tells any player where
+	#it is. The `slrJejuIsland` gamerule decides this wherever there is a
+	#world to read it from.
+	jejuEnabled = true
+	#Chance an ordinary dungeon creature spawns as a Champion: two Red Gate
+	#modifiers, half again its health, a quarter more damage, a gold name and
+	#a glow, and it drops twice. Bosses, mini-bosses and anything inside a Red
+	#Gate are never promoted. Set to 0 to turn Champions off entirely.
+	# Default: 0.06
+	# Range: 0.0 ~ 1.0
+	championChance = 0.06
+	#Soft scaling for multiplayer: 100/150/190/225/255 % for 1-5 players.
+	#Never a flat multiply by head count.
+	enablePartyScaling = true
+
+#Shadow extraction (Arise) integration
+[shadows]
+	#Let Shadow Monarchs extract our creatures. All of SoloCraft's own rules still
+	#apply: success chance, mana cost, the 75-level gap ceiling and the failure counter
+	#come from net.solocraft.util.AriseExtractionRules, never from this addon.
+	allowDungeonMobExtraction = true
+	#Allow extraction of our bosses. Individual creatures can still opt out in their
+	#definition - see the shadowArchetype field.
+	allowBossExtraction = true
+	#Mana the Legion page charges to call one raised creature back into
+	#the world. SoloCraft computes its own summon cost privately, so this
+	#cannot mirror it exactly - it comes out of the same MP pool, at a flat
+	#rate you can tune.
+	#Base cost, paid for a Normal-rank shadow.
+	# Default: 25
+	# Range: 0 ~ 100000
+	legionSummonManaCost = 25
+	#Extra cost per rank, as a fraction of the base. At the defaults a
+	#Normal costs 25 MP and a Grand Marshal 115 - rank rises with a shadow's
+	#level and starts higher for bosses, so one dial covers both.
+	# Default: 0.6
+	# Range: 0.0 ~ 20.0
+	legionSummonManaPerRank = 0.6
+	#Least health a risen creature may have. 0 means: use the base health of
+	#SoloCraft's own shadow of the same archetype - 30 for a soldier, 40 for a
+	#wolf, 60 for an orc. A creature tougher than that keeps its own health.
+	#Set a positive number to override with one flat floor for all of them.
+	# Default: 0.0
+	# Range: 0.0 ~ 10000.0
+	shadowHealthFloor = 0.0
+
+#Mana crystal drops. The rank currency is SoloCraft's own
+#mana_crystal_e .. mana_crystal_s, so these numbers are calibrated
+#against SoloCraft's DungeonMobLootDropProcedure: its ordinary mobs
+#roll for a single crystal at 20-60 %, and its bosses drop 1-3.
+[stars]
+	enableRankStars = true
+	#Crafting materials keyed to the creature family - fangs, chitin, marrow,
+	#horns, spores - plus Void Shards from S-rank kills and the Monarch's Sigil
+	#from bosses. Rolled separately from the crystals.
+	enableMaterialDrops = true
+	# Default: 0.55
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceE = 0.55
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceD = 0.5
+	# Default: 0.42
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceC = 0.42
+	# Default: 0.34
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceB = 0.34
+	# Default: 0.28
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceA = 0.28
+	# Default: 0.22
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceS = 0.22
+	# Default: 0.18
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceSS = 0.18
+	# Default: 0.15
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceNational = 0.15
+	# Default: 0.12
+	# Range: 0.0 ~ 1.0
+	normalMobDropChanceGod = 0.12
+	#Elites roll at this multiple of the ordinary chance, capped at 100 %.
+	# Default: 1.5
+	# Range: 1.0 ~ 20.0
+	eliteDropMultiplier = 1.5
+	#Chance a mini-boss drops a second crystal on top of its guaranteed one.
+	# Default: 0.4
+	# Range: 0.0 ~ 1.0
+	miniBossSecondCrystalChance = 0.4
+	#Bosses always drop crystals of their own rank.
+	bossGuaranteedStars = true
+	enableStarConversion = true
+	#Surcharge over the raw gold ratio when trading crystals upward.
+	#Crystals are worth 10 / 20 / 60 / 180 / 320 / 640 gold, so at the
+	#default 0.25 the ladder costs 3 / 4 / 4 / 3 / 3 and one S crystal is
+	#432 E crystals - far more gold than simply cashing them in. Conversion
+	#is a way to spend a surplus of a rank you have outgrown, never a
+	#shortcut past one.
+	# Default: 0.25
+	# Range: 0.0 ~ 10.0
+	starConversionTax = 0.25
+
+#Red Gate variants of our dungeons
+[redgates]
+	enableRedGateModifiers = true
+	# Default: 1
+	# Range: 0 ~ 8
+	minModifiers = 1
+	# Default: 3
+	# Range: 0 ~ 8
+	maxModifiers = 3
+	# Default: 1.75
+	# Range: 1.0 ~ 10.0
+	mobHealthMultiplier = 1.75
+	# Default: 1.4
+	# Range: 1.0 ~ 10.0
+	mobDamageMultiplier = 1.4
+	# Default: 1.9
+	# Range: 1.0 ~ 10.0
+	bossHealthMultiplier = 1.9
+	# Default: 1.35
+	# Range: 1.0 ~ 10.0
+	bossDamageMultiplier = 1.35
+	# Default: 1.5
+	# Range: 1.0 ~ 10.0
+	starMultiplier = 1.5

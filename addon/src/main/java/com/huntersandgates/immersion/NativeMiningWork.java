@@ -86,8 +86,8 @@ public final class NativeMiningWork {
         if(changed)data.setDirty();
     }
 
-    private static boolean autonomousGuild(MinecraftServer server,HunterSocietySavedData data,GuildData guild){
-        return guild!=null&&guild.ownerUUID!=null&&data.getProfile(guild.id)!=null
+    public static boolean autonomousGuild(MinecraftServer server,HunterSocietySavedData data,GuildData guild){
+        return server!=null&&data!=null&&guild!=null&&guild.ownerUUID!=null&&data.getProfile(guild.id)!=null
                 &&!GuildTreasuryManager.isPlayerOwned(guild.id,data)
                 &&data.getPlayerProfile(guild.ownerUUID)==null&&server.getPlayerList().getPlayer(guild.ownerUUID)==null;
     }
@@ -129,12 +129,16 @@ public final class NativeMiningWork {
 
     /** The native operation already owns these crystals. Debit exactly the measured native insertion.
      * No call to a player-only management method, no fake player and no extra extraction tick. */
-    public static int transferStored(MinecraftServer server,HunterSocietySavedData data,GuildData guild,GateMiningOperation op){
+    public static boolean validStoredOperation(MinecraftServer server,HunterSocietySavedData data,GuildData guild,GateMiningOperation op){
         if(server==null||!server.isSameThread()||data==null||op==null||op.gateId==null
                 ||!autonomousGuild(server,data,guild)||!guild.id.equals(op.guildId)
-                ||data.getGateMiningOperation(op.gateId)!=op)return 0;
+                ||data.getGateMiningOperation(op.gateId)!=op)return false;
         Entity gate=server.overworld().getEntity(op.gateId);
-        if(gate==null||gate.isRemoved()||!secure(server,gate)||!GateOperationsManager.isOwnedBy(gate,guild))return 0;
+        return gate!=null&&!gate.isRemoved()&&secure(server,gate)&&GateOperationsManager.isOwnedBy(gate,guild);
+    }
+
+    public static int transferStored(MinecraftServer server,HunterSocietySavedData data,GuildData guild,GateMiningOperation op){
+        if(!validStoredOperation(server,data,guild,op))return 0;
         var crystal=GuildStorageManager.crystalForRank(op.gateRank);
         if(crystal==null||crystal==Items.AIR)return 0;
         var stack=new ItemStack(crystal);

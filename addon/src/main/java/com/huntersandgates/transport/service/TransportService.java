@@ -79,6 +79,18 @@ public final class TransportService {
         return request(player.server, player.getUUID(), ActorKind.PLAYER, origin, destination, Purpose.FREIGHT, maximumFare, cargoId, null);
     }
 
+    /** Internal freight owner books an exact guild parcel against the existing native treasury. */
+    public static TripResult requestGuildFreight(MinecraftServer server, UUID guildId, String origin,
+                                                 String destination, UUID cargoId, long maximumFare) {
+        if(server==null||!server.isSameThread()||guildId==null||cargoId==null||maximumFare<0)
+            return fail("Invalid guild freight request.");
+        var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(guildId);
+        if(!com.huntersandgates.immersion.NativeMiningWork.autonomousGuild(server,SocietyServices.nativeData(server),guild))
+            return fail("Only an autonomous native guild can dispatch this shipment.");
+        return request(server,guildId,ActorKind.GUILD,origin,destination,Purpose.FREIGHT,maximumFare,
+                cargoId.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
+    }
+
     public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
         if(modes==null||modes.isEmpty())return fail("Choose at least one passenger transport mode.");
         Set<Mode> accepted=EnumSet.copyOf(modes);accepted.removeAll(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));

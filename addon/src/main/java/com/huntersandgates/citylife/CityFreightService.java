@@ -2,6 +2,14 @@ package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.immersion.MiningWorkPolicy;
+import com.huntersandgates.immersion.NativeMiningWork;
+import com.nexshey.huntersociety.data.GateMiningOperation;
+import com.nexshey.huntersociety.guild.GuildStorageManager;
+import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildSavedData;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.LivingEntity;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
@@ -38,10 +46,51 @@ public final class CityFreightService {
         parcel.trip=booked.tripId();state.parcels.put(id,parcel);held.shrink(held.getCount());state.changed();SocietyServices.changed(sender.server);
         return CityLifeService.ok("Parcel "+id+" dispatched. Its original item and components are held once until arrival.",id.toString());
     }
+    /** A loaded porter at a commissioned origin hands actual mined crystals to the existing freight owner.
+     * Source debit occurs once, only after the native guild account books the route. */
+    public static int dispatchGuildCrystals(MinecraftServer server,GuildData guild,GateMiningOperation op,
+                                           LivingEntity porter,String origin,String destination,long maximumFare){
+        if(server==null||!server.isSameThread()||porter==null||!porter.isAlive()||porter.isRemoved()
+                ||porter.level()!=server.overworld()||maximumFare<0)return 0;
+        var data=SocietyServices.nativeData(server);
+        if(!NativeMiningWork.validStoredOperation(server,data,guild,op))return 0;
+        var state=CityLifeService.state(server);
+        if(state==null||state.parcels.size()>=512||state.parcels.values().stream()
+                .anyMatch(p->p.guildOwned()&&p.sender.equals(guild.id)&&p.status!=ParcelStatus.CLAIMED))return 0;
+        var from=state.property(origin);var to=state.property(destination);
+        if(from==null||to==null||origin.equals(destination)||!to.kind.equals("RESOURCE_DEPOT")
+                ||from.country!=to.country||!InfrastructureServer.isReady(server.overworld(),origin)
+                ||!InfrastructureServer.isReady(server.overworld(),destination))return 0;
+        var facility=InfrastructureServer.facility(server.overworld(),origin).orElse(null);
+        var gate=server.overworld().getEntity(op.gateId);
+        if(facility==null||gate==null||gate.distanceToSqr(Vec3.atCenterOf(facility.entrance()))>24*24
+                ||porter.distanceToSqr(Vec3.atCenterOf(facility.entrance()))>24*24
+                ||porter.distanceToSqr(gate)>16*16||!porter.hasLineOfSight(gate))return 0;
+        var crystal=GuildStorageManager.crystalForRank(op.gateRank);
+        if(crystal==null||crystal==Items.AIR)return 0;
+        var stack=new ItemStack(crystal);
+        if(GuildStorageManager.crystalRank(stack)!=op.gateRank)return 0;
+        int offered=MiningWorkPolicy.offer(op.stored,stack.getMaxStackSize());if(offered==0)return 0;
+        stack.setCount(offered);
+        String exact=stack.save(server.overworld().registryAccess()).toString();
+        int bytes=exact.getBytes(StandardCharsets.UTF_8).length;
+        if(bytes>65_536||state.parcels.values().stream().mapToLong(p->p.item.getBytes(StandardCharsets.UTF_8).length).sum()+bytes>8*1024*1024)return 0;
+        var quote=TransportService.quote(server,origin,destination,maximumFare,java.util.EnumSet.of(TransportState.Mode.FREIGHT_ROAD));
+        if(!quote.available()||quote.legs().stream().anyMatch(route->route.status()!=TransportState.ServiceStatus.READY))return 0;
+        UUID id=UUID.randomUUID();var parcel=new Parcel(id,guild.id,guild.id,origin,destination,exact,CityLifeService.cycle(server));
+        parcel.guildCrystalRank=op.gateRank;
+        var booked=TransportService.requestGuildFreight(server,guild.id,origin,destination,id,maximumFare);
+        if(!booked.ok())return 0;
+        parcel.trip=booked.tripId();state.parcels.put(id,parcel);
+        op.stored-=offered;state.changed();data.setDirty();return offered;
+    }
+
     public static void advance(MinecraftServer server,CityLifeState state,long cycle,int budget){
         List<Parcel> parcels=new ArrayList<>(state.parcels.values());
         for(int work=0;work<Math.min(Math.clamp(budget,0,16),parcels.size());work++){
-            if(state.parcelCursor>=parcels.size())state.parcelCursor=0;update(server,state,parcels.get(state.parcelCursor++),cycle);
+            if(state.parcelCursor>=parcels.size())state.parcelCursor=0;
+            var parcel=parcels.get(state.parcelCursor++);update(server,state,parcel,cycle);
+            if(parcel.guildOwned())unloadGuildCrystals(server,state,parcel,cycle);
         }
         boolean removed=state.parcels.entrySet().removeIf(e->e.getValue().status==ParcelStatus.CLAIMED&&cycle-e.getValue().completedCycle>30);if(removed)state.changed();
     }
@@ -49,12 +98,13 @@ public final class CityFreightService {
      * creating the vehicle never copies the item into another inventory. */
     public static boolean carriesParcel(MinecraftServer server,TransportState.Trip trip){
         if(trip==null||trip.terminal()||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||trip.actor().kind()!=TransportState.ActorKind.PLAYER)return false;
+                ||(trip.actor().kind()!=TransportState.ActorKind.PLAYER&&trip.actor().kind()!=TransportState.ActorKind.GUILD))return false;
         var state=CityLifeService.state(server);if(state==null)return false;
         try{
             var parcel=state.parcel(UUID.fromString(trip.cargo()));
             return parcel!=null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.recovery==null&&!parcel.item.isEmpty()
-                    &&trip.id().equals(parcel.trip)&&trip.actor().id().equals(parcel.sender);
+                    &&trip.id().equals(parcel.trip)&&trip.actor().id().equals(parcel.sender)
+                    &&trip.actor().kind()==(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER);
         }catch(IllegalArgumentException malformed){return false;}
     }
     /** The stopped original carrier and its exact parcel are committed in one
@@ -80,7 +130,8 @@ public final class CityFreightService {
     private static void update(MinecraftServer server,CityLifeState state,Parcel parcel,long cycle){
         if(parcel.status!=ParcelStatus.IN_TRANSIT)return;
         var trip=TransportService.trip(server,parcel.trip);
-        if(trip==null||!trip.cargo().equals(parcel.id.toString())||!trip.actor().id().equals(parcel.sender)||trip.purpose()!=TransportState.Purpose.FREIGHT)return;
+        if(trip==null||!trip.cargo().equals(parcel.id.toString())||!trip.actor().id().equals(parcel.sender)||trip.purpose()!=TransportState.Purpose.FREIGHT
+                ||trip.actor().kind()!=(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER))return;
         if(trip.status()==TransportState.Status.ARRIVED){parcel.status=ParcelStatus.READY;parcel.completedCycle=cycle;state.changed();}
         else if(trip.status()==TransportState.Status.CANCELLED){
             if(parcel.recovery!=null){
@@ -93,9 +144,45 @@ public final class CityFreightService {
             parcel.status=ParcelStatus.RETURNED;parcel.completedCycle=cycle;state.changed();
         }
     }
+    /** Native inventory capacity decides how much of the original parcel is released.
+     * A cancelled carrier returns through the existing recovery terminal, not an invented Gate balance. */
+    private static void unloadGuildCrystals(MinecraftServer server,CityLifeState state,Parcel parcel,long cycle){
+        if(parcel.status==ParcelStatus.CLAIMED){
+            TransportService.retireFreight(server,parcel.trip,parcel.id.toString());return;
+        }
+        if(parcel.status!=ParcelStatus.READY&&parcel.status!=ParcelStatus.RETURNED)return;
+        var trip=TransportService.trip(server,parcel.trip);
+        if(trip==null||!trip.terminal()||trip.materialized()||trip.actor().kind()!=TransportState.ActorKind.GUILD
+                ||!parcel.sender.equals(trip.actor().id())||!parcel.id.toString().equals(trip.cargo())
+                ||trip.purpose()!=TransportState.Purpose.FREIGHT)return;
+        if(!InfrastructureServer.isReady(server.overworld(),parcel.collectionFacility()))return;
+        var data=SocietyServices.nativeData(server);var guild=GuildSavedData.get(server.overworld()).getGuild(parcel.sender);
+        if(!NativeMiningWork.autonomousGuild(server,data,guild))return;
+        ItemStack stack;
+        try{stack=ItemStack.parseOptional(server.overworld().registryAccess(),TagParser.parseTag(parcel.item));}
+        catch(Exception unavailable){return;}
+        int rank=parcel.guildCrystalRank;
+        var crystal=GuildStorageManager.crystalForRank(rank);
+        if(crystal==null||crystal==Items.AIR||stack.isEmpty()||!stack.is(crystal)||GuildStorageManager.crystalRank(stack)!=rank)return;
+        int offered=stack.getCount();
+        if(offered<=0||offered>MiningWorkPolicy.MAX_BATCH||offered>stack.getMaxStackSize())return;
+        int before=GuildStorageManager.countCrystals(server,guild,rank);
+        if(before<0||before>Integer.MAX_VALUE-offered)return;
+        GuildStorageManager.insert(server,guild,stack.copy());
+        int after=GuildStorageManager.countCrystals(server,guild,rank);
+        int delivered=MiningWorkPolicy.delivered(offered,before,after);
+        if(delivered==0)return;
+        stack.shrink(delivered);
+        if(stack.isEmpty()){
+            parcel.item="";parcel.status=ParcelStatus.CLAIMED;parcel.completedCycle=cycle;
+            TransportService.retireFreight(server,parcel.trip,parcel.id.toString());
+        }else parcel.item=stack.save(server.overworld().registryAccess()).toString();
+        state.changed();data.setDirty();GuildSavedData.get(server.overworld()).markDirty();
+    }
+
     public static Outcome claim(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null)return CityLifeService.fail("Parcel not found.");
+        if(parcel==null||parcel.guildOwned())return CityLifeService.fail("Parcel not found.");
         update(actor.server,state,parcel,CityLifeService.cycle(actor.server));
         UUID recipient=parcel.status==ParcelStatus.RETURNED?parcel.sender:parcel.recipient;
         String terminal=parcel.collectionFacility();
@@ -112,7 +199,7 @@ public final class CityFreightService {
     }
     public static Outcome cancel(ServerPlayer actor,UUID id){
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
-        if(parcel==null||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
+        if(parcel==null||parcel.guildOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
         var trip=TransportService.trip(actor.server,parcel.trip);
         if(trip==null||trip.status()!=TransportState.Status.WAITING&&trip.status()!=TransportState.Status.BOARDING||trip.elapsed()>0||trip.leg()>0)
             return CityLifeService.fail("This cargo has already departed and must reach its next safe terminal.");

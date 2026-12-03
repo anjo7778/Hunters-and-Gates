@@ -9,8 +9,11 @@ so they do not require additional hotbar slots.
 
 The installed version is the one selected by `pack.lock.json`. A development
 branch or this guide alone does not update an installed Minecraft profile.
-After the release is activated, close Minecraft and Prism, open Test Studio
-0.5.1 or newer, choose **Get latest build**, and launch the synchronized profile.
+Close Minecraft and Prism, open Test Studio 0.5.1 or newer, and choose
+**Hunters & Gates → Get latest build**. Confirm **Pack 0.6.0-alpha.1** and
+**Powers 0.6.0-alpha.1**, then launch the synchronized profile. The
+[release and activation receipt](verification/sans-0.6.0-alpha.1.json) records
+the exact published build and completed delivery checks.
 
 ## Start playing
 
@@ -20,6 +23,13 @@ pages show server-observed
 state and use the existing native controls. Loadout shows the actual next-cast
 mana quote, cooldown, equipped slots and lock reason. The optional **Open Sans
 Control Panel** keybinding starts unassigned in Minecraft Controls.
+
+For a new world, you can choose the owner's first extra family before creation:
+open **Hunters & Gates → Hunters & Gates Settings → Awakening odds**, set
+**World owner's first awakening** to **Choose family**, select **Sans**, and
+press **Use for this world**. Availability and unique ownership still apply;
+this setting preserves an already assigned family and does not grant levels,
+mastery or a native job.
 
 1. Complete the native SLR Hunter Rank Evaluator assessment. The world assigns
    your extra family according to its availability and awakening rules; the
@@ -204,7 +214,7 @@ provider uses the original Weapons of Miracles Staff fallback.
 
 For JinGuBang, enter Epic Fight battle mode and use its ordinary basic attack,
 weapon innate and dodge controls. The original staff bindings are listed under
-**Controls → Wukong**:
+**Controls → Epic Fight: Wukong Moveset**:
 
 | Native staff action | Default binding |
 |---|---|
@@ -214,8 +224,11 @@ weapon innate and dodge controls. The original staff bindings are listed under
 | Great Sage stance | G |
 | Staff spin | V |
 
-Rebind conflicting keys in Minecraft Controls. Stance changes happen after key
-release at a safe native action boundary. Focus, innate progress, original
+The pinned Solo Leveling defaults also use **Z** for **Skill Page 1 / 2**,
+**X** for **Quick Skill: Melee**, **C** for **Quick Skill: Ruler's Authority**,
+and **V** for **Quick Skill: Dash**. Rebind the overlapping staff keys or those
+Solo Leveling actions in Minecraft Controls before using both combat systems.
+Stance changes happen after key release at a safe native action boundary. Focus, innate progress, original
 stance state and the temporary staff dodge belong to their native systems;
 cycling Bone Arsenal does not refill them. Dormant timers continue to elapse.
 The staff-only component supplies no independent Wukong spells. Its separate
@@ -268,3 +281,15 @@ Current detailed guides cover [progression, Judgment Hall and native travel](SAN
 and [sustained profiles](SANS_SUSTAINED_REFINEMENTS.md). The older Osteoforge and
 Judgment foundation documents are historical implementation checkpoints, not
 the current player entry flow.
+
+## Release screenshots
+
+These original captures accompany the release's native client checks. The
+[release receipt](verification/sans-0.6.0-alpha.1.json) records their exact
+source and the corresponding gameplay and rendering results.
+
+| Feature | Original captures |
+|---|---|
+| Bone Arsenal | [Spear](verification/sans-0.6.0-alpha.1/bone-spear.png), [Staff](verification/sans-0.6.0-alpha.1/bone-staff.png), [charged Staff](verification/sans-0.6.0-alpha.1/bone-staff-charged.png), [Eclipse](verification/sans-0.6.0-alpha.1/bone-eclipse.png) |
+| Saved Eye appearance | [Eye after rejoining](verification/sans-0.6.0-alpha.1/eye-rejoined.png) |
+| Distant Gaster Constellation | [Warning](verification/sans-0.6.0-alpha.1/remote-warning.png) and [firing](verification/sans-0.6.0-alpha.1/remote-firing.png) at the tested 180-block distance |

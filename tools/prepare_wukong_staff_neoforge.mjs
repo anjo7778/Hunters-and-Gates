@@ -384,6 +384,184 @@ const stancePins={
   "listener/CommonForgeEvent.java": "cf13be33b7aedd9ff02203dffe470a0e2686a9c6",
   "epicfight/skill/custom/wukong/StaffStance.java": "d339100a3737f3a82b9e76a093879b56bf367585"
 };
+function migrateStaffCombat(path,source){
+ const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error(path+": missing/duplicate anchor "+a);return s.replace(a,()=>b)};
+ let s=source;
+ if(path.endsWith("/StaffPassive.java")){
+  for(const old of ["import yesman.epicfight.api.data.reloader.SkillManager;","import yesman.epicfight.network.client.CPChangeSkill;","import yesman.epicfight.world.entity.eventlistener.ComboCounterHandleEvent;","import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;"])s=once(s,old,"");
+  s=once(s,"import yesman.epicfight.skill.*;","import yesman.epicfight.skill.*;\nimport yesman.epicfight.api.event.EntityEventListener;\nimport yesman.epicfight.api.event.EpicFightEventHooks;\nimport yesman.epicfight.api.event.types.player.ModifyComboCounter;\nimport yesman.epicfight.skill.common.ComboAttacks;\nimport yesman.epicfight.registry.EpicFightRegistries;\nimport net.neoforged.fml.common.EventBusSubscriber;\nimport net.neoforged.api.distmarker.Dist;\nimport net.neoforged.bus.api.SubscribeEvent;\nimport net.neoforged.neoforge.client.event.MovementInputUpdateEvent;");
+  const a=s.indexOf("    @Override\n    public void onInitiate(SkillContainer container)");
+  const b=s.indexOf("    public static boolean canBeBlocked(Entity entity)",a);
+  if(a<0||b<0||!s.slice(a,b).includes("new CPChangeSkill")||!s.slice(a,b).includes("TAKE_DAMAGE_EVENT_ATTACK"))throw Error("Unexpected passive lifecycle");
+  return s.slice(0,a)+`    private static final String EMPTY_DODGE = "wukong:empty_dodge_slot";
+
+    public static boolean activeStaff(PlayerPatch<?> patch) {
+        if (patch == null || !WukongWeaponCategories.isWeaponValid(patch)) return false;
+        var passive = patch.getSkill(SkillSlots.WEAPON_PASSIVE);
+        return WukongSkills.STAFF_SPIN != null && passive != null && !passive.isDisabled()
+                && passive.getSkill() == WukongSkills.STAFF_SPIN;
+    }
+
+    /** Only the server may acquire or release this temporary native dodge slot. */
+    public static void reconcileDodge(ServerPlayerPatch patch) {
+        if (patch == null || WukongSkills.WUKONG_DODGE == null) return;
+        var slot = patch.getSkill(SkillSlots.DODGE);
+        if (slot == null) return;
+        patch.getOriginal().getData(WKCapabilityProvider.WK_PLAYER).ifPresent(lease -> {
+            Skill current = slot.getSkill();
+            if (activeStaff(patch) && patch.isEpicFightMode() && patch.getOriginal().isAlive()) {
+                if (current != WukongSkills.WUKONG_DODGE) {
+                    String old = current == null ? EMPTY_DODGE : current.getRegistryName().toString();
+                    String prior = lease.getLastDodgeSkill();
+                    lease.setLastDodgeSkill(old);
+                    if (slot.setSkill(WukongSkills.WUKONG_DODGE)) {
+                        UpdateWeaponInnatePacket.syncSlot(patch, slot);
+                        PacketRelay.syncPlayer(patch.getOriginal());
+                    } else lease.setLastDodgeSkill(prior);
+                }
+                return;
+            }
+            String old = lease.getLastDodgeSkill();
+            if (current != WukongSkills.WUKONG_DODGE) {
+                if (!old.isEmpty()) lease.setLastDodgeSkill("");
+                return; // another provider replaced the temporary slot; never overwrite it
+            }
+            // A missing lease cannot be safely interpreted as an empty original slot.
+            if (old.isEmpty()) return;
+            Skill restore = null;
+            if (!EMPTY_DODGE.equals(old)) {
+                var id = ResourceLocation.tryParse(old);
+                if (id == null || !EpicFightRegistries.SKILL.containsKey(id)) return;
+                restore = EpicFightRegistries.SKILL.get(id);
+                if (restore == null || restore == WukongSkills.WUKONG_DODGE
+                        || restore.getCategory() != SkillCategories.DODGE) return;
+            }
+            if (slot.setSkill(restore)) {
+                lease.setLastDodgeSkill("");
+                UpdateWeaponInnatePacket.syncSlot(patch, slot);
+                PacketRelay.syncPlayer(patch.getOriginal());
+            }
+        });
+    }
+
+    @Override
+    public void onInitiate(SkillContainer container, EntityEventListener eventListener) {
+        super.onInitiate(container, eventListener);
+        eventListener.registerEvent(EpicFightEventHooks.Entity.TAKE_DAMAGE_INCOME, event -> {
+            if (!(event.getEntityPatch() instanceof ServerPlayerPatch patch) || !activeStaff(patch)) return;
+            if (event.getDamageSource().is(DamageTypes.LIGHTNING_BOLT)
+                    && WukongAnimations.STAFF_AUTO4.equals(patch.getAnimator().getPlayerFor(null).getAnimation())) {
+                event.setResult(AttackResult.ResultType.MISSED);
+                event.cancel();
+                return;
+            }
+            if (!Boolean.TRUE.equals(container.getDataManager().getDataValue(PLAYING_STAFF_SPIN))
+                    || !(canBeBlocked(event.getDamageSource().getDirectEntity())
+                    || event.getDamageSource().is(DamageTypes.MOB_PROJECTILE))
+                    || !isBlocked(event.getDamageSource(),patch.getOriginal())) return;
+            event.setResult(AttackResult.ResultType.BLOCKED);
+            event.cancel();
+            var attacker = EpicFightCapabilities.getEntityPatch(event.getDamageSource().getEntity(), LivingEntityPatch.class);
+            if (attacker != null) attacker.setLastAttackEntity(patch.getOriginal());
+            Entity direct = event.getDamageSource().getDirectEntity();
+            var directPatch = EpicFightCapabilities.getEntityPatch(direct, LivingEntityPatch.class);
+            if (directPatch != null) directPatch.onAttackBlocked(event.getDamageSource(), patch);
+            showBlockedEffect(patch, direct);
+            var innate = patch.getSkill(SkillSlots.WEAPON_INNATE);
+            if (innate != null && UpdateWeaponInnatePacket.staffInnate(innate.getSkill()))
+                innate.getSkill().setConsumptionSynchronize(innate, innate.getResource()+Config.CHARGING_SPEED.get().floatValue());
+        }, this);
+        eventListener.registerEvent(EpicFightEventHooks.Entity.DELIVER_DAMAGE_POST, event -> {
+            if (!(event.getEntityPatch() instanceof ServerPlayerPatch patch) || !activeStaff(patch)) return;
+            var animation = event.getDamageSource().getAnimation();
+            if (WukongAnimations.JUMP_ATTACK_LIGHT.equals(animation)) {
+                patch.playAnimationSynchronized(typed(WukongAnimations.JUMP_ATTACK_LIGHT_HIT),0.0F);
+                ComboAttacks.setComboCounterWithEvent(ModifyComboCounter.Causal.ANOTHER_ACTION_ANIMATION,
+                        patch,patch.getSkill(SkillSlots.COMBO_ATTACKS),typedMain(WukongAnimations.JUMP_ATTACK_LIGHT_HIT),1);
+                return;
+            }
+            if (WukongAnimations.STAFF_SPIN_ONE_HAND_LOOP.equals(animation) || WukongAnimations.STAFF_SPIN_TWO_HAND_LOOP.equals(animation)) {
+                var innate = patch.getSkill(SkillSlots.WEAPON_INNATE);
+                if (innate != null && UpdateWeaponInnatePacket.staffInnate(innate.getSkill()))
+                    innate.getSkill().setConsumptionSynchronize(innate,innate.getResource()+Config.CHARGING_SPEED.get().floatValue()*3);
+            }
+        }, this);
+    }
+
+    @EventBusSubscriber(modid=WukongMoveset.MOD_ID,value=Dist.CLIENT)
+    public static final class StaffMovement {
+        @SubscribeEvent
+        public static void movement(MovementInputUpdateEvent event) {
+            if (!(event.getEntity() instanceof LocalPlayer player)) return;
+            var patch=EpicFightCapabilities.getLocalPlayerPatch(player);
+            if (!activeStaff(patch) || !patch.isEpicFightMode() || !WukongKeyMappings.STAFF_FLOWER.isDown()) return;
+            Input input=event.getInput();
+            input.forwardImpulse=0; input.leftImpulse=0;
+            input.down=false; input.up=false; input.left=false; input.right=false;
+            input.jumping=false; input.shiftKeyDown=false;
+            player.setSprinting(false);
+            player.sprintTriggerTime=-1;
+            ControlEngine.setKeyBind(Minecraft.getInstance().options.keySprint,false);
+        }
+    }
+
+`+s.slice(b);
+ }
+ if(path.endsWith("/WukongDodgeSkill.java")){
+  for(const old of ["import net.minecraft.network.FriendlyByteBuf;","import net.minecraft.world.item.enchantment.EnchantmentHelper;","import yesman.epicfight.network.client.CPSkillRequest;","import yesman.epicfight.world.entity.eventlistener.ComboCounterHandleEvent;","import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;","import static yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.STAMINA;"])s=once(s,old,"");
+  s=once(s,"import yesman.epicfight.skill.*;","import yesman.epicfight.skill.*;\nimport yesman.epicfight.api.event.EntityEventListener;\nimport yesman.epicfight.api.event.EpicFightEventHooks;\nimport yesman.epicfight.api.event.types.player.ModifyComboCounter;\nimport yesman.epicfight.skill.common.ComboAttacks;\nimport yesman.epicfight.client.events.engine.ControlEngine;\nimport net.minecraft.nbt.CompoundTag;\nimport net.minecraft.world.entity.ai.attributes.Attributes;\nimport net.minecraft.world.item.component.ItemAttributeModifiers;\nimport com.p1nero.wukong.capability.WKCapabilityProvider;");
+  const a=s.indexOf("    @Override\n    public void onInitiate(SkillContainer container)");
+  const b=s.indexOf("    @Override\n    @OnlyIn(Dist.CLIENT)\n    public Object getExecutionPacket(",a);
+  if(a<0||b<0||!s.slice(a,b).includes("DODGE_SUCCESS_EVENT"))throw Error("Unexpected dodge lifecycle");
+  s=s.slice(0,a)+`    @Override
+    public void onInitiate(SkillContainer container, EntityEventListener eventListener) {
+        super.onInitiate(container,eventListener);
+        eventListener.registerEvent(EpicFightEventHooks.Entity.ON_DODGE,event -> {
+            if (!(event.getEntityPatch() instanceof ServerPlayerPatch patch)
+                    || !StaffPassive.activeStaff(patch) || !patch.isEpicFightMode()) return;
+            var data=container.getDataManager();
+            if (!data.hasData(WukongSkillDataKeys.DODGE_PLAYED)
+                    || Boolean.TRUE.equals(data.getDataValue(WukongSkillDataKeys.DODGE_PLAYED))) return;
+            // Mark first: the replacement animation must not recursively grant another reward.
+            data.setData(WukongSkillDataKeys.DODGE_PLAYED,true);
+            patch.getOriginal().getData(WKCapabilityProvider.WK_PLAYER).ifPresent(state -> state.setPerfectDodge(true));
+            patch.playSound(WuKongSounds.PERFECT_DODGE.get(),1,1);
+            PacketRelay.sendToAll(PacketHandler.INSTANCE,new AddEntityAfterImageParticle(patch.getOriginal().getId()));
+            var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);
+            if (innate!=null && UpdateWeaponInnatePacket.staffInnate(innate.getSkill()))
+                innate.getSkill().setConsumptionSynchronize(innate,innate.getResource()+Config.CHARGING_SPEED.get().floatValue()*20);
+            patch.setStamina(patch.getStamina()+3.0F);
+            Integer direction=data.getDataValue(WukongSkillDataKeys.DIRECTION);
+            patch.playAnimationSynchronized(this.animations[3][Mth.clamp(direction==null?0:direction,0,3)].get(),0.0F);
+        },this);
+    }
+
+`+s.slice(b);
+  s=once(s,"public Object getExecutionPacket(SkillContainer container, FriendlyByteBuf args)","public void gatherArguments(SkillContainer container, ControlEngine controlEngine, CompoundTag arguments)");
+  s=once(s,"Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(executer.getOriginal()), 0.0F, 1.0F)","Mth.clamp((float)executer.getOriginal().getAttributeValue(Attributes.SNEAKING_SPEED),0.0F,1.0F)");
+  s=once(s,"        CPSkillRequest packet = new CPSkillRequest(container.getSlot());\n        packet.getBuffer().writeInt(vertic < 0 ? 1 : 0);\n        packet.getBuffer().writeFloat(degree);\n        return packet;","        arguments.putInt(\"direction\",vertic<0?1:0);\n        arguments.putFloat(\"yRot\",degree);");
+  s=once(s,"ItemStack.ATTRIBUTE_MODIFIER_FORMAT","ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT");
+  s=once(s,"public void executeOnServer(SkillContainer container, FriendlyByteBuf args) {\n        super.executeOnServer(container, args);\n        ServerPlayerPatch executer = container.getServerExecutor();\n        int i = Mth.clamp(args.readInt(), 0, 3);\n        float yaw = args.readFloat();","public void executeOnServer(SkillContainer container, CompoundTag args) {\n        ServerPlayerPatch executer=container.getServerExecutor();\n        if (!StaffPassive.activeStaff(executer) || !executer.isEpicFightMode() || args==null\n                || !args.contains(\"direction\",99) || !args.contains(\"yRot\",99)) return;\n        int i=args.getInt(\"direction\"); float yaw=args.getFloat(\"yRot\");\n        if (i<0 || i>3 || !Float.isFinite(yaw)) return;\n        yaw=Mth.wrapDegrees(yaw);\n        super.executeOnServer(container,args);");
+  s=once(s,"        if(count != 0){\n            dataManager.setDataSync(WukongSkillDataKeys.RESET_TIMER.get(), RESET_TICKS, executer.getOriginal());","        dataManager.setDataSync(WukongSkillDataKeys.RESET_TIMER.get(), RESET_TICKS, executer.getOriginal());\n        if(count != 0){");
+  s=once(s,"BasicAttack.setComboCounterWithEvent(ComboCounterHandleEvent.Causal.ANOTHER_ACTION_ANIMATION,","ComboAttacks.setComboCounterWithEvent(ModifyComboCounter.Causal.ANOTHER_ACTION_ANIMATION,");
+  s=once(s,"executer.getSkill(SkillSlots.BASIC_ATTACK)","executer.getSkill(SkillSlots.COMBO_ATTACKS)");
+  s=once(s,"        return !executer.isInAir() && playerState.canUseSkill()","        return StaffPassive.activeStaff(executer) && executer.isEpicFightMode() && !executer.isInAir() && playerState.canUseSkill()");
+  s=once(s,"        super.updateContainer(container);\n        SkillDataManager manager","        super.updateContainer(container);\n        if (container.getExecutor().isLogicalClient()) return;\n        SkillDataManager manager");
+  return s;
+ }
+ if(path.endsWith("/CommonForgeEvent.java")){
+   // This path runs after the previously validated stance generator. Do not change default stance grants.
+   s=once(s,"import com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket;","import com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket;\nimport com.p1nero.wukong.epicfight.skill.custom.wukong.StaffPassive;");
+   s=once(s,"        if (patch == null || !WukongWeaponCategories.isWeaponValid(patch)) {","        StaffPassive.reconcileDodge(patch);\n        if (patch == null || !WukongWeaponCategories.isWeaponValid(patch)) {");
+   return s;
+ }
+ throw Error("Unknown staff combat source "+path);
+}
+const staffCombatPins={
+  "epicfight/skill/custom/wukong/StaffPassive.java": "8e070cbff6b3753d4e0133dd0e2fd22d638dc5d6",
+  "epicfight/skill/custom/wukong/WukongDodgeSkill.java": "afb7b0c8c243f478d249533b875badfb0814dda6",
+  "listener/CommonForgeEvent.java": "cf13be33b7aedd9ff02203dffe470a0e2686a9c6"
+};
 const replacements={
   "capability/WKCapabilityProvider.java": "package com.p1nero.wukong.capability;\n\nimport com.mojang.serialization.Codec;\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Optional;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.attachment.AttachmentType;\nimport net.neoforged.neoforge.registries.DeferredHolder;\nimport net.neoforged.neoforge.registries.DeferredRegister;\nimport net.neoforged.neoforge.registries.NeoForgeRegistries;\n\n/** Only the original last-dodge identity persists. No transient combat state copies on death. */\npublic final class WKCapabilityProvider {\n    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(\n            NeoForgeRegistries.ATTACHMENT_TYPES,WukongMoveset.MOD_ID);\n    private static final Codec<Optional<WKPlayer>> CODEC=Codec.STRING.xmap(value->{\n        WKPlayer player=new WKPlayer();player.setLastDodgeSkill(value);return Optional.of(player);\n    },value->value.map(WKPlayer::getLastDodgeSkill).orElse(\"\"));\n    public static final DeferredHolder<AttachmentType<?>,AttachmentType<Optional<WKPlayer>>> WK_PLAYER=\n            TYPES.register(\"wk_player\",()->AttachmentType.builder(()->Optional.of(new WKPlayer()))\n                    .serialize(CODEC).copyOnDeath().build());\n    private WKCapabilityProvider(){}\n    public static void register(IEventBus bus){TYPES.register(bus);}\n}\n",
   "network/packet/BasePacket.java": "package com.p1nero.wukong.network.packet;\nimport net.minecraft.network.FriendlyByteBuf;\nimport net.minecraft.world.entity.player.Player;\n/** Original message bodies. Invocation is restricted by direction-specific native registration. */\npublic interface BasePacket {\n    void encode(FriendlyByteBuf buffer);\n    void execute(Player player);\n}\n",
@@ -449,6 +627,15 @@ for(const [name,expectedHash] of Object.entries(stancePins)){
  writeFileSync(path,after);
  stanceAudit.push(name);
 }
+const staffCombatAudit=[];
+for(const [name,expectedHash] of Object.entries(staffCombatPins)){
+ const bytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+name]);
+ if(hash(bytes)!==expectedHash)throw Error("Unexpected combat source blob: "+name);
+ const path=join(javaRoot,name),before=readFileSync(path,"utf8"),after=migrateStaffCombat(name,before);
+ if(after===before)throw Error("Expected staff combat migration: "+name);
+ writeFileSync(path,after);
+ staffCombatAudit.push(name);
+}
 const registry=join(javaRoot,"epicfight/skill/WukongSkillDataKeys.java");
 const keys=migrateDataKeyRegistry(readFileSync(registry,"utf8"));
 writeFileSync(registry,keys.source);
@@ -478,7 +665,7 @@ s=s.replace("PacketHandler.register();","bus.addListener(PacketHandler::register
 writeFileSync(main,s);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
 Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
-    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,registryIds:keys.schema.map(x=>x.id),
+    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,registryIds:keys.schema.map(x=>x.id),
     remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");

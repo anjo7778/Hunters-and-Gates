@@ -18,7 +18,7 @@ public final class DungeonMaterialPolicy {
      * No effect on drop count. Invalid or unobserved work intervals receive no credit. */
     public static int miningWorkUnits(int ticks,int amplifier){
         if(ticks<1||ticks>10)return 0;
-        return ticks*(5+Math.max(0,Math.min(2,amplifier+1)));
+        return ticks*(5+(amplifier<0?0:amplifier==0?1:2));
     }
     public static boolean validPathSize(int nodes){return nodes>0&&nodes<=MAX_PATH_NODES;}
     public static boolean expired(long started,long now){

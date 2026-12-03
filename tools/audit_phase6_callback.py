@@ -17,8 +17,10 @@ TARGETS = {
     1003429: {
         "net.solocraft.dungeon.DatapackDungeonGateHandler": (
             "lambda$teleportEntrants$3", "lambda$currentPreparedEntrants$5",
-            "currentPreparedEntrants", "failEntrants",
+            "currentPreparedEntrants", "failEntrants", "prepareEntrant",
+            "lambda$prepareEntrant$8", "lambda$currentPreparedEntrants$4",
         ),
+        "net.solocraft.procedures.IsInDungeonProcedure": ("execute", "lambda$execute$0"),
         "net.solocraft.util.PlayerEntryGenerationGuard": ("isCurrent",),
     },
     1673957: {
@@ -56,7 +58,7 @@ def summarize(disassembly: str, methods: tuple[str, ...]) -> dict:
             row["target"] = int(target.group(1))
         elif opcode.endswith("return") or opcode == "athrow":
             pass
-        elif opcode.startswith("invoke") or opcode in ("getfield", "getstatic"):
+        elif opcode.startswith("invoke") or opcode in ("getfield", "getstatic", "putfield", "putstatic"):
             ref = re.search(r"// (?:InterfaceMethod|Method|Field) (.{1,768})$", operands)
             if not ref:
                 continue

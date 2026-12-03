@@ -1,0 +1,125 @@
+# Phase 6.6 bounded native sanctuary combat practice
+
+The private sanctuary now offers two explicit activities through
+`/huntersystem sanctuary facilities combat target` and
+`/huntersystem sanctuary facilities combat spar`. Target practice admits one
+passive native Husk with 100 health. Sparring admits one native Husk using its
+normal melee/navigation goals and native combat attributes, with its exact
+owner as the only target. Practice does not create a gate, native dungeon
+instance, summon lease or separate player progression system.
+
+## Physical and combat boundary
+
+The existing east training strip is the entire activity area: seven by three
+floor blocks, with a bounded clear body volume. Starting requires the current
+authenticated owner, native System and level eligibility, the actual saved
+plot and loaded owner signature, intact training blocks, a grounded player
+with more than four health, and no harmful effect, fire, water, vehicle or
+concurrent movement/combat session. At most 32 sessions exist at once. Each
+expires after 600 native world ticks, normally 30 seconds.
+
+The sanctuary entity admission hook allows only the exact object being
+created by the synchronous command. An identity-indexed live session owns
+the player and opponent; persistent metadata and UUIDs cannot reconstruct it.
+Copied entity NBT and stale crash/reload entities are denied admission even
+outside the sanctuary. No background observation requests or forces chunks.
+Owner position, opponent position, loaded floor, owner signature and deadline
+are checked before damage and before/after native entity ticks. Leaving the
+floor, losing access, expiry, logout, dimension departure, death, entity
+departure, level unload or server shutdown retires the opponent.
+
+Only native direct player melee against the exact opponent, and native direct
+opponent melee against the owner in sparring mode, passes the sanctuary damage
+guard. Other players, projectiles, spells, power constructs and summons retain
+the normal sanctuary restriction. Existing family ability restrictions are
+unchanged. Native armor, attack calculation, equipment durability and damage
+hooks still run; practice does not refund health, items, food, mana or gear use.
+
+The final native damage event stops a potentially lethal hit before health
+loss/death and retires the opponent. Low player health ends practice. Regular
+hits are reported from the immutable post-mitigation damage event. A stopped
+finisher is not counted as health damage. Reports are private, transient
+session summaries rather than achievements or native dungeon clears.
+
+Husk Hunger is denied by its exact effect source. Burning opponents are
+extinguished before native melee can transfer fire. Reinforcement spawning,
+loot pickup and block grief are disabled for the temporary body. Normal
+completion discards it before a death event exists; death, item-drop and
+experience-drop guards are additional defenses. Practice provides no kill,
+gate, XP, gold or item reward.
+
+## Acceptance added
+
+The existing real sanctuary dimension journey fixture now also exercises:
+
+- A physically admitted target, duplicate-session denial and exclusion of
+  simultaneous movement practice.
+- Serialized-copy admission denial and foreign/environmental damage denial.
+- Actual native `Player.attack`, observed health loss, lethal target retirement
+  and unchanged native XP/gold/level, vanilla kill/XP counters, drops and orbs.
+- Explicit sparring, native Husk melee damage, exact owner retargeting,
+  Hunger denial and a nonlethal safety stop without refunding prior damage.
+  This synchronous fixture explicitly expires its newly constructed native
+  player's initial 60-tick spawn shield; it does not alter the incoming damage,
+  armor calculation or required actual health loss.
+  The embedded transport also delivers the matching native teleport
+  acknowledgement to the real server connection handler after each dimension
+  move. This completes Minecraft's ordinary transition-immunity handshake;
+  production immunity is unchanged.
+- Real body-boundary enforcement, native-clock deadline expiry and logout
+  cleanup. The synchronous expiry control advances then restores the native
+  world clock; it does not claim a naturally elapsed client session.
+- A blocked original return position, refusal when every bounded nearby return
+  candidate is obstructed, native shared-spawn emergency recovery, and corrupt
+  checkpoint byte preservation and reentry denial. Temporary blocks, shared
+  spawn, native clock and travel cooldown are restored after these controls.
+- Actual native lethal damage outside the nonlethal practice lease, followed
+  by the real `PlayerList.respawn` path. The replacement owner must retain the
+  exact original vault attachment and owner return checkpoint, retire old
+  gallery bodies, and withdraw one unchanged worn/named/serialized stack
+  through a newly opened native menu.
+
+The combined v5 native run passed the complete actual sanctuary journey,
+including native sparring damage, copied-target denial, blocked/corrupt return,
+actual death/respawn and unchanged vault custody. That completed run retained
+its XML and exited normally; earlier OS-killed partial runs are not substituted
+for this result. Final candidate acceptance still requires its source-bound
+record. Rendered combat animation,
+ordinary player navigation, sustained native AI motion and save/rejoin require
+their corresponding runtime evidence; this document does not claim those
+checks passed. Persistent summon storage remains unsupported by the current
+temporary cast-lease contracts.
+
+The ordinary rendered-client harness also includes a dedicated sanctuary
+sequence. It sends entry and melee through the actual connected client,
+observes native owner/checkpoint/layout, gallery, laboratory and real Husk AI
+movement and damage, then verifies the real return. Eight original framebuffer
+captures record the residence, trophy gallery, target, sparring, a second
+visit, a saved inside-sanctuary login and two native vault menus. Their metadata binds
+the current dimension, owner, plot and exact native body IDs; the existing
+image hashes, size/color gates and watchdogs remain unchanged. Unlock level,
+empty gear and health setup are explicitly test fixtures restored after
+return, not evidence of natural progression.
+
+The native vault probe provisions one explicitly identified original sword in
+an empty inventory slot. Actual connected-client inventory clicks move it into
+the native six-row menu and later withdraw it after two full world reopens.
+Actual server inventory debits, persisted storage, exact stack components,
+wear and serial identity must agree at every stage; capture metadata includes
+the actual synchronized menu and stack hash. Only the verified disposable
+original is removed after the custody proof.
+
+The existing active-construct save/reconnect stays intact. A separate second
+save/reopen runs after its existing reconnect/history assertions and before
+the ore-trial fixtures. The second disconnect occurs inside the owned
+sanctuary with a live passive practice body. Actual transport/server shutdown
+must retire that exact body. A new native player object must log in at the
+same owned location with the same return checkpoint and no resumed body or
+report, then use the production return command. This is normal save/relogin
+coverage, not process-crash recovery proof. No permanent summon storage or
+invitation support is claimed.
+
+Added verifier regressions reject missing AI damage, mismatched owners or
+opponents, missing inside cleanup/rejoin, copied display identities and any
+changed or duplicated vault original. Authored client checks still require
+execution and inspection of their original images on the final combined source.

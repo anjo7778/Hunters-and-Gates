@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.AtomicSocietySaveProviderTest" tests="4" skipped="1" failures="0" errors="0" timestamp="2026-12-03T08:07:13.241Z" hostname="e432000c7302" time="0.54">
+  <properties/>
+  <testcase name="failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.022"/>
+  <testcase name="failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.51"/>
+  <testcase name="windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.001">
+    <skipped/>
+  </testcase>
+  <testcase name="realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()" classname="com.huntersandgates.society.AtomicSocietySaveProviderTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

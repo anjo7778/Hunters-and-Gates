@@ -166,7 +166,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         });
     }
 
-    private static boolean capitalReady(ServerLevel level) {
+    static boolean capitalReady(ServerLevel level) {
         var city = new CountryState(56, new CountryConfig(1, 65_536, 0)).country(0).cities().getFirst();
         ChunkPos center = new ChunkPos(new BlockPos(city.x(), 80, city.z()));
         for (int x = center.x - 1; x <= center.x + 1; x++) for (int z = center.z - 1; z <= center.z + 1; z++) {
@@ -176,7 +176,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         return true;
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final NativeSocietyGateRightsGameTests.Fixture civic;
         final ServerLevel overworld;

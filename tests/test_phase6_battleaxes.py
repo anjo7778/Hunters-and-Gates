@@ -12,8 +12,8 @@ class BattleAxeTests(unittest.TestCase):
         self.assertEqual(spec["items"],[i["id"] for i in entries])
         self.assertEqual(spec["native_item_class"],"AxeItem")
         self.assertFalse(spec["epic_fight_verified"])
-        self.assertFalse(spec["npc_weapon_selection_enabled"])
-        self.assertFalse(spec["tournament_enabled"])
+        self.assertTrue(spec["npc_weapon_selection_enabled"])
+        self.assertTrue(spec["tournament_enabled"])
         tag=json.loads((DATA.parent/"minecraft/tags/item/axes.json").read_text())
         self.assertEqual(tag,{"replace":False,"values":spec["items"]})
         stages={s["recipe"]:s for s in contract["recipes"]}

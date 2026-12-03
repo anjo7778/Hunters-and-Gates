@@ -147,13 +147,15 @@ public final class SanctuaryFacilities {
     }
     public static boolean beginCourse(ServerPlayer p){
         var plot=PrivateSanctuary.facilitiesPlot(p).orElse(null);
-        if(plot==null||COURSES.containsKey(p)||COURSES.size()>=32||p.isPassenger()||p.getAbilities().flying)return false;
+        if(plot==null||COURSES.containsKey(p)||SanctuaryCombatPractice.active(p)
+                ||COURSES.size()>=32||p.isPassenger()||p.getAbilities().flying)return false;
         var started=SanctuaryPractice.start(plot,p.serverLevel().getGameTime(),p.position()).orElse(null);
         if(started==null)return false;
         COURSES.put(p,started);
         p.sendSystemMessage(Component.literal("[System] Movement practice started. Follow four glowing checkpoints in order."));
         return true;
     }
+    static boolean movementActive(ServerPlayer p){return COURSES.containsKey(p);}
     static void tick(ServerPlayer p,SanctuaryLedger.Plot plot){
         long now=p.serverLevel().getGameTime();
         if(Math.floorMod((long)p.tickCount+p.getId(),20)==0)refreshGallery(p);
@@ -190,14 +192,16 @@ public final class SanctuaryFacilities {
             var p=c.getSource().getPlayerOrException();
             var plot=PrivateSanctuary.facilitiesPlot(p).orElse(null);if(plot==null)return 0;
             p.sendSystemMessage(Component.literal("[System] Gallery: west pedestals. Laboratory: east blue panels. Movement practice: stand at "
-                +SanctuaryPractice.route(plot).getFirst().toShortString()+" and use sanctuary facilities practice."));
+                +SanctuaryPractice.route(plot).getFirst().toShortString()+" and use sanctuary facilities practice."
+                +" Melee target/sparring: sanctuary facilities combat."));
             var record=best(p);if(record.isPresent())p.sendSystemMessage(Component.literal("Best movement practice: "+record.getAsLong()+" world ticks."));
             return 1;
         }).then(Commands.literal("lab").executes(c->showLab(c.getSource().getPlayerOrException())))
           .then(Commands.literal("gallery").executes(c->refreshGallery(c.getSource().getPlayerOrException())?1:0))
-          .then(Commands.literal("practice").executes(c->beginCourse(c.getSource().getPlayerOrException())?1:0));
+          .then(Commands.literal("practice").executes(c->beginCourse(c.getSource().getPlayerOrException())?1:0))
+          .then(SanctuaryCombatPractice.commands());
     }
-    public static void close(ServerPlayer p){removeGallery(p);COURSES.remove(p);}
+    public static void close(ServerPlayer p){removeGallery(p);COURSES.remove(p);SanctuaryCombatPractice.close(p);}
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
         if(event.getEntity() instanceof ServerPlayer p)close(p);
     }

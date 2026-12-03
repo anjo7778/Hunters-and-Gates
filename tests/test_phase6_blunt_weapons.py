@@ -13,8 +13,8 @@ class BluntWeaponTests(unittest.TestCase):
         self.assertEqual((len(spec["maces"]),len(spec["warhammers"])),(3,6))
         self.assertFalse(spec["vanilla_mace_smash_enabled"])
         self.assertFalse(spec["epic_fight_verified"])
-        self.assertFalse(spec["npc_weapon_selection_enabled"])
-        self.assertFalse(spec["tournament_enabled"])
+        self.assertTrue(spec["npc_weapon_selection_enabled"])
+        self.assertTrue(spec["tournament_enabled"])
         stages={s["recipe"]:s for s in contract["recipes"]}
         routes={r["output"]:r for r in contract["routes"]}
         model_root=DATA.parent.parent/"assets/huntersgates/models/item"

@@ -793,6 +793,7 @@ public final class RenderedClientSmoke {
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
         serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
+        sanctuaryPlan();
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
         // Real admission goes first: the direct upper-generation fixture
         // can retire native site reservations and generation guards, so never
@@ -948,6 +949,7 @@ public final class RenderedClientSmoke {
         }
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
+        sanctuaryRejoinPlan();
         serverAction("enter generated native ore-trial fixture in survival", NativeOreTrialLiveProbe::begin);
         serverAwait("native trigger independently spawns two slimes before boss", NativeOreTrialLiveProbe::awaitSlimes);
         serverAction("real survival-player ore break and native first-wave deaths", NativeOreTrialLiveProbe::mineAndDefeatSlimes);
@@ -2234,6 +2236,69 @@ public final class RenderedClientSmoke {
         serverAction("restore disposable gear health and position",p->{NativeHandLifecycleProbe.restore(p);resetPosition(p);});
     }
 
+    private void sanctuaryPlan(){
+        serverAwait("prepare disposable native sanctuary eligibility",SanctuaryClientProbe::prepare);
+        action("request sanctuary entry through actual client command",SanctuaryClientProbe::enterClient);
+        serverAwait("native sanctuary owner checkpoint and residence verified",SanctuaryClientProbe::entered);
+        waitFor("native sanctuary residence reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_residence",-1);
+        serverAction("prepare one original worn native vault custody fixture",SanctuaryClientProbe::prepareVault);
+        action("open actual sanctuary vault through client command",()->SanctuaryClientProbe.openVaultClient(false));
+        waitFor("native vault menu and original inventory stack reach client",()->SanctuaryClientProbe.vaultMenuReady(false));
+        action("deposit original through actual client native inventory click",()->SanctuaryClientProbe.transferVaultClient(false));
+        serverAwait("native vault debits inventory and persists the exact original",SanctuaryClientProbe::depositedVault);
+        waitFor("deposited native vault slot reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenCapture("sanctuary_vault_deposit");
+        action("close deposited native vault through client",SanctuaryClientProbe::closeVaultClient);
+        serverAwait("native deposited vault menu closes",SanctuaryClientProbe::vaultClosed);
+        serverAction("open actual private sanctuary trophy gallery",SanctuaryClientProbe::gallery);
+        waitFor("native sanctuary trophy displays reach rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_gallery",-1);
+        serverAction("native sanctuary laboratory preserves held materials",SanctuaryClientProbe::laboratory);
+        serverAwait("start actual sanctuary target practice",p->SanctuaryClientProbe.beginCombat(p,false));
+        waitFor("native sanctuary target reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_target",-1);
+        action("attack sanctuary target through actual client melee packet",SanctuaryClientProbe::attackClient);
+        serverAwait("native sanctuary observes real client melee hit",SanctuaryClientProbe::observedClientAttack);
+        serverAwait("start actual sanctuary native AI sparring",p->SanctuaryClientProbe.beginCombat(p,true));
+        waitFor("native sanctuary sparring opponent reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_sparring",-1);
+        serverAwait("native sanctuary AI moves and lands nonlethal melee",SanctuaryClientProbe::observedNativeSpar);
+        serverAction("native sanctuary returns owner and cleans temporary bodies",SanctuaryClientProbe::returnHome);
+        waitFor("native sanctuary return reaches connected client",SanctuaryClientProbe::returnedClient);
+        action("restore native client combat mode after sanctuary",SanctuaryClientProbe::restoreClient);
+    }
+    private void sanctuaryRejoinPlan(){
+        serverAwait("private sanctuary ownership survives actual save rejoin",SanctuaryClientProbe::prepareRejoin);
+        action("request saved sanctuary through actual client command",SanctuaryClientProbe::enterClient);
+        serverAwait("native sanctuary reentry retains exact owner plot",SanctuaryClientProbe::entered);
+        waitFor("saved sanctuary residence reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_rejoined",-1);
+        serverAwait("start live passive sanctuary lease before inside disconnect",p->SanctuaryClientProbe.beginCombat(p,false));
+        serverAction("retain exact inside sanctuary checkpoint before actual disconnect",SanctuaryClientProbe::beforeInsideDisconnect);
+        action("save and disconnect while inside the owned sanctuary",()->{reloading=true;disconnectTestWorld();});
+        waitFor("inside sanctuary world fully disconnected",()->mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null);
+        action("actual sanctuary logout retires its exact live practice body",SanctuaryClientProbe::disconnected);
+        action("reopen actual world saved inside sanctuary",()->mc.createWorldOpenFlows().openWorld(savedWorldFolder,
+            ()->fail(new IllegalStateException("Saved inside-sanctuary world did not reopen"))));
+        waitFor("saved inside sanctuary client reconnects",()->mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null);
+        serverAwait("actual inside sanctuary rejoin restores owner checkpoint without simulation",SanctuaryClientProbe::insideRejoined);
+        waitFor("inside sanctuary saved geometry reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenshot("sanctuary_inside_rejoined",-1);
+        action("open retained native vault after both actual world reopens",()->SanctuaryClientProbe.openVaultClient(true));
+        waitFor("retained original native vault slot reaches client",()->SanctuaryClientProbe.vaultMenuReady(true));
+        serverAction("new native menu retains the exact stored original",SanctuaryClientProbe::rejoinedVault);
+        waitFor("retained original vault reaches rendered client",SanctuaryClientProbe::frameReady);
+        screenCapture("sanctuary_vault_rejoined");
+        action("withdraw original through actual client native inventory click",()->SanctuaryClientProbe.transferVaultClient(true));
+        serverAwait("native vault withdrawal returns one unchanged original",SanctuaryClientProbe::withdrawnVault);
+        action("close withdrawn native vault through client",SanctuaryClientProbe::closeVaultClient);
+        serverAwait("native withdrawn vault menu closes",SanctuaryClientProbe::vaultClosed);
+        serverAction("retire only the verified disposable vault original",SanctuaryClientProbe::removeVaultFixture);
+        serverAction("saved sanctuary returns without a resumed simulation",SanctuaryClientProbe::returnHome);
+        waitFor("saved sanctuary return reaches connected client",SanctuaryClientProbe::returnedClient);
+        action("restore native client combat mode after sanctuary rejoin",SanctuaryClientProbe::restoreClient);
+    }
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
     private void pressMapping(String name, java.util.function.Supplier<KeyMapping> mapping) {
         action(name + " down", () -> mapping.get().setDown(true));
@@ -2476,6 +2541,7 @@ public final class RenderedClientSmoke {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
         MonsterClientProbe.frame(event.getFrustum());
+        SanctuaryClientProbe.frame(event.getFrustum());
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -2656,6 +2722,7 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(name.startsWith("sanctuary_"))capture.put("sanctuary",SanctuaryClientProbe.captureProof(name));
                 if(directionalCapture(name)){
                     var draw=SansFacingAudit.current(directionalSkull);
                     check(draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,"Actual captured typed renderer pose is misaligned: "+draw);
@@ -2978,6 +3045,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
             evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
             evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
+            evidence.put("phase6_sanctuary",SanctuaryClientProbe.evidence());
             evidence.put("monster_society",MonsterClientProbe.evidence());
             evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());

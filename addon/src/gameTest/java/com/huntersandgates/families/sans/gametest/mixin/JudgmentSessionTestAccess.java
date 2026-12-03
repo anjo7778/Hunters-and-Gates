@@ -18,6 +18,10 @@ public interface JudgmentSessionTestAccess {
     @Accessor("hazard") Vec3 hazard();
     @Accessor("guards") int guards();
     @Accessor("phase") int phase();
+    @Accessor("killed") Set<UUID> killed();
+    @Accessor("bossAttacked") boolean bossAttacked();
+    @Accessor("phaseThreeSweep") boolean phaseThreeSweep();
+    @Accessor("phaseThreeRings") boolean phaseThreeRings();
     @Accessor("boneStrike") long boneStrike();
     @Accessor("boneLane") double boneLane();
     @Accessor("boneEvasions") int boneEvasions();

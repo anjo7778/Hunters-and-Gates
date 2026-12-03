@@ -73,9 +73,16 @@ public final class JudgmentRoomReachabilityGameTests {
         String lastReport="before admission";
         String lastDamage="none",lastActionWait="none";boolean damageWatching,readinessReported;
         long spaceFirstReady=-1;
-        int spaceDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
+        int roomDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
         boolean spaceHazardPresent;
         final Deque<String> spaceTrace=new ArrayDeque<>();
+        long colossusFirstReady=-1;
+        int colossusReadyTicks,colossusWaitTicks,colossusHallWaitTicks,colossusAttackAttempts,colossusDamagingAttacks;
+        double colossusHealthReduction;
+        Boolean colossusNativeReady;
+        String lastColossusDiagnostic="before readiness";
+        final Map<Integer,Long> colossusPhaseAt=new LinkedHashMap<>();
+        final Deque<String> colossusTrace=new ArrayDeque<>();
         final java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre> damageObserver=this::observeDamage;
         final Set<Integer> phases=new HashSet<>();
         Room(GameTestHelper h,int checkpoint){this(h,checkpoint,false);}
@@ -121,7 +128,7 @@ public final class JudgmentRoomReachabilityGameTests {
             // Readiness must not add an uncontrolled fight before the measured
             // native casts, guards, hostile wounds and real guardian defeats.
             stageOpponents(session().enemies().values());
-            if(room()==3)completeSpaceChunkDependencies();
+            if(room()==3||room()==5)completeRoomChunkDependencies();
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
@@ -131,7 +138,7 @@ public final class JudgmentRoomReachabilityGameTests {
             h.onEachTick(()->{if(!closed)guard(this::tick);});
             int deadline=(advanced?new int[]{1800,1600,1400,1200,2400,2600,4000}:new int[]{1800,1000,3000,700,1000,1800})[checkpoint];
             h.runAfterDelay(deadline-10,()->{if(!closed){String report=JudgmentHallTestAccess.status(p)
-                    +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+lastDamage+"; "+readiness();
+                    +"; last action wait="+lastActionWait+"; health="+p.getHealth()+"; last damage="+damageForReport()+"; "+readiness();
                 close();h.fail("Native room did not complete within its bounded fixture: "+report);}});
         });}
         JudgmentSessionTestAccess session(){return (JudgmentSessionTestAccess)JudgmentHallTestAccess.sessions().get(f.player.getServer());}
@@ -170,11 +177,17 @@ public final class JudgmentRoomReachabilityGameTests {
             }
             if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0)){
                 if(room()==3)spaceWaitTicks++;
+                if(room()==5){colossusWaitTicks++;observeColossus(s,mobs);}
                 return;
             }
             if(room()==3){
                 spaceReadyTicks++;
                 if(spaceFirstReady<0){spaceFirstReady=p.level().getGameTime();LOGGER.info("JUDGMENT_SPACE_NATIVE actual first readiness: {}",readiness());}
+            }
+            if(room()==5){
+                colossusReadyTicks++;
+                if(colossusFirstReady<0)colossusFirstReady=p.level().getGameTime();
+                observeColossus(s,mobs);
             }
             observed=true;p.doTick();p.setOnGround(true);
             // Actual native death can precede the next Hall checkpoint tick.
@@ -227,10 +240,11 @@ public final class JudgmentRoomReachabilityGameTests {
         }
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
-        void completeSpaceChunkDependencies(){
-            // This accelerated GameTest crosses all four seals and paid blink
-            // destinations. Complete the native radius-two FULL prerequisites
-            // for those room chunks before the timed fixture callbacks. The
+        void completeRoomChunkDependencies(){
+            // The accelerated Space and Colossus fixtures cross room chunk edges
+            // at seals, blink destinations and actual warning-escape movement.
+            // Complete their native radius-two FULL prerequisites before timed
+            // callbacks; actual entity-ticking readiness is still required. The
             // existing Hall ticket owns this footprint; no custom ticket, entity tick,
             // hazard, receipt or objective is added by this preparation.
             int center=JudgmentArenaLayout.center(room()),radius=JudgmentArenaLayout.RADIUS;
@@ -242,8 +256,9 @@ public final class JudgmentRoomReachabilityGameTests {
             var level=f.player.serverLevel();
             for(long key:required)level.getChunk(net.minecraft.world.level.ChunkPos.getX(key),
                     net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
-            spaceDependencyChunks=required.size();
-            LOGGER.info("JUDGMENT_SPACE_NATIVE completed {} native FULL dependencies for the authored room footprint",spaceDependencyChunks);
+            roomDependencyChunks=required.size();
+            LOGGER.info("{} completed {} native FULL dependencies for the authored room footprint",
+                    room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
         }
         void traceSpace(String event){
             spaceTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event);
@@ -253,11 +268,45 @@ public final class JudgmentRoomReachabilityGameTests {
             String last=spaceTrace.peekLast();
             return last==null?"none":last.substring(0,Math.min(last.length(),160));
         }
+        void traceColossus(String event){
+            colossusTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event.substring(0,Math.min(event.length(),240)));
+            while(colossusTrace.size()>12)colossusTrace.removeFirst();
+        }
+        void observeColossus(JudgmentSessionTestAccess s,List<Mob> living){
+            long elapsed=f.player.level().getGameTime()-started;
+            if(colossusPhaseAt.putIfAbsent(s.phase(),elapsed)==null)traceColossus("phase "+s.phase()+" observed");
+            boolean nativeReady=f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())
+                    &&living.stream().allMatch(m->f.player.serverLevel().isPositionEntityTicking(m.blockPosition()));
+            if(!nativeReady)colossusHallWaitTicks++;
+            if(colossusNativeReady==null||colossusNativeReady!=nativeReady){
+                traceColossus("Hall actors ticking="+nativeReady+", player="+f.player.blockPosition()+", living="+living.size());
+                colossusNativeReady=nativeReady;
+            }
+            lastColossusDiagnostic=colossusDiagnostic(s);
+        }
+        String colossusDiagnostic(JudgmentSessionTestAccess s){
+            var boss=s.enemies().values().stream().filter(JudgmentColossus.class::isInstance).findFirst().orElse(null);
+            boolean addsClear=s.enemies().values().stream().filter(m->m!=boss).allMatch(m->s.killed().contains(m.getUUID()));
+            return "colossus FULL="+roomDependencyChunks+", elapsed="+(f.player.level().getGameTime()-started)
+                    +", firstReady="+(colossusFirstReady<0?-1:colossusFirstReady-started)
+                    +", ready/wait="+colossusReadyTicks+"/"+colossusWaitTicks+", HallWait="+colossusHallWaitTicks
+                    +", phase="+s.phase()+", phaseAt="+colossusPhaseAt
+                    +", boss="+(boss==null?"missing":boss.getId()+":"+boss.getHealth()+"/"+boss.getMaxHealth()+",alive="+boss.isAlive())
+                    +", living/retained="+s.enemies().values().stream().filter(Mob::isAlive).count()+"/"+s.enemies().size()
+                    +", phaseAttackReady="+s.bossAttacked()+", sweepDone="+s.phaseThreeSweep()+", ringsDone="+s.phaseThreeRings()
+                    +", addsClear="+addsClear+", phaseFloor="+(boss==null?-1:JudgmentArenaLayout.bossFloor(s.phase(),s.bossAttacked(),addsClear,boss.getMaxHealth()))
+                    +", attackAt/sweepStart/eruptionAt="+s.attackAt()+"/"+s.sweepStart()+"/"+s.eruptionAt()
+                    +", meleeAttempts/damaging="+colossusAttackAttempts+"/"+colossusDamagingAttacks+", meleeHealthReduction="+colossusHealthReduction;
+        }
+        String damageForReport(){
+            return room()==5&&lastDamage.length()>160?lastDamage.substring(0,160)+" (full damage logged)":lastDamage;
+        }
         String readiness(){
             var s=session();if(s==null)return "no session";
+            if(room()==5)return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; "+colossusDiagnostic(s);
             return "owner="+f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition())+"; guardians="+
                     s.enemies().values().stream().map(m->m.getId()+":ticks="+m.tickCount+",ticking="+f.player.serverLevel().isPositionEntityTicking(m.blockPosition())+",noAi="+m.isNoAi()+",pos="+m.position()).toList()
-                    +(room()==3?"; space FULL="+spaceDependencyChunks+", elapsed="+(f.player.level().getGameTime()-started)
+                    +(room()==3?"; space FULL="+roomDependencyChunks+", elapsed="+(f.player.level().getGameTime()-started)
                             +", firstReady="+(spaceFirstReady<0?-1:spaceFirstReady-started)+", readyTicks="+spaceReadyTicks+", waitTicks="+spaceWaitTicks
                             +", hazards="+spaceHazards+", paidCasts="+spacePaidCasts+", position="+f.player.position()+", hazard="+s.hazard()
                             +", cooldown="+AbilityCooldowns.remainingTicks(f.player,"huntersgates","shortcut")+", latest="+latestSpaceEvent():"");
@@ -435,17 +484,28 @@ public final class JudgmentRoomReachabilityGameTests {
         void attack(List<Mob> mobs,long now){
             if(mobs.isEmpty()||now-attackAt<12)return;attackAt=now;
             var target=mobs.stream().filter(m->!(m instanceof JudgmentColossus)).findFirst().orElse(mobs.getFirst());
-            line(target,target instanceof JudgmentColossus?3.8:1.8);f.player.attack(target);
+            line(target,target instanceof JudgmentColossus?3.8:1.8);float before=target.getHealth();f.player.attack(target);
+            if(room()==5){
+                colossusAttackAttempts++;double reduction=Math.max(0,before-target.getHealth());
+                if(reduction>0)colossusDamagingAttacks++;colossusHealthReduction+=reduction;
+                traceColossus("attack "+colossusAttackAttempts+", target="+target.getId()+", health="+before+"->"+target.getHealth()+", alive="+target.isAlive());
+                var s=session();if(s!=null)lastColossusDiagnostic=colossusDiagnostic(s);
+            }
         }
         void guard(Runnable action){try{action.run();}catch(RuntimeException|Error failure){
             String status=JudgmentHallTestAccess.status(f.player),details="; last observed="+lastReport+"; health="+f.player.getHealth()
                     +"; mana="+HunterMana.current(f.player)+"; native transfer pending="+f.player.isChangingDimension()
-                    +"; last action wait="+lastActionWait+"; last damage="+lastDamage;
+                    +"; last action wait="+lastActionWait+"; last damage="+damageForReport();
             close();h.fail(failure.getMessage()+"; last room="+status+details);
         }}
         @Override public void close(){
             if(closed)return;closed=true;
             if(room()==3)LOGGER.info("JUDGMENT_SPACE_NATIVE bounded cue/cast trace: {}",spaceTrace);
+            if(room()==5){
+                var s=session();if(s!=null&&f.player.level().dimension().equals(JudgmentHall.DIMENSION))lastColossusDiagnostic=colossusDiagnostic(s);
+                LOGGER.info("JUDGMENT_COLOSSUS_NATIVE final observation: {}; status={}; last damage={}",lastColossusDiagnostic,lastReport,lastDamage);
+                LOGGER.info("JUDGMENT_COLOSSUS_NATIVE bounded phase/readiness/attack trace: {}",colossusTrace);
+            }
             if(damageWatching){net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(damageObserver);damageWatching=false;}
             if(f.player.level().dimension().equals(JudgmentHall.DIMENSION))JudgmentHallTestAccess.leave(f.player,true);f.close();
         }

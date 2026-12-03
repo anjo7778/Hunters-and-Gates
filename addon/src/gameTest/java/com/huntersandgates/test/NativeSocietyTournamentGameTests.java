@@ -66,6 +66,7 @@ import net.solocraft.entity.HunterEntity;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyTournamentGameTests {
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
     // GameTestServer can advance hundreds of ticks before asynchronous chunk IO
     // completes on hosted runners. Only preparation gets this larger budget;
     // the real countdown and native combat observation windows stay unchanged.
@@ -672,6 +673,8 @@ public final class NativeSocietyTournamentGameTests {
         LivingEntity first, second;
         Kind queuedKind;
         boolean queuedPlayerBout, populated, closed;
+        boolean dependenciesPrepared;
+        int dependencyChunks;
         Consumer<LivingDamageEvent.Post> aiDamage;
         boolean observedAiDamage;
 
@@ -717,20 +720,44 @@ public final class NativeSocietyTournamentGameTests {
             return ready;
         }
 
+        void completeNativeChunkDependencies() {
+            if (dependenciesPrepared) return;
+            // Entity-ticking admission requires the native radius-two FULL
+            // neighbourhood of each existing forced arena chunk. Complete only
+            // those prerequisites when this fixture explicitly asks to prepare;
+            // no custom forced ticket, actor tick or admission is introduced.
+            var required = new java.util.TreeSet<Long>();
+            for (long chunk : arenaTickets) {
+                int x = ChunkPos.getX(chunk), z = ChunkPos.getZ(chunk);
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
+                    required.add(ChunkPos.asLong(x + dx, z + dz));
+            }
+            for (long chunk : required) level.getChunk(ChunkPos.getX(chunk), ChunkPos.getZ(chunk),
+                    net.minecraft.world.level.chunk.status.ChunkStatus.FULL, true);
+            dependencyChunks = required.size(); dependenciesPrepared = true;
+            LOGGER.info("TOURNAMENT_NATIVE_PREPARATION completed {} FULL dependencies for {} forced arena chunks; elapsedTicks={}",
+                    dependencyChunks, arenaTickets.size(), helper.getTick() - preparationTick);
+        }
+
         void prepareThen(Runnable continuation) {
             if (closed) return;
             try {
+                completeNativeChunkDependencies();
                 // A generated FULL block chunk is not necessarily an accessible entity
                 // section. Use the same physical preparation boundary as the population
                 // workload before native presence reconciliation can see these actors.
-                if (readyChunks() != arenaTickets.size()) {
+                int ready = readyChunks();
+                if (ready != arenaTickets.size()) {
                     helper.assertTrue(helper.getTick() - preparationTick < PREPARATION_TIMEOUT_TICKS,
                             "The fixture arena becomes entity-ticking before actors are created: ready="
-                                    + readyChunks() + "/" + arenaTickets.size());
+                                    + ready + "/" + arenaTickets.size() + "; FULL=" + dependencyChunks
+                                    + "; elapsedTicks=" + (helper.getTick() - preparationTick));
                     helper.runAfterDelay(1, () -> prepareThen(continuation));
                     return;
                 }
                 if (!populated) {
+                    LOGGER.info("TOURNAMENT_NATIVE_PREPARATION actual readiness={}/{}; FULL={}; elapsedTicks={}",
+                            ready, arenaTickets.size(), dependencyChunks, helper.getTick() - preparationTick);
                     populate(); populated = true;
                     if (queuedKind != null) open(queuedKind, queuedPlayerBout);
                 }

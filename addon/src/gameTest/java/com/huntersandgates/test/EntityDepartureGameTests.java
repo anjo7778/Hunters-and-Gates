@@ -83,10 +83,11 @@ public final class EntityDepartureGameTests {
         var f = new Fixture(h);
         try {
             var start = f.actor.position();
-            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
+            var destination = start.add(start.x < h.absolutePos(new BlockPos(16, 2, 16)).getX() ? 10 : -10, 0, 0);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
             var floor = BlockPos.containing(destination).below();
             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor,destination), "Saved native return is loaded, supported and body-clear inside this fixture");
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);

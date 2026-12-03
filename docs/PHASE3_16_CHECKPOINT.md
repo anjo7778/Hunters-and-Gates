@@ -2174,6 +2174,53 @@ justify it.
   dungeon-content simulation and authoritative physical handoff/rescue
   remain open. No main merge, publication or activation.
 
+## Sixtieth slice: bound native dungeon definition forecasts
+
+- Recovered the original user-uploaded SLHS-1.0.11.jar from the Library and
+  verified its SHA-256 against the locked dependency
+  `f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd`.
+  Inspected the actual Java class descriptors and control flow locally.
+  The public DungeonExpansionCompatibility.gateInfo(Entity) resolves the
+  native DatapackDungeonGateHandler binding in the slrdungeons namespace
+  through ContentIndex.dungeon(String) and exposes GateInfo's dungeonId,
+  rank, redGate, minLevel, maxLevel, creatureTypes (creatureIds list size)
+  and bossTranslationKey. Its failure path returns zero content fields;
+  native buildSnapshot also exposes these definition fields. This is not
+  a generated layout, list of living mobs, or proof of interior scouting.
+- Read those existing public fields directly from the actual gate, with
+  rank consistency and server-thread ownership. Freeze exact metadata in
+  new guild schema-4 and independent schema-3 occupation tokens. An ordinary
+  unscouted gate retains its generic model; an incomplete expansion binding
+  retains its identity but no assumed content workload. Changed rank,
+  binding, red flag or reviewed metadata invalidates old optional authority.
+  Older tokens without the content identity remain native-only.
+- Reviewed definitions now vary the local three-stage forecast workload:
+  approach up to +20% for creature-pool variety, attrition up to +20% for
+  level spread, and objective +10% if the definition lists a boss. The
+  definition's red flag informs modeled pressure, including independent
+  forecasts; it does not replace the native resolver's independent
+  red-gate handling. These are provisional conservative planning factors,
+  not actual enemy counts, armor, attacks, boss phases or room layouts.
+  Exact metadata equality is required in addition to the deterministic
+  model seed. No change to the native encounter success comparison,
+  admission, injury, XP, loot, gate clear, or physical handoff.
+- Executed Java 21 against exact committed RaidDungeonProfile
+  `e2a2c50e701f1e258f2a0958abca91a08d2b7169` and RaidEncounterForecast
+  `7b7a242f00a62d6a1e03ee9706a8e9e00ccc0604`, together with existing
+  ExpeditionProgress, ForecastTechnique, ForecastTriage and
+  AbstractRaidPressure: 10,000 generated definitions, 92,898 observation/
+  replay rounds, 561,600 assertions passed, plus the prior 10,000 generic
+  scenarios (256,254 normalized participants, 176,808 replay/restore
+  steps, 9,293 terminal trajectories). The metadata inputs are synthetic;
+  they do not measure actual SLR Dungeon Expansion combat.
+- Added native ordinary portal and typed GateInfo DTO regression, updated
+  actual native admission token assertion. Native compilation and
+  expansion-bound gate gameplay remain unverified. Only SLHS was found
+  in the user's available JAR library; the pinned SLR and SLR Dungeon
+  Expansion JARs still require the queued full dependency audit to inspect
+  actual creature definitions, room/instance ownership and generated
+  encounters. No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

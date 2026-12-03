@@ -451,7 +451,9 @@ public final class NativeSocietyEncounterGameTests {
                                 level,gate,isolated,f.society,rank,due-1,base,false)==base,
                         "A not-yet-due native occupation cannot change the requirement");
                 var frozen=tags.getCompound("huntersgates_abstract_guild_raid").copy();
-                helper.assertTrue(frozen.getInt("schema")==3&&frozen.getLong("due")==due,
+                helper.assertTrue(frozen.getInt("schema")==4&&frozen.getLong("due")==due
+                                &&frozen.getCompound("content").equals(com.huntersandgates.society.raid.NativeRaidContent.identity(
+                                        com.huntersandgates.society.raid.NativeRaidContent.snapshot(gate,rank))),
                         "The native occupation token freezes the actual due tick and physical evidence");
                 if(physical){
                     var p=f.society.getHunterProfile(occupied.getFirst());
@@ -510,12 +512,12 @@ public final class NativeSocietyEncounterGameTests {
                         "Restoring a rescheduled due tick cannot resurrect the revoked token");
                 // Reinsert the isolated fixture's original snapshot only to exercise
                 // independent corruption and observer probes, not a gameplay re-admission.
-                var oldToken=frozen.copy();oldToken.putInt("schema",2);
+                var oldToken=frozen.copy();oldToken.putInt("schema",3);oldToken.remove("content");
                 try{
                     tags.put("huntersgates_abstract_guild_raid",oldToken);
                     helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
                                     level,gate,isolated,f.society,rank,due,base,false)==base,
-                            "Legacy tokens with no reviewed physical evidence retain native resolution");
+                            "Legacy tokens with no reviewed content identity retain native resolution");
                 }finally{tags.put("huntersgates_abstract_guild_raid",frozen);}
                 var observer=UUID.randomUUID();
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,true);
@@ -616,6 +618,45 @@ public final class NativeSocietyEncounterGameTests {
                 gate.discard();owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);
             }
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeGateMetadataDoesNotTreatFallbackAsDiscoveredDungeonContent(GameTestHelper helper){
+        var level=helper.getLevel();
+        var gate=SololevelingModEntities.PORTAL_1.get().create(level);
+        helper.assertTrue(gate!=null,"Actual native portal factory is available");
+        var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+        gate.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);gate.setNoGravity(true);
+        if(gate instanceof net.minecraft.world.entity.Mob mob)mob.setNoAi(true);
+        helper.assertTrue(level.addFreshEntity(gate),"Actual native gate is loaded");
+        try{
+            int rank=DungeonExpansionCompatibility.gateRank(gate);
+            var info=DungeonExpansionCompatibility.gateInfo(gate);
+            var actual=com.huntersandgates.society.raid.NativeRaidContent.snapshot(gate,rank);
+            helper.assertTrue(actual!=null&&actual.rank()==rank&&!info.dungeonExpansion()
+                            &&actual.source()==com.huntersandgates.society.raid.RaidDungeonProfile.Source.UNKNOWN
+                            &&!actual.reviewed(),
+                    "A native ordinary portal has a verified rank, not a discovered expansion definition");
+            helper.assertTrue(com.huntersandgates.society.raid.NativeRaidContent.snapshot(gate,rank==9?8:rank+1)==null,
+                    "A live gate cannot be assigned a different frozen rank by the forecast");
+            // Typed native GateInfo DTO fixtures, not spawned dungeon evidence.
+            var unavailable=new DungeonExpansionCompatibility.GateInfo(true,"test_definition","dungeon.test","",rank,false,0,0,0);
+            var bound=com.huntersandgates.society.raid.NativeRaidContent.fromInfo(unavailable,true);
+            helper.assertTrue(!bound.reviewed()&&bound.binding().equals("test_definition")
+                            &&bound.approachPercent()==100&&bound.attritionPercent()==100,
+                    "A native content-bridge fallback knows the binding but not a resolved definition");
+            var definition=new DungeonExpansionCompatibility.GateInfo(true,"test_definition","dungeon.test","entity.test.boss",rank,true,10,20,4);
+            var reviewed=com.huntersandgates.society.raid.NativeRaidContent.fromInfo(definition,true);
+            helper.assertTrue(reviewed.reviewed()&&reviewed.red()&&reviewed.minLevel()==10&&reviewed.maxLevel()==20
+                            &&reviewed.creatureTypes()==4&&reviewed.approachPercent()==106
+                            &&reviewed.attritionPercent()==110&&reviewed.objectivePercent()==110,
+                    "Reviewed definition DTO contributes bounded planning workload, not a spawned mob count");
+            helper.assertTrue(com.huntersandgates.society.raid.NativeRaidContent.fromInfo(definition,false).equals(bound)
+                            &&!com.huntersandgates.society.raid.NativeRaidContent.identity(bound).equals(
+                                com.huntersandgates.society.raid.NativeRaidContent.identity(reviewed)),
+                    "Unavailable API or changed definition metadata cannot impersonate the previous content identity");
+        }finally{gate.discard();}
         helper.succeed();
     }
 

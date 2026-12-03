@@ -171,6 +171,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
             return;
         }
         if (beam()) {
+            if(age==1)com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.observeAttack(this,player,
+                    sourceAbility().isBlank()?"gaster_blaster":sourceAbility(),aim,beamRange,.7,Math.max(0,chargeTicks-1));
             tickBlaster(level, player);
         } else if (kind() == SWORD && !flying()) {
             double angle = age * .10 + slot * Math.PI * 2 / Math.max(1,formationCount);
@@ -213,6 +215,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 entityData.set(FLYING, true);
             }
         } else {
+            if(age==1)com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.observeAttack(this,player,
+                    sourceAbility().isBlank()?"native_projectile":sourceAbility(),aim,Math.min(32,projectileSpeed*20),.4,20);
             tickProjectile(level, player);
         }
     }

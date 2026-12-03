@@ -31,7 +31,9 @@ class SocietyEvidenceTests(unittest.TestCase):
                 f"@GameTest(template=\"empty\") public static void {domain}Second(GameTestHelper helper) {{}}\n}}", encoding="utf-8")
         self.methods = evidence.society_methods(self.root)
         self.native_names = [name for methods in self.methods.values() for name in methods]
-        self.absent_names = self.methods["wire"] + self.methods["tournament_suppression"]
+        self.intelligence_names = [name for domain in evidence.INTELLIGENCE_DOMAINS for name in self.methods[domain]]
+        self.absent_names = (self.methods["wire"] + self.methods["tournament_suppression"]
+                             + self.intelligence_names)
         self.native = self.root / "test-results/powers/gametest-world/gametest-results.xml"
         self.absent = self.root / "test-results/powers/gametest-without-society/gametest-results.xml"
         self.report(self.native, self.native_names)
@@ -62,12 +64,31 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(set(result["domains"]), set(evidence.SOCIETY_TESTS))
         self.assertEqual(result["without_optional_society"]["passed"], 2)
         self.assertEqual(result["tournament_suppression_without_optional_society"]["passed"], 2)
+        self.assertEqual(result["monster_intelligence_without_optional_society"]["passed"], 4)
         self.assertEqual(release.verified_society_results(self.root)["civic"], 2)
 
     def test_phase5_scope_includes_each_actual_native_suite(self):
         self.assertEqual(evidence.SOCIETY_TESTS["tournament"], "NativeSocietyTournamentGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_sponsorship"], "NativeSocietyTournamentSponsorshipGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["tournament_suppression"], "TournamentSuppressionGameTests")
+
+    def test_intelligence_scope_requires_both_actual_native_holders(self):
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence"], "NativeMonsterIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_adapters"], "NativeSlrIntelligenceGameTests")
+        self.assertEqual(evidence.INTELLIGENCE_DOMAINS, ("monster_intelligence", "monster_intelligence_adapters"))
+
+    def test_missing_intelligence_case_fails_despite_unrelated_passing_cases(self):
+        for domain in evidence.INTELLIGENCE_DOMAINS:
+            with self.subTest(domain=domain):
+                missing = self.methods[domain][0]
+                unrelated = ["unrelated_monster_case_" + str(i) for i in range(100)]
+                self.report(self.native, [name for name in self.native_names if name != missing] + unrelated)
+                result = self.coverage()
+                self.assertEqual(result["domains"][domain]["missing"], [missing])
+                self.assertEqual(result["monster_intelligence_without_optional_society"]["status"], "pass")
+                self.assertEqual(result["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
 
     def test_missing_tournament_regression_fails_even_with_many_unrelated_passing_cases(self):
         for domain in ("tournament", "tournament_sponsorship", "tournament_suppression"):
@@ -111,7 +132,8 @@ class SocietyEvidenceTests(unittest.TestCase):
     def test_wire_is_required_in_the_actual_absence_run_too(self):
         for names, problem in (([], None), (self.methods["wire"] * 2, None), (self.methods["wire"], "failure")):
             with self.subTest(names=names, problem=problem):
-                self.report(self.absent, names + self.methods["tournament_suppression"], problem=problem)
+                self.report(self.absent, names + self.methods["tournament_suppression"]
+                            + self.intelligence_names, problem=problem)
                 result = self.coverage()
                 self.assertEqual(result["native_passed"], len(self.native_names))
                 self.assertEqual(result["tournament_suppression_without_optional_society"]["status"], "pass")
@@ -124,7 +146,8 @@ class SocietyEvidenceTests(unittest.TestCase):
         for names, problem in (([], None), (suppression * 2, None),
                                (suppression, "failure"), (suppression, "error"), (suppression, "skipped")):
             with self.subTest(names=names, problem=problem):
-                self.report(self.absent, names + self.methods["wire"], problem=problem)
+                self.report(self.absent, names + self.methods["wire"]
+                            + self.intelligence_names, problem=problem)
                 result = self.coverage()
                 self.assertEqual(result["native_passed"], len(self.native_names))
                 self.assertEqual(result["without_optional_society"]["status"], "pass")
@@ -133,6 +156,48 @@ class SocietyEvidenceTests(unittest.TestCase):
                 self.assertEqual(result["status"], "fail")
                 with self.assertRaises(release.ReleaseError):
                     release.verified_society_results(self.root)
+
+    def test_intelligence_requires_every_case_once_in_the_absence_profile(self):
+        intelligence = self.intelligence_names
+        controls = self.methods["wire"] + self.methods["tournament_suppression"]
+        for names, problem in (([], None), (intelligence * 2, None),
+                               (intelligence, "failure"), (intelligence, "error"), (intelligence, "skipped")):
+            with self.subTest(names=names, problem=problem):
+                self.report(self.absent, names + controls, problem=problem)
+                result = self.coverage()
+                self.assertEqual(result["domains"]["monster_intelligence"]["status"], "pass")
+                self.assertEqual(result["without_optional_society"]["status"], "pass")
+                self.assertEqual(result["tournament_suppression_without_optional_society"]["status"], "pass")
+                self.assertEqual(result["monster_intelligence_without_optional_society"]["status"], "fail")
+                self.assertEqual(result["status"], "fail")
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+
+    def test_adapter_cases_cannot_disappear_from_absence_when_other_controls_pass(self):
+        missing = self.methods["monster_intelligence_adapters"][0]
+        self.report(self.absent, [name for name in self.absent_names if name != missing])
+        result = self.coverage()
+        self.assertEqual(result["domains"]["monster_intelligence_adapters"]["status"], "pass")
+        self.assertEqual(result["without_optional_society"]["status"], "pass")
+        self.assertEqual(result["tournament_suppression_without_optional_society"]["status"], "pass")
+        self.assertEqual(result["monster_intelligence_without_optional_society"]["missing"], [missing])
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+
+    def test_new_intelligence_regression_requires_fresh_native_and_absence_xml(self):
+        path = self.sources / (evidence.SOCIETY_TESTS["monster_intelligence"] + ".java")
+        path.write_text(path.read_text().removesuffix("}") +
+                       "@GameTest(template=\"empty\") public static void newLearningRegression(GameTestHelper helper) {}\n}")
+        self.report(self.native, self.native_names + ["newlearningregression"])
+        result = self.coverage()
+        self.assertEqual(result["domains"]["monster_intelligence"]["status"], "pass")
+        self.assertEqual(result["monster_intelligence_without_optional_society"]["missing"], ["newlearningregression"])
+        with self.assertRaises(release.ReleaseError):
+            release.verified_society_results(self.root)
+        self.report(self.absent, self.absent_names + ["newlearningregression"])
+        self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
+        self.assertEqual(release.verified_society_results(self.root)["monster_intelligence"], 3)
+        self.assertEqual(self.coverage()["monster_intelligence_without_optional_society"]["passed"], 5)
 
     def test_new_annotated_regression_makes_older_xml_insufficient(self):
         path = self.sources / (evidence.SOCIETY_TESTS["civic"] + ".java")
@@ -189,6 +254,9 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(verified["tournament_sponsorship"], 2)
         self.assertEqual(verified["tournament_suppression"], 2)
         self.assertEqual(verified["tournament_suppression_without_optional_society"], 2)
+        self.assertEqual(verified["monster_intelligence"], 2)
+        self.assertEqual(verified["monster_intelligence_adapters"], 2)
+        self.assertEqual(collected["society_coverage"]["monster_intelligence_without_optional_society"]["passed"], 4)
 
 
 if __name__ == "__main__":

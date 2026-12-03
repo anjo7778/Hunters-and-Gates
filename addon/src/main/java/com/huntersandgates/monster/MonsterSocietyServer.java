@@ -2,6 +2,8 @@ package com.huntersandgates.monster;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
+import com.huntersandgates.monster.intelligence.model.IntelligenceSettings;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -282,6 +284,11 @@ public final class MonsterSocietyServer {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;
         var saved = data(server, false);
+        if (saved != null && saved.healthy(seed(server))) {
+            var cognition = MonsterIntelligenceRuntime.data(server.overworld());
+            boolean enabled = cognition.healthy(seed(server)) && cognition.enabled();
+            saved.state().configureIntelligence(enabled ? cognition.settings() : IntelligenceSettings.defaults(),enabled);
+        }
         MonsterGuardRuntime.tick(server,saved);
         if (saved != null && saved.healthy(seed(server))) {
             if (saved.state().advance(day(server),16) != 0) saved.setDirty();

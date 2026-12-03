@@ -113,6 +113,7 @@ public final class MonsterGuardRuntime {
     public static boolean finish(MonsterSocietyState state, MonsterGuardEntity guard) {
         var lease=guard.lease(); if (lease==null) return false;
         boolean dead=guard.confirmedDead();
+        if(!dead)com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime.debrief(state,guard);
         if (!dead) state.updatePresenceHealth(lease.home(),lease.id(),Math.max(Float.MIN_VALUE,guard.getHealth()/guard.getMaxHealth()));
         if(dead){
             var killer=guard.getLastHurtByMob();

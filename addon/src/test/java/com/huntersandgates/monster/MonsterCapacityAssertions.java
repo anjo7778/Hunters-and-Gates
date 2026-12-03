@@ -3,6 +3,7 @@ package com.huntersandgates.monster;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import com.huntersandgates.monster.intelligence.group.ColonyIntelligence;
 import static com.huntersandgates.monster.MonsterSocietyState.*;
 
 /** Exercises simultaneous bounded ledgers, not only a typical low-history ecology save. */
@@ -50,6 +51,15 @@ public final class MonsterCapacityAssertions {
                     var lease=state.reservePresence(home).orElseThrow();
                     check(state.observePresence(home,lease.id(),home.x()*REGION_SIZE+8,8),"Observed maximum sentry history");
                     state.updatePresenceHealth(home,lease.id(),.65F);
+                    if (round==0) {
+                        UUID witness=state.presenceVitals(home).orElseThrow().individualId();
+                        for (int fact=0;fact<32;fact++) {
+                            long tick=201*24_000L+fact;
+                            var report=new ColonyIntelligence.Report(uuid("capacity-intelligence:"+c.id()+":"+fact),
+                                    witness,uuid("capacity-opponent:"+fact%10),"a".repeat(126)+(fact%10),tick,95,true);
+                            check(state.reportPresenceKnowledge(home,lease.id(),witness,report,tick),"Actual representative supplies saturated bounded group knowledge");
+                        }
+                    }
                     check(state.settlePresence(home,lease.id(),true),"Return maximum profile survivor");
                 }
             }
@@ -77,10 +87,11 @@ public final class MonsterCapacityAssertions {
             check(encoded.length>1_000_000 && encoded.length<MAX_BYTES,"Former 1MB ceiling would reject valid simultaneous capacity; revised bound admits it");
             check(Arrays.equals(encoded,restored.encode()),"Saturated histories and active projections round-trip exactly");
             check(restored.factionRelations()==MonsterDiplomacy.MAX_RELATIONS && restored.knownSightings().size()==MAX_COLONIES
-                    && restored.campaigns().diaspora().size()==MAX_COLONIES && restored.disasters().incidents().size()==MonsterDisasters.MAX_INCIDENTS,
+                    && restored.campaigns().diaspora().size()==MAX_COLONIES && restored.disasters().incidents().size()==MonsterDisasters.MAX_INCIDENTS
+                    && restored.intelligence().groups()==MAX_COLONIES,
                     "Independent capacities coexist without dropping historical records");
             check(restored.recoverPresences()==MonsterPresences.MAX_ACTIVE && restored.recoverPresences()==0,"Maximum late survivors recover once after their cores fell");
-            System.out.println("Saturated checkpoint: "+encoded.length+" bytes; 1024 colonies, 4096 exceptional identities, 2048 relations, 2048 raid/scout records, 1024 sightings and diasporas, 2048 native members/losses, 4096 responders");
+            System.out.println("Saturated checkpoint: "+encoded.length+" bytes; 1024 colonies and bounded group memories, 4096 exceptional identities, 2048 relations, 2048 raid/scout records, 1024 sightings and diasporas, 2048 native members/losses, 4096 responders");
         } catch(IOException impossible) { throw new UncheckedIOException(impossible); }
     }
     private static void mission(DataOutputStream out,Colony c,boolean raid) throws IOException {

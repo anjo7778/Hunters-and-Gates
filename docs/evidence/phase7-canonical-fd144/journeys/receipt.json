@@ -1,0 +1,476 @@
+{
+  "schema": 1,
+  "scope": "Failed original canonical normal journey; narrow complete rail-leg proof and first flight blocker",
+  "provenance": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "workflow_run": 47077728354,
+    "job": 144153245098,
+    "artifact": 15709170724,
+    "pr_head": "325831dc42f04978855347aed131f55f88fccbf6",
+    "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "source_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47077728354/job/144153245098",
+    "original_archive": {
+      "path": "/tmp/phase7-modern-journeys-15709170724.zip",
+      "bytes": 13821742,
+      "sha256": "64bbdafa370ccf799c6e77d36b3cc0a998f6b83bcabaa36ad0da74d89119fef4"
+    },
+    "original_result": {
+      "path": "/tmp/phase7-modern-journeys-fd144/result.json",
+      "bytes": 702425,
+      "sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf"
+    },
+    "original_job_log": {
+      "path": "/tmp/phase7-modern-journey-job-144153245098.log",
+      "bytes": 2802489,
+      "sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64"
+    },
+    "derived_all_boarding_samples": {
+      "path": "/tmp/phase7-modern-journey-boarding-samples-fd144.json",
+      "bytes": 1528042,
+      "sha256": "305b506155aea7058106000db9ce3bb1eea018c7d0dc8654a308f6aca9d938e3"
+    }
+  },
+  "original_status": "failed",
+  "strict_full_journey_verifier": "not_run_after_original_command_failure",
+  "completed_checks": 900,
+  "original_captures": 43,
+  "captures_independently_decoded_and_hash_checked": [
+    {
+      "name": "airport",
+      "filename": "airport.png",
+      "sha256": "d8a64e40be3096113778406125dc9e64c0e5e82293e594db6f4dc3d67f16e29e",
+      "bytes": 623228,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "border_taxi_boarded",
+      "filename": "border_taxi_boarded.png",
+      "sha256": "e3b3a6888e87a251597de8a4c1abdabe32a89d6f2b76886c9bebf3d543a0cd73",
+      "bytes": 587742,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "border_taxi_moving",
+      "filename": "border_taxi_moving.png",
+      "sha256": "e611305118d7c84b922f71e205014f337245d63b6c09032a65fb58217e75e84b",
+      "bytes": 582689,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "border_taxi_paid_ticket",
+      "filename": "border_taxi_paid_ticket.png",
+      "sha256": "292d00ea4a64880a532dd06a4cd2e31a9dde0ca34f25ba7373076b1c61843f31",
+      "bytes": 112694,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_boarded",
+      "filename": "bus_boarded.png",
+      "sha256": "be7f25fc1471114c3e3aa8fb451fc822efbcc42c60a0a689c299272061eea3e5",
+      "bytes": 573039,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_moving",
+      "filename": "bus_moving.png",
+      "sha256": "8df9cb20cd0b84213e2bb114f63ec351a6aec4f2e00feeeda5358f50f13284eb",
+      "bytes": 413610,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_paid_ticket",
+      "filename": "bus_paid_ticket.png",
+      "sha256": "59bb449bbb69d4b21c1b3ff1842e99ed4c823d3990e0e4fc4aee2667773ce2b7",
+      "bytes": 127670,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_terminal",
+      "filename": "bus_terminal.png",
+      "sha256": "fb876a9122822c76a230abf28af4e1386a03623394306fba658fa0be1e62f4f9",
+      "bytes": 768083,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "creation",
+      "filename": "creation.png",
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+      "bytes": 44984,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "hospital",
+      "filename": "hospital.png",
+      "sha256": "a1ccf0feea943deac79137a89c5d958a9df3887c810a86167d93bf28ddcaff98",
+      "bytes": 429230,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "hospital_treatment",
+      "filename": "hospital_treatment.png",
+      "sha256": "eb13d5b9425a79fc8a1558873a75605f7747ebe68aeeff989ba13bc074507a95",
+      "bytes": 101299,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_leg1_arrival",
+      "filename": "international_train_leg1_arrival.png",
+      "sha256": "cf3f5ea8358334644d4e1c7e69f6d822f920536e2ea84f7a36a79c1ac815e270",
+      "bytes": 246552,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_leg1_boarded",
+      "filename": "international_train_leg1_boarded.png",
+      "sha256": "8050392b4c6bf34bb331ac8c8fe3ac165240eab205974ff94202718636ddcb51",
+      "bytes": 264990,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_leg1_moving",
+      "filename": "international_train_leg1_moving.png",
+      "sha256": "47684e7e568c406c827f6573e375dc7cb3bcfcb47f8d793ce0ec5f45e1807d0b",
+      "bytes": 305314,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_ticket",
+      "filename": "international_train_ticket.png",
+      "sha256": "1ce57c23d32a18f25428732ee41cdcaac78e0f3fdcc9d1d402d046e481095177",
+      "bytes": 122108,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_leg1_arrival",
+      "filename": "metro_transfer_leg1_arrival.png",
+      "sha256": "a9e005a26aab77a5e3b82c6f17cc0fa643ad14668429ab002cc2d5c3b6f4ed72",
+      "bytes": 522068,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_leg1_boarded",
+      "filename": "metro_transfer_leg1_boarded.png",
+      "sha256": "6bd4dccb3f181fa85874e2880ecffe6aabb7819ec2caabc1d9d9a0a6181cf634",
+      "bytes": 247284,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_leg1_moving",
+      "filename": "metro_transfer_leg1_moving.png",
+      "sha256": "cd33f042434c8f214899ba9d6348a4babbc41bc83de71ab184521cf86324b185",
+      "bytes": 302533,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_leg2_arrival",
+      "filename": "metro_transfer_leg2_arrival.png",
+      "sha256": "f2d0cef6539921fe71f726d2bb478631b71b4b993b49382f2d3fa80433e554df",
+      "bytes": 137287,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_leg2_boarded",
+      "filename": "metro_transfer_leg2_boarded.png",
+      "sha256": "8de352e750f252e11dba307057bed6fc53683d4d224179be050bc35385e41852",
+      "bytes": 245058,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_leg2_moving",
+      "filename": "metro_transfer_leg2_moving.png",
+      "sha256": "d843ec9bffc7ba52e8cf4593de4b51c9db486be3f2768fd2bf17252cca99e874",
+      "bytes": 304435,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_ticket",
+      "filename": "metro_transfer_ticket.png",
+      "sha256": "6474652d0dca360f4d0e3751ff141bde3a690641075007607e4bb3d4e72600c5",
+      "bytes": 124741,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "parking",
+      "filename": "parking.png",
+      "sha256": "4b0577ffb2599150a6084837bf2ee1894654ed28e21a14cdaedb50461267362e",
+      "bytes": 975297,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "passenger_flight_ticket",
+      "filename": "passenger_flight_ticket.png",
+      "sha256": "ecf6b5074372393d94dd94bf548400d361438b7673cd891e45f70395da85cd2c",
+      "bytes": 96948,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "penthouse",
+      "filename": "penthouse.png",
+      "sha256": "2c14c7907d26770ca39bed5b292f0bcdbd0a85ce4fccf24eb27f27b6d45cc29c",
+      "bytes": 303735,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "property_offer",
+      "filename": "property_offer.png",
+      "sha256": "c144aba99aba42022681bdee32e727c72658f9ca23d0d9465aec9055f5fa098d",
+      "bytes": 74759,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "property_owned",
+      "filename": "property_owned.png",
+      "sha256": "ccb22dab4a9a655c6bc93a7527ea6abbcca544ead440b227ed6b5b3c9714c956",
+      "bytes": 101466,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "rail_station",
+      "filename": "rail_station.png",
+      "sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+      "bytes": 200517,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_leg1_arrival",
+      "filename": "return_train_leg1_arrival.png",
+      "sha256": "b24ca3f58aa66cbbcaf1c2162aa1e6265d3cea026b5474f98c508b6493e530d0",
+      "bytes": 275255,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_leg1_boarded",
+      "filename": "return_train_leg1_boarded.png",
+      "sha256": "751b04535c1a8af7f9eb477dd0c206263c10e307ec5aef9136a5f61e4b800bae",
+      "bytes": 252553,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_leg1_moving",
+      "filename": "return_train_leg1_moving.png",
+      "sha256": "4cbd14c0cb34143169211194c14d531ad8bf8db4d31e6fa1c5a16b443b74ab48",
+      "bytes": 281019,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_ticket",
+      "filename": "return_train_ticket.png",
+      "sha256": "21d9050d9a8da2352744c0483d49c653214da71429881abd95253872eb1c3360",
+      "bytes": 118518,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "road_directions_active",
+      "filename": "road_directions_active.png",
+      "sha256": "61b72d018ec009d3db9510e279626dde27002a3cbeb57fb33a4dda8e64dfee6e",
+      "bytes": 131282,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "shop_purchase",
+      "filename": "shop_purchase.png",
+      "sha256": "6d7eed3e0c74837453744ef7de167bc963f4f7136180edda06971e92eab9a161",
+      "bytes": 114238,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "supermarket",
+      "filename": "supermarket.png",
+      "sha256": "748a5eef19e684baa78b8155d8e461b75247148b24a37f0aedd9309f8a0482a0",
+      "bytes": 183119,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "training_center",
+      "filename": "training_center.png",
+      "sha256": "57323f5bfca892d4a517f97e1b30d408cb544835a1356378c5d607d240bcdb3b",
+      "bytes": 377128,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "training_systems",
+      "filename": "training_systems.png",
+      "sha256": "93433b522df225323b1df1e1dbb45e7c8628bf2440258b9c59583dc3935cb908",
+      "bytes": 97436,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_ambulance",
+      "filename": "vehicle_ambulance.png",
+      "sha256": "dfe96df2adf45daf6f90d04c20256cdd8214737965079c448295315dba179c87",
+      "bytes": 618150,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_city_bus",
+      "filename": "vehicle_city_bus.png",
+      "sha256": "ea32a90c22921f974bc69b43ebb13d2508bee0c19052f4c2cabe78725b8fa8bd",
+      "bytes": 610612,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_city_car",
+      "filename": "vehicle_city_car.png",
+      "sha256": "2a06d04ed90823fd9be5da81b6a44900fd8384e80b1235fa36fb61fd00ba779c",
+      "bytes": 620770,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_city_taxi",
+      "filename": "vehicle_city_taxi.png",
+      "sha256": "b662cbb52337ec66f754259ee3b282e53827dba732e83b3e77b0f28c51e26b30",
+      "bytes": 620668,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_delivery_van",
+      "filename": "vehicle_delivery_van.png",
+      "sha256": "276369ca94f8602d7d762d074f11a154828bbd57f867f6040c7368dea666d648",
+      "bytes": 616575,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_freight_truck",
+      "filename": "vehicle_freight_truck.png",
+      "sha256": "4f22631260ff65fab9657b5a89b869bd56dab7672f279d5a7aa9d88aa00ab59d",
+      "bytes": 617026,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "selected_original_captures_retained": [
+    "international_train_leg1_boarded.png",
+    "metro_transfer_leg1_boarded.png",
+    "metro_transfer_leg2_arrival.png",
+    "passenger_flight_ticket.png"
+  ],
+  "root_direct_visual_review": [
+    "international_train_leg1_boarded.png",
+    "metro_transfer_leg2_arrival.png",
+    "passenger_flight_ticket.png"
+  ],
+  "agent_direct_visual_review": [
+    "international_train_leg1_boarded.png",
+    "metro_transfer_leg1_boarded.png",
+    "metro_transfer_leg2_arrival.png"
+  ],
+  "retained_files": {
+    "result.json.gz": {
+      "source": "/tmp/phase7-modern-journeys-fd144/result.json",
+      "original_bytes": 702425,
+      "original_sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf",
+      "retained_bytes": 56941,
+      "retained_sha256": "a1f2b57afbb323a81e847a1d7b4d56e896b78c9d1c2192b2c0cc2eaf0eb5e309",
+      "encoding": "gzip; complete original bytes"
+    },
+    "original-job.log.gz": {
+      "source": "/tmp/phase7-modern-journey-job-144153245098.log",
+      "original_bytes": 2802489,
+      "original_sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64",
+      "retained_bytes": 208426,
+      "retained_sha256": "a4c84d8e07e808b5c482fb1defac82e03e115347ad77a04c29c8069df22fff3f",
+      "encoding": "gzip; complete original bytes"
+    },
+    "diagnostic-latest.log.txt.gz": {
+      "source": "/tmp/phase7-modern-journeys-fd144/diagnostic-latest.log.txt",
+      "original_bytes": 262008,
+      "original_sha256": "637b23b23cd5e18975aa9e267e1734f66b2e88738da618f5b576d9f9f2342d69",
+      "retained_bytes": 15806,
+      "retained_sha256": "f0a047a8f70860c468a5e2e94c77f2c95703bfe389da5ab0f027fdb4d36db52f",
+      "encoding": "gzip; complete original bytes"
+    },
+    "derived-boarding-samples.json.gz": {
+      "source": "/tmp/phase7-modern-journey-boarding-samples-fd144.json",
+      "original_bytes": 1528042,
+      "original_sha256": "305b506155aea7058106000db9ce3bb1eea018c7d0dc8654a308f6aca9d938e3",
+      "retained_bytes": 39412,
+      "retained_sha256": "d37b8afbba5717d888af59fe0a852aa0bcfc90c906cc17311276d1f4f17c11ef",
+      "encoding": "gzip; complete original bytes"
+    },
+    "diagnosis.json": {
+      "source": "/tmp/phase7-modern-journey-fd144-diagnosis.json",
+      "bytes": 71595,
+      "sha256": "94e690172361912d0d7bc50a196e10ffa9aa22ece1cf3285c6e5fb8b2c4660b0"
+    },
+    "diagnostic-watchdog-modern-smoke.txt": {
+      "source": "/tmp/phase7-modern-journeys-fd144/diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 21717,
+      "sha256": "24c9b75a6d00bd454781c244b8732d810aca264f0bc1023f6e7b73fbc06bb6e1"
+    },
+    "native-flight-source-audit.json": {
+      "source": "/tmp/phase7-flight-native-source-audit.json",
+      "bytes": 6603,
+      "sha256": "bcc7029887f934b4c5828ff4108e6561171f95b4841c9ba7b39b035cf30abf84"
+    },
+    "international_train_leg1_boarded.png": {
+      "original": true,
+      "bytes": 264990,
+      "sha256": "8050392b4c6bf34bb331ac8c8fe3ac165240eab205974ff94202718636ddcb51"
+    },
+    "metro_transfer_leg1_boarded.png": {
+      "original": true,
+      "bytes": 247284,
+      "sha256": "6bd4dccb3f181fa85874e2880ecffe6aabb7819ec2caabc1d9d9a0a6181cf634"
+    },
+    "metro_transfer_leg2_arrival.png": {
+      "original": true,
+      "bytes": 137287,
+      "sha256": "f2d0cef6539921fe71f726d2bb478631b71b4b993b49382f2d3fa80433e554df"
+    },
+    "passenger_flight_ticket.png": {
+      "original": true,
+      "bytes": 96948,
+      "sha256": "ecf6b5074372393d94dd94bf548400d361438b7673cd891e45f70395da85cd2c"
+    }
+  },
+  "unchanged_bounds": {
+    "flight_step_seconds": 240,
+    "fixture_minutes": 45,
+    "process_minutes": 48,
+    "job_minutes": 60
+  },
+  "interpretation": "Three paid rail itineraries / four completed actual native legs; passenger flight never boarded and full journey acceptance remains failed. AIRPLANE server fleet/timetable was not captured by the original train/ferry observer."
+}

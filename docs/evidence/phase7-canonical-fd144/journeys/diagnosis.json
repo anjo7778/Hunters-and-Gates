@@ -1,0 +1,2367 @@
+{
+  "schema": 1,
+  "scope": "Read-only diagnosis of an original FAILED canonical normal-journey job. Partial consistency checks are not final gate acceptance.",
+  "provenance": {
+    "repository": "anjo7778/Hunters-and-Gates",
+    "workflow_run": 47077728354,
+    "job": 144153245098,
+    "artifact": 15709170724,
+    "pr_head": "325831dc42f04978855347aed131f55f88fccbf6",
+    "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "source_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47077728354/job/144153245098",
+    "original_archive": {
+      "path": "/tmp/phase7-modern-journeys-15709170724.zip",
+      "bytes": 13821742,
+      "sha256": "64bbdafa370ccf799c6e77d36b3cc0a998f6b83bcabaa36ad0da74d89119fef4"
+    },
+    "original_result": {
+      "path": "/tmp/phase7-modern-journeys-fd144/result.json",
+      "bytes": 702425,
+      "sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf"
+    },
+    "original_job_log": {
+      "path": "/tmp/phase7-modern-journey-job-144153245098.log",
+      "bytes": 2802489,
+      "sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64"
+    },
+    "derived_all_boarding_samples": {
+      "path": "/tmp/phase7-modern-journey-boarding-samples-fd144.json",
+      "bytes": 1528042,
+      "sha256": "305b506155aea7058106000db9ce3bb1eea018c7d0dc8654a308f6aca9d938e3"
+    }
+  },
+  "failed_result": {
+    "status": "failed",
+    "current_step": "walk through the actual native open doors for passenger_flight leg 1",
+    "error": "Disposable city fixture watchdog: step deadline exceeded",
+    "watchdog": {
+      "reason": "step",
+      "step_sequence": 900,
+      "step_elapsed_ms": 240007,
+      "total_elapsed_ms": 2654666,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 2700000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "completed_check_count": 900,
+    "original_capture_count": 43,
+    "reload": {}
+  },
+  "completed_paid_rail_itineraries": [
+    {
+      "journey": "international_train",
+      "ticket": "c4008d4b-bda7-4b85-9c07-0bdb40a896bf",
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "gold_before": 908321,
+      "paid": 2,
+      "gold_after": 908319,
+      "origin": "f/0/1/rail_station/0",
+      "destination": "f/1/0/rail_station/0",
+      "endpoint_chunk_requests": 12,
+      "route_preload_requests": 0,
+      "legs": 1
+    },
+    {
+      "journey": "return_train",
+      "ticket": "2f64297c-e815-4232-b4eb-e9d474853341",
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "gold_before": 908319,
+      "paid": 2,
+      "gold_after": 908317,
+      "origin": "f/1/0/rail_station/0",
+      "destination": "f/0/1/rail_station/0",
+      "endpoint_chunk_requests": 12,
+      "route_preload_requests": 0,
+      "legs": 1
+    },
+    {
+      "journey": "metro_transfer",
+      "ticket": "c569e707-96b6-4d5d-bc1e-85049306810e",
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "gold_before": 908317,
+      "paid": 4,
+      "gold_after": 908313,
+      "origin": "f/1/0/metro_station/0",
+      "destination": "f/1/0/metro_station/1",
+      "endpoint_chunk_requests": 14,
+      "route_preload_requests": 0,
+      "legs": 2
+    }
+  ],
+  "completed_native_rail_legs": [
+    {
+      "journey": "international_train",
+      "leg": 1,
+      "native_vehicle": "6540222014646084283",
+      "native_model": "light_rail_3r_rht",
+      "origin_platform": "-3086165268387305408",
+      "destination_platform": "1050382974756862439",
+      "native_route": "1752635760023450680",
+      "door": {
+        "native_platform_validation": true,
+        "world_target": [
+          -774.125,
+          85.05,
+          -433.0
+        ],
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ]
+      },
+      "alighting": {
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "leg": 1,
+        "native_vehicle": "6540222014646084283",
+        "server_on_ground": true,
+        "server_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "server_tick": 19836,
+        "journey": "international_train",
+        "client_tick_after_exit": 19836,
+        "expected_platform_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "1050382974756862439",
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+      },
+      "start_tick": 18388,
+      "arrival_tick": 19781,
+      "reported_travelled_metres": 1555.6907402531026,
+      "distance_between_retained_motion_samples_metres": 1546.1454401177862,
+      "motion_sample_count": 36,
+      "countries": [
+        0,
+        1
+      ],
+      "native_wait": {
+        "policy": "finite_native_train_rotation_v1",
+        "entry_server_tick": 11171,
+        "entry_native_millis": 1796291661363,
+        "boarded_server_tick": 18386,
+        "boarded_native_millis": 1796292022113,
+        "budget_millis": 2207100,
+        "deadline_native_millis": 1796293868463,
+        "quantum_millis": 50,
+        "stall_wall_limit_millis": 240000,
+        "fixture_total_limit_millis": 2700000,
+        "boarded_native_vehicle": "6540222014646084283",
+        "schedule_revalidations": 179
+      },
+      "all_recorded_native_clock_deltas_equal_50ms_per_server_tick": true,
+      "native_wait_progress_count": 179,
+      "native_wait_elapsed_millis": 360750,
+      "boarding_diagnostic_count": 178,
+      "boarding_diagnostic_first_timestamp": "2026-12-03T09:58:55.7264438Z",
+      "boarding_diagnostic_last_timestamp": "2026-12-03T10:04:54.3123928Z",
+      "waiting_decisions": {
+        "WAITING": 172,
+        "RETURNING": 5,
+        "door-selection/not-applicable": 1
+      },
+      "idle_y_range": [
+        85.0,
+        85.0
+      ],
+      "idle_maximum_horizontal_drift_metres": 0.30997212089849635,
+      "selected_door_diagnostic_samples": [
+        178
+      ]
+    },
+    {
+      "journey": "return_train",
+      "leg": 1,
+      "native_vehicle": "-4471665090570596830",
+      "native_model": "light_rail_3r_rht",
+      "origin_platform": "1050382974756862439",
+      "destination_platform": "-3086165268387305408",
+      "native_route": "1752635760023450680",
+      "door": {
+        "native_platform_validation": true,
+        "world_target": [
+          424.875,
+          85.05,
+          -129.0
+        ],
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ]
+      },
+      "alighting": {
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "leg": 1,
+        "native_vehicle": "-4471665090570596830",
+        "server_on_ground": true,
+        "server_position": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "server_tick": 31875,
+        "journey": "return_train",
+        "client_tick_after_exit": 31874,
+        "expected_platform_position": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "-3086165268387305408",
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+      },
+      "start_tick": 30448,
+      "arrival_tick": 31820,
+      "reported_travelled_metres": 1561.6380615382132,
+      "distance_between_retained_motion_samples_metres": 1553.3783264445065,
+      "motion_sample_count": 35,
+      "countries": [
+        1,
+        0
+      ],
+      "native_wait": {
+        "policy": "finite_native_train_rotation_v1",
+        "entry_server_tick": 19943,
+        "entry_native_millis": 1796292099963,
+        "boarded_server_tick": 30446,
+        "boarded_native_millis": 1796292625113,
+        "budget_millis": 1803300,
+        "deadline_native_millis": 1796293903263,
+        "quantum_millis": 50,
+        "stall_wall_limit_millis": 240000,
+        "fixture_total_limit_millis": 2700000,
+        "boarded_native_vehicle": "-4471665090570596830",
+        "schedule_revalidations": 260
+      },
+      "all_recorded_native_clock_deltas_equal_50ms_per_server_tick": true,
+      "native_wait_progress_count": 260,
+      "native_wait_elapsed_millis": 525150,
+      "boarding_diagnostic_count": 258,
+      "boarding_diagnostic_first_timestamp": "2026-12-03T10:06:14.2176812Z",
+      "boarding_diagnostic_last_timestamp": "2026-12-03T10:14:55.3121039Z",
+      "waiting_decisions": {
+        "WAITING": 258
+      },
+      "idle_y_range": [
+        85.0,
+        85.0
+      ],
+      "idle_maximum_horizontal_drift_metres": 0.0,
+      "selected_door_diagnostic_samples": []
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 1,
+      "native_vehicle": "-4471665090570596830",
+      "native_model": "light_rail_3r_rht",
+      "origin_platform": "-5185881247354840567",
+      "destination_platform": "1050382974756862439",
+      "native_route": "-198766831421999288",
+      "door": {
+        "native_platform_validation": true,
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ]
+      },
+      "alighting": {
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "leg": 1,
+        "native_vehicle": "-4471665090570596830",
+        "server_on_ground": true,
+        "server_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "server_tick": 37724,
+        "journey": "metro_transfer",
+        "client_tick_after_exit": 37723,
+        "expected_platform_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "1050382974756862439",
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+      },
+      "start_tick": 36952,
+      "arrival_tick": 37661,
+      "reported_travelled_metres": 649.8357577416893,
+      "distance_between_retained_motion_samples_metres": 589.6120981767216,
+      "motion_sample_count": 19,
+      "countries": [
+        1
+      ],
+      "native_wait": {
+        "policy": "finite_native_train_rotation_v1",
+        "entry_server_tick": 32004,
+        "entry_native_millis": 1796292703013,
+        "boarded_server_tick": 36950,
+        "boarded_native_millis": 1796292950313,
+        "budget_millis": 2207100,
+        "deadline_native_millis": 1796294910113,
+        "quantum_millis": 50,
+        "stall_wall_limit_millis": 240000,
+        "fixture_total_limit_millis": 2700000,
+        "boarded_native_vehicle": "-4471665090570596830",
+        "schedule_revalidations": 123
+      },
+      "all_recorded_native_clock_deltas_equal_50ms_per_server_tick": true,
+      "native_wait_progress_count": 123,
+      "native_wait_elapsed_millis": 247300,
+      "boarding_diagnostic_count": 122,
+      "boarding_diagnostic_first_timestamp": "2026-12-03T10:16:17.3201162Z",
+      "boarding_diagnostic_last_timestamp": "2026-12-03T10:20:22.5172087Z",
+      "waiting_decisions": {
+        "WAITING": 121,
+        "door-selection/not-applicable": 1
+      },
+      "idle_y_range": [
+        85.0,
+        85.0
+      ],
+      "idle_maximum_horizontal_drift_metres": 0.0,
+      "selected_door_diagnostic_samples": [
+        122
+      ]
+    },
+    {
+      "journey": "metro_transfer",
+      "leg": 2,
+      "native_vehicle": "-4471665090570596830",
+      "native_model": "light_rail_3r_rht",
+      "origin_platform": "1050382974756862439",
+      "destination_platform": "1658786387448600374",
+      "native_route": "-6016711426091239933",
+      "door": {
+        "native_platform_validation": true,
+        "world_target": [
+          424.875,
+          85.05,
+          -129.0
+        ],
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ]
+      },
+      "alighting": {
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          546.5,
+          85.0,
+          -206.5
+        ],
+        "leg": 2,
+        "native_vehicle": "-4471665090570596830",
+        "server_on_ground": true,
+        "server_position": [
+          546.5,
+          85.0,
+          -206.5
+        ],
+        "server_tick": 39769,
+        "journey": "metro_transfer",
+        "client_tick_after_exit": 39768,
+        "expected_platform_position": [
+          546.5,
+          85.0,
+          -206.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "1658786387448600374",
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+      },
+      "start_tick": 39249,
+      "arrival_tick": 39702,
+      "reported_travelled_metres": 284.6544034275695,
+      "distance_between_retained_motion_samples_metres": 273.68084776799145,
+      "motion_sample_count": 12,
+      "countries": [
+        1
+      ],
+      "native_wait": {
+        "policy": "finite_native_train_rotation_v1",
+        "entry_server_tick": 37744,
+        "entry_native_millis": 1796292990013,
+        "boarded_server_tick": 39247,
+        "boarded_native_millis": 1796293065163,
+        "budget_millis": 2207100,
+        "deadline_native_millis": 1796295197113,
+        "quantum_millis": 50,
+        "stall_wall_limit_millis": 240000,
+        "fixture_total_limit_millis": 2700000,
+        "boarded_native_vehicle": "-4471665090570596830",
+        "schedule_revalidations": 38
+      },
+      "all_recorded_native_clock_deltas_equal_50ms_per_server_tick": true,
+      "native_wait_progress_count": 38,
+      "native_wait_elapsed_millis": 75150,
+      "boarding_diagnostic_count": 36,
+      "boarding_diagnostic_first_timestamp": "2026-12-03T10:21:04.3146722Z",
+      "boarding_diagnostic_last_timestamp": "2026-12-03T10:22:15.3120677Z",
+      "waiting_decisions": {
+        "WAITING": 36
+      },
+      "idle_y_range": [
+        85.0,
+        85.0
+      ],
+      "idle_maximum_horizontal_drift_metres": 0.0,
+      "selected_door_diagnostic_samples": []
+    }
+  ],
+  "international_waiting_observations": {
+    "sample_count": 178,
+    "returning_samples": [
+      87,
+      96,
+      104,
+      110,
+      114
+    ],
+    "observed_forward_key_samples": [
+      92,
+      100,
+      101
+    ],
+    "touching_body_samples": [
+      83,
+      87,
+      92,
+      101,
+      110
+    ],
+    "all_y_85": true,
+    "input_timing_limit": "Each diagnostic logs prior applied input and the current computed waiting decision before applying the latter. RETURNING need not show prior forward=true; WAITING can show the prior forward input being released.",
+    "selected_original_samples": [
+      {
+        "journey": "international_train",
+        "sample": 1,
+        "client_tick": 11173,
+        "player": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": false,
+          "decision": "WAITING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [],
+        "last_server_tick": 11171,
+        "last_native_millis": 1796291661363,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "-4085792955648476741",
+            "current_route": "-6559616033806009160",
+            "next_platform": "1050382974756862439",
+            "head": [
+              -532.8332122917886,
+              81.38579416664838,
+              -241.46164707747548
+            ],
+            "next_route": "-6559616033806009160",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T09:58:55.7264438Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 83,
+        "client_tick": 14494,
+        "player": [
+          -772.3558897739472,
+          85.0,
+          -430.69159614474586
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": false,
+          "decision": "WAITING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.03130130840425415,
+          -0.0784000015258789,
+          -0.0412761623764168
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": true,
+            "motion": [
+              -0.04786469413187804,
+              -0.078375,
+              -0.02596896854641432
+            ],
+            "position": [
+              -773.0444476410893,
+              85.0,
+              -430.8736357992938
+            ],
+            "pushable": true,
+            "id": 3069,
+            "type": "slrdungeons:wind_screecher"
+          },
+          {
+            "touching": true,
+            "motion": [
+              0.05838261177512285,
+              -0.078375,
+              0.12216673648133512
+            ],
+            "position": [
+              -772.224656628691,
+              85.0,
+              -429.97615977622485
+            ],
+            "pushable": true,
+            "id": 3068,
+            "type": "slrdungeons:wind_screecher"
+          }
+        ],
+        "last_server_tick": 14453,
+        "last_native_millis": 1796291825463,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": 1,
+            "current_platform": "-5185881247354840567",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1050382974756862439",
+            "head": [
+              287.5,
+              84.0,
+              -204.5
+            ],
+            "next_route": "-8190216567910285895",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:01:41.8121561Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 87,
+        "client_tick": 14657,
+        "player": [
+          -772.5165627635629,
+          85.0,
+          -430.7665698274417
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": true,
+          "decision": "RETURNING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          -0.02119676503117529,
+          -0.0784000015258789,
+          -0.054243693433517585
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": true,
+            "motion": [
+              0.023566701250575472,
+              -0.078375,
+              0.16188270465932159
+            ],
+            "position": [
+              -772.3621600115741,
+              85.0,
+              -430.07637080439815
+            ],
+            "pushable": true,
+            "id": 3068,
+            "type": "slrdungeons:wind_screecher"
+          }
+        ],
+        "last_server_tick": 14616,
+        "last_native_millis": 1796291833613,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "-5185881247354840567",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1050382974756862439",
+            "head": [
+              288.54472118447734,
+              84.01461705949212,
+              -170.32781697827934
+            ],
+            "next_route": "-8190216567910285895",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:01:49.9151013Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 92,
+        "client_tick": 14860,
+        "player": [
+          -772.3364960355465,
+          85.0,
+          -430.3144226616383
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": false,
+          "decision": "WAITING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.04831127806221667,
+          -0.0784000015258789,
+          -0.0012748048421027391
+        ],
+        "player_input": {
+          "fixture_forward_key": true,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 1.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": true,
+            "motion": [
+              -0.10581160575200263,
+              -0.078375,
+              -0.033746642248466865
+            ],
+            "position": [
+              -773.0357801649305,
+              85.0,
+              -430.66976514274694
+            ],
+            "pushable": true,
+            "id": 3069,
+            "type": "slrdungeons:wind_screecher"
+          }
+        ],
+        "last_server_tick": 14820,
+        "last_native_millis": 1796291843813,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "-5185881247354840567",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1050382974756862439",
+            "head": [
+              289.9786937332203,
+              90.0,
+              -272.49999567257237
+            ],
+            "next_route": "-8190216567910285895",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:00.1121543Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 96,
+        "client_tick": 15023,
+        "player": [
+          -772.3566647933429,
+          85.0,
+          -430.27479295173265
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": true,
+          "decision": "RETURNING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.006997271603483896,
+          -0.0784000015258789,
+          0.011964019072533798
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": false,
+            "motion": [
+              0.00325,
+              -0.078375,
+              -0.03775
+            ],
+            "position": [
+              -772.7494192869085,
+              85.0,
+              -431.06589887956534
+            ],
+            "pushable": true,
+            "id": 3201,
+            "type": "slrdungeons:grave_bat"
+          }
+        ],
+        "last_server_tick": 14982,
+        "last_native_millis": 1796291851913,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "-5185881247354840567",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1050382974756862439",
+            "head": [
+              426.2272665381209,
+              85.77504089552392,
+              -122.7676397505256
+            ],
+            "next_route": "-8190216567910285895",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:08.2140004Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 100,
+        "client_tick": 15187,
+        "player": [
+          -772.3528782732752,
+          85.0,
+          -430.4031855936584
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": false,
+          "decision": "WAITING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          -0.03837215006336065,
+          -0.0784000015258789,
+          -0.041276155240783145
+        ],
+        "player_input": {
+          "fixture_forward_key": true,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 1.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": false,
+            "motion": [
+              0.0,
+              -0.078375,
+              -0.00475
+            ],
+            "position": [
+              -772.9610458805091,
+              85.0,
+              -430.52678812873484
+            ],
+            "pushable": true,
+            "id": 3201,
+            "type": "slrdungeons:grave_bat"
+          }
+        ],
+        "last_server_tick": 15146,
+        "last_native_millis": 1796291860113,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "1050382974756862439",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1658786387448600374",
+            "head": [
+              423.5,
+              84.0,
+              -139.9018207695717
+            ],
+            "next_route": "-6016711426091239933",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:16.4121435Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 101,
+        "client_tick": 15225,
+        "player": [
+          -772.3017269162176,
+          85.0,
+          -430.45996845960445
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": false,
+          "decision": "WAITING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.03477398610480684,
+          -0.0784000015258789,
+          0.007541157240781733
+        ],
+        "player_input": {
+          "fixture_forward_key": true,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 1.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": true,
+            "motion": [
+              -0.07879107479075934,
+              -0.078375,
+              -0.1642779848607303
+            ],
+            "position": [
+              -772.6748298048482,
+              85.0,
+              -430.6450838316615
+            ],
+            "pushable": true,
+            "id": 3201,
+            "type": "slrdungeons:grave_bat"
+          },
+          {
+            "touching": true,
+            "motion": [
+              -0.18229866463590433,
+              -0.078375,
+              0.10430735142341296
+            ],
+            "position": [
+              -773.0430019048997,
+              85.0,
+              -430.4159322354038
+            ],
+            "pushable": true,
+            "id": 3069,
+            "type": "slrdungeons:wind_screecher"
+          }
+        ],
+        "last_server_tick": 15186,
+        "last_native_millis": 1796291862113,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": 1,
+            "current_platform": "1050382974756862439",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1658786387448600374",
+            "head": [
+              423.5,
+              84.0,
+              -140.5
+            ],
+            "next_route": "-6016711426091239933",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:18.3121722Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 104,
+        "client_tick": 15347,
+        "player": [
+          -772.4106946773528,
+          85.0,
+          -430.2031713034742
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": true,
+          "decision": "RETURNING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.011814677562097371,
+          -0.0784000015258789,
+          0.03855704083273919
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": false,
+            "motion": [
+              -0.0135,
+              -0.078375,
+              -0.045625
+            ],
+            "position": [
+              -772.5999017409337,
+              85.0,
+              -430.82595687049894
+            ],
+            "pushable": true,
+            "id": 3201,
+            "type": "slrdungeons:grave_bat"
+          }
+        ],
+        "last_server_tick": 15308,
+        "last_native_millis": 1796291868213,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "1050382974756862439",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1658786387448600374",
+            "head": [
+              423.5,
+              84.0,
+              -140.5
+            ],
+            "next_route": "-6016711426091239933",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:24.4132461Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 110,
+        "client_tick": 15590,
+        "player": [
+          -772.2503300088474,
+          85.0,
+          -430.5304448459843
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": true,
+          "decision": "RETURNING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.04272697342749269,
+          -0.0784000015258789,
+          0.023623286396966058
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": true,
+            "motion": [
+              0.19415876568756252,
+              -0.078375,
+              -0.10115448277671454
+            ],
+            "position": [
+              -772.4708297164351,
+              85.0,
+              -431.1013605565201
+            ],
+            "pushable": true,
+            "id": 3201,
+            "type": "slrdungeons:grave_bat"
+          },
+          {
+            "touching": false,
+            "motion": [
+              -0.078875,
+              -0.078375,
+              0.061
+            ],
+            "position": [
+              -773.1046820746527,
+              85.0,
+              -430.42428927951386
+            ],
+            "pushable": true,
+            "id": 3069,
+            "type": "slrdungeons:wind_screecher"
+          }
+        ],
+        "last_server_tick": 15550,
+        "last_native_millis": 1796291880313,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "1050382974756862439",
+            "siding": "-4085792955648476741",
+            "current_route": "-8190216567910285895",
+            "next_platform": "1658786387448600374",
+            "head": [
+              500.1710594764345,
+              83.09524001338907,
+              -173.96247908052092
+            ],
+            "next_route": "-6016711426091239933",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:36.6120809Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 114,
+        "client_tick": 15752,
+        "player": [
+          -772.5180334604739,
+          85.0,
+          -430.2382708074359
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "platform_waiting": {
+          "target": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "scope": "Ordinary input on loaded original platform footing only",
+          "jump": false,
+          "forward": true,
+          "decision": "RETURNING"
+        },
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          -0.006334123711017778,
+          -0.0784000015258789,
+          0.023618919329375373
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [
+          {
+            "touching": false,
+            "motion": [
+              0.09691801906787938,
+              -0.0768075,
+              -0.20269606681196323
+            ],
+            "position": [
+              -772.287841796875,
+              85.0,
+              -430.857666015625
+            ],
+            "pushable": true,
+            "id": 3201,
+            "type": "slrdungeons:grave_bat"
+          },
+          {
+            "touching": false,
+            "motion": [
+              -0.021125,
+              -0.078375,
+              -0.01175
+            ],
+            "position": [
+              -773.3981119791667,
+              85.0,
+              -430.748291015625
+            ],
+            "pushable": true,
+            "id": 3069,
+            "type": "slrdungeons:wind_screecher"
+          }
+        ],
+        "last_server_tick": 15712,
+        "last_native_millis": 1796291888413,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "0",
+            "next_platform": "-3086165268387305408",
+            "head": [
+              -653.0,
+              84.0,
+              -191.5
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": false
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": 1,
+            "current_platform": "1658786387448600374",
+            "siding": "-4085792955648476741",
+            "current_route": "-6016711426091239933",
+            "next_platform": "1050382974756862439",
+            "head": [
+              543.5,
+              84.0,
+              -220.5
+            ],
+            "next_route": "-6016711426091239933",
+            "on_route": true
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:02:44.7120702Z"
+      },
+      {
+        "journey": "international_train",
+        "sample": 178,
+        "client_tick": 18346,
+        "player": [
+          -773.1788571599063,
+          85.0,
+          -431.5315240261079
+        ],
+        "origin_platform": "-3086165268387305408",
+        "destination_platform": "1050382974756862439",
+        "route": "1752635760023450680",
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": 1,
+            "destination": "1050382974756862439",
+            "origin": "-3086165268387305408",
+            "moving": false,
+            "head": [
+              -775.5,
+              84.0,
+              -444.5
+            ],
+            "next_route": "1752635760023450680",
+            "native_doors_open": true,
+            "route": "1752635760023450680"
+          }
+        ],
+        "doors": [
+          {
+            "target": [
+              -774.125,
+              85.05,
+              -439.0
+            ],
+            "platform_valid": true,
+            "below_target": "Block{minecraft:air}",
+            "distance_squared": 56.67581964646424,
+            "native_bounds": [
+              1.25,
+              1.0,
+              -6.875,
+              1.5,
+              1.0,
+              -5.125
+            ],
+            "vehicle": "6540222014646084283",
+            "model": "light_rail_3r_rht",
+            "vertical_difference": 0.04999999999999716
+          },
+          {
+            "target": [
+              -774.125,
+              85.05,
+              -433.0
+            ],
+            "platform_valid": true,
+            "below_target": "Block{minecraft:air}",
+            "distance_squared": 3.0541079597589036,
+            "native_bounds": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "vehicle": "6540222014646084283",
+            "model": "light_rail_3r_rht",
+            "vertical_difference": 0.04999999999999716
+          },
+          {
+            "target": [
+              -774.125,
+              85.05,
+              -427.0
+            ],
+            "platform_valid": true,
+            "below_target": "Block{minecraft:air}",
+            "distance_squared": 21.432396273053566,
+            "native_bounds": [
+              1.25,
+              1.0,
+              5.125,
+              1.5,
+              1.0,
+              6.875
+            ],
+            "vehicle": "6540222014646084283",
+            "model": "light_rail_3r_rht",
+            "vertical_difference": 0.04999999999999716
+          }
+        ],
+        "selected": "6540222014646084283",
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          -0.06333103680935608,
+          -0.0784000015258789,
+          -0.09829229021488084
+        ],
+        "player_input": {
+          "fixture_forward_key": true,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 1.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [],
+        "last_server_tick": 18305,
+        "last_native_millis": 1796292018063,
+        "last_native_fleet": [
+          {
+            "vehicle": "6540222014646084283",
+            "door_multiplier": -1,
+            "current_platform": "-3086165268387305408",
+            "siding": "7420706830946981288",
+            "current_route": "1752635760023450680",
+            "next_platform": "1050382974756862439",
+            "head": [
+              -775.5,
+              84.0,
+              -443.8876266573897
+            ],
+            "next_route": "1752635760023450680",
+            "on_route": true
+          },
+          {
+            "vehicle": "-4471665090570596830",
+            "door_multiplier": -1,
+            "current_platform": "1050382974756862439",
+            "siding": "-4085792955648476741",
+            "current_route": "0",
+            "next_platform": "1050382974756862439",
+            "head": [
+              271.5,
+              84.0,
+              147.0
+            ],
+            "next_route": "9105535374381168281",
+            "on_route": false
+          }
+        ],
+        "_log_timestamp": "2026-12-03T10:04:54.3123928Z"
+      }
+    ],
+    "inference_limit": "This run observes correction during native mob contact with retained footing and later actual boarding. It does not prove every prior displacement force or guarantee every future waiting condition."
+  },
+  "passenger_flight_first_blocker": {
+    "diagnostic_count": 119,
+    "first_timestamp": "2026-12-03T10:23:18.5188792Z",
+    "last_timestamp": "2026-12-03T10:27:17.1122695Z",
+    "player_position_all_samples": [
+      -834.5,
+      75.0,
+      -82.5
+    ],
+    "floor": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+    "velocity_all_samples": true,
+    "velocity": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "origin_platform": "-8294727923157876598",
+    "destination_platform": "542971163904216395",
+    "native_route": "-6821857069838878450",
+    "counts_frequencies": [
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "samples": 118
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "samples": 1
+      }
+    ],
+    "ticket_transaction": {
+      "destination": "f/1/0/airport/0",
+      "gold_after": 908308,
+      "origin": "f/0/1/airport/0",
+      "other_actor_tickets": [],
+      "mode": "FLIGHT",
+      "other_actor_ticket_count": 0,
+      "new_player_tickets": [
+        "dec93a53-e5ac-4bea-87b3-5220835e6ea2"
+      ],
+      "gold_before": 908313,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "client_gold": 908308,
+      "server_message": "Ticket reserved for 5 gold; boarding eligibility in 0 game seconds."
+    },
+    "selected_original_samples": [
+      {
+        "journey": "passenger_flight",
+        "sample": 1,
+        "client_tick": 40387,
+        "player": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "origin_platform": "-8294727923157876598",
+        "destination_platform": "542971163904216395",
+        "route": "-6821857069838878450",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [],
+        "_log_timestamp": "2026-12-03T10:23:18.5188792Z"
+      },
+      {
+        "journey": "passenger_flight",
+        "sample": 115,
+        "client_tick": 44994,
+        "player": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "origin_platform": "-8294727923157876598",
+        "destination_platform": "542971163904216395",
+        "route": "-6821857069838878450",
+        "counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [],
+        "_log_timestamp": "2026-12-03T10:27:09.0160989Z"
+      },
+      {
+        "journey": "passenger_flight",
+        "sample": 119,
+        "client_tick": 45158,
+        "player": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "origin_platform": "-8294727923157876598",
+        "destination_platform": "542971163904216395",
+        "route": "-6821857069838878450",
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "counts_order": [
+          "visible_vehicles",
+          "at_origin",
+          "matching_itinerary",
+          "open_stopped_fleet",
+          "native_door_boxes",
+          "platform_valid_boxes"
+        ],
+        "fleet": [],
+        "doors": [],
+        "selected": "none",
+        "on_ground": true,
+        "horizontal_collision": false,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "player_motion": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "player_input": {
+          "fixture_forward_key": false,
+          "strafe": 0.0,
+          "crouch": false,
+          "forward": 0.0,
+          "jump": false,
+          "fixture_jump_key": false
+        },
+        "nearby_bodies": [],
+        "_log_timestamp": "2026-12-03T10:27:17.1122695Z"
+      }
+    ],
+    "observed_failure": "No origin-matching vehicle or door candidate reached selection during the unchanged 240-second boarding step. The player remained grounded and stationary on the native platform.",
+    "inference_limit": "No flight server-fleet/timetable observer is retained here. These client samples alone do not distinguish absent, out-of-view, wrong-route, or later-arriving aircraft. No collision or reach failure is demonstrated because selection never reached a matching aircraft door."
+  },
+  "read_only_checks": {
+    "fare_and_native_motion_helpers": "Existing canonical verify_modern_journeys.fare and samples applied only to the three completed rail itineraries/four legs.",
+    "original_capture_hash_and_pixel_integrity": {
+      "checked_count": 43,
+      "captures": [
+        {
+          "filename": "airport.png",
+          "sha256": "d8a64e40be3096113778406125dc9e64c0e5e82293e594db6f4dc3d67f16e29e",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1167
+        },
+        {
+          "filename": "border_taxi_boarded.png",
+          "sha256": "e3b3a6888e87a251597de8a4c1abdabe32a89d6f2b76886c9bebf3d543a0cd73",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 2070
+        },
+        {
+          "filename": "border_taxi_moving.png",
+          "sha256": "e611305118d7c84b922f71e205014f337245d63b6c09032a65fb58217e75e84b",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1639
+        },
+        {
+          "filename": "border_taxi_paid_ticket.png",
+          "sha256": "292d00ea4a64880a532dd06a4cd2e31a9dde0ca34f25ba7373076b1c61843f31",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 445
+        },
+        {
+          "filename": "bus_boarded.png",
+          "sha256": "be7f25fc1471114c3e3aa8fb451fc822efbcc42c60a0a689c299272061eea3e5",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1482
+        },
+        {
+          "filename": "bus_moving.png",
+          "sha256": "8df9cb20cd0b84213e2bb114f63ec351a6aec4f2e00feeeda5358f50f13284eb",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1084
+        },
+        {
+          "filename": "bus_paid_ticket.png",
+          "sha256": "59bb449bbb69d4b21c1b3ff1842e99ed4c823d3990e0e4fc4aee2667773ce2b7",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 527
+        },
+        {
+          "filename": "bus_terminal.png",
+          "sha256": "fb876a9122822c76a230abf28af4e1386a03623394306fba658fa0be1e62f4f9",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1065
+        },
+        {
+          "filename": "creation.png",
+          "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 14
+        },
+        {
+          "filename": "hospital.png",
+          "sha256": "a1ccf0feea943deac79137a89c5d958a9df3887c810a86167d93bf28ddcaff98",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 818
+        },
+        {
+          "filename": "hospital_treatment.png",
+          "sha256": "eb13d5b9425a79fc8a1558873a75605f7747ebe68aeeff989ba13bc074507a95",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 407
+        },
+        {
+          "filename": "international_train_leg1_arrival.png",
+          "sha256": "cf3f5ea8358334644d4e1c7e69f6d822f920536e2ea84f7a36a79c1ac815e270",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 603
+        },
+        {
+          "filename": "international_train_leg1_boarded.png",
+          "sha256": "8050392b4c6bf34bb331ac8c8fe3ac165240eab205974ff94202718636ddcb51",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 582
+        },
+        {
+          "filename": "international_train_leg1_moving.png",
+          "sha256": "47684e7e568c406c827f6573e375dc7cb3bcfcb47f8d793ce0ec5f45e1807d0b",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 831
+        },
+        {
+          "filename": "international_train_ticket.png",
+          "sha256": "1ce57c23d32a18f25428732ee41cdcaac78e0f3fdcc9d1d402d046e481095177",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 502
+        },
+        {
+          "filename": "metro_transfer_leg1_arrival.png",
+          "sha256": "a9e005a26aab77a5e3b82c6f17cc0fa643ad14668429ab002cc2d5c3b6f4ed72",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 701
+        },
+        {
+          "filename": "metro_transfer_leg1_boarded.png",
+          "sha256": "6bd4dccb3f181fa85874e2880ecffe6aabb7819ec2caabc1d9d9a0a6181cf634",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 856
+        },
+        {
+          "filename": "metro_transfer_leg1_moving.png",
+          "sha256": "cd33f042434c8f214899ba9d6348a4babbc41bc83de71ab184521cf86324b185",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 847
+        },
+        {
+          "filename": "metro_transfer_leg2_arrival.png",
+          "sha256": "f2d0cef6539921fe71f726d2bb478631b71b4b993b49382f2d3fa80433e554df",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 348
+        },
+        {
+          "filename": "metro_transfer_leg2_boarded.png",
+          "sha256": "8de352e750f252e11dba307057bed6fc53683d4d224179be050bc35385e41852",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 547
+        },
+        {
+          "filename": "metro_transfer_leg2_moving.png",
+          "sha256": "d843ec9bffc7ba52e8cf4593de4b51c9db486be3f2768fd2bf17252cca99e874",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 722
+        },
+        {
+          "filename": "metro_transfer_ticket.png",
+          "sha256": "6474652d0dca360f4d0e3751ff141bde3a690641075007607e4bb3d4e72600c5",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 562
+        },
+        {
+          "filename": "parking.png",
+          "sha256": "4b0577ffb2599150a6084837bf2ee1894654ed28e21a14cdaedb50461267362e",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1532
+        },
+        {
+          "filename": "passenger_flight_ticket.png",
+          "sha256": "ecf6b5074372393d94dd94bf548400d361438b7673cd891e45f70395da85cd2c",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 345
+        },
+        {
+          "filename": "penthouse.png",
+          "sha256": "2c14c7907d26770ca39bed5b292f0bcdbd0a85ce4fccf24eb27f27b6d45cc29c",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 660
+        },
+        {
+          "filename": "property_offer.png",
+          "sha256": "c144aba99aba42022681bdee32e727c72658f9ca23d0d9465aec9055f5fa098d",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 203
+        },
+        {
+          "filename": "property_owned.png",
+          "sha256": "ccb22dab4a9a655c6bc93a7527ea6abbcca544ead440b227ed6b5b3c9714c956",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 393
+        },
+        {
+          "filename": "rail_station.png",
+          "sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 252
+        },
+        {
+          "filename": "return_train_leg1_arrival.png",
+          "sha256": "b24ca3f58aa66cbbcaf1c2162aa1e6265d3cea026b5474f98c508b6493e530d0",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 651
+        },
+        {
+          "filename": "return_train_leg1_boarded.png",
+          "sha256": "751b04535c1a8af7f9eb477dd0c206263c10e307ec5aef9136a5f61e4b800bae",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 570
+        },
+        {
+          "filename": "return_train_leg1_moving.png",
+          "sha256": "4cbd14c0cb34143169211194c14d531ad8bf8db4d31e6fa1c5a16b443b74ab48",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 704
+        },
+        {
+          "filename": "return_train_ticket.png",
+          "sha256": "21d9050d9a8da2352744c0483d49c653214da71429881abd95253872eb1c3360",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 537
+        },
+        {
+          "filename": "road_directions_active.png",
+          "sha256": "61b72d018ec009d3db9510e279626dde27002a3cbeb57fb33a4dda8e64dfee6e",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 535
+        },
+        {
+          "filename": "shop_purchase.png",
+          "sha256": "6d7eed3e0c74837453744ef7de167bc963f4f7136180edda06971e92eab9a161",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 502
+        },
+        {
+          "filename": "supermarket.png",
+          "sha256": "748a5eef19e684baa78b8155d8e461b75247148b24a37f0aedd9309f8a0482a0",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 294
+        },
+        {
+          "filename": "training_center.png",
+          "sha256": "57323f5bfca892d4a517f97e1b30d408cb544835a1356378c5d607d240bcdb3b",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 511
+        },
+        {
+          "filename": "training_systems.png",
+          "sha256": "93433b522df225323b1df1e1dbb45e7c8628bf2440258b9c59583dc3935cb908",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 424
+        },
+        {
+          "filename": "vehicle_ambulance.png",
+          "sha256": "dfe96df2adf45daf6f90d04c20256cdd8214737965079c448295315dba179c87",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1424
+        },
+        {
+          "filename": "vehicle_city_bus.png",
+          "sha256": "ea32a90c22921f974bc69b43ebb13d2508bee0c19052f4c2cabe78725b8fa8bd",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1395
+        },
+        {
+          "filename": "vehicle_city_car.png",
+          "sha256": "2a06d04ed90823fd9be5da81b6a44900fd8384e80b1235fa36fb61fd00ba779c",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1407
+        },
+        {
+          "filename": "vehicle_city_taxi.png",
+          "sha256": "b662cbb52337ec66f754259ee3b282e53827dba732e83b3e77b0f28c51e26b30",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1415
+        },
+        {
+          "filename": "vehicle_delivery_van.png",
+          "sha256": "276369ca94f8602d7d762d074f11a154828bbd57f867f6040c7368dea666d648",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1407
+        },
+        {
+          "filename": "vehicle_freight_truck.png",
+          "sha256": "4f22631260ff65fab9657b5a89b869bd56dab7672f279d5a7aa9d88aa00ab59d",
+          "width": 1280,
+          "height": 720,
+          "sampled_colors": 1408
+        }
+      ]
+    },
+    "direct_visual_review": [
+      "international_train_leg1_boarded.png",
+      "metro_transfer_leg1_boarded.png",
+      "metro_transfer_leg2_arrival.png"
+    ],
+    "full_verifier": "Not rerun or bypassed: canonical verifier was skipped after command failure; required flight and saved/reloaded fleet evidence is absent.",
+    "verifier_source_boundary": "git diff from fd144fd78bdcce226f7992bcd5d79e3aba5b5729 returned empty for tools/verify_modern_journeys.py, tools/verify_native_timetable.py, tools/verify_city_smoke.py at analysis time."
+  },
+  "limits": [
+    "Whole fixture 45 minutes, process 48 minutes, job 60 minutes; ordinary flight step 240 seconds. No deadline, timetable, physics, key handling, assertion, source, or refs changed during this analysis.",
+    "Passenger flight boarding/movement/arrival, private charter, private-aircraft purchase/flight/storage, arrived-ticket persistence, and same-world reopen were not reached.",
+    "services.native_fleet_saved is absent and reload is empty. No final saved-fleet binding or same-world reopen acceptance is inferred from partial native waits.",
+    "Diagnostic sampling is approximately every two seconds. Return-train and second-metro boarding occurred between samples; their native door, authoritative movement, and exact destination alighting receipts provide the observed boarding evidence.",
+    "The single metro-leg1 Y84 sample belongs to selected-door approach; idle WAITING/RETURNING samples remained Y85. The leg then boarded, travelled, and alighted on the exact native destination platform.",
+    "The retained images were decoded and hash checked without modification; only three listed images were directly visually reviewed in this analysis."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "authenticated_and_patched",
+  "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+  "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "original_ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "diagnostic_commit": "ccc948b49b7d65c74ae5f5b5c1bc96481feab862",
+  "diagnostic_head": "1c56ea2787ba079dca4fc0cde75577ee17aede74",
+  "diagnostic_base": "325831dc42f04978855347aed131f55f88fccbf6",
+  "target": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+  "expected_target_sha256": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+  "scope": "Read-only test observations on authenticated frozen source; not canonical acceptance",
+  "fixture_wall_seconds": 120,
+  "fixture_timeout_ticks": 30000,
+  "diagnostic_tree": "37bae3125ee4da0dd481eacceaf409d5f67f729b",
+  "authenticated_manifest_sha256": "f4db76b51bc2ab156286f19e3fd38b3963028510aa92171883f70df9471d5ca6",
+  "original_files_authenticated": 3177,
+  "allowed_new_paths": [
+    ".github/workflows/red-return-diagnostic.yml",
+    ".github/diagnostics/phase7-red-return-observation.patch"
+  ],
+  "patch_sha256": "092cbf42b0534799d0a4a3681c85a5fc173b7ced5bc96d11cd5728c734931476",
+  "target_before_sha256": "f511da32497221c8f1f6dcdac9f779412d4dbf8824c0c3beebd5f45155df1fdb",
+  "target_after_sha256": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+  "applied_diff_sha256": "4087ef7ddc3182854a30b710fe726c644c3a12a83373b1ed03f9532ac84f2e58"
+}

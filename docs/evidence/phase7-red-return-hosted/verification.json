@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "hosted_non_reproduction",
+  "original_failure_resolved": false,
+  "production_fix": "none",
+  "run_id": 47084577337,
+  "job_id": 144177085638,
+  "pr": 186,
+  "source": {
+    "remote_head": "1c56ea2787ba079dca4fc0cde75577ee17aede74",
+    "ci_merge": "ccc948b49b7d65c74ae5f5b5c1bc96481feab862",
+    "ci_tree": "37bae3125ee4da0dd481eacceaf409d5f67f729b",
+    "frozen_base": "325831dc42f04978855347aed131f55f88fccbf6",
+    "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "original_tracked_files_authenticated": 3177,
+    "independently_compared_hosted_manifest_to_reviewed_tree": true,
+    "target_sha256": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+    "patch_sha256": "092cbf42b0534799d0a4a3681c85a5fc173b7ced5bc96d11cd5728c734931476"
+  },
+  "artifact": {
+    "id": 15708134651,
+    "bytes": 368377,
+    "sha256": "eb78a0ed7a02aa599a52b15b2974b70fb2c40ac80502faabb98da0c92c5692cc",
+    "digest_matched_github_api": true,
+    "all_manifest_hashes_verified": true
+  },
+  "native": {
+    "tests": 656,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "red_return_case_count": 1
+  },
+  "native_exit_code": 0,
+  "log_copy_exit_code": 0,
+  "diagnostic_observation_counts": {
+    "before-native-interaction": 1,
+    "after-native-interaction": 1,
+    "before-original-return-assertion": 1
+  },
+  "unchanged": {
+    "job_timeout_minutes": 30,
+    "fixture_wall_seconds": 120,
+    "fixture_timeout_ticks": 30000,
+    "heap_override": null,
+    "retries": 0,
+    "additional_native_profiles": 0
+  },
+  "command": "./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer",
+  "conclusion": "One hosted full ordinary diagnostic passed; every original return predicate was true. Native reset was synchronous at tick12154 and existing Society readiness admitted the final assertion at tick12155. This does not reproduce or explain the original canonical failure.",
+  "retention": {
+    "original_artifact_zip": "hosted-diagnostic-original.zip",
+    "original_artifact_member_hash_manifest": "result.json",
+    "compressed_representations": {
+      "ordinary-gradle.log": "ordinary-gradle.log.gz",
+      "reviewed-observation.patch": "reviewed-observation.patch.gz",
+      "applied-source.diff": "applied-source.diff.gz"
+    },
+    "reason": "Preserve complete original bytes compactly. The unchanged original artifact ZIP also retains every member."
+  },
+  "retained_file_sha256": {
+    "README.md": "b24e5b84e7ce35beedeebb690e1bd7207a62842700eb821e46f326a55456e515",
+    "applied-source.diff.gz": "a2d994297c673754525d5905e078ebae21536183e5e97162c9d77da29c81dbaa",
+    "artifacts.json": "85206a46f0d1a1cb23e21a46922014c9b0dc9dd340cf9a352ce4cac73452327b",
+    "authenticated-files.json.gz": "1a40aa562113c3d7e6c680cc04881fbc74251729608477d08fc49ed065d9677c",
+    "executed-test-source.java.txt": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+    "hosted-diagnostic-original.zip": "eb78a0ed7a02aa599a52b15b2974b70fb2c40ac80502faabb98da0c92c5692cc",
+    "job-original.log.gz": "3f5f6b3fcdb3443249898ee25a7b8969d58aed3556ada0872f870786d684e056",
+    "job-steps-final.json": "2c8f06c1bfd29da8c23d85120404e41ae758248b8aa2746890335ff12f95ae5a",
+    "log-copy-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "merge.json": "064569d769916152725aea80575b89571d19d6dc6f3131a6daf3948af2b2c646",
+    "native-debug.log.gz": "f28118f1ecbf454b9c14d6c01cdb0e25c296814f4bf2cf8083b773cf6fc633bb",
+    "native-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "native-latest.log.gz": "f28118f1ecbf454b9c14d6c01cdb0e25c296814f4bf2cf8083b773cf6fc633bb",
+    "native.xml": "41bba51737acdbdbf6280fd7cafc89e32aace3b5cb5e7fee4d36fcf883386249",
+    "ordinary-gradle.log.gz": "def05a94021ec90bf7b753d077401b5f703cc7196fe36cf1ab7984f0602cfe3e",
+    "result.json": "0aad19dd4d7b560b82283dfa6971b8b9952369df83370954e8851531e2a5f67c",
+    "return-snapshots-original.log.txt": "6321678e87ea771c9f9a7f1f0660d232e7e740ef1fe5cfd1ed47ed139a66e784",
+    "return-snapshots.json": "54064a0b1d34178091c2a99d3f4213f92935daec4aec58a42cb116ea1deb43c3",
+    "reviewed-observation.patch.gz": "9467ed42f6a1482807956f31f5203bb951f403298edf744632e03340ebb46f57",
+    "run-final.json": "32dbfac83d73c6726d2baade872fbc4881b07d07f6d3c41b38e4c89c3187499c",
+    "source-authentication.json": "17adf801b81ee6eff6b1a391c2ab109ef2ce49e456e44247700675fe327f9459"
+  }
+}

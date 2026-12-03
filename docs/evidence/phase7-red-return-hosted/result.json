@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "diagnostic_commit": "ccc948b49b7d65c74ae5f5b5c1bc96481feab862",
+  "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+  "scope": "One hosted diagnostic ordinary invocation; no retry, absence run or canonical acceptance claim",
+  "command": "./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer",
+  "job_timeout_minutes": 30,
+  "fixture_wall_seconds": 120,
+  "fixture_timeout_ticks": 30000,
+  "game_test_filter": null,
+  "heap_override": null,
+  "outcomes": {
+    "resource_audit": "success",
+    "python": "success",
+    "asset_audit": "success",
+    "authenticate": "success",
+    "dependencies": "success",
+    "build": "success",
+    "native": "success"
+  },
+  "retained_files": {
+    "native.xml": {
+      "original_sha256": "41bba51737acdbdbf6280fd7cafc89e32aace3b5cb5e7fee4d36fcf883386249",
+      "retained_sha256": "41bba51737acdbdbf6280fd7cafc89e32aace3b5cb5e7fee4d36fcf883386249"
+    },
+    "native-latest.log.gz": {
+      "original_bytes": 691924,
+      "original_sha256": "578b39b36c95ad4abf2c7dd55b6a2d25a52b465426ab99e2958b3688e349eb9f",
+      "retained_sha256": "f28118f1ecbf454b9c14d6c01cdb0e25c296814f4bf2cf8083b773cf6fc633bb",
+      "compression": "gzip; complete original bytes"
+    },
+    "native-debug.log.gz": {
+      "original_bytes": 691924,
+      "original_sha256": "578b39b36c95ad4abf2c7dd55b6a2d25a52b465426ab99e2958b3688e349eb9f",
+      "retained_sha256": "f28118f1ecbf454b9c14d6c01cdb0e25c296814f4bf2cf8083b773cf6fc633bb",
+      "compression": "gzip; complete original bytes"
+    },
+    "ordinary-gradle.log.gz": {
+      "original_bytes": 650618,
+      "original_sha256": "c834d5b09d1362b3cc26372532c6011f154c397edb6e6044979834cc69b5f52b",
+      "retained_sha256": "def05a94021ec90bf7b753d077401b5f703cc7196fe36cf1ab7984f0602cfe3e",
+      "compression": "gzip; complete original bytes"
+    }
+  },
+  "missing_files": [
+    "addon/build/gametest-world/gametest-results.partial.xml"
+  ],
+  "native_exit_code": 0,
+  "log_copy_exit_code": 0,
+  "diagnostic_observation_counts": {
+    "before-native-interaction": 1,
+    "after-native-interaction": 1,
+    "before-original-return-assertion": 1
+  },
+  "target_sha256": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+  "patch_sha256": "092cbf42b0534799d0a4a3681c85a5fc173b7ced5bc96d11cd5728c734931476",
+  "tracked_worktree_diff": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java"
+  ],
+  "native": {
+    "tests": 656,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "red_return_case_count": 1
+  },
+  "collection_status": "complete",
+  "artifact_file_sha256": {
+    "applied-source.diff": "4087ef7ddc3182854a30b710fe726c644c3a12a83373b1ed03f9532ac84f2e58",
+    "authenticated-files.json.gz": "1a40aa562113c3d7e6c680cc04881fbc74251729608477d08fc49ed065d9677c",
+    "executed-test-source.java.txt": "85431a1caae5d70252401d110ce1516fb63e7e4e7a82f401caa4318d8b4df1f4",
+    "log-copy-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "native-debug.log.gz": "f28118f1ecbf454b9c14d6c01cdb0e25c296814f4bf2cf8083b773cf6fc633bb",
+    "native-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "native-latest.log.gz": "f28118f1ecbf454b9c14d6c01cdb0e25c296814f4bf2cf8083b773cf6fc633bb",
+    "native.xml": "41bba51737acdbdbf6280fd7cafc89e32aace3b5cb5e7fee4d36fcf883386249",
+    "ordinary-gradle.log": "c834d5b09d1362b3cc26372532c6011f154c397edb6e6044979834cc69b5f52b",
+    "ordinary-gradle.log.gz": "def05a94021ec90bf7b753d077401b5f703cc7196fe36cf1ab7984f0602cfe3e",
+    "reviewed-observation.patch": "092cbf42b0534799d0a4a3681c85a5fc173b7ced5bc96d11cd5728c734931476",
+    "source-authentication.json": "17adf801b81ee6eff6b1a391c2ab109ef2ce49e456e44247700675fe327f9459"
+  }
+}

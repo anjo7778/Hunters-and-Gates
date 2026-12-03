@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-03T10:42:52.230616+00:00",
+  "source_commit": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "source_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "blob": "5750558620c3ad4a89d8917e993d1623efe90c10",
+      "sha256": "8c096261e0b3d709c13e6303543c0f1808b5453d749db908a85d7e21db7ff94f"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructurePlan.java",
+      "blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0",
+      "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeServiceSequencer.java",
+      "blob": "db4435524186913ef4f9c758f453b275c6740967",
+      "sha256": "de84f6226d280a3a399fb543212f9f0862d78e8f379e2df1e04732b2319c56e0"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java",
+      "blob": "2ca5cc403f366c28cba41643026b1262b74fec9a",
+      "sha256": "c8c539333bb202515275d11516c8cecc20796aba42693c3f14c268c25ee33988"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "blob": "d2e973db93dec25f92d71f5dbf353765d399e37d",
+      "sha256": "95466a616771af3c23cf7c7ef4205eeb69b1f1835c88f7931d8bc0b6625e0d8f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "blob": "fceb112ce113f6e9d343b295ba1c4d83ad702aab",
+      "sha256": "c726819e1fb0d47633555ddb76b783f7b5c0d1834104d48cbdc1e7d50d519e22"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRailInfrastructureGameTests.java",
+      "blob": "82527aa2d7635efdc6d8a2f0e75b501c69dcce68",
+      "sha256": "7968b458266d74b622fc099fbf647147787d7b105c08aad00754e14009812eb5"
+    }
+  ],
+  "original_artifact": {
+    "id": 15709170724,
+    "sha256": "64bbdafa370ccf799c6e77d36b3cc0a998f6b83bcabaa36ad0da74d89119fef4",
+    "path": "/tmp/phase7-modern-journeys-15709170724.zip"
+  },
+  "native_binary": {
+    "path": "/workspace/scratch/848ad0b8d481/phase7-forge/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "static_javap_file": "/tmp/phase7-forge-flight-mtr-core.javap",
+    "static_javap_sha256": "aafbf58b2e61ef7ed9b8119e07b4a37aa36da3a985efa622ea6964c11530d6fa"
+  },
+  "observed_failure": {
+    "scope": "Client-visible vehicle observations only; no corresponding AIRPLANE server fleet/timetable snapshots were retained.",
+    "step": "passenger_flight leg 1 boarding",
+    "samples": 119,
+    "origin_matching_samples": 0,
+    "all_visible_counts": {
+      "0": 118,
+      "1": 1
+    },
+    "selected_door_samples": 0,
+    "stationary_player": [
+      -834.5,
+      75.0,
+      -82.5
+    ],
+    "step_elapsed_ms": 240007,
+    "total_elapsed_ms": 2654666,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 2700000
+  },
+  "source_derived_expected_native_service": {
+    "scope": "Derived from immutable source and observed airport pair, not measured live fleet state.",
+    "a": "f/0/1/airport/0",
+    "b": "f/1/0/airport/0",
+    "origin_platform": "-8294727923157876598",
+    "destination_platform": "542971163904216395",
+    "link": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3",
+    "public_route": "-6821857069838878450",
+    "a_depot": "7479622969836650037",
+    "a_routes": [
+      "-6821857069838878450"
+    ],
+    "b_depot": "-8480614246355226455",
+    "b_routes": [
+      "-1400202229149188948",
+      "-6821857069838878450",
+      "5555592028247899392"
+    ],
+    "a_service": "A-B-A",
+    "b_service": "hidden B-A; public A-B-A; hidden A-B",
+    "max_vehicles_per_siding": 2,
+    "configured_frequency_each_hour": 12,
+    "use_real_time": false,
+    "repeat_infinitely": false,
+    "cruising_altitude": 384,
+    "platform_dwell_millis": 10000
+  },
+  "native_static_findings": [
+    {
+      "method": "Siding.startGeneratingDepartures/addDeparture",
+      "finding": "Creates maxVehicles return slots initially zero. Accepts a scheduled departure only if a return slot is free, then marks it unavailable until departure + calculated journey time. Configured frequency does not guarantee evenly spaced realized departures."
+    },
+    {
+      "method": "Depot.generatePlatformDirectionsAndWriteDeparturesToSidings",
+      "finding": "Generates requested slots from native game-day frequency, then passes each through Siding.addDeparture. No flight departure array or circuit duration is present in the failed artifact."
+    },
+    {
+      "method": "Vehicle.writeVehiclePositions/lambda$writeVehiclePositions$4",
+      "finding": "Native visibility depends on current path-segment endpoint bounds with client update radius, depot fallback or actual riding identity. A client-empty sample does not prove server fleet absence."
+    },
+    {
+      "method": "Vehicle.railBlockedDistance/checkAndBlockSignal",
+      "finding": "Native AIRPLANE uses occupancy/signals too. These methods can mutate reservations and must not be invoked by a read-only diagnostic. No blocking was observed in the retained failed run."
+    },
+    {
+      "method": "NativeTrainDispatch.controlled",
+      "finding": "Only TRAIN and BOAT use added single-track admission; AIRPLANE is excluded."
+    }
+  ],
+  "existing_tests": {
+    "actual_seed24_airplane_timetable_test_found": false,
+    "native_airplane_test": "NativeTransportMtrGameTests.nativeAirplaneTakesOffFliesBetweenRunwaysAndReturnsToItsOrigin",
+    "scope": "Synthetic isolated 1200m platform pair, one vehicle, frequency48, explicit native instant-deploy. Preserves native movement, but does not prove generated seed24 availability.",
+    "airport_construction_test": "NativeTransportRailInfrastructureGameTests.realStationMetroAirportAndDockAccessReachesNativeBoardingInEveryFacing",
+    "construction_scope": "Reachability/native platform floor proof, not public fleet timetable availability."
+  },
+  "causal_conclusion": "Not established. Need original AIRPLANE server timetable/fleet/path and matching native-client visibility observations during the same unchanged boarding step.",
+  "changes_and_execution": {
+    "production_changed": false,
+    "test_changed": false,
+    "game_run_launched": false,
+    "deadlines_changed": false,
+    "native_operations_invoked": false,
+    "static_javap_only": true
+  }
+}

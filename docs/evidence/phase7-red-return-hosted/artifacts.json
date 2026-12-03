@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 15708134651,
+      "name": "huntersgates-red-return-hosted-diagnostic-ccc948b49b7d65c74ae5f5b5c1bc96481feab862",
+      "size_in_bytes": 368377,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15708134651",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15708134651/zip",
+      "expired": false,
+      "created_at": "2026-12-03T10:25:51Z",
+      "expires_at": "2026-12-17T10:25:49Z",
+      "updated_at": "2026-12-03T10:25:51Z",
+      "digest": "sha256:eb78a0ed7a02aa599a52b15b2974b70fb2c40ac80502faabb98da0c92c5692cc",
+      "workflow_run": {
+        "id": 47084577337,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase7-red-return-hosted-20261203",
+        "head_sha": "1c56ea2787ba079dca4fc0cde75577ee17aede74"
+      }
+    }
+  ]
+}

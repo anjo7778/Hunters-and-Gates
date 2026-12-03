@@ -519,6 +519,34 @@ public final class NativeSocietyEncounterGameTests {
                                     level,gate,isolated,f.society,rank,due,base,false)==base,
                             "Legacy tokens with no reviewed content identity retain native resolution");
                 }finally{tags.put("huntersgates_abstract_guild_raid",frozen);}
+                // Controlled native binding evidence: not actual generation or a teleport.
+                // A generated instance can outlive the live observer roster.
+                String instanceKey=com.huntersandgates.society.raid.NativeRaidContent.GENERATED_INSTANCE_KEY;
+                var beforeBinding=f.hunters.stream().map(SocietyHunterProfile::save).toList();
+                try{
+                    tags.putString(instanceKey,UUID.randomUUID().toString());
+                    var bound=tags.copy();
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.settlementForecast(
+                                    level,gate,isolated,f.society,rank,due,false)==null
+                                    &&!tags.contains("huntersgates_abstract_guild_raid")
+                                    &&tags.getString(instanceKey).equals(bound.getString(instanceKey))
+                                    &&tags.getLong("hs_live_npc_raid_due")==due
+                                    &&beforeBinding.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList()),
+                            "Native generated-instance binding revokes optional forecast settlement even without a live observer");
+                    tags.remove(instanceKey);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due,base,false)==base,
+                            "Removing physical binding evidence cannot restore a revoked abstract token");
+                    tags.put("huntersgates_abstract_guild_raid",frozen.copy());
+                    tags.putInt(instanceKey,42);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractGuildRaid.requiredPower(
+                                    level,gate,isolated,f.society,rank,due,base,false)==base
+                                    &&!tags.contains("huntersgates_abstract_guild_raid")&&tags.getInt(instanceKey)==42,
+                            "Unreadable generated binding also preserves native-only resolution without modifying its evidence");
+                }finally{
+                    tags.remove(instanceKey);
+                    tags.put("huntersgates_abstract_guild_raid",frozen);
+                }
                 var observer=UUID.randomUUID();
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,true);
                 com.nexshey.huntersociety.gate.GateWorldRuntime.setObservedByPlayer(gate,observer,false);
@@ -763,6 +791,20 @@ public final class NativeSocietyEncounterGameTests {
                 com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
                 helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
                         "A separate invocation opens a fresh scope after the cleared pass");
+                String instanceKey=com.huntersandgates.society.raid.NativeRaidContent.GENERATED_INSTANCE_KEY;
+                try{
+                    gate.getPersistentData().putString(instanceKey,UUID.randomUUID().toString());
+                    com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),
+                            "A physically bound gate cannot enter the independent abstract candidate scope");
+                    gate.getPersistentData().remove(instanceKey);
+                    com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                    helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),
+                            "Clearing binding later in the same native invocation cannot re-offer the gate");
+                }finally{gate.getPersistentData().remove(instanceKey);}
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
+                        "Fresh independent scope after controlled physical evidence probe");
                 com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
                 helper.assertTrue(!com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society)
                                 &&com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),

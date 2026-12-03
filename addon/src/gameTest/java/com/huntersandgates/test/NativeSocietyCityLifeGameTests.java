@@ -1042,6 +1042,123 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Direct reconstruction action coverage using disposable recorded original-block geometry. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    @SuppressWarnings("unchecked")
+    public static void nativeCityStoryRepairDispatcherPaysAndRestoresExactlyOnce(GameTestHelper helper)throws Exception{
+        NativeSocietyEncounterGameTests.prepareNativeBridge(helper);
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            var level=fixture.level;var server=level.getServer();
+            var archive=(ChronicleCarrier)(Object)fixture.data;
+            var previousArchive=archive.hg$getChronicleSnapshot();
+            var cacheField=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");
+            cacheField.setAccessible(true);
+            var cache=(Map<net.minecraft.server.MinecraftServer,com.huntersandgates.country.CountrySavedData>)cacheField.get(null);
+            var previousCountries=com.huntersandgates.country.CountryServer.data(server);
+            var countries=new com.huntersandgates.country.CountryState(7L,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(server,new com.huntersandgates.country.CountrySavedData(countries));
+            Husk occupied=null;
+            BlockPos point=fixture.workshop.entrance().relative(Direction.SOUTH,4);
+            var previousBlock=level.getBlockState(point);
+            try{
+                long cycle=fixture.data.getSimulationCycle();
+                helper.assertTrue(cycle>0&&fixture.data.isWorldAgeInitialized(),"Native initialized clock must have a preceding cycle");
+                UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(countries.seed(),0);
+                var history=WorldChronicle.existingWorld(countries.seed(),cycle,WorldChronicle.Era.ESTABLISHED,List.of(region));
+                archive.hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+                var civic=fixture.carrier.hg$getServices().civic();
+                com.huntersandgates.history.NativeChronicleRuntime.bind(server,fixture.data,civic);
+                UUID player=actor.player.getUUID();
+                var capital=countries.country(0).cities().getFirst();
+                helper.assertTrue(countries.enroll(player,true,"",capital.x(),capital.z(),true,null,cycle).residence()==0,
+                        "Disposable Hunter has lawful native registration");
+                civic.observe(player,true,"HG Repair Story",0,"C",com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,cycle);
+                actor.state().golds=100;
+                actor.player.setPos(Vec3.atBottomCenterOf(point.offset(2,0,0)));
+                level.setBlock(point,Blocks.BRICKS.defaultBlockState(),3);
+                CityReconstruction.observe(level,List.of(point));
+                var recorded=fixture.state.repairs().stream().filter(j->j.facility().equals(fixture.workshop.id())).findFirst().orElseThrow();
+                UUID source=recorded.id(),root=CityChronicleSource.identity(source,WorldChronicle.Kind.CITY_REPAIR_NEEDED);
+                var type=StoryObjectives.Type.RECONSTRUCTION;
+                long wallet=PlayerGuildFunds.balance(actor.player),treasury=fixture.state.publicBalance(0),
+                        cityGold=fixture.state.totalGold(),provider=fixture.state.business(fixture.workshop.id()).cash();
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"accept").ok()
+                        &&history.archivedEvent(root).isEmpty(),"Threatened intact block cannot create historical work credit");
+                level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"accept").ok()
+                        &&history.archivedEvent(root).isEmpty(),"Same-cycle observed damage is not yet eligible");
+                // Explicit disposable prior-cycle fixture: preserve the actual captured block and job identity.
+                // Do not mutate the server clock or bypass the native eligibility predicate.
+                var constructor=CityLifeState.RepairJob.class.getDeclaredConstructor(UUID.class,String.class,List.class,long.class);
+                constructor.setAccessible(true);
+                var job=constructor.newInstance(recorded.id(),recorded.facility(),recorded.blocks(),cycle-1);
+                var field=CityLifeState.class.getDeclaredField("repairs");field.setAccessible(true);
+                var repairs=(Map<UUID,CityLifeState.RepairJob>)field.get(fixture.state);
+                helper.assertTrue(repairs.replace(source,recorded,job),"Install only the exact captured prior-cycle fixture");
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.offers(actor.player).stream()
+                        .anyMatch(o->o.source().equals(source)&&o.type()==type&&o.available()&&o.fee()==1),
+                        "The public offer reflects a loaded eligible one-gold repair");
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&PlayerGuildFunds.balance(actor.player)==wallet&&job.restored()==0,
+                        "Work cannot precede accepted objective");
+                civic.observe(player,true,"HG Repair Story",0,"C",com.huntersandgates.society.civic.CivicState.LicenseStatus.SUSPENDED,cycle);
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"accept").ok()
+                        &&history.archivedEvent(root).isEmpty(),"Suspended license cannot establish a repair objective");
+                civic.observe(player,true,"HG Repair Story",0,"C",com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,cycle);
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"accept").ok()
+                        &&history.archivedEvent(root).isPresent()
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.ACCEPTED
+                        &&PlayerGuildFunds.balance(actor.player)==wallet&&job.restored()==0,
+                        "Accepting actual damage establishes public cause and private intent, without paying");
+                actor.player.setPos(Vec3.atBottomCenterOf(point.offset(32,0,0)));
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&PlayerGuildFunds.balance(actor.player)==wallet&&job.restored()==0,
+                        "Remote work cannot spend or restore a block");
+                actor.player.setPos(Vec3.atBottomCenterOf(point.offset(2,0,0)));
+                occupied=EntityType.HUSK.create(level);occupied.setNoAi(true);occupied.setNoGravity(true);
+                occupied.setPos(Vec3.atBottomCenterOf(point));
+                helper.assertTrue(level.addFreshEntity(occupied),"Actual living body occupies damaged block");
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&PlayerGuildFunds.balance(actor.player)==wallet&&level.getBlockState(point).isAir()
+                        &&job.restored()==0&&fixture.state.business(fixture.workshop.id()).cash()==provider
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.ACCEPTED,
+                        "Occupied repair rejects physical change and refunds exact native payment");
+                occupied.discard();occupied=null;
+                helper.assertTrue(com.huntersandgates.citylife.CityStoryWork.offers(actor.player).stream()
+                        .anyMatch(o->o.source().equals(source)&&o.type()==type&&o.actionable())
+                        &&com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&level.getBlockState(point).is(Blocks.BRICKS)&&job.restored()==1&&job.complete()
+                        &&StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.COMPLETED
+                        &&PlayerGuildFunds.balance(actor.player)==wallet-1&&fixture.state.publicBalance(0)==treasury
+                        &&fixture.state.totalGold()==cityGold+1&&fixture.state.business(fixture.workshop.id()).cash()==provider+1,
+                        "Public dispatcher restores one exact original block, transfers one gold, and records private completion");
+                var publicCompletion=CityChronicleSource.identity(source,WorldChronicle.Kind.CITY_REPAIR_COMPLETED);
+                var completion=history.archivedEvent(publicCompletion).orElseThrow();
+                helper.assertTrue(completion.visibility()==WorldChronicle.Visibility.PUBLIC&&completion.subjects().isEmpty()
+                        &&completion.causes().equals(List.of(CityChronicleSource.identity(source,WorldChronicle.Kind.CITY_REPAIR_STARTED))),
+                        "Public reconstruction history retains actual work provenance without exposing sponsor identity");
+                int count=history.archivedCount();
+                helper.assertTrue(!com.huntersandgates.citylife.CityStoryWork.act(actor.player,type,source,"work").ok()
+                        &&PlayerGuildFunds.balance(actor.player)==wallet-1&&job.restored()==1&&history.archivedCount()==count,
+                        "Replay cannot restore, charge or credit twice");
+                var restored=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+                var savedHistory=((ChronicleCarrier)(Object)restored).hg$getChronicleSnapshot().chronicle();
+                var savedCity=((SocietyServicesCarrier)(Object)restored).hg$getServices().cityLife();
+                var savedJob=savedCity.repairs().stream().filter(j->j.id().equals(source)).findFirst().orElseThrow();
+                helper.assertTrue(savedJob.complete()&&savedJob.restored()==1
+                        &&savedCity.business(fixture.workshop.id()).cash()==provider+1
+                        &&savedHistory.snapshot().equals(history.snapshot())
+                        &&StoryObjectives.status(savedHistory,player,root,type)==StoryObjectives.Status.COMPLETED
+                        &&savedHistory.publicPage(0,128).stream().noneMatch(e->e.kind().name().startsWith("STORY_")),
+                        "Combined native save retains exact work receipt, private completion and public history");
+            }finally{
+                if(occupied!=null)occupied.discard();
+                level.setBlock(point,previousBlock,3);
+                archive.hg$setChronicleSnapshot(previousArchive);cache.put(server,previousCountries);fixture.data.setDirty();
+            }
+        }helper.succeed();
+    }
+
     private static void setCityField(Object target,String name,Object value)throws Exception{
         var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
     }

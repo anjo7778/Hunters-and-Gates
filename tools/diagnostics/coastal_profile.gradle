@@ -1,0 +1,14 @@
+// External diagnostics only: no other game, Gradle, compiler or test JVM is profiled.
+gradle.projectsEvaluated {
+    def destination = System.getenv('HG_PROFILE_OUTPUT')
+    if (!destination) throw new GradleException('HG_PROFILE_OUTPUT is required.')
+    def output = new File(destination).canonicalFile
+    def raw = new File(output.parentFile, output.name + '-private')
+    if (!new File(output, 'coastal-sampler.jfc').isFile() || !raw.isDirectory()) {
+        throw new GradleException('Prepare the coastal diagnostic sampler before launching the game.')
+    }
+    gradle.rootProject.tasks.named('runModernClientSmoke', JavaExec).configure {
+        jvmArgs '-XX:FlightRecorderOptions=stackdepth=128,maxchunksize=8m'
+        jvmArgs "-XX:StartFlightRecording=name=phase7coastal,settings=${output}/coastal-sampler.jfc,disk=true,maxage=8m,maxsize=64m,dumponexit=true,filename=${raw}/coastal-exit.jfr"
+    }
+}

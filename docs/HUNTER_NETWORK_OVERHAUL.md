@@ -974,3 +974,24 @@ history counts and actual remaining recall eligibility. No timeout is relaxed,
 no production recall logic or native schedule is changed, and no prior test
 is declared passed based on a screenshot. Earlier candidates remain intact.
 Exact-source native and rendered execution of this correction is pending.
+
+
+## Independent follow-up — positive native market comparison evidence
+
+Revision 17's successful rendered artifact 15673518711 contained the
+market comparison screen with comparison_count=0. It did not establish
+positive two-item comparison or the desktop side-by-side mode. The existing
+model tests do cover the empty alternative and page-local privacy cases.
+This isolated checkpoint stacks on Revision 23 without moving its head.
+The disposable client fixture prepares a second marked, damaged diamond
+sword, auctions it through the existing authenticated client form, filters
+the actual native directory to both distinct escrow lots, and requires the
+actual second identity, damage and reserve in both comparison captures.
+It verifies the wide side-by-side resize, both exact original escrow
+stacks and unchanged native gold before cancel/collect of the comparison
+lot through real widgets. The first original auction remains untouched for
+its existing actual save/rejoin/claim test. Strict required framebuffer
+hashes, native receipt fields and negative verifier cases are added.
+No production economy, transaction rules, release or pack pin changes.
+Actual Minecraft execution is still required; this checkpoint does not
+supply a new positive framebuffer or certify Revision 23's recall fix.

@@ -294,6 +294,19 @@ public final class NativeSocietyCivicGameTests {
             teacher.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
             helper.assertTrue(LifeService.changeCareer(f.server,teacher.hunterId,LifeState.Career.INSTRUCTOR),"Native examiner becomes a real instructor");
             var services=SocietyServices.state(f.server);services.life().registerInstructor(teacher.hunterId);
+            helper.assertTrue(!teacher.isAvailable(), "An instructor must remain excluded from native combat availability");
+            teacher.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.RAIDING;
+            helper.assertTrue(!LifeService.hasAvailablePlayerInstructor(f.server,0), "A busy instructor cannot accept an examination");
+            teacher.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+            teacher.injuryDaysRemaining=1;
+            helper.assertTrue(!LifeService.hasAvailablePlayerInstructor(f.server,0), "An injured instructor cannot accept an examination");
+            teacher.injuryDaysRemaining=0;
+            teacher.combatFatigue=86;
+            helper.assertTrue(!LifeService.hasAvailablePlayerInstructor(f.server,0), "An exhausted instructor cannot accept an examination");
+            teacher.combatFatigue=0;
+            f.state.conceal(teacher.hunterId,true);
+            helper.assertTrue(!LifeService.hasAvailablePlayerInstructor(f.server,0), "A concealed instructor cannot accept a public examination");
+            f.state.conceal(teacher.hunterId,false);
             helper.assertTrue(LifeService.hasAvailablePlayerInstructor(f.server,0),
                     "Actual local instructor must be registered and available: life="+services.life().person(teacher.hunterId).career()
                             +" region="+services.life().person(teacher.hunterId).country()

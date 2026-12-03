@@ -1700,7 +1700,7 @@ public final class CommerceService {
         if(lot.uniqueAegis){
             if(NpcAegisEscrow.shouldRelist(server,data,state,hunter,lot,cycle)
                     &&NpcAegisEscrow.rotateLot(server,data,state,lot,lot.owner)){
-                startAuction(lot,lot.uniqueLastPaid,3,cycle);state.changed();data.setDirty();
+                startAuction(lot,NpcAegisEscrow.resaleReserve(lot),3,cycle);state.changed();data.setDirty();
             }
             return;
         }

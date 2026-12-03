@@ -1,0 +1,85 @@
+name: Phase 6 NPC acceptance diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase6-npc-acceptance-20261203']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-npc-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  genuine-acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JAVA_TOOL_OPTIONS: -Xmx1536m -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate strict native acquisition evidence checks
+        run: python -m unittest tests.test_god_acquisition tests.test_npc_aegis_evidence -v
+      - name: Fetch the pinned full-pack dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Audit exact native dungeon and station resources
+        run: python tools/audit_phase6_native_resources.py
+      - name: Compile and check the core full-pack profile
+        id: compile
+        working-directory: addon
+        run: |
+          mkdir -p ../test-results/npc-diagnostic/logs
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx1024m' -PfullPackRuntime=true -PcityRuntime=false -PtransportRuntime=false build 2>&1 | tee ../test-results/npc-diagnostic/logs/compile.log
+      - name: Run the original player God acquisition in its separate fresh world
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx1024m' -PfullPackRuntime=true -PcityRuntime=false -PtransportRuntime=false runGodAcquisitionGameTest 2>&1 | tee ../test-results/npc-diagnostic/logs/player.log
+      - name: Require exactly one actual player acquisition and original receipts
+        if: always() && steps.compile.outcome == 'success'
+        run: python tools/verify_god_acquisition.py --source "${{ github.sha }}" --output test-results/npc-diagnostic/player
+      - name: Run NPC first discovery and original use and resale in its own fresh world
+        if: always() && steps.compile.outcome == 'success'
+        working-directory: addon
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx1024m' -PfullPackRuntime=true -PcityRuntime=false -PtransportRuntime=false runNpcAegisAcquisitionGameTest 2>&1 | tee ../test-results/npc-diagnostic/logs/npc.log
+      - name: Require exactly one actual NPC acquisition and original receipts
+        if: always() && steps.compile.outcome == 'success'
+        run: python tools/verify_npc_aegis_acquisition.py --source "${{ github.sha }}" --output test-results/npc-diagnostic/npc
+      - name: Retain original native logs and reports even on failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: phase6-npc-diagnostic-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            test-results/npc-diagnostic/
+            addon/build/reports/tests/
+            addon/build/test-results/
+            addon/build/gametest-god-acquisition/gametest-results.xml
+            addon/build/gametest-god-acquisition/logs/
+            addon/build/gametest-god-acquisition/*acquisition*.json
+            addon/build/gametest-god-acquisition/fresh-world.marker
+            addon/build/gametest-god-acquisition/god-acquired-inventory.nbt
+            addon/build/gametest-god-acquisition/world/data/huntersgates*.dat
+            addon/build/gametest-npc-aegis-acquisition/gametest-results.xml
+            addon/build/gametest-npc-aegis-acquisition/logs/
+            addon/build/gametest-npc-aegis-acquisition/*acquisition*.json
+            addon/build/gametest-npc-aegis-acquisition/fresh-world.marker
+            addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquired-inventory.nbt
+            addon/build/gametest-npc-aegis-acquisition/world/data/huntersgates*.dat

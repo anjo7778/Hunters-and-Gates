@@ -1,0 +1,141 @@
+"""Require one fresh native NPC first-discovery, custody, use and resale journey."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import verify_god_acquisition as shared
+
+ROOT = Path(__file__).resolve().parents[1]
+TEST = "huntersgates:npc_aegis_native_acquisition"
+WORLD = "gametest-npc-aegis-acquisition"
+FLAGS = (
+    "native_public_party_admission", "native_helper_spawn_observed", "controlled_entrant_and_helpers",
+    "nonwinning_helpers_ai_paused", "boss_health_unmodified", "boss_ai_unmodified", "native_god_protection_unchanged",
+    "core_collected_before_player", "copied_drop_denied", "missing_native_body_membership_denied", "native_return",
+    "prerequisite_stock_preprovisioned", "original_core_and_frame_consumed", "npc_first_owner", "actual_npc_ward",
+    "native_seven_day_resale", "stale_bearer_denied", "cooldown_preserved", "production_ledger_reloaded_from_disk",
+    "inventory_reloaded_from_disk", "original_event_replay_denied", "sole_final_original", "controlled_native_simulation_cycles",
+)
+
+
+def verify_evidence(row: dict) -> dict:
+    require = shared.require
+    require(type(row) is dict and type(row.get("schema")) is int and row["schema"] == 1
+            and row.get("test") == TEST and row.get("world_directory") == WORLD
+            and row.get("scope") == "native_npc_first_aegis_acquisition" and row.get("status") == "pass",
+            "Wrong native NPC acquisition evidence identity")
+    for flag in FLAGS:
+        require(row.get(flag) is True, "Missing actual NPC acquisition observation: " + flag)
+    require(row.get("npc_system_or_god_access_granted") is False,
+            "The native helper must not receive invented System or God entry privileges")
+    require(row.get("seven_elapsed_gameplay_days") is False
+            and row.get("cycle_control") == "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
+            "The fixture must disclose its controlled native simulation clock and actual work processing")
+    shared.integer(row, "native_resale_cycle_threshold", 7, 7)
+    before = shared.integer(row, "native_cycle_before", 0, 2**63 - 1)
+    after = shared.integer(row, "native_cycle_after", before + 7, 2**63 - 1)
+    require(row.get("npc_rank") == "S", "The controlled native helper must retain its human S licence")
+    for key in ("actual_death_events", "actual_drop_events", "native_npc_refusals"):
+        shared.integer(row, key, 1, 1)
+    for key in ("npc_power", "actual_player_altar_strikes", "native_npc_attacks", "native_npc_damage_hits",
+                "actual_funded_frame_price", "final_revision", "native_elapsed_ticks"):
+        shared.integer(row, key, 1, 2**63 - 1)
+    require(row["native_npc_attacks"] <= 400 and row["native_elapsed_ticks"] <= 16_000,
+            "Native NPC journey exceeds its finite combat/runtime bounds")
+    require(row["actual_funded_frame_price"] >= 20 and row["final_revision"] >= 4,
+            "Native paid precursor and use/list/settle/claim transitions are incomplete")
+    require(shared.positive(row, "boss_initial_health") > 20, "The original boss must begin at genuine native health")
+    shared.positive(row, "native_npc_damage")
+    identities = ("fresh_world_run", "native_player_participant", "npc_profile", "npc_raid_body", "native_returning_presence",
+                  "instance", "boss", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
+    values = [shared.exact_uuid(row.get(key), key) for key in identities]
+    require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
+    require(row.get("discovery_finder") == row["npc_profile"]
+            and row.get("final_owner") == row["native_player_participant"],
+            "The original NPC discoverer and final funded owner lineage do not agree")
+    for key in ("encounter", "marker"):
+        require(type(row.get(key)) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", row[key]) is not None,
+                "Missing exact native encounter provenance: " + key)
+    for key in ("inventory_sha256", "unique_ledger_sha256"):
+        require(type(row.get(key)) is str and re.fullmatch(r"[0-9a-f]{64}", row[key]) is not None,
+                "Missing actual native original file hash: " + key)
+    return row
+
+
+def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, dict[str, Path]]:
+    require = shared.require
+    require(directory.name == WORLD and directory.is_dir() and not directory.is_symlink(),
+            "Use the dedicated fresh native NPC acquisition world")
+    raw = shared.bounded_bytes(directory / "gametest-results.xml")
+    require(b"<!DOCTYPE" not in raw.upper() and b"<!ENTITY" not in raw.upper(), "Unexpected native XML declaration")
+    document = ET.fromstring(raw)
+    cases = list(document.iter("testcase"))
+    require(len(cases) == 1 and cases[0].get("name") == TEST and cases[0].get("classname") == "huntersgates:empty",
+            "Exactly one native NPC acquisition case must run")
+    require(cases[0].get("status", "run") in {"run", "pass", "passed"}
+            and not any(list(document.iter(tag)) for tag in ("failure", "error", "skipped")),
+            "Native NPC acquisition did not pass")
+    for suite in document.iter("testsuite"):
+        require(all(suite.get(key, "0") == "0" for key in ("errors", "failures", "skipped", "disabled")),
+                "Native NPC acquisition suite contains a rejected case")
+    evidence_raw = shared.bounded_bytes(directory / "npc-aegis-acquisition-evidence.json")
+    row = verify_evidence(json.loads(evidence_raw))
+    marker = shared.bounded_bytes(directory / "fresh-world.marker", 128).decode().strip()
+    require(marker == row["fresh_world_run"], "NPC evidence belongs to another fresh world")
+    manifest_path = directory / "npc-aegis-acquisition-source.json"
+    source = shared.verify_source_manifest(manifest_path, marker, source_root, additional_sources=("addon/gradle.properties",))
+    manifest = json.loads(shared.bounded_bytes(manifest_path, 8 * 1024 * 1024))
+    prefix = "addon/src/main/java/com/huntersandgates/"
+    required_sources = {
+        prefix + "equipment/UniqueAegisService.java", prefix + "society/commerce/NpcAegisEscrow.java",
+        prefix + "society/commerce/CommerceService.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    }
+    require(required_sources.issubset(manifest["source_files"]), "NPC production/acceptance source hashes are absent")
+    test_class = ("addon/build/classes/java/gameTest-" + source["runtime_profile"]
+                  + "/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class")
+    require(test_class in manifest["compiled_files"], "Actual compiled NPC acceptance class is absent")
+    files = {
+        "native.xml": directory / "gametest-results.xml",
+        "evidence.json": directory / "npc-aegis-acquisition-evidence.json",
+        "fresh-world.marker": directory / "fresh-world.marker",
+        "source-manifest.json": manifest_path,
+        "native-data/npc-aegis-acquired-inventory.nbt": directory / "npc-aegis-acquired-inventory.nbt",
+        "native-data/huntersgates_unique_aegis.dat": directory / "world/data/huntersgates_unique_aegis.dat",
+    }
+    hashes = {name: hashlib.sha256(shared.bounded_bytes(path)).hexdigest() for name, path in files.items()}
+    require(hashes["native-data/npc-aegis-acquired-inventory.nbt"] == row["inventory_sha256"]
+            and hashes["native-data/huntersgates_unique_aegis.dat"] == row["unique_ledger_sha256"],
+            "Retained original native inventory/ledger bytes changed after the actual observation")
+    return {"schema": 1, "scope": "native_npc_first_aegis_acquisition", "status": "pass", "test": TEST,
+            "expected": 1, "passed": 1, "fresh_world_run": marker, "npc_first_owner": True,
+            "original_use_and_resale": True, "artifact_sha256": hashes, **source}, files
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "addon/build" / WORLD)
+    parser.add_argument("--source", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    commit = shared.assert_clean_source(ROOT, args.source)
+    result, files = verify_run(args.run_dir, ROOT)
+    result.update(source_commit=commit, committed_source_clean=True)
+    for name, path in files.items():
+        destination = args.output / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+    (args.output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

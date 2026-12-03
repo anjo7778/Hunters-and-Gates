@@ -83,6 +83,43 @@ public final class UniqueAegisService {
             return Result.UNAVAILABLE;
         }
     }
+    /** One atomic custody write consumes the original discovered core and owned frame. */
+    public interface AwakeningAccess {
+        ItemStack frame();
+        ItemStack core();
+        boolean replace(ItemStack expectedFrame,ItemStack expectedCore,ItemStack restored);
+    }
+    /**
+     * Native NPC first issuance uses the same discovery and world claim as a
+     * player. The caller authenticates the real stable owner/body and both sole
+     * escrow originals; it cannot substitute an item preview or unpaid output.
+     */
+    public static Result awakenNpc(net.minecraft.world.entity.LivingEntity actor,UUID owner,AwakeningAccess slots,
+                                  java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> authorizedActor){
+        if(owner==null||slots==null||!npcEligible(actor,authorizedActor))return Result.INELIGIBLE;
+        var frame=slots.frame().copy();var core=slots.core().copy();
+        if(!frame.is(ArtifactContent.AEGIS_FRAME.get())||frame.getCount()!=1)return Result.INELIGIBLE;
+        var ledger=UniqueAegisLedger.get(actor.getServer());
+        if(ledger.issued())return Result.UNAVAILABLE;
+        var discovery=ledger.discovery().orElse(null);
+        if(!NativeAegisDiscovery.authentic(discovery,owner,core))return Result.INELIGIBLE;
+        var claim=ledger.issue(owner,discovery).orElse(null);
+        if(claim==null)return Result.UNAVAILABLE;
+        try{
+            if(!npcEligible(actor,authorizedActor)||!ItemStack.matches(slots.frame(),frame)||!ItemStack.matches(slots.core(),core)){
+                ledger.rollbackIssue(claim);return Result.SLOT_CHANGED;
+            }
+            var output=stamp(new ItemStack(ArtifactContent.ETERNAL_AEGIS.get()),claim);
+            if(slots.replace(frame,core,output)&&ItemStack.matches(slots.frame(),output)&&slots.core().isEmpty())return Result.ACTIVATED;
+            // Any partial/unknown custody write keeps the global identity
+            // reserved. Only proof that both originals are untouched can undo it.
+            if(ItemStack.matches(slots.frame(),frame)&&ItemStack.matches(slots.core(),core))ledger.rollbackIssue(claim);
+            return Result.SLOT_CHANGED;
+        }catch(RuntimeException failure){
+            LogUtils.getLogger().error("Unique NPC Aegis issuance failed; retaining reserved world identity",failure);
+            return Result.UNAVAILABLE;
+        }
+    }
     public static Result activate(ServerPlayer player,ArtifactActivation.Access slot){
         if(!survival(player)||slot==null)return Result.INELIGIBLE;
         var ledger=UniqueAegisLedger.get(player.getServer());var claim=ledger.current().orElse(null);

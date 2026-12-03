@@ -186,7 +186,8 @@ final class WorkshopReservations {
                 var job=state.workshopJobs.get(lot.workshopFor);
                 if(job==null||job.debits().stream().noneMatch(d->d.lot().equals(lot.id)))
                     throw new IllegalArgumentException("Orphan workshop stock lock");
-            }else if(lot.workshopFor!=null)throw new IllegalArgumentException("Unlocked lot retains workshop reservation");
+            }else if(lot.status!=LotStatus.WORKSHOP_SETTLED&&lot.workshopFor!=null)
+                throw new IllegalArgumentException("Unlocked lot retains workshop reservation");
         }
     }
     private WorkshopReservations(){}

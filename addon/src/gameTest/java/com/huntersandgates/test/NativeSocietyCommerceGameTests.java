@@ -109,6 +109,19 @@ public final class NativeSocietyCommerceGameTests {
                     &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
                     &&hunter.marketGold+PlayerGuildFunds.balance(seller.player)==1500,
                     "No repeated purchase and no money creation");
+            // A second component-distinct sword of the same registered item
+            // type is not another needed weapon while the owned one is equipped.
+            lot.equipped=true;
+            var alternate=markedSword();alternate.setDamageValue(12);
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,alternate.copy());
+            var duplicate=CommerceService.openFixedPrice(seller.player,f.data,f.state,1,3);
+            helper.assertTrue(duplicate.ok(),"A second real original is independently listed");
+            helper.assertTrue(!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,duplicate.id(),1).ok()
+                &&hunter.marketGold==999&&f.state.payments().isEmpty()
+                &&f.state.lot(duplicate.id()).owner.equals(CommerceState.Owner.player(seller.player.getUUID()))
+                &&f.state.lot(duplicate.id()).status==CommerceState.LotStatus.FIXED_PRICE
+                &&ItemStack.matches(alternate,ItemStack.parseOptional(f.server.registryAccess(),f.state.lot(duplicate.id()).stack)),
+                "Already-equipped item type denies a redundant purchase without moving either original or money");
         }helper.succeed();
     }
 
@@ -138,6 +151,14 @@ public final class NativeSocietyCommerceGameTests {
             helper.assertTrue(saved!=null&&saved.owner.equals(CommerceState.Owner.hunter(hunter.hunterId))&&saved.status==CommerceState.LotStatus.FIXED_PRICE
                     &&saved.reserve==lot.reserve&&saved.stack.equals(lot.stack),"Hunter-owned fixed-price lot survives native save/load");
             long price=lot.reserve;long sales=hunter.marketSales;
+            var publicMarket=com.huntersandgates.society.SocietyPortal.handle(customer.player,
+                new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                    com.huntersandgates.society.network.SocietyView.Page.MARKET,0,"read","",""));
+            var publicListing=publicMarket.rows().stream().filter(r->r.id().equals(lot.id.toString())).findFirst().orElseThrow();
+            helper.assertTrue(publicListing.lines().contains("Fixed price · "+price+" gold total")
+                &&publicListing.actions().stream().anyMatch(action->action.verb().equals("fixed_price_buy"))
+                &&publicListing.actions().stream().noneMatch(action->action.verb().equals("auction_bid")),
+                "Actual native Hunter's listed original is accessible through the Society market");
             helper.assertTrue(!CommerceService.buyFixedPrice(customer.player,f.data,f.state,lot.id,price+1).ok()
                     &&!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,lot.id,price).ok()
                     &&!CommerceService.cancelFixedPrice(customer.player,f.data,f.state,lot.id,price).ok(),"Altered quote, self purchase and foreign cancellation are refused");

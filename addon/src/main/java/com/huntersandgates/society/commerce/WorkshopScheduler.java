@@ -26,6 +26,8 @@ public final class WorkshopScheduler {
     private static final Map<MinecraftServer,Queue> QUEUES=new WeakHashMap<>();
     private static final class Queue {
         final LinkedHashSet<UUID> candidates=new LinkedHashSet<>();
+        final WorkshopProbeCursor.Pool recipes=new WorkshopProbeCursor.Pool(MAX_CANDIDATES);
+        final WorkshopProbeCursor.Pool supplies=new WorkshopProbeCursor.Pool(MAX_CANDIDATES);
         long next;
         int jobCursor,closedCursor,fuelCursor;
         boolean preferFuel=true;
@@ -34,6 +36,9 @@ public final class WorkshopScheduler {
     public static boolean enabled(){
         return Boolean.getBoolean("huntersgates.experimentalNativeWorkshops")
             &&ModList.get().isLoaded("hunter_society")&&ModList.get().isLoaded("slrforge");
+    }
+    static WorkshopProbeCursor supplyCursor(MinecraftServer server,UUID hunter){
+        return QUEUES.computeIfAbsent(server,ignored->new Queue()).supplies.forWorker(hunter);
     }
     /** Called from ordinary native entity ticks; keep IDs only, never load actors. */
     public static void offer(HunterEntity actor){
@@ -131,10 +136,11 @@ public final class WorkshopScheduler {
         }
         if(WorkshopAccess.denies(level,site,false)||WorkshopAccess.denies(level,pylon,false))return false;
         var counts=new HashMap<String,Integer>();
+        var owned=new ArrayList<ItemStack>();
         for(var lot:state.lots.values())if(NpcWorkshopAdmission.available(lot,Owner.hunter(identity),bay.workplace().country())){
             var item=ItemStack.parseOptional(level.registryAccess(),lot.stack);
-            if(item.isEmpty()||item.getCount()>item.getMaxStackSize()
-                    ||!ItemStack.matches(item.copyWithCount(1),new ItemStack(item.getItem())))continue;
+            if(!com.huntersandgates.equipment.WorkshopSupplyCatalog.plain(item))continue;
+            owned.add(item);
             counts.merge(BuiltInRegistries.ITEM.getKey(item.getItem()).toString(),item.getCount(),Integer::sum);
         }
         var station=WorkshopMachineCustody.anvil(level,site);if(station==null)return false;
@@ -143,34 +149,45 @@ public final class WorkshopScheduler {
             if(!(raw instanceof WorkshopGuardedInventory handler))return false;
             for(int slot=0;slot<handler.getSlots();slot++)if(!handler.getStackInSlot(slot).isEmpty())return false;
             String mode=((Enum<?>)station.getClass().getMethod("mode").invoke(station)).name();
-            var stages=WorkshopRecipeSelection.affordableStages(counts,mode);
-            int probes=0;
-            for(var stage:stages){
-                if(probes++>=MAX_RECIPE_PROBES)break;
-                if(!NativeWorkshopIsolation.isolated(level,site,pylon,stage.mana()))continue;
+            if(!NativeWorkshopIsolation.isolated(level,site,pylon,0))return false;
+            var source=WorkshopMachineCustody.pylon(level,pylon);
+            if(source==null)return false;
+            int available=((Number)source.getClass().getMethod("storedMana").invoke(source)).intValue();
+            var data=SocietyServices.nativeData(level.getServer());
+            var profile=data.getHunterProfile(identity);
+            if(profile==null)return false;
+            String fuel=com.huntersandgates.equipment.WorkshopSupplyCatalog.FUEL;
+            // Qualification and an additional fuel unit are prerequisites,
+            // not unsuccessful native probes. Prefer powered work initially,
+            // then rotate through all feasible candidates across later passes.
+            var stages=WorkshopRecipeSelection.affordableStages(counts,mode).stream()
+                .filter(stage->NpcWorkshopSupply.qualified(profile,stage))
+                .filter(stage->stage.mana()<=available||counts.getOrDefault(fuel,0)>=
+                    WorkshopSupplySelection.needs(stage,true).getOrDefault(fuel,0))
+                .sorted(Comparator.comparing(stage->stage.mana()>available)).toList();
+            var cursor=QUEUES.computeIfAbsent(level.getServer(),ignored->new Queue()).recipes.forWorker(identity);
+            for(var stage:cursor.window(stages,NativeStationWorkPlan.Stage::recipe,MAX_RECIPE_PROBES)){
+                cursor.examined(stage.recipe());
+                if(stage.mana()>available){
+                    if(!NpcWorkshopSupply.validOwnedPlan(level,data,state,profile,stage,owned,true))continue;
+                    // The transaction may have written a durable intent even
+                    // on failure. Never fall through to another attempt.
+                    return WorkshopFuelTransfer.start(actor,bay,stage);
+                }
                 if(!stage.mode().equals(mode)){
+                    if(!NpcWorkshopSupply.validOwnedPlan(level,data,state,profile,stage,owned,false))continue;
                     if(!Boolean.TRUE.equals(station.getClass().getMethod("canSwitchMode").invoke(station))
                         ||!Boolean.TRUE.equals(station.getClass().getMethod("cycleMode").invoke(station)))return false;
                     station.setChanged();
-                    // Mode selection is a real native operation; re-enter
-                    // the full admission on a later bounded scheduler pass.
+                    cursor.modeChanged(stage.recipe());
+                    // The next visit freshly validates this target before
+                    // considering another mode change or a different recipe.
                     return true;
                 }
+                long before=state.changes();
                 var job=NpcWorkshopAdmission.reserveBeforeTransfer(actor,site,ResourceLocation.parse(stage.recipe())).orElse(null);
                 if(job!=null)return true;
-            }
-            // Only after all probed currently-powered options fail, attempt
-            // one fully supplied recipe's separate durable fuel transaction.
-            if(NativeWorkshopIsolation.isolated(level,site,pylon,0)){
-                var source=WorkshopMachineCustody.pylon(level,pylon);
-                int available=((Number)source.getClass().getMethod("storedMana").invoke(source)).intValue();
-                var profile=SocietyServices.nativeData(level.getServer()).getHunterProfile(identity);
-                if(profile!=null)for(var stage:stages){
-                    if(stage.mana()<=available||!NpcWorkshopSupply.qualified(profile,stage))continue;
-                    int needed=WorkshopSupplySelection.needs(stage,true).getOrDefault(com.huntersandgates.equipment.WorkshopSupplyCatalog.FUEL,0);
-                    if(counts.getOrDefault(com.huntersandgates.equipment.WorkshopSupplyCatalog.FUEL,0)<needed)continue;
-                    return WorkshopFuelTransfer.start(actor,bay,stage);
-                }
+                if(state.changes()!=before)return false;
             }
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
         return false;

@@ -98,7 +98,12 @@ public final class SocietyPortal {
             var outcome = TournamentService.action(viewer, verb, target, value);
             return new Outcome(outcome.ok(), outcome.message());
         }
+        if(verb.startsWith("fixed_price_")&&request.page()!=Page.MARKET)
+            return new Outcome(false,"Open the Market page before using fixed-price listings.");
         switch (verb) {
+            case "fixed_price_open": return outcome(CommerceService.openFixedPrice(viewer,data,state.commerce(),amount(value),3));
+            case "fixed_price_buy": return outcome(CommerceService.buyFixedPrice(viewer,data,state.commerce(),uuid(target),amount(value)));
+            case "fixed_price_cancel": return outcome(CommerceService.cancelFixedPrice(viewer,data,state.commerce(),uuid(target),amount(value)));
             case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
             case "auction_bid": return outcome(CommerceService.bid(viewer, data, state.commerce(), uuid(target), amount(value)));
@@ -479,10 +484,28 @@ public final class SocietyPortal {
         var commerce = CommerceService.snapshot(viewer, data, state.commerce());
         if (page == Page.MARKET) {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
-                    "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
+                    "Auction bids and fixed-price items use the same original warehouse escrow."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
+            var held=viewer.getMainHandItem();
+            if(viewer.isAlive()&&!viewer.isRemoved()&&!viewer.isSpectator()&&CommerceService.listingEligible(held,true))
+                result.add(row("fixed-listing","List held item at fixed price",
+                    List.of(held.getHoverName().getString()+" ×"+held.getCount(),
+                        "Enter the total stack price in the gold field. The original item remains in escrow for three society days."),
+                    List.of(action("fixed_price_open","List at fixed price","Enter the whole stack price. No sale or gold is created until a buyer pays."))));
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
+                if(auction.status().equals("FIXED_PRICE")){
+                    String quoted=Long.toString(auction.reserve());
+                    if(auction.mayBid())actions.add(action("fixed_price_buy","Buy at fixed price",
+                        "Enter the displayed total "+quoted+" gold to confirm purchase of the original whole lot."));
+                    if(auction.ownSeller())actions.add(action("fixed_price_cancel","Cancel listing",
+                        "Enter the displayed total "+quoted+" gold to confirm cancellation. Claim your original item from the warehouse."));
+                    result.add(row(auction.id().toString(),auction.title(),
+                        List.of("Fixed price · "+quoted+" gold total",
+                            "Closes on society day "+auction.endsCycle()+(auction.ownSeller()?" · your listing":""),
+                            "Enter the exact displayed price to confirm. Collect purchased equipment from your warehouse."),actions));
+                    continue;
+                }
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));
                 if (auction.ownSeller() && auction.currentBid() == 0) actions.add(action("auction_cancel", "Cancel auction", "Unbid lots can be withdrawn and claimed."));
                 result.add(row(auction.id().toString(), auction.title(), List.of("Reserve " + auction.reserve() + " gold · funded bid " + auction.currentBid(),

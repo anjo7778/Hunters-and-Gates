@@ -117,7 +117,8 @@ public final class CityInstitutionService {
             if (!pages.contains(page)) return false;
             if (verb.equals("read") || verb.equals("filter")) return true;
             return switch (page) {
-                case MARKET -> Set.of("auction_open", "auction_bid", "auction_cancel", "lot_claim", "proceeds_claim").contains(verb);
+                case MARKET -> Set.of("auction_open", "auction_bid", "auction_cancel", "fixed_price_open",
+                        "fixed_price_buy", "fixed_price_cancel", "lot_claim", "proceeds_claim").contains(verb);
                 case NEWS -> verb.equals("standings_country");
                 case ASSOCIATION -> Set.of("register", "disclosure", "case_fund", "case_refund", "case_bribe").contains(verb);
                 case HUNTERS -> Set.of("talk", "intelligence").contains(verb) && staff.contains(uuid(target));

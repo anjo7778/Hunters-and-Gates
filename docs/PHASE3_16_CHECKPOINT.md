@@ -2686,6 +2686,29 @@ justify it.
   authoritative shared-content encounter outcomes and final rendered /
   performance acceptance remain open. No merge, publication or activation.
 
+## Checkpoint 72: align casualty dismount with actual native follow movement
+
+- The reviewed SLHS tickRaidSquad assault follow branch requests navigation
+  only beyond seven blocks. The previous rescue continuation required the
+  carrier to reach four blocks before dismounting, so a successful native
+  approach could stall with a living patient still attached. Use the same
+  seven-block squared-distance boundary for starting and continuing
+  optional transportation; retain the existing 16-block review limit.
+  This releases at the native stopping range without new navigation,
+  teleportation, health changes or exit authorization.
+- Actual Java 21 standalone execution passed 27,466 checks across
+  continuation boundary values, health, fatigue, quiet conditions and
+  selection/continuation consistency. Tested RaidCasualtyTransport blob
+  a641bdc38ff1c20b5f9dda310bb714f47d6b4dbc. Added unit regression
+  assertions and changed the native controlled squad fixture to prove
+  actual release at six blocks and no immediate remount on the next
+  native squad tick. The native fixture has not been executed.
+- Checkpoint 70 consolidated run 47035813839 remained queued on inspection.
+  Preserve that immutable verification candidate. The exact checkpoint
+  71/72 source needs a subsequent consolidated native run. No autonomous
+  dungeon entry/exit, remote rescue, native outcome replacement, rendered
+  acceptance, release or activation is implied by this correction.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

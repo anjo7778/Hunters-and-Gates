@@ -56,6 +56,7 @@ OPERATIONS_PAGES = {
 }
 OPERATIONS_CHECKS = {
     "actual loaded incident terrain received",
+    "real native scheduler owns the reported breach",
     "prepare positive native Hunter candidate projection",
     "real eligible candidates reach the live client",
     "open exact native Hunter picker without a request",
@@ -207,7 +208,8 @@ def verify_incident_operations(response, screenshots, checks):
     """Require actual owner packet, native consumption and matching live-screen evidence."""
     flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
              "owner_recall_packet", "withdrawal_held_for_debrief",
-             "picker_positive_native_projection", "picker_review_dismissed")
+             "picker_positive_native_projection", "picker_review_dismissed",
+             "scheduler_owned_incident", "native_debrief_released")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
     withdrawn = response.get("withdrawn_hunters")

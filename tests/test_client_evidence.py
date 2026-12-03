@@ -35,7 +35,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "dispatch_outcome": "DISPATCHED", "additional_hunters": 2, "physical_responders": 2,
                 "response_scene_isolated": True, "owner_recall_packet": True,
                 "withdrawal_held_for_debrief": True, "withdrawn_hunters": 2,
-                "picker_positive_native_projection": True, "picker_review_dismissed": True},
+                "picker_positive_native_projection": True, "picker_review_dismissed": True,
+                "scheduler_owned_incident": True, "native_debrief_released": True},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
                 "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
@@ -410,7 +411,8 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def test_recall_evidence_requires_actual_owner_and_retained_debrief(self):
         good = deepcopy(self.result)
-        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0)):
+        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0),
+                           ("scheduler_owned_incident", False), ("native_debrief_released", False)):
             self.result = deepcopy(good); self.result["monster_response"][key] = value; self.save()
             with self.assertRaisesRegex(ValueError, "emergency dispatch"):
                 client.verify(self.evidence, "abc123")

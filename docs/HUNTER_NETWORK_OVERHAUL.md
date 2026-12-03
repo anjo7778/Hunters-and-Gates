@@ -941,3 +941,36 @@ These client and evidence-verifier changes are authored, not executed; the
 actual positive targeted command submission remains covered by the separate
 native GameTest, not claimed by these local review captures. Keep all earlier
 CI candidates intact and require full exact-source acceptance before merge.
+
+
+## Revision 23 — fix the competing incident fixture after actual rendered failure
+
+Revision 18 PR #115 addon workflow 46999039345 ran merged checkout
+03b6889c90049d67467555a2677d2fd857dc0538. Build job 143886264007 passed
+compilation, 450 required full native GameTests and 290 required optional-
+Society-absent GameTests. Rendered job 143886264436 failed at the actual
+owner recall callback. Downloaded original artifact 15671638666 and inspected
+result.json, log and three checksum-verified frames. At sampled tick 6193,
+five physical Hunters were shown on the map and all five were recall-eligible;
+the prior generic command had a genuine NO_ADDITIONAL_TEAM receipt. Recall
+confirmation was captured, but no positive withdrawal/debrief receipt
+followed. The old failure did not record terminal queue state or both roster
+sizes. The exact root cause is therefore not established.
+
+The integrated-client fixture previously constructed a second native Incident
+with the same UUID as the scheduler's actual incident. If a command was still
+queued it could drive callbacks against that separate object. That competing
+owner path is removed: inspect the pinned scheduler's existing INCIDENTS map
+read-only, require actual roster identity to match the observed queue, and
+wait for the real scheduler to consume both owner packets. After actual
+confirmed defeat, require the scheduler's own settlement and all genuinely
+recalled identities to leave the debrief reservation before the independent
+survivor fixture. Retain positive physical count, withdrawal and injury
+conservation requirements; the native GameTest still covers actual injury,
+save/load, history and exactly-once settlement. The rendered verifier now
+requires scheduler ownership and actual debrief release as separate flags.
+Failure diagnostics include the terminal status, actual/current roster and
+history counts and actual remaining recall eligibility. No timeout is relaxed,
+no production recall logic or native schedule is changed, and no prior test
+is declared passed based on a screenshot. Earlier candidates remain intact.
+Exact-source native and rendered execution of this correction is pending.

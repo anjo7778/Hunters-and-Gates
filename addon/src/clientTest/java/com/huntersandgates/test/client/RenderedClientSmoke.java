@@ -775,6 +775,7 @@ public final class RenderedClientSmoke {
         serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
+            serverAwait("real native scheduler owns the reported breach",NativeSocietyMonsterClientProbe::awaitSchedulerResponse);
             openSocietyPlan("monster response"); societyPage(SocietyView.Page.ASSOCIATION);
             action("show actual native monster response card",() -> scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
             waitTicks("render public monster response card",3);
@@ -802,6 +803,57 @@ public final class RenderedClientSmoke {
             screenCapture("society_command_live_terrain");
             waitFor("owner can request reinforcement on the observed native incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.dispatchAvailable()&&!operations.pending());
+            serverAction("prepare positive native Hunter candidate projection",NativeSocietyMonsterClientProbe::preparePickerCandidates);
+            waitFor("real eligible candidates reach the live client",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.dispatchAvailable()&&!operations.pending()&&operations.currentEligibleCandidateCount()>=2);
+            action("open exact native Hunter picker without a request",()->{
+                clickWidget("Select Hunter");
+                check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen,
+                        "Hunter picker replaced the incident screen");
+                var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
+                check(operations.showingHunterPicker()&&!operations.confirmingDispatch()&&!operations.pending(),
+                        "Opening the Hunter picker must be a read-only local action");
+                check(operations.pickerCandidateCount()>=2&&operations.pickerCandidateCount()<=12&&operations.pickerHasSelection(),
+                        "Positive picker must receive the actual native candidate list and initial exact identity");
+                var requestButton=widgets(mc.screen.children()).stream().filter(widget->widget.visible
+                        &&java.util.Set.of("Request selected Hunter","Request Hunter").contains(widget.getMessage().getString()))
+                        .findFirst().orElseThrow(()->new IllegalStateException("Missing targeted Hunter request control"));
+                check(requestButton.active==operations.pickerCanRequest(),
+                        "Targeted request control contradicts the live candidate selection");
+                int visible=operations.pickerVisibleRows();
+                check(visible>=2&&visible<=8&&visible<=operations.pickerCandidateCount(),"Positive Hunter roster page is invalid");
+                {
+                    int index=operations.pickerFirstIndex()+visible-1;
+                    String prefix="#"+(index+1)+" ";
+                    var row=widgets(mc.screen.children()).stream().filter(widget->widget.active&&widget.visible
+                            &&widget.getMessage().getString().startsWith(prefix)).findFirst()
+                            .orElseThrow(()->new IllegalStateException("Missing visible Hunter roster row"));
+                    clickWidget(row,"Select exact Hunter roster row");
+                    check(operations.pickerSelectedIndex()==index&&!operations.confirmingDispatch()&&!operations.pending(),
+                            "Direct row selection changed the wrong Hunter or submitted a command");
+                }
+            });
+            screenCapture("society_command_hunter_picker");
+            waitFor("exact selected Hunter remains available for review",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.showingHunterPicker()&&operations.pickerCanRequest()&&!operations.pending());
+            action("review the exact selected native Hunter without submission",()->{
+                var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
+                int before=operations.pickerSelectedIndex();
+                var request=widgets(mc.screen.children()).stream().filter(widget->widget.active&&widget.visible
+                        &&java.util.Set.of("Request selected Hunter","Request Hunter").contains(widget.getMessage().getString()))
+                        .findFirst().orElseThrow(()->new IllegalStateException("Missing selected Hunter review control"));
+                clickWidget(request,"Review exact selected Hunter");
+                check(operations.confirmingDispatch()&&!operations.pending()&&operations.pickerSelectedIndex()==before,
+                        "Exact Hunter review changed selection or submitted a command");
+            });
+            screenCapture("society_command_hunter_picker_review");
+            action("dismiss exact Hunter review without submission",()->clickWidget("Cancel request"));
+            waitFor("picker can return to the same incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.showingHunterPicker()&&!operations.pending()&&!operations.confirmingDispatch());
+            action("return from Hunter picker to live map",()->clickWidget("Map"));
+            serverAction("Hunter picker leaves the native dispatch queue untouched",NativeSocietyMonsterClientProbe::pickerUnchanged);
+            waitFor("native dispatch remains available after picker",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&!operations.showingHunterPicker()&&operations.dispatchAvailable()&&!operations.pending());
             action("open emergency dispatch confirmation",()->clickWidget("Request reinforcement"));
             action("verify the request is only a local confirmation",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.confirmingDispatch()&&!operations.pending(),"Opening a dispatch confirmation must not submit a request"));
@@ -815,7 +867,7 @@ public final class RenderedClientSmoke {
             waitFor("owner request receives actual native status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("QUEUED","DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
-            serverAction("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
+            serverAwait("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
             waitFor("live client can refresh native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&!operations.pending());
             action("refresh current native responder positions",()->clickWidget("Refresh"));
@@ -1202,7 +1254,20 @@ public final class RenderedClientSmoke {
         action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        serverAction("prepare distinct marked comparison item",NativeSocietyServicesClientProbe::prepareComparisonItem);
+        action("open second actual auction form",()->clickWidget("Auction held item"));
+        action("enter second exact auction reserve",()->editWidget("Amount or selection").setValue(
+                Long.toString(NativeSocietyServicesClientProbe.COMPARISON_RESERVE)));
+        action("auction comparison item through real client packet",()->clickWidget("Confirm action"));
+        societyApplied("comparison auction");
+        serverAction("two exact items remain in native escrow",NativeSocietyServicesClientProbe::comparisonEscrowed);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.AUCTIONS);
+        action("filter to both actual native comparison lots",()->{
+            editWidget("Search society records").setValue("Society escrow");clickWidget("Filter");
+        });
+        waitFor("both authorized comparison previews received",()->societyReady(SocietyView.Page.MARKET)
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString()))
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString())));
         action("market renders the exact escrow item type and condition", () -> {
             var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString())).findFirst().orElseThrow();
             check(row.card() instanceof SocietyView.ItemPreview preview
@@ -1222,12 +1287,36 @@ public final class RenderedClientSmoke {
         screenCapture("society_market_inspect");
         action("open read-only comparison mode",()->clickWidget("Compare"));
         action("verify comparison mode",()->check(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
-                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString()),
-                "Comparison lost its selected item"));
+                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString())
+                &&inspect.comparisonCount()==1
+                &&inspect.comparisonLotId().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString())
+                &&inspect.comparisonItemType().equals("minecraft:diamond_sword")&&inspect.comparisonDamage()==31
+                &&inspect.comparisonReserve()==NativeSocietyServicesClientProbe.COMPARISON_RESERVE,
+                "Comparison must show the distinct second actual auction with its own condition and reserve"));
         screenCapture("society_market_compare");
+        action("resize exact comparison to desktop scale",()->{
+            var screen=mc.screen;mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==screen&&screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                    &&inspect.showingComparison()&&inspect.showingSideBySide()
+                    &&inspect.comparisonLotId().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()),
+                    "Desktop resize lost the exact two-item comparison");
+        });
+        screenCapture("society_market_compare_wide");
+        action("restore ordinary comparison scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         action("return without bidding or claiming",()->mc.screen.onClose());
         action("verify retained market response",()->check(societyReady(SocietyView.Page.MARKET),"Inspection changed the directory request"));
         serverAction("market inspection preserves escrow and native wallet",NativeSocietyServicesClientProbe::auctionOpened);
+        serverAction("market comparison preserves both exact lots and native wallet",NativeSocietyServicesClientProbe::comparisonReadOnly);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.ALL);
+        action("scroll to distinct comparison auction",()->scrollSocietyRow(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()));
+        waitTicks("render comparison auction cancellation",3);
+        action("cancel comparison auction through real widget",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.comparisonAuctionId().toString(),"Cancel auction"));
+        societyApplied("comparison auction cancellation");
+        action("scroll to exact comparison warehouse lot",()->scrollSocietyRow(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()));
+        waitTicks("render comparison item claim",3);
+        action("collect comparison item through real widget",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.comparisonAuctionId().toString(),"Collect item"));
+        societyApplied("comparison item claim");
+        serverAction("comparison item returns once without disturbing original escrow",NativeSocietyServicesClientProbe::comparisonReturned);
         societyPage(SocietyView.Page.SERVICES);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
         action("insurance directory contains only the native insurance record", () ->
@@ -2870,6 +2959,9 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_market_inspection");
                         capture.put("comparison",inspection.showingComparison());capture.put("comparison_count",inspection.comparisonCount());
                         capture.put("item_type",inspection.itemType());capture.put("damage",inspection.damage());capture.put("reserve",inspection.reserve());
+                        capture.put("selected_lot",inspection.selectedLotId());capture.put("comparison_lot",inspection.comparisonLotId());
+                        capture.put("comparison_type",inspection.comparisonItemType());capture.put("comparison_damage",inspection.comparisonDamage());
+                        capture.put("comparison_reserve",inspection.comparisonReserve());capture.put("side_by_side",inspection.showingSideBySide());
                         capture.put("gui_width",inspection.width);capture.put("gui_height",inspection.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard){
                         capture.put("screen","huntersgates_society_dashboard");
@@ -2883,6 +2975,16 @@ public final class RenderedClientSmoke {
                         capture.put("dispatch_status",operations.dispatchStatus());
                         capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
                         capture.put("confirming_dispatch",operations.confirmingDispatch());capture.put("confirming_recall",operations.confirmingRecall());
+                        capture.put("hunter_picker",operations.showingHunterPicker());
+                        capture.put("command_feedback",operations.commandFeedbackState());
+                        capture.put("picker_candidates",operations.pickerCandidateCount());
+                        capture.put("picker_visible_rows",operations.pickerVisibleRows());
+                        capture.put("picker_first_index",operations.pickerFirstIndex());
+                        capture.put("picker_selected_index",operations.pickerSelectedIndex());
+                        capture.put("picker_page",operations.pickerPageIndex());
+                        capture.put("picker_pages",operations.pickerPageCount());
+                        capture.put("picker_selected",operations.pickerHasSelection());
+                        capture.put("picker_request_available",operations.pickerCanRequest());
                         capture.put("withdrawn_hunters",operations.withdrawnCount());
                         capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){

@@ -844,3 +844,154 @@ still unresolved; the client must receive the matching native
 withdrawal receipt. Extend the strict evidence verifier and synthetic
 rejection tests with both new captures and owner/debrief proof.
 These added tests are not claimed to have executed in Minecraft yet.
+
+
+## Revision 19 — actual-client individual Hunter picker evidence
+
+Stacked on exact Revision 18 source 6d77ab32f2bd96cf8dfce91f8514d617dad7b16a.
+The rendered acceptance now opens the existing Hunter picker using the
+actual mouse widget, verifies its bounded current candidate count and
+initial exact selection (or genuine empty state), verifies the actual
+targeted request control reflects selection availability, captures the
+frame, returns to the same incident, and observes the untouched native
+request queue before the existing generic dispatch and withdrawal tests.
+The strict verifier requires the extra actual screen identity, candidate
+count and selection/control consistency, plus the server observation;
+negative synthetic tests reject altered evidence. No candidate identity
+is exported to screenshot metadata. A naturally empty roster is allowed;
+this read-only rendered check is not a substitute for the existing
+positive native targeted-assignment GameTest or a positive populated
+picker visual review. Existing dispatch, withdrawal, city, compatibility,
+reconnect and evidence gates are retained. No production deployment logic,
+release version, pack pins or active candidates are changed. Actual CI
+execution and visual review are required.
+
+
+## Revision 20 — persistent command feedback and stale controls
+
+Keep the Revision 19 candidate and its CI intact. The live incident map
+now exposes the last authenticated command acknowledgement separately from
+the native queued/dispatched/withdrawn status. A successful targeted
+submission returns to the live map. Rejections and response timeouts
+open the pageable Details reader at the actual server reason or honest
+unknown-outcome message. Later read-only polling cannot erase that
+feedback. A timeout never triggers a mutation retry. Expired observations
+immediately disable mutation controls, including during pending reads;
+old responder counts are labelled as last samples. No packet, native
+roster, authorization, lifecycle or release change.
+
+The pure IncidentCommandFeedback model compiled with actual OpenJDK 21;
+32,016 standalone assertions passed against blob
+183c9b389672ecefbe997416513bcfb36bfc8641. Matching JUnit source and strict
+rendered acknowledgement metadata checks are included; synthetic
+negative cases reject fabricated/contradictory acknowledgement states.
+The native client execution and visual geometry remain unverified.
+
+
+## Revision 21 — direct, paginated individual Hunter roster
+
+The individual reinforcement picker now shows native eligible identities as
+numbered, directly clickable roster rows with rank/name, selection highlight
+and complete tooltip. A compact 190-logical-pixel panel fits two rows;
+larger panels show up to eight of the existing twelve candidates at once.
+Page navigation never changes the selected UUID. Refreshes retain its exact
+identity or show that the selection is no longer eligible; confirmation
+returns to the page containing the exact selected Hunter. Stale or pending
+observations disable direct selection and submission. There is no new
+server authorization, candidate generation or protocol. Correct the generic
+queued-cancellation acknowledgement so it applies to both command types.
+
+Actual standalone OpenJDK 21 compilation and exhaustive geometry harness
+passed 1,661,424 assertions over every height 190–1080, count 0–12,
+requested page, row bounds, exact coverage, and invalid row requests.
+The exact tested layout Git blob is 4f5260d52a01df8a9edf4a6801ce66e65f34329e.
+JUnit coverage and rendered direct-row mouse interaction are authored;
+strict framebuffer metadata includes bounded page/row/index consistency.
+An actually empty native candidate list remains valid: no populated visual
+or native Minecraft acceptance is claimed before the hosted run passes.
+All prior candidates and test requirements remain intact. No release or
+managed pack change.
+
+
+## Revision 22 — require a populated native Hunter roster in rendered acceptance
+
+Independent OpenJDK 21 compilation of the exact Revision 21 layout Git
+blob 4f5260d52a01df8a9edf4a6801ce66e65f34329e passed 742,203 additional
+geometry and page-coverage checks over every height 190–1080 and count
+0–12, including clamped requests, row separation and all reachable indices.
+This is independent pure-model verification, not a Minecraft run.
+
+The client gate now requires at least two genuine currently eligible native
+candidates. Use the actual projection; only if it contains fewer than two,
+prepare a disposable native guild and three ordinary native profiles using
+the same APIs as the regional GameTest, with the actual registered country.
+No synthetic candidate packet, test-only authorization, forced assignment,
+production policy changes or bypassed native geometry are used. Require the
+real projection to contain at least two candidates after preparation, then
+click a noninitial visible roster row, review the exact selection and dismiss
+without submitting. Require a populated roster and separate targeted-review
+frame with the actual READY state, plus the server observation that the native
+queue was not touched. Cleanup of the optional disposable profiles is allowed
+only if none acquired real assignments or outcomes; otherwise fail rather than
+erase native history. The ordinary country registration is retained only in
+the disposable test world, as in the regional fixture. Preserve the subsequent
+generic dispatch/recall journey and independent native positive targeted
+assignment GameTest. No changes to production command rules or the pack pin.
+These client and evidence-verifier changes are authored, not executed; the
+actual positive targeted command submission remains covered by the separate
+native GameTest, not claimed by these local review captures. Keep all earlier
+CI candidates intact and require full exact-source acceptance before merge.
+
+
+## Revision 23 — fix the competing incident fixture after actual rendered failure
+
+Revision 18 PR #115 addon workflow 46999039345 ran merged checkout
+03b6889c90049d67467555a2677d2fd857dc0538. Build job 143886264007 passed
+compilation, 450 required full native GameTests and 290 required optional-
+Society-absent GameTests. Rendered job 143886264436 failed at the actual
+owner recall callback. Downloaded original artifact 15671638666 and inspected
+result.json, log and three checksum-verified frames. At sampled tick 6193,
+five physical Hunters were shown on the map and all five were recall-eligible;
+the prior generic command had a genuine NO_ADDITIONAL_TEAM receipt. Recall
+confirmation was captured, but no positive withdrawal/debrief receipt
+followed. The old failure did not record terminal queue state or both roster
+sizes. The exact root cause is therefore not established.
+
+The integrated-client fixture previously constructed a second native Incident
+with the same UUID as the scheduler's actual incident. If a command was still
+queued it could drive callbacks against that separate object. That competing
+owner path is removed: inspect the pinned scheduler's existing INCIDENTS map
+read-only, require actual roster identity to match the observed queue, and
+wait for the real scheduler to consume both owner packets. After actual
+confirmed defeat, require the scheduler's own settlement and all genuinely
+recalled identities to leave the debrief reservation before the independent
+survivor fixture. Retain positive physical count, withdrawal and injury
+conservation requirements; the native GameTest still covers actual injury,
+save/load, history and exactly-once settlement. The rendered verifier now
+requires scheduler ownership and actual debrief release as separate flags.
+Failure diagnostics include the terminal status, actual/current roster and
+history counts and actual remaining recall eligibility. No timeout is relaxed,
+no production recall logic or native schedule is changed, and no prior test
+is declared passed based on a screenshot. Earlier candidates remain intact.
+Exact-source native and rendered execution of this correction is pending.
+
+
+## Independent follow-up — positive native market comparison evidence
+
+Revision 17's successful rendered artifact 15673518711 contained the
+market comparison screen with comparison_count=0. It did not establish
+positive two-item comparison or the desktop side-by-side mode. The existing
+model tests do cover the empty alternative and page-local privacy cases.
+This isolated checkpoint stacks on Revision 23 without moving its head.
+The disposable client fixture prepares a second marked, damaged diamond
+sword, auctions it through the existing authenticated client form, filters
+the actual native directory to both distinct escrow lots, and requires the
+actual second identity, damage and reserve in both comparison captures.
+It verifies the wide side-by-side resize, both exact original escrow
+stacks and unchanged native gold before cancel/collect of the comparison
+lot through real widgets. The first original auction remains untouched for
+its existing actual save/rejoin/claim test. Strict required framebuffer
+hashes, native receipt fields and negative verifier cases are added.
+No production economy, transaction rules, release or pack pin changes.
+Actual Minecraft execution is still required; this checkpoint does not
+supply a new positive framebuffer or certify Revision 23's recall fix.

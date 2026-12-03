@@ -44,8 +44,13 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_tournaments": "TOURNAMENTS", "society_tournaments_wide": "TOURNAMENTS",
                  "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
+MARKET_INSPECTION_FRAMES = {"society_market_inspect": False, "society_market_compare": True,
+                            "society_market_compare_wide": True}
+REQUIRED |= MARKET_INSPECTION_FRAMES.keys()
 OPERATIONS_PAGES = {
     "society_command_live_terrain": (False, False),
+    "society_command_hunter_picker": (False, False),
+    "society_command_hunter_picker_review": (False, True),
     "society_command_dispatch_review": (False, True),
     "society_command_dispatch_receipt": (False, False),
     "society_command_live_details": (True, False),
@@ -54,6 +59,14 @@ OPERATIONS_PAGES = {
 }
 OPERATIONS_CHECKS = {
     "actual loaded incident terrain received",
+    "real native scheduler owns the reported breach",
+    "prepare positive native Hunter candidate projection",
+    "real eligible candidates reach the live client",
+    "open exact native Hunter picker without a request",
+    "review the exact selected native Hunter without submission",
+    "dismiss exact Hunter review without submission",
+    "Hunter picker leaves the native dispatch queue untouched",
+    "native dispatch remains available after picker",
     "verify the request is only a local confirmation",
     "dismissed confirmation leaves the native queue untouched",
     "submit owner-confirmed native reinforcement request",
@@ -200,7 +213,9 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
 def verify_incident_operations(response, screenshots, checks):
     """Require actual owner packet, native consumption and matching live-screen evidence."""
     flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
-             "owner_recall_packet", "withdrawal_held_for_debrief")
+             "owner_recall_packet", "withdrawal_held_for_debrief",
+             "picker_positive_native_projection", "picker_review_dismissed",
+             "scheduler_owned_incident", "native_debrief_released")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
     withdrawn = response.get("withdrawn_hunters")
@@ -225,6 +240,30 @@ def verify_incident_operations(response, screenshots, checks):
                 or type(on_map) is not int or not 0 <= on_map <= tracked
                 or type(tick) is not int or tick < 0):
             raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
+        expected_feedback = ("NONE" if name in {"society_command_live_terrain",
+            "society_command_hunter_picker", "society_command_hunter_picker_review",
+            "society_command_dispatch_review"} else "ACCEPTED")
+        if frame.get("command_feedback") != expected_feedback:
+            raise ValueError("Emergency command acknowledgement evidence is missing or contradictory: " + name)
+        picker = name in {"society_command_hunter_picker", "society_command_hunter_picker_review"}
+        count = frame.get("picker_candidates")
+        selected, available = frame.get("picker_selected"), frame.get("picker_request_available")
+        if (frame.get("hunter_picker") is not picker
+                or type(count) is not int or not 0 <= count <= 12
+                or type(selected) is not bool or type(available) is not bool
+                or not picker and (count != 0 or selected or available)
+                or selected and count == 0 or available and not selected
+                or picker and (count < 2 or not selected or frame.get("dispatch_status") != "READY")):
+            raise ValueError("Emergency Hunter picker evidence contradicts its native candidate selection: " + name)
+        visible, first, selected_index, page, pages = (frame.get(key) for key in
+            ("picker_visible_rows", "picker_first_index", "picker_selected_index", "picker_page", "picker_pages"))
+        if (any(type(value) is not int for value in (visible, first, selected_index, page, pages))
+                or picker and not (1 <= pages <= 12 and 0 <= page < pages and 0 <= visible <= 8
+                    and 0 <= first <= count and first + visible <= count
+                    and visible >= 2 and first <= selected_index < first + visible
+                    and selected == (selected_index >= 0))
+                or not picker and (visible, first, selected_index, page, pages) != (0, 0, -1, 0, 0)):
+            raise ValueError("Emergency Hunter roster pagination evidence is invalid: " + name)
         ticks.append(tick)
     receipt = screenshots["society_command_dispatch_receipt"]
     if (screenshots["society_command_dispatch_review"].get("dispatch_status") != "READY"
@@ -610,7 +649,37 @@ def verify_gate_access(access, screenshots, checks):
         raise ValueError("Gate access needs the saved gate's actual connected-client status frame.")
 
 
+def verify_market_comparison(services, screenshots, checks):
+    required = {"auction comparison item through real client packet", "two exact items remain in native escrow",
+                "both authorized comparison previews received", "verify comparison mode",
+                "resize exact comparison to desktop scale", "market comparison preserves both exact lots and native wallet",
+                "comparison item returns once without disturbing original escrow"}
+    try:
+        first, second = [str(UUID(services.get(key, ""))) for key in ("auction_uuid", "comparison_auction_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing native market comparison identities.") from error
+    if (first == second or services.get("comparison_escrow_verified") is not True
+            or services.get("comparison_read_only") is not True
+            or type(services.get("comparison_returned_count")) is not int
+            or services["comparison_returned_count"] != 1 or not required.issubset(checks)):
+        raise ValueError("Missing two-item native market comparison and conservation evidence.")
+    for name, comparing in MARKET_INSPECTION_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_market_inspection" or frame.get("construct_kind") != -2
+                or frame.get("comparison") is not comparing or type(frame.get("comparison_count")) is not int
+                or frame["comparison_count"] != 1 or frame.get("selected_lot") != first or frame.get("comparison_lot") != second
+                or frame.get("item_type") != "minecraft:diamond_sword" or frame.get("comparison_type") != "minecraft:diamond_sword"
+                or frame.get("damage") != 87 or frame.get("comparison_damage") != 31
+                or frame.get("reserve") != 1_000_000_000 or frame.get("comparison_reserve") != 999_999_999
+                or type(frame.get("side_by_side")) is not bool or not comparing and frame["side_by_side"]
+                or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
+                or name.endswith("_wide") and (frame["gui_width"] < 640 or frame["gui_height"] < 340
+                    or not frame["side_by_side"])):
+            raise ValueError("Market comparison frame does not match the two native escrow lots: " + name)
+
+
 def verify_society_services(services, screenshots, checks):
+    verify_market_comparison(services, screenshots, checks)
     flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
              "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
     required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",

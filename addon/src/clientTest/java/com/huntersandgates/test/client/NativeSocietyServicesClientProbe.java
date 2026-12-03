@@ -33,7 +33,10 @@ public final class NativeSocietyServicesClientProbe {
     public static final String ACADEMY_TEACHER="Academy UI Instructor";
     public static final String ACADEMY_PUPIL="Academy UI Student";
     public static final String ARCHIVE_TEXT="Test-only published report; no raid result asserted.";
-    private static ItemStack original;
+    private static ItemStack original, comparisonOriginal;
+    private static UUID comparisonAuction;
+    public static final long COMPARISON_RESERVE=999_999_999L;
+    public static UUID comparisonAuctionId(){return comparisonAuction;}
     private static long wallet, policyRevision;
     private static boolean originalCareers, savedCareers;
     private NativeSocietyServicesClientProbe() {}
@@ -124,6 +127,49 @@ public final class NativeSocietyServicesClientProbe {
         require(ItemStack.matches(original, ItemStack.parseOptional(player.registryAccess(), lot.stack)),
                 "Escrow must retain exact damage, custom name and item components");
         evidence.put("auction_uuid", auction.toString()); evidence.put("auction_packet", true);
+    }
+    /** Prepare a second distinct, genuinely sellable test item, not a synthetic market row. */
+    public static void prepareComparisonItem(ServerPlayer player){
+        auctionOpened(player);
+        require(comparisonOriginal==null&&comparisonAuction==null,"Comparison fixture must be prepared only once");
+        comparisonOriginal=new ItemStack(Items.DIAMOND_SWORD);comparisonOriginal.setDamageValue(31);
+        comparisonOriginal.set(DataComponents.CUSTOM_NAME,Component.literal("Society escrow comparison"));
+        CompoundTag serial=new CompoundTag();serial.putString("fixture_serial","two-service-comparison");
+        comparisonOriginal.set(DataComponents.CUSTOM_DATA,CustomData.of(serial));
+        player.setItemInHand(InteractionHand.MAIN_HAND,comparisonOriginal.copy());
+    }
+    /** Both lots must originate from real authenticated client auction requests. */
+    public static void comparisonEscrowed(ServerPlayer player){
+        auctionOpened(player);
+        var state=SocietyServices.state(player.server).commerce();
+        var matches=state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.player(player.getUUID()))
+                &&l.status==CommerceState.LotStatus.AUCTION&&l.title.contains("Society escrow comparison")).toList();
+        require(matches.size()==1,"Second exact native auction must exist");
+        var lot=matches.getFirst();comparisonAuction=lot.id;
+        var first=state.lot(auction);
+        require(!comparisonAuction.equals(auction)&&lot.reserve==COMPARISON_RESERVE&&lot.bidder==null
+                        &&first!=null&&first.reserve==1_000_000_000L&&first.bidder==null
+                        &&ItemStack.matches(comparisonOriginal,ItemStack.parseOptional(player.registryAccess(),lot.stack)),
+                "Comparison must use two distinct exact native lots, not simulated items or prices");
+        evidence.put("comparison_auction_uuid",comparisonAuction.toString());
+        evidence.put("comparison_escrow_verified",true);
+    }
+    public static void comparisonReadOnly(ServerPlayer player){
+        UUID before=comparisonAuction;
+        comparisonEscrowed(player);
+        require(before!=null&&before.equals(comparisonAuction),"Inspection changed the second native auction identity");
+        evidence.put("comparison_read_only",true);
+    }
+    public static void comparisonReturned(ServerPlayer player){
+        var state=SocietyServices.state(player.server).commerce();
+        var second=state.lot(comparisonAuction);var first=state.lot(auction);
+        long copies=player.getInventory().items.stream().filter(s->ItemStack.matches(s,comparisonOriginal)).count();
+        require(second!=null&&second.status==CommerceState.LotStatus.CLAIMED&&second.stack.isEmpty()&&copies==1
+                        &&first!=null&&first.status==CommerceState.LotStatus.AUCTION&&first.bidder==null
+                        &&ItemStack.matches(original,ItemStack.parseOptional(player.registryAccess(),first.stack))
+                        &&PlayerGuildFunds.balance(player)==wallet,
+                "Collecting the comparison item must conserve both original stacks and native gold");
+        evidence.put("comparison_returned_count",copies);
     }
     public static void quoteReviewed(ServerPlayer player) {
         require(PlayerGuildFunds.balance(player) == wallet, "Reviewing an insurance quote charged the native wallet");

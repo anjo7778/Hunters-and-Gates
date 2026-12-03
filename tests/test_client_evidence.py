@@ -34,7 +34,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "dispatch_review_dismissed": True, "owner_dispatch_packet": True, "native_request_consumed": True,
                 "dispatch_outcome": "DISPATCHED", "additional_hunters": 2, "physical_responders": 2,
                 "response_scene_isolated": True, "owner_recall_packet": True,
-                "withdrawal_held_for_debrief": True, "withdrawn_hunters": 2},
+                "withdrawal_held_for_debrief": True, "withdrawn_hunters": 2,
+                "picker_positive_native_projection": True, "picker_review_dismissed": True,
+                "scheduler_owned_incident": True, "native_debrief_released": True},
             "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
                 "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
                 "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
@@ -157,7 +159,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "service_packet": True, "owner_packet": True, "stale_rejected": True, "save_rejoin_verified": True,
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
-            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222",
+            "comparison_auction_uuid": "33333333-3333-4333-8333-333333333333", "comparison_escrow_verified": True,
+            "comparison_read_only": True, "comparison_returned_count": 1}
         self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
             "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
             "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
@@ -213,6 +217,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
         self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
         self.result["checks"] += sorted(client.OPERATIONS_CHECKS)
+        self.result["checks"] += ["auction comparison item through real client packet", "two exact items remain in native escrow",
+            "both authorized comparison previews received", "verify comparison mode", "resize exact comparison to desktop scale",
+            "market comparison preserves both exact lots and native wallet",
+            "comparison item returns once without disturbing original escrow"]
         self.result["phone"] = {key: True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
             "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored")}
         self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
@@ -224,6 +232,14 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        for name, comparing in client.MARKET_INSPECTION_FRAMES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_market_inspection", "construct_kind": -2,
+                "comparison": comparing, "comparison_count": 1, "selected_lot": self.result["society_services"]["auction_uuid"],
+                "comparison_lot": self.result["society_services"]["comparison_auction_uuid"],
+                "item_type": "minecraft:diamond_sword", "comparison_type": "minecraft:diamond_sword",
+                "damage": 87, "comparison_damage": 31, "reserve": 1_000_000_000, "comparison_reserve": 999_999_999,
+                "side_by_side": comparing, "gui_width": 960 if name.endswith("_wide") else 480,
+                "gui_height": 540 if name.endswith("_wide") else 270})
         for name, page in client.PHONE_PAGES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
                 "construct_kind": -2, "non_pausing": True, "gui_width": 320, "gui_height": 240,
@@ -232,9 +248,21 @@ class ClientEvidenceTests(unittest.TestCase):
         for index, (name, (details, confirming)) in enumerate(client.OPERATIONS_PAGES.items()):
             settled = name in {"society_command_dispatch_receipt", "society_command_live_details", "society_command_recall_review"}
             withdrawn = name == "society_command_recall_receipt"
+            picker = name in {"society_command_hunter_picker", "society_command_hunter_picker_review"}
             self.result["screenshots"][name].update({"screen": "huntersgates_incident_live_operations",
                 "construct_kind": -2, "details": details, "confirming_dispatch": confirming,
                 "confirming_recall": name == "society_command_recall_review",
+                "hunter_picker": picker,
+                "command_feedback": "NONE" if picker or name in {"society_command_live_terrain",
+                    "society_command_dispatch_review"} else "ACCEPTED",
+                "picker_candidates": 2 if picker else 0,
+                "picker_visible_rows": 2 if picker else 0,
+                "picker_first_index": 0,
+                "picker_selected_index": 1 if picker else -1,
+                "picker_page": 0,
+                "picker_pages": 1 if picker else 0,
+                "picker_selected": picker,
+                "picker_request_available": picker,
                 "terrain_samples": 50, "physical_responders": 2 if settled else 0, "on_map_responders": 2 if settled else 0,
                 "sampled_tick": 100 + index, "dispatch_status": "WITHDRAWN" if withdrawn else "DISPATCHED" if settled else "READY",
                 "assigned_hunters": 2 if settled else 0, "withdrawn_hunters": 2 if withdrawn else 0})
@@ -375,6 +403,23 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         for name, field, bad in (
                 ("society_command_live_terrain", "terrain_samples", 0),
+                ("society_command_hunter_picker", "hunter_picker", False),
+                ("society_command_hunter_picker", "command_feedback", "ACCEPTED"),
+                ("society_command_dispatch_receipt", "command_feedback", "UNKNOWN"),
+                ("society_command_recall_receipt", "command_feedback", "REJECTED"),
+                ("society_command_hunter_picker", "picker_candidates", 13),
+                ("society_command_hunter_picker", "picker_candidates", 1),
+                ("society_command_hunter_picker_review", "confirming_dispatch", False),
+                ("society_command_hunter_picker_review", "dispatch_status", "QUEUED"),
+                ("society_command_hunter_picker_review", "picker_selected_index", -1),
+                ("society_command_hunter_picker", "picker_visible_rows", 0),
+                ("society_command_hunter_picker", "picker_first_index", 2),
+                ("society_command_hunter_picker", "picker_selected_index", 2),
+                ("society_command_hunter_picker", "picker_pages", 0),
+                ("society_command_live_terrain", "picker_visible_rows", 1),
+                ("society_command_hunter_picker", "picker_candidates", 0),
+                ("society_command_hunter_picker", "picker_selected", False),
+                ("society_command_live_terrain", "picker_request_available", True),
                 ("society_command_dispatch_review", "confirming_dispatch", False),
                 ("society_command_dispatch_receipt", "assigned_hunters", 3),
                 ("society_command_dispatch_receipt", "on_map_responders", 0),
@@ -387,7 +432,8 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def test_recall_evidence_requires_actual_owner_and_retained_debrief(self):
         good = deepcopy(self.result)
-        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0)):
+        for key, value in (("owner_recall_packet", False), ("withdrawal_held_for_debrief", False), ("withdrawn_hunters", 0),
+                           ("scheduler_owned_incident", False), ("native_debrief_released", False)):
             self.result = deepcopy(good); self.result["monster_response"][key] = value; self.save()
             with self.assertRaisesRegex(ValueError, "emergency dispatch"):
                 client.verify(self.evidence, "abc123")
@@ -408,6 +454,23 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
+
+    def test_market_comparison_requires_two_real_lots_and_read_only_conservation(self):
+        good = deepcopy(self.result)
+        for field, value in (("comparison_escrow_verified", False), ("comparison_read_only", False),
+                             ("comparison_returned_count", 2), ("comparison_auction_uuid", good["society_services"]["auction_uuid"])):
+            self.result = deepcopy(good); self.result["society_services"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Mm]arket comparison"):
+                client.verify(self.evidence, "abc123")
+        for name, field, value in (("society_market_compare", "comparison_count", 0),
+                ("society_market_compare", "comparison_lot", good["society_services"]["auction_uuid"]),
+                ("society_market_compare", "comparison_damage", 87), ("society_market_compare", "comparison_reserve", 1),
+                ("society_market_compare_wide", "side_by_side", False),
+                ("society_market_compare_wide", "gui_width", 480)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "Market comparison"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_tournament_evidence_requires_real_entry_and_no_training_money(self):
         good = deepcopy(self.result)

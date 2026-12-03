@@ -41,6 +41,12 @@ public final class MarketInspectionScreen extends Screen {
     public long snapshotDay(){return data.day();}
     public boolean showingComparison(){return comparing;}
     public int comparisonCount(){return data.alternatives().size();}
+    public String selectedLotId(){return data.selected().id();}
+    public String comparisonLotId(){return other()==null?"":other().id();}
+    public String comparisonItemType(){return other()==null?"":other().itemId();}
+    public int comparisonDamage(){return other()==null?-1:other().damage();}
+    public long comparisonReserve(){var candidate=other();var terms=candidate==null?null:candidate.auction();return terms==null?-1:terms.reserve();}
+    public boolean showingSideBySide(){return wideCompare;}
     private MarketInspectionData.Entry other(){return data.alternatives().isEmpty()?null:data.alternatives().get(alternative);}
 
     @Override protected void init(){

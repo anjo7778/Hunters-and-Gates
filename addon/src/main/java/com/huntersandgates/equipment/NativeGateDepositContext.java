@@ -82,5 +82,34 @@ public final class NativeGateDepositContext {
             return new GateDepositService.Result(GateDepositService.Status.INVALID_CONTEXT,0,0);
         return GateDepositService.placeFresh(level,result.instanceId(),actualNativeThreat,anchor,authoredDepositCells);
     }
+    /** Read-only finite survey of currently loaded ore at historically witnessed
+     * cells in the exact native instance. Never authorizes a worker, mining,
+     * player placement, ownership or a reward; no world scan or chunk load.
+     * Identical later player replacement is not distinguishable by this view. */
+    public static List<GateDepositPlan.Placement> observedOreCells(ServerLevel level,UUID id){
+        if(level==null||id==null||!level.getServer().isSameThread())return List.of();
+        var instance=DungeonInstanceSavedData.get(level).getInstance(id).orElse(null);
+        var ledger=GateDepositLedger.get(level.getServer());
+        var receipt=ledger.receipt(id).orElse(null);
+        if(instance==null||receipt==null||!ledger.healthy()||!instance.dimension().equals(level.dimension())
+                ||!receipt.dimension().equals(level.dimension().location().toString()))return List.of();
+        var confirmed=ledger.confirmedPlacements(id).orElse(List.of());
+        var observed=new java.util.ArrayList<GateDepositPlan.Placement>(confirmed.size());
+        for(var placement:confirmed){
+            var cell=placement.cell();var pos=new BlockPos(cell.x(),cell.y(),cell.z());
+            if(level.isOutsideBuildHeight(pos)||!level.getWorldBorder().isWithinBounds(pos)
+                    ||level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null
+                    ||instance.rooms().stream().filter(room->room.bounds().contains(pos)).count()!=1
+                    ||instance.playerStart().filter(pos::equals).isPresent()
+                    ||instance.exit().filter(pos::equals).isPresent()
+                    ||instance.carvedConnections().stream().anyMatch(bounds->bounds.contains(pos))
+                    ||instance.encounters().stream().anyMatch(e->e.markers().stream().anyMatch(m->m.position().equals(pos))))continue;
+            var key=net.minecraft.resources.ResourceLocation.parse(placement.metal().oreId());
+            if(net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(key)
+                    &&level.getBlockState(pos).is(net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(key))
+                    &&level.getBlockEntity(pos)==null)observed.add(placement);
+        }
+        return List.copyOf(observed);
+    }
     private NativeGateDepositContext(){}
 }

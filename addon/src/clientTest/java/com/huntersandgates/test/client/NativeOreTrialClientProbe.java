@@ -121,7 +121,14 @@ public final class NativeOreTrialClientProbe {
             var receipt=ledger.receipt(generatedId).orElseThrow();
             check(receipt.nativeThreat()==trial.threat()&&receipt.plannedBlocks()==total
                 &&receipt.dimension().equals(trial.dimension().toString()),"Correct native ranked allocation receipt");
+            var confirmed=ledger.confirmedPlacements(generatedId).orElseThrow();
+            check(confirmed.size()==total&&confirmed.stream().allMatch(p->authored.cells().contains(
+                new BlockPos(p.cell().x(),p.cell().y(),p.cell().z()))),"Exact witnessed original authored placement cells");
+            var remainingWitness=com.huntersandgates.equipment.NativeGateDepositContext.observedOreCells(level,generatedId);
+            check(remainingWitness.size()==total-extracted.size(),"Loaded native survey reflects actual physical extraction");
             NativeOreTrial.generated(level,trial.dungeon(),result);
+            check(ledger.confirmedPlacements(generatedId).filter(confirmed::equals).isPresent(),
+                "Generation replay cannot amend exact placement evidence");
             check(extracted.keySet().stream().allMatch(p->level.getBlockState(p).isAir()),"Replay cannot refill any extracted block");
             for(var entry:expected.entrySet()){
                 var ore=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(entry.getKey().oreId()));

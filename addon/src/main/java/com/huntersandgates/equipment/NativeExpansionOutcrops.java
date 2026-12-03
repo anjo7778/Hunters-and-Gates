@@ -139,19 +139,24 @@ public final class NativeExpansionOutcrops {
             if(!BuiltInRegistries.BLOCK.containsKey(key))return rejected("unregistered_ore "+key);
             states.putIfAbsent(p.metal(),BuiltInRegistries.BLOCK.get(key).defaultBlockState());
         }
-        var claim=ledger.reserve(id,new GateDepositLedger.Receipt(level.dimension().location().toString(),threat,count));
+        var receipt=new GateDepositLedger.Receipt(level.dimension().location().toString(),threat,count);
+        var claim=ledger.reserve(id,receipt);
         if(claim==GateDepositLedger.Claim.ALREADY_RESERVED)return result(GateDepositService.Status.REPLAY,count,0);
         if(claim!=GateDepositLedger.Claim.RESERVED)return result(GateDepositService.Status.LEDGER_UNAVAILABLE,count,0);
-        int placed=0;var written=new HashSet<BlockPos>();
+        var actual=new ArrayList<GateDepositPlan.Placement>(count);var written=new HashSet<BlockPos>();
         for(var p:plan.orElseThrow()){
             var pos=pos(p.cell());var site=byCell.get(p.cell());
             // If a lower block failed to place, skip its upper blocks too.
             if(!pos.equals(site.pos())&&!written.contains(pos.below()))continue;
             if(loaded(level,pos)&&NativeUpperRoomTemplates.classify(level.getBlockState(pos))==Kind.AIR
-                &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)){
-                placed++;written.add(pos.immutable());
+                &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)
+                &&level.getBlockState(pos).equals(states.get(p.metal()))){
+                actual.add(p);written.add(pos.immutable());
             }
         }
+        if(!ledger.confirmPlaced(id,receipt,actual))
+            throw new IllegalStateException("Fresh native upper deposit placement witness rejected");
+        int placed=actual.size();
         return result(placed==count?GateDepositService.Status.PLACED:GateDepositService.Status.PARTIAL,count,placed);
     }
     /** Geometry identity within one already-validated native instance. */

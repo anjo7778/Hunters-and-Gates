@@ -59,17 +59,21 @@ public final class GateDepositService {
 
         // Reserve before any world mutation. A partial placement is never retried/refilled.
         // The native owner must finish generation before opening the instance to players.
-        var claim=ledger.reserve(nativeInstance,new GateDepositLedger.Receipt(
-            level.dimension().location().toString(),nativeThreat,count));
+        var receipt=new GateDepositLedger.Receipt(level.dimension().location().toString(),nativeThreat,count);
+        var claim=ledger.reserve(nativeInstance,receipt);
         if(claim==GateDepositLedger.Claim.ALREADY_RESERVED)return new Result(Status.REPLAY,count,0);
         if(claim!=GateDepositLedger.Claim.RESERVED)return new Result(Status.LEDGER_UNAVAILABLE,count,0);
-        int placed=0;
+        var written=new ArrayList<GateDepositPlan.Placement>(count);
         for(var p:plan){
             var pos=new BlockPos(p.cell().x(),p.cell().y(),p.cell().z());
             if(cellChunkLoaded(level,pos)&&replaceable(level.getBlockState(pos))
-                &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))
-                placed++;
+                &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)
+                &&level.getBlockState(pos).equals(states.get(p.metal())))
+                written.add(p);
         }
+        if(!ledger.confirmPlaced(nativeInstance,receipt,written))
+            throw new IllegalStateException("Fresh native deposit placement witness rejected");
+        int placed=written.size();
         return new Result(placed==count?Status.PLACED:Status.PARTIAL,count,placed);
     }
     private static GateDepositPlan.Cell cell(BlockPos p){

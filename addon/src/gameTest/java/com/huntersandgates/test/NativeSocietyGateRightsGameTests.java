@@ -546,6 +546,23 @@ public final class NativeSocietyGateRightsGameTests {
                 var squadTick=GateEntryManager.class.getDeclaredMethod("tickRaidSquad",ServerPlayer.class,long.class);
                 squadTick.setAccessible(true);
                 long rescueTick=now+(5-now%5)%5;
+                var beforeMuster=session.copy();
+                var muster=com.huntersandgates.society.raid.NativeRaidRecon.describe(viewer.player);
+                helper.assertTrue(muster.contains("Squad muster: 4 assigned; 2 gathered; 2 separated; 0 unaccounted; 0 native-reported dead.")
+                                &&muster.contains("Reviewed living helpers: 1 critical; 0 engaged.")
+                                &&beforeMuster.equals(session),
+                        "Native roster and actual loaded bodies report separated wounded helpers without mutation");
+                // Remove a physical row only inside this controlled test. A still-assigned
+                // Hunter without a current roster entry is not evidence of evacuation.
+                var physicalRows=session.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
+                var removed=physicalRows.remove(physicalRows.size()-1);
+                try{
+                    var incomplete=com.huntersandgates.society.raid.NativeRaidRecon.describe(viewer.player);
+                    helper.assertTrue(incomplete.stream().anyMatch(line->line.startsWith("Squad muster: 4 assigned;")
+                                    &&line.contains("1 unaccounted; 0 native-reported dead."))
+                                    &&incomplete.contains("The full assigned squad is not gathered; do not assume evacuation is complete."),
+                            "Missing native physical roster entry remains an unaccounted assignment");
+                }finally{physicalRows.add(removed);}
                 var carrierRuntime=carrier.getPersistentData();
                 String initialized=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_AI_INITIALIZED;
                 String fatigue=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE;

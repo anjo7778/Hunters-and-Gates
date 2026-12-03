@@ -241,9 +241,15 @@ class ClientEvidenceTests(unittest.TestCase):
                 "side_by_side": comparing, "gui_width": 960 if name.endswith("_wide") else 480,
                 "gui_height": 540 if name.endswith("_wide") else 270})
         for name, page in client.PHONE_PAGES.items():
+            wide = name == "phone_market_wide"
             self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
-                "construct_kind": -2, "non_pausing": True, "gui_width": 320, "gui_height": 240,
-                "gui_scale": 0 if name == "phone_map_auto" else 2})
+                "construct_kind": -2, "non_pausing": True, "gui_width": 960 if wide else 320,
+                "gui_height": 540 if wide else 240, "civic_ready": True, "civic_font_loaded": True,
+                "selected_tab_highlight": True, "desktop_phone": wide, "visible_line_capacity": 15 if wide else 3,
+                "gui_scale": 0 if name == "phone_map_auto" else 1 if wide else 2})
+        self.result["screenshots"]["phone_regional_map"].update({"screen": "huntersgates_phone_regional_map",
+            "construct_kind": -2, "non_pausing": True, "civic_ready": True, "civic_font_loaded": True,
+            "gui_scale": 2, "gui_width": 480, "gui_height": 270, "site_count": 7, "selected_site": 0})
         # Synthetic verifier inputs only, never actual Minecraft evidence.
         for index, (name, (details, confirming)) in enumerate(client.OPERATIONS_PAGES.items()):
             settled = name in {"society_command_dispatch_receipt", "society_command_live_details", "society_command_recall_review"}
@@ -610,6 +616,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "smartphone"):
             client.verify(self.evidence, "abc123")
+
+    def test_phone_civic_layout_and_actual_map_are_required(self):
+        good = deepcopy(self.result)
+        for name, field, bad in (("phone_inbox", "civic_font_loaded", False),
+                ("phone_contacts", "selected_tab_highlight", False), ("phone_market_wide", "desktop_phone", False),
+                ("phone_map_auto", "visible_line_capacity", 0), ("phone_regional_map", "site_count", 1),
+                ("phone_regional_map", "selected_site", -1)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "smartphone"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):

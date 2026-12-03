@@ -353,7 +353,7 @@ public final class RenderedModernWorldSmoke {
         });
         serverAction("identify untouched original workshop wall and place observer",p->{
             var f=selected.get(FacilityKind.WORKSHOP);var b=f.footprint();var level=p.serverLevel();
-            historyRepairPoint=new BlockPos(b.minX()+2,f.groundY()+2,b.minZ()+8);
+            historyRepairPoint=new BlockPos(b.minX()+8,f.groundY()+2,b.minZ()+2);
             historyRepairOriginal=level.getBlockState(historyRepairPoint);
             check(level.hasChunkAt(historyRepairPoint)&&historyRepairOriginal.is(Blocks.LIGHT_BLUE_STAINED_GLASS)
                     &&historyRepairOriginal.equals(ModernFacilityTemplates.block(f,historyRepairPoint.getX(),historyRepairPoint.getY(),historyRepairPoint.getZ())),
@@ -361,7 +361,7 @@ public final class RenderedModernWorldSmoke {
             observe(p,FacilityKind.WORKSHOP);
         });
         waitFor("original workshop scene synchronized",this::viewReady);
-        capture("history_repair_before",false,this::viewReady);
+        capture("history_repair_before",false,()->historyRepairClientBlock(false));
         serverAction("native explosion records real destroyed original block",p->{
             var level=p.serverLevel();var state=CityLifeService.state(p.server);
             var facility=selected.get(FacilityKind.WORKSHOP);
@@ -383,7 +383,7 @@ public final class RenderedModernWorldSmoke {
                     "position",List.of(position.x(),position.y(),position.z()),"original",historyRepairOriginal.toString(),
                     "damaged","minecraft:air","observed_cycle",historyRepairCycle,"original_blocks",job.blocks().size());
         });
-        capture("history_repair_damaged",false,this::viewReady);
+        capture("history_repair_damaged",false,()->historyRepairClientBlock(true));
         serverAwait("observe autonomous city reconstruction and causal archive",p->{
             var state=CityLifeService.state(p.server);
             var job=state.repairs().stream().filter(j->j.id().equals(historyRepairJob)).findFirst().orElse(null);
@@ -408,11 +408,11 @@ public final class RenderedModernWorldSmoke {
                     &&end.causes().equals(List.of(start.id())), "Invalid archived native repair provenance");
             var details=new LinkedHashMap<>(serviceEvidence);details.put("restored",job.restored());details.put("cursor",job.cursor());
             details.put("restored_block",p.serverLevel().getBlockState(historyRepairPoint).toString());
-            details.put("region",region.toString());details.put("started_id",start.id().toString());details.put("started_cycle",start.cycle());
+            details.put("region",region.toString());details.put("history_seed",Long.toString(history.seed()));details.put("started_id",start.id().toString());details.put("started_cycle",start.cycle());
             details.put("final_id",end.id().toString());details.put("final_cycle",end.cycle());details.put("final_kind",end.kind().name());
             details.put("final_cause",start.id().toString());serviceEvidence=Map.copyOf(details);return true;
         });
-        capture("history_repair_restored",false,this::viewReady);
+        capture("history_repair_restored",false,()->historyRepairClientBlock(false));
         serverAction("save generated workshop and original archived receipts",p->p.server.saveEverything(false,true,true));
         action("close generated history world normally",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("generated history integrated server stopped",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
@@ -440,9 +440,14 @@ public final class RenderedModernWorldSmoke {
                     "player",p.getUUID().toString());observe(p,FacilityKind.WORKSHOP);return true;
         });
         waitFor("reopened workshop scene synchronized",this::viewReady);
-        capture("history_repair_reopened",false,this::viewReady);
+        capture("history_repair_reopened",false,()->historyRepairClientBlock(false));
         action("finish generated history world with normal shutdown",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("generated history final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
+    }
+
+    private boolean historyRepairClientBlock(boolean damaged){
+        return viewReady()&&mc.level.hasChunkAt(historyRepairPoint)&&(damaged?mc.level.getBlockState(historyRepairPoint).isAir():
+                mc.level.getBlockState(historyRepairPoint).equals(historyRepairOriginal));
     }
 
     /** Separate natural-coast gate: genuine paid outbound/return rides and the same saved native fleet. */
@@ -695,7 +700,7 @@ public final class RenderedModernWorldSmoke {
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
-        evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
+        evidence.put("scope",HISTORY_REPAIR_ONLY?"Generated workshop, controlled native explosion, autonomous normal scheduler, causal archive and actual save/reopen. No job insertion, direct repair helper or native clock override.":orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);
         evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));

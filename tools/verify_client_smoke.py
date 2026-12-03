@@ -42,6 +42,7 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
 REQUIRED |= SOCIETY_PAGES.keys()
 REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
+REQUIRED.add("gate_access_status")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size",
@@ -369,9 +370,61 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
+    verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
     return result
+
+
+def verify_gate_access(access, screenshots, checks):
+    flags = ("active_recognized_license", "owner_authorized", "government_configured", "government_granted",
+             "government_revoked", "public_cleared", "association_self_permit", "authenticated_commands",
+             "no_currency_change", "no_membership_change", "no_registration_change", "no_inventory_change",
+             "native_owner_unchanged", "gate_entity_reloaded", "save_rejoin_verified",
+             "status_feedback_received", "client_gate_synced", "fixture_cleaned")
+    lifecycle = ("owner gate commands prepare persisted entry permissions", "save native progress before reconnect",
+                 "save and disconnect actual singleplayer session", "world fully disconnected", "reopen saved test world",
+                 "saved singleplayer rejoins", "society services survive actual reconnect",
+                 "gate access survives actual reconnect", "show restored gate status through real command",
+                 "connected client receives restored gate status", "gate_access_status screenshot saved",
+                 "clean gate command fixture without changing native ownership")
+    if (any(access.get(flag) is not True for flag in flags) or not set(lifecycle).issubset(checks)
+            or [checks.index(step) for step in lifecycle] != sorted(checks.index(step) for step in lifecycle)
+            or type(access.get("command_permission_level")) is not int or access["command_permission_level"] != 0
+            or type(access.get("command_count")) is not int or access["command_count"] != 10
+            or type(access.get("government_duration")) is not int or access["government_duration"] != 3):
+        raise ValueError("Missing actual owner gate commands or the ordered real save/rejoin lifecycle.")
+    rule, grant = access.get("saved_rule"), access.get("saved_grant")
+    if (not isinstance(rule, dict) or not isinstance(grant, dict)
+            or rule != access.get("reconnected_rule") or grant != access.get("reconnected_grant")):
+        raise ValueError("Gate access must restore the exact saved restriction and permit without replacement.")
+    try:
+        gate, player, mandate = (str(UUID(value)) for value in
+                                 (access.get("gate_uuid", ""), access.get("player_uuid", ""), rule.get("mandate", "")))
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing real gate, owner or civic mandate identity.") from error
+    cycles = [rule.get("issued_cycle"), grant.get("issued_cycle"), grant.get("expires_cycle"), access.get("reconnected_cycle")]
+    countries = [access.get("country_id"), access.get("license_country"), rule.get("country"), grant.get("country")]
+    funds = [access.get(key) for key in ("wallet_before", "wallet_after_commands", "wallet_after_rejoin", "wallet_after_cleanup")]
+    if (len({gate, player, mandate}) != 3 or access.get("reconnected_gate_uuid") != gate
+            or access.get("gate_dimension") != "minecraft:overworld"
+            or rule.get("gate_uuid") != gate or grant.get("gate_uuid") != gate
+            or rule.get("dimension") != "minecraft:overworld" or grant.get("dimension") != "minecraft:overworld"
+            or rule.get("restriction") != "ASSOCIATION" or grant.get("authority") != "ASSOCIATION"
+            or grant.get("mode") != "BOTH" or grant.get("recipient") != player
+            or grant.get("mandate") != mandate or grant.get("issuer") != mandate
+            or any(type(value) is not int for value in cycles + countries + funds)
+            or not 0 <= cycles[0] <= cycles[1] <= cycles[3] or cycles[2] - cycles[1] != 1
+            or access.get("reconnected_permit_active") is not (cycles[1] <= cycles[3] < cycles[2])
+            or any(not 0 <= value < 32 for value in countries) or countries[0] != countries[2] or countries[0] != countries[3]
+            or funds[0] < 0 or any(value != funds[0] for value in funds[1:])):
+        raise ValueError("Gate access identity, authority, original expiry or unchanged native currency is inconsistent.")
+    frame = screenshots["gate_access_status"]
+    if (frame.get("actor") != "native_gate_command_status" or frame.get("construct_kind") != -1
+            or frame.get("gate_uuid") != gate or frame.get("client_gate_synced") is not True
+            or frame.get("status_feedback_received") is not True
+            or type(access.get("status_message_count")) is not int or not 4 <= access["status_message_count"] <= 32):
+        raise ValueError("Gate access needs the saved gate's actual connected-client status frame.")
 
 
 def verify_society_services(services, screenshots, checks):

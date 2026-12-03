@@ -119,6 +119,11 @@ final class NativeUpperGeneratedOreProbe {
                 &&receipt.dimension().equals(target.dimension().location().toString())&&ledger.size()==priorReceipts+1,
                 "One exact upper-rank receipt");
             var ores=count(target,instance);
+            var confirmed=ledger.confirmedPlacements(instanceId).orElseThrow();
+            check(confirmed.size()==receipt.plannedBlocks()&&confirmed.stream().allMatch(p->ores.get(p.metal()).contains(
+                new BlockPos(p.cell().x(),p.cell().y(),p.cell().z()))),"Each exact upper witness matches a real placed ore");
+            check(NativeGateDepositContext.observedOreCells(target,instanceId).equals(confirmed),
+                "Loaded native survey matches the complete actual upper witness");
             var expected=new EnumMap<GateDepositPlan.Metal,Integer>(GateDepositPlan.Metal.class);
             for(var q:GateDepositPlan.quotas(pilot.threat()))expected.put(q.metal(),q.count());
             var before=new LinkedHashMap<String,Integer>();var after=new LinkedHashMap<String,Integer>();
@@ -139,6 +144,9 @@ final class NativeUpperGeneratedOreProbe {
             // Replay the exact same fresh generation result before the tick changes.
             NativeExpansionOutcrops.generated(gate,binding,target,pilot.dungeon(),List.of(player),result);
             var remaining=count(target,instance);
+            check(ledger.confirmedPlacements(instanceId).filter(confirmed::equals).isPresent()
+                &&NativeGateDepositContext.observedOreCells(target,instanceId).size()==confirmed.size()-removed.size(),
+                "Exact saved upper placement evidence remains immutable while the live survey depletes");
             for(var q:GateDepositPlan.quotas(pilot.threat())){
                 check(remaining.get(q.metal()).size()==q.count()-1,"Replay cannot refill "+q.metal());
                 after.put(q.metal().oreId(),q.count()-1);

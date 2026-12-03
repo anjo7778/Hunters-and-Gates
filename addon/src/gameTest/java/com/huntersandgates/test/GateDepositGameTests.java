@@ -50,6 +50,54 @@ public final class GateDepositGameTests {
     }
 
     @GameTest(template="empty",batch="gate_deposit",timeoutTicks=40)
+    public static void exactConfirmedOreCellsPersistWithoutGrantingLegacyOrReplay(GameTestHelper helper)throws Exception{
+        var ledger=new GateDepositLedger();var instance=UUID.randomUUID();
+        var receipt=new GateDepositLedger.Receipt("huntersgates:test_gate",3,10);
+        var first=new GateDepositPlan.Placement(new GateDepositPlan.Cell(3,80,4),GateDepositPlan.Metal.ARGENTITE);
+        var second=new GateDepositPlan.Placement(new GateDepositPlan.Cell(2,80,4),GateDepositPlan.Metal.MITHRIL);
+        var actual=List.of(first,second);
+        var confirm=GateDepositLedger.class.getDeclaredMethod("confirmPlaced",UUID.class,GateDepositLedger.Receipt.class,List.class);
+        confirm.setAccessible(true);
+        helper.assertTrue(ledger.reserve(instance,receipt)==GateDepositLedger.Claim.RESERVED
+                &&ledger.confirmedPlacements(instance).isEmpty(),"Reservation alone has no confirmed physical cells");
+        helper.assertTrue((Boolean)confirm.invoke(ledger,instance,receipt,actual)
+                &&ledger.confirmedPlacements(instance).orElseThrow().equals(List.of(second,first)),
+            "One finite, coordinate-sorted partial placement witness");
+        helper.assertTrue(!(Boolean)confirm.invoke(ledger,instance,receipt,List.of(first))
+                &&ledger.reserve(instance,receipt)==GateDepositLedger.Claim.ALREADY_RESERVED,
+            "Original immutable witness cannot be amended or replayed");
+        var registry=helper.getLevel().registryAccess();var tag=ledger.save(new CompoundTag(),registry);
+        var bytes=new ByteArrayOutputStream();NbtIo.writeCompressed(tag,bytes);
+        var reloaded=GateDepositLedger.load(NbtIo.readCompressed(new ByteArrayInputStream(bytes.toByteArray()),
+            NbtAccounter.unlimitedHeap()),registry);
+        helper.assertTrue(reloaded.healthy()&&!reloaded.isDirty()
+                &&reloaded.confirmedPlacements(instance).orElseThrow().equals(List.of(second,first))
+                &&!(Boolean)confirm.invoke(reloaded,instance,receipt,actual),
+            "Actual compressed save retains exact confirmed cells and denies a later witness");
+        var legacy=tag.copy();legacy.putInt("schema",1);legacy.getList("receipts",Tag.TAG_COMPOUND).getCompound(0).remove("confirmed_cells");
+        var migrated=GateDepositLedger.load(legacy,registry);
+        helper.assertTrue(migrated.healthy()&&migrated.receipt(instance).filter(receipt::equals).isPresent()
+                &&migrated.confirmedPlacements(instance).isEmpty()
+                &&!(Boolean)confirm.invoke(migrated,instance,receipt,actual),
+            "Legacy count receipt cannot be promoted to invented ore locations");
+        var duplicate=tag.copy();var cells=duplicate.getList("receipts",Tag.TAG_COMPOUND).getCompound(0).getList("confirmed_cells",Tag.TAG_COMPOUND);
+        cells.add(cells.getCompound(0).copy());
+        var invalid=GateDepositLedger.load(duplicate,registry);
+        helper.assertTrue(!invalid.healthy()&&duplicate.equals(invalid.save(new CompoundTag(),registry)),
+            "Duplicated coordinates quarantine the exact original save");
+        var wrongMetal=tag.copy();
+        wrongMetal.getList("receipts",Tag.TAG_COMPOUND).getCompound(0).getList("confirmed_cells",Tag.TAG_COMPOUND).getCompound(0)
+            .putString("metal","PRIMORDIUM");
+        helper.assertTrue(!GateDepositLedger.load(wrongMetal,registry).healthy(),"Wrong rank metal cannot enter saved provenance");
+        var interrupted=new GateDepositLedger();var interruptedId=UUID.randomUUID();
+        helper.assertTrue(interrupted.reserve(interruptedId,receipt)==GateDepositLedger.Claim.RESERVED,"Interrupted reservation");
+        var restored=GateDepositLedger.load(interrupted.save(new CompoundTag(),registry),registry);
+        helper.assertTrue(restored.confirmedPlacements(interruptedId).isEmpty()
+            &&!(Boolean)confirm.invoke(restored,interruptedId,receipt,actual),"Restart cannot retroactively confirm uncertain blocks");
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch="gate_deposit",timeoutTicks=40)
     public static void overworldCannotBeUsedAsGateDeposit(GameTestHelper helper){
         var cell=new BlockPos(1,2,1);helper.setBlock(cell,Blocks.STONE);
         var pos=helper.absolutePos(cell);

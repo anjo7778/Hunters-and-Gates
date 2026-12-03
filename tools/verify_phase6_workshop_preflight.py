@@ -22,6 +22,10 @@ REQUIRED = {
         "nativeDonorAnvilAssemblesPackedCrystalAlloyBow",
     ),
     "NativeForgePowerGameTests": ("nativePylonPowersRealTimedForgeAlloying",),
+    "GateDepositGameTests": (
+        "depositReceiptsSurviveCompressedSaveAndDenyDuplicateClaims",
+        "exactConfirmedOreCellsPersistWithoutGrantingLegacyOrReplay",
+    ),
     "NativeSocietyCommerceGameTests": (
         "cachedNativeWorkshopHandlersObeySavedStockReservation",
         "nativeWorkshopCheckpointCollectsAndReopensRealStation",

@@ -246,14 +246,15 @@ complete.
 
 The follow-up `69c6629` cohort passed the independent coastal-ferry gate,
 confirming the diagnostic classification correction. Its native suite retained
-one failure among 588 cases: the repeated-aircraft check depended on one native
-pool ID surviving its depot return until a later departure opened its doors.
-Actual native max-two pools may replace that returned ID. The server-only test
-now retains the observed original body and accepts its native stopped,
-not-on-route return inside its exact original home siding, after real A and B
-open stops and the original altitude/distance assertions. It still requires two
-completed circuits from each siding and at most one active aircraft. This is
-**fleet-return evidence**, not paid terminal-alighting evidence; the full client
-continues to require actual native open-door boarding and destination alighting.
-No native schedules, capacity, movement or dispatch owner changes accompany
-this fixture correction. Failed original reports remain failed and retained.
+one failure among 588 cases. The roundtrip fixture checked only the display
+platform ID at the final A stop. Pinned MTR clears those display IDs while the
+completed platform section still has its genuine open-door dwell; the original
+`NativePlatformArrival` predicate already validates that exact completed native
+path section for both paid player and NPC arrivals. The fixture now uses that
+same read-only predicate at every observed stop. It still requires the same
+original body to reach three actual open-door stops, the original altitude and
+distance, two completed circuits per siding and at most one active aircraft.
+No depot-return shortcut, retired-body inference, route/timetable change,
+capacity reduction or altered physics is used. Earlier physical-return
+prototypes remain source-specific diagnostics rather than this gate's evidence.
+Actual paid boarding and alighting remain mandatory in the full client.

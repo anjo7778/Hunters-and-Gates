@@ -1538,6 +1538,18 @@ protected player property or silently erase possessions. Emergency response
 and recovery need to work without player intervention. Avoid puzzle-dependent
 dungeons and arbitrary unavoidable disasters in the player's property.
 
+**Phase 4.17 development update — dynamic destruction core.** The development
+branch adds opt-in supported attack damage, saved per-block ownership and edit
+conflicts, bounded registered-section collapse, actual gate-clearance checks
+and native-wallet repair sponsorship. An optional bridge uses existing city
+public funds and workshops when the city branch is present; main alone does
+not supply those services. See [the destruction guide](DYNAMIC_DESTRUCTION.md).
+Infrastructure downtime, civilian evacuation, physical rebuilding workers,
+property insurance/liability and distant city recovery remain follow-on
+integration; this does not mark Phase 4.17 complete. Pre-reset Java and GameTest
+source compilation and isolated unit tests passed; exact reconstructed-commit
+CI, native gameplay and combined-city acceptance remain pending.
+
 Add functional traffic lights/signals, road signs, street names and addresses,
 destination navigation, delivery services, freight trucks/trains/ships/air
 cargo where supported, towing, road closures and detours. Optional passports

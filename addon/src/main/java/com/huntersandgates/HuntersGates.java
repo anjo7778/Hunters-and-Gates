@@ -24,6 +24,8 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
+        com.huntersandgates.destruction.DestructionBlocks.BLOCKS.register(modBus);
+        modBus.addListener(com.huntersandgates.destruction.DestructionNetwork::register);
         PowerProfiles.ATTACHMENTS.register(modBus);
         AppearanceProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.phone.PhoneItems.ITEMS.register(modBus);

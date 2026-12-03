@@ -144,6 +144,24 @@ final class CityLifeStateTest {
         badGeneration.getAsJsonArray("parcels").get(0).getAsJsonObject().getAsJsonObject("recovery").addProperty("generation",0);
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badGeneration.toString()));
     }
+    @Test void guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership(){
+        var state=populated();String origin="f/0/0/shop/0",destination="f/0/0/resource_depot/0";
+        state.registerFacility(destination,"RESOURCE_DEPOT",0,0,"Resource depot");
+        UUID guild=UUID.randomUUID();var parcel=new Parcel(UUID.randomUUID(),guild,guild,origin,destination,"{id:original,count:7}",3);
+        parcel.guildCrystalRank=3;parcel.trip=UUID.randomUUID();state.parcels.put(parcel.id(),parcel);
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state)).parcel(parcel.id());
+        assertTrue(restored.guildOwned());assertEquals(3,restored.guildCrystalRank().intValue());
+        assertEquals(guild,restored.sender());assertEquals(guild,restored.recipient());assertEquals(parcel.item,restored.item);
+        var foreign=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        foreign.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("recipient",UUID.randomUUID().toString());
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(foreign.toString()));
+        var wrongDepot=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        wrongDepot.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("destination","f/0/0/hospital/0");
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(wrongDepot.toString()));
+        var badRank=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        badRank.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("guildCrystalRank",10);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badRank.toString()));
+    }
     @Test void emptyLegacyMigrationIsAnExactStableEmptyState(){
         var state=new CityLifeState();var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));
         assertEquals(0,recovered.totalGold());assertTrue(recovered.civilians().isEmpty());assertTrue(recovered.properties().isEmpty());assertEquals("",recovered.infrastructureFingerprint());

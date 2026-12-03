@@ -4,6 +4,11 @@ package com.huntersandgates.immersion;
 public final class MiningWorkPolicy {
     public static final int MAX_BATCH=64;
     private MiningWorkPolicy(){}
+    /** Provisional conservative daily shipment fare: retain 100 gold, spend at most 10%, capped at 500. */
+    public static long freightBudget(long treasury){
+        if(treasury<=100)return 0;
+        return Math.min(500,Math.min(treasury/10,treasury-100));
+    }
     public static int offer(int stored,int maxStack){
         if(stored<=0||maxStack<=0)return 0;
         return Math.min(stored,Math.min(MAX_BATCH,maxStack));

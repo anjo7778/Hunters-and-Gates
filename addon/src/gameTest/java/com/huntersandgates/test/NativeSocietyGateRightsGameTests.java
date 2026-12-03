@@ -220,6 +220,10 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.transferStored(f.server,f.data,guild,op)==0
                             &&op.stored==9,"Restricted Gate cannot autonomously transfer output");
             f.state.gateRights().makePublic(f.key(gate));
+            long treasury=f.data.getOrCreateGuildEconomyAccount(guild.id).treasury;
+            helper.assertTrue(com.huntersandgates.citylife.CityFreightService.tryDispatchNearby(f.server,guild,op,null,0)==0
+                            &&op.stored==9&&f.data.getOrCreateGuildEconomyAccount(guild.id).treasury==treasury,
+                    "A missing native porter cannot create a freight booking or debit stock or treasury");
             int delivered=com.huntersandgates.immersion.NativeMiningWork.transferStored(f.server,f.data,guild,op);
             int after=com.nexshey.huntersociety.guild.GuildStorageManager.countCrystals(f.server,guild,rank);
             helper.assertTrue(delivered==9&&after-before==9&&op.stored==0&&op.reserve==reserve,

@@ -14,6 +14,19 @@ final class MiningWorkPolicyTest {
         assertThrows(IllegalStateException.class,()->MiningWorkPolicy.delivered(4,100,105));
         assertThrows(IllegalStateException.class,()->MiningWorkPolicy.delivered(4,100,99));
     }
+    @Test void guildFreightCannotConsumeReserveOrOverspend(){
+        assertEquals(0,MiningWorkPolicy.freightBudget(-1));
+        assertEquals(0,MiningWorkPolicy.freightBudget(100));
+        assertEquals(1,MiningWorkPolicy.freightBudget(101));
+        assertEquals(11,MiningWorkPolicy.freightBudget(111));
+        assertEquals(20,MiningWorkPolicy.freightBudget(200));
+        assertEquals(500,MiningWorkPolicy.freightBudget(5_000));
+        assertEquals(500,MiningWorkPolicy.freightBudget(Long.MAX_VALUE));
+        for(long balance=101;balance<6_000;balance++){
+            long fare=MiningWorkPolicy.freightBudget(balance);
+            assertTrue(fare<=balance/10&&fare<=balance-100&&fare<=500);
+        }
+    }
     @Test void onlyActualNewNativeOutputCountsAsWork(){
         assertTrue(MiningWorkPolicy.extracted(100,98,10,12,1,2));
         assertFalse(MiningWorkPolicy.extracted(100,100,10,12,1,2));

@@ -65,7 +65,7 @@ public final class JudgmentHall {
         return ability!=null&&PowerEvolution.canUse(p,ability)&&NativeHunterAccess.hasLearned(p,ability.name());
     }
     static String enter(ServerPlayer p){
-        if(!eligible(p))return "The native Sans Job Change selection and requirements must be ready in survival mode.";
+        if(!eligible(p)||!p.level().dimension().equals(Level.OVERWORLD))return "Enter from the Overworld with native Sans Job Change selection and requirements ready in survival mode.";
         var server=p.getServer();var level=server.getLevel(DIMENSION);
         if(level==null)return "Judgment Hall dimension is unavailable.";
         if(ACTIVE.containsKey(server)||!level.players().isEmpty()||JudgmentReturnStore.pending(p)||hall(p.level()))
@@ -282,7 +282,7 @@ public final class JudgmentHall {
             if(elapsed<Integer.MAX_VALUE)elapsed++;
             if(proof.advancedFrom(chamber.ordinal())){
                 if(!JudgmentTrialStore.checkpointJob(owner,proof)){finish(this,true);return;}
-                if(proof.complete()){tell("Trial of Judgment completed. Native job selection remains separate.");finish(this,true);return;}
+                if(proof.complete()){tell("Trial of Judgment completed. Return and use /hunterjudgment claim to open native Soul Warden selection.");finish(this,true);return;}
                 var next=JudgmentTrialStore.beginOrResumeJob(owner).orElse(null);
                 if(next==null){finish(this,true);return;}proof=next;
                 if(!start()){finish(this,true);}return;

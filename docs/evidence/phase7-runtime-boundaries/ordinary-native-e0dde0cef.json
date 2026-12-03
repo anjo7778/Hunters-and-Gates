@@ -1,0 +1,15 @@
+{
+  "source_commit": "e0dde0cef3c0c8ec52517dd2258ac2a0888d1a1d",
+  "tree": "8c9c2a053d7eb7aaf64752ac6de104e36b07609c",
+  "remote_checkpoint": "cefd97a8d20c625b3698a987fe1ec703ddb92212",
+  "fresh_world": true,
+  "fullPackRuntime": true,
+  "cityRuntime": false,
+  "transportRuntime": false,
+  "withoutSociety": false,
+  "tests": 655,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "xml_sha256": "1c89d60a058d1a23ff52ffbd743ab5444d35d7db079b524ce5b3bc58ad06b34d"
+}

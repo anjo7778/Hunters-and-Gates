@@ -1,0 +1,283 @@
+{
+  "baseline_commit": "e0dde0cef3c0c8ec52517dd2258ac2a0888d1a1d",
+  "evidence_sha256": {
+    "README.md": "656aa028fa42760003bced4641fc9d57f7192f2a543e38249e37dd4c1d21837d",
+    "city-first-control.log.gz": "3513873f74506b40033622462cf4346c4c2aaa26ab5fe49772cda2f8d87a178a",
+    "city-first-control.log.txt": "929c5bc892220a893b2699fbbaa9a6d69ec3efd013844655be1c89e092b0c0dc",
+    "city-first-control.xml": "6f518c14be402ceb10f3297820bc8b37050407911d69fc0e33ff6c6b2cc9087b",
+    "city-pass.log.gz": "51b01d41d83c6a2a73d301493a7b368feee93dcf1c89a1ee3cb20e01616d81a7",
+    "city-pass.log.txt": "9423fc5e647e508bb8684d33cc19ff43a7e080d9a42df627b12b666f26247fe1",
+    "city-pass.xml": "443f22abc6dd482b50bbb8623b94d0607be7488d29d0f30f3dae5c26d6308603",
+    "combat-admission-source.java.txt": "6e08879f07f9d015bb69e7692426caef6f6aa5a8b673765cfd5b03d10a17f751",
+    "combat-admission.log.gz": "830e41d989c75d6bd74fc4965a07766e0616102965fca26da64911899c224285",
+    "combat-admission.log.txt": "1473f52e24a8735b7131944630bfc5bf1e54c4e78ebcb0e966cc9d4cafa202c4",
+    "combat-admission.xml": "44a328f39035ebf334621a9324b7af2dff8b53bdd40f9642ba071f6c9af18569",
+    "diagnostic-source-before-fix.java.txt": "2747ab5ed4f9543bacb87a03296429553b9d1464ceb96301ed27592829ce5b08",
+    "first-control-source.java.txt": "15d2c21ebab1e3296533d94f7c3d4b6a92a8c39fe9959e8d4d918889a3f189bd",
+    "isolated.log.gz": "6dd66f3e8c591cf2e7a3a8f567b129f425d7e3e227132e913073a996d85698fc",
+    "isolated.log.txt": "e6f95fdcfa3130f46d362ae0bb46b619246b4fb6940a6dccf5fea97fdde1b755",
+    "isolated.xml": "d2c524b9b69fc4b8403d702ae9889e353544aa241b93a31be0a250894deba416",
+    "modern-pass.log.gz": "6c3339904185ba4b9a321aa8e8dd3c76fbccd9989f4f444eda33b86598426f3d",
+    "modern-pass.log.txt": "2f906f5752d1cdadffdcbd85b721bebb996fc9c7cd3504402117a356d119644c",
+    "modern-pass.xml": "f0644159d7fa8a7f2a3bfec688b2feb225eecde5a76871b6918e24f3dfe8145e",
+    "ordinary-pass.log.gz": "d38d22afdc02c0e4685a1d56dcc683623c1fe42839f87c36c467494f7cc7fc42",
+    "ordinary-pass.log.txt": "45364290aff5fd3ca525cda01811f20166e583aef7e1d4575ee6147f789f0338",
+    "ordinary-pass.xml": "b8f389e5db19bac4502d59269af4a8d83e44f4f43a9e21b361a7a39b859e5585",
+    "prefix-before-fix.log.gz": "756fdee8f7994648d9a5812b17451a110426c059f01e8a13bc7579f433e9b333",
+    "prefix-before-fix.log.txt": "f3f1ba88089c1b3bb85df8d1bc295606a7360b70e991c0b087d4dfff1dde6908",
+    "prefix-before-fix.xml": "e243a3083b162c6cea54dbd83494d61ada35b69c3caa8fe7ca2a9a4fcb0be0f7"
+  },
+  "limits": {
+    "full_profile_acceptance": false,
+    "game_test_total_ticks": 240,
+    "production_approach_ticks": 160,
+    "rendered_client": "not executed for this correction",
+    "society_absent_boot": "assigned to root combined candidate; not claimed here",
+    "walk_control_ticks": 200
+  },
+  "raw_log_sha256": {
+    "city-first-control.log": "256e4c690152123beb6e240971d18a2b4bdce187b1fde5dc27aca40dc1e82d6b",
+    "city-pass.log": "9d4be7942582f2b6c03f010aa1cdf9e5c93635e65da0e33db68daa046b269409",
+    "combat-admission.log": "27278b3571d46eec61aa8b037153dc0a433b551529d22807dbf9476276c784a3",
+    "isolated.log": "86dc5eb9a08b172f59bbba8ef6a84ea74430a64351dab875cbb9b59bedc2a3af",
+    "modern-pass.log": "91af0e50630cff0de64d63021bc2d66c5cd0206d745d1ffee04acfbe19a30780",
+    "ordinary-pass.log": "0ee8ad2243cac26ef772f9aa0d4e5b0b271752877dd08cb065e4cc2176cb0328",
+    "prefix-before-fix.log": "90a81818ed69eaeee7f45dfddc20e2b4f4ac9968670767f60e3334508fc81ff1"
+  },
+  "runs": [
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=false",
+        "-PgameTestFilter=blacksmithWalksToActualAnvilAndCompletesTimedStrike",
+        "runGameTestServer"
+      ],
+      "evidence": "isolated",
+      "exit_code": 0,
+      "failures": [],
+      "filter": "blacksmithWalksToActualAnvilAndCompletesTimedStrike",
+      "fresh_disposable_world": true,
+      "passed": 1,
+      "profile": {
+        "cityRuntime": true,
+        "fullPackRuntime": true,
+        "transportRuntime": false
+      },
+      "registered_tests": 696,
+      "role": "unchanged-production isolated diagnostic",
+      "selected_tests": 1
+    },
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=false",
+        "-PgameTestFilter=nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence|reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts|restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants|prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce|releasingLimiterDisqualifiesWithoutUncontestedAwards|leavingThePhysicalRingRecordsTheObservedResult|blacksmithWalksToActualAnvilAndCompletesTimedStrike",
+        "runGameTestServer"
+      ],
+      "evidence": "prefix-before-fix",
+      "exit_code": 1,
+      "failures": [
+        {
+          "case": "blacksmithwalkstoactualanvilandcompletestimedstrike",
+          "message": "(-11541537, -60, -7235865) Didn't succeed or fail within 240 ticks"
+        }
+      ],
+      "filter": "nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence|reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts|restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants|prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce|releasingLimiterDisqualifiesWithoutUncontestedAwards|leavingThePhysicalRingRecordsTheObservedResult|blacksmithWalksToActualAnvilAndCompletesTimedStrike",
+      "fresh_disposable_world": true,
+      "passed": 6,
+      "profile": {
+        "cityRuntime": true,
+        "fullPackRuntime": true,
+        "transportRuntime": false
+      },
+      "registered_tests": 696,
+      "role": "unchanged-production witnessed idle route preemption",
+      "selected_tests": 7
+    },
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=false",
+        "-PgameTestFilter=nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence|reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts|restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants|prizeEscrowDebitsNativeGoldAndRefundsatMostOnce|releasingLimiterDisqualifiesWithoutUncontestedAwards|leavingThePhysicalRingRecordsTheObservedResult|blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+        "runGameTestServer"
+      ],
+      "evidence": "city-first-control",
+      "exit_code": 1,
+      "failures": [
+        {
+          "case": "blacksmithnativecombatpreemptsworkstationmovement",
+          "message": "(-1277575, -60, 14483494) Didn't succeed or fail within 240 ticks"
+        }
+      ],
+      "filter": "nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence|reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts|restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants|prizeEscrowDebitsNativeGoldAndRefundsatMostOnce|releasingLimiterDisqualifiesWithoutUncontestedAwards|leavingThePhysicalRingRecordsTheObservedResult|blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+      "fresh_disposable_world": true,
+      "passed": 8,
+      "profile": {
+        "cityRuntime": true,
+        "fullPackRuntime": true,
+        "transportRuntime": false
+      },
+      "registered_tests": 697,
+      "role": "movement fix passed; new combat control assumed the wrong native owner",
+      "selected_tests": 9
+    },
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=false",
+        "-PgameTestFilter=blacksmithNativeCombatPreemptsWorkstationMovement",
+        "runGameTestServer"
+      ],
+      "evidence": "combat-admission",
+      "exit_code": 1,
+      "failures": [
+        {
+          "case": "blacksmithnativecombatpreemptsworkstationmovement",
+          "message": "(6791457, -60, 6701619) Native smith did not complete an anvil strike; preparationTicks=35 position=(334146.28273486, 81.0, 416936.79484109307) pathDone=true strike=null origin=(334143.5, 81.0, 416934.5) intendedAnvil=BlockPos{x=334149, y=81, z=416934} firstEnd=bodyTicks=7 worldTick=84 guard=workplace-invalid position=(334143.9599268817, 81.0, 416934.5) selectedAnvil=BlockPos{x=334149, y=81, z=416934} distanceSq=30.69241015598842 expectedPath={id=263320038,target=BlockPos{x=334148, y=81, z=416934},nodes=6,index=1,done=false,reachable=true} actualPath={id=263320038,target=BlockPos{x=334148, y=81, z=416934},nodes=6,index=1,done=false,reachable=true} deadline=237 next=77 remaining=3 target=Husk['Husk'/3, l='ServerLevel[Test Level]', x=334147.50, y=81.00, z=416936.50] operational=IDLE country=0 nativeGoals=[6:com.huntersandgates.citylife.ForgePresentation$WorkstationGoal[MOVE]] last=bodyTicks=7 worldTick=84 guard=workplace-invalid position=(334143.9599268817, 81.0, 416934.5) selectedAnvil=BlockPos{x=334149, y=81, z=416934} distanceSq=30.69241015598842 expectedPath={id=263320038,target=BlockPos{x=334148, y=81, z=416934},nodes=6,index=1,done=false,reachable=true} actualPath={id=263320038,target=BlockPos{x=334148, y=81, z=416934},nodes=6,index=1,done=false,reachable=true} deadline=237 next=77 remaining=3 target=Husk['Husk'/3, l='ServerLevel[Test Level]', x=334147.50, y=81.00, z=416936.50] operational=IDLE country=0 nativeGoals=[6:com.huntersandgates.citylife.ForgePresentation$WorkstationGoal[MOVE]]"
+        }
+      ],
+      "filter": "blacksmithNativeCombatPreemptsWorkstationMovement",
+      "fresh_disposable_world": true,
+      "passed": 0,
+      "profile": {
+        "cityRuntime": true,
+        "fullPackRuntime": true,
+        "transportRuntime": false
+      },
+      "registered_tests": 697,
+      "role": "read-only evidence identifies the real native Society tactical owner",
+      "selected_tests": 1
+    },
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=false",
+        "-PgameTestFilter=nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence|reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts|restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants|prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce|releasingLimiterDisqualifiesWithoutUncontestedAwards|leavingThePhysicalRingRecordsTheObservedResult|blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+        "runGameTestServer"
+      ],
+      "evidence": "city-pass",
+      "exit_code": 0,
+      "failures": [],
+      "filter": "nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence|reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts|restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants|prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce|releasingLimiterDisqualifiesWithoutUncontestedAwards|leavingThePhysicalRingRecordsTheObservedResult|blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+      "fresh_disposable_world": true,
+      "passed": 9,
+      "profile": {
+        "cityRuntime": true,
+        "fullPackRuntime": true,
+        "transportRuntime": false
+      },
+      "registered_tests": 697,
+      "role": "validated final source",
+      "selected_tests": 9
+    },
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=false",
+        "-PtransportRuntime=false",
+        "-PgameTestFilter=blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+        "runGameTestServer"
+      ],
+      "evidence": "ordinary-pass",
+      "exit_code": 0,
+      "failures": [],
+      "filter": "blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+      "fresh_disposable_world": true,
+      "passed": 3,
+      "profile": {
+        "cityRuntime": false,
+        "fullPackRuntime": true,
+        "transportRuntime": false
+      },
+      "registered_tests": 656,
+      "role": "validated final source",
+      "selected_tests": 3
+    },
+    {
+      "command": [
+        "./gradlew",
+        "--no-daemon",
+        "--offline",
+        "--init-script",
+        "/tmp/phase7-forestry-heap.gradle",
+        "-Dorg.gradle.jvmargs=-Xmx512m",
+        "-PfullPackRuntime=true",
+        "-PcityRuntime=true",
+        "-PtransportRuntime=true",
+        "-PgameTestFilter=blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+        "runGameTestServer"
+      ],
+      "evidence": "modern-pass",
+      "exit_code": 0,
+      "failures": [],
+      "filter": "blacksmithWalksToActualAnvilAndCompletesTimedStrike|blacksmithNativeCombatPreemptsWorkstationMovement|localSupplierFundsSeveralNativeRecipesAndActualForgePresentation",
+      "fresh_disposable_world": true,
+      "passed": 3,
+      "profile": {
+        "cityRuntime": true,
+        "fullPackRuntime": true,
+        "transportRuntime": true
+      },
+      "registered_tests": 745,
+      "role": "validated final source",
+      "selected_tests": 3
+    }
+  ],
+  "runtime": {
+    "active_processors": 2,
+    "build_output": "/tmp/phase7-forestry-build",
+    "game_heap_mb": 1536,
+    "gradle_heap_mb": 512,
+    "gradle_user_home": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache",
+    "java_home": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2"
+  },
+  "source_commit": "735bcf6ccce34ac303f797bd1af84891a673b2a4",
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeForgeWorkstationJourneyGameTests.java": "f1d9767f474c99bc512871b23a9383dd352fa6ddfa77bd67c46894e06e0ccefd",
+    "addon/src/main/java/com/huntersandgates/citylife/ForgePresentation.java": "189ed59b89973f554ec2b57251f9f21a43d275822cdaa1a6f50718119e3fb8d6",
+    "addon/src/main/java/com/huntersandgates/society/mixin/ForgeMovementGoalMixin.java": "7aedeefac14a2f72e9ab4982798d6a94995c096f031ff53fced807ad366d49e3",
+    "addon/src/main/resources/huntersgates.society.mixins.json": "f79cb0af0ab9132cb4d5c273dc70deefa2a924bc7d524968ce1d0b26f68598dd"
+  },
+  "text_transcript_normalization": "Every line retained; trailing whitespace removed. Exact original bytes are in corresponding deterministic .log.gz files."
+}

@@ -1,0 +1,13 @@
+{
+  "source": "79e2c76c5190018095b67c4af73cfee2d119d2cd",
+  "tree": "385db2590d41bddad272504802c679ed7e1d7217",
+  "fullPackRuntime": true,
+  "withoutSociety": true,
+  "cityRuntime": false,
+  "transportRuntime": false,
+  "fresh_world": true,
+  "cases": 398,
+  "failures": 0,
+  "errors": 0,
+  "xml_sha256": "e4898fd51d141a90ab1c556057b146bfa1be9982af75f66008aa472c20a65b37"
+}

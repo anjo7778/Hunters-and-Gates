@@ -1,0 +1,75 @@
+{
+  "finished_at": "2026-12-03T09:27:01.962514+00:00",
+  "scope": "Bounded raw allowlisted sample records; not an acceptance result",
+  "recordings": [
+    {
+      "name": "coastal-exit.jfr",
+      "raw_bytes": 26490226,
+      "raw_sha256": "240f7d546b6bdbbebd43fe870650205550404031263b287093c520aac937f1fe",
+      "filter_error": "jfr scrub: unexpected internal error, Java heap space\njava.lang.OutOfMemoryError: Java heap space\n\tat jdk.jfr/jdk.jfr.internal.consumer.ConstantMap.get(ConstantMap.java:70)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ConstantLookup.getCurrent(ConstantLookup.java:62)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ConstantValueParser.parse(ParserFactory.java:367)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parse(CompositeParser.java:41)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ArrayParser.parseReferences(ParserFactory.java:307)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parseReferences(CompositeParser.java:61)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parseReferences(CompositeParser.java:55)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.fillConstantPools(ChunkParser.java:375)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.<init>(ChunkParser.java:141)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.<init>(ChunkParser.java:109)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.createChunkParser(RecordingFile.java:314)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.findNext(RecordingFile.java:294)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.<init>(RecordingFile.java:97)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.write(RecordingFile.java:241)\n\tat jdk.jfr/jdk.jfr.internal.tool.Scrub.execute(Scrub.java:144)\n\tat jdk.jfr/jdk.jfr.internal.tool.Main.main(Main.java:92)\n",
+      "error": "Non-allowlisted recorded event types: {\"jdk.Checkpoint\": 1694}"
+    },
+    {
+      "name": "endpoint-at-140s.jfr",
+      "raw_bytes": 28353209,
+      "raw_sha256": "a72ee4d70e0a2a2f45d32d56f2d87660d9c46321bf1ab18907d3eedd2f212a75",
+      "filter_error": "jfr scrub: unexpected internal error, Java heap space\njava.lang.OutOfMemoryError: Java heap space\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parse(CompositeParser.java:39)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ArrayParser.parseReferences(ParserFactory.java:307)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parseReferences(CompositeParser.java:61)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parseReferences(CompositeParser.java:55)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.fillConstantPools(ChunkParser.java:375)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.<init>(ChunkParser.java:141)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.nextChunkParser(ChunkParser.java:150)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.nextChunkParser(RecordingFile.java:332)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.findNext(RecordingFile.java:296)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.readEvent(RecordingFile.java:123)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.write(RecordingFile.java:243)\n\tat jdk.jfr/jdk.jfr.internal.tool.Scrub.execute(Scrub.java:144)\n\tat jdk.jfr/jdk.jfr.internal.tool.Main.main(Main.java:92)\n",
+      "error": "Non-allowlisted recorded event types: {\"jdk.Checkpoint\": 1400}"
+    },
+    {
+      "name": "endpoint-at-60s.jfr",
+      "raw_bytes": 23118949,
+      "raw_sha256": "5402443fbc47c0c0678e3ff13b9c28516fe06ec884e9a333897c5238e22dc4d0",
+      "filter_error": "jfr scrub: unexpected internal error, Java heap space\njava.lang.OutOfMemoryError: Java heap space\n\tat jdk.jfr/jdk.jfr.internal.consumer.ConstantMap.get(ConstantMap.java:70)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ConstantLookup.getCurrent(ConstantLookup.java:62)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ConstantValueParser.parse(ParserFactory.java:367)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parse(CompositeParser.java:41)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ArrayParser.parse(ParserFactory.java:297)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parse(CompositeParser.java:41)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.fillConstantPools(ChunkParser.java:364)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.<init>(ChunkParser.java:141)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.nextChunkParser(ChunkParser.java:150)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.nextChunkParser(RecordingFile.java:332)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.findNext(RecordingFile.java:296)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.readEvent(RecordingFile.java:123)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.write(RecordingFile.java:243)\n\tat jdk.jfr/jdk.jfr.internal.tool.Scrub.execute(Scrub.java:144)\n\tat jdk.jfr/jdk.jfr.internal.tool.Main.main(Main.java:92)\n",
+      "error": "Non-allowlisted recorded event types: {\"jdk.Checkpoint\": 1143}"
+    },
+    {
+      "name": "endpoint-completed.jfr",
+      "raw_bytes": 31426000,
+      "raw_sha256": "a2204e71335d18acfed21b799eda92d07583d984e9d21f4f8cae2e036ed824da",
+      "filter_error": "jfr scrub: unexpected internal error, Java heap space\njava.lang.OutOfMemoryError: Java heap space\n\tat jdk.jfr/jdk.jfr.internal.consumer.ConstantMap.get(ConstantMap.java:70)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ConstantLookup.getCurrent(ConstantLookup.java:62)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ConstantValueParser.parse(ParserFactory.java:367)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parse(CompositeParser.java:41)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ParserFactory$ArrayParser.parseReferences(ParserFactory.java:307)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parseReferences(CompositeParser.java:61)\n\tat jdk.jfr/jdk.jfr.internal.consumer.CompositeParser.parseReferences(CompositeParser.java:55)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.fillConstantPools(ChunkParser.java:375)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.<init>(ChunkParser.java:141)\n\tat jdk.jfr/jdk.jfr.internal.consumer.ChunkParser.nextChunkParser(ChunkParser.java:150)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.nextChunkParser(RecordingFile.java:332)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.findNext(RecordingFile.java:296)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.readEvent(RecordingFile.java:123)\n\tat jdk.jfr/jdk.jfr.consumer.RecordingFile.write(RecordingFile.java:243)\n\tat jdk.jfr/jdk.jfr.internal.tool.Scrub.execute(Scrub.java:144)\n\tat jdk.jfr/jdk.jfr.internal.tool.Main.main(Main.java:92)\n",
+      "error": "Non-allowlisted recorded event types: {\"jdk.Checkpoint\": 1605}"
+    },
+    {
+      "name": "startup-at-30s.jfr",
+      "raw_bytes": 1848294,
+      "raw_sha256": "f462c94e778217f758b957b34130c5b7a40b363eae90db3caf04250064b89e0f",
+      "retention": "raw sample records filtered by the JDK event allowlist",
+      "error": "Non-allowlisted recorded event types: {\"jdk.Checkpoint\": 136}"
+    },
+    {
+      "name": "startup-at-75s.jfr",
+      "raw_bytes": 3508753,
+      "raw_sha256": "d5a02dccbc4c276a3b2ed86eda224308ea85b268a56d467ee6680e5614829d8d",
+      "retention": "raw sample records filtered by the JDK event allowlist",
+      "error": "Non-allowlisted recorded event types: {\"jdk.Checkpoint\": 288}"
+    }
+  ],
+  "files": {
+    "coastal-sampler.jfc": {
+      "bytes": 27067,
+      "sha256": "8dcef968bcd240f3422944d0f03f55480b79e956ac0a3df097d5fdc700db74d3"
+    },
+    "console-tail.log": {
+      "bytes": 1047614,
+      "sha256": "1e64d35655f2a1e9d915fb65b58d4f32fe06f534c5d213ac3532e21dc6e2f0db"
+    },
+    "jfr-scrub-help.txt": {
+      "bytes": 1707,
+      "sha256": "2c278838f11335245e7cb8fbfcdaae73702927ec989ede065262e219c59d8976"
+    },
+    "modern-gc.log": {
+      "bytes": 99097,
+      "sha256": "141861c034cc02ad5cc438a7285a71a3f512e2e2f661440158736a54bcc493e2"
+    },
+    "profiler-receipt.json": {
+      "bytes": 151514,
+      "sha256": "0b2b3edde1bc55a554a143554e2e8c625395133595d9f8d68ba52222fd874711"
+    },
+    "source.json": {
+      "bytes": 2244,
+      "sha256": "9c46bb80ff0c34feb1e66144dad224b746a03b3583db32532799ee65eb4d4d8c"
+    }
+  },
+  "usable_sample_recordings": 0
+}

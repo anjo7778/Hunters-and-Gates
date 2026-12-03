@@ -8,6 +8,7 @@ import com.huntersandgates.country.CountryState;
 import com.huntersandgates.entity.ForgeHammerEntity;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.life.LifeState;
+import com.nexshey.huntersociety.combat.HunterTacticalCombatGoal;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
@@ -19,11 +20,25 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.pathfinder.Path;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
@@ -38,8 +53,17 @@ public final class NativeForgeWorkstationJourneyGameTests {
     private record Walk(HunterEntity body,Vec3 original,ItemStack hand,long gold,long stock){}
 
     @GameTest(template="empty",batch="huntersgates_native_forge_workstation_journey",timeoutTicks=240)
-    @SuppressWarnings("unchecked")
     public static void blacksmithWalksToActualAnvilAndCompletesTimedStrike(GameTestHelper helper)throws Exception{
+        runJourney(helper,false);
+    }
+
+    @GameTest(template="empty",batch="huntersgates_native_forge_workstation_combat",timeoutTicks=240)
+    public static void blacksmithNativeCombatPreemptsWorkstationMovement(GameTestHelper helper)throws Exception{
+        runJourney(helper,true);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void runJourney(GameTestHelper helper,boolean interruptWithCombat)throws Exception{
         List<Runnable> cleanup=new ArrayList<>();
         boolean[] armed={false},finished={false};
         Runnable close=()->{
@@ -47,6 +71,12 @@ public final class NativeForgeWorkstationJourneyGameTests {
             finished[0]=true;
             for(int i=cleanup.size()-1;i>=0;i--)cleanup.get(i).run();
         };
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){close.run();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){close.run();}
+            @Override public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){close.run();}
+        });
         try{
             var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);
             cleanup.add(fixture::close);
@@ -99,6 +129,7 @@ public final class NativeForgeWorkstationJourneyGameTests {
             observer.player.setNoGravity(true);
             level.addNewPlayer(observer.player);fixture.registerPlayer(observer.player);
             Walk[] walk={null};Vec3[] last={null};int[] preparing={0},ticks={0};UUID[] strike={null};
+            WrappedGoal[] idle={null};Husk[] threat={null};Path[] interruptedPath={null};int[] combatAt={-1};
             cleanup.add(()->{
                 // Clear the actual native presence before dropping the profile,
                 // including a partially initialized factory result on failure.
@@ -107,6 +138,14 @@ public final class NativeForgeWorkstationJourneyGameTests {
                         if(hammer.ownedBy(body))hammer.discard();
                 HunterPresenceManager.clearProfile(server,smith);ForgePresentation.stopped(server);
             });
+            // Diagnostic observer only: capture the native state before the
+            // LOWEST-priority production presentation consumes this tick.
+            var probe=new JourneyProbe();
+            java.util.function.Consumer<EntityTickEvent.Post> beforeForge=event->{
+                if(walk[0]!=null&&event.getEntity()==walk[0].body())probe.observe(walk[0].body(),smith);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,EntityTickEvent.Post.class,beforeForge);
+            cleanup.add(()->NeoForge.EVENT_BUS.unregister(beforeForge));
             helper.onEachTick(()->{
                 if(finished[0])return;
                 try{
@@ -137,10 +176,25 @@ public final class NativeForgeWorkstationJourneyGameTests {
                         helper.assertTrue(body.position().equals(observation.original())&&!body.getNavigation().isDone()
                                 &&body.getNavigation().getPath()!=null&&body.getNavigation().getPath().canReach(),
                                 "The ordinary presentation requests real native navigation without moving the body immediately");
+                        idle[0]=body.goalSelector.getAvailableGoals().stream()
+                                .filter(goal->goal.getPriority()==7&&goal.getGoal() instanceof RandomStrollGoal)
+                                .findFirst().orElseThrow();
+                        helper.assertTrue(!idle[0].isRunning(),"The actual original idle goal is initially inactive");
+                        // Request the original native idle behavior. Its normal
+                        // selector must defer it while work owns movement.
+                        ((RandomStrollGoal)idle[0].getGoal()).trigger();
+                        probe.observe(body,smith);
+                        com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_JOURNEY_BEGIN origin={} intendedAnvil={} {}",
+                                observation.original(),anvil,probe.last);
+                        if(interruptWithCombat)com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_COMBAT_GOALS {}",
+                                JourneyProbe.goals(body,false));
                         return;
                     }
                     var observation=walk[0];var body=observation.body();var original=observation.original();
-                    if(++ticks[0]>=200)helper.fail("Native smith did not complete an anvil strike; preparationTicks="+preparing[0]+" position="+body.position()+" pathDone="+body.getNavigation().isDone()+" strike="+strike[0]);
+                    probe.after(body);
+                    helper.assertTrue(probe.error==null,"Read-only journey diagnostic failed: "+probe.error);
+                    if(++ticks[0]>=200)helper.fail("Native smith did not complete an anvil strike; preparationTicks="+preparing[0]+" position="+body.position()+" pathDone="+body.getNavigation().isDone()+" strike="+strike[0]
+                            +" origin="+original+" intendedAnvil="+anvil+" firstEnd="+probe.firstEnd+" last="+probe.last);
                     helper.assertTrue(body.isAlive()&&!body.isRemoved(),
                             "The original native smith remains alive; removal="+body.getRemovalReason()+" anchored="+smith.presenceAnchored+" presence="+smith.presenceEntityId);
                     helper.assertTrue(level.getEntity(body.getUUID())==body,
@@ -152,6 +206,58 @@ public final class NativeForgeWorkstationJourneyGameTests {
                     last[0]=body.position();
                     helper.assertTrue(fixture.workshop.usableBounds().contains(body.position()),
                             "Native walking remains inside the workshop");
+                    if(interruptWithCombat){
+                        if(threat[0]==null){
+                            helper.assertTrue(!idle[0].isRunning(),"The requested original idle stroll cannot replace a live work route");
+                            if(body.tickCount<6||body.position().distanceToSqr(original)<=.04) return;
+                            helper.assertTrue(body.getEntityData().get(HunterEntity.DATA_HunterClass).equals("Fighter"),
+                                    "The original native Fighter supplies the real combat interruption control");
+                            var hostile=EntityType.HUSK.create(level);
+                            helper.assertTrue(hostile!=null,"A real hostile target can be created in the native level");
+                            hostile.setPos(Vec3.atBottomCenterOf(point.relative(Direction.EAST,4).relative(Direction.SOUTH,2)));
+                            cleanup.add(hostile::discard);
+                            helper.assertTrue(level.addFreshEntity(hostile),"The native hostile is physically present beside the walking smith");
+                            threat[0]=hostile;interruptedPath[0]=body.getNavigation().getPath();combatAt[0]=body.tickCount;
+                            body.setTarget(hostile);
+                            return;
+                        }
+                        // Managed Society actors install this original native
+                        // priority-two combat owner above their legacy melee goal.
+                        var combat=body.goalSelector.getAvailableGoals().stream()
+                                .filter(goal->goal.getPriority()==2&&goal.getGoal() instanceof HunterTacticalCombatGoal&&goal.isRunning())
+                                .findFirst().orElse(null);
+                        var combatPath=body.getNavigation().getPath();
+                        if(combat==null||combatPath==null||!combatPath.canReach()||body.getNavigation().isDone()){
+                            // Read-only admission diagnostics, including owners
+                            // installed by the actual native combat runtime.
+                            if(ticks[0]%20==0)com.mojang.logging.LogUtils.getLogger().info(
+                                    "HG_FORGE_COMBAT_WAIT bodyTicks={} target={} threatAlive={} threatPosition={} actualPath={} goals={}",
+                                    body.tickCount,body.getTarget(),threat[0].isAlive(),threat[0].position(),
+                                    JourneyProbe.path(body.getNavigation().getPath()),JourneyProbe.goals(body,true));
+                            return;
+                        }
+                        helper.assertTrue(body.tickCount>combatAt[0]&&body.getTarget()==threat[0]&&threat[0].isAlive()
+                                &&combatPath!=null&&combatPath!=interruptedPath[0]&&combatPath.canReach()
+                                &&!body.getNavigation().isDone()&&!probe.active(body),
+                                "The original higher-priority tactical combat goal cancels forge ownership and retains its own live native path");
+                        helper.assertTrue(smith.marketGold==observation.gold()
+                                &&services.commerce().lots().stream().filter(l->l.owner.id().equals(smith.hunterId)).count()==observation.stock(),
+                                "Native combat preemption cannot replay crafting or wages");
+                        com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_JOURNEY_COMBAT preparation={} elapsed={} bodyTicks={} target={} combatGoal={} combatPath={} position={}",
+                                preparing[0],ticks[0],body.tickCount,threat[0].getUUID(),combat.getGoal().getClass().getName(),JourneyProbe.path(combatPath),body.position());
+                        close.run();helper.succeed();return;
+                    }
+                    if(strike[0]!=null&&!probe.active(body)&&idle[0].isRunning()){
+                        com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_JOURNEY_IDLE_RESUMED preparation={} elapsed={} bodyTicks={} position={}",
+                                preparing[0],ticks[0],body.tickCount,body.position());
+                        close.run();helper.succeed();return;
+                    }
+                    helper.assertTrue(!idle[0].isRunning(),"The original idle stroll yields until the bounded work sequence finishes");
+                    if(strike[0]!=null){
+                        // The first actual impact is already proven. Keep the
+                        // same tick/movement budget until native idle resumes.
+                        return;
+                    }
                     var hammers=level.getEntitiesOfClass(ForgeHammerEntity.class,body.getBoundingBox().inflate(8),
                             h->h.ownedBy(body)&&h.anvil().equals(anvil)&&!h.isRemoved());
                     for(var hammer:hammers){
@@ -167,11 +273,81 @@ public final class NativeForgeWorkstationJourneyGameTests {
                                 &&level.getBlockState(anvil).is(Blocks.ANVIL),
                                 "Walking and forging presentation preserve original equipment, stock, wallet and workstation");
                         strike[0]=hammer.getUUID();
-                        close.run();helper.succeed();return;
+                        com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_JOURNEY_IMPACT preparation={} elapsed={} bodyTicks={} hammerAge={} origin={} position={} anvil={}",
+                                preparing[0],ticks[0],body.tickCount,hammer.age(),original,body.position(),anvil);
+                        return;
                     }
                 }catch(RuntimeException|Error failure){close.run();throw failure;}
             });
             armed[0]=true;
         }finally{if(!armed[0])close.run();}
+    }
+
+    /** Read-only test instrumentation. No path, clock, AI or actor mutation. */
+    private static final class JourneyProbe {
+        private final java.lang.reflect.Field active,goals;
+        private final java.lang.reflect.Method workplace,existing,reachable,localPath;
+        private Object observed;
+        String last="unobserved",firstEnd="none",error;
+        JourneyProbe()throws Exception{
+            active=ForgePresentation.class.getDeclaredField("ACTIVE");active.setAccessible(true);
+            goals=Mob.class.getDeclaredField("goalSelector");goals.setAccessible(true);
+            Class<?> facility=com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility.class;
+            workplace=ForgePresentation.class.getDeclaredMethod("workplace",HunterEntity.class,SocietyHunterProfile.class);
+            existing=ForgePresentation.class.getDeclaredMethod("existingAnvil",ServerLevel.class,facility,BlockPos.class);
+            reachable=ForgePresentation.class.getDeclaredMethod("reachableAnvil",ServerLevel.class,HunterEntity.class,facility,BlockPos.class);
+            localPath=ForgePresentation.class.getDeclaredMethod("localPath",ServerLevel.class,facility,Path.class);
+            for(var method:List.of(workplace,existing,reachable,localPath))method.setAccessible(true);
+        }
+        private Object sequence(HunterEntity body)throws Exception{return ((Map<?,?>)active.get(null)).get(body);}
+        boolean active(HunterEntity body){
+            try{return sequence(body)!=null;}catch(Exception failure){throw new IllegalStateException(failure);}
+        }
+        private static Object value(Object record,String name)throws Exception{
+            var method=record.getClass().getDeclaredMethod(name);method.setAccessible(true);return method.invoke(record);
+        }
+        private static String path(Path path){return path==null?"null":"id="+System.identityHashCode(path)+",target="+path.getTarget()
+                +",nodes="+path.getNodeCount()+",index="+path.getNextNodeIndex()+",done="+path.isDone()+",reachable="+path.canReach();}
+        private static String goals(HunterEntity body,boolean runningOnly){
+            return body.goalSelector.getAvailableGoals().stream().filter(goal->!runningOnly||goal.isRunning())
+                    .map(goal->goal.getPriority()+":"+goal.getGoal().getClass().getName()+goal.getGoal().getFlags()).toList().toString();
+        }
+        void observe(HunterEntity body,SocietyHunterProfile smith){
+            try{
+                Object current=sequence(body);
+                if(current==null)return;
+                observed=current;
+                var level=(ServerLevel)body.level();long now=level.getGameTime();
+                var site=(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility)workplace.invoke(null,body,smith);
+                var anvil=(BlockPos)value(current,"anvil");var approach=(Path)value(current,"approach");
+                long deadline=(Long)value(current,"deadline");
+                boolean ownProfile=SocietyServices.nativeData(level.getServer()).getHunterProfile(smith.hunterId)==smith
+                        &&HunterPresenceManager.profileFor(SocietyServices.nativeData(level.getServer()),body)==smith;
+                boolean busy=com.huntersandgates.society.commerce.WorkshopPresentation.ownsActivity(body);
+                boolean exists=site!=null&&anvil!=null&&(Boolean)existing.invoke(null,level,site,anvil);
+                boolean reach=site!=null&&anvil!=null&&(Boolean)reachable.invoke(null,level,body,site,anvil);
+                boolean pathValid=site!=null&&approach!=null&&(Boolean)localPath.invoke(null,level,site,approach);
+                String guard=busy?"workshop-owns-activity":!ownProfile?"profile-changed":site==null?"workplace-invalid"
+                        :!site.id().equals(value(current,"facility"))?"facility-changed":anvil!=null&&!exists?"anvil-changed"
+                        :approach!=null&&body.isNoAi()?"ai-disabled":approach!=null&&now>deadline?"approach-expired"
+                        :approach!=null&&body.getNavigation().getPath()!=approach?"route-replaced":approach!=null&&!pathValid?"path-invalid"
+                        :approach!=null&&!reach?(body.getNavigation().isDone()?"path-done-outside-reach":"walking")
+                        :!body.getNavigation().isDone()&&approach==null?"other-navigation":anvil!=null&&!reach?"station-out-of-reach"
+                        :now<(Long)value(current,"next")?"waiting-for-swing":"swing-ready";
+                String running=((GoalSelector)goals.get(body)).getAvailableGoals().stream().filter(g->g.isRunning())
+                        .map(g->g.getPriority()+":"+g.getGoal().getClass().getName()+g.getGoal().getFlags()).toList().toString();
+                last="bodyTicks="+body.tickCount+" worldTick="+now+" guard="+guard+" position="+body.position()
+                        +" selectedAnvil="+anvil+" distanceSq="+(anvil==null?-1:body.position().distanceToSqr(Vec3.atBottomCenterOf(anvil)))
+                        +" expectedPath={"+path(approach)+"} actualPath={"+path(body.getNavigation().getPath())+"} deadline="+deadline
+                        +" next="+value(current,"next")+" remaining="+value(current,"remaining")+" target="+body.getTarget()
+                        +" operational="+smith.operationalState+" country="+SocietyServices.state(level.getServer()).life().person(smith.hunterId).country()
+                        +" nativeGoals="+running;
+            }catch(Exception failure){error=failure.toString();}
+        }
+        void after(HunterEntity body){
+            try{if(observed!=null&&sequence(body)==null&&firstEnd.equals("none")){
+                firstEnd=last;com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_JOURNEY_FIRST_END {}",firstEnd);
+            }}catch(Exception failure){error=failure.toString();}
+        }
     }
 }

@@ -101,31 +101,39 @@ final class NpcWorkshopSupply {
      * cycle. A successful purchase is the only operation in this decision. */
     static boolean tryPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                SocietyHunterProfile worker,RegionalAuctionMarket market,long cycle){
-        if(!server.isSameThread()||cycle!=data.getSimulationCycle()||!specialist(server,state,worker)
-                ||worker.marketGold<4||worker.presenceEntityId==null)return false;
+        return tryPurchase(server,data,state,worker,market,cycle,ignored->{});
+    }
+    /** Explicit diagnostic observer only; never persisted or used to admit a purchase. */
+    static boolean tryPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                               SocietyHunterProfile worker,RegionalAuctionMarket market,long cycle,
+                               java.util.function.Consumer<String> detail){
+        if(!server.isSameThread())return denied(detail,"server-thread");
+        if(cycle!=data.getSimulationCycle())return denied(detail,"cycle");
+        if(!specialist(server,state,worker))return denied(detail,"specialist");
+        if(worker.marketGold<4||worker.presenceEntityId==null)return denied(detail,"wallet-or-presence");
         var services=SocietyServices.state(server);
         if(services==null||services.commerce()!=state||SocietyServices.nativeData(server)!=data
-                ||data.getHunterProfile(worker.hunterId)!=worker)return false;
+                ||data.getHunterProfile(worker.hunterId)!=worker)return denied(detail,"native-owner");
         var owner=Owner.hunter(worker.hunterId);
         if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)
-                ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return false;
+                ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return denied(detail,"outstanding-purchase");
         var level=server.overworld();
         if(!(level.getEntity(worker.presenceEntityId) instanceof HunterEntity actor)
-                ||!NpcWorkshopAdmission.eligibleWorker(actor).filter(worker.hunterId::equals).isPresent())return false;
-        var bay=NpcWorkshopAdmission.assignedBay(actor).orElse(null);if(bay==null)return false;
+                ||!NpcWorkshopAdmission.eligibleWorker(actor).filter(worker.hunterId::equals).isPresent())return denied(detail,"live-worker");
+        var bay=NpcWorkshopAdmission.assignedBay(actor).orElse(null);if(bay==null)return denied(detail,"assigned-bay");
         var stationPos=bay.station();var pylonPos=bay.pylon();
         if(actor.distanceToSqr(stationPos.getX()+.5,stationPos.getY()+.5,stationPos.getZ()+.5)>36D
-                ||actor.distanceToSqr(pylonPos.getX()+.5,pylonPos.getY()+.5,pylonPos.getZ()+.5)>36D
-                ||!WorkshopCityFurnishing.installed(level,state,bay)
-                ||WorkshopAccess.denies(level,stationPos,false)||WorkshopAccess.denies(level,pylonPos,false)
-                ||!NativeWorkshopIsolation.isolated(level,stationPos,pylonPos,0))return false;
+                ||actor.distanceToSqr(pylonPos.getX()+.5,pylonPos.getY()+.5,pylonPos.getZ()+.5)>36D)return denied(detail,"distance");
+        if(!WorkshopCityFurnishing.installed(level,state,bay))return denied(detail,"installation");
+        if(WorkshopAccess.denies(level,stationPos,false)||WorkshopAccess.denies(level,pylonPos,false))return denied(detail,"reserved");
+        if(!NativeWorkshopIsolation.isolated(level,stationPos,pylonPos,0))return denied(detail,"native-isolation");
         var station=WorkshopMachineCustody.anvil(level,stationPos);
         var pylon=WorkshopMachineCustody.pylon(level,pylonPos);
-        if(station==null||pylon==null)return false;
+        if(station==null||pylon==null)return denied(detail,"controller");
         try{
             var raw=station.getClass().getMethod("getItemHandler",Direction.class).invoke(station,(Object)null);
-            if(!(raw instanceof WorkshopGuardedInventory handler))return false;
-            for(int slot=0;slot<handler.getSlots();slot++)if(!handler.getStackInSlot(slot).isEmpty())return false;
+            if(!(raw instanceof WorkshopGuardedInventory handler))return denied(detail,"station-handler");
+            for(int slot=0;slot<handler.getSlots();slot++)if(!handler.getStackInSlot(slot).isEmpty())return denied(detail,"station-slot-"+slot);
             String mode=((Enum<?>)station.getClass().getMethod("mode").invoke(station)).name();
             int mana=((Number)pylon.getClass().getMethod("storedMana").invoke(pylon)).intValue();
             var crystal=registered(WorkshopSupplyCatalog.FUEL);
@@ -135,6 +143,7 @@ final class NpcWorkshopSupply {
             var owned=new ArrayList<ItemStack>();var counts=new HashMap<String,Integer>();
             var listings=new ArrayList<WorkshopSupplySelection.Offer>();var offered=new HashMap<UUID,ItemStack>();
             int region=bay.workplace().country();
+            int rejectedRoute=0,rejectedAppraisal=0,rejectedPlain=0,rejectedCustody=0;
             for(var lot:state.lots.values()){
                 if(NpcWorkshopAdmission.available(lot,owner,region)){
                     var item=decode(server,lot);
@@ -144,30 +153,45 @@ final class NpcWorkshopSupply {
                 if((lot.status!=LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE)||lot.owner.equals(owner)
                         ||lot.uniqueAegis||lot.equipped||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null
                         ||!lot.accessorySlot.isEmpty()||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null
-                        ||cycle<lot.openedCycle||cycle>=lot.endsCycle||lot.stockCountry<0)continue;
-                var item=decode(server,lot);if(!WorkshopSupplyCatalog.plain(item))continue;
+                        ||cycle<lot.openedCycle||cycle>=lot.endsCycle||lot.stockCountry<0){rejectedCustody++;continue;}
+                var item=decode(server,lot);if(!WorkshopSupplyCatalog.plain(item)){rejectedPlain++;continue;}
                 // Workshop stock requires a proved source location and a
                 // lawful local/regional route, never a global unlocated lot.
                 var route=RegionalFreightService.checkBid(server,lot,owner);
-                if(!route.allowed()||!route.regional())continue;
+                if(!route.allowed()||!route.regional()){rejectedRoute++;continue;}
                 long price=lot.status==LotStatus.FIXED_PRICE?lot.reserve:CommerceRules.nextBid(lot.reserve,lot.bid);
                 long appraisal=CommerceService.marketValue(item,data);
-                if(price<1||appraisal<1||price>CommerceRules.npcBidLimit(worker.marketGold,market.quote(owner,item,appraisal),worker.greed))continue;
+                if(price<1||appraisal<1||price>CommerceRules.npcBidLimit(worker.marketGold,market.quote(owner,item,appraisal),worker.greed)){rejectedAppraisal++;continue;}
                 listings.add(new WorkshopSupplySelection.Offer(lot.id,WorkshopSupplyCatalog.id(item),item.getCount(),price,lot.stockCountry==region));
                 offered.put(lot.id,item.copy());
             }
             var qualified=NativeStationWorkPlan.stages().stream().filter(stage->qualified(worker,stage)).toList();
             var proposals=WorkshopSupplySelection.plans(qualified,counts,listings,worker.marketGold/4,mode,mana,fuelAccepted);
+            detail.accept("mode="+mode+", mana="+mana+", fuelAccepted="+fuelAccepted+", qualified="+qualified.size()
+                +", owned="+owned.size()+", eligibleOffers="+listings.size()+", proposals="+proposals.size()
+                +", rejectedCustody="+rejectedCustody+", rejectedPlain="+rejectedPlain+", rejectedRoute="+rejectedRoute
+                +", rejectedAppraisal="+rejectedAppraisal);
+            // No item owner identifiers or private data; bounded list of public registered IDs.
+            if(listings.size()<=8)detail.accept("eligibleInputs="+listings.stream().map(o->o.item()+" x"+o.count()).toList());
             var cursor=WorkshopScheduler.supplyCursor(server,worker.hunterId);
             for(var plan:cursor.window(proposals,p->p.stage().recipe(),MAX_PROBES)){
                 cursor.examined(plan.stage().recipe());
-                if(!validPlan(level,data,state,worker,plan,owned,offered))continue;
-                if(plan.offers().isEmpty())return false; // the real scheduler owns already-supplied work
+                if(!validPlan(level,data,state,worker,plan,owned,offered)){
+                    detail.accept("native-plan-denied:"+plan.stage().recipe());continue;
+                }
+                if(plan.offers().isEmpty())return denied(detail,"already-supplied:"+plan.stage().recipe());
                 var next=plan.offers().getFirst();
-                return CommerceService.purchaseWorkshopSupply(server,data,state,worker,next,offered.get(next.lot()),cycle);
+                var result=CommerceService.purchaseWorkshopSupplyResult(server,data,state,worker,next,offered.get(next.lot()),cycle);
+                detail.accept("escrow:"+plan.stage().recipe()+":"+result.message());
+                return result.ok();
             }
-        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return false;}
-        return false;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){
+            return denied(detail,"native-api:"+incompatible.getClass().getSimpleName());
+        }
+        return denied(detail,"no-admitted-proposal");
+    }
+    private static boolean denied(java.util.function.Consumer<String> detail,String reason){
+        detail.accept(reason);return false;
     }
     private NpcWorkshopSupply(){}
 }

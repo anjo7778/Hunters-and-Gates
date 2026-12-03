@@ -150,8 +150,10 @@ public final class NativeSocietyWorkshopCityGameTests {
                 var supply=Class.forName("com.huntersandgates.society.commerce.NpcWorkshopSupply");
                 var purchase=supply.getDeclaredMethod("tryPurchase",MinecraftServer.class,com.nexshey.huntersociety.data.HunterSocietySavedData.class,
                     CommerceState.class,SocietyHunterProfile.class,
-                    com.huntersandgates.society.commerce.RegionalAuctionMarket.class,long.class);
+                    com.huntersandgates.society.commerce.RegionalAuctionMarket.class,long.class,java.util.function.Consumer.class);
                 purchase.setAccessible(true);
+                var trace=new ArrayList<String>();
+                java.util.function.Consumer<String> observer=trace::add;
                 var stock=NativeForgePowerGameTests.stack(helper,"huntersgates:argentite_ingot").copyWithCount(2);
                 customer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stock.copy());
                 var offered=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(customer,data,commerce,1,3);
@@ -161,7 +163,7 @@ public final class NativeSocietyWorkshopCityGameTests {
                     System.setProperty(key,"true");
                     long wallet=smith.marketGold;
                     helper.assertTrue(!(Boolean)purchase.invoke(null,server,data,commerce,smith,
-                            com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle)
+                            com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle,observer)
                             &&smith.marketGold==wallet&&commerce.lot(offered.id()).status==CommerceState.LotStatus.FIXED_PRICE,
                         "Incomplete route cannot spend the native worker's money");
                     for(String item:List.of("slrforge:sword_blade_pattern","sololeveling:mana_crystal_s")){
@@ -170,9 +172,10 @@ public final class NativeSocietyWorkshopCityGameTests {
                         var listing=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(customer,data,commerce,1,3);
                         helper.assertTrue(listing.ok()&&customer.getMainHandItem().isEmpty(),"Real exact donor supply in funded market: "+listing.message());
                     }
+                    trace.clear();
                     helper.assertTrue((Boolean)purchase.invoke(null,server,data,commerce,smith,
-                        com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle),
-                        "Assigned native workshop specialist selects an actual complete affordable supply route");
+                        com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle,observer),
+                        "Assigned native workshop specialist selects an actual complete affordable supply route: "+trace);
                     var purchased=commerce.lot(offered.id());
                     helper.assertTrue(smith.marketGold==wallet-1&&purchased.owner.equals(CommerceState.Owner.hunter(smith.hunterId))
                             &&purchased.status==CommerceState.LotStatus.STORED&&purchased.stockCountry==0

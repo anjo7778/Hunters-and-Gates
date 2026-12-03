@@ -22,6 +22,19 @@ final class DungeonMaterialPolicyTest {
         assertTrue(DungeonMaterialPolicy.expired(10,210));
         assertTrue(DungeonMaterialPolicy.expired(10,9));
     }
+    @Test void actualHasteAcceleratesWorkWithoutChangingTheFiniteTarget(){
+        assertEquals(25,DungeonMaterialPolicy.miningWorkUnits(5,-1));
+        assertEquals(30,DungeonMaterialPolicy.miningWorkUnits(5,0));
+        assertEquals(35,DungeonMaterialPolicy.miningWorkUnits(5,1));
+        assertEquals(35,DungeonMaterialPolicy.miningWorkUnits(5,99));
+        assertEquals(0,DungeonMaterialPolicy.miningWorkUnits(0,1));
+        assertEquals(0,DungeonMaterialPolicy.miningWorkUnits(11,1));
+        assertEquals(200,8*DungeonMaterialPolicy.miningWorkUnits(5,-1));
+        assertTrue(6*DungeonMaterialPolicy.miningWorkUnits(5,0)<DungeonMaterialPolicy.ORE_WORK_REQUIRED);
+        assertTrue(7*DungeonMaterialPolicy.miningWorkUnits(5,0)>=DungeonMaterialPolicy.ORE_WORK_REQUIRED);
+        assertTrue(5*DungeonMaterialPolicy.miningWorkUnits(5,1)<DungeonMaterialPolicy.ORE_WORK_REQUIRED);
+        assertTrue(6*DungeonMaterialPolicy.miningWorkUnits(5,1)>=DungeonMaterialPolicy.ORE_WORK_REQUIRED);
+    }
     @Test void originalOreIdentityIsStableAndBounded(){
         var instance=UUID.randomUUID();
         var a=DungeonMaterialPolicy.oreSource(instance,12,80,-3);

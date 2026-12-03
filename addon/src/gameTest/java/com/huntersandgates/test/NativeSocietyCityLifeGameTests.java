@@ -677,6 +677,38 @@ public final class NativeSocietyCityLifeGameTests {
                 smithBody.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
                 com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
                 helper.assertTrue(!sequences.containsKey(smithBody),"Leaving the actual workshop cancels remaining visual swings");
+                // Native local approach control: a six-block, genuinely supported
+                // corridor and a single distant anvil. No production or wallet mutation.
+                fixture.level.setBlock(farther,Blocks.AIR.defaultBlockState(),3);
+                for(int x=-1;x<=7;x++)for(int z=-1;z<=1;z++){
+                    var stand=point.offset(x,0,z);
+                    fixture.level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    fixture.level.setBlock(stand,Blocks.AIR.defaultBlockState(),3);
+                    fixture.level.setBlock(stand.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                var distant=point.relative(Direction.EAST,6);
+                fixture.level.setBlock(distant,Blocks.ANVIL.defaultBlockState(),3);
+                smithBody.setPos(Vec3.atBottomCenterOf(point));smithBody.setNoAi(false);
+                smithBody.setOnGround(true);smithBody.getNavigation().stop();
+                var positionBeforeApproach=smithBody.position();
+                var handBeforeApproach=smithBody.getMainHandItem().copy();
+                var ledgerBeforeApproach=ledger.toTag();
+                com.huntersandgates.citylife.ForgePresentation.begin(server,fixture.data,smith);
+                var approaching=sequences.get(smithBody);
+                helper.assertTrue(approaching!=null&&distant.equals(anvilField.get(approaching))
+                        &&smithBody.getNavigation().getPath()!=null&&smithBody.getNavigation().getPath().canReach()
+                        &&smithBody.position().equals(positionBeforeApproach),
+                        "An idle native blacksmith requests an actual reachable local path rather than teleporting to the distant anvil");
+                var approachField=approaching.getClass().getDeclaredField("approach");approachField.setAccessible(true);
+                helper.assertTrue(approachField.get(approaching)==smithBody.getNavigation().getPath(),
+                        "The workstation approach owns only its exact native navigation path");
+                fixture.level.setBlock(distant,Blocks.AIR.defaultBlockState(),3);
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody)&&smithBody.getNavigation().isDone()
+                        &&smithBody.position().equals(positionBeforeApproach)
+                        &&ItemStack.matches(handBeforeApproach,smithBody.getMainHandItem())&&ledger.toTag().equals(ledgerBeforeApproach),
+                        "Removing the distant anvil cancels just its own navigation without moving the actor or replaying production");
+                smithBody.setNoAi(true);
                 var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
                 helper.assertTrue(restored.hg$getServices().cityLife().property(workshop).owner().id().equals(worker.id())
                         &&restored.hg$getServices().cityLife().business(workshop).stock().equals(business.stock())

@@ -472,9 +472,62 @@ public final class NativeSocietyCommerceGameTests {
         helper.assertTrue(slime.is(Items.SLIME_BLOCK)&&slime.getCount()==2,"Actual slime recipe uses all eighteen original inputs");
         helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.STRING,7)).isEmpty(),
                 "A partial batch cannot silently destroy leftover stock");
+        var bone=com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.BONE,10));
+        helper.assertTrue(bone.is(Items.BONE_MEAL)&&bone.getCount()==30,"Native bone meal recipe preserves the expected three-item output per original bone");
+        helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.BONE,22)).isEmpty(),
+                "A native recipe that exceeds the single output stack bound must preserve the unprocessed original");
+        var hide=com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.RABBIT_HIDE,12));
+        var shard=com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.PRISMARINE_SHARD,12));
+        var cream=com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,new ItemStack(Items.MAGMA_CREAM,12));
+        helper.assertTrue(hide.is(Items.LEATHER)&&hide.getCount()==3
+                &&shard.is(Items.PRISMARINE)&&shard.getCount()==3
+                &&cream.is(Items.MAGMA_BLOCK)&&cream.getCount()==3,"Registered native construction and leather recipes use exact complete batches");
         raw.set(DataComponents.CUSTOM_NAME,Component.literal("Original marked materials"));
         helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.plan(server,raw).isEmpty()&&raw.getCount()==8,
                 "An exact named input cannot silently lose its components");
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void industrialSourceLotsCannotBypassTheirMarketThroughPrivateSales(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper)){
+            var seller=f.hunter("Material owner",1000);var buyer=f.hunter("Private bidder",1000);
+            UUID source=UUID.randomUUID(),id=CommerceState.materialLotId(source);
+            var root=f.state.toTag();var tag=new CompoundTag();
+            tag.putUUID("id",id);tag.putUUID("dungeon_material_source",source);
+            var owner=new CompoundTag();owner.putUUID("id",seller.hunterId);owner.putString("kind","HUNTER");
+            tag.put("owner",owner);tag.put("stack",new ItemStack(Items.STRING,8).save(f.server.registryAccess()));
+            tag.putString("title","Recovered material fixture");tag.putString("status","STORED");
+            tag.putLong("created",f.cycle);tag.putLong("opened",0);tag.putLong("ends",0);
+            tag.putLong("reserve",0);tag.putLong("bid",0);tag.putInt("bids",0);
+            tag.putBoolean("equipped",false);tag.putString("previous_weapon","");tag.putLong("last_action",-1);
+            ((net.minecraft.nbt.ListTag)root.get("lots")).add(tag);
+            var restored=CommerceState.fromTag(root);
+            var services=SocietyServices.state(f.server);
+            f.carrier.hg$setServices(new SocietyServicesState(services.life(),restored,services.civic(),
+                    services.policyRevision(),services.cityLife(),services.transport()));
+            var original=restored.toTag();
+            var denied=CommerceService.purchasePrivateLot(f.server,f.data,restored,buyer.hunterId,seller.hunterId,id,500);
+            helper.assertTrue(!denied.ok()&&buyer.marketGold==1000&&seller.marketGold==1000
+                    &&restored.payments().isEmpty()&&original.equals(restored.toTag()),
+                    "Private broker cannot bypass workshop and source-lot sale checks or debit either native wallet");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void materialEscrowRecoveryReceiptsSurviveNativeNbtPruning(GameTestHelper helper){
+        MaterialEscrowChecks.claimedMaterialRetainsSourceAfterWarehousePruneAndSave(helper);
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void materialEscrowRecoveryCapacityNeverEvictsOriginalSources(GameTestHelper helper){
+        MaterialEscrowChecks.recoveryHistoryNeverEvictsReceiptsAtCapacity(helper);
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void materialEscrowNativeNbtRequiresExactSourceBoundOwnership(GameTestHelper helper){
+        MaterialEscrowChecks.onlySourceBoundMaterialLotsMayHaveGuildOwnership(helper);
         helper.succeed();
     }
 

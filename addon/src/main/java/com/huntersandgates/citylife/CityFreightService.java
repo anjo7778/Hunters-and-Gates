@@ -157,8 +157,7 @@ public final class CityFreightService {
         try{
             var parcel=state.parcel(UUID.fromString(trip.cargo()));
             return parcel!=null&&parcel.status==ParcelStatus.IN_TRANSIT&&parcel.recovery==null&&!parcel.item.isEmpty()
-                    &&trip.id().equals(parcel.trip)&&trip.actor().id().equals(parcel.sender)
-                    &&trip.actor().kind()==(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER);
+                    &&parcel.matchesTicket(trip);
         }catch(IllegalArgumentException malformed){return false;}
     }
     /** The stopped original carrier and its exact parcel are committed in one
@@ -184,9 +183,10 @@ public final class CityFreightService {
     private static void update(MinecraftServer server,CityLifeState state,Parcel parcel,long cycle){
         if(parcel.status!=ParcelStatus.IN_TRANSIT)return;
         var trip=TransportService.trip(server,parcel.trip);
-        if(trip==null||!trip.cargo().equals(parcel.id.toString())||!trip.actor().id().equals(parcel.sender)||trip.purpose()!=TransportState.Purpose.FREIGHT
-                ||trip.actor().kind()!=(parcel.guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER))return;
-        if(trip.status()==TransportState.Status.ARRIVED){parcel.status=ParcelStatus.READY;parcel.completedCycle=cycle;state.changed();}
+        if(!parcel.matchesTicket(trip)||!trip.terminal()||trip.materialized()||cycle<parcel.openedCycle)return;
+        if(trip.status()==TransportState.Status.ARRIVED&&parcel.recovery==null){
+            parcel.status=ParcelStatus.READY;parcel.completedCycle=cycle;state.changed();
+        }
         else if(trip.status()==TransportState.Status.CANCELLED){
             if(parcel.recovery!=null){
                 if(!net.neoforged.fml.ModList.get().isLoaded("automobility"))return;
@@ -201,14 +201,12 @@ public final class CityFreightService {
     /** Native inventory capacity decides how much of the original parcel is released.
      * A cancelled carrier returns through the existing recovery terminal, not an invented Gate balance. */
     private static void unloadGuildCrystals(MinecraftServer server,CityLifeState state,Parcel parcel,long cycle){
-        if(parcel.status==ParcelStatus.CLAIMED){
-            TransportService.retireFreight(server,parcel.trip,parcel.id.toString());return;
-        }
-        if(parcel.status!=ParcelStatus.READY&&parcel.status!=ParcelStatus.RETURNED)return;
         var trip=TransportService.trip(server,parcel.trip);
-        if(trip==null||!trip.terminal()||trip.materialized()||trip.actor().kind()!=TransportState.ActorKind.GUILD
-                ||!parcel.sender.equals(trip.actor().id())||!parcel.id.toString().equals(trip.cargo())
-                ||trip.purpose()!=TransportState.Purpose.FREIGHT)return;
+        if(parcel.status==ParcelStatus.CLAIMED){
+            if(parcel.matchesTicket(trip))TransportService.retireFreight(server,parcel.trip,parcel.id.toString());
+            return;
+        }
+        if(!parcel.releaseAuthorized(trip))return;
         if(!InfrastructureServer.isReady(server.overworld(),parcel.collectionFacility()))return;
         var data=SocietyServices.nativeData(server);var guild=GuildSavedData.get(server.overworld()).getGuild(parcel.sender);
         if(!NativeMiningWork.autonomousGuild(server,data,guild))return;
@@ -241,8 +239,9 @@ public final class CityFreightService {
         UUID recipient=parcel.status==ParcelStatus.RETURNED?parcel.sender:parcel.recipient;
         String terminal=parcel.collectionFacility();
         if(parcel.recovering())return CityLifeService.fail("The original parcel remains with its interrupted carrier. Collect it at the recorded recovery terminal after the timed tow arrives.");
-        if((parcel.status!=ParcelStatus.READY&&parcel.status!=ParcelStatus.RETURNED)||!recipient.equals(actor.getUUID())||!near(actor,terminal))
-            return CityLifeService.fail("Only the recipient at the arrival terminal may collect an arrived parcel; returned parcels belong to their sender.");
+        if(!parcel.releaseAuthorized(TransportService.trip(actor.server,parcel.trip))
+                ||!recipient.equals(actor.getUUID())||!near(actor,terminal))
+            return CityLifeService.fail("Only the recipient at the verified arrival terminal may collect the original parcel; returned parcels belong to their sender.");
         int slot=actor.getInventory().getFreeSlot();if(slot<0)return CityLifeService.fail("Keep one inventory slot empty for the whole original stack.");
         ItemStack stack;
         try{CompoundTag tag=TagParser.parseTag(parcel.item);stack=ItemStack.parseOptional(actor.registryAccess(),tag);}catch(Exception invalid){return CityLifeService.fail("The original item registry is unavailable. Exact escrow data remains preserved.");}
@@ -255,7 +254,7 @@ public final class CityFreightService {
         var state=CityLifeService.state(actor.server);var parcel=state==null?null:state.parcel(id);
         if(parcel==null||parcel.guildOwned()||!parcel.sender.equals(actor.getUUID())||parcel.status!=ParcelStatus.IN_TRANSIT)return CityLifeService.fail("Only the sender can cancel an undispatched parcel.");
         var trip=TransportService.trip(actor.server,parcel.trip);
-        if(trip==null||trip.status()!=TransportState.Status.WAITING&&trip.status()!=TransportState.Status.BOARDING||trip.elapsed()>0||trip.leg()>0)
+        if(!parcel.matchesTicket(trip)||trip.status()!=TransportState.Status.WAITING&&trip.status()!=TransportState.Status.BOARDING||trip.elapsed()>0||trip.leg()>0)
             return CityLifeService.fail("This cargo has already departed and must reach its next safe terminal.");
         var result=TransportService.cancelTrip(actor.server,actor.getUUID(),parcel.trip);if(!result.ok())return CityLifeService.fail(result.message());
         update(actor.server,state,parcel,CityLifeService.cycle(actor.server));return CityLifeService.ok("Dispatch cancelled; collect the original stack at its departure terminal.",id.toString());

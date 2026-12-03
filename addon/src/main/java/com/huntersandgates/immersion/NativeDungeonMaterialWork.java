@@ -88,26 +88,31 @@ public final class NativeDungeonMaterialWork {
         var server=level.getServer();var data=SocietyServices.nativeData(server);
         var guild=GuildSavedData.get(server.overworld()).getGuild(guildId);
         if(!NativeMiningWork.autonomousGuild(server,data,guild))return null;
-        CompoundTag result=null;
-        for(var op:data.allGateMiningOperations().stream().limit(128).toList()){
-            if(op==null||!guildId.equals(op.guildId)||op.gateId==null)continue;
-            var gate=server.overworld().getEntity(op.gateId);
-            if(gate==null||gate.isRemoved()||!instance.toString().equals(
-                    gate.getPersistentData().getString("slr_datapack_gate_instance"))
-                    ||!GateOperationsManager.isOwnedBy(gate,guild)||!GateAccessService.autonomousAccess(server,gate)
-                    ||TournamentService.protectedEntity(gate))continue;
-            if(result!=null)return null; // ambiguous native instance association
-            result=new CompoundTag();result.putUUID("instance",instance);result.putUUID("gate",op.gateId);
-            result.putUUID("guild",guildId);result.putLong("claim",op.claimedAtTick);
-        }
+        var op=DungeonMaterialPolicy.uniqueClaim(data.allGateMiningOperations(),
+                candidate->guildId.equals(candidate.guildId)&&candidate.gateId!=null,
+                candidate->{
+                    var gate=server.overworld().getEntity(candidate.gateId);
+                    return gate!=null&&!gate.isRemoved()&&instance.toString().equals(
+                            gate.getPersistentData().getString("slr_datapack_gate_instance"))
+                            &&GateOperationsManager.isOwnedBy(gate,guild)&&GateAccessService.autonomousAccess(server,gate)
+                            &&!TournamentService.protectedEntity(gate);
+                });
+        if(op==null)return null;
+        var result=new CompoundTag();result.putUUID("instance",instance);result.putUUID("gate",op.gateId);
+        result.putUUID("guild",guildId);result.putLong("claim",op.claimedAtTick);
         return result;
     }
     private static boolean current(ServerLevel level,CompoundTag proof,boolean completed){
-        if(!proof.hasUUID("instance")||!proof.hasUUID("gate")||!proof.hasUUID("guild")
-                ||!proof.contains("claim"))return false;
+        if(level==null||proof==null||!level.getServer().isSameThread()||level.dimension().equals(Level.OVERWORLD)
+                ||!proof.hasUUID("instance")||!proof.hasUUID("gate")||!proof.hasUUID("guild")
+                ||!proof.contains("claim",net.minecraft.nbt.Tag.TAG_LONG))return false;
         UUID id=proof.getUUID("instance"),guild=proof.getUUID("guild");
         var instance=DungeonInstanceSavedData.get(level).getInstance(id).orElse(null);
         if(instance==null||completed&&!instance.completed()||!guild.equals(guildForInstance(level,id)))return false;
+        // Reject stale or changed claims by direct native ID before scanning
+        // the bounded same-guild set for a unique current instance link.
+        var op=SocietyServices.nativeData(level.getServer()).getGateMiningOperation(proof.getUUID("gate"));
+        if(op==null||!guild.equals(op.guildId)||op.claimedAtTick!=proof.getLong("claim"))return false;
         var now=claim(level,id,guild);
         return now!=null&&now.getUUID("gate").equals(proof.getUUID("gate"))
                 &&now.getLong("claim")==proof.getLong("claim");
@@ -126,7 +131,7 @@ public final class NativeDungeonMaterialWork {
         });
     }
     public static boolean material(ItemStack stack){
-        if(stack.isEmpty()||stack.getCount()>stack.getMaxStackSize()||stack.getCount()>64)return false;
+        if(stack==null||stack.isEmpty()||stack.getCount()>stack.getMaxStackSize()||stack.getCount()>64)return false;
         if(stack.is(MATERIALS))return true;
         int rank=GuildStorageManager.crystalRank(stack);
         if(rank<1||rank>9)return false;
@@ -151,7 +156,8 @@ public final class NativeDungeonMaterialWork {
             var profile=HunterPresenceManager.profileFor(data,killer);
             if(profile==null||profile.hunterId==null||!killer.getUUID().equals(profile.presenceEntityId)
                     ||!instance.participants().contains(profile.hunterId)
-                    ||!HunterPresenceManager.isSocietyCombatant(killer)||!inside(level,id,mob))return;
+                    ||!HunterPresenceManager.isSocietyCombatant(killer)||TournamentService.protectedEntity(killer)
+                    ||!inside(level,id,killer)||!inside(level,id,mob))return;
             UUID guild=guildForInstance(level,id);
             if(guild==null||!guild.equals(profile.slrGuildId))return;
             var proof=claim(level,id,guild);if(proof!=null)mob.getPersistentData().put(PROOF,proof);

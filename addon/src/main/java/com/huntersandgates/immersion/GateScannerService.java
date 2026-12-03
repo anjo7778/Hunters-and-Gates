@@ -30,13 +30,24 @@ public final class GateScannerService {
     /** Apply the caller's existing authority and stock checks before choosing a visible Gate. */
     static Measurement forInspector(LivingEntity inspector, CountryState countries, int country,
                                     Predicate<Measurement> eligible) {
+        return forWorker(inspector,countries,country,RANGE,eligible);
+    }
+
+    /** The longer approach search belongs only to the local porter navigation owner.
+     * Player scanner and collection range remain sixteen blocks. */
+    static Measurement forPorter(LivingEntity porter,CountryState countries,int country,
+                                 Predicate<Measurement> eligible){
+        return forWorker(porter,countries,country,PorterRoutePolicy.SEARCH_RANGE,eligible);
+    }
+    private static Measurement forWorker(LivingEntity inspector,CountryState countries,int country,double range,
+                                         Predicate<Measurement> eligible){
         if (inspector == null || eligible == null || !(inspector.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || !level.dimension().equals(Level.OVERWORLD) || !inspector.isAlive() || inspector.isRemoved()
                 || countries == null || country < 0
                 || countries.countryAt(inspector.getX(), inspector.getZ()) != country) return null;
-        return level.getEntitiesOfClass(Entity.class, inspector.getBoundingBox().inflate(RANGE),
+        return level.getEntitiesOfClass(Entity.class, inspector.getBoundingBox().inflate(range),
                 candidate -> candidate != inspector && !candidate.isRemoved()
-                        && inspector.distanceToSqr(candidate) <= RANGE * RANGE
+                        && inspector.distanceToSqr(candidate) <= range * range
                         && GuildGateHelper.isDeployableGate(candidate)
                         && level.getEntity(candidate.getUUID()) == candidate
                         && countries.countryAt(candidate.getX(), candidate.getZ()) == country

@@ -77,8 +77,11 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
+        if(com.huntersandgates.immersion.DutyItemProjection.marked(held))
+            return fail("A temporary NPC equipment view cannot be offered as an independent warehouse item.");
         var printed=PrintedCollectible.read(held);
-        boolean duty=DutyArmamentService.accepted(held);
+        boolean supply=com.huntersandgates.immersion.NativeTaczDuty.supplyAccepted(held);
+        boolean duty=DutyArmamentService.accepted(held)||supply;
         if(duty&&state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED&&l.dutyArmament).count()>=DutyArmamentPolicy.MAX_LOTS)
             return fail("The duty equipment allocation is full.");
         if (held.isEmpty() || printed==null&&!duty&&!HunterMarketManager.isPersonalMarketSellable(held))
@@ -98,7 +101,7 @@ public final class CommerceService {
         long cycle = data.getSimulationCycle();
         if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
-        lot.dutyArmament=duty;
+        lot.dutyArmament=duty;lot.dutySupply=supply;
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
@@ -538,8 +541,9 @@ public final class CommerceService {
     public static Result purchasePrivateLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              UUID buyer,UUID seller,UUID lotId,long amount) {
         thread(server);Lot lot=state.lots.get(lotId);
-        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
-            return fail("This private lot is not available from that seller.");
+        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||lot.dutyArmament||lot.dungeonMaterialSource!=null
+                ||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+            return fail("This private lot is not available from that seller. Source-bound materials use their existing industrial auction.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
@@ -870,7 +874,8 @@ public final class CommerceService {
         ItemStack original=decode(lot.stack,server);
         if(original.isEmpty())return;
         if(!lot.materialProcessed){
-            if(IndustrialMaterialWork.available(server,data,hunter,cycle)){
+            var workstation=IndustrialMaterialWork.workstation(server,data,hunter,cycle);
+            if(workstation!=null){
                 ItemStack output=IndustrialMaterialWork.plan(server,original);
                 if(!output.isEmpty()){
                     CompoundTag exact=encode(output,server);
@@ -878,7 +883,9 @@ public final class CommerceService {
                     var services=SocietyServices.state(server);
                     if(services==null||!services.life().recordProfessionalWork(hunter.hunterId,cycle))return;
                     lot.stack=exact;lot.title=name(output);lot.materialProcessed=true;lot.endsCycle=cycle;
-                    state.changed();return;
+                    state.changed();
+                    IndustrialMaterialWork.presentCompletedWork(workstation);
+                    return;
                 }
             }
             // If a recipe, career or workplace becomes unavailable, preserve the original

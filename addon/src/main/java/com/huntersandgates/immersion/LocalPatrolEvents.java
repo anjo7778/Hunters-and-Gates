@@ -19,11 +19,15 @@ public final class LocalPatrolEvents {
         if(ModList.get().isLoaded("hunter_society")
                 &&event.getEntity() instanceof HunterEntity hunter
                 &&hunter.level() instanceof ServerLevel level
-                &&level.getServer().isSameThread()
-                &&Math.floorMod((long)hunter.tickCount+hunter.getId(),LocalPatrolPolicy.CHECK_INTERVAL)==0)
-            NativeLocalPatrol.tick(hunter,level);
+                &&level.getServer().isSameThread()){
+            long checkpoint=(long)hunter.tickCount+hunter.getId();
+            if(Math.floorMod(checkpoint,LocalPatrolPolicy.CHECK_INTERVAL)==0)NativeLocalPatrol.tick(hunter,level);
+            if(Math.floorMod(checkpoint,PorterRoutePolicy.CHECK_INTERVAL)==0)NativePorterNavigation.tick(hunter,level);
+        }
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
-        if(ModList.get().isLoaded("hunter_society")) NativeLocalPatrol.stopped(event.getServer());
+        if(ModList.get().isLoaded("hunter_society")){
+            NativeLocalPatrol.stopped(event.getServer());NativePorterNavigation.stopped(event.getServer());
+        }
     }
 }

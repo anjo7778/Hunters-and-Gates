@@ -528,7 +528,15 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())
                                 && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
                                 && !GateEntryManager.isOccupied(gate),
-                        "The actual scoped native return restores the original world and clears the same native session once");
+                        "The actual scoped native return restores the original world and clears the same native session once"
+                                +"; dungeoning="+hunter.state().dungeoning
+                                +" nativeInstanceTag="+hunter.player.getPersistentData().getString("slr_dungeon_instance")
+                                +" participant="+instance.participants().contains(hunter.player.getUUID())
+                                +" distanceSquared="+hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin))
+                                +" cleared="+cleared.contains(gate.getStringUUID())
+                                +" uniqueClear="+(cleared.indexOf(gate.getStringUUID())==cleared.lastIndexOf(gate.getStringUUID()))
+                                +" instanceRetired="+DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()
+                                +" occupied="+GateEntryManager.isOccupied(gate));
                 com.mojang.logging.LogUtils.getLogger().info(
                         "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",
                         DUNGEON, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);

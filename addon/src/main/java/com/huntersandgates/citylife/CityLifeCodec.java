@@ -151,12 +151,14 @@ public final class CityLifeCodec {
             job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);put(s.repairs,job.id,job);
         }
         int parcelBytes=0;
+        Set<UUID> parcelTrips=new HashSet<>(),activeGuildFreight=new HashSet<>();
         for(JsonElement raw:array(root,"parcels",512)){
             JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
             String item=primitiveString(row.get("item"));if(item.length()>65_536)throw invalid();parcelBytes=Math.addExact(parcelBytes,item.getBytes(StandardCharsets.UTF_8).length);
             if(parcelBytes>8*1024*1024)throw invalid();
             Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
             parcel.item=item;parcel.trip=uuid(row,"trip");parcel.status=enumeration(row,"status",ParcelStatus.class);parcel.completedCycle=number(row,"completedCycle",-1,Long.MAX_VALUE);
+            if(!parcelTrips.add(parcel.trip))throw invalid();
             if(row.has("recovery")){
                 var recovery=object(row.get("recovery"));fields(recovery,"vehicle","incident","generation");
                 parcel.recovery=new ParcelRecovery(uuid(recovery,"vehicle"),uuid(recovery,"incident"),number(recovery,"generation",1,Long.MAX_VALUE));
@@ -164,7 +166,8 @@ public final class CityLifeCodec {
             parcel.returnFacility=row.has("returnFacility")?text(row,"returnFacility",128,false):null;
             if(row.has("guildCrystalRank")){
                 parcel.guildCrystalRank=integer(row,"guildCrystalRank",1,9);
-                if(!parcel.sender.equals(parcel.recipient))throw invalid();
+                if(!parcel.sender.equals(parcel.recipient)
+                        ||parcel.status!=ParcelStatus.CLAIMED&&!activeGuildFreight.add(parcel.sender))throw invalid();
             }
             if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT)
                     ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle

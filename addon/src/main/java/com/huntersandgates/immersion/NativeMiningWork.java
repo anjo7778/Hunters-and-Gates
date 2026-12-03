@@ -57,8 +57,9 @@ public final class NativeMiningWork {
         if(server==null||!server.isSameThread())return List.of();
         var data=SocietyServices.nativeData(server);
         if(ProfessionDutyService.existingServices(data)==null)return List.of();
-        return data.allGateMiningOperations().stream().limit(128)
+        return data.allGateMiningOperations().stream()
                 .filter(op->op!=null&&op.active&&op.gateId!=null&&op.guildId!=null&&!op.crewIds.isEmpty())
+                .limit(128)
                 .map(op->new Before(op.gateId,op.guildId,op.claimedAtTick,op.startCycle,op.lastMineTick,
                         op.reserve,op.sessionCrystals,op.crewIds.stream().filter(java.util.Objects::nonNull).distinct().limit(64).toList()))
                 .toList();
@@ -137,25 +138,29 @@ public final class NativeMiningWork {
         var journey=services.cityLife().hunterJourney(profile.hunterId);
         if(journey!=null&&!journey.terminal())return;
         var guilds=GuildSavedData.get(server.overworld());var guild=guilds.getGuild(profile.slrGuildId);
-        if(!autonomousGuild(server,data,guild)||guild.getHunter(profile.hunterId)==null)return;
+        if(!eligiblePorter(server,guild,body,country)
+                ||HunterPresenceManager.profileFor(data,body)!=profile)return;
         var saved=CountryServer.data(server);
         if(!saved.healthy())return;
         var career=services.life().person(profile.hunterId).career();
         // Actual native extraction occurs in the existing mining scheduler.
         // The worker cannot credit an idle inspection as successful extraction.
         if(career!=LifeState.Career.PORTER)return;
-        var measured=GateScannerService.forInspector(body,saved.state(),country,candidate -> {
-            var gate=candidate.gate();
-            if(!secure(server,gate))return false;
-            var operation=data.getGateMiningOperation(gate.getUUID());
-            return operation!=null&&guild.id.equals(operation.guildId)&&operation.stored>0
-                    &&operation.gateRank==candidate.threat()&&GateOperationsManager.isOwnedBy(gate,guild);
-        });
+        var measured=GateScannerService.forInspector(body,saved.state(),country,
+                candidate->stockedGate(server,data,guild,candidate.gate(),candidate.threat()));
         if(measured==null)return;
         var op=data.getGateMiningOperation(measured.gate().getUUID());
         int dispatched=CityFreightService.tryDispatchNearby(server,guild,op,body,country);
         if(dispatched<0&&transferStored(server,data,guild,op)>0
                 &&services.life().recordProfessionalWork(profile.hunterId,cycle))data.setDirty();
+    }
+
+    static boolean stockedGate(MinecraftServer server,HunterSocietySavedData data,GuildData guild,Entity gate,int rank){
+        if(gate==null||gate.level()!=server.overworld()||gate.isRemoved()
+                ||!GuildGateHelper.isDeployableGate(gate)||server.overworld().getEntity(gate.getUUID())!=gate
+                ||rank<1||rank>9)return false;
+        var op=data.getGateMiningOperation(gate.getUUID());
+        return op!=null&&op.stored>0&&op.gateRank==rank&&validStoredOperation(server,data,guild,op);
     }
 
     /** The native operation already owns these crystals. Debit exactly the measured native insertion.

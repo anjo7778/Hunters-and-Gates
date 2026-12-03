@@ -2,7 +2,7 @@ name: Manhwa native dependency trial
 
 on:
   push:
-    branches: ['integration/manhwa-city-completion', 'integration/manhwa-main-reconciliation']
+    branches: ['integration/manhwa-city-completion', 'integration/manhwa-main-reconciliation', 'feature/manhwa-native-preflight']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   native-trial:
-    if: github.repository == 'anjo7778/Hunters-and-Gates' && (github.ref == 'refs/heads/integration/manhwa-city-completion' || github.ref == 'refs/heads/integration/manhwa-main-reconciliation')
+    if: github.repository == 'anjo7778/Hunters-and-Gates' && (github.ref == 'refs/heads/integration/manhwa-city-completion' || github.ref == 'refs/heads/integration/manhwa-main-reconciliation' || github.ref == 'refs/heads/feature/manhwa-native-preflight')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

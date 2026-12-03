@@ -20,6 +20,9 @@ public final class NativeTaczDuty {
     private static final String PROVENANCE="huntersgates:duty_conventional_actor";
     private static Api api;
     private static boolean failed;
+    private static boolean supplyFailed;
+    private static SupplyApi supplyApi;
+    private record SupplyApi(Class<?> item,Method id,Method index,Method compatible,Method reload,Method cancelReload){}
     private record Api(Class<?> gun,Class<?> operator,Method id,Method index,Method dummy,
                        Method inventory,Method amount,Method chamber,Method draw,Method shoot,
                        Method checkAmmo,Method consumeAmmo){}
@@ -45,6 +48,75 @@ public final class NativeTaczDuty {
         failed=true;
     }
     public static boolean ready(){return api()!=null;}
+    private static SupplyApi supplyApi(){
+        var a=api();
+        if(a==null||supplyFailed)return null;
+        if(supplyApi!=null)return supplyApi;
+        try{
+            Class<?> item=Class.forName("com.tacz.guns.api.item.IAmmo");
+            Class<?> timeless=Class.forName("com.tacz.guns.api.TimelessAPI");
+            return supplyApi=new SupplyApi(item,item.getMethod("getAmmoId",ItemStack.class),
+                    timeless.getMethod("getCommonAmmoIndex",ResourceLocation.class),
+                    item.getMethod("isAmmoOfGun",ItemStack.class,ItemStack.class),
+                    a.operator().getMethod("reload"),a.operator().getMethod("cancelReload"));
+        }catch(ReflectiveOperationException|LinkageError|RuntimeException error){disableSupply(error);return null;}
+    }
+    private static void disableSupply(Throwable error){
+        if(!supplyFailed)LogUtils.getLogger().warn("Optional native duty supply ABI unavailable; preserving existing stock",error);
+        supplyFailed=true;
+    }
+    public static boolean supplyReady(){return supplyApi()!=null;}
+    public static boolean supplyAccepted(ItemStack stack){
+        var a=supplyApi();
+        if(a==null||stack==null||stack.isEmpty()||stack.getCount()>stack.getMaxStackSize()
+                ||stack.getCount()>64||!a.item().isInstance(stack.getItem()))return false;
+        try{
+            return a.id().invoke(stack.getItem(),stack) instanceof ResourceLocation id
+                    &&a.index().invoke(null,id) instanceof Optional<?> index&&index.isPresent();
+        }catch(ReflectiveOperationException|RuntimeException error){disableSupply(error);return false;}
+    }
+    public static boolean compatibleSupply(ItemStack equipment,ItemStack supply){
+        var a=supplyApi();
+        if(a==null||!accepted(equipment)||!supplyAccepted(supply))return false;
+        try{return Boolean.TRUE.equals(a.compatible().invoke(supply.getItem(),equipment,supply));}
+        catch(ReflectiveOperationException|RuntimeException error){disableSupply(error);return false;}
+    }
+    /** Uses only the existing NeoForge entity inventory and the optional mod's own
+     * reload implementation. An unsupported inventory never receives fabricated stock. */
+    public static boolean nativeInventoryOwnsView(LivingEntity body,ItemStack view){
+        if(!supplyReady()||body==null||view==null||view.isEmpty())return false;
+        var cap=body.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY,null);
+        if(cap==null||cap.getSlots()>64)return false;
+        int matches=0;
+        for(int i=0;i<cap.getSlots();i++)if(ItemStack.matches(cap.getStackInSlot(i),view))matches++;
+        return matches==1;
+    }
+    public static void replenishFromNativeInventory(LivingEntity body,ItemStack view){
+        var a=api();var s=supplyApi();
+        if(a==null||s==null||!managed(body)||!a.operator().isInstance(body)
+                ||!compatibleSupply(body.getMainHandItem(),view)||!nativeInventoryOwnsView(body,view))return;
+        // Refuse another matching native inventory source; the paid view is the
+        // only supply this integration is allowed to ask the optional mod to use.
+        var cap=body.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ENTITY,null);
+        if(cap==null||cap.getSlots()>64)return;
+        for(int i=0;i<cap.getSlots();i++){
+            var stack=cap.getStackInSlot(i);
+            if(!ItemStack.matches(stack,view)&&compatibleSupply(body.getMainHandItem(),stack))return;
+        }
+        try{
+            var hand=body.getMainHandItem();
+            if(!Boolean.TRUE.equals(a.checkAmmo().invoke(body))||!Boolean.TRUE.equals(a.consumeAmmo().invoke(body))
+                    ||((Number)a.amount().invoke(hand.getItem(),hand)).intValue()>0
+                    ||Boolean.TRUE.equals(a.chamber().invoke(hand.getItem(),hand)))return;
+            s.reload().invoke(body);
+        }catch(ReflectiveOperationException|RuntimeException error){disableSupply(error);}
+    }
+    public static void cancelNativeReplenishment(LivingEntity body){
+        var a=api();var s=supplyApi();
+        if(a==null||s==null||!managed(body)||!a.operator().isInstance(body))return;
+        try{s.cancelReload().invoke(body);}
+        catch(ReflectiveOperationException|RuntimeException error){disableSupply(error);}
+    }
     public static boolean accepted(ItemStack item){
         var a=api();
         if(a==null||item==null||item.isEmpty()||item.getCount()!=1||!a.gun().isInstance(item.getItem()))return false;
@@ -54,6 +126,17 @@ public final class NativeTaczDuty {
                     &&a.index().invoke(null,id) instanceof Optional<?> found&&found.isPresent()
                     &&!Boolean.TRUE.equals(a.dummy().invoke(gun,item))
                     &&!Boolean.TRUE.equals(a.inventory().invoke(gun,item));
+        }catch(ReflectiveOperationException|RuntimeException error){disable(error);return false;}
+    }
+    /** The native item registry alone does not distinguish definitions in TaCZ. */
+    public static boolean sameDefinition(ItemStack original,ItemStack actual){
+        var a=api();
+        if(a==null||original==null||actual==null||original.isEmpty()||actual.isEmpty()
+                ||original.getCount()!=1||actual.getCount()!=1||!actual.is(original.getItem())
+                ||!a.gun().isInstance(original.getItem()))return false;
+        try{
+            return a.id().invoke(original.getItem(),original) instanceof ResourceLocation id
+                    &&id.equals(a.id().invoke(actual.getItem(),actual));
         }catch(ReflectiveOperationException|RuntimeException error){disable(error);return false;}
     }
     public static boolean managed(Entity actor){return actor!=null&&actor.getPersistentData().getBoolean(PROVENANCE);}

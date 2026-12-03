@@ -144,7 +144,10 @@ def verify_pair(fault: dict, resume: dict, host: dict, required_os: str | None =
             and SHA.fullmatch(str(resume.get("result_nbt_sha256", ""))) is not None, "Missing original custody NBT receipt")
     integer(resume, "hunter_gold", 997, 997); integer(resume, "supplier_gold", 503, 503); integer(resume, "combat_xp", 0, 0)
     minimum_ticks = 400 if cut == "furnishing_intent" else 300
-    integer(resume, "no_replay_ticks", minimum_ticks, 6000)
+    replay_ticks = integer(resume, "no_replay_ticks", minimum_ticks, 6000)
+    if cut != "furnishing_intent":
+        require(resume["finished_tick"] - replay_ticks >= cut_time,
+                "Replay observation began before the original custody clock was recovered")
     integer(resume, "observed_resume_ticks", minimum_ticks, 6000)
     if cut == "furnishing_intent":
         require(resume.get("outcome") == "protected_incomplete_furnishing", "Incomplete installation may not be silently rebuilt")

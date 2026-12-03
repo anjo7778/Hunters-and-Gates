@@ -364,7 +364,12 @@ public final class NativeSocietyWorkshopRestartGameTests {
                     && commerce.productionEvidence(production).isPresent() && ACTIVE.stream().noneMatch(snapshot::contains);
             if (complete) {
                 verifyComplete();
-                if (completed < 0) completed = level.getGameTime();
+                // The controller/Society checkpoint may be newer than level.dat.
+                // Keep observing the exact settled originals through ordinary
+                // native clock catch-up, then another full replay-control window.
+                // In particular, released markers need no further work and can
+                // reopen before the older world clock reaches their saved cut.
+                if (completed < 0) completed = Math.max(level.getGameTime(), fault.getLong("cut_time"));
                 if (level.getGameTime() - completed >= 300) finish("completed_exactly_once");
             }
             check(level.getGameTime() - began < 5500, "Native recovery deadline without setting world time: " + snapshot);

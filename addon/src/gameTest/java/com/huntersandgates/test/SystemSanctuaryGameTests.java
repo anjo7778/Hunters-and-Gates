@@ -67,4 +67,102 @@ public final class SystemSanctuaryGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template="empty",batch="private_system_sanctuary_travel",timeoutTicks=12_000)
+    public static void actualNativeSanctuaryEntryProtectsResidenceAndReturnsToOriginalLocation(GameTestHelper helper)throws Exception{
+        var home=helper.getLevel();var server=home.getServer();
+        net.minecraft.server.level.ServerLevel sanctuary=server.getLevel(PrivateSanctuary.DIMENSION);
+        boolean created=sanctuary==null;
+        @SuppressWarnings("unchecked")
+        var levels=(java.util.Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>,net.minecraft.server.level.ServerLevel>)
+            field(server,net.minecraft.server.MinecraftServer.class,"levels");
+        if(created){
+            LevelStem stem;
+            try(var reader=server.getResourceManager().getResource(ResourceLocation.parse(
+                    "huntersgates:dimension/system_sanctuary.json")).orElseThrow().openAsReader()){
+                stem=LevelStem.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE,server.registryAccess()),
+                    JsonParser.parseReader(reader)).getOrThrow();
+            }
+            // GameTestServer uses an empty flat-world stem registry. Construct
+            // the actual shipped dimension via the native secondary-level API,
+            // just as the existing real native red-gate journey does.
+            var world=server.getWorldData();
+            sanctuary=new net.minecraft.server.level.ServerLevel(server,
+                (java.util.concurrent.Executor)field(server,net.minecraft.server.MinecraftServer.class,"executor"),
+                (net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess)
+                    field(server,net.minecraft.server.MinecraftServer.class,"storageSource"),
+                new net.minecraft.world.level.storage.DerivedLevelData(world,world.overworldData()),
+                PrivateSanctuary.DIMENSION,stem,
+                net.minecraft.server.level.progress.LoggerChunkProgressListener.createCompleted(),
+                world.isDebugWorld(),net.minecraft.world.level.biome.BiomeManager.obfuscateSeed(world.worldGenOptions().seed()),
+                java.util.List.of(),false,home.getRandomSequences());
+            levels.put(PrivateSanctuary.DIMENSION,sanctuary);server.markWorldsDirty();
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.LevelEvent.Load(sanctuary));
+        }
+        final var target=sanctuary;
+        try(var fixture=TestHunters.awakened(helper)){
+            var player=fixture.player;
+            fixture.state().Player=true;fixture.state().Level=PrivateSanctuary.UNLOCK_LEVEL;fixture.state().dungeoning=false;
+            var origin=helper.absolutePos(new net.minecraft.core.BlockPos(1,1,1));
+            var previousFloor=home.getBlockState(origin.below());
+            var previousFeet=home.getBlockState(origin);
+            var previousHead=home.getBlockState(origin.above());
+            var list=server.getPlayerList();
+            @SuppressWarnings("unchecked")
+            var byId=(java.util.Map<UUID,net.minecraft.server.level.ServerPlayer>)
+                field(list,net.minecraft.server.players.PlayerList.class,"playersByUUID");
+            @SuppressWarnings("unchecked")
+            var players=(java.util.List<net.minecraft.server.level.ServerPlayer>)
+                field(list,net.minecraft.server.players.PlayerList.class,"players");
+            try{
+                home.setBlock(origin.below(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);
+                home.setBlock(origin,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                home.setBlock(origin.above(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                player.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);
+                player.setOnGround(true);
+                byId.put(player.getUUID(),player);players.add(player);
+                home.addNewPlayer(player);
+                var before=player.position();
+                var inventory=player.getInventory().getItem(0).copy();
+                helper.assertTrue(PrivateSanctuary.enter(player)&&player.serverLevel()==target,
+                    "Actual native command implementation creates the owned residence and changes dimension");
+                var point=PrivateSanctuary.ReturnPoint.load(player.getData(PrivateSanctuary.RETURN),player.getUUID()).orElseThrow();
+                var plot=new SanctuaryLedger.Plot(player.getUUID(),point.plot());
+                var landing=SanctuaryLayout.landing(plot);
+                helper.assertTrue(plot.contains(player.getX(),player.getY(),player.getZ())
+                    &&player.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(landing))<1
+                    &&SanctuaryLayout.plan(plot).entrySet().stream().allMatch(e->target.getBlockState(e.getKey()).equals(e.getValue())),
+                    "Actual protected blocks and native physical arrival match the owner layout");
+                var floor=target.getBlockState(landing.below());
+                helper.assertTrue(!target.setBlock(landing.below(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3)
+                    &&target.getBlockState(landing.below()).equals(floor),
+                    "Runtime chunk guard denies direct world mutation, not only click events");
+                var mob=net.minecraft.world.entity.EntityType.ZOMBIE.create(target);
+                helper.assertTrue(mob!=null,"Native entity factory");
+                mob.setPos(player.getX()+2,player.getY(),player.getZ());
+                helper.assertTrue(!target.addFreshEntity(mob),"The actual entity admission event denies mob spawn");
+                helper.assertTrue(!PrivateSanctuary.enter(player),"An active sanctuary visit cannot allocate another residence");
+                fixture.state().Player=false;
+                helper.assertTrue(PrivateSanctuary.leave(player)&&player.serverLevel()==home
+                    &&player.position().distanceToSqr(before)<1&&!player.hasData(PrivateSanctuary.RETURN)
+                    &&net.minecraft.world.item.ItemStack.matches(inventory,player.getInventory().getItem(0)),
+                    "Loss of System eligibility cannot strand the owner; native return restores the actual prior location and inventory");
+                helper.assertTrue(!PrivateSanctuary.leave(player),"Return is single-use and cannot be replayed outside");
+            }finally{
+                if(player.serverLevel()==target&&player.isAlive())PrivateSanctuary.leave(player);
+                byId.remove(player.getUUID(),player);players.remove(player);
+                home.setBlock(origin.below(),previousFloor,3);home.setBlock(origin,previousFeet,3);home.setBlock(origin.above(),previousHead,3);
+            }
+        }finally{
+            if(created){
+                levels.remove(PrivateSanctuary.DIMENSION,target);server.markWorldsDirty();
+                try{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.LevelEvent.Unload(target));}
+                finally{target.close();}
+            }
+        }
+        helper.succeed();
+    }
+    private static Object field(Object owner,Class<?> type,String name)throws ReflectiveOperationException{
+        var field=type.getDeclaredField(name);field.setAccessible(true);return field.get(owner);
+    }
 }

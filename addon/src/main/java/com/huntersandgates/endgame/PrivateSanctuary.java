@@ -28,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
@@ -90,7 +91,8 @@ public final class PrivateSanctuary {
         return p.serverLevel().dimension().equals(Level.OVERWORLD)&&!NativeHunterAccess.isInDungeon(p)
             &&!tag.hasUUID("hs_active_gate")&&!tag.getBoolean("hs_gate_entry_pending")
             &&tag.getString("slr_dungeon_instance").isBlank()
-            &&!TrainingService.active(p)&&!p.isPassenger()&&!p.isVehicle()&&p.onGround()
+            &&(!ModList.get().isLoaded("hunter_society")||!TrainingService.active(p))
+            &&!p.isPassenger()&&!p.isVehicle()&&p.onGround()
             &&!p.isInWater()&&!p.isOnFire()&&p.getLastDamageSource()==null
             &&p.getActiveEffects().stream().noneMatch(e->!e.getEffect().value().isBeneficial())
             &&!PowerOperations.phasing(p)&&!PowerOperations.suppressed(p)&&NativeActionCastGate.reason(p)==null;
@@ -221,7 +223,8 @@ public final class PrivateSanctuary {
         if(event.getEntity() instanceof ServerPlayer p&&isSanctuary(p.level()))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void use(PlayerInteractEvent.RightClickItem event){
-        if(event.getEntity() instanceof ServerPlayer p&&isSanctuary(p.level()))event.setCanceled(true);
+        if(event.getEntity() instanceof ServerPlayer p&&isSanctuary(p.level())
+                &&!event.getItemStack().has(net.minecraft.core.component.DataComponents.FOOD))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void explosion(ExplosionEvent.Detonate event){
         if(event.getLevel() instanceof ServerLevel level&&isSanctuary(level)){
@@ -237,6 +240,12 @@ public final class PrivateSanctuary {
         if(plot==null){
             if(Math.floorMod((long)player.tickCount+player.getId(),40)==0)emergencyExit(player);
             return;
+        }
+        // Recheck the physical owner signature after login and while loaded; a
+        // mismatched chunk/ledger snapshot must not become another owner's residence.
+        if(Math.floorMod((long)player.tickCount+player.getId(),40)==0
+                &&!SanctuaryLayout.signatureMatches(player.serverLevel(),plot)){
+            emergencyExit(player);return;
         }
         if(!plot.contains(player.getX(),player.getY(),player.getZ())){
             var destination=Vec3.atBottomCenterOf(SanctuaryLayout.landing(plot));

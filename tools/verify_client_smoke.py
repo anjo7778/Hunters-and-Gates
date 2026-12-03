@@ -36,6 +36,8 @@ REQUIRED |= {"society_art_original", "society_art_active", "epicfight_art_origin
 REQUIRED.add("fx_color_reference")
 REQUIRED |= COLOSSUS_MENU_PAGES.keys()
 REQUIRED |= set(SANS_EYE_CAPTURES)
+if "sans_osteoforge" in GALLERY:
+    REQUIRED |= set(OSTEOFORGE_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")

@@ -816,6 +816,19 @@ public final class RenderedClientSmoke {
                         .findFirst().orElseThrow(()->new IllegalStateException("Missing targeted Hunter request control"));
                 check(requestButton.active==operations.pickerCanRequest(),
                         "Targeted request control contradicts the live candidate selection");
+                int visible=operations.pickerVisibleRows();
+                check(visible>=0&&visible<=8&&visible<=operations.pickerCandidateCount()
+                        &&(visible>0)==(operations.pickerCandidateCount()>0),"Hunter roster page is invalid");
+                if(visible>0){
+                    int index=operations.pickerFirstIndex()+visible-1;
+                    String prefix="#"+(index+1)+" ";
+                    var row=widgets(mc.screen.children()).stream().filter(widget->widget.active&&widget.visible
+                            &&widget.getMessage().getString().startsWith(prefix)).findFirst()
+                            .orElseThrow(()->new IllegalStateException("Missing visible Hunter roster row"));
+                    clickWidget(row,"Select exact Hunter roster row");
+                    check(operations.pickerSelectedIndex()==index&&!operations.confirmingDispatch()&&!operations.pending(),
+                            "Direct row selection changed the wrong Hunter or submitted a command");
+                }
             });
             screenCapture("society_command_hunter_picker");
             waitFor("picker can return to the same incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
@@ -2867,6 +2880,11 @@ public final class RenderedClientSmoke {
                         capture.put("hunter_picker",operations.showingHunterPicker());
                         capture.put("command_feedback",operations.commandFeedbackState());
                         capture.put("picker_candidates",operations.pickerCandidateCount());
+                        capture.put("picker_visible_rows",operations.pickerVisibleRows());
+                        capture.put("picker_first_index",operations.pickerFirstIndex());
+                        capture.put("picker_selected_index",operations.pickerSelectedIndex());
+                        capture.put("picker_page",operations.pickerPageIndex());
+                        capture.put("picker_pages",operations.pickerPageCount());
                         capture.put("picker_selected",operations.pickerHasSelection());
                         capture.put("picker_request_available",operations.pickerCanRequest());
                         capture.put("withdrawn_hunters",operations.withdrawnCount());

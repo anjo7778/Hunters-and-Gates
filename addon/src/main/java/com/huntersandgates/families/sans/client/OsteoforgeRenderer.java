@@ -59,8 +59,9 @@ public final class OsteoforgeRenderer extends EntityRenderer<OsteoforgeManifesta
         }
         FamilyRenderAudit.drawn(OsteoforgeSkillRules.ID,"sans",morph?"osteoforge_morph":"osteoforge_summon");
     }
-    /** Called in the native held-item pose, after its authored display transform.
-     * The grip remains at the native model origin; no arm pose, collider or hit timing is changed.
+    /** Called in the native held-item pose, after its authored display transform
+     * and the bone skin's model-space calibration. Original hand/tool joints
+     * determine the grip; no arm pose, collider or hit timing is changed.
      */
     static void drawHeld(PoseStack pose,MultiBufferSource buffers,int form,SansAppearance palette){
         pose.pushPose();

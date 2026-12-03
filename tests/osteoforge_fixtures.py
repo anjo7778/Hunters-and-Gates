@@ -25,9 +25,27 @@ def receipt(provider="JINGUBANG"):
         transform = {"scale_enabled": charged, "translation_enabled": charged, "scale": [1, 2 if charged else 1, 1],
                      "translation": [.125, .25, -.5] if charged else [0, 0, 0], "before": before, "after": after,
                      "expected": after.copy(), "original_visual_matches": True, "order": TRANSFORM_ORDER}
+        size = (2.427 if wukong else 1) * (.75 if phase == "morph" else 1)
+        mesh_matrix = after.copy()
+        for column in range(3):
+            for row in range(4):
+                mesh_matrix[column * 4 + row] *= size
+        basis = [size, size * (2 if charged else 1), size]
+        low, high = -.8, .65
+        span = basis[1] * (high - low)
+        mesh = {"matrix": mesh_matrix, "basis": basis, "actor_scale": 1,
+                "authored_y": [low, high], "longitudinal_span": span,
+                "model_view": [0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, .2, -.1, 0, 1],
+                "projection": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+                "viewport": [1280, 720], "axis_pixels": [],
+                "passes": {"observed": 2, "visible": 1, "hidden": 1, "meaningful": int(span >= 2), "selected": 1}}
+        for y in (low, high):
+            # Independent quarter-turn camera plus translation, before the identity projection.
+            mesh["axis_pixels"].extend(((1.2 - mesh_matrix[5] * y - mesh_matrix[13]) * 640,
+                                        (1.1 - mesh_matrix[4] * y - mesh_matrix[12]) * 360))
         draw = {"owner": owner, "source": source, "generation": generation, "context": "THIRD_PERSON_RIGHT_HAND", "frame": 200 + i,
                 "renderer": "authenticated_bone_mesh", "component": "osteoforge_morph" if phase == "morph" else "osteoforge_held_" + form.lower(),
-                "native_animation": CHARGED_ANIMATION if charged else "epicfight:biped/living/idle", "transform": transform}
+                "native_animation": CHARGED_ANIMATION if charged else "epicfight:biped/living/idle", "transform": transform, "mesh": mesh}
         data = {"owner": owner, "source": source, "generation": generation, "form": form, "phase": phase,
                 "native_item": item, "staff_provider": provider, "provider_version": WUKONG_VERSION if provider == "JINGUBANG" else "",
                 "server_native": dict(deepcopy(native), snapshot_tick=50+i, snapshot_valid=True), "client_native": deepcopy(native), "held_draw": draw}

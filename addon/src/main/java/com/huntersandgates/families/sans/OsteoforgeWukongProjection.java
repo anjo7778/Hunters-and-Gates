@@ -68,7 +68,11 @@ public final class OsteoforgeWukongProjection {
                 case SMASH -> {focus.off("protect_next_fall");focus.zero("repeating_derive_timer","can_first_timer","can_second_timer");}
                 case PILLAR -> {focus.off("protect_next_fall","pillar_feng_yu_zhuan","pillar_jianghaifan");focus.zero("repeating_derive_timer","can_first_timer","can_second_timer","pillar_fashu_timer");}
                 case THRUST -> {focus.off("is_repeating_derive","thrust_meters_back","thrust_protect_next_fall","thrust_second_back","thrust_juesick_back");focus.zero("charged4_timer","thrust_derive_timer","thrust_derive_timer_two","thrust_fashu_timer");}
-                case GREATSAGE -> {focus.off("protect_next_fall","greatsage_pillar");focus.zero("greatsage_one_timer","greatsage_two_timer","greatsage_three_timer","greatsage_four_timer","greatsage_charged4_timer","greatsage_red_timer");}
+                // The pinned Great Sage release leaves protect_next_fall true,
+                // but this innate has no reader or fall-protection callback for
+                // that key. Preserve its original bookkeeping byte; the other
+                // three stances' live protection flags must still be off.
+                case GREATSAGE -> {focus.off("greatsage_pillar");focus.zero("greatsage_one_timer","greatsage_two_timer","greatsage_three_timer","greatsage_four_timer","greatsage_charged4_timer","greatsage_red_timer");}
             }
             if(dodge.i("count")>2||dodge.i("direction")>3||dodge.i("reset_timer")>100)throw invalid();
             if(focus.i("stars_consumed")>4||focus.i("last_stack")>4)throw invalid();

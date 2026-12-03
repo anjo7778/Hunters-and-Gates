@@ -5195,6 +5195,7 @@ public final class RenderedClientSmoke {
                     "local_eye_visibility_allowed",com.huntersandgates.client.appearance.SansPlayerEyeLayer.canRender(mc.player)));
             evidence.put("eye_acceptance_diagnostic",com.huntersandgates.families.sans.clienttest.SansEyeClientProbe.diagnostic());
             evidence.put("sans_remote_cue_diagnostic",com.huntersandgates.families.sans.clienttest.SansRemoteCueClientProbe.diagnostic());
+            evidence.put("sans_osteoforge_cycle_diagnostic",com.huntersandgates.families.sans.clienttest.OsteoforgeCycleClientProbe.diagnostic());
             evidence.put("field_render_diagnostic",Map.of("source",captureSource==null?"":captureSource,
                     "cells",frameFieldCells,"active",frameFieldActive,"height",frameFieldHeight));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());

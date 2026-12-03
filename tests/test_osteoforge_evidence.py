@@ -93,6 +93,46 @@ class OsteoforgeEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_osteoforge(bad)
 
+    def test_actual_final_mesh_span_and_frame_pass_counts_are_required(self):
+        for field, value in (("basis", [1, 1, 1]), ("longitudinal_span", 400), ("actor_scale", float("nan")),
+                             ("authored_y", [-.8, 80]), ("axis_pixels", [0, 0, 0, 0]), ("viewport", [True, 720])):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"held_staff_2"]["family_phase"]["held_draw"]["mesh"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+        for field, value in (("observed", 1), ("selected", 3), ("selected", 0), ("meaningful", 0), ("hidden", True)):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"held_staff_2"]["family_phase"]["held_draw"]["mesh"]["passes"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+
+    def test_hidden_secondary_pass_cannot_replace_the_actual_visible_staff(self):
+        verify_osteoforge(self.result)  # Earlier visible pass retained when a later hidden pass exists.
+        for phase in ("held_staff_2", "staff_charged", "staff_after_charge"):
+            bad = deepcopy(self.result)
+            mesh = bad["screenshots"][PREFIX+phase]["family_phase"]["held_draw"]["mesh"]
+            for column in range(3):
+                for row in range(4):
+                    mesh["matrix"][column * 4 + row] *= .001
+            mesh["basis"] = [value * .001 for value in mesh["basis"]]
+            mesh["longitudinal_span"] *= .001
+            mesh["passes"]["selected"] = 2
+            with self.subTest(phase=phase), self.assertRaisesRegex(ValueError, "undersized mesh"):
+                verify_osteoforge(bad)
+
+    def test_actual_global_camera_transform_is_required_for_projected_axis(self):
+        bad = deepcopy(self.result)
+        mesh = bad["screenshots"][PREFIX+"held_staff_2"]["family_phase"]["held_draw"]["mesh"]
+        mesh["model_view"] = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+        with self.assertRaisesRegex(ValueError, "camera matrices"):
+            verify_osteoforge(bad)
+
+    def test_neutral_capture_cannot_retain_the_original_charged_animation(self):
+        bad = deepcopy(self.result)
+        bad["screenshots"][PREFIX+"staff_after_charge"]["family_phase"]["held_draw"]["native_animation"] = "wukong:biped/greatsage/xuli4"
+        with self.assertRaisesRegex(ValueError, "expired native charged geometry"):
+            verify_osteoforge(bad)
+
     def test_renderer_audit_includes_separate_eclipse_handle(self):
         for component in ("sans:osteoforge_morph", "sans:osteoforge_eclipse_handle"):
             bad = deepcopy(self.result)

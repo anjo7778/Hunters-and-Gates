@@ -7,10 +7,13 @@ import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerProfiles;
 import java.util.Arrays;
 import java.util.Map;
+import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -20,17 +23,22 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
+import yesman.epicfight.network.EpicFightServerBoundPayloadHandler;
+import yesman.epicfight.network.client.CPHandleSkillData;
 import yesman.epicfight.registry.entries.EpicFightSkills;
+import yesman.epicfight.skill.SkillDataKey;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.gamerule.EpicFightGameRules;
 
-/** Paid item custody against actual optional native containers. Seeded Focus is
- * a restoration fixture; the combat suite independently proves earning charge. */
+/** Paid item custody against actual optional native containers. The stance
+ * matrix seeds restoration state; the charged-release case earns its own Focus
+ * through the original native input and skill lifecycle. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class OsteoforgeWukongCustodyGameTests {
     @GameTest(template="formation_arena",batch="osteoforge_wukong",setupTicks=4,timeoutTicks=420)
@@ -39,16 +47,21 @@ public final class OsteoforgeWukongCustodyGameTests {
     @GameTest(template="formation_arena",batch="osteoforge_wukong",setupTicks=4,timeoutTicks=230)
     public static void changedExternalDodgeRollsBackNativeEquipmentWithoutResourceGain(GameTestHelper h){new Trial(h,true).start();}
 
+    @GameTest(template="formation_arena",batch="osteoforge_wukong",setupTicks=4,timeoutTicks=650)
+    public static void chargedGreatSageReturnsWithOriginalNativeBookkeeping(GameTestHelper h){new Trial(h,false,true).start();}
+
     private static final class Trial implements AutoCloseable {
         final GameTestHelper h;
         final TestHunters fixture;
-        final boolean rollbackProof;
+        final boolean rollbackProof,chargedProof;
         final ItemStack original=new ItemStack(Items.DIAMOND_SWORD);
         OsteoforgeManifestation source;
         double paidMana;
-        boolean closed;
-        Trial(GameTestHelper h,boolean rollbackProof){
-            this.h=h;this.rollbackProof=rollbackProof;fixture=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
+        boolean closed,chargedAnimationSeen;
+        Trial(GameTestHelper h,boolean rollbackProof){this(h,rollbackProof,false);}
+        Trial(GameTestHelper h,boolean rollbackProof,boolean chargedProof){
+            this.h=h;this.rollbackProof=rollbackProof;this.chargedProof=chargedProof;
+            fixture=FormationGameTests.prepare(h,PowerMastery.BEGINNER);
         }
         void start(){
             try{
@@ -59,6 +72,9 @@ public final class OsteoforgeWukongCustodyGameTests {
                 h.setBlock(new BlockPos(8,1,8),Blocks.STONE);p.setNoGravity(false);p.setOnGround(true);
                 original.setDamageValue(37);p.getInventory().setItem(p.getInventory().selected,original.copy());p.doTick();
                 h.onEachTick(()->{if(!closed&&!p.isRemoved())p.doTick();});
+                if(chargedProof)later(630,()->{
+                    if(!closed){close();h.fail("The actual charged-release custody scenario exceeded its finite tick budget");}
+                });
                 fixture.state().Mana=HunterMana.maximum(p);fixture.state().MP=fixture.state().Mana;
                 paidMana=HunterMana.current(p)-OsteoforgeSkillRules.price(HunterMana.maximum(p));
                 HunterAbilityRegistry.cast(p,PowerCatalog.get().abilities().get(OsteoforgeSkillRules.ID).name());
@@ -71,7 +87,10 @@ public final class OsteoforgeWukongCustodyGameTests {
                     h.assertTrue(source.staffProvider()==(present?OsteoforgeSwitchLedger.StaffProvider.JINGUBANG:
                             OsteoforgeSwitchLedger.StaffProvider.WOM),"Admission pins only the reviewed version, with absent-provider fallback");
                     if(!present){cycle(()->{check(OsteoforgeNativeForms.Form.STAFF,2);finish();});return;}
-                    cycle(()->{check(OsteoforgeNativeForms.Form.STAFF,2);exercise(0);});
+                    cycle(()->{
+                        check(OsteoforgeNativeForms.Form.STAFF,2);
+                        if(chargedProof)chargeGreatSage();else exercise(0);
+                    });
                 });
             }catch(RuntimeException|Error failure){close();throw failure;}
         }
@@ -121,6 +140,87 @@ public final class OsteoforgeWukongCustodyGameTests {
                                         &&actual.previousDodge().equals(captured.previousDodge()),
                                 "Dormant staff cannot gain Focus or replace the player's original dodge identity");
                         if(index==3)finish();else exercise(index+1);
+                    });
+                });
+            });
+        }
+        void chargeGreatSage(){
+            var p=fixture.player;
+            select(p,OsteoforgeWukongState.Stance.GREATSAGE);
+            var slot=patch().getSkill(SkillSlots.WEAPON_INNATE);
+            h.assertTrue(slot.getSkill().getRegistryName().toString().equals("wukong:greatsage_heavy_attack")
+                            &&slot.getStack()==0&&slot.getResource()==0&&!flag(slot,"wukong:protect_next_fall"),
+                    "A fresh original Great Sage innate starts with no Focus or release bookkeeping");
+            // Only the physical hold bit enters through Epic Fight's real wire
+            // codec/handler. Never grant Focus, force charge or set protection.
+            heavyInput(h,p,true);
+            h.assertTrue(slot.requestCasting(patch(),new CompoundTag()),
+                    "The original native Great Sage request must admit the held heavy input");
+            later(1,()->awaitEarnedFocus(0));
+        }
+        void awaitEarnedFocus(int elapsed){
+            check(OsteoforgeNativeForms.Form.STAFF,2);
+            var slot=patch().getSkill(SkillSlots.WEAPON_INNATE);
+            if(slot.getStack()<4){
+                h.assertTrue(elapsed<400,"Original native charge must earn four Focus within its configured budget; "
+                        +"stack="+slot.getStack()+", resource="+slot.getResource()
+                        +", pressing="+flag(slot,"wukong:key_pressing")+", charging="+flag(slot,"wukong:is_charging"));
+                later(1,()->awaitEarnedFocus(elapsed+1));return;
+            }
+            h.assertTrue(flag(slot,"wukong:key_pressing")&&flag(slot,"wukong:is_charging"),
+                    "Four Focus must be earned while the original held-input charge remains active");
+            heavyInput(h,fixture.player,false);
+            later(1,()->awaitChargedIdle(0));
+        }
+        void awaitChargedIdle(int elapsed){
+            check(OsteoforgeNativeForms.Form.STAFF,2);
+            var p=fixture.player;var slot=patch().getSkill(SkillSlots.WEAPON_INNATE);
+            var animation=patch().getServerAnimator().animationPlayer.getRealAnimation().registryName();
+            chargedAnimationSeen|=animation!=null&&animation.toString().equals("wukong:biped/greatsage/xuli4");
+            var custom=p.getMainHandItem().getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            var inspection=OsteoforgeWukongSnapshot.capture(p);
+            if(!OsteoforgeNativeSwitchWindow.ready(p)||inspection.state().isEmpty()
+                    ||custom.getInt("wukong_has_effect_timer")!=0||custom.getBoolean("playing_wk_charged")){
+                h.assertTrue(elapsed<150,"Original charged animation must reach its genuine idle handoff: "
+                        +inspection.reason()+", animation="+animation+", item="+custom);
+                later(1,()->awaitChargedIdle(elapsed+1));return;
+            }
+            var released=inspection.state().orElseThrow();
+            h.assertTrue(chargedAnimationSeen&&slot.getStack()==0&&slot.getResource()>0&&slot.getResource()<=1
+                            &&flag(slot,"wukong:protect_next_fall"),
+                    "The actual four-Focus charged attack spends its Focus and leaves the original inert Great Sage byte true");
+            h.assertTrue(OsteoforgeWukongProjection.project(released,released.capturedTick(),rules())
+                            .filter(released::equals).isPresent(),
+                    "The genuine released native state must admit byte-identical custody without clearing its bookkeeping");
+            cycle(()->{
+                check(OsteoforgeNativeForms.Form.ECLIPSE,3);
+                h.assertTrue(patch().getSkill(SkillSlots.DODGE).getSkill()==EpicFightSkills.ROLL.get(),
+                        "Charged staff departure returns the original dodge");
+                var saved=dormantStaff(source);
+                var captured=OsteoforgeWukongState.decode(saved.payload(),p.getUUID()).orElseThrow();
+                h.assertTrue(captured.stance()==OsteoforgeWukongState.Stance.GREATSAGE
+                                &&captured.innate().key("wukong:protect_next_fall").orElseThrow().data()[0]==1,
+                        "The actual handoff stores the unchanged Great Sage release byte");
+                cycle(()->{
+                    check(OsteoforgeNativeForms.Form.SPEAR,4);
+                    cycle(()->{
+                        check(OsteoforgeNativeForms.Form.STAFF,5);
+                        var actual=OsteoforgeWukongSnapshot.capture(p).state().orElseThrow();
+                        var projected=OsteoforgeWukongProjection.project(captured,p.serverLevel().getGameTime(),rules()).orElseThrow();
+                        h.assertTrue(actual.capturedTick()>captured.capturedTick()&&actual.equals(projected)
+                                        &&actual.innate().key("wukong:protect_next_fall").orElseThrow().data()[0]==1
+                                        &&actual.innate().stack()==captured.innate().stack()
+                                        &&actual.innate().resource()<=captured.innate().resource(),
+                                "Returning after real elapsed time restores all original native slots and the inert byte without gaining Focus");
+                        var before=patch().getSkill(SkillSlots.WEAPON_INNATE);
+                        int stack=before.getStack();float resource=before.getResource();
+                        select(p,OsteoforgeWukongState.Stance.SMASH);
+                        var smash=patch().getSkill(SkillSlots.WEAPON_INNATE);
+                        h.assertTrue(smash.getSkill().getRegistryName().toString().equals("wukong:smash_heavy_attack")
+                                        &&!flag(smash,"wukong:protect_next_fall")
+                                        &&smash.getStack()==stack&&Float.compare(smash.getResource(),resource)==0,
+                                "The native stance switch keeps Focus but cannot transfer Great Sage bookkeeping into Smash fall protection");
+                        finish();
                     });
                 });
             });
@@ -199,6 +299,40 @@ public final class OsteoforgeWukongCustodyGameTests {
             var type=Class.forName("com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket");
             type.getMethod("execute",Player.class).invoke(type.getConstructor(int.class).newInstance(index),player);
         }catch(ReflectiveOperationException error){throw new AssertionError(error);}
+    }
+    private static boolean flag(SkillContainer slot,String id){
+        return slot.getDataManager().keySet().stream()
+                .filter(key->key.unwrapKey().orElseThrow().location().toString().equals(id))
+                .anyMatch(key->Boolean.TRUE.equals(slot.getDataManager().getRawDataValue(key)));
+    }
+    @SuppressWarnings("unchecked")
+    private static void heavyInput(GameTestHelper h,ServerPlayer player,boolean pressing){
+        var slot=EpicFightCapabilities.getServerPlayerPatch(player).getSkill(SkillSlots.WEAPON_INNATE);
+        var key=slot.getDataManager().keySet().stream()
+                .filter(value->value.unwrapKey().orElseThrow().location().toString().equals("wukong:key_pressing"))
+                .findFirst().orElseThrow();
+        var context=(IPayloadContext)java.lang.reflect.Proxy.newProxyInstance(
+                OsteoforgeWukongCustodyGameTests.class.getClassLoader(),new Class<?>[]{IPayloadContext.class},
+                (proxy,method,args)->{
+                    if(method.getName().equals("player"))return player;
+                    throw new AssertionError("Unexpected original input fixture method: "+method.getName());
+                });
+        var packet=new CPHandleSkillData(SkillSlots.WEAPON_INNATE,key);
+        var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),player.registryAccess());
+        CPHandleSkillData decoded=null;
+        try{
+            ((SkillDataKey<Boolean>)key.value()).encode(packet.buffer(),pressing);
+            CPHandleSkillData.STREAM_CODEC.encode(wire,packet);
+            decoded=CPHandleSkillData.STREAM_CODEC.decode(wire);
+            h.assertTrue(!wire.isReadable()&&decoded.buffer().readableBytes()==256,
+                    "The original physical input must use the pinned native codec and its actual padded buffer");
+            EpicFightServerBoundPayloadHandler.handleSkillData(decoded,context);
+            h.assertTrue(decoded.buffer().readerIndex()==1&&flag(slot,"wukong:key_pressing")==pressing,
+                    "The actual native input guard and handler must consume the original hold/release");
+        }finally{
+            if(decoded!=null)decoded.buffer().release();
+            wire.release();packet.buffer().release();
+        }
     }
     private static void key(SkillContainer slot,String id,Object value){
         var holder=slot.getDataManager().keySet().stream().filter(key->key.unwrapKey().orElseThrow().location().toString().equals(id))

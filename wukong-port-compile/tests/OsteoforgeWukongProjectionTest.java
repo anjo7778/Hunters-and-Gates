@@ -58,6 +58,25 @@ public final class OsteoforgeWukongProjectionTest {
             check(OsteoforgeWukongProjection.project(replace(original,edit(original.innate(),bool("is_charging",true))),101,RULES).isEmpty());
             check(OsteoforgeWukongProjection.project(replace(original,edit(original.innate(),integer("unknown",0))),101,RULES).isEmpty());
             check(OsteoforgeWukongProjection.project(replace(original,edit(original.innate(),bool(dk,false))),101,RULES).isEmpty());
+            // A real Great Sage charged release consumes its Focus and leaves
+            // this unused native bit true. Its value survives custody exactly;
+            // the corresponding live immunity in other stances remains denied.
+            State released=fixture(stance,0,1,0,0);
+            String protection=stance==Stance.THRUST?"thrust_protect_next_fall":"protect_next_fall";
+            released=replace(released,edit(released.innate(),bool(protection,true)));
+            if(stance==Stance.GREATSAGE){
+                check(at(released,100).equals(released));
+                for(long time:new long[]{101,140,100_000_000_000L}){
+                    var projected=at(released,time);
+                    check(bool(projected.innate(),protection));
+                    check(projected.innate().stack()==0&&projected.innate().resource()==1);
+                }
+                check(OsteoforgeWukongProjection.project(replace(released,
+                        edit(released.innate(),bool("greatsage_pillar",true))),100,RULES).isEmpty());
+            }else{
+                check(OsteoforgeWukongProjection.project(released,100,RULES).isEmpty());
+                check(OsteoforgeWukongProjection.project(released,140,RULES).isEmpty());
+            }
             for(int focus=0;focus<=4;focus++)for(int timer:new int[]{0,1,2,3,300})for(int end:new int[]{1,2,4,11,299,301,700}){
                 State s=fixture(stance,focus,focus==0?40:focus==1?61:focus==2?85:120,timer,100);
                 State once=at(s,100+end);State step=s;

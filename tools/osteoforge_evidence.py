@@ -80,6 +80,51 @@ def _native(data, item, form, provider):
                  "exact original WoM native form/innate/passive mismatch")
 
 
+def _mesh(data, draw, form, phase):
+    mesh = draw.get("mesh", {})
+    _require(type(mesh) is dict and _vector(mesh.get("matrix"), 16)
+             and _vector(mesh.get("basis"), 3) and _vector(mesh.get("model_view"), 16) and _vector(mesh.get("projection"), 16)
+             and _finite(mesh.get("actor_scale")) and mesh["actor_scale"] > 0
+             and _finite(mesh.get("longitudinal_span")) and _vector(mesh.get("authored_y"), 2),
+             "missing observed final mesh pose and physical span")
+    matrix, scale = mesh["matrix"], mesh["actor_scale"]
+    basis = [math.hypot(*(matrix[column * 4 + row] for row in range(3))) for column in range(3)]
+    low, high = -.8, .65
+    span = basis[1] * (high - low)
+    _require(all(_finite(value) and value > 0 for value in basis) and _finite(span)
+             and all(_close(actual, expected) for actual, expected in zip(mesh["basis"], basis))
+             and all(_close(actual, expected) for actual, expected in zip(mesh["authored_y"], (low, high)))
+             and _close(mesh["longitudinal_span"], span),
+             "final mesh basis or span disagrees with its actual matrix")
+    passes = mesh.get("passes", {})
+    _require(type(passes) is dict and set(passes) == {"observed", "visible", "hidden", "meaningful", "selected"}
+             and all(type(value) is int and 0 <= value <= 256 for value in passes.values())
+             and passes["observed"] == passes["visible"] + passes["hidden"]
+             and 1 <= passes["selected"] <= passes["observed"]
+             and passes["meaningful"] <= passes["visible"], "invalid actual frame draw-pass accounting")
+    if data.get("staff_provider") == "JINGUBANG" and form == "STAFF" and phase in {"held", "charged", "after_charge"}:
+        _require(span >= 2 * scale and passes["meaningful"] >= 1,
+                 "staff capture retained a hidden or visibly undersized mesh")
+    viewport, pixels = mesh.get("viewport"), mesh.get("axis_pixels")
+    _require(type(viewport) is list and len(viewport) == 2
+             and all(type(value) is int and 1 <= value <= 16384 for value in viewport)
+             and type(pixels) is list and len(pixels) in {0, 4} and all(_finite(value) for value in pixels),
+             "invalid final mesh framebuffer projection")
+    model_view, projection, expected_pixels = mesh["model_view"], mesh["projection"], []
+    for y in (low, high):
+        point = [matrix[4 + row] * y + matrix[12 + row] for row in range(4)]
+        point = [sum(model_view[column * 4 + row] * point[column] for column in range(4)) for row in range(4)]
+        clip = [sum(projection[column * 4 + row] * point[column] for column in range(4)) for row in range(4)]
+        if clip[3] <= 0:
+            expected_pixels = []
+            break
+        expected_pixels.extend(((clip[0] / clip[3] + 1) * viewport[0] / 2,
+                                (1 - clip[1] / clip[3]) * viewport[1] / 2))
+    _require(len(pixels) == len(expected_pixels)
+             and all(_close(actual, expected) for actual, expected in zip(pixels, expected_pixels)),
+             "projected staff axis does not follow its observed mesh and camera matrices")
+
+
 def _draw(data, form, phase, previous):
     draw = data.get("held_draw", {})
     component = "osteoforge_morph" if phase == "morph" else "osteoforge_held_" + form.lower()
@@ -119,6 +164,7 @@ def _draw(data, form, phase, previous):
                    - before[4] * (before[1] * before[10] - before[9] * before[2])
                    + before[8] * (before[1] * before[6] - before[5] * before[2]))
     _require(abs(determinant) > 1e-12, "degenerate observed native hand pose")
+    _mesh(data, draw, form, phase)
     if phase == "charged":
         _require(draw.get("native_animation") == CHARGED_ANIMATION and transform["scale_enabled"]
                  and transform["translation_enabled"] and scale[1] > 1.2

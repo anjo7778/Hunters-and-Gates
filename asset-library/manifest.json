@@ -745,7 +745,7 @@
         "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
         "Combined project-original Phase 2 appearance and immersion localization; both license notices retained."
       ],
-      "purpose": "Combined original English resources with both appearance and immersion notices retained."
+      "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance and immersion localization; all original notices retained."
     },
     {
       "id": "huntersgates/phone/smartphone.json",

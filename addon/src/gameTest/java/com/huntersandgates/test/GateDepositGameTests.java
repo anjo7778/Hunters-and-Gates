@@ -74,7 +74,29 @@ public final class GateDepositGameTests {
                 &&reloaded.confirmedPlacements(instance).orElseThrow().equals(List.of(second,first))
                 &&!(Boolean)confirm.invoke(reloaded,instance,receipt,actual),
             "Actual compressed save retains exact confirmed cells and denies a later witness");
-        var legacy=tag.copy();legacy.putInt("schema",1);legacy.getList("receipts",Tag.TAG_COMPOUND).getCompound(0).remove("confirmed_cells");
+        helper.assertTrue(reloaded.originalCandidate(instance,first.cell())
+                &&reloaded.originalCandidate(instance,second.cell()),"New receipt retains original candidates");
+        helper.assertTrue(reloaded.retireOriginal(receipt.dimension(),first.cell())
+                &&!reloaded.retireOriginal(receipt.dimension(),first.cell()),"Retire once; no repeated original claim");
+        var retired=GateDepositLedger.load(reloaded.save(new CompoundTag(),registry),registry);
+        helper.assertTrue(retired.healthy()&&!retired.originalCandidate(instance,first.cell())
+                &&retired.originalCandidate(instance,second.cell())
+                &&retired.confirmedPlacements(instance).orElseThrow().equals(List.of(second,first)),
+            "Retirement persists while immutable historical witnesses remain");
+        var version2=tag.copy();version2.putInt("schema",2);
+        version2.getList("receipts",Tag.TAG_COMPOUND).getCompound(0).remove("original_cells");
+        var older=GateDepositLedger.load(version2,registry);
+        helper.assertTrue(older.healthy()&&older.confirmedPlacements(instance).isPresent()
+                &&!older.originalCandidate(instance,first.cell())&&!older.originalCandidate(instance,second.cell()),
+            "Version two retains history but never assumes original ownership");
+        var invalidActive=tag.copy();
+        var active=invalidActive.getList("receipts",Tag.TAG_COMPOUND).getCompound(0).getList("original_cells",Tag.TAG_COMPOUND);
+        active.add(active.getCompound(0).copy());
+        helper.assertTrue(!GateDepositLedger.load(invalidActive,registry).healthy(),
+            "Duplicate original candidate quarantines ledger");
+        var legacy=tag.copy();legacy.putInt("schema",1);
+        var legacyRow=legacy.getList("receipts",Tag.TAG_COMPOUND).getCompound(0);
+        legacyRow.remove("confirmed_cells");legacyRow.remove("original_cells");
         var migrated=GateDepositLedger.load(legacy,registry);
         helper.assertTrue(migrated.healthy()&&migrated.receipt(instance).filter(receipt::equals).isPresent()
                 &&migrated.confirmedPlacements(instance).isEmpty()

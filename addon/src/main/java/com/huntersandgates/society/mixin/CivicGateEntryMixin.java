@@ -60,6 +60,7 @@ public abstract class CivicGateEntryMixin {
     @Inject(method="tickRaidSquad(Lnet/minecraft/server/level/ServerPlayer;J)V",at=@At("RETURN"),require=1)
     private static void hg$observeRaidHostiles(ServerPlayer player,long now,CallbackInfo callback){
         NativeRaidRecon.observeSquad(player,now);
+        com.huntersandgates.society.raid.NativeRaidTraversal.observe(player,now);
     }
 
     @Inject(method="finishRaid(Lnet/minecraft/server/level/ServerPlayer;Lnet/solocraft/guild/GuildSavedData;)V",at=@At("RETURN"),require=1)

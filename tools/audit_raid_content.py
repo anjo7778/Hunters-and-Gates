@@ -25,6 +25,8 @@ REQUIRED = {
         "net.solocraft.guild.GuildGateHelper",
         "net.solocraft.dungeon.ProceduralGateRunSavedData",
         "net.solocraft.dungeon.ProceduralGateRunSavedData$RunView",
+        "net.solocraft.dungeon.ProceduralGateRunSavedData$ExitDecision",
+        "net.solocraft.dungeon.ProceduralGateRunSavedData$ReturnRequest",
         "net.solocraft.dungeon.runtime.DungeonInstanceSavedData",
         "net.solocraft.dungeon.runtime.DungeonInstanceSavedData$Instance",
         "net.solocraft.dungeon.runtime.DungeonInstanceSavedData$Bounds",
@@ -38,7 +40,7 @@ REQUIRED = {
 }
 NAME = re.compile(r"gate|portal|dungeon|instance|session|mobpool|encounter|room|boss|spawn|layout", re.I)
 FOCUS = re.compile(r"definition|registry|manager|service|data|runtime|session|instance|pool|descriptor|compat", re.I)
-EDGE = re.compile(r"gate|portal|dungeon|instance|session|mobpool|encounter|room|boss|spawn|layout|dimension|enemy|monster|participant|observ|raid|reservation|resourcekey|resourcelocation|phase|abilitycontroller|mobstate|isbusy|occupiedvolume|participant|createdgametime|playerstart|returnanchor|exitdecision", re.I)
+EDGE = re.compile(r"gate|portal|dungeon|instance|session|mobpool|encounter|room|boss|spawn|layout|dimension|enemy|monster|participant|observ|raid|reservation|resourcekey|resourcelocation|phase|abilitycontroller|mobstate|isbusy|occupiedvolume|participant|createdgametime|playerstart|returnanchor|exitdecision|returnrequest|returnportal|cartenon|recordentrant", re.I)
 METHOD = re.compile(r"^  \S.*\([^;]*\).*;\s*$")
 REFERENCE = re.compile(r"// (?:Method|InterfaceMethod|Field) (\S+)$")
 MAX_OPTIONAL_CLASSES = 24

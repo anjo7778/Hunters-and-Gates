@@ -358,6 +358,10 @@ public final class NativeSocietyGateRightsGameTests {
                 var proof=session.getCompound(proofKey).copy();
                 helper.assertTrue(session.contains(proofKey,Tag.TAG_COMPOUND)&&!proof.contains("instance"),
                         "Ordinary portal confirmation records the exact session without inventing a generated instance");
+                helper.assertTrue(!session.contains(com.huntersandgates.society.raid.NativeRaidTraversal.KEY)
+                                &&com.huntersandgates.society.raid.NativeRaidTraversal.describe(viewer.player).getFirst()
+                                .contains("No verified generated dungeon return trail"),
+                        "Ordinary portal confirmation cannot invent generated-instance traversal evidence");
                 session.remove(proofKey);
                 helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now)==null,
                         "An old or missing instance proof cannot be silently adopted");

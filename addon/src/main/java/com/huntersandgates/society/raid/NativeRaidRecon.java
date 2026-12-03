@@ -65,6 +65,7 @@ public final class NativeRaidRecon {
         byte[] bytes=new RaidReconLedger(s).save();
         viewer.getPersistentData().put(NativeRaidInstance.KEY,proof);
         viewer.getPersistentData().putByteArray(KEY,bytes);
+        NativeRaidTraversal.opened(viewer,proof,now);
     }
 
     record ScopedReport(RaidReconLedger ledger,NativeRaidInstance.Access access) {}
@@ -89,6 +90,7 @@ public final class NativeRaidRecon {
         if(thread(viewer)&&!viewer.getPersistentData().hasUUID("hs_active_gate")){
             viewer.getPersistentData().remove(KEY);
             viewer.getPersistentData().remove(NativeRaidInstance.KEY);
+            NativeRaidTraversal.finished(viewer);
         }
     }
 

@@ -2404,6 +2404,49 @@ justify it.
   linkage and authoritative autonomous interior progression remain open.
   No main merge, publication or Test Studio activation.
 
+## Sixty-fifth slice: actual observed return waypoints
+
+- At inspection checkpoint 55 and 58–64 native validations remained
+  queued. The previous duplicate-local compile correction is present
+  in the inherited checkpoint-63 source; no new native acceptance is
+  inferred from the successful checkpoint-54 run.
+- The pinned native GateEntryManager.tick control flow calls tickRaidSquad
+  after the existing entry/transition checks and helper maintenance.
+  Capture a bounded chronological, loop-erased trail of the actual
+  player's sampled block positions at fresh verified generated-instance
+  entry and each five ticks at that existing observation boundary.
+  No synthetic interior rooms, hidden layout or generated route.
+  Only adjacent samples with a gap of at most five ticks extend a
+  connected trail. A skipped or distant sample breaks continuity;
+  reconnect only when the participant actually returns to a previously
+  observed exact block. Retain up to 256 distinct points; no interpolation.
+- Persist a strict bounded binary trail in the player's existing session
+  data alongside a copy of the exact native-instance proof. Revalidate
+  the existing session/participant/volume binding before sampling and
+  every report; all reported trail positions must still belong to
+  native occupied volumes. Reject missing, changed, stale or malformed
+  evidence without overwriting it. Native session cleanup removes it.
+  Ordinary or unreviewed portals do not gain this generated trail.
+  /huntergates raidroute exposes up to six previous observed waypoints
+  toward the confirmed entry observation. It never moves a Hunter,
+  promises a traversable current path, or asserts an accessible exit.
+- Actual local Java 21 smoke against the exact RaidTraversalTrail blob
+  `5217266a226a570d6e1b9ec6895b0c36665c3ebe` and prior verified
+  RaidInstanceScope: 3,000 randomized sequences, 300,000 observations,
+  2,451,419 assertions, 58,866 extensions, 35,251 reconnections and
+  132,324 discontinuity refusals. Codec round-trip/canonical bytes,
+  malformed truncation/version, saturation, replay, loop erasure
+  and extreme coordinates checked. Added JUnit and ordinary native
+  confirmation negative regression; native execution not verified.
+- The completed pinned audit documents native ProceduralGateRunSavedData
+  recordReturnAnchor, chooseReturnPortal, chooseCartenon and returnRequests.
+  Their existence does not certify an exit's current availability or
+  linkage to the present native instance. Require ExitDecision and
+  ReturnRequest declarations in the next focused inventory. No call to
+  those mutating APIs is introduced. Fully autonomous NPC exploration,
+  physical rescue, evacuation, verified exit routing and outcome
+  replacement remain unfinished. No merge, release or activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

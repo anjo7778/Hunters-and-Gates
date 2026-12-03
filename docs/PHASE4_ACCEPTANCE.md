@@ -321,3 +321,25 @@ No paid larger runner is selected. Native simulation clocks, routes, payments,
 20 TPS target, step/stall deadlines, whole-fixture and process/job limits are
 unchanged. This resource selection is a candidate to verify, not a claim that
 hosted performance or the coastal timeout is fixed.
+
+
+## Native visibility-loss combat cleanup regression
+
+The fresh local `54429bd` journey crashed at 656 checks during train movement,
+with unchanged source and launch inputs. The retained native exception is a
+`ConcurrentModificationException` in `PersistentEntitySectionManager.updateChunkStatus`
+while a section stops tracking entities. This is a failed full run.
+
+Two focused native regressions reproduce the same exception using a genuinely
+paid Hunter cast and its actual owned combat bodies in the disappearing section.
+The previous production implementation fails both unchanged tests. The corrected
+implementation passes both: tracking loss immediately invalidates that actor's
+combat session and further admission, then retires the existing owned state from
+`ServerTickEvent.Post`, after the native section iterator has returned. Native
+re-tracking cannot restore the retired session; cleanup preserves unrelated bodies
+and an independently established newer session. No native iterator, world clock,
+resource pool or test deadline changes. The ordinary cleanup APIs remain immediate.
+
+The original failed travel world, crash, logs and negative-control reports remain
+separate from this focused passing proof. Complete combined-source native/client
+gates, publication and installed-pack delivery still require fresh acceptance.

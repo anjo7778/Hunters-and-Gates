@@ -482,3 +482,31 @@ approach, sustained pre-contact braking, unchanged HP and progress after clearan
 without traffic-signal assistance. All four source sets/JAR and 512 fresh JVM
 cases pass. Full combined-source native profiles, rendered journeys and release/
 activation remain pending; the previous failed receipts are not relabeled.
+
+
+## Dynamic native shrine reservation follow-up
+
+The complete local `101069c` run passes the earlier signal junction but fails at
+taxi checkpoint 1792 m. The driver correctly refuses an actual obstruction. The
+original saved native shrine ledger identifies a Sealed shrine at (379,72,-56),
+created at native tick 7800; nine of its saved layout cells exactly match the
+blocked road cells in the original region data. The failed report, world and
+launch-input hashes remain preserved. This is a dynamic shrine placement issue,
+not a new traffic-signal failure or permission to drive through blocks.
+
+Native shrine candidate selection now rejects complete layout bounds overlapping
+the existing frozen road, first-party facility or rail reservations. The native
+forced-position entry point checks the same bounds before selecting a dungeon,
+advancing its ID, writing blocks or spawning its core. It performs no chunk
+requests and does not reconstruct roads, remove existing shrines, change native
+layouts/rewards/cadence, or affect worlds with modern construction disabled.
+
+Three actual native cases cover all six shrine kinds at an off-centre road or
+facility overlap, unchanged saved IDs/blocks/core UUIDs on denial, and an actual
+unreserved shrine's original layout, core and cleanup. With the exact original
+mixin registration, precisely the two forced-admission cases fail and the
+unreserved positive passes. Restoring the fixed registration passes all three,
+all four source sets/JAR and 512 fresh JVM cases. Earlier fixture setup, assertion
+reporting and test compilation failures remain separate unsuccessful receipts.
+Fresh whole-source native, rendered full journey and release/delivery acceptance
+are still required.

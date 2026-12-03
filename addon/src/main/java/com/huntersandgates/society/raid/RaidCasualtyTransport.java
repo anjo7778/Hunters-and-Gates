@@ -5,6 +5,8 @@ import java.util.*;
 /** Select close living casualty/carrier pairs for the existing native assault follow branch. */
 public final class RaidCasualtyTransport {
     public static final int MAX_ASSAULT=6;
+    // The audited native assault follow branch only navigates beyond seven blocks.
+    private static final double NATIVE_FOLLOW_DISTANCE_SQUARED=49, MAX_DISTANCE_SQUARED=256;
     public record Member(UUID id,int health,int fatigue,double x,double y,double z,double leaderDistanceSquared,boolean free){
         public Member {
             Objects.requireNonNull(id);
@@ -22,7 +24,7 @@ public final class RaidCasualtyTransport {
         var seen=new HashSet<UUID>();var patients=new ArrayList<Member>();var carriers=new ArrayList<Member>();
         for(var member:assault){
             if(member==null||!seen.add(member.id()))return List.of();
-            if(!member.free()||member.leaderDistanceSquared()<=49||member.leaderDistanceSquared()>256)continue;
+            if(!member.free()||member.leaderDistanceSquared()<=NATIVE_FOLLOW_DISTANCE_SQUARED||member.leaderDistanceSquared()>MAX_DISTANCE_SQUARED)continue;
             if(member.health()<=20)patients.add(member);
             else if(member.health()>=65&&member.fatigue()<=50)carriers.add(member);
         }
@@ -43,6 +45,6 @@ public final class RaidCasualtyTransport {
                                         double carrierLeaderDistanceSquared,boolean nativeQuiet){
         return nativeQuiet&&patientHealth>=1&&patientHealth<=35&&carrierHealth>=50&&carrierHealth<=100
                 &&carrierFatigue>=0&&carrierFatigue<85&&Double.isFinite(carrierLeaderDistanceSquared)
-                &&carrierLeaderDistanceSquared>16&&carrierLeaderDistanceSquared<=256;
+                &&carrierLeaderDistanceSquared>NATIVE_FOLLOW_DISTANCE_SQUARED&&carrierLeaderDistanceSquared<=MAX_DISTANCE_SQUARED;
     }
 }

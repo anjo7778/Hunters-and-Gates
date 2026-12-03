@@ -153,7 +153,7 @@ public final class NativeTransportAirDispatchGameTests {
         });
     }
     private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
-    @GameTest(template="empty",batch="huntersgates_native_air_start",timeoutTicks=100)
+    @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=100)
     @SuppressWarnings("unchecked")
     public static void nativeRiderRegistryWithoutPassengerRecordsCannotOverrideVanillaCollision(GameTestHelper helper)throws Exception {
         var fixture=new Fixture(helper);var observer=TestHunters.unawakened(helper);var player=observer.player;

@@ -167,7 +167,7 @@ public final class NativeTransportNpcMtrGameTests {
         });
     }
 
-    @GameTest(template="empty",batch="huntersgates_native_npc_mtr",timeoutTicks=4000)
+    @GameTest(template="empty",batch="huntersgates_native_player_mtr_mode",timeoutTicks=4000)
     public static void paidNativePassengerModeSurvivesVanillaResetAndNativeDismountRestoresCollision(GameTestHelper helper)throws Exception {
         var fixture=new Fixture(helper);
         helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){

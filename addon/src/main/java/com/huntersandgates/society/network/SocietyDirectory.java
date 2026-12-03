@@ -16,7 +16,7 @@ public final class SocietyDirectory {
         ALL(null,"All"),
         SUMMARY(Page.OVERVIEW,"Overview"), GUILDS(Page.OVERVIEW,"Guilds"), OFFICES(Page.OVERVIEW,"Offices"),
         INDEPENDENT(Page.HUNTERS,"Independent"), MEMBERS(Page.HUNTERS,"Guild members"),
-        INSTITUTIONS(Page.ACADEMY,"Academies"), TRAINING_INFO(Page.ACADEMY,"Training guide"),
+        INSTITUTIONS(Page.ACADEMY,"Academies"), PLAYER_TRAINING(Page.ACADEMY,"Your courses"), TRAINING_INFO(Page.ACADEMY,"Training guide"),
         AUCTIONS(Page.MARKET,"Auctions"), WAREHOUSE(Page.MARKET,"Warehouse"), PAYMENTS(Page.MARKET,"Payments"),
         PROVIDERS(Page.SERVICES,"Specialists"), ORDERS(Page.SERVICES,"Work orders"), CONTRACTS(Page.SERVICES,"Contracts"), INSURANCE(Page.SERVICES,"Insurance"),
         LICENSE(Page.ASSOCIATION,"My license"), DEPARTMENTS(Page.ASSOCIATION,"Departments"), CASES(Page.ASSOCIATION,"Cases"), COUNCILS(Page.ASSOCIATION,"Councils"), EMERGENCIES(Page.ASSOCIATION,"Emergencies"),

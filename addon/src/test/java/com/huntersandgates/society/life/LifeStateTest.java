@@ -138,8 +138,8 @@ class LifeStateTest {
 
     @Test void malformedOrFutureDataIsRejectedInsteadOfSilentlyRerolled() {
         LifeState state = people(1); var json = JsonParser.parseString(state.toJson()).getAsJsonObject();
-        json.addProperty("schema", 2); assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(json.toString()));
-        json.addProperty("schema", 1); json.addProperty("autonomousCareers", "true");
+        json.addProperty("schema", 3); assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(json.toString()));
+        json.addProperty("schema", 2); json.addProperty("autonomousCareers", "true");
         assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(json.toString()));
         var duplicate = JsonParser.parseString(state.toJson()).getAsJsonObject();
         duplicate.getAsJsonArray("people").add(duplicate.getAsJsonArray("people").get(0).deepCopy());
@@ -149,7 +149,7 @@ class LifeStateTest {
     }
 
     @Test void allLogicalCapacityFitsTheCodecBudgetWithoutAllocatingAHugeWorld() {
-        assertEquals(437_043_200L, maximumValidJsonBytes());
+        assertEquals(445_431_808L, maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes() < MAX_JSON_BYTES,
                 "All biographies, full histories, stream checkpoints, academies, lineage and work queues fit together");
         JsonObject person = JsonParser.parseString(people(1).toJson()).getAsJsonObject().getAsJsonArray("people").get(0).getAsJsonObject();

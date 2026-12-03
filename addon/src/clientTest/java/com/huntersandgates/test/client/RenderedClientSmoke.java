@@ -1125,6 +1125,31 @@ public final class RenderedClientSmoke {
         societyApplied("registration");
         serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
         screenCapture("society_association");
+        societyPage(SocietyView.Page.ACADEMY);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.PLAYER_TRAINING);
+        action("scroll to personal academy qualification",()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.PlayerAcademy).findFirst().orElseThrow();
+            scrollSocietyRow(row.id());
+        });
+        waitTicks("render personal academy record control",3);
+        action("open actual personal academy qualification",()->{
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.PlayerAcademy).findFirst().orElseThrow();
+            clickSocietyRowAction(row.id(),"Open courses");
+            check(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy
+                    &&academy.ready()&&!academy.enrolled()&&academy.certificateCount()==0&&academy.progress()==0
+                    &&academy.required()==1&&!academy.canExam(),"A fresh personal academy record must not invent exam credit");
+        });
+        screenCapture("society_player_course");
+        action("open personal certificate history",()->clickWidget("Certificates"));
+        action("verify no unearned certificates",()->check(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy
+                &&academy.showingCertificates()&&academy.certificateCount()==0,"Personal academy history invented an award"));
+        screenCapture("society_player_certificates");
+        action("return from personal academy without submitting",()->clickWidget("Back"));
+        serverAction("personal course reader leaves enrollment and certificates unchanged",p->{
+            var record=com.huntersandgates.society.SocietyServices.state(p.server).life().playerAcademy(p.getUUID());
+            check(record.revision()==0&&record.enrollment()==null&&record.certificates().isEmpty(),
+                    "Read-only player academy navigation mutated saved progression");
+        });
         serverAction("prepare disposable tournament UI arena pad", NativeTournamentClientProbe::prepare);
         serverAwait("prior native combat effects expire before tournament entry", NativeTournamentClientProbe::priorCombatEffectsExpired);
         societyPage(SocietyView.Page.TOURNAMENTS);
@@ -1564,6 +1589,9 @@ public final class RenderedClientSmoke {
         else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection)
             check(inspection.displays(id)&&inspection.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
                     "Inspection changed the selected snapshot or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy)
+            check(academy.displays(id)&&academy.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
+                    "Personal academy changed the exact selected snapshot");
         else if(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen service)
             check(service.displays(id)&&service.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
                     "Service details changed the selected snapshot or submitted an action");
@@ -2820,6 +2848,7 @@ public final class RenderedClientSmoke {
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
@@ -3023,6 +3052,12 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_society_review");
                         capture.put("action",review.getTitle().getString());
                         capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.PlayerAcademyScreen academy){
+                        capture.put("screen","huntersgates_player_academy");capture.put("ready",academy.ready());
+                        capture.put("certificates",academy.showingCertificates());capture.put("certificate_count",academy.certificateCount());
+                        capture.put("enrolled",academy.enrolled());capture.put("progress",academy.progress());
+                        capture.put("required",academy.required());capture.put("can_exam",academy.canExam());
+                        capture.put("snapshot_day",academy.snapshotDay());
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.ServiceRecordScreen service){
                         capture.put("screen","huntersgates_service_record");capture.put("record_id",service.recordId());
                         capture.put("record_kind",service.recordKind());capture.put("snapshot_day",service.snapshotDay());

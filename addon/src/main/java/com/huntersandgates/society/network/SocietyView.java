@@ -15,7 +15,7 @@ public final class SocietyView {
     }
     public record Action(String verb, String label, String valueHint) {}
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
-    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView, ServiceContract {}
+    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView, ServiceContract, PlayerAcademy {}
     public record Plain() implements Card {}
     public record ItemPreview(String itemId,int count,int damage,int maxDamage,ItemMetadata metadata) implements Card {
         public ItemPreview(String itemId,int count,int damage,int maxDamage){
@@ -143,18 +143,51 @@ public final class SocietyView {
         public int slots(int round){return round<0||round>=rounds()?0:Integer.highestOneBit(entrants.size()-1)>>round;}
         public BracketBout bout(int round,int slot){return bouts.stream().filter(b->b.round()==round&&b.slot()==slot).findFirst().orElse(null);}
     }
-    public record GuildMember(String name,String rank,String grade) {
-        public GuildMember {boundedText(name,80);boundedText(rank,16);boundedText(grade,32);}
+    public record GuildMember(String name,String rank,String grade,String managementTarget) {
+        public GuildMember(String name,String rank,String grade){this(name,rank,grade,"");}
+        public GuildMember {
+            boundedText(name,80);boundedText(rank,16);boundedText(grade,32);boundedText(managementTarget,36);
+            if(!managementTarget.isEmpty()&&(!managementTarget.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                    ||!java.util.Set.of("MEMBER","OFFICER","VICE_MASTER").contains(grade)))
+                throw new IllegalArgumentException("Invalid guild management identity");
+        }
+    }
+    public record GuildRegion(int country,String name,String relation,boolean travel,boolean emergency,boolean office,boolean mayOpen){
+        public GuildRegion{
+            boundedText(name,128);boundedText(relation,32);
+            if(country<0||country>=32||name.isBlank()||relation.isBlank()||mayOpen&&(!travel||office))
+                throw new IllegalArgumentException("Invalid guild regional status");
+        }
+    }
+    /** Owner-only native aggregates, not a financial entitlement or new logistics simulation. */
+    public record GuildAdministration(int home,String homeName,int roster,int target,int teams,int available,int recovering,int committed,
+                                      long dailySalary,long officeUpkeep,List<GuildRegion> regions){
+        public GuildAdministration {
+            boundedText(homeName,128);regions=List.copyOf(regions);
+            if(home< -1||home>=32||roster<0||roster>50||target< -1||target>50||teams<0||teams>10000
+                    ||available<0||recovering<0||committed<0||(long)available+recovering+committed>roster
+                    ||dailySalary<0||officeUpkeep<0||officeUpkeep>75||regions.size()>31
+                    ||home<0&&(!homeName.isEmpty()||!regions.isEmpty())||home>=0&&homeName.isBlank()
+                    ||regions.stream().anyMatch(r->r.country()==home)
+                    ||regions.stream().map(GuildRegion::country).distinct().count()!=regions.size())
+                throw new IllegalArgumentException("Invalid owner guild administration view");
+        }
     }
     public record GuildOffice(int country,String name,boolean funded,String lastRecruitment,boolean mayClose) {
         public GuildOffice {boundedText(name,128);boundedText(lastRecruitment,256);if(country<0||country>31)throw new IllegalArgumentException("Invalid office country");}
     }
     /** Treasury and management grades are exclusively projected to the actual native guild owner. */
-    public record GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices) implements Card {
+    public record GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices,
+                             GuildAdministration administration) implements Card {
+        public GuildPanel(String leader,String politics,boolean owner,long treasury,List<GuildMember> members,List<GuildOffice> offices){
+            this(leader,politics,owner,treasury,members,offices,null);
+        }
         public GuildPanel {
             boundedText(leader,160);boundedText(politics,256);members=List.copyOf(members);offices=List.copyOf(offices);
             if(members.size()>50||offices.size()>3||(owner?treasury<0:treasury!=-1)
-                    ||!owner&&(members.stream().anyMatch(m->!m.grade().isEmpty())||offices.stream().anyMatch(GuildOffice::mayClose))
+                    ||!owner&&(administration!=null||members.stream().anyMatch(m->!m.grade().isEmpty()||!m.managementTarget().isEmpty())||offices.stream().anyMatch(GuildOffice::mayClose))
+                    ||members.stream().filter(m->!m.managementTarget().isEmpty()).map(GuildMember::managementTarget).distinct().count()
+                        !=members.stream().filter(m->!m.managementTarget().isEmpty()).count()
                     ||offices.stream().map(GuildOffice::country).distinct().count()!=offices.size())throw new IllegalArgumentException("Invalid guild view");
         }
     }
@@ -182,6 +215,28 @@ public final class SocietyView {
                 throw new IllegalArgumentException("Instructor is not an authorized selection");
             return country+"/"+instructor.assignmentTarget();
         }
+    }
+    public record AcademicCertificate(int country,long awarded){
+        public AcademicCertificate{if(country<0||country>=64||awarded<0)throw new IllegalArgumentException("Invalid academic certificate");}
+    }
+    /** Personal course snapshot: no native rank grant, private instructor state or clear receipt identities. */
+    public record PlayerAcademy(int country,boolean enrolled,int progress,long started,List<AcademicCertificate> certificates) implements Card {
+        public PlayerAcademy{
+            certificates=List.copyOf(certificates);
+            int count=certificates.size();
+            if(country< -1||country>=64||count>3||progress<0||progress>(count==0?1:count==1?3:count==2?5:0)
+                    ||enrolled&&(country<0||count==3||started<0)
+                    ||!enrolled&&(progress!=0||started!=-1))throw new IllegalArgumentException("Invalid player academy view");
+            long previous=0;
+            for(var certificate:certificates){
+                if(certificate.awarded()<previous)throw new IllegalArgumentException("Invalid certificate chronology");
+                previous=certificate.awarded();
+            }
+            if(enrolled&&started<previous)throw new IllegalArgumentException("Invalid enrollment chronology");
+        }
+        public int required(){return switch(certificates.size()){case 0->1;case 1->3;case 2->5;default->0;};}
+        public String nextCourse(){return switch(certificates.size()){case 0->"Field fundamentals";case 1->"Advanced field practice";case 2->"Elite field qualification";default->"All qualifications earned";};}
+        public boolean ready(){return enrolled&&progress==required();}
     }
     public enum ArticleKind { REPORT, MEMORIAL }
     /** Original published wording, not a generated report or a current disclosure grant. */

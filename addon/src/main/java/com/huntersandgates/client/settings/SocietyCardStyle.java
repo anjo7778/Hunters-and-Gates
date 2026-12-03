@@ -17,7 +17,7 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
                     article.verified()?"VERIFIED REPORT":"UNVERIFIED REPORT",6,article.verified()?CivicStyle.ACCENT:CivicStyle.MUTED,title,true);
         return switch(page){
             case HUNTERS -> hunter(title);
-            case ACADEMY -> style("ACADEMY / TRAINING",2,CivicStyle.ACCENT,title,false);
+            case ACADEMY -> style(row.card() instanceof com.huntersandgates.society.network.SocietyView.PlayerAcademy?"PERSONAL QUALIFICATIONS":"ACADEMY / TRAINING",2,CivicStyle.ACCENT,title,false);
             case MARKET -> row.id().equals("proceeds")
                     ? style("MARKET PAYMENTS",3,CivicStyle.WARNING,title,true)
                     : row.actions().stream().anyMatch(a->a.verb().equals("lot_claim"))

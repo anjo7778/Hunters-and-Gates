@@ -163,8 +163,12 @@ public final class SocietyWireGameTests {
                         List.of(new BracketBout(0,0,"Anonymous Hunter","Anonymous Hunter",2,BoutResult.KNOCKOUT,true)),"Anonymous Hunter"),
                 new GuildPanel("Leader","Recorded politics",false,-1,List.of(new GuildMember("Member","C","")),
                         List.of(new GuildOffice(1,"Region",true,"Recruiting",false))),
-                new GuildPanel("Owner","Owner leadership",true,1000000,List.of(new GuildMember("Officer","B","VICE_MASTER")),
-                        List.of(new GuildOffice(1,"Region",true,"Recruiting",true))),
+                new GuildPanel("Owner","Owner leadership",true,1000000,List.of(new GuildMember("Officer","B","VICE_MASTER","00000000-0000-0000-0000-000000000001")),
+                        List.of(new GuildOffice(1,"Region",true,"Recruiting",true)),
+                        new GuildAdministration(0,"Home",1,8,1,1,0,0,25,25,
+                                List.of(new GuildRegion(1,"Region","ALLIED",true,true,true,false)))),
+                new PlayerAcademy(0,true,3,8,List.of(new AcademicCertificate(0,7))),
+                new PlayerAcademy(-1,false,0,-1,List.of()),
                 new AcademyPanel(0,"Region",2,7,false,List.of(new AcademyInstructor("Teacher","FRONTLINE",""))),
                 new AcademyPanel(1,"Region",2,7,true,List.of(new AcademyInstructor("Teacher","MEDIC","00000000-0000-0000-0000-000000000001"))),
                 new NewsArticle(ArticleKind.REPORT,"RESCUE","Region",2,true,false,"As published."),
@@ -176,12 +180,16 @@ public final class SocietyWireGameTests {
                         com.huntersandgates.society.network.IncidentOperationsView.Dispatch.DISPATCHED,false,1));
         var rows=new ArrayList<Row>();
         for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
-        var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));
-        var b=buffer(helper);
-        try {
-            SocietyNetwork.Reply.CODEC.encode(b,reply);
-            helper.assertTrue(reply.equals(SocietyNetwork.Reply.CODEC.decode(b))&&b.readableBytes()==0,"All presentation variants round-trip without actual item NBT");
-        } finally {b.release();}
+        for(int offset=0;offset<rows.size();offset+=com.huntersandgates.society.network.SocietyView.PAGE_SIZE){
+            var chunk=rows.subList(offset,Math.min(rows.size(),offset+com.huntersandgates.society.network.SocietyView.PAGE_SIZE));
+            var reply=new SocietyNetwork.Reply(8+offset,new Snapshot(Page.SERVICES,offset,rows.size(),0,0,true,false,"loaded","",chunk));
+            var b=buffer(helper);
+            try {
+                SocietyNetwork.Reply.CODEC.encode(b,reply);
+                helper.assertTrue(reply.equals(SocietyNetwork.Reply.CODEC.decode(b))&&b.readableBytes()==0,
+                        "All presentation variants round-trip in bounded pages without actual item NBT");
+            } finally {b.release();}
+        }
         var malformed=buffer(helper);
         try {
             malformed.writeVarLong(1);malformed.writeByte(Page.MARKET.ordinal());

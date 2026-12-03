@@ -270,6 +270,72 @@ public final class NativeSocietyCivicGameTests {
         }helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void personalAcademyCoursesRequireActualNewNativeClearsAndRetainCertificates(GameTestHelper helper) throws Exception{
+        try(Fixture f=new Fixture(helper);var student=TestHunters.awakened(helper);var stranger=TestHunters.unawakened(helper)){
+            student.state().HunterRank=student.state().prevRank=student.state().rankingnum=1;
+            student.state().ranking=net.solocraft.util.HunterEvaluationRules.rankName(1);
+            var city=f.countries.country(0).cities().getFirst();
+            student.player.setPos(city.x()+.5,80,city.z()+.5);
+            f.enrollPlayer(student);CivicService.registerPlayer(student.player);
+            var teacher=f.hunter("Available academy examiner",100,false);
+            teacher.level=90;teacher.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+            teacher.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+            helper.assertTrue(LifeService.changeCareer(f.server,teacher.hunterId,LifeState.Career.INSTRUCTOR),"Native examiner becomes a real instructor");
+            var services=SocietyServices.state(f.server);services.life().registerInstructor(teacher.hunterId);
+            var svc=com.huntersandgates.society.life.PlayerAcademyService.view(student.player,services);
+            helper.assertTrue(svc.canEnroll()&&!svc.card().enrolled()&&svc.card().certificates().isEmpty(),
+                    "Actual awake registered local player receives a genuine first practical course");
+            // Earlier achievements cannot be reused in the course.
+            RankerCareerManager.recordGateClear(student.player,UUID.randomUUID(),1,false,true);
+            for(var course:com.huntersandgates.society.life.PlayerAcademyProgress.Course.values()){
+                var snapshot=com.huntersandgates.society.SocietyPortal.handle(student.player,
+                        new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                                com.huntersandgates.society.network.SocietyView.Page.ACADEMY,0,"browse","player_training",""));
+                var record=snapshot.rows().getFirst();
+                helper.assertTrue(record.card() instanceof com.huntersandgates.society.network.SocietyView.PlayerAcademy card
+                        &&card.required()==course.clears()&&record.actions().stream().anyMatch(a->a.verb().equals("academy_enroll")),
+                        "Academy directory offers only the next actual course");
+                var enroll=new com.huntersandgates.society.network.SocietyNetwork.Request(2,snapshot.revision(),snapshot.page(),0,"academy_enroll",record.id(),"");
+                helper.assertTrue(com.huntersandgates.society.SocietyPortal.handle(student.player,enroll).status().equals("applied")
+                        &&!com.huntersandgates.society.SocietyPortal.handle(student.player,enroll).status().equals("applied"),
+                        "One authenticated enrollment succeeds; replaying its old identity cannot restart a course");
+                var started=com.huntersandgates.society.life.PlayerAcademyService.view(student.player,services);
+                helper.assertTrue(started.card().enrolled()&&started.card().progress()==0&&!started.canExam()
+                        &&!com.huntersandgates.society.life.PlayerAcademyService.act(stranger.player,services,"academy_exam",started.target(),"").ok(),
+                        "Historical clears and a different player cannot satisfy this personal exam");
+                var premature=new com.huntersandgates.society.network.SocietyNetwork.Request(3,snapshot.revision(),snapshot.page(),0,"academy_exam",started.target(),"");
+                helper.assertTrue(!com.huntersandgates.society.SocietyPortal.handle(student.player,premature).status().equals("applied"),
+                        "Client cannot declare an examination passed");
+                long clearBefore=f.state.registration(student.player.getUUID()).raids();
+                for(int i=0;i<course.clears();i++)RankerCareerManager.recordGateClear(student.player,UUID.randomUUID(),1,false,true);
+                helper.assertTrue(f.state.registration(student.player.getUUID()).raids()==clearBefore+course.clears(),
+                        "Only actual native clear recorder supplies the newly earned civic evidence");
+                var ready=com.huntersandgates.society.life.PlayerAcademyService.view(student.player,services);
+                helper.assertTrue(ready.canExam()&&ready.card().ready(),"Real new clear counters unlock the practical examination");
+                long gold=PlayerGuildFunds.balance(student.player);
+                var nativeRank=net.solocraft.api.HunterProgress.rank(student.player);
+                long actualClears=f.data.getPlayerProfile(student.player.getUUID()).soloGateClears;
+                var current=com.huntersandgates.society.SocietyPortal.handle(student.player,
+                        new com.huntersandgates.society.network.SocietyNetwork.Request(4,0,snapshot.page(),0,"browse","player_training",""));
+                var exam=new com.huntersandgates.society.network.SocietyNetwork.Request(5,current.revision(),current.page(),0,"academy_exam",ready.target(),"");
+                helper.assertTrue(com.huntersandgates.society.SocietyPortal.handle(student.player,exam).status().equals("applied")
+                        &&!com.huntersandgates.society.SocietyPortal.handle(student.player,exam).status().equals("applied")
+                        &&PlayerGuildFunds.balance(student.player)==gold
+                        &&java.util.Objects.equals(nativeRank,net.solocraft.api.HunterProgress.rank(student.player))
+                        &&f.data.getPlayerProfile(student.player.getUUID()).soloGateClears==actualClears,
+                        "Exactly one earned certificate and no extra native rank, clear or wallet mutation");
+            }
+            var earned=services.life().playerAcademy(student.player.getUUID());
+            var restored=load(f.data.save(new CompoundTag(),f.server.overworld().registryAccess()),f.server.overworld().registryAccess());
+            var restoredServices=((SocietyServicesCarrier)(Object)restored).hg$getServices();
+            helper.assertTrue(earned.certificates().size()==3&&earned.enrollment()==null&&restoredServices!=null
+                    &&restoredServices.life().playerAcademy(student.player.getUUID()).equals(earned)
+                    &&services.life().playerAcademy(stranger.player.getUUID()).certificates().isEmpty(),
+                    "Actual native save/load retains only the student's three earned certificates");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void articleArchivePreservesActualPublicationAndAnonymousName(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var viewer=TestHunters.unawakened(helper)){
             var hunter=f.hunter("Unpublished private subject",100,false);

@@ -1098,3 +1098,79 @@ with OpenJDK 21; the standalone selection and typed-contract harness passed
 foreign/duplicate/stale records, actual offered actions, all contract kinds
 and states, and negative/null terms. This is real local model compilation
 against a prior addon, not full native source compilation or GUI execution.
+
+
+## Personal academy practical qualification and certificates
+
+Player academy courses are now an actual authenticated workflow rather than a
+placeholder. The three sequential qualifications use 1, 3 and 5 *new*
+Association-recorded, disclosed native gate clears respectively. A living,
+awakened, actively licensed player must be in their registered Overworld
+region with a currently available published instructor to enroll or take an
+exam. Concealed/unrecorded clears do not count. The server captures the actual
+counter at enrollment; no retrospective credit, client-submitted count, rank,
+XP, power, gold or tuition is invented. Examination certifies the practical
+record, not a simulated fighting technique or a new native power unlock.
+Withdrawal preserves earned certificates and a future course begins at a
+fresh baseline. Explicit optimistic per-player course identity rejects stale
+requests and duplicate enrollment or examination. This is a no-tuition
+practical course design; instructor-led ability training remains distinct.
+
+Player qualifications live inside the existing native LifeState save (schema
+2 with strict schema-1 migration). Each personal record has a bounded serial,
+up to three sequential certificates and at most one enrollment. A full
+registry preserves existing records; malformed/future records are rejected
+by the existing outer quarantine. Academy region references, counter/day
+chronology, duplicate IDs and capacity are validated. The bounded wire
+protocol advances to 12. A dedicated Your courses section provides a native
+progress dashboard, exact action confirmation and personal certificate
+history, alongside the existing NPC mentorship workflow. No new service
+ledger, native rank or economy rules are introduced.
+
+The exact PlayerAcademyProgress Git blob b8b47379c57094c0b41852837d159f350f3e9ed2
+was compiled independently with OpenJDK 21. A standalone harness passed
+4,072,326 assertions over all 64 region identifiers, 101 baseline counts,
+five starting days, all three courses, premature/foreign/rollback/replayed
+exams, withdrawal, exact fresh baselines and long-counter boundaries. This
+is not full native compilation or codec execution. JUnit and actual native
+GameTest source exercise the pinned RankerCareerManager clear recorder,
+all three actual portal examinations, replay denial, native wallet/rank/clear
+conservation and native SavedData save/load. Rendered source requires the
+actual fresh personal course and certificate pages without manufacturing
+an award. Positive exam rendering is not claimed by this empty-state client
+proof; exact hosted native, rendered and integrated verification is required.
+The original service checkpoint and its pending CI are not changed.
+
+
+## Owner guild administration and native grade review
+
+The new guild Administration panel exposes four dedicated tabs: Finances
+(native treasury, roster salaries and funded office upkeep), Personnel
+(disclosed members and eligible native administrative grades), Logistics
+(actual roster target, teams and available/recovering/committed members),
+and Diplomacy (home, native regional relations, travel and emergency
+cooperation, exact regional office selection). It retains access to the
+original native management screen. Administrative totals, eligible member
+identifiers and grade controls are owner-only; public profiles remain
+disclosed-only. Office confirmation routes through the existing native
+office service and its existing cost, ownership, capacity and travel rules.
+An eligible available ordinary member can be assigned MEMBER, OFFICER or
+VICE_MASTER using exact owner/member/expected-grade validation; this is
+administrative appointment, not a combat rank, ownership, contract,
+salary, procurement or money transfer. Stale, foreign, concealed,
+protected and unavailable targets are denied. No second treasury, guild
+roster, diplomacy ledger or logistics simulation is created.
+
+The wire protocol advances to 13. Native GameTest and bounded wire test
+source now cover owner finances, roster and office aggregates, privacy,
+grade assignment and stale expected grade denial, preserved rank, salary,
+treasury and ownership, and full projection serialization. The academy
+model checks above are the executed local tests; new guild native tests
+and client screenshots still require hosted execution. This checkpoint
+does not replace the native combat HUD or skill renderer. Their pinned
+dependency source/binary is not locally available for safe hook inspection;
+no speculative mixins or independent power system are installed.
+
+The preceding checkpoints remain unchanged. This source checkpoint is
+not a completed release, a passed combined gameplay build, or an activated
+Test Studio installation.

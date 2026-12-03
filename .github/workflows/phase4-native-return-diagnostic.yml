@@ -31,7 +31,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Confirm unchanged production and record diagnostic source
+      - name: Confirm bounded native handoff patch and record diagnostic source
         shell: bash
         run: |
           python - <<'PY'
@@ -39,9 +39,9 @@ jobs:
           import subprocess,json,os
           base='407ecd30f39627e47b728de0aa95a514f75cf48e'
           changed=subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()
-          assert set(changed)=={'.github/workflows/phase4-native-return-diagnostic.yml', 'addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java', 'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json', 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java', 'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java', 'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java'}
+          assert set(changed)=={'.github/workflows/phase4-native-return-diagnostic.yml', 'addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java', 'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json', 'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java', 'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java', 'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java', 'addon/src/main/java/com/huntersandgates/society/mixin/NativeGateCompletionHandoffMixin.java', 'addon/src/main/resources/huntersgates.society.mixins.json'}
           out=Path('test-results/native-return');out.mkdir(parents=True)
-          (out/'provenance.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'production_parent':base,'changed_paths':changed,'scope':'DIAGNOSTIC ONLY; original standalone native suite and assertions, read-only gate entry/blocked-escape/return observations. Not full Phase4 acceptance.'},indent=2)+'\n')
+          (out/'provenance.json').write_text(json.dumps({'source':os.environ['GITHUB_SHA'],'production_parent':base,'changed_paths':changed,'scope':'DIAGNOSTIC ONLY; original standalone native suite plus required real cleanup-race reproduction and native durable-clear assertions; stateless native player-session handoff patch. Not full Phase4 acceptance.'},indent=2)+'\n')
           PY
       - name: Prepare the same pinned standalone native runtime
         run: python tools/fetch_addon_dependencies.py --full-pack

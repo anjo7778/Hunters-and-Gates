@@ -1,0 +1,53 @@
+name: Phase 3.16 checkpoint server validation
+
+on:
+  push:
+    branches: ['verify/phase316-server-59-20261202']
+
+permissions:
+  contents: read
+
+jobs:
+  server-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate pack definition
+        run: python -m unittest discover -s tests -v
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify asset permissions, source hashes and required notices
+        run: python tools/verify_asset_library.py
+      - name: Build addon and run unit tests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true build
+      - name: Test native System integration in a disposable game world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+      - name: Verify player powers with optional Hunter Society absent
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer
+      - name: Inventory pinned raid and dungeon content linkage
+        if: always()
+        run: python tools/audit_raid_content.py --output test-results/powers/raid-content-audit.txt
+      - name: Collect scrubbed test evidence
+        if: always()
+        run: python tools/collect_addon_results.py
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase316-checkpoint59-server-${{ github.sha }}
+          path: test-results/powers/
+          if-no-files-found: error
+          retention-days: 7

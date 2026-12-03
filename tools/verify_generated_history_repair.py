@@ -33,6 +33,9 @@ CHECKS = (
     "verify actual completed workshop",
     "wait for native public property and repair provider registration",
     "identify untouched original workshop wall and place observer",
+    "freeze natural next society repair boundary",
+    *(f"observe natural repair day checkpoint {offset}" for offset in range(1200,23400,1200)),
+    "observe natural repair day checkpoint 23400",
     "history_repair_before screenshot captured",
     "native explosion records real destroyed original block",
     "history_repair_damaged screenshot captured",
@@ -114,6 +117,29 @@ def validate(result, source, seed):
     started = integer(service.get("started_cycle"), 0, 2**63-1, "Repair start cycle")
     ended = integer(service.get("final_cycle"), 0, 2**63-1, "Repair final cycle")
     require(observed < started <= ended, "Repair evidence predates the real native damage.")
+    clock = mapping(service.get("repair_clock"), "Frozen native society clock")
+    require(type(clock.get("interval")) is int and clock["interval"] == 24000,
+            "The original native society day interval must remain 24000 game ticks.")
+    native_cycle = integer(clock.get("initial_cycle"), 0, 2**63-1, "Initial native society cycle")
+    last = integer(clock.get("last_simulation_tick"), 0, 2**63-1, "Native last simulation tick")
+    entry = integer(clock.get("entry_tick"), 0, 2**63-1, "Natural-day entry tick")
+    boundary = integer(clock.get("boundary_tick"), 0, 2**63-1, "Frozen next native society boundary")
+    require(boundary == last+24000 and native_cycle == observed and last <= entry < boundary-600,
+            "The damaged block must belong to the original frozen native day.")
+    thresholds = [*range(1200,23400,1200),23400]
+    samples = clock.get("checkpoints")
+    require(type(samples) is list and len(samples) == len(thresholds)
+            and all(type(tick) is int and max(entry,last+offset) <= tick < boundary
+                    for offset,tick in zip(thresholds,samples))
+            and all(a <= b for a,b in zip(samples,samples[1:])),
+            "Natural game ticks must reach every original pre-damage checkpoint monotonically.")
+    damage_tick = integer(service.get("damage_game_tick"), 0, 2**63-1, "Actual damage game tick")
+    finish_tick = integer(service.get("repair_finish_tick"), 0, 2**63-1, "Actual completion game tick")
+    finish_cycle = integer(service.get("repair_finish_cycle"), 0, 2**63-1, "Native completion cycle")
+    finish_last = integer(service.get("repair_finish_last_simulation_tick"), 0, 2**63-1, "Actual next native simulation tick")
+    require(samples[-1] <= damage_tick < boundary <= finish_last <= finish_tick
+            and observed < started <= ended <= finish_cycle,
+            "Damage and reconstruction must straddle the frozen native day, not an artificial clock advance.")
     job = canonical_uuid(service.get("repair_job"), "Native repair job")
     country = integer(service.get("country"), 0, 31, "Native country")
     city = integer(service.get("city"), 0, 255, "Native city")

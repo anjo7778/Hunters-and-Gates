@@ -51,11 +51,11 @@ jobs:
   # Exact release source must pass the same independent history rules as its
   # development candidate. Normal PRs already run the separate fast gate.
   release-history-rules:
-    if: startsWith(github.ref, 'refs/heads/release/huntersgates-v')
+    if: startsWith(github.ref, 'refs/heads/release/huntersgates-v') || github.ref == 'refs/heads/feature/phase317-final-acceptance'
     uses: ./.github/workflows/history-rules.yml
 
   release-generated-history:
-    if: startsWith(github.ref, 'refs/heads/release/huntersgates-v')
+    if: startsWith(github.ref, 'refs/heads/release/huntersgates-v') || github.ref == 'refs/heads/feature/phase317-final-acceptance'
     uses: ./.github/workflows/generated-history-release.yml
 
   client-smoke:

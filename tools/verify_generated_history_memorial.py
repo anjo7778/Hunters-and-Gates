@@ -35,6 +35,8 @@ CHECKS = (
         "wait for registered generated service ")),
     "require generated living civilians and staffed fire service",
     "verify actual generated park before incident",
+    "position native observer at the original generated park corner",
+    "original generated park observer synchronized",
     "observe empty original park memorial corner",
     "history_memorial_before screenshot captured",
     "place actual fire stimulus and schedule native fire tick",
@@ -100,6 +102,14 @@ def validate(result, source, seed):
             and fire[0] == bounds[0]+16 and fire[2] == bounds[2]+16
             and fire[1] == monument[1] and monument[1]+1 <= bounds[4],
             "Fire or memorial does not occupy the original designated park geometry.")
+    geometry = mapping(service.get("geometry_preflight"), "Loaded original park geometry")
+    require(geometry.get("base_loaded") is True and geometry.get("fire_loaded") is True
+            and geometry.get("base_position") == monument and geometry.get("fire_position") == fire
+            and all(geometry.get(key) == "Block{minecraft:air}" for key in ("base_state", "sign_state", "fire_state"))
+            and type(geometry.get("ground_state")) is str and geometry["ground_state"].startswith("Block{minecraft:grass_block}")
+            and geometry.get("ground_state") == geometry.get("template_ground")
+            and geometry.get("fire_ground") == "Block{minecraft:smooth_stone}",
+            "Original park cells must be loaded, empty and match their authored ground before ignition.")
     require(all(service.get(k) is True for k in (
         "actual_fire_placed", "native_incident_closed", "fire_absent", "waxed_both_faces")),
         "Native fire, closure or actual plaque readback is missing.")

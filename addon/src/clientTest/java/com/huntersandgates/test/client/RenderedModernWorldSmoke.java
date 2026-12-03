@@ -131,6 +131,9 @@ public final class RenderedModernWorldSmoke {
     private net.minecraft.world.level.block.state.BlockState historyRepairOriginal;
     private UUID historyRepairJob,historyRepairStarted,historyRepairFinal;
     private long historyRepairCycle;
+    private static final int REPAIR_DAY_TICKS=24000, REPAIR_CHECKPOINT_TICKS=1200, REPAIR_LEAD_TICKS=600;
+    private long repairDayCycle,repairDayLastTick,repairDayEntryTick,repairDamageTick;
+    private final List<Long> repairDaySamples=new ArrayList<>();
     private RenderedModernRoadJourneys roadJourneys;
     private RenderedModernTransitJourneys transitJourneys;
     private RenderedPrivateAircraftJourneys privateAircraftJourneys;
@@ -374,12 +377,37 @@ public final class RenderedModernWorldSmoke {
             observe(p,FacilityKind.WORKSHOP);
         });
         waitFor("original workshop scene synchronized",this::viewReady);
+        // The native Society cycle is a whole 24,000-game-tick day. Align
+        // the destructive stimulus with the next real day, not a forced cycle.
+        // Each checkpoint keeps the original watchdog and the entire fixture
+        // keeps its original total/process/job limits.
+        serverAwait("freeze natural next society repair boundary",p->{
+            var data=SocietyServices.nativeData(p.server);
+            long last=data.getLastSimulationTick(),now=p.serverLevel().getGameTime();
+            check(com.nexshey.huntersociety.simulation.HunterSocietySimulation.SIMULATION_INTERVAL_TICKS==REPAIR_DAY_TICKS,
+                    "Pinned native society interval changed");
+            if(last<0||now>=last+REPAIR_DAY_TICKS-REPAIR_LEAD_TICKS)return false;
+            check(now>=last,"Native society clock went backwards");
+            repairDayCycle=data.getSimulationCycle();repairDayLastTick=last;repairDayEntryTick=now;
+            repairDaySamples.clear();serviceEvidence=Map.of("repair_clock",repairClockEvidence());
+            return true;
+        });
+        for(int offset=REPAIR_CHECKPOINT_TICKS;offset<REPAIR_DAY_TICKS-REPAIR_LEAD_TICKS;offset+=REPAIR_CHECKPOINT_TICKS){
+            final int milestone=offset;
+            serverAwait("observe natural repair day checkpoint "+milestone,p->observeRepairClock(p,milestone));
+        }
+        serverAwait("observe natural repair day checkpoint 23400",p->observeRepairClock(p,REPAIR_DAY_TICKS-REPAIR_LEAD_TICKS));
         capture("history_repair_before",false,()->historyRepairClientBlock(false));
         serverAction("native explosion records real destroyed original block",p->{
             var level=p.serverLevel();var state=CityLifeService.state(p.server);
             var facility=selected.get(FacilityKind.WORKSHOP);
             var prior=state.repairs().stream().map(j->j.id()).collect(java.util.stream.Collectors.toSet());
-            historyRepairCycle=CityLifeService.cycle(p.server);
+            historyRepairCycle=CityLifeService.cycle(p.server);repairDamageTick=level.getGameTime();
+            check(historyRepairCycle==repairDayCycle&&SocietyServices.nativeData(p.server).getLastSimulationTick()==repairDayLastTick
+                    &&repairDamageTick>=repairDayLastTick+REPAIR_DAY_TICKS-REPAIR_LEAD_TICKS
+                    &&repairDamageTick<repairDayLastTick+REPAIR_DAY_TICKS
+                    &&level.hasChunkAt(historyRepairPoint)&&level.getBlockState(historyRepairPoint).equals(historyRepairOriginal),
+                    "Damage must precede the frozen natural next cycle and destroy the actual original block");
             level.explode(null,historyRepairPoint.getX()+.5,historyRepairPoint.getY()+.5,historyRepairPoint.getZ()+.5,
                     4,net.minecraft.world.level.Level.ExplosionInteraction.BLOCK);
             check(level.getBlockState(historyRepairPoint).isAir(),"Native explosion did not actually remove the selected original block");
@@ -392,17 +420,39 @@ public final class RenderedModernWorldSmoke {
             historyRepairStarted=com.huntersandgates.history.CityChronicleSource.identity(job.id(),com.huntersandgates.history.WorldChronicle.Kind.CITY_REPAIR_STARTED);
             var history=com.huntersandgates.history.NativeChronicleRuntime.configured(p.server).orElseThrow();
             check(history.archivedEvent(historyRepairStarted).isEmpty(),"A threatened or destroyed block alone cannot be historical repair");
-            serviceEvidence=Map.of("repair_job",job.id().toString(),"facility",facility.id(),"country",facility.countryId(),
-                    "position",List.of(position.x(),position.y(),position.z()),"original",historyRepairOriginal.toString(),
-                    "damaged","minecraft:air","observed_cycle",historyRepairCycle,"original_blocks",job.blocks().size(),
-                    "city",facility.cityId(),"player",p.getUUID().toString());
+            var damage=new LinkedHashMap<String,Object>();
+            damage.put("repair_job",job.id().toString());damage.put("facility",facility.id());
+            damage.put("country",facility.countryId());damage.put("city",facility.cityId());damage.put("player",p.getUUID().toString());
+            damage.put("position",List.of(position.x(),position.y(),position.z()));damage.put("original",historyRepairOriginal.toString());
+            damage.put("damaged","minecraft:air");damage.put("observed_cycle",historyRepairCycle);damage.put("original_blocks",job.blocks().size());
+            damage.put("repair_clock",repairClockEvidence());damage.put("damage_game_tick",repairDamageTick);
+            serviceEvidence=Map.copyOf(damage);
         });
         capture("history_repair_damaged",false,()->historyRepairClientBlock(true));
         serverAwait("observe autonomous city reconstruction and causal archive",p->{
             var state=CityLifeService.state(p.server);
             var job=state.repairs().stream().filter(j->j.id().equals(historyRepairJob)).findFirst().orElse(null);
             check(job!=null,"Native repair job expired without verified completion");
-            if(!job.complete()||!p.serverLevel().getBlockState(historyRepairPoint).equals(historyRepairOriginal))return false;
+            var level=p.serverLevel();var data=SocietyServices.nativeData(p.server);
+            var progress=new LinkedHashMap<String,Object>();
+            progress.put("game_tick",level.getGameTime());progress.put("cycle",data.getSimulationCycle());
+            progress.put("last_simulation_tick",data.getLastSimulationTick());progress.put("cursor",job.cursor());progress.put("restored",job.restored());
+            progress.put("target_loaded",level.hasChunkAt(historyRepairPoint));
+            if(level.hasChunkAt(historyRepairPoint))progress.put("target_state",level.getBlockState(historyRepairPoint).toString());
+            progress.put("public_balance",state.publicBalance(selected.get(FacilityKind.WORKSHOP).countryId()));
+            if(!job.complete()){
+                var pending=job.blocks().get(job.cursor()).position();var pos=new BlockPos(pending.x(),pending.y(),pending.z());
+                progress.put("pending_position",List.of(pending.x(),pending.y(),pending.z()));progress.put("pending_loaded",level.hasChunkAt(pos));
+                if(level.hasChunkAt(pos)){
+                    progress.put("pending_state",level.getBlockState(pos).toString());
+                    progress.put("pending_occupants",level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),
+                            entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).size());
+                }
+            }
+            var live=new LinkedHashMap<>(serviceEvidence);live.put("repair_progress",Map.copyOf(progress));serviceEvidence=Map.copyOf(live);
+            if(!job.complete()||!level.hasChunkAt(historyRepairPoint)||!level.getBlockState(historyRepairPoint).equals(historyRepairOriginal))return false;
+            check(data.getSimulationCycle()>repairDayCycle&&data.getLastSimulationTick()>=repairDayLastTick+REPAIR_DAY_TICKS
+                    &&data.getLastSimulationTick()<=level.getGameTime(),"Native repair did not cross its frozen natural day");
             check(job.restored()>0&&job.restored()<=job.blocks().size(),"No paid original-block restoration was observed");
             var history=com.huntersandgates.history.NativeChronicleRuntime.configured(p.server).orElseThrow();
             var kind=job.restored()==job.blocks().size()?com.huntersandgates.history.WorldChronicle.Kind.CITY_REPAIR_COMPLETED:
@@ -424,7 +474,10 @@ public final class RenderedModernWorldSmoke {
             details.put("restored_block",p.serverLevel().getBlockState(historyRepairPoint).toString());
             details.put("region",region.toString());details.put("history_seed",Long.toString(history.seed()));details.put("started_id",start.id().toString());details.put("started_cycle",start.cycle());
             details.put("final_id",end.id().toString());details.put("final_cycle",end.cycle());details.put("final_kind",end.kind().name());
-            details.put("final_cause",start.id().toString());serviceEvidence=Map.copyOf(details);return true;
+            details.put("final_cause",start.id().toString());
+            details.put("repair_finish_cycle",data.getSimulationCycle());details.put("repair_finish_tick",level.getGameTime());
+            details.put("repair_finish_last_simulation_tick",data.getLastSimulationTick());
+            serviceEvidence=Map.copyOf(details);return true;
         });
         capture("history_repair_restored",false,()->historyRepairClientBlock(false));
         serverAction("save generated workshop and original archived receipts",p->p.server.saveEverything(false,true,true));
@@ -457,6 +510,22 @@ public final class RenderedModernWorldSmoke {
         capture("history_repair_reopened",false,()->historyRepairClientBlock(false));
         action("finish generated history world with normal shutdown",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("generated history final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
+    }
+
+    private Map<String,Object> repairClockEvidence(){
+        return Map.of("interval",REPAIR_DAY_TICKS,"initial_cycle",repairDayCycle,
+                "last_simulation_tick",repairDayLastTick,"entry_tick",repairDayEntryTick,
+                "boundary_tick",repairDayLastTick+REPAIR_DAY_TICKS,"checkpoints",List.copyOf(repairDaySamples));
+    }
+
+    private boolean observeRepairClock(ServerPlayer p,int offset){
+        var data=SocietyServices.nativeData(p.server);long now=p.serverLevel().getGameTime();
+        check(data.getSimulationCycle()==repairDayCycle&&data.getLastSimulationTick()==repairDayLastTick
+                &&now>=repairDayEntryTick&&now<repairDayLastTick+REPAIR_DAY_TICKS,
+                "Frozen native repair boundary changed or passed before damage");
+        if(now<repairDayLastTick+offset)return false;
+        check(repairDaySamples.isEmpty()||now>=repairDaySamples.getLast(),"Native repair clock moved backwards");
+        repairDaySamples.add(now);serviceEvidence=Map.of("repair_clock",repairClockEvidence());return true;
     }
 
     private boolean historyRepairClientBlock(boolean damaged){
@@ -493,19 +562,38 @@ public final class RenderedModernWorldSmoke {
                     &&fire!=null&&!fire.employees().isEmpty();
         });
         serverAwait("verify actual generated park before incident",p->verifyFacility(p,FacilityKind.PARK));
-        serverAction("observe empty original park memorial corner",p->{
-            var park=selected.get(FacilityKind.PARK);var b=park.footprint();var level=p.serverLevel();
+        serverAction("position native observer at the original generated park corner",p->{
+            var park=selected.get(FacilityKind.PARK);var b=park.footprint();
             memorialBase=new BlockPos(b.minX()+7,park.groundY()+1,b.minZ()+7);
             memorialFire=new BlockPos(b.minX()+16,park.groundY()+1,b.minZ()+16);
-            check(level.hasChunkAt(memorialBase)&&level.hasChunkAt(memorialFire)
-                    &&level.getBlockState(memorialBase).isAir()&&level.getBlockState(memorialBase.above()).isAir()
-                    &&level.getBlockState(memorialBase.below()).equals(ModernFacilityTemplates.block(park,
-                    memorialBase.getX(),memorialBase.getY()-1,memorialBase.getZ()))
-                    &&level.getBlockState(memorialFire).isAir()&&level.getBlockState(memorialFire.below()).is(Blocks.SMOOTH_STONE),
-                    "Original generated park geometry differs");
+            positionMemorialObserver(p);
+        });
+        waitFor("original generated park observer synchronized",this::viewReady);
+        serverAwait("observe empty original park memorial corner",p->{
+            var park=selected.get(FacilityKind.PARK);var level=p.serverLevel();
+            // A completed construction receipt does not guarantee its chunks
+            // remain loaded after explicit exploration. Observe the original
+            // corner only once the real nearby client has loaded both cells.
+            boolean baseLoaded=level.hasChunkAt(memorialBase),fireLoaded=level.hasChunkAt(memorialFire);
+            var preflight=new LinkedHashMap<String,Object>();
+            preflight.put("base_loaded",baseLoaded);preflight.put("fire_loaded",fireLoaded);
+            preflight.put("base_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()));
+            preflight.put("fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()));
+            serviceEvidence=Map.of("geometry_preflight",Map.copyOf(preflight));
+            if(!baseLoaded||!fireLoaded)return false;
+            var base=level.getBlockState(memorialBase);var sign=level.getBlockState(memorialBase.above());
+            var ground=level.getBlockState(memorialBase.below());
+            var template=ModernFacilityTemplates.block(park,memorialBase.getX(),memorialBase.getY()-1,memorialBase.getZ());
+            var fire=level.getBlockState(memorialFire);var fireGround=level.getBlockState(memorialFire.below());
+            preflight.put("base_state",base.toString());preflight.put("sign_state",sign.toString());
+            preflight.put("ground_state",ground.toString());preflight.put("template_ground",String.valueOf(template));
+            preflight.put("fire_state",fire.toString());preflight.put("fire_ground",fireGround.toString());
+            serviceEvidence=Map.of("geometry_preflight",Map.copyOf(preflight));
+            check(base.isAir()&&sign.isAir()&&ground.equals(template)&&fire.isAir()&&fireGround.is(Blocks.SMOOTH_STONE),
+                    "Original generated park geometry differs: "+preflight);
             memorialReceipt=CityChronicleSource.identity(park.identity(),WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED);
             check(NativeChronicleRuntime.configured(p.server).orElseThrow().archivedEvent(memorialReceipt).isEmpty(),"Unexpected prior memorial");
-            positionMemorialObserver(p);
+            return true;
         });
         capture("history_memorial_before",false,()->memorialClientReady(false));
         serverAction("place actual fire stimulus and schedule native fire tick",p->{
@@ -515,11 +603,13 @@ public final class RenderedModernWorldSmoke {
             check(level.setBlock(memorialFire,Blocks.FIRE.defaultBlockState(),3)&&level.getBlockState(memorialFire).is(Blocks.FIRE),"Native fire was not placed");
             level.scheduleTick(memorialFire,Blocks.FIRE,1);
             var park=selected.get(FacilityKind.PARK);
-            serviceEvidence=Map.of("park",park.id(),"park_identity",park.identity().toString(),"country",park.countryId(),"city",park.cityId(),
-                    "fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()),
-                    "memorial_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()),
-                    "stimulus_cycle",CityLifeService.cycle(p.server),"actual_fire_placed",true,
-                    "stimulus_game_tick",level.getGameTime(),"player",p.getUUID().toString());
+            var e=new LinkedHashMap<>(serviceEvidence);
+            e.put("park",park.id());e.put("park_identity",park.identity().toString());e.put("country",park.countryId());e.put("city",park.cityId());
+            e.put("fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()));
+            e.put("memorial_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()));
+            e.put("stimulus_cycle",CityLifeService.cycle(p.server));e.put("actual_fire_placed",true);
+            e.put("stimulus_game_tick",level.getGameTime());e.put("player",p.getUUID().toString());
+            serviceEvidence=Map.copyOf(e);
         });
         serverAwait("observe native incident and archived fire root",p->{
             var state=CityLifeService.state(p.server);var park=selected.get(FacilityKind.PARK);

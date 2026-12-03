@@ -16,7 +16,7 @@ class HistoryReleaseGateTests(unittest.TestCase):
         self.assertIn("history-rules-${{ github.workflow }}-${{ github.ref }}", history)
         self.assertRegex(
             powers,
-            r"(?m)^  release-history-rules:\n    if: startsWith\(github.ref, 'refs/heads/release/huntersgates-v'\)\n    uses: \./\.github/workflows/history-rules.yml$",
+            r"(?m)^  release-history-rules:\n    if: startsWith\(github.ref, 'refs/heads/release/huntersgates-v'\) \|\| github.ref == 'refs/heads/feature/phase317-final-acceptance'\n    uses: \./\.github/workflows/history-rules.yml$",
         )
         publisher = powers.split("\n  publish-prerelease:", 1)[1]
         needs = re.search(r"(?m)^    needs: \[(.*?)\]$", publisher)
@@ -43,7 +43,7 @@ class HistoryReleaseGateTests(unittest.TestCase):
         gate = (ROOT / ".github/workflows/generated-history-release.yml").read_text(encoding="utf-8")
         self.assertRegex(
             powers,
-            r"(?m)^  release-generated-history:\n    if: startsWith\(github.ref, 'refs/heads/release/huntersgates-v'\)\n    uses: \./\.github/workflows/generated-history-release.yml$",
+            r"(?m)^  release-generated-history:\n    if: startsWith\(github.ref, 'refs/heads/release/huntersgates-v'\) \|\| github.ref == 'refs/heads/feature/phase317-final-acceptance'\n    uses: \./\.github/workflows/generated-history-release.yml$",
         )
         self.assertRegex(gate, r"(?m)^  workflow_call:\s*$")
         self.assertNotIn("continue-on-error", gate)

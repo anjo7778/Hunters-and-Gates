@@ -155,8 +155,8 @@ public final class NativeTransportAirDispatchGameTests {
                         }
                     }
                     helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null
-                            &&fixture.level.getChunkSource().getChunkNow(fixture.origin.inside().getX()>>4,fixture.origin.inside().getZ()>>4)==null
-                            &&fixture.level.getChunkSource().getChunkNow(fixture.destination.inside().getX()>>4,fixture.destination.inside().getZ()>>4)==null,
+                            &&fixture.level.getChunkSource().getChunkNow(Math.toIntExact(fixture.origin.inside().getX()>>4),Math.toIntExact(fixture.origin.inside().getZ()>>4))==null
+                            &&fixture.level.getChunkSource().getChunkNow(Math.toIntExact(fixture.destination.inside().getX()>>4),Math.toIntExact(fixture.destination.inside().getZ()>>4))==null,
                             "Read-only guidance cannot load either native airport's route chunks");
                     validated.add(siding);
                     System.out.println("HG_NATIVE_AIR_PREVIEW vehicle="+vehicle.getId()+" siding="+siding+" target="+target.getId()+" forecastTick="+predictedAt.get(siding)+" actualOpenStopTick="+ticks[0]+" originalRemaining="+prediction.remaining());

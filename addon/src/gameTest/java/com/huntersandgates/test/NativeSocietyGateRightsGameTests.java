@@ -352,6 +352,26 @@ public final class NativeSocietyGateRightsGameTests {
                 var report=com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now);
                 helper.assertTrue(report!=null&&report.sightings().isEmpty()&&report.session().gate().equals(gate.getUUID()),
                         "Actual native entry confirmation creates an empty session-private record");
+                // Boundary probes on the actual session's saved extension. These
+                // are not evidence of a generated expansion interior.
+                String proofKey="huntersgates_raid_recon_instance_v1";
+                var proof=session.getCompound(proofKey).copy();
+                helper.assertTrue(session.contains(proofKey,Tag.TAG_COMPOUND)&&!proof.contains("instance"),
+                        "Ordinary portal confirmation records the exact session without inventing a generated instance");
+                session.remove(proofKey);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now)==null,
+                        "An old or missing instance proof cannot be silently adopted");
+                session.put(proofKey,proof.copy());
+                session.putString("slr_dungeon_instance",UUID.randomUUID().toString());
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now)==null,
+                        "A different native dungeon binding cannot read the ordinary portal session's report");
+                session.remove("slr_dungeon_instance");
+                var wrong=proof.copy();wrong.putUUID("gate",UUID.randomUUID());session.put(proofKey,wrong);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now)==null,
+                        "Saved proof cannot authorize another native gate session");
+                session.put(proofKey,proof);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,now)!=null,
+                        "Restored exact ordinary session proof remains readable");
                 var spawn=GateEntryManager.class.getDeclaredMethod("spawnRaidHelpers",ServerPlayer.class,GuildSavedData.class);
                 spawn.setAccessible(true);spawn.invoke(null,viewer.player,f.guilds);
                 var roster=session.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
@@ -386,8 +406,9 @@ public final class NativeSocietyGateRightsGameTests {
                 helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRecon.current(viewer.player,sampleTick)==null,
                         "A surface return near the origin immediately hides the report");
                 finish(viewer.player,f.guilds);
-                helper.assertTrue(!session.contains(com.huntersandgates.society.raid.NativeRaidRecon.KEY),
-                        "Native session completion releases the scoped report");
+                helper.assertTrue(!session.contains(com.huntersandgates.society.raid.NativeRaidRecon.KEY)
+                                &&!session.contains(proofKey),
+                        "Native session completion releases both the scoped report and its instance proof");
             }finally{
                 if(target!=null)target.discard();
                 if(session.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);

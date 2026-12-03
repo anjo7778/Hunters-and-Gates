@@ -2391,8 +2391,12 @@ justify it.
   participants, reused IDs, dimensions, duplicate/oversized rosters,
   missing/foreign markers). Exact tested RaidInstanceScope blob
   `286ba6fc60b22c7581eac1783e4846b9bae3a5b2`. Added JUnit regressions.
-  Native instance proof and transformed gameplay are not verified yet;
-  the explicit hostile marker may conservatively exclude some real mobs.
+  Extended the existing real native ordinary portal regression with
+  missing proof, conflicting instance marker, wrong gate identity and
+  cleanup assertions. These are controlled native boundary probes, not
+  an actual expansion-generated interior. Native instance proof and
+  transformed gameplay are not verified yet; the explicit hostile
+  marker may conservatively exclude some real mobs.
 - Focus the next pinned symbol audit on EntryProgress and native Instance
   / Bounds as well as the procedural-run and boss APIs. No automatic
   exploration path, real rescue dispatch, return-portal selection,

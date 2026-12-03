@@ -148,6 +148,19 @@ public final class PowerCatalog {
                                 params.getOrDefault("firing_gap",new JsonPrimitive(2)).getAsInt()))
                         throw new IllegalArgumentException("Staggered sweep requires reviewed Sans offense and overlapping bounded firing windows");
                 }
+                // Validate the fixed Cataclysm contract even when the node count
+                // is absent, or a different operator tries to reuse its pattern.
+                boolean cataclysmId=id.equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID);
+                boolean cataclysmPattern=type!=Operator.EXTENSION&&params.getOrDefault("bone_pattern",new JsonPrimitive("")).getAsString().equalsIgnoreCase("cataclysm");
+                if(cataclysmId||cataclysmPattern){
+                    if(!cataclysmId||!cataclysmPattern||!family.equals("sans")||type!=Operator.BONE_FIELD||ops.size()!=1
+                            ||!params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString().equals("offense")
+                            ||!params.getOrDefault("mode",new JsonPrimitive("none")).getAsString().equals("none")
+                            ||!params.containsKey("node_count")||!params.containsKey("charge_ticks")||!params.containsKey("duration_ticks")
+                            ||!com.huntersandgates.families.sans.SkeletalCataclysmRules.valid(
+                                params.get("node_count").getAsInt(),params.get("charge_ticks").getAsInt(),params.get("duration_ticks").getAsInt()))
+                        throw new IllegalArgumentException("Cataclysm requires its exact bounded three-wave geometry");
+                }
                 if(params.containsKey("node_count")&&type!=Operator.FIELD&&type!=Operator.EXTENSION&&!armament){
                     if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
                     if(type==Operator.BONE_FIELD){

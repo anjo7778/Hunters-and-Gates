@@ -18,7 +18,7 @@ public final class SansTechniqueNativeGameTests {
     public static void techniquesRequirePlayerNativeLevelAndEarnedMastery(GameTestHelper h){
         var gates=java.util.Map.of("sans_bone_lance",15,"sans_soul_impact",35,"sans_soul_restoration",38,
                 "sans_soul_grip",41,"sans_bone_vortex",55,"sans_soul_crush",55,
-                "sans_skeletal_reconstruction",80,"sans_soul_dominion",84,"sans_blastermination",81);
+                "sans_skeletal_reconstruction",80,"sans_soul_dominion",84,"sans_blastermination",81,"sans_skeletal_cataclysm",87);
         var npc=FormationGameTests.enemy(h);
         try{
             for(var entry:gates.entrySet()){

@@ -5,6 +5,10 @@ import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.formation.FormationLayout;
 import com.huntersandgates.formation.FormationCombatBudget;
 import com.huntersandgates.formation.BoneLayout;
+import com.huntersandgates.families.sans.SkeletalCataclysmRules;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import com.huntersandgates.formation.JudgmentAllocation;
 import com.huntersandgates.formation.FormationLayout.*;
 import com.huntersandgates.integration.NativeHunterAccess;
@@ -47,6 +51,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private String behavior="offense";
     private BoneLayout.Pattern bonePattern;
     private final Map<UUID,Vec3> previousPositions=new HashMap<>();
+    private final BitSet cataclysmCells=new BitSet(SkeletalCataclysmRules.NODES);
     private int reactions,counterUntil;
     private int volleyUntil,nextVolley,lastReaction=-100,lastEvasion=-100,evasions,emergencies,volleys;
     private UUID lastThreat;
@@ -219,6 +224,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private void simulateBones(ServerLevel level,LivingEntity actor,boolean damageEnabled){
         int[] packed=new int[count*STRIDE];boolean active=age>=charge&&age<charge+duration;
         Vec3 root=bonePattern==BoneLayout.Pattern.ARMOR||bonePattern==BoneLayout.Pattern.AUTONOMOUS?actor.position().add(0,.1,0):anchor;
+        boolean cataclysm=bonePattern==BoneLayout.Pattern.CATACLYSM;
         var exposed=new HashSet<UUID>();var touching=new HashSet<UUID>();
         var observed=targets.stream().filter(t->NativeHunterAccess.isValidTarget(actor,t)&&PowerCombat.hasLoadedLineOfSight(actor,t)).limit(16).toList();
         for(int i=0;i<count;i++){
@@ -228,7 +234,23 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             var body=new AABB(origin.x-.35,origin.y,origin.z-.35,origin.x+.35,origin.y+1.8,origin.z+.35);
             boolean clear=PowerCombat.isLoadedAndUnobstructed(level,actor,body)
                     &&PowerCombat.blockedEnd(level,actor,actor.getEyePosition(),origin.add(0,.5,0)).distanceToSqr(origin.add(0,.5,0))<.001;
-            if(clear&&active)for(var victim:observed){
+            boolean cellActive=active;
+            boolean cellVisible=true;
+            int localAge=age;
+            if(cataclysm){
+                BlockPos floor=BlockPos.containing(origin).below();
+                clear=clear&&level.hasChunkAt(floor)&&level.getBlockState(floor).isFaceSturdy(level,floor,Direction.UP);
+                // No unmarked or obstructed cell may become a surprise eruption later.
+                if(age==0){if(clear)cataclysmCells.set(i);}
+                else if(!clear)cataclysmCells.clear(i);
+                clear=clear&&cataclysmCells.get(i);
+                cellActive=SkeletalCataclysmRules.active(i,age);
+                cellVisible=age<SkeletalCataclysmRules.end(i);
+                localAge=SkeletalCataclysmRules.localAge(i,age);
+                if(clear&&damageEnabled&&age%4==0&&SkeletalCataclysmRules.marker(i,age))
+                    level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,origin.x,origin.y+.12,origin.z,2,.22,.03,.22,0);
+            }
+            if(clear&&cellActive)for(var victim:observed){
                 double horizontal=victim.position().multiply(1,0,1).distanceToSqr(root.multiply(1,0,1));
                 boolean inField=horizontal<10.24&&Math.abs(victim.getY()-root.y)<2.5;
                 boolean contact=body.inflate(.1).intersects(victim.getBoundingBox());
@@ -238,7 +260,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
             }
             int o=i*STRIDE;Vec3 relative=origin.subtract(position());
             packed[o]=(int)Math.round(relative.x*4096);packed[o+1]=(int)Math.round(relative.y*4096);packed[o+2]=(int)Math.round(relative.z*4096);
-            packed[o+3]=0;packed[o+4]=0;packed[o+5]=32767;packed[o+6]=active?8192:0;packed[o+7]=clear?age:-1;packed[o+8]=PowerConstructEntity.BONE;
+            packed[o+3]=0;packed[o+4]=0;packed[o+5]=32767;packed[o+6]=cellActive&&clear?8192:0;packed[o+7]=clear&&cellVisible?localAge:-1;packed[o+8]=PowerConstructEntity.BONE;
         }
         for(var victim:targets){
             if(damageEnabled&&active&&lease.valid(actor)&&NativeHunterAccess.isValidTarget(actor,victim)){

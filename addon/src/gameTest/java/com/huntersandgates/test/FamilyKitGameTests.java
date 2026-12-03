@@ -216,6 +216,18 @@ public final class FamilyKitGameTests {
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
                 if(extensionEvidence!=null)extensionEvidence.afterCast();
+                if(ability.id().equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)){
+                    // The aimed centre is an intentional safe gap. Move the controlled
+                    // opponent into a real, already marked first-wave cell; never
+                    // create synthetic damage or change the production hit geometry.
+                    var fields=h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,
+                            actor.getBoundingBox().inflate(32),f->f.ownedBy(actor)&&f.sourceAbility().equals(ability.id()));
+                    h.assertTrue(fields.size()==1,"Cataclysm must allocate one actual controller");
+                    var first=fields.getFirst().visualNodes().subList(0,8).stream()
+                            .filter(n->n.enabled()&&n.length()==0).findFirst().orElseThrow();
+                    target.setPos(first.position().x,first.position().y,first.position().z);
+                    target.setDeltaMovement(Vec3.ZERO);
+                }
                 if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD&&s.text("bone_pattern","").equals("blue"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
                     h.runAfterDelay(activation,()->target.move(MoverType.SELF,new Vec3(.65,0,0)));

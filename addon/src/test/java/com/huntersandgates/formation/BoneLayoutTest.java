@@ -7,6 +7,7 @@ import com.huntersandgates.formation.FormationLayout.Point;
 class BoneLayoutTest {
     @Test void everyBonePatternRemainsFiniteAndInsideTheLoadedFieldBudget(){
         for(var pattern:BoneLayout.Pattern.values())for(int count:new int[]{1,4,8,16,32,64})for(int age:new int[]{0,30,1200})for(int i=0;i<count;i++){
+            if(pattern==BoneLayout.Pattern.CATACLYSM)continue; // Exact 24-cell geometry tested separately.
             var p=BoneLayout.offset(pattern,i,count,new Point(0,1,0),age,12);
             assertTrue(p.lengthSquared()<=256.000001,pattern+" "+count);
         }

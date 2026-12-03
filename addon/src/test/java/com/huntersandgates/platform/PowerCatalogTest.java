@@ -29,7 +29,8 @@ class PowerCatalogTest {
                 "sans_soul_grip",new Gate(41,PowerMastery.ADVANCED),
                 "sans_bone_vortex",new Gate(55,PowerMastery.ADVANCED),
                 "sans_soul_crush",new Gate(55,PowerMastery.ADVANCED),
-                "sans_blastermination",new Gate(81,PowerMastery.MASTER));
+                "sans_blastermination",new Gate(81,PowerMastery.MASTER),
+                "sans_skeletal_cataclysm",new Gate(87,PowerMastery.MASTER));
         for(var entry:gates.entrySet()){
             var a=PowerCatalog.get().abilities().get(entry.getKey());
             assertNotNull(a,entry.getKey());assertEquals("sans",a.family());assertTrue(SansTechniqueRules.playerOnly(a.id()));
@@ -49,6 +50,28 @@ class PowerCatalogTest {
                 ability.getAsJsonArray("operators").get(0).getAsJsonObject().addProperty("duration_ticks",22);
         }
         assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(shortWindow));
+    }
+    private JsonObject cataclysmOperator(JsonObject data){
+        for(var element:data.getAsJsonArray("abilities")){
+            var ability=element.getAsJsonObject();
+            if(ability.get("id").getAsString().equals("sans_skeletal_cataclysm"))
+                return ability.getAsJsonArray("operators").get(0).getAsJsonObject();
+        }
+        throw new AssertionError("Missing Cataclysm entry");
+    }
+    @Test void cataclysmRejectsMissingAllocationAndForeignPattern(){
+        for(String missing:new String[]{"node_count","charge_ticks","duration_ticks","bone_pattern"}){
+            var data=catalog();cataclysmOperator(data).remove(missing);
+            assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data),missing);
+        }
+        for(String field:new String[]{"node_count","charge_ticks","duration_ticks"}){
+            var data=catalog();var op=cataclysmOperator(data);op.addProperty(field,op.get(field).getAsInt()+1);
+            assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data),field);
+        }
+        var foreign=catalog();firstOperator(foreign).addProperty("bone_pattern","cataclysm");
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(foreign));
+        var wrongType=catalog();cataclysmOperator(wrongType).addProperty("type","beam");
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(wrongType));
     }
     @Test void supportsTwoHundredFamiliesWithoutJavaEnums(){
         var data=catalog();var families=data.getAsJsonArray("families");

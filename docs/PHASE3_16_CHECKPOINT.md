@@ -1922,6 +1922,19 @@ justify it.
   profiles remain open. No omniscient enemy lists or fabricated dungeon
   data, no outcome replacement, main merge, publication or activation.
 
+### Pinned dungeon-content audit preparation
+
+- Added `tools/audit_raid_content.py` to inventory the locked SLHS, SLR and
+  SLR Dungeon Expansion gate/session/room/mob-pool linkage symbols. Use
+  pinned hash checks, required known entry/compatibility symbols and a
+  bounded candidate class scan. Report only declarations, descriptors and
+  relevant symbolic references, no native instruction bodies or literals.
+  The script passed syntax checks and a compiled Java 21 synthetic
+  DungeonSession fixture for method association, required-class absence,
+  selection and exclusion of bytecode/literals. The real pinned dependency
+  inventory must still execute in CI before any new dungeon-content adapter
+  is designed. This is not a claim that offscreen enemies were identified.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

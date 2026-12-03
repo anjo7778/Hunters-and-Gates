@@ -717,6 +717,192 @@ const nativePresetPath="epicfight/weapon/WukongWeaponCapabilityPresets.java";
 const nativePresetPin="b185eccfabe3a547ff5db17fe74e7f4d7c81de80";
 const inputGateSource="package com.p1nero.wukong.mixin;\n\nimport com.p1nero.wukong.epicfight.skill.WukongSkillDataKeys;\nimport com.p1nero.wukong.epicfight.skill.WukongSkills;\nimport com.p1nero.wukong.epicfight.skill.custom.wukong.StaffPassive;\nimport com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket;\nimport net.minecraft.server.level.ServerPlayer;\nimport net.neoforged.neoforge.network.handling.IPayloadContext;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfo;\nimport yesman.epicfight.network.client.CPHandleSkillData;\nimport yesman.epicfight.skill.SkillSlots;\nimport yesman.epicfight.world.capabilities.EpicFightCapabilities;\n\n/** Mandatory runtime guard for the generic native skill-data packet. Compile-stage until tested. */\n@Mixin(targets=\"yesman.epicfight.network.EpicFightServerBoundPayloadHandler\",remap=false)\npublic abstract class WukongNativeInputGateMixin {\n    @Inject(method=\"handleSkillData\",at=@At(\"HEAD\"),cancellable=true,require=1,remap=false)\n    private static void gate(CPHandleSkillData data, IPayloadContext context, CallbackInfo ci) {\n        var id = data.skillDataKey().unwrapKey().orElse(null);\n        if (id == null || !\"wukong\".equals(id.location().getNamespace())) return;\n        // Deny every Wukong key except the exact three original physical input bits.\n        // A client cannot write Focus, damage reduction, perfect dodge, timers, or charge flags.\n        if (!(context.player() instanceof ServerPlayer p) || p.getServer()==null || !p.getServer().isSameThread()\n                || !p.isAlive() || p.isSpectator() || p.isPassenger()\n                || data.skillSlot()!=SkillSlots.WEAPON_INNATE\n                || data.buffer().readableBytes()!=1) {\n            ci.cancel(); return;\n        }\n        int bit=data.buffer().getUnsignedByte(data.buffer().readerIndex());\n        if (bit>1) {ci.cancel(); return;}\n        var patch=EpicFightCapabilities.getServerPlayerPatch(p);\n        if (!StaffPassive.activeStaff(patch) || !patch.isEpicFightMode()) {ci.cancel(); return;}\n        var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);\n        if (innate==null || innate.isDisabled() || !UpdateWeaponInnatePacket.staffInnate(innate.getSkill())\n                || !innate.getDataManager().hasData(data.skillDataKey())) {ci.cancel(); return;}\n        var key=data.skillDataKey();\n        var skill=innate.getSkill();\n        boolean allowed=(key.is(WukongSkillDataKeys.KEY_PRESSING.getKey()) &&\n                (skill==WukongSkills.SMASH_HEAVY_ATTACK || skill==WukongSkills.PILLAR_HEAVY_ATTACK\n                 || skill==WukongSkills.GREATSAGE_HEAVY_ATTACK))\n                || ((key.is(WukongSkillDataKeys.Thrust_KEY_PRESSING.getKey())\n                     || key.is(WukongSkillDataKeys.IS_ATTACK_KEY_DOWN.getKey()))\n                     && skill==WukongSkills.THRUST_HEAVY_ATTACK);\n        if (!allowed) ci.cancel();\n    }\n}\n";
 const inputGateConfig="{\n  \"required\": true,\n  \"minVersion\": \"0.8\",\n  \"compatibilityLevel\": \"JAVA_21\",\n  \"package\": \"com.p1nero.wukong.mixin\",\n  \"mixins\": [\n    \"WukongNativeInputGateMixin\"\n  ],\n  \"injectors\": {\n    \"defaultRequire\": 1\n  }\n}\n";
+function migrateStaffRenderer(path,source){
+ const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error(path+": unexpected anchor "+a);return s.replace(a,()=>b)};
+ let s=source;
+ if(path.endsWith("/JinGuBang.java")||path.endsWith("/TestStaff.java")||path.endsWith("/RedTide.java")){
+  s=one(s,"import net.minecraft.world.item.Tier;","import net.minecraft.world.item.Tier;\nimport net.minecraft.world.item.SwordItem;");
+  s=one(s,"super(tier, damageIn, speedIn, builder);","super(builder.attributes(SwordItem.createAttributes(tier, damageIn, speedIn)));");
+  if(!path.endsWith("/JinGuBang.java"))return s;
+  s=one(s,"import net.minecraftforge.client.extensions.common.IClientItemExtensions;","import software.bernie.geckolib.animatable.client.GeoRenderProvider;");
+  s=one(s,"import net.minecraft.world.level.Level;","import net.minecraft.world.item.Item;");
+  s=s.replaceAll("software.bernie.geckolib.core.animatable.instance.","software.bernie.geckolib.animatable.instance.")
+     .replaceAll("software.bernie.geckolib.core.animation.","software.bernie.geckolib.animation.")
+     .replaceAll("software.bernie.geckolib.core.object.PlayState","software.bernie.geckolib.animation.PlayState");
+  s=one(s,"@Nullable Level p_41422_","Item.TooltipContext context");
+  s=one(s,"super.appendHoverText(itemStack, p_41422_, list, p_41424_);","super.appendHoverText(itemStack, context, list, p_41424_);");
+  s=one(s,"public void initializeClient(Consumer<IClientItemExtensions> consumer)","public void createGeoRenderer(Consumer<GeoRenderProvider> consumer)");
+  s=one(s,"new IClientItemExtensions()","new GeoRenderProvider()");
+  s=one(s,"getCustomRenderer()","getGeoItemRenderer()");
+  return s;
+ }
+ if(path.endsWith("/WukongItems.java")){
+  const old=[...s.matchAll(/\.defaultDurability\((\d+)\)/g)].map(x=>x[1]);
+  if(old.length!==7)throw Error("Unexpected durability schema");
+  s=s.replaceAll(".defaultDurability(",".durability(");
+  return s;
+ }
+ if(path.endsWith("/AnimationJudge.java")){
+  // Preserve every animation membership and its order, but resolve after the registry loads.
+  const groups=[...source.matchAll(/\b(Glow|ZERO_STOR|ONE_STOR|TWO_STOR|THREE_STOR|FOUR_STOR|GH)\s*=\s*Arrays\.asList\(([\s\S]*?)\);/g)];
+  if(groups.length!==7)throw Error("Unexpected animation classification groups");
+  const methods={Glow:"isGlow",ZERO_STOR:"isZero",ONE_STOR:"isQie",TWO_STOR:"isTwo",THREE_STOR:"isThree",FOUR_STOR:"isFour",GH:"isGh"};
+  let out=`package com.p1nero.wukong.client;
+
+import com.p1nero.wukong.epicfight.animation.WukongAnimations;
+import com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket;
+import yesman.epicfight.api.animation.AnimationManager;
+import yesman.epicfight.api.animation.types.StaticAnimation;
+import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
+import yesman.epicfight.skill.SkillSlots;
+
+public final class AnimationJudge {
+    private AnimationJudge() {}
+    private static boolean contains(StaticAnimation animation, AnimationManager.AnimationAccessor<?>... accessors) {
+        if (animation==null) return false;
+        for (var accessor:accessors) if (accessor!=null && accessor.get()==animation) return true;
+        return false;
+    }
+`;
+  for(const g of groups){
+    const entries=[...g[2].matchAll(/WukongAnimations\.\s*\w+/g)].map(x=>x[0].replace(/\s+/g,""));
+    if(!entries.length)throw Error("Empty original animation group");
+    out+=`    public static boolean ${methods[g[1]]}(StaticAnimation animation) {
+        return contains(animation,${entries.join(", ")});
+    }
+`;
+  }
+  out+=`    public static boolean isCharging(LocalPlayerPatch patch) {
+        if (patch==null) return false;
+        var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        return innate!=null && UpdateWeaponInnatePacket.staffInnate(innate.getSkill())
+                && UpdateWeaponInnatePacket.isCharging(innate.getDataManager());
+    }
+}
+`;
+  return out;
+ }
+ if(path.endsWith("/JinGuBangRenderer.java")){
+  if(!s.includes("textures/item/jingubang/jingubang6.png")||!s.includes("MAX_CZLT>4"))throw Error("Unexpected renderer source");
+  return `package com.p1nero.wukong.item.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.p1nero.wukong.WukongMoveset;
+import com.p1nero.wukong.client.AnimationJudge;
+import com.p1nero.wukong.epicfight.WukongSkillSlots;
+import com.p1nero.wukong.epicfight.WukongStyles;
+import com.p1nero.wukong.epicfight.skill.custom.wukong.StaffPassive;
+import com.p1nero.wukong.epicfight.skill.custom.wukong.StaffStance;
+import com.p1nero.wukong.item.JinGuBang;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.model.DefaultedItemGeoModel;
+import software.bernie.geckolib.renderer.GeoItemRenderer;
+import yesman.epicfight.api.animation.types.StaticAnimation;
+import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
+import yesman.epicfight.skill.SkillSlots;
+import yesman.epicfight.world.capabilities.EpicFightCapabilities;
+
+/** Native staff artwork identifiers retained; assets and remote rendering are separate acceptance gates. */
+public class JinGuBangRenderer extends GeoItemRenderer<JinGuBang> {
+    public static int MAX_CZLT=0;
+    private static final int TOTAL_TEXTURES=20;
+    public JinGuBangRenderer() {
+        super(new DefaultedItemGeoModel<JinGuBang>(ResourceLocation.fromNamespaceAndPath(WukongMoveset.MOD_ID,"jingubang")));
+    }
+
+    private LocalPlayerPatch localHeldPatch() {
+        var mc=Minecraft.getInstance();
+        if (mc.player==null || getCurrentItemStack()==null || getCurrentItemStack()!=mc.player.getMainHandItem()) return null;
+        if (renderPerspective!=ItemDisplayContext.FIRST_PERSON_LEFT_HAND
+                && renderPerspective!=ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+                && renderPerspective!=ItemDisplayContext.THIRD_PERSON_LEFT_HAND
+                && renderPerspective!=ItemDisplayContext.THIRD_PERSON_RIGHT_HAND) return null;
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        return StaffPassive.activeStaff(patch)?patch:null;
+    }
+
+    private static StaticAnimation activeAnimation(LocalPlayerPatch patch) {
+        if (patch==null || patch.getAnimator()==null) return null;
+        var player=patch.getAnimator().getPlayerFor(null);
+        if (player==null) return null;
+        var accessor=player.getRealAnimation();
+        return accessor==null?null:accessor.get();
+    }
+
+    private static int focus(LocalPlayerPatch patch) {
+        if(patch==null) return 0;
+        var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        return innate==null?0:Math.clamp(innate.getStack(),0,4);
+    }
+
+    private static boolean greatSage(LocalPlayerPatch patch) {
+        if(patch==null) return false;
+        var stance=patch.getSkill(WukongSkillSlots.STAFF_STYLE);
+        return stance!=null && stance.getSkill() instanceof StaffStance style
+                && style.getStyle(stance)==WukongStyles.GREATSAGE;
+    }
+
+    private static ResourceLocation texture(int n) {
+        return ResourceLocation.fromNamespaceAndPath(WukongMoveset.MOD_ID,"textures/item/jingubang/jingubang"+n+".png");
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(JinGuBang item) {
+        var patch=localHeldPatch();
+        if(greatSage(patch)) return texture(6);
+        boolean glow=patch!=null && ((AnimationJudge.isCharging(patch)&&focus(patch)>=1)
+                || AnimationJudge.isGlow(activeAnimation(patch)));
+        // Derive the pulse from game ticks, not frame rate or number of rendered stacks.
+        MAX_CZLT=glow?1+(int)((patch.getOriginal().level().getGameTime()/TOTAL_TEXTURES)%4):0;
+        return texture(MAX_CZLT);
+    }
+
+    private static int tint(int original,int r,int g,int b) {
+        return (original & 0xff000000)|(r<<16)|(g<<8)|b;
+    }
+
+    @Override
+    public void actuallyRender(PoseStack poseStack,JinGuBang item,BakedGeoModel model,RenderType renderType,
+            MultiBufferSource bufferSource,VertexConsumer buffer,boolean isReRender,float partialTick,
+            int packedLight,int packedOverlay,int colour) {
+        var patch=localHeldPatch();
+        if(patch!=null) {
+            var animation=activeAnimation(patch);
+            int stack=focus(patch);
+            boolean charging=AnimationJudge.isCharging(patch);
+            boolean active=patch.getEntityState()!=null && patch.getEntityState().getLevel()!=3;
+            if(greatSage(patch)) {
+                colour=0x80ff461e;
+                packedLight=LightTexture.FULL_BRIGHT;
+            }
+            if((active&&AnimationJudge.isGlow(animation))||(charging&&stack>=1)) packedLight=LightTexture.FULL_BRIGHT;
+            if(active&&AnimationJudge.isQie(animation)) colour=tint(colour,255,222,200);
+            if((active&&AnimationJudge.isTwo(animation))||(charging&&stack==2)) colour=tint(colour,255,215,50);
+            if((active&&AnimationJudge.isThree(animation))||(charging&&stack==3)) colour=tint(colour,255,172,27);
+            if((active&&AnimationJudge.isFour(animation))||(charging&&stack==4)) colour=tint(colour,255,70,30);
+        }
+        super.actuallyRender(poseStack,item,model,renderType,bufferSource,buffer,isReRender,partialTick,packedLight,packedOverlay,colour);
+    }
+}
+`;
+ }
+ throw Error("Unknown renderer source "+path);
+}
+const staffRendererPins={
+  "item/JinGuBang.java": "06fd823f48fc8aaf3addd59547e69d8d0554b990",
+  "item/client/JinGuBangRenderer.java": "23d7c2bcfd669798d41629a6b4e084f47a0cfeb2",
+  "client/AnimationJudge.java": "70edffc7cb89803840aefaf021c3ee6ac585b230",
+  "item/TestStaff.java": "93fcbe162e57442520baf2e45d7f4cfe918b72a5",
+  "item/RedTide.java": "ba045f9b7d4d740c134a08e8434c6259c9fe6007",
+  "item/WukongItems.java": "939ea644997922214958b0210275146e87f1573b"
+};
 const replacements={
   "capability/WKCapabilityProvider.java": "package com.p1nero.wukong.capability;\n\nimport com.mojang.serialization.Codec;\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Optional;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.attachment.AttachmentType;\nimport net.neoforged.neoforge.registries.DeferredHolder;\nimport net.neoforged.neoforge.registries.DeferredRegister;\nimport net.neoforged.neoforge.registries.NeoForgeRegistries;\n\n/** Only the original last-dodge identity persists. No transient combat state copies on death. */\npublic final class WKCapabilityProvider {\n    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(\n            NeoForgeRegistries.ATTACHMENT_TYPES,WukongMoveset.MOD_ID);\n    private static final Codec<Optional<WKPlayer>> CODEC=Codec.STRING.xmap(value->{\n        WKPlayer player=new WKPlayer();player.setLastDodgeSkill(value);return Optional.of(player);\n    },value->value.map(WKPlayer::getLastDodgeSkill).orElse(\"\"));\n    public static final DeferredHolder<AttachmentType<?>,AttachmentType<Optional<WKPlayer>>> WK_PLAYER=\n            TYPES.register(\"wk_player\",()->AttachmentType.builder(()->Optional.of(new WKPlayer()))\n                    .serialize(CODEC).copyOnDeath().build());\n    private WKCapabilityProvider(){}\n    public static void register(IEventBus bus){TYPES.register(bus);}\n}\n",
   "network/packet/BasePacket.java": "package com.p1nero.wukong.network.packet;\nimport net.minecraft.network.FriendlyByteBuf;\nimport net.minecraft.world.entity.player.Player;\n/** Original message bodies. Invocation is restricted by direction-specific native registration. */\npublic interface BasePacket {\n    void encode(FriendlyByteBuf buffer);\n    void execute(Player player);\n}\n",
@@ -819,6 +1005,15 @@ writeFileSync(join(javaRoot,"mixin/WukongNativeInputGateMixin.java"),inputGateSo
 const guardResources=join(output,"staff-port-required-resources");
 mkdirSync(guardResources,{recursive:true});
 writeFileSync(join(guardResources,"wukong.staff_input_guard.mixins.json"),inputGateConfig,{flag:"wx"});
+const staffRendererAudit=[];
+for(const [name,expectedHash] of Object.entries(staffRendererPins)){
+ const bytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+name]);
+ if(hash(bytes)!==expectedHash)throw Error("Unexpected staff renderer source blob: "+name);
+ const path=join(javaRoot,name),before=readFileSync(path,"utf8"),after=migrateStaffRenderer(name,before);
+ if(after===before)throw Error("Expected staff renderer migration: "+name);
+ writeFileSync(path,after);
+ staffRendererAudit.push(name);
+}
 const registry=join(javaRoot,"epicfight/skill/WukongSkillDataKeys.java");
 const keys=migrateDataKeyRegistry(readFileSync(registry,"utf8"));
 writeFileSync(registry,keys.source);
@@ -851,7 +1046,7 @@ s=s.replace(hookAnchor,()=>hookAnchor+"\n        yesman.epicfight.api.event.Epic
 writeFileSync(main,s);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
 Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
-    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,migratedHeavyListeners:heavyListenerAudit,migratedHeavyExecution:heavyExecutionAudit,migratedWeaponPreset:presetAudit.styles,nativeInputGuardRequired:true,registryIds:keys.schema.map(x=>x.id),
+    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,migratedHeavyListeners:heavyListenerAudit,migratedHeavyExecution:heavyExecutionAudit,migratedWeaponPreset:presetAudit.styles,nativeInputGuardRequired:true,migratedStaffRenderer:staffRendererAudit,registryIds:keys.schema.map(x=>x.id),
     remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");

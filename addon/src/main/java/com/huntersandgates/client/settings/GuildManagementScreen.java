@@ -13,13 +13,13 @@ import net.minecraft.util.FormattedCharSequence;
 /** Uses existing native guild ownership and office actions; no new guild or treasury state. */
 public final class GuildManagementScreen extends Screen {
     private enum Tab { OVERVIEW, PERSONNEL, OFFICES }
-    private final SocietyScreen parent;private final Row row;private final GuildPanel guild;
+    private final SocietyScreen parent;private final Snapshot source;private final Row row;private final GuildPanel guild;
     private Tab tab=Tab.OVERVIEW;private int page,officeIndex,x,y,w,h;
     private GuildPanelLayout geometry;
     private ReadingLayout reading;
     private List<FormattedCharSequence> description=List.of();
     GuildManagementScreen(SocietyScreen parent,Row row,GuildPanel guild){
-        super(Component.literal("Guild management"));this.parent=parent;this.row=row;this.guild=guild;
+        super(Component.literal("Guild management"));this.parent=parent;this.source=parent.snapshot();this.row=row;this.guild=guild;
     }
     public boolean displays(String id){return row.id().equals(id);}
     @Override protected void init(){
@@ -45,9 +45,16 @@ public final class GuildManagementScreen extends Screen {
             for(String line:List.of("Leader: "+guild.leader(),guild.politics(),
                     "Public roster includes disclosed registered NPCs; private records are not listed.",
                     "Native guild operations remain available through the Hunter Society Hub."))append(lines,line);
-            int i=0;for(String verb:List.of("branch_open","guild_sponsor")){
+            int i=0;
+            if(guild.owner()&&guild.administration()!=null){
+                button("Administration",x+8+i++*(third+4),y+geometry.overviewActionY,third,
+                        ()->{if(minecraft!=null&&parent.snapshot()==source&&!parent.pending())
+                            minecraft.setScreen(new GuildAdministrationScreen(this,parent,source,row,guild));},
+                        parent.snapshot()==source&&!parent.pending());
+            }
+            for(String verb:List.of("branch_open","guild_sponsor")){
                 var action=row.actions().stream().filter(a->a.verb().equals(verb)).findFirst().orElse(null);
-                if(action!=null)button(action.label(),x+8+i++*(half+4),y+geometry.overviewActionY,half,
+                if(action!=null)button(action.label(),x+8+i++*(third+4),y+geometry.overviewActionY,third,
                         ()->submit(action,row.id(),row.title(),row.lines()),true);
             }
             description=List.copyOf(lines);
@@ -89,7 +96,7 @@ public final class GuildManagementScreen extends Screen {
         b.active=active;return b;
     }
     private void submit(Action action,String target,String title,List<String> details){
-        if(minecraft==null)return;
+        if(minecraft==null||parent.snapshot()!=source||parent.pending())return;
         minecraft.setScreen(parent);parent.openAction(action,target,title,details,guild);
     }
     private static String human(String s){return s.replace('_',' ').toLowerCase(Locale.ROOT);}

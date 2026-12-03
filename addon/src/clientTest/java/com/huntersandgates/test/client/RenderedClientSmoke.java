@@ -2473,7 +2473,7 @@ public final class RenderedClientSmoke {
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
-        if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.MONSTER_NOT_READY);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
@@ -2727,7 +2727,7 @@ public final class RenderedClientSmoke {
         KIND_NOT_VISIBLE,CAMERA_NOT_APPLIED,SOURCE_NOT_DRAWN,
         TRANSFORMATION_NOT_SYNCED,SUMMON_NOT_VISIBLE,CONSTRUCT_TOO_YOUNG,
         NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY,
-        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY
+        DIRECTIONAL_POSE_NOT_READY,DIRECTIONAL_PHASE_NOT_READY,MONSTER_NOT_READY
     }
 
     /** Fixed counters only: no unbounded per-frame or per-entity diagnostic log. */

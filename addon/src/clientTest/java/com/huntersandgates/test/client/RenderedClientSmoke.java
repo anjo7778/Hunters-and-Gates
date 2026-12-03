@@ -4241,7 +4241,9 @@ public final class RenderedClientSmoke {
                         .65,progress,1,kinetic,galleryQuality);
                 var samples=new ArrayList<TrailMesh.Sample>();
                 for(int i=0;i<=12;i++) {
-                    Vec3 pos=center.add(right.scale(-.95+i*.15)).subtract(up.scale(.9+Math.sin(i*.4+progress*2)*.15));
+                    // Keep the native ribbon between the beam cores, above the
+                    // floor horizon; its actual normal still receives native lighting.
+                    Vec3 pos=center.add(right.scale(-.95+i*.15)).subtract(up.scale(Math.sin(i*.4+progress*2)*.15));
                     samples.add(new TrailMesh.Sample(new EffectMesh.Point(pos.x,pos.y,pos.z),12-i,i>0));
                 }
                 animationGalleryQuads+=WorldPowerEffects.trail(pose,buffers,SansEffectTexture.BEAM_PROFILE.location(),
@@ -4810,6 +4812,9 @@ public final class RenderedClientSmoke {
                 }
                 capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
+                if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
+                        ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep"))
+                    capture.put("viewpoint","test-only "+mc.options.getCameraType().name()+" viewport; actual production world render");
                 if (name.equals("tournament_arena")) {
                     var announcements = nativeCinematicState();
                     var camera=mc.gameRenderer.getMainCamera();

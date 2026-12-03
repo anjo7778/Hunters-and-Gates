@@ -33,8 +33,7 @@ public final class TournamentEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void incoming(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide) return;
-        var target = event.getEntity(); var attacker = TournamentService.damageOwner(event.getSource().getEntity());
-        if (attacker == null) attacker = TournamentService.damageOwner(event.getSource().getDirectEntity());
+        var target = event.getEntity(); var attacker = TournamentService.damageOwnerFrom(event.getSource(), true);
         if (TournamentService.protectedEntity(target) || attacker != null && TournamentService.protectedEntity(attacker)) {
             if (!TournamentService.opponents(attacker, target)) { event.setCanceled(true); return; }
             String issue = TournamentSuppression.equipmentIssue(attacker, TournamentSuppression.cap(attacker));
@@ -45,8 +44,7 @@ public final class TournamentEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void finalDamage(LivingDamageEvent.Pre event) {
         LivingEntity target = event.getEntity();
-        var attacker = TournamentService.damageOwner(event.getSource().getEntity());
-        if (attacker == null) attacker = TournamentService.damageOwner(event.getSource().getDirectEntity());
+        var attacker = TournamentService.damageOwnerFrom(event.getSource(), true);
         if (!TournamentService.participating(target)) {
             if (TournamentService.protectedEntity(target) && !TournamentService.opponents(attacker, target)) event.setNewDamage(0);
             return;
@@ -62,7 +60,7 @@ public final class TournamentEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void death(LivingDeathEvent event) {
         if (!TournamentService.protectedEntity(event.getEntity())) return;
-        var actor = TournamentService.damageOwner(event.getSource().getEntity());
+        var actor = TournamentService.damageOwnerFrom(event.getSource(), false);
         if (!TournamentService.participating(event.getEntity())
                 && TournamentService.damageOwner(event.getEntity()) != event.getEntity()
                 && TournamentService.opponents(actor, event.getEntity())) return;
@@ -123,7 +121,10 @@ public final class TournamentEvents {
         if (event.getLevel() instanceof ServerLevel && event.getEntity() instanceof LivingEntity living) TournamentService.joined(living);
     }
     @SubscribeEvent public static void leave(EntityLeaveLevelEvent event) {
-        if (event.getLevel() instanceof ServerLevel && event.getEntity() instanceof LivingEntity living) TournamentService.departed(living);
+        if (event.getLevel() instanceof ServerLevel && event.getEntity() instanceof LivingEntity living) {
+            if (living.isAlwaysTicking()) TournamentService.departed(living);
+            else TournamentService.untracked(living);
+        }
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) TournamentService.departed(player);

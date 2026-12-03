@@ -459,6 +459,103 @@ public final class NativeSocietyTournamentGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = "huntersgates_tournament_native_unload", timeoutTicks = 12_000)
+    public static void physicalNpcUnloadRevokesTournamentArrowsWithoutTakingReassignedOwnership(GameTestHelper helper) {
+        var fixture = new Fixture(helper, 2);
+        fixture.open(Kind.NATIONAL, false);
+        fixture.whenStarted(() -> {
+            var actor = fixture.hunter(0);
+            var other = fixture.hunter(1);
+            var chunk = new ChunkPos(actor.blockPosition());
+            var manager = EntityDepartureGameTests.manager(fixture.level);
+            var extras = new ArrayList<net.minecraft.world.entity.Entity>();
+            try {
+                long adjacent = fixture.arenaTickets.stream().filter(key -> key != chunk.toLong()).findFirst().orElseThrow();
+                var point = new net.minecraft.world.phys.Vec3((ChunkPos.getX(adjacent) << 4) + 8.5,
+                        actor.getY(), (ChunkPos.getZ(adjacent) << 4) + 8.5);
+                helper.assertTrue(TournamentArena.bounds(fixture.arena).inflate(32).contains(point),
+                        "Both native arrows occupy another loaded section inside the existing bout cleanup area");
+                var owned = new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW, fixture.level);
+                var reassigned = new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW, fixture.level);
+                for (var arrow : List.of(owned, reassigned)) {
+                    arrow.setOwner(actor); arrow.setNoGravity(true); arrow.setPos(point);
+                    extras.add(arrow); helper.assertTrue(fixture.level.addFreshEntity(arrow), "Original owned arrow is admitted before departure");
+                }
+                var summon = EntityType.WOLF.create(fixture.level);
+                helper.assertTrue(summon != null, "Native intermediary owner exists");
+                summon.setNoAi(true); summon.setNoGravity(true); summon.setPos(point.add(0, 0, 2));
+                summon.getPersistentData().putString("huntersgates_summoner", actor.getUUID().toString());
+                extras.add(summon); helper.assertTrue(fixture.level.addFreshEntity(summon), "The original summoner attribution chain is present before departure");
+                var indirect = new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW, fixture.level);
+                indirect.setOwner(summon); indirect.setNoGravity(true); indirect.setPos(point);
+                extras.add(indirect); helper.assertTrue(fixture.level.addFreshEntity(indirect)
+                                && TournamentService.damageOwner(indirect) == actor,
+                        "A native projectile retains its real direct summon owner and original participant attribution");
+                var outside = EntityType.HUSK.create(fixture.level);
+                helper.assertTrue(outside != null, "Independent native damage target exists");
+                outside.setNoAi(true); outside.setNoGravity(true);
+                outside.setPos(fixture.arena.x() + 14.5, fixture.arena.y(), fixture.arena.z() + .5);
+                extras.add(outside); helper.assertTrue(fixture.level.addFreshEntity(outside), "Outside target enters the loaded venue boundary");
+                helper.assertTrue(!TournamentService.protectedEntity(outside), "The target is outside all tournament protection before the pending-arrow check");
+                float outsideHealth = outside.getHealth(), actorHealth = actor.getHealth(), otherHealth = other.getHealth();
+                double actorMana = NativeHunterAccess.mana(actor), otherMana = NativeHunterAccess.mana(other);
+                var firstDeparture = new LivingEntity[1];
+                Consumer<net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent> observe = event -> {
+                    if (firstDeparture[0] == null && (event.getEntity() == actor || event.getEntity() == other))
+                        firstDeparture[0] = (LivingEntity) event.getEntity();
+                };
+                NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class, observe);
+                try { manager.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.HIDDEN); }
+                finally { NeoForge.EVENT_BUS.unregister(observe); }
+                helper.assertTrue(firstDeparture[0] != null, "The original native traversal reports its actual first departing contestant");
+                UUID expectedWinner = firstDeparture[0] == actor ? fixture.profile(1).hunterId : fixture.profile(0).hunterId;
+                helper.assertTrue(com.huntersandgates.platform.EntityDepartureCleanup.pending(actor)
+                                && !owned.isRemoved() && !reassigned.isRemoved()
+                                && !TournamentService.opponents(actor, other),
+                        "Native section traversal revokes combat but leaves projectile destruction to the safe boundary");
+                // This is the same native removal reason used by processUnloads.
+                // It invalidates Projectile.getOwner's cached body before Post.
+                actor.remove(net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK);
+                manager.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.TICKING);
+                helper.assertTrue(actor.isRemoved() && actor.getRemovalReason() == net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK
+                                && fixture.level.getEntity(actor.getUUID()) == null && owned.getOwner() == null,
+                        "The original native body is physically unloaded, not merely hidden or rapidly re-tracked");
+                reassigned.setOwner(outside);
+                helper.assertTrue(TournamentService.damageOwner(owned) == actor && TournamentService.protectedEntity(owned)
+                                && TournamentService.damageOwner(reassigned) == outside
+                                && indirect.getOwner() == summon && TournamentService.damageOwner(indirect) == actor,
+                        "Temporary attribution survives native owner removal while a real owner reassignment remains authoritative");
+                outside.invulnerableTime = 0;
+                outside.hurt(outside.damageSources().arrow(owned, null), 4);
+                outside.invulnerableTime = 0;
+                outside.hurt(outside.damageSources().arrow(indirect, summon), 4);
+                helper.assertTrue(outside.getHealth() == outsideHealth,
+                        "An already-fired vanilla arrow cannot deal one extra hit after its participant's authority is revoked");
+                helper.runAfterDelay(1, () -> {
+                    try {
+                        helper.assertTrue(fixture.match().outcome() == Outcome.DISQUALIFICATION && !fixture.match().contested()
+                                        && expectedWinner.equals(fixture.match().winner())
+                                        && fixture.state.standings().isEmpty() && fixture.state.prizeEntitlement(fixture.eventId, fixture.profile(0).hunterId) == 0,
+                                "FIFO cleanup preserves the first native departure's outcome without progress or a prize");
+                        helper.assertTrue(owned.isRemoved() && indirect.isRemoved() && !summon.isRemoved()
+                                        && !reassigned.isRemoved() && TournamentService.damageOwner(reassigned) == outside
+                                        && !com.huntersandgates.platform.EntityDepartureCleanup.pending(actor)
+                                        && !TournamentSuppression.limited(other)
+                                        && actor.getHealth() <= actorHealth && other.getHealth() <= otherHealth
+                                        && NativeHunterAccess.mana(actor) <= actorMana && NativeHunterAccess.mana(other) <= otherMana,
+                                "Deferred cleanup removes only still-owned arrows, releases the limiter and grants no native health or mana");
+                        fixture.close(); extras.forEach(net.minecraft.world.entity.Entity::discard); helper.succeed();
+                    } catch (RuntimeException | Error failure) {
+                        fixture.close(); extras.forEach(net.minecraft.world.entity.Entity::discard); throw failure;
+                    }
+                });
+            } catch (RuntimeException | Error failure) {
+                manager.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.TICKING);
+                fixture.close(); extras.forEach(net.minecraft.world.entity.Entity::discard); throw failure;
+            }
+        });
+    }
+
     @GameTest(template = "empty", batch = "huntersgates_tournament_gear", timeoutTicks = 12_000)
     public static void equipmentChangedAfterEntryIsCheckedAgainDuringTheBout(GameTestHelper helper) {
         var fixture = new Fixture(helper, 2);

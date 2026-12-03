@@ -79,3 +79,7 @@ type="optional"
 versionRange="[1.21-8.4.8]"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="huntersgates.workshop.mixins.json"
+requiredMods=["hunter_society","slrforge"]

@@ -1864,6 +1864,102 @@ public final class NativeSocietyCommerceGameTests {
         var method=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);method.setAccessible(true);
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void cachedNativeWorkshopHandlersObeySavedStockReservation(GameTestHelper helper)throws Exception{
+        if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.awakened(helper)){
+            var level=helper.getLevel();var player=seller.player;
+            var buyer=f.hunter("Reserved workshop specialist",1000);
+            var original=NativeForgePowerGameTests.stack(helper,"huntersgates:argentite_ingot").copyWithCount(2);
+            var lot=f.sellToNpc(seller,buyer,original);lot.stockCountry=0;
+            for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
+            var station=helper.absolutePos(new BlockPos(3,2,3));var pylon=station.north();
+            player.setYRot(0F);player.setPos(station.getX()+.5,station.getY(),station.getZ()-1.5);
+            NativeForgePowerGameTests.place(helper,player,station,"slrforge:mana_anvil");
+            NativeForgePowerGameTests.place(helper,player,pylon,"slrforge:mana_pylon");
+            var anvil=level.getBlockEntity(station);var power=level.getBlockEntity(pylon);
+            var direct=NativeForgePowerGameTests.stationInventory(anvil);
+            var pylonDirect=NativeForgePowerGameTests.stationInventory(power);
+            helper.assertTrue(direct instanceof com.huntersandgates.society.commerce.WorkshopGuardedInventory
+                    &&pylonDirect instanceof com.huntersandgates.society.commerce.WorkshopGuardedInventory,
+                "Both audited native inventory accessors must be transformed");
+            var menu=NativeForgePowerGameTests.menu(helper,player,station,1);
+            if(!"ASSEMBLY".equals(((Enum<?>)anvil.getClass().getMethod("mode").invoke(anvil)).name()))
+                helper.assertTrue(menu.clickMenuButton(player,0),"Actual anvil mode change for the control input");
+            var blade=NativeForgePowerGameTests.stack(helper,"huntersgates:argentite_sword_blade");
+            var handle=NativeForgePowerGameTests.stack(helper,"slrforge:handle_d");
+            NativeForgePowerGameTests.insert(helper,direct,0,blade);
+            helper.assertTrue(ItemStack.matches(direct.extractItem(0,1,true),blade)
+                    &&direct.insertItem(1,handle.copy(),true).isEmpty(),"Unreserved native inventory accepts normal IO");
+            var cached=new ArrayList<net.neoforged.neoforge.items.IItemHandler>();
+            var faces=new ArrayList<net.minecraft.core.Direction>();faces.add(null);faces.addAll(List.of(net.minecraft.core.Direction.values()));
+            for(var pos:List.of(station,pylon))for(var face:faces){
+                var capability=level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,pos,face);
+                if(capability!=null){
+                    helper.assertTrue(capability instanceof com.huntersandgates.society.commerce.WorkshopGuardedInventory,
+                        "Exposed actual native item capability must use the guarded accessor: "+pos+" "+face);
+                    cached.add(capability);
+                }
+            }
+
+            // Controlled persistence fixture: install the same valid shape
+            // of reciprocal saved reservation, not a live city/worksite
+            // admission or autonomous production claim.
+            var job=UUID.randomUUID();var root=f.state.toTag();
+            var lots=root.getList("lots",Tag.TAG_COMPOUND);
+            for(var entry:lots){
+                var row=(CompoundTag)entry;
+                if(row.getUUID("id").equals(lot.id)){
+                    row.putString("status","WORKSHOP_RESERVED");row.putUUID("workshop_for",job);
+                }
+            }
+            var row=new CompoundTag();row.putUUID("id",job);row.putUUID("hunter",buyer.hunterId);
+            row.putUUID("presence",UUID.randomUUID());row.putUUID("deed_owner",UUID.randomUUID());
+            row.putString("facility","controlled-workshop");row.putString("infrastructure","controlled-infrastructure");
+            row.putLong("version",0);row.putInt("country",0);row.putLong("station",station.asLong());
+            row.putLong("pylon",pylon.asLong());row.putLong("seed",1);row.putLong("observed",level.getGameTime());
+            row.putString("recipe","huntersgates:forgeworks/shaping/argentite_sword_blade");
+            row.putString("item","huntersgates:argentite_sword_blade");
+            var debit=new CompoundTag();debit.putUUID("lot",lot.id);debit.putInt("count",2);
+            debit.putBoolean("pattern",false);debit.put("snapshot",lot.stack.copy());
+            var debits=new net.minecraft.nbt.ListTag();debits.add(debit);row.put("debits",debits);
+            var jobs=new net.minecraft.nbt.ListTag();jobs.add(row);root.put("workshop_jobs",jobs);
+            var reserved=CommerceState.fromTag(root);
+            var current=f.carrier.hg$getServices();
+            f.carrier.hg$setServices(new SocietyServicesState(current.life(),reserved,current.civic(),current.policyRevision()));
+            helper.assertTrue(com.huntersandgates.society.commerce.WorkshopAccess.denies(level,pylon.above(),false),
+                "Upper native Pylon block is protected by the reciprocal saved claim");
+            helper.assertTrue(direct.insertItem(1,handle.copy(),false).getCount()==1&&direct.extractItem(0,1,false).isEmpty()
+                    &&direct.getStackInSlot(1).isEmpty()&&ItemStack.matches(direct.getStackInSlot(0),blade),
+                "A cached native anvil handle cannot insert or extract after reservation");
+            var view=direct.getStackInSlot(0);view.shrink(1);
+            helper.assertTrue(ItemStack.matches(direct.getStackInSlot(0),blade),"Cached read view cannot mutate the actual original");
+            if(direct instanceof net.neoforged.neoforge.items.IItemHandlerModifiable mutable){
+                mutable.setStackInSlot(0,ItemStack.EMPTY);
+                helper.assertTrue(ItemStack.matches(direct.getStackInSlot(0),blade),"Reserved native modifiable slot rejects overwrite");
+            }
+            var crystal=NativeForgePowerGameTests.stack(helper,"sololeveling:mana_crystal_s");
+            helper.assertTrue(pylonDirect.insertItem(0,crystal.copy(),false).getCount()==1&&pylonDirect.getStackInSlot(0).isEmpty(),
+                "Cached Pylon input rejects actual crystal insertion during reservation");
+            for(var capability:cached)for(int slot=0;slot<capability.getSlots();slot++){
+                var before=capability.getStackInSlot(slot).copy();
+                helper.assertTrue(capability.extractItem(slot,1,false).isEmpty()
+                        &&capability.insertItem(slot,handle.copy(),false).getCount()==1
+                        &&ItemStack.matches(capability.getStackInSlot(slot),before),
+                    "Every cached exposed native item capability is dynamically protected");
+            }
+            helper.assertTrue(reserved.lot(lot.id).stack.equals(lot.stack)&&reserved.productionEvidence(
+                new com.huntersandgates.society.commerce.IndustrialKnowledge.Key(1,0,
+                    "huntersgates:forgeworks/shaping/argentite_sword_blade","huntersgates:argentite_sword_blade")).isEmpty(),
+                "Protection performs no stock mutation or manufacturing");
+            f.carrier.hg$setServices(current);
+            helper.assertTrue(ItemStack.matches(direct.extractItem(0,1,false),blade)
+                    &&direct.getStackInSlot(0).isEmpty()&&direct.insertItem(1,handle.copy(),false).isEmpty(),
+                "Removing the controlled pre-transfer claim restores normal cached handler behavior");
+        }
+        helper.succeed();
+    }
+
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState previous;final Tag quarantine;final CommerceState state;final long cycle;

@@ -26,7 +26,7 @@ public final class DungeonMaterialEvents {
     public static void tick(EntityTickEvent.Post event){
         if(ModList.get().isLoaded("hunter_society")&&event.getEntity() instanceof HunterEntity hunter
                 &&hunter.level() instanceof ServerLevel level
-                &&Math.floorMod((long)hunter.tickCount+hunter.getId(),40)==0)
+                &&Math.floorMod((long)hunter.tickCount+hunter.getId(),NativeDungeonMaterialWork.workCadence(hunter))==0)
             NativeDungeonMaterialWork.tick(hunter,level);
     }
 }

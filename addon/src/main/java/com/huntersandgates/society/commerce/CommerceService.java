@@ -368,11 +368,24 @@ public final class CommerceService {
         drop.discard();state.changed();data.setDirty();return true;
     }
 
+    /** Read-only capacity/replay check for a verified mining candidate. */
+    public static boolean canAcceptOriginalOre(MinecraftServer server,UUID guild,UUID instance,
+            com.huntersandgates.equipment.GateDepositPlan.Placement placement){
+        if(server==null||!server.isSameThread()||guild==null||instance==null||placement==null)return false;
+        var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var state=services.commerce();var c=placement.cell();
+        var source=com.huntersandgates.immersion.DungeonMaterialPolicy.oreSource(instance,c.x(),c.y(),c.z());
+        return state.lots.size()<CommerceState.MAX_LOTS&&state.canRecoverMaterial(source)
+                &&state.lots.values().stream().filter(l->l.owner.equals(Owner.guild(guild))
+                    &&l.status!=LotStatus.CLAIMED).count()<16;
+    }
     /** Actual finite ore removal and native loot -> existing original-material lot.
      * All ordinary denials occur before removal; never emit a second ground drop.
      * Independent chunk and SavedData writes still require crash qualification. */
     public static boolean extractOriginalOre(HunterEntity miner,UUID instance,
             com.huntersandgates.equipment.GateDepositPlan.Placement placement){
+        if(!com.huntersandgates.immersion.NativeDungeonMaterialWork.oreSettlementReady(miner,instance,placement))return false;
         var guild=com.huntersandgates.immersion.NativeDungeonMaterialWork.oreOwner(miner,instance,placement);
         if(guild==null)return false;
         var level=(ServerLevel)miner.level();var server=level.getServer();thread(server);

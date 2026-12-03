@@ -118,6 +118,22 @@ public final class NpcArtifactUse {
         }
         return null;
     }
+    private static boolean miningEffect(CatalogArtifactEffects.Effect e){
+        return e!=null&&e.mode()==CatalogArtifactEffects.Mode.SELF_STATUS&&MobEffects.DIG_SPEED.equals(e.status());
+    }
+    private static boolean minerCareer(MinecraftServer server,SocietyHunterProfile profile){
+        var services=SocietyServices.state(server);
+        if(services==null||profile==null||profile.hunterId==null)return false;
+        var person=services.life().person(profile.hunterId);
+        return person!=null&&person.career()==com.huntersandgates.society.life.LifeState.Career.GATE_MINER
+            &&com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,profile.hunterId)
+                ==com.huntersandgates.immersion.ProfessionDutyService.Duty.GATE_RESOURCES;
+    }
+    private static double miningUrgency(HunterEntity actor,CatalogArtifactEffects.Effect e){
+        return miningEffect(e)&&CatalogArtifactEffects.statusAvailable(actor,e)
+            &&com.huntersandgates.immersion.NativeDungeonMaterialWork.miningArtifactReady(actor)
+            ?20+e.amplifier()+e.ticks()/12000D:0;
+    }
     private static double reserveValue(NpcDefinition d,ItemStack stack){
         if(d.manaHeart())return d.remaining(stack)*NpcArtifactResource.RESTORE_POINTS;
         var effect=d.effect();
@@ -162,6 +178,7 @@ public final class NpcArtifactUse {
         if(!lot.accessorySlot.isEmpty())return true;
         var stack=decode(server,lot);var d=supported(stack);
         if(d==null)return false;
+        if(miningEffect(d.effect())&&!minerCareer(server,profile))return false;
         if(!d.manaHeart()&&d.effect().mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY
                 &&!summonReserveUseful(server,data,profile))return false;
         double value=reserveValue(d,stack);
@@ -197,7 +214,8 @@ public final class NpcArtifactUse {
             case GATE_SCAN -> NpcArtifactScout.canScout(actor,profile);
             case ALLY_HEAL,ALLY_CLEANSE,ALLY_STATUS -> role.contains("heal")||role.contains("support");
             case TARGET_STATUS,TARGET_FREEZE,TARGET_IGNITE,KNOCKBACK,DISPEL -> !role.contains("heal");
-            case SELF_STATUS -> NpcArtifactMobility.jumpEffect(e)?NpcArtifactMobility.jumpReady(actor)
+            case SELF_STATUS -> miningEffect(e)?minerCareer(server,profile)
+                :NpcArtifactMobility.jumpEffect(e)?NpcArtifactMobility.jumpReady(actor)
                 :NpcArtifactVision.supports(e)?NpcArtifactVision.prepare(actor)!=null
                 :!e.status().equals(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST)
                 &&!e.status().equals(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED)
@@ -249,14 +267,20 @@ public final class NpcArtifactUse {
             &&!PowerOperations.suppressed(hunter)&&!PowerOperations.phasing(hunter);
     }
     /** Called at most once per second by the existing native entity tick. */
-    public static boolean tick(HunterEntity hunter){return decide(hunter,false);}
+    public static boolean tick(HunterEntity hunter){return decide(hunter,false,false);}
     /** Only the actual native ground-jump entry point calls this mode. */
     public static void beforeGroundJump(HunterEntity hunter){
-        if(NpcArtifactMobility.jumpReady(hunter))decide(hunter,true);
+        if(NpcArtifactMobility.jumpReady(hunter))decide(hunter,true,false);
     }
-    private static boolean decide(HunterEntity hunter,boolean jumping){
+    /** Only an actual authorized original-ore work start may trigger this family. */
+    public static void beforeMining(HunterEntity hunter){
+        if(com.huntersandgates.immersion.NativeDungeonMaterialWork.miningArtifactReady(hunter))
+            decide(hunter,false,true);
+    }
+    private static boolean decide(HunterEntity hunter,boolean jumping,boolean mining){
         if(!eligible(hunter)||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
         if(jumping&&!NpcArtifactMobility.jumpReady(hunter))return false;
+        if(mining&&!com.huntersandgates.immersion.NativeDungeonMaterialWork.miningArtifactReady(hunter))return false;
         // Safe actors can still aid allies, but skip personal and hostile decisions.
         boolean safeIdle=hunter.getHealth()>hunter.getMaxHealth()*.8
                 &&hunter.getActiveEffects().stream().noneMatch(x->!x.getEffect().value().isBeneficial())
@@ -276,8 +300,8 @@ public final class NpcArtifactUse {
             if(now<0)return false;
             // Existing native night vision can notice another actual threat
             // without spending a second artifact charge.
-            if(!jumping&&NpcArtifactVision.noticeActive(hunter))return false;
-            LivingEntity target=jumping||safeIdle?null:NpcArtifactCombat.target(hunter);
+            if(!jumping&&!mining&&NpcArtifactVision.noticeActive(hunter))return false;
+            LivingEntity target=jumping||mining||safeIdle?null:NpcArtifactCombat.target(hunter);
             if(target!=null&&NpcAegisEscrow.activate(hunter,data,state,profile,target,now))return true;
             java.util.List<HunterEntity> nearby=null;
             java.util.List<LivingEntity> summons=null;
@@ -291,7 +315,7 @@ public final class NpcArtifactUse {
                 var stack=decode(server,lot);var definition=supported(stack);
                 if(definition==null||state.npcArtifactReadyAt(profile.hunterId,definition.key())>now
                         ||CommerceService.marketValue(stack,data)<=0)continue;
-                if(jumping!=NpcArtifactMobility.jumpEffect(definition.effect()))continue;
+                if(jumping!=NpcArtifactMobility.jumpEffect(definition.effect())||mining!=miningEffect(definition.effect()))continue;
                 if(definition.manaHeart()){
                     double score=NpcArtifactResource.urgency(hunter,profile,target);
                     SlotPlan loadout=score>0?planSlot(server,state,hunter,lot,definition,now):null;
@@ -309,7 +333,7 @@ public final class NpcArtifactUse {
                     recipient=NpcArtifactSupport.choose(hunter,effect,nearby);
                 }else if(effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY){
                     if(summons==null)summons=NpcArtifactSpecial.woundedSummons(hunter);
-                }else if(!jumping&&safeIdle&&effect.mode()!=CatalogArtifactEffects.Mode.GATE_SCAN)continue;
+                }else if(!jumping&&!mining&&safeIdle&&effect.mode()!=CatalogArtifactEffects.Mode.GATE_SCAN)continue;
                 var recipients=effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY?summons:java.util.List.<LivingEntity>of();
                 Vec3 destination=effect.mode()==CatalogArtifactEffects.Mode.BLINK
                     ?NpcArtifactMobility.prepare(hunter,effect,recipient).orElse(null):null;
@@ -318,7 +342,7 @@ public final class NpcArtifactUse {
                     if(!safeIdle||!NpcArtifactScout.canScout(hunter,profile))continue;
                     survey=surveys.computeIfAbsent(effect.amount(),range->NpcArtifactScout.prepare(hunter,profile,state,range,now)).orElse(null);
                 }
-                double score=effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN?(survey==null?0:10+effect.amount()/128D)
+                double score=mining?miningUrgency(hunter,effect):effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN?(survey==null?0:10+effect.amount()/128D)
                     :urgency(hunter,effect,recipient,recipients,destination);
                 if(score<=0)continue;
                 SlotPlan loadout=planSlot(server,state,hunter,lot,definition,now);
@@ -329,7 +353,7 @@ public final class NpcArtifactUse {
             if(choice==null||!eligible(hunter))return false;
             var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
-                    ||(d.manaHeart()?NpcArtifactResource.urgency(hunter,profile,recipient)<=0
+                    ||(mining?miningUrgency(hunter,d.effect())<=0:d.manaHeart()?NpcArtifactResource.urgency(hunter,profile,recipient)<=0
                         :d.effect().mode()==CatalogArtifactEffects.Mode.GATE_SCAN
                         ?!NpcArtifactScout.valid(hunter,profile,state,choice.survey,d.effect().amount(),now)
                         :urgency(hunter,d.effect(),recipient,choice.summons,choice.destination)<=0)
@@ -363,7 +387,7 @@ public final class NpcArtifactUse {
             // Debit the exact original and reserve the shared family deadline
             // before a native effect can invoke other callbacks.
             var effect=d.effect();
-            boolean applied=eligible(hunter)&&(d.manaHeart()
+            boolean applied=eligible(hunter)&&(mining?miningUrgency(hunter,effect)>0&&CatalogArtifactEffects.applyStatus(hunter,effect):d.manaHeart()
                 ?NpcArtifactResource.restore(hunter,profile,recipient)
                 :effect.mode()==CatalogArtifactEffects.Mode.GATE_SCAN
                 ?NpcArtifactScout.commit(hunter,profile,state,choice.survey,effect.amount(),now)

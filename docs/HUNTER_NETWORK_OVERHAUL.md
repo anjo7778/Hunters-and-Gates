@@ -865,3 +865,24 @@ picker visual review. Existing dispatch, withdrawal, city, compatibility,
 reconnect and evidence gates are retained. No production deployment logic,
 release version, pack pins or active candidates are changed. Actual CI
 execution and visual review are required.
+
+
+## Revision 20 — persistent command feedback and stale controls
+
+Keep the Revision 19 candidate and its CI intact. The live incident map
+now exposes the last authenticated command acknowledgement separately from
+the native queued/dispatched/withdrawn status. A successful targeted
+submission returns to the live map. Rejections and response timeouts
+open the pageable Details reader at the actual server reason or honest
+unknown-outcome message. Later read-only polling cannot erase that
+feedback. A timeout never triggers a mutation retry. Expired observations
+immediately disable mutation controls, including during pending reads;
+old responder counts are labelled as last samples. No packet, native
+roster, authorization, lifecycle or release change.
+
+The pure IncidentCommandFeedback model compiled with actual OpenJDK 21;
+32,016 standalone assertions passed against blob
+183c9b389672ecefbe997416513bcfb36bfc8641. Matching JUnit source and strict
+rendered acknowledgement metadata checks are included; synthetic
+negative cases reject fabricated/contradictory acknowledgement states.
+The native client execution and visual geometry remain unverified.

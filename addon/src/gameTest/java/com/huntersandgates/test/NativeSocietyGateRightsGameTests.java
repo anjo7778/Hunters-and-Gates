@@ -534,6 +534,29 @@ public final class NativeSocietyGateRightsGameTests {
                                 &&beforeRegroup.equals(profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList()),
                         "A recovered assault group resumes native targeting with no fabricated profile or reward changes");
 
+                var retreat=com.huntersandgates.society.raid.NativeRaidRetreatOrder.set(viewer.player,true);
+                helper.assertTrue(retreat.ok()&&choose.invoke(null,helper.getLevel(),viewer.player,28.0)==null
+                                &&choose.invoke(null,helper.getLevel(),viewer.player,15.0)==nearest,
+                        "A verified current owner retreat request uses native assault follow even before fatigue, leaving bodyguards native");
+                danger.setTarget(viewer.player);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)!=null,
+                        "An explicit retreat request still cannot suppress immediate native danger");
+                danger.setTarget(null);
+                services.autonomousTactics(false);
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest,
+                        "Disabling the tactical policy disables the requested retreat");
+                services.autonomousTactics(true);
+                String retreatKey=com.huntersandgates.society.raid.NativeRaidRetreatOrder.KEY;
+                var savedOrder=session.getCompound(retreatKey).copy();
+                session.getCompound(retreatKey).putUUID("gate",UUID.randomUUID());
+                helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest,
+                        "Another gate's retreat order cannot apply to this raid");
+                session.put(retreatKey,savedOrder);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeRaidRetreatOrder.set(viewer.player,false).ok()
+                                &&!session.contains(retreatKey)&&choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest
+                                &&beforeRegroup.equals(profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList()),
+                        "Cancelling the request resumes normal pursuit without changing native profile resources");
+
                 // Actual native quiet squad query, not a mocked rescue state.
                 for(var hostile:monsters)hostile.discard();
                 for(var body:bodies)body.setTarget(null);

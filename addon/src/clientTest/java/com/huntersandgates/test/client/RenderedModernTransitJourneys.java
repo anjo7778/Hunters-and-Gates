@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.test.NativePlatformWait;
 import com.huntersandgates.test.NativeTimetableBound;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
@@ -358,6 +359,13 @@ public final class RenderedModernTransitJourneys {
             }
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        Vec3 waiting=Vec3.atBottomCenterOf(leg.origin.boarding());
+        NativePlatformWait.Decision waitingInput=selected==null&&!mc.player.isPassenger()&&(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))
+                ?NativePlatformWait.decide(new NativePlatformWait.Point(mc.player.getX(),mc.player.getY(),mc.player.getZ()),
+                        new NativePlatformWait.Point(waiting.x,waiting.y,waiting.z),mc.player.onGround(),(x,y,z)->{
+                            var floor=new BlockPos(x,y,z);
+                            return mc.level.hasChunkAt(floor)&&mc.level.getBlockState(floor).is(org.mtr.registry.Blocks.PLATFORM.get());
+                        }):null;
         if(diagnostic){
             leg.diagnosticAt=now;leg.diagnosticSamples++;
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
@@ -366,6 +374,8 @@ public final class RenderedModernTransitJourneys {
             facts.put("route",Long.toString(leg.nativeRoute));facts.put("counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));
             facts.put("counts_order",List.of("visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"));
             facts.put("fleet",fleetFacts);facts.put("doors",doorFacts);facts.put("selected",selected==null?"none":Long.toString(selected.vehicle));
+            if(waitingInput!=null)facts.put("platform_waiting",Map.of("target",point(waiting),"decision",waitingInput.name(),
+                    "forward",waitingInput.forward(),"jump",false,"scope","Ordinary input on loaded original platform footing only"));
             facts.put("on_ground",mc.player.onGround());facts.put("horizontal_collision",mc.player.horizontalCollision);
             facts.put("below_player",mc.level.getBlockState(mc.player.blockPosition().below()).toString());
             facts.put("player_motion",point(mc.player.getDeltaMovement()));
@@ -393,13 +403,20 @@ public final class RenderedModernTransitJourneys {
                     "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),
                     "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));
         }
-        if(selected==null){stopWalking();return false;}
+        if(selected==null){
+            if(waitingInput!=null&&waitingInput.forward())walkToward(waiting,false);
+            else stopWalking();
+            return false;
+        }
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
-        Vec3 delta=selected.target.subtract(mc.player.position());
-        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
-        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+        walkToward(selected.target,true);
         return false;
+    }
+    private void walkToward(Vec3 target,boolean allowJump){
+        Vec3 delta=target.subtract(mc.player.position());
+        mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+        mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(allowJump&&delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
     }
     /** Diagnostic only: the separate native_wait receipt governs boarding.
      * Every original fare/door/boarding assertion remains. No clock, timetable, admission or vehicle

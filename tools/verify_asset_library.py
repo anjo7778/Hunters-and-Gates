@@ -15,9 +15,11 @@ ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
                   PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png",
                   *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
+PHONE_SOURCE = "Hunters & Gates original smartphone resources"
+PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
 FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
               for family in ("Inter", "Rajdhani", "Orbitron")}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
+NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", ORIGINAL_TEXT_SOURCE: "Appearance-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
            "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"}
 
 
@@ -37,8 +39,8 @@ def verify(root=ROOT, jar=None):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
         source = item.get("source")
-        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE}
-        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else {ORIGINAL_TEXT_PATH}
+        original = source in {ORIGINAL_SOURCE, ORIGINAL_TEXT_SOURCE, PHONE_SOURCE}
+        allowed_original_paths = ORIGINAL_PATHS if source == ORIGINAL_SOURCE else PHONE_PATHS if source == PHONE_SOURCE else {ORIGINAL_TEXT_PATH}
         font_source = item.get("source") in FONT_PATHS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
                 or (original and (path not in allowed_original_paths or item.get("license") != "PROJECT-ORIGINAL"))

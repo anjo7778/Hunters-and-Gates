@@ -643,15 +643,17 @@
     {
       "id": "huntersgates/lang/en_us.json",
       "source": "Hunters & Gates original appearance localization",
-      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control.",
+      "source_path": "Original English key and category labels authored for the Phase 2 native appearance control, plus first-party smartphone item name from PR #56.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "Project-original localization text; no donor assets.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "f0bc9b66650330d8e6ecf829fd5358d5701ea593b06a3b4c36d49c5b25e69017",
-      "modifications": [],
-      "purpose": "Configurable native appearance key label and category."
+      "sha256": "33f4256fa0eef002a42a5e0e3582670b75fa043f755570b1f401b47e59eb569b",
+      "modifications": [
+        "Combined project-original appearance and smartphone localization keys; both original notices retained."
+      ],
+      "purpose": "Configurable native appearance key label and category, and the original smartphone item name."
     },
     {
       "id": "typography/inter/font",
@@ -739,6 +741,19 @@
       "sha256": "1906b2fb1f4c28222dd82747a0ba410f62b8e7337cd111a17ed935354fec1f92",
       "modifications": [],
       "purpose": "Scoped native TrueType provider with vanilla fallback; not a global font replacement."
+    },
+    {
+      "id": "huntersgates/phone/smartphone.json",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/smartphone.json",
+      "sha256": "e53f844abbe186683395a77923673ee33b119b292adcb9fafe7cc25158e9fb74",
+      "modifications": [],
+      "purpose": "Original cuboid item geometry referencing only vanilla Minecraft block textures by resource ID."
     }
   ]
 }

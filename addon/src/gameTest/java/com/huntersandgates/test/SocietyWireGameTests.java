@@ -178,12 +178,16 @@ public final class SocietyWireGameTests {
                         com.huntersandgates.society.network.IncidentOperationsView.Dispatch.DISPATCHED,false,1));
         var rows=new ArrayList<Row>();
         for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
-        var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));
-        var b=buffer(helper);
-        try {
-            SocietyNetwork.Reply.CODEC.encode(b,reply);
-            helper.assertTrue(reply.equals(SocietyNetwork.Reply.CODEC.decode(b))&&b.readableBytes()==0,"All presentation variants round-trip without actual item NBT");
-        } finally {b.release();}
+        for(int offset=0;offset<rows.size();offset+=com.huntersandgates.society.network.SocietyView.PAGE_SIZE){
+            var chunk=rows.subList(offset,Math.min(rows.size(),offset+com.huntersandgates.society.network.SocietyView.PAGE_SIZE));
+            var reply=new SocietyNetwork.Reply(8+offset,new Snapshot(Page.SERVICES,offset,rows.size(),0,0,true,false,"loaded","",chunk));
+            var b=buffer(helper);
+            try {
+                SocietyNetwork.Reply.CODEC.encode(b,reply);
+                helper.assertTrue(reply.equals(SocietyNetwork.Reply.CODEC.decode(b))&&b.readableBytes()==0,
+                        "All presentation variants round-trip in bounded pages without actual item NBT");
+            } finally {b.release();}
+        }
         var malformed=buffer(helper);
         try {
             malformed.writeVarLong(1);malformed.writeByte(Page.MARKET.ordinal());

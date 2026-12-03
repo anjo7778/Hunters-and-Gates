@@ -1,0 +1,290 @@
+name: Phase 7 native transition diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase7-native-transition-20261203']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase7-native-transition-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  four-native-cases:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase7-native-transition-20261203'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Pin exact source and four-case diagnostic inputs
+        run: |
+          git log -1 --format=%H
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import json
+          import os
+          import subprocess
+          destination = Path('addon/build/phase7-native-transition-evidence')
+          destination.mkdir(parents=True, exist_ok=True)
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['GITHUB_SHA'], 'Checkout is not the pushed source'
+          subprocess.run(['git', 'diff', '--exit-code', 'HEAD'], check=True)
+          cases = [
+              {'name': 'originalCollectorWalksChopsAndListsFiniteOriginalOak', 'batch': 'huntersgates_native_timber', 'timeout_ticks': 1000},
+              {'name': 'postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls', 'batch': 'huntersgates_native_timber_post_control_isolation', 'timeout_ticks': 1000},
+              {'name': 'nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath', 'batch': 'huntersgates_native_red_gate_journey', 'timeout_ticks': 30000},
+              {'name': 'nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement', 'batch': 'huntersgates_native_gate_clear_handoff_diagnostic', 'timeout_ticks': 30000},
+          ]
+          expression = '^(?:originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement)$'
+          (destination / 'selection.json').write_text(json.dumps({
+              'diagnostic_only': True, 'full_acceptance': False, 'filter': expression, 'cases': cases,
+              'batch_policy': 'Four distinct native batches; no specified execution order.',
+              'original_per_test_bounds': 'Unchanged; no clock, retry or timeout adjustment.',
+          }, indent=2) + '\n')
+          source_paths = [
+              '.github/workflows/phase7-native-transition-diagnostic.yml', 'addon/build.gradle',
+              'addon/gradle.properties', 'pack.lock.json', 'addon/dependencies.lock.json',
+              'addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java',
+              'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java',
+              'addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json',
+          ]
+          (destination / 'source.json').write_text(json.dumps({
+              'schema': 1, 'diagnostic_only': True, 'full_acceptance': False,
+              'source_commit': head,
+              'source_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'ref': os.environ['GITHUB_REF'],
+              'files': [{'path': name, 'bytes': Path(name).stat().st_size,
+                         'sha256': hashlib.sha256(Path(name).read_bytes()).hexdigest()} for name in source_paths],
+              'scope': 'Selected native mechanism diagnostics only; not original PR193 or full acceptance.',
+          }, indent=2) + '\n')
+          init = Path(os.environ['RUNNER_TEMP']) / 'phase7-native-transition.gradle'
+          init.write_text('''import groovy.json.JsonOutput
+          allprojects {
+              tasks.withType(JavaExec).configureEach {
+                  if (name == 'runGameTestServer') {
+                      systemProperty 'huntersgates.timberDiagnostic', 'true'
+                      doFirst {
+                          def record = [executable: javaLauncher.get().executablePath.asFile.toString(),
+                              workingDirectory: gameDirectory.get().asFile.toString(), allJvmArgs: allJvmArgs,
+                              mainClass: mainClass.orNull, mainModule: mainModule.orNull,
+                              classpath: (classpath.files + classpathProvider.files).collect { it.toString() },
+                              args: args, argumentProviders: argumentProviders.collect { it.asArguments().toList() },
+                              selectedEnvironment: environmentProperty.get()]
+                          def output = new File(project.projectDir, 'build/phase7-native-transition-evidence/native-java-launch.json')
+                          output.parentFile.mkdirs()
+                          output.text = JsonOutput.prettyPrint(JsonOutput.toJson(record)) + '\\n'
+                      }
+                  }
+              }
+          }
+          ''')
+          (destination / 'diagnostic-init.gradle').write_bytes(init.read_bytes())
+          # Keep the original hosted native defaults: no heap, worker, processor
+          # or parallelism override. The init file only opts in and records inputs.
+          command = ['./gradlew', '--no-daemon', '-I', str(init), '-PfullPackRuntime=true',
+                     '-PcityRuntime=true', '-PtransportRuntime=true', '-PgameTestFilter=' + expression,
+                     'runGameTestServer']
+          (destination / 'command.json').write_text(json.dumps({
+              'source_commit': head, 'working_directory': 'addon', 'argv': command,
+              'timber_property': {'huntersgates.timberDiagnostic': 'true'},
+              'runtime_defaults': 'Original build.gradle and gradle.properties; no resource tuning.',
+          }, indent=2) + '\n')
+          PY
+      - name: Verify pinned complete native city and transport dependencies
+        id: dependencies
+        shell: bash
+        run: python tools/fetch_addon_dependencies.py --full-pack 2>&1 | tee "$RUNNER_TEMP/phase7-native-transition-dependencies.log"
+      - name: Run four selected native diagnostic cases
+        id: native
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import datetime
+          import json
+          import subprocess
+          import sys
+          destination = Path('addon/build/phase7-native-transition-evidence')
+          command = json.loads((destination / 'command.json').read_text())
+          started = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          with (destination / 'native-stdout.log').open('wb') as log:
+              process = subprocess.Popen(command['argv'], cwd=command['working_directory'],
+                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              while chunk := process.stdout.read1(65536):
+                  log.write(chunk)
+                  log.flush()
+                  sys.stdout.buffer.write(chunk)
+                  sys.stdout.buffer.flush()
+              code = process.wait()
+          (destination / 'native-exit.json').write_text(json.dumps({
+              'source_commit': command['source_commit'], 'started_utc': started,
+              'finished_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'returncode': code, 'diagnostic_only': True, 'full_acceptance': False,
+          }, indent=2) + '\n')
+          raise SystemExit(code if code >= 0 else 128 - code)
+          PY
+      - name: Preserve original evidence and verify selected native identities
+        if: always()
+        env:
+          NATIVE_STEP_OUTCOME: ${{ steps.native.outcome }}
+          DEPENDENCY_STEP_OUTCOME: ${{ steps.dependencies.outcome }}
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import gzip
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import xml.etree.ElementTree as ET
+          destination = Path('addon/build/phase7-native-transition-evidence')
+          destination.mkdir(parents=True, exist_ok=True)
+          expected_names = [
+              'originalcollectorwalkschopsandlistsfiniteoriginaloak',
+              'postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols',
+              'nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath',
+              'nativecompletedreturnexposescleanupbeforematuresocietysettlement',
+          ]
+          errors, logs, copies = [], [], []
+          def record(path):
+              raw = path.read_bytes()
+              return {'file': path.name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+          # Copy original XML/launch inputs before interpreting success or failure.
+          originals = [(Path('addon/build/gametest-world/gametest-results.xml'), 'native.xml')]
+          originals += [(p, p.name) for p in Path('addon/build/moddev').glob('gameTestServer*') if p.is_file()]
+          for source, name in originals:
+              if source.is_file():
+                  target = destination / name
+                  shutil.copyfile(source, target)
+                  copies.append({'source': source.as_posix(), **record(target)})
+          for source, name in [
+              (destination / 'native-stdout.log', 'native-stdout.log.gz'),
+              (Path('addon/build/gametest-world/logs/latest.log'), 'native-latest.log.gz'),
+              (Path(os.environ['RUNNER_TEMP']) / 'phase7-native-transition-dependencies.log', 'dependencies-stdout.log.gz'),
+          ]:
+              if not source.is_file():
+                  continue  # Never manufacture a missing native/server log.
+              target = destination / name
+              digest, size = hashlib.sha256(), 0
+              with source.open('rb') as original, target.open('wb') as output:
+                  with gzip.GzipFile(filename='', mode='wb', fileobj=output, compresslevel=6, mtime=0) as compressed:
+                      while chunk := original.read(1024 * 1024):
+                          digest.update(chunk)
+                          size += len(chunk)
+                          compressed.write(chunk)
+              logs.append({'source': source.as_posix(), 'archive': name,
+                           'original_bytes': size, 'original_sha256': digest.hexdigest(),
+                           'compressed_bytes': target.stat().st_size,
+                           'compressed_sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
+          (destination / 'originals.json').write_text(json.dumps({
+              'schema': 1, 'source_commit': os.environ['GITHUB_SHA'], 'logs': logs, 'copies': copies,
+          }, indent=2) + '\n')
+          rows, xml_error = [], None
+          xml = destination / 'native.xml'
+          if xml.is_file():
+              try:
+                  root = ET.parse(xml).getroot()
+                  for case in root.iter('testcase'):
+                      issues = [{'kind': tag, 'attributes': item.attrib, 'text': item.text}
+                                for tag in ('failure', 'error', 'skipped') for item in case.iter(tag)]
+                      rows.append({'classname': case.get('classname'), 'name': case.get('name'),
+                                   'time': case.get('time'), 'issues': issues})
+                  identities = [(r['classname'], r['name']) for r in rows]
+                  if len(set(identities)) != len(identities): errors.append('Duplicate native testcase identities')
+                  if Counter(r['name'] for r in rows) != Counter(expected_names): errors.append('Actual native XML is not the exact four-case selection')
+                  if any(not r['classname'] for r in rows): errors.append('Missing native testcase classname')
+                  for suite in root.iter():
+                      if suite.tag in ('testsuite', 'testsuites'):
+                          if 'tests' in suite.attrib and int(suite.get('tests')) != len(list(suite.iter('testcase'))): errors.append('XML declared testcase count differs')
+                          for tag, attr in [('failure', 'failures'), ('error', 'errors'), ('skipped', 'skipped')]:
+                              if attr in suite.attrib and int(suite.get(attr)) != len(list(suite.iter(tag))): errors.append('XML declared ' + attr + ' differs')
+              except (ET.ParseError, ValueError) as failure:
+                  xml_error = str(failure)
+                  errors.append('Original native XML cannot be interpreted')
+          else:
+              errors.append('No original native XML; no native completion claimed')
+          actual_mods, selections, completions = [], [], []
+          latest = destination / 'native-latest.log.gz'
+          if latest.is_file():
+              text = gzip.decompress(latest.read_bytes()).decode('utf-8')
+              blocks, current = [], None
+              for line in text.splitlines():
+                  if 'Mod List:' in line:
+                      if current: blocks.append(current)
+                      current = []
+                      continue
+                  if current is not None:
+                      match = re.search(r'\t\t(.+)\s+([^\s]+)\s+\(([a-z0-9_.-]+)\)\s*$', line)
+                      if match:
+                          current.append({'id': match[3], 'version': match[2], 'display': match[1]})
+                          continue
+                      if not line.strip() or 'Name Version (Mod Id)' in line: continue
+                      if current: blocks.append(current)
+                      current = None
+              if current: blocks.append(current)
+              if len(blocks) == 1: actual_mods = blocks[0]
+              else: errors.append('Expected one complete actual loaded-mod list')
+              expected_mods = set('automobility curios epicfight epicparcool geckolib hunter_society huntersgates huntersgates_test lostcities minecraft mtr neoforge parcool playeranimator simpleplanes slrdungeons slrforge sls sololeveling wom'.split())
+              if {m['id'] for m in actual_mods} != expected_mods or len(actual_mods) != 20: errors.append('Actual loaded mods differ from the full city/transport profile')
+              selections = [{'selected': int(n), 'registered': int(total), 'expression': expression}
+                            for n, total, expression in re.findall(r'HG_DIAGNOSTIC_ONLY: (\d+) of (\d+) native tests selected by (.*?); this is not a full acceptance run', text)]
+              expected_filter = '^(?:originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath|nativeCompletedReturnExposesCleanupBeforeMatureSocietySettlement)$'
+              if not selections or any(s['selected'] != 4 or s['expression'] != expected_filter for s in selections): errors.append('Native selection witness differs from the literal diagnostic filter')
+              completions = [int(n) for n in re.findall(r'(\d+) GAME TESTS COMPLETE', text)]
+              if completions != [4]: errors.append('Native server did not report exactly four completed cases')
+          else:
+              errors.append('No original native server log; actual mod/selection evidence unavailable')
+          actual_head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True)
+          head = actual_head.stdout.strip() if actual_head.returncode == 0 else None
+          if head != os.environ['GITHUB_SHA']: errors.append('Collection checkout differs from pushed source')
+          native_exit = json.loads((destination / 'native-exit.json').read_text()) if (destination / 'native-exit.json').is_file() else None
+          failing = [r for r in rows if r['issues']]
+          passed = not errors and not failing and native_exit is not None and native_exit['returncode'] == 0
+          result = {'schema': 1, 'diagnostic_only': True, 'full_acceptance': False,
+                    'source_commit': os.environ['GITHUB_SHA'], 'actual_checkout': head,
+                    'native_step_outcome': os.environ['NATIVE_STEP_OUTCOME'],
+                    'dependency_step_outcome': os.environ['DEPENDENCY_STEP_OUTCOME'],
+                    'native_process': native_exit, 'expected_cases': expected_names, 'actual_cases': rows,
+                    'exact_selected_case_receipt': not errors, 'all_diagnostic_cases_passed': passed,
+                    'nonpassing_cases': failing, 'xml_error': xml_error, 'evidence_errors': errors,
+                    'actual_mods': actual_mods, 'native_selection_witnesses': selections,
+                    'native_completion_counts': completions,
+                    'scope': 'Four selected mechanism cases only; cannot replace full acceptance or reinterpret the failed original source.'}
+          (destination / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps({'diagnostic_only': True, 'cases': len(rows), 'nonpassing': len(failing),
+                            'all_diagnostic_cases_passed': passed, 'evidence_errors': errors}))
+          raise SystemExit(0 if passed else 1)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: phase7-native-transition-diagnostic-${{ github.sha }}
+          path: |
+            addon/build/phase7-native-transition-evidence/*.json
+            addon/build/phase7-native-transition-evidence/*.gz
+            addon/build/phase7-native-transition-evidence/*.xml
+            addon/build/phase7-native-transition-evidence/*.txt
+            addon/build/phase7-native-transition-evidence/*.gradle
+          if-no-files-found: error
+          retention-days: 14

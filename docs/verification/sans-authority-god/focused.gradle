@@ -1,0 +1,32 @@
+// Opt-in focused native acceptance. The normal CI suite remains unfiltered.
+def selected = [
+    'copiedCertificatesAndLegacySkillCannotGrantAuthorityOrSpendNativeResources',
+    'forgedAndUndeliveredFragmentInstancesCannotAttuneOrConsume',
+    'oldWorldMigrationPreservesPolicyAndHasNoInventedAuthority',
+    'nativeNbtRetainsConsumedFragmentAndClaimsAndQuarantinesDamage',
+    'finalJudgmentKeepsItsCapturedVictimInACrowdAndNeverCopiesItsBudget',
+    'finalJudgmentEndsOnTargetDeathWithoutRetargeting',
+    'finalJudgmentEndsWhenItsTargetLosesObservedSight',
+    'finalJudgmentRechecksNativeProtectionBeforeLaterStages',
+    'absoluteDominionPaysChargesSlowsAndReleasesOnlyEligibleTargets',
+    'corridorPaysForObservedEndpointsTravelsAndStopsWhenUpkeepFails',
+    'earnedGodCorridorPaysSeparatelyForTwoPairs',
+    'armageddonHasEightPaidWavesAndOneFiniteFourBlasterBudget',
+    'sansMenuCastCommandPaysAffordablePhantomQuoteAndRefusesUnaffordableRetry',
+    'sansMenuReadoutPreservesNativeStateAndMatchesActualProfilePayments',
+    'worldLedgerAndPolicySurviveNbtReloadWithoutReleasingConflicts',
+    'futureSchemaAndMalformedHoldingsPreserveTheOriginalTag',
+    'catalogGrowthPreservesSettingsAndOverflowQuarantinesWithoutStartupFailure',
+    'revisionExhaustionCannotPartiallyMutateOwnership',
+    'staleAndUnauthorizedEditsCannotOverwriteCommittedWorldSettings',
+    'announcedSanctuaryRejectsActualNativeOffenseBeforePaymentAndCannotGrantAuthority',
+    'actualMixedDamageTimedSanctuariesAndGuardianDeathsAdvanceOnlyTheLiveAttempt',
+    'commandCreditsActualHeldNativeWeaponDamageButNotBareHands',
+]
+gradle.projectsEvaluated {
+    rootProject.tasks.named('runGameTestServer') {
+        maxHeapSize = '1536m'
+        jvmArgs '-XX:ActiveProcessorCount=2'
+        systemProperty 'huntersgates.gameTestFilter', selected.join(',')
+    }
+}

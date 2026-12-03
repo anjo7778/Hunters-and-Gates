@@ -1,0 +1,3 @@
+Hunters & Gates — original Judgment Fragment model
+
+The item model definition at assets/huntersgates/models/item/judgment_fragment.json was authored for the project. It references minecraft:item/generated and minecraft:item/echo_shard by resource identifier; no Minecraft parent model, vanilla texture or third-party artwork is copied or redistributed here. Those referenced Minecraft assets remain external and are not covered by this first-party provenance record. No separate license grant is asserted. The exact repository path and SHA-256 hash of the four-line definition are recorded in the asset manifest.

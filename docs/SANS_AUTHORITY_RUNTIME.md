@@ -125,5 +125,5 @@ mastery/room witnesses and then exercise the real native job selection, item
 delivery/consumption, journal and final checkpoint APIs. They are not evidence
 of a complete human playthrough of all higher rooms or a naturally completed
 God quest. Exact pass counts and any remaining failures are recorded with the
-change's validation results. Rendered cinematic acceptance and full progression
+change's [validation results](verification/sans-authority-god/README.md). Rendered cinematic acceptance and full progression
 balance remain separate checks.

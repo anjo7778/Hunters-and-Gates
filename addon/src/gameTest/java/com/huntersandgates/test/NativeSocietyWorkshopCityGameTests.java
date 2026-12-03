@@ -188,6 +188,29 @@ public final class NativeSocietyWorkshopCityGameTests {
                         "One decision buys only one real lot and never mints or transfers mana");
                 }finally{if(old==null)System.clearProperty(key);else System.setProperty(key,old);}
             }
+            // A real paid civilian deed change must keep the original idle
+            // civic installation, not manufacture a second privately owned pair.
+            helper.assertTrue(com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,facility.id()),
+                "An empty loaded original pair has no outstanding physical custody");
+            var city=services.cityLife();
+            helper.assertTrue(city.registerFacility("f/0/0/house/0","HOUSE",0,0,"Controlled civilian household"),
+                "Register controlled household for the native deed transfer");
+            var owner=city.civilians().stream().filter(c->c.job()!=com.huntersandgates.citylife.CityLifeState.Job.STUDENT
+                &&c.job()!=com.huntersandgates.citylife.CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            helper.assertTrue(city.employ(owner.id(),facility.id())&&city.creditCivilian(owner.id(),10_000),
+                "Controlled funded worker uses the real city business ledger");
+            var locationField=owner.getClass().getDeclaredField("location");locationField.setAccessible(true);locationField.set(owner,facility.id());
+            var routineField=owner.getClass().getDeclaredField("routine");routineField.setAccessible(true);
+            routineField.set(owner,com.huntersandgates.citylife.CityLifeState.Routine.WORKING);
+            long total=city.totalGold(),version=city.property(facility.id()).version();
+            helper.assertTrue(city.tryAcquireBusiness(owner.id(),facility.id())&&city.totalGold()==total
+                &&city.property(facility.id()).owner().id().equals(owner.id())&&city.property(facility.id()).version()==version+1,
+                "Paid transfer conserves real ledger funds and advances deed identity");
+            var commercialBay=((Optional<?>)assigned.invoke(null,actor)).orElseThrow();
+            helper.assertTrue(!commercialBay.equals(bay)&&(Boolean)ready.invoke(null,level,commerce,commercialBay)
+                &&level.getBlockEntity(station)==anvil&&level.getBlockEntity(pylon)==power,
+                "Fresh commercial deed admits the same original pair without replacement");
+            bay=commercialBay;
             var recovered=CommerceState.fromTag(commerce.toTag());
             helper.assertTrue(recovered.toTag().equals(commerce.toTag()),"Exact one-time furnishing receipt survives serialization");
             level.setBlock(station,Blocks.AIR.defaultBlockState(),3);

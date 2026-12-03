@@ -37,6 +37,14 @@ public final class WorkshopScheduler {
         return Boolean.getBoolean("huntersgates.experimentalNativeWorkshops")
             &&ModList.get().isLoaded("hunter_society")&&ModList.get().isLoaded("slrforge");
     }
+    /** Called by the city deed owner immediately before a paid workshop sale.
+     * Does not start manufacturing, move funds, or load chunks. */
+    public static boolean mayTransferCityWorkshop(MinecraftServer server,String facility){
+        if(server==null||facility==null||!server.isSameThread())return false;
+        if(!ModList.get().isLoaded("hunter_society"))return false;
+        var services=SocietyServices.state(server);
+        return services!=null&&WorkshopCityFurnishing.canTransfer(server.overworld(),services.commerce(),facility);
+    }
     static WorkshopProbeCursor supplyCursor(MinecraftServer server,UUID hunter){
         return QUEUES.computeIfAbsent(server,ignored->new Queue()).supplies.forWorker(hunter);
     }

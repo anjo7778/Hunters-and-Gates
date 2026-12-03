@@ -251,8 +251,12 @@ public final class CityLifeService {
         if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
                 && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
             person.routine = Routine.WORKING;
-            if(state.payWork(person.id, cycle)&&InfrastructureServer.isReady(server.overworld(),person.workplace))
-                state.tryAcquireBusiness(person.id,person.workplace);
+            if(state.payWork(person.id, cycle)&&InfrastructureServer.isReady(server.overworld(),person.workplace)){
+                var property=state.property(person.workplace);
+                if(property!=null&&(!"WORKSHOP".equals(property.kind())
+                        ||com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,person.workplace)))
+                    state.tryAcquireBusiness(person.id,person.workplace);
+            }
         }
         if(person.trip==null&&person.routine==Routine.SHOPPING){
             state.purchaseNecessities(person.id,person.location,cycle);

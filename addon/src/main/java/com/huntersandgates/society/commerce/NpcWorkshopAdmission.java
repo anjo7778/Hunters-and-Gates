@@ -270,7 +270,7 @@ public final class NpcWorkshopAdmission {
                            Method facilityId,Method kind,Method country,Method passage,
                            Method city,Method cityFingerprint,Method property,Method propertyKind,
                            Method propertyCountry,Method owner,Method ownerKind,Method ownerId,
-                           Method locked,Method listed,Method renter,Method version){}
+                           Method locked,Method listed,Method renter,Method version,Method sharedWorkshop){}
         private static final Api API=load();
         private static Api load(){
             try{
@@ -288,7 +288,8 @@ public final class NpcWorkshopAdmission {
                     facility.getMethod("id"),facility.getMethod("kind"),facility.getMethod("countryId"),facility.getMethod("publicPassage",BlockPos.class),
                     city.getMethod("state",MinecraftServer.class),state.getMethod("infrastructureFingerprint"),state.getMethod("property",String.class),
                     property.getMethod("kind"),property.getMethod("country"),property.getMethod("owner"),owner.getMethod("kind"),owner.getMethod("id"),
-                    property.getMethod("locked"),property.getMethod("listed"),property.getMethod("renter"),property.getMethod("version"));
+                    property.getMethod("locked"),property.getMethod("listed"),property.getMethod("renter"),property.getMethod("version"),
+                    state.getMethod("sharedNativeWorkshop",String.class));
             }catch(ReflectiveOperationException|LinkageError|RuntimeException missing){return null;}
         }
         private static Object at(Object plan,BlockPos pos)throws ReflectiveOperationException{
@@ -345,6 +346,22 @@ public final class NpcWorkshopAdmission {
                 return expected!=null&&expected.equals(level.getBlockState(pos))&&level.getBlockEntity(pos)==null;
             }catch(ReflectiveOperationException|LinkageError|RuntimeException incompatible){return false;}
         }
+        /** Fresh authorization for an original civic installation only. */
+        static boolean publicDeed(ServerLevel level,Bay bay){
+            if(API==null)return false;
+            try{
+                var place=bay.workplace();
+                var state=API.city.invoke(null,level.getServer());
+                if(state==null||!place.infrastructure().equals(API.cityFingerprint.invoke(state))
+                        ||!Boolean.TRUE.equals(API.sharedWorkshop.invoke(state,place.facility())))return false;
+                var property=API.property.invoke(state,place.facility());
+                if(property==null||((Number)API.propertyCountry.invoke(property)).intValue()!=place.country())return false;
+                var owner=API.owner.invoke(property);
+                return owner!=null&&((Enum<?>)API.ownerKind.invoke(owner)).name().equals("PUBLIC")
+                    &&place.deedOwner().equals(API.ownerId.invoke(owner))
+                    &&place.version()==((Number)API.version.invoke(property)).longValue();
+            }catch(ReflectiveOperationException|LinkageError|RuntimeException unavailable){return false;}
+        }
         static Optional<Workplace> resolve(ServerLevel level,UUID hunter,int country,String profession,
                                            BlockPos actor,BlockPos station,BlockPos pylon){
             if(API==null)return Optional.empty();
@@ -368,7 +385,7 @@ public final class NpcWorkshopAdmission {
                         ||Boolean.TRUE.equals(API.locked.invoke(property))||Boolean.TRUE.equals(API.listed.invoke(property))
                         ||API.renter.invoke(property)!=null)return Optional.empty();
                 var owner=API.owner.invoke(property);
-                if(owner==null||!((Enum<?>)API.ownerKind.invoke(owner)).name().equals("PUBLIC"))return Optional.empty();
+                if(owner==null||!Boolean.TRUE.equals(API.sharedWorkshop.invoke(state,id)))return Optional.empty();
                 return Optional.of(new Workplace(id,fingerprint,(UUID)API.ownerId.invoke(owner),
                     ((Number)API.version.invoke(property)).longValue(),country));
             }catch(ReflectiveOperationException|LinkageError|RuntimeException incompatible){return Optional.empty();}

@@ -468,6 +468,20 @@ public final class CityLifeState {
         changed();return supplied;
     }
 
+    /** An unlocked civic or operating civilian workshop may share its existing
+     * installed city bay with assigned native specialists. A deed is not a
+     * grant to install machines or to consume the owner's stock. */
+    public boolean sharedNativeWorkshop(String facility){
+        Property p=properties.get(facility);Business b=businesses.get(facility);
+        if(p==null||b==null||!"WORKSHOP".equals(p.kind)||b.country!=p.country
+                ||p.locked||p.listed||p.renter!=null)return false;
+        if(p.owner.equals(Owner.publicOwner(p.country)))return true;
+        if(p.owner.kind()!=OwnerKind.CIVILIAN)return false;
+        Civilian owner=civilians.get(p.owner.id());
+        return owner!=null&&owner.health>0&&owner.country==p.country&&owner.city==p.city
+            &&facility.equals(owner.workplace)&&b.employees.contains(owner.id);
+    }
+
     /** An existing employee can buy the commercial property and its existing company.
      * The capital is retained by the company, not paid to a second fictitious owner. */
     public boolean tryAcquireBusiness(UUID actor,String facility){

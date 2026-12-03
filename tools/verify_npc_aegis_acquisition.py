@@ -46,6 +46,13 @@ def verify_evidence(row: dict) -> dict:
             and row.get("cycle_control") == "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
             "The fixture must disclose its controlled native simulation clock and actual work processing")
     shared.integer(row, "native_resale_cycle_threshold", 7, 7)
+    require(row.get("helper_survival_control") == "exact_native_body_incoming_damage_cancellation",
+            "The native NPC fixture must disclose its exact helper survival control")
+    shared.integer(row, "helper_survival_interventions", 1, 1_000_000)
+    damage_types = row.get("helper_survival_damage_types")
+    require(type(damage_types) is list and 1 <= len(damage_types) <= 64
+            and all(type(value) is str and re.fullmatch(r"[a-zA-Z0-9_.:/-]{1,160}", value) for value in damage_types)
+            and len(set(damage_types)) == len(damage_types), "Missing actual controlled helper damage observations")
     shared.integer(row, "fixture_loaded_chunks", 1, 16)
     shared.integer(row, "controlled_navigation_steps", 1, 16_000)
     require(shared.positive(row, "maximum_player_navigation_step") <= 4,

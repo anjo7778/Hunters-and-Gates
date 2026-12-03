@@ -69,6 +69,7 @@ import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
@@ -131,6 +132,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
+        Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
+        final Set<String> protectedDamageTypes=new java.util.TreeSet<>();
         SocietyHunterProfile finderProfile;
         HunterEntity raidBody,homeBody;
         NativeAegisDiscovery.NpcParty admittedParty;
@@ -139,7 +142,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         Lot frame,core,alternative;
         UUID originalDrop;
         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
-        int afterPhase,altarStrikes,npcRefusals,navigationSteps;
+        int afterPhase,altarStrikes,npcRefusals,navigationSteps,protectedIncomingHits;
         long lastNavigationTick=Long.MIN_VALUE;
         double largestNavigationStep;
         boolean copiedDropDenied,missingRosterDenied,nativeReturn,wardObserved,staleBearerDenied,tradeObserved;
@@ -185,6 +188,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         &&f.getMethodName().equals("spawnRaidHelpers"))))nativeHelpers.add(body);
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityJoinLevelEvent.class,helperObserver);
+            // Native identity synchronization deliberately clears a helper's
+            // Invulnerable flag. Keep the already-disclosed survival fixture
+            // at the actual incoming-damage boundary for these exact bodies;
+            // never modify damage received by the boss or recreate a helper.
+            helperSurvivalControl=event->{
+                if(event.getEntity()==homeBody||event.getEntity() instanceof HunterEntity body&&nativeHelpers.contains(body)){
+                    protectedIncomingHits++;protectedDamageTypes.add(event.getSource().getMsgId());event.setCanceled(true);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,helperSurvivalControl);
             helperRemovalObserver=event->{
                 if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
                     StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
@@ -594,6 +607,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("native_player_participant",hunter.player.getStringUUID());row.put("npc_profile",finder().toString());row.put("npc_raid_body",raidBody.getStringUUID());
             row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);
             row.put("controlled_entrant_and_helpers",true);row.put("nonwinning_helpers_ai_paused",true);
+            row.put("helper_survival_control","exact_native_body_incoming_damage_cancellation");
+            row.put("helper_survival_interventions",protectedIncomingHits);row.put("helper_survival_damage_types",List.copyOf(protectedDamageTypes));
             row.put("fixture_loaded_chunks",tickets.size());
             row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
             row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
@@ -640,6 +655,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         @Override public void close(){
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
+            if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);
             if(threat!=null&&!threat.isRemoved())threat.discard();
             for(var p:profiles){HunterPresenceManager.clearProfile(server,p);civic.data.allHunterProfiles().remove(p);}
             super.close();

@@ -46,6 +46,7 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
 REQUIRED |= SOCIETY_PAGES.keys()
 OPERATIONS_PAGES = {
     "society_command_live_terrain": (False, False),
+    "society_command_hunter_picker": (False, False),
     "society_command_dispatch_review": (False, True),
     "society_command_dispatch_receipt": (False, False),
     "society_command_live_details": (True, False),
@@ -54,6 +55,9 @@ OPERATIONS_PAGES = {
 }
 OPERATIONS_CHECKS = {
     "actual loaded incident terrain received",
+    "open exact native Hunter picker without a request",
+    "Hunter picker leaves the native dispatch queue untouched",
+    "native dispatch remains available after picker",
     "verify the request is only a local confirmation",
     "dismissed confirmation leaves the native queue untouched",
     "submit owner-confirmed native reinforcement request",
@@ -222,6 +226,15 @@ def verify_incident_operations(response, screenshots, checks):
                 or type(on_map) is not int or not 0 <= on_map <= tracked
                 or type(tick) is not int or tick < 0):
             raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
+        picker = name == "society_command_hunter_picker"
+        count = frame.get("picker_candidates")
+        selected, available = frame.get("picker_selected"), frame.get("picker_request_available")
+        if (frame.get("hunter_picker") is not picker
+                or type(count) is not int or not 0 <= count <= 12
+                or type(selected) is not bool or type(available) is not bool
+                or not picker and (count != 0 or selected or available)
+                or selected and count == 0 or available and not selected):
+            raise ValueError("Emergency Hunter picker evidence contradicts its native candidate selection: " + name)
         ticks.append(tick)
     receipt = screenshots["society_command_dispatch_receipt"]
     if (screenshots["society_command_dispatch_review"].get("dispatch_status") != "READY"

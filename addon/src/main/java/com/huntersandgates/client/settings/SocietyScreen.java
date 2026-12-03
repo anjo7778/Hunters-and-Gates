@@ -161,6 +161,9 @@ public final class SocietyScreen extends Screen {
         }else if(row.card() instanceof Bracket bracket)minecraft.setScreen(new TournamentBracketScreen(this,row,bracket));
         else if(row.card() instanceof GuildPanel guild)minecraft.setScreen(new GuildManagementScreen(this,row,guild));
         else if(row.card() instanceof AcademyPanel academy)minecraft.setScreen(new AcademyScreen(this,row,academy));
+        else if(row.card() instanceof PlayerAcademy&&page==Page.ACADEMY
+                &&snapshot.rows().stream().filter(r->r.id().equals(row.id())).count()==1)
+            minecraft.setScreen(new PlayerAcademyScreen(this,snapshot,row));
         else if(row.card() instanceof NewsArticle)minecraft.setScreen(new NewsArticleScreen(this,snapshot.rows(),row));
         else if(ServiceRecordData.supports(snapshot,row))minecraft.setScreen(new ServiceRecordScreen(this,snapshot,row));
         else if(row.card() instanceof Dossier||row.card() instanceof Crisis)minecraft.setScreen(new SocietyDetailScreen(this,row));

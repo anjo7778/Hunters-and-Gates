@@ -246,6 +246,7 @@ public final class TimberService {
     }
     public static boolean ownsActivity(HunterEntity body){return ACTIVE.containsKey(body);}
     public static void stop(HunterEntity body){
+        if(TIMBER_DIAGNOSTIC)diagnostic(body,"stop-before-remove",null);
         Work work=ACTIVE.remove(body);
         if(work!=null&&work.path()!=null&&body.getNavigation().getPath()==work.path())body.getNavigation().stop();
         if(body.level() instanceof ServerLevel level)RETRY.put(body,level.getGameTime()+100);
@@ -259,6 +260,7 @@ public final class TimberService {
         Work work=ACTIVE.get(body);
         if(work==null&&body.tickCount%20!=0)return;
         var profile=eligible(body);
+        if(TIMBER_DIAGNOSTIC)diagnostic(body,"tick-after-original-eligibility",profile);
         if(profile==null){if(work!=null)stop(body);return;}
         var level=(ServerLevel)body.level();var server=level.getServer();var data=SocietyServices.nativeData(server);
         var state=SocietyServices.state(server).commerce();long now=level.getGameTime();
@@ -365,4 +367,141 @@ public final class TimberService {
             services.commerce().changed();data.setDirty();
         }
     }
+
+    // BEGIN OPT-IN TIMBER TRANSITION DIAGNOSTIC (remove with the two guarded calls).
+    private static final boolean TIMBER_DIAGNOSTIC=Boolean.getBoolean("huntersgates.timberDiagnostic");
+    private record DiagnosticEligibility(long worldTick,int bodyTick,UUID profile){}
+    private static final Map<HunterEntity,DiagnosticEligibility> DIAGNOSTIC_ELIGIBILITY=new WeakHashMap<>();
+    private static int diagnosticRows;
+    private static boolean diagnosticErrorReported;
+    /** Observer-owned output only. Existing authority, chunks, navigation, goals and clocks are never advanced. */
+    private static void diagnostic(HunterEntity body,String event,SocietyHunterProfile observedEligibility){
+        if(diagnosticRows>=2048)return;
+        try{
+            if(body==null||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
+            Work work=ACTIVE.get(body);var server=level.getServer();
+            var tags=(CompoundTag)diagnosticField(net.minecraft.world.entity.Entity.class,"persistentData",body);
+            if(tags==null&&work==null)return; // Do not lazily create Entity persistent data.
+            var cache=(Map<?,?>)diagnosticField(net.minecraft.world.level.storage.DimensionDataStorage.class,"cache",server.overworld().getDataStorage());
+            var data=cache.get("hunter_society") instanceof HunterSocietySavedData existing?existing:null;
+            var carrier=data==null?null:(SocietyServicesCarrier)(Object)data;
+            var services=carrier==null||carrier.hg$getQuarantinedServices()!=null?null:carrier.hg$getServices();
+            var state=services==null?null:services.commerce();
+            var profile=data==null||tags==null?null:HunterPresenceManager.profileFor(data,body);
+            var currentJob=state==null||profile==null?null:state.timber().forWorker(profile.hunterId);
+            if(work==null&&currentJob==null)return;
+            var job=currentJob!=null?currentJob:state==null||work==null?null:state.timber().job(work.job());
+            long now=level.getGameTime();var retry=RETRY.get(body);Path nativePath=body.getNavigation().getPath();
+            if(event.equals("tick-after-original-eligibility")){
+                DIAGNOSTIC_ELIGIBILITY.put(body,new DiagnosticEligibility(now,body.tickCount,observedEligibility==null?null:observedEligibility.hunterId));
+                if(body.tickCount%20!=0)return;
+            }
+            var eligibility=DIAGNOSTIC_ELIGIBILITY.get(body);
+            var countries=((Map<?,?>)diagnosticField(CountryServer.class,"ACTIVE",null)).get(server);
+            var row=new LinkedHashMap<String,Object>();
+            row.put("sequence",++diagnosticRows);row.put("event",event);row.put("body",body.getUUID());
+            row.put("caller",StackWalker.getInstance().walk(frames->frames.skip(1).limit(8).map(Object::toString).toList()));
+            row.put("worldTick",now);row.put("bodyTicks",body.tickCount);row.put("dimension",level.dimension().location().toString());
+            row.put("position",body.position().toString());row.put("velocity",body.getDeltaMovement().toString());
+            row.put("authorityIdentity",diagnosticIdentity(data));row.put("servicesIdentity",diagnosticIdentity(services));
+            row.put("commerceIdentity",diagnosticIdentity(state));row.put("countryIdentity",diagnosticIdentity(countries));
+            row.put("profile",profile==null?null:profile.hunterId);row.put("activeWorkIdentity",diagnosticIdentity(work));
+            row.put("workJob",work==null?null:work.job());row.put("workCell",work==null?null:work.cell().toString());
+            row.put("workTool",work==null?null:work.tool());row.put("workPath",diagnosticPath(work==null?null:work.path()));
+            row.put("nativePath",diagnosticPath(nativePath));row.put("samePath",work!=null&&work.path()!=null&&nativePath==work.path());
+            row.put("navigationDone",body.getNavigation().isDone());row.put("retryDeadline",retry);
+            row.put("retryRemaining",retry==null?null:retry-now);row.put("walkDeadline",work==null?null:work.deadline());
+            row.put("walkRemaining",work==null?null:work.deadline()-now);row.put("strikeAt",work==null?null:work.strikeAt());
+            row.put("strikeRemaining",work==null?null:work.strikeAt()-now);
+            row.put("eligible",eligibility==null?null:eligibility.profile()!=null);row.put("eligibleProfile",eligibility==null?null:eligibility.profile());
+            row.put("eligibilityWorldTick",eligibility==null?null:eligibility.worldTick());row.put("eligibilityBodyTick",eligibility==null?null:eligibility.bodyTick());
+            row.put("eligibilityAgeWorldTicks",eligibility==null?null:now-eligibility.worldTick());
+            row.put("eligibilityScope","last return from the original tick eligible() call; not reevaluated by observer");
+            var damage=diagnosticField(net.minecraft.world.entity.LivingEntity.class,"lastDamageSource",body);
+            row.put("damageSourceRaw",damage==null?null:damage.toString());
+            row.put("damageStamp",diagnosticField(net.minecraft.world.entity.LivingEntity.class,"lastDamageStamp",body));
+            row.put("entityFlags","alive="+body.isAlive()+",removed="+body.isRemoved()+",noAi="+body.isNoAi()+",ground="+body.onGround()
+                    +",passenger="+body.isPassenger()+",fire="+body.isOnFire()+",water="+body.isInWater()
+                    +",target="+(body.getTarget()==null?null:body.getTarget().getUUID()));
+            row.put("profileFlags",profile==null?null:"canonical="+profile.canonical+",status="+profile.status+",idle="+profile.isOperationallyIdle()
+                    +",operational="+profile.operationalState+",independent="+profile.hasIndependentWorldActivity()
+                    +",activityGroup="+profile.independentActivityGroupId+",activityGate="+profile.independentActivityGateId
+                    +",activityStarted="+profile.independentActivityStartedTick+",activityDue="+profile.independentActivityDueTick
+                    +",publicReservation="+profile.hasActivePublicContractReservation(now)+",presenceEntity="+profile.presenceEntityId
+                    +",mainWeapon="+profile.mainWeaponId+",canWork="+CommerceService.canWork(server,profile));
+            row.put("job",job==null?null:job.id());row.put("currentWorkerJob",currentJob==null?null:currentJob.id());
+            row.put("jobActive",job==null?null:job.active());row.put("jobCountry",job==null?null:job.country());
+            row.put("remainingCells",job==null?null:job.remaining().stream().map(Object::toString).toList());
+            var next=job!=null&&job.next()!=null?job.next():work==null?null:work.cell();BlockPos target=next==null?null:pos(next);
+            row.put("target",target==null?null:target.toShortString());
+            row.put("rootDistanceSq",job==null?null:body.distanceToSqr(Vec3.atBottomCenterOf(pos(job.original().getFirst()))));
+            if(target!=null){
+                var chunk=level.getChunkSource().getChunkNow(target.getX()>>4,target.getZ()>>4);
+                row.put("targetCached",chunk!=null);row.put("targetBlock",chunk==null?null:chunk.getBlockState(target).toString());
+                row.put("reach",diagnosticReach(body,target));row.put("safeCell",services==null?"unobserved: no existing services":diagnosticSafeCell(level,target));
+                row.put("capacity",state==null||job==null?null:capacity(state,job,next));
+            }
+            row.put("mainHand",diagnosticStack(body.getMainHandItem()));row.put("offHand",diagnosticStack(body.getOffhandItem()));
+            row.put("ownedView",tags==null||!tags.hasUUID(OWNED_VIEW)?null:tags.getUUID(OWNED_VIEW));
+            row.put("workOriginalMatchesHand",work==null?null:ItemStack.matches(work.original(),body.getMainHandItem()));
+            if(state!=null){
+                var workLot=work==null?null:state.lot(work.tool());var viewLot=tags==null||!tags.hasUUID(OWNED_VIEW)?null:state.lot(tags.getUUID(OWNED_VIEW));
+                row.put("workLot",workLot==null?null:diagnosticLot(server,workLot,body.getMainHandItem()));
+                row.put("viewLot",viewLot==null?null:diagnosticLot(server,viewLot,body.getMainHandItem()));
+            }
+            if(state!=null&&profile!=null&&tags!=null){
+                var owned=ownedAxe(body,state,profile);var stored=storedAxe(body,state,profile);
+                row.put("ownedAxe",owned==null?null:owned.id);row.put("storedAxe",stored==null?null:stored.id);
+                row.put("equippedOrWorkLots",state.lots.values().stream().filter(l->l.owner.equals(Owner.hunter(profile.hunterId))
+                        &&(l.equipped||work!=null&&l.id.equals(work.tool()))).limit(8).map(l->diagnosticLot(server,l,body.getMainHandItem())).toList());
+            }
+            row.put("runningGoals",diagnosticGoals(body.goalSelector));row.put("runningTargets",diagnosticGoals(body.targetSelector));
+            com.mojang.logging.LogUtils.getLogger().info("HG_TIMBER_TRANSITION_DIAGNOSTIC {}",new com.google.gson.GsonBuilder().serializeNulls().create().toJson(row));
+            if(diagnosticRows==2048)com.mojang.logging.LogUtils.getLogger().info("HG_TIMBER_TRANSITION_DIAGNOSTIC_LIMIT rows=2048");
+        }catch(ReflectiveOperationException|RuntimeException failure){
+            if(!diagnosticErrorReported){diagnosticErrorReported=true;com.mojang.logging.LogUtils.getLogger().warn("HG_TIMBER_TRANSITION_DIAGNOSTIC_ERROR {}",failure.toString());}
+        }
+    }
+    private static Object diagnosticField(Class<?> type,String name,Object instance)throws ReflectiveOperationException{
+        var field=type.getDeclaredField(name);field.setAccessible(true);return field.get(instance);
+    }
+    private static String diagnosticIdentity(Object value){return value==null?null:value.getClass().getName()+"@"+Integer.toHexString(System.identityHashCode(value));}
+    private static String diagnosticPath(Path path){
+        if(path==null)return null;var nodes=new ArrayList<String>();
+        for(int i=0;i<Math.min(32,path.getNodeCount());i++){var node=path.getNode(i);nodes.add(node.x+","+node.y+","+node.z);}
+        return diagnosticIdentity(path)+" target="+path.getTarget()+" nodes="+path.getNodeCount()+" next="+path.getNextNodeIndex()
+                +" done="+path.isDone()+" reachable="+path.canReach()+" first32="+nodes;
+    }
+    private static Object diagnosticReach(HunterEntity body,BlockPos target){
+        Vec3 eye=body.getEyePosition();if(eye.distanceToSqr(Vec3.atCenterOf(target))>3.5*3.5)return false;
+        var level=(ServerLevel)body.level();var start=BlockPos.containing(eye);
+        for(int x=Math.min(start.getX(),target.getX())>>4;x<=Math.max(start.getX(),target.getX())>>4;x++)
+            for(int z=Math.min(start.getZ(),target.getZ())>>4;z<=Math.max(start.getZ(),target.getZ())>>4;z++)
+                if(level.getChunkSource().getChunkNow(x,z)==null)return "unobserved: uncached ray";
+        return inReach(body,target);
+    }
+    private static Object diagnosticSafeCell(ServerLevel level,BlockPos target){
+        if(!loaded(level,target,1))return false;
+        var chunk=level.getChunkSource().getChunkNow(target.getX()>>4,target.getZ()>>4);var entity=chunk.getBlockEntities().get(target);
+        // The normal getter may promote pending data, create an entity or remove a stale entry: do not invoke it in those cases.
+        if(chunk.getBlockEntityNbt(target)!=null||entity!=null&&entity.isRemoved()||entity==null&&chunk.getBlockState(target).hasBlockEntity())
+            return "unobserved: block entity lookup could mutate";
+        return safeCell(level,target);
+    }
+    private static String diagnosticStack(ItemStack stack){return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())
+            +" count="+stack.getCount()+" damage="+stack.getDamageValue()+" maxDamage="+stack.getMaxDamage();}
+    private static String diagnosticLot(MinecraftServer server,Lot lot,ItemStack hand){
+        ItemStack original=decode(server,lot);
+        return "id="+lot.id+",owner="+lot.owner+",status="+lot.status+",equipped="+lot.equipped+",stack="+diagnosticStack(original)
+                +",matchesHand="+ItemStack.matches(original,hand)+",uniqueAegis="+lot.uniqueAegis+",dutyArmament="+lot.dutyArmament
+                +",dungeonMaterial="+lot.dungeonMaterialSource+",processed="+lot.materialProcessed+",pressShop="+lot.pressShop
+                +",armorSlot="+lot.armorSlot+",armorView="+lot.armorViewEntity+",accessorySlot="+lot.accessorySlot
+                +",bidder="+lot.bidder+",bid="+lot.bid+",regionalBid="+lot.regionalBid+",freight="+lot.freight
+                +",refining="+lot.refining+",refiningFor="+lot.refiningFor+",workshopFor="+lot.workshopFor;
+    }
+    private static List<String> diagnosticGoals(net.minecraft.world.entity.ai.goal.GoalSelector selector){
+        return selector.getAvailableGoals().stream().filter(goal->goal.isRunning()).limit(32)
+                .map(goal->goal.getPriority()+":"+goal.getGoal().getClass().getName()+goal.getGoal().getFlags()).toList();
+    }
+    // END OPT-IN TIMBER TRANSITION DIAGNOSTIC.
 }

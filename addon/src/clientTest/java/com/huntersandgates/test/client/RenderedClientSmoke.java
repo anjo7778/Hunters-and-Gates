@@ -801,6 +801,9 @@ public final class RenderedClientSmoke {
             screenCapture("society_command_live_terrain");
             waitFor("owner can request reinforcement on the observed native incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.dispatchAvailable()&&!operations.pending());
+            serverAction("prepare positive native Hunter candidate projection",NativeSocietyMonsterClientProbe::preparePickerCandidates);
+            waitFor("real eligible candidates reach the live client",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.dispatchAvailable()&&!operations.pending()&&operations.currentEligibleCandidateCount()>=2);
             action("open exact native Hunter picker without a request",()->{
                 clickWidget("Select Hunter");
                 check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen,
@@ -808,18 +811,16 @@ public final class RenderedClientSmoke {
                 var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
                 check(operations.showingHunterPicker()&&!operations.confirmingDispatch()&&!operations.pending(),
                         "Opening the Hunter picker must be a read-only local action");
-                check(operations.pickerCandidateCount()>=0&&operations.pickerCandidateCount()<=12
-                        &&operations.pickerHasSelection()==(operations.pickerCandidateCount()>0),
-                        "Picker did not retain the initial exact candidate or the empty state");
+                check(operations.pickerCandidateCount()>=2&&operations.pickerCandidateCount()<=12&&operations.pickerHasSelection(),
+                        "Positive picker must receive the actual native candidate list and initial exact identity");
                 var requestButton=widgets(mc.screen.children()).stream().filter(widget->widget.visible
                         &&java.util.Set.of("Request selected Hunter","Request Hunter").contains(widget.getMessage().getString()))
                         .findFirst().orElseThrow(()->new IllegalStateException("Missing targeted Hunter request control"));
                 check(requestButton.active==operations.pickerCanRequest(),
                         "Targeted request control contradicts the live candidate selection");
                 int visible=operations.pickerVisibleRows();
-                check(visible>=0&&visible<=8&&visible<=operations.pickerCandidateCount()
-                        &&(visible>0)==(operations.pickerCandidateCount()>0),"Hunter roster page is invalid");
-                if(visible>0){
+                check(visible>=2&&visible<=8&&visible<=operations.pickerCandidateCount(),"Positive Hunter roster page is invalid");
+                {
                     int index=operations.pickerFirstIndex()+visible-1;
                     String prefix="#"+(index+1)+" ";
                     var row=widgets(mc.screen.children()).stream().filter(widget->widget.active&&widget.visible
@@ -831,8 +832,22 @@ public final class RenderedClientSmoke {
                 }
             });
             screenCapture("society_command_hunter_picker");
+            waitFor("exact selected Hunter remains available for review",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.showingHunterPicker()&&operations.pickerCanRequest()&&!operations.pending());
+            action("review the exact selected native Hunter without submission",()->{
+                var operations=(com.huntersandgates.client.settings.IncidentOperationsScreen)mc.screen;
+                int before=operations.pickerSelectedIndex();
+                var request=widgets(mc.screen.children()).stream().filter(widget->widget.active&&widget.visible
+                        &&java.util.Set.of("Request selected Hunter","Request Hunter").contains(widget.getMessage().getString()))
+                        .findFirst().orElseThrow(()->new IllegalStateException("Missing selected Hunter review control"));
+                clickWidget(request,"Review exact selected Hunter");
+                check(operations.confirmingDispatch()&&!operations.pending()&&operations.pickerSelectedIndex()==before,
+                        "Exact Hunter review changed selection or submitted a command");
+            });
+            screenCapture("society_command_hunter_picker_review");
+            action("dismiss exact Hunter review without submission",()->clickWidget("Cancel request"));
             waitFor("picker can return to the same incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
-                    &&operations.showingHunterPicker()&&!operations.pending());
+                    &&operations.showingHunterPicker()&&!operations.pending()&&!operations.confirmingDispatch());
             action("return from Hunter picker to live map",()->clickWidget("Map"));
             serverAction("Hunter picker leaves the native dispatch queue untouched",NativeSocietyMonsterClientProbe::pickerUnchanged);
             waitFor("native dispatch remains available after picker",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations

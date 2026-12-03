@@ -29,6 +29,16 @@ class RaidCasualtyTransportTest {
         assertFalse(continueCarry(20,49,60,64,true));
         assertFalse(continueCarry(20,70,85,64,true));
         assertFalse(continueCarry(20,70,60,16,true));
+        // The native follow controller stops moving at seven blocks, not four.
+        assertFalse(continueCarry(20,70,60,36,true));
+        assertFalse(continueCarry(20,70,60,49,true));
+        assertTrue(continueCarry(20,70,60,Math.nextUp(49d),true));
+        assertTrue(continueCarry(20,70,60,256,true));
+        assertFalse(continueCarry(20,70,60,Math.nextUp(256d),true));
+        var patient=member(1,15,80,8,true);
+        assertTrue(select(List.of(patient,member(2,90,30,7,true)),true).isEmpty());
+        var movingCarrier=member(2,90,30,7.01,true);
+        assertEquals(List.of(new Pair(patient.id(),movingCarrier.id())),select(List.of(patient,movingCarrier),true));
         assertFalse(continueCarry(20,70,60,257,true));
     }
 }

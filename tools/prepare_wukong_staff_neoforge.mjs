@@ -562,6 +562,85 @@ const staffCombatPins={
   "epicfight/skill/custom/wukong/WukongDodgeSkill.java": "afb7b0c8c243f478d249533b875badfb0814dda6",
   "listener/CommonForgeEvent.java": "cf13be33b7aedd9ff02203dffe470a0e2686a9c6"
 };
+function migrateHeavyListeners(path,source,maskJava) {
+ const kind=path.split("/").pop().replace("HeavyAttack.java","");
+ const one=(s,a,b)=>{if(s.split(a).length!==2)throw Error(path+": unexpected anchor "+a);return s.replace(a,()=>b)};
+ let s=source;
+ s=one(s,"import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;","import yesman.epicfight.api.event.EntityEventListener;\nimport yesman.epicfight.api.event.EpicFightEventHooks;");
+ if(s.includes("import yesman.epicfight.world.entity.eventlistener.ComboCounterHandleEvent;"))
+   s=one(s,"import yesman.epicfight.world.entity.eventlistener.ComboCounterHandleEvent;","import yesman.epicfight.api.event.types.player.ModifyComboCounter;\nimport yesman.epicfight.skill.common.ComboAttacks;");
+ if(s.includes("import yesman.epicfight.skill.BasicAttack;"))s=one(s,"import yesman.epicfight.skill.BasicAttack;\n","");
+ const a=s.indexOf("public void onInitiate(SkillContainer container)");
+ const b=s.indexOf("public void onRemoved(SkillContainer container)",a);
+ if(a<0||b<0)throw Error("Missing lifecycle "+kind);
+ const m=maskJava(s);
+ const closeBrace=(p)=>{let n=1;for(let i=p+1;i<m.length;i++){if(m[i]==="{")n++;else if(m[i]==="}"&&--n===0)return i;}throw Error("Unbalanced brace "+kind)};
+ const aBrace=m.indexOf("{",a), aEnd=closeBrace(aBrace), bBrace=m.indexOf("{",b), bEnd=closeBrace(bBrace);
+ if(aEnd>=b)throw Error("Lifecycle overlap");
+ const hookMap={TAKE_DAMAGE_EVENT_ATTACK:"Entity.TAKE_DAMAGE_INCOME",DEAL_DAMAGE_EVENT_ATTACK:"Entity.DELIVER_DAMAGE_INCOME",DEAL_DAMAGE_EVENT_DAMAGE:"Entity.DELIVER_DAMAGE_POST",ACTION_EVENT_SERVER:"Animation.START_ACTION"};
+ const expected={Smash:5,Pillar:4,Thrust:3,GreatSage:3}[kind];
+ const callbacks=[];
+ const initMask=m.slice(aBrace+1,aEnd);
+ const pattern=/container\.getExecutor\(\)\.getEventListener\(\)\.addEventListener\(\s*PlayerEventListener\.EventType\.([A-Z_]+),\s*EVENT_UUID,\s*(?:\(\s*)?event\s*->\s*\{/g;
+ for(const x of initMask.matchAll(pattern)){
+  const hook=x[1],open=aBrace+1+x.index+x[0].length-1,end=closeBrace(open);
+  const tail=m.slice(end+1,aEnd).match(/^\s*\)?\s*\)\s*;/);
+  if(!tail)throw Error("Unexpected listener close "+kind+" "+hook);
+  callbacks.push({hook,body:s.slice(open+1,end)});
+ }
+ if(callbacks.length!==expected)throw Error(kind+": expected "+expected+" listeners, got "+callbacks.length);
+ let movement=null, native=[];
+ for(const c of callbacks){
+  let body=c.body;
+  if(c.hook==="MOVEMENT_INPUT_EVENT"){if(movement!==null)throw Error("Duplicate movement");movement=body.replaceAll("event.getPlayerPatch()","nativePatch").replaceAll("event.getMovementInput()","event.getInput()").replaceAll("LocalPlayer clientPlayer = nativePatch.getOriginal();","LocalPlayer clientPlayer = player;");continue;}
+  if(!hookMap[c.hook])throw Error("Unmapped event "+c.hook);
+  body=body.replaceAll("event.getPlayerPatch()","nativePatch")
+    .replaceAll("event.setCanceled(true)","event.cancel()")
+    .replaceAll("BasicAttack.setComboCounterWithEvent","ComboAttacks.setComboCounterWithEvent")
+    .replaceAll("ComboCounterHandleEvent.Causal","ModifyComboCounter.Causal")
+    .replaceAll("SkillSlots.BASIC_ATTACK","SkillSlots.COMBO_ATTACKS")
+    .replaceAll("event.getAnimation() instanceof WukongDodgeAnimation","event.getAnimation().checkType(WukongDodgeAnimation.class)")
+    .replaceAll("autoAnimations.get(i).get().equals(event.getAnimation())","autoAnimations.get(i).equals(event.getAnimation())")
+    .replaceAll("event.getAttackDamage()","event.getOriginalDamage()")
+    .replaceAll("event.getForgeEvent().getEntity()","event.getTarget()");
+  body=body.replace(/(\s*event\.cancel\(\);)\s*event\.cancel\(\);/g,"$1");
+  body=body.replace(/(\s*var autoAnimations = capabilityItem\.getAutoAttackMotion\(nativePatch\);)\s*var autoAnimations = capabilityItem\.getAutoAttackMotion\(nativePatch\);/g,"$1");
+  body=body.replace(/(\s*var autoAnimations = (?:capabilityItem|capability)\.getAutoAttackMotion\([^;]+\);)/g,"$1\n                    if (autoAnimations == null) return;");
+  if(body.includes("event.getTarget().getCapability(EpicFightCapabilities.CAPABILITY_ENTITY).ifPresent")){
+    const old=/event\.getTarget\(\)\.getCapability\(EpicFightCapabilities\.CAPABILITY_ENTITY\)\.ifPresent\(entityPatch -> \{\s*if\(entityPatch instanceof LivingEntityPatch<\?> livingEntityPatch\)\{\s*if\(livingEntityPatch\.getEntityState\(\)\.knockDown\(\)\)\{\s*event\.getDamageSource\(\)\.setStunType\(StunType\.NONE\);\s*\}\s*\}\s*\}\);/g;
+    if([...body.matchAll(old)].length!==1)throw Error("Unexpected target attachment lookup");
+    body=body.replace(old,"var targetPatch = EpicFightCapabilities.getEntityPatch(event.getTarget(), LivingEntityPatch.class);\n                    if (targetPatch != null && targetPatch.getEntityState().knockDown()) event.getDamageSource().setStunType(StunType.NONE);");
+  }
+  if(c.hook==="TAKE_DAMAGE_EVENT_ATTACK"){
+    // The original one-shot protection is terminal, rather than continuing into a second damage dispatch.
+    body=body.replace(/(container\.getDataManager\(\)\.setData\(WukongSkillDataKeys\.(?:THRUST_)?PROTECT_NEXT_FALL\.get\(\), false\);)(\s*\})/,"$1\n                return;$2");
+    if(kind==="Smash")body=body.replace(/(deriveAnimation1\.get\(\), 2\);\s*event\.cancel\(\);)(\s*\})/,"$1\n                event.setResult(AttackResult.ResultType.MISSED);\n                return;$2");
+  }
+  const active=maskJava(body);
+  if(/event\.getPlayerPatch\(|event\.setCanceled\(|event\.getForgeEvent\(|getCapability\(EpicFightCapabilities\.CAPABILITY_ENTITY\)|PlayerEventListener\.EventType/.test(active))throw Error("Unconverted native callback "+kind+" "+c.hook);
+  native.push(`        eventListener.registerEvent(EpicFightEventHooks.${hookMap[c.hook]}, event -> {\n            if (!(event.getEntityPatch() instanceof ServerPlayerPatch nativePatch)\n                    || container.getSkill() != this || !StaffPassive.activeStaff(nativePatch)) return;${body}\n        }, this);`);
+ }
+ let replacement=`public void onInitiate(SkillContainer container, EntityEventListener eventListener) {\n        super.onInitiate(container, eventListener);\n`;
+ if(kind==="Thrust")replacement+="        SkillDataManager dataManager = container.getDataManager();\n";
+ replacement+=native.join("\n\n")+"\n    }\n\n    @Override\n    public void onRemoved(SkillContainer container) {\n        super.onRemoved(container);\n    }";
+ if(movement!==null){
+  const skill=kind==="Smash"?"SMASH_HEAVY_ATTACK":"PILLAR_HEAVY_ATTACK";
+  replacement+=`\n\n    @net.neoforged.fml.common.EventBusSubscriber(modid="wukong",value=net.neoforged.api.distmarker.Dist.CLIENT)\n    public static final class NativeMovement {\n        @net.neoforged.bus.api.SubscribeEvent\n        public static void onMovement(net.neoforged.neoforge.client.event.MovementInputUpdateEvent event) {\n            if (!(event.getEntity() instanceof LocalPlayer player)) return;\n            var nativePatch=EpicFightCapabilities.getLocalPlayerPatch(player);\n            if (!StaffPassive.activeStaff(nativePatch)) return;\n            var innate=nativePatch.getSkill(SkillSlots.WEAPON_INNATE);\n            if (innate==null || innate.getSkill()!=com.p1nero.wukong.epicfight.skill.WukongSkills.${skill}) return;${movement}\n        }\n    }`;
+ }
+ s=s.slice(0,a)+replacement+s.slice(bEnd+1);
+ if(kind==="Thrust"){
+  s=one(s,"import static yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.STAMINA;","");
+  s=one(s,"        float currentStamina = livingentity.getEntityData().get(STAMINA);\n        float newStamina = Math.max(0.0F, currentStamina + staminaChange);\n        livingentity.getEntityData().set(STAMINA, newStamina);","        if (livingentity instanceof ServerPlayer player) {\n            var patch=EpicFightCapabilities.getServerPlayerPatch(player);\n            if (patch!=null) patch.setStamina(patch.getStamina()+staminaChange);\n        }");
+ }
+ if(/PlayerEventListener\.EventType|ComboCounterHandleEvent|SkillSlots\.BASIC_ATTACK/.test(maskJava(s)))throw Error("Old event symbols remain "+kind);
+ return {source:s,originalListeners:callbacks.length,nativeListeners:native.length,movementListeners:movement===null?0:1};
+}
+const heavyListenerPins={
+  "epicfight/skill/custom/wukong/SmashHeavyAttack.java": "ac4083e3d25e09a32fdd09b404c3f72802cfa472",
+  "epicfight/skill/custom/wukong/PillarHeavyAttack.java": "3c7c4ac2fd49005808ebc0d316c04c65920eab53",
+  "epicfight/skill/custom/wukong/ThrustHeavyAttack.java": "d0030b789d56f0ed8dcf4a75c3e17e24fa8e4494",
+  "epicfight/skill/custom/wukong/GreatSageHeavyAttack.java": "89c1ebc1796e570f1a864e7f1970b0d9351e9d60"
+};
 const replacements={
   "capability/WKCapabilityProvider.java": "package com.p1nero.wukong.capability;\n\nimport com.mojang.serialization.Codec;\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Optional;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.attachment.AttachmentType;\nimport net.neoforged.neoforge.registries.DeferredHolder;\nimport net.neoforged.neoforge.registries.DeferredRegister;\nimport net.neoforged.neoforge.registries.NeoForgeRegistries;\n\n/** Only the original last-dodge identity persists. No transient combat state copies on death. */\npublic final class WKCapabilityProvider {\n    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(\n            NeoForgeRegistries.ATTACHMENT_TYPES,WukongMoveset.MOD_ID);\n    private static final Codec<Optional<WKPlayer>> CODEC=Codec.STRING.xmap(value->{\n        WKPlayer player=new WKPlayer();player.setLastDodgeSkill(value);return Optional.of(player);\n    },value->value.map(WKPlayer::getLastDodgeSkill).orElse(\"\"));\n    public static final DeferredHolder<AttachmentType<?>,AttachmentType<Optional<WKPlayer>>> WK_PLAYER=\n            TYPES.register(\"wk_player\",()->AttachmentType.builder(()->Optional.of(new WKPlayer()))\n                    .serialize(CODEC).copyOnDeath().build());\n    private WKCapabilityProvider(){}\n    public static void register(IEventBus bus){TYPES.register(bus);}\n}\n",
   "network/packet/BasePacket.java": "package com.p1nero.wukong.network.packet;\nimport net.minecraft.network.FriendlyByteBuf;\nimport net.minecraft.world.entity.player.Player;\n/** Original message bodies. Invocation is restricted by direction-specific native registration. */\npublic interface BasePacket {\n    void encode(FriendlyByteBuf buffer);\n    void execute(Player player);\n}\n",
@@ -636,6 +715,14 @@ for(const [name,expectedHash] of Object.entries(staffCombatPins)){
  writeFileSync(path,after);
  staffCombatAudit.push(name);
 }
+const heavyListenerAudit=[];
+for(const [name,expectedHash] of Object.entries(heavyListenerPins)){
+ const bytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+name]);
+ if(hash(bytes)!==expectedHash)throw Error("Unexpected heavy listener source blob: "+name);
+ const path=join(javaRoot,name),before=readFileSync(path,"utf8"),result=migrateHeavyListeners(name,before,javaMask);
+ writeFileSync(path,result.source);
+ heavyListenerAudit.push({path:name,original:result.originalListeners,native:result.nativeListeners,movement:result.movementListeners});
+}
 const registry=join(javaRoot,"epicfight/skill/WukongSkillDataKeys.java");
 const keys=migrateDataKeyRegistry(readFileSync(registry,"utf8"));
 writeFileSync(registry,keys.source);
@@ -665,7 +752,7 @@ s=s.replace("PacketHandler.register();","bus.addListener(PacketHandler::register
 writeFileSync(main,s);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
 Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
-    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,registryIds:keys.schema.map(x=>x.id),
+    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,migratedHeavyListeners:heavyListenerAudit,registryIds:keys.schema.map(x=>x.id),
     remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");

@@ -33,6 +33,11 @@ jobs:
         run: python -m unittest tests.test_god_acquisition tests.test_npc_aegis_evidence -v
       - name: Fetch the pinned full-pack dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Inspect the pinned native independent recovery method
+        run: |
+          mkdir -p test-results/npc-diagnostic/logs
+          javap -classpath addon/.runtime-libs/SLHS-1.0.11.jar -p -c com.nexshey.huntersociety.hunter.IndependentHunterPopulation | awk '/public static.*advanceDay[(]/ { active=1 } active && count<650 { print; count++ } active && /^  (public|private|protected)/ && $0 !~ /advanceDay[(]/ { active=0 }' > test-results/npc-diagnostic/logs/independent-recovery.javap.txt
+          cat test-results/npc-diagnostic/logs/independent-recovery.javap.txt
       - name: Audit exact native dungeon and station resources
         run: python tools/audit_phase6_native_resources.py
       - name: Compile and check the core full-pack profile

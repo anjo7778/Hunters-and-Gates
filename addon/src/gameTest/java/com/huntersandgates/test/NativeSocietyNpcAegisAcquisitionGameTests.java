@@ -379,6 +379,22 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
             }
         }
+        Vec3 altarApproach(Entity altar){
+            var candidates=new ArrayList<Vec3>();
+            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                    Vec3.ZERO,new Vec3(1.2,0,0),new Vec3(-1.2,0,0),new Vec3(0,0,1.2),new Vec3(0,0,-1.2),
+                    new Vec3(1.2,0,1.2),new Vec3(-1.2,0,1.2),new Vec3(1.2,0,-1.2),new Vec3(-1.2,0,-1.2))){
+                var position=altar.position().add(offset).add(0,height,0);
+                var eyes=position.add(0,hunter.player.getEyeHeight(),0);
+                if(!lair.bounds().contains(BlockPos.containing(position))||eyes.distanceToSqr(altar.getEyePosition())>9
+                        ||!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()))))continue;
+                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eyes,altar.getEyePosition(),
+                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
+                if(sight.getType()==net.minecraft.world.phys.HitResult.Type.MISS)candidates.add(position);
+            }
+            return candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
+                .orElseThrow(()->new IllegalStateException("No clear bounded approach to original native altar "+altar.getUUID()+" at "+altar.position()+": "+status()));
+        }
         @Override void fight(long now)throws Exception{
             helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),"Real native NPC combat is finite: "+status());
             helper.assertTrue(originalGateUnloaded&&gateAbsent(),"The real NPC fight never reloads or force-loads its original remote gate");
@@ -397,7 +413,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(now%2!=0)return;
                 for(int i=0;i<DivineAltars.altarCount(god);i++){
                     var altar=DivineAltars.interaction(god,i);if(altar==null||altar.isRemoved())continue;
-                    if(!moveWithinOriginalParty(altar.position().add(0,0,1.2)))return;
+                    if(!moveWithinOriginalParty(altarApproach(altar)))return;
                     helper.assertTrue(hunter.player.canInteractWithEntity(altar,0)&&hunter.player.hasLineOfSight(altar),
                         "Every native altar strike comes from a real player in reach of the original interaction body");
                     hunter.player.attack(altar);altarStrikes++;return;

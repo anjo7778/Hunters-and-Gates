@@ -586,6 +586,7 @@ class ClientEvidenceTests(unittest.TestCase):
             if name=="sanctuary_gallery":
                 frame["display_uuids"]=["10000000-0000-4000-8000-00000000000"+str(i) for i in (4,5,6)]
             if name.startswith("sanctuary_vault_"):
+                self.result["screenshots"][name]["screen"]="huntersgates_sanctuary_vault"
                 frame.update({"menu_type":"minecraft:generic_9x6","menu_id":2,"vault_slots":54,
                     "screen_class":"net.minecraft.client.gui.screens.inventory.ContainerScreen",
                     "menu_class":"net.minecraft.world.inventory.ChestMenu","screen_menu_identity":True,
@@ -641,6 +642,11 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def test_sanctuary_vault_capture_requires_exact_native_screen_menu_and_gui_classification(self):
         for name in ("sanctuary_vault_deposit","sanctuary_vault_rejoined"):
+            for screen in (None,"hunter_society_hub","sololeveling_equipped_abilities","huntersgates_settings"):
+                with self.subTest(name=name,screen=screen):
+                    captures=deepcopy(self.result["screenshots"]);captures[name]["screen"]=screen
+                    with self.assertRaises(ValueError):
+                        client.verify_sanctuary(self.result["phase6_sanctuary"],captures,self.result["checks"])
             for field,value in (("screen_class","com.huntersandgates.client.PowerSettingsScreen"),
                                 ("screen_class","net.minecraft.client.gui.screens.inventory.InventoryScreen"),
                                 ("menu_class","net.minecraft.world.inventory.InventoryMenu"),

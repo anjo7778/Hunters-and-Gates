@@ -1,0 +1,16 @@
+name: Phase 6 rendered client diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase6-rendered-client-20261203']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-rendered-client-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rendered-client:
+    uses: ./.github/workflows/client.yml

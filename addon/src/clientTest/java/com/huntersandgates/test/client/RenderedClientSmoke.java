@@ -3007,12 +3007,6 @@ public final class RenderedClientSmoke {
                             "mp",NativeCombatPresentation.mana(),"max_mp",NativeCombatPresentation.maxMana()));
                     capture.put("native_state_matches",true);
                 }
-                if(name.startsWith("native_equipped_slots_page")){
-                    int page=name.endsWith("1")?1:2;
-                    check(nativeSkillMenuPage(page)&&NativeCombatPresentation.usesCivicFont(mc.screen),"Native equipped page or scoped font missing");
-                    capture.put("screen","sololeveling_equipped_abilities");capture.put("native_skill_page",page);
-                    capture.put("native_scoped_font",true);capture.put("native_menu_instance",true);
-                }
                 if(directionalCapture(name)){
                     var draw=SansFacingAudit.current(directionalSkull);
                     check(draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,"Actual captured typed renderer pose is misaligned: "+draw);
@@ -3219,7 +3213,15 @@ public final class RenderedClientSmoke {
                         capture.put("public_report_count", tablet.publicReportCount());
                         capture.put("gui_width", tablet.width);
                         capture.put("gui_height", tablet.height);
+                    } else if(mc.screen instanceof EquippedAbilitiesScreen){
+                        check(name.startsWith("native_equipped_slots_page"),"Unexpected native equipped menu capture");
+                        int page=name.endsWith("1")?1:2;
+                        check(nativeSkillMenuPage(page)&&NativeCombatPresentation.usesCivicFont(mc.screen),"Native equipped page or scoped font missing");
+                        capture.put("screen","sololeveling_equipped_abilities");capture.put("native_skill_page",page);
+                        capture.put("native_scoped_font",true);capture.put("native_menu_instance",true);
+                        capture.put("gui_width",mc.screen.width);capture.put("gui_height",mc.screen.height);
                     } else {
+                        check(isNativeHubScreen(),"Unsupported native screen cannot supply Hunter Society evidence");
                         capture.put("screen", "hunter_society_hub");
                         capture.put("page", NativePresentationClientProbe.currentNativeTab());
                         capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());

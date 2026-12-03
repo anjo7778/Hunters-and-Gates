@@ -76,6 +76,7 @@ final class WorkshopReservations {
      */
     static boolean protects(CommerceState state,BlockPos position,boolean perimeter){
         if(position==null)return false;
+        if(WorkshopCollection.protects(state,position,perimeter))return true;
         int radius=perimeter?1:0;
         for(var job:state.workshopJobs.values())
             if(within(position,job.station(),radius)||within(position,job.pylon(),radius)
@@ -103,6 +104,8 @@ final class WorkshopReservations {
      */
     static boolean reserve(CommerceState state,Job job){
         if(state.workshopJobs.size()>=MAX_JOBS||state.workshopJobs.containsKey(job.id())
+                ||state.workshopClosed.containsKey(job.id())||WorkshopCollection.protects(state,job.station(),false)
+                ||WorkshopCollection.protects(state,job.pylon(),false)||WorkshopCollection.protects(state,job.pylon().above(),false)
                 ||otherWork(state,job.hunter())||!state.canReserveProduction(job.production())
                 ||state.workshopJobs.values().stream().anyMatch(old->!compatible(old,job)))return false;
         for(var debit:job.debits())if(!unencumbered(state.lots.get(debit.lot()),job,debit,false))return false;

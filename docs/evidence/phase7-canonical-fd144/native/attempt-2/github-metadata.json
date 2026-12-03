@@ -1,0 +1,744 @@
+{
+  "job": {
+    "id": 144203829352,
+    "name": "build-and-test",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47077728354,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Validate exact release branch and addon version",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Validate pack definition",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Prepare verified native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Audit exact native gate and Forgeworks resource contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Verify asset permissions, source hashes and required notices",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Build addon and run unit tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Test native System integration in a disposable game world",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 11
+      },
+      {
+        "name": "Verify player powers with optional Hunter Society absent",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12
+      },
+      {
+        "name": "Collect scrubbed test evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Package verified first-party addon and checksums",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 14
+      },
+      {
+        "name": "Upload addon",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 15
+      },
+      {
+        "name": "Upload test results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 31
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 32
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 33
+      }
+    ]
+  },
+  "polls": [
+    {
+      "utc": "2026-12-03 11:05:14 UTC",
+      "id": 144203829352,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Audit exact native gate and Forgeworks resource contracts"
+      ],
+      "failed_steps": [],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03 11:06:03 UTC",
+      "id": 144203829352,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Build addon and run unit tests"
+      ],
+      "failed_steps": [],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03 11:06:51 UTC",
+      "id": 144203829352,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Build addon and run unit tests"
+      ],
+      "failed_steps": [],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03 11:07:39 UTC",
+      "id": 144203829352,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Build addon and run unit tests"
+      ],
+      "failed_steps": [],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03 11:08:27 UTC",
+      "id": 144203829352,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Test native System integration in a disposable game world"
+      ],
+      "failed_steps": [],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build addon and run unit tests",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03 11:09:15 UTC",
+      "id": 144203829352,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Test native System integration in a disposable game world"
+      ],
+      "failed_steps": [],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build addon and run unit tests",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-03 11:10:03 UTC",
+      "id": 144203829352,
+      "status": "completed",
+      "conclusion": "failure",
+      "active_steps": [],
+      "failed_steps": [
+        "Test native System integration in a disposable game world"
+      ],
+      "completed_steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate pack definition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build addon and run unit tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Test native System integration in a disposable game world",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Verify player powers with optional Hunter Society absent",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Collect scrubbed test evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Package verified first-party addon and checksums",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload addon",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Upload test results",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15711926985,
+      "name": "huntersgates-test-results-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 231390,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15711926985",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15711926985/zip",
+      "expired": false,
+      "created_at": "2026-12-03T11:09:29Z",
+      "expires_at": "2026-12-10T11:09:28Z",
+      "updated_at": "2026-12-03T11:09:29Z",
+      "digest": "sha256:7d4e1aa088901d276e6ac195f171896475a38ee38ec3b38e04370e02c3cbb6d1",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15709170724,
+      "name": "huntersgates-modern-journeys-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 13821742,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15709170724",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15709170724/zip",
+      "expired": false,
+      "created_at": "2026-12-03T10:27:21Z",
+      "expires_at": "2026-12-17T10:27:20Z",
+      "updated_at": "2026-12-03T10:27:21Z",
+      "digest": "sha256:64bbdafa370ccf799c6e77d36b3cc0a998f6b83bcabaa36ad0da74d89119fef4",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15707231810,
+      "name": "huntersgates-modern-order-24-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 179516,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15707231810",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15707231810/zip",
+      "expired": false,
+      "created_at": "2026-12-03T10:04:05Z",
+      "expires_at": "2026-12-17T10:04:04Z",
+      "updated_at": "2026-12-03T10:04:05Z",
+      "digest": "sha256:484614592de43aaa882d0607ba64d53a7280a9ecd80491fa267017848ede635d",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15706496343,
+      "name": "huntersgates-modern-native-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 30161,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706496343",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706496343/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:54:28Z",
+      "expires_at": "2026-12-17T09:54:28Z",
+      "updated_at": "2026-12-03T09:54:28Z",
+      "digest": "sha256:0763d8f9aeb4b0a836a8ef786db197109301c485929081e4c933ad8b38fc0408",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15706313338,
+      "name": "huntersgates-modern-coastal-ferry-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 3337318,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706313338",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706313338/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:56:38Z",
+      "expires_at": "2026-12-17T09:56:37Z",
+      "updated_at": "2026-12-03T09:56:38Z",
+      "digest": "sha256:78268862591362e8ba9ce90323b4ae577f221b73ea8d2b1a3c300a3636b0872b",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15706290045,
+      "name": "huntersgates-city-order-23-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 2551311,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706290045",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706290045/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:44:37Z",
+      "expires_at": "2026-12-10T09:44:36Z",
+      "updated_at": "2026-12-03T09:44:37Z",
+      "digest": "sha256:701cae29a0d6000ca73c3cbc3eab5202b10d3eb570a17dc9f1b026f6e56010c4",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15706183889,
+      "name": "huntersgates-modern-order-29-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 187317,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706183889",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15706183889/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:57:27Z",
+      "expires_at": "2026-12-17T09:57:26Z",
+      "updated_at": "2026-12-03T09:57:27Z",
+      "digest": "sha256:39713d20819e186f04879769fbf129fb4c23e577fded815b80c4f24c0bfefb77",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15705985803,
+      "name": "huntersgates-rendered-client-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 62596690,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705985803",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705985803/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:48:00Z",
+      "expires_at": "2026-12-10T09:47:57Z",
+      "updated_at": "2026-12-03T09:48:00Z",
+      "digest": "sha256:0f90f8e08644cc44c47d458918915967863eb42a47ea4ce949c63dfb769e9c15",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15705730617,
+      "name": "huntersgates-city-order-3-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 2535601,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705730617",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705730617/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:44:00Z",
+      "expires_at": "2026-12-10T09:43:59Z",
+      "updated_at": "2026-12-03T09:44:00Z",
+      "digest": "sha256:97adea82a7c227ed1adb64f8f758558f4cb0ad6d1ddfca622cd099928375d945",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15705591591,
+      "name": "huntersgates-rendered-cities-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 2105373,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705591591",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705591591/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:47:09Z",
+      "expires_at": "2026-12-10T09:47:07Z",
+      "updated_at": "2026-12-03T09:47:09Z",
+      "digest": "sha256:0c978dc57ebcf34a8a820ffae4ffdc48918032adc8baf70594a18b229f3cb6a8",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15705161487,
+      "name": "huntersgates-test-results-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 231722,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705161487",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15705161487/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:41:34Z",
+      "expires_at": "2026-12-10T09:41:33Z",
+      "updated_at": "2026-12-03T09:41:34Z",
+      "digest": "sha256:cadf0d9c175eebbee717870cc2598a3bc842532f7910aef20068a4e5428d0490",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    },
+    {
+      "id": 15704966655,
+      "name": "huntersgates-city-disabled-order-control-fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+      "size_in_bytes": 59849,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15704966655",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15704966655/zip",
+      "expired": false,
+      "created_at": "2026-12-03T09:40:34Z",
+      "expires_at": "2026-12-10T09:40:34Z",
+      "updated_at": "2026-12-03T09:40:34Z",
+      "digest": "sha256:968da4b9b9cba3235e34302005f6c7a2315c5841afb7250981f5de92ea227b7f",
+      "workflow_run": {
+        "id": 47077728354,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "checkpoint/phase7-completion-20261203",
+        "head_sha": "325831dc42f04978855347aed131f55f88fccbf6"
+      }
+    }
+  ]
+}

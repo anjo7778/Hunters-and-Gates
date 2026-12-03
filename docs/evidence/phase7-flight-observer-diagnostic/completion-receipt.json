@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "prepared_at_utc": "2026-12-03T11:45:24.111523+00:00",
+  "local_evidence_parent": "0945166badf0dc77490a9708477970ffbfa86d4a",
+  "parent_tree": "b73910832dd0188ba6d73acc41d97af0dfa82a18",
+  "scope": "Docs-only completion checkpoint for original PR187 taxi-first failure and original canonical attempt-2 red-return failure.",
+  "outcomes": {
+    "pr187_run47090594198": "failed before flight; zero flight samples",
+    "canonical_run47077728354_attempt2": "655/656 native; same original red-return compound assertion; absence not_run"
+  },
+  "retained_roots": {
+    "hosted": {
+      "receipt": "hosted/receipt.json",
+      "bytes": 9988,
+      "sha256": "6e3488b11747a9df979f99bf5425226d320da022d70d8bf6e94338b652389d36",
+      "file_count": 27
+    },
+    "canonical_attempt_2": {
+      "receipt": "../phase7-canonical-fd144/native/attempt-2/receipt.json",
+      "bytes": 3794,
+      "sha256": "fe412587cc459ef300751e57f7a7c0c1e4595a17a99b79984de58c23c99acc76",
+      "file_count": 10
+    }
+  },
+  "index": {
+    "path": "README.md",
+    "bytes": 5174,
+    "sha256": "2c82512e67950f07e17269f9d64cb17e8b370d8c3b8ee0ab6da0cf02f418fed0"
+  },
+  "historical_pending": {
+    "receipt": {
+      "bytes": 5362,
+      "sha256": "6df08cbdf374530acd3638408a900aa3ca78b07c528acadf0c618e14fc589330"
+    },
+    "readme": {
+      "path": "preflight/pending-checkpoint-README.md",
+      "bytes": 3917,
+      "sha256": "967203754bd0e96e4da2ea69a8680bfc5b213ba80b4542b2c0b8f3e98e5e6631"
+    },
+    "scope": "Historical receipt and pending README bytes preserved unchanged; current completed outcomes are recorded separately."
+  },
+  "unchanged_prior_native_receipt": {
+    "path": "../phase7-canonical-fd144/native/receipt.json",
+    "bytes": 26756,
+    "sha256": "d289c813495909167b20a586292866b3a11e735b8c0984ec24ba7afbd45d7042",
+    "first_attempt_readme_unchanged": true
+  },
+  "new_games": 0,
+  "new_tests": 0,
+  "new_workflow_runs": 0,
+  "canonical_source_changes": 0,
+  "remote_ref_changes": 0
+}

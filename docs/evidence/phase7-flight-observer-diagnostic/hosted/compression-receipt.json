@@ -1,0 +1,47 @@
+{
+  "analysis/road-samples.json.gz": {
+    "original": {
+      "bytes": 85621,
+      "sha256": "ff358e100057848fa8a981489c8261c14970df2172f4fa6da5e94d22d552eb6a"
+    },
+    "retained": {
+      "bytes": 6980,
+      "sha256": "5f2a7138e1876552979464b4d6d790b28b45b24249c2f603b1b96523454adf16"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "analysis/baseline-border-taxi-fd144-observations.json.gz": {
+    "original": {
+      "bytes": 225273,
+      "sha256": "dbd7e099c35ab4b2cb60dd087f746e745490f223ac2c4f6d1c7bb235e83adea8"
+    },
+    "retained": {
+      "bytes": 19882,
+      "sha256": "a2f108c6def390946e13aaac533d7ddd465f47a1708c6aef080067fdead4e454"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "analysis/landmarks-pinned.javap.gz": {
+    "original": {
+      "bytes": 328484,
+      "sha256": "54b8c5d6e7e6132a21213157a9cb222c3f5e90dfa6760247143e60800685654e"
+    },
+    "retained": {
+      "bytes": 43145,
+      "sha256": "37b05ce892b6594235f4e37cb2272e48a40a6ea5296dfd66729d85286cb467c1"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "source/frozen-RenderedModernTransitJourneys.java.gz": {
+    "git_source": "325831dc42f04978855347aed131f55f88fccbf6:addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "original": {
+      "bytes": 58665,
+      "sha256": "95466a616771af3c23cf7c7ef4205eeb69b1f1835c88f7931d8bc0b6625e0d8f"
+    },
+    "retained": {
+      "bytes": 14737,
+      "sha256": "e3e956463b4c13afab319f9fdec80cc05c1b297a383985fd631d0273f2478124"
+    },
+    "scope": "Original before-patch source reconstructed from immutable frozen Git blob and authenticated hosted before-patch hash. Before-run/after-run sources inside the original nonimage ZIP are the patched targets."
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "artifact_id": 15711142822,
+  "run_id": 47090594198,
+  "job_id": 144198185034,
+  "original_archive": {
+    "bytes": 6666414,
+    "sha256": "46a16920bbcf9be2f29b747ffea7b7bc6ff4bb00fcf4b3b48c12481b87b23a4f",
+    "local_path": "/tmp/phase7-flight-hosted-47090594198/hosted-diagnostic-original.zip",
+    "repository_copy": false
+  },
+  "retention": "All 19 original non-PNG members retained losslessly; three selected original taxi PNGs retained separately. All 40 original member identities recorded. Eighteen other original PNG byte payloads are omitted from this compact repository copy.",
+  "original_member_count": 40,
+  "retained_nonimage_member_count": 19,
+  "original_png_count": 21,
+  "retained_png_count": 3,
+  "members": {
+    "applied-tracked-source.diff": {
+      "bytes": 7394,
+      "sha256": "339f55a3d492dd6ca4317ba159168fdde8147d9c24cc3889b985a863e7736ed9",
+      "original_crc32": "e1715c99",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "applied-tracked-source.diff"
+    },
+    "authenticated-files.json.gz": {
+      "bytes": 228930,
+      "sha256": "f34aef42b69aa747e47ea9d4c4ee08df358c4b0185656ff2c4aca04f0142e9af",
+      "original_crc32": "fd9ba749",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "authenticated-files.json.gz"
+    },
+    "diagnostic-receipt.json": {
+      "bytes": 10730,
+      "sha256": "746fe03a3901a5e9b4aa025772ad7af17978f80f5d4fb98649f1b431958fe4a5",
+      "original_crc32": "890e3852",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "diagnostic-receipt.json"
+    },
+    "journey-exit-code.txt": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "original_crc32": "6751fc53",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "journey-exit-code.txt"
+    },
+    "journey-gradle.log": {
+      "bytes": 381385,
+      "sha256": "a46b35c32375bd56f9f791d305db896c2e5f50a176a61bfea422df977e848218",
+      "original_crc32": "08b45a0c",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "journey-gradle.log"
+    },
+    "journey-gradle.log.gz": {
+      "bytes": 38985,
+      "sha256": "ab11f4d507caaa47ef7fc94d152d4b537181fa18bc1337348382438da667d1ef",
+      "original_crc32": "5485032c",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "journey-gradle.log.gz"
+    },
+    "journey-log-copy-exit-code.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "original_crc32": "7e4acd12",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "journey-log-copy-exit-code.txt"
+    },
+    "original-modern-evidence/airport.png": {
+      "bytes": 598135,
+      "sha256": "463a4df898daa15852865cf0d97b70577411d490be730531aab4692f46749ca2",
+      "original_crc32": "3b3ba42b",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/border_taxi_boarded.png": {
+      "bytes": 346102,
+      "sha256": "1b0524852c1747fc759d128e804fa7b9c1c7e6497da6f5b9e03f8bb267b74819",
+      "original_crc32": "95956074",
+      "retention": "exact selected original PNG",
+      "retained_path": "selected-images/border_taxi_boarded.png"
+    },
+    "original-modern-evidence/border_taxi_moving.png": {
+      "bytes": 543062,
+      "sha256": "aeef7b7cb299c8476b93ec2a9c0cf13a12ae2d1086ad5688ec59eb3a71398fc6",
+      "original_crc32": "63da5272",
+      "retention": "exact selected original PNG",
+      "retained_path": "selected-images/border_taxi_moving.png"
+    },
+    "original-modern-evidence/border_taxi_paid_ticket.png": {
+      "bytes": 112825,
+      "sha256": "dac107d875c508c96a393da924e59223e118a40b227ff93e36bdc7530313f703",
+      "original_crc32": "fdeddd80",
+      "retention": "exact selected original PNG",
+      "retained_path": "selected-images/border_taxi_paid_ticket.png"
+    },
+    "original-modern-evidence/bus_boarded.png": {
+      "bytes": 576054,
+      "sha256": "8ea3972f1f54ed21d5cb0d448bb27a5487274f06c54654c9a4c527354470c5b0",
+      "original_crc32": "16e63edd",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/bus_moving.png": {
+      "bytes": 423418,
+      "sha256": "0e46d732f5b0884816941405c015755ba98b3307bbf29ac19ede4e7883272559",
+      "original_crc32": "42b8ce5c",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/bus_paid_ticket.png": {
+      "bytes": 128420,
+      "sha256": "0af6fe6cf6a1145d729ef01b654bdffa80a94c4f404e2936819ac74839cca716",
+      "original_crc32": "7dd0e0ae",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/bus_terminal.png": {
+      "bytes": 83974,
+      "sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "original_crc32": "ede2e73a",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/creation.png": {
+      "bytes": 44984,
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+      "original_crc32": "58143f9c",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/diagnostic-latest.log.txt": {
+      "bytes": 261274,
+      "sha256": "a8fd2afb8eeed8d10b906dcbeea5acfee84f08f0b5c8cde800f1da2f9a66718c",
+      "original_crc32": "5aaa2c62",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "original-modern-evidence/diagnostic-latest.log.txt"
+    },
+    "original-modern-evidence/diagnostic-watchdog-modern-smoke.txt": {
+      "bytes": 25723,
+      "sha256": "3f1f592238dfa7eb863bbe2c5a9b4f1faa35e5d0f75cc02023f80f2429c02ebf",
+      "original_crc32": "daba25f0",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "original-modern-evidence/diagnostic-watchdog-modern-smoke.txt"
+    },
+    "original-modern-evidence/hospital.png": {
+      "bytes": 1217349,
+      "sha256": "b68464dc353e4ed2d725aba363796b0400b3c98d2c74bb1d55444a9ffe042b8c",
+      "original_crc32": "d44d79a1",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/hospital_treatment.png": {
+      "bytes": 98846,
+      "sha256": "85df019b03d839481e6b51e1bb57dfda02223ddeb4856870fd43dbd9f1b9115d",
+      "original_crc32": "eaec08aa",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/parking.png": {
+      "bytes": 890388,
+      "sha256": "dc789e346dbf2487c4e34ae793c8a868de608e4b45eeabbc41c11ff67119bca1",
+      "original_crc32": "2276109e",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/penthouse.png": {
+      "bytes": 295431,
+      "sha256": "660acae376a25fc9abc891946ce23a857086635af6cd8ba0a0b6c8b76fa8a4bb",
+      "original_crc32": "1f1dc141",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/property_offer.png": {
+      "bytes": 120336,
+      "sha256": "3becd76646d95e9f8a668b934653d79d3fb07b66d0caf6d1452b2e31908d0912",
+      "original_crc32": "ba51d06a",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/property_owned.png": {
+      "bytes": 114250,
+      "sha256": "1ccf379fc522d2cd9c574189c1cc865fd906e1d86fc9b517f884464b1337905c",
+      "original_crc32": "27661ff9",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/rail_station.png": {
+      "bytes": 200517,
+      "sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+      "original_crc32": "4c3bf7ee",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/result.json": {
+      "bytes": 71597,
+      "sha256": "ff3645071760bc443818589d517ebe1f9bf8c67074ac627a32166eca48327a92",
+      "original_crc32": "eb4d3d7c",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "original-modern-evidence/result.json"
+    },
+    "original-modern-evidence/road_directions_active.png": {
+      "bytes": 129320,
+      "sha256": "1ccb687908381ec0105f03d8f0d31a86ef69705f712adefee24cfb96c483bb5f",
+      "original_crc32": "33fdf79c",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/shop_purchase.png": {
+      "bytes": 78975,
+      "sha256": "138e697a3b72aece1db1263d8cd3d9e4da13ae637a54d76672a903ffc0d8553c",
+      "original_crc32": "45240adf",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/supermarket.png": {
+      "bytes": 84043,
+      "sha256": "94fe6b841b6f95cf967d160b3083b7802f7d102d19f792bf94488364482d9bf5",
+      "original_crc32": "f8e36b1d",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/training_center.png": {
+      "bytes": 377177,
+      "sha256": "375474b2b63c51315a5cd3f688e4c4852a0039998312b4dc23ea8fa4b84727fc",
+      "original_crc32": "82cb9e63",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-modern-evidence/training_systems.png": {
+      "bytes": 116535,
+      "sha256": "49b6c2453e20d1b73186675b1dd51cd4e8a4a35bda93021f276444b4158e1f90",
+      "original_crc32": "db43b320",
+      "retention": "hash only; image bytes omitted from compact repository copy",
+      "retained_path": null
+    },
+    "original-runtime-logs/logs/debug.log.gz": {
+      "bytes": 38554,
+      "sha256": "6762add3334815419c04844e63ab504d1fe4a129fdfbcb4bfe1bb183b124e185",
+      "original_crc32": "50ee5d54",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "original-runtime-logs/logs/debug.log.gz"
+    },
+    "original-runtime-logs/logs/latest.log.gz": {
+      "bytes": 38554,
+      "sha256": "6762add3334815419c04844e63ab504d1fe4a129fdfbcb4bfe1bb183b124e185",
+      "original_crc32": "50ee5d54",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "original-runtime-logs/logs/latest.log.gz"
+    },
+    "original-runtime-logs/modern-gc.log.gz": {
+      "bytes": 21049,
+      "sha256": "277b0b4a145351f8e97b8be32107a439d1fc254affa028048d5996c2647d5beb",
+      "original_crc32": "a0bbbae6",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "original-runtime-logs/modern-gc.log.gz"
+    },
+    "reviewed-observation.patch": {
+      "bytes": 28756,
+      "sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21",
+      "original_crc32": "35194516",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "reviewed-observation.patch"
+    },
+    "source-after-run/NativeFlightObservation.java.txt": {
+      "bytes": 20755,
+      "sha256": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e",
+      "original_crc32": "727f0494",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "source-after-run/NativeFlightObservation.java.txt"
+    },
+    "source-after-run/RenderedModernTransitJourneys.java.txt": {
+      "bytes": 63397,
+      "sha256": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+      "original_crc32": "062335af",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "source-after-run/RenderedModernTransitJourneys.java.txt"
+    },
+    "source-authentication.json": {
+      "bytes": 1946,
+      "sha256": "8cd47801914489a803859de85edeb7128260db230f32de44e65c07f08750e27e",
+      "original_crc32": "8df5738f",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "source-authentication.json"
+    },
+    "source-before-run/NativeFlightObservation.java.txt": {
+      "bytes": 20755,
+      "sha256": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e",
+      "original_crc32": "727f0494",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "source-before-run/NativeFlightObservation.java.txt"
+    },
+    "source-before-run/RenderedModernTransitJourneys.java.txt": {
+      "bytes": 63397,
+      "sha256": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+      "original_crc32": "062335af",
+      "retention": "exact original bytes in original-nonimage-evidence.zip",
+      "retained_member": "source-before-run/RenderedModernTransitJourneys.java.txt"
+    }
+  }
+}

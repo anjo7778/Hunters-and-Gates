@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "windows": {
+    "taxi_checkpoint_256": {
+      "start_utc": "2026-12-03T11:10:31.9823177Z",
+      "end_utc": "2026-12-03T11:14:32.009779317Z",
+      "wall_seconds": 240.027462,
+      "completed_pause_events": 233,
+      "total_recorded_pause_ms": 4546.587,
+      "max_recorded_pause_ms": 66.686,
+      "scope": "Only GC lines explicitly marked Pause. Concurrent mark cycle durations excluded. These are pause records, not total GC CPU attribution."
+    },
+    "completed_100_tick_gap": {
+      "start_utc": "2026-12-03T11:10:42.0760283Z",
+      "end_utc": "2026-12-03T11:12:15.1772333Z",
+      "wall_seconds": 93.101205,
+      "completed_pause_events": 97,
+      "total_recorded_pause_ms": 1792.111,
+      "max_recorded_pause_ms": 48.049,
+      "scope": "Only GC lines explicitly marked Pause. Concurrent mark cycle durations excluded. These are pause records, not total GC CPU attribution."
+    },
+    "after_last_road_observation": {
+      "start_utc": "2026-12-03T11:13:10.4738253Z",
+      "end_utc": "2026-12-03T11:14:32.009779317Z",
+      "wall_seconds": 81.535954,
+      "completed_pause_events": 43,
+      "total_recorded_pause_ms": 1024.552,
+      "max_recorded_pause_ms": 59.087,
+      "scope": "Only GC lines explicitly marked Pause. Concurrent mark cycle durations excluded. These are pause records, not total GC CPU attribution."
+    }
+  },
+  "all_pause_count": 869,
+  "all_max_pause_ms": 148.949,
+  "source": "artifact/original-runtime-logs/modern-gc.log.gz"
+}

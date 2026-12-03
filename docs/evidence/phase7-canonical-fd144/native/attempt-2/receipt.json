@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "prepared_at_utc": "2026-12-03T11:45:24.102795+00:00",
+  "status": "second_original_canonical_failure",
+  "local_evidence_parent": "0945166badf0dc77490a9708477970ffbfa86d4a",
+  "run_id": 47077728354,
+  "attempt": 2,
+  "job_id": 144203829352,
+  "source": {
+    "pull_request": 182,
+    "head": "325831dc42f04978855347aed131f55f88fccbf6",
+    "ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "tree_provenance": "Root independently fetched and verified unchanged merge tree; source merge also recorded in original job log and collected result.json."
+  },
+  "artifact_id": 15711926985,
+  "original_archive": {
+    "bytes": 231390,
+    "sha256": "7d4e1aa088901d276e6ac195f171896475a38ee38ec3b38e04370e02c3cbb6d1"
+  },
+  "all_original_members_retained": 139,
+  "original_junit_xml_files": 132,
+  "python": {
+    "tests": 466,
+    "status": "pass",
+    "reported_seconds": 74.663
+  },
+  "junit": {
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "tests": 648,
+    "xml_files": 132
+  },
+  "native": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "tests": 656,
+    "nonpassing": [
+      {
+        "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+        "classname": "huntersgates:empty",
+        "time": "1.087",
+        "failure": {
+          "message": "(-7918972, -60, 7603828) The actual scoped native return restores the original world and clears the same native session once"
+        }
+      }
+    ]
+  },
+  "absence": {
+    "status": "not_run",
+    "reason": "Original workflow skips later step after native command failure; this retry did not reach ordinary absence coverage."
+  },
+  "native_exit": 1,
+  "job_log": {
+    "original": {
+      "bytes": 873034,
+      "sha256": "638137a0d7e78d767d31cfd48e5d9768f758fdbb98fb3581e2776e32553cde08"
+    },
+    "retained": {
+      "bytes": 71127,
+      "sha256": "13108d2d14e057b792d9bd04f912f3a40f474e143121fc31bbd5ccd62a8f65be"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "unchanged_first_attempt_artifact_id": 15705161487,
+  "limits": [
+    "The same original compound return assertion failed again; the failed constituent is not recorded in this unchanged canonical fixture.",
+    "No observation patch, production fix, local test or new hosted execution is part of this retention work.",
+    "Attempt 1 remains separately retained and was not modified."
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 2873,
+      "sha256": "7c8b81ac3d8131f16aa715e09250a928518c4b87b427d5e0eaf37bf2a2867678"
+    },
+    "github-metadata.json": {
+      "bytes": 25355,
+      "sha256": "09078894b93eaef244525174829659bfb0cf97d7df7a04cb2e0d9f25709b357a"
+    },
+    "independent-verification.json": {
+      "bytes": 2139,
+      "sha256": "d3eb74c787fd8a7e60ac02c4e06acc0f2d9a89e7579334bb6360a04a8983e371"
+    },
+    "ordinary-native.xml": {
+      "bytes": 75123,
+      "sha256": "4059c55f27fb7efb03f23b25983c49f6b227675872ce87ab21068d6b9cc50bf0"
+    },
+    "original-artifact-15711926985.zip": {
+      "bytes": 231390,
+      "sha256": "7d4e1aa088901d276e6ac195f171896475a38ee38ec3b38e04370e02c3cbb6d1"
+    },
+    "original-artifact-manifest.json": {
+      "bytes": 32651,
+      "sha256": "547b6496dde25dc236befd2085b130a087aee30a1a832e488cc7222cffefa2f1"
+    },
+    "original-collection-receipt.json": {
+      "bytes": 41193,
+      "sha256": "10c23dbdd66dc5d097c5a0cf5cc7b5c52b96ccfb4ac6841b08a821e7370c5a48"
+    },
+    "original-job.log.gz": {
+      "bytes": 71127,
+      "sha256": "13108d2d14e057b792d9bd04f912f3a40f474e143121fc31bbd5ccd62a8f65be"
+    },
+    "original-result.json": {
+      "bytes": 17585,
+      "sha256": "51b92d521e435f166adab78934e394b2ee02a1e4ccf8acd78f393ca9ccc2a046"
+    }
+  }
+}

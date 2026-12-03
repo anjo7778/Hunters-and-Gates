@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "run_id": 47077728354,
+  "attempt": 2,
+  "job_id": 144203829352,
+  "source": {
+    "pull_request": 182,
+    "head": "325831dc42f04978855347aed131f55f88fccbf6",
+    "ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "tree_provenance": "Root independently fetched and verified unchanged merge tree; source merge also recorded in original job log and collected result.json."
+  },
+  "status": "second_original_canonical_failure",
+  "artifact_crc_valid": true,
+  "all_139_archive_members_equal_extracted_originals": true,
+  "python": {
+    "tests": 466,
+    "status": "pass",
+    "reported_seconds": 74.663
+  },
+  "junit": {
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "tests": 648,
+    "xml_files": 132
+  },
+  "native": {
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "tests": 656,
+    "nonpassing": [
+      {
+        "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+        "classname": "huntersgates:empty",
+        "time": "1.087",
+        "failure": {
+          "message": "(-7918972, -60, 7603828) The actual scoped native return restores the original world and clears the same native session once"
+        }
+      }
+    ]
+  },
+  "absence": {
+    "status": "not_run",
+    "reason": "Original workflow skips later step after native command failure; this retry did not reach ordinary absence coverage."
+  },
+  "job_log": {
+    "original": {
+      "bytes": 873034,
+      "sha256": "638137a0d7e78d767d31cfd48e5d9768f758fdbb98fb3581e2776e32553cde08"
+    },
+    "retained": {
+      "bytes": 71127,
+      "sha256": "13108d2d14e057b792d9bd04f912f3a40f474e143121fc31bbd5ccd62a8f65be"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "exit_code": 1,
+  "limits": [
+    "The same original compound return assertion failed again; the failed constituent is not recorded in this unchanged canonical fixture.",
+    "No observation patch, production fix, local test or new hosted execution is part of this retention work.",
+    "Attempt 1 remains separately retained and was not modified."
+  ]
+}

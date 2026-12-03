@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "verified_original_failed_diagnostic",
+  "run_id": 47090594198,
+  "job_id": 144198185034,
+  "artifact_id": 15711142822,
+  "diagnostic_commit": "ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+  "diagnostic_tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+  "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+  "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "original_files_authenticated": 3177,
+  "manifest_files_independently_verified": 3179,
+  "all_receipt_file_hashes_verified": true,
+  "all_compressed_logs_verified": true,
+  "separate_before_after_sources_verified": true,
+  "game_command_exit": 1,
+  "strict_verifier_outcome": "skipped",
+  "original_status": "failed",
+  "current_step": "border_taxi travelled checkpoint 256m",
+  "error": "Disposable city fixture watchdog: step deadline exceeded",
+  "watchdog": {
+    "reason": "step",
+    "step_sequence": 294,
+    "step_elapsed_ms": 240070,
+    "total_elapsed_ms": 1034493,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 2700000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "checks": 294,
+  "pngs": 21,
+  "images": {
+    "training_center": {
+      "sha256": "375474b2b63c51315a5cd3f688e4c4852a0039998312b4dc23ea8fa4b84727fc",
+      "width": 1280,
+      "height": 720
+    },
+    "rail_station": {
+      "sha256": "dbd64aaf25120fe3a0e4e7714187d73a3dac22ecf7ab4237e77fef24b9273629",
+      "width": 1280,
+      "height": 720
+    },
+    "border_taxi_paid_ticket": {
+      "sha256": "dac107d875c508c96a393da924e59223e118a40b227ff93e36bdc7530313f703",
+      "width": 1280,
+      "height": 720
+    },
+    "border_taxi_moving": {
+      "sha256": "aeef7b7cb299c8476b93ec2a9c0cf13a12ae2d1086ad5688ec59eb3a71398fc6",
+      "width": 1280,
+      "height": 720
+    },
+    "shop_purchase": {
+      "sha256": "138e697a3b72aece1db1263d8cd3d9e4da13ae637a54d76672a903ffc0d8553c",
+      "width": 1280,
+      "height": 720
+    },
+    "property_owned": {
+      "sha256": "1ccf379fc522d2cd9c574189c1cc865fd906e1d86fc9b517f884464b1337905c",
+      "width": 1280,
+      "height": 720
+    },
+    "property_offer": {
+      "sha256": "3becd76646d95e9f8a668b934653d79d3fb07b66d0caf6d1452b2e31908d0912",
+      "width": 1280,
+      "height": 720
+    },
+    "penthouse": {
+      "sha256": "660acae376a25fc9abc891946ce23a857086635af6cd8ba0a0b6c8b76fa8a4bb",
+      "width": 1280,
+      "height": 720
+    },
+    "bus_boarded": {
+      "sha256": "8ea3972f1f54ed21d5cb0d448bb27a5487274f06c54654c9a4c527354470c5b0",
+      "width": 1280,
+      "height": 720
+    },
+    "airport": {
+      "sha256": "463a4df898daa15852865cf0d97b70577411d490be730531aab4692f46749ca2",
+      "width": 1280,
+      "height": 720
+    },
+    "border_taxi_boarded": {
+      "sha256": "1b0524852c1747fc759d128e804fa7b9c1c7e6497da6f5b9e03f8bb267b74819",
+      "width": 1280,
+      "height": 720
+    },
+    "road_directions_active": {
+      "sha256": "1ccb687908381ec0105f03d8f0d31a86ef69705f712adefee24cfb96c483bb5f",
+      "width": 1280,
+      "height": 720
+    },
+    "bus_moving": {
+      "sha256": "0e46d732f5b0884816941405c015755ba98b3307bbf29ac19ede4e7883272559",
+      "width": 1280,
+      "height": 720
+    },
+    "hospital": {
+      "sha256": "b68464dc353e4ed2d725aba363796b0400b3c98d2c74bb1d55444a9ffe042b8c",
+      "width": 1280,
+      "height": 720
+    },
+    "training_systems": {
+      "sha256": "49b6c2453e20d1b73186675b1dd51cd4e8a4a35bda93021f276444b4158e1f90",
+      "width": 1280,
+      "height": 720
+    },
+    "bus_paid_ticket": {
+      "sha256": "0af6fe6cf6a1145d729ef01b654bdffa80a94c4f404e2936819ac74839cca716",
+      "width": 1280,
+      "height": 720
+    },
+    "hospital_treatment": {
+      "sha256": "85df019b03d839481e6b51e1bb57dfda02223ddeb4856870fd43dbd9f1b9115d",
+      "width": 1280,
+      "height": 720
+    },
+    "parking": {
+      "sha256": "dc789e346dbf2487c4e34ae793c8a868de608e4b45eeabbc41c11ff67119bca1",
+      "width": 1280,
+      "height": 720
+    },
+    "bus_terminal": {
+      "sha256": "3632bf3c80d4099e6e34cb2f0831b2457af9af30c7b31cc43e604051548d790a",
+      "width": 1280,
+      "height": 720
+    },
+    "supermarket": {
+      "sha256": "94fe6b841b6f95cf967d160b3083b7802f7d102d19f792bf94488364482d9bf5",
+      "width": 1280,
+      "height": 720
+    },
+    "creation": {
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "flight_observation_log_count": 0,
+  "native_journey_observation_keys": [
+    "bus_road",
+    "border_taxi_road"
+  ],
+  "scope": "Earlier unchanged taxi checkpoint failed; intended flight observer was not reached. No flight result or cause is inferred."
+}

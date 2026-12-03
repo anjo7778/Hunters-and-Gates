@@ -1,0 +1,416 @@
+{
+  "expected": {
+    "schema": 1,
+    "run_id": 47090594198,
+    "job_id": 144198185034,
+    "pr": 187,
+    "remote_head": "eb8efeee8b9c4f7905df537af37c36129d181af3",
+    "expected_ci_merge": "ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+    "expected_tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+    "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+    "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "local_reviewed_commit": "ddba5665ee251c1647ca15fb751f7c87594333cd",
+    "expected_patch_sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21",
+    "scope": "Expected identities from reviewed launch; pending verification against completed original hosted artifact"
+  },
+  "job": {
+    "id": 144198185034,
+    "name": "full-normal-flight-observation",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47090594198,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Authenticate every frozen original file and apply only the reviewed flight observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Exercise the original complete normal journey once with read-only flight observations",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8
+      },
+      {
+        "name": "Run the original strict journey verifier when the original command succeeds",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9
+      },
+      {
+        "name": "Collect original bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Always retain original results, frames, complete logs, source proof and statuses",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 23
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      }
+    ]
+  },
+  "steps": {
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Authenticate every frozen original file and apply only the reviewed flight observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Exercise the original complete normal journey once with read-only flight observations",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8
+      },
+      {
+        "name": "Run the original strict journey verifier when the original command succeeds",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9
+      },
+      {
+        "name": "Collect original bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Always retain original results, frames, complete logs, source proof and statuses",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 23
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15711142822,
+        "name": "huntersgates-flight-observation-diagnostic-ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+        "size_in_bytes": 6666414,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15711142822",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15711142822/zip",
+        "expired": false,
+        "created_at": "2026-12-03T11:14:36Z",
+        "expires_at": "2026-12-17T11:14:34Z",
+        "updated_at": "2026-12-03T11:14:36Z",
+        "digest": "sha256:46a16920bbcf9be2f29b747ffea7b7bc6ff4bb00fcf4b3b48c12481b87b23a4f",
+        "workflow_run": {
+          "id": 47090594198,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase7-flight-observation-20261203",
+          "head_sha": "eb8efeee8b9c4f7905df537af37c36129d181af3"
+        }
+      }
+    ]
+  },
+  "poll_history": [
+    {
+      "observed_at": "2026-12-03T10:57:27.890Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T10:58:18.479Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T10:59:08.971Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T10:59:59.443Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:00:50.417Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:02:37.036Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:03:27.484Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:04:17.962Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:05:08.487Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:05:58.952Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:07:43.569Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:08:34.223Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:09:24.664Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:10:15.154Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:11:05.746Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:12:48.133Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:13:38.628Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:14:29.106Z",
+      "job": 144198185034,
+      "status": "in_progress",
+      "conclusion": null,
+      "active_steps": [
+        "Exercise the original complete normal journey once with read-only flight observations"
+      ]
+    },
+    {
+      "observed_at": "2026-12-03T11:15:19.550Z",
+      "job": 144198185034,
+      "status": "completed",
+      "conclusion": "failure",
+      "active_steps": []
+    }
+  ]
+}

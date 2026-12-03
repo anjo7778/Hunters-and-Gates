@@ -1,0 +1,94 @@
+{
+  "scope": "Read-only pinned-bytecode/source interpretation; no production change, test, game, or new run.",
+  "canonical_production_reference": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "actual_diagnostic": {
+    "pr": 187,
+    "run": 47090594198,
+    "job": 144198185034,
+    "merge": "ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+    "artifact": 15711142822
+  },
+  "native_dependency": {
+    "file": "slrdungeons-0.34.1-beta.jar",
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+  },
+  "observed_stack": {
+    "thread": "Server thread",
+    "state": "RUNNABLE",
+    "native_owner": "LandmarkHandler.onLevelTick -> raiseTick -> finish -> Landmarks.build -> buildFarwatch:505 -> set:214 -> Level.setBlock -> ServerChunkCache.getChunk:159 managedBlock",
+    "interpretation": "At sample time the server waits for a native chunk during a Farwatch foundation write. This is elapsed wall work/wait, not CPU attribution."
+  },
+  "native_staging": {
+    "claim_poll_game_ticks": 1200,
+    "raising_simultaneously": 1,
+    "ticket_type": "slrdungeons_landmark",
+    "region_ticket_radius_parameter": 2,
+    "readiness": "getChunkNow across center chunk +/-1 in x,z",
+    "patience_game_ticks": 600,
+    "unready_expiry": "Calls original synchronous build even when readiness is false",
+    "release_order": "Clear raising/raisingAt, release original region ticket, finish/build, then markRaised",
+    "configuration": "slrLandmarks boolean defaults true; no per-build time/write budget or async finish found in the inspected native classes/config."
+  },
+  "farwatch_direct_build": {
+    "xz_min_offset": -3,
+    "xz_max_offset": 3,
+    "y_min_offset": -2,
+    "y_max_offset": 23,
+    "maximum_direct_chunk_count": 4,
+    "unconditional_set_calls": 487,
+    "maximum_conditional_set_calls": 50,
+    "sampled_line_505": "First foundation loop: 25 possible setBlock positions within base +/-2 XZ at base Y; actual loop indices/base not captured.",
+    "scope": "Counts include original calls even when overwriting an earlier placement. Vanilla block side effects and native terrain generation dependencies are not counted as direct footprint."
+  },
+  "existing_addon_integration": {
+    "landmark_hooks_found": false,
+    "feature_coordinators": "CityGenerationCoordinator and ModernFeatureCoordinator schedule native FEATURES work; neither intercepts LandmarkHandler/Landmarks or ServerLevel.setBlock runtime construction.",
+    "nonblocking_access": "Existing optional version-gated CityGenerationCoordinator.ChunkSourceAccess invokes getChunkFutureMainThread without managedBlock; public ServerChunkCache.getChunkFuture blocks on the server main thread."
+  },
+  "limits": [
+    "No native landmark base, actual ready boolean, raisingSince, or saved world is included in the retained artifact.",
+    "Ticket release before build is source-observed, but not established as the cause of the sampled missing chunk.",
+    "The last completed tick start label5399 is compatible with the normal fourth claim at4800 plus600 game ticks of wait; this is only an inference without native branch state.",
+    "The sampled Farwatch stack cannot attribute the earlier88.112834840-second completed tick to a particular handler.",
+    "No flight observer samples were reached because the original road step timed out first."
+  ],
+  "minimal_next_read_only_observation": "Retain the already-computed readiness boolean, raisingSince/gameTime difference, kind and base at the native decision; entry and return of original finish/build. Do not recompute readiness, initialize SavedData, drive native futures, change the decision, or alter any timeout.",
+  "source_blobs": {
+    "addon/src/main/java/com/huntersandgates/worldgen/CityGenerationCoordinator.java": "741d2a5e751817ed273aea6f19d22a3e7fc3c46f",
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7",
+    "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ServerChunkCacheCityGenerationMixin.java": "6884a7ab0e221381e28d87a47c08350a6365b99a",
+    "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/LostCitiesMixinPlugin.java": "3864dbfaea6c862f0ba91454b2d67b73bfdf9478"
+  },
+  "retained_inputs": {
+    "pinned_native_bytecode": {
+      "path": "/tmp/phase7-landmarks-pinned.javap",
+      "bytes": 328484,
+      "sha256": "54b8c5d6e7e6132a21213157a9cb222c3f5e90dfa6760247143e60800685654e"
+    },
+    "native_landmark_handler_decompiled": {
+      "path": "/tmp/phase7-landmark-static/decompiled/fr/saruki/slrdungeons/content/LandmarkHandler.java",
+      "bytes": 29570,
+      "sha256": "bd8ecb4049a41d5610a5383ed87b80dd36e32ad5c82aa86cd47651a0f78c2f5b"
+    },
+    "native_landmark_builder_decompiled": {
+      "path": "/tmp/phase7-landmark-static/decompiled/fr/saruki/slrdungeons/content/Landmarks.java",
+      "bytes": 17529,
+      "sha256": "12929b18a2e0483a211f92d9738434997910d881dfd871d095a6ae97cc637322"
+    },
+    "original_watchdog": {
+      "path": "/tmp/phase7-flight-hosted-47090594198/artifact/original-modern-evidence/diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 25723,
+      "sha256": "3f1f592238dfa7eb863bbe2c5a9b4f1faa35e5d0f75cc02023f80f2429c02ebf"
+    },
+    "original_result": {
+      "path": "/tmp/phase7-flight-hosted-47090594198/artifact/original-modern-evidence/result.json",
+      "bytes": 71597,
+      "sha256": "ff3645071760bc443818589d517ebe1f9bf8c67074ac627a32166eca48327a92"
+    },
+    "original_full_job_log": {
+      "path": "/tmp/phase7-flight-hosted-47090594198/job-original.log",
+      "bytes": 523964,
+      "sha256": "09620dd5dbc6332500576c269f8b0cd52a6e892d3f1c7e80864786699e8073bd"
+    }
+  }
+}

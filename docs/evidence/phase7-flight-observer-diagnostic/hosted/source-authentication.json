@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "authenticated_and_patched",
+  "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+  "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "original_ci_merge": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "diagnostic_commit": "ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+  "diagnostic_head": "eb8efeee8b9c4f7905df537af37c36129d181af3",
+  "diagnostic_base": "325831dc42f04978855347aed131f55f88fccbf6",
+  "expected_target_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e"
+  },
+  "scope": "Read-only server flight observations in the original complete journey; not canonical acceptance",
+  "fixture_wall_seconds": 2700,
+  "flight_step_wall_seconds": 240,
+  "process_timeout_minutes": 48,
+  "job_timeout_minutes": 60,
+  "diagnostic_tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+  "authenticated_manifest_sha256": "e62af41a4821dd79b61c993271d6a35f1f786b17479c696373a41acab0b8802f",
+  "original_files_authenticated": 3177,
+  "allowed_new_paths": [
+    ".github/workflows/flight-observation-diagnostic.yml",
+    ".github/diagnostics/phase7-flight-observation.patch"
+  ],
+  "patch_sha256": "64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21",
+  "target_before_sha256": "95466a616771af3c23cf7c7ef4205eeb69b1f1835c88f7931d8bc0b6625e0d8f",
+  "target_after_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java": "b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e"
+  }
+}

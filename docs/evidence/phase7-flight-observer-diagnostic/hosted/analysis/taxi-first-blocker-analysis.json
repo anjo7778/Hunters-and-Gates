@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "scope": "Read-only comparison of the first actual blocker in the hosted flight observation run; no source, budget, selector, physics or signal change and no rerun.",
+  "new": {
+    "run": 47090594198,
+    "job": 144198185034,
+    "source": "ffedc14ef9127ca6a8a55aeda02e33a4f24bcf4f",
+    "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+    "source_tree": "4c8248b33fedaa1ec199fab9203602574f8458ee",
+    "first_failed_step": "border_taxi travelled checkpoint 256m",
+    "watchdog": {
+      "reason": "step",
+      "step_sequence": 294,
+      "step_elapsed_ms": 240070,
+      "total_elapsed_ms": 1034493,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 2700000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "step_start_log_line": 2866,
+    "step_start_utc": "2026-12-03T11:10:31.9823177Z",
+    "last_observed_state": {
+      "destination": "f/1/0/rail_station/0",
+      "diagnostics": {
+        "target": "(-679.1157430179187, 70.0, -286.5)",
+        "clearanceEntityShapes": "0",
+        "signalJunction": "Point[x=-668, z=-289]",
+        "progress": "230.3842569820813/1743",
+        "signalAlong": "21.615743017918703",
+        "speed": "0.0",
+        "nativeTicks": "1456",
+        "signalHead": "Point[x=-680, z=-296]",
+        "signalDirection": "(1.0, -0.0, 9.58738019107841E-5)",
+        "driverCommand": "target=(-689.1157430179187, 71.0, -286.4997165502144)/stop=true/until=5409",
+        "rigidBoxBlocksAvailable": "true",
+        "state": "active",
+        "stuckTicks": "956",
+        "loadedAhead": "true",
+        "signalReason": "red_phase",
+        "front": "CityAutopilotAttachment",
+        "pavementAhead": "true",
+        "nativeHitboxes": "[AABB[-691.0532430175858, 71.0, -287.3747431485374] -> [-689.3032430175858, 73.40000009536743, -285.6247431485374], AABB[-689.9907430179187, 71.0, -287.3747165502144] -> [-688.2407430179187, 73.40000009536743, -285.6247165502144], AABB[-688.9282430182516, 71.0, -287.37468995189136] -> [-687.1782430182516, 73.40000009536743, -285.62468995189136]]",
+        "rigidBoxBlocks": "[]",
+        "position": "(-689.1157430179187, 71.0, -286.4997165502144)",
+        "signalPhase": "589",
+        "clear": "true",
+        "signalAcross": "2.000283449785627",
+        "routeAvailable": "true",
+        "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]",
+        "input": "false/false/0.0",
+        "yaw": "-89.998566",
+        "boardingTicks": "0",
+        "controller": "null",
+        "clearanceEntities": "[]",
+        "clearancePolicy": "completed_per_column_grade",
+        "signalGameTick": "5389",
+        "signalApproach": "west",
+        "driverStop": "commanded_stop",
+        "signalStop": "true",
+        "rigidBoxUnloadedChunks": "[]"
+      },
+      "observed_tick": 5389,
+      "road_distance": 1743,
+      "passenger_position": [
+        -688.8032539702673,
+        71.2125,
+        -286.0622087273153
+      ],
+      "native_entity": "75eb7db8-7806-326b-99c8-a287c124b4f2",
+      "kind": "native_road",
+      "fare": 14,
+      "position": [
+        -689.1157430179187,
+        71.0,
+        -286.4997165502144
+      ],
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "ticket_status": "TRAVELLING",
+      "gold_after_purchase": 929921,
+      "native_vehicle": "77afb930-e942-3dc4-a842-3d161b4605c5",
+      "origin": "f/0/1/bus_terminal/0",
+      "projected_progress": 230.3842569820813,
+      "current_gold": 929921,
+      "ticket": "a1305e1f-0aad-494e-8df7-2747fc88eb6d",
+      "mode": "TAXI",
+      "observed_distance": 219.8329829034803
+    },
+    "road_sample_count": 16,
+    "paired_intervals": [
+      {
+        "from_line": 2862,
+        "to_line": 2867,
+        "from_utc": "2026-12-03T11:10:27.0729255Z",
+        "to_utc": "2026-12-03T11:10:32.0760761Z",
+        "wall_seconds": 5.003151,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": false,
+        "from_progress": "40.31345845187229/1743",
+        "to_progress": "93.6940095912633/1743"
+      },
+      {
+        "from_line": 2867,
+        "to_line": 2868,
+        "from_utc": "2026-12-03T11:10:32.0760761Z",
+        "to_utc": "2026-12-03T11:10:37.0750869Z",
+        "wall_seconds": 4.99901,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 82,
+        "position_unchanged": false,
+        "from_progress": "93.6940095912633/1743",
+        "to_progress": "128.6474576938091/1743"
+      },
+      {
+        "from_line": 2868,
+        "to_line": 2869,
+        "from_utc": "2026-12-03T11:10:37.0750869Z",
+        "to_utc": "2026-12-03T11:10:42.0760283Z",
+        "wall_seconds": 5.000942,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 0,
+        "position_unchanged": true,
+        "from_progress": "128.6474576938091/1743",
+        "to_progress": "128.6474576938091/1743"
+      },
+      {
+        "from_line": 2869,
+        "to_line": 2871,
+        "from_utc": "2026-12-03T11:10:42.0760283Z",
+        "to_utc": "2026-12-03T11:12:15.1772333Z",
+        "wall_seconds": 93.101205,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 81,
+        "position_unchanged": false,
+        "from_progress": "128.6474576938091/1743",
+        "to_progress": "159.10519684771168/1743"
+      },
+      {
+        "from_line": 2871,
+        "to_line": 2872,
+        "from_utc": "2026-12-03T11:12:15.1772333Z",
+        "to_utc": "2026-12-03T11:12:20.2732195Z",
+        "wall_seconds": 5.095986,
+        "server_ticks": 103,
+        "automobile_entity_ticks": 89,
+        "position_unchanged": false,
+        "from_progress": "159.10519684771168/1743",
+        "to_progress": "205.78917331433024/1743"
+      },
+      {
+        "from_line": 2872,
+        "to_line": 2873,
+        "from_utc": "2026-12-03T11:12:20.2732195Z",
+        "to_utc": "2026-12-03T11:12:25.2731898Z",
+        "wall_seconds": 4.99997,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": false,
+        "from_progress": "205.78917331433024/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2873,
+        "to_line": 2874,
+        "from_utc": "2026-12-03T11:12:25.2731898Z",
+        "to_utc": "2026-12-03T11:12:30.2730735Z",
+        "wall_seconds": 4.999884,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2874,
+        "to_line": 2875,
+        "from_utc": "2026-12-03T11:12:30.2730735Z",
+        "to_utc": "2026-12-03T11:12:35.3731145Z",
+        "wall_seconds": 5.100041,
+        "server_ticks": 101,
+        "automobile_entity_ticks": 101,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2875,
+        "to_line": 2876,
+        "from_utc": "2026-12-03T11:12:35.3731145Z",
+        "to_utc": "2026-12-03T11:12:40.3730775Z",
+        "wall_seconds": 4.999963,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2876,
+        "to_line": 2877,
+        "from_utc": "2026-12-03T11:12:40.3730775Z",
+        "to_utc": "2026-12-03T11:12:45.3733320Z",
+        "wall_seconds": 5.000255,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2877,
+        "to_line": 2878,
+        "from_utc": "2026-12-03T11:12:45.3733320Z",
+        "to_utc": "2026-12-03T11:12:50.3741763Z",
+        "wall_seconds": 5.000844,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2878,
+        "to_line": 2879,
+        "from_utc": "2026-12-03T11:12:50.3741763Z",
+        "to_utc": "2026-12-03T11:12:55.3759654Z",
+        "wall_seconds": 5.001789,
+        "server_ticks": 100,
+        "automobile_entity_ticks": 100,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2879,
+        "to_line": 2880,
+        "from_utc": "2026-12-03T11:12:55.3759654Z",
+        "to_utc": "2026-12-03T11:13:00.3751581Z",
+        "wall_seconds": 4.999193,
+        "server_ticks": 101,
+        "automobile_entity_ticks": 101,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2880,
+        "to_line": 2881,
+        "from_utc": "2026-12-03T11:13:00.3751581Z",
+        "to_utc": "2026-12-03T11:13:05.4737744Z",
+        "wall_seconds": 5.098616,
+        "server_ticks": 101,
+        "automobile_entity_ticks": 101,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      },
+      {
+        "from_line": 2881,
+        "to_line": 2882,
+        "from_utc": "2026-12-03T11:13:05.4737744Z",
+        "to_utc": "2026-12-03T11:13:10.4738253Z",
+        "wall_seconds": 5.000051,
+        "server_ticks": 101,
+        "automobile_entity_ticks": 101,
+        "position_unchanged": true,
+        "from_progress": "230.3842569820813/1743",
+        "to_progress": "230.3842569820813/1743"
+      }
+    ],
+    "flight_observations": 0
+  },
+  "baseline": {
+    "run": 47077728354,
+    "job": 144153245098,
+    "source": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+    "tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "taxi_completed": true,
+    "first256_checkpoint": {
+      "start": {
+        "line": 2703,
+        "utc": "2026-12-03T09:51:29.1164883Z",
+        "step": "border_taxi travelled checkpoint 256m",
+        "original_line": "2026-12-03T09:51:29.1164883Z [09:51:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 256m"
+      },
+      "next_step": {
+        "line": 2723,
+        "utc": "2026-12-03T09:54:13.7115614Z",
+        "step": "border_taxi travelled checkpoint 512m",
+        "original_line": "2026-12-03T09:54:13.7115614Z [09:54:13] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 512m"
+      },
+      "wall_seconds": 164.595073,
+      "observation_spans": [
+        {
+          "from_line": 2704,
+          "to_line": 2705,
+          "from_utc": "2026-12-03T09:51:29.2129870Z",
+          "to_utc": "2026-12-03T09:51:34.2122200Z",
+          "ticks": 101,
+          "wall_seconds": 4.999233
+        },
+        {
+          "from_line": 2705,
+          "to_line": 2706,
+          "from_utc": "2026-12-03T09:51:34.2122200Z",
+          "to_utc": "2026-12-03T09:51:39.2118824Z",
+          "ticks": 100,
+          "wall_seconds": 4.999662
+        },
+        {
+          "from_line": 2706,
+          "to_line": 2709,
+          "from_utc": "2026-12-03T09:51:39.2118824Z",
+          "to_utc": "2026-12-03T09:52:30.5149249Z",
+          "ticks": 103,
+          "wall_seconds": 51.303042
+        },
+        {
+          "from_line": 2709,
+          "to_line": 2710,
+          "from_utc": "2026-12-03T09:52:30.5149249Z",
+          "to_utc": "2026-12-03T09:52:35.6119962Z",
+          "ticks": 101,
+          "wall_seconds": 5.097072
+        },
+        {
+          "from_line": 2710,
+          "to_line": 2711,
+          "from_utc": "2026-12-03T09:52:35.6119962Z",
+          "to_utc": "2026-12-03T09:52:40.6160188Z",
+          "ticks": 100,
+          "wall_seconds": 5.004022
+        },
+        {
+          "from_line": 2711,
+          "to_line": 2712,
+          "from_utc": "2026-12-03T09:52:40.6160188Z",
+          "to_utc": "2026-12-03T09:52:45.6120341Z",
+          "ticks": 100,
+          "wall_seconds": 4.996016
+        },
+        {
+          "from_line": 2712,
+          "to_line": 2713,
+          "from_utc": "2026-12-03T09:52:45.6120341Z",
+          "to_utc": "2026-12-03T09:52:50.6139429Z",
+          "ticks": 100,
+          "wall_seconds": 5.001908
+        },
+        {
+          "from_line": 2713,
+          "to_line": 2714,
+          "from_utc": "2026-12-03T09:52:50.6139429Z",
+          "to_utc": "2026-12-03T09:52:55.7121116Z",
+          "ticks": 102,
+          "wall_seconds": 5.098169
+        },
+        {
+          "from_line": 2714,
+          "to_line": 2715,
+          "from_utc": "2026-12-03T09:52:55.7121116Z",
+          "to_utc": "2026-12-03T09:53:00.7121070Z",
+          "ticks": 101,
+          "wall_seconds": 4.999996
+        },
+        {
+          "from_line": 2715,
+          "to_line": 2716,
+          "from_utc": "2026-12-03T09:53:00.7121070Z",
+          "to_utc": "2026-12-03T09:53:05.7150869Z",
+          "ticks": 100,
+          "wall_seconds": 5.002979
+        },
+        {
+          "from_line": 2716,
+          "to_line": 2717,
+          "from_utc": "2026-12-03T09:53:05.7150869Z",
+          "to_utc": "2026-12-03T09:53:10.7119613Z",
+          "ticks": 100,
+          "wall_seconds": 4.996875
+        },
+        {
+          "from_line": 2717,
+          "to_line": 2718,
+          "from_utc": "2026-12-03T09:53:10.7119613Z",
+          "to_utc": "2026-12-03T09:53:15.8119837Z",
+          "ticks": 101,
+          "wall_seconds": 5.100022
+        },
+        {
+          "from_line": 2718,
+          "to_line": 2719,
+          "from_utc": "2026-12-03T09:53:15.8119837Z",
+          "to_utc": "2026-12-03T09:53:20.7120177Z",
+          "ticks": 100,
+          "wall_seconds": 4.900034
+        },
+        {
+          "from_line": 2719,
+          "to_line": 2720,
+          "from_utc": "2026-12-03T09:53:20.7120177Z",
+          "to_utc": "2026-12-03T09:53:25.8139519Z",
+          "ticks": 101,
+          "wall_seconds": 5.101934
+        },
+        {
+          "from_line": 2720,
+          "to_line": 2722,
+          "from_utc": "2026-12-03T09:53:25.8139519Z",
+          "to_utc": "2026-12-03T09:54:09.2129048Z",
+          "ticks": 100,
+          "wall_seconds": 43.398953
+        }
+      ]
+    },
+    "completed_trip": {
+      "gold_after": 929921,
+      "road_distance": 1743,
+      "native_entity": "72e84a61-2019-3aaa-a3a0-1caaa4ad4d7b",
+      "fare": 14,
+      "explicit_endpoint_chunk_requests": 12,
+      "ticket": "3143d9f6-b88b-4c4a-a71b-ed2f7924dc97",
+      "destination": "f/1/0/rail_station/0",
+      "origin": "f/0/1/bus_terminal/0",
+      "countries_observed": [
+        0,
+        1
+      ],
+      "native_ticks": 5670,
+      "route_corridor_preload_requests": 0,
+      "native_vehicle": "bcde3d70-2eb6-305e-833e-3ab78c46409a",
+      "continuity": "One saved vehicle UUID and an actual passenger throughout travel; bounded native arrival alighting only",
+      "maximum_observed_step": 23.18924308998865,
+      "mode": "TAXI",
+      "observed_distance": 1707.0112782048093,
+      "gold_before": 929935
+    }
+  },
+  "comparison": {
+    "all_five_world_plan_identities_equal": true,
+    "world_plan_identities": {
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882"
+    },
+    "same_endpoints_distance_and_fare": true,
+    "shared_stop_position": "(-689.1157430179187, 71.0, -286.4997165502144)",
+    "shared_projected_progress": 230.3842569820813,
+    "baseline_shared_stop_observed_tick_range": [
+      4525,
+      5430
+    ],
+    "new_shared_stop_observed_tick_range": [
+      4485,
+      5389
+    ],
+    "baseline_first_later_log": {
+      "line": 2724,
+      "utc": "2026-12-03T09:54:13.9132464Z",
+      "tick": 5537,
+      "travelled": 262.61028088398785,
+      "diagnostics": {
+        "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]",
+        "state": "active",
+        "target": "(-639.7518332464218, 70.0, -286.5)",
+        "signalStop": "false",
+        "clear": "true",
+        "signalReason": "clear",
+        "driverStop": "clear",
+        "input": "true/false/8.432488E-6",
+        "speed": "0.54363406",
+        "rigidBoxBlocks": "[]",
+        "driverCommand": "target=(-639.7518332464218, 70.5, -286.5)/stop=false/until=5557",
+        "routeAvailable": "true",
+        "clearanceEntities": "[]",
+        "nativeHitboxes": "[AABB[-652.2329673034633, 70.0, -287.3750254765535] -> [-650.4829673034633, 72.40000009536743, -285.6250254765535], AABB[-650.6268332464218, 70.0, -287.3750285772747] -> [-648.8768332464218, 72.40000009536743, -285.6250285772747], AABB[-650.1079673034701, 70.0, -287.3750308527951] -> [-648.3579673034701, 72.40000009536743, -285.6250308527951]]",
+        "loadedAhead": "true",
+        "stuckTicks": "0",
+        "signalDirection": "(1.0, -0.0, 1.2246468525851679E-16)",
+        "signalGameTick": "5537",
+        "signalPhase": "137",
+        "clearanceEntityShapes": "0",
+        "signalApproach": "west",
+        "yaw": "-90.000145",
+        "clearancePolicy": "completed_per_column_grade",
+        "progress": "269.7481667535782/1743",
+        "front": "CityAutopilotAttachment",
+        "position": "(-649.7518332464218, 70.0, -286.5000285772747)",
+        "rigidBoxUnloadedChunks": "[]",
+        "rigidBoxBlocksAvailable": "true",
+        "pavementAhead": "true",
+        "nativeTicks": "1608",
+        "controller": "null",
+        "boardingTicks": "0"
+      },
+      "original_line": "2026-12-03T09:54:13.9132464Z [09:54:13] [Server thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: Native road journey border_taxi: tick=5537 travelled=262.61028088398785 diagnostics={passengers=[2c6c04d7-358b-3034-a651-77d6014b06da], state=active, target=(-639.7518332464218, 70.0, -286.5), signalStop=false, clear=true, signalReason=clear, driverStop=clear, input=true/false/8.432488E-6, speed=0.54363406, rigidBoxBlocks=[], driverCommand=target=(-639.7518332464218, 70.5, -286.5)/stop=false/until=5557, routeAvailable=true, clearanceEntities=[], nativeHitboxes=[AABB[-652.2329673034633, 70.0, -287.3750254765535] -> [-650.4829673034633, 72.40000009536743, -285.6250254765535], AABB[-650.6268332464218, 70.0, -287.3750285772747] -> [-648.8768332464218, 72.40000009536743, -285.6250285772747], AABB[-650.1079673034701, 70.0, -287.3750308527951] -> [-648.3579673034701, 72.40000009536743, -285.6250308527951]], loadedAhead=true, stuckTicks=0, signalDirection=(1.0, -0.0, 1.2246468525851679E-16), signalGameTick=5537, signalPhase=137, clearanceEntityShapes=0, signalApproach=west, yaw=-90.000145, clearancePolicy=completed_per_column_grade, progress=269.7481667535782/1743, front=CityAutopilotAttachment, position=(-649.7518332464218, 70.0, -286.5000285772747), rigidBoxUnloadedChunks=[], rigidBoxBlocksAvailable=true, pavementAhead=true, nativeTicks=1608, controller=null, boardingTicks=0}"
+    },
+    "last_new_log_to_watchdog_report_seconds": 81.535954,
+    "client_tick_series": "Not recorded for these road observations; server player position and earlier client passenger synchronization are recorded. No client tick rate is inferred."
+  },
+  "timeout_server_thread": {
+    "source": "artifact/original-modern-evidence/diagnostic-watchdog-modern-smoke.txt",
+    "sampled_state": "ServerChunkCache.getChunk/managedBlock called by Level.setBlock, SLRDungeons Landmarks.buildFarwatch and LandmarkHandler.finish/raiseTick/onLevelTick",
+    "original_excerpt": "timeout-server-thread-original.txt",
+    "full_original_sha256": "3f1f592238dfa7eb863bbe2c5a9b4f1faa35e5d0f75cc02023f80f2429c02ebf",
+    "base_chunk_readiness_and_ticket_branch": "not recorded"
+  },
+  "runtime_cost": {
+    "scope": "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.",
+    "active_ticks_in_last_published_report": 1,
+    "journeys_last_completed_tick_start_label": 5399,
+    "journeys_max_completed_server_tick_nanos": 88112834840,
+    "note": "Elapsed HEAD-to-RETURN cost, not CPU time; maximum is not individually attributed to a call stack."
+  },
+  "gc_pause_windows": {
+    "schema": 1,
+    "windows": {
+      "taxi_checkpoint_256": {
+        "start_utc": "2026-12-03T11:10:31.9823177Z",
+        "end_utc": "2026-12-03T11:14:32.009779317Z",
+        "wall_seconds": 240.027462,
+        "completed_pause_events": 233,
+        "total_recorded_pause_ms": 4546.587,
+        "max_recorded_pause_ms": 66.686,
+        "scope": "Only GC lines explicitly marked Pause. Concurrent mark cycle durations excluded. These are pause records, not total GC CPU attribution."
+      },
+      "completed_100_tick_gap": {
+        "start_utc": "2026-12-03T11:10:42.0760283Z",
+        "end_utc": "2026-12-03T11:12:15.1772333Z",
+        "wall_seconds": 93.101205,
+        "completed_pause_events": 97,
+        "total_recorded_pause_ms": 1792.111,
+        "max_recorded_pause_ms": 48.049,
+        "scope": "Only GC lines explicitly marked Pause. Concurrent mark cycle durations excluded. These are pause records, not total GC CPU attribution."
+      },
+      "after_last_road_observation": {
+        "start_utc": "2026-12-03T11:13:10.4738253Z",
+        "end_utc": "2026-12-03T11:14:32.009779317Z",
+        "wall_seconds": 81.535954,
+        "completed_pause_events": 43,
+        "total_recorded_pause_ms": 1024.552,
+        "max_recorded_pause_ms": 59.087,
+        "scope": "Only GC lines explicitly marked Pause. Concurrent mark cycle durations excluded. These are pause records, not total GC CPU attribution."
+      }
+    },
+    "all_pause_count": 869,
+    "all_max_pause_ms": 148.949,
+    "source": "artifact/original-runtime-logs/modern-gc.log.gz"
+  },
+  "conclusions": [
+    "The intended flight observer was not reached; original flight availability remains unresolved.",
+    "Both runs reached the same physical signal hold and yielded to a living Hunter during a green phase. Red-phase samples short-circuit the pedestrian query and do not establish continued occupancy.",
+    "Current native automobile identity, paid ticket, passenger and wallet were retained. Recorded route/load/pavement/clearance predicates remained true and rigid collision lists were empty; this is not evidence of a route replacement or a recorded collision.",
+    "Current paired server observations contain a 100-tick/93.101205-second span. The original passing run also had substantial gaps, but shorter:103 ticks/51.303042 seconds and100 ticks/43.398953 seconds.",
+    "The deadline snapshot directly identifies native landmark construction waiting for a chunk. It does not reveal the landmark base, missing chunk, readiness result or whether a ticket release/expiry caused the miss.",
+    "The GC records contain no comparably long Pause event. Concurrent collection durations are not stop-the-world pauses; no total CPU attribution is made.",
+    "The earlier identical-position native entity tick-count pause is distinct from a traffic signal hold and also occurs in the baseline. Current-body entity-ticking eligibility is not captured by loadedAhead."
+  ],
+  "inputs": {
+    "new_result_sha256": "ff3645071760bc443818589d517ebe1f9bf8c67074ac627a32166eca48327a92",
+    "new_log_sha256": "09620dd5dbc6332500576c269f8b0cd52a6e892d3f1c7e80864786699e8073bd",
+    "new_archive_sha256": "46a16920bbcf9be2f29b747ffea7b7bc6ff4bb00fcf4b3b48c12481b87b23a4f",
+    "baseline_result_sha256": "71aa6f1e15daf5b836970423dabb71f4f386eb902f8d47c6bcf84be7ecf062bf",
+    "baseline_log_sha256": "f379c7f9b0c4a864f1a5db4e52d38f8673f418dbc81323c120cd00e39c101c64",
+    "baseline_observations_sha256": "dbd7e099c35ab4b2cb60dd087f746e745490f223ac2c4f6d1c7bb235e83adea8",
+    "baseline_receipt_sha256": "573dde68c5b3e79dfde4fe32f6ee05971cfa56a041b553b240a0f08de4e75872"
+  }
+}

@@ -50,7 +50,7 @@ final class PhoneMarketBrowseScreen extends Screen {
             g.drawString(font,font.plainSubstrByWidth("Lower GUI scale.",Math.max(1,frameWidth-16)),left+8,top+22,0xffffca85,false);
             return;
         }
-        g.drawString(font,"Item name, ID or shop address",left+8,top+24,0xffa8bdd5,false);
+        g.drawString(font,font.plainSubstrByWidth("Name, ID, grade:S, rarity:RARE, type:WEAPON",frameWidth-16),left+8,top+24,0xffa8bdd5,false);
         g.drawString(font,font.plainSubstrByWidth("Searches the current preview only.",frameWidth-16),left+8,top+111,0xffa8bdd5,false);
     }
     @Override public void onClose(){minecraft.setScreen(parent);}

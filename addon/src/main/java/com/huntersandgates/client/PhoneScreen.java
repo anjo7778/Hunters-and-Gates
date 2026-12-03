@@ -419,7 +419,8 @@ public final class PhoneScreen extends Screen {
                 add(content, r.title() + " ×" + r.quantity(), 0xffe5f1ff);
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
-                if (r.maxDamage() > 0) add(content, "Durability " + (r.maxDamage() - r.damage()) + "/" + r.maxDamage(), 0xffa8bdd5);
+                if(r.details().isEmpty()&&r.maxDamage()>0)add(content,"Durability "+(r.maxDamage()-r.damage())+"/"+r.maxDamage(),0xffa8bdd5);
+                for(String detail:r.details())add(content,detail,0xffa8bdd5);
                 if(r.action()==PhoneMarket.Action.BUY_SHOP){
                     add(content,r.shop().address(),0xffa8bdd5);
                     add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);

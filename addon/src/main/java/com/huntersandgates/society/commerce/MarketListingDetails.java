@@ -35,11 +35,17 @@ public final class MarketListingDetails {
         if(row.lines().isEmpty())return false;
         String first=row.lines().getFirst();
         if(!first.startsWith("Fixed price · ")&&!first.startsWith("Reserve "))return false;
+        return matchesClassification(row.lines(),q);
+    }
+    /** Shared by the phone's server-projected equipment records. */
+    public static boolean matchesClassification(List<String> lines,String query){
+        String q=query.strip().toLowerCase(Locale.ROOT);
+        if(!structured(q))return false;
         int i=q.indexOf(':');
         String value=q.substring(i+1).strip();
         if(value.isEmpty())return false;
         String expected=q.substring(0,i)+": "+value;
-        return row.lines().stream().filter(line->line.startsWith("Grade: "))
+        return lines.stream().filter(line->line.startsWith("Grade: "))
             .flatMap(line->java.util.Arrays.stream(line.split(" · ",-1)))
             .map(part->part.toLowerCase(Locale.ROOT)).anyMatch(expected::equals);
     }

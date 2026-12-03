@@ -85,6 +85,23 @@ final class PhoneMarketTest {
         assertEquals(PhoneMarket.Action.BUY_FIXED_PRICE,view.rows().get(PhoneMarket.matchingRows(view,PhoneMarket.Category.FIXED_PRICE,"diamond").getFirst()).action());
         assertEquals(PhoneMarket.Category.ALL,PhoneMarket.Category.OWNED.next());
     }
+    @Test void structuredSearchUsesActualProjectedDetailsAndOriginalLeasePositions(){
+        var a=new PhoneMarket.Row("GOD sword","huntersgates:aetherium_blade",1,1,100,"FIXED_PRICE",100,0,0,0,5,false,false,
+            PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("Grade: S · Rarity: RARE · Type: WEAPON","Durability: 99/100","Reinforcement: +1"));
+        var b=new PhoneMarket.Row("S sword","huntersgates:abyssium_reaver",1,0,100,"FIXED_PRICE",200,0,0,0,5,false,false,
+            PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("Grade: SS · Rarity: RARE · Type: WEAPON"));
+        var view=new PhoneMarket.View(true,3,List.of(bid(100,105,105),a,b),UUID.randomUUID(),"");
+        assertEquals(List.of(1),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,"GRADE:s"));
+        assertEquals(List.of(2),PhoneMarket.matchingRows(view,PhoneMarket.Category.FIXED_PRICE,"grade:SS"));
+        assertEquals(List.of(1,2),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,"rarity:rare"));
+        assertEquals(List.of(1,2),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,"type:weapon"));
+        assertEquals(List.of(1),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,"reinforcement: +1"));
+        assertTrue(PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,"grade:god").isEmpty());
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,"FIXED_PRICE",100,0,0,0,3,false,false,
+            PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("a","b","c","d")));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,"FIXED_PRICE",100,0,0,0,3,false,false,
+            PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("a".repeat(257))));
+    }
     @Test void rejectOwnedBidAndForeignClaim() {
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,
                 "AUCTION",100,0,100,100,9,true,false,PhoneMarket.Action.BID_MINIMUM));

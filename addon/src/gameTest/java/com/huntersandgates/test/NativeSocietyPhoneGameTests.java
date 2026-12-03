@@ -153,6 +153,11 @@ public final class NativeSocietyPhoneGameTests {
             var first=PhoneMarketService.open(buyer.player,services);var second=PhoneMarketService.open(rival.player,services);
             helper.assertTrue(first.rows().getFirst().action()==PhoneMarket.Action.BUY_FIXED_PRICE&&first.rows().getFirst().reserve()==175,
                     "Buyer sees the exact total asking price");
+            helper.assertTrue(first.rows().getFirst().details().contains("Grade: UNGRADED · Rarity: UNCLASSIFIED · Type: UNCLASSIFIED")
+                &&first.rows().getFirst().details().contains("Durability: "+(sword.getMaxDamage()-sword.getDamageValue())+"/"+sword.getMaxDamage())
+                &&PhoneMarket.matchingRows(first,PhoneMarket.Category.FIXED_PRICE,"grade:ungraded").equals(java.util.List.of(0))
+                &&PhoneMarket.matchingRows(first,PhoneMarket.Category.FIXED_PRICE,"grade:god").isEmpty(),
+                "Phone projects exact native original and filter preserves quote index");
             var buy=new PhoneNetwork.MarketRequest(first.token(),0,PhoneMarket.Action.BUY_FIXED_PRICE);
             PhoneMarketService.act(buyer.player,buy);
             PhoneMarketService.act(rival.player,new PhoneNetwork.MarketRequest(second.token(),0,PhoneMarket.Action.BUY_FIXED_PRICE));

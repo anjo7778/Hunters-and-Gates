@@ -505,8 +505,8 @@ public final class SocietyPortal {
                         "Enter the displayed total "+quoted+" gold to confirm cancellation. Claim your original item from the warehouse."));
                     result.add(row(auction.id().toString(),auction.title(),
                         com.huntersandgates.society.commerce.MarketListingDetails.append(List.of("Fixed price · "+quoted+" gold total",
-                            "Closes on society day "+auction.endsCycle()+(auction.ownSeller()?" · your listing":""),
-                            "Enter the exact displayed price to confirm. Collect purchased equipment from your warehouse."),auction.details()),actions));
+                            "Closes on society day "+auction.endsCycle()+(auction.ownSeller()?" · your listing":"")
+                                +" · Enter exact price; collect from warehouse."),auction.details()),actions));
                     continue;
                 }
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));

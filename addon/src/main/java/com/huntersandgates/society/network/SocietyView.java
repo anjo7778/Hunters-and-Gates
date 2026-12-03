@@ -15,7 +15,7 @@ public final class SocietyView {
     }
     public record Action(String verb, String label, String valueHint) {}
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
-    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView, ServiceContract {}
+    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView, ServiceContract, PlayerAcademy {}
     public record Plain() implements Card {}
     public record ItemPreview(String itemId,int count,int damage,int maxDamage,ItemMetadata metadata) implements Card {
         public ItemPreview(String itemId,int count,int damage,int maxDamage){
@@ -182,6 +182,28 @@ public final class SocietyView {
                 throw new IllegalArgumentException("Instructor is not an authorized selection");
             return country+"/"+instructor.assignmentTarget();
         }
+    }
+    public record AcademicCertificate(int country,long awarded){
+        public AcademicCertificate{if(country<0||country>=64||awarded<0)throw new IllegalArgumentException("Invalid academic certificate");}
+    }
+    /** Personal course snapshot: no native rank grant, private instructor state or clear receipt identities. */
+    public record PlayerAcademy(int country,boolean enrolled,int progress,long started,List<AcademicCertificate> certificates) implements Card {
+        public PlayerAcademy{
+            certificates=List.copyOf(certificates);
+            int count=certificates.size();
+            if(country< -1||country>=64||count>3||progress<0||progress>(count==0?1:count==1?3:count==2?5:0)
+                    ||enrolled&&(country<0||count==3||started<0)
+                    ||!enrolled&&(progress!=0||started!=-1))throw new IllegalArgumentException("Invalid player academy view");
+            long previous=0;
+            for(var certificate:certificates){
+                if(certificate.awarded()<previous)throw new IllegalArgumentException("Invalid certificate chronology");
+                previous=certificate.awarded();
+            }
+            if(enrolled&&started<previous)throw new IllegalArgumentException("Invalid enrollment chronology");
+        }
+        public int required(){return switch(certificates.size()){case 0->1;case 1->3;case 2->5;default->0;};}
+        public String nextCourse(){return switch(certificates.size()){case 0->"Field fundamentals";case 1->"Advanced field practice";case 2->"Elite field qualification";default->"All qualifications earned";};}
+        public boolean ready(){return enrolled&&progress==required();}
     }
     public enum ArticleKind { REPORT, MEMORIAL }
     /** Original published wording, not a generated report or a current disclosure grant. */

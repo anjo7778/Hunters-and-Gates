@@ -1,5 +1,6 @@
 package com.huntersandgates.citylife;
 
+import com.huntersandgates.transport.service.TransportState;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -272,6 +273,21 @@ public final class CityLifeState {
         public Integer guildCrystalRank(){return guildCrystalRank;}
         public boolean recovering(){return recovery!=null&&status==ParcelStatus.IN_TRANSIT;}
         public ParcelRecovery recovery(){return recovery;}
+        /** A saved ticket must prove the original cargo, actor kind, sender and both endpoints. */
+        public boolean matchesTicket(TransportState.Trip ticket){
+            return ticket!=null&&trip!=null&&trip.equals(ticket.id())
+                    &&ticket.purpose()==TransportState.Purpose.FREIGHT
+                    &&ticket.actor().kind()==(guildOwned()?TransportState.ActorKind.GUILD:TransportState.ActorKind.PLAYER)
+                    &&sender.equals(ticket.actor().id())&&id.toString().equals(ticket.cargo())
+                    &&origin.equals(ticket.origin())&&destination.equals(ticket.destination());
+        }
+        /** Neither a stale ready flag nor another terminal ticket can release the original stack. */
+        public boolean releaseAuthorized(TransportState.Trip ticket){
+            if(!matchesTicket(ticket)||!ticket.terminal()||ticket.materialized()||item.isEmpty())return false;
+            return status==ParcelStatus.READY&&ticket.status()==TransportState.Status.ARRIVED&&recovery==null
+                    ||status==ParcelStatus.RETURNED&&ticket.status()==TransportState.Status.CANCELLED
+                        &&(recovery==null?returnFacility==null:returnFacility!=null);
+        }
         public String collectionFacility(){
             if(status==ParcelStatus.RETURNED||status==ParcelStatus.CLAIMED&&returnFacility!=null)return returnFacility==null?origin:returnFacility;
             return destination;

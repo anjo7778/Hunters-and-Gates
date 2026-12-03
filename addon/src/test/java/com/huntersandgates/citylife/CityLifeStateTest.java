@@ -162,6 +162,56 @@ final class CityLifeStateTest {
         badRank.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("guildCrystalRank",10);
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badRank.toString()));
     }
+    private static com.huntersandgates.transport.service.TransportState.Trip freightTicket(
+            Parcel parcel,UUID id,UUID sender,String origin,String destination,String cargo,
+            com.huntersandgates.transport.service.TransportState.ActorKind actorKind,
+            com.huntersandgates.transport.service.TransportState.Status status,boolean physical){
+        var actor=new com.huntersandgates.transport.service.TransportState.Actor(actorKind,sender);
+        boolean terminal=status==com.huntersandgates.transport.service.TransportState.Status.ARRIVED
+                ||status==com.huntersandgates.transport.service.TransportState.Status.CANCELLED;
+        return new com.huntersandgates.transport.service.TransportState.Trip(id,actor,
+                com.huntersandgates.transport.service.TransportState.Purpose.FREIGHT,origin,destination,
+                List.of("test-route"),0,status,1,1,2,0,5,0,physical?UUID.randomUUID():null,
+                cargo,physical,terminal?2:-1);
+    }
+    @Test void freightReleaseRequiresTheExactOriginalTicketAndOutcome(){
+        var actorKind=com.huntersandgates.transport.service.TransportState.ActorKind.GUILD;
+        var arrived=com.huntersandgates.transport.service.TransportState.Status.ARRIVED;
+        var cancelled=com.huntersandgates.transport.service.TransportState.Status.CANCELLED;
+        UUID guild=UUID.randomUUID();var parcel=new Parcel(UUID.randomUUID(),guild,guild,
+                "f/0/0/shop/0","f/0/0/resource_depot/0","{id:original,count:7}",1);
+        parcel.guildCrystalRank=3;parcel.trip=UUID.randomUUID();
+        var ticket=freightTicket(parcel,parcel.trip,guild,parcel.origin,parcel.destination,parcel.id.toString(),actorKind,arrived,false);
+        assertTrue(parcel.matchesTicket(ticket));assertFalse(parcel.releaseAuthorized(ticket));
+        parcel.status=ParcelStatus.READY;
+        assertTrue(parcel.releaseAuthorized(ticket));
+        assertFalse(parcel.releaseAuthorized(freightTicket(parcel,UUID.randomUUID(),guild,parcel.origin,parcel.destination,parcel.id.toString(),actorKind,arrived,false)));
+        assertFalse(parcel.releaseAuthorized(freightTicket(parcel,parcel.trip,UUID.randomUUID(),parcel.origin,parcel.destination,parcel.id.toString(),actorKind,arrived,false)));
+        assertFalse(parcel.releaseAuthorized(freightTicket(parcel,parcel.trip,guild,parcel.destination,parcel.origin,parcel.id.toString(),actorKind,arrived,false)));
+        assertFalse(parcel.releaseAuthorized(freightTicket(parcel,parcel.trip,guild,parcel.origin,parcel.destination,UUID.randomUUID().toString(),actorKind,arrived,false)));
+        assertFalse(parcel.releaseAuthorized(freightTicket(parcel,parcel.trip,guild,parcel.origin,parcel.destination,parcel.id.toString(),com.huntersandgates.transport.service.TransportState.ActorKind.PLAYER,arrived,false)));
+        assertFalse(parcel.releaseAuthorized(freightTicket(parcel,parcel.trip,guild,parcel.origin,parcel.destination,parcel.id.toString(),actorKind,arrived,true)));
+        var returned=freightTicket(parcel,parcel.trip,guild,parcel.origin,parcel.destination,parcel.id.toString(),actorKind,cancelled,false);
+        assertFalse(parcel.releaseAuthorized(returned));
+        parcel.status=ParcelStatus.RETURNED;assertTrue(parcel.releaseAuthorized(returned));assertFalse(parcel.releaseAuthorized(ticket));
+        parcel.recovery=new ParcelRecovery(UUID.randomUUID(),UUID.randomUUID(),1);
+        assertFalse(parcel.releaseAuthorized(returned));
+        parcel.returnFacility="f/0/0/parking/0";assertTrue(parcel.releaseAuthorized(returned));
+    }
+    @Test void duplicateFreightTicketsAndConcurrentGuildShipmentsAreRejectedOnReload(){
+        var state=populated();String origin="f/0/0/shop/0",destination="f/0/0/resource_depot/0";
+        state.registerFacility(destination,"RESOURCE_DEPOT",0,0,"Resource depot");
+        UUID guild=UUID.randomUUID();
+        var a=new Parcel(UUID.randomUUID(),guild,guild,origin,destination,"{id:original,count:7}",1);
+        var b=new Parcel(UUID.randomUUID(),guild,guild,origin,destination,"{id:original,count:9}",1);
+        a.guildCrystalRank=3;b.guildCrystalRank=3;a.trip=UUID.randomUUID();b.trip=a.trip;
+        state.parcels.put(a.id(),a);state.parcels.put(b.id(),b);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        b.trip=UUID.randomUUID();
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        a.status=ParcelStatus.CLAIMED;a.item="";a.completedCycle=2;
+        assertEquals(2,CityLifeCodec.decode(CityLifeCodec.encode(state)).parcels.size());
+    }
     @Test void emptyLegacyMigrationIsAnExactStableEmptyState(){
         var state=new CityLifeState();var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));
         assertEquals(0,recovered.totalGold());assertTrue(recovered.civilians().isEmpty());assertTrue(recovered.properties().isEmpty());assertEquals("",recovered.infrastructureFingerprint());

@@ -59,6 +59,18 @@ def methods(root: Path) -> list[str]:
     return sorted(expected)
 
 
+MAX_FILTER_LENGTH = 4096
+
+
+def diagnostic_filter(expected: list[str]) -> str:
+    if not expected or len(expected) != len(set(expected)):
+        raise ValueError("Missing or duplicate diagnostic method")
+    expression = "(?:^|[.:])(?:" + "|".join(map(re.escape, expected)) + ")$"
+    if len(expression) > MAX_FILTER_LENGTH:
+        raise ValueError("Required native diagnostic selection exceeds test-mod filter limit")
+    return expression
+
+
 def verify_report(path: Path, expected: list[str]) -> dict:
     if path.stat().st_size > 16 * 1024 * 1024:
         raise ValueError("Oversized native diagnostic report")
@@ -88,7 +100,7 @@ def main() -> None:
     args = parser.parse_args()
     expected = methods(ROOT)
     if args.filter:
-        print("(?:^|[.:])(?:" + "|".join(map(re.escape, expected)) + ")$")
+        print(diagnostic_filter(expected))
         return
     if not args.report or not args.source or not args.output:
         parser.error("Report, exact source commit and output are required")

@@ -2865,6 +2865,7 @@ public final class RenderedClientSmoke {
                         capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
                         capture.put("confirming_dispatch",operations.confirmingDispatch());capture.put("confirming_recall",operations.confirmingRecall());
                         capture.put("hunter_picker",operations.showingHunterPicker());
+                        capture.put("command_feedback",operations.commandFeedbackState());
                         capture.put("picker_candidates",operations.pickerCandidateCount());
                         capture.put("picker_selected",operations.pickerHasSelection());
                         capture.put("picker_request_available",operations.pickerCanRequest());

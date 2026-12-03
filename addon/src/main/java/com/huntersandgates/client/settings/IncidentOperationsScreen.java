@@ -64,6 +64,11 @@ public final class IncidentOperationsScreen extends Screen {
     public int responderCount(){return view==null?0:view.responders().size();}
     public int onMapResponderCount(){return fresh()?view.onMapCount():0;}
     public boolean showingDetails(){return details;}
+    // Read-only client evidence: never expose the selected identity in screenshots.
+    public boolean showingHunterPicker(){return selecting;}
+    public int pickerCandidateCount(){return selecting&&view!=null?view.candidates().size():0;}
+    public boolean pickerHasSelection(){return selecting&&selectedCandidate()!=null;}
+    public boolean pickerCanRequest(){return selecting&&!pending()&&canSubmit();}
     public boolean pending(){return requestId>=0;}
     public boolean confirmingDispatch(){return confirming;}
     public boolean dispatchAvailable(){return fresh()&&view.mayRequest();}

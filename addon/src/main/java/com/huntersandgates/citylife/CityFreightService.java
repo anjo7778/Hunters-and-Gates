@@ -1,6 +1,11 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.country.CountryServer;
+import com.nexshey.huntersociety.economy.GuildTreasuryManager;
+import java.util.Comparator;
+import net.solocraft.entity.HunterEntity;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.immersion.MiningWorkPolicy;
 import com.huntersandgates.immersion.NativeMiningWork;
@@ -46,6 +51,45 @@ public final class CityFreightService {
         parcel.trip=booked.tripId();state.parcels.put(id,parcel);held.shrink(held.getCount());state.changed();SocietyServices.changed(sender.server);
         return CityLifeService.ok("Parcel "+id+" dispatched. Its original item and components are held once until arrival.",id.toString());
     }
+    /** Returns -1 when the world has no eligible local freight infrastructure, zero for
+     * deferred work, or the count committed to the exact parcel. Only -1 permits the
+     * existing direct native collection path; a blocked or outstanding shipment never bypasses it. */
+    public static int tryDispatchNearby(MinecraftServer server,GuildData guild,GateMiningOperation op,
+                                        HunterEntity porter,int country){
+        if(server==null||!server.isSameThread()||!NativeMiningWork.eligiblePorter(server,guild,porter,country))return 0;
+        var data=SocietyServices.nativeData(server);
+        if(!NativeMiningWork.validStoredOperation(server,data,guild,op)||op.stored<=0)return 0;
+        var state=CityLifeService.state(server);
+        if(state==null)return 0;
+        if(state.parcels.values().stream().anyMatch(p->p.guildOwned()&&p.sender.equals(guild.id)
+                &&p.status!=ParcelStatus.CLAIMED))return 0;
+        var level=server.overworld();
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan==null)return -1;
+        var gate=level.getEntity(op.gateId);
+        if(gate==null||porter.distanceToSqr(gate)>16*16||!porter.hasLineOfSight(gate))return 0;
+        var candidates=plan.facilities().stream().filter(f->f.countryId()==country)
+                .filter(f->{var property=state.property(f.id());return property!=null
+                        &&property.owner().kind()==OwnerKind.PUBLIC&&!property.locked();}).toList();
+        var origins=candidates.stream().filter(f->gate.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=24*24
+                &&porter.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=24*24)
+                .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->gate.distanceToSqr(Vec3.atCenterOf(f.entrance())))
+                        .thenComparing(InfrastructurePlan.Facility::id)).limit(2).toList();
+        var depots=candidates.stream().filter(f->state.property(f.id()).kind().equals("RESOURCE_DEPOT"))
+                .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->gate.distanceToSqr(Vec3.atCenterOf(f.entrance())))
+                        .thenComparing(InfrastructurePlan.Facility::id)).limit(2).toList();
+        if(origins.isEmpty()||depots.isEmpty())return -1;
+        if(origins.stream().noneMatch(a->depots.stream().anyMatch(b->!a.id().equals(b.id()))))return -1;
+        long budget=MiningWorkPolicy.freightBudget(GuildTreasuryManager.balance(guild,data));
+        if(budget==0)return 0;
+        for(var origin:origins)for(var depot:depots){
+            if(origin.id().equals(depot.id()))continue;
+            int sent=dispatchGuildCrystals(server,guild,op,porter,origin.id(),depot.id(),budget);
+            if(sent>0)return sent;
+        }
+        return 0;
+    }
+
     /** A loaded porter at a commissioned origin hands actual mined crystals to the existing freight owner.
      * Source debit occurs once, only after the native guild account books the route. */
     public static int dispatchGuildCrystals(MinecraftServer server,GuildData guild,GateMiningOperation op,
@@ -53,13 +97,21 @@ public final class CityFreightService {
         if(server==null||!server.isSameThread()||porter==null||!porter.isAlive()||porter.isRemoved()
                 ||porter.level()!=server.overworld()||maximumFare<0)return 0;
         var data=SocietyServices.nativeData(server);
-        if(!NativeMiningWork.validStoredOperation(server,data,guild,op))return 0;
+        var countries=CountryServer.data(server);
+        if(!countries.healthy()||!(porter instanceof HunterEntity hunter))return 0;
+        int country=countries.state().countryAt(porter.getX(),porter.getZ());
+        if(!NativeMiningWork.eligiblePorter(server,guild,hunter,country)
+                ||!NativeMiningWork.validStoredOperation(server,data,guild,op))return 0;
+        maximumFare=Math.min(maximumFare,MiningWorkPolicy.freightBudget(GuildTreasuryManager.balance(guild,data)));
+        if(maximumFare<=0)return 0;
         var state=CityLifeService.state(server);
         if(state==null||state.parcels.size()>=512||state.parcels.values().stream()
                 .anyMatch(p->p.guildOwned()&&p.sender.equals(guild.id)&&p.status!=ParcelStatus.CLAIMED))return 0;
         var from=state.property(origin);var to=state.property(destination);
         if(from==null||to==null||origin.equals(destination)||!to.kind.equals("RESOURCE_DEPOT")
-                ||from.country!=to.country||!InfrastructureServer.isReady(server.overworld(),origin)
+                ||from.country!=country||to.country!=country||from.owner.kind()!=OwnerKind.PUBLIC||from.locked
+                ||to.owner.kind()!=OwnerKind.PUBLIC||to.locked
+                ||!InfrastructureServer.isReady(server.overworld(),origin)
                 ||!InfrastructureServer.isReady(server.overworld(),destination))return 0;
         var facility=InfrastructureServer.facility(server.overworld(),origin).orElse(null);
         var gate=server.overworld().getEntity(op.gateId);
@@ -82,7 +134,9 @@ public final class CityFreightService {
         var booked=TransportService.requestGuildFreight(server,guild.id,origin,destination,id,maximumFare);
         if(!booked.ok())return 0;
         parcel.trip=booked.tripId();state.parcels.put(id,parcel);
-        op.stored-=offered;state.changed();data.setDirty();return offered;
+        op.stored-=offered;
+        NativeMiningWork.recordPorterDispatch(server,hunter);
+        state.changed();data.setDirty();return offered;
     }
 
     public static void advance(MinecraftServer server,CityLifeState state,long cycle,int budget){

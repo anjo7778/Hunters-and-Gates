@@ -5,7 +5,7 @@ package com.huntersandgates.test;
  * separate, unchanged requirements of the actual journey observer. */
 public final class NativePassengerObservation {
     public static final double MAX_RIDER_POSE_ERROR=8;
-    public enum Decision { ACCEPT, DEFER_DELAYED_POSITION, INVALID, OUTSIDE_NATIVE_BODY, UNEXPLAINED_JUMP }
+    public enum Decision { ACCEPT, DEFER_DELAYED_POSITION, DEFER_SAME_NATIVE_TICK, INVALID, OUTSIDE_NATIVE_BODY, UNEXPLAINED_JUMP }
     private NativePassengerObservation(){}
     public static Decision assess(double poseError,double displacement,long elapsedTicks){
         return assess(poseError,displacement,elapsedTicks,0,62);
@@ -18,6 +18,7 @@ public final class NativePassengerObservation {
         // packet. The unchanged caller deadline bounds recovery of this view.
         if(!coherent(poseError))return Decision.DEFER_DELAYED_POSITION;
         if(headDistance>bodyAllowance)return Decision.OUTSIDE_NATIVE_BODY;
+        if(elapsedTicks==0)return Decision.DEFER_SAME_NATIVE_TICK;
         return displacement<=8+12d*elapsedTicks?Decision.ACCEPT:Decision.UNEXPLAINED_JUMP;
     }
     public static boolean coherent(double nativeRiderPoseError){

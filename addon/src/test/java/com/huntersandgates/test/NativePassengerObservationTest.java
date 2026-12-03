@@ -54,4 +54,11 @@ class NativePassengerObservationTest {
                 NativePassengerObservation.assess(0,1,1,Math.nextUp(62d),62));
     }
 
+    @Test void repeatedPollCannotAdvanceTheSameNativeTickOrHideANextTickJump(){
+        assertEquals(NativePassengerObservation.Decision.DEFER_SAME_NATIVE_TICK,
+                NativePassengerObservation.assess(3,15,0,5,62));
+        assertEquals(NativePassengerObservation.Decision.UNEXPLAINED_JUMP,
+                NativePassengerObservation.assess(3,51,1,5,62));
+    }
+
 }

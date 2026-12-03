@@ -70,3 +70,7 @@ remain reported. The unchanged 62m and 8 + 12 * elapsedTicks checks apply to all
 accepted samples; a coherent out-of-body record and a genuine one-tick teleport
 remain required failures. Permanent lag still hits the unchanged step deadline.
 There is no production movement/synchronization change or acceptance claim.
+
+Only one coherent position may advance a completed native game tick. Repeated
+asynchronous polls of that same tick retain the previous accepted position/time;
+a real next-tick jump is still checked against the unchanged original bound.

@@ -677,9 +677,9 @@ public final class RenderedModernTransitJourneys {
             // native rider pose. It must not replace the last coherent sample's
             // position/time or count toward any movement checkpoint.
             var decision=NativePassengerObservation.assess(error,distance,elapsed,Math.sqrt(separation),allowance);
-            if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION){
+            if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION||decision==NativePassengerObservation.Decision.DEFER_SAME_NATIVE_TICK){
                 if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)
-                    LOG.info("Native air passenger sample deferred journey={} tick={} rider_error={} passenger={} native_rider={}",ride.name,now,error,p.position(),rider);
+                    LOG.info("Native air passenger sample deferred journey={} tick={} reason={} rider_error={} passenger={} native_rider={}",ride.name,now,decision,error,p.position(),rider);
                 return false;
             }
             require(decision!=NativePassengerObservation.Decision.INVALID,"Invalid native passenger observation");

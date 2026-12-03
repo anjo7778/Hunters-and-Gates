@@ -2,6 +2,7 @@ package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.equipment.NativeAnvilWorksite;
+import com.huntersandgates.equipment.NativeWorkshopIsolation;
 import com.huntersandgates.equipment.NativeStationWorkPlan;
 import com.huntersandgates.equipment.EquipmentMarketValue;
 import com.huntersandgates.platform.PowerOperations;
@@ -223,7 +224,8 @@ public final class NpcWorkshopAdmission {
             if(!used.add(debit.stockIndex())||debit.count()!=exact.get(debit.stockIndex()).getCount())
                 return Optional.empty();
         var site=NativeAnvilWorksite.inspect(level,job.station(),plan).orElse(null);
-        if(site==null||!site.pylon().equals(job.pylon()))return Optional.empty();
+        if(site==null||!site.pylon().equals(job.pylon())
+                ||!NativeWorkshopIsolation.isolated(level,job.station(),job.pylon(),stage.mana()))return Optional.empty();
         return Optional.of(plan);
     }
 

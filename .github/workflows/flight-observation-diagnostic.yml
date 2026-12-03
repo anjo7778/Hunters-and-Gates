@@ -1,0 +1,302 @@
+name: Full normal flight observation diagnostic
+
+on:
+  pull_request:
+    branches: ['checkpoint/phase7-flight-observation-base-20261203']
+    paths:
+      - '.github/workflows/flight-observation-diagnostic.yml'
+      - '.github/diagnostics/phase7-flight-observation.patch'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase7-flight-observation-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  full-normal-flight-observation:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'diagnostic/phase7-flight-observation-20261203' &&
+      github.base_ref == 'checkpoint/phase7-flight-observation-base-20261203' &&
+      github.event.pull_request.base.sha == '325831dc42f04978855347aed131f55f88fccbf6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      HG_DIAGNOSTIC_OUTPUT: ${{ github.workspace }}/test-results/flight-observation-diagnostic
+      HG_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      HG_DIAGNOSTIC_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Authenticate every frozen original file and apply only the reviewed flight observations
+        id: authenticate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import gzip, hashlib, json, os, stat, subprocess
+
+          frozen = '325831dc42f04978855347aed131f55f88fccbf6'
+          frozen_tree = '76e7cfc3dba3dd9cc89ae181026912eeff55aa6f'
+          workflow = '.github/workflows/flight-observation-diagnostic.yml'
+          patch = '.github/diagnostics/phase7-flight-observation.patch'
+          original = 'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java'
+          added = 'addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java'
+          expected_patch = '64ea6246d2743cab4480d4d07f5d4d48a81a0d73b36361f61e0368f89c1b7c21'
+          expected_before = '95466a616771af3c23cf7c7ef4205eeb69b1f1835c88f7931d8bc0b6625e0d8f'
+          expected_after = {original: '4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b', added: 'b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e'}
+          expected_numstat = '241\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java\n56\t0\taddon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\n'
+          output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          receipt = {'schema': 1, 'status': 'not_authenticated', 'frozen_source': frozen,
+                     'frozen_tree': frozen_tree, 'original_ci_merge': 'fd144fd78bdcce226f7992bcd5d79e3aba5b5729',
+                     'diagnostic_commit': os.environ['GITHUB_SHA'],
+                     'diagnostic_head': os.environ['HG_DIAGNOSTIC_HEAD'],
+                     'diagnostic_base': os.environ['HG_DIAGNOSTIC_BASE'],
+                     'expected_target_sha256': expected_after,
+                     'scope': 'Read-only server flight observations in the original complete journey; not canonical acceptance',
+                     'fixture_wall_seconds': 2700, 'flight_step_wall_seconds': 240,
+                     'process_timeout_minutes': 48, 'job_timeout_minutes': 60}
+
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+
+          def tree(ref):
+              result = {}
+              for entry in git('ls-tree', '-rz', '--full-tree', ref).split(b'\0'):
+                  if entry:
+                      metadata, name = entry.split(b'\t', 1)
+                      mode, kind, oid = metadata.decode('ascii').split(' ')
+                      result[name.decode('utf-8')] = {'mode': mode, 'kind': kind, 'git_blob': oid}
+              return result
+
+          def inspect_files(entries):
+              result = {}
+              for name, entry in sorted(entries.items()):
+                  p = Path(name)
+                  actual = p.lstat()
+                  assert entry['kind'] == 'blob', ('Unexpected tracked object type', name, entry)
+                  if entry['mode'] == '120000':
+                      assert stat.S_ISLNK(actual.st_mode), ('Expected symlink', name)
+                      data = os.fsencode(os.readlink(p))
+                  else:
+                      assert entry['mode'] in ('100644', '100755') and stat.S_ISREG(actual.st_mode), ('Expected regular file', name)
+                      assert bool(actual.st_mode & 0o111) == (entry['mode'] == '100755'), ('Executable mode changed', name)
+                      data = p.read_bytes()
+                  oid = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                  assert oid == entry['git_blob'], ('Tracked worktree bytes changed', name)
+                  result[name] = {**entry, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+              return result
+
+          try:
+              assert git('rev-parse', 'HEAD').decode().strip() == os.environ['GITHUB_SHA'], 'Unexpected checkout'
+              assert os.environ['HG_DIAGNOSTIC_BASE'] == frozen, 'Unexpected PR base'
+              assert git('rev-parse', frozen + '^{tree}').decode().strip() == frozen_tree, 'Frozen tree differs'
+              receipt['diagnostic_tree'] = git('rev-parse', 'HEAD^{tree}').decode().strip()
+              assert git('rev-parse', os.environ['HG_DIAGNOSTIC_HEAD'] + '^{tree}').decode().strip() == receipt['diagnostic_tree'], 'PR merge differs from diagnostic head'
+              baseline, candidate = tree(frozen), tree('HEAD')
+              assert not ({workflow, patch, added} & baseline.keys()), 'Diagnostic paths must be new'
+              assert candidate.keys() - baseline.keys() == {workflow, patch}, 'Unexpected added paths'
+              assert baseline.keys() <= candidate.keys(), 'Original tracked file removed'
+              assert all(candidate[name] == entry for name, entry in baseline.items()), 'Original file mode/blob differs from frozen source'
+              subprocess.run(['git', 'diff', '--cached', '--quiet', 'HEAD'], check=True)
+              assert not git('ls-files', '--others', '--exclude-standard').strip(), 'Unexpected untracked files before authentication'
+              manifest = inspect_files(candidate)
+              manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
+              (output / 'authenticated-files.json.gz').write_bytes(gzip.compress(manifest_bytes, mtime=0))
+              receipt['authenticated_manifest_sha256'] = hashlib.sha256(manifest_bytes).hexdigest()
+              receipt['original_files_authenticated'] = len(baseline)
+              receipt['allowed_new_paths'] = [workflow, patch]
+              receipt['patch_sha256'] = hashlib.sha256(Path(patch).read_bytes()).hexdigest()
+              receipt['target_before_sha256'] = hashlib.sha256(Path(original).read_bytes()).hexdigest()
+              assert receipt['patch_sha256'] == expected_patch, 'Patch differs from reviewed exact diff'
+              assert receipt['target_before_sha256'] == expected_before, 'Original target hash differs'
+              assert not Path(added).exists(), 'New observation helper already exists'
+              assert git('apply', '--numstat', patch).decode() == expected_numstat, 'Patch changes unexpected paths or lines'
+              subprocess.run(['git', 'apply', '--check', '--whitespace=error', patch], check=True)
+              subprocess.run(['git', 'apply', '--whitespace=error', patch], check=True)
+              assert git('diff', '--name-only', 'HEAD').decode().splitlines() == [original], 'Patch changed another tracked file'
+              assert git('ls-files', '--others', '--exclude-standard').decode().splitlines() == [added], 'Patch added another untracked file'
+              receipt['target_after_sha256'] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in expected_after}
+              assert receipt['target_after_sha256'] == expected_after, 'Patched targets are not the reviewed diagnostic source'
+              (output / 'reviewed-observation.patch').write_bytes(Path(patch).read_bytes())
+              (output / 'applied-tracked-source.diff').write_bytes(git('diff', '--binary', 'HEAD', '--', original))
+              (output / 'source-before-run').mkdir(exist_ok=True)
+              for name in expected_after:
+                  (output / 'source-before-run' / (Path(name).name + '.txt')).write_bytes(Path(name).read_bytes())
+              receipt['status'] = 'authenticated_and_patched'
+          except Exception as error:
+              receipt['error'] = repr(error)
+              raise
+          finally:
+              (output / 'source-authentication.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      # Keep the canonical rendered-journeys prelude, command, order and hosted JVM settings.
+      - name: Install native display and software OpenGL
+        id: display
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete runtime
+        id: dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise the original complete normal journey once with read-only flight observations
+        id: journey
+        working-directory: addon
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke 2>&1 | tee "$HG_DIAGNOSTIC_OUTPUT/journey-gradle.log"
+          diagnostic_status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${diagnostic_status[0]}" > "$HG_DIAGNOSTIC_OUTPUT/journey-exit-code.txt"
+          printf '%s\n' "${diagnostic_status[1]}" > "$HG_DIAGNOSTIC_OUTPUT/journey-log-copy-exit-code.txt"
+          if test "${diagnostic_status[0]}" -ne 0; then
+            exit "${diagnostic_status[0]}"
+          fi
+          exit "${diagnostic_status[1]}"
+      - name: Run the original strict journey verifier when the original command succeeds
+        id: verify
+        run: |
+          set +e
+          python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24 2>&1 | tee "$HG_DIAGNOSTIC_OUTPUT/journey-verifier.log"
+          diagnostic_status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${diagnostic_status[0]}" > "$HG_DIAGNOSTIC_OUTPUT/verifier-exit-code.txt"
+          printf '%s\n' "${diagnostic_status[1]}" > "$HG_DIAGNOSTIC_OUTPUT/verifier-log-copy-exit-code.txt"
+          if test "${diagnostic_status[0]}" -ne 0; then
+            exit "${diagnostic_status[0]}"
+          fi
+          exit "${diagnostic_status[1]}"
+      - name: Collect original bounded scrubbed client diagnostics
+        id: collect
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - name: Always retain original results, frames, complete logs, source proof and statuses
+        if: always()
+        env:
+          HG_AUTHENTICATE_OUTCOME: ${{ steps.authenticate.outcome }}
+          HG_DISPLAY_OUTCOME: ${{ steps.display.outcome }}
+          HG_DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          HG_JOURNEY_OUTCOME: ${{ steps.journey.outcome }}
+          HG_VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          HG_COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import gzip, hashlib, json, os, shutil, subprocess
+
+          output = Path(os.environ['HG_DIAGNOSTIC_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          runtime = Path('addon/build/modern-test-world')
+          evidence = runtime / 'modern-evidence'
+          original = 'addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java'
+          added = 'addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightObservation.java'
+          patch = Path('.github/diagnostics/phase7-flight-observation.patch')
+          expected = {original: '4a09d0f2a5120c77fd2f16c081af5a4a47005fc65b04081fb53a8c5603707e4b', added: 'b6e051e3aa2ef86d420783eeedf51fd2c1e0d3e366244cc0d6d62f52787bc52e'}
+          result = {'schema': 1, 'diagnostic_commit': os.environ['GITHUB_SHA'],
+                    'frozen_source': '325831dc42f04978855347aed131f55f88fccbf6',
+                    'frozen_tree': '76e7cfc3dba3dd9cc89ae181026912eeff55aa6f',
+                    'scope': 'One full normal hosted journey with read-only flight observations; no retry or canonical acceptance claim',
+                    'command': "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke",
+                    'job_timeout_minutes': 60, 'process_timeout_minutes': 48,
+                    'fixture_wall_seconds': 2700, 'flight_step_wall_seconds': 240,
+                    'journey_filter': None, 'heap_override': None,
+                    'outcomes': {name.removeprefix('HG_').removesuffix('_OUTCOME').lower(): value
+                                 for name, value in os.environ.items() if name.startswith('HG_') and name.endswith('_OUTCOME')},
+                    'retained_files': {}, 'missing_files': []}
+
+          def hash_file(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+
+          def compress(source, destination):
+              data = source.read_bytes()
+              destination.write_bytes(gzip.compress(data, mtime=0))
+              return {'original_bytes': len(data), 'original_sha256': hashlib.sha256(data).hexdigest(),
+                      'retained_sha256': hash_file(destination), 'compression': 'gzip; complete original bytes'}
+
+          try:
+              for name in ['journey-exit-code.txt', 'journey-log-copy-exit-code.txt', 'verifier-exit-code.txt', 'verifier-log-copy-exit-code.txt']:
+                  p = output / name
+                  result[name.removesuffix('.txt').replace('-', '_')] = int(p.read_text().strip()) if p.is_file() else None
+              if evidence.is_dir():
+                  shutil.copytree(evidence, output / 'original-modern-evidence', dirs_exist_ok=True)
+                  result['original_evidence_sha256'] = {str(p.relative_to(evidence)): hash_file(p)
+                                                       for p in sorted(evidence.rglob('*')) if p.is_file()}
+                  result['original_png_count'] = len(list(evidence.rglob('*.png')))
+              else:
+                  result['missing_files'].append(str(evidence))
+              logs = runtime / 'logs'
+              sources = sorted(p for p in logs.rglob('*') if p.is_file()) if logs.is_dir() else []
+              sources += sorted(p for p in runtime.glob('modern-gc.log*') if p.is_file())
+              for source in sources:
+                  destination = output / 'original-runtime-logs' / source.relative_to(runtime)
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  if source.suffix == '.gz':
+                      shutil.copyfile(source, destination)
+                      result['retained_files'][str(destination.relative_to(output))] = {
+                          'original_sha256': hash_file(source), 'retained_sha256': hash_file(destination),
+                          'compression': 'unchanged original gzip'}
+                  else:
+                      destination = destination.with_name(destination.name + '.gz')
+                      result['retained_files'][str(destination.relative_to(output))] = compress(source, destination)
+              for relative in ['logs/latest.log', 'logs/debug.log']:
+                  if not (runtime / relative).is_file():
+                      result['missing_files'].append(str(runtime / relative))
+              for name in ['journey-gradle.log', 'journey-verifier.log']:
+                  p = output / name
+                  if p.is_file():
+                      result['retained_files'][name + '.gz'] = compress(p, output / (name + '.gz'))
+              result['target_sha256'] = {}
+              (output / 'source-after-run').mkdir(exist_ok=True)
+              for name in expected:
+                  p = Path(name)
+                  if p.is_file():
+                      shutil.copyfile(p, output / 'source-after-run' / (p.name + '.txt'))
+                      result['target_sha256'][name] = hash_file(p)
+              if patch.is_file():
+                  shutil.copyfile(patch, output / 'reviewed-observation.patch')
+                  result['patch_sha256'] = hash_file(patch)
+              result['tracked_worktree_diff'] = subprocess.check_output(['git', 'diff', '--name-only', 'HEAD']).decode().splitlines()
+              result['untracked_worktree_files'] = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard']).decode().splitlines()
+              report = output / 'original-modern-evidence/result.json'
+              if report.is_file():
+                  observed = json.loads(report.read_text())
+                  result['original_report'] = {key: observed.get(key) for key in ['status', 'source_commit', 'current_step', 'error', 'recorded_at', 'watchdog']}
+                  result['original_check_count'] = len(observed.get('checks', []))
+                  result['original_screenshot_count'] = len(observed.get('screenshots', {}))
+              if os.environ['HG_AUTHENTICATE_OUTCOME'] == 'success':
+                  assert result['target_sha256'] == expected, 'Diagnostic source changed during execution'
+                  assert result['tracked_worktree_diff'] == [original], 'Another original tracked file changed during execution'
+                  assert result['untracked_worktree_files'] == [added], 'Another untracked file appeared during execution'
+              if os.environ['HG_JOURNEY_OUTCOME'] == 'success':
+                  assert result['journey_exit_code'] == 0 and result['journey_log_copy_exit_code'] == 0, 'Successful journey lacks original zero exit statuses'
+              if os.environ['HG_VERIFY_OUTCOME'] == 'success':
+                  assert result['verifier_exit_code'] == 0 and result['verifier_log_copy_exit_code'] == 0, 'Successful verifier lacks original zero exit statuses'
+              result['collection_status'] = 'complete'
+          except Exception as error:
+              result['collection_status'] = 'failed'
+              result['collection_error'] = repr(error)
+              raise
+          finally:
+              result['artifact_file_sha256'] = {str(p.relative_to(output)): hash_file(p)
+                                                for p in sorted(output.rglob('*')) if p.is_file() and p != output / 'diagnostic-receipt.json'}
+              (output / 'diagnostic-receipt.json').write_text(json.dumps(result, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-flight-observation-diagnostic-${{ github.sha }}
+          path: test-results/flight-observation-diagnostic/
+          if-no-files-found: warn
+          retention-days: 14

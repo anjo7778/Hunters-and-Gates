@@ -41,6 +41,7 @@ public final class RenderedModernTransitJourneys {
     private static final long MOVEMENT_OBSERVATION_NANOS=10_000_000_000L;
     private static final int MAX_BOARDING_DECISIONS=16;
     private static final long BOARDING_DECISION_NANOS=2_000_000_000L;
+    private static final int MAX_FLIGHT_OBSERVATION_CHARS=65_536;
     private static final Set<Mode> RAIL=EnumSet.of(Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL);
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
@@ -113,6 +114,11 @@ public final class RenderedModernTransitJourneys {
         final ArrayDeque<Map<String,Object>> railHistory=new ArrayDeque<>();
         long railRequestedAt;
         int railSamples;
+        CompletableFuture<Map<String,Object>> flightPending;
+        Map<String,Object> flightRequestedClient=Map.of();
+        final ArrayDeque<Map<String,Object>> flightHistory=new ArrayDeque<>();
+        long flightRequestedAt;
+        int flightSamples;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -297,6 +303,7 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         if(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))observeRailBoarding(ride,leg);
+        if(ride.filter.equals("FLIGHT")||ride.charter)observeFlightBoarding(ride,leg);
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
@@ -417,6 +424,55 @@ public final class RenderedModernTransitJourneys {
         Vec3 delta=target.subtract(mc.player.position());
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(allowJump&&delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+    }
+    /** Flight diagnostics use the original ordinary 240s step. They never feed
+     * nativeWaitProgress, choose a doorway or change any movement input. */
+    private void observeFlightBoarding(Ride ride,Leg leg){
+        if(leg.flightPending!=null&&leg.flightPending.isDone()){
+            var sample=new LinkedHashMap<String,Object>();sample.put("sample",++leg.flightSamples);
+            sample.put("client_at_request",leg.flightRequestedClient);
+            try{sample.put("server",leg.flightPending.join());}
+            catch(RuntimeException|LinkageError failure){sample.put("observation_error",NativeFlightObservation.error(failure.getCause()==null?failure:failure.getCause()));}
+            finally{leg.flightPending=null;}
+            sample.put("client_at_completion",flightClientSnapshot());
+            sample.put("queue_to_completion_millis",(System.nanoTime()-leg.flightRequestedAt)/1_000_000L);
+            Map<String,Object> safe=Map.copyOf(sample);String encoded;
+            try{
+                encoded=new com.google.gson.Gson().toJson(safe);
+                if(encoded.length()>MAX_FLIGHT_OBSERVATION_CHARS){
+                    safe=Map.of("sample",leg.flightSamples,"observation_error","Flight observation exceeds its finite receipt limit",
+                            "encoded_characters",encoded.length(),"character_limit",MAX_FLIGHT_OBSERVATION_CHARS);
+                    encoded=new com.google.gson.Gson().toJson(safe);
+                }
+            }
+            catch(RuntimeException failure){safe=Map.of("sample",leg.flightSamples,"observation_error",NativeFlightObservation.error(failure));encoded=new com.google.gson.Gson().toJson(safe);}
+            if(leg.flightHistory.size()==MAX_BOARDING_DECISIONS)leg.flightHistory.removeFirst();leg.flightHistory.addLast(safe);
+            h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_flight_boarding",Map.of(
+                    "policy","read_only_native_flight_boarding_v1","watchdog_unchanged",true,"native_transport_mode","AIRPLANE",
+                    "interval_millis",BOARDING_DECISION_NANOS/1_000_000L,"history_limit",MAX_BOARDING_DECISIONS,
+                    "observations_total",leg.flightSamples,"observation_character_limit",MAX_FLIGHT_OBSERVATION_CHARS,"history",List.copyOf(leg.flightHistory),
+                    "scope","Only existing server native state and corresponding client views; no timetable bound, simulation, admission, input or chunk operation"));
+            LOG.info("Native flight boarding diagnostic {} {}",ride.name,encoded);
+        }
+        long now=System.nanoTime();
+        if(leg.flightPending!=null||mc.player==null||mc.level==null||mc.getSingleplayerServer()==null
+                ||leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)
+                ||leg.flightRequestedAt!=0&&now-leg.flightRequestedAt<BOARDING_DECISION_NANOS)return;
+        var server=mc.getSingleplayerServer();
+        leg.flightRequestedClient=flightClientSnapshot();leg.flightRequestedAt=now;
+        try{
+            var binding=new NativeFlightObservation.Binding(mc.player.getUUID(),ride.ticket,mc.level.dimension().location().toString(),
+                    ride.origin.id(),ride.destination.id(),leg.route.id(),ride.legs.indexOf(leg),leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,ride.charterAircraft);
+            leg.flightPending=server.submit(()->NativeFlightObservation.read(server,binding));
+        }catch(RuntimeException|LinkageError failure){leg.flightPending=CompletableFuture.completedFuture(Map.of("observation_error",NativeFlightObservation.error(failure)));}
+    }
+    private Map<String,Object> flightClientSnapshot(){
+        try{
+            var vehicles=MinecraftClientData.getInstance().vehicles;
+            return Map.of("tick",mc.level==null?-1:mc.level.getGameTime(),"player",mc.player==null?"":mc.player.getUUID().toString(),
+                    "position",mc.player==null?List.of():point(mc.player.position()),"visible_vehicle_count",vehicles.size(),
+                    "vehicle_ids",vehicles.stream().limit(256).map(v->Long.toString(v.getId())).sorted().toList(),"vehicle_ids_truncated",vehicles.size()>256);
+        }catch(RuntimeException|LinkageError failure){return Map.of("observation_error",NativeFlightObservation.error(failure));}
     }
     /** Diagnostic only: the separate native_wait receipt governs boarding.
      * Every original fare/door/boarding assertion remains. No clock, timetable, admission or vehicle

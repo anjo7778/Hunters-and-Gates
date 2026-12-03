@@ -9,6 +9,7 @@
     "NativeExpansionOutcropMixin",
     "NativePendingDungeonBindingMixin",
     "NativeDungeonBiomeBindingMixin",
+    "NativeLandmarkReadinessMixin",
     "GateOriginalOreMutationMixin",
     "TimberOriginalMutationMixin",
     "TournamentManaMixin",

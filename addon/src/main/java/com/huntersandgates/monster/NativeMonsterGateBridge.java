@@ -276,7 +276,7 @@ public final class NativeMonsterGateBridge {
         Long previous = retry.get(incident.hg$monsterId());
         if (previous != null && now >= previous && now - previous < 200) return;
         retry.put(incident.hg$monsterId(), now);
-        long required = HunterProgressionRules.gateTeamPower(incident.hg$monsterRank());
+        long required = HunterProgressionRules.gateTeamPower(responseRank(server,incident));
         long existing = 0;
         for (UUID id : incident.hg$monsterResponders()) {
             var profile = data.getHunterProfile(id);
@@ -320,6 +320,14 @@ public final class NativeMonsterGateBridge {
             existing = plus(existing, Math.max(1L, profile.power)); data.setDirty();
         }
         responseObserved(server, incident, false);
+    }
+    /** A stronger response budget for a witnessed, actually active exceptional disaster.
+     * Native incident rank, human progression, current entities and rewards are unchanged. */
+    public static int responseRank(MinecraftServer server,NativeMonsterIncident incident){
+        int original=incident.hg$monsterRank();
+        var saved=MonsterSocietyServer.existingData(server);
+        return saved==null||incident.hg$monsterResolved()?original:
+            WorldClassThreats.responseRank(saved.state(),incident.hg$monsterId(),original);
     }
     private static long plus(long a, long b) { return b > Long.MAX_VALUE - a ? Long.MAX_VALUE : a + b; }
     public static BlockPos responseAnchor(ServerLevel level, BlockPos origin, int index) {

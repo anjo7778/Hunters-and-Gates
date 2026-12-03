@@ -179,6 +179,40 @@ public final class NativeSocietyMonsterGateGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 100)
+    public static void actualWorldClassSwarmChangesNativeCoalitionRequirementWithoutChangingGateRank(GameTestHelper helper){
+        traceFailures(helper);
+        try(var f=new Fixture(helper)){
+            UUID id=UUID.randomUUID();var state=f.saved.state();
+            var members=new ArrayList<Mob>();
+            for(int n=0;n<32;n++){
+                var body=f.mob();tag(body,id,8,f.origin);members.add(body);
+            }
+            var nativeIncident=(NativeMonsterIncident)incident(id,f.origin,8,f.level.getGameTime());
+            var ledger=state.disasters();
+            ledger.witness(id,f.level.getGameTime()/24_000L);
+            var report=com.huntersandgates.monster.WorldClassThreats.assess(state,id).orElseThrow();
+            helper.assertTrue(report.trackedEscapes()==32&&nativeIncident.hg$monsterRank()==8
+                    &&NativeMonsterGateBridge.responseRank(f.server,nativeIncident)==9,
+                "Actual witnessed National swarm escalates only the native coalition power requirement");
+            byte[] before=state.encode();
+            helper.assertTrue(com.huntersandgates.monster.WorldClassThreats.reports(state).size()==1
+                    &&java.util.Arrays.equals(before,state.encode()),
+                "World-class reporting creates no entity, population or separate incident state");
+            var first=members.getFirst();first.invulnerableTime=0;first.setHealth(1);
+            first.hurt(f.level.damageSources().generic(),100_000);NativeMonsterGateBridge.tick(f.server);
+            helper.assertTrue(first.isDeadOrDying()&&ledger.incident(id).orElseThrow().tracked()==31
+                    &&com.huntersandgates.monster.WorldClassThreats.assess(state,id).isEmpty()
+                    &&NativeMonsterGateBridge.responseRank(f.server,nativeIncident)==8
+                    &&nativeIncident.hg$monsterRank()==8,
+                "An actual confirmed death removes the threshold escalation without fabricating clearance");
+            var restored=MonsterSocietyState.decode(state.encode());
+            helper.assertTrue(com.huntersandgates.monster.WorldClassThreats.assess(restored,id).isEmpty()
+                    &&!restored.disasters().canResolve(restored,id),"Saved living threats remain real, with no invented victory");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void transferredNativeSnapshotCannotDuplicateAColonyMember(GameTestHelper helper) {
         traceFailures(helper);

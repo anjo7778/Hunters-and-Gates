@@ -116,6 +116,16 @@ public final class NativeMonsterPhysicalGameTests {
         cleanup(h,guard::discard);h.assertTrue(h.getLevel().addFreshEntity(guard),"Exceptional physical body joins natively");
         h.assertTrue(guard.getMaxHealth()>MonsterPresences.profile(colony.species(),MonsterPresences.Role.DEFENDER).health()
                 &&guard.individualId().equals(elite.id()),"The existing rare individual gets its distinct physical capabilities and synchronized identity");
+        var beforeTactics=state.encode();
+        guard.setHealth(guard.getMaxHealth()*.25F);
+        h.assertTrue(MonsterGuardRuntime.refreshExceptionalTactics(state,guard)
+                &&guard.elitePosture()==com.huntersandgates.monster.EliteTactics.Posture.RECOVER
+                &&guard.retreating()&&java.util.Arrays.equals(beforeTactics,state.encode()),
+            "The real injured exceptional individual chooses self-preservation, without minting resources or another entity");
+        guard.individualId(java.util.UUID.randomUUID());
+        h.assertTrue(!MonsterGuardRuntime.refreshExceptionalTactics(state,guard),
+            "Copied-looking physical identity cannot obtain an exceptional tactical order");
+        guard.individualId(elite.id());
         guard.hurt(h.getLevel().damageSources().generic(),10_000);
         h.assertTrue(guard.confirmedDead()&&MonsterGuardRuntime.finish(state,guard),"Actual native exceptional death settles");
         h.assertTrue(state.summary().population()==total-1&&!state.elite(home).orElseThrow().alive()

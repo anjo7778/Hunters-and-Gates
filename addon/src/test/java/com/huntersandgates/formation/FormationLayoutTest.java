@@ -25,6 +25,17 @@ class FormationLayoutTest {
             var ray=p.add(d.scale(Math.sqrt(target.subtract(p).lengthSquared())));assertTrue(ray.subtract(target).lengthSquared()<1e-15);}
         assertEquals(24,directions.size());
     }
+    @Test void staggeredSweepsStartOnTheirFixedTargetAndRotateTheirActualUnitRays(){
+        var origin=new Point(2,3,-2);var target=new Point(0,2,10);
+        var aimed=target.subtract(origin).normal();
+        assertEquals(0,direction(Mode.STAGGERED_SWEEP,origin,FORWARD,target,0,12,0).subtract(aimed).lengthSquared(),1e-12);
+        var a=direction(Mode.STAGGERED_SWEEP,origin,FORWARD,target,0,12,20);
+        var b=direction(Mode.STAGGERED_SWEEP,origin,FORWARD,target,1,12,20);
+        assertEquals(1,a.lengthSquared(),1e-12);assertEquals(1,b.lengthSquared(),1e-12);
+        assertEquals(aimed.y(),a.y(),1e-12);assertEquals(aimed.y(),b.y(),1e-12);
+        assertTrue(a.subtract(b).lengthSquared()>.1);
+        assertEquals(22,offsetTicks(Mode.STAGGERED_SWEEP,11,2));
+    }
     @Test void sequentialOffsetsAndMasteryBudgetsAreIndependentFromDamage(){
         assertArrayEquals(new int[]{1,4,8,16,32,64},java.util.stream.IntStream.range(0,6).map(FormationLayout::capacity).toArray());
         assertEquals(46,offsetTicks(Mode.SEQUENTIAL,23,2));assertEquals(0,offsetTicks(Mode.SIMULTANEOUS,23,2));

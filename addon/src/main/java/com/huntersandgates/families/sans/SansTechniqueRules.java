@@ -12,7 +12,9 @@ public final class SansTechniqueRules {
             "sans_bone_vortex",55,
             "sans_soul_crush",55,
             SansAdvancedTechniqueRules.RECONSTRUCTION,80,
-            SansAdvancedTechniqueRules.DOMINION,84);
+            SansAdvancedTechniqueRules.DOMINION,84,
+            BlasterminationRules.ID,BlasterminationRules.LEVEL,
+            SkeletalCataclysmRules.ID,SkeletalCataclysmRules.LEVEL);
     private SansTechniqueRules(){}
     public static boolean playerOnly(String id){return id!=null&&LEVELS.containsKey(id);}
     public static int minimumLevel(String id){return id==null?1:LEVELS.getOrDefault(id,1);}

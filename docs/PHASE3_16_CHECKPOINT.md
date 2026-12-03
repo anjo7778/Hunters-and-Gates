@@ -2031,6 +2031,52 @@ justify it.
   interior scouting and physical/offscreen settlement remain open.
   No main merge, published artifact or Test Studio activation.
 
+## Fifty-seventh slice: tactical reinforcement of existing native gate-break response
+
+- Use the existing SS+ native gate-break coalition reinforcement path,
+  only inside the exact active native response context. The original
+  incident, law/crossing checks, native anchor transaction, combat, native
+  threshold, 24-person coalition limit, 256-candidate scan, 48 attempts
+  and response settlement remain the owners. No new rescue registry,
+  interior teleport, extra rewards or additional reinforcements beyond
+  the original native power requirement.
+- With autonomous tactics enabled, rank the existing lawful eligible
+  candidates by the weakest estimated offense/endurance/reach coverage
+  of the actual current responding roster, using the conservative
+  hypothetical scenario demand axes; break ties by aggregate coverage,
+  fatigue, then stable UUID. Recalculate only after a successful existing
+  anchor assignment. Unknown, invalid, injured, exhausted, resting,
+  player-managed or already committed candidates cannot be proposed by
+  this optional coalition extension; recheck native identity and
+  availability before anchoring. Missing/untrusted snapshots decline
+  optional additional recruits, not the original native response.
+  Default-off retains previous strongest-power candidate ordering.
+- Actual Java 21 execution using exact existing TacticalRaidAssessment
+  and new ReinforcementPriority: 10,000 randomized scenarios, 1,281,602
+  initial candidate inputs, 455,217 unusable inputs, 37,377 decision
+  rounds, 222,551 assertions and 22,020 different choices from the
+  strongest-power candidate. These are synthetic coverage tests, not
+  native measured results or actual dispatched squads. Verified
+  ReinforcementPriority blob `f9d41f6875c19f16d43a53dc5257d99757c09b8f`.
+  Added JUnit and real registered-profile fixture for ranking, disabled
+  policy, duplicate roster guard and resource conservation. Native
+  bridge compilation, transformed gate-break dispatch and gameplay
+  remain unverified on this source.
+- Checkpoint 50 actual XML showed both abstract occupation tests passed,
+  406/406 unit tests passed, 478/479 native tests passed with
+  family_npc_spirit_arsenal failing "No functional gameplay outcome for
+  spirit_arsenal"; absent run not executed. Checkpoint 51 exact CI
+  46998115548 passed 479/479 native and 282/282 optional absent. The
+  prior Spirit Arsenal failure did not recur, but no confirmed bug fix
+  or deterministic repro is established. Its old collector failure is
+  retained; the correction in slice 54 still needs native XML acceptance.
+- This advances actual existing exterior incident reinforcement, not
+  physical extraction or interior rescue. No new link is invented
+  between a provisional forecast's rescue-needed flag and an actual
+  native incident. Pending native dungeon linkage, reserve deployment,
+  authoritative withdrawal/extraction, handoff and final integration.
+  No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

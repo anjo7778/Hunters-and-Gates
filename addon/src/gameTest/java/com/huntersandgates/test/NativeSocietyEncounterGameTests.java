@@ -211,6 +211,44 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeReinforcementRankingUsesActualReadyRegisteredProfiles(GameTestHelper helper){
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                var responder=f.add("S","Assassin",10000,30);
+                var tank=f.add("S","Tanker",9000,30);
+                var stronger=f.add("S","Assassin",10000,30);
+                var exhausted=f.add("S","Tanker",100000,30);
+                for(var p:List.of(responder,tank,stronger,exhausted)){
+                    p.status=HunterLifeStatus.ACTIVE;p.injuryDaysRemaining=0;p.combatFatigue=0;
+                    p.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
+                }
+                responder.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.TRAVELING_TO_GATE;
+                responder.power=10000;tank.power=9000;stronger.power=10000;exhausted.power=100000;exhausted.combatFatigue=100;
+                var server=helper.getLevel().getServer();
+                var current=List.of(responder.hunterId);
+                var pool=List.of(stronger,exhausted,tank);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeReinforcementTactics.order(server,f.society,current,pool).isEmpty(),
+                        "Disabled optional tactics does not propose a replacement reinforcement order");
+                services.autonomousTactics(true);
+                var before=f.hunters.stream().map(SocietyHunterProfile::save).toList();
+                var ranked=com.huntersandgates.society.raid.NativeReinforcementTactics.order(server,f.society,current,pool);
+                helper.assertTrue(ranked.equals(List.of(tank,stronger)),
+                        "The actual existing Assassin response favors the ready complementary tanker, not the exhausted or merely stronger Hunter");
+                helper.assertTrue(com.huntersandgates.society.raid.NativeReinforcementTactics.order(server,f.society,current,
+                                List.of(stronger,responder,tank)).isEmpty(),
+                        "An existing responder cannot re-enter its own candidate pool");
+                helper.assertTrue(before.equals(f.hunters.stream().map(SocietyHunterProfile::save).toList())&&f.guild.deployments.isEmpty(),
+                        "Ranking does not anchor, deploy, pay, injure or reward a registered Hunter");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeHighThreatTeamSelectionUsesAllMembersAndEarnedNumericPower(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             String[] roles = {"Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin", "Tanker", "Fighter", "Mage"};

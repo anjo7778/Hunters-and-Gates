@@ -3,6 +3,8 @@ package com.huntersandgates.monster;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
+import com.huntersandgates.society.raid.NativeReinforcementTactics;
+import com.huntersandgates.society.raid.NativeTacticalReadiness;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -246,6 +248,8 @@ public final class NativeMonsterGateBridge {
     }
     /** Pool existing lawful guild members for SS+ incidents; native combat, injuries and result settlement still own them. */
     public static void reinforce(MinecraftServer server, HunterSocietySavedData data, NativeMonsterIncident incident) {
+        var context=CONTEXT.get().peek();
+        if(context==null||context.server()!=server||context.incident()!=incident)return;
         if (incident.hg$monsterResolved() || incident.hg$monsterRank() < 7
                 || !policyAvailable(server, responseOrigin(server.overworld(),incident.hg$monsterOrigin(),incident.hg$monsterId()))) return;
         var retry = REINFORCEMENT.computeIfAbsent(server, ignored -> new HashMap<>());
@@ -280,9 +284,18 @@ public final class NativeMonsterGateBridge {
         }
         candidates.sort(Comparator.comparingLong((SocietyHunterProfile p) -> p.power).reversed()
                 .thenComparing(p -> p.hunterId));
+        boolean tactical=NativeTacticalReadiness.enabled(server,data),reorder=tactical;
         int examined = 0;
-        for (var profile : candidates) {
-            if (existing >= required || incident.hg$monsterResponders().size() >= COALITION_LIMIT || examined++ >= 48) break;
+        while(!candidates.isEmpty()&&existing<required&&incident.hg$monsterResponders().size()<COALITION_LIMIT&&examined<48){
+            if(reorder){
+                candidates=new ArrayList<>(NativeReinforcementTactics.order(server,data,incident.hg$monsterResponders(),candidates));
+                reorder=false;
+                if(candidates.isEmpty())break;
+            }
+            var profile=candidates.removeFirst();
+            examined++;
+            if(tactical&&(!NativeReinforcementTactics.mayRecruit(server,data,profile)
+                    ||incident.hg$monsterResponders().contains(profile.hunterId)))continue;
             BlockPos anchor = responseAnchor(server.overworld(), incident.hg$monsterOrigin(), incident.hg$monsterResponders().size());
             if (anchor == null || !mayAnchor(server, profile, anchor, incident.hg$monsterId())
                     || !HunterPresenceManager.anchorProfileAt(server, profile, anchor, incident.hg$monsterId())) continue;
@@ -296,6 +309,9 @@ public final class NativeMonsterGateBridge {
                 hunter.getPersistentData().putUUID(INCIDENT, incident.hg$monsterId());
             }
             existing = plus(existing, Math.max(1L, profile.power)); data.setDirty();
+            // Recalculate coverage only after a genuine successful native assignment.
+            // Failed anchors do not count as new squad members.
+            reorder=tactical;
         }
         responseObserved(server, incident, false);
     }

@@ -20,7 +20,13 @@ pack's lock schema.
    diagnostic control. The modern gate independently requires the complete native
    transport suite and absence runs, rendered paid/private-aircraft journeys, a
    natural coastal ferry return, and both full-height modern generation-order
-   comparisons. Retain the current tournament and monster-society evidence gates
+   comparisons. The release must also rerun the independent Phase 3.17 history
+   rules on that exact source: archival capacity, migration, privacy, guild
+   politics, defense, memorials, civilian aid, repair and evacuation replay.
+   The rendered-client gate retains both Phase 2 appearance and Phase 3.17
+   history/phone/rejoin verification. The publisher depends on the separate
+   release-history-rules job as well as the existing addon gates.
+   Retain the current tournament and monster-society evidence gates
    when integrating a new source; a Phase 4 release cannot omit concurrent main
    features.
 4. The publication job checks that its source tree matches current `main`, verifies

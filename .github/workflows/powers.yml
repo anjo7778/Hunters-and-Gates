@@ -29,6 +29,9 @@ on:
       - '.github/workflows/powers.yml'
       - '.github/workflows/client.yml'
       - 'tools/verify_client_smoke.py'
+      - 'tools/verify_history_client.py'
+      - 'tools/history-smoke/**'
+      - '.github/workflows/history-rules.yml'
       - 'tools/verify_asset_library.py'
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'
@@ -42,6 +45,12 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}
 
 jobs:
+  # Exact release source must pass the same independent history rules as its
+  # development candidate. Normal PRs already run the separate fast gate.
+  release-history-rules:
+    if: startsWith(github.ref, 'refs/heads/release/huntersgates-v')
+    uses: ./.github/workflows/history-rules.yml
+
   client-smoke:
     uses: ./.github/workflows/client.yml
 
@@ -111,7 +120,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, modern-smoke]
+    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, release-history-rules]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -7,7 +7,7 @@ from pathlib import Path
 import packlib
 
 
-REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 658286, 266707, 388908, 482378})  # Native gameplay and optional city/transport/traversal compile APIs.
+REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 1679201, 269024, 658286, 266707, 388908, 482378})  # Native gameplay/dungeon and optional city/transport/traversal compile APIs.
 
 
 def dependencies(root: Path, lock: dict) -> list[dict]:
@@ -38,12 +38,18 @@ def dependencies(root: Path, lock: dict) -> list[dict]:
     return result
 
 
+def selected_dependencies(root: Path, lock: dict, full_pack: bool = False) -> list[dict]:
+    """Resolve the verified compile/runtime pins before attempting any download."""
+    selected = [m for m in dependencies(root, lock) if full_pack or m["projectID"] in REQUIRED_PROJECTS]
+    if not REQUIRED_PROJECTS.issubset({m["projectID"] for m in selected}):
+        raise packlib.PackError("Pinned native gameplay/dungeon and optional city/transport/traversal compile dependencies are required for development.")
+    return selected
+
+
 def prepare(root: Path, full_pack: bool = False) -> list[Path]:
     root = Path(root).resolve()
     _, lock = packlib.validate(root)
-    selected = [m for m in dependencies(root, lock) if full_pack or m["projectID"] in REQUIRED_PROJECTS]
-    if not REQUIRED_PROJECTS.issubset({m["projectID"] for m in selected}):
-        raise packlib.PackError("Pinned native gameplay and optional city/transport/traversal compile dependencies are required for development.")
+    selected = selected_dependencies(root, lock, full_pack)
 
     destination = packlib.inside(root, root / "addon" / ".runtime-libs")
     cache = packlib.inside(root, root / "addon" / ".runtime-cache")

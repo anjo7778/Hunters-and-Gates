@@ -64,7 +64,9 @@ def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { 
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
 }
-def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
+// The minimal GameTest holder set includes native dungeon lifecycle fixtures.
+// Dungeon Expansion is a locked runtime in this dev profile; no installed pack pin changes.
+def requiredProjects = [1003429, 388172, 405076, 1686831, 1679201] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport') &&
             (it.runtimeGroup != 'cities' || cityRuntime) &&

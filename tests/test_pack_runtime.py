@@ -242,6 +242,26 @@ class ReviewedRuntimePinTests(unittest.TestCase):
                 self.assertEqual(mod['runtimeGroup'], p.RUNTIME_GROUPS[mod['projectID']])
         self.validate(self.lock)
 
+    def test_minimal_development_fetch_includes_the_existing_dungeon_pin(self):
+        source = Path(__file__).resolve().parents[1]
+        _, lock = p.validate(source)
+        minimal = dependencies.selected_dependencies(source, lock)
+        selected = {mod['projectID']: mod for mod in minimal}
+        dungeon = next(mod for mod in lock['mods'] if mod['projectID'] == 1679201)
+        self.assertEqual(selected[1679201], dungeon)
+        self.assertEqual(selected.keys(), dependencies.REQUIRED_PROJECTS)
+        self.assertEqual(len(minimal), len(selected))
+        full = {mod['projectID']: mod for mod in dependencies.selected_dependencies(source, lock, True)}
+        self.assertEqual(full[1679201], dungeon)
+        self.assertTrue(set(selected).issubset(full))
+        # Exercise the real selection and fail before any download if the
+        # pinned native compile dependency is absent.
+        missing = [mod for mod in full.values() if mod['projectID'] != 1679201]
+        with patch.object(dependencies, 'dependencies', return_value=missing):
+            for full_pack in (False, True):
+                with self.subTest(full_pack=full_pack), self.assertRaisesRegex(p.PackError, 'Pinned native'):
+                    dependencies.selected_dependencies(source, lock, full_pack)
+
     def test_malformed_external_lists_and_unreviewed_fields_fail_before_fetch(self):
         variants = []
         for schema in (1, 2, True, 4):

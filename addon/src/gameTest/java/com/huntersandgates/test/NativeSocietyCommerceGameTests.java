@@ -1505,6 +1505,16 @@ public final class NativeSocietyCommerceGameTests {
                     &&report.z()==gate.blockPosition().getZ()
                     &&com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).filter(report::equals).isPresent(),
                     "Exact current loaded Gate identity, binding and observed location");
+                var surveyed=com.huntersandgates.society.commerce.NpcArtifactScout.publicReports(f.server);
+                helper.assertTrue(surveyed.equals(List.of(report)),
+                    "Public survey projection exposes only the actual paid current observation");
+                var news=com.huntersandgates.society.SocietyPortal.handle(seller.player,
+                    new com.huntersandgates.society.network.SocietyNetwork.Request(0,0,
+                        com.huntersandgates.society.network.SocietyView.Page.NEWS,0,"read","",""));
+                helper.assertTrue(news.rows().stream().anyMatch(r->r.id().equals("gate-survey-"+gate.getUUID())
+                    &&r.title().contains(report.rank())&&r.lines().stream().anyMatch(line->line.contains(report.dungeon()))
+                    &&r.actions().isEmpty()&&!r.title().contains(buyer.name)),
+                    "Society news shows actual binding and rank without exposing the scouting owner or adding a raid action");
                 helper.assertTrue(gateBefore.equals(gate.getPersistentData())
                     &&!net.solocraft.dungeon.DatapackDungeonGateHandler.isGenerated(gate)
                     &&!com.nexshey.huntersociety.gate.GateOperationsManager.isOwnedGate(gate)
@@ -1514,8 +1524,15 @@ public final class NativeSocietyCommerceGameTests {
                     &&CommerceState.fromTag(f.state.toTag()).scoutReport(buyer.hunterId).filter(report::equals).isPresent(),
                     "Same family cooldown and historical report persist");
                 gate.getPersistentData().putBoolean("hs_gate_entry_pending",true);
-                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).isEmpty(),
-                    "A pending native entry invalidates a current actionable observation");
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactScout.currentReport(f.server,buyer.hunterId).isEmpty()
+                    &&com.huntersandgates.society.commerce.NpcArtifactScout.publicReports(f.server).isEmpty(),
+                    "A pending native entry invalidates a current actionable and public observation");
+                var refreshed=com.huntersandgates.society.SocietyPortal.handle(seller.player,
+                    new com.huntersandgates.society.network.SocietyNetwork.Request(0,0,
+                        com.huntersandgates.society.network.SocietyView.Page.NEWS,0,"read","",""));
+                helper.assertTrue(refreshed.rows().stream().noneMatch(r->r.id().equals("gate-survey-"+gate.getUUID()))
+                    &&f.state.scoutReport(buyer.hunterId).filter(report::equals).isPresent(),
+                    "Refresh removes the stale public row without destroying historical paid survey evidence");
             }finally{
                 for(var gate:nativeLevel.getEntitiesOfClass(net.solocraft.entity.DatapackGateEntity.class,search))
                     if(!before.contains(gate.getUUID())){try{release.invoke(null,gate,nativeLevel);}finally{gate.discard();}}

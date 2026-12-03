@@ -1,0 +1,29 @@
+{
+  "source/frozen-original-test.java.gz": {
+    "original_bytes": 46337,
+    "original_sha256": "f511da32497221c8f1f6dcdac9f779412d4dbf8824c0c3beebd5f45155df1fdb",
+    "retained": {
+      "bytes": 11322,
+      "sha256": "1c6fd42c875e759aaa0be3bca1ae88c0eec2fcab716229c26f4004d83a4ec6a2"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "preflight/reviewed-workflow.yml.gz": {
+    "original_bytes": 17447,
+    "original_sha256": "8df951230ee050cee26335e8542d9220c03e536cb8adedab1babe7b31bad8505",
+    "retained": {
+      "bytes": 5059,
+      "sha256": "3d85c78d413aed6afe6581ed905255a6a774b4f10472d7fa001c55f0ffaef2db"
+    },
+    "compression": "gzip; complete original bytes"
+  },
+  "preflight/ordinary-compilation.log.gz": {
+    "original_bytes": 1042,
+    "original_sha256": "61d4cba28b026d7465d8e318dd906cbe20c255a3eea25e7e0079876c8a32c524",
+    "retained": {
+      "bytes": 580,
+      "sha256": "ff28c3c0a90116111e1739461e2d5e9da3cc4b0508135e234b1b0e690a1ac3f3"
+    },
+    "compression": "gzip; complete original bytes including original trailing whitespace"
+  }
+}

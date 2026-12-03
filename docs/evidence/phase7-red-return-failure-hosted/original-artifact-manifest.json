@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "artifact_id": 15714635983,
+  "archive": {
+    "bytes": 327862,
+    "sha256": "e3046336cccfaac6bacd9a8af636dfbcb8286fe1bb228a6da03b03f343bad3fb"
+  },
+  "original_member_count": 11,
+  "all_members_retained": true,
+  "members": {
+    "authenticated-files.json.gz": {
+      "bytes": 228935,
+      "sha256": "608fbe0f55f55c8201cb4bc19beade2ce9a87069afeb1ef962a61854cb41e7e5",
+      "crc32": "9e782a85"
+    },
+    "applied-source.diff": {
+      "bytes": 6512,
+      "sha256": "7f9a3a5910304eed7f0cd2679ed4580b71d253c7efde8804056c2fb27529bc6a",
+      "crc32": "1938a420"
+    },
+    "executed-test-source.java.txt": {
+      "bytes": 50568,
+      "sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677",
+      "crc32": "6b408a04"
+    },
+    "native-debug.log.gz": {
+      "bytes": 27263,
+      "sha256": "23c3aaea5d55ba7af9ca6d5bc2058460aac2f35db987e8d7b15509cd042c802d",
+      "crc32": "82cb7168"
+    },
+    "native-exit-code.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "crc32": "7e4acd12"
+    },
+    "native-latest.log.gz": {
+      "bytes": 27263,
+      "sha256": "23c3aaea5d55ba7af9ca6d5bc2058460aac2f35db987e8d7b15509cd042c802d",
+      "crc32": "82cb7168"
+    },
+    "native.xml": {
+      "bytes": 74965,
+      "sha256": "fad7901af38bf6d743e33a30792ceb395d576bf4eb47e103fed33c8fcabc24f3",
+      "crc32": "d15cd3e1"
+    },
+    "result.json": {
+      "bytes": 3399,
+      "sha256": "c856311e3c0784d77af6aea43554d36b30491d6032e63622bcbf632420975db1",
+      "crc32": "9649e8aa"
+    },
+    "reviewed-observation.patch": {
+      "bytes": 6516,
+      "sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6",
+      "crc32": "e2885d74"
+    },
+    "source-authentication.json": {
+      "bytes": 1570,
+      "sha256": "8c860b128b5f16655b9b113f323923213b6a38c0caf203e331f169e1f226a9ad",
+      "crc32": "752406d0"
+    },
+    "source-before-run.java.txt": {
+      "bytes": 50568,
+      "sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677",
+      "crc32": "6b408a04"
+    }
+  }
+}

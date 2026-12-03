@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T11:22:39.392439+00:00",
+  "scope": "Isolated diagnostic source only; no canonical modification, remote change, game launch, assertion relaxation or acceptance claim.",
+  "worktree": "/tmp/phase7-red-failure-observer",
+  "branch": "diagnostic/phase7-red-failure-observer-20261203",
+  "commit": "b3f9333f3812d6b034301434236d79b475994402",
+  "tree": "793a54fe47fa555ec3af0640c3523cce43d92ca7",
+  "parent": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "parent_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "target": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+  "target_before_sha256": "f511da32497221c8f1f6dcdac9f779412d4dbf8824c0c3beebd5f45155df1fdb",
+  "target_after": {
+    "path": "/tmp/phase7-red-failure-observer/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "bytes": 50568,
+    "sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677"
+  },
+  "patch": {
+    "path": "/tmp/phase7-red-failure-observer-final.patch",
+    "bytes": 6516,
+    "sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6"
+  },
+  "numstat": {
+    "additions": 57,
+    "removals": 0,
+    "files": 1
+  },
+  "original_lines_preserved_verbatim_in_order": true,
+  "behavior": [
+    "Wrap only the original final helper.assertTrue conjunction and message.",
+    "Invoke observer only after that exact assertion throws GameTestAssertException, with moment original-return-assertion-failed.",
+    "No observations before or after the portal interaction, or before original predicate evaluation.",
+    "Capture the immutable local cleared string already used by the original assertion, alongside the helper fresh read.",
+    "Attach observer RuntimeException/LinkageError as suppressed to the original exception, then rethrow that identical original exception object."
+  ],
+  "unchanged": {
+    "original_return_predicate": true,
+    "readiness_gate": true,
+    "native_portal_interaction": true,
+    "fixture_wall_seconds": 120,
+    "fixture_timeout_ticks": 30000,
+    "production_source": true,
+    "other_original_files": true
+  },
+  "compile": {
+    "exit_code": 0,
+    "reported_elapsed_seconds": 10,
+    "task": "compileGameTestJava",
+    "command": "./gradlew --offline --no-daemon --max-workers=1 -I /tmp/phase7-validation-heap.gradle -PfullPackRuntime=true compileGameTestJava",
+    "java_home": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2",
+    "gradle_user_home": "/workspace/scratch/848ad0b8d481/phase7-gradle-cache",
+    "runtime_libraries": "Reused phase7-forge/addon/.runtime-libs by temporary symlink; link removed after compile, target unchanged.",
+    "log": {
+      "path": "/tmp/phase7-red-failure-observer-final-compile.log",
+      "bytes": 1042,
+      "sha256": "61d4cba28b026d7465d8e318dd906cbe20c255a3eea25e7e0079876c8a32c524"
+    }
+  },
+  "limitations": [
+    "Compilation is narrow source validation, not execution or original failure diagnosis.",
+    "Snapshot is post-assertion diagnostic data; no outcome is inferred before a real full original hosted invocation.",
+    "Adding diagnostic code is not claimed to be entirely timing-neutral; the helper itself cannot affect the original pass/fail decision because it is called only after failure."
+  ]
+}

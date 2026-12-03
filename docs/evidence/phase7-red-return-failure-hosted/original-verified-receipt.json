@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T11:40:57.386596+00:00",
+  "status": "hosted_failure_only_non_reproduction",
+  "original_canonical_failure_resolved": false,
+  "production_fix": "none",
+  "run_id": 47096383865,
+  "job_id": 144218352234,
+  "pull_request": 188,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47096383865/job/144218352234",
+  "source": {
+    "head": "098a824fadafc995e7824cf1f8767fa7e28ddfdf",
+    "ci_merge": "92ba9893ce3141dc04ab4d1d3d1afdc1035ba5e5",
+    "tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca",
+    "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+    "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "original_files_authenticated": 3177,
+    "entire_hosted_manifest_byte_identical_to_independently_reviewed_local_manifest": true,
+    "target": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "target_sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677",
+    "executed_source_byte_identical_to_compiled_local_source": true,
+    "before_and_after_run_source_bytes_equal": true,
+    "original_source_lines_preserved_verbatim_in_order": true,
+    "patch_sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6",
+    "applied_diff_matches_reviewed_patch_except_git_index_abbreviation": true
+  },
+  "artifact": {
+    "id": 15714635983,
+    "bytes": 327862,
+    "sha256": "e3046336cccfaac6bacd9a8af636dfbcb8286fe1bb228a6da03b03f343bad3fb",
+    "size_and_digest_verified_against_authenticated_api": true,
+    "original_members": 11,
+    "all_member_and_uncompressed_log_hashes_verified": true
+  },
+  "outcomes": {
+    "resource_audit": "success",
+    "python": "success",
+    "asset_audit": "success",
+    "authenticate": "success",
+    "dependencies": "success",
+    "build": "success",
+    "native": "success"
+  },
+  "python": {
+    "tests": 466,
+    "status": "pass",
+    "reported_seconds": 104.564
+  },
+  "junit": {
+    "build_step": "success",
+    "exact_count": "not separately retained in diagnostic artifact; no count inferred"
+  },
+  "native": {
+    "tests": 656,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "red_return_case_count": 1,
+    "red_return_xml_index": 506,
+    "red_return_xml_seconds": "0.888",
+    "native_exit_code": 0,
+    "failure_only_observation_count": 0,
+    "all_89_batch_names_counts_and_order_match_both_original_canonical_failures": true
+  },
+  "native_success_receipt": {
+    "elapsed_native_ticks": 57,
+    "dungeon_chunks": 7,
+    "killed_native_bodies": 9,
+    "native_return": true
+  },
+  "unchanged": {
+    "job_timeout_minutes": 30,
+    "fixture_wall_seconds": 120,
+    "fixture_timeout_ticks": 30000,
+    "game_test_filter": null,
+    "heap_override": null,
+    "retries": 0,
+    "absence_invocations": 0,
+    "native_stdout": "direct original job stream without tee"
+  },
+  "commands": {
+    "build": "./gradlew --no-daemon -PfullPackRuntime=true build",
+    "native": "./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer"
+  },
+  "observed_complete_utc": "2026-12-03T11:37:45Z",
+  "original_log_proof_lines": [
+    {
+      "line": 137,
+      "text": "2026-12-03T11:29:19.1273359Z HEAD is now at 92ba989 Merge 098a824fadafc995e7824cf1f8767fa7e28ddfdf into 325831dc42f04978855347aed131f55f88fccbf6"
+    },
+    {
+      "line": 822,
+      "text": "2026-12-03T11:31:06.3987804Z Ran 466 tests in 104.564s"
+    },
+    {
+      "line": 1220,
+      "text": "2026-12-03T11:34:35.6837564Z BUILD SUCCESSFUL in 2m 44s"
+    },
+    {
+      "line": 2586,
+      "text": "2026-12-03T11:36:57.7954384Z [11:36:57] [Server thread/INFO] [co.hu.te.NativeSocietyGateLifecycleGameTests$Fixture/]: HG_NATIVE_RED_GATE_JOURNEY dungeon=slrdungeons:blood_catacombs instance=5c091e65-48d2-42b0-ae96-526f08f97992 chunks=7 killedNativeBodies=9 entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks=57"
+    },
+    {
+      "line": 2803,
+      "text": "2026-12-03T11:37:08.9910916Z [11:37:08] [Server thread/INFO] [minecraft/GameTestServer]: ========= 656 GAME TESTS COMPLETE IN 1.910 min ======================"
+    },
+    {
+      "line": 2804,
+      "text": "2026-12-03T11:37:08.9912204Z [11:37:08] [Server thread/INFO] [minecraft/GameTestServer]: All 656 required tests passed :)"
+    },
+    {
+      "line": 2818,
+      "text": "2026-12-03T11:37:12.4396299Z BUILD SUCCESSFUL in 2m 36s"
+    }
+  ],
+  "interpretation_limits": [
+    "The original red-return assertion passed and its failure-only helper did not run. No actual false predicate was observed or reconstructed.",
+    "The two original canonical failures remain preserved and unresolved. This run is a successful isolated diagnostic, not a causal repair or canonical acceptance.",
+    "Observed procedural encounter size and duration differ from the prior hosted diagnostic; those observations alone do not identify a cause.",
+    "No further rerun, source/ref change, local game or approval shortcut was performed."
+  ],
+  "retained_files": [
+    {
+      "path": "artifact/applied-source.diff",
+      "bytes": 6512,
+      "sha256": "7f9a3a5910304eed7f0cd2679ed4580b71d253c7efde8804056c2fb27529bc6a"
+    },
+    {
+      "path": "artifact/authenticated-files.json.gz",
+      "bytes": 228935,
+      "sha256": "608fbe0f55f55c8201cb4bc19beade2ce9a87069afeb1ef962a61854cb41e7e5"
+    },
+    {
+      "path": "artifact/executed-test-source.java.txt",
+      "bytes": 50568,
+      "sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677"
+    },
+    {
+      "path": "artifact/native-debug.log.gz",
+      "bytes": 27263,
+      "sha256": "23c3aaea5d55ba7af9ca6d5bc2058460aac2f35db987e8d7b15509cd042c802d"
+    },
+    {
+      "path": "artifact/native-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifact/native-latest.log.gz",
+      "bytes": 27263,
+      "sha256": "23c3aaea5d55ba7af9ca6d5bc2058460aac2f35db987e8d7b15509cd042c802d"
+    },
+    {
+      "path": "artifact/native.xml",
+      "bytes": 74965,
+      "sha256": "fad7901af38bf6d743e33a30792ceb395d576bf4eb47e103fed33c8fcabc24f3"
+    },
+    {
+      "path": "artifact/result.json",
+      "bytes": 3399,
+      "sha256": "c856311e3c0784d77af6aea43554d36b30491d6032e63622bcbf632420975db1"
+    },
+    {
+      "path": "artifact/reviewed-observation.patch",
+      "bytes": 6516,
+      "sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6"
+    },
+    {
+      "path": "artifact/source-authentication.json",
+      "bytes": 1570,
+      "sha256": "8c860b128b5f16655b9b113f323923213b6a38c0caf203e331f169e1f226a9ad"
+    },
+    {
+      "path": "artifact/source-before-run.java.txt",
+      "bytes": 50568,
+      "sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677"
+    },
+    {
+      "path": "artifacts.json",
+      "bytes": 944,
+      "sha256": "57c1b1913cd1e48fe1b5e75d5eb0a06362a7eea55ef0b8fab38188943ba6fd9a"
+    },
+    {
+      "path": "job-final.json",
+      "bytes": 3421,
+      "sha256": "9b13ddf6ccc3400f3f23a495c22f6b129923aebe6142253b4f5d6b4d914e61ba"
+    },
+    {
+      "path": "job-original.log",
+      "bytes": 916592,
+      "sha256": "ccf1a8f37cb39a94e8cf6c2886464f997cbc2a54b81e868fb25a7693c740c12b"
+    },
+    {
+      "path": "job-original.log.gz",
+      "bytes": 70038,
+      "sha256": "1e7ae137c9054045be368c3186b665cd4eb7ca8abf0bcd3d3733d86acaa52088"
+    },
+    {
+      "path": "monitor-polls.json",
+      "bytes": 19784,
+      "sha256": "6b4602362439429deb368cf82b2a508dde43d63282f1a23ab668ccb96f18deb0"
+    },
+    {
+      "path": "original-artifact-15714635983.zip",
+      "bytes": 327862,
+      "sha256": "e3046336cccfaac6bacd9a8af636dfbcb8286fe1bb228a6da03b03f343bad3fb"
+    }
+  ]
+}

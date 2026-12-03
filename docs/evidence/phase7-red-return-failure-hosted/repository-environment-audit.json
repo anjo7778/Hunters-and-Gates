@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T11:42:35.662885+00:00",
+  "scope": "Bounded read-only audit of repository code references to GitHub job/ref/source identity; no speculative repair and no claim covering internals of every external dependency.",
+  "frozen_base": "fd144fd78bdcce226f7992bcd5d79e3aba5b5729",
+  "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+  "diagnostic_target_only_change": "Reviewed failure-only +57-line patch; all other original files authenticated unchanged.",
+  "observed_queries": [
+    {
+      "name": "job_ref",
+      "pattern": "GITHUB_JOB|GITHUB_REF",
+      "paths": [
+        "addon/src",
+        "addon/build.gradle",
+        "addon/settings.gradle",
+        "addon/gradle.properties",
+        "addon/gradlew",
+        "addon/gradlew.bat"
+      ],
+      "matches": []
+    },
+    {
+      "name": "source_metadata",
+      "pattern": "GITHUB_SHA|SOURCE_COMMIT|sourceCommit|source_commit",
+      "paths": [
+        "addon/src",
+        "addon/build.gradle",
+        "addon/settings.gradle",
+        "addon/gradle.properties"
+      ],
+      "matches": [
+        "addon/build.gradle:235:            systemProperty 'huntersgates.modernTerrainSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')",
+        "addon/build.gradle:262:                        .getOrElse(providers.environmentVariable('GITHUB_SHA').getOrElse('local'))",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdogChecks.java:54:        watchdog.publishReport(\"{\\\"schema\\\":1,\\\"status\\\":\\\"running\\\",\\\"source_commit\\\":\\\"watchdog-check\\\",\\\"checks\\\":[\\\"preserved check\\\"]}\");",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/NativeSquadClientProbe.java:173:        record.put(\"native_resource_commit_observed\", true);",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedCitySmoke.java:831:            evidence.put(\"source_commit\", System.getenv().getOrDefault(\"GITHUB_SHA\", System.getProperty(\"huntersgates.sourceCommit\", \"local\")));",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedCityTerrainAudit.java:445:            result.put(\"source_commit\", System.getenv().getOrDefault(\"GITHUB_SHA\", System.getProperty(\"huntersgates.sourceCommit\", \"local\")));",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java:2968:            evidence.put(\"source_commit\", System.getenv().getOrDefault(\"GITHUB_SHA\", \"local\"));",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java:566:        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);",
+        "addon/src/gameTest/java/com/huntersandgates/test/FamilyKitGameTests.java:230:        try{var result=new LinkedHashMap<String,Object>();result.put(\"schema\",1);result.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));result.put(\"catalog_sha256\",PowerCatalog.fingerprint());result.put(\"players\",PLAYERS);result.put(\"npcs\",NPCS);result.put(\"npc_authority_denied\",NPC_AUTHORITY_DENIED);result.put(\"npc_mastery_denied\",NPC_MASTERY_DENIED);result.put(\"npc_actor_contracts\",NPC_ACTOR_CONTRACTS);Files.writeString(Path.of(\"family-evidence.json\"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPowerStorageGameTests.java:114:    public static void resourceCommitsCannotReplaceFamilyOrEraseEarnedMastery(GameTestHelper helper) {"
+      ]
+    },
+    {
+      "name": "runtime_env",
+      "pattern": "System\\.getenv|environmentVariable\\(",
+      "paths": [
+        "addon/src/main",
+        "addon/src/gameTest",
+        "addon/build.gradle",
+        "addon/settings.gradle"
+      ],
+      "matches": [
+        "addon/build.gradle:235:            systemProperty 'huntersgates.modernTerrainSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')",
+        "addon/build.gradle:262:                        .getOrElse(providers.environmentVariable('GITHUB_SHA').getOrElse('local'))",
+        "addon/src/gameTest/java/com/huntersandgates/test/FamilyKitGameTests.java:230:        try{var result=new LinkedHashMap<String,Object>();result.put(\"schema\",1);result.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));result.put(\"catalog_sha256\",PowerCatalog.fingerprint());result.put(\"players\",PLAYERS);result.put(\"npcs\",NPCS);result.put(\"npc_authority_denied\",NPC_AUTHORITY_DENIED);result.put(\"npc_mastery_denied\",NPC_MASTERY_DENIED);result.put(\"npc_actor_contracts\",NPC_ACTOR_CONTRACTS);Files.writeString(Path.of(\"family-evidence.json\"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}"
+      ]
+    },
+    {
+      "name": "prelude_env",
+      "pattern": "GITHUB_JOB|GITHUB_REF|GITHUB_SHA",
+      "paths": [
+        "tools/fetch_addon_dependencies.py",
+        "tools/audit_phase6_native_resources.py",
+        "tools/verify_asset_library.py"
+      ],
+      "matches": []
+    }
+  ],
+  "findings": [
+    {
+      "topic": "GITHUB_JOB and GITHUB_REF",
+      "finding": "No references in addon runtime/test source, Gradle configuration or wrapper, or the three original prelude dependency/audit scripts searched."
+    },
+    {
+      "topic": "GITHUB_SHA in ordinary native tests",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyKitGameTests.java:230",
+      "finding": "writeEvidence adds the SHA as the source_commit provenance field in family-evidence.json. It does not choose a family, seed, assertion, gate, cleanup branch or return behavior."
+    },
+    {
+      "topic": "GITHUB_SHA in Gradle",
+      "paths": [
+        "addon/build.gradle:235",
+        "addon/build.gradle:262"
+      ],
+      "finding": "Used for source provenance in separate modernTerrainCalibration and cityOrderControl runs. The ordinary gameTestServer definition does not use it."
+    },
+    {
+      "topic": "GITHUB_SHA in client source",
+      "finding": "Client rendered evidence writers add source_commit metadata; these clientTest classes are not the ordinary GameTest source set."
+    },
+    {
+      "topic": "Ordinary command and fixture",
+      "paths": [
+        "addon/build.gradle:170-178",
+        "addon/build.gradle:337-367",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/HuntersGatesTestMod.java"
+      ],
+      "finding": "No job/ref/source-SHA-dependent red-return setup, seed, readiness, admission, predicate or cleanup was found. The original full-pack command and runtime profile are unchanged."
+    }
+  ],
+  "conclusion": "This bounded source audit provides no concrete job/ref/source-SHA mechanism explaining the two original canonical failures versus passing diagnostics. The actual original false predicate remains unknown.",
+  "limits": [
+    "Does not claim complete timing neutrality or equivalence of hosted machines.",
+    "Does not assign causality to different random IDs, origins, encounter counts or elapsed durations.",
+    "Does not treat diagnostic success as repair or acceptance of the two failed canonical runs."
+  ]
+}

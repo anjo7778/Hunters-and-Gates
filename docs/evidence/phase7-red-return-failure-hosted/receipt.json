@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "prepared_at_utc": "2026-12-03T12:00:49.708742+00:00",
+  "scope": "Separate docs-only retention of the original PR188 failure-only diagnostic. No new game, test, production fix or canonical acceptance.",
+  "local_evidence_parent": "b30d64bf242b8050f3b9780055fa00783ace8290",
+  "remote_evidence_parent": "7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+  "parent_tree": "7ae03f98b6243929230a380e96afdb1133461a5a",
+  "status": "non_reproduction",
+  "run_id": 47096383865,
+  "job_id": 144218352234,
+  "pull_request": 188,
+  "source": {
+    "head": "098a824fadafc995e7824cf1f8767fa7e28ddfdf",
+    "ci_merge": "92ba9893ce3141dc04ab4d1d3d1afdc1035ba5e5",
+    "tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca",
+    "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+    "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "original_files_authenticated": 3177,
+    "entire_hosted_manifest_byte_identical_to_independently_reviewed_local_manifest": true,
+    "target": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "target_sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677",
+    "executed_source_byte_identical_to_compiled_local_source": true,
+    "before_and_after_run_source_bytes_equal": true,
+    "original_source_lines_preserved_verbatim_in_order": true,
+    "patch_sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6",
+    "applied_diff_matches_reviewed_patch_except_git_index_abbreviation": true
+  },
+  "archive": {
+    "artifact_id": 15714635983,
+    "bytes": 327862,
+    "sha256": "e3046336cccfaac6bacd9a8af636dfbcb8286fe1bb228a6da03b03f343bad3fb",
+    "all_original_members_retained": 11
+  },
+  "native": {
+    "tests": 656,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "red_return_xml_index": 506,
+    "red_return_xml_seconds": "0.888",
+    "exit_code": 0,
+    "failure_only_observer_samples": 0
+  },
+  "python": {
+    "tests": 466,
+    "status": "pass",
+    "reported_seconds": 104.564
+  },
+  "junit": {
+    "build_step": "success",
+    "exact_count": "not separately retained in diagnostic artifact; no count inferred"
+  },
+  "source_and_patch_verification": {
+    "all_3177_frozen_original_tree_modes_and_blobs_unchanged": true,
+    "exactly_two_allowed_new_paths": true,
+    "all_3179_manifest_modes_blobs_bytes_and_sha256_verified": true,
+    "unique_git_blobs_verified": 2743,
+    "reviewed_local_commit": "90e3bd70f87b05d76f3746db453f24f6c2434544",
+    "reviewed_tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca",
+    "hosted_ci_merge": "92ba9893ce3141dc04ab4d1d3d1afdc1035ba5e5",
+    "hosted_tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca"
+  },
+  "patch": {
+    "sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6",
+    "additions": 57,
+    "deletions": 0,
+    "in_memory_application_matches_both_original_hosted_source_copies": true,
+    "target_sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677"
+  },
+  "unchanged": {
+    "unchanged": {
+      "job_timeout_minutes": 30,
+      "fixture_wall_seconds": 120,
+      "fixture_timeout_ticks": 30000,
+      "game_test_filter": null,
+      "heap_override": null,
+      "retries": 0,
+      "absence_invocations": 0,
+      "native_stdout": "direct original job stream without tee"
+    },
+    "commands": {
+      "build": "./gradlew --no-daemon -PfullPackRuntime=true build",
+      "native": "./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer"
+    }
+  },
+  "job_log": {
+    "compressed": {
+      "bytes": 70038,
+      "sha256": "1e7ae137c9054045be368c3186b665cd4eb7ca8abf0bcd3d3733d86acaa52088"
+    },
+    "uncompressed_bytes": 916592,
+    "uncompressed_sha256": "ccf1a8f37cb39a94e8cf6c2886464f997cbc2a54b81e868fb25a7693c740c12b"
+  },
+  "limits": [
+    "This pass did not reproduce either original canonical failure; no failed predicate was observed.",
+    "The failure-only helper is reached only after the unchanged original assertion throws, and the same exception is rethrown. Its zero observation count is consistent with the passing original assertion.",
+    "Exact JUnit case count was not retained separately in this diagnostic artifact and is not inferred from other jobs.",
+    "The environment audit is bounded to the recorded repository paths, not every dependency or hosted-machine condition.",
+    "No production change, causal repair, native test rerun or canonical acceptance is claimed."
+  ],
+  "new_game_or_test_invocations": 0,
+  "canonical_source_changes": 0,
+  "prior_evidence_changes": 0,
+  "files": {
+    "README.md": {
+      "bytes": 7462,
+      "sha256": "33020be8aef6bc078d1d5bc95200c3e14f9c84a2c529334ab7e273ca5db2799e"
+    },
+    "compression-receipt.json": {
+      "bytes": 1086,
+      "sha256": "588130ad3923d89500ce9ee17328e75b22b6c462ee66331dcc07d9086317880a"
+    },
+    "github-artifacts.json": {
+      "bytes": 944,
+      "sha256": "57c1b1913cd1e48fe1b5e75d5eb0a06362a7eea55ef0b8fab38188943ba6fd9a"
+    },
+    "github-job-final.json": {
+      "bytes": 3421,
+      "sha256": "9b13ddf6ccc3400f3f23a495c22f6b129923aebe6142253b4f5d6b4d914e61ba"
+    },
+    "independent-verification.json": {
+      "bytes": 5605,
+      "sha256": "350e0f41ff4e2eb4ff37ece9427e6fb9eeea8bf63b43ae214d13fa8821955fcf"
+    },
+    "monitor-polls.json": {
+      "bytes": 19784,
+      "sha256": "6b4602362439429deb368cf82b2a508dde43d63282f1a23ab668ccb96f18deb0"
+    },
+    "original-artifact-15714635983.zip": {
+      "bytes": 327862,
+      "sha256": "e3046336cccfaac6bacd9a8af636dfbcb8286fe1bb228a6da03b03f343bad3fb"
+    },
+    "original-artifact-manifest.json": {
+      "bytes": 2117,
+      "sha256": "0fea3cabaade1567edd966436e65b0c7a16e9255ced75a86551373722a00ff19"
+    },
+    "original-job.log.gz": {
+      "bytes": 70038,
+      "sha256": "1e7ae137c9054045be368c3186b665cd4eb7ca8abf0bcd3d3733d86acaa52088"
+    },
+    "original-native.xml": {
+      "bytes": 74965,
+      "sha256": "fad7901af38bf6d743e33a30792ceb395d576bf4eb47e103fed33c8fcabc24f3"
+    },
+    "original-result.json": {
+      "bytes": 3399,
+      "sha256": "c856311e3c0784d77af6aea43554d36b30491d6032e63622bcbf632420975db1"
+    },
+    "original-verified-receipt.json": {
+      "bytes": 7832,
+      "sha256": "737a881d63a1e1bca27eba0c9bb3c49125b70a70a468ea0eb216d79d120f865b"
+    },
+    "preceding-evidence-backup.json": {
+      "bytes": 22785,
+      "sha256": "19f209a77ea5d46e181d59c93ad55892e630a16c2ffb2e042f9b159de91b68e1"
+    },
+    "preflight/independent-workflow-review.json": {
+      "bytes": 2120,
+      "sha256": "f2dc4c03079f836cc216869b4f6a841dbac2eab7ac92c9d9c791c98b72f3898b"
+    },
+    "preflight/observer-source-receipt.json": {
+      "bytes": 3355,
+      "sha256": "8fbd75314e71d64a3a77519fea6e5904148829399779c011e763ef9c984dbfa6"
+    },
+    "preflight/ordinary-compilation.log.gz": {
+      "bytes": 580,
+      "sha256": "ff28c3c0a90116111e1739461e2d5e9da3cc4b0508135e234b1b0e690a1ac3f3"
+    },
+    "preflight/reviewed-workflow.yml.gz": {
+      "bytes": 5059,
+      "sha256": "3d85c78d413aed6afe6581ed905255a6a774b4f10472d7fa001c55f0ffaef2db"
+    },
+    "remote-merge-verification.json": {
+      "bytes": 3096,
+      "sha256": "11b6f26b9a24668880dc499bce788427887f2590d70560f2c5b543bdf9507284"
+    },
+    "repository-environment-audit.json": {
+      "bytes": 7735,
+      "sha256": "da183cf8e5f275f8662e4e628bdb93da05786909557f1d35820f0b80cf771046"
+    },
+    "source/frozen-original-test.java.gz": {
+      "bytes": 11322,
+      "sha256": "1c6fd42c875e759aaa0be3bca1ae88c0eec2fcab716229c26f4004d83a4ec6a2"
+    },
+    "source-authentication.json": {
+      "bytes": 1570,
+      "sha256": "8c860b128b5f16655b9b113f323923213b6a38c0caf203e331f169e1f226a9ad"
+    }
+  }
+}

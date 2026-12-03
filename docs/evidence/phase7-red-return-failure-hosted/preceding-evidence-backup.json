@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "completed_at_utc": "2026-12-03T11:54:22.825Z",
+  "scope": "Only the authorized docs-only evidence branch was updated; no canonical, implementation, diagnostic or PR branch was changed.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "checkpoint/phase7-canonical-evidence-20261203",
+  "local_commit": "b30d64bf242b8050f3b9780055fa00783ace8290",
+  "local_parent": "0945166badf0dc77490a9708477970ffbfa86d4a",
+  "remote_parent": "62ccfad501e991a7f43deeb637c826eb2178a370",
+  "parent_tree": "b73910832dd0188ba6d73acc41d97af0dfa82a18",
+  "remote_commit": "7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+  "tree": "7ae03f98b6243929230a380e96afdb1133461a5a",
+  "commit_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+  "tree_url": "https://github.com/anjo7778/Hunters-and-Gates/tree/7eef82def2d81cea1a3bdb4312decdd44fa6f71f",
+  "changed_paths": 40,
+  "verified_remote_blobs": [
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/README.md",
+      "sha": "41fbf196ea0c49050907115492bea95f779d70ec"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/github-metadata.json",
+      "sha": "65c0055831648608d8b52a49988d4b0e082fc9e8"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/independent-verification.json",
+      "sha": "f2cc066104b0f710dea1b2714b2bc7a080a67ae7"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/ordinary-native.xml",
+      "sha": "a4000e1d1d0b03defdae6d31f5dcfb013de5c341"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-artifact-15711926985.zip",
+      "sha": "d0ceae5e276278c9d4ef75e1c4a6babd980065f0"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-artifact-manifest.json",
+      "sha": "39e358d3c28de02f2e61eac5e88ab0184f8e0a85"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-collection-receipt.json",
+      "sha": "696332499fd2124466aad5da7330ecdcf30a4b64"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-job.log.gz",
+      "sha": "b686d55a3a61bb2c2efd26e169cc26acd8be1458"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-result.json",
+      "sha": "1cb126203de26f8ec438877a569b9a5381d87c69"
+    },
+    {
+      "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/receipt.json",
+      "sha": "09f278435dc576d9a4b05ab2c70d421546e20ccd"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/README.md",
+      "sha": "6db255717a790b2df14f7b5309d7625941b24df2"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/completion-receipt.json",
+      "sha": "ebb1b42ae024d553cdf471c819fa79d1a8fc6996"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/README.md",
+      "sha": "7e44ebe7db052098a27e06bcdafa91c96bf2b28e"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/baseline-border-taxi-fd144-observations.json.gz",
+      "sha": "bcc04af94a270b5d528237c4f078c808fd21f8f0"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/baseline-border-taxi-fd144-receipt.json",
+      "sha": "8b5f12f4b9ee47ce87e96a3a907710fbb28e3872"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/gc-pause-windows.json",
+      "sha": "b60a3b53c7ce587d4c38fa67d24534b8bb5be596"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/landmark-stall-static-audit.json",
+      "sha": "cf5ffa495078d8b3d3853c5b79dd7284fc463520"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/landmarks-pinned.javap.gz",
+      "sha": "0fd9da62659debd810378cff14bb1d9ffa5761f5"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/road-samples.json.gz",
+      "sha": "c6a738ad619c668470b7e6dd6b0749106dcc93d3"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/taxi-first-blocker-analysis.json",
+      "sha": "52ad095ba2c1a1d9fea91d6720152e644444cced"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/timeout-server-thread-original.txt",
+      "sha": "86fa7054ec99e7d60893fd50bc923ea0c7e32bd4"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/compression-receipt.json",
+      "sha": "622f8e92b891ac48763f41317c675bf7c11ea97f"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/download-verification.json",
+      "sha": "5cc7f8cc0470cb45e500c7208a002eb1cca2076d"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/github-metadata.json",
+      "sha": "fc472b53d247d8ce15ce918e65106e4ac83f26e1"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/hosted-diagnostic-receipt.json",
+      "sha": "a0e60a36885aac23c2957a52c0342520776dae9f"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/independent-verification.json",
+      "sha": "603b939c3b619e0a4f9bb755c4a0b92fff51c9ba"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-artifact-manifest.json",
+      "sha": "beef11a7c044de989c6f9f25fd58bd60f8d59f85"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-job-log-verification.json",
+      "sha": "0811c4d8e9b4f04e1e4bff0caa3a45997a68e328"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-job.log.gz",
+      "sha": "fd795a22c0230ecb11a1c90eb1833d86ca98fd35"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-nonimage-evidence.zip",
+      "sha": "ba8d1d69bfdd9cffd4f98c3160a25f49c04995db"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-png-manifest.json",
+      "sha": "49c479938ec3b8b459ab9ea3e6fe1d9596e3c256"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-result.json",
+      "sha": "16d9b706676b6a2b5d580a042fd44e3d1a078fde"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-watchdog.txt",
+      "sha": "5195618c8e6d9db4a98806f3ad3124de73181185"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/receipt.json",
+      "sha": "b8285436795bc786ba5c3934d916175a2769186e"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/selected-images/border_taxi_boarded.png",
+      "sha": "cd0a66b722d70809f83819e5eaec2fc4e4db3d97"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/selected-images/border_taxi_moving.png",
+      "sha": "f6fce88a6eff30f425d6223a5d69940170826ea1"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/selected-images/border_taxi_paid_ticket.png",
+      "sha": "20c73ba2febf4b0ad010ce9c2ddc7686df520c9b"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/source-authentication.json",
+      "sha": "c2792ee82a01f8f5b6ee3e64a81260a8a15feac7"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/source/frozen-RenderedModernTransitJourneys.java.gz",
+      "sha": "858c707a6780719b47539ce2d47c64e99d7e9b2c"
+    },
+    {
+      "path": "docs/evidence/phase7-flight-observer-diagnostic/preflight/pending-checkpoint-README.md",
+      "sha": "0c3bc4897a6754981638840ed315c2fb3f72857d"
+    }
+  ],
+  "all_paths_docs_evidence": true,
+  "original_attempt1_unchanged": true,
+  "lease": {
+    "expected_sha": "62ccfad501e991a7f43deeb637c826eb2178a370",
+    "force": false,
+    "post_update_head": "7eef82def2d81cea1a3bdb4312decdd44fa6f71f"
+  },
+  "manifest": {
+    "local_commit": "b30d64bf242b8050f3b9780055fa00783ace8290",
+    "local_parent": "0945166badf0dc77490a9708477970ffbfa86d4a",
+    "base_tree": "b73910832dd0188ba6d73acc41d97af0dfa82a18",
+    "expected_tree": "7ae03f98b6243929230a380e96afdb1133461a5a",
+    "remote_expected_parent": "62ccfad501e991a7f43deeb637c826eb2178a370",
+    "entries": [
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41fbf196ea0c49050907115492bea95f779d70ec",
+        "bytes": 2873,
+        "sha256": "7c8b81ac3d8131f16aa715e09250a928518c4b87b427d5e0eaf37bf2a2867678",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/github-metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65c0055831648608d8b52a49988d4b0e082fc9e8",
+        "bytes": 25355,
+        "sha256": "09078894b93eaef244525174829659bfb0cf97d7df7a04cb2e0d9f25709b357a",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/independent-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f2cc066104b0f710dea1b2714b2bc7a080a67ae7",
+        "bytes": 2139,
+        "sha256": "d3eb74c787fd8a7e60ac02c4e06acc0f2d9a89e7579334bb6360a04a8983e371",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/ordinary-native.xml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4000e1d1d0b03defdae6d31f5dcfb013de5c341",
+        "bytes": 75123,
+        "sha256": "4059c55f27fb7efb03f23b25983c49f6b227675872ce87ab21068d6b9cc50bf0",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-artifact-15711926985.zip",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0ceae5e276278c9d4ef75e1c4a6babd980065f0",
+        "bytes": 231390,
+        "sha256": "7d4e1aa088901d276e6ac195f171896475a38ee38ec3b38e04370e02c3cbb6d1",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-artifact-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "39e358d3c28de02f2e61eac5e88ab0184f8e0a85",
+        "bytes": 32651,
+        "sha256": "547b6496dde25dc236befd2085b130a087aee30a1a832e488cc7222cffefa2f1",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-collection-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "696332499fd2124466aad5da7330ecdcf30a4b64",
+        "bytes": 41193,
+        "sha256": "10c23dbdd66dc5d097c5a0cf5cc7b5c52b96ccfb4ac6841b08a821e7370c5a48",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-job.log.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b686d55a3a61bb2c2efd26e169cc26acd8be1458",
+        "bytes": 71127,
+        "sha256": "13108d2d14e057b792d9bd04f912f3a40f474e143121fc31bbd5ccd62a8f65be",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1cb126203de26f8ec438877a569b9a5381d87c69",
+        "bytes": 17585,
+        "sha256": "51b92d521e435f166adab78934e394b2ee02a1e4ccf8acd78f393ca9ccc2a046",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-canonical-fd144/native/attempt-2/receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09f278435dc576d9a4b05ab2c70d421546e20ccd",
+        "bytes": 3794,
+        "sha256": "fe412587cc459ef300751e57f7a7c0c1e4595a17a99b79984de58c23c99acc76",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6db255717a790b2df14f7b5309d7625941b24df2",
+        "bytes": 5174,
+        "sha256": "2c82512e67950f07e17269f9d64cb17e8b370d8c3b8ee0ab6da0cf02f418fed0",
+        "status": "M"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/completion-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebb1b42ae024d553cdf471c819fa79d1a8fc6996",
+        "bytes": 2003,
+        "sha256": "cf88e7b1fceb44e1056e3c32ca23e41f994b131527f25435b6f4d4689d63c44b",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e44ebe7db052098a27e06bcdafa91c96bf2b28e",
+        "bytes": 11164,
+        "sha256": "84b631cee06ddd6537f94f0bc7f3f52571bb086d0f77edd0af5bd45a383c1fad",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/baseline-border-taxi-fd144-observations.json.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bcc04af94a270b5d528237c4f078c808fd21f8f0",
+        "bytes": 19882,
+        "sha256": "a2f108c6def390946e13aaac533d7ddd465f47a1708c6aef080067fdead4e454",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/baseline-border-taxi-fd144-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b5f12f4b9ee47ce87e96a3a907710fbb28e3872",
+        "bytes": 25359,
+        "sha256": "573dde68c5b3e79dfde4fe32f6ee05971cfa56a041b553b240a0f08de4e75872",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/gc-pause-windows.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b60a3b53c7ce587d4c38fa67d24534b8bb5be596",
+        "bytes": 1494,
+        "sha256": "ebb347fb9c4b2b1bd844bdca7540ae1818a765081c04946cedddd64d2fbf58b2",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/landmark-stall-static-audit.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf5ffa495078d8b3d3853c5b79dd7284fc463520",
+        "bytes": 5727,
+        "sha256": "beefbdbbcd85b2cd46486807e742e8b3a87e61d7fca3b4b07543b8acdb985019",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/landmarks-pinned.javap.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fd9da62659debd810378cff14bb1d9ffa5761f5",
+        "bytes": 43145,
+        "sha256": "37b05ce892b6594235f4e37cb2272e48a40a6ea5296dfd66729d85286cb467c1",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/road-samples.json.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6a738ad619c668470b7e6dd6b0749106dcc93d3",
+        "bytes": 6980,
+        "sha256": "5f2a7138e1876552979464b4d6d790b28b45b24249c2f603b1b96523454adf16",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/taxi-first-blocker-analysis.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52ad095ba2c1a1d9fea91d6720152e644444cced",
+        "bytes": 24562,
+        "sha256": "a90ac378d7c2d707db7e6790c64d12d9b936694598955a079f2a80b0247c9194",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/analysis/timeout-server-thread-original.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "86fa7054ec99e7d60893fd50bc923ea0c7e32bd4",
+        "bytes": 2034,
+        "sha256": "9aa4c474645eaa743fb8f8f0214009940855e64507f9fcb1c887d529f47e14f9",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/compression-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "622f8e92b891ac48763f41317c675bf7c11ea97f",
+        "bytes": 1794,
+        "sha256": "0373710513a46780809bde568823b5b0dbfde8ae8719af79c234e306646b9fc3",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/download-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cc7f8cc0470cb45e500c7208a002eb1cca2076d",
+        "bytes": 6801,
+        "sha256": "8c7a09cc69d681aed388d608a6b72881afa13e7115c1c5c10b5cce89e0df2247",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/github-metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc472b53d247d8ce15ce918e65106e4ac83f26e1",
+        "bytes": 12866,
+        "sha256": "d67bce01338af01efa56a34e7fd8dbcdf3081cdc12fe64d38c49ae98622c4ae7",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/hosted-diagnostic-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0e60a36885aac23c2957a52c0342520776dae9f",
+        "bytes": 10730,
+        "sha256": "746fe03a3901a5e9b4aa025772ad7af17978f80f5d4fb98649f1b431958fe4a5",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/independent-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "603b939c3b619e0a4f9bb755c4a0b92fff51c9ba",
+        "bytes": 4759,
+        "sha256": "4a161ef7ee1c27d8236effe5e6de84c5cf6a7c8b5cc379aae0705e7a86a32216",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-artifact-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "beef11a7c044de989c6f9f25fd58bd60f8d59f85",
+        "bytes": 13725,
+        "sha256": "5e5214d017c33f25776e6fe9e8c54c3fbf3689d322c18b792da822623e42478f",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-job-log-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0811c4d8e9b4f04e1e4bff0caa3a45997a68e328",
+        "bytes": 337,
+        "sha256": "ab998de23ff4c8b6a0d0bb7d84020aa925df48e89e02a19fefe8fc41cbcdc61e",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-job.log.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fd795a22c0230ecb11a1c90eb1833d86ca98fd35",
+        "bytes": 71008,
+        "sha256": "61cde151b3cb6a4fd4396b9df59dc533813df0cdf40f4f952ec7d4850904ccef",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-nonimage-evidence.zip",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba8d1d69bfdd9cffd4f98c3160a25f49c04995db",
+        "bytes": 501991,
+        "sha256": "32bb69ecb1b41325cdbc50b53217bc9e7a958e2464d6e38d6550a2345435aa11",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-png-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49c479938ec3b8b459ab9ea3e6fe1d9596e3c256",
+        "bytes": 7197,
+        "sha256": "055b9f595388a8876c76aa4fdcf9b1480181426e3d273bb07f81819ff605d02c",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-result.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "16d9b706676b6a2b5d580a042fd44e3d1a078fde",
+        "bytes": 71597,
+        "sha256": "ff3645071760bc443818589d517ebe1f9bf8c67074ac627a32166eca48327a92",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/original-watchdog.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5195618c8e6d9db4a98806f3ad3124de73181185",
+        "bytes": 25723,
+        "sha256": "3f1f592238dfa7eb863bbe2c5a9b4f1faa35e5d0f75cc02023f80f2429c02ebf",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8285436795bc786ba5c3934d916175a2769186e",
+        "bytes": 9988,
+        "sha256": "6e3488b11747a9df979f99bf5425226d320da022d70d8bf6e94338b652389d36",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/selected-images/border_taxi_boarded.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cd0a66b722d70809f83819e5eaec2fc4e4db3d97",
+        "bytes": 346102,
+        "sha256": "1b0524852c1747fc759d128e804fa7b9c1c7e6497da6f5b9e03f8bb267b74819",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/selected-images/border_taxi_moving.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6fce88a6eff30f425d6223a5d69940170826ea1",
+        "bytes": 543062,
+        "sha256": "aeef7b7cb299c8476b93ec2a9c0cf13a12ae2d1086ad5688ec59eb3a71398fc6",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/selected-images/border_taxi_paid_ticket.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20c73ba2febf4b0ad010ce9c2ddc7686df520c9b",
+        "bytes": 112825,
+        "sha256": "dac107d875c508c96a393da924e59223e118a40b227ff93e36bdc7530313f703",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/source-authentication.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2792ee82a01f8f5b6ee3e64a81260a8a15feac7",
+        "bytes": 1946,
+        "sha256": "8cd47801914489a803859de85edeb7128260db230f32de44e65c07f08750e27e",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/hosted/source/frozen-RenderedModernTransitJourneys.java.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "858c707a6780719b47539ce2d47c64e99d7e9b2c",
+        "bytes": 14737,
+        "sha256": "e3e956463b4c13afab319f9fdec80cc05c1b297a383985fd631d0273f2478124",
+        "status": "A"
+      },
+      {
+        "path": "docs/evidence/phase7-flight-observer-diagnostic/preflight/pending-checkpoint-README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c3bc4897a6754981638840ed315c2fb3f72857d",
+        "bytes": 3917,
+        "sha256": "967203754bd0e96e4da2ea69a8680bfc5b213ba80b4542b2c0b8f3e98e5e6631",
+        "status": "A"
+      }
+    ]
+  }
+}

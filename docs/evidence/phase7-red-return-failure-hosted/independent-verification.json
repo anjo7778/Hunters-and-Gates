@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "non_reproduction",
+  "recorded_at_utc": "2026-12-03T11:58:50.642982+00:00",
+  "run_id": 47096383865,
+  "job_id": 144218352234,
+  "source": {
+    "head": "098a824fadafc995e7824cf1f8767fa7e28ddfdf",
+    "ci_merge": "92ba9893ce3141dc04ab4d1d3d1afdc1035ba5e5",
+    "tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca",
+    "frozen_source": "325831dc42f04978855347aed131f55f88fccbf6",
+    "frozen_tree": "76e7cfc3dba3dd9cc89ae181026912eeff55aa6f",
+    "original_files_authenticated": 3177,
+    "entire_hosted_manifest_byte_identical_to_independently_reviewed_local_manifest": true,
+    "target": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+    "target_sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677",
+    "executed_source_byte_identical_to_compiled_local_source": true,
+    "before_and_after_run_source_bytes_equal": true,
+    "original_source_lines_preserved_verbatim_in_order": true,
+    "patch_sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6",
+    "applied_diff_matches_reviewed_patch_except_git_index_abbreviation": true
+  },
+  "original_artifact_verified": true,
+  "all_11_members_equal_extracted_originals": true,
+  "source_authentication": {
+    "all_3177_frozen_original_tree_modes_and_blobs_unchanged": true,
+    "exactly_two_allowed_new_paths": true,
+    "all_3179_manifest_modes_blobs_bytes_and_sha256_verified": true,
+    "unique_git_blobs_verified": 2743,
+    "reviewed_local_commit": "90e3bd70f87b05d76f3746db453f24f6c2434544",
+    "reviewed_tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca",
+    "hosted_ci_merge": "92ba9893ce3141dc04ab4d1d3d1afdc1035ba5e5",
+    "hosted_tree": "8dc22220bbd5466500e963da2d6a1c22bf7e8cca"
+  },
+  "patch": {
+    "sha256": "42dd121fa9e8188559c2229807beee2a7ea1c92f36e57c4478b395b60fdaaea6",
+    "additions": 57,
+    "deletions": 0,
+    "in_memory_application_matches_both_original_hosted_source_copies": true,
+    "target_sha256": "38bcdddb04df4255ac1ee13348229ad3af2a1d188db8727261c2f8999712b677"
+  },
+  "native": {
+    "tests": 656,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "red_return_xml_index": 506,
+    "red_return_xml_seconds": "0.888",
+    "exit_code": 0,
+    "failure_only_observer_samples": 0
+  },
+  "python": {
+    "tests": 466,
+    "status": "pass",
+    "reported_seconds": 104.564
+  },
+  "junit": {
+    "build_step": "success",
+    "exact_count": "not separately retained in diagnostic artifact; no count inferred"
+  },
+  "native_success_original_log_line": {
+    "line": 2586,
+    "text": "2026-12-03T11:36:57.7954384Z [11:36:57] [Server thread/INFO] [co.hu.te.NativeSocietyGateLifecycleGameTests$Fixture/]: HG_NATIVE_RED_GATE_JOURNEY dungeon=slrdungeons:blood_catacombs instance=5c091e65-48d2-42b0-ae96-526f08f97992 chunks=7 killedNativeBodies=9 entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks=57"
+  },
+  "baseline_comparison": [
+    {
+      "log": "docs/evidence/phase7-canonical-fd144/native/ordinary-job.log.gz",
+      "original_log_sha256": "eb62e9b758dfe5a6623603e67e058640a25d068a29d61d8fa3b0b9c365e2ec06",
+      "xml": "docs/evidence/phase7-canonical-fd144/native/ordinary-native.xml",
+      "xml_sha256": "e3f1f113b526a0cc3a3a1481b0a18b297ef260c76e572b8540525d4c6e7ceec7",
+      "all_89_batches_name_count_order_equal": true,
+      "all_656_testcase_name_inventory_equal": true,
+      "xml_case_order_equal": false,
+      "xml_case_order_different_positions": 292,
+      "scope": "Batch names/counts/order and testcase inventory match. XML testcase order is separately recorded and is not claimed identical."
+    },
+    {
+      "log": "docs/evidence/phase7-canonical-fd144/native/attempt-2/original-job.log.gz",
+      "original_log_sha256": "638137a0d7e78d767d31cfd48e5d9768f758fdbb98fb3581e2776e32553cde08",
+      "xml": "docs/evidence/phase7-canonical-fd144/native/attempt-2/ordinary-native.xml",
+      "xml_sha256": "4059c55f27fb7efb03f23b25983c49f6b227675872ce87ab21068d6b9cc50bf0",
+      "all_89_batches_name_count_order_equal": true,
+      "all_656_testcase_name_inventory_equal": true,
+      "xml_case_order_equal": false,
+      "xml_case_order_different_positions": 234,
+      "scope": "Batch names/counts/order and testcase inventory match. XML testcase order is separately recorded and is not claimed identical."
+    }
+  ],
+  "bounds_and_commands": {
+    "unchanged": {
+      "job_timeout_minutes": 30,
+      "fixture_wall_seconds": 120,
+      "fixture_timeout_ticks": 30000,
+      "game_test_filter": null,
+      "heap_override": null,
+      "retries": 0,
+      "absence_invocations": 0,
+      "native_stdout": "direct original job stream without tee"
+    },
+    "commands": {
+      "build": "./gradlew --no-daemon -PfullPackRuntime=true build",
+      "native": "./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer"
+    }
+  },
+  "limits": [
+    "This pass did not reproduce either original canonical failure; no failed predicate was observed.",
+    "The failure-only helper is reached only after the unchanged original assertion throws, and the same exception is rethrown. Its zero observation count is consistent with the passing original assertion.",
+    "Exact JUnit case count was not retained separately in this diagnostic artifact and is not inferred from other jobs.",
+    "The environment audit is bounded to the recorded repository paths, not every dependency or hosted-machine condition.",
+    "No production change, causal repair, native test rerun or canonical acceptance is claimed."
+  ]
+}

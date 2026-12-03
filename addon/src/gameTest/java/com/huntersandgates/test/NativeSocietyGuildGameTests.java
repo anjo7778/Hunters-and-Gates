@@ -113,6 +113,10 @@ public final class NativeSocietyGuildGameTests {
             f.reconcile(guild,0);
             helper.assertTrue(GuildOrganizationService.openBranch(owner.player,f.data,f.commerce,guild.id,1).ok(),"Actual regional office created");
             long balance=GuildTreasuryManager.balance(guild,f.data);
+            // Establish distinct, exact native values after native setup;
+            // treasury/bootstrap reconciliation may normalize fixture terms.
+            visible.dailySalary=23;hidden.dailySalary=41;
+            f.data.getProfile(guild.id).targetRosterSize=49;
             var own=GuildOrganizationService.dashboard(owner.player,f.data,f.commerce,civic,guild.id);
             var foreign=GuildOrganizationService.dashboard(stranger.player,f.data,f.commerce,civic,guild.id);
             helper.assertTrue(own.owner()&&own.treasury()==balance&&own.members().size()==1
@@ -127,18 +131,23 @@ public final class NativeSocietyGuildGameTests {
             helper.assertTrue(rows.stream().anyMatch(row->row.id().equals(guild.id.toString())&&row.card().equals(foreign)),
                     "Public guild directory receives the same authorized dashboard after paging");
             var administration=own.administration();
-            helper.assertTrue(administration!=null&&administration.roster()==2
-                    &&administration.target()==50&&administration.dailySalary()==40
-                    &&administration.officeUpkeep()==25
+            helper.assertTrue(administration!=null,"Native owner must receive administration");
+            helper.assertTrue(administration.roster()==guild.hunters.size()&&administration.roster()>=2
+                    &&administration.target()==49&&administration.teams()==guild.teams.size(),
+                    "Owner administration reports actual native roster, target and teams: "+administration);
+            helper.assertTrue(administration.dailySalary()==64,
+                    "Owner aggregate includes both native salaries without disclosing hidden identities: "+administration.dailySalary());
+            helper.assertTrue(administration.officeUpkeep()==GuildOrganizationService.BRANCH_DAILY
                     &&administration.regions().stream().anyMatch(region->region.country()==1&&region.office()&&!region.mayOpen()),
-                    "Owner administration reports native roster, salaries and funded regional office");
+                    "Owner administration reports the funded native regional office: "+administration);
             helper.assertTrue(foreign.administration()==null&&foreign.members().stream().allMatch(member->member.managementTarget().isEmpty()),
                     "Public dashboard cannot expose administrative records or targets");
             visible.status=HunterLifeStatus.ACTIVE;
             visible.injuryDaysRemaining=0;
+            visible.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.IDLE;
             var refreshed=GuildOrganizationService.dashboard(owner.player,f.data,f.commerce,civic,guild.id);
             helper.assertTrue(refreshed.members().getFirst().managementTarget().equals(visible.hunterId.toString()),
-                    "Actual disclosed available member has an exact administrative target");
+                    "Actual disclosed available member has an exact administrative target: "+refreshed.members());
             var rank=visible.rank;long salary=visible.dailySalary;
             helper.assertTrue(!GuildOrganizationService.assignMemberGrade(stranger.player,f.data,civic,guild.id,visible.hunterId,"VICE_MASTER",GuildMemberGrade.OFFICER).ok()
                     &&!GuildOrganizationService.assignMemberGrade(owner.player,f.data,civic,guild.id,hidden.hunterId,"MEMBER",GuildMemberGrade.OFFICER).ok(),

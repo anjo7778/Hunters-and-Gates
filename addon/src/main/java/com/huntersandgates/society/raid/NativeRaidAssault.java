@@ -28,8 +28,9 @@ public final class NativeRaidAssault {
                 ||nativeCandidates==null||nativeCandidates.size()<2||nativeCandidates.size()>RaidAssaultPriority.MAX_CANDIDATES)
             return nativeCandidates;
         var data=HunterSocietySavedData.get(level.getServer().overworld());
-        if(!NativeTacticalReadiness.enabled(level.getServer(),data)
-                ||NativeRaidRecon.current(viewer,level.getGameTime())==null)return nativeCandidates;
+        if(!NativeTacticalReadiness.enabled(level.getServer(),data))return nativeCandidates;
+        var scoped=NativeRaidRecon.scoped(viewer,level.getGameTime());
+        if(scoped==null)return nativeCandidates;
         var roster=viewer.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
         // The pinned native squad tick reserves its first two sorted live slots
         // for bodyguards when it has at least four members. Unsupported or
@@ -41,7 +42,8 @@ public final class NativeRaidAssault {
             if(!(raw instanceof net.minecraft.nbt.CompoundTag row)||!row.hasUUID("id")
                     ||!row.hasUUID("profile")||row.getBoolean("dead"))return nativeCandidates;
             if(!(level.getEntity(row.getUUID("id")) instanceof HunterEntity hunter)||!hunter.isAlive()
-                    ||hunter.isRemoved()||hunter.isNoAi()||hunter.distanceToSqr(viewer)>1156)return nativeCandidates;
+                    ||hunter.isRemoved()||hunter.isNoAi()||hunter.distanceToSqr(viewer)>1156
+                    ||!scoped.access().includes(hunter,false))return nativeCandidates;
             var tags=hunter.getPersistentData();
             var profile=HunterPresenceManager.profileFor(data,hunter);
             if(!tags.getBoolean("hs_raid_helper")||!tags.hasUUID("hs_party_owner")
@@ -66,6 +68,7 @@ public final class NativeRaidAssault {
             int health=healthPercent(target);
             boolean reviewed=health>0&&target.isAlive()&&!target.isRemoved()&&target.level()==level
                     &&level.getEntity(target.getUUID())==target&&squared<=radius*radius
+                    &&scoped.access().includes(target,true)
                     &&!(target instanceof Player)&&!(target instanceof HunterEntity)
                     &&!HunterVisibilityManager.isConcealed(target);
             int urgency=0,focus=0;

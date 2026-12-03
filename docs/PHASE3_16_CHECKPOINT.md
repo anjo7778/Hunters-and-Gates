@@ -2352,6 +2352,54 @@ justify it.
   The audit has not yet executed with the new required classes.
   No main merge, publication, or Test Studio activation.
 
+## Sixty-fourth slice: verified generated instance boundaries
+
+- Checkpoint 54 native CI 47002191591 completed 482/482 full-pack and
+  282/282 optional-absent GameTests, with all 119 required society
+  evidence methods recognized and passed. Checkpoint 57 had the same
+  duplicate local variable compileTestJava error as checkpoint 56;
+  the correction is in slice 63. The new exact source remains untested
+  in full native CI.
+- Read the hash-matched actual SLHS entryProgress descriptor and control
+  flow. It verifies slr_datapack_gate_instance, native generated instance,
+  slr_dungeon_instance player binding, destination dimension and proximity
+  to the recorded playerStart. The completed pinned SLR/expansion
+  inventory confirms DungeonInstanceSavedData.get/getInstance and the
+  existing instance id, createdGameTime, dimension, playerStart,
+  participants, occupiedVolumes and Bounds.min/max accessors. They are
+  read-only evidence here, not a new dungeon generator or exit owner.
+- At fresh native confirmed entry, freeze a session-specific exact
+  generated-instance proof. Revalidate current native instance identity,
+  creation tick, arrival point, dimension, existing authorized participant
+  roster and occupied room volumes. Require exact explicit native instance
+  marker for observed hostile bodies; existing exact owned helper rows
+  may lack the marker but must be inside actual occupied volumes, with
+  no conflicting marker. Bound native participants to 64 and volumes
+  to 256. Invalid, missing or unavailable data denies optional
+  reconnaissance and tactical redirection, not native entry or combat.
+  No scanning of dungeon room contents or hidden spawn tables.
+- Ordinary non-datapack gate sessions retain the previous bounded
+  proximity/session behavior, with no generated-instance claim. Other
+  unreviewed datapack bindings stay native-only. Older active reports
+  with no new proof cannot be adopted; a fresh real native confirmation
+  creates the proof. Native session completion removes it. The private
+  raidintel report may show the verified arrival marker, not a certified
+  return route or an unlocked exit.
+- Executed actual standalone Java 21 model smoke: 10,000 generated
+  instance/room layouts, 200,000 point observations, 8,299 accepted and
+  191,701 outside-volume refusals, 1,110,000 checks passed (foreign
+  participants, reused IDs, dimensions, duplicate/oversized rosters,
+  missing/foreign markers). Exact tested RaidInstanceScope blob
+  `286ba6fc60b22c7581eac1783e4846b9bae3a5b2`. Added JUnit regressions.
+  Native instance proof and transformed gameplay are not verified yet;
+  the explicit hostile marker may conservatively exclude some real mobs.
+- Focus the next pinned symbol audit on EntryProgress and native Instance
+  / Bounds as well as the procedural-run and boss APIs. No automatic
+  exploration path, real rescue dispatch, return-portal selection,
+  settlement or teleport mutation is added here. Actual lawful exit
+  linkage and authoritative autonomous interior progression remain open.
+  No main merge, publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

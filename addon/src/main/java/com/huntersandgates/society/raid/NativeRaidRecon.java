@@ -60,28 +60,43 @@ public final class NativeRaidRecon {
         var s=session(viewer,now);
         if(s==null||gate==null||!s.gate().equals(gate.getUUID())||s.entered()!=now
                 ||!awayFromOrigin(viewer,viewer.getPersistentData(),1023))return;
-        viewer.getPersistentData().putByteArray(KEY,new RaidReconLedger(s).save());
+        var proof=NativeRaidInstance.open(viewer,gate,s);
+        if(proof==null)return;
+        byte[] bytes=new RaidReconLedger(s).save();
+        viewer.getPersistentData().put(NativeRaidInstance.KEY,proof);
+        viewer.getPersistentData().putByteArray(KEY,bytes);
     }
 
-    public static RaidReconLedger current(ServerPlayer viewer,long now){
+    record ScopedReport(RaidReconLedger ledger,NativeRaidInstance.Access access) {}
+
+    static ScopedReport scoped(ServerPlayer viewer,long now){
         var s=session(viewer,now);
         if(s==null||!viewer.getPersistentData().contains(KEY,Tag.TAG_BYTE_ARRAY))return null;
         try{
             var ledger=RaidReconLedger.load(viewer.getPersistentData().getByteArray(KEY));
-            return ledger.matches(s,now)?ledger:null;
+            if(!ledger.matches(s,now))return null;
+            var access=NativeRaidInstance.read(viewer,s);
+            return access==null?null:new ScopedReport(ledger,access);
         }catch(IllegalArgumentException invalid){return null;}
+    }
+
+    public static RaidReconLedger current(ServerPlayer viewer,long now){
+        var report=scoped(viewer,now);return report==null?null:report.ledger();
     }
 
     /** Do not overwrite invalid saved bytes while the current occupation remains active. */
     public static void finished(ServerPlayer viewer){
-        if(thread(viewer)&&!viewer.getPersistentData().hasUUID("hs_active_gate"))
+        if(thread(viewer)&&!viewer.getPersistentData().hasUUID("hs_active_gate")){
             viewer.getPersistentData().remove(KEY);
+            viewer.getPersistentData().remove(NativeRaidInstance.KEY);
+        }
     }
 
     public static void observeSquad(ServerPlayer viewer,long now){
         if(now<0||now%20!=0)return;
-        var ledger=current(viewer,now);
-        if(ledger==null||ledger.capped())return;
+        var scoped=scoped(viewer,now);
+        if(scoped==null||scoped.ledger().capped())return;
+        var ledger=scoped.ledger();
         var tags=viewer.getPersistentData();
         var roster=tags.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
         if(roster.isEmpty()||roster.size()>50)return;
@@ -94,7 +109,8 @@ public final class NativeRaidRecon {
             var row=roster.getCompound((start+i)%roster.size());
             if(!row.hasUUID("id")||!row.hasUUID("profile")||row.getBoolean("dead"))continue;
             if(!(level.getEntity(row.getUUID("id")) instanceof HunterEntity hunter)||!hunter.isAlive()
-                    ||hunter.isRemoved()||hunter.isNoAi()||hunter.distanceToSqr(viewer)>1156)continue;
+                    ||hunter.isRemoved()||hunter.isNoAi()||hunter.distanceToSqr(viewer)>1156
+                    ||!scoped.access().includes(hunter,false))continue;
             var ht=hunter.getPersistentData();
             if(!ht.getBoolean("hs_raid_helper")||!ht.hasUUID("hs_party_owner")
                     ||!viewer.getUUID().equals(ht.getUUID("hs_party_owner")))continue;
@@ -105,6 +121,7 @@ public final class NativeRaidRecon {
             var target=hunter.getTarget();
             if(target==null||target instanceof HunterEntity||target instanceof Player||!target.isAlive()
                     ||target.isRemoved()||target.level()!=level||level.getEntity(target.getUUID())!=target
+                    ||!scoped.access().includes(target,true)
                     ||hunter.distanceToSqr(target)>1024||target.distanceToSqr(viewer)>1156
                     ||GateEntryManager.areRaidAllies(hunter,target)||!HunterThreatRules.isHostile(hunter,target)
                     ||HunterVisibilityManager.isConcealed(target)||!PowerCombat.hasLoadedLineOfSight(hunter,target))continue;
@@ -134,9 +151,16 @@ public final class NativeRaidRecon {
     public static List<String> describe(ServerPlayer viewer){
         if(!thread(viewer))return List.of("No confirmed native raid session.");
         long now=viewer.serverLevel().getGameTime();
-        var ledger=current(viewer,now);
-        if(ledger==null)return List.of("No reconnaissance report for your current confirmed raid.");
+        var scoped=scoped(viewer,now);
+        if(scoped==null)return List.of("No verified reconnaissance report for your current confirmed raid.");
+        var ledger=scoped.ledger();
         var lines=new ArrayList<String>();
+        var binding=scoped.access().binding();
+        if(binding!=null){
+            var arrival=binding.arrival();
+            lines.add("Verified native arrival marker: "+arrival.x()+", "+arrival.y()+", "+arrival.z()+".");
+            lines.add("Arrival only; not a certified safe path or an unlocked return portal.");
+        }else lines.add("Ordinary native raid; generated instance membership not certified.");
         lines.add("Your squad has recorded "+ledger.sightings().size()+" distinct hostile sightings"
                 +(ledger.capped()?" (report capacity reached).":"."));
         lines.add("First sightings only; not a count of remaining enemies or a verified dungeon layout.");

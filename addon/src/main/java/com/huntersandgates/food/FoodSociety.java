@@ -5,7 +5,7 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,9 +24,9 @@ public final class FoodSociety {
     private record Before(long gold,long meals){}
     private static final Map<MinecraftServer,Map<UUID,Before>> OBSERVED=new WeakHashMap<>();
     private FoodSociety(){}
-    public static long wallet(ServerPlayer player){return PlayerGuildFunds.balance(player);}
-    public static boolean spend(ServerPlayer player,long amount){return amount>=0&&PlayerGuildFunds.spend(player,amount);}
-    public static boolean add(ServerPlayer player,long amount){return amount>=0&&PlayerGuildFunds.add(player,amount);}
+    public static long wallet(ServerPlayer player){return WorldCredits.balance(player);}
+    public static boolean spend(ServerPlayer player,long amount){return amount>=0&&WorldCredits.spend(player,amount);}
+    public static boolean add(ServerPlayer player,long amount){return amount>=0&&WorldCredits.add(player,amount);}
     public static boolean guildMember(ServerPlayer player){
         var profile=HunterSocietySavedData.get(player.server.overworld()).getPlayerProfile(player.getUUID());
         return profile!=null&&profile.guildId!=null&&GuildSavedData.get(player.server.overworld()).getGuild(profile.guildId)!=null;

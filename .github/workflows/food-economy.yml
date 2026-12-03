@@ -48,7 +48,9 @@ jobs:
       - name: Verify fixture and evidence tooling
         run: python -m unittest discover -s tests -p 'test_food*.py' -v
       - name: Prepare exact managed dependencies
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_currency_test.py
       - name: Prepare separate exact food dependencies
         if: matrix.profile != 'no-food-mods'
         run: python tools/prepare_food_test.py
@@ -99,6 +101,7 @@ jobs:
       - name: Prepare native client dependencies
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_currency_test.py
           python tools/prepare_food_test.py
       - name: Create, visit, buy, save and rejoin a real food district
         working-directory: addon

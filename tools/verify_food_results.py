@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -26,6 +27,7 @@ from prepare_food_test import validate_lock
 ROOT = Path(__file__).resolve().parents[1]
 TEST_DIR = Path("addon/src/gameTest/java/com/huntersandgates/test")
 LOCK = Path("addon/food-test.lock.json")
+CURRENCY_LOCK = Path("addon/currency-test.lock.json")
 CLIENT_SOURCE = Path("addon/src/clientTest/java/com/huntersandgates/test/client/FoodClientSmoke.java")
 RUNTIME_TEST = "optionalcuisinesfailclosedoruseregisteredfoodandpaidcontainers"
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -54,13 +56,13 @@ CLIENT_CHECKS = (
     "frame the functional restaurant tables and kitchen", "allow dining room rendering",
     "capture " + CAPTURES[3], "paid convenience-store staff arrive through native navigation",
     "open real funded convenience-store quote",
-    "server menu reaches actual client screen", "check live menu wallet stock and non-pausing behavior",
+    "server menu reaches actual client screen", "check live menu Credits stock and non-pausing behavior",
     "capture " + CAPTURES[4], "buy one serving through the rendered native buy button",
-    "paid menu purchase settles against native wallet and returns one real stack",
+    "paid menu purchase settles in Credits and preserves private System Gold",
     "updated receipt and stock render after the native recipe toast", "capture " + CAPTURES[5], "close actual food shop",
     "record physical store and funds before actual save", "save and disconnect actual food world",
     "food world fully disconnects", "reopen original saved food world", "original saved food world rejoins",
-    "verify same district native wallet and real purchased item after rejoin",
+    "verify district Credits private System Gold and purchased item after rejoin",
     "rejoined store renders", "capture " + CAPTURES[6],
 )
 BUSINESSES = frozenset({
@@ -151,7 +153,8 @@ def attribution(root: Path, requested: str | None) -> dict:
     require(ci_sha is None or source == ci_sha, "--source-sha contradicts this CI run's GITHUB_SHA")
     paths = set((root / TEST_DIR).glob("Food*GameTests.java"))
     paths.update((root / "addon/src/main/java/com/huntersandgates/food").rglob("*.java"))
-    for relative in (CLIENT_SOURCE, LOCK, Path("addon/build.gradle"), Path("tools/verify_food_results.py")):
+    paths.update((root / "addon/src/main/java/com/huntersandgates/currency").rglob("*.java"))
+    for relative in (CLIENT_SOURCE, CLIENT_SOURCE.with_name("WorldMoneyClientWitness.java"), LOCK, CURRENCY_LOCK, Path("addon/build.gradle"), Path("tools/verify_food_results.py")):
         if (root / relative).is_file():
             paths.add(root / relative)
     hashes = {path.relative_to(root).as_posix(): digest(path.read_bytes()) for path in sorted(paths)}
@@ -340,7 +343,7 @@ def verify_png(path: Path) -> dict:
     return {"file": path.name, "width": width, "height": height, "sha256": digest(raw), "bytes": len(raw)}
 
 
-def verify_client(root: Path, evidence: Path, source_sha: str | None = None) -> dict:
+def verify_client(root: Path, evidence: Path, source_sha: str | None = None, currency_backend: str = "builtin") -> dict:
     root, evidence = root.resolve(), evidence.resolve()
     source = attribution(root, source_sha)
     pins, mod_pins = fixture(root)
@@ -382,6 +385,21 @@ def verify_client(root: Path, evidence: Path, source_sha: str | None = None) -> 
             "The actual new world must retain explicitly enabled food and Relaxed hunger")
     require(observed.get("food_runtime") is True, "Client must attest its actual loaded food fixture")
     loaded = verify_loaded_mods(observed.get("food_mods"), mod_pins, False)
+    require(currency_backend in ("builtin", "lightmanscurrency"), "Unknown expected Credits backend")
+    require(observed.get("currency_backend") == observed.get("currency_backend_after_rejoin") == currency_backend,
+            "The actual selected Credits backend must match this run and survive save/rejoin")
+    currency_version = observed.get("lightmanscurrency_version")
+    require(type(currency_version) is str, "The client must report actual Lightman's Currency presence/version")
+    currency_fixture = {"currency_backend": currency_backend, "lightmanscurrency_version": currency_version}
+    if currency_backend == "lightmanscurrency":
+        lock, lock_bytes = read_json(root / CURRENCY_LOCK)
+        mods = lock.get("mods")
+        require(type(mods) is list, "The currency runtime must have an inspected artifact lock")
+        matches = [row for row in mods if type(row) is dict and row.get("modId") == "lightmanscurrency"]
+        require(len(matches) == 1 and type(matches[0].get("modVersion")) is str
+                and currency_version == matches[0]["modVersion"],
+                "The native Lightman's Currency version must exactly match its inspected fixture")
+        currency_fixture["currency_lock_sha256"] = digest(lock_bytes)
     for field, expected in (("physical_sites", BUSINESSES), ("meal_items", MEALS)):
         values = observed.get(field)
         require(type(values) is list and len(values) == len(expected) and all(type(value) is str for value in values)
@@ -392,11 +410,22 @@ def verify_client(root: Path, evidence: Path, source_sha: str | None = None) -> 
     require(type(purchase) is dict and type(purchase.get("item")) is str
             and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", purchase["item"]) is not None,
             "Native purchase must identify a registered item")
-    require(all(type(purchase.get(key)) is int for key in ("price", "wallet_before", "wallet_after", "native_item_count"))
-            and 0 < purchase["price"] <= purchase["wallet_before"] <= 1_000_000_000_000
-            and purchase["wallet_after"] == purchase["wallet_before"] - purchase["price"]
+    require(purchase.get("currency") == "Credits" and observed.get("currency") == "Credits",
+            "World food purchases must identify Credits separately from private System Gold")
+    require(all(type(purchase.get(key)) is int for key in ("price", "world_credits_before", "world_credits_after", "native_item_count"))
+            and 0 < purchase["price"] <= purchase["world_credits_before"] <= 1_000_000_000_000_000
+            and purchase["world_credits_after"] == purchase["world_credits_before"] - purchase["price"]
             and 1 <= purchase["native_item_count"] <= 2304,
-            "Native purchase must charge its quoted price once and deliver a real inventory stack")
+            "Native purchase must charge its quoted Credits price once and deliver a real inventory stack")
+    private_gold = [purchase.get("system_gold_before"), purchase.get("system_gold_after"),
+                    observed.get("system_gold_before"), observed.get("system_gold_after"), observed.get("system_gold_after_rejoin")]
+    require(all(type(value) in (int, float) and math.isfinite(value) and value > 0 for value in private_gold)
+            and all(value == private_gold[0] for value in private_gold),
+            "A nonzero private System Gold witness must remain unchanged through purchase and actual save/rejoin")
+    require(all(type(observed.get(key)) is int for key in ("world_credits_before", "world_credits_after", "world_credits_after_rejoin"))
+            and observed["world_credits_before"] == purchase["world_credits_before"]
+            and observed["world_credits_after"] == observed["world_credits_after_rejoin"] == purchase["world_credits_after"],
+            "The actual Credits account must preserve its exact paid balance after rejoin")
     require(observed.get("actual_save_rejoin") is True
             and all(type(observed.get(key)) is int and 0 <= observed[key] <= 1_000_000_000_000
                     for key in ("food_money_at_save", "food_money_after_rejoin")),
@@ -406,7 +435,7 @@ def verify_client(root: Path, evidence: Path, source_sha: str | None = None) -> 
             and type(record.get("fixture_grants")) is str and bool(record["fixture_grants"]),
             "Client automation must preserve its fixture and human-review limitations")
     return {"schema": 1, "status": "passed", "mode": "client", "source": source,
-            "fixture": {**pins, "mode": "with-food", "loaded_mods": loaded},
+            "fixture": {**pins, "mode": "with-food", "loaded_mods": loaded, **currency_fixture},
             "scope": record["scope"], "fixture_grants": record["fixture_grants"],
             "human_visual_acceptance": "not claimed", "physical_keyboard_input": "not claimed",
             "recorded_at": record["recorded_at"], "result_sha256": digest(raw),
@@ -428,13 +457,14 @@ def main(argv: list[str] | None = None) -> int:
             mode.add_argument("--without-food", action="store_true")
         else:
             mode.add_argument("--evidence", type=Path, required=True)
+            mode.add_argument("--currency-backend", choices=("builtin", "lightmanscurrency"), default="builtin")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     try:
         if args.mode == "native":
             result = verify_native(root, root / args.xml, args.source_sha, args.without_food)
         else:
-            result = verify_client(root, root / args.evidence, args.source_sha)
+            result = verify_client(root, root / args.evidence, args.source_sha, args.currency_backend)
     except (FoodEvidenceError, OSError, UnicodeError) as error:
         result = {"schema": 1, "status": "failed", "mode": args.mode, "error": str(error)}
     result["verified_at"] = datetime.now(timezone.utc).isoformat()

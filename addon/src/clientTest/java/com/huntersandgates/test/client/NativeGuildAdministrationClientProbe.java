@@ -16,7 +16,6 @@ import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.data.SocietyPlayerProfile;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -28,6 +27,7 @@ import net.solocraft.guild.GuildSavedData;
 
 /** Disposable native guild fixture; the grade change itself must arrive through the actual reviewed UI packet. */
 public final class NativeGuildAdministrationClientProbe {
+    private static WorldMoneyClientWitness money;
     public static final String GUILD_NAME="Academy Wardens UI Guild";
     private static final String MEMBER_NAME="Disclosed administration member";
     private static final String HIDDEN_NAME="Concealed administration member";
@@ -50,6 +50,7 @@ public final class NativeGuildAdministrationClientProbe {
     public static Map<String,Object> evidence(){return Map.copyOf(evidence);}
 
     public static void prepare(ServerPlayer player){
+        money = new WorldMoneyClientWitness(player, evidence);
         require(guildId==null&&player.server.isSameThread(),"Guild UI fixture may be created once on the native server thread");
         var data=SocietyServices.nativeData(player.server);var services=SocietyServices.state(player.server);
         var countryData=CountryServer.data(player.server);
@@ -57,7 +58,7 @@ public final class NativeGuildAdministrationClientProbe {
         originalPlayer=data.getPlayerProfile(player.getUUID());
         require(originalPlayer!=null,"Keep the actual existing native player profile; do not replace progression for a guild fixture");
         previousGuild=originalPlayer.guildId;previousRole=originalPlayer.role;
-        owner=player.getUUID();cycle=Math.max(0,data.getSimulationCycle());wallet=PlayerGuildFunds.balance(player);
+        owner=player.getUUID();cycle=Math.max(0,data.getSimulationCycle());wallet=money.balance(player);
         var guilds=GuildSavedData.get(player.server.overworld());
         var guild=guilds.createGuild(GUILD_NAME,owner,player.getGameProfile().getName());
         require(guild!=null,"Native guild fixture name must be unique in this disposable world");
@@ -132,7 +133,7 @@ public final class NativeGuildAdministrationClientProbe {
         require(member.lastPromotionCycle==Math.max(0,data.getSimulationCycle()),"Confirmed native grade must record its real promotion day");
         evidence.put("grade_after",member.guildGrade.name());evidence.put("grade_packet",true);
         evidence.put("treasury_after",GuildTreasuryManager.balance(guild,data));evidence.put("salary_after",member.dailySalary);
-        evidence.put("rank_after",member.rank);evidence.put("wallet_after",PlayerGuildFunds.balance(player));
+        evidence.put("rank_after",member.rank);evidence.put("wallet_after",money.balance(player));
         evidence.put("owner_after",guild.ownerUUID.toString());evidence.put("roster_after",guild.hunters.size());
     }
     private static void unchanged(ServerPlayer player,GuildMemberGrade expected){
@@ -143,7 +144,7 @@ public final class NativeGuildAdministrationClientProbe {
         require(guild!=null&&member!=null&&member.guildGrade==expected&&guildId.equals(member.slrGuildId)
                         &&guild.getHunter(memberId)!=null&&owner.equals(guild.ownerUUID)&&guild.hunters.size()==roster
                         &&member.dailySalary==salary&&rank.equals(member.rank)&&GuildTreasuryManager.balance(guild,data)==treasury
-                        &&PlayerGuildFunds.balance(player)==wallet&&data.getSimulationCycle()==cycle,
+                        &&money.balance(player)==wallet&&data.getSimulationCycle()==cycle,
                 "Guild review/action changed native salary, rank, ownership, roster, treasury, wallet or society day unexpectedly");
         require(data.getHunterProfile(hiddenId).guildGrade==GuildMemberGrade.MEMBER,
                 "The confirmed administrative action must not change a concealed member");
@@ -173,6 +174,7 @@ public final class NativeGuildAdministrationClientProbe {
         data.setDirty();GuildSavedData.get(player.server.overworld()).markDirty();
     }
     public static void afterReconnect(ServerPlayer player){
+        money.afterRejoin(player);
         require(saved&&!affiliated,"Guild persistence requires actual world closure with original membership restored");
         var data=SocietyServices.nativeData(player.server);var guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);
         var member=data.getHunterProfile(memberId);var account=data.getPlayerProfile(owner);
@@ -183,7 +185,7 @@ public final class NativeGuildAdministrationClientProbe {
                         &&member.dailySalary==salary&&rank.equals(member.rank)&&guild.getHunter(memberId)!=null
                         &&guild.hunters.size()==roster&&data.getGuildEconomyAccount(guildId)!=null
                         &&data.getGuildEconomyAccount(guildId).treasury==treasury,
-                "Actual world save/rejoin must retain grade, guild identity, salary, rank, roster, account gold and original player membership");
+                "Actual world save/rejoin must retain grade, guild identity, salary, rank, roster, account Credits and original player membership");
         evidence.put("save_rejoin_verified",true);evidence.put("rejoined_grade",member.guildGrade.name());
         evidence.put("rejoined_treasury",data.getGuildEconomyAccount(guildId).treasury);rejoined=true;
     }
@@ -195,7 +197,7 @@ public final class NativeGuildAdministrationClientProbe {
         account.guildId=guildId;account.role=PlayerGuildRole.OWNER;affiliated=true;
         // Other independent gameplay can legitimately alter the wallet before this later read.
         // Capture a new read-only baseline; the before/after grade evidence remains unchanged.
-        wallet=PlayerGuildFunds.balance(player);cycle=Math.max(0,data.getSimulationCycle());data.setDirty();
+        wallet=money.balance(player);cycle=Math.max(0,data.getSimulationCycle());data.setDirty();
         unchanged(player,GuildMemberGrade.OFFICER);
     }
     private static void require(boolean value,String reason){if(!value)throw new IllegalStateException(reason);}

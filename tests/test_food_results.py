@@ -44,6 +44,7 @@ class FoodEvidenceTests(unittest.TestCase):
         for source in (ROOT / food.TEST_DIR).glob("Food*GameTests.java"):
             shutil.copyfile(source, target / source.name)
         shutil.copyfile(ROOT / food.LOCK, self.root / food.LOCK)
+        shutil.copyfile(ROOT / food.CURRENCY_LOCK, self.root / food.CURRENCY_LOCK)
         self.methods = food.food_methods(self.root)
         self.names = [name for names in self.methods.values() for name in names]
         self.xml = self.root / "native/gametest-results.xml"
@@ -63,16 +64,19 @@ class FoodEvidenceTests(unittest.TestCase):
         self.client = {
             "schema": 1, "status": "passed", "recorded_at": "2026-12-03T16:00:00Z", "source_commit": SOURCE,
             "frame_count": 200, "checks": list(food.CLIENT_CHECKS), "captures": captures,
-            "scope": "Disposable native client; explicit test fixtures", "fixture_grants": "Test-only founding stock and native gold",
+            "scope": "Disposable native client; explicit test fixtures", "fixture_grants": "Test-only founding stock, Credits and independent private System Gold witness",
             "human_visual_acceptance": "not claimed", "physical_keyboard_input": "not claimed",
             "observations": {
                 "creation_settings": {"enabled": True, "hunger": "RELAXED"},
                 "food_runtime": True, "food_mods": self.mods,
+                "currency_backend": "builtin", "currency_backend_after_rejoin": "builtin", "lightmanscurrency_version": "",
                 "physical_sites": sorted(food.BUSINESSES), "placed_blocks": 50000,
                 "meal_items": sorted(food.MEALS), "actual_save_rejoin": True,
                 "food_money_at_save": 10000, "food_money_after_rejoin": 10000,
-                "purchase": {"item": "minecraft:bread", "price": 6, "wallet_before": 1000,
-                             "wallet_after": 994, "native_item_count": 1},
+                "currency": "Credits", "world_credits_before": 1000, "world_credits_after": 994, "world_credits_after_rejoin": 994,
+                "system_gold_before": 7319.0, "system_gold_after": 7319.0, "system_gold_after_rejoin": 7319.0,
+                "purchase": {"item": "minecraft:bread", "price": 6, "currency": "Credits", "world_credits_before": 1000,
+                             "world_credits_after": 994, "system_gold_before": 7319.0, "system_gold_after": 7319.0, "native_item_count": 1},
             },
         }
         self.write_client()
@@ -104,9 +108,9 @@ class FoodEvidenceTests(unittest.TestCase):
     def native(self, absent=False):
         return food.verify_native(self.root, self.xml, SOURCE, absent)
 
-    def rendered(self):
+    def rendered(self, currency_backend="builtin"):
         self.write_client()
-        return food.verify_client(self.root, self.evidence, SOURCE)
+        return food.verify_client(self.root, self.evidence, SOURCE, currency_backend)
 
     def test_current_native_methods_pass_exactly_once_with_actual_artifact_hashes(self):
         result = self.native()
@@ -251,7 +255,7 @@ class FoodEvidenceTests(unittest.TestCase):
 
     def test_purchase_and_save_checks_cannot_be_missing_duplicated_or_reordered(self):
         original = list(self.client["checks"])
-        purchase = "paid menu purchase settles against native wallet and returns one real stack"
+        purchase = "paid menu purchase settles in Credits and preserves private System Gold"
         for mode in ("missing", "duplicate", "reorder"):
             checks = list(original)
             if mode == "missing":
@@ -302,11 +306,59 @@ class FoodEvidenceTests(unittest.TestCase):
 
     def test_native_receipt_must_charge_exact_price_once_and_deliver_item(self):
         original = copy.deepcopy(self.client["observations"]["purchase"])
-        for key, value in (("wallet_after", 1000), ("wallet_after", -1), ("price", 0),
+        for key, value in (("world_credits_after", 1000), ("world_credits_after", -1), ("price", 0),
                            ("price", True), ("native_item_count", 0), ("item", "not-an-id")):
             self.client["observations"]["purchase"] = {**original, key: value}
             with self.subTest(key=key, value=value), self.assertRaises(food.FoodEvidenceError):
                 self.rendered()
+
+    def test_food_receipt_cannot_route_to_private_gold_or_omit_credits_identity(self):
+        original = copy.deepcopy(self.client["observations"]["purchase"])
+        for key, value in (("currency", "System Gold"), ("currency", None), ("system_gold_after", 7313.0),
+                           ("system_gold_before", 0), ("system_gold_before", True), ("system_gold_after", None)):
+            self.client["observations"]["purchase"] = {**original, key: value}
+            with self.subTest(key=key, value=value), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+        legacy = {**original, "wallet_before": 1000, "wallet_after": 994}
+        legacy.pop("world_credits_before")
+        legacy.pop("world_credits_after")
+        self.client["observations"]["purchase"] = legacy
+        with self.assertRaises(food.FoodEvidenceError):
+            self.rendered()
+
+    def test_two_balances_must_survive_the_same_actual_rejoin(self):
+        original = copy.deepcopy(self.client["observations"])
+        for key, value in (("system_gold_after_rejoin", 7318.0), ("system_gold_after_rejoin", None),
+                           ("system_gold_before", -1), ("system_gold_after", float("nan")),
+                           ("world_credits_after_rejoin", 1000), ("world_credits_after_rejoin", None),
+                           ("world_credits_before", 1001), ("world_credits_after", True), ("currency", "gold")):
+            self.client["observations"] = {**original, key: value}
+            with self.subTest(key=key, value=value), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_currency_backend_is_exact_and_persists_across_rejoin(self):
+        original = copy.deepcopy(self.client["observations"])
+        for key, value in (("currency_backend", None), ("currency_backend", "lightmanscurrency"),
+                           ("currency_backend_after_rejoin", "lightmanscurrency"), ("lightmanscurrency_version", None)):
+            self.client["observations"] = {**original, key: value}
+            with self.subTest(key=key), self.assertRaises(food.FoodEvidenceError):
+                self.rendered()
+
+    def test_lightman_client_requires_explicit_backend_and_exact_native_version(self):
+        lock = json.loads((self.root / food.CURRENCY_LOCK).read_text())
+        version = next(mod["modVersion"] for mod in lock["mods"] if mod["modId"] == "lightmanscurrency")
+        observed = self.client["observations"]
+        observed.update(currency_backend="lightmanscurrency", currency_backend_after_rejoin="lightmanscurrency",
+                        lightmanscurrency_version=version)
+        result = self.rendered("lightmanscurrency")
+        self.assertEqual("lightmanscurrency", result["fixture"]["currency_backend"])
+        self.assertEqual(version, result["fixture"]["lightmanscurrency_version"])
+        with self.assertRaises(food.FoodEvidenceError):
+            self.rendered()
+        for invalid in ("", version + "-changed"):
+            observed["lightmanscurrency_version"] = invalid
+            with self.subTest(version=invalid), self.assertRaises(food.FoodEvidenceError):
+                self.rendered("lightmanscurrency")
 
     def test_client_cannot_skip_saved_world_physical_sites_meals_or_fixture(self):
         original = copy.deepcopy(self.client["observations"])

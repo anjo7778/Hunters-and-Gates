@@ -13,7 +13,7 @@ import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.combat.HunterCombatRelationManager;
 import com.nexshey.huntersociety.equipment.HunterEquipmentManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +53,7 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fundedBidsConserveNativeGoldAndExactItemAcrossSave(GameTestHelper helper)throws Exception {
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)) {
-            seller.state().golds=10_000;
+            f.money.fund(seller,10_000);
             ItemStack original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
             var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,2);
             helper.assertTrue(opened.ok()&&seller.player.getMainHandItem().isEmpty(),"Auction consumes the actual original held stack into escrow");
@@ -71,11 +71,11 @@ public final class NativeSocietyCommerceGameTests {
                     "Settlement refunds the displaced bidder once and transfers the sole exact lot to the winner");
             helper.assertTrue(ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
                     "Auction transfer retains custom components and original damage, not just the item registry ID");
-            helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()&&PlayerGuildFunds.balance(seller.player)==10_030,
-                    "The seller receives the funded price in the original native player wallet");
+            helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()&&WorldCredits.balance(seller.player)==10_030,
+                    "The seller receives the funded price in the original public Credits account");
             helper.assertTrue(!CommerceService.claimProceeds(seller.player,f.data,f.state).ok()&&!CommerceService.bidHunter(f.server,f.data,f.state,first.hunterId,opened.id(),50).ok(),
                     "Neither claiming proceeds twice nor bidding on a settled auction replays payment");
-            helper.assertTrue(PlayerGuildFunds.balance(seller.player)+first.marketGold+second.marketGold==12_000&&f.state.payments().isEmpty(),
+            helper.assertTrue(WorldCredits.balance(seller.player)+first.marketGold+second.marketGold==12_000&&f.state.payments().isEmpty(),
                     "Total money is exactly conserved after both escrow deliveries");
             var tag=f.data.save(new CompoundTag(),helper.getLevel().registryAccess());
             HunterSocietySavedData restored=load(tag,helper.getLevel().registryAccess());
@@ -167,7 +167,7 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void repairUsesNativeMaterialRealLaborAndPreservesComponents(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
-            customer.state().golds=10_000;var smith=f.hunter("Paid smith",100);
+            f.money.fund(customer,10_000);var smith=f.hunter("Paid smith",100);
             helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Native identity adopts specialist career");
             ItemStack original=markedSword();customer.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
             customer.player.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.DIAMOND,1));
@@ -175,14 +175,14 @@ public final class NativeSocietyCommerceGameTests {
             helper.assertTrue(ordered.ok()&&customer.player.getMainHandItem().isEmpty()&&customer.player.getOffhandItem().isEmpty(),
                     "Repair removes the real damaged sword and its actual native diamond repair material");
             var order=f.state.order(ordered.id());long cost=order.fee;
-            helper.assertTrue(PlayerGuildFunds.balance(customer.player)==10_000-cost&&smith.marketGold==100,
+            helper.assertTrue(WorldCredits.balance(customer.player)==10_000-cost&&smith.marketGold==100,
                     "Labor fee is reserved, not minted or paid before work");
             CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
             helper.assertTrue(order.status==CommerceState.OrderStatus.READY&&order.inputs.isEmpty()&&smith.marketGold==100+cost,
                     "A finite completed work day consumes escrowed material and pays the real specialist once");
-            long total=smith.marketGold+PlayerGuildFunds.balance(customer.player);
+            long total=smith.marketGold+WorldCredits.balance(customer.player);
             CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
-            helper.assertTrue(smith.marketGold+PlayerGuildFunds.balance(customer.player)==total
+            helper.assertTrue(smith.marketGold+WorldCredits.balance(customer.player)==total
                             &&CommerceService.claimOrder(customer.player,f.data,f.state,ordered.id()).ok(),
                     "Repeating the same day cannot replay fee payment, and the owner collects the result");
             ItemStack repaired=customer.player.getMainHandItem();
@@ -196,7 +196,7 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void nativeCraftingCommissionConsumesIngredientsAndPaysOnlyAfterWork(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
-            customer.state().golds=10_000;var smith=f.hunter("Recipe smith",50);
+            f.money.fund(customer,10_000);var smith=f.hunter("Recipe smith",50);
             LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
             customer.player.getInventory().setItem(0,new ItemStack(Items.IRON_INGOT,2));
             customer.player.getInventory().setItem(1,new ItemStack(Items.STICK,1));
@@ -220,28 +220,28 @@ public final class NativeSocietyCommerceGameTests {
             var smith=f.hunter("Validation smith",50);LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
             ItemStack original=markedSword();original.set(DataComponents.CUSTOM_NAME,Component.literal("L".repeat(160)));
             customer.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());customer.player.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.DIAMOND));
-            customer.state().golds=0;
+            f.money.fund(customer,0);
             helper.assertTrue(!CommerceService.commissionRepair(customer.player,f.data,f.state,smith.hunterId).ok()
-                            &&PlayerGuildFunds.balance(customer.player)==0&&ItemStack.matches(customer.player.getMainHandItem(),original)
+                            &&WorldCredits.balance(customer.player)==0&&ItemStack.matches(customer.player.getMainHandItem(),original)
                             &&customer.player.getOffhandItem().getCount()==1&&f.state.orders().isEmpty(),
-                    "An unfunded commission leaves both actual input stacks and native gold untouched");
-            customer.state().golds=10_000;var quote=CommerceService.quoteRepair(customer.player,f.data,f.state,smith.hunterId);
+                    "An unfunded commission leaves both actual input stacks and Credits untouched");
+            f.money.fund(customer,10_000);var quote=CommerceService.quoteRepair(customer.player,f.data,f.state,smith.hunterId);
             var order=CommerceService.commissionRepair(customer.player,f.data,f.state,smith.hunterId);
             helper.assertTrue(order.ok()&&f.state.order(order.id()).description.length()==160
-                            &&PlayerGuildFunds.balance(customer.player)==10_000-quote.fee()
+                            &&WorldCredits.balance(customer.player)==10_000-quote.fee()
                             &&ItemStack.matches(ItemStack.parseOptional(f.server.registryAccess(),f.state.order(order.id()).inputs.getFirst()),original),
                     "A long real item name cannot throw after payment: only its bounded display label is shortened, preserving exact escrow components");
             helper.assertTrue(CommerceService.cancelOrder(customer.player,f.data,f.state,order.id()).ok()
                             &&CommerceService.claimProceeds(customer.player,f.data,f.state).ok()
                             &&CommerceService.claimOrder(customer.player,f.data,f.state,order.id()).ok()
-                            &&PlayerGuildFunds.balance(customer.player)==10_000&&ItemStack.matches(customer.player.getMainHandItem(),original),
+                            &&WorldCredits.balance(customer.player)==10_000&&ItemStack.matches(customer.player.getMainHandItem(),original),
                     "Cancelled long-name escrow refunds the exact fee and original named item once");
             var clock=HunterSocietySavedData.class.getDeclaredField("simulationCycle");clock.setAccessible(true);long before=clock.getLong(f.data);
             boolean rejected=false;
             try{clock.setLong(f.data,Long.MAX_VALUE-1);CommerceService.buyInsurance(customer.player,f.data,f.state,7);}
             catch(IllegalArgumentException expected){rejected=true;}
             finally{clock.setLong(f.data,before);}
-            helper.assertTrue(rejected&&PlayerGuildFunds.balance(customer.player)==10_000&&f.state.insuranceReserve()==0
+            helper.assertTrue(rejected&&WorldCredits.balance(customer.player)==10_000&&f.state.insuranceReserve()==0
                             &&f.state.contracts().isEmpty()&&ItemStack.matches(customer.player.getMainHandItem(),original),
                     "Invalid native deadline arithmetic is rejected before a premium debit, pool mutation or material mutation");
         }helper.succeed();
@@ -250,7 +250,7 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void enchanterConsumesActualBookAndPreservesEquipmentWearAndComponents(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
-            customer.state().golds=10_000;var enchanter=f.hunter("Working enchanter",50);enchanter.professionalReputation=40;
+            f.money.fund(customer,10_000);var enchanter=f.hunter("Working enchanter",50);enchanter.professionalReputation=40;
             LifeService.changeCareer(f.server,enchanter.hunterId,LifeState.Career.ENCHANTER);
             var sharpness=f.server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SHARPNESS);
             ItemStack book=new ItemStack(Items.ENCHANTED_BOOK);book.enchant(sharpness,2);ItemStack original=markedSword();
@@ -258,7 +258,7 @@ public final class NativeSocietyCommerceGameTests {
             var quote=CommerceService.quoteEnchant(customer.player,f.data,f.state,enchanter.hunterId);
             var placed=CommerceService.commissionEnchant(customer.player,f.data,f.state,enchanter.hunterId);
             helper.assertTrue(quote.available()&&placed.ok()&&customer.player.getMainHandItem().isEmpty()&&customer.player.getOffhandItem().isEmpty()
-                            &&PlayerGuildFunds.balance(customer.player)==10_000-quote.fee(),
+                            &&WorldCredits.balance(customer.player)==10_000-quote.fee(),
                     "Exact quoted payment, real equipment and an actual enchanted book are reserved before work begins");
             var order=f.state.order(placed.id());for(int day=1;day<=order.requiredWork;day++)CommerceService.advance(f.server,f.data,f.state,f.cycle+day,8);
             helper.assertTrue(CommerceService.claimOrder(customer.player,f.data,f.state,placed.id()).ok(),"Funded finite enchantment work completes");
@@ -269,9 +269,9 @@ public final class NativeSocietyCommerceGameTests {
                     "Only the real book's bounded native enchantment is applied; wear, custom components and native progression are preserved");
             var smite=f.server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SMITE);
             ItemStack incompatible=new ItemStack(Items.ENCHANTED_BOOK);incompatible.enchant(smite,1);customer.player.setItemSlot(EquipmentSlot.OFFHAND,incompatible);
-            long balance=PlayerGuildFunds.balance(customer.player);
+            long balance=WorldCredits.balance(customer.player);
             helper.assertTrue(!CommerceService.commissionEnchant(customer.player,f.data,f.state,enchanter.hunterId).ok()
-                            &&PlayerGuildFunds.balance(customer.player)==balance&&customer.player.getOffhandItem().is(Items.ENCHANTED_BOOK),
+                            &&WorldCredits.balance(customer.player)==balance&&customer.player.getOffhandItem().is(Items.ENCHANTED_BOOK),
                     "Native enchantment incompatibility rejects the commission before consuming either money or book");
         }helper.succeed();
     }
@@ -279,7 +279,7 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void alchemistUsesNativeBrewingRecipeWithActualReagentAndFuel(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
-            customer.state().golds=10_000;var alchemist=f.hunter("Working alchemist",50);alchemist.professionalReputation=40;
+            f.money.fund(customer,10_000);var alchemist=f.hunter("Working alchemist",50);alchemist.professionalReputation=40;
             LifeService.changeCareer(f.server,alchemist.hunterId,LifeState.Career.ALCHEMIST);
             customer.player.setItemSlot(EquipmentSlot.MAINHAND,PotionContents.createItemStack(Items.POTION,Potions.WATER));
             customer.player.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.NETHER_WART));
@@ -292,7 +292,7 @@ public final class NativeSocietyCommerceGameTests {
             var order=f.state.order(placed.id());for(int day=1;day<=order.requiredWork;day++)CommerceService.advance(f.server,f.data,f.state,f.cycle+day,8);
             helper.assertTrue(CommerceService.claimOrder(customer.player,f.data,f.state,placed.id()).ok()
                             &&customer.player.getMainHandItem().getOrDefault(DataComponents.POTION_CONTENTS,PotionContents.EMPTY).potion().orElseThrow().equals(Potions.AWKWARD)
-                            &&alchemist.marketGold==50+quote.fee()&&PlayerGuildFunds.balance(customer.player)==10_000-quote.fee(),
+                            &&alchemist.marketGold==50+quote.fee()&&WorldCredits.balance(customer.player)==10_000-quote.fee(),
                     "The real brewing registry produces exactly its awkward potion and actual labor payment transfers to the alchemist");
         }helper.succeed();
     }
@@ -300,21 +300,21 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void managerEarnsOnlyForActualCollectedProceedsAndRefundsIdleDays(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
-            customer.state().golds=10_000;helper.getLevel().addNewPlayer(customer.player);
+            f.money.fund(customer,10_000);helper.getLevel().addNewPlayer(customer.player);
             var manager=f.hunter("Account manager",40);manager.dailySalary=100;LifeService.changeCareer(f.server,manager.hunterId,LifeState.Career.RESEARCHER);
             var contract=CommerceService.hireManager(customer.player,f.data,f.state,manager.hunterId,3);
-            helper.assertTrue(contract.ok()&&PlayerGuildFunds.balance(customer.player)==9970,"Manager retainer is prepaid from the real native wallet");
+            helper.assertTrue(contract.ok()&&WorldCredits.balance(customer.player)==9970,"Manager retainer is prepaid from the real native wallet");
             CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
             helper.assertTrue(manager.marketGold==40,"An idle day with no account work cannot earn gold or professional experience");
             var buyer=f.hunter("Manager's auction buyer",1000);customer.player.setItemSlot(EquipmentSlot.MAINHAND,markedSword());
             var auction=CommerceService.openAuction(customer.player,f.data,f.state,20,1);
             helper.assertTrue(auction.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,auction.id(),20).ok(),"Real sale creates pending proceeds");
             CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
-            helper.assertTrue(PlayerGuildFunds.balance(customer.player)==9990&&manager.marketGold==50&&buyer.marketGold==980,
-                    "The manager actually deposits sale proceeds and earns one 10-gold work payment from the retainer");
+            helper.assertTrue(WorldCredits.balance(customer.player)==9990&&manager.marketGold==50&&buyer.marketGold==980,
+                    "The manager actually deposits sale proceeds and earns one 10-Credit work payment from the retainer");
             helper.assertTrue(CommerceService.cancelContract(customer.player,f.data,f.state,contract.id()).ok()
-                            &&CommerceService.claimProceeds(customer.player,f.data,f.state).ok()&&PlayerGuildFunds.balance(customer.player)==10010
-                            &&manager.marketGold+buyer.marketGold+PlayerGuildFunds.balance(customer.player)==11040,
+                            &&CommerceService.claimProceeds(customer.player,f.data,f.state).ok()&&WorldCredits.balance(customer.player)==10010
+                            &&manager.marketGold+buyer.marketGold+WorldCredits.balance(customer.player)==11040,
                     "Unused work days refund exactly; all three native wallets conserve their combined original gold");
         }helper.succeed();
     }
@@ -322,7 +322,7 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void unavailableWorkerRefundsActualMaterialsWithoutManufacturedProduct(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
-            customer.state().golds=10_000;var smith=f.hunter("Interrupted smith",50);
+            f.money.fund(customer,10_000);var smith=f.hunter("Interrupted smith",50);
             LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
             customer.player.setItemSlot(EquipmentSlot.MAINHAND,markedSword());customer.player.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.DIAMOND));
             var result=CommerceService.commissionRepair(customer.player,f.data,f.state,smith.hunterId);
@@ -331,7 +331,7 @@ public final class NativeSocietyCommerceGameTests {
             helper.assertTrue(order.status==CommerceState.OrderStatus.CANCELLED&&order.outputs.isEmpty()
                             &&CommerceService.claimProceeds(customer.player,f.data,f.state).ok()
                             &&CommerceService.claimOrder(customer.player,f.data,f.state,result.id()).ok()
-                            &&PlayerGuildFunds.balance(customer.player)==10_000&&smith.marketGold==50,
+                            &&WorldCredits.balance(customer.player)==10_000&&smith.marketGold==50,
                     "A deceased worker cannot produce goods: native fee and original material are refundable once");
             helper.assertTrue(customer.player.getMainHandItem().getDamageValue()==73
                             &&customer.player.getInventory().items.stream().filter(s->s.is(Items.DIAMOND)).mapToInt(ItemStack::getCount).sum()==1,
@@ -343,17 +343,17 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void insurancePaysOneObservedDeathFromActualPremiumsOnly(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
-            customer.state().golds=1000;
+            f.money.fund(customer,1000);
             helper.assertTrue(CommerceService.buyInsurance(customer.player,f.data,f.state,7).ok()
-                            &&PlayerGuildFunds.balance(customer.player)==650&&f.state.insuranceReserve()==350,
+                            &&WorldCredits.balance(customer.player)==650&&f.state.insuranceReserve()==350,
                     "A real native premium funds the entire insurer reserve");
             customer.player.setInvulnerable(false);customer.player.invulnerableTime=0;
             customer.player.hurt(customer.player.damageSources().genericKill(),Float.MAX_VALUE);
             helper.assertTrue(!customer.player.isAlive(),"The real player death event is observed");
             CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
             helper.assertTrue(CommerceService.claimProceeds(customer.player,f.data,f.state).ok()
-                            &&PlayerGuildFunds.balance(customer.player)==1000&&f.state.insuranceReserve()==0,
-                    "The claim can pay only 350 available gold, even though the advertised limit is higher");
+                            &&WorldCredits.balance(customer.player)==1000&&f.state.insuranceReserve()==0,
+                    "The claim can pay only 350 available Credits, even though the advertised limit is higher");
             CommerceService.recordDeath(customer.player);CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
             helper.assertTrue(!CommerceService.claimProceeds(customer.player,f.data,f.state).ok(),"A paid claim cannot be replayed from another death callback or simulation day");
         }
@@ -363,14 +363,14 @@ public final class NativeSocietyCommerceGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
     public static void paidSecurityReservesRealHunterDefendsAndRefundsUnusedRetainer(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
-            customer.state().golds=10_000;helper.getLevel().addNewPlayer(customer.player);
+            f.money.fund(customer,10_000);helper.getLevel().addNewPlayer(customer.player);
             var profile=f.hunter("Contract guard",100);profile.dailySalary=75;
             var guard=f.materialize(profile);guard.setPos(customer.player.getX()+2,customer.player.getY(),customer.player.getZ());
             var quote=CommerceService.quoteSecurity(customer.player,f.data,profile.hunterId,3);
             long providerBefore=profile.marketGold;long rate=quote.fee()/3;
             var hired=CommerceService.hireSecurity(customer.player,f.data,f.state,profile.hunterId,3);
-            helper.assertTrue(quote.available()&&hired.ok()&&quote.fee()>0&&PlayerGuildFunds.balance(customer.player)==10_000-quote.fee(),
-                    "Actual nearby security must charge its native displayed price; quote="+quote+", hire="+hired+", balance="+PlayerGuildFunds.balance(customer.player));
+            helper.assertTrue(quote.available()&&hired.ok()&&quote.fee()>0&&WorldCredits.balance(customer.player)==10_000-quote.fee(),
+                    "Actual nearby security must charge its native displayed price; quote="+quote+", hire="+hired+", balance="+WorldCredits.balance(customer.player));
             helper.assertTrue(CommerceService.securityReserved(profile.hunterId)&&!profile.isOperationallyIdle()&&!profile.isAvailable()
                             &&!profile.isAvailableForPublicContract(helper.getLevel().getGameTime()),
                     "The same native hunter cannot accept guild, public-party or independent work during paid duty");
@@ -387,7 +387,7 @@ public final class NativeSocietyCommerceGameTests {
                 CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
                 helper.assertTrue(profile.marketGold==providerBefore+rate&&CommerceService.cancelContract(customer.player,f.data,f.state,hired.id()).ok()
                                 &&CommerceService.claimProceeds(customer.player,f.data,f.state).ok()
-                                &&PlayerGuildFunds.balance(customer.player)==10_000-rate,
+                                &&WorldCredits.balance(customer.player)==10_000-rate,
                         "Repeated cycles do not pay twice, and cancellation refunds both unused days exactly once");
                 helper.assertTrue(!CommerceService.securityReserved(profile.hunterId)&&profile.isOperationallyIdle()
                                 &&!HunterCombatRelationManager.isGameplayAlly(customer.player,guard)&&!HunterCombatRelationManager.isAllianceMode(customer.player)
@@ -420,11 +420,12 @@ public final class NativeSocietyCommerceGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
     private static final class Fixture implements AutoCloseable {
+        final WorldMoneyWitness money;
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState previous;final Tag quarantine;final CommerceState state;final long cycle;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();final List<HunterEntity> entities=new ArrayList<>();
         Fixture(GameTestHelper helper) {
-            this.helper=helper;server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());
+            this.helper=helper;money=new WorldMoneyWitness(helper);server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());
             carrier=(SocietyServicesCarrier)(Object)data;previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();
             carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);state=SocietyServices.state(server).commerce();
             SocietyServices.state(server).life().settings(false,true);cycle=Math.max(0,data.getSimulationCycle());
@@ -451,7 +452,7 @@ public final class NativeSocietyCommerceGameTests {
         }
         @Override public void close() {
             for(var entity:entities)entity.discard();for(var profile:profiles)data.allHunterProfiles().remove(profile);
-            carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();
+            carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();money.close();
         }
     }
 }

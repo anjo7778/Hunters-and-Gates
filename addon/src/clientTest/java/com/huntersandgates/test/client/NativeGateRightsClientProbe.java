@@ -14,7 +14,6 @@ import com.huntersandgates.society.civic.GateRightsState.Rule;
 import com.huntersandgates.society.gate.GateAccessService;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.lang.reflect.Field;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -35,6 +34,7 @@ import net.solocraft.init.SololevelingModEntities;
 
 /** Real host commands and one native gate through the client's actual world save/reopen. */
 public final class NativeGateRightsClientProbe {
+    private static WorldMoneyClientWitness money;
     private static final Map<String, Object> evidence = new LinkedHashMap<>();
     private static UUID gateId, playerId;
     private static Rule savedRule;
@@ -50,13 +50,14 @@ public final class NativeGateRightsClientProbe {
     public static Map<String, Object> evidence() { return Map.copyOf(evidence); }
 
     public static void beforeSave(ServerPlayer player) {
+        money = new WorldMoneyClientWitness(player, evidence);
         require(CountryServer.canEdit(player) && player.server.isSingleplayer()
                         && player.server.getPlayerList().getPlayer(player.getUUID()) == player,
                 "The gate command fixture requires the connected singleplayer world owner");
         require(player.level().dimension().equals(Level.OVERWORLD) && NativeHunterAccess.isAwakened(player),
                 "Gate commands must use the already awakened actual Overworld player");
         require(SocietyServices.state(player.server) != null, "Gate permission records are unavailable");
-        playerId = player.getUUID(); wallet = PlayerGuildFunds.balance(player);
+        playerId = player.getUUID(); wallet = money.balance(player);
         Entity gate = SololevelingModEntities.PORTAL_1.get().create(player.serverLevel());
         require(gate instanceof Mob, "The pinned native portal factory must create its real persistent Mob");
         gate.setPos(player.getX() + 3, player.getY(), player.getZ() + 3);
@@ -125,7 +126,7 @@ public final class NativeGateRightsClientProbe {
                 "The actual Association command must issue a one-cycle permit to the eligible Hunter");
         evidence.put("association_self_permit", true); evidence.put("saved_rule", ruleEvidence(savedRule));
         evidence.put("saved_grant", grantEvidence(savedGrant));
-        evidence.put("wallet_after_commands", PlayerGuildFunds.balance(player));
+        evidence.put("wallet_after_commands", money.balance(player));
         evidence.put("authenticated_commands", true);
         // The command service marks its native SavedData dirty. Keep only immutable expectations;
         // never serialize/restore a substitute carrier or recreate the gate after the real reopen.
@@ -148,12 +149,13 @@ public final class NativeGateRightsClientProbe {
         boolean active = cycle >= savedGrant.issuedCycle() && cycle < savedGrant.expiresCycle();
         require(allowed(player, gate, Mode.SOLO) == active && allowed(player, gate, Mode.PARTY) == active,
                 "Restored permission must use its original expiry and the current world clock");
-        require(PlayerGuildFunds.balance(player) == wallet, "Saving and restoring gate rights changed native currency");
+        require(money.balance(player) == wallet, "Saving and restoring gate rights changed Credits");
         evidence.put("reconnected_gate_uuid", gate.getUUID().toString());
         evidence.put("reconnected_rule", ruleEvidence(restoredRule));
         evidence.put("reconnected_grant", grantEvidence(restoredGrant));
         evidence.put("reconnected_cycle", cycle); evidence.put("reconnected_permit_active", active);
-        evidence.put("wallet_after_rejoin", PlayerGuildFunds.balance(player));
+        evidence.put("wallet_after_rejoin", money.balance(player));
+        money.afterRejoin(player);
         evidence.put("gate_entity_reloaded", true); evidence.put("save_rejoin_verified", true);
         return true;
     }
@@ -213,8 +215,8 @@ public final class NativeGateRightsClientProbe {
                 "The fixture cleanup must use real commands to remove only its saved gate permissions");
         gate.discard();
         player.connection.teleport(player.getX(), player.getY(), player.getZ(), previousYaw, previousPitch);
-        require(PlayerGuildFunds.balance(player) == wallet, "Gate fixture cleanup changed native currency");
-        evidence.put("wallet_after_cleanup", PlayerGuildFunds.balance(player));
+        require(money.balance(player) == wallet, "Gate fixture cleanup changed Credits");
+        evidence.put("wallet_after_cleanup", money.balance(player));
         evidence.put("command_count", commandCount); evidence.put("fixture_cleaned", true);
     }
 
@@ -222,7 +224,7 @@ public final class NativeGateRightsClientProbe {
         require(player.server.getPlayerList().getPlayer(player.getUUID()) == player
                         && GateAccessService.nearestGate(player) == gate,
                 "Commands must retain the actual connected player and nearest gate");
-        long funds = PlayerGuildFunds.balance(player);
+        long funds = money.balance(player);
         UUID guild = guildId(player);
         var license = SocietyServices.state(player.server).civic().registration(player.getUUID());
         var inventory = player.getInventory().save(new ListTag()).copy();
@@ -236,7 +238,7 @@ public final class NativeGateRightsClientProbe {
         } catch (CommandSyntaxException error) {
             throw new IllegalStateException("The actual Brigadier command rejected /huntergates " + arguments, error);
         }
-        require(PlayerGuildFunds.balance(player) == funds && Objects.equals(guild, guildId(player))
+        require(money.balance(player) == funds && Objects.equals(guild, guildId(player))
                         && Objects.equals(license, SocietyServices.state(player.server).civic().registration(player.getUUID()))
                         && inventory.equals(player.getInventory().save(new ListTag())),
                 "A gate permission command changed currency, guild membership, registration or inventory");

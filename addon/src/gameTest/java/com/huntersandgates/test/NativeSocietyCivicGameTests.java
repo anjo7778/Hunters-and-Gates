@@ -21,7 +21,7 @@ import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.hunter.HunterLifeSimulation;
 import com.nexshey.huntersociety.ranker.RankerCareerManager;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import com.nexshey.huntersociety.reputation.HunterReputationManager;
 import java.util.ArrayList;
@@ -53,11 +53,11 @@ public final class NativeSocietyCivicGameTests {
             visitor.state().ranking = net.solocraft.util.HunterEvaluationRules.rankName(1);
             var gate = SololevelingModEntities.PORTAL.get().create(helper.getLevel());
             var capital = f.countries.country(0).cities().getFirst(); gate.setPos(capital.x(),80,capital.z());
-            visitor.state().golds = 1000;
+            f.money.fund(visitor,1000);
             f.state.configure(0,0,new CivicState.Law(0,true,true,CivicState.PublicUse.ALLOWED,true,true));
             helper.assertTrue(Boolean.TRUE.equals(GateEntryManager.beforeGateEntry(helper.getLevel(),gate,visitor.player)),
                     "The transformed native entry method handles an unlicensed new entry before its native permit path");
-            helper.assertTrue(PlayerGuildFunds.balance(visitor.player)==1000 && !visitor.player.getPersistentData().hasUUID("hs_active_gate"),
+            helper.assertTrue(WorldCredits.balance(visitor.player)==1000 && !visitor.player.getPersistentData().hasUUID("hs_active_gate"),
                     "A denied legal permit cannot spend money or start a native raid");
             f.enrollPlayer(visitor);
             CivicService.registerPlayer(visitor.player);
@@ -134,13 +134,13 @@ public final class NativeSocietyCivicGameTests {
     public static void paidIntelligenceUsesNativeMoneyAndNeverDisclosesHiddenRecords(GameTestHelper helper) {
         try (Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
             var broker=f.hunter("Actual researcher",10,false); var subject=f.hunter("Disclosed subject",100,false);
-            LifeService.changeCareer(f.server,broker.hunterId,LifeState.Career.RESEARCHER); f.enrollPlayer(customer); customer.state().golds=100;
+            LifeService.changeCareer(f.server,broker.hunterId,LifeState.Career.RESEARCHER); f.enrollPlayer(customer); f.money.fund(customer,100);
             var result=CivicService.buyIntelligence(customer.player,broker.hunterId,subject.hunterId);
-            helper.assertTrue(result.ok() && broker.marketGold==35 && PlayerGuildFunds.balance(customer.player)==75
+            helper.assertTrue(result.ok() && broker.marketGold==35 && WorldCredits.balance(customer.player)==75
                             && result.message().contains("registered E") && !result.message().contains("potential"),
                     "A real researcher earns exactly the player's 25 gold for a bounded report of disclosed native rank");
             helper.assertTrue(CivicService.buyIntelligence(customer.player,broker.hunterId,subject.hunterId).ok()
-                            && broker.marketGold==35 && PlayerGuildFunds.balance(customer.player)==75,
+                            && broker.marketGold==35 && WorldCredits.balance(customer.player)==75,
                     "Repeated delivery of today's purchased report never charges twice");
             f.state.conceal(subject.hunterId,true);
             helper.assertTrue(!CivicService.buyIntelligence(customer.player,broker.hunterId,subject.hunterId).ok()
@@ -156,10 +156,10 @@ public final class NativeSocietyCivicGameTests {
     public static void investigationBountyPaysActualOfficerWorkAndUnusedEscrowRefundsOnce(GameTestHelper helper) {
         try (Fixture f=new Fixture(helper);var sponsor=TestHunters.unawakened(helper)) {
             f.enable(); var accused=f.hunter("Accused Hunter",100,false); var officer=f.hunter("Actual investigator",10,true);
-            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION); f.enrollPlayer(sponsor); sponsor.state().golds=1000;
+            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION); f.enrollPlayer(sponsor); f.money.fund(sponsor,1000);
             UUID allegation=UUID.randomUUID();f.state.report(allegation,accused.hunterId,0,CivicState.Offense.ASSAULT,sponsor.player.getUUID(),CivicState.Source.REPORT,f.cycle);
             var funded=CivicService.fundInvestigation(sponsor.player,allegation,75);
-            helper.assertTrue(funded.ok() && PlayerGuildFunds.balance(sponsor.player)==925 && officer.marketGold==10,
+            helper.assertTrue(funded.ok() && WorldCredits.balance(sponsor.player)==925 && officer.marketGold==10,
                     "The player's funded bounty enters escrow before any investigation payment");
             f.advance(f.cycle+1);
             helper.assertTrue(officer.marketGold==85 && f.state.contracts().bounty(funded.id()).status().name().equals("PAID")
@@ -170,8 +170,8 @@ public final class NativeSocietyCivicGameTests {
             var unused=CivicService.fundInvestigation(sponsor.player,second,25);
             helper.assertTrue(unused.ok() && CivicService.refundInvestigation(sponsor.player,unused.id()).ok()
                             && !CivicService.refundInvestigation(sponsor.player,unused.id()).ok()
-                            && PlayerGuildFunds.balance(sponsor.player)+officer.marketGold==1010,
-                    "Cancellation returns only unused escrow exactly once; all actual native gold is conserved");
+                            && WorldCredits.balance(sponsor.player)+officer.marketGold==1010,
+                    "Cancellation returns only unused escrow exactly once; all actual Credits is conserved");
         }
         helper.succeed();
     }
@@ -179,7 +179,7 @@ public final class NativeSocietyCivicGameTests {
     public static void sameCycleFundedWorkCannotBeRefundedAndPaysTheActualInvestigator(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var sponsor=TestHunters.unawakened(helper)){
             f.enable();var accused=f.hunter("Older reported case",100,false);var officer=f.hunter("Same-cycle investigator",10,true);
-            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION);f.enrollPlayer(sponsor);sponsor.state().golds=1000;
+            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION);f.enrollPlayer(sponsor);f.money.fund(sponsor,1000);
             UUID allegation=UUID.randomUUID();f.state.report(allegation,accused.hunterId,0,CivicState.Offense.ASSAULT,sponsor.player.getUUID(),CivicState.Source.REPORT,f.cycle);
             long current=f.data.nextSimulationCycle();
             var funded=CivicService.fundInvestigation(sponsor.player,allegation,75);
@@ -190,7 +190,7 @@ public final class NativeSocietyCivicGameTests {
                             &&!CivicService.refundInvestigation(sponsor.player,funded.id()).ok(),
                     "Actual same-day case work makes its funded escrow nonrefundable before settlement");
             f.advance(current);
-            helper.assertTrue(officer.marketGold==85&&PlayerGuildFunds.balance(sponsor.player)==925
+            helper.assertTrue(officer.marketGold==85&&WorldCredits.balance(sponsor.player)==925
                             &&f.state.contracts().bounty(funded.id()).status().name().equals("PAID")
                             &&!CivicService.refundInvestigation(sponsor.player,funded.id()).ok(),
                     "The same committed day pays actual completed investigator work once and cannot refund the earned payment");
@@ -200,7 +200,7 @@ public final class NativeSocietyCivicGameTests {
     public static void realNearbyOfficialCanAcceptBribeAndActualWitnessesExposeIt(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var accused=TestHunters.unawakened(helper)) {
             f.enable();f.enrollPlayer(accused);
-            f.state.observe(accused.player.getUUID(),true,"Known accused",0,"E",CivicState.LicenseStatus.UNREGISTERED,f.cycle);accused.state().golds=500;
+            f.state.observe(accused.player.getUUID(),true,"Known accused",0,"E",CivicState.LicenseStatus.UNREGISTERED,f.cycle);f.money.fund(accused,500);
             var official=f.hunter("Corrupt investigator",10,true);official.morality=10;official.greed=90;
             var witness=f.hunter("First real witness",100,false);var second=f.hunter("Second real witness",100,false);
             LifeService.changeCareer(f.server,official.hunterId,LifeState.Career.ASSOCIATION);
@@ -208,9 +208,9 @@ public final class NativeSocietyCivicGameTests {
             f.body(official,2,1);f.body(witness,1,2);f.body(second,2,2);
             UUID original=UUID.randomUUID();f.state.report(original,accused.player.getUUID(),0,CivicState.Offense.ASSAULT,witness.hunterId,CivicState.Source.VERIFIED,f.cycle);
             var result=CivicService.offerBribe(accused.player,original,official.hunterId);
-            helper.assertTrue(result.ok() && PlayerGuildFunds.balance(accused.player)==300 && official.marketGold==210
+            helper.assertTrue(result.ok() && WorldCredits.balance(accused.player)==300 && official.marketGold==210
                             && f.state.investigation(original).status()==CivicState.CaseStatus.DISMISSED,
-                    "An actual close-range corrupt payment moves 200 native gold and changes the actual case");
+                    "An actual close-range corrupt payment moves 200 Credits and changes the actual case");
             helper.assertTrue(f.state.contracts().bribes().getFirst().witnesses().size()>=2
                             && f.state.investigations().stream().filter(c -> c.offense()==CivicState.Offense.BRIBERY).count()==2,
                     "Only the actual line-of-sight encounter witnesses report the paid official and payer");
@@ -343,7 +343,7 @@ public final class NativeSocietyCivicGameTests {
                         "Only actual native clear recorder supplies the newly earned civic evidence");
                 var ready=com.huntersandgates.society.life.PlayerAcademyService.view(student.player,services);
                 helper.assertTrue(ready.canExam()&&ready.card().ready(),"Real new clear counters unlock the practical examination");
-                long gold=PlayerGuildFunds.balance(student.player);
+                long gold=WorldCredits.balance(student.player);
                 var nativeRank=net.solocraft.api.HunterProgress.rank(student.player);
                 long actualClears=f.data.getPlayerProfile(student.player.getUUID()).soloGateClears;
                 var current=com.huntersandgates.society.SocietyPortal.handle(student.player,
@@ -351,7 +351,7 @@ public final class NativeSocietyCivicGameTests {
                 var exam=new com.huntersandgates.society.network.SocietyNetwork.Request(5,current.revision(),current.page(),0,"academy_exam",ready.target(),"");
                 helper.assertTrue(com.huntersandgates.society.SocietyPortal.handle(student.player,exam).status().equals("applied")
                         &&!com.huntersandgates.society.SocietyPortal.handle(student.player,exam).status().equals("applied")
-                        &&PlayerGuildFunds.balance(student.player)==gold
+                        &&WorldCredits.balance(student.player)==gold
                         &&java.util.Objects.equals(nativeRank,net.solocraft.api.HunterProgress.rank(student.player))
                         &&f.data.getPlayerProfile(student.player.getUUID()).soloGateClears==actualClears,
                         "Exactly one earned certificate and no extra native rank, clear or wallet mutation");
@@ -415,6 +415,7 @@ public final class NativeSocietyCivicGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
     private static final class Fixture implements AutoCloseable {
+        final WorldMoneyWitness money;
         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
         final SocietyServicesState prior;final Tag quarantine;final CivicState state;final CountryState countries;final long cycle;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();final List<HunterEntity> bodies=new ArrayList<>();
@@ -422,7 +423,7 @@ public final class NativeSocietyCivicGameTests {
         final com.huntersandgates.country.CountrySavedData priorCountry;
         Fixture(GameTestHelper helper){this(helper,false);}
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean isolateCountries) {
-            this.helper=helper;server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());
+            this.helper=helper;money=new WorldMoneyWitness(helper);server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());
             if(isolateCountries){
                 priorCountry=CountryServer.data(server);
                 try{
@@ -457,7 +458,7 @@ public final class NativeSocietyCivicGameTests {
         @Override public void close(){
             try{for(var body:bodies)body.discard();for(var p:profiles)data.allHunterProfiles().remove(p);
                 carrier.hg$setServices(prior);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();
-            }finally{if(countryCache!=null)countryCache.put(server,priorCountry);}
+            }finally{if(countryCache!=null)countryCache.put(server,priorCountry);money.close();}
         }
     }
 }

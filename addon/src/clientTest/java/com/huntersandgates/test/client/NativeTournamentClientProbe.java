@@ -10,7 +10,6 @@ import com.huntersandgates.tournament.TournamentService;
 import com.huntersandgates.tournament.TournamentState;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -33,6 +32,7 @@ import net.solocraft.util.TemporaryStatBonusManager;
 
 /** Disposable flat-world pad; arena construction and entry still use authenticated client buttons. */
 public final class NativeTournamentClientProbe {
+    private static WorldMoneyClientWitness money;
     private static final EquipmentSlot[] SLOTS = { EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND,
             EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD };
     private static final Map<EquipmentSlot, ItemStack> equipment = new EnumMap<>(EquipmentSlot.class);
@@ -61,8 +61,9 @@ public final class NativeTournamentClientProbe {
     public static Map<String, Object> evidence() { return Map.copyOf(evidence); }
 
     public static void prepare(ServerPlayer player) {
+        money = new WorldMoneyClientWitness(player, evidence);
         previous = player.position(); yaw = player.getYRot(); pitch = player.getXRot();
-        wallet = PlayerGuildFunds.balance(player);
+        wallet = money.balance(player);
         PowerCombat.clear(player);
         for (var slot : SLOTS) {
             equipment.put(slot, player.getItemBySlot(slot).copy());
@@ -189,7 +190,7 @@ public final class NativeTournamentClientProbe {
     public static void entered(ServerPlayer player) {
         require(eventRow(player).actions().stream().anyMatch(a -> a.verb().equals("tournament_withdraw")),
                 "The authenticated entry packet did not enroll this player");
-        require(PlayerGuildFunds.balance(player) == wallet, "Training entry created or consumed prize money");
+        require(money.balance(player) == wallet, "Training entry created or consumed prize money");
         recordRanks(player, "entered_ranks");
         evidence.put("enter_packet", true);
     }
@@ -210,8 +211,8 @@ public final class NativeTournamentClientProbe {
     public static void withdrawn(ServerPlayer player) {
         require(eventRow(player).actions().stream().noneMatch(a -> a.verb().equals("tournament_withdraw")),
                 "The authenticated withdrawal packet retained this player's enrollment");
-        require(PlayerGuildFunds.balance(player) == wallet, "Training entry and withdrawal changed the native wallet");
-        evidence.put("withdraw_packet", true); evidence.put("wallet_after", PlayerGuildFunds.balance(player));
+        require(money.balance(player) == wallet, "Training entry and withdrawal changed the public Credits account");
+        evidence.put("withdraw_packet", true); evidence.put("wallet_after", money.balance(player));
         for (var slot : SLOTS) player.setItemSlot(slot, equipment.get(slot).copy());
         equipment.clear();
         player.connection.teleport(previous.x, previous.y, previous.z, yaw, pitch);
@@ -297,6 +298,7 @@ public final class NativeTournamentClientProbe {
 
     /** The later reconnect cast owns its own funding, after the no-refill proof is complete. */
     public static void reconnectCombatReady(ServerPlayer player) {
+        money.afterRejoin(player);
         require(Boolean.TRUE.equals(evidence.get("client_cap_packet"))
                         && Boolean.TRUE.equals(evidence.get("client_clear_packet"))
                         && !TournamentSuppression.limited(player) && equipment.isEmpty()

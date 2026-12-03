@@ -68,7 +68,9 @@ jobs:
       - name: Validate pack definition
         run: python -m unittest discover -s tests -v
       - name: Prepare verified native dependencies
-        run: python tools/fetch_addon_dependencies.py --full-pack
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_currency_test.py
       - name: Verify asset permissions, source hashes and required notices
         run: python tools/verify_asset_library.py
       - name: Build addon and run unit tests

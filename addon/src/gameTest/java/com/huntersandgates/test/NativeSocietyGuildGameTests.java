@@ -25,7 +25,7 @@ import com.nexshey.huntersociety.data.SocietyPlayerProfile;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.market.HunterRecruitmentContractManager;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.ranker.RankerCareerManager;
 import java.util.ArrayList;
 import java.util.List;
@@ -200,22 +200,22 @@ public final class NativeSocietyGuildGameTests {
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void nativeGuildBusinessSponsorshipPaysOnlyObservedClearAndRefundsUnusedReserve(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var player=TestHunters.awakened(helper)){
-            player.state().golds=1000;var applicant=f.data.getOrCreatePlayerProfile(player.player.getUUID());f.players.add(applicant);
+            f.money.fund(player,1000);var applicant=f.data.getOrCreatePlayerProfile(player.player.getUUID());f.players.add(applicant);
             RankerCareerManager.recordGateClear(player.player,UUID.randomUUID(),1,false,true);applicant.publicReputation=30;
             GuildData business=f.guild(null,"Commercial master");f.data.getProfile(business.id).strategy=GuildStrategy.ECONOMIC;
             f.member(business,"Commercial master",GuildMemberGrade.MEMBER,5);f.reconcile(business,0);
             long starting=GuildTreasuryManager.balance(business,f.data);
             var sponsored=CommerceService.requestGuildSponsorship(player.player,f.data,f.commerce,business.id);
             helper.assertTrue(sponsored.ok()&&GuildTreasuryManager.balance(business,f.data)==starting-5000
-                            &&PlayerGuildFunds.balance(player.player)==1000,
-                    "A native economic guild's real business treasury funds a finite 5000-gold campaign, held in escrow until an earned outcome");
+                            &&WorldCredits.balance(player.player)==1000,
+                    "A native economic guild's real business treasury funds a finite 5000-Credit campaign, held in escrow until an earned outcome");
             helper.assertTrue(!CommerceService.requestGuildSponsorship(player.player,f.data,f.commerce,business.id).ok(),
                     "A business cannot be charged for a duplicate campaign within its persisted cooldown");
             RankerCareerManager.recordGateClear(player.player,UUID.randomUUID(),1,false,true);
             CommerceService.advance(f.server,f.data,f.commerce,f.cycle+1,8);
             helper.assertTrue(CommerceService.claimProceeds(player.player,f.data,f.commerce).ok()
-                            &&PlayerGuildFunds.balance(player.player)==6000&&GuildTreasuryManager.balance(business,f.data)==starting-5000,
-                    "The actual native gate-clear owner advances the contract checkpoint; the organization-funded reward transfers once without minted gold");
+                            &&WorldCredits.balance(player.player)==6000&&GuildTreasuryManager.balance(business,f.data)==starting-5000,
+                    "The actual native gate-clear owner advances the contract checkpoint; the organization-funded reward transfers once without minted Credits");
             GuildData unused=f.guild(null,"Unused campaign master");f.data.getProfile(unused.id).strategy=GuildStrategy.ECONOMIC;
             f.member(unused,"Unused campaign master",GuildMemberGrade.MEMBER,5);f.reconcile(unused,0);
             long unusedBefore=GuildTreasuryManager.balance(unused,f.data);
@@ -254,11 +254,13 @@ public final class NativeSocietyGuildGameTests {
         return(HunterSocietySavedData)method.invoke(null,tag,registries);
     }
     private static final class Fixture implements AutoCloseable{
+        final WorldMoneyWitness money;
         final MinecraftServer server;final HunterSocietySavedData data;final GuildSavedData guilds;final SocietyServicesCarrier carrier;
         final SocietyServicesState previous;final Tag quarantine;final CommerceState commerce;final long cycle;
         final Map<MinecraftServer,CountrySavedData> cache;final CountrySavedData priorCountries;final CountryState countries;
         final List<GuildData> createdGuilds=new ArrayList<>();final List<SocietyHunterProfile> hunters=new ArrayList<>();final List<SocietyPlayerProfile> players=new ArrayList<>();
         @SuppressWarnings("unchecked")Fixture(GameTestHelper helper){
+            money=new WorldMoneyWitness(helper);
             server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());guilds=GuildSavedData.get(server.overworld());
             carrier=(SocietyServicesCarrier)(Object)data;previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();
             carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);commerce=SocietyServices.state(server).commerce();
@@ -268,6 +270,7 @@ public final class NativeSocietyGuildGameTests {
             priorCountries=CountryServer.data(server);countries=new CountryState(56,new CountryConfig(2,4096,1));cache.put(server,new CountrySavedData(countries));
         }
         GuildData guild(TestHunters player,String ownerName){
+            if(player!=null)money.preserve(player);
             GuildData guild=guilds.createGuild("Disposable guild "+UUID.randomUUID().toString().substring(0,6),player==null?UUID.randomUUID():player.player.getUUID(),ownerName);
             guild.level=10;createdGuilds.add(guild);var profile=new SocietyGuildProfile(guild.id,"hg_test_"+guild.id,GuildStrategy.BALANCED,1_000_000,90);
             profile.targetRosterSize=50;data.putProfile(profile);countries.registerGuild(guild.id,0);
@@ -294,7 +297,7 @@ public final class NativeSocietyGuildGameTests {
         @Override public void close(){
             for(var guild:createdGuilds){((GuildOffersAccessor)(Object)data).huntersgates$recruitmentOffers().values().removeIf(offer->guild.id.equals(offer.guildId));data.removeGuildEconomyAccount(guild.id);data.removeProfile(guild.id);guilds.deleteGuild(guild.id);}
             for(var p:hunters)data.allHunterProfiles().remove(p);for(var p:players)data.allPlayerProfiles().remove(p);
-            cache.put(server,priorCountries);carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();guilds.markDirty();
+            cache.put(server,priorCountries);carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();guilds.markDirty();money.close();
         }
     }
 }

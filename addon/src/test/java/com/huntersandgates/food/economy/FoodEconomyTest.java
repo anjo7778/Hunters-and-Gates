@@ -51,6 +51,31 @@ class FoodEconomyTest {
         assertEquals(8,e.business("shop").stock().get(mc("bread")));assertEquals(2,e.citizen(id(2)).pantry().get(mc("bread")));
         assertEquals(money,e.totalMoney());assertEquals(bread,e.totalCommodity(mc("bread")));
     }
+    @Test void unavailableExternalCreditsLeavePurchaseStockCashAndSequenceUnchanged(){
+        FoodEconomy e=shop();var before=e.toJson();String tx=e.nextTransactionId(id(2));
+        AtomicInteger attempts=new AtomicInteger();
+        var rejected=e.purchase(tx,id(2),"shop",mc("bread"),1,false,UNLOADED,amount->{
+            assertEquals(6,amount);attempts.incrementAndGet();return false;
+        });
+        assertFalse(rejected.success());assertEquals(1,attempts.get());assertEquals(before,e.toJson());
+        assertTrue(e.purchase(tx,id(2),"shop",mc("bread"),1,false,UNLOADED,amount->true).success());
+    }
+    @Test void stockAndPhysicalChecksRunBeforeTouchingExternalCredits(){
+        FoodEconomy e=shop();AtomicInteger debits=new AtomicInteger();
+        var debit=(java.util.function.LongPredicate)amount->{debits.incrementAndGet();return true;};
+        assertFalse(e.purchase(e.nextTransactionId(id(2)),id(2),"shop",mc("bread"),1,false,
+                gate(false,true,false,true),debit).success());
+        assertFalse(e.purchase(e.nextTransactionId(id(2)),id(2),"shop",mc("bread"),11,false,UNLOADED,debit).success());
+        assertEquals(0,debits.get());
+    }
+    @Test void unavailableExternalCreditsPreserveSaleIngredientsAndBuyerCash(){
+        FoodEconomy e=shop();assertTrue(e.importPantry(id(2),mc("bread"),1));
+        var before=e.toJson();String tx=e.nextTransactionId(id(2));AtomicInteger credits=new AtomicInteger();
+        assertFalse(e.sell(tx,id(2),"shop",mc("bread"),1,amount->{credits.incrementAndGet();return false;}).success());
+        assertEquals(1,credits.get());assertEquals(before,e.toJson());
+        assertTrue(e.sell(tx,id(2),"shop",mc("bread"),1,amount->true).success());
+        assertFalse(e.sell(tx,id(2),"shop",mc("bread"),1,amount->{fail("Replay cannot pay twice");return true;}).success());
+    }
     @Test void transactionReplayAndSkippedSequenceCannotDuplicatePurchaseAcrossReload(){
         FoodEconomy e=shop();String tx=e.nextTransactionId(id(2));assertTrue(e.purchase(tx,id(2),"shop",mc("bread"),1,false).success());
         e=FoodEconomy.fromJson(e.toJson());JsonObject settled=e.toJson();

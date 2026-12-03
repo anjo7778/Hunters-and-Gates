@@ -42,9 +42,9 @@ public final class FoodShopScreen extends Screen {
         int box=Math.min(440,width-24),left=(width-box)/2,top=48,per=visible();
         g.fill(left,top-28,left+box,top+61+per*30,0xF21A232D);
         g.fill(left,top-28,left+box,top-25,0xFFDEAD60);
-        g.drawString(font,shop.name(),left+12,top-17,0xFFF4EBDD,false);
-        g.drawString(font,"Wallet: "+shop.wallet()+" gold",left+12,top+6,0xFFA7BCCA,false);
-        g.drawString(font,"Fresh stock · one serving",left+box-168,top+6,0xFFADB6BC,false);
+        g.drawString(font,font.plainSubstrByWidth(shop.name(),box-24),left+12,top-17,0xFFF4EBDD,false);
+        g.drawString(font,"Wallet: "+shop.wallet()+" Credits",left+12,top+6,0xFFA7BCCA,false);
+        g.drawString(font,"Fresh stock · one serving",left+12,top+18,0xFFADB6BC,false);
         for(int i=0;i<per;i++){
             int row=page*per+i;if(row>=shop.rows().size())break;
             var offer=shop.rows().get(row);int y=top+30+i*30;

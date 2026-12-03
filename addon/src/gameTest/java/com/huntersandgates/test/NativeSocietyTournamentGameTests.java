@@ -26,7 +26,7 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -94,7 +94,7 @@ public final class NativeSocietyTournamentGameTests {
                 fixture.services.civic().conceal(concealed.hunterId, true);
                 String target = fixture.eventId + "/" + selected.hunterId;
                 String hiddenTarget = fixture.eventId + "/" + concealed.hunterId;
-                long gold = selected.marketGold, xp = selected.xp, wallet = PlayerGuildFunds.balance(owner);
+                long gold = selected.marketGold, xp = selected.xp, wallet = WorldCredits.balance(owner);
                 String nativeRank = selected.rank; int nativeLevel = selected.level;
                 var nativeGrade = selected.guildGrade; var nativeGuild = selected.slrGuildId;
                 UUID actualBody = body.getUUID(); float health = body.getHealth();
@@ -111,7 +111,7 @@ public final class NativeSocietyTournamentGameTests {
                 fixture.uiRead(); fixture.uiRead();
                 helper.assertTrue(before.equals(TournamentCodec.write(fixture.state)) && civicBefore.equals(fixture.services.civic().toJson())
                                 && fixture.state.event(fixture.eventId).entrants().isEmpty() && selected.isAvailable()
-                                && selected.marketGold == gold && selected.xp == xp && PlayerGuildFunds.balance(owner) == wallet,
+                                && selected.marketGold == gold && selected.xp == xp && WorldCredits.balance(owner) == wallet,
                         "Repeated native candidate reads neither enroll nor reserve, charge, award or change public records");
                 try (var visitor = TestHunters.awakened(helper)) {
                     var publicView = SocietyPortal.handle(visitor.player, new SocietyNetwork.Request(1, 0,
@@ -169,7 +169,7 @@ public final class NativeSocietyTournamentGameTests {
                                 && event.status() == Status.ENROLLMENT && event.matches().isEmpty()
                                 && fixture.state.revision() == revision + 1 && fixture.state.standings().isEmpty(),
                         "A confirmed native portal action enrolls only the exact selected identity once, without drawing or resolving a bout");
-                helper.assertTrue(selected.marketGold == gold && selected.xp == xp && PlayerGuildFunds.balance(owner) == wallet
+                helper.assertTrue(selected.marketGold == gold && selected.xp == xp && WorldCredits.balance(owner) == wallet
                                 && selected.rank.equals(nativeRank) && selected.level == nativeLevel && selected.guildGrade == nativeGrade
                                 && java.util.Objects.equals(selected.slrGuildId, nativeGuild)
                                 && selected.presenceEntityId.equals(actualBody) && body.getUUID().equals(actualBody) && body.getHealth() == health,
@@ -512,36 +512,37 @@ public final class NativeSocietyTournamentGameTests {
         fixture.open(Kind.NATIONAL, false);
         fixture.afterPrepared(() -> {
             var sponsor = fixture.player.player;
-            fixture.player.state().golds = 500;
-            long balance = PlayerGuildFunds.balance(sponsor);
+            fixture.money.fund(fixture.player,500);
+            long balance = WorldCredits.balance(sponsor);
             var funded = TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "125");
-            helper.assertTrue(funded.ok() && PlayerGuildFunds.balance(sponsor) == balance - 125
+            helper.assertTrue(funded.ok() && WorldCredits.balance(sponsor) == balance - 125
                             && fixture.event().prizePool() == 125 && fixture.event().sponsor().equals(sponsor.getUUID()),
-                    "Funding transfers existing native gold into the real event ledger: " + funded.message());
+                    "Funding transfers existing Credits into the real event ledger: " + funded.message());
             var toppedUp = TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "75");
-            helper.assertTrue(toppedUp.ok() && PlayerGuildFunds.balance(sponsor) == balance - 200
+            helper.assertTrue(toppedUp.ok() && WorldCredits.balance(sponsor) == balance - 200
                             && fixture.event().prizePool() == 200,
                     "An explicitly authorized top-up conserves the same sponsor's native balance plus escrow");
             helper.assertTrue(!TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "-1").ok()
                             && !TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "501").ok()
-                            && PlayerGuildFunds.balance(sponsor) == balance - 200 && fixture.event().prizePool() == 200,
+                            && WorldCredits.balance(sponsor) == balance - 200 && fixture.event().prizePool() == 200,
                     "Invalid or unfunded additional deposits cannot alter either native funds or escrow");
             TournamentService.cancel(fixture.server, fixture.eventId);
             var refund = TournamentService.action(sponsor, "tournament_claim", fixture.eventId.toString(), "");
-            helper.assertTrue(refund.ok() && PlayerGuildFunds.balance(sponsor) == balance
+            helper.assertTrue(refund.ok() && WorldCredits.balance(sponsor) == balance
                             && fixture.event().refundClaimed() && fixture.state.standings().isEmpty(),
                     "Cancelling an unplayed event returns only its finite escrow: " + refund.message());
             helper.assertTrue(!TournamentService.action(sponsor, "tournament_claim", fixture.eventId.toString(), "").ok()
-                            && PlayerGuildFunds.balance(sponsor) == balance,
+                            && WorldCredits.balance(sponsor) == balance,
                     "Replayed refund claims cannot mint native currency");
             fixture.open(Kind.TRAINING, false);
             helper.assertTrue(!TournamentService.action(sponsor, "tournament_fund", fixture.eventId.toString(), "125").ok()
-                            && PlayerGuildFunds.balance(sponsor) == balance && fixture.event().prizePool() == 0,
+                            && WorldCredits.balance(sponsor) == balance && fixture.event().prizePool() == 0,
                     "Training refuses prize escrow and preserves the sponsor wallet");
         });
     }
 
     private static final class Fixture implements AutoCloseable {
+        final WorldMoneyWitness money;
         final GameTestHelper helper;
         final MinecraftServer server;
         final ServerLevel level;
@@ -566,7 +567,7 @@ public final class NativeSocietyTournamentGameTests {
         boolean observedAiDamage;
 
         Fixture(GameTestHelper helper, int count) {
-            this.helper = helper; this.count = count; level = helper.getLevel(); server = level.getServer();
+            this.helper = helper;money=new WorldMoneyWitness(helper); this.count = count; level = helper.getLevel(); server = level.getServer();
             preparationTick = helper.getTick();
             nativeData = HunterSocietySavedData.get(server.overworld());
             carrier = (SocietyServicesCarrier) (Object) nativeData;
@@ -830,7 +831,7 @@ public final class NativeSocietyTournamentGameTests {
             server.overworld().getDataStorage().set(TournamentSavedData.NAME, priorTournaments);
             for (long chunk : arenaTickets) if (!originalForced.contains(chunk))
                 level.setChunkForced(ChunkPos.getX(chunk), ChunkPos.getZ(chunk), false);
-            nativeData.setDirty();
+            nativeData.setDirty();money.close();
         }
     }
 }

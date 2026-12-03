@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.LongPredicate;
 
 /**
  * Server-owned, deterministic food simulation. Stocks, cargo, work inputs, orders and cash have one
@@ -26,7 +27,7 @@ public final class FoodEconomy {
     public static final int MAX_CITIZENS = 4096;
     public static final int MAX_SHIPMENTS = 512;
     public static final int MAX_ORDERS = 512;
-    public static final long MAX_BALANCE = 1_000_000_000_000L;
+    public static final long MAX_BALANCE = 1_000_000_000_000_000L;
     private static final long WORK_INTERVAL = 100;
     private static final long WAGE_INTERVAL = 1200;
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
@@ -342,6 +343,10 @@ public final class FoodEconomy {
         return purchase(txId,customer,businessId,commodity,quantity,dineIn,UNLOADED);
     }
     public Receipt purchase(String txId,UUID customer,String businessId,String commodity,int quantity,boolean dineIn,WorkGate gate){
+        return purchase(txId,customer,businessId,commodity,quantity,dineIn,gate,amount->true);
+    }
+    /** External player accounts settle only after every stock, identity and physical-work check. */
+    public Receipt purchase(String txId,UUID customer,String businessId,String commodity,int quantity,boolean dineIn,WorkGate gate,LongPredicate debit){
         Citizen c=citizens.get(customer);long sequence=sequence(txId,c);
         if(sequence<0)return failed("Invalid transaction",commodity,quantity,0,0,false);
         if(sequence<=c.nonce)return failed("Already settled",commodity,quantity,0,sequence,true);
@@ -353,6 +358,7 @@ public final class FoodEconomy {
         if(!hasPaidWorker(b,b.kind.restaurant()?WorkerRole.SERVER:WorkerRole.CLERK,gate)
                 &&!hasPaidWorker(b,WorkerRole.CHEF,gate))return failed("Waiting for staff",commodity,quantity,quote.cost,sequence,false);
         if(!gate.workAllowed(view(b)))return failed("Waiting for staff at the counter",commodity,quantity,quote.cost,sequence,false);
+        if(!Objects.requireNonNull(debit).test(quote.cost))return failed("Credits account cannot cover this purchase",commodity,quantity,quote.cost,sequence,false);
         remove(b.stock,commodity,quantity);c.balance-=quote.cost;c.nonce=sequence;purchaseCount++;
         if(dineIn){
             Order order=new Order();order.id="order:"+(++orderSequence);order.business=businessId;order.customer=customer;
@@ -364,6 +370,10 @@ public final class FoodEconomy {
 
     /** Collection teams and players sell only registered, inspected food; inputs must already be in their pantry. */
     public Receipt sell(String txId,UUID seller,String businessId,String commodity,int quantity){
+        return sell(txId,seller,businessId,commodity,quantity,amount->true);
+    }
+    /** A rejected external payment preserves the seller's ingredients and the business's cash. */
+    public Receipt sell(String txId,UUID seller,String businessId,String commodity,int quantity,LongPredicate credit){
         Citizen c=citizens.get(seller);long seq=sequence(txId,c);
         if(seq<0)return failed("Invalid transaction",commodity,quantity,0,0,false);
         if(seq<=c.nonce)return failed("Already settled",commodity,quantity,0,seq,true);
@@ -374,6 +384,7 @@ public final class FoodEconomy {
         if(!f.edible()&&!f.safeMonsterIngredient()&&!inputsFor(b).contains(commodity))return failed("Not an accepted food ingredient",commodity,quantity,0,seq,false);
         long price=(long)f.wholesalePrice()*quantity;
         if(!b.open||b.balance<price||c.balance>MAX_BALANCE-price||freeSpace(b)<quantity)return failed("Buyer cannot accept this sale",commodity,quantity,price,seq,false);
+        if(!Objects.requireNonNull(credit).test(price))return failed("Credits account cannot receive this payment",commodity,quantity,price,seq,false);
         remove(c.pantry,commodity,quantity);add(b.stock,commodity,quantity);b.balance-=price;c.balance+=price;c.nonce=seq;
         return new Receipt(true,false,"Ingredients sold",price,commodity,quantity,seq);
     }

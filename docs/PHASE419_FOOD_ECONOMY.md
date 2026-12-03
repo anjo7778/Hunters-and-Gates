@@ -8,8 +8,9 @@ overrides, Test Studio activation and release pins are unchanged.
 The intended player journey is to buy breakfast from an operating convenience
 store, use the existing Hunter Association and Gate systems, and return to a city
 whose farms, workers, restaurants and deliveries have continued operating. This
-branch supplies the food side of that journey. It does not replace Association,
-Gate, combat, awakening, native wallet or guild systems.
+branch supplies the food side of that journey and separates ordinary-world
+Credits from private System Gold. Existing Association, Gate, combat, awakening
+and guild systems retain their owners; their public payment boundary uses Credits.
 
 ## Scope delivered in source
 
@@ -82,7 +83,10 @@ Businesses pay their workers out of their own cash. Purchases transfer money;
 deliveries hold payment in escrow until settlement. A store can run out of money,
 ingredients, space or employees. A sold-out item stays sold out until supply
 actually arrives. Startup balances are finite commissioning grants, not recurring
-subsidies. Native players and Hunters use their existing gold accounts.
+subsidies. Players use the separate authoritative Credits account. Native Hunters
+retain their existing public operating balance (the upstream field is still named
+`marketGold`); it is denominated in Credits and never copied into a second wallet.
+Private System Gold is unavailable to food shops, wages and deliveries.
 
 While a district is loaded, employees must reach the relevant workstation, native
 crops must actually mature, paid couriers must reach their pickup and destination,
@@ -152,13 +156,15 @@ reservations. Removing a mod is not permission to fabricate replacement items.
 
 Right-click a food employee or menu/counter to open the actual shop. `/hgfood menu`
 opens the nearest counter when in range. The screen shows native item icons,
-prices, current stock and the player's existing wallet. Pages remain usable at
+prices, current stock and the player's Credits balance. Pages remain usable at
 small window sizes; opening a menu does not pause the economy.
 
 The client sends only a short-lived server-issued quote token and a row index.
 The server rechecks identity, distance, life state, price, stock, guild membership,
-inventory room and staff availability. It charges the native wallet and transfers
-one real item. Replaying or modifying an old request cannot issue free food.
+inventory room and staff availability. It charges the selected Credits account
+and transfers one real item. A rejected external debit or credit leaves stock,
+merchant cash, ingredient custody and transaction sequence unchanged. Replaying
+or modifying an old request cannot issue free food.
 The current player UI purchases takeout. NPC dining uses table reservations,
 preparation, service, eating and return-container accounting.
 
@@ -166,14 +172,14 @@ Workers follow shifts and receive wages. Civilian customers buy food when hungry
 and eat from their owned pantry or a completed dining order. Hungry workers may
 take a meal break rather than doing two incompatible jobs simultaneously. Hunters
 already provided by Hunter Society retain their identity, affiliation, life
-status, assignments, injury state and gold; the food system enrolls eligible native
+status, assignments, injury state and public funds; the food system enrolls eligible native
 Hunters instead of spawning duplicate Hunter profiles. It does not commandeer a
 Hunter already fighting, injured or assigned to another activity.
 
-Native Society absence is supported: the food ledger and autonomous district can
-operate, while native-wallet player shopping clearly reports its unavailable
-dependency. The optional-mod test profile checks that absence does not crash the
-server.
+Native Society absence is supported: the food ledger, autonomous district, player
+shopping, ingredient sales and smartphone Credits balance remain available.
+Guild membership and Society service records still require their original mod.
+The optional-mod tests exercise an actual paid food purchase without Society.
 
 ## Hunter food and monster ingredients
 
@@ -237,6 +243,7 @@ shipments and 512 dining orders. It never changes the managed pack definition.
 ```bash
 python tools/fetch_addon_dependencies.py --full-pack
 python tools/prepare_food_test.py
+python tools/prepare_currency_test.py
 cd addon
 ./gradlew --no-daemon -PfullPackRuntime=true -PfoodRuntime=true build
 ./gradlew --no-daemon -PfullPackRuntime=true -PfoodRuntime=true runGameTestServer
@@ -273,7 +280,7 @@ Native coverage is discovered from the current `Food*GameTests.java` sources.
 `tools/verify_food_results.py` requires each expected test exactly once with no
 failure or skip. It binds evidence to the source commit and food lock. Client
 verification requires the current seven screenshots, matching image hashes, all
-required journey checks, a real gold debit, a native purchased item and an actual
+required journey checks, a real Credits debit with unchanged System Gold, a native purchased item and an actual
 disconnect/rejoin of the saved district. Fixtures disclose finite test grants.
 
 Automated rendered interaction is evidence of the implemented client journey. It
@@ -282,6 +289,10 @@ The generated captures are available for that review.
 
 Implementation verification results and remaining acceptance limits are recorded
 in [`PHASE419_FOOD_VERIFICATION.md`](PHASE419_FOOD_VERIFICATION.md).
+
+The optional Lightman's Currency profile has its own native and rendered workflow.
+It checks the exact pinned bank implementation, its absence, and the actual saved
+backend across rejoin. See [`PHASE419_CURRENCY.md`](PHASE419_CURRENCY.md).
 
 ## Future integration boundary
 

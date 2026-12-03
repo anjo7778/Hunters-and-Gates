@@ -5,6 +5,18 @@ on the isolated draft branch. Consult [PR #192](https://github.com/anjo7778/Hunt
 and its commit-matched workflow results for the latest acceptance status.
 A pending check or a successful compile is not a gameplay pass.
 
+## Credits extension
+
+The current feature separates ordinary Credits from private System Gold and adds
+an optional Lightman's Currency development profile. The earlier gold-denominated
+results below are historical evidence for their named commits, not acceptance of
+the new wallet implementation. Current acceptance requires unchanged private Gold
+during public purchases, the matching saved Credits backend after rejoin, and the
+exact source-derived native suites. The separate `Isolated Credits compatibility`
+workflow also requires the published Lightman bank to be present and to own the
+actual debited account. See [`PHASE419_CURRENCY.md`](PHASE419_CURRENCY.md) and the
+commit-matched checks on PR #192 for the current result.
+
 ## Observed results
 
 The first isolated source snapshot is commit

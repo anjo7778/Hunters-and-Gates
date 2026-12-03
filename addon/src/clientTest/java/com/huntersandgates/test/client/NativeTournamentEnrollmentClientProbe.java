@@ -12,7 +12,6 @@ import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -25,6 +24,7 @@ import net.solocraft.entity.HunterEntity;
 
 /** An existing native volunteer enters the existing UI-created event only through its real client review. */
 public final class NativeTournamentEnrollmentClientProbe {
+    private static WorldMoneyClientWitness money;
     public static final String ACTION = "tournament_enroll_selected", LABEL = "Review NPC entry";
     private static final Map<String, Object> evidence = new LinkedHashMap<>();
     private static UUID eventId, hunterId, actorId, playerId;
@@ -45,6 +45,7 @@ public final class NativeTournamentEnrollmentClientProbe {
     public static Map<String, Object> evidence() { return Map.copyOf(evidence); }
 
     public static void prepare(ServerPlayer player) {
+        money = new WorldMoneyClientWitness(player, evidence);
         require(profile == null && CountryServer.canEdit(player), "NPC entry fixture requires the actual owner and one preparation");
         eventId = NativeTournamentClientProbe.eventId(); playerId = player.getUUID(); playerName = player.getGameProfile().getName();
         beforeState = TournamentService.data(player.server).state(); beforeEvent = beforeState.event(eventId);
@@ -77,7 +78,7 @@ public final class NativeTournamentEnrollmentClientProbe {
             require(nativeBefore.equals(NativeFacts.of(player, volunteer)), "An unsuitable materialization changed the existing native profile");
         }
         require(profile != null, "No willing local volunteer has a native loadout admitted by this event");
-        beforeRevision = beforeState.revision(); beforeWallet = PlayerGuildFunds.balance(player);
+        beforeRevision = beforeState.revision(); beforeWallet = money.balance(player);
         require(beforeState.event(eventId).equals(beforeEvent), "Preparing a physical volunteer must not enroll anyone");
         evidence.put("fixture", "An existing naturally willing and disclosed local native Hunter, materialized through the pinned native presence API without changing eligibility, enters the same UI-created event through its authenticated review.");
         evidence.put("event_uuid", eventId.toString()); evidence.put("hunter_uuid", hunterId.toString());
@@ -130,7 +131,7 @@ public final class NativeTournamentEnrollmentClientProbe {
     private static void unchanged(ServerPlayer player) {
         require(beforeState == TournamentService.data(player.server).state() && beforeState.revision() == beforeRevision
                         && beforeState.event(eventId).equals(beforeEvent) && !TournamentService.reserved(hunterId)
-                        && PlayerGuildFunds.balance(player) == beforeWallet && NativeFacts.of(player, profile).equals(beforeNative),
+                        && money.balance(player) == beforeWallet && NativeFacts.of(player, profile).equals(beforeNative),
                 "Review and cancellation must leave native eligibility, progression, wallets, reservations and the exact event unchanged");
     }
 
@@ -146,11 +147,11 @@ public final class NativeTournamentEnrollmentClientProbe {
         var expected = new ArrayList<>(beforeEvent.entrants()); expected.add(entrant);
         require(state == beforeState && state.revision() == beforeRevision + 1
                         && event.equals(withEntrants(beforeEvent, expected)) && TournamentService.reserved(hunterId)
-                        && PlayerGuildFunds.balance(player) == beforeWallet && NativeFacts.of(player, profile).equals(beforeNative),
+                        && money.balance(player) == beforeWallet && NativeFacts.of(player, profile).equals(beforeNative),
                 "NPC entry may add only one entrant; it must not draw bouts, award prizes, or change native power and money");
         enrolledEvent = event;
         evidence.put("enroll_packet", true); evidence.put("revision_after", state.revision());
-        evidence.put("entrants_after", event.entrants().size()); evidence.put("wallet_after", PlayerGuildFunds.balance(player));
+        evidence.put("entrants_after", event.entrants().size()); evidence.put("wallet_after", money.balance(player));
         evidence.put("native_gold_after", profile.marketGold); evidence.put("native_xp_after", profile.xp);
         evidence.put("native_level_after", profile.level); evidence.put("prize_after", event.prizePool());
         evidence.put("matches_after", event.matches().size());
@@ -209,6 +210,7 @@ public final class NativeTournamentEnrollmentClientProbe {
     }
 
     public static void afterReconnect(ServerPlayer player) {
+        money.afterRejoin(player);
         var state = TournamentService.data(player.server).state(); var event = state.event(eventId);
         var restored = HunterSocietySavedData.get(player.server.overworld()).getHunterProfile(hunterId);
         require(savedState != null && state != savedState && restored != null && restored != savedProfile

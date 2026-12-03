@@ -38,6 +38,14 @@ ordering="NONE"
 side="BOTH"
 
 [[dependencies.huntersgates]]
+modId="lightmanscurrency"
+type="optional"
+# Only the isolated compatibility fixture loads this external backend.
+versionRange="[1.21-2.3.0.6]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.huntersgates]]
 modId="epicfight"
 type="optional"
 versionRange="[21.17.3.1]"

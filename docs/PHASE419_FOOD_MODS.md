@@ -94,6 +94,7 @@ From the repository root:
 ```bash
 python tools/prepare_food_test.py
 python tools/prepare_food_test.py --offline
+python tools/prepare_currency_test.py # Compile API only; does not activate the optional backend.
 python -m unittest tests.test_food_fixture -v
 ```
 

@@ -24,6 +24,7 @@ command_history.txt
 cache/
 runtime/
 addon/.food-test-libs/
+addon/.currency-test-libs/
 !addon/src/main/java/com/huntersandgates/food/world/
 !addon/src/main/java/com/huntersandgates/food/world/**
 /addon/build

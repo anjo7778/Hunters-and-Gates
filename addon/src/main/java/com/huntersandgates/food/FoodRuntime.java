@@ -1,6 +1,7 @@
 package com.huntersandgates.food;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.food.compat.NativeFoodCatalog;
 import com.huntersandgates.food.compat.NativeCropCatalog;
 import com.huntersandgates.food.compat.NativeKitchenEquipment;
@@ -333,9 +334,9 @@ public final class FoodRuntime {
         if(!enabled(player.getServer())||!player.isAlive()||player.isSpectator())return false;
         var saved=data(player.getServer());var b=saved.economy.business(business);var s=site(saved,business);
         if(b==null||s==null||b.menu().isEmpty()||!new NativeGate(player.getServer(),saved).customerPresent(player.getUUID(),business))return false;
-        if(!ModList.get().isLoaded("hunter_society")){player.displayClientMessage(Component.literal("Native Hunter Society wallet is unavailable."),true);return false;}
-        if(FoodSociety.wallet(player)<0||FoodSociety.wallet(player)>FoodEconomy.MAX_BALANCE){
-            player.displayClientMessage(Component.literal("Your native wallet exceeds the supported food transaction range."),true);return false;
+        if(!WorldCredits.available(player)){player.displayClientMessage(Component.literal("Your Credits account is unavailable."),true);return false;}
+        if(WorldCredits.balance(player)>FoodEconomy.MAX_BALANCE){
+            player.displayClientMessage(Component.literal("Your Credits account exceeds the supported food transaction range."),true);return false;
         }
         ensurePlayer(player,saved);
         if(b.kind()==FoodEconomy.BusinessKind.GUILD_CAFETERIA&&!saved.economy.citizen(player.getUUID()).guildMember()){
@@ -348,7 +349,7 @@ public final class FoodRuntime {
             ItemStack stack=NativeFoodCatalog.canonicalStack(entry.getKey());if(stack.isEmpty())continue;
             rows.add(new FoodNetwork.Row(entry.getKey(),stack.getHoverName().getString(),entry.getValue(),b.stock().getOrDefault(entry.getKey(),0)));
         }
-        UUID token=UUID.randomUUID();var view=new FoodNetwork.Shop(b.id(),b.name(),FoodSociety.wallet(player),rows,token,notice);
+        UUID token=UUID.randomUUID();var view=new FoodNetwork.Shop(b.id(),b.name(),WorldCredits.balance(player),rows,token,notice);
         LEASES.put(player.getUUID(),new Lease(player.getUUID(),business,player.serverLevel().getGameTime()+200,view));FoodNetwork.open(player,view);return true;
     }
     public static void purchase(ServerPlayer player,UUID token,int row){
@@ -357,26 +358,27 @@ public final class FoodRuntime {
                 ||row<0||row>=lease.menu().rows().size())return;
         var saved=data(player.getServer());var offer=lease.menu().rows().get(row);var gate=new NativeGate(player.getServer(),saved);
         if(!player.isAlive()||player.isSpectator()||!gate.customerPresent(player.getUUID(),lease.business()))return;
-        if(FoodSociety.wallet(player)<0||FoodSociety.wallet(player)>FoodEconomy.MAX_BALANCE)return;
+        if(!WorldCredits.available(player)||WorldCredits.balance(player)>FoodEconomy.MAX_BALANCE)return;
         if(player.getInventory().getFreeSlot()<0){open(player,lease.business(),"Make room in your inventory before purchasing.");return;}
+        ItemStack stack=NativeFoodCatalog.canonicalStack(offer.item());
+        if(stack.isEmpty())return;
         ensurePlayer(player,saved);
         var q=saved.economy.quote(player.getUUID(),lease.business(),offer.item(),1,false);
         if(!q.available()||q.cost()!=offer.price()){open(player,lease.business(),"Stock or price changed. Review the refreshed menu.");return;}
-        if(!FoodSociety.spend(player,q.cost())){open(player,lease.business(),"Your wallet cannot cover this purchase.");return;}
-        var receipt=saved.economy.purchase(saved.economy.nextTransactionId(player.getUUID()),player.getUUID(),lease.business(),offer.item(),1,false,gate);
+        var receipt=saved.economy.purchase(saved.economy.nextTransactionId(player.getUUID()),player.getUUID(),lease.business(),offer.item(),1,false,gate,
+                amount->WorldCredits.spend(player,amount));
         if(!receipt.success()){
-            FoodSociety.add(player,q.cost());saved.economy.setBalance(player.getUUID(),FoodSociety.wallet(player));open(player,lease.business(),receipt.message());return;
+            open(player,lease.business(),receipt.message());return;
         }
-        ItemStack stack=NativeFoodCatalog.canonicalStack(offer.item());
         if(!saved.economy.takeFromPantry(player.getUUID(),offer.item(),1))throw new IllegalStateException("Paid food lost its custody");
         player.getInventory().add(stack);player.containerMenu.broadcastChanges();saved.setDirty();
-        open(player,lease.business(),"Purchased "+offer.name()+" for "+receipt.cost()+" gold.");
+        open(player,lease.business(),"Purchased "+offer.name()+" for "+receipt.cost()+" Credits.");
     }
     private static void ensurePlayer(ServerPlayer player,FoodSavedData saved){
         saved.economy.addCitizen(player.getUUID(),player.getName().getString(),FoodEconomy.CitizenKind.PLAYER,position(player.serverLevel(),player.blockPosition()),0);
         saved.economy.setCitizenPosition(player.getUUID(),position(player.serverLevel(),player.blockPosition()));
-        saved.economy.setBalance(player.getUUID(),FoodSociety.wallet(player));
-        saved.economy.setGuildMembership(player.getUUID(),FoodSociety.guildMember(player));
+        saved.economy.setBalance(player.getUUID(),WorldCredits.balance(player));
+        saved.economy.setGuildMembership(player.getUUID(),ModList.get().isLoaded("hunter_society")&&FoodSociety.guildMember(player));
     }
     private static void deliverPantries(MinecraftServer server,FoodSavedData saved){
         for(ServerPlayer player:server.getPlayerList().getPlayers()){
@@ -426,7 +428,8 @@ public final class FoodRuntime {
         event.getDispatcher().register(root);
     }
     public static String sellHeld(ServerPlayer player){
-        if(!enabled(player.getServer())||!ModList.get().isLoaded("hunter_society")||!player.isAlive()||player.isSpectator())return "Food businesses are unavailable.";
+        if(!enabled(player.getServer())||!player.isAlive()||player.isSpectator())return "Food businesses are unavailable.";
+        if(!WorldCredits.available(player))return "Your Credits account is unavailable.";
         var saved=data(player.getServer());var nearest=nearestSite(saved,position(player.serverLevel(),player.blockPosition()));
         var gate=new NativeGate(player.getServer(),saved);
         if(nearest==null||!gate.customerPresent(player.getUUID(),nearest.id()))return "Visit a food-business counter to sell ingredients.";
@@ -434,17 +437,16 @@ public final class FoodRuntime {
         if(buyer==null||!gate.workAllowed(buyer)||buyer.workers().stream().noneMatch(w->w.onDuty()
                 &&(w.role()==FoodEconomy.WorkerRole.CLERK||w.role()==FoodEconomy.WorkerRole.CHEF||w.role()==FoodEconomy.WorkerRole.SERVER)&&gate.canWork(w)))
             return "Wait for an on-duty employee at this counter.";
-        long wallet=FoodSociety.wallet(player);
-        if(wallet<0||wallet>FoodEconomy.MAX_BALANCE)return "Your native wallet exceeds the supported food transaction range.";
+        long wallet=WorldCredits.balance(player);
+        if(wallet<0||wallet>FoodEconomy.MAX_BALANCE)return "Your Credits account exceeds the supported food transaction range.";
         ItemStack held=player.getMainHandItem();if(held.isEmpty()||!NativeFoodCatalog.acceptsCommodity(held))return "Hold a plain food ingredient, water bottle or inspected monster cut.";
         String item=BuiltInRegistries.ITEM.getKey(held.getItem()).toString();if(saved.economy.food(item)==null)return "This business cannot accept that ingredient.";
-        if(player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null)==null
-                ||player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).isEmpty())return "Your native wallet is unavailable.";
         ensurePlayer(player,saved);if(!saved.economy.importPantry(player.getUUID(),item,1))return "Your food collection inventory is full.";
-        var receipt=saved.economy.sell(saved.economy.nextTransactionId(player.getUUID()),player.getUUID(),nearest.id(),item,1);
+        var receipt=saved.economy.sell(saved.economy.nextTransactionId(player.getUUID()),player.getUUID(),nearest.id(),item,1,
+                amount->WorldCredits.add(player,amount));
         if(!receipt.success()){saved.economy.takeFromPantry(player.getUUID(),item,1);return receipt.message();}
-        held.shrink(1);if(!FoodSociety.add(player,receipt.cost()))throw new IllegalStateException("Native wallet rejected a prevalidated food payment");
-        saved.setDirty();return "Sold one ingredient for "+receipt.cost()+" gold.";
+        held.shrink(1);
+        saved.setDirty();return "Sold one ingredient for "+receipt.cost()+" Credits.";
     }
     static FoodDistrictPlan.Site site(FoodSavedData saved,String id){for(var d:saved.districts)if(d.commissioned)for(var s:d.plan().sites())if(s.id().equals(id))return s;return null;}
     private static FoodWorldActors.Status moveActor(FoodSavedData saved,ServerLevel level,UUID actor,String business,BlockPos target,double radius){

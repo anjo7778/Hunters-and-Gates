@@ -11,7 +11,7 @@ import com.huntersandgates.society.life.LifeState;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.List;
 import java.util.Locale;
@@ -140,9 +140,9 @@ final class TournamentSocietyBridge {
         return conceal ? "Public identity and achievements concealed. Official eligibility still uses your real rank."
                 : "Public identity and achievements disclosed. Combat power is unchanged.";
     }
-    static boolean spend(ServerPlayer player, long amount) { return PlayerGuildFunds.spend(player, amount); }
-    static boolean credit(ServerPlayer player, long amount) { return PlayerGuildFunds.add(player, amount); }
-    static long balance(ServerPlayer player) { return PlayerGuildFunds.balance(player); }
+    static boolean spend(ServerPlayer player, long amount) { return WorldCredits.spend(player, amount); }
+    static boolean credit(ServerPlayer player, long amount) { return WorldCredits.add(player, amount); }
+    static long balance(ServerPlayer player) { return WorldCredits.balance(player); }
     static boolean creditNpc(MinecraftServer server, UUID id, long amount) {
         var data = HunterSocietySavedData.get(server.overworld()); var profile = data.getHunterProfile(id);
         if (profile == null || amount <= 0 || profile.marketGold < 0 || profile.marketGold > 1_000_000_000_000_000L - amount) return false;

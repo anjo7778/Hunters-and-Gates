@@ -11,7 +11,7 @@ import com.huntersandgates.food.compat.NativeFoodCatalog;
 import com.huntersandgates.food.economy.FoodEconomy;
 import com.huntersandgates.food.world.FoodDistrictBuilder;
 import com.huntersandgates.food.world.FoodDistrictPlan;
-import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.currency.WorldCredits;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -75,7 +75,9 @@ public final class FoodClientSmoke {
     private String folder=WORLD,capture;
     private int captureAfter;
     private volatile FoodDistrictPlan plan;
-    private volatile long walletBefore,walletAfter;
+    private volatile long worldCreditsBefore,worldCreditsAfter;
+    private volatile double systemGoldBefore;
+    private WorldMoneyClientWitness money;
     private volatile int breadBefore,breadAfter;
     private int selectedPrice;
     private String selectedItem;
@@ -120,7 +122,7 @@ public final class FoodClientSmoke {
         waitFor("food world joins",this::joined);
         action("retain native owner identity",()->{creating=false;playerId=mc.player.getUUID();});
         serverAction("verify exact-world food selection and prepare clear test district",p->{
-            attestRuntime();
+            attestRuntime(p);
             var data=FoodRuntime.data(p.server);require(data.healthy()&&data.settings().enabled()&&data.settings().hunger()==FoodSettings.Hunger.RELAXED,
                     "The actual created world must consume its enabled/relaxed draft");
             p.setGameMode(GameType.CREATIVE);p.getAbilities().flying=true;p.onUpdateAbilities();
@@ -170,12 +172,14 @@ public final class FoodClientSmoke {
         serverAction("open real funded convenience-store quote",p->{
             var site=site(FoodEconomy.BusinessKind.CONVENIENCE_STORE);
             p.teleportTo(p.serverLevel(),site.counter().getX()+.5,site.counter().getY(),site.counter().getZ()+.5,0,5);
-            PlayerGuildFunds.add(p,1000);walletBefore=PlayerGuildFunds.balance(p);breadBefore=count(p,Items.BREAD);
+            money=new WorldMoneyClientWitness(p,evidence);systemGoldBefore=money.systemGold(p);
+            require(WorldCredits.add(p,1000),"The explicit fixture grant must fund public Credits");
+            worldCreditsBefore=money.balance(p);evidence.put("world_credits_before",worldCreditsBefore);breadBefore=count(p,Items.BREAD);
             require(FoodRuntime.open(p,site.id(),""),"Connected nearby player must receive an authenticated native stock menu");
         });
         waitFor("server menu reaches actual client screen",()->mc.screen instanceof FoodShopScreen);
-        action("check live menu wallet stock and non-pausing behavior",()->{
-            var shop=shop();require(shop.wallet()==walletBefore&&!shop.rows().isEmpty(),"Menu must show the actual native wallet and finite rows");
+        action("check live menu Credits stock and non-pausing behavior",()->{
+            var shop=shop();require(shop.wallet()==worldCreditsBefore&&!shop.rows().isEmpty(),"Menu must show the actual Credits account and finite rows");
             require(!mc.screen.isPauseScreen(),"Food purchases must not pause the independent economy");
             require(shop.rows().stream().allMatch(r->BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(r.item()))),"Menus may only reference installed registered items");
         });
@@ -188,19 +192,22 @@ public final class FoodClientSmoke {
             var row=menu.rows().get(index);selectedPrice=row.price();selectedItem=row.item();
             click("Buy · "+selectedPrice);
         });
-        serverAwait("paid menu purchase settles against native wallet and returns one real stack",p->{
-            walletAfter=PlayerGuildFunds.balance(p);
-            if(walletAfter==walletBefore)return false;
-            require(walletAfter==walletBefore-selectedPrice,"A native buy must charge exactly its server-quoted price once");
+        serverAwait("paid menu purchase settles in Credits and preserves private System Gold",p->{
+            worldCreditsAfter=money.balance(p);
+            if(worldCreditsAfter==worldCreditsBefore)return false;
+            require(worldCreditsAfter==worldCreditsBefore-selectedPrice,"A native buy must charge exactly its server-quoted price once");
             var item=BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(selectedItem));
             require(count(p,item)>=1,"A real registered item stack must reach the actual player inventory");
             breadAfter=count(p,Items.BREAD);
-            evidence.put("purchase",Map.of("item",selectedItem,"price",selectedPrice,"wallet_before",walletBefore,"wallet_after",walletAfter,"native_item_count",count(p,item)));
+            evidence.put("purchase",Map.of("item",selectedItem,"price",selectedPrice,"currency","Credits",
+                    "world_credits_before",worldCreditsBefore,"world_credits_after",worldCreditsAfter,
+                    "system_gold_before",systemGoldBefore,"system_gold_after",money.systemGold(p),"native_item_count",count(p,item)));
             return true;
         });
         waitTicks("updated receipt and stock render after the native recipe toast",110);capture("06-paid-menu-receipt");
         action("close actual food shop",()->click("Done"));
         serverAction("record physical store and funds before actual save",p->{
+            require(money.balance(p)==worldCreditsAfter,"The saved public account retains the exact paid Credits balance");
             var data=FoodRuntime.data(p.server);savedFoodMoney=data.economy().totalMoney();data.setDirty();
             evidence.put("meal_items",FoodItems.MEALS.keySet().stream().toList());
         });
@@ -208,10 +215,14 @@ public final class FoodClientSmoke {
         waitFor("food world fully disconnects",()->mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null);
         action("reopen original saved food world",()->mc.createWorldOpenFlows().openWorld(folder,()->fail(new IllegalStateException("Food world reopen cancelled"))));
         waitFor("original saved food world rejoins",this::joined);
-        serverAction("verify same district native wallet and real purchased item after rejoin",p->{
+        serverAction("verify district Credits private System Gold and purchased item after rejoin",p->{
             var data=FoodRuntime.data(p.server);require(data.healthy()&&data.settings().enabled()&&data.settings().hunger()==FoodSettings.Hunger.RELAXED,"Saved hunger selection must survive rejoin");
             require(data.districts().size()==1&&data.districts().getFirst().commissioned&&data.districts().getFirst().fingerprint.equals(plan.fingerprint()),"The same exact district must remain commissioned without a second founding grant");
-            require(PlayerGuildFunds.balance(p)==walletAfter,"The native purchase balance must survive actual disconnect/rejoin");
+            require(money.balance(p)==worldCreditsAfter,"The Credits purchase balance must survive actual disconnect/rejoin");
+            money.afterRejoin(p);
+            String backend=WorldCredits.data(p.server).ledger().backend().id();
+            require(backend.equals(evidence.get("currency_backend")),"The selected Credits backend must survive the actual world save/rejoin");
+            evidence.put("currency_backend_after_rejoin",backend);
             require(count(p,BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(selectedItem)))>=1,"The delivered item must survive actual player save");
             require(FoodDistrictBuilder.ready(p.serverLevel(),site(FoodEconomy.BusinessKind.CONVENIENCE_STORE)),"The same physical shop must survive rejoin");
             evidence.put("actual_save_rejoin",true);evidence.put("food_money_at_save",savedFoodMoney);evidence.put("food_money_after_rejoin",data.economy().totalMoney());
@@ -225,7 +236,15 @@ public final class FoodClientSmoke {
         waitTicks("rejoined store renders",20);capture("07-same-store-after-save-rejoin");
     }
     private FoodDistrictPlan.Site site(FoodEconomy.BusinessKind kind){return plan.site(FoodEconomy.businessId(DISTRICT,kind));}
-    private void attestRuntime(){
+    private void attestRuntime(ServerPlayer player){
+        String backend=WorldCredits.data(player.server).ledger().backend().id();
+        String expected=Boolean.getBoolean("huntersgates.currencyRuntime")?"lightmanscurrency":"builtin";
+        require(backend.equals(expected),"The actual new world must select the requested Credits backend: "+expected);
+        String currencyVersion=ModList.get().getModContainerById("lightmanscurrency")
+                .map(mod->mod.getModInfo().getVersion().toString()).orElse("");
+        require(!expected.equals("lightmanscurrency")||currencyVersion.equals(com.huntersandgates.currency.compat.LightmanCredits.VERSION),
+                "The currency client must load the exact supported Lightman's Currency release");
+        evidence.put("currency_backend",backend);evidence.put("lightmanscurrency_version",currencyVersion);
         require(Boolean.getBoolean("huntersgates.foodRuntime"),"The food client must attest the actual nine-artifact optional fixture");
         var report=NativeFoodCatalog.installed();var mods=new LinkedHashMap<String,Object>();
         require(report.mods().size()==9&&report.mods().values().stream().allMatch(r->r.status()==FoodCompatibility.Status.READY),
@@ -333,8 +352,8 @@ public final class FoodClientSmoke {
         try{
             Files.createDirectories(output);var report=new LinkedHashMap<String,Object>();report.put("schema",1);report.put("status",status);
             report.put("recorded_at",Instant.now().toString());report.put("source_commit",System.getProperty("huntersgates.sourceCommit",System.getenv().getOrDefault("GITHUB_SHA","local")));
-            report.put("scope","Disposable native client: world-creation controls, all physical premises, original meal icons, authenticated stock menu, real wallet purchase, actual save/rejoin");
-            report.put("fixture_grants","One explicit district commissioning grant; 1000 native test gold and six registered Hunter meal icons are test-only setup, not evidence of production");
+            report.put("scope","Disposable native client: world-creation controls, all physical premises, original meal icons, authenticated stock menu, real Credits purchase with independent private System Gold, actual save/rejoin");
+            report.put("fixture_grants","One explicit district commissioning grant; 1000 public test Credits, a nonzero private System Gold witness and six registered Hunter meal icons are test-only setup, not evidence of production");
             report.put("human_visual_acceptance","not claimed");report.put("physical_keyboard_input","not claimed");report.put("frame_count",frames);
             report.put("checks",List.copyOf(checks));report.put("captures",new LinkedHashMap<>(captures));report.put("observations",new LinkedHashMap<>(evidence));
             if(current!=null)report.put("current_step",current.name());if(error!=null)report.put("error",error);

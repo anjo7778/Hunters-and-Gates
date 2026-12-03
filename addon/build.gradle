@@ -554,9 +554,21 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
     description = 'Links the selected GameTest holders against only their actual optional runtime.'
     dependsOn tasks.named('gameTestClasses')
     inputs.property 'runtimeProfile', gameTestProfile
+    inputs.files sourceSets.main.java
     inputs.files sourceSets.gameTest.java
     inputs.files sourceSets.gameTest.runtimeClasspath
     doLast {
+        // NeoForge launches the addon and the native test mod as separate
+        // named modules. A flat URLClassLoader cannot detect split packages.
+        def packagesOf = { sources ->
+            sources.files.collect { source ->
+                def declaration = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
+                declaration.find() ? declaration.group(1) : null
+            }.findAll { it != null } as Set
+        }
+        def sharedPackages = packagesOf(sourceSets.main.java).intersect(packagesOf(sourceSets.gameTest.java))
+        if (!sharedPackages.isEmpty())
+            throw new GradleException("Production/native GameTest module package collision: ${sharedPackages.sort()}")
         def holders = sourceSets.gameTest.java.files.findAll { it.text.contains('@GameTestHolder(') }.collect { source ->
             def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
             if (!match.find()) throw new GradleException("GameTest holder has no package: ${source}")

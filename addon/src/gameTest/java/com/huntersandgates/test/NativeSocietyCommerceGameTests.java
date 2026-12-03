@@ -517,17 +517,17 @@ public final class NativeSocietyCommerceGameTests {
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void materialEscrowRecoveryReceiptsSurviveNativeNbtPruning(GameTestHelper helper){
-        com.huntersandgates.society.commerce.MaterialEscrowChecks.claimedMaterialRetainsSourceAfterWarehousePruneAndSave(helper);
+        MaterialEscrowChecks.claimedMaterialRetainsSourceAfterWarehousePruneAndSave(helper);
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void materialEscrowRecoveryCapacityNeverEvictsOriginalSources(GameTestHelper helper){
-        com.huntersandgates.society.commerce.MaterialEscrowChecks.recoveryHistoryNeverEvictsReceiptsAtCapacity(helper);
+        MaterialEscrowChecks.recoveryHistoryNeverEvictsReceiptsAtCapacity(helper);
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void materialEscrowNativeNbtRequiresExactSourceBoundOwnership(GameTestHelper helper){
-        com.huntersandgates.society.commerce.MaterialEscrowChecks.onlySourceBoundMaterialLotsMayHaveGuildOwnership(helper);
+        MaterialEscrowChecks.onlySourceBoundMaterialLotsMayHaveGuildOwnership(helper);
         helper.succeed();
     }
 

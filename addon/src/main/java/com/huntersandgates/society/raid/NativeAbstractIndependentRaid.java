@@ -39,6 +39,7 @@ public final class NativeAbstractIndependentRaid {
         var scope=SCOPE.get();
         if(scope==null||gate==null||gate.level()!=scope.level||gate.isRemoved())return;
         if(observed){observed(gate,true);return;}
+        if(NativeRaidContent.hasGeneratedBinding(gate)){scope.evidence.invalidate(gate);return;}
         if(IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
                 ||com.nexshey.huntersociety.gate.GateWorldRuntime.isLiveNpcRaid(gate))return;
         scope.evidence.offer(gate);
@@ -89,8 +90,9 @@ public final class NativeAbstractIndependentRaid {
             UUID gateId,int rank,long now,boolean observed){
         // The third native finishRaid argument is the GATE UUID, not the group UUID.
         // capture() already proves the exact group and each native participant's activity.
-        if(!validLevel(level,gate)||observed||!gate.getUUID().equals(gateId)
-                ||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
+        if(!validLevel(level,gate)||observed||!gate.getUUID().equals(gateId))return null;
+        if(NativeRaidContent.hasGeneratedBinding(gate)){revoke(gate);return null;}
+        if(!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
         var current=capture(level,gate,data);
         if(current==null||rank!=current.rank()||now<current.due()
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
@@ -140,6 +142,7 @@ public final class NativeAbstractIndependentRaid {
                 ||!NativeTacticalReadiness.enabled(level.getServer(),data)
                 ||!IndependentHunterWorldRuntime.isLiveIndependentRaid(gate)
                 ||GateEntryManager.occupiedGuildId(gate)!=null)return null;
+        if(NativeRaidContent.hasGeneratedBinding(gate))return null;
         var tags=gate.getPersistentData();
         if(!tags.hasUUID(GROUP)||!tags.contains(DUE,Tag.TAG_LONG)||!tags.contains(RANK,Tag.TAG_INT))return null;
         UUID group=tags.getUUID(GROUP);long due=tags.getLong(DUE);int rank=tags.getInt(RANK);

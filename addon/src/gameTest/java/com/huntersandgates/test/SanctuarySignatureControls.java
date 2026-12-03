@@ -6,11 +6,13 @@ import com.huntersandgates.endgame.SanctuaryCombatPractice;
 import com.huntersandgates.endgame.SanctuaryFacilities;
 import com.huntersandgates.endgame.SanctuaryLayout;
 import com.huntersandgates.endgame.SanctuaryLedger;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -28,6 +30,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.entity.EntitySectionStorage;
+import net.minecraft.world.level.entity.PersistentEntitySectionManager;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -145,15 +149,16 @@ final class SanctuarySignatureControls {
                 p.setPos(f.plot.x()-9.5,64,f.plot.z()-5.5);
                 h.assertTrue(SanctuaryFacilities.refreshGallery(p),"The fully verified native owner starts actual gallery displays");
                 var room=new AABB(f.plot.x()-12,60,f.plot.z()-12,f.plot.x()+13,70,f.plot.z()+13);
-                var displays=level.getEntitiesOfClass(Display.TextDisplay.class,room,e->e.getPersistentData().hasUUID("huntersgates:sanctuary_display_owner")
-                    &&p.getUUID().equals(e.getPersistentData().getUUID("huntersgates:sanctuary_display_owner")));
+                var displays=originalGalleryBodies(h,level,p,room);
                 p.setPos(f.plot.x()+3.5,64,f.plot.z()-1.5);p.setOnGround(true);
-                h.assertTrue(displays.size()==3&&SanctuaryFacilities.beginCourse(p)
-                    &&((Map<?,?>)field(null,SanctuaryFacilities.class,"COURSES")).containsKey(p),
-                    "A real verified owner starts a genuine movement lease before signature rejection");
+                boolean started=SanctuaryFacilities.beginCourse(p);
+                h.assertTrue(started,"Actual verified movement-course admission succeeds before signature rejection"
+                    +" signature="+signature(level,f.plot)+" position="+p.position());
+                h.assertTrue(((Map<?,?>)field(null,SanctuaryFacilities.class,"COURSES")).containsKey(p),
+                    "The actual successful movement admission retains its original native owner lease");
                 var checkpoint=p.getData(PrivateSanctuary.RETURN).copy();f.wrongMarker();f.tick(false);
                 h.assertTrue(p.serverLevel()==level&&p.getData(PrivateSanctuary.RETURN).equals(checkpoint)
-                    &&displays.stream().allMatch(Entity::isRemoved)
+                    &&displays.stream().allMatch(e->e.isRemoved()&&!nativeEntities(level).isLoaded(e.getUUID()))
                     &&!((Map<?,?>)field(null,SanctuaryFacilities.class,"COURSES")).containsKey(p)
                     &&!p.hasData(SanctuaryFacilities.PRACTICE),
                     "A non-matching tick immediately closes actual displays and the live course without advancing or saving practice");
@@ -162,6 +167,53 @@ final class SanctuarySignatureControls {
                 SanctuaryFacilities.close(p);f.assertCustody();
             }
         }finally{home.setDefaultSpawnPos(spawn,angle);}
+    }
+
+    /** FULL block availability and native entity-section query visibility are
+     * different states. Observe the original admitted service bodies and the
+     * native section owner; do not promote visibility or manufacture ticks. */
+    @SuppressWarnings("unchecked")
+    private static List<Display.TextDisplay> originalGalleryBodies(GameTestHelper h,ServerLevel level,ServerPlayer player,AABB room)
+            throws ReflectiveOperationException{
+        var gallery=((Map<?,?>)field(null,SanctuaryFacilities.class,"GALLERIES")).get(player);
+        h.assertTrue(gallery!=null,"Actual gallery admission stores its original owner record");
+        var bodies=List.copyOf((List<Display.TextDisplay>)field(gallery,gallery.getClass(),"bodies"));
+        h.assertTrue(bodies.size()==3&&bodies.stream().map(Entity::getUUID).distinct().count()==3,
+            "Exactly three distinct original native gallery bodies are retained by their owning service: count="+bodies.size());
+        var manager=nativeEntities(level);
+        var sections=(EntitySectionStorage<Entity>)field(manager,PersistentEntitySectionManager.class,"sectionStorage");
+        var queried=level.getEntitiesOfClass(Display.TextDisplay.class,room,e->e.getPersistentData().hasUUID("huntersgates:sanctuary_display_owner")
+            &&player.getUUID().equals(e.getPersistentData().getUUID("huntersgates:sanctuary_display_owner")));
+        var visible=new ArrayList<Display.TextDisplay>();var observations=new ArrayList<String>();
+        for(var body:bodies){
+            var section=sections.getSection(SectionPos.asLong(body.blockPosition()));
+            h.assertTrue(body.isAlive()&&!body.isRemoved()&&body.isAddedToLevel()&&body.level()==level&&!body.isAlwaysTicking()
+                &&manager.isLoaded(body.getUUID())&&section!=null&&section.getEntities().anyMatch(e->e==body)
+                &&body.getBoundingBox().intersects(room)&&body.getPersistentData().hasUUID("huntersgates:sanctuary_display_owner")
+                &&player.getUUID().equals(body.getPersistentData().getUUID("huntersgates:sanctuary_display_owner")),
+                "Every retained gallery original is actually admitted, live and owned by its real native entity section"
+                    +" id="+body.getUUID()+" alive="+body.isAlive()+" added="+body.isAddedToLevel()
+                    +" known="+manager.isLoaded(body.getUUID())+" section="+(section==null?"missing":section.getStatus())
+                    +" in_section="+(section!=null&&section.getEntities().anyMatch(e->e==body))
+                    +" in_room="+body.getBoundingBox().intersects(room));
+            boolean accessible=section.getStatus().isAccessible();if(accessible)visible.add(body);
+            h.assertTrue(accessible?level.getEntity(body.getUUID())==body:level.getEntity(body.getUUID())==null,
+                "Native UUID query visibility agrees with the original body's actual section status"
+                    +" id="+body.getUUID()+" status="+section.getStatus()+" actual_original="+(level.getEntity(body.getUUID())==body));
+            observations.add(body.getUUID()+":"+section.getStatus());
+        }
+        com.mojang.logging.LogUtils.getLogger().info(
+            "HG_SANCTUARY_SIGNATURE_COMPONENT_GALLERY: original_bodies={} queried_bodies={} section_visibility={}",
+            bodies.size(),queried.size(),observations);
+        h.assertTrue(queried.size()==visible.size()&&visible.stream().allMatch(body->queried.stream().anyMatch(e->e==body)),
+            "The real world query exposes exactly the original bodies in accessible sections; no normal ticking is implied"
+                +" expected_visible="+visible.size()+" queried="+queried.size());
+        return bodies;
+    }
+    @SuppressWarnings("unchecked")
+    private static PersistentEntitySectionManager<Entity> nativeEntities(ServerLevel level){
+        try{return (PersistentEntitySectionManager<Entity>)field(level,ServerLevel.class,"entityManager");}
+        catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
     }
 
     private static String signature(ServerLevel level,SanctuaryLedger.Plot plot)throws Exception{

@@ -116,6 +116,10 @@ def validate(result, source, seed):
     require(observed < started <= ended, "Repair evidence predates the real native damage.")
     job = canonical_uuid(service.get("repair_job"), "Native repair job")
     country = integer(service.get("country"), 0, 31, "Native country")
+    city = integer(service.get("city"), 0, 255, "Native city")
+    require(re.fullmatch(rf"f/{country}/{city}/workshop/[0-9]+", facility_id) is not None,
+            "Repair country and city must match the original workshop identity.")
+    player = canonical_uuid(service.get("player"), "Original observer")
     country_seed = service.get("history_seed")
     require(type(country_seed) is str and re.fullmatch(r"-?(0|[1-9][0-9]{0,18})", country_seed)
             and -(2**63) <= int(country_seed) < 2**63, "Invalid native chronology seed.")
@@ -131,7 +135,8 @@ def validate(result, source, seed):
             and reload.get("repair_job") == job and reload.get("started_id") == start_id
             and reload.get("final_id") == end_id,
             "Reopen did not retain the exact world, repair and causal event identities.")
-    canonical_uuid(reload.get("player"), "Reopened player")
+    require(canonical_uuid(reload.get("player"), "Reopened player") == player,
+            "Reopen changed the original observer identity.")
     return {"source_commit": source, "seed": seed, "repair_job": job,
             "restored_blocks": restored, "original_blocks": total, "final_kind": kind,
             "same_world_reopen": True, "checks": len(checks)}

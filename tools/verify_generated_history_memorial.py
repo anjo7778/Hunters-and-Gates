@@ -110,7 +110,11 @@ def validate(result, source, seed):
     require(stimulus <= root_cycle <= closure_cycle <= memorial_cycle,
             "Historical memorial was credited before the observed native incident.")
     country = integer(service.get("country"), 0, 31, "Native country")
-    integer(service.get("city"), 0, 255, "Native city")
+    city = integer(service.get("city"), 0, 255, "Native city")
+    require(re.fullmatch(rf"f/{country}/{city}/park/[0-9]+", park) is not None,
+            "Memorial country and city must match the original park identity.")
+    player = canonical_uuid(service.get("player"), "Original observer")
+    stimulus_tick = integer(service.get("stimulus_game_tick"), 0, 2**63-1, "Fire stimulus game tick")
     history_seed = service.get("history_seed")
     require(type(history_seed) is str and re.fullmatch(r"-?(0|[1-9][0-9]{0,18})", history_seed)
             and -(2**63) <= int(history_seed) < 2**63, "Invalid native history seed.")
@@ -141,7 +145,11 @@ def validate(result, source, seed):
             "Emergency ticket must not charge the civilian.")
     booked = integer(evacuation.get("created_cycle"), 0, 2**63-1, "Native ticket creation")
     arrived = integer(evacuation.get("completed_cycle"), 0, 2**63-1, "Native ticket arrival")
-    require(booked <= arrived, "Native trip completion predates its booking.")
+    observed_tick = integer(evacuation.get("observed_game_tick"), 0, 2**63-1, "Native arrival observation tick")
+    require(stimulus_tick <= observed_tick and stimulus_tick // 20 <= booked <= arrived <= observed_tick // 20,
+            "Native emergency journey does not belong to the observed incident interval.")
+    require(evacuation.get("actor_kind") == "CIVILIAN" and evacuation.get("purpose") == "EMERGENCY"
+            and evacuation.get("status") == "ARRIVED", "Native evacuation requires an arrived emergency civilian ticket.")
     routes = evacuation.get("routes")
     require(type(routes) is list and 0 < len(routes) <= 16
             and all(type(r) is str and 0 < len(r) <= 256 for r in routes),
@@ -151,7 +159,14 @@ def validate(result, source, seed):
             and reload.get("root_id") == root_id and reload.get("closure_id") == closure_id
             and reload.get("memorial_id") == memorial_id and reload.get("waxed_both_faces") is True,
             "Actual reopen did not retain native world, incident, ticket and monument identities.")
-    canonical_uuid(reload.get("player"), "Reopened observer")
+    require(canonical_uuid(reload.get("player"), "Reopened observer") == player,
+            "Reopen changed the original observer identity.")
+    persisted = mapping(reload.get("evacuation"), "Reopened native emergency ticket")
+    ticket_fields = {"trip", "civilian", "actor_kind", "purpose", "status", "origin", "destination",
+                     "routes", "paid", "created_cycle", "completed_cycle"}
+    require(set(persisted) == ticket_fields
+            and all(type(persisted[key]) is type(evacuation[key]) and persisted[key] == evacuation[key]
+                    for key in ticket_fields), "Reopened native emergency ticket changed its owner, route, fare or clock.")
     return {"source_commit": source, "seed": seed, "incident": incident, "trip": trip,
             "memorial": memorial_id, "same_world_reopen": True, "checks": len(checks)}
 

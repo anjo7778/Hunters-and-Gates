@@ -45,3 +45,7 @@ No new full CI run is requested by this checkpoint. It is a review-only integrat
 
 
 - [Native reconstruction 47005621162](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47005621162), exact source `0ad1ea9828bce737e4e134e7ea55de8d7dbd223b`: 1/1 selected required GameTest and both release-history gate regressions passed. Original result artifact 15676990083, ZIP SHA-256 `6ba6b3dee22dd0f290f9a3f571c6ef9b43cf48b78cd439096f2256b248d72765`. All three focused public dispatcher scenarios now have exact-source native passes; this does not accept generated-world repair/evacuation/memorials or the assembled source.
+
+## Generated-world evidence hardening
+
+The assembled checkpoint's two generated-history verifiers now require the original observer identity to equal the reopened observer, and bind the geographic country and city to the original facility ID. For the memorial case, emergency booking and arrival must lie within the controlled stimulus-to-observation native game-tick interval (transport seconds use game ticks divided by 20, not society cycles). The reopened ticket must independently preserve actor, purpose, status, endpoints, route IDs, zero fare and original booking/arrival clocks. Added synthetic positive and rejection controls; they are not Minecraft evidence and have not run on the assembled source. The already queued independent generated-world runs retain their earlier contract and untouched source; new contract requires a fresh exact-source run after prior results are reviewed. No gameplay or acceptance deadline changes.

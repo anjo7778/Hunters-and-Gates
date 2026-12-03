@@ -394,7 +394,8 @@ public final class RenderedModernWorldSmoke {
             check(history.archivedEvent(historyRepairStarted).isEmpty(),"A threatened or destroyed block alone cannot be historical repair");
             serviceEvidence=Map.of("repair_job",job.id().toString(),"facility",facility.id(),"country",facility.countryId(),
                     "position",List.of(position.x(),position.y(),position.z()),"original",historyRepairOriginal.toString(),
-                    "damaged","minecraft:air","observed_cycle",historyRepairCycle,"original_blocks",job.blocks().size());
+                    "damaged","minecraft:air","observed_cycle",historyRepairCycle,"original_blocks",job.blocks().size(),
+                    "city",facility.cityId(),"player",p.getUUID().toString());
         });
         capture("history_repair_damaged",false,()->historyRepairClientBlock(true));
         serverAwait("observe autonomous city reconstruction and causal archive",p->{
@@ -517,7 +518,8 @@ public final class RenderedModernWorldSmoke {
             serviceEvidence=Map.of("park",park.id(),"park_identity",park.identity().toString(),"country",park.countryId(),"city",park.cityId(),
                     "fire_position",List.of(memorialFire.getX(),memorialFire.getY(),memorialFire.getZ()),
                     "memorial_position",List.of(memorialBase.getX(),memorialBase.getY(),memorialBase.getZ()),
-                    "stimulus_cycle",CityLifeService.cycle(p.server),"actual_fire_placed",true);
+                    "stimulus_cycle",CityLifeService.cycle(p.server),"actual_fire_placed",true,
+                    "stimulus_game_tick",level.getGameTime(),"player",p.getUUID().toString());
         });
         serverAwait("observe native incident and archived fire root",p->{
             var state=CityLifeService.state(p.server);var park=selected.get(FacilityKind.PARK);
@@ -547,10 +549,15 @@ public final class RenderedModernWorldSmoke {
                         ||!(trip.destination().equals(incident.hospital())||trip.destination().equals(incident.shelter())))continue;
                 var person=state.civilian(trip.actor().id());
                 if(person==null||person.health()<=0||person.trip()!=null||!person.location().equals(trip.destination()))continue;
-                check(trip.paid()==0&&trip.completedCycle()>=trip.createdCycle(),"Invalid emergency journey accounting");
+                long observedTick=p.serverLevel().getGameTime();
+                check(trip.paid()==0&&trip.completedCycle()>=trip.createdCycle()
+                        &&trip.createdCycle()>=((Number)serviceEvidence.get("stimulus_game_tick")).longValue()/20
+                        &&trip.completedCycle()<=observedTick/20,"Invalid emergency journey accounting or native clock");
                 var e=new LinkedHashMap<String,Object>();e.put("trip",trip.id().toString());e.put("civilian",person.id().toString());
                 e.put("origin",trip.origin());e.put("destination",trip.destination());e.put("health",person.health());e.put("paid",trip.paid());
                 e.put("created_cycle",trip.createdCycle());e.put("completed_cycle",trip.completedCycle());e.put("routes",trip.routes());
+                e.put("observed_game_tick",observedTick);e.put("actor_kind",trip.actor().kind().name());
+                e.put("purpose",trip.purpose().name());e.put("status",trip.status().name());
                 e.put("affected_count",incident.affected().size());e.put("hospital",incident.hospital());e.put("shelter",incident.shelter());
                 evacuationEvidence=Map.copyOf(e);return true;
             }
@@ -586,11 +593,23 @@ public final class RenderedModernWorldSmoke {
             var incident=CityLifeService.state(p.server).incident(memorialIncident);
             var trip=SocietyServices.state(p.server).transport().trip(UUID.fromString((String)evacuationEvidence.get("trip")));
             check(incident!=null&&incident.nativeResolved()&&incident.status()==CityLifeState.IncidentStatus.CLOSED
-                    &&trip!=null&&trip.status()==TransportState.Status.ARRIVED&&trip.actor().id().toString().equals(evacuationEvidence.get("civilian"))
-                    &&trip.destination().equals(evacuationEvidence.get("destination")),"Reopened native incident or evacuation differs");
+                    &&trip!=null&&trip.status()==TransportState.Status.ARRIVED&&trip.actor().kind()==TransportState.ActorKind.CIVILIAN
+                    &&trip.purpose()==TransportState.Purpose.EMERGENCY&&trip.actor().id().toString().equals(evacuationEvidence.get("civilian"))
+                    &&trip.origin().equals(evacuationEvidence.get("origin"))&&trip.destination().equals(evacuationEvidence.get("destination"))
+                    &&trip.routes().equals(evacuationEvidence.get("routes"))&&trip.paid()==((Number)evacuationEvidence.get("paid")).longValue()
+                    &&trip.createdCycle()==((Number)evacuationEvidence.get("created_cycle")).longValue()
+                    &&trip.completedCycle()==((Number)evacuationEvidence.get("completed_cycle")).longValue(),
+                    "Reopened native incident or evacuation differs");
+            var persistedTicket=new LinkedHashMap<String,Object>();
+            persistedTicket.put("trip",trip.id().toString());persistedTicket.put("civilian",trip.actor().id().toString());
+            persistedTicket.put("actor_kind",trip.actor().kind().name());persistedTicket.put("purpose",trip.purpose().name());
+            persistedTicket.put("status",trip.status().name());persistedTicket.put("origin",trip.origin());
+            persistedTicket.put("destination",trip.destination());persistedTicket.put("routes",trip.routes());
+            persistedTicket.put("paid",trip.paid());persistedTicket.put("created_cycle",trip.createdCycle());
+            persistedTicket.put("completed_cycle",trip.completedCycle());
             reloadEvidence=Map.of("identities",currentIdentities(p),"incident",memorialIncident.toString(),"trip",trip.id().toString(),
                     "root_id",memorialRoot.toString(),"closure_id",memorialClosure.toString(),"memorial_id",memorialReceipt.toString(),
-                    "waxed_both_faces",true,"player",p.getUUID().toString());
+                    "waxed_both_faces",true,"player",p.getUUID().toString(),"evacuation",Map.copyOf(persistedTicket));
             positionMemorialObserver(p);return true;
         });
         capture("history_memorial_reopened",false,()->memorialClientReady(true));

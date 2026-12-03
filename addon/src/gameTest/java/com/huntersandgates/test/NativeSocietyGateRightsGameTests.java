@@ -546,14 +546,31 @@ public final class NativeSocietyGateRightsGameTests {
                 var squadTick=GateEntryManager.class.getDeclaredMethod("tickRaidSquad",ServerPlayer.class,long.class);
                 squadTick.setAccessible(true);
                 long rescueTick=now+(5-now%5)%5;
+                var carrierRuntime=carrier.getPersistentData();
+                String initialized=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_AI_INITIALIZED;
+                String fatigue=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE;
+                carrierRuntime.putBoolean(initialized,true);
+                carrierRuntime.putInt(fatigue,90);
                 squadTick.invoke(null,viewer.player,rescueTick);
+                helper.assertTrue(!patient.isPassenger()&&carrier.getPassengers().isEmpty()
+                                &&!patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
+                                &&profiles.stream().allMatch(p->p.combatFatigue==0)
+                                &&patient.getHealth()==woundedHealth,
+                        "Initialized live native fatigue refuses an exhausted carrier even when the saved profiles still report readiness");
+                carrierRuntime.putString(fatigue,"invalid");
+                squadTick.invoke(null,viewer.player,rescueTick+5);
+                helper.assertTrue(!patient.isPassenger()&&carrier.getPassengers().isEmpty()
+                                &&"invalid".equals(carrierRuntime.getString(fatigue)),
+                        "Malformed initialized fatigue refuses optional transport without rewriting the native runtime");
+                carrierRuntime.putInt(fatigue,0);
+                squadTick.invoke(null,viewer.player,rescueTick+10);
                 helper.assertTrue(patient.getVehicle()==carrier&&carrier.getPassengers().size()==1
                                 &&patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
                                 &&patient.getHealth()==woundedHealth
                                 &&bodies.subList(0,2).stream().noneMatch(h->h.isPassenger()||!h.getPassengers().isEmpty()),
                         "Native quiet follow permits one actual living casualty to ride the eligible assault carrier, without healing or using the bodyguards");
                 viewer.player.setPos(carrier.getX(),carrier.getY(),carrier.getZ()+1);
-                squadTick.invoke(null,viewer.player,rescueTick+5);
+                squadTick.invoke(null,viewer.player,rescueTick+15);
                 helper.assertTrue(!patient.isPassenger()&&carrier.getPassengers().isEmpty()
                                 &&!patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
                                 &&patient.getHealth()==woundedHealth,

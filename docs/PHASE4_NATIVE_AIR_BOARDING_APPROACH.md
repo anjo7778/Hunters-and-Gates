@@ -59,3 +59,14 @@ A client-thread startup comparison covers 54 yaw/pitch/roll/direction cases and
 three local rider points against the actual original render constructor. Actual
 flight checkpoints also compare current car transforms on that client thread.
 Neither comparison can grant movement progress or replace the real flight.
+
+The 8736588 replay passed the 54 startup comparisons with zero error, boarded,
+and matched the actual renderer at the 256-metre checkpoint. It then failed the
+original 62-metre head guard: an old server movement packet lagged by 79.425m,
+while the client remained at the actual native aircraft. This result is retained
+as failed. The coherent-view gate now precedes both continuity guards; delayed
+positions cannot update history or earn any progress. Raw head-distance maxima
+remain reported. The unchanged 62m and 8 + 12 * elapsedTicks checks apply to all
+accepted samples; a coherent out-of-body record and a genuine one-tick teleport
+remain required failures. Permanent lag still hits the unchanged step deadline.
+There is no production movement/synchronization change or acceptance claim.

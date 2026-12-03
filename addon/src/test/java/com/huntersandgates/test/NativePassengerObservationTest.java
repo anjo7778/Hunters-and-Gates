@@ -39,4 +39,19 @@ class NativePassengerObservationTest {
         assertEquals(NativePassengerObservation.Decision.INVALID,NativePassengerObservation.assess(0,1,-1));
         assertEquals(NativePassengerObservation.Decision.INVALID,NativePassengerObservation.assess(Double.NaN,1,1));
     }
+    @Test void actualDelayedServerViewCannotRunContinuityOrEarnProgress(){
+        // 8736588: client remained by the original plane while this queued
+        // server position was 79.425m behind. It is not an accepted sample.
+        assertEquals(NativePassengerObservation.Decision.DEFER_DELAYED_POSITION,
+                NativePassengerObservation.assess(79.425,97,54,79.425,62));
+    }
+    @Test void coherentOutOfBodyRecordStillFailsTheOriginalSixtyTwoMetreGuard(){
+        assertEquals(NativePassengerObservation.Decision.OUTSIDE_NATIVE_BODY,
+                NativePassengerObservation.assess(0,1,1,79.425,62));
+        assertEquals(NativePassengerObservation.Decision.ACCEPT,
+                NativePassengerObservation.assess(0,1,1,62,62));
+        assertEquals(NativePassengerObservation.Decision.OUTSIDE_NATIVE_BODY,
+                NativePassengerObservation.assess(0,1,1,Math.nextUp(62d),62));
+    }
+
 }

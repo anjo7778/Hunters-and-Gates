@@ -124,6 +124,7 @@ public final class RenderedModernTransitJourneys {
         int approachPoint;
         long deferredRiderSamples;
         double maximumRiderPoseError;
+        double maximumRawHeadDistance;
         int nativePoseComparisons;
         double maximumComparedPitch;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
@@ -665,6 +666,24 @@ public final class RenderedModernTransitJourneys {
         var head=vehicle.getHeadPositionAndTiltAngle().position();
         double allowance=Math.max(48,vehicle.vehicleExtraData.getTotalVehicleLength()+32);
         double separation=p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z()));
+        leg.maximumRawHeadDistance=Math.max(leg.maximumRawHeadDistance,Math.sqrt(separation));
+        double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
+        if(airMode(ride)){
+            Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());
+            double error=p.position().distanceTo(rider);
+            leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);
+            // Native client movement arrives through ordinary player packets.
+            // During cold generation a queued old position can lag the actual
+            // native rider pose. It must not replace the last coherent sample's
+            // position/time or count toward any movement checkpoint.
+            var decision=NativePassengerObservation.assess(error,distance,elapsed,Math.sqrt(separation),allowance);
+            if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION){
+                if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)
+                    LOG.info("Native air passenger sample deferred journey={} tick={} rider_error={} passenger={} native_rider={}",ride.name,now,error,p.position(),rider);
+                return false;
+            }
+            require(decision!=NativePassengerObservation.Decision.INVALID,"Invalid native passenger observation");
+        }
         if(separation>allowance*allowance){
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("leg",index+1);
             facts.put("native_vehicle",Long.toString(leg.vehicle));facts.put("server_tick",now);facts.put("native_millis",simulator.getCurrentMillis());
@@ -675,23 +694,6 @@ public final class RenderedModernTransitJourneys {
             h.receipt(ride.name+"_continuity_failure",Map.copyOf(facts));LOG.error("Native passenger continuity diagnostic {}",new com.google.gson.Gson().toJson(facts));
         }
         require(separation<=allowance*allowance,"Passenger position diverged from the actual native vehicle");
-        double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
-        if(airMode(ride)){
-            Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());
-            double error=p.position().distanceTo(rider);
-            leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);
-            // Native client movement arrives through ordinary player packets.
-            // During cold generation a queued old position can lag the actual
-            // native rider pose. It must not replace the last coherent sample's
-            // position/time or count toward any movement checkpoint.
-            var decision=NativePassengerObservation.assess(error,distance,elapsed);
-            if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION){
-                if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)
-                    LOG.info("Native air passenger sample deferred journey={} tick={} rider_error={} passenger={} native_rider={}",ride.name,now,error,p.position(),rider);
-                return false;
-            }
-            require(decision==NativePassengerObservation.Decision.ACCEPT,"Native journey contains an unexplained position jump");
-        }
         require(distance<=8+12*elapsed,"Native journey contains an unexplained position jump");
         leg.travelled+=distance;leg.maxStep=Math.max(leg.maxStep,distance);leg.maxAltitude=Math.max(leg.maxAltitude,p.getY());
         leg.previous=p.position();leg.lastTick=now;
@@ -841,7 +843,8 @@ public final class RenderedModernTransitJourneys {
             if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
             if(airMode(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
                     "coherent_pose_limit",NativePassengerObservation.MAX_RIDER_POSE_ERROR,"original_jump_base",8,"original_jump_per_tick",12,
-                    "native_renderer_comparisons",l.nativePoseComparisons,"maximum_compared_pitch",l.maximumComparedPitch));
+                    "native_renderer_comparisons",l.nativePoseComparisons,"maximum_compared_pitch",l.maximumComparedPitch,
+                    "maximum_raw_head_distance",l.maximumRawHeadDistance));
             values.put("travelled_metres",l.travelled);values.put("maximum_observed_step",l.maxStep);values.put("maximum_altitude",l.maxAltitude);values.put("countries",List.copyOf(l.countries));values.put("samples",List.copyOf(l.samples));return values;}).toList());
         result.put("endpoint_chunk_requests",explicitRequests-ride.requestsBefore);result.put("route_preload_requests",0);
         result.put("boarding","Ordinary player movement through real rendered native doors; native platform predicate required");

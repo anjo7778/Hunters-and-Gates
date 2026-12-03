@@ -8,10 +8,11 @@ on:
       - 'tools/history-smoke/**'
       - '.github/workflows/history-rules.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
-  group: history-rules-${{ github.ref }}
+  group: history-rules-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   history-rules:

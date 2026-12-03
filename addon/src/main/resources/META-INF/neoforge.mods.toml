@@ -101,3 +101,7 @@ type="optional"
 versionRange="[5.3.9]"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="huntersgates.dungeons.mixins.json"
+requiredMods=["slrdungeons"]

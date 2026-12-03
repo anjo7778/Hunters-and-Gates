@@ -192,13 +192,37 @@ this reserve and its separate local reserve, using the higher requirement.
 Once `sans_osteoforge` is learned, cast it from Loadout or a native skill slot.
 Under **Controls → Hunters & Gates: Osteoforge**, bind **Cycle Bone Arsenal
 form** and **Dismiss Bone Arsenal**; both start unassigned. Cycle moves through
-the actual native Agony, WoM Staff and Moonless forms when the current native
-action allows a safe switch. The current Staff provider is WoM Staff;
-JinGuBang is unavailable. Use the weapon's ordinary native combat controls.
+the actual native Agony, Staff and Moonless forms when the current native
+action allows a safe switch. The Sans package includes the original JinGuBang
+staff port at its exact reviewed version. The staff provider is selected once
+for a paid manifestation and displayed by the controls. A missing or unreviewed
+provider uses the original Weapons of Miracles Staff fallback.
+
+For JinGuBang, enter Epic Fight battle mode and use its ordinary basic attack,
+weapon innate and dodge controls. The original staff bindings are listed under
+**Controls → Wukong**:
+
+| Native staff action | Default binding |
+|---|---|
+| Smash stance | Z |
+| Pillar stance | X |
+| Thrust stance | C |
+| Great Sage stance | G |
+| Staff spin | V |
+
+Rebind conflicting keys in Minecraft Controls. Stance changes happen after key
+release at a safe native action boundary. Focus, innate progress, original
+stance state and the temporary staff dodge belong to their native systems;
+cycling Bone Arsenal does not refill them. Dormant timers continue to elapse.
+The staff-only component supplies no independent Wukong spells. Its separate
+Smash transformation derivation retains the original Da Sheng armor prerequisite;
+Great Sage stance selection does not grant that armor or bypass the derivation.
 
 Dismiss safely to return your displaced equipment. If recovery is still owed
 after the source has ended, make an inventory slot empty and use
 `/hunterosteoforge recover`. The recovery command does not summon a weapon.
+Leaving Staff restores the preceding native dodge, and dismissing the paid
+source returns the displaced equipment through the same custody journal.
 
 ## Soul, movement and stance controls
 

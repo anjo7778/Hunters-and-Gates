@@ -11,6 +11,7 @@ import com.huntersandgates.power.PowerFamily;
 import java.util.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +42,9 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
     private long morphStart=-1,nextRequest;
     private final EnumMap<OsteoforgeSwitchLedger.Form,OsteoforgeSwitchLedger.Snapshot> baseline=new EnumMap<>(OsteoforgeSwitchLedger.Form.class);
     private OsteoforgeSwitchLedger ledger;
+    private final OsteoforgeSwitchLedger.StaffProvider staffProvider=OsteoforgeNativeForms.admittedStaffProvider();
+    private OsteoforgeWukongProjection.Rules wukongRules;
+    private String staffPreviousDodge;
     private OsteoforgeSwitchLedger.Snapshot restoreAuthorization;
     private OsteoforgeEquipmentEscrow.Recovery recovery=OsteoforgeEquipmentEscrow.Recovery.NONE;
 
@@ -114,15 +118,22 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
     public boolean manifested(){return held&&paid()&&!substituting&&ledger!=null&&!ledger.retired()
             &&matchesCurrent(ledger.active(),ledger.generation());}
     public long generation(){return ledger==null?0:ledger.generation();}
+    /** The original staff provider is fixed for this entire paid source. */
+    public OsteoforgeSwitchLedger.StaffProvider staffProvider(){return staffProvider;}
+    public ResourceLocation nativeItemId(OsteoforgeNativeForms.Form form){return OsteoforgeNativeForms.itemId(form,staffProvider);}
     public Optional<OsteoforgeNativeForms.Form> form(){return manifested()?Optional.of(nativeForm(ledger.active())):Optional.empty();}
     private static OsteoforgeNativeForms.Form nativeForm(OsteoforgeSwitchLedger.Form form){return OsteoforgeNativeForms.Form.valueOf(form.name());}
-    private static ItemStack weapon(ServerPlayer owner,UUID source,OsteoforgeSwitchLedger.Form form,long generation){
+    private boolean wukong(OsteoforgeSwitchLedger.Form form){
+        return form==OsteoforgeSwitchLedger.Form.STAFF&&staffProvider==OsteoforgeSwitchLedger.StaffProvider.JINGUBANG;
+    }
+    private ItemStack weapon(ServerPlayer owner,UUID source,OsteoforgeSwitchLedger.Form form,long generation){
         var nativeForm=nativeForm(form);
-        ItemStack stack=new ItemStack(OsteoforgeNativeForms.resolve(nativeForm).orElseThrow());
+        ItemStack stack=new ItemStack(OsteoforgeNativeForms.resolve(nativeForm,staffProvider).orElseThrow());
         var custom=stack.get(DataComponents.CUSTOM_DATA);
         var data=custom==null?new CompoundTag():custom.copyTag();
         var marker=new CompoundTag();marker.putUUID("owner",owner.getUUID());marker.putUUID("source",source);
         marker.putLong("generation",generation);marker.putString("form",form.name());
+        marker.putString("staff_provider",staffProvider.name());
         data.put(OsteoforgeEquipmentEscrow.MARKER,marker);stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
         stack.set(DataComponents.UNBREAKABLE,new Unbreakable(false));
         stack.set(DataComponents.CUSTOM_NAME,Component.literal(nativeForm.displayName()));return stack;
@@ -134,17 +145,25 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
         try{
             if(!data.hasUUID("owner")||!data.hasUUID("source")||data.getLong("generation")<1)return Optional.empty();
             var form=OsteoforgeNativeForms.Form.valueOf(data.getString("form"));
-            if(!OsteoforgeNativeForms.resolve(form).filter(item::is).isPresent())return Optional.empty();
+            if(!OsteoforgeNativeForms.resolve(form,markedProvider(data)).filter(item::is).isPresent())return Optional.empty();
             return Optional.of(new Request(data.getUUID("owner"),data.getUUID("source"),data.getLong("generation"),form));
         }catch(RuntimeException invalid){return Optional.empty();}
+    }
+    private static OsteoforgeSwitchLedger.StaffProvider markedProvider(CompoundTag marker){
+        // Existing WoM markers predate provider selection and remain readable for recovery.
+        return marker.contains("staff_provider")?OsteoforgeSwitchLedger.StaffProvider.valueOf(marker.getString("staff_provider"))
+                :OsteoforgeSwitchLedger.StaffProvider.WOM;
     }
     private boolean matchesCurrent(OsteoforgeSwitchLedger.Form form,long generation){
         if(!reserved()||owner.level()!=level()||owner.getInventory().selected!=originalSlot||owner.containerMenu!=owner.inventoryMenu
                 ||!OsteoforgeEquipmentEscrow.heldBy(owner,getUUID(),originalSlot))return false;
         var hand=owner.getMainHandItem();
-        if(installed==null||!ItemStack.matches(installed,hand)
+        if(installed==null||!(wukong(form)?OsteoforgeWukongHandoff.matches(installed,hand):ItemStack.matches(installed,hand))
                 ||request(hand).filter(r->r.owner().equals(owner.getUUID())&&r.source().equals(getUUID())
                     &&r.generation()==generation&&r.form()==nativeForm(form)).isEmpty())return false;
+        var custom=hand.get(DataComponents.CUSTOM_DATA);
+        try{if(custom==null||markedProvider(custom.copyTag().getCompound(OsteoforgeEquipmentEscrow.MARKER))!=staffProvider)return false;}
+        catch(RuntimeException invalid){return false;}
         for(int i=0;i<owner.getInventory().getContainerSize();i++)
             if(i!=originalSlot&&OsteoforgeEquipmentEscrow.marked(owner.getInventory().getItem(i)))return false;
         return !OsteoforgeEquipmentEscrow.marked(owner.containerMenu.getCarried());
@@ -165,7 +184,7 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
             var state=OsteoforgeNativeSnapshot.capture(owner,OsteoforgeNativeForms.Form.SPEAR);
             if(state.isEmpty()||OsteoforgeStateCodec.decode(state.get().snapshot().payload(),"wom:agony").filter(OsteoforgeStateCodec.State::idle).isEmpty())return false;
             baseline.put(OsteoforgeSwitchLedger.Form.SPEAR,state.get().snapshot());
-            ledger=new OsteoforgeSwitchLedger(owner.getUUID(),getUUID(),OsteoforgeSwitchLedger.Form.SPEAR,level().getGameTime());
+            ledger=new OsteoforgeSwitchLedger(owner.getUUID(),getUUID(),OsteoforgeSwitchLedger.Form.SPEAR,level().getGameTime(),staffProvider);
             held=true;
             return matchesCurrent(ledger.active(),ledger.generation());
         }finally{substituting=false;}
@@ -231,60 +250,112 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
         private OsteoforgeNativeRollback.Token rollback;
         private ItemStack outgoingItem;
         private OsteoforgeSwitchLedger.Snapshot outgoingState,expectedState;
+        private String outgoingDodge;
         @Override public boolean ownsPaidSource(UUID who,UUID source,long generation,OsteoforgeSwitchLedger.Form active){
             return paid()&&who.equals(owner.getUUID())&&source.equals(getUUID())&&generation==ledger.generation()
                     &&matchesCurrent(active,active==ledger.active()?generation:generation+1);
         }
         @Override public boolean safeToSwitch(){return paid()&&OsteoforgeNativeSwitchWindow.ready(owner);}
-        @Override public String provider(OsteoforgeSwitchLedger.Form form){return nativeForm(form).itemId().toString();}
+        @Override public String provider(OsteoforgeSwitchLedger.Form form){return nativeItemId(nativeForm(form)).toString();}
+        private Optional<OsteoforgeSwitchLedger.Snapshot> read(OsteoforgeSwitchLedger.Form form,long now){
+            if(wukong(form)){
+                if(wukongRules==null||!wukongRules.equals(OsteoforgeWukongNativeRestore.rules(owner).orElse(null)))return Optional.empty();
+                return OsteoforgeWukongHandoff.capture(owner,now,wukongRules);
+            }
+            return OsteoforgeNativeSnapshot.capture(owner,nativeForm(form)).map(OsteoforgeNativeSnapshot.Readout::snapshot)
+                    .filter(state->state.tick()==now);
+        }
         @Override public Optional<OsteoforgeSwitchLedger.Snapshot> capture(OsteoforgeSwitchLedger.Form form,long now){
-            var before=OsteoforgeNativeSnapshot.capture(owner,nativeForm(form));
-            var token=OsteoforgeNativeRollback.begin(owner,nativeForm(form));
-            if(before.isEmpty()||token.isEmpty()||before.get().snapshot().tick()!=now)return Optional.empty();
+            var before=read(form,now);
+            if(before.isEmpty())return Optional.empty();
             // Never leave a form whose changed native fields lack a reviewed
             // dormant projection. This is checked before any equipment mutation.
-            var captured=before.get().snapshot();
-            if(OsteoforgeDormantState.project(owner,captured,baseline.get(form),captured,now).isEmpty())return Optional.empty();
-            rollback=token.get();outgoingItem=owner.getMainHandItem().copy();outgoingState=before.get().snapshot();
+            var captured=before.get();
+            if(wukong(form)){
+                var state=OsteoforgeWukongState.decode(captured.payload(),owner.getUUID());
+                if(state.isEmpty())return Optional.empty();
+                outgoingDodge=state.get().previousDodge();
+            }else{
+                var token=OsteoforgeNativeRollback.begin(owner,nativeForm(form));
+                if(token.isEmpty()||OsteoforgeDormantState.project(owner,captured,baseline.get(form),captured,now).isEmpty())return Optional.empty();
+                rollback=token.get();outgoingDodge=OsteoforgeWukongHandoff.dodgeIdentity(owner);
+                if(staffProvider==OsteoforgeSwitchLedger.StaffProvider.JINGUBANG
+                        &&(outgoingDodge.isEmpty()||outgoingDodge.equals("wukong:dodge")))return Optional.empty();
+            }
+            outgoingItem=owner.getMainHandItem().copy();outgoingState=captured;
             return Optional.of(outgoingState);
         }
         @Override public boolean replaceAndRestore(OsteoforgeSwitchLedger.Form from,OsteoforgeSwitchLedger.Form to,Optional<OsteoforgeSwitchLedger.Snapshot> previous,long now){
-            if(rollback==null||!paid())return false;
+            if(outgoingState==null||!paid())return false;
             substituting=true;
             try{
                 updateEquipment(weapon(owner,getUUID(),to,ledger.generation()+1));
-                var read=OsteoforgeNativeSnapshot.capture(owner,nativeForm(to));
+                if(wukong(from)&&!releaseStaffDodge(outgoingDodge))return false;
+                if(wukong(to)){
+                    // Remember the native identity before the provider acquires its temporary dodge.
+                    staffPreviousDodge=outgoingDodge;
+                    if(!OsteoforgeWukongHandoff.initializeHeld(owner))return false;
+                    var rules=OsteoforgeWukongNativeRestore.rules(owner);
+                    if(rules.isEmpty())return false;
+                    if(wukongRules==null)wukongRules=rules.get();
+                    else if(!wukongRules.equals(rules.get()))return false;
+                }
+                var read=read(to,now);
                 if(read.isEmpty()||!matchesCurrent(to,ledger.generation()+1))return false;
-                var live=read.get().snapshot();
+                var live=read.get();
                 if(previous.isEmpty()){
-                    if(OsteoforgeStateCodec.decode(live.payload(),live.provider()).filter(OsteoforgeStateCodec.State::idle).isEmpty())return false;
+                    if(!wukong(to)&&OsteoforgeStateCodec.decode(live.payload(),live.provider()).filter(OsteoforgeStateCodec.State::idle).isEmpty())return false;
                     baseline.putIfAbsent(to,live);expectedState=live;return true;
                 }
-                var projected=OsteoforgeDormantState.project(owner,previous.get(),baseline.get(to),live,now);
+                var projected=wukong(to)?projectWukong(previous.get(),now)
+                        :OsteoforgeDormantState.project(owner,previous.get(),baseline.get(to),live,now);
                 if(projected.isEmpty())return false;
                 restoreAuthorization=projected.get();expectedState=restoreAuthorization;
-                var result=OsteoforgeNativeRollback.restoreDormant(owner,OsteoforgeManifestation.this,restoreAuthorization);
-                if(result!=OsteoforgeNativeRollback.Result.RESTORED)return false;
+                if(wukong(to)){
+                    if(OsteoforgeWukongNativeRestore.restoreAuthorized(owner,OsteoforgeManifestation.this,restoreAuthorization,wukongRules)
+                            !=OsteoforgeWukongRestoreTransaction.Result.RESTORED)return false;
+                }else if(OsteoforgeNativeRollback.restoreDormant(owner,OsteoforgeManifestation.this,restoreAuthorization)
+                        !=OsteoforgeNativeRollback.Result.RESTORED)return false;
                 var patch=EpicFightCapabilities.getServerPlayerPatch(owner);
                 if(patch==null)return false;
                 patch.modifyLivingMotionByCurrentItem();
                 return true;
             }finally{restoreAuthorization=null;substituting=false;}
         }
+        private Optional<OsteoforgeSwitchLedger.Snapshot> projectWukong(OsteoforgeSwitchLedger.Snapshot saved,long now){
+            if(saved.form()!=OsteoforgeSwitchLedger.Form.STAFF||!OsteoforgeWukongState.ITEM.equals(saved.provider()))return Optional.empty();
+            return OsteoforgeWukongState.decode(saved.payload(),owner.getUUID())
+                    .filter(state->state.capturedTick()==saved.tick())
+                    .flatMap(state->OsteoforgeWukongProjection.project(state,now,wukongRules))
+                    .flatMap(OsteoforgeWukongState::encode)
+                    .map(bytes->new OsteoforgeSwitchLedger.Snapshot(saved.form(),saved.provider(),now,bytes));
+        }
         @Override public boolean verify(OsteoforgeSwitchLedger.Form expected,Optional<OsteoforgeSwitchLedger.Snapshot> previous,long now){
             return paid()&&matchesCurrent(expected,ledger.generation()+1)
-                    &&expectedState!=null&&OsteoforgeNativeSnapshot.capture(owner,nativeForm(expected))
-                        .filter(r->r.snapshot().tick()==now&&r.snapshot().equals(expectedState)).isPresent();
+                    &&expectedState!=null&&read(expected,now).filter(expectedState::equals).isPresent();
         }
         @Override public boolean rollback(OsteoforgeSwitchLedger.Form from,OsteoforgeSwitchLedger.Snapshot saved,long now){
-            if(!paid()||rollback==null||saved!=outgoingState||outgoingItem==null)return false;
+            if(!paid()||saved!=outgoingState||outgoingItem==null)return false;
             substituting=true;
             try{
                 updateEquipment(outgoingItem.copy());
-                return paid()&&OsteoforgeNativeRollback.restore(owner,rollback)==OsteoforgeNativeRollback.Result.RESTORED
-                        &&matchesCurrent(from,ledger.generation());
-            }finally{substituting=false;}
+                if(wukong(from)){
+                    staffPreviousDodge=outgoingDodge;
+                    if(!OsteoforgeWukongHandoff.initializeHeld(owner))return false;
+                    restoreAuthorization=saved;
+                    if(OsteoforgeWukongNativeRestore.restoreAuthorized(owner,OsteoforgeManifestation.this,saved,wukongRules)
+                            !=OsteoforgeWukongRestoreTransaction.Result.RESTORED)return false;
+                }else{
+                    if(staffPreviousDodge!=null&&!releaseStaffDodge(outgoingDodge))return false;
+                    if(rollback==null||OsteoforgeNativeRollback.restore(owner,rollback)!=OsteoforgeNativeRollback.Result.RESTORED)return false;
+                }
+                return paid()&&matchesCurrent(from,ledger.generation())&&read(from,now).filter(saved::equals).isPresent();
+            }finally{restoreAuthorization=null;substituting=false;}
         }
+    }
+    private boolean releaseStaffDodge(String previous){
+        if(!OsteoforgeWukongHandoff.releaseDodge(owner,previous))return false;
+        staffPreviousDodge=null;return true;
     }
     /** Forced recovery is for lifecycle teardown; never called as a free attack cancel. */
     static Optional<OsteoforgeEquipmentEscrow.Recovery> retireForRecovery(ServerPlayer p){
@@ -300,6 +371,8 @@ public final class OsteoforgeManifestation extends LeasedFamilyController {
                 recovery=OsteoforgeEquipmentEscrow.recoverRetired(owner);
                 if(owner.isAlive()&&!owner.isRemoved())
                     ((OsteoforgeEquipmentUpdateAccessor)owner).huntersgates$detectEquipmentUpdates();
+                if(staffPreviousDodge!=null&&!OsteoforgeWukongHandoff.isStaff(owner.getMainHandItem()))
+                    releaseStaffDodge(staffPreviousDodge);
             }
         }
     }

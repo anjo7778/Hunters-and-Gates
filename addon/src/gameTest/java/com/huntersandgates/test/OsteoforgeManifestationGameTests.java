@@ -27,6 +27,8 @@ public final class OsteoforgeManifestationGameTests {
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             h.assertTrue(patch!=null,"Native combat patch must exist");
             patch.toEpicFightMode(false);
+            h.setBlock(new net.minecraft.core.BlockPos(8,1,8),net.minecraft.world.level.block.Blocks.STONE);
+            p.setNoGravity(false);p.setOnGround(true);
             var original=new ItemStack(Items.DIAMOND_SWORD);
             original.setDamageValue(63);original.set(DataComponents.CUSTOM_NAME,Component.literal("Escrow fixture"));
             p.getInventory().setItem(p.getInventory().selected,original.copy());p.doTick();
@@ -74,8 +76,15 @@ public final class OsteoforgeManifestationGameTests {
                 &&!controller.presentsHeld(new OsteoforgeManifestation.Request(actual.owner(),actual.source(),
                         actual.generation(),actual.form().next())),
                 "Foreign, stale and wrong-form markers never select the original held mesh");
-        var nativeState=OsteoforgeNativeSnapshot.inspect(p,form);
-        h.assertTrue(nativeState.readout().isPresent(),"Native original weapon and skills: "+nativeState.reason());
+        h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem())
+                .equals(controller.nativeItemId(form)),"Paid source retains its exact admitted native provider");
+        if(form==OsteoforgeNativeForms.Form.STAFF&&controller.staffProvider()==OsteoforgeSwitchLedger.StaffProvider.JINGUBANG){
+            var nativeState=OsteoforgeWukongSnapshot.capture(p);
+            h.assertTrue(nativeState.state().isPresent(),"Native original Wukong stance and slots: "+nativeState.reason());
+        }else{
+            var nativeState=OsteoforgeNativeSnapshot.inspect(p,form);
+            h.assertTrue(nativeState.readout().isPresent(),"Native original weapon and skills: "+nativeState.reason());
+        }
         h.assertTrue(p.getMainHandItem().has(DataComponents.UNBREAKABLE)&&HunterMana.current(p)==mana,
                 "Manifested weapon is unbreakable; neither ordinary idle time nor form switch costs SLR mana");
     }

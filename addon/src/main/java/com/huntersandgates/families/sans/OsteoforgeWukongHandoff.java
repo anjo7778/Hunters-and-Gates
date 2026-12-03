@@ -11,7 +11,7 @@ import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 
-/** Candidate-only helpers. The paid equipment owner controls all mutations. */
+/** Provider helpers. The paid equipment owner controls all mutations. */
 final class OsteoforgeWukongHandoff {
     private static final String TIMER="wukong_has_effect_timer",CHARGED="playing_wk_charged";
     private OsteoforgeWukongHandoff(){}

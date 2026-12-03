@@ -18,7 +18,6 @@ public final class OsteoforgeSwitchLedger {
         public Form next() { return values()[(ordinal()+1)%values().length]; }
     }
     /** Native staff identity is immutable for an entire paid manifestation.
-     * JINGUBANG is a future adapter contract only; production currently uses WOM.
      * This enum alone never resolves an item, loads a mod or authorizes equipment.
      */
     public enum StaffProvider {
@@ -75,7 +74,7 @@ public final class OsteoforgeSwitchLedger {
     OsteoforgeSwitchLedger(UUID owner,UUID source,Form initial,long tick) {
         this(owner,source,initial,tick,StaffProvider.WOM);
     }
-    /** A future, independently verified native adapter may select JinGuBang at admission.
+    /** The independently verified native adapter may select JinGuBang at admission.
      * Never change providers mid-session, even before first use of a form. */
     OsteoforgeSwitchLedger(UUID owner,UUID source,Form initial,long tick,StaffProvider staffProvider) {
         if(!identity(owner)||!identity(source)||owner.equals(source)||initial==null||tick<0||staffProvider==null)

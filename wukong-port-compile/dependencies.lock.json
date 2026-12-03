@@ -1,0 +1,28 @@
+{
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "mods": [
+    {
+      "name": "GeckoLib",
+      "projectID": 388172,
+      "fileID": 9843659,
+      "filename": "geckolib-neoforge-1.21.1-4.9.5.jar",
+      "url": "https://edge.forgecdn.net/files/9843/659/geckolib-neoforge-1.21.1-4.9.5.jar",
+      "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+      "size": 638963,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/geckolib"
+    },
+    {
+      "name": "Epic Fight",
+      "projectID": 405076,
+      "fileID": 8175609,
+      "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "url": "https://edge.forgecdn.net/files/8175/609/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+      "size": 8578288,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod"
+    }
+  ]
+}

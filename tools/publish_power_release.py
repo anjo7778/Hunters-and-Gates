@@ -15,6 +15,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 
+import wukong_provider
+
 
 REPOSITORY = "anjo7778/Hunters-and-Gates"
 MOD_ID = "huntersgates"
@@ -52,6 +54,13 @@ MAX_JAR = 20 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
+PROVIDER_MANIFEST = "META-INF/jarjar/metadata.json"
+PROVIDER_FILES = {PROVIDER_MANIFEST, wukong_provider.NESTED_PATH, wukong_provider.SOURCES_PATH}
+PROVIDER_DECLARATION = {"jars": [{
+    "identifier": {"group": wukong_provider.GROUP, "artifact": wukong_provider.ARTIFACT},
+    "version": {"range": "[" + wukong_provider.VERSION + "]", "artifactVersion": wukong_provider.VERSION},
+    "path": wukong_provider.NESTED_PATH, "isObfuscated": False,
+}]}
 
 
 class ReleaseError(RuntimeError):
@@ -100,8 +109,29 @@ def mixin_configuration(jar: zipfile.ZipFile, name: str) -> dict:
     return json.loads(jar.read(info).decode("utf-8"), object_pairs_hook=unique_object)
 
 
-def inspect_jar(data: bytes, version: str) -> None:
-    """Allow only our production classes, metadata and namespaced resources."""
+def inspect_bundled_provider(jar: zipfile.ZipFile, required: bool = False) -> dict | None:
+    """Admit only the exact native component and its complete source companion."""
+    present = PROVIDER_FILES.intersection(jar.namelist())
+    if not present and not required:
+        return None
+    if present != PROVIDER_FILES:
+        raise ReleaseError("The native staff needs its runtime, sources and exact Jar-in-Jar declaration.")
+    try:
+        # Reuse the bounded, duplicate-key rejecting JSON reader. JSON's false
+        # must remain a boolean; integers are not equivalent metadata values.
+        declaration = mixin_configuration(jar, PROVIDER_MANIFEST)
+        if (json.dumps(declaration, sort_keys=True) != json.dumps(PROVIDER_DECLARATION, sort_keys=True)):
+            raise ReleaseError("Unexpected native staff Jar-in-Jar declaration.")
+        runtime = jar.read(wukong_provider.NESTED_PATH)
+        sources = jar.read(wukong_provider.SOURCES_PATH)
+        return {"runtime": wukong_provider.inspect_provider(runtime),
+                "sources": wukong_provider.inspect_sources(sources, runtime)}
+    except (ValueError, KeyError, UnicodeError, zipfile.BadZipFile) as error:
+        raise ReleaseError("Invalid native staff runtime or corresponding source companion.") from error
+
+
+def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) -> dict | None:
+    """Check owned classes and the one separately attributed native component."""
     if not 0 < len(data) <= MAX_JAR:
         raise ReleaseError("Unexpected addon JAR size.")
     try:
@@ -127,7 +157,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
+                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "huntersgates.lostcities.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt", "META-INF/licenses/Appearance-Original.txt",
                                  "META-INF/licenses/Quaternius-Animated-Animals-CC0.txt",
@@ -137,6 +167,7 @@ def inspect_jar(data: bytes, version: str) -> None:
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+            provider = inspect_bundled_provider(jar, required=require_provider)
             # Match the platform's exact reviewed declarations, including the
             # optional Society dependency gate and the Lost Cities adapter.
             # Unknown fields or conditional dependencies are not interchangeable.
@@ -183,6 +214,7 @@ def inspect_jar(data: bytes, version: str) -> None:
     for mod, expected in {"minecraft": "[1.21.1]", "neoforge": "[21.1.259,21.2)", "sololeveling": "[1.3.3]"}.items():
         if dependencies.get(mod, {}).get("type") != "required" or dependencies[mod].get("versionRange") != expected:
             raise ReleaseError("Addon metadata does not match the tested native dependency versions.")
+    return provider
 
 
 def verified_results(path: Path, source_sha: str) -> dict:
@@ -218,7 +250,8 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
     version = version_at(root)
     filename = f"{MOD_ID}-{version}.jar"
     data = (root / "addon/build/libs" / filename).read_bytes()
-    inspect_jar(data, version)
+    provider = inspect_jar(data, version, require_provider=(
+        root / "addon/src/main/resources" / PROVIDER_MANIFEST).is_file())
     if (root / "asset-library/manifest.json").is_file():
         from verify_asset_library import verify
         verify(root, io.BytesIO(data))
@@ -233,6 +266,8 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
               "version": version, "tag": "huntersgates-v" + version, "filename": filename,
               "size": len(data), "sha256": digest(data),
               "tests": verified_results(root / "test-results/powers/result.json", source_sha)}
+    if provider is not None:
+        record["bundled_providers"] = {"wukong": provider}
     if society := verified_society_results(root):
         record["tests"]["society_coverage"] = society
     if output.exists() and any(output.iterdir()):
@@ -262,7 +297,11 @@ def verify_bundle(root: Path, folder: Path, source_sha: str, expected_sha256: st
     if (len(data) != expected_size or digest(data) != expected_sha256
             or checksums != f"{expected_sha256}  {filename}\n".encode("ascii")):
         raise ReleaseError("Downloaded addon checksum or size mismatch.")
-    inspect_jar(data, version)
+    provider = inspect_jar(data, version, require_provider=(
+        root / "addon/src/main/resources" / PROVIDER_MANIFEST).is_file())
+    expected_providers = {"wukong": provider} if provider is not None else None
+    if record.get("bundled_providers") != expected_providers:
+        raise ReleaseError("Release receipt does not bind the exact native provider and source companion.")
     return record, data, checksums
 
 

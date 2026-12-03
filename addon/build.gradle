@@ -16,8 +16,8 @@ repositories {
     mavenCentral()
 }
 
-// Third-party mods remain external dependencies. The downloader verifies the
-// pack's pinned byte size and SHA-256 before placing them in this ignored folder.
+// Downloaded mods remain exact external dependencies. The source-built LGPL
+// Wukong staff component is a separately identified, validated nested provider.
 def lockedPack = new JsonSlurper().parse(file('../pack.lock.json'))
 def addonDependencies = new JsonSlurper().parse(file('dependencies.lock.json'))
 if (addonDependencies.schema != 1 || addonDependencies.minecraft != minecraft_version) {
@@ -112,6 +112,33 @@ configurations {
     clientTestCompileOnly.extendsFrom compileOnly
     clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
 }
+
+// Reproduce the reviewed staff source before either archive is assembled. The
+// source companion remains unloaded; only NeoForge's exact Jar-in-Jar entry is
+// a runtime mod. Keeping this as a subproject prevents foreign classes from
+// entering the first-party class namespace.
+evaluationDependsOn(':wukongProvider')
+def wukongProvider = project(':wukongProvider')
+def prepareWukongProvider = tasks.register('prepareWukongProvider', Exec) {
+    group = 'build setup'
+    description = 'Reproduces the native staff from the reviewed, clean upstream commit.'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../tools/prepare_wukong_provider.py'),
+            file('../tools/prepare_wukong_staff_registry.mjs'),
+            file('../tools/prepare_wukong_staff_neoforge.mjs'),
+            file('../tools/migrate_wukong_staff_runtime.mjs'),
+            file('../tools/prepare_wukong_staff_resources.mjs')
+    outputs.dir file('../.wukong-port-work')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'tools/prepare_wukong_provider.py'
+    def upstream = providers.gradleProperty('wukongUpstream').orNull
+    if (upstream != null) args '--upstream', upstream
+}
+wukongProvider.tasks.named('compileJava').configure { dependsOn prepareWukongProvider }
+wukongProvider.tasks.named('processResources').configure { dependsOn prepareWukongProvider }
+wukongProvider.tasks.named('sourcesJar').configure { dependsOn prepareWukongProvider }
+def wukongRuntimeJar = wukongProvider.tasks.named('jar', Jar)
+def wukongSourcesJar = wukongProvider.tasks.named('sourcesJar', Jar)
 
 neoForge {
     version = neo_version
@@ -208,6 +235,7 @@ dependencies {
     compileOnly files(".runtime-libs/${parCool.filename}")
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -550,6 +578,10 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.withType(ProcessResources).configureEach {
     dependsOn verifyFamilySources
+    // Development loads the provider as localRuntime. Advertising a nested JAR
+    // in a loose resource directory would make NeoForge try to open a file
+    // which exists only in the assembled release archive.
+    exclude 'META-INF/jarjar/metadata.json'
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') {
         expand version: project.version
@@ -587,4 +619,8 @@ tasks.named('check').configure { dependsOn verifyCitySupportColumns }
 tasks.named('jar', Jar) {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
+    dependsOn wukongRuntimeJar, wukongSourcesJar
+    from('src/main/resources/META-INF/jarjar/metadata.json') { into 'META-INF/jarjar' }
+    from(wukongRuntimeJar.flatMap { it.archiveFile }) { into 'META-INF/jarjar' }
+    from(wukongSourcesJar.flatMap { it.archiveFile }) { into 'META-INF/sources' }
 }

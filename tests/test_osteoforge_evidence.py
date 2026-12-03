@@ -2,40 +2,100 @@ from pathlib import Path
 from copy import deepcopy
 import sys
 import unittest
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
-from osteoforge_evidence import CAPTURES, FORMS, ITEMS, verify_osteoforge
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"tools"))
+from osteoforge_evidence import CAPTURES, PREFIX, verify_osteoforge
+from osteoforge_fixtures import receipt
+
 
 class OsteoforgeEvidenceTests(unittest.TestCase):
     def setUp(self):
-        self.result={"screenshots":{},"family_render_audit":{"sans_osteoforge":[
-            "sans:osteoforge_summon","sans:osteoforge_held_spear","sans:osteoforge_held_staff",
-            "sans:osteoforge_held_eclipse","sans:osteoforge_morph"]}}
-        for i,name in enumerate(CAPTURES):
-            generation=i//2+1;form=FORMS[generation-1]
-            data={"owner":"11111111-1111-1111-1111-111111111111","source":"22222222-2222-2222-2222-222222222222",
-                  "generation":generation,"form":form,"phase":"morph" if i%2 else "held","native_item":ITEMS[form]}
-            if i%2:data["to"]=FORMS[generation]
-            self.result["screenshots"][name]={"family_phase":data,"source_ability":"sans_osteoforge","world_frame":10+i,"sha256":f"{i:064x}"}
+        self.result = receipt()
 
-    def test_ordered_distinct_actual_forms(self):
+    def test_ordered_actual_provider_forms_and_charged_geometry(self):
         verify_osteoforge(self.result)
+        verify_osteoforge(receipt("WOM"))
+        self.assertEqual(set(self.result["screenshots"]), set(CAPTURES))
 
     def test_invalid_native_identity_generation_and_order_fail_closed(self):
-        for field,value in (("generation",1),("generation",True),("native_item","wukong:jingubang"),("form","SPEAR"),
-                            ("owner","bad"),("source","33333333-3333-3333-3333-333333333333")):
-            bad=deepcopy(self.result);bad["screenshots"][CAPTURES[2]]["family_phase"][field]=value
-            with self.assertRaises(ValueError):verify_osteoforge(bad)
-        for field,value in (("world_frame",10),("sha256","0"*64)):
-            bad=deepcopy(self.result);bad["screenshots"][CAPTURES[2]][field]=value
-            with self.assertRaises(ValueError):verify_osteoforge(bad)
+        for field, value in (("generation", 1), ("generation", True), ("native_item", "wom:netherite_staff"),
+                             ("staff_provider", "WOM"), ("provider_version", "unreviewed"), ("form", "SPEAR"),
+                             ("owner", "bad"), ("source", "33333333-3333-3333-3333-333333333333")):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"held_staff_2"]["family_phase"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+        for field, value in (("world_frame", 100), ("sha256", "0"*64), ("sha256", "x"*64)):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"held_staff_2"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
 
-    def test_missing_morph_or_wrong_destination_never_passes(self):
+    def test_exact_native_stance_capability_and_client_sync_required(self):
+        for section, field, value in (("server_native", "snapshot_valid", False), ("server_native", "snapshot_tick", True),
+                                       ("client_native", "innate", "wom:charybdis"), ("client_native", "style", "wukong:thrust_style"),
+                                       ("client_native", "dodge", "epicfight:roll"), ("client_native", "combos", [])):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"held_staff_2"]["family_phase"][section][field] = value
+            with self.subTest(section=section, field=field), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+        bad = deepcopy(self.result)
+        for side in ("server_native", "client_native"):
+            bad["screenshots"][PREFIX+"held_staff_2"]["family_phase"][side]["combos"] = ["wukong:invented_combo"]
+        with self.assertRaises(ValueError):
+            verify_osteoforge(bad)
+
+    def test_missing_morph_charged_or_wrong_destination_never_passes(self):
         for name in CAPTURES:
-            bad=deepcopy(self.result);del bad["screenshots"][name]
-            with self.assertRaises(ValueError):verify_osteoforge(bad)
-        bad=deepcopy(self.result);bad["screenshots"][CAPTURES[1]]["family_phase"]["to"]="ECLIPSE"
-        with self.assertRaises(ValueError):verify_osteoforge(bad)
+            bad = deepcopy(self.result)
+            del bad["screenshots"][name]
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+        bad = deepcopy(self.result)
+        bad["screenshots"][PREFIX+"morph_1"]["family_phase"]["to"] = "ECLIPSE"
+        with self.assertRaises(ValueError):
+            verify_osteoforge(bad)
 
-    def test_renderer_audit_is_mandatory(self):
-        bad=deepcopy(self.result);bad["family_render_audit"]["sans_osteoforge"].remove("sans:osteoforge_morph")
-        with self.assertRaises(ValueError):verify_osteoforge(bad)
+    def test_actual_authenticated_same_generation_draw_is_mandatory(self):
+        for field, value in (("context", "GUI"), ("renderer", "native_gecko_item"), ("generation", 1),
+                             ("frame", 200), ("source", "33333333-3333-3333-3333-333333333333")):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"staff_charged"]["family_phase"]["held_draw"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+
+    def test_dropped_scale_wrong_transform_order_or_fabricated_matrix_rejected(self):
+        for change in ("no_op", "translate_first", "wrong_expected", "nonfinite", "not_original"):
+            bad = deepcopy(self.result)
+            transform = bad["screenshots"][PREFIX+"staff_charged"]["family_phase"]["held_draw"]["transform"]
+            if change == "no_op":
+                transform["after"] = transform["before"].copy()
+            elif change == "translate_first":
+                transform["after"][13] = .75
+            elif change == "wrong_expected":
+                transform["expected"][5] = 1
+            elif change == "nonfinite":
+                transform["before"][0] = float("nan")
+            else:
+                transform["original_visual_matches"] = False
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+
+    def test_charge_must_execute_spend_focus_and_expire(self):
+        for field, value in (("server_animation", "epicfight:biped/living/idle"), ("focus_charged", 3),
+                             ("focus_after", 4.001), ("focus_before", 4.001), ("request", "fixture set focus")):
+            bad = deepcopy(self.result)
+            bad["screenshots"][PREFIX+"staff_charged"]["family_phase"]["native_charge"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify_osteoforge(bad)
+        bad = deepcopy(self.result)
+        original = bad["screenshots"][PREFIX+"staff_charged"]["family_phase"]["held_draw"]["transform"]
+        bad["screenshots"][PREFIX+"staff_after_charge"]["family_phase"]["held_draw"]["transform"] = deepcopy(original)
+        with self.assertRaises(ValueError):
+            verify_osteoforge(bad)
+
+    def test_renderer_audit_includes_separate_eclipse_handle(self):
+        for component in ("sans:osteoforge_morph", "sans:osteoforge_eclipse_handle"):
+            bad = deepcopy(self.result)
+            bad["family_render_audit"]["sans_osteoforge"].remove(component)
+            with self.subTest(component=component), self.assertRaises(ValueError):
+                verify_osteoforge(bad)

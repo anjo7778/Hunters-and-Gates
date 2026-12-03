@@ -1,0 +1,40 @@
+"""Synthetic parser inputs only; never a native game or rendered acceptance receipt."""
+from copy import deepcopy
+from osteoforge_evidence import capture_plan, FORMS, ITEMS, INNATES, PASSIVES
+from osteoforge_evidence import WUKONG_VERSION, CHARGED_ANIMATION, CHARGE_REQUEST, TRANSFORM_ORDER
+
+
+def receipt(provider="JINGUBANG"):
+    result = {"screenshots": {}, "family_render_audit": {"sans_osteoforge": [
+        "sans:osteoforge_summon", "sans:osteoforge_held_spear", "sans:osteoforge_held_staff",
+        "sans:osteoforge_held_eclipse", "sans:osteoforge_eclipse_handle", "sans:osteoforge_morph"]}}
+    owner, source = "11111111-1111-1111-1111-111111111111", "22222222-2222-2222-2222-222222222222"
+    for i, (name, generation, form, phase) in enumerate(capture_plan(provider)):
+        wukong = provider == "JINGUBANG" and form == "STAFF"
+        item = "wukong:jingubang" if wukong else ITEMS[form]
+        stance = "SMASH" if phase == "held" else "GREATSAGE"
+        prefix = "wukong:biped/" + ("greatsage/basic/" if stance == "GREATSAGE" else "")
+        native = {"item": item, "innate": "wukong:" + stance.lower() + "_heavy_attack" if wukong else INNATES[form],
+                  "passive": "wukong:staff_spin" if wukong else PASSIVES[form], "stance": stance if wukong else "WOM",
+                  "style": "wukong:" + stance.lower() + "_style" if wukong else "", "dodge": "wukong:dodge" if wukong else "",
+                  "combos": ([prefix + "auto_" + str(n) for n in range(1, 6)] + [prefix + "auto_1_dash", "wukong:biped/jump_attack/jump_light_pre"])
+                  if wukong else ["wom:synthetic_protocol_combo"]}
+        charged = phase == "charged"
+        before = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, .25, .5, 1, 1]
+        after = [1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, .375, 1, .5, 1] if charged else before.copy()
+        transform = {"scale_enabled": charged, "translation_enabled": charged, "scale": [1, 2 if charged else 1, 1],
+                     "translation": [.125, .25, -.5] if charged else [0, 0, 0], "before": before, "after": after,
+                     "expected": after.copy(), "original_visual_matches": True, "order": TRANSFORM_ORDER}
+        draw = {"owner": owner, "source": source, "generation": generation, "context": "THIRD_PERSON_RIGHT_HAND", "frame": 200 + i,
+                "renderer": "authenticated_bone_mesh", "component": "osteoforge_morph" if phase == "morph" else "osteoforge_held_" + form.lower(),
+                "native_animation": CHARGED_ANIMATION if charged else "epicfight:biped/living/idle", "transform": transform}
+        data = {"owner": owner, "source": source, "generation": generation, "form": form, "phase": phase,
+                "native_item": item, "staff_provider": provider, "provider_version": WUKONG_VERSION if provider == "JINGUBANG" else "",
+                "server_native": dict(deepcopy(native), snapshot_tick=50+i, snapshot_valid=True), "client_native": deepcopy(native), "held_draw": draw}
+        if phase == "morph":
+            data["to"] = FORMS[generation]
+        if phase in {"charged", "after_charge"}:
+            data["native_charge"] = {"focus_before": .001, "focus_charged": 4.001, "focus_after": .001,
+                                     "server_animation": CHARGED_ANIMATION, "request": CHARGE_REQUEST}
+        result["screenshots"][name] = {"family_phase": data, "source_ability": "sans_osteoforge", "world_frame": 100+i, "sha256": f"{i:064x}"}
+    return result

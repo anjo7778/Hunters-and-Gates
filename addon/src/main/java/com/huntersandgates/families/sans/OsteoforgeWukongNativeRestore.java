@@ -63,6 +63,7 @@ final class OsteoforgeWukongNativeRestore {
         var denied=OsteoforgeWukongRestoreTransaction.Result.DENIED;
         if(player==null||source==null||envelope==null||capturedRules==null
                 ||player.getServer()==null||!player.getServer().isSameThread()
+                ||source.staffProvider()!=OsteoforgeSwitchLedger.StaffProvider.JINGUBANG
                 ||envelope.form()!=OsteoforgeSwitchLedger.Form.STAFF||!ITEM.equals(envelope.provider())
                 ||envelope.tick()!=player.serverLevel().getGameTime()||!source.authorizesRestore(player,envelope))
             return denied;
@@ -114,7 +115,7 @@ final class OsteoforgeWukongNativeRestore {
             var marker=custom.copyTag().getCompound(OsteoforgeEquipmentEscrow.MARKER);
             if(!marker.hasUUID("owner")||!marker.hasUUID("source")||!marker.getUUID("owner").equals(player.getUUID())
                     ||!marker.getUUID("source").equals(source.getUUID())||marker.getLong("generation")!=generation
-                    ||!"STAFF".equals(marker.getString("form")))return false;
+                    ||!"STAFF".equals(marker.getString("form"))||!"JINGUBANG".equals(marker.getString("staff_provider")))return false;
             if(!held.is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(OsteoforgeWukongCandidate.ITEM)))return false;
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);
             if(patch==null||patch.isVanillaMode()||patch.isStunned()||patch.isHoldingAny())return false;

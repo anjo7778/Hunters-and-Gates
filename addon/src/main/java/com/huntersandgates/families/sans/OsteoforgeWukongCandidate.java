@@ -49,6 +49,7 @@ public final class OsteoforgeWukongCandidate {
             return deny("server-thread player required");
         if(!player.isAlive()||player.isRemoved()||player.isSpectator())return deny("player unavailable");
         if(!ModList.get().isLoaded("wukong")||!ModList.get().isLoaded("epicfight"))return deny("native provider absent");
+        if(!OsteoforgeNativeForms.reviewedWukongProvider())return deny("unreviewed native provider version");
         var original=BuiltInRegistries.ITEM.getOptional(ITEM).filter(item->item!=Items.AIR);
         if(original.isEmpty()||!player.getMainHandItem().is(original.get())||player.getMainHandItem().getCount()!=1)
             return deny("exact JinGuBang not held");
@@ -77,7 +78,7 @@ public final class OsteoforgeWukongCandidate {
             var ids=motions.stream().map(a->a.registryName().toString()).toList();
             if(!ids.equals(COMBOS.get(innateId.substring(PREFIX.length()))))
                 return new Inspection(false,"original combo order mismatch",Optional.of(innate.getRegistryName()),ids);
-            return new Inspection(true,"native identity/order match; activation not authorized",Optional.of(innate.getRegistryName()),ids);
+            return new Inspection(true,"reviewed native identity and original combo order match",Optional.of(innate.getRegistryName()),ids);
         }catch(RuntimeException ex){return deny("native API: "+ex.getClass().getSimpleName());}
     }
 }

@@ -3,21 +3,106 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.149'
 }
 group = 'com.p1nero.wukong'
-version = '0.0.0-port-compile-only'
+version = '1.0.0-neoforge-staff-port.1'
+base.archivesName = 'wukong-native-staff'
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    includeEmptyDirs = false
+}
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+tasks.named('sourcesJar') {
+    from('../tools') {
+        include 'prepare_wukong_staff_registry.mjs', 'prepare_wukong_staff_neoforge.mjs',
+                'migrate_wukong_staff_runtime.mjs', 'prepare_wukong_staff_resources.mjs'
+        into 'rebuild/tools'
+    }
+    from(projectDir) {
+        include 'build.gradle', 'settings.gradle', 'dependencies.lock.json'
+        into 'rebuild/wukong-port-compile'
+    }
+    from('../addon') {
+        include 'gradlew', 'gradlew.bat', 'gradle/wrapper/**'
+        into 'rebuild/addon'
+    }
+}
 repositories { mavenCentral() }
-neoForge { version = '21.1.259' }
-def pins = new groovy.json.JsonSlurper().parse(file('../pack.lock.json'))
+sourceSets {
+    clientTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+    gameTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+    gameTestImplementation.extendsFrom implementation
+    gameTestCompileOnly.extendsFrom compileOnly
+    gameTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    clientTestImplementation.extendsFrom implementation
+    clientTestCompileOnly.extendsFrom compileOnly
+    clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+}
+neoForge {
+    version = '21.1.259'
+    addModdingDependenciesTo sourceSets.gameTest
+    addModdingDependenciesTo sourceSets.clientTest
+    mods {
+        wukong { sourceSet sourceSets.main }
+        wukong_test { sourceSet sourceSets.gameTest }
+        wukong_client_test { sourceSet sourceSets.clientTest }
+    }
+    runs {
+        clientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.wukong, mods.wukong_client_test]
+            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            systemProperty 'wukong.clientSmoke', 'true'
+            programArguments.addAll('--username','WukongStaffTest','--width','960','--height','540')
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.wukong, mods.wukong_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'wukong'
+            gameDirectory = layout.buildDirectory.dir('gametest-world').get().asFile
+        }
+    }
+}
+// This component's rebuild inputs must not depend on the enclosing pack's
+// release activation, which updates its own addon hash and version.
+def pins = new groovy.json.JsonSlurper().parse(file('dependencies.lock.json'))
 if (pins.minecraft != '1.21.1' || pins.neoforge != '21.1.259') throw new GradleException('Wrong managed target')
-def expected = pins.mods.findAll { it.projectID in [405076,388172] }
-if (expected.size() != 2) throw new GradleException('Missing exact Epic Fight and GeckoLib pins')
+def expected = pins.mods
+if (expected.size() != 2 || expected.collect { it.projectID }.toSet() != [405076,388172].toSet())
+    throw new GradleException('Missing exact Epic Fight and GeckoLib pins')
 def filesToCompile = expected.collect { pin ->
     def path = file("../addon/.runtime-libs/${pin.filename}")
     if (!path.isFile() || path.length()!=pin.size || java.security.MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()!=pin.sha256)
         throw new GradleException("Invalid port dependency: ${pin.filename}")
     path
 }
-dependencies { compileOnly files(filesToCompile) }
+dependencies {
+    compileOnly files(filesToCompile)
+    localRuntime files(filesToCompile)
+}
 sourceSets.main.java.setSrcDirs([file('../.wukong-port-work/src/main/java')])
-tasks.named('jar') { enabled = false }
+sourceSets.main.resources.setSrcDirs([file('../.wukong-port-work/src/main/resources')])
 tasks.named('compileJava') { options.compilerArgs += ['-Xmaxerrs','500'] }
+
+tasks.register('prepareClientSmokeEnvironment') {
+    group = 'verification'
+    doLast {
+        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory,'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:3\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+    }
+}
+tasks.named('runClientSmoke') { dependsOn 'prepareClientSmokeEnvironment' }

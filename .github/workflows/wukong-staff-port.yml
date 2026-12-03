@@ -1,19 +1,25 @@
-name: Wukong staff isolated port compile
+name: Wukong native staff acceptance
 on:
   push:
     branches: [feature/wukong-staff-neoforge-port]
     paths:
       - 'tools/prepare_wukong_staff*.mjs'
+      - 'tools/migrate_wukong_staff_runtime.mjs'
+      - 'tools/verify_wukong_staff_client.py'
       - 'wukong-port-compile/**'
       - 'addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukong*.java'
       - '.github/workflows/wukong-staff-port.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  compile-native-source:
+  native-staff-candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -34,7 +40,7 @@ jobs:
           java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongStateTest
           java -Xmx256m -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongProjectionTest
           java -cp "$RUNNER_TEMP/wukong-state-test" com.huntersandgates.families.sans.OsteoforgeWukongRestoreTransactionTest
-      - name: Prepare exact upstream source (not published)
+      - name: Prepare exact upstream source, native assets and license notices
         shell: bash
         run: |
           git init "$RUNNER_TEMP/wukong"
@@ -44,12 +50,59 @@ jobs:
           node tools/prepare_wukong_staff_neoforge.mjs "$RUNNER_TEMP/wukong" .wukong-port-work
       - name: Fetch existing hash-pinned dependencies
         run: python tools/fetch_addon_dependencies.py
-      - name: Compile against actual pinned NeoForge and Epic Fight
+      - name: Verify actual native registries, animations, stance custody and input guard
         shell: bash
         run: |
           chmod +x addon/gradlew
           set -o pipefail
-          addon/gradlew -p wukong-port-compile --no-daemon --console=plain compileJava 2>&1 | tee "$RUNNER_TEMP/wukong-compile.log"
+          rm -f wukong-port-compile/build/gametest-world/gametest-results.xml
+          addon/gradlew -p wukong-port-compile --no-daemon --console=plain runGameTestServer assemble 2>&1 | tee "$RUNNER_TEMP/wukong-compile.log"
+      - name: Require all original native staff tests and inspected archives
+        shell: python
+        run: |
+          import hashlib, json, os, re, sys
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          sys.path.insert(0, 'tools')
+          import wukong_provider as provider
+          report = Path('wukong-port-compile/build/gametest-world/gametest-results.xml')
+          if not report.is_file() or report.stat().st_size > 1024 * 1024:
+              raise ValueError('Missing or oversized native staff report')
+          cases = list(ET.parse(report).getroot().iter('testcase'))
+          expected = {name.lower() for name in (
+              'exactStaffRegistryHasNoPlayableSpells',
+              'originalStaffAnimationClipsLoadOnDedicatedServer',
+              'nativeStanceRequestsPreserveFocusAndRejectInvalidInput',
+              'originalNativePacketGuardAllowsOnlyMatchingPhysicalInput',
+              'stanceHandoffUsesTheActuallyTickedNativeDecayKey')}
+          if (len(cases) != len(expected) or {case.get('name') for case in cases} != expected
+                  or any(not case.get('classname', '').startswith('wukong:')
+                         or case.get('status', 'run') not in {'run', 'pass', 'passed'}
+                         or any(case.find(tag) is not None for tag in ('failure', 'error', 'skipped'))
+                         for case in cases)):
+              raise ValueError('Every exact native staff GameTest must pass once without skips')
+          source = os.environ['GITHUB_SHA']
+          if not re.fullmatch('[0-9a-f]{40}', source):
+              raise ValueError('Missing exact native staff source identity')
+          folder = Path('wukong-port-compile/build/libs')
+          runtime = (folder / provider.FILENAME).read_bytes()
+          sources = (folder / provider.SOURCES_FILENAME).read_bytes()
+          evidence = {'schema': 1, 'status': 'pass', 'source_commit': source,
+                      'tests': sorted(expected), 'passed': len(cases),
+                      'report_sha256': hashlib.sha256(report.read_bytes()).hexdigest(),
+                      'runtime': provider.inspect_provider(runtime),
+                      'sources': provider.inspect_sources(sources, runtime)}
+          report.with_name('native-results.json').write_text(json.dumps(evidence, indent=2) + '\n')
+          print(json.dumps(evidence, indent=2))
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Exercise actual staff controls, native combat and held renderer
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=30s 15m xvfb-run -a -s '-screen 0 1280x720x24' addon/gradlew -p wukong-port-compile --no-daemon --console=plain runClientSmoke 2>&1 | tee "$RUNNER_TEMP/wukong-client.log"
+      - name: Require exact-source original native staff framebuffer evidence
+        run: python tools/verify_wukong_staff_client.py
       - name: Archive bounded build diagnostics only
         if: always()
         shell: bash
@@ -58,12 +111,26 @@ jobs:
           if test -f "$RUNNER_TEMP/wukong-compile.log"; then
             tail -c 524288 "$RUNNER_TEMP/wukong-compile.log" > "$RUNNER_TEMP/wukong-diagnostics/compile.log"
           fi
+          if test -f "$RUNNER_TEMP/wukong-client.log"; then
+            tail -c 524288 "$RUNNER_TEMP/wukong-client.log" > "$RUNNER_TEMP/wukong-diagnostics/client.log"
+          fi
           if test -f .wukong-port-work/MIGRATION_STAGE.json; then
             cp .wukong-port-work/MIGRATION_STAGE.json "$RUNNER_TEMP/wukong-diagnostics/"
           fi
+          if test -f .wukong-port-work/src/main/resources/WUKONG-ASSET-PROVENANCE.json; then
+            cp .wukong-port-work/src/main/resources/WUKONG-ASSET-PROVENANCE.json "$RUNNER_TEMP/wukong-diagnostics/"
+          fi
+          if test -d wukong-port-compile/build/client-test-world/client-evidence; then
+            cp -R wukong-port-compile/build/client-test-world/client-evidence "$RUNNER_TEMP/wukong-diagnostics/"
+          fi
+          for report in gametest-results.xml native-results.json; do
+            if test -f "wukong-port-compile/build/gametest-world/$report"; then
+              cp "wukong-port-compile/build/gametest-world/$report" "$RUNNER_TEMP/wukong-diagnostics/"
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wukong-port-compile-diagnostics
+          name: wukong-native-staff-diagnostics
           path: ${{ runner.temp }}/wukong-diagnostics
           retention-days: 7

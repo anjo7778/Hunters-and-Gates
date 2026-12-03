@@ -38,7 +38,7 @@ jobs:
         run: python tools/inspect_sls_icons.py
       - name: Exercise rendered client and real native skill connection
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke
       - name: Require current successful client evidence
         run: python tools/verify_client_smoke.py
       - name: Assemble indexed optional visual ZIP collection

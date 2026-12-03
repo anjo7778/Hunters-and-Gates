@@ -5,9 +5,14 @@ import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.families.sans.OsteoforgeManifestation;
 import com.huntersandgates.families.sans.OsteoforgeNativeForms;
 import com.huntersandgates.families.sans.OsteoforgeSkillRules;
+import com.huntersandgates.families.sans.OsteoforgeWukongCandidate;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -48,8 +53,15 @@ public final class OsteoforgeHeldVisual {
         // tool-joint correction matrix before invoking ItemInHandRenderer.
         var model=Minecraft.getInstance().getItemRenderer().getModel(visualStack,actor.level(),actor,actor.getId()+context.ordinal());
         if(model==null)return false;
+        var nativeTransform=nativeStaffTransform(stack);
+        if(nativeTransform.isEmpty())return false;
         pose.pushPose();
         try{
+            // The bone draw replaces ItemInHandRenderer before the provider's
+            // ItemRenderer injection. Apply that same live animation transform
+            // in its original order, before the item's display-space transform.
+            // The native provider owns, expires and validates the per-stack data.
+            applyNativeStaffTransform(pose,nativeTransform.get());
             model.getTransforms().getTransform(context).apply(left,pose);
             var transition=source.visualFrame();
             double time=actor.level().getGameTime()-transition.getLong("start");
@@ -72,6 +84,36 @@ public final class OsteoforgeHeldVisual {
             }
         }finally{pose.popPose();}
         return true;
+    }
+    private static Optional<CompoundTag> nativeStaffTransform(ItemStack stack){
+        if(!OsteoforgeWukongCandidate.ITEM.equals(BuiltInRegistries.ITEM.getKey(stack.getItem())))
+            return Optional.of(new CompoundTag());
+        try{
+            var bridge=Class.forName("com.p1nero.wukong.item.StaffItemState").getMethod("readVisual",ItemStack.class);
+            if(bridge.getReturnType()!=CompoundTag.class||!java.lang.reflect.Modifier.isStatic(bridge.getModifiers()))
+                return Optional.empty();
+            var value=(CompoundTag)bridge.invoke(null,stack);
+            if(value==null)return Optional.empty();
+            for(String flag:new String[]{"WK_shouldScaleItem","WK_shouldTranslateItem"})
+                if(value.contains(flag)&&(!value.contains(flag,Tag.TAG_BYTE)
+                        ||(value.getByte(flag)!=0&&value.getByte(flag)!=1)))return Optional.empty();
+            if(value.getBoolean("WK_shouldScaleItem")&&!finiteFloats(value,"WK_XScale","WK_YScale","WK_ZScale"))return Optional.empty();
+            if(value.getBoolean("WK_shouldTranslateItem")&&!finiteFloats(value,"WK_XTranslation","WK_YTranslation","WK_ZTranslation"))return Optional.empty();
+            return Optional.of(value);
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError invalid){
+            // Returning false lets the original renderer handle the item.
+            return Optional.empty();
+        }
+    }
+    private static boolean finiteFloats(CompoundTag value,String...keys){
+        for(String key:keys)if(!value.contains(key,Tag.TAG_FLOAT)||!Float.isFinite(value.getFloat(key)))return false;
+        return true;
+    }
+    private static void applyNativeStaffTransform(PoseStack pose,CompoundTag value){
+        if(value.getBoolean("WK_shouldScaleItem"))
+            pose.scale(value.getFloat("WK_XScale"),value.getFloat("WK_YScale"),value.getFloat("WK_ZScale"));
+        if(value.getBoolean("WK_shouldTranslateItem"))
+            pose.translate(value.getFloat("WK_XTranslation"),value.getFloat("WK_YTranslation"),value.getFloat("WK_ZTranslation"));
     }
     private static boolean heldContext(ItemDisplayContext context){
         return context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND||context==ItemDisplayContext.FIRST_PERSON_RIGHT_HAND

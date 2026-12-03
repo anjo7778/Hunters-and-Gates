@@ -1,9 +1,11 @@
-// Exact upstream staff-only source migration. No binary or asset publication.
+// Exact upstream staff-only native source and resource migration.
 import {readFileSync,writeFileSync,readdirSync,mkdirSync} from "node:fs";
 import {resolve,join,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
+import {migrateStaffRuntime} from "./migrate_wukong_staff_runtime.mjs";
+import {prepareStaffResources} from "./prepare_wukong_staff_resources.mjs";
 function migrateDataKeyRegistry(source){
  const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error("Unexpected registry anchor "+a);return s.replace(a,b);};
  const schema=[...source.matchAll(/RegistryObject<SkillDataKey<([^>]+)>>\s+(\w+)\s*=\s*DATA_KEYS\.register\("([^"]+)"/g)].map(m=>({type:m[1],field:m[2],id:m[3]}));
@@ -254,10 +256,10 @@ function migrateStance(path,source){
         return Boolean.TRUE.equals(data.getDataValue(WukongSkillDataKeys.IS_CHARGING))
                 || Boolean.TRUE.equals(data.getDataValue(WukongSkillDataKeys.Thrust_IS_CHARGING));
     }
-    private static int decay(SkillDataManager data) {
-        Integer n = data.getDataValue(WukongSkillDataKeys.CHARGED4_TIMER);
-        if (n == null) n = data.getDataValue(WukongSkillDataKeys.Thrust_CHARGED4_TIMER);
-        if (n == null) n = data.getDataValue(WukongSkillDataKeys.GREATSAGE_CHARGED4_TIMER);
+    private static int decay(SkillContainer container) {
+        var key = container.getSkill() == WukongSkills.THRUST_HEAVY_ATTACK
+                ? WukongSkillDataKeys.Thrust_CHARGED4_TIMER : WukongSkillDataKeys.CHARGED4_TIMER;
+        Integer n = container.getDataManager().getDataValue(key);
         return n == null ? 0 : Math.max(0,n);
     }
     private static void restoreFocus(SkillContainer container, int stack, float resource, int timer) {
@@ -265,9 +267,9 @@ function migrateStance(path,source){
         skill.setConsumptionSynchronize(container, Math.min(resource, container.getMaxResource()));
         skill.setStackSynchronize(container, Math.min(stack, skill.getMaxStack()));
         var data = container.getDataManager();
-        if (data.hasData(WukongSkillDataKeys.CHARGED4_TIMER)) data.setDataSync(WukongSkillDataKeys.CHARGED4_TIMER,timer);
-        if (data.hasData(WukongSkillDataKeys.Thrust_CHARGED4_TIMER)) data.setDataSync(WukongSkillDataKeys.Thrust_CHARGED4_TIMER,timer);
-        if (data.hasData(WukongSkillDataKeys.GREATSAGE_CHARGED4_TIMER)) data.setDataSync(WukongSkillDataKeys.GREATSAGE_CHARGED4_TIMER,timer);
+        var key = skill == WukongSkills.THRUST_HEAVY_ATTACK
+                ? WukongSkillDataKeys.Thrust_CHARGED4_TIMER : WukongSkillDataKeys.CHARGED4_TIMER;
+        if (data.hasData(key)) data.setDataSync(key,timer);
     }
     public static void syncSlot(ServerPlayerPatch patch, SkillContainer slot) {
         EpicFightNetworkManager.sendToPlayer(slot.createSyncPacketToLocalPlayer(), patch.getOriginal());
@@ -300,7 +302,7 @@ function migrateStance(path,source){
         ItemStack item=p.getMainHandItem();
         if (!WukongWeaponCategories.isWeaponValid(item)) return;
         CapabilityItem cap=EpicFightCapabilities.getItemStackCapability(item);
-        int stack=innate.getStack(), timer=decay(innate.getDataManager());
+        int stack=innate.getStack(), timer=decay(innate);
         float resource=innate.getResource();
         if (stack<0 || stack>4 || !Float.isFinite(resource) || resource<0) return;
         Skill previous=stance.getSkill();
@@ -647,8 +649,9 @@ function migrateHeavyListeners(path,source,maskJava) {
     .replaceAll("event.getAttackDamage()","event.getOriginalDamage()")
     .replaceAll("event.getForgeEvent().getEntity()","event.getTarget()");
   body=body.replace(/(\s*event\.cancel\(\);)\s*event\.cancel\(\);/g,"$1");
-  body=body.replace(/(\s*var autoAnimations = capabilityItem\.getAutoAttackMotion\(nativePatch\);)\s*var autoAnimations = capabilityItem\.getAutoAttackMotion\(nativePatch\);/g,"$1");
-  body=body.replace(/(\s*var autoAnimations = (?:capabilityItem|capability)\.getAutoAttackMotion\([^;]+\);)/g,"$1\n                    if (autoAnimations == null) return;");
+  // Upstream contains a mojibake comment with a declaration on its text line,
+  // followed by the live declaration. Do not deduplicate through Java comments.
+  body=body.replace(/^([ \t]*var autoAnimations = (?:capabilityItem|capability)\.getAutoAttackMotion\([^;]+\);)/gm,"$1\n                    if (autoAnimations == null) return;");
   if(body.includes("event.getTarget().getCapability(EpicFightCapabilities.CAPABILITY_ENTITY).ifPresent")){
     const old=/event\.getTarget\(\)\.getCapability\(EpicFightCapabilities\.CAPABILITY_ENTITY\)\.ifPresent\(entityPatch -> \{\s*if\(entityPatch instanceof LivingEntityPatch<\?> livingEntityPatch\)\{\s*if\(livingEntityPatch\.getEntityState\(\)\.knockDown\(\)\)\{\s*event\.getDamageSource\(\)\.setStunType\(StunType\.NONE\);\s*\}\s*\}\s*\}\);/g;
     if([...body.matchAll(old)].length!==1)throw Error("Unexpected target attachment lookup");
@@ -1043,8 +1046,7 @@ const presetFile=join(javaRoot,nativePresetPath);
 const presetAudit=migrateWeaponPreset(readFileSync(presetFile,"utf8"));
 writeFileSync(presetFile,presetAudit.source);
 writeFileSync(join(javaRoot,"mixin/WukongNativeInputGateMixin.java"),inputGateSource,{flag:"wx"});
-// Guard registration is mandatory in the eventual standalone mod metadata; this isolated
-// compile intentionally publishes no resource or runnable binary.
+// The runtime resource stage below installs this required input guard explicitly.
 const guardResources=join(output,"staff-port-required-resources");
 mkdirSync(guardResources,{recursive:true});
 writeFileSync(join(guardResources,"wukong.staff_input_guard.mixins.json"),inputGateConfig,{flag:"wx"});
@@ -1087,9 +1089,11 @@ const hookAnchor="bus.addListener(PacketHandler::register);";
 if(s.split(hookAnchor).length!==2)throw Error("Native entrypoint hook anchor mismatch");
 s=s.replace(hookAnchor,()=>hookAnchor+"\n        yesman.epicfight.api.event.EpicFightEventHooks.Registry.WEAPON_CAPABILITY_PRESET.registerEvent(com.p1nero.wukong.epicfight.weapon.WukongWeaponCapabilityPresets::register);");
 writeFileSync(main,s);
+const staffClosure=migrateStaffRuntime(output);
+const staffResources=prepareStaffResources(upstream,output);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
-Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
+Object.assign(manifest,{stage:"staff-only native source and resources; runtime acceptance required",playable:false,nativeDataKeys:keys.schema.length,
     migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,migratedStanceControl:stanceAudit,migratedStaffCombat:staffCombatAudit,migratedHeavyListeners:heavyListenerAudit,migratedHeavyExecution:heavyExecutionAudit,migratedWeaponPreset:presetAudit.styles,nativeInputGuardRequired:true,migratedStaffRenderer:staffRendererAudit,isolatedStaffVisualScope:true,registryIds:keys.schema.map(x=>x.id),
-    remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
+    staffClosure,staffResources,remaining:["Native dedicated server, real client and combat/state equivalence acceptance","Staff-only reachability and native input authorization runtime audit","Sans custody integration and provider admission after acceptance"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
-console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");
+console.log("Prepared native staff candidate: "+staffClosure.sourceFiles+" Java files, "+keys.schema.length+" original native keys, "+staffResources.assets+" source-pinned assets; runtime acceptance required.");

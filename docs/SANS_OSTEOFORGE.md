@@ -1,7 +1,10 @@
 # Sans: Osteoforge (Bone Arsenal)
 
-Implementation status: **native registry resolver integrated; equipment adapter
-and in-game acceptance pending**.
+This document preserves the original source investigation and equipment
+contract. Its foundation-stage status statements below are historical. Current
+controls and provider behavior are in [Playing Sans](SANS_PLAYABLE_GUIDE.md#osteoforge-controls);
+the exact native staff source, packaging and acceptance boundaries are in
+[the JinGuBang port record](WUKONG_STAFF_PORT.md).
 Owner: lead. This extends Sans in Hunters & Gates; it is not another power or
 progression mod. Existing Sans abilities, native SLR progression/resources and
 the six other development lanes remain intact.

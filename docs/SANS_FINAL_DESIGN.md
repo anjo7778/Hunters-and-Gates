@@ -491,7 +491,7 @@ The current parser's 64-per-family storage limit therefore needs a reviewed **Sa
 | Area | What this design establishes | Runtime status boundary |
 |---|---|---|
 | Existing 47 entries | Exact stable identities, old gates/costs/CD preserved | Audited on the consolidated candidate; not proof of a final all-Sans release |
-| Osteoforge | Full native handoff, state, custody and visual contract | Integration and Wukong port acceptance remain source-specific work |
+| Osteoforge | Full native handoff, state, custody and visual contract | Current implementation and exact-source acceptance are recorded in the playable and native staff guides |
 | Colossus | Earned 3-slot behavior, free physical attacks, paid beam/upkeep/recovery | Earlier component/native evidence exists; complete combined release/gameplay acceptance is separate |
 | Jobs and trials | Reachable Job Change, separate ordinary mastery, native lineage, exact encounter objectives | Candidate implementations do not establish completed native selection, evolutions or natural playthrough |
 | New profiles, passives, expansion and ranges | Complete initial gameplay rules and numerical defaults | Requires implementation and measured balance |

@@ -18,6 +18,13 @@ on:
       - '.github/workflows/city-client.yml'
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'
+      - 'tools/wukong_provider.py'
+      - 'tools/prepare_wukong_provider.py'
+      - 'tools/prepare_wukong_staff*.mjs'
+      - 'tools/migrate_wukong_staff_runtime.mjs'
+      - 'tools/verify_wukong_staff_client.py'
+      - 'wukong-port-compile/**'
+      - '.github/workflows/wukong-staff-port.yml'
       - 'tools/packlib.py'
       - 'tests/**'
       - 'manifest.json'
@@ -48,6 +55,9 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}
 
 jobs:
+  native-staff:
+    uses: ./.github/workflows/wukong-staff-port.yml
+
   client-smoke:
     uses: ./.github/workflows/client.yml
 
@@ -102,13 +112,13 @@ jobs:
         run: python tools/verify_asset_library.py
       - name: Build addon and run unit tests
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true build
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :build
       - name: Test native System integration in a disposable game world
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
       - name: Verify player powers with optional Hunter Society absent
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Collect scrubbed test evidence
         if: always()
         run: python tools/collect_addon_results.py
@@ -133,7 +143,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke]
+    needs: [build-and-test, client-smoke, city-smoke, native-staff]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

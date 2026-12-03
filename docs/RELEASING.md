@@ -14,7 +14,7 @@ pack's lock schema.
    and merge it to `main` while the pack can still reference its previous release.
 3. Create `release/huntersgates-v<mod_version>` from that reviewed source. The
    powers workflow validates the branch name, builds the addon, and requires
-   successful unit, native, rendered-client and city-regression jobs for the exact
+   successful unit, native, rendered-client, original-staff and city-regression jobs for the exact
    source commit. The city gate includes native tests with Lost Cities, rendered
    city save/rejoin, both independent generation-order seeds and the city-disabled
    diagnostic control.
@@ -78,6 +78,25 @@ fields, duplicate declarations, changed dependency conditions and donor classes
 remain rejected. Studio's separate archive validation checks the
 sole mod identity and version; these declarations do not change its validator.
 The installed pack continues to use the existing schema-2 JAR delivery.
+
+The Sans release also carries the separately attributed native Wukong staff
+component. Its exact runtime JAR is registered once through NeoForge Jar-in-Jar;
+the complete corresponding-source JAR is stored separately under
+`META-INF/sources` and is not loaded as a mod. The release inspector requires both
+archives, the exact component coordinate and version, the original license and
+notices, the closed staff-only class inventory and every pinned resource. The
+release receipt binds both component hashes to the enclosing addon hash. An
+unrelated nested JAR, extra class, changed asset or missing source companion
+fails publication. This packaging retains one outer addon pin and needs no
+Studio delivery-protocol change.
+
+The provider has its own fixed dependency lock containing the two reviewed
+Epic Fight and GeckoLib artifacts. Activating an addon release changes the pack
+pin without changing that corresponding-source rebuild kit. The reusable
+original-staff acceptance job runs its actual dedicated-server and graphical
+tests and is a required publication dependency. Root addon tasks use explicit
+paths such as `:runClientSmoke`; the provider's separate tests do not replace the
+complete addon gameplay checks.
 
 The addon and its dependencies share one ownership record and update transaction.
 Downloads and validation finish before managed files change. Backups cover every

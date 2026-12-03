@@ -210,6 +210,8 @@ public final class RenderedClientSmoke {
     private double frameLootCameraDistance, frameLootPlayerDistance, frameLootCenterDot;
     private CameraType cameraBeforeLootCapture;
     private CameraType cameraBeforeArenaCapture;
+    private CameraType cameraBeforeEffectGallery;
+    private boolean hudBeforeEffectGallery;
     private boolean hudBeforeArenaCapture;
     private int arenaClearTick=-1,arenaClearWorldFrame=-1;
     private java.lang.reflect.Field nativeCinematicCurrent;
@@ -1210,25 +1212,25 @@ public final class RenderedClientSmoke {
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
         screenshot("reconnected", -1);
-        // Shader-free rendering already had a verified gallery viewpoint.
-        // Do not change its background/exposure to solve a shader-only issue.
-        if(shaderEnvironment.usesActiveShaders()){
-            // Isolated neutral backdrop; neither player body nor sky/HUD may
-            // substitute for the actual upper red and lower cyan effect pixels.
-            serverAction("prepare neutral gallery backdrop",p->{
-                resetPosition(p);
-                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
-                    p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
-            });
-            action("select fixed first person gallery viewpoint",()->{
-                mc.options.setCameraType(CameraType.FIRST_PERSON);
-                mc.options.hideGui=true;
-                mc.gui.getChat().clearMessages(false);
-            });
-            waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
-                    &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
-                    &&galleryBasis().forward().z>.99);
-        }
+        // Reconnect and native gate feedback leave a third-person camera and
+        // chat over the lower trail. Give every renderer mode the same explicit
+        // neutral fixture; require the actual effect pixels without HUD/body
+        // occlusion or blue-sky tint determining the material color predicate.
+        serverAction("prepare neutral gallery backdrop",p->{
+            resetPosition(p);
+            for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
+        });
+        action("select fixed first person gallery viewpoint",()->{
+            cameraBeforeEffectGallery=mc.options.getCameraType();hudBeforeEffectGallery=mc.options.hideGui;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui=true;
+            mc.gui.getChat().clearMessages(false);
+        });
+        waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+                &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                &&mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.options.hideGui
+                &&galleryBasis().forward().z>.99);
         screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
@@ -1269,7 +1271,10 @@ public final class RenderedClientSmoke {
         screenshot("gate_gallery_omega_stabilizing", -1);
         action("enable test-only gate labels", () -> gateGallery=5);
         screenshot("gate_gallery_labels", -1);
-        action("clear isolated gate gallery", () -> {gateGallery=-1;mc.options.hideGui=false;});
+        action("clear isolated gate gallery", () -> {
+            gateGallery=-1;mc.options.hideGui=hudBeforeEffectGallery;
+            mc.options.setCameraType(cameraBeforeEffectGallery);
+        });
         action("open read-only gate inspection fixture", () -> mc.setScreen(new GateInspectionScreen(
                 GateInspection.reported(GateAppearance.of("OMEGA","RED","UNSTABLE"),2380))));
         waitFor("gate inspector exposes exact reported snapshot", () -> mc.screen instanceof GateInspectionScreen screen
@@ -1291,7 +1296,10 @@ public final class RenderedClientSmoke {
         screenshot("equipment_gallery_cinematic", -1);
         action("sample model UV layers and weapon sweep", () -> equipmentGallery=2);
         screenshot("equipment_uv_sweep", -1);
-        action("clear equipment effect gallery", () -> equipmentGallery=-1);
+        action("clear equipment effect gallery", () -> {
+            equipmentGallery=-1;mc.options.hideGui=hudBeforeEffectGallery;
+            mc.options.setCameraType(cameraBeforeEffectGallery);
+        });
         action("open native equipment preview", () -> mc.setScreen(new EquipmentPreviewScreen()));
         waitFor("equipment gallery displays fire sample", () -> mc.screen instanceof EquipmentPreviewScreen s
                 &&s.sample().appearance().element()==EquipmentAppearance.Element.FIRE);
@@ -1320,9 +1328,8 @@ public final class RenderedClientSmoke {
             clearTargets(p);
             var level=p.serverLevel();
             // Remove the test-only gallery wall before provider/road fixtures.
-            if(shaderEnvironment.usesActiveShaders())
-                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
-                    level.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
+            for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                level.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
             for(int x=-6;x<=6;x++)for(int z=2;z<=9;z++)
                 level.setBlockAndUpdate(new BlockPos(x,80,z),
                         (Math.abs(x)>=5?Blocks.LIGHT_GRAY_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
@@ -3751,6 +3758,9 @@ public final class RenderedClientSmoke {
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
+        } else if(name.startsWith("fx_")||name.startsWith("gate_gallery_")
+                ||name.startsWith("equipment_gallery_")||name.equals("equipment_uv_sweep")){
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
         } else if(!name.equals("tournament_arena"))mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;

@@ -5,9 +5,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
 
 /** Exact native weapon identities. This is a resolver, never an item grant or equip operation. */
 public final class OsteoforgeNativeForms {
+    public static final String WUKONG_STAFF_VERSION="1.0.0-neoforge-staff-port.1";
     public enum Form {
         SPEAR("Bone Spear","agony"),
         STAFF("Bone Staff","netherite_staff"),
@@ -20,8 +22,15 @@ public final class OsteoforgeNativeForms {
         public Form next(){return values()[(ordinal()+1)%values().length];}
     }
     private OsteoforgeNativeForms(){}
-    /** Release interlock: registry presence is not permission to select this unverified provider. */
-    static OsteoforgeSwitchLedger.StaffProvider admittedStaffProvider(){return OsteoforgeSwitchLedger.StaffProvider.WOM;}
+    /** Only the reviewed isolated staff build is admitted. A source pins this decision once. */
+    static OsteoforgeSwitchLedger.StaffProvider admittedStaffProvider(){
+        return reviewedWukongProvider()&&resolve(Form.STAFF,OsteoforgeSwitchLedger.StaffProvider.JINGUBANG).isPresent()
+                ?OsteoforgeSwitchLedger.StaffProvider.JINGUBANG:OsteoforgeSwitchLedger.StaffProvider.WOM;
+    }
+    static boolean reviewedWukongProvider(){
+        return ModList.get().getModContainerById("wukong")
+                .filter(mod->WUKONG_STAFF_VERSION.equals(mod.getModInfo().getVersion().toString())).isPresent();
+    }
     static ResourceLocation itemId(Form form,OsteoforgeSwitchLedger.StaffProvider provider){
         if(form==null||provider==null)throw new IllegalArgumentException("Missing native provider");
         return form==Form.STAFF?ResourceLocation.parse(provider.itemId()):form.itemId();
@@ -35,5 +44,8 @@ public final class OsteoforgeNativeForms {
         return BuiltInRegistries.ITEM.getOptional(form.itemId()).filter(item->item!=Items.AIR);
     }
     public static boolean completeNativeFallback(){for(var form:Form.values())if(resolve(form).isEmpty())return false;return true;}
-    public static String staffProvider(){return "Weapons of Miracles Staff (native fallback; JinGuBang port not verified)";}
+    public static String staffProvider(){
+        return admittedStaffProvider()==OsteoforgeSwitchLedger.StaffProvider.JINGUBANG
+                ?"Wukong JinGuBang (original native staff)":"Weapons of Miracles Staff (native fallback)";
+    }
 }

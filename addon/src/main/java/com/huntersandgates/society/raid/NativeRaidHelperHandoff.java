@@ -92,6 +92,28 @@ public final class NativeRaidHelperHandoff {
         return profile;
     }
 
+    record LivingHelper(HunterEntity body,int slot,int fatigue) {}
+
+    /** Exact loaded native helper roster for local rescue; partial or ambiguous rosters remain native-only. */
+    static List<LivingHelper> livingParty(ServerPlayer viewer,NativeRaidInstance.Access access){
+        if(viewer==null||access==null)return List.of();
+        var tags=viewer.getPersistentData();var server=viewer.getServer();
+        if(session(viewer,server,tags)==null||server.overworld()==null)return List.of();
+        var rows=roster(tags);
+        if(rows.size()<4||rows.size()>8||rows.size()!=tags.getList("hs_active_gate_npcs",Tag.TAG_COMPOUND).size())return List.of();
+        var data=HunterSocietySavedData.get(server.overworld());
+        var helpers=new TreeMap<Integer,LivingHelper>();
+        for(var row:rows){
+            var body=loaded(server,row.body());var p=reviewed(viewer,data,row,body);
+            if(p==null||body.level()!=viewer.level()||body.isNoAi()||body.distanceToSqr(viewer)>256
+                    ||!access.includes(body,false)||p.combatFatigue<0||p.combatFatigue>100
+                    ||!body.getPersistentData().contains("hs_raid_slot",Tag.TAG_INT))return List.of();
+            int slot=body.getPersistentData().getInt("hs_raid_slot");
+            if(slot<0||helpers.putIfAbsent(slot,new LivingHelper(body,slot,p.combatFatigue))!=null)return List.of();
+        }
+        return List.copyOf(helpers.values());
+    }
+
     private static RaidHelperHealthHandoff existing(CompoundTag tags,Session session){
         if(!tags.contains(KEY))return new RaidHelperHealthHandoff(session);
         if(!tags.contains(KEY,Tag.TAG_BYTE_ARRAY))return null;
@@ -103,6 +125,7 @@ public final class NativeRaidHelperHandoff {
 
     /** Actual native transition or final cleanup: save existing native runtime and ownership before discard. */
     public static Capture prepare(ServerPlayer viewer,MinecraftServer server,CompoundTag tags,boolean transition){
+        NativeRaidRescue.beforeCleanup(viewer,tags);
         var session=session(viewer,server,tags);
         if(session==null||server.overworld()==null)return null;
         var data=HunterSocietySavedData.get(server.overworld());

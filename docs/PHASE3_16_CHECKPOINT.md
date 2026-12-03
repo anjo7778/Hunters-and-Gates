@@ -2615,6 +2615,51 @@ justify it.
   remain unfinished. No main merge or release. The branch must not
   be described as complete merely because an earlier subset passed.
 
+## Consolidated raid completion work (checkpoint 70): actual living casualty transport
+
+- The completed consolidated CI 47026800097 compiled all source and
+  native test fixtures, then ran 491 required native GameTests; 490
+  passed and the only failure was the same nearby raid-planning
+  preservation assertion addressed in checkpoint 69. At inspection
+  corrected run 47030298040 remained queued. No new full native
+  acceptance is inferred.
+- The hash-pinned SLHS squad controller calls its existing 28-block
+  assault target query before assigning assault targets or native
+  follow navigation. Capture the original candidate list during that
+  exact native tick, before optional target/retreat preference changes;
+  one empty original query is required, not an inferred quiet room
+  based on a suppressed pursuit. Existing bodyguard roles are untouched.
+- With opted-in tactics, an exact current native session, four to eight
+  fully reviewed living helper bodies, no live target assignment and
+  bounded native proximity, pair critically wounded assault Hunters
+  (at most 20% actual HP) with nearby unengaged healthy assault Hunters
+  (at least 65% HP, fatigue at most 50, within 2.5 blocks). Both must be
+  in the existing native follow range, and the carrier no farther from
+  the party leader than the patient. Use normal Minecraft startRiding,
+  never forced mounting, a custom teleport or a second movement loop.
+  Carrier navigation remains native. Release only the exact marked
+  owned pair on a nonquiet query, changed availability/roster, low
+  carrier health/high fatigue, patient recovery or arrival near the
+  leader. Before actual native cleanup, release owned rescue mounts
+  before the original bodies are discarded and existing resource
+  capture runs. No death reversal, fabricated healing, new raid
+  rewards, exit permission or hidden dungeon scan.
+- Actual Java 21 standalone run of RaidCasualtyTransport
+  blob `679d098eedfa827139d7a0bffc2b3007f01c0b9f`:
+  10,000 randomized groups, 779 selected pairs, 46,765 assertions
+  passed (uniqueness, adjacency, health/fatigue, native quiet condition,
+  permutation, duplicate refusal and continuation rules). Added JUnit
+  and extended the native squad fixture to require actual mount and
+  release of a living helper. Minecraft mount/navigation, generated
+  interior extraction and native exit interaction remain unverified.
+- Native expansion DatapackDungeonGateHandler.enter accepts a
+  ServerPlayer, not an autonomous NPC. Autonomous interior creation,
+  remote rescue dispatch, independent lawful exit traversal and an
+  authoritative shared-content encounter outcome replacement still
+  require additional reviewed integration and acceptance. Do not
+  represent this local living-body rescue as completion of those
+  roadmap requirements. No main merge or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

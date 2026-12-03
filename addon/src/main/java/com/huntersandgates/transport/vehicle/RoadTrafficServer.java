@@ -568,6 +568,39 @@ public final class RoadTrafficServer {
         }
         return true;
     }
+    /** At most four failed loaded columns; observes the same native support and
+     * headroom checks without loading chunks, repairing blocks or granting travel. */
+    private static String pavementFailureSamples(ServerLevel level,RoadVehicleRoute.Path path,double progress,double halfWidth){
+        var plan=RoadConstructionServer.planFor(level).orElse(null);
+        if(plan==null)return "physical_plan_unavailable";
+        var failures=new java.util.ArrayList<Map<String,Object>>();var seen=new java.util.HashSet<Long>();
+        for(double ahead=progress;ahead<=Math.min(path.distance(),progress+10)&&failures.size()<4;ahead+=1)
+            for(double lane:new double[]{2-halfWidth,2,2+halfWidth}){
+                if(failures.size()>=4)break;
+                var point=path.sample(ahead,lane);int x=(int)Math.floor(point.x()),z=(int)Math.floor(point.z());
+                if(!seen.add(net.minecraft.world.level.ChunkPos.asLong(x,z))||RoadConstructionServer.traversableLoaded(level,x,z))continue;
+                var facts=new java.util.LinkedHashMap<String,Object>();facts.put("x",x);facts.put("z",z);
+                var column=plan.surface(x,z).orElse(null);facts.put("column",column==null?"absent":column.toString());
+                var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);facts.put("loaded",chunk!=null);
+                if(chunk!=null){
+                    boolean proof=chunk.hasData(RoadConstructionServer.CHUNK_PROOF);facts.put("has_proof",proof);
+                    facts.put("proof_matches",proof&&plan.fingerprint().equals(chunk.getData(RoadConstructionServer.CHUNK_PROOF)));
+                    if(column!=null){
+                        var at=new BlockPos(x,column.floorY(),z);var support=chunk.getBlockState(at);
+                        facts.put("floor_y",column.floorY());facts.put("surface_y",column.surfaceY());facts.put("support",support.toString());
+                        facts.put("support_fluid",support.getFluidState().toString());facts.put("support_shape",support.getCollisionShape(chunk,at).toString());
+                        var headroom=new java.util.ArrayList<String>();
+                        for(int y=column.floorY()+1;y<=column.floorY()+com.huntersandgates.transport.roads.RoadConstructionPlan.CLEARANCE;y++){
+                            var pos=new BlockPos(x,y,z);var state=chunk.getBlockState(pos);
+                            if(!state.isAir()||!state.getFluidState().isEmpty())headroom.add(y+"="+state+"/fluid="+state.getFluidState()+"/shape="+state.getCollisionShape(chunk,pos));
+                        }
+                        facts.put("non_air_headroom",headroom);
+                    }
+                }
+                failures.add(Map.copyOf(facts));
+            }
+        return failures.toString();
+    }
     /** Bounded read-only inspection of the same physical gates used by the chauffeur. */
     public static Map<String,String> diagnostics(ServerLevel level,UUID vehicleId){
         var state=TransportService.state(level.getServer());var vehicle=state==null?null:state.vehicle(vehicleId);
@@ -613,6 +646,7 @@ public final class RoadTrafficServer {
         result.put("routeAvailable",Boolean.toString(state.available(route)));
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
+        if("false".equals(result.get("pavementAhead")))result.put("pavementFailureSamples",pavementFailureSamples(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0)));
         result.put("clear",Boolean.toString(AutomobilityAdapter.clearRoad(level,RoadConstructionServer.planFor(level).orElse(null),targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));
         result.put("clearancePolicy","completed_per_column_grade");
         double width=Math.max(2.5,auto.getBbWidth()),height=Math.max(3,auto.getBbHeight());

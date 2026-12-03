@@ -184,6 +184,7 @@ neoForge {
             systemProperty 'huntersgates.modernCountries', providers.gradleProperty('modernCountries').getOrElse('2')
             systemProperty 'huntersgates.modernRegionals', providers.gradleProperty('modernRegionals').getOrElse('1')
             systemProperty 'huntersgates.modernFerrySmoke', providers.gradleProperty('modernFerrySmoke').getOrElse('false')
+            systemProperty 'huntersgates.modernTaxiDiagnostic', providers.gradleProperty('modernTaxiDiagnostic').getOrElse('false')
             systemProperty 'huntersgates.nativeClockPauseProbe', providers.gradleProperty('nativeClockPauseProbe').getOrElse('false')
             programArguments.addAll('--username', 'HG_Modern_Test', '--width', '1280', '--height', '720')
         }

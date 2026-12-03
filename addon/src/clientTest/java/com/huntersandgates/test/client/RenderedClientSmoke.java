@@ -1927,7 +1927,8 @@ public final class RenderedClientSmoke {
             }
             private void arm(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
                 if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_"))throw new IllegalArgumentException("Short frame capture must belong to its family ability");
-                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView));});
+                // Final Judgment arms four directional commands plus bones and firing before its paid cast.
+                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<6,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView));});
             }
             @Override public void check(boolean condition,String message){
                 RenderedClientSmoke.this.check(condition,message);

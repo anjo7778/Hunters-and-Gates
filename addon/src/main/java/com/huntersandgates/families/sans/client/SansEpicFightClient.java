@@ -47,9 +47,10 @@ public final class SansEpicFightClient {
             var gesture=SansEpicFightAnimations.Loaded.gesture(layer.animationPlayer.getRealAnimation());
             if(gesture==SansCastGesture.NONE)return;
             var armature=patch.getArmature();
-            if(armature==null||!armature.hasJoint("Hand_R")||!armature.hasJoint("Root")||!armature.hasJoint("Thigh_R"))return;
+            String handJoint=gesture.arm().joint("Hand");
+            if(armature==null||!armature.hasJoint(handJoint)||!armature.hasJoint("Root")||!armature.hasJoint("Thigh_R"))return;
             var matrices=armature.getPoseMatrices();
-            int hand=armature.searchJointByName("Hand_R").getId(),root=armature.searchJointByName("Root").getId(),thigh=armature.searchJointByName("Thigh_R").getId();
+            int hand=armature.searchJointByName(handJoint).getId(),root=armature.searchJointByName("Root").getId(),thigh=armature.searchJointByName("Thigh_R").getId();
             if(matrices==null||hand<0||root<0||thigh<0||hand>=matrices.length||root>=matrices.length||thigh>=matrices.length
                     ||matrices[hand]==null||matrices[root]==null||matrices[thigh]==null)return;
             SansCastClient.nativeDraw(entity,gesture,copy(matrices[hand]),copy(matrices[root]),copy(matrices[thigh]));

@@ -3,6 +3,7 @@ package com.huntersandgates.families.sans.clienttest;
 import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.families.sans.*;
+import com.huntersandgates.families.sans.client.SansCastClient;
 import com.huntersandgates.integration.EpicFightGuardBridge;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
@@ -56,7 +57,8 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
  * Earlier mastery/room witnesses and God observations are explicit test data;
  * native selection, physical item consumption, journals, claims, paid casts,
  * production controllers and the observed framebuffer are real runtime paths.
- * This accepts the existing controller presentation, not a Motion Lab port. */
+ * Directional caster captures use a fully resistant victim and therefore do
+ * not establish victim throw motion or the full Motion Lab presentation. */
 public final class SansAuthorityClientProbe {
     public static final Set<String> ROOTS=Set.of("sans_absolute_dominion","sans_final_judgment","sans_infinite_corridor","sans_gaster_armageddon");
     private static final String DOMINION="sans_absolute_dominion",FINAL="sans_final_judgment",CORRIDOR="sans_infinite_corridor",ARMAGEDDON="sans_gaster_armageddon";
@@ -83,7 +85,7 @@ public final class SansAuthorityClientProbe {
         });
         first.await("the real observer reaches the separate Authority arena",()->f.viewerReady());
         stage(hosts.apply(DOMINION),f,DOMINION,List.of("active"));
-        stage(hosts.apply(FINAL),f,FINAL,List.of("bones","firing"));
+        stage(hosts.apply(FINAL),f,FINAL,List.of("command_left","bones","command_right","command_up","command_down","firing"));
         stage(hosts.apply(CORRIDOR),f,CORRIDOR,List.of("apertures"));
         var god=hosts.apply(ARMAGEDDON);
         god.serverAction("start the real post-Authority quest with disclosed render prerequisites",viewer->f.startQuest());
@@ -101,6 +103,7 @@ public final class SansAuthorityClientProbe {
         host.serverAction("prepare bounded native paid render case "+id,viewer->f.prepareCast(id));
         host.serverAwait("ordinary native action readiness for earned "+id,viewer->f.ready()&&SansCombatStates.safeExit(f.owner)
                 &&!EpicFightGuardBridge.isActionLocked(f.owner)&&!f.owner.isUsingItem());
+        if(id.equals(FINAL))host.await("the tracked paid owner receives native Epic Fight mode",f::nativeCasterReady);
         host.action("reset source-specific render observations "+id,()->FamilyRenderAudit.reset(id));
         for(String phase:phases){
             String name="probe_"+id+"_earned_"+phase;
@@ -227,7 +230,7 @@ public final class SansAuthorityClientProbe {
             require(ready(),"The same real paid owner and target remain alive");PowerCombat.clear(owner);SansCorridorController.clearSelection(owner);
             owner.setPos(origin);owner.setYRot(0);owner.setXRot(0);owner.setDeltaMovement(Vec3.ZERO);owner.setOnGround(true);
             var patch=EpicFightCapabilities.getServerPlayerPatch(owner);require(patch!=null,"Native Epic Fight owner exists");
-            patch.toEpicFightMode(false);patch.setModelYRot(0,true);patch.setStamina(patch.getMaxStamina());
+            patch.toEpicFightMode(true);patch.setModelYRot(0,true);patch.setStamina(patch.getMaxStamina());
             target.setPos(origin.add(0,0,10));target.setDeltaMovement(Vec3.ZERO);target.setHealth(1000);target.invulnerableTime=0;
             target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(id.equals(DOMINION)?0:1);
             bystander.setHealth(1000);bystander.setPos(origin.add(12,0,10));bystander.setDeltaMovement(Vec3.ZERO);
@@ -297,8 +300,10 @@ public final class SansAuthorityClientProbe {
                     &&field.visualAge()>=20&&field.visualAge()<220&&FamilyRenderAudit.inFrame(id,"absolute_dominion");
             if(source instanceof SansCorridorController corridor)return corridor.visualEndpoints().size()==2&&FamilyRenderAudit.inFrame(id,"bounded_corridor_apertures");
             if(source instanceof SansGasterController gaster){
-                var nodes=gaster.visualNodes();if(!gaster.visualOwner().filter(owner.getUUID()::equals).isPresent()
-                        ||nodes.isEmpty()||!FamilyRenderAudit.inFrame(id,"paid_gaster_nodes_"+nodes.size()))return false;
+                if(!gaster.visualOwner().filter(owner.getUUID()::equals).isPresent())return false;
+                var command=commandGesture(phase);
+                if(command!=SansCastGesture.NONE)return id.equals(FINAL)&&commandDraw(command)!=null;
+                var nodes=gaster.visualNodes();if(nodes.isEmpty()||!FamilyRenderAudit.inFrame(id,"paid_gaster_nodes_"+nodes.size()))return false;
                 if(phase.equals("bones"))return nodes.stream().anyMatch(n->n.kind()==PowerConstructEntity.BONE&&n.age()>=n.charge());
                 if(phase.equals("warning"))return nodes.stream().anyMatch(n->n.kind()==PowerConstructEntity.BLASTER&&n.age()>=0&&n.age()<n.charge());
                 return captured.contains(id+":"+(id.equals(FINAL)?"bones":"warning"))
@@ -306,6 +311,42 @@ public final class SansAuthorityClientProbe {
                         &&nodes.stream().anyMatch(n->n.kind()==PowerConstructEntity.BLASTER&&n.age()>=n.charge()&&n.length()>0);
             }
             return false;
+        }
+        boolean nativeCasterReady(){
+            var mc=Minecraft.getInstance();if(mc.level==null||owner==null)return false;
+            var actor=mc.level.getEntity(owner.getId());
+            if(!(actor instanceof net.minecraft.world.entity.LivingEntity living)||!actor.getUUID().equals(owner.getUUID()))return false;
+            var patch=EpicFightCapabilities.getEntityPatch(living,yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.class);
+            return patch!=null&&!patch.isVanillaMode();
+        }
+        private static SansCastGesture commandGesture(String phase){
+            return switch(phase){case "command_left"->SansCastGesture.JUDGMENT_LEFT;case "command_right"->SansCastGesture.JUDGMENT_RIGHT;
+                case "command_up"->SansCastGesture.JUDGMENT_UP;case "command_down"->SansCastGesture.JUDGMENT_DOWN;default->SansCastGesture.NONE;};
+        }
+        private SansCastClient.Draw commandDraw(SansCastGesture expected){
+            if(!nativeCasterReady())return null;
+            var actor=(net.minecraft.world.entity.LivingEntity)Minecraft.getInstance().level.getEntity(owner.getId());
+            var draw=SansCastClient.lastDraw(owner.getUUID()).orElse(null);var motion=SansCastClient.motion(owner.getUUID()).orElse(null);
+            if(draw==null||motion==null||!SansCastClient.active(actor)||!FINAL.equals(draw.source())||draw.gesture()!=expected
+                    ||!draw.renderer().equals("epicfight_native")||draw.frame()!=SansCastClient.frame()
+                    ||draw.elapsed()<5.6f||draw.elapsed()>=9||Math.abs(draw.armX())<=.1f||!draw.otherPartsUntouched()
+                    ||draw.hand().length!=16||draw.root().length!=16||draw.thigh().length!=16
+                    ||motion.generation()!=draw.generation()||motion.frames()<2||motion.maximumHandChange()<=.02f
+                    ||motion.maximumRootChange()>=.001f||motion.maximumThighChange()>=.001f)return null;
+            return draw;
+        }
+        private Map<String,Object> commandFrame(String phase){
+            var draw=commandDraw(commandGesture(phase));require(draw!=null,"The saved frame must retain the actual directional caster draw");
+            var motion=SansCastClient.motion(owner.getUUID()).orElseThrow();
+            var data=new LinkedHashMap<>(SansCastClientProbe.details(draw,"paid_authority_owner"));
+            data.put("owner_uuid",owner.getUUID().toString());data.put("arm",draw.gesture().arm().name());
+            data.put("selected_hand_joint",draw.gesture().arm().joint("Hand"));
+            data.put("draw_frame",draw.frame());data.put("current_cast_frame",SansCastClient.frame());
+            data.put("fixture_scope","fully_resistant_target_caster_pose_only");
+            data.put("motion",Map.of("generation",motion.generation(),"frames",motion.frames(),
+                    "maximum_hand_change",motion.maximumHandChange(),"maximum_root_change",motion.maximumRootChange(),
+                    "maximum_thigh_change",motion.maximumThighChange()));
+            return Map.copyOf(data);
         }
         Map<String,Object> frame(String id,String phase){
             var source=(LeasedFamilyController)Minecraft.getInstance().level.getEntity(currentId);var geometry=new LinkedHashMap<String,Object>();
@@ -316,9 +357,11 @@ public final class SansAuthorityClientProbe {
             else if(source instanceof SansGasterController gaster){geometry.put("kind","gaster");geometry.put("owner_uuid",gaster.visualOwner().orElseThrow().toString());
                 geometry.put("nodes",gaster.visualNodes().stream().map(n->Map.of("kind",n.kind(),"age",n.age(),"charge",n.charge(),"length",n.length(),"width",n.width())).toList());}
             captured.add(id+":"+phase);capturedFrames.put(id+":"+phase,FamilyRenderAudit.frame());
-            return Map.of("ability",id,"phase",phase,"source_uuid",source.getUUID().toString(),"owner_uuid",owner.getUUID().toString(),
+            var data=new LinkedHashMap<String,Object>(Map.of("ability",id,"phase",phase,"source_uuid",source.getUUID().toString(),"owner_uuid",owner.getUUID().toString(),
                     "native_paid_receipt",currentReceipt,"qualification_fixture",qualification(),"geometry",Map.copyOf(geometry),
-                    "production_draws",FamilyRenderAudit.snapshot().getOrDefault(id,Set.of()),"draw_frame",FamilyRenderAudit.frame());
+                    "production_draws",FamilyRenderAudit.snapshot().getOrDefault(id,Set.of()),"draw_frame",FamilyRenderAudit.frame()));
+            if(commandGesture(phase)!=SansCastGesture.NONE)data.put("caster_motion",commandFrame(phase));
+            return Map.copyOf(data);
         }
         boolean completed(String id){
             if(failure!=null)throw failure;
@@ -471,8 +514,8 @@ public final class SansAuthorityClientProbe {
             require(finalControlPlaced&&finalCapturedTargetUnchanged&&finalHostileObserved,
                     "Final Judgment retains its captured target while the distinct intersecting control remains a native hostile");
             for(var node:source.visualNodes())if(node.kind()==PowerConstructEntity.BONE&&node.age()>=node.charge()){
-                var body=new AABB(node.position().subtract(.45,0,.45),node.position().add(.45,2,.45));
-                if(body.intersects(target.getBoundingBox())&&body.intersects(bystander.getBoundingBox()))finalSharedIntersections++;
+                if(SansJudgmentBones.touches(node.position(),node.direction(),target.getBoundingBox())
+                        &&SansJudgmentBones.touches(node.position(),node.direction(),bystander.getBoundingBox()))finalSharedIntersections++;
             }
         }
         /** Observe every native source tick, including its terminal cleanup. The

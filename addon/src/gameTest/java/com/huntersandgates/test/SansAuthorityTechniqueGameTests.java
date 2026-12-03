@@ -7,6 +7,7 @@ import com.huntersandgates.families.sans.gametest.SansGodQualificationFixture;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerOperations;
 import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.PowerCombat;
@@ -167,6 +168,68 @@ public final class SansAuthorityTechniqueGameTests {
                 h.assertTrue(HunterMana.current(t.f.player)==paid&&AbilityCooldowns.isOnCooldown(t.f.player,"huntersgates",FINAL),
                         "Expiry preserves the original payment and cooldown without another debit or refund");
                 t.close();h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template="formation_arena",batch="sans_judgment_motion_sequence",setupTicks=4,timeoutTicks=85)
+    public static void finalJudgmentMovesItsCapturedVictimOnTheFrozenPlaneAndCancelsCleanly(GameTestHelper h){
+        var t=new Fixture(h,false);t.guard(()->{
+            var selected=t.enemy(8,18);selected.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+            Vec3 start=selected.position();double paid=t.cast(FINAL,30,2400);
+            var source=t.gaster(SansGasterController.Mode.FINAL);Vec3[] previous={start};
+            t.observe=()->{
+                Vec3 now=selected.position();
+                h.assertTrue(Math.abs(now.z-start.z)<.001,"Only the frozen vertical plane receives authored displacement");
+                h.assertTrue(now.distanceTo(previous[0])<=3.001,"Every ordinary server step remains bounded to three blocks");
+                previous[0]=now;
+            };
+            t.later(20,()->{
+                h.assertTrue(selected.getY()>start.y+2&&selected.getY()<=start.y+2.401,
+                        "The real paid source performs its admitted initial lift");
+                h.assertTrue(!PowerOperations.controlled(selected,"interrupt"),
+                        "The initial lift releases native control between attacks");
+            });
+            t.later(42,()->h.assertTrue(Math.abs(selected.getX()-start.x)<.001,
+                    "The half-second directional command and warning precede horizontal travel"));
+            t.later(48,()->{
+                h.assertTrue(selected.getX()<start.x-1&&selected.getX()>=start.x-8,
+                        "The first visible left warning is followed by actual resisted leftward travel");
+                Vec3 cancelled=selected.position();source.discard();t.observe=null;
+                h.assertTrue(!PowerOperations.controlled(selected,"interrupt")&&SansCastMotions.cue(t.f.player).isEmpty(),
+                        "Removing the source releases its own native control and caster cue");
+                t.later(8,()->{
+                    h.assertTrue(selected.position().distanceToSqr(cancelled)<.000001&&selected.getHealth()==TARGET_HEALTH,
+                            "Cancellation before bone impact leaves no delayed movement or damage");
+                    h.assertTrue(source.visualNodes().isEmpty()&&HunterMana.current(t.f.player)==paid
+                                    &&AbilityCooldowns.isOnCooldown(t.f.player,"huntersgates",FINAL),
+                            "Cleanup retires presentation while retaining the paid native cost and cooldown");
+                    t.close();h.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template="formation_arena",batch="sans_judgment_warning_escape",setupTicks=4,timeoutTicks=85)
+    public static void finalJudgmentDoesNotChaseAnEscapedVictimWithItsWarningOrThrow(GameTestHelper h){
+        var t=new Fixture(h,false);t.guard(()->{
+            var selected=t.enemy(8,18);selected.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);
+            t.cast(FINAL,30,2400);var source=t.gaster(SansGasterController.Mode.FINAL);
+            t.later(40,()->{
+                var warning=source.visualNodes().stream().filter(n->n.kind()==PowerConstructEntity.BONE).findFirst().orElseThrow();
+                h.assertTrue(warning.age()<warning.charge(),"Escape starts during a real published bone warning");
+                Vec3 marker=warning.position(),escaped=selected.position().add(1,0,0);selected.setPos(escaped);
+                t.later(8,()->{
+                    var same=source.visualNodes().stream().filter(n->n.kind()==PowerConstructEntity.BONE).findFirst().orElseThrow();
+                    h.assertTrue(same.position().distanceToSqr(marker)<.000001,
+                            "Already published warning geometry never follows the victim");
+                    h.assertTrue(selected.position().distanceToSqr(escaped)<.000001,
+                            "The launch does not recapture an independently displaced victim");
+                });
+                t.later(16,()->{
+                    h.assertTrue(selected.getHealth()==TARGET_HEALTH,"Missing the fixed bone geometry causes no hidden impact damage");
+                    source.discard();t.close();h.succeed();
+                });
             });
         });
     }

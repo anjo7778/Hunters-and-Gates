@@ -5,7 +5,7 @@ import sys
 from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from sans_authority_evidence import CAPTURES, OPENING, ROOTS
+from sans_authority_evidence import CAPTURES, COMMANDS, OPENING, ROOTS
 
 
 def qualification(god):
@@ -61,6 +61,9 @@ def synthetic_receipt():
         elif root == ROOTS[2]:
             geometry.update(kind="corridor", remaining=390, endpoints=[{"feet": [0, 81, 0], "normal": [0, 0, -1]}, {"feet": [0, 81, 8], "normal": [0, 0, -1]}])
             draws = ["sans:bounded_corridor_apertures"]
+        elif phase in COMMANDS:
+            geometry.update(kind="gaster", owner_uuid=owner, nodes=[])
+            draws = []
         else:
             geometry.update(kind="gaster", owner_uuid=owner, nodes=[{"kind": 0 if phase == "bones" else 2,
                 "age": 12 if phase == "bones" else 26 if phase == "firing" else 3, "charge": 12 if phase == "bones" else 24,
@@ -71,4 +74,17 @@ def synthetic_receipt():
                 "owner_uuid": owner, "source_uuid": data["receipts"][root]["source_uuid"],
                 "native_paid_receipt": {key: data["receipts"][root][key] for key in OPENING},
                 "qualification_fixture": qualification(root == ROOTS[3]), "geometry": geometry, "production_draws": draws}}
+        if phase in COMMANDS:
+            side = "LEFT" if phase == "command_left" else "RIGHT"
+            rotation = {"command_left": [-.95, .95, -.30], "command_right": [-.95, -.95, .30],
+                        "command_up": [-1.5, 0, .10], "command_down": [-.20, 0, .08]}[phase]
+            matrix = [1.0, 0, 0, 0, 0, 1.0, 0, 0, 0, 0, 1.0, 0, 0, 0, 0, 1.0]
+            frames[name]["family_phase"]["caster_motion"] = {
+                "actor": "paid_authority_owner", "owner_uuid": owner, "gesture": "JUDGMENT_" + phase.removeprefix("command_").upper(),
+                "renderer": "epicfight_native", "source": ROOTS[1], "generation": index + 100, "elapsed_ticks": 6.5,
+                "arm": side, "selected_hand_joint": "Hand_L" if side == "LEFT" else "Hand_R", "arm_rotation": rotation,
+                "other_parts_untouched": True, "hand_matrix": matrix.copy(), "root_matrix": matrix.copy(), "right_thigh_matrix": matrix.copy(),
+                "draw_frame": index + 200, "current_cast_frame": index + 200, "fixture_scope": "fully_resistant_target_caster_pose_only",
+                "motion": {"generation": index + 100, "frames": 4, "maximum_hand_change": .25,
+                           "maximum_root_change": 0, "maximum_thigh_change": 0}}
     return {"synthetic_fixture": "Parser data only, not runtime evidence", "sans_authority_positive": data, "screenshots": frames}

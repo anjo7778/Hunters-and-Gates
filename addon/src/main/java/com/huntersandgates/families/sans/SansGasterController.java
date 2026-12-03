@@ -6,6 +6,7 @@ import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerTargets;
+import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.extensions.FamilyExecution;
 import com.huntersandgates.platform.extensions.LeasedFamilyController;
 import com.huntersandgates.power.PowerCombat;
@@ -32,7 +33,7 @@ public final class SansGasterController extends LeasedFamilyController {
     private static final int STRIDE=12;
     private static final class Shot {
         final int index,start,charge,end,kind;final Vec3 origin;final UUID target;final FamilyExecution.Exposure exposure;
-        final double fraction;final Set<UUID> attempted=new HashSet<>();Vec3 direction;double length;boolean impulse;
+        final double fraction;final Set<UUID> attempted=new HashSet<>();Vec3 direction;double length;
         SansBlasterPlacement.Mode placementMode=SansBlasterPlacement.Mode.PERSONAL;
         List<SansCorridorGeometry.Segment> rays=List.of();
         Shot(int index,int start,int charge,int fire,int kind,Vec3 origin,LivingEntity target,FamilyExecution.Exposure exposure,double fraction){
@@ -41,6 +42,10 @@ public final class SansGasterController extends LeasedFamilyController {
         }
     }
     private Mode mode;private FamilyExecution retained;private UUID targetId;private SansBlasterProfiles.Quote profiles;
+    private SansJudgmentTimeline.Plane judgmentPlane;
+    private record JudgmentThrow(Vec3 start,Vec3 delta) {}
+    private final Map<Integer,JudgmentThrow> judgmentThrows=new HashMap<>();
+    private FamilyExecution.TargetMotion judgmentMotion;
     private SansBlasterPlacement.Director director;
     private final List<Shot> shots=new ArrayList<>();private int nextVolley,nextNode;private FamilyExecution.Exposure packageExposure;
     private float startHealth;private Vec3 startPosition,cachedPosition;private CompoundTag cachedFrame;private List<VisualNode> cached=List.of();
@@ -59,8 +64,65 @@ public final class SansGasterController extends LeasedFamilyController {
         director=new SansBlasterPlacement.Director(getUUID(),profiles.placement());
         setPos(p.position());entityData.set(APPEARANCE,AppearanceProfiles.snapshotForCast(p).encode());entityData.set(OWNER,Optional.of(p.getUUID()));
         startHealth=p.getHealth()+p.getAbsorptionAmount();startPosition=p.position();
-        if(mode!=Mode.CONSTELLATION){var target=SansBlasterProfiles.aimed(p,acquisition());if(target==null)return false;targetId=target.getUUID();}
+        if(mode!=Mode.CONSTELLATION){var target=SansBlasterProfiles.aimed(p,acquisition());if(target==null)return false;targetId=target.getUUID();
+            if(mode==Mode.FINAL)judgmentPlane=SansJudgmentNativePlan.plane(point(p.position()),point(target.position()),p.getYRot());}
         return validateFundedPlan(e)&&SansFormationAdmission.reserve(p,e.lease(),this,mode.nodes);
+    }
+    private static SansJudgmentTimeline.Point point(Vec3 v){return new SansJudgmentTimeline.Point(v.x,v.y,v.z);}
+    private void judgmentCue(FamilyExecution e,ServerPlayer owner,int age){
+        var direction=SansJudgmentNativePlan.command(age);if(direction.isEmpty()||!e.paidSource())return;
+        var active=SansCastMotions.cue(owner);
+        if(active.isPresent()&&active.get().lease()!=e.lease())return;
+        var ability=PowerCatalog.get().abilities().get(e.abilityId());
+        if(ability!=null)SansCastMotions.startScoped(owner,ability,e.lease(),SansCastGesture.judgment(
+                SansJudgmentNativePlan.relativeDirection(judgmentPlane,direction.get(),owner.yBodyRot)));
+    }
+    private void judgmentLift(FamilyExecution e,LivingEntity victim,int ticks){
+        var plan=SansJudgmentEnvironment.plan(e,victim,judgmentPlane,SansJudgmentTimeline.Direction.UP);
+        if(plan.isEmpty())return;
+        Vec3 delta=plan.get().delta();if(delta.length()>2.4)delta=delta.normalize().scale(2.4);
+        var motion=e.beginJudgmentMotion(victim,delta,ticks);
+        if(motion!=null){judgmentMotion=motion;motion.advance();}
+    }
+    private void judgmentBone(FamilyExecution e,LivingEntity victim,SansJudgmentNativePlan.Bone bone,int age){
+        var planned=SansJudgmentEnvironment.plan(e,victim,judgmentPlane,bone.direction());
+        if(planned.isEmpty())return;
+        var plan=planned.get();
+        int ticks=e.judgmentMotionTicks(victim,plan.delta(),SansJudgmentTimeline.FLIGHT);
+        Vec3 forecast=plan.delta().scale(ticks/(double)SansJudgmentTimeline.FLIGHT);
+        Vec3 origin=victim.position(),axis=new Vec3(0,1,0);
+        if(ticks>0){
+            var geometry=SansJudgmentBones.at(victim.getBoundingBox().move(forecast),plan.direction());
+            origin=geometry.origin();axis=geometry.direction();
+            judgmentThrows.put(bone.slot(),new JudgmentThrow(plan.start(),plan.delta()));
+        }
+        var shot=new Shot(bone.slot(),age,SansJudgmentNativePlan.BONE_CHARGE,SansJudgmentNativePlan.BONE_FIRE,
+                PowerConstructEntity.BONE,origin,victim,packageExposure,.30/6);
+        shot.direction=axis;
+        // The published warning never chases the victim. A changed resistance,
+        // independent displacement or a new obstacle can make this strike miss.
+        if(clearShot(e,shot))shots.add(shot);else judgmentThrows.remove(bone.slot());
+    }
+    private void judgmentLaunch(FamilyExecution e,LivingEntity victim,int slot){
+        var plan=judgmentThrows.remove(slot);
+        if(plan==null||victim.position().distanceToSqr(plan.start())>.0025)return;
+        var motion=e.beginJudgmentMotion(victim,plan.delta(),SansJudgmentTimeline.FLIGHT);
+        if(motion!=null){judgmentMotion=motion;motion.advance();}
+    }
+    private void judgmentTick(FamilyExecution e,ServerPlayer owner,LivingEntity victim,int age){
+        judgmentCue(e,owner,age);
+        if(judgmentMotion!=null&&judgmentMotion.status()==FamilyExecution.MotionResult.ACTIVE)judgmentMotion.advance();
+        if(age==SansJudgmentTimeline.LIFT_START)judgmentLift(e,victim,5);
+        // A short, separately resisted re-lift follows the ground strike. It
+        // never turns the interval between attacks into a cinematic hard lock.
+        if(age==SansJudgmentTimeline.strikes().get(3).impact()+1)judgmentLift(e,victim,3);
+        SansJudgmentNativePlan.spawn(age).ifPresent(b->judgmentBone(e,victim,b,age));
+        for(var strike:SansJudgmentTimeline.strikes())if(age==strike.launch()+1)judgmentLaunch(e,victim,strike.index());
+        if(age==SansJudgmentTimeline.finale().command()){
+            SansJudgmentEnvironment.plan(e,victim,judgmentPlane,SansJudgmentTimeline.Direction.DOWN)
+                    .ifPresent(plan->judgmentThrows.put(6,new JudgmentThrow(plan.start(),plan.delta())));
+        }
+        if(age==SansJudgmentTimeline.finale().launch()+1)judgmentLaunch(e,victim,6);
     }
     private double acquisition(){return mode==Mode.FINAL?SansQualification.godQualified((ServerPlayer)retained.actor())?128:64
             :Math.min(512,SansBlasterProfiles.generalRange(retained.actor()));}
@@ -88,8 +150,8 @@ public final class SansGasterController extends LeasedFamilyController {
                 &&e.loaded(new AABB(shot.origin.subtract(.35*profiles.width(shot.index),.35*profiles.width(shot.index),.35*profiles.width(shot.index)),
                         shot.origin.add(.35*profiles.width(shot.index),.35*profiles.width(shot.index),.35*profiles.width(shot.index))))
                 &&shot.origin.distanceToSqr(e.actor().position())<=Math.pow(nodeRange(shot.index)+12,2);
-        Vec3 point=shot.origin.add(0,.5,0);
-        return e.loaded(new AABB(shot.origin.subtract(.4,0,.4),shot.origin.add(.4,2,.4)))
+        Vec3 point=shot.origin.add(shot.direction.scale(1));
+        return e.loaded(SansJudgmentBones.bounds(shot.origin,shot.direction))
                 &&PowerCombat.blockedEnd(e.level(),this,e.actor().getEyePosition(),point).distanceToSqr(point)<.001;
     }
     /** One explicit voluntary shot request against a current observed target; it does not arm independent offense. */
@@ -118,7 +180,6 @@ public final class SansGasterController extends LeasedFamilyController {
         if(age==1){
             if(mode!=Mode.CONSTELLATION){packageExposure=e.claimBlasterExposure("entry",java.util.stream.IntStream.range(0,mode.nodes).toArray());if(packageExposure==null){discard();return;}}
             if(mode==Mode.FINAL&&!SansNativeEvade.beginJudgmentCommitment(owner,getUUID(),()->!isRemoved()&&leaseValid())){discard();return;}
-            if(mode==Mode.FINAL)e.controlNew(victim,"interrupt",12);
             if(mode==Mode.ARMAGEDDON)e.effect(PowerEffectEntity.AURA,owner.position(),owner.getEyePosition(),3,30);
         }
         if(mode==Mode.FINAL&&age<=16&&(owner.getHealth()+owner.getAbsorptionAmount()<startHealth||owner.position().distanceToSqr(startPosition)>.25||owner.swinging||owner.isUsingItem())){discard();return;}
@@ -143,12 +204,9 @@ public final class SansGasterController extends LeasedFamilyController {
                         shot.placementMode=placement.mode();shot.direction=placement.aimPoint().subtract(shot.origin).normalize();shots.add(shot);}}
             }
         }else{
-            if(age>=20&&age<=120&&age%20==0){
-                Vec3 marker=victim.position();
-                if(e.loaded(new AABB(marker.subtract(.4,0,.4),marker.add(.4,2,.4))))shots.add(new Shot((age-20)/20,age,12,8,PowerConstructEntity.BONE,marker,victim,packageExposure,.30/6));
-            }
-            if(age==140)for(int i=0;i<6;i++){Vec3 origin=muzzle(owner,i,6);if(clearMuzzle(e,origin))shots.add(new Shot(i,age,20,20,PowerConstructEntity.BLASTER,origin,victim,packageExposure,.40/6));}
-            if(age==200){Vec3 origin=victim.position().add(0,8,0);if(clearMuzzle(e,origin))shots.add(new Shot(0,age,20,20,PowerConstructEntity.BLASTER,origin,victim,packageExposure,.30));}
+            judgmentTick(e,owner,victim,age);
+            if(age==SansJudgmentNativePlan.VOLLEY_START)for(int i=0;i<6;i++){Vec3 origin=muzzle(owner,i,6);if(clearMuzzle(e,origin))shots.add(new Shot(i,age,20,20,PowerConstructEntity.BLASTER,origin,victim,packageExposure,.40/6));}
+            if(age==SansJudgmentNativePlan.OVERHEAD_START){Vec3 origin=victim.position().add(0,8,0);if(clearMuzzle(e,origin))shots.add(new Shot(0,age,20,20,PowerConstructEntity.BLASTER,origin,victim,packageExposure,.30));}
         }
         shots.removeIf(s->age>=s.end);simulate(e,age);publish(e,age);
         if(mode==Mode.ARMAGEDDON&&age>260&&shots.isEmpty())discard();
@@ -180,7 +238,7 @@ public final class SansGasterController extends LeasedFamilyController {
                 if(shot.attempted.contains(victim.getUUID())||!SansBlasterProfiles.observed(e.actor(),victim,nodeRange(shot.index))
                         ||!SansRemoteCues.canAffect(this,victim,shot.index))continue;
                 boolean touches=shot.kind==PowerConstructEntity.BONE
-                        ?new AABB(shot.origin.subtract(.45,0,.45),shot.origin.add(.45,2,.45)).intersects(victim.getBoundingBox())
+                        ?SansJudgmentBones.touches(shot.origin,shot.direction,victim.getBoundingBox())
                         :shot.rays.stream().anyMatch(ray->victim.getBoundingBox().inflate(.18*profiles.width(shot.index)).clip(ray.start(),ray.end()).isPresent()
                                 &&PowerCombat.blockedEnd(e.level(),this,ray.start(),victim.getEyePosition()).distanceToSqr(victim.getEyePosition())<.001);
                 if(!touches)continue;
@@ -192,16 +250,9 @@ public final class SansGasterController extends LeasedFamilyController {
             double fraction=entry.getValue().stream().mapToDouble(s->s.fraction).sum();
             int[] indices=entry.getValue().stream().mapToInt(s->s.index).toArray();
             double[] weights=entry.getValue().stream().mapToDouble(s->s.fraction).toArray();
-            boolean landed=profiles.aroundHits(e.actor(),entry.getKey(),e.lease(),indices,weights,
+            profiles.aroundHits(e.actor(),entry.getKey(),e.lease(),indices,weights,
                     ()->e.hitExposure(allocation.getKey(),entry.getKey(),Math.min(1,fraction)));
             for(var shot:entry.getValue())shot.attempted.add(entry.getKey().getUUID());
-            if(landed){
-                for(var shot:entry.getValue()){
-                    if(mode==Mode.FINAL&&shot.kind==PowerConstructEntity.BONE&&!shot.impulse){
-                        shot.impulse=true;double angle=shot.index*Math.PI/3;e.moveTarget(entry.getKey(),new Vec3(Math.cos(angle)*2,.3,Math.sin(angle)*2),8);
-                    }
-                }
-            }
         }
     }
     private void publish(FamilyExecution e,int age){
@@ -265,5 +316,9 @@ public final class SansGasterController extends LeasedFamilyController {
         for(var ray:visualCorridorBeams())bounds=bounds.minmax(new AABB(ray.start(),ray.end()).inflate(ray.width()));
         return bounds;
     }
-    @Override protected void cleanup(FamilyExecution e){SansFormationAdmission.release(this);shots.clear();entityData.set(FRAME,new CompoundTag());if(mode==Mode.FINAL&&e.actor() instanceof ServerPlayer p)SansNativeEvade.revokeJudgmentCommitment(p,getUUID());}
+    @Override protected void cleanup(FamilyExecution e){SansFormationAdmission.release(this);shots.clear();judgmentThrows.clear();
+        if(judgmentMotion!=null){judgmentMotion.close();judgmentMotion=null;}
+        entityData.set(FRAME,new CompoundTag());if(mode==Mode.FINAL&&e.actor() instanceof ServerPlayer p){
+        SansCastMotions.cue(p).filter(c->c.lease()==e.lease()).ifPresent(c->SansCastMotions.clear(p));
+        SansNativeEvade.revokeJudgmentCommitment(p,getUUID());}}
 }

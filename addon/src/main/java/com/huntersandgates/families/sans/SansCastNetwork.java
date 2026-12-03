@@ -25,7 +25,7 @@ public final class SansCastNetwork {
         };
         public Type<Hint> type(){return TYPE;}
     }
-    public static void register(RegisterPayloadHandlersEvent event){event.registrar("sans-cast-1").optional().playToClient(Hint.TYPE,Hint.CODEC,(payload,context)->context.enqueueWork(()->receiver.accept(payload)));}
+    public static void register(RegisterPayloadHandlersEvent event){event.registrar("sans-cast-2").optional().playToClient(Hint.TYPE,Hint.CODEC,(payload,context)->context.enqueueWork(()->receiver.accept(payload)));}
     public static void installClientReceiver(Consumer<Hint> value){receiver=value;}
     public static void send(LivingEntity actor,Hint hint){
         if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;

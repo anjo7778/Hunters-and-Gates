@@ -566,7 +566,7 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["family_render_audit"]["sans_osteoforge"]+=osteoforge["family_render_audit"]["sans_osteoforge"]
         # Synthetic parser inputs only: a separate qualified owner supplies the
         # paid positive phases, while the original observer remains denied.
-        # All six phases get distinct valid PNGs whose hashes match their bytes.
+        # All ten phases get distinct valid PNGs whose hashes match their bytes.
         authority = synthetic_authority_receipt()
         self.result["sans_authority_positive"] = authority["sans_authority_positive"]
         for index, (name, metadata) in enumerate(authority["screenshots"].items()):

@@ -204,12 +204,13 @@ public final class SansRemoteCues {
             var heard=seen.get(new Key(node.slot,state.frame.tick-node.age));
             if(heard==null||now-heard.last>=EXPIRES||now-heard.first<REFRESH)continue;
             for(var previous:state.history)if(now-previous.tick>=REFRESH&&now-previous.tick<EXPIRES&&delivered.contains(previous.tick))
-                for(var warned:previous.nodes)if(warned.slot==node.slot&&previous.tick-warned.age==state.frame.tick-node.age&&warnedVolume(warned,target))return true;
+                for(var warned:previous.nodes)if(warned.slot==node.slot&&previous.tick-warned.age==state.frame.tick-node.age&&warnedVolume(previous.ability,warned,target))return true;
         }
         return false;
     }
-    private static boolean warnedVolume(Node node,LivingEntity target){
+    private static boolean warnedVolume(String ability,Node node,LivingEntity target){
         var volume=target.getBoundingBox().inflate(.7*node.width);
+        if(node.kind==PowerConstructEntity.BONE&&ability.equals("sans_final_judgment"))return SansJudgmentBones.touches(node.origin,node.direction,volume);
         if(node.kind==PowerConstructEntity.BONE)return volume.intersects(new net.minecraft.world.phys.AABB(node.origin.add(-.75,0,-.75),node.origin.add(.75,2.5,.75)));
         if(volume.contains(node.origin)||volume.clip(node.origin,node.previewEnd()).isPresent())return true;
         for(var ray:node.continuations)if(volume.contains(ray.start)||volume.clip(ray.start,ray.end).isPresent())return true;

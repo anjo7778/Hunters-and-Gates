@@ -1,15 +1,18 @@
 """Bind positive Authority frames to a separate, actually paid survival owner.
 
 The prerequisite fixture openly uses synthetic prior mastery/room witnesses and
-God observations. It proves real native claim/admission/render/cleanup paths,
-never a natural progression playthrough or a newer Motion Lab choreography.
+God observations. It proves real native claim/admission/render/cleanup paths
+and directional caster poses with a fully resistant victim. It never claims a
+natural progression playthrough or complete Motion Lab victim choreography.
 """
 import math
 import re
 from uuid import UUID
 
 ROOTS = ("sans_absolute_dominion", "sans_final_judgment", "sans_infinite_corridor", "sans_gaster_armageddon")
-PHASES = {ROOTS[0]: ("active",), ROOTS[1]: ("bones", "firing"), ROOTS[2]: ("apertures",), ROOTS[3]: ("warning", "firing")}
+COMMANDS = ("command_left", "command_right", "command_up", "command_down")
+PHASES = {ROOTS[0]: ("active",), ROOTS[1]: ("command_left", "bones", "command_right", "command_up", "command_down", "firing"),
+          ROOTS[2]: ("apertures",), ROOTS[3]: ("warning", "firing")}
 CAPTURES = {f"probe_{root}_earned_{phase}": (root, phase) for root, phases in PHASES.items() for phase in phases}
 OPENING = {"owner_uuid", "source_uuid", "target_uuid", "bystander_uuid", "mana_before", "mana_after_opening", "maximum_mana",
            "opening_paid", "native_commits", "cooldown_ticks", "native_owner_qualified", "source_owned", "native_survival", "free_cast", "god_qualified",
@@ -83,6 +86,50 @@ def _final_target_control(data):
         _fail("Final Judgment needs an intersecting hostile introduced after actual target capture.")
     if data["eligible_hostile"] is not True or data["captured_target_unchanged"] is not True or type(data["shared_intersections"]) is not int or not 1 <= data["shared_intersections"] <= 12 * 400:
         _fail("Final Judgment must observe both distinct hostile bodies inside actual firing geometry while preserving the captured victim.")
+
+
+def _command_motion(data, phase, owner, previous_generation):
+    fields = {"actor", "gesture", "renderer", "source", "generation", "elapsed_ticks", "arm_rotation", "other_parts_untouched",
+              "hand_matrix", "root_matrix", "right_thigh_matrix", "owner_uuid", "arm", "selected_hand_joint",
+              "draw_frame", "current_cast_frame", "fixture_scope", "motion"}
+    if type(data) is not dict or set(data) != fields:
+        _fail("directional commands require the complete actual caster draw and motion receipt.")
+    side = "LEFT" if phase == "command_left" else "RIGHT"
+    expected = "JUDGMENT_" + phase.removeprefix("command_").upper()
+    if (data["actor"] != "paid_authority_owner" or data["owner_uuid"] != owner or data["gesture"] != expected
+            or data["source"] != ROOTS[1] or data["renderer"] != "epicfight_native" or data["arm"] != side
+            or data["selected_hand_joint"] != ("Hand_L" if side == "LEFT" else "Hand_R")
+            or data["other_parts_untouched"] is not True
+            or data["fixture_scope"] != "fully_resistant_target_caster_pose_only"):
+        _fail("command draw substituted its paid caster, direction, native renderer, selected hand or fixture scope.")
+    generation = data["generation"]
+    if type(generation) is not int or not previous_generation < generation < 2**63:
+        _fail("each directional command needs a fresh monotonically increasing native cue generation.")
+    if type(data["draw_frame"]) is not int or data["draw_frame"] < 1 or type(data["current_cast_frame"]) is not int or data["draw_frame"] != data["current_cast_frame"]:
+        _fail("command pose was not drawn in the current captured frame.")
+    if not _number(data["elapsed_ticks"], 5.59, 9) or data["elapsed_ticks"] >= 9:
+        _fail("command capture must observe the directional pose after its shared ready pose and before expiry.")
+    rotation = data["arm_rotation"]
+    if not isinstance(rotation, list) or len(rotation) != 3 or any(not _number(v, -1.6, 1.6) for v in rotation) or abs(rotation[0]) <= .1:
+        _fail("command pose needs finite actual selected-arm rotation.")
+    if (phase == "command_left" and rotation[1] <= .2 or phase == "command_right" and rotation[1] >= -.2
+            or phase == "command_up" and rotation[0] >= -.7 or phase == "command_down" and rotation[0] <= -.3):
+        _fail("command capture still shows a ready pose or the wrong directional arm pose.")
+    for key in ("hand_matrix", "root_matrix", "right_thigh_matrix"):
+        matrix = data[key]
+        if not isinstance(matrix, list) or len(matrix) != 16 or any(not _number(v, -(2**20), 2**20) for v in matrix) or abs(matrix[15] - 1) > .001:
+            _fail("command capture lacks the actual finite native hand/root/leg draw matrices.")
+    motion = data["motion"]
+    if type(motion) is not dict or set(motion) != {"generation", "frames", "maximum_hand_change", "maximum_root_change", "maximum_thigh_change"}:
+        _fail("command capture lacks observed motion across native render frames.")
+    if type(motion["generation"]) is not int or motion["generation"] != generation or type(motion["frames"]) is not int or not 2 <= motion["frames"] < 2**31:
+        _fail("command motion belongs to a different cue or lacks multiple actual drawn frames.")
+    if not _number(motion["maximum_hand_change"], 0, 2**20) or motion["maximum_hand_change"] <= .02:
+        _fail("command hand did not move meaningfully across actual native frames.")
+    for key in ("maximum_root_change", "maximum_thigh_change"):
+        if not _number(motion[key], 0, .001) or motion[key] >= .001:
+            _fail("directional caster feedback changed the standing native root or leg pose.")
+    return generation
 
 
 def verify_sans_authority(result):
@@ -161,6 +208,7 @@ def verify_sans_authority(result):
         elif damage != 0:
             _fail("a field or aperture invented automatic damage.")
     previous_frame = 0
+    previous_command_generation = 0
     hashes = set()
     for name, (root, phase) in CAPTURES.items():
         frame = result.get("screenshots", {}).get(name, {})
@@ -204,7 +252,12 @@ def verify_sans_authority(result):
                 _fail("Corridor aperture separation is outside its actual Authority bounds.")
         else:
             nodes = geometry.get("nodes")
-            if geometry.get("kind") != "gaster" or geometry.get("owner_uuid") != owner or not isinstance(nodes, list) or not 1 <= len(nodes) <= 48 or f"sans:paid_gaster_nodes_{len(nodes)}" not in draws:
+            command = root == ROOTS[1] and phase in COMMANDS
+            if command:
+                previous_command_generation = _command_motion(details.get("caster_motion"), phase, owner, previous_command_generation)
+                if geometry.get("kind") != "gaster" or geometry.get("owner_uuid") != owner or not isinstance(nodes, list) or len(nodes) > 12:
+                    _fail("command frame lost its exact admitted Final Judgment controller.")
+            elif geometry.get("kind") != "gaster" or geometry.get("owner_uuid") != owner or not isinstance(nodes, list) or not 1 <= len(nodes) <= 48 or f"sans:paid_gaster_nodes_{len(nodes)}" not in draws:
                 _fail("sequence frame lacks actual source-owned production nodes.")
             for node in nodes:
                 if any(type(node.get(k)) is not int or node[k] < 0 for k in ("kind", "age", "charge")) or node["kind"] not in (0, 2) or not _number(node.get("length"), 0, 2048) or not _number(node.get("width"), .01, 16):

@@ -68,6 +68,7 @@ public final class SansEpicFightAnimations {
             var patch=yesman.epicfight.world.capabilities.EpicFightCapabilities.getEntityPatch(entity,yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch.class);
             if(patch==null||!(patch.getArmature() instanceof yesman.epicfight.model.armature.HumanoidArmature)
                     ||patch instanceof yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch<?> player&&player.isVanillaMode())return false;
+            for(String joint:gesture.animatedJoints())if(!patch.getArmature().hasJoint(joint))return false;
             // On the server this emits a PLAY payload only; ServerPlayerPatch includes the caster in its recipients.
             patch.playAnimationInClientSide(animation,0.0F);return true;
         }
@@ -77,7 +78,8 @@ public final class SansEpicFightAnimations {
                 super(.06F,false,accessor,yesman.epicfight.gameasset.Armatures.BIPED);
                 var clip=new yesman.epicfight.api.animation.AnimationClip();
                 for(String joint:gesture.animatedJoints()){
-                    if(!java.util.Set.of("Shoulder_R","Arm_R","Hand_R").contains(joint))throw new IllegalArgumentException("Caster clips may animate only the original right arm");
+                    if(!java.util.Set.of(gesture.arm().joint("Shoulder"),gesture.arm().joint("Arm"),gesture.arm().joint("Hand")).contains(joint))
+                        throw new IllegalArgumentException("Caster clips may animate only the selected arm");
                     var frames=gesture.keyframes(joint).stream().map(key->{
                         var angle=key.rotation();
                         return new yesman.epicfight.api.animation.Keyframe((float)key.seconds(),
@@ -89,11 +91,11 @@ public final class SansEpicFightAnimations {
                 addProperty(yesman.epicfight.api.client.animation.property.ClientAnimationProperties.LAYER_TYPE,yesman.epicfight.api.client.animation.Layer.LayerType.COMPOSITE_LAYER);
                 addProperty(yesman.epicfight.api.client.animation.property.ClientAnimationProperties.PRIORITY,yesman.epicfight.api.client.animation.Layer.Priority.MIDDLE);
                 var mask=yesman.epicfight.api.client.animation.property.JointMask.JointMaskSet.of(
-                        yesman.epicfight.api.client.animation.property.JointMask.of("Shoulder_R"),
-                        yesman.epicfight.api.client.animation.property.JointMask.of("Arm_R"),
-                        yesman.epicfight.api.client.animation.property.JointMask.of("Hand_R"),
-                        yesman.epicfight.api.client.animation.property.JointMask.of("Elbow_R"),
-                        yesman.epicfight.api.client.animation.property.JointMask.of("Tool_R"));
+                        yesman.epicfight.api.client.animation.property.JointMask.of(gesture.arm().joint("Shoulder")),
+                        yesman.epicfight.api.client.animation.property.JointMask.of(gesture.arm().joint("Arm")),
+                        yesman.epicfight.api.client.animation.property.JointMask.of(gesture.arm().joint("Hand")),
+                        yesman.epicfight.api.client.animation.property.JointMask.of(gesture.arm().joint("Elbow")),
+                        yesman.epicfight.api.client.animation.property.JointMask.of(gesture.arm().joint("Tool")));
                 addProperty(yesman.epicfight.api.client.animation.property.ClientAnimationProperties.JOINT_MASK,
                         yesman.epicfight.api.client.animation.property.JointMaskEntry.builder().defaultMask(mask).create());
             }

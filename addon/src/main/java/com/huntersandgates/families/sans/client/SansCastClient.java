@@ -65,26 +65,35 @@ public final class SansCastClient {
     }
     private static void beginFrame(RenderLevelStageEvent event){if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){frame++;PREPARED.clear();}}
     private static float elapsed(LivingEntity actor,Active active,float partial){return actor.level().getGameTime()-active.began()+Math.max(0,Math.min(1,partial));}
-    private static float[] otherParts(HumanoidModel<?> model){return new float[]{model.leftArm.xRot,model.leftArm.yRot,model.leftArm.zRot,
-            model.head.xRot,model.head.yRot,model.head.zRot,model.body.xRot,model.body.yRot,model.body.zRot,
-            model.leftLeg.xRot,model.leftLeg.yRot,model.leftLeg.zRot,model.rightLeg.xRot,model.rightLeg.yRot,model.rightLeg.zRot};}
+    private static net.minecraft.client.model.geom.ModelPart selectedArm(HumanoidModel<?> model,SansCastGesture gesture){
+        return gesture.arm()==SansCastGesture.Arm.LEFT?model.leftArm:model.rightArm;
+    }
+    private static float[] otherParts(HumanoidModel<?> model,SansCastGesture gesture){
+        var other=gesture.arm()==SansCastGesture.Arm.LEFT?model.rightArm:model.leftArm;
+        return new float[]{other.xRot,other.yRot,other.zRot,
+                model.head.xRot,model.head.yRot,model.head.zRot,model.body.xRot,model.body.yRot,model.body.zRot,
+                model.leftLeg.xRot,model.leftLeg.yRot,model.leftLeg.zRot,model.rightLeg.xRot,model.rightLeg.yRot,model.rightLeg.zRot};
+    }
     /** Called after native setupAnim. Only the one unsegmented vanilla arm is offset. */
     public static void pose(LivingEntity actor,HumanoidModel<?> model,float age){
         var active=ACTIVE.get(actor);if(active==null||SansEpicFightClient.isPatchedRendering(actor)||SansCastMotions.busy(actor))return;
         float partial=age-actor.tickCount,t=elapsed(actor,active,partial);
         if(t<=0||t>=active.gesture().durationTicks())return;
-        var original=AUDIT?otherParts(model):null;var shoulder=active.gesture().sample("Shoulder_R",t/20f);var arm=active.gesture().sample("Arm_R",t/20f);
+        var gesture=active.gesture();var selected=selectedArm(model,gesture);
+        var original=AUDIT?otherParts(model,gesture):null;
+        var shoulder=gesture.sample(gesture.arm().joint("Shoulder"),t/20f);var arm=gesture.sample(gesture.arm().joint("Arm"),t/20f);
         // Vanilla's single-piece arm has no elbow/wrist joints; retain its existing walking pose.
         float x=shoulder.x()+arm.x()*.25f,y=shoulder.y(),z=shoulder.z();
-        model.rightArm.xRot+=x;model.rightArm.yRot+=y;model.rightArm.zRot+=z;
-        if(AUDIT)PREPARED.put(actor,new Prepared(active.generation(),frame,x,y,z,Arrays.equals(original,otherParts(model)),model.rightArm.xRot,model.rightArm.yRot,model.rightArm.zRot));
+        selected.xRot+=x;selected.yRot+=y;selected.zRot+=z;
+        if(AUDIT)PREPARED.put(actor,new Prepared(active.generation(),frame,x,y,z,Arrays.equals(original,otherParts(model,gesture)),selected.xRot,selected.yRot,selected.zRot));
     }
     private static void rendered(RenderLivingEvent.Post<?,?> event){
         if(!AUDIT)return;
         var actor=event.getEntity();var active=ACTIVE.get(actor);var prepared=PREPARED.get(actor);
         if(active==null||prepared==null||prepared.generation()!=active.generation()||prepared.frame()!=frame||Math.abs(prepared.x())<.05)return;
-        if(!(event.getRenderer().getModel() instanceof HumanoidModel<?> model)
-                ||Math.abs(model.rightArm.xRot-prepared.finalX())>.0001||Math.abs(model.rightArm.yRot-prepared.finalY())>.0001||Math.abs(model.rightArm.zRot-prepared.finalZ())>.0001)return;
+        if(!(event.getRenderer().getModel() instanceof HumanoidModel<?> model))return;
+        var selected=selectedArm(model,active.gesture());
+        if(Math.abs(selected.xRot-prepared.finalX())>.0001||Math.abs(selected.yRot-prepared.finalY())>.0001||Math.abs(selected.zRot-prepared.finalZ())>.0001)return;
         record(actor,new Draw(active.generation(),active.source(),active.gesture(),"native_humanoid",frame,elapsed(actor,active,event.getPartialTick()),
                 prepared.x(),prepared.y(),prepared.z(),prepared.otherPartsUntouched(),new float[0],new float[0],new float[0]));
     }
@@ -94,7 +103,7 @@ public final class SansCastClient {
         var active=ACTIVE.get(actor);if(active==null||active.gesture()!=gesture||SansCastMotions.busy(actor))return;
         float t=elapsed(actor,active,Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
         if(t<1||t>=gesture.durationTicks()-1||!matrix(hand)||!matrix(root)||!matrix(thigh))return;
-        var arm=gesture.sample("Shoulder_R",t/20f);
+        var arm=gesture.sample(gesture.arm().joint("Shoulder"),t/20f);
         record(actor,new Draw(active.generation(),active.source(),gesture,"epicfight_native",frame,t,arm.x(),arm.y(),arm.z(),true,hand.clone(),root.clone(),thigh.clone()));
     }
     private static boolean matrix(float[] values){if(values==null||values.length!=16)return false;for(float value:values)if(!Float.isFinite(value))return false;return true;}

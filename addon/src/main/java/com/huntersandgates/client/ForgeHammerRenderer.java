@@ -22,6 +22,14 @@ import net.minecraft.world.phys.Vec3;
 public final class ForgeHammerRenderer extends EntityRenderer<ForgeHammerEntity> {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/entity/automobile/city_palette.png");
     private final ModelPart tool;
+    // Opt-in test witness; no accumulation or per-entity state during normal play.
+    public record Frame(java.util.UUID actor,java.util.UUID hammer,net.minecraft.core.BlockPos anvil,
+                        int age,float partial,float angle){}
+    private static java.util.UUID watchedActor;
+    private static Frame frame;
+    public static void watch(java.util.UUID actor){watchedActor=actor;frame=null;}
+    public static void beginFrame(){frame=null;}
+    public static Frame currentFrame(){return frame;}
     public ForgeHammerRenderer(EntityRendererProvider.Context context){
         super(context);shadowRadius=0;
         var mesh=new MeshDefinition();var root=mesh.getRoot();
@@ -58,10 +66,13 @@ public final class ForgeHammerRenderer extends EntityRenderer<ForgeHammerEntity>
         pose.pushPose();
         pose.translate(grip.x,grip.y,grip.z);
         pose.mulPose(Axis.YP.rotationDegrees(heading));
-        pose.mulPose(Axis.XP.rotationDegrees(strikeAngle(e.age()+partial)));
+        float angle=strikeAngle(e.age()+partial);
+        pose.mulPose(Axis.XP.rotationDegrees(angle));
         pose.scale(.92f,-.92f,.92f);
         tool.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,OverlayTexture.NO_OVERLAY);
         pose.popPose();
+        if(smith.getUUID().equals(watchedActor))
+            frame=new Frame(smith.getUUID(),e.getUUID(),e.anvil().immutable(),e.age(),partial,angle);
     }
     @Override public ResourceLocation getTextureLocation(ForgeHammerEntity e){return TEXTURE;}
 }

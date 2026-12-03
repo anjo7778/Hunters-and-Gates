@@ -13,10 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
 
 
-def png_fixture():
+def png_fixture(seed=0):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-    pixels = b"".join(b"\0" + bytes((x * 17 + y * 31) % 256 for x in range(640 * 3)) for y in range(360))
+    pixels = b"".join(b"\0" + bytes((x * 17 + y * 31 + seed) % 256 for x in range(640 * 3)) for y in range(360))
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
 
@@ -417,6 +417,20 @@ class ClientEvidenceTests(unittest.TestCase):
                 "market_item":"minecraft:diamond_sword","market_title":"Society escrow verification",
                 "market_native_rarity":"UNCOMMON","market_preview_partial":False,
                 "market_enchantments":[{"id":"minecraft:sharpness","level":3,"stored":False}]})
+        # Synthetic metadata and distinct PNG bytes test the verifier only.
+        actor = "57777777-7777-4777-8777-777777777777"
+        self.result["phase7_forge_visual"] = {"scope":"controlled_native_visual_only","actor_uuid":actor,
+            "anvil":[0,81,4],"attempts":3,"original_item_retained":True,"fixture_cleaned":True}
+        self.result["checks"] += ["prepare original native smith and supported anvil for rendered visual",
+            "watch actual synchronized forge renderer","restore original workstation and remove disposable smith"]
+        for index,(name,age,angle) in enumerate(zip(client.FORGE_FRAMES,(1,4,8),(-15.46875,90,11.5)),1):
+            image=png_fixture(index)
+            (self.evidence / (name+".png")).write_bytes(image)
+            self.result["screenshots"][name].update({"world_frame":100+index,
+                "sha256":hashlib.sha256(image).hexdigest(),"viewpoint":"controlled first-person workstation view",
+                "forge_visual":{"actor_uuid":actor,"hammer_uuid":f"58888888-8888-4888-8888-{index:012d}",
+                    "anvil":[0,81,4],"age":age,"partial":0,"angle":angle,"mesh_submitted":True}})
+            self.result["checks"].append(name+" screenshot saved")
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}
@@ -454,6 +468,24 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_forge_visual_rejects_stale_wrong_actor_timing_and_repeated_frames(self):
+        original=deepcopy(self.result)
+        client.verify_forge_visual(original,original["screenshots"])
+        name=client.FORGE_FRAMES[1]
+        for field,bad in (("actor_uuid","57777777-7777-4777-8777-777777777778"),("mesh_submitted",False),
+                          ("anvil",[0,81,5]),("age",3),("angle",30),("partial",2),
+                          ("hammer_uuid",original["phase7_forge_visual"]["actor_uuid"])):
+            broken=deepcopy(original);broken["screenshots"][name]["forge_visual"][field]=bad
+            with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
+        for field in ("world_frame","sha256"):
+            broken=deepcopy(original)
+            broken["screenshots"][name][field]=broken["screenshots"][client.FORGE_FRAMES[0]][field]
+            with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
+        broken=deepcopy(original);broken["phase7_forge_visual"]["fixture_cleaned"]=False
+        with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
+        broken=deepcopy(original);del broken["phase7_forge_visual"]
+        with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
 
     def test_expansion_layouts_require_actual_distinct_bounded_proof(self):
         original=deepcopy(self.result)

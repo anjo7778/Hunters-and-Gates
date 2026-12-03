@@ -1968,6 +1968,27 @@ justify it.
   calculation is bounded but native long-run workload and balance are
   unverified. No main merge, publication or Test Studio activation.
 
+### Exterior gate reconnaissance and guild planning
+
+- Add `/huntergates raidplan nearby` for the current native guild master.
+  Require the actual deployable, alive gate in the loaded Overworld, within
+  16 blocks and loaded-terrain line of sight, and current native/civic party
+  permission. Read the existing native gate-rank API; no interior or red-gate
+  surprise disclosure. Review at most 50 actual saved squads/50 roster
+  members, refuse malformed identities, never sum different squads, and
+  prefer an entirely available squad when reporting. Disclose aggregate
+  readiness, baseline and four explicitly hypothetical risk bands only.
+  The numeric roster adviser also labels the same contingency assumptions.
+- Neither command starts a raid, purchases entry, makes a new permit,
+  changes a native schedule or reads a hidden dungeon spawn list. The
+  permission query can perform existing native/civic bookkeeping as before.
+  Added an actual native gate-rights fixture for observed rank, saved
+  roster, foreign-owner denial, proximity, ownership/profile conservation
+  and absence of entry. It has not executed on this source.
+- This is exterior reconnaissance, not autonomous interior exploration,
+  persisted scouting discoveries or actual enemy-specific offscreen combat.
+  The queued pinned content audit is still required for those.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

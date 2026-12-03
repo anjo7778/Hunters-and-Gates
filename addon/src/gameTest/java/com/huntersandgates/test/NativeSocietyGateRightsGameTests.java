@@ -231,6 +231,48 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void nearbyRaidPlanUsesOnlyVisibleNativeRankAndPermittedSquad(GameTestHelper helper) {
+        withReadyFixture(helper,f->{
+            var owner=f.player(true);var visitor=f.player(true);
+            var guild=f.guild(owner);f.guild(visitor);
+            Entity gate=f.gate();f.claim(owner,guild,gate);
+            // Same fully tracked capital column, above ordinary terrain.
+            gate.setPos(gate.getX(),310,gate.getZ());f.near(owner.player,gate);f.near(visitor.player,gate);
+            var member=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),guild.id,
+                    "HG planning NPC","S","Fighter");
+            member.power=250000;member.combatFatigue=0;
+            member.status=com.nexshey.huntersociety.data.HunterLifeStatus.ACTIVE;
+            f.data.putHunterProfile(member);
+            guild.hunters.add(new net.solocraft.guild.GuildHunter(member.hunterId,member.name,member.rank,member.hunterClass));
+            guild.teams.getFirst().memberIds.add(member.hunterId);
+            try{
+                int rank=DungeonExpansionCompatibility.gateRank(gate);
+                long wallet=PlayerGuildFunds.balance(owner.player);
+                var before=member.save();var ownership=f.operation(gate).save();
+                var report=com.huntersandgates.society.raid.NativeTacticalRaidAdviser.describeNearby(owner.player,gate);
+                helper.assertTrue(report.getFirst().contains("("+rank+"). Interior unscouted.")
+                                &&report.stream().anyMatch(line->line.contains("of 1 registered Hunters"))
+                                &&report.stream().anyMatch(line->line.contains("Conservative hypothetical risk"))
+                                &&report.stream().anyMatch(line->line.contains("Enemy types, boss mechanics, layout and exits are not observed")),
+                        "A lawful visible native gate exposes rank and a separately saved squad, not hidden interior information");
+                boolean denied=false;
+                try{com.huntersandgates.society.raid.NativeTacticalRaidAdviser.describeNearby(visitor.player,gate);}
+                catch(IllegalArgumentException expected){denied=true;}
+                helper.assertTrue(denied,"A foreign guild master without party entry permission cannot request this planning report");
+                f.assertNoEntry(owner.player,gate,wallet,"Planning never creates native entry or charges gold");
+                helper.assertTrue(before.equals(member.save())&&ownership.equals(f.operation(gate).save())
+                                &&guild.deployments.isEmpty(),
+                        "Exterior assessment preserves the actual Hunter profile, native ownership and deployments");
+                owner.player.setPos(gate.getX()+17,gate.getY(),gate.getZ());
+                denied=false;
+                try{com.huntersandgates.society.raid.NativeTacticalRaidAdviser.describeNearby(owner.player,gate);}
+                catch(IllegalArgumentException expected){denied=true;}
+                helper.assertTrue(denied,"A remote gate does not supply a fresh exterior observation");
+            }finally{f.data.allHunterProfiles().remove(member);}
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void nativeGuildlessSoloEntryCommitAndRecordedClearBoundariesPreserveOwnership(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(false);

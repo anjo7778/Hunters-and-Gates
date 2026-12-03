@@ -125,7 +125,7 @@ public final class NativeTacticalReadiness {
         return TacticalRaidReadiness.approveSelected(members,HunterProgressionRules.gateTeamPower(threat));
     }
 
-    private static Member member(HunterSocietySavedData data,SocietyHunterProfile profile) {
+    static Member member(HunterSocietySavedData data,SocietyHunterProfile profile) {
         int fatigue = Math.clamp(profile.combatFatigue,0,100);
         boolean ready = profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested
                 && profile.injuryDaysRemaining <= 0 && profile.isAvailable() && fatigue < 95

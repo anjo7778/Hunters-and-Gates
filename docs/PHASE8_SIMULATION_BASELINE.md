@@ -64,9 +64,20 @@ universal performance guarantee.
 
 ## Validation status
 
-Implementation and verification are in progress. No native gameplay pass or
-Phase 8 completion is claimed by this initial checkpoint. The completed local
-checks and any hosted results will be recorded here before handoff.
+Initial source `50afdd63e75d337c14952903e9c6c541a41483d2` passed the full addon
+build, main/GameTest/client compilation, 433 Java unit tests, 361 Python tests
+and all 454 native cases in the ordinary full-pack runtime. The new continuity,
+diagnostic command and original population workload all passed. The original
+native process exited successfully and completed normal saving and shutdown.
+Its [receipt and retained evidence](evidence/phase8-initial-baseline-50afdd63e/receipt.json)
+remain separate from subsequent source verification.
+
+Independent review then strengthened the evidence collector against malformed
+legacy markers and required the final regional sample to come from the current
+or preceding server tick. The focused Python evidence and collector checks
+passed. Final native and optional-Society-absence checks are pending on that
+reviewed source. No rendered-client, broad Phase 8 integration or release
+acceptance is established by these local checks.
 
 ## Remaining Phase 8 work
 

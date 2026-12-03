@@ -178,6 +178,10 @@ def validate(log: str, xml: bytes, expected_source: str, *, xml_modified_ms: int
     latest = regional.get("latest")
     require(type(latest) is dict and latest.get("mode") == "NATIVE_SOCIETY"
             and latest.get("status") == "RUNNING", "Native worker was not running at measurement")
+    measured_game_time = integer(phase8.get("measured_game_time"), "measured_game_time")
+    latest_game_time = integer(latest.get("gameTime"), "latest.gameTime")
+    require(measured_game_time - 1 <= latest_game_time <= measured_game_time,
+            "Regional sample must come from the current or previous measured game tick")
     for key in ("profilesProcessed", "citizensProcessed"):
         integer(latest.get(key), key, high=16)
     for key in ("profilesRemaining", "citizensRemaining", "citizenCount"):

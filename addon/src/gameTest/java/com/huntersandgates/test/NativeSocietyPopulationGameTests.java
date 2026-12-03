@@ -443,10 +443,14 @@ public final class NativeSocietyPopulationGameTests {
             // One on-demand snapshot after the measured interval. Each phase has
             // its own bounded execution window; it is not a full-run distribution.
             var regional = CountryServer.regionalMetrics(level.getServer());
+            long measuredGameTime = level.getGameTime();
             helper.assertTrue(regional.latest() != null && regional.totalSamples() >= ACTIVE_TICKS - 2
                             && regional.latest().mode() == RegionalSimulationMetrics.Mode.NATIVE_SOCIETY
                             && regional.latest().status() == RegionalSimulationMetrics.Status.RUNNING,
                     "The real native regional worker contributes independently observed timing and backlog samples");
+            helper.assertTrue(regional.latest().gameTime() >= measuredGameTime - 1
+                            && regional.latest().gameTime() <= measuredGameTime,
+                    "Regional observations are from the current or previous real server tick, allowing post-tick sampling order");
             // Exercise the upstream whole-society daily pass separately. Its actual
             // synchronous cost is reported, not described as part of our bounded bridge.
             long started = System.nanoTime();
@@ -479,6 +483,7 @@ public final class NativeSocietyPopulationGameTests {
             phase8.put("schema", 1); phase8.put("source_commit", sourceCommit); phase8.put("run_id", measurementId);
             phase8.put("started_epoch_ms", startedEpochMillis);
             phase8.put("measured_epoch_ms", System.currentTimeMillis());
+            phase8.put("measured_game_time", measuredGameTime);
             phase8.put("window_capacity", RegionalSimulationMetrics.WINDOW_CAPACITY);
             phase8.put("phase_soft_budget_nanos", RegionalSimulationMetrics.SOFT_BUDGET_NANOS);
             phase8.put("regional", regional); phase8.put("latest_cycle_lag", regional.latest().cycleLag());

@@ -158,6 +158,8 @@ def collect(root: Path) -> dict:
                 benchmark = json.loads(line.split("HG_POPULATION_BENCH ", 1)[1])
             except (ValueError, IndexError):
                 continue
+            if not isinstance(benchmark, dict):
+                continue
             if benchmark.get("schema") == 1 and benchmark.get("fixture") == "native_phase3_population":
                 result["population_benchmark"] = benchmark
                 (output / "population-benchmark.json").write_text(

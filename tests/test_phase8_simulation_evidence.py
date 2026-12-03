@@ -1,14 +1,18 @@
 from copy import deepcopy
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import phase8_simulation_evidence as evidence
+import collect_addon_results as collector
 
 
 SOURCE = "1" * 40
@@ -30,7 +34,7 @@ def inputs():
                 "sweepSetup": {**summary, "samples": 7}, "reconciliation": dict(summary),
                 "countryAdvance": dict(summary), "total": dict(summary)}
     phase8 = {"schema": 1, "source_commit": SOURCE, "run_id": RUN,
-              "started_epoch_ms": 1000, "measured_epoch_ms": 2000,
+              "started_epoch_ms": 1000, "measured_epoch_ms": 2000, "measured_game_time": 9000,
               "window_capacity": 256, "phase_soft_budget_nanos": 1_000_000,
               "regional_window_scope": "server_process_recent_executions",
               "independent_phase_windows": True,
@@ -164,6 +168,22 @@ class Phase8SimulationEvidenceTests(unittest.TestCase):
             self.benchmark = inputs()[1]; self.benchmark["phase8"]["regional"]["latest"][key] = value
             with self.subTest(key=key), self.assertRaises(ValueError): self.validate()
 
+    def test_latest_tick_must_be_current_or_previous_despite_lifetime_sample_count(self):
+        for game_time in (9000, 8999):
+            self.benchmark = inputs()[1]
+            self.benchmark["phase8"]["regional"]["latest"]["gameTime"] = game_time
+            with self.subTest(accepted=game_time):
+                self.assertEqual(self.validate()["status"], "measured")
+        for game_time in (8998, 0, 9001, None, True):
+            self.benchmark = inputs()[1]
+            self.benchmark["phase8"]["regional"]["latest"]["gameTime"] = game_time
+            with self.subTest(rejected=game_time), self.assertRaises(ValueError):
+                self.validate()
+        self.benchmark = inputs()[1]
+        del self.benchmark["phase8"]["measured_game_time"]
+        with self.assertRaises(ValueError):
+            self.validate()
+
     def test_runtime_information_is_required_but_does_not_contain_host_identifiers(self):
         for key, value in (("logical_processors", 0), ("max_heap_bytes", -1),
                            ("java_version", ""), ("os_arch", "bad\nvalue")):
@@ -182,6 +202,29 @@ class Phase8SimulationEvidenceTests(unittest.TestCase):
             os.utime(xml, ns=(1_999_000_000, 1_999_000_000))
             with self.assertRaisesRegex(ValueError, "predates"):
                 evidence.from_files(log, xml, SOURCE)
+
+    def test_collector_replaces_stale_measurement_when_benchmark_json_is_malformed_or_not_an_object(self):
+        for payload in ("[]", "null", "true", '"not an object"', "{broken"):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                native = root / "addon/build/gametest-world"
+                (native / "logs").mkdir(parents=True)
+                (native / "gametest-results.xml").write_bytes(ET.tostring(self.xml))
+                (native / "logs/latest.log").write_text(
+                    evidence.BEGIN + json.dumps(self.begin) + "\n" + evidence.MEASUREMENT + payload + "\n",
+                    encoding="utf-8")
+                report = root / "test-results/powers/phase8-simulation-baseline.json"
+                report.parent.mkdir(parents=True)
+                report.write_text(json.dumps({"status": "measured", "stale": True}), encoding="utf-8")
+                with patch.dict(os.environ, {"GITHUB_SHA": SOURCE, "GITHUB_STEP_SUMMARY": ""}), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    result = collector.collect(root)
+                rewritten = json.loads(report.read_text(encoding="utf-8"))
+                self.assertEqual(rewritten, result["phase8_simulation"])
+                self.assertEqual(rewritten["status"], "unverified")
+                self.assertFalse(rewritten["whole_world_acceptance"])
+                self.assertNotIn("stale", rewritten)
+                self.assertNotIn("population_benchmark", result)
 
 
 if __name__ == "__main__":

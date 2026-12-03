@@ -413,7 +413,9 @@ public final class EquipmentMarketValue {
         var gear=GearProfiles.find(stack).orElse(null);
         if(gear!=null)return Optional.of(new Profile(Grade.valueOf(gear.grade()),Rarity.valueOf(gear.rarity()),
             gear.weapon()?Kind.WEAPON:gear.armor()?Kind.ARMOR:Kind.ARTIFACT));
-        return Optional.ofNullable(COMPONENTS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()));
+        String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        var component=COMPONENTS.get(id);
+        return component==null?WorkshopSupplyCatalog.donorProfile(id):Optional.of(component);
     }
     public static Map<String,Profile> components(){return COMPONENTS;}
     /**
@@ -425,6 +427,8 @@ public final class EquipmentMarketValue {
         var p=profile(stack).orElse(null);
         if(p==null)return OptionalLong.empty();
         if(stack.getCount()<1||stack.getCount()>stack.getMaxStackSize()||p.unique())return OptionalLong.of(0);
+        if(WorkshopSupplyCatalog.donorProfile(WorkshopSupplyCatalog.id(stack)).isPresent()
+                &&!WorkshopSupplyCatalog.plain(stack))return OptionalLong.of(0);
         var anchor=BuiltInRegistries.ITEM.get(ResourceLocation.parse("sololeveling:mana_crystal_"+p.grade().nativeAnchor()));
         if(anchor==Items.AIR||nativePrice==null)return OptionalLong.of(0);
         int reinforcement=0,evolution=0,condition=10000;

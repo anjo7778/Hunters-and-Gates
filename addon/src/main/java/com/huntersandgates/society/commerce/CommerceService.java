@@ -3,6 +3,7 @@ package com.huntersandgates.society.commerce;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.equipment.NativeRefiningCommission;
 import com.huntersandgates.equipment.EquipmentMarketValue;
+import com.huntersandgates.equipment.WorkshopSupplyCatalog;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.citylife.ForgePresentation;
@@ -124,7 +125,7 @@ public final class CommerceService {
         if(stack==null||stack.isEmpty()||OwnedArmor.hasViewToken(stack)||stack.getCount()>stack.getMaxStackSize())return false;
         var reviewed=EquipmentMarketValue.profile(stack).orElse(null);
         if(reviewed!=null)return !reviewed.unique();
-        return NpcRefining.plainFuel(stack)||HunterMarketManager.isPersonalMarketSellable(stack)
+        return NpcRefining.plainFuel(stack)||WorkshopSupplyCatalog.plain(stack)||HunterMarketManager.isPersonalMarketSellable(stack)
                 ||fixed&&(productionSupply(stack)||ordinaryWorkshopProduct(stack));
     }
     private static boolean productionSupply(ItemStack stack){
@@ -155,6 +156,33 @@ public final class CommerceService {
                 &&own.status==LotStatus.STORED&&own.equipped&&sameItem(own,item,server)))
             return fail("The Hunter does not need or cannot afford the listed equipment.");
         return placeFixedPurchase(server,data,state,lot,Owner.hunter(hunterId),expected,data.getSimulationCycle(),null);
+    }
+    /** Only the native daily workshop procurement decision calls this
+     * exact-lot boundary; the existing auction/fixed-price escrow owns payment. */
+    static boolean purchaseWorkshopSupply(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                          SocietyHunterProfile worker,WorkshopSupplySelection.Offer offer,ItemStack expected,long cycle){
+        if(!server.isSameThread()||cycle!=data.getSimulationCycle()||!canWork(server,worker)||!canRepair(server,worker)
+                ||offer==null||!WorkshopSupplyCatalog.plain(expected))return false;
+        var services=SocietyServices.state(server);var owner=Owner.hunter(worker.hunterId);var lot=state.lot(offer.lot());
+        if(services==null||services.commerce()!=state||SocietyServices.nativeData(server)!=data
+                ||data.getHunterProfile(worker.hunterId)!=worker||lot==null||lot.owner.equals(owner)
+                ||lot.uniqueAegis||lot.equipped||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null
+                ||!lot.accessorySlot.isEmpty()||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null||lot.stockCountry<0
+                ||cycle<lot.openedCycle||cycle>=lot.endsCycle
+                ||(lot.status!=LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE)
+                ||state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)
+                    ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return false;
+        var actual=decode(lot.stack,server);
+        if(!ItemStack.matches(expected,actual)||!WorkshopSupplyCatalog.plain(actual)
+                ||!offer.item().equals(WorkshopSupplyCatalog.id(actual))||offer.count()!=actual.getCount())return false;
+        int region=RegionalFreightService.residence(server,owner);
+        var route=RegionalFreightService.checkBid(server,lot,owner);
+        if(region<0||!route.allowed()||!route.regional()||offer.local()!=(lot.stockCountry==region))return false;
+        long price=lot.status==LotStatus.FIXED_PRICE?lot.reserve:CommerceRules.nextBid(lot.reserve,lot.bid);
+        long value=regionalMarketValue(server,data,state,owner,actual,cycle);
+        if(price!=offer.price()||price<1||value<1||price>CommerceRules.npcBidLimit(worker.marketGold,value,worker.greed))return false;
+        return lot.status==LotStatus.FIXED_PRICE?placeFixedPurchase(server,data,state,lot,owner,price,cycle,null).ok()
+            :placeBid(server,data,state,lot,owner,price,cycle,null).ok();
     }
     private static Result placeFixedPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              Lot lot,Owner buyer,long expected,long cycle,ServerPlayer present){
@@ -813,13 +841,17 @@ public final class CommerceService {
             if (state.hunterCursor < state.pendingHunters.size()) {
                 SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
                 if (hunter != null) {
-                    if(profession(server,hunter).equals("BLACKSMITH")){
-                        if(state.pendingCycle==data.getSimulationCycle()){
-                            long before=state.changes();
-                            autonomousBlacksmith(server,data,state,hunter,state.pendingCycle);
-                            if(state.changes()==before)autonomousBid(server,data,state,hunter,state.pendingCycle,market);
-                        }
-                    }else autonomousBid(server,data,state,hunter,state.pendingCycle,market);
+                    boolean supplied=state.pendingCycle==data.getSimulationCycle()
+                        &&NpcWorkshopSupply.tryPurchase(server,data,state,hunter,market,state.pendingCycle);
+                    if(!supplied){
+                        if(profession(server,hunter).equals("BLACKSMITH")){
+                            if(state.pendingCycle==data.getSimulationCycle()){
+                                long smithBefore=state.changes();
+                                autonomousBlacksmith(server,data,state,hunter,state.pendingCycle);
+                                if(state.changes()==smithBefore)autonomousBid(server,data,state,hunter,state.pendingCycle,market);
+                            }
+                        }else autonomousBid(server,data,state,hunter,state.pendingCycle,market);
+                    }
                 }
                 state.changed();
             }
@@ -1277,6 +1309,7 @@ public final class CommerceService {
         // reviewed item through this ordinary ownership path.
         long appraisal=marketValue(item,data);
         if (appraisal<=0) return;
+        if(NpcWorkshopSupply.retainReserve(server,state,hunter,lot,item))return;
         boolean smith="BLACKSMITH".equals(profession(server,hunter));
         if(smith&&productionSupply(item)&&!lot.equipped)return; // reserved native warehouse supply
         // Workshop inventory is not automatically worn or relisted as an auction.

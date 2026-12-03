@@ -439,7 +439,7 @@ public final class RenderedModernTransitJourneys {
                                 "below_target",mc.level.getBlockState(BlockPos.containing(target).below()).toString()));
                         if(!platform)continue;
                         counts[5]++;
-                        if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2)doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
+                        if(distance<=64*64&&(airMode(ride)||Math.abs(target.y-mc.player.getY())<=2))doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
                     }
                 });
             }
@@ -690,6 +690,13 @@ public final class RenderedModernTransitJourneys {
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
             leg.nativePending=server.submit(()->{
                 var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
+                if(ride.charter&&ride.ticket!=null){
+                    var booking=TransportService.trip(player.server,ride.ticket);
+                    require(booking!=null&&!booking.terminal()&&booking.actor().id().equals(playerId)
+                                    &&PrivateAirService.charteredAircraft(TransportService.state(player.server).route(booking.currentRoute()))==ride.charterAircraft,
+                            "The original paid charter is unavailable during boarding: ticket="+ride.ticket+", status="+(booking==null?"missing":booking.status())
+                                    +", native_aircraft="+ride.charterAircraft+", current_gold="+PlayerGuildFunds.balance(player));
+                }
                 if(airMode(ride)){
                     if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
                     return leg.airWaitObserver.read(player,requested);

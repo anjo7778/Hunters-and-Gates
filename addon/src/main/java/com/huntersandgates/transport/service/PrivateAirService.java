@@ -19,6 +19,10 @@ import org.mtr.core.simulation.Simulator;
  * permanent title to a public siding's replaceable fleet ID. */
 public final class PrivateAirService {
     private static final String PREFIX="charter/";
+    // Fare/flight estimates describe direct airport distance, not the native
+    // circuit or queue before the booked body next opens its doors. Keep one
+    // finite boarding window on the existing saved game-clock booking.
+    public static final long BOARDING_WINDOW_SECONDS=45*60;
     public record Offer(boolean available,String message,long fare,long aircraft,String route) {}
     private PrivateAirService() {}
 
@@ -83,7 +87,7 @@ public final class PrivateAirService {
                 VehicleStatus.TRAVELLING,id,null,player.getUUID(),Long.MAX_VALUE,0,true,Set.of(),old==null?0:old.odometer(),100,
                 "mtr/"+aircraft.vehicleExtraData.getSidingId()+"/"+aircraftId));
         state.book(ticket,actor,Purpose.PERSONAL,List.of(route),now,"");SocietyServices.changed(player.server);
-        return new TransportService.TripResult(true,"Aircraft chartered for "+offer.fare()+" gold. Board its open doors; the reservation ends at arrival or cancellation.",ticket);
+        return new TransportService.TripResult(true,"Aircraft chartered for "+offer.fare()+" gold. Board its open doors within 45 game minutes; the reservation ends at arrival or cancellation.",ticket);
     }
 
     /** Both public passengers and charter tickets pass this check before the
@@ -118,7 +122,7 @@ public final class PrivateAirService {
         long before=state.changes(),now=TransportService.clock(level.getServer());
         for(var trip:state.trips()){
             if(trip.terminal())continue;long aircraft=charteredAircraft(state.route(trip.currentRoute()));if(aircraft==0)continue;
-            if(!fleet.containsKey(aircraft)||!trip.materialized()&&now-trip.createdCycle()>Math.max(120,state.route(trip.currentRoute()).duration()*4)){
+            if(!fleet.containsKey(aircraft)||!trip.materialized()&&now-trip.createdCycle()>BOARDING_WINDOW_SECONDS){
                 if(trip.materialized())state.dematerialize(trip.id(),trip.vehicle(),now);
                 TransportService.cancelTrip(level.getServer(),trip.actor().id(),trip.id());
             }

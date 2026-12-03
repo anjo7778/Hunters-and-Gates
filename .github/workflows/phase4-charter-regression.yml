@@ -24,12 +24,15 @@ jobs:
           java-version: '21'
       - name: Fetch the reviewed native city and transport runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise only the charter expiry owner regression
+      - name: Exercise charter expiry, refunds, aircraft identity and real stair access
         working-directory: addon
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=paidCharterBooking runGameTestServer 2>&1 | tee ../charter-native.log
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true '-PgameTestFilter=paidCharterBooking|paidCharterCancellation|savedExclusiveFlight|actualA320DoorApproaches|nativeAirArrivalPreviewMatches' runGameTestServer 2>&1 | tee ../charter-native.log
+      - name: Compile the changed actual-client boarding path
+        working-directory: addon
+        run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true compileClientTestJava
       - name: Preserve the original focused outcome on success or failure
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

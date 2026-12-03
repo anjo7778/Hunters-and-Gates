@@ -30,6 +30,7 @@ public final class PhoneCredentials {
                     ||token!=null&&rows.stream().noneMatch(Row::issueable))
                 throw new IllegalArgumentException("Invalid credentials view");
         }
+        public View expired(String reason){return new View(available,total,rows,null,PhoneInbox.clean(reason,MAX_DETAIL));}
     }
     record Evidence(String target,Row row) {
         Evidence {checked(target,MAX_DETAIL);Objects.requireNonNull(row);}

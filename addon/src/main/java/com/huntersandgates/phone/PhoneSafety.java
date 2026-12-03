@@ -11,6 +11,9 @@ public final class PhoneSafety {
     public enum Kind { EMERGENCY_CONTACT, INCIDENT, FIRE_REPORT, VEHICLE, RECOVERY, TERMINAL, MEDICAL, HUNTER_SOS, AMBULANCE, PROPERTY_ACCESS }
     public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER, OPEN_TERMINAL, REQUEST_MEDIC, CANCEL_MEDIC, REQUEST_HUNTER, CANCEL_HUNTER, REQUEST_AMBULANCE, DISPATCH_AMBULANCE, TREAT_ON_SCENE, ASSIST_BOARDING, GRANT_PROPERTY_GUEST, REVOKE_PROPERTY_GUEST;
         public boolean propertyGuest(){return this==GRANT_PROPERTY_GUEST||this==REVOKE_PROPERTY_GUEST;}
+        /** Native assisted boarding, treatment and ambulance dispatch change travel quotes. */
+        public boolean invalidatesTravelQuote(){return this==ASSIST_BOARDING||this==TREAT_ON_SCENE
+                ||this==DISPATCH_AMBULANCE||this==REQUEST_AMBULANCE;}
     }
     public record Row(Kind kind,String title,String detail,Action action){
         public Row {
@@ -34,6 +37,7 @@ public final class PhoneSafety {
                     ||token!=null&&rows.stream().noneMatch(r->r.action()!=Action.NONE))
                 throw new IllegalArgumentException("Invalid safety snapshot");
         }
+        public View expired(String reason){return new View(available,rows,null,PhoneInbox.clean(reason,MAX_DETAIL));}
     }
     record Evidence(String target,String identity,Row row){
         Evidence {text(target,MAX_DETAIL);text(identity,2048);Objects.requireNonNull(row);}

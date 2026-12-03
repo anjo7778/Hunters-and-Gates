@@ -31,6 +31,7 @@ public final class PhoneScreen extends Screen {
     private PhonePreferences.View preferences;
     private PhoneMarket.View market;
     private PhoneMarket.Category marketCategory=PhoneMarket.Category.ALL;
+    private PhoneMarket.RarityFilter marketRarity=PhoneMarket.RarityFilter.ANY;
     private String marketQuery="";
     private List<Integer> marketMatches=List.of();
     private PhoneEstate.View estate;
@@ -39,6 +40,8 @@ public final class PhoneScreen extends Screen {
     private PhoneTravel.View travel;
     private boolean travelPending;
     private boolean safetyPending;
+    private PhoneTravel.Action pendingTravelAction=PhoneTravel.Action.NONE;
+    private PhoneSafety.Action pendingSafetyAction=PhoneSafety.Action.NONE;
     private boolean credentialPending;
     private boolean estatePending;
     private boolean marketPending;
@@ -50,6 +53,10 @@ public final class PhoneScreen extends Screen {
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
     public String activePage(){return tab.name();}
+    /** Read-only selected server-projected market row; never grants transaction authority. */
+    public PhoneMarket.Row selectedMarketRow(){
+        return tab==Tab.MARKET&&page>=0&&page<marketMatches.size()?market.rows().get(marketMatches.get(page)):null;
+    }
     @Override protected void init() {
         up=null;down=null;
         frameWidth = Math.max(1, Math.min(310, width - 12));
@@ -103,7 +110,7 @@ public final class PhoneScreen extends Screen {
         }).bounds(left+frameWidth-112,top+frameHeight-51,104,20).build());
         marketBrowse=addRenderableWidget(Button.builder(Component.literal("Search / filter"),ignored->{
             if(!busy()&&tab==Tab.MARKET)
-                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketQuery));
+                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketRarity,marketQuery));
         }).bounds(left+8,top+frameHeight-51,bankW,20).build());
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left+12+bankW,top+frameHeight-51,bankW,20).build());
@@ -141,12 +148,20 @@ public final class PhoneScreen extends Screen {
     }
     private void sendTravel(PhoneTravel.Action action){
         if(busy()||travel.token()==null||tab!=Tab.TRAVEL||count()==0||travel.rows().get(page).action()!=action)return;
-        travelPending=true;update();
+        travelPending=true;pendingTravelAction=action;update();
         PacketDistributor.sendToServer(new PhoneNetwork.TravelRequest(travel.token(),page,action));
     }
     void receiveTravel(PhoneNetwork.TravelReply reply){
         if(!travelPending||travel.token()==null||!travel.token().equals(reply.token()))return;
-        travelPending=false;travel=reply.travel();bank=reply.bank();scroll=0;update();
+        travelPending=false;travel=reply.travel();bank=reply.bank();
+        // The authenticated reply identifies our pending native action. Its
+        // server-side sibling leases may have been consumed even if the
+        // underlying vehicle operation reported no change. Keep read-only rows.
+        if(travel.available()&&pendingTravelAction.invalidatesAccessQuotes()){
+            safety=safety.expired("Vehicle or aircraft transaction: reopen the phone to refresh safety actions.");
+            credentials=credentials.expired("Vehicle or aircraft transaction: reopen the phone to refresh credentials.");
+        }
+        pendingTravelAction=PhoneTravel.Action.NONE;scroll=0;update();
     }
     private void actSafety(){
         if(travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting||safety.token()==null
@@ -163,12 +178,21 @@ public final class PhoneScreen extends Screen {
     }
     private void sendSafety(PhoneSafety.Action action){
         if(busy()||safety.token()==null||tab!=Tab.SAFETY||count()==0||safety.rows().get(page).action()!=action)return;
-        safetyPending=true;update();
+        safetyPending=true;pendingSafetyAction=action;update();
         PacketDistributor.sendToServer(new PhoneNetwork.SafetyRequest(safety.token(),page,action));
     }
     void receiveSafety(PhoneNetwork.SafetyReply reply){
         if(!safetyPending||safety.token()==null||!safety.token().equals(reply.token()))return;
-        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();scroll=0;update();
+        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();
+        if(safety.available()){
+            if(pendingSafetyAction.invalidatesTravelQuote())
+                travel=travel.expired("Medical response changed: reopen the phone to refresh travel actions.");
+            if(pendingSafetyAction.propertyGuest()){
+                credentials=credentials.expired("Property access changed: reopen the phone to refresh credentials.");
+                estate=estate.expired("Property access changed: reopen the phone to refresh property actions.");
+            }
+        }
+        pendingSafetyAction=PhoneSafety.Action.NONE;scroll=0;update();
     }
     private void issueCredential(){
         if(travelPending||safetyPending||credentialPending||estatePending||collecting||marketPending||credentials.token()==null||tab!=Tab.IDENTITY
@@ -180,7 +204,12 @@ public final class PhoneScreen extends Screen {
         if(!credentialPending||credentials.token()==null||!credentials.token().equals(reply.token()))return;
         credentialPending=false;credentials=reply.credentials();scroll=0;update();
     }
-    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){finance=next;bank=updatedBank;}
+    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){
+        finance=next;bank=updatedBank;
+        // The correlated finance reply may have invalidated the server's market lease.
+        // Retain the preview for reading/search but require a new phone open to transact.
+        market=market.expired("Reopen the phone after the banking transaction.");
+    }
     void chatUpdated(PhoneChat.View next){chat=next;}
     void preferencesUpdated(PhonePreferences.View next){preferences=next;}
     private boolean busy(){return travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting;}
@@ -207,7 +236,7 @@ public final class PhoneScreen extends Screen {
     void receiveEstate(PhoneNetwork.EstateReply reply){
         if(!estatePending||estate.token()==null||!estate.token().equals(reply.token()))return;
         estatePending=false;estate=reply.estate();bank=reply.bank();
-        market=new PhoneMarket.View(market.available(),market.total(),market.rows(),null,"Reopen the phone after the property transaction.");
+        market=market.expired("Reopen the phone after the property transaction.");
         scroll=0;update();
     }
     private void actMarket() {
@@ -246,13 +275,17 @@ public final class PhoneScreen extends Screen {
         marketPending=true;update();
         PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(token,originalIndex,action,amount,days));
     }
-    void marketFilter(PhoneMarket.Category category,String query){
+    void marketFilter(PhoneMarket.Category category,PhoneMarket.RarityFilter rarity,String query){
         if(busy()||tab!=Tab.MARKET)return;
-        marketCategory=category;marketQuery=query;page=scroll=0;update();
+        marketCategory=category;marketRarity=rarity;marketQuery=query;page=scroll=0;update();
     }
     void receiveMarket(PhoneNetwork.MarketReply reply) {
         if (!marketPending || market.token() == null || !market.token().equals(reply.token())) return;
-        marketPending = false; market = reply.market(); bank = reply.bank(); scroll = 0; update();
+        marketPending = false; market = reply.market(); bank = reply.bank();
+        // Market requests also invalidate finance server-side, even when the wallet
+        // total did not change (for example listing or cancelling an item).
+        finance=finance.expired();
+        scroll = 0; update();
     }
     private void collect() {
         if (travelPending || safetyPending || credentialPending || estatePending || collecting || marketPending || bank.token() == null || tab != Tab.BANK) return;
@@ -287,7 +320,7 @@ public final class PhoneScreen extends Screen {
     }
     private void update() {
         if(up==null)return;
-        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketQuery);
+        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketRarity,marketQuery);
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
@@ -415,12 +448,18 @@ public final class PhoneScreen extends Screen {
             case MARKET -> {
                 var r = market.rows().get(marketMatches.get(page));
                 add(content,marketCategory.label()+" · "+(page+1)+" / "+count()+" matches",0xffa8bdd5);
+                if(marketRarity!=PhoneMarket.RarityFilter.ANY)add(content,"Native rarity filter: "+marketRarity.label(),0xffa8bdd5);
                 if(!marketQuery.isBlank())add(content,"Search: "+marketQuery,0xffa8bdd5);
                 add(content, r.title() + " ×" + r.quantity(), 0xffe5f1ff);
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if(r.details().isEmpty()&&r.maxDamage()>0)add(content,"Durability "+(r.maxDamage()-r.damage())+"/"+r.maxDamage(),0xffa8bdd5);
                 for(String detail:r.details())add(content,detail,0xffa8bdd5);
+                if(r.shop()==null){
+                    add(content,"Native item rarity: "+r.preview().rarity().label(),0xffd2deed);
+                    for(var e:r.preview().enchantments())add(content,(e.stored()?"Stored: ":"Enchantment: ")+e.id()+" "+e.level(),0xff91dbb8);
+                    if(r.preview().partial())add(content,"Additional enchantments omitted from this bounded preview.",0xffa8bdd5);
+                }
                 if(r.action()==PhoneMarket.Action.BUY_SHOP){
                     add(content,r.shop().address(),0xffa8bdd5);
                     add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);

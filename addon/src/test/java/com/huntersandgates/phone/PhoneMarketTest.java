@@ -25,6 +25,17 @@ final class PhoneMarketTest {
                 java.util.Collections.nCopies(49,bid(100,105,105)),UUID.randomUUID(),""));
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.View(false,1,List.of(bid(100,105,105)),null,""));
     }
+    @Test void expiredMarketKeepsReadOnlySearchAndOriginalIndicesWithoutAuthorization(){
+        var first=bid(100,105,105);
+        var own=new PhoneMarket.Row("My original","minecraft:diamond_sword",1,0,1561,
+                "AUCTION",125,0,0,0,7,true,false,PhoneMarket.Action.CANCEL);
+        var live=new PhoneMarket.View(true,2,List.of(first,own),UUID.randomUUID(),"");
+        var expired=live.expired("Reopen the phone after the banking transaction.");
+        assertNull(expired.token());assertNotNull(live.token());
+        assertEquals(live.rows(),expired.rows());assertEquals(live.total(),expired.total());
+        assertEquals(List.of(1),PhoneMarket.matchingRows(expired,PhoneMarket.Category.AUCTIONS,"My original"));
+        assertFalse(PhoneMarket.unavailable("Unavailable").expired("Reopen").available());
+    }
     @Test void customBidAndListingArgumentsAreBounded(){
         var original=bid(100,105,105);
         assertTrue(PhoneMarket.sameOffer(original,original,PhoneMarket.Action.BID_CUSTOM));
@@ -101,6 +112,33 @@ final class PhoneMarketTest {
             PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("a","b","c","d")));
         assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,"FIXED_PRICE",100,0,0,0,3,false,false,
             PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("a".repeat(257))));
+    }
+    @Test void serverProjectedRarityAndEnchantmentsFilterOriginalRows(){
+        var preview=new PhoneMarket.Preview(PhoneMarket.NativeRarity.RARE,
+                List.of(new PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)),false);
+        var rare=new PhoneMarket.Row("Original blade","minecraft:diamond_sword",1,7,1561,"FIXED_PRICE",150,0,0,0,7,
+                false,false,PhoneMarket.Action.BUY_FIXED_PRICE,null,preview);
+        var view=new PhoneMarket.View(true,2,List.of(bid(100,105,105),rare),UUID.randomUUID(),"");
+        assertEquals(List.of(1),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.RARE,"sharpness"));
+        assertEquals(List.of(0),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.UNKNOWN,""));
+        assertTrue(PhoneMarket.matchingRows(view,PhoneMarket.Category.AUCTIONS,PhoneMarket.RarityFilter.RARE,"").isEmpty());
+        assertEquals(preview,view.expired("Reopen").rows().get(1).preview());
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.EnchantmentLine("bad id",3,false));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.EnchantmentLine("minecraft:sharpness",256,false));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Preview(PhoneMarket.NativeRarity.UNKNOWN,preview.enchantments(),false));
+        assertEquals(PhoneMarket.RarityFilter.ANY,PhoneMarket.RarityFilter.UNKNOWN.next());
+    }
+    @Test void nativeRarityAndHunterClassificationRemainIndependent(){
+        var p=new PhoneMarket.Preview(PhoneMarket.NativeRarity.UNCOMMON,
+                List.of(new PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)),false);
+        var row=new PhoneMarket.Row("Reviewed blade","huntersgates:aetherium_blade",1,0,100,"FIXED_PRICE",100,0,0,0,5,false,false,
+                PhoneMarket.Action.BUY_FIXED_PRICE,null,List.of("Grade: S · Rarity: RARE · Type: WEAPON"),p);
+        var view=new PhoneMarket.View(true,1,List.of(row),UUID.randomUUID(),"");
+        assertEquals(List.of(0),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.UNCOMMON,"rarity:rare"));
+        assertTrue(PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.RARE,"rarity:rare").isEmpty());
+        assertEquals(List.of(0),PhoneMarket.matchingRows(view,PhoneMarket.Category.ALL,PhoneMarket.RarityFilter.UNCOMMON,"sharpness"));
+        assertEquals(row,view.expired("Reopen").rows().getFirst());
+        assertNull(view.expired("Reopen").token());
     }
     @Test void rejectOwnedBidAndForeignClaim() {
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,

@@ -22,20 +22,57 @@ public final class PhoneMarket {
             return count*unitPrice;
         }
     }
+    public static final int MAX_ENCHANTMENTS=8,MAX_ENCHANTMENT_ID=96;
+    /** Actual vanilla item rarity, deliberately distinct from native Hunter rank
+     * or an optional mod's separately owned equipment progression metadata. */
+    public enum NativeRarity { UNKNOWN, COMMON, UNCOMMON, RARE, EPIC;
+        public String label(){return switch(this){
+            case UNKNOWN->"Unavailable";case COMMON->"Common";case UNCOMMON->"Uncommon";case RARE->"Rare";case EPIC->"Epic";
+        };}
+    }
+    public record EnchantmentLine(String id,int level,boolean stored){
+        public EnchantmentLine{
+            text(id,MAX_ENCHANTMENT_ID);
+            if(!id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")||level<1||level>255)
+                throw new IllegalArgumentException("Invalid enchantment preview");
+        }
+    }
+    public record Preview(NativeRarity rarity,List<EnchantmentLine> enchantments,boolean partial){
+        public Preview{
+            Objects.requireNonNull(rarity);enchantments=List.copyOf(enchantments);
+            if(enchantments.size()>MAX_ENCHANTMENTS||new java.util.HashSet<>(enchantments).size()!=enchantments.size()
+                    ||rarity==NativeRarity.UNKNOWN&&(!enchantments.isEmpty()||partial))
+                throw new IllegalArgumentException("Invalid item preview");
+        }
+        public static Preview unknown(){return new Preview(NativeRarity.UNKNOWN,List.of(),false);}
+    }
+    public enum RarityFilter { ANY, COMMON, UNCOMMON, RARE, EPIC, UNKNOWN;
+        public RarityFilter next(){return values()[(ordinal()+1)%values().length];}
+        public String label(){return this==ANY?"Any":NativeRarity.valueOf(name()).label();}
+        boolean includes(Row row){return this==ANY||row.preview().rarity().name().equals(name());}
+    }
     public record Row(String title, String item, int quantity, int damage, int maxDamage,
                       String status, long reserve, long bid, long nextBid, long debit,
-                      long endsCycle, boolean owned, boolean leading, Action action,Shop shop,List<String> details) {
+                      long endsCycle, boolean owned, boolean leading, Action action,Shop shop,List<String> details,Preview preview) {
         public static final int MAX_DETAILS=3, MAX_DETAIL=256;
         public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
+                   long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action,Shop shop,List<String> details){
+            this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,shop,details,Preview.unknown());
+        }
+        public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
+                   long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action,Shop shop,Preview preview){
+            this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,shop,List.of(),preview);
+        }
+        public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
                    long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action,Shop shop){
-            this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,shop,List.of());
+            this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,shop,Preview.unknown());
         }
         public Row(String title,String item,int quantity,int damage,int maxDamage,String status,long reserve,long bid,
                    long nextBid,long debit,long endsCycle,boolean owned,boolean leading,Action action){
             this(title,item,quantity,damage,maxDamage,status,reserve,bid,nextBid,debit,endsCycle,owned,leading,action,null);
         }
         public Row {
-            Objects.requireNonNull(action); text(title, MAX_TITLE); text(item, MAX_ITEM); text(status, 40);
+            Objects.requireNonNull(action);Objects.requireNonNull(preview); text(title, MAX_TITLE); text(item, MAX_ITEM); text(status, 40);
             details=List.copyOf(details);
             if(details.size()>MAX_DETAILS||shop!=null&&!details.isEmpty())throw new IllegalArgumentException("Invalid market details");
             for(String detail:details)text(detail,MAX_DETAIL);
@@ -52,7 +89,7 @@ public final class PhoneMarket {
                         &&(bid!=0||nextBid!=0||debit!=0||leading)
                     ||action==Action.OPEN_FIXED_PRICE&&(reserve!=0||bid!=0||nextBid!=0||debit!=0||endsCycle!=0||leading)
                     ||(action==Action.BUY_SHOP)!=(shop!=null)
-                    ||shop!=null&&(quantity>64||shop.maximum()>quantity||owned||leading||damage!=0||maxDamage!=0
+                    ||shop!=null&&(preview.rarity()!=NativeRarity.UNKNOWN||quantity>64||shop.maximum()>quantity||owned||leading||damage!=0||maxDamage!=0
                     ||reserve!=0||bid!=0||nextBid!=0||debit!=0||endsCycle!=0))
                 throw new IllegalArgumentException("Invalid market action");
         }
@@ -64,6 +101,10 @@ public final class PhoneMarket {
                     || (!available && (total != 0 || token != null))
                     || (token != null && rows.stream().noneMatch(r -> r.action() != Action.NONE)))
                 throw new IllegalArgumentException("Invalid marketplace view");
+        }
+        /** Retain the bounded read-only preview but never reuse an invalidated server lease. */
+        public View expired(String message){
+            return new View(available,total,rows,null,PhoneInbox.clean(message,MAX_MESSAGE));
         }
     }
     /** Presentation-only filters: the returned positions always address the original quoted view. */
@@ -86,19 +127,23 @@ public final class PhoneMarket {
         }
     }
     public static List<Integer> matchingRows(View view,Category category,String query){
-        Objects.requireNonNull(view);Objects.requireNonNull(category);text(query,MAX_SEARCH);
+        return matchingRows(view,category,RarityFilter.ANY,query);
+    }
+    public static List<Integer> matchingRows(View view,Category category,RarityFilter rarity,String query){
+        Objects.requireNonNull(view);Objects.requireNonNull(category);Objects.requireNonNull(rarity);text(query,MAX_SEARCH);
         if(!view.available())return List.of();
         String term=query.strip().toLowerCase(Locale.ROOT);
         var matches=new ArrayList<Integer>();
         for(int i=0;i<view.rows().size();i++){
             Row row=view.rows().get(i);
-            if(!category.includes(row))continue;
+            if(!category.includes(row)||!rarity.includes(row))continue;
             boolean matched=com.huntersandgates.society.commerce.MarketListingDetails.structured(term)
                 ?com.huntersandgates.society.commerce.MarketListingDetails.matchesClassification(row.details(),term)
                 :term.isEmpty()||row.title().toLowerCase(Locale.ROOT).contains(term)
                     ||row.item().toLowerCase(Locale.ROOT).contains(term)
                     ||row.shop()!=null&&row.shop().address().toLowerCase(Locale.ROOT).contains(term)
-                    ||row.details().stream().anyMatch(d->d.toLowerCase(Locale.ROOT).contains(term));
+                    ||row.details().stream().anyMatch(d->d.toLowerCase(Locale.ROOT).contains(term))
+                    ||row.preview().enchantments().stream().anyMatch(e->e.id().contains(term));
             if(matched)matches.add(i);
         }
         return List.copyOf(matches);

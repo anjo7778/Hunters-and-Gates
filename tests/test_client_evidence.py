@@ -410,7 +410,13 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["checks"] += sorted(client.PHONE_CHECKS)
         for name,page in client.PHONE_PAGES.items():
             self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
-                "gui_width":480,"gui_height":270,"construct_kind":-2})
+                "gui_width":960 if name=="phone_market_wide" else 480,
+                "gui_height":540 if name=="phone_market_wide" else 270,"construct_kind":-2})
+        for name in ("phone_market_original","phone_market_rarity"):
+            self.result["screenshots"][name].update({
+                "market_item":"minecraft:diamond_sword","market_title":"Society escrow verification",
+                "market_native_rarity":"UNCOMMON","market_preview_partial":False,
+                "market_enchantments":[{"id":"minecraft:sharpness","level":3,"stored":False}]})
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}

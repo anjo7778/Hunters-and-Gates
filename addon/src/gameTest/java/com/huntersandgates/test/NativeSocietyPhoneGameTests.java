@@ -133,6 +133,8 @@ public final class NativeSocietyPhoneGameTests {
             bind(helper,seller);seller.player.setItemSlot(EquipmentSlot.OFFHAND,seller.player.getMainHandItem().copy());
             var sword=new ItemStack(Items.DIAMOND_SWORD);sword.setDamageValue(47);
             sword.set(DataComponents.CUSTOM_NAME,Component.literal("Original fixed-price equipment"));
+            sword.enchant(server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                    .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS),3);
             seller.player.setItemSlot(EquipmentSlot.MAINHAND,sword.copy());
             var listing=PhoneMarketService.open(seller.player,services);
             int index=-1;for(int i=0;i<listing.rows().size();i++)if(listing.rows().get(i).action()==PhoneMarket.Action.OPEN_FIXED_PRICE)index=i;
@@ -158,6 +160,17 @@ public final class NativeSocietyPhoneGameTests {
                 &&PhoneMarket.matchingRows(first,PhoneMarket.Category.FIXED_PRICE,"grade:ungraded").equals(java.util.List.of(0))
                 &&PhoneMarket.matchingRows(first,PhoneMarket.Category.FIXED_PRICE,"grade:god").isEmpty(),
                 "Phone projects exact native original and filter preserves quote index");
+            var preview=first.rows().getFirst().preview();
+            helper.assertTrue(preview.rarity().name().equals(sword.getRarity().name())
+                    &&preview.enchantments().equals(List.of(new PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)))
+                    &&!preview.partial(),"The original enchanted item supplies actual native rarity and exact enchantment level");
+            var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+            try{
+                var reply=new PhoneNetwork.MarketReply(first.token(),first,PhoneBank.unavailable("No bank quote"));
+                PhoneNetwork.MarketReply.CODEC.encode(wire,reply);
+                helper.assertTrue(reply.equals(PhoneNetwork.MarketReply.CODEC.decode(wire))&&wire.readableBytes()==0,
+                        "The bounded real item preview survives the actual market packet codec");
+            }finally{wire.release();}
             var buy=new PhoneNetwork.MarketRequest(first.token(),0,PhoneMarket.Action.BUY_FIXED_PRICE);
             PhoneMarketService.act(buyer.player,buy);
             PhoneMarketService.act(rival.player,new PhoneNetwork.MarketRequest(second.token(),0,PhoneMarket.Action.BUY_FIXED_PRICE));

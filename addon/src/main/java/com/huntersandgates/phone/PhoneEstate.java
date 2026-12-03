@@ -38,6 +38,7 @@ public final class PhoneEstate {
                     ||token!=null&&rows.stream().noneMatch(r->r.buy()||r.rent()||r.resale()>0))
                 throw new IllegalArgumentException("Invalid property view");
         }
+        public View expired(String reason){return new View(available,total,rows,null,PhoneInbox.clean(reason,MAX_MESSAGE));}
     }
     record Offer(String id,long version,Row row) {
         Offer{Objects.requireNonNull(row);text(id,160);if(version<0)throw new IllegalArgumentException("Invalid property version");}

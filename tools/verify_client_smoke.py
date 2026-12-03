@@ -44,6 +44,9 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_tournaments": "TOURNAMENTS", "society_tournaments_wide": "TOURNAMENTS",
                  "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
+MARKET_INSPECTION_FRAMES = {"society_market_inspect": False, "society_market_compare": True,
+                            "society_market_compare_wide": True}
+REQUIRED |= MARKET_INSPECTION_FRAMES.keys()
 OPERATIONS_PAGES = {
     "society_command_live_terrain": (False, False),
     "society_command_hunter_picker": (False, False),
@@ -630,7 +633,37 @@ def verify_gate_access(access, screenshots, checks):
         raise ValueError("Gate access needs the saved gate's actual connected-client status frame.")
 
 
+def verify_market_comparison(services, screenshots, checks):
+    required = {"auction comparison item through real client packet", "two exact items remain in native escrow",
+                "both authorized comparison previews received", "verify comparison mode",
+                "resize exact comparison to desktop scale", "market comparison preserves both exact lots and native wallet",
+                "comparison item returns once without disturbing original escrow"}
+    try:
+        first, second = [str(UUID(services.get(key, ""))) for key in ("auction_uuid", "comparison_auction_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing native market comparison identities.") from error
+    if (first == second or services.get("comparison_escrow_verified") is not True
+            or services.get("comparison_read_only") is not True
+            or type(services.get("comparison_returned_count")) is not int
+            or services["comparison_returned_count"] != 1 or not required.issubset(checks)):
+        raise ValueError("Missing two-item native market comparison and conservation evidence.")
+    for name, comparing in MARKET_INSPECTION_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_market_inspection" or frame.get("construct_kind") != -2
+                or frame.get("comparison") is not comparing or type(frame.get("comparison_count")) is not int
+                or frame["comparison_count"] != 1 or frame.get("selected_lot") != first or frame.get("comparison_lot") != second
+                or frame.get("item_type") != "minecraft:diamond_sword" or frame.get("comparison_type") != "minecraft:diamond_sword"
+                or frame.get("damage") != 87 or frame.get("comparison_damage") != 31
+                or frame.get("reserve") != 1_000_000_000 or frame.get("comparison_reserve") != 999_999_999
+                or type(frame.get("side_by_side")) is not bool or not comparing and frame["side_by_side"]
+                or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
+                or name.endswith("_wide") and (frame["gui_width"] < 640 or frame["gui_height"] < 340
+                    or not frame["side_by_side"])):
+            raise ValueError("Market comparison frame does not match the two native escrow lots: " + name)
+
+
 def verify_society_services(services, screenshots, checks):
+    verify_market_comparison(services, screenshots, checks)
     flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
              "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
     required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",

@@ -1,3 +1,52 @@
+# Phase 4 — final combined acceptance and delivery
+
+Current continuation, December 3, 2026: finish Phase 4.1–4.18 through the reviewed
+source merge, immutable publication and separate installed-pack activation.
+The previous Phase 4 source passed all eleven gates, including the complete
+1,376-check/58-capture travel journey. Current main's Sans alpha.1 implementation,
+activation and final guide are preserved. The combined Phase 4 candidate is
+alpha.2, with 648 JVM and seven affected native checks passing locally; its fresh
+combined CI and actual new-pack delivery remain required. See
+[the integration scope](docs/PHASE4_MAIN_AFC_INTEGRATION.md). The historical
+handoffs below describe superseded checkpoints, not the next action. The six
+paused power workers remain paused.
+
+## Current delivery: Sans 0.6.0-alpha.1
+
+The active managed release is **0.6.0-alpha.1**. Sans implementation is delivered
+through [source PR #165](https://github.com/anjo7778/Hunters-and-Gates/pull/165)
+and [native preparation PR #197](https://github.com/anjo7778/Hunters-and-Gates/pull/197),
+the [immutable release](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.6.0-alpha.1),
+and the separately verified pack activation. The
+[release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json)
+records the exact source commits, source tree, public JAR size and hash,
+component identities, native/rendered acceptance, published-pack compatibility,
+and Windows installation/update/rollback/resync/repair evidence.
+
+Start with the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md),
+[final design](docs/SANS_FINAL_DESIGN.md), and
+[native staff scope](docs/WUKONG_STAFF_PORT.md). Sans retains 69 catalogue roots,
+including four unavailable Authority/God roots. The included original JinGuBang
+provider preserves four stances, 21 combos, native Focus and dodge; it grants no
+independent Wukong spells. Agony and Moonless retain their original providers.
+
+For use, close Minecraft and Prism, open Test Studio **0.5.1 or newer**, choose
+**Hunters & Gates â†’ Get latest build**, and confirm **Pack 0.6.0-alpha.1** and
+**Powers 0.6.0-alpha.1** before launching. Publication and activation do not by
+themselves update a user's local installation.
+
+For maintenance, inspect current remote `main` and the receipt before editing.
+Runtime changes require a new immutable version and the
+[release procedure](docs/RELEASING.md). Keep the four unsupported qualification
+roots unavailable until their actual native hooks are verified. Broader family
+movesets, future Authority/God stages and empirical balance remain separate
+work in the [roadmap](docs/ROADMAP.md).
+
+The previous Phase 5 delivery record below is retained as historical release
+evidence. It is not the acceptance record for the current Sans release.
+
+## Historical Phase 4 handoffs
+
 # Phase 4 â€” finish acceptance, publication and activation
 
 ## Current handoff to Codex â€” December 2, 2026

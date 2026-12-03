@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "INACTIVE; exact public addon size and SHA-256 intentionally pending",
   "version": "0.6.0-alpha.2",
-  "definition_base_commit": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+  "definition_base_commit": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
   "live_definition_unchanged": true,
   "template_first_party_pending_fields": [
     "size",
@@ -17,7 +17,8 @@
   "provenance": {
     "manifest_source": "Current main plus pinned Lost Cities/MTR dependencies",
     "native_staff": "Reviewed native provider remains bundled with its source companion, license and exact loader identity",
-    "immutable_prior_release": "huntersgates-v0.6.0-alpha.1 is the separate Sans release and must never be replaced"
+    "immutable_prior_release": "huntersgates-v0.6.0-alpha.1 is the separate Sans release and must never be replaced",
+    "accepted_sans_implementation": "afc794a1a461afb365ed6c3cde3124da83328d0f"
   },
   "remaining_gates": [
     "Combined AFC/Phase4 repository, JVM, native full/absence and rendered acceptance, including native staff",
@@ -27,12 +28,12 @@
     "Fresh preservation snapshot, activation in Test Studio and all 18 acceptance rows"
   ],
   "integration_baseline": {
-    "active_version": "0.5.0-alpha.7",
+    "active_version": "0.6.0-alpha.1",
     "source_addon_version": "0.6.0-alpha.1",
     "combined_candidate_version": "0.6.0-alpha.2"
   },
   "live_definition_sha256": {
-    "manifest.json": "f158e94039db5760f35e090a3fcb3c992be51aceeb2f7885162e1d5a41c34da6",
-    "pack.lock.json": "ad97896ecf0ca80105663d1eef5209c4c4a3400122f60b53d061802fe65c68a9"
+    "manifest.json": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+    "pack.lock.json": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
   }
 }

@@ -39,3 +39,10 @@ pending. The old-base all-green run does not certify this newer combination.
 The six paused power workers remain paused. No user world or setting is changed
 by preparing this candidate; final activation requires a fresh preservation
 snapshot and the existing transaction checks.
+
+Main subsequently advanced to `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee`
+through Sans activation and its final guide. Its fifteen changed paths contain
+only documentation, original release screenshots and root pack pins. The
+combined candidate preserves the now-active alpha.1 pin. No gameplay/build
+input changed from the locally tested `096b183d` runtime when incorporating
+that update; full combined CI and alpha.2 installed delivery remain required.

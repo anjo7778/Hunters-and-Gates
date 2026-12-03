@@ -65,21 +65,35 @@ final class NpcWorkshopSupply {
     private static boolean validPlan(ServerLevel level,HunterSocietySavedData data,CommerceState state,
                                      SocietyHunterProfile worker,WorkshopSupplySelection.Plan proposal,List<ItemStack> owned,
                                      Map<UUID,ItemStack> offered){
-        var stage=proposal.stage();var stock=new ArrayList<ItemStack>();ItemStack pattern=ItemStack.EMPTY;
         var all=new ArrayList<>(owned);
         for(var offer:proposal.offers()){
             var actual=offered.get(offer.lot());if(actual==null)return false;all.add(actual);
         }
-        for(var actual:all){
-            var id=WorkshopSupplyCatalog.id(actual);
-            if(id.equals(stage.pattern())&&pattern.isEmpty())pattern=actual.copy();
+        return validOwnedPlan(level,data,state,worker,proposal.stage(),all,proposal.fuelNeeded());
+    }
+    /** Read-only exact recipe preflight, shared by procurement and the mode
+     * selector. Fuel is removed from a copy before native recipe matching. */
+    static boolean validOwnedPlan(ServerLevel level,HunterSocietySavedData data,CommerceState state,
+                                  SocietyHunterProfile worker,NativeStationWorkPlan.Stage stage,List<ItemStack> originals,
+                                  boolean fuel){
+        if(!qualified(worker,stage))return false;
+        var stock=new ArrayList<ItemStack>();ItemStack pattern=ItemStack.EMPTY;
+        boolean fuelSeparated=!fuel;
+        for(var original:originals){
+            if(!WorkshopSupplyCatalog.plain(original))continue;
+            var actual=original.copy();var id=WorkshopSupplyCatalog.id(actual);
+            if(!fuelSeparated&&id.equals(WorkshopSupplyCatalog.FUEL)){
+                actual.shrink(1);fuelSeparated=true;
+                if(actual.isEmpty())continue;
+            }
+            if(id.equals(stage.pattern())&&pattern.isEmpty()&&actual.getCount()==1)pattern=actual.copy();
             else if(stage.inputs().contains(id)){
                 if(stock.size()>=NativeStationWorkPlan.MAX_STOCK_LOTS)return false;
                 stock.add(actual);
             }
         }
         var recipe=ResourceLocation.parse(stage.recipe());
-        if(NativeStationWorkPlan.plan(level,recipe,stock,pattern).isEmpty())return false;
+        if(!fuelSeparated||NativeStationWorkPlan.plan(level,recipe,stock,pattern).isEmpty())return false;
         var quote=NativeIndustrialContext.quote(level.getServer(),data,state,worker,recipe,registered(stage.output()));
         return quote.key()!=null&&state.canReserveProduction(quote.key());
     }
@@ -143,9 +157,10 @@ final class NpcWorkshopSupply {
                 offered.put(lot.id,item.copy());
             }
             var qualified=NativeStationWorkPlan.stages().stream().filter(stage->qualified(worker,stage)).toList();
-            int probes=0;
-            for(var plan:WorkshopSupplySelection.plans(qualified,counts,listings,worker.marketGold/4,mode,mana,fuelAccepted)){
-                if(probes++>=MAX_PROBES)break;
+            var proposals=WorkshopSupplySelection.plans(qualified,counts,listings,worker.marketGold/4,mode,mana,fuelAccepted);
+            var cursor=WorkshopScheduler.supplyCursor(server,worker.hunterId);
+            for(var plan:cursor.window(proposals,p->p.stage().recipe(),MAX_PROBES)){
+                cursor.examined(plan.stage().recipe());
                 if(!validPlan(level,data,state,worker,plan,owned,offered))continue;
                 if(plan.offers().isEmpty())return false; // the real scheduler owns already-supplied work
                 var next=plan.offers().getFirst();

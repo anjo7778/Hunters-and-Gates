@@ -11,7 +11,7 @@ import net.minecraft.nbt.Tag;
  * that can be redeemed, refunded or reinserted.
  */
 final class WorkshopTransfers {
-    enum Phase { INTENT, LOADED, QUARANTINED }
+    enum Phase { INTENT, LOADED, COLLECTING, CAPTURED, QUARANTINED }
     record Transfer(UUID job,Phase phase,long started,int initialMana,int manaCost,int duration,
                     String mode,int patternSlot,int outputSlot,List<CompoundTag> inputs,
                     CompoundTag pattern,CompoundTag expectedOutput){
@@ -76,7 +76,7 @@ final class WorkshopTransfers {
     }
     static void quarantine(CommerceState state,UUID id){
         var transfer=state.workshopTransfers.get(id);
-        if(transfer!=null&&transfer.phase()!=Phase.QUARANTINED){
+        if(transfer!=null&&transfer.phase()!=Phase.QUARANTINED&&transfer.phase()!=Phase.CAPTURED){
             state.workshopTransfers.put(id,transfer.phase(Phase.QUARANTINED));state.changed();
         }
     }

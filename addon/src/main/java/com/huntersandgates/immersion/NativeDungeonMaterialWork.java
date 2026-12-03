@@ -101,11 +101,13 @@ public final class NativeDungeonMaterialWork {
                     &&pos.getZ()>=min.getZ()&&(long)pos.getZ()< (long)min.getZ()+bounds.sizeZ();
         });
     }
-    private static boolean material(ItemStack stack){
+    public static boolean material(ItemStack stack){
         if(stack.isEmpty()||stack.getCount()>stack.getMaxStackSize()||stack.getCount()>64)return false;
         if(stack.is(MATERIALS))return true;
         int rank=GuildStorageManager.crystalRank(stack);
-        return rank>=1&&rank<=9&&stack.is(GuildStorageManager.crystalForRank(rank));
+        if(rank<1||rank>9)return false;
+        var crystal=GuildStorageManager.crystalForRank(rank);
+        return crystal!=null&&stack.is(crystal);
     }
 
     /** At the actual native encounter observer's entry, while the mob is still tracked. */

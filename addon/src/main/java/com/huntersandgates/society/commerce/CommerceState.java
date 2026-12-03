@@ -53,6 +53,8 @@ public final class CommerceState {
         public boolean equipped;
         /** Exact conventional duty item. Never a native magical weapon loadout. */
         public boolean dutyArmament;
+        /** Native drop identity; a material lot keeps its exact source through sale and claim. */
+        public UUID dungeonMaterialSource;
         // A fixed-price consignment remains the original NPC-owned exact item lot.
         public String pressShop = "";
         public String precedingWeapon = "";
@@ -144,6 +146,10 @@ public final class CommerceState {
     long changes;
 
     public CommerceState() {}
+    public static UUID materialLotId(UUID dropId) {
+        return UUID.nameUUIDFromBytes(("dungeon-material:"+Objects.requireNonNull(dropId))
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
     public long changes() { return changes; }
     public List<Lot> lots() { return List.copyOf(lots.values()); }
     public List<Order> orders() { return List.copyOf(orders.values()); }
@@ -174,6 +180,7 @@ public final class CommerceState {
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
+            if(lot.dungeonMaterialSource!=null)tag.putUUID("dungeon_material_source",lot.dungeonMaterialSource);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -238,7 +245,9 @@ public final class CommerceState {
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
                     string(tag, "title", 160), number(tag, "created", 0, Long.MAX_VALUE));
             lot.status = LotStatus.valueOf(string(tag, "status", 24));
-            if(lot.owner.kind()==Kind.GUILD)throw new IllegalArgumentException("Unsupported item owner");
+            lot.dungeonMaterialSource=tag.contains("dungeon_material_source")?uuid(tag,"dungeon_material_source"):null;
+            if(lot.owner.kind()==Kind.GUILD&&lot.dungeonMaterialSource==null)
+                throw new IllegalArgumentException("Unsupported unproven guild item owner");
             lot.openedCycle = number(tag, "opened", 0, Long.MAX_VALUE); lot.endsCycle = number(tag, "ends", 0, Long.MAX_VALUE);
             lot.reserve = number(tag, "reserve", 0, MAX_PRICE); lot.bid = number(tag, "bid", 0, MAX_PRICE);
             lot.bids = integer(tag, "bids", 0, 1_000_000); lot.bidder = tag.contains("bidder") ? owner(tag, "bidder") : null;
@@ -246,6 +255,12 @@ public final class CommerceState {
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
             lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
             lot.dutyArmament=tag.contains("duty_armament")&&flag(tag,"duty_armament");
+            if(lot.dungeonMaterialSource!=null&&(!lot.id.equals(materialLotId(lot.dungeonMaterialSource))
+                    ||lot.owner.kind()!=Kind.GUILD&&lot.owner.kind()!=Kind.PLAYER
+                    ||lot.bidder!=null&&lot.bidder.kind()!=Kind.PLAYER
+                    ||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty()
+                    ||lot.owner.kind()==Kind.GUILD&&lot.status==LotStatus.CLAIMED))
+                throw new IllegalArgumentException("Invalid native dungeon material lot");
             if(lot.dutyArmament&&(lot.equipped||!lot.pressShop.isEmpty())
                     ||(lot.owner.kind()==Kind.CIVILIAN||lot.bidder!=null&&lot.bidder.kind()==Kind.CIVILIAN)&&!lot.dutyArmament)
                 throw new IllegalArgumentException("Invalid civilian duty equipment ownership");

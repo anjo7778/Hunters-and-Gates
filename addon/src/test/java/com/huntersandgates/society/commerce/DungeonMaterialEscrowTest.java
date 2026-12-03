@@ -1,0 +1,25 @@
+package com.huntersandgates.society.commerce;
+
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class DungeonMaterialEscrowTest {
+    @Test void onlySourceBoundMaterialLotsMayHaveGuildOwnership(){
+        var state=new CommerceState();UUID source=UUID.randomUUID(),guild=UUID.randomUUID();
+        var exact=new CompoundTag();exact.putString("id","minecraft:bone");exact.putInt("count",7);
+        var lot=new CommerceState.Lot(CommerceState.materialLotId(source),CommerceState.Owner.guild(guild),exact,"Original material",4);
+        lot.dungeonMaterialSource=source;state.lots.put(lot.id,lot);
+        var restored=CommerceState.fromTag(state.toTag()).lot(lot.id);
+        assertEquals(source,restored.dungeonMaterialSource);assertEquals(lot.owner,restored.owner);assertEquals(exact,restored.stack);
+        var missing=state.toTag();((CompoundTag)((ListTag)missing.get("lots")).getFirst()).remove("dungeon_material_source");
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(missing));
+        var wrong=state.toTag();((CompoundTag)((ListTag)wrong.get("lots")).getFirst()).putUUID("dungeon_material_source",UUID.randomUUID());
+        assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(wrong));
+        lot.dutyArmament=true;assertThrows(IllegalArgumentException.class,()->CommerceState.fromTag(state.toTag()));
+        lot.dutyArmament=false;lot.owner=CommerceState.Owner.player(UUID.randomUUID());
+        assertEquals(source,CommerceState.fromTag(state.toTag()).lot(lot.id).dungeonMaterialSource);
+    }
+}

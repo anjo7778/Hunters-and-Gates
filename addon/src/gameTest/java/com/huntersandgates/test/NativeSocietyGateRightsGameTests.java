@@ -239,6 +239,64 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void recoveredGuildMaterialEscrowListsAndSettlesExactlyOnce(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            var guild=f.guilds.createGuild("Material sale fixture "+UUID.randomUUID().toString().substring(0,8),
+                    UUID.randomUUID(),"Autonomous material fixture");
+            helper.assertTrue(guild!=null,"Actual native guild exists");
+            f.createdGuilds.add(guild);guild.level=10;
+            f.data.putProfile(new SocietyGuildProfile(guild.id,"hg_material_fixture_"+guild.id,GuildStrategy.ECONOMIC,1_000_000,90));
+            f.countries.registerGuild(guild.id,0);
+            f.data.getOrCreateGuildEconomyAccount(guild.id).treasury=1_000_000;
+            var buyer=f.player(true);
+            var services=SocietyServices.state(f.server);
+            var tag=services.commerce().toTag();
+            var source=UUID.randomUUID();
+            var id=com.huntersandgates.society.commerce.CommerceState.materialLotId(source);
+            var item=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE,7);
+            item.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Recovered original bone stack"));
+            // Controlled exact post-collection saved lot; not a claim that the NPC dungeon was played.
+            var lotTag=new CompoundTag();lotTag.putUUID("id",id);lotTag.putUUID("dungeon_material_source",source);
+            var owner=new CompoundTag();owner.putString("kind","GUILD");owner.putUUID("id",guild.id);lotTag.put("owner",owner);
+            lotTag.put("stack",item.save(f.server.registryAccess()));lotTag.putString("title","Recovered original bone stack");
+            lotTag.putString("status","STORED");lotTag.putLong("created",f.cycle());lotTag.putLong("opened",0);
+            lotTag.putLong("ends",0);lotTag.putLong("reserve",0);lotTag.putLong("bid",0);lotTag.putInt("bids",0);
+            lotTag.putBoolean("equipped",false);lotTag.putString("previous_weapon","");lotTag.putLong("last_action",-1);
+            ((net.minecraft.nbt.ListTag)tag.get("lots")).add(lotTag);
+            var state=com.huntersandgates.society.commerce.CommerceState.fromTag(tag);
+            f.carrier.hg$setServices(new SocietyServicesState(services.life(),state,services.civic(),services.policyRevision(),services.cityLife(),services.transport()));
+            var lot=state.lot(id);
+            helper.assertTrue(lot!=null&&lot.dungeonMaterialSource.equals(source)
+                            &&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.guild(guild.id)),
+                    "The exact recovered guild lot survives the production decoder");
+            long gold=PlayerGuildFunds.balance(buyer.player),treasury=f.data.getOrCreateGuildEconomyAccount(guild.id).treasury;
+            f.cycle(f.cycle()+1);
+            com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+            helper.assertTrue(lot.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.AUCTION&&lot.reserve>0,
+                    "Existing native commerce cursor lists the original collected stack");
+            long price=lot.reserve;
+            helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.bid(buyer.player,f.data,state,id,price).ok()
+                            &&PlayerGuildFunds.balance(buyer.player)==gold-price,
+                    "The buyer actually funds the original material auction");
+            f.cycle(lot.endsCycle);
+            com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+            helper.assertTrue(lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.player(buyer.player.getUUID()))
+                            &&f.data.getOrCreateGuildEconomyAccount(guild.id).treasury==treasury+price,
+                    "One settlement transfers material ownership and pays the native guild treasury");
+            var restored=com.huntersandgates.society.commerce.CommerceState.fromTag(state.toTag()).lot(id);
+            helper.assertTrue(restored.dungeonMaterialSource.equals(source)
+                            &&net.minecraft.world.item.ItemStack.matches(item,net.minecraft.world.item.ItemStack.parseOptional(f.server.registryAccess(),restored.stack)),
+                    "Sale preserves the exact count and custom component across save/load");
+            helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimLot(buyer.player,f.data,state,id).ok()
+                            &&!com.huntersandgates.society.commerce.CommerceService.claimLot(buyer.player,f.data,state,id).ok(),
+                    "A purchased material lot can be claimed only once");
+            com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+            helper.assertTrue(f.data.getOrCreateGuildEconomyAccount(guild.id).treasury==treasury+price,
+                    "Repeated scheduler work cannot pay the guild a second time");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void resourceWorkersNeverConferMiningAuthorityOrInventMaterial(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var owner = f.player(true);

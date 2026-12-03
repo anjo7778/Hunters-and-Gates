@@ -115,14 +115,15 @@ public final class CommerceService {
         if(state.lots.size()>=CommerceState.MAX_LOTS
                 ||state.lots.values().stream().filter(l->l.owner.equals(Owner.guild(guild))
                 &&l.status!=LotStatus.CLAIMED).count()>=16)return false;
-        UUID id=UUID.nameUUIDFromBytes(("dungeon-material:"+drop.getUUID()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        UUID id=CommerceState.materialLotId(drop.getUUID());
         if(state.lots.containsKey(id))return false;
         var stack=drop.getItem().copy();
         var encoded=encode(stack,server);long cycle=data.getSimulationCycle();
         if(encoded.isEmpty()||encoded.toString().length()>65_536||cycle<0)return false;
         var profile=HunterPresenceManager.profileFor(data,collector);
         if(profile==null||!services.life().recordProfessionalWork(profile.hunterId,cycle))return false;
-        state.lots.put(id,new Lot(id,Owner.guild(guild),encoded,name(stack),cycle));
+        Lot lot=new Lot(id,Owner.guild(guild),encoded,name(stack),cycle);
+        lot.dungeonMaterialSource=drop.getUUID();state.lots.put(id,lot);
         drop.discard();state.changed();data.setDirty();return true;
     }
 
@@ -567,6 +568,8 @@ public final class CommerceService {
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
                 if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot,cycle);
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
+                else if(lot.owner.kind()==Kind.GUILD&&lot.status==LotStatus.STORED&&lot.lastActionCycle<cycle)
+                    maintainGuildMaterial(server,data,state,lot,cycle);
             }
             if (!orders.isEmpty()) {
                 Order order = orders.get(state.orderCursor++ % orders.size()); if (state.orderCursor >= orders.size()) state.orderCursor = 0;
@@ -746,6 +749,8 @@ public final class CommerceService {
                            Lot lot, Owner bidder, long amount, long cycle,ServerPlayer presentPlayer) {
         if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
+        if(lot.dungeonMaterialSource!=null&&bidder.kind()!=Kind.PLAYER)
+            return fail("This material shipment is available to player buyers; native industrial orders are not admitted yet.");
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
@@ -779,7 +784,8 @@ public final class CommerceService {
         }
         // For collectibles the closed day records actual settlement, not an old
         // scheduled date from before a queue backlog. No new saved clock required.
-        if(PrintedCollectible.read(decode(lot.stack,server))!=null)lot.endsCycle=Math.max(lot.endsCycle,cycle);
+        if(lot.dungeonMaterialSource!=null||PrintedCollectible.read(decode(lot.stack,server))!=null)
+            lot.endsCycle=Math.max(lot.endsCycle,cycle);
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
     }
 
@@ -833,6 +839,21 @@ public final class CommerceService {
             if(placeBid(server, data, state, lot, owner, next, cycle).ok())return;
         }
         CityPressService.buyForHunter(server,data,state,hunter,cycle);
+    }
+
+    /** The original recovered material is the sale. No supplier stock or treasury gold is minted.
+     * An unsold lot returns to storage with a short cooldown before its next listing. */
+    private static void maintainGuildMaterial(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Lot lot,long cycle){
+        if(lot.dungeonMaterialSource==null||cycle!=data.getSimulationCycle()||cycle<0
+                ||cycle>Long.MAX_VALUE-3||lot.equipped||lot.dutyArmament||!lot.pressShop.isEmpty())return;
+        lot.lastActionCycle=cycle;state.changed();
+        var guild=GuildSavedData.get(server.overworld()).getGuild(lot.owner.id());
+        if(!com.huntersandgates.immersion.NativeMiningWork.autonomousGuild(server,data,guild))return;
+        if(cycle<lot.createdCycle||cycle-lot.createdCycle<1
+                ||lot.endsCycle>0&&(cycle<lot.endsCycle||cycle-lot.endsCycle<2))return;
+        ItemStack stack=decode(lot.stack,server);
+        if(!com.huntersandgates.immersion.NativeDungeonMaterialWork.material(stack))return;
+        startAuction(lot,nativeValue(stack,data),3,cycle);state.changed();
     }
 
     private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {

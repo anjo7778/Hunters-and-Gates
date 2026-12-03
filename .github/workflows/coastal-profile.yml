@@ -1,0 +1,78 @@
+name: Coastal endpoint diagnostic profile
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/coastal-profile.yml'
+      - 'tools/diagnostics/coastal_profile.py'
+      - 'tools/diagnostics/coastal_profile.gradle'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coastal-profile-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  coastal-profile:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'diagnostic/phase7-coastal-profile-') &&
+      github.base_ref == 'checkpoint/phase7-completion-20261203' &&
+      github.event.pull_request.base.sha == 'cbc7e88d04fb9da365f45b61521d43b827b648c3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      HG_PROFILE_OUTPUT: ${{ github.workspace }}/test-results/coastal-profile
+      HG_PROFILE_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prove unchanged production and fixture sources and prepare bounded sampler
+        run: python tools/diagnostics/coastal_profile.py prepare
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      # The existing coastal command and all of its bounds remain unchanged.
+      # This external sampler is diagnostic evidence, not canonical acceptance.
+      - name: Observe the unchanged coastal fixture and preserve pre-watchdog recordings
+        working-directory: addon
+        run: >-
+          python ../tools/diagnostics/coastal_profile.py run --
+          timeout --signal=TERM --kill-after=30s 35m
+          xvfb-run -a -s '-screen 0 1280x720x24'
+          ./gradlew --no-daemon --init-script ../tools/diagnostics/coastal_profile.gradle
+          -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3
+          -PmodernFerrySmoke=true -PnativeClockPauseProbe=true runModernClientSmoke
+      - name: Require the existing complete ferry acceptance if the fixture succeeds
+        run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - name: Filter raw sample recordings and preserve source and failure receipts
+        if: always()
+        run: python tools/diagnostics/coastal_profile.py finish
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-coastal-profile-${{ github.sha }}
+          path: |
+            test-results/coastal-profile/
+            addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14

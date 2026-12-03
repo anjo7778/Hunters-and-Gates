@@ -23,6 +23,18 @@ class RaidRegroupPolicyTest {
         assertFalse(defer(wounded,List.of()));
         assertFalse(defer(List.of(wounded.getFirst()),distant));
     }
+    @Test void verifiedWithdrawalDefersDistantPursuitWithoutInterruptingCombat(){
+        var healthy=List.of(h(1,100,0,false),h(2,100,0,false));
+        var distant=List.of(e(1,true,false));
+        assertFalse(defer(healthy,distant));
+        assertTrue(defer(healthy,distant,true));
+        assertFalse(defer(healthy,List.of(e(1,true,true)),true));
+        assertFalse(defer(healthy,List.of(e(1,false,false)),true));
+        assertFalse(defer(List.of(h(1,100,0,true),healthy.getLast()),distant,true));
+        assertFalse(defer(List.of(healthy.getFirst(),healthy.getFirst()),distant,true));
+        assertFalse(defer(healthy,List.of(),true));
+    }
+
     @Test void randomizedGroupsMatchIndependentEligibilityAndPreserveOrdering(){
         var rng=new Random(31666);
         for(int trial=0;trial<3000;trial++){

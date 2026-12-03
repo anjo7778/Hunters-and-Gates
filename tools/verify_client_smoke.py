@@ -952,7 +952,8 @@ def verify_forge_visual(result, screenshots):
                 or name.endswith("recovery") and not (age >= 7 and angle < 45)):
             raise ValueError("Forge frame does not show required keyframe: "+name)
         index, sha = frame.get("world_frame"), frame.get("sha256")
-        if type(index) is not int or index <= last_frame or sha in hashes or not isinstance(sha,str):
+        if (type(index) is not int or index <= last_frame or not isinstance(sha,str)
+                or not re.fullmatch(r"[0-9a-f]{64}",sha) or sha in hashes):
             raise ValueError("Repeated or unordered forge framebuffer evidence.")
         last_frame=index
         hashes.add(sha)

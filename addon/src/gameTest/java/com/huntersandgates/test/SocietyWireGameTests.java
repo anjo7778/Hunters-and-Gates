@@ -171,7 +171,12 @@ public final class SocietyWireGameTests {
                         List.of(new com.huntersandgates.society.network.IncidentOperationsView.Terrain(0,63,
                                 com.huntersandgates.society.network.IncidentOperationsView.Surface.WATER)),
                         List.of(new com.huntersandgates.society.network.IncidentOperationsView.Responder(9,-3)),
-                        com.huntersandgates.society.network.IncidentOperationsView.Dispatch.DISPATCHED,false,1));
+                        com.huntersandgates.society.network.IncidentOperationsView.Dispatch.DISPATCHED,false,1),
+                new com.huntersandgates.society.network.IncidentOperationsView(101,8,8,0,2,1,List.of(),
+                        List.of(new com.huntersandgates.society.network.IncidentOperationsView.Responder(8,8)),
+                        com.huntersandgates.society.network.IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),1,2,
+                        com.huntersandgates.monster.RecallReview.identity(java.util.UUID.fromString("00000000-0000-0000-0000-000000000001"),
+                                List.of(java.util.UUID.fromString("00000000-0000-0000-0000-000000000002")))));
         var rows=new ArrayList<Row>();
         for(int i=0;i<cards.size();i++)rows.add(new Row("card"+i,"Record",List.of("Details"),List.of(),cards.get(i)));
         var reply=new SocietyNetwork.Reply(8,new Snapshot(Page.SERVICES,0,rows.size(),0,0,true,false,"loaded","",rows));

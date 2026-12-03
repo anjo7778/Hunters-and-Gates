@@ -24,6 +24,8 @@ public final class IncidentOperationsScreen extends Screen {
     private long revision,requestId=-1,requestedAt,lastReceived,lastPoll,confirmStarted;
     private boolean dispatching,confirming,details,ready,stale,selecting,confirmRecall;
     private java.util.UUID selectedHunter;
+    private String reviewedRecall="";
+    private boolean commandRejected;
     private int focus,page,x,y,w,h;
     private String message="Waiting for the first server observation.",actionMessage="";
     private ReadingLayout reading;
@@ -37,6 +39,10 @@ public final class IncidentOperationsScreen extends Screen {
     long revision(){return revision;}
     int focus(){return focus;}
     String requestValue(String verb){
+        if(verb.equals("incident_recall")){
+            if(!recallConfirmationCurrent())throw new IllegalStateException("Recall review is not current");
+            return focus+"|"+reviewedRecall;
+        }
         if(verb.equals("incident_dispatch")&&selecting){
             if(selectedCandidate()==null)throw new IllegalStateException("No eligible selected Hunter");
             return focus+"|"+selectedHunter;
@@ -68,7 +74,10 @@ public final class IncidentOperationsScreen extends Screen {
     public boolean confirmingDispatch(){return confirming;}
     public boolean dispatchAvailable(){return fresh()&&view.mayRequest();}
     public boolean cancelAvailable(){return fresh()&&view.status()==Dispatch.QUEUED;}
-    public boolean recallAvailable(){return fresh()&&view.recallable()>0;}
+    public boolean recallAvailable(){return fresh()&&view.recallable()>0
+            &&com.huntersandgates.monster.RecallReview.valid(view.recallReview());}
+    private boolean recallConfirmationCurrent(){return confirming&&confirmRecall&&recallAvailable()
+            &&reviewedRecall.equals(view.recallReview());}
     public int withdrawnCount(){return view==null?0:view.withdrawn();}
     public boolean confirmingRecall(){return confirming&&confirmRecall;}
     public int assignedCount(){return view==null?0:view.added();}
@@ -78,6 +87,7 @@ public final class IncidentOperationsScreen extends Screen {
 
     void waiting(long id,String verb){
         requestId=id;dispatching=!verb.equals("incident_live");requestedAt=lastPoll=System.nanoTime();confirming=false;
+        if(dispatching)commandRejected=false;
         if(dispatching)actionMessage=verb.equals("incident_cancel")?"Cancelling the queued request; do not resend.":
                 "Submitting the confirmed request; do not resend.";
         rebuildWidgets();
@@ -86,7 +96,10 @@ public final class IncidentOperationsScreen extends Screen {
         if(requestId<0||reply.requestId()!=requestId||reply.snapshot().page()!=Page.ASSOCIATION)return;
         var snapshot=reply.snapshot();boolean submitted=dispatching;
         requestId=-1;dispatching=false;confirming=false;
-        if(submitted)actionMessage=snapshot.message();
+        if(submitted){
+            actionMessage=snapshot.message();
+            commandRejected=!snapshot.status().equals("applied");
+        }
         message=snapshot.message();
         if(snapshot.healthy()&&snapshot.rows().size()==1&&snapshot.rows().getFirst().id().equals(target)
                 &&snapshot.rows().getFirst().card() instanceof IncidentOperationsView current){
@@ -100,7 +113,7 @@ public final class IncidentOperationsScreen extends Screen {
     private void request(String verb){
         if(!ready||pending()||minecraft==null||minecraft.player==null||minecraft.level==null)return;
         if(verb.equals("incident_dispatch")&&!canSubmit()||verb.equals("incident_cancel")&&!cancelAvailable()
-                ||verb.equals("incident_recall")&&!recallAvailable())return;
+                ||verb.equals("incident_recall")&&!recallConfirmationCurrent())return;
         SocietyClient.requestOperations(this,verb);
     }
     private void focus(int next){
@@ -127,7 +140,12 @@ public final class IncidentOperationsScreen extends Screen {
     }
     private void reviewRecall(){
         if(pending()||!recallAvailable())return;
-        if(confirming&&confirmRecall){request("incident_recall");return;}
+        if(confirming&&confirmRecall){
+            if(recallConfirmationCurrent())request("incident_recall");
+            else{confirming=false;commandRejected=true;actionMessage="Recall review no longer current. Review the updated team.";rebuildWidgets();}
+            return;
+        }
+        reviewedRecall=view.recallReview();
         confirmRecall=true;confirming=true;confirmStarted=System.nanoTime();rebuildWidgets();
     }
     @Override protected void init(){
@@ -155,7 +173,7 @@ public final class IncidentOperationsScreen extends Screen {
             cancel.setTooltip(Tooltip.create(Component.literal("Cancel an unconsumed request only. Existing Hunter assignments will not be recalled.")));
         }else{
             if(confirming&&confirmRecall){
-                var recall=button("Confirm recall","Confirm",x+8,y+h-47,half,this::reviewRecall,!pending()&&recallAvailable(),true);
+                var recall=button("Confirm recall","Confirm",x+8,y+h-47,half,this::reviewRecall,!pending()&&recallConfirmationCurrent(),true);
                 recall.setTooltip(Tooltip.create(Component.literal("Withdraw the currently loaded eligible response members to a reserved debrief state. New teams may respond; the incident remains active.")));
             }else{
                 String label=confirming?"Confirm request":selecting?"Request selected Hunter":"Request reinforcement";
@@ -222,6 +240,7 @@ public final class IncidentOperationsScreen extends Screen {
         if(confirming)return confirmRecall?"Recall "+(view==null?0:view.recallable())+" observed Hunters to debrief reserve?":
                 selecting?"Confirm the exact selected native Hunter":"Confirm a lawful native reinforcement request";
         if(view==null||!fresh())return "Dispatch unavailable until a current response is received";
+        if(commandRejected)return actionMessage;
         return switch(view.status()){
             case UNAVAILABLE->"No active native response available";
             case READY->view.mayRequest()?"Reinforcement request available":"Reinforcement cooldown or response unavailable";

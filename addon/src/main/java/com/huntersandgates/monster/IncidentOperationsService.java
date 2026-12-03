@@ -31,16 +31,19 @@ public final class IncidentOperationsService {
             return unavailable(request.page(),revision,day,"denied","Live response telemetry and dispatch require the integrated world owner.");
         var saved=MonsterSocietyServer.existingData(server);
         if(saved==null)return unavailable(Page.ASSOCIATION,revision,day,"unavailable","Incident ledger unavailable.");
-        UUID id,selected=null;int focus;
+        UUID id,selected=null;int focus;String reviewed="";
         try{
             if(!request.target().startsWith("outbreak-"))throw new IllegalArgumentException();
             id=UUID.fromString(request.target().substring(9));
             var parts=request.value().split("\\|",-1);
-            if(parts.length<1||parts.length>2||parts.length==2&&!request.verb().equals("incident_dispatch"))throw new IllegalArgumentException();
+            boolean recall=request.verb().equals("incident_recall");
+            if(parts.length<1||parts.length>2||recall&&parts.length!=2
+                    ||parts.length==2&&!recall&&!request.verb().equals("incident_dispatch"))throw new IllegalArgumentException();
             focus=Integer.parseInt(parts[0]);
-            if(parts.length==2){selected=UUID.fromString(parts[1]);if(!selected.toString().equalsIgnoreCase(parts[1]))throw new IllegalArgumentException();}
+            if(recall){reviewed=parts[1];if(!RecallReview.valid(reviewed))throw new IllegalArgumentException();}
+            else if(parts.length==2){selected=UUID.fromString(parts[1]);if(!selected.toString().equalsIgnoreCase(parts[1]))throw new IllegalArgumentException();}
         }catch(IllegalArgumentException invalid){
-            return unavailable(Page.ASSOCIATION,revision,day,"invalid","Unknown incident or map focus.");
+            return unavailable(Page.ASSOCIATION,revision,day,"invalid","Unknown incident, map focus or recall review.");
         }
         var incident=MonsterSocietyServer.knownCrises(viewer).stream().filter(i->i.id().equals(id)).findFirst().orElse(null);
         if(incident==null)return unavailable(Page.ASSOCIATION,revision,day,"unavailable","This incident is not in the current reported register.");
@@ -59,9 +62,9 @@ public final class IncidentOperationsService {
                     status="denied";message="No unconsumed request remains. This action cannot recall Hunters already assigned.";
                 }
             }else if(request.verb().equals("incident_recall")){
-                if(active&&NativeMonsterGateBridge.requestWithdrawal(server,id)){
-                    status="applied";message="Withdrawal queued for the exact currently loaded responders. Their participation and health remain reserved for native debrief.";
-                }else{status="denied";message="No currently eligible physical response members, or another command is pending.";}
+                if(active&&NativeMonsterGateBridge.requestWithdrawal(server,id,reviewed)){
+                    status="applied";message="Withdrawal queued for the exact reviewed responders. Their participation and health remain reserved for native debrief.";
+                }else{status="conflict";message="Recall review no longer current. Review the updated team; no withdrawal was queued.";}
             }else if(!active||!NativeMonsterGateBridge.requestReinforcement(server,id,selected)){
                 status="denied";message=selected==null?"No current native response can accept another reinforcement request, or a request is pending or cooling down.":
                         "The selected Hunter is no longer eligible, or the response is unavailable. No substitute has been requested.";
@@ -79,13 +82,16 @@ public final class IncidentOperationsService {
         var choices=mayRequest?NativeMonsterGateBridge.reinforcementChoices(server,incident):List.<Candidate>of();
         var data=HunterSocietySavedData.get(level);
         var observed=response.active()&&active?loadedResponders(level,data,id,response.roster()):List.<Responder>of();
-        int recallable=active&&response.canRecall()&&viewer.isAlive()&&!viewer.isRemoved()?
-                Math.min(observed.size(),NativeWithdrawalService.recallable(server,id,response.roster()).size()):0;
+        var recallable=active&&response.canRecall()&&viewer.isAlive()&&!viewer.isRemoved()?
+                NativeWithdrawalService.recallable(server,id,response.roster()):List.<UUID>of();
+        // Fail closed rather than truncate a review count and then withdraw a larger team.
+        if(recallable.size()>observed.size())recallable=List.of();
         var live=new IncidentOperationsView(level.getGameTime(),cx,cz,focus,witness.size()+1,
                 response.active()&&active?response.roster().size():-1,
                 sampleTerrain(level,cx,cz,known),observed,
                 active?Dispatch.valueOf(response.status().name()):Dispatch.UNAVAILABLE,
-                mayRequest,active?response.added():0,choices,recallable,active?response.withdrawn():0);
+                mayRequest,active?response.added():0,choices,recallable.size(),active?response.withdrawn():0,
+                RecallReview.identity(id,recallable));
         return new Snapshot(Page.ASSOCIATION,0,1,revision,day,true,true,status,message,
                 List.of(new Row(request.target(),"Live incident operations",List.of(),List.of(),live)));
     }

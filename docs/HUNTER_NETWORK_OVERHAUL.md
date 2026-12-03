@@ -844,3 +844,40 @@ still unresolved; the client must receive the matching native
 withdrawal receipt. Extend the strict evidence verifier and synthetic
 rejection tests with both new captures and owner/debrief proof.
 These added tests are not claimed to have executed in Minecraft yet.
+
+## Revision 19 checkpoint — exact reviewed recall roster
+
+The successful Revision 16 rendered job 143875091445 completed 2,605
+checks and 328 screenshots, including the strict populated live
+response-map evidence and subsequent independent survivor persistence
+scene. Original artifact 15668439852 was inspected. The server observed
+six physical responders when consuming an actual owner request;
+the rendered receipt plotted five real Hunters and recorded one
+additional assignment. The full Revision 16 job passed; this does
+not promote the still-queued combined or withdrawal candidate.
+
+Recall confirmation now binds an opaque SHA-256 review identity to
+the incident and exact sorted eligible native UUID set. It is not a
+permission or bearer token; authenticated integrated-owner, revision,
+alive-player and native eligibility checks remain mandatory.
+The read-only projection carries a digest iff at least one physical
+responder is eligible. Protocol 11 adds this bounded field. The
+client retains the exact review while confirmation is open; the
+server recomputes the current eligible set and rejects missing,
+malformed or changed reviews, including a same-size replacement
+roster. Only a matching set is frozen on the server thread, with
+existing callback revalidation and cancellation. A stale review
+produces an explicit conflict and requires a new review.
+No new arrivals are silently included. No recall identities are
+added to the public incident projection; the private owner map still
+contains observed positions rather than Hunter UUIDs.
+
+The actual local JDK 21 harness recompiled and ran RecallReview
+(exact Git blob 69e28e256a2da8df1685339d8515cacc1e50287c) with
+EmergencyDispatchQueue blob 43290753e12d2df2ce16d2542258ee8ebb438b6a;
+100,008 standalone review/frozen-roster assertions passed.
+Add matching unit, wire roundtrip and native same-size substitution
+rejection tests. Native compile and gameplay verification of this
+checkpoint are still required. Preserve queued PR #115 and #109
+exact-source candidates; this checkpoint is a descendant, not a
+release or pack change.

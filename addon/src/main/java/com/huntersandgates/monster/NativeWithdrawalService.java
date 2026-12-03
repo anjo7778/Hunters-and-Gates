@@ -50,6 +50,8 @@ public final class NativeWithdrawalService {
         var tag=hunter.getPersistentData();
         if(!tag.getBoolean(NativeMonsterGateBridge.RESPONDER)||!tag.hasUUID(NativeMonsterGateBridge.INCIDENT)
                 ||!incident.equals(tag.getUUID(NativeMonsterGateBridge.INCIDENT)))return null;
+        if(!com.huntersandgates.society.network.IncidentOperationsView.validCoordinate(hunter.blockPosition().getX())
+                ||!com.huntersandgates.society.network.IncidentOperationsView.validCoordinate(hunter.blockPosition().getZ()))return null;
         double ratio=hunter.getHealth()/hunter.getMaxHealth();
         return Double.isFinite(ratio)&&ratio>0&&ratio<=1?hunter:null;
     }

@@ -7,11 +7,11 @@ import java.util.Objects;
 public record IncidentOperationsView(long sampledTick,int centerX,int centerZ,int focus,int focusCount,
                                      int activeRoster,List<Terrain> terrain,List<Responder> responders,
                                      Dispatch status,boolean mayRequest,int added,List<Candidate> candidates,
-                                     int recallable,int withdrawn) implements SocietyView.Card {
+                                     int recallable,int withdrawn,String recallReview) implements SocietyView.Card {
     public IncidentOperationsView(long sampledTick,int centerX,int centerZ,int focus,int focusCount,
                                   int activeRoster,List<Terrain> terrain,List<Responder> responders,
                                   Dispatch status,boolean mayRequest,int added,List<Candidate> candidates){
-        this(sampledTick,centerX,centerZ,focus,focusCount,activeRoster,terrain,responders,status,mayRequest,added,candidates,0,0);
+        this(sampledTick,centerX,centerZ,focus,focusCount,activeRoster,terrain,responders,status,mayRequest,added,candidates,0,0,"");
     }
     public IncidentOperationsView(long sampledTick,int centerX,int centerZ,int focus,int focusCount,
                                   int activeRoster,List<Terrain> terrain,List<Responder> responders,
@@ -38,13 +38,14 @@ public record IncidentOperationsView(long sampledTick,int centerX,int centerZ,in
         public Responder {if(!validCoordinate(x)||!validCoordinate(z))throw new IllegalArgumentException("Invalid responder position");}
     }
     public IncidentOperationsView {
-        Objects.requireNonNull(status);terrain=List.copyOf(terrain);responders=List.copyOf(responders);candidates=List.copyOf(candidates);
+        Objects.requireNonNull(status);Objects.requireNonNull(recallReview);terrain=List.copyOf(terrain);responders=List.copyOf(responders);candidates=List.copyOf(candidates);
         if(sampledTick<0||!validCoordinate(centerX)||!validCoordinate(centerZ)||Math.floorMod(centerX,STEP)!=8||Math.floorMod(centerZ,STEP)!=8
                 ||focusCount<1||focusCount>MAX_FOCUS||focus<0||focus>=focusCount||activeRoster< -1||activeRoster>MAX_RESPONDERS
                 ||terrain.size()>MAX_TERRAIN||terrain.stream().map(Terrain::index).distinct().count()!=terrain.size()
                 ||responders.size()>Math.max(0,activeRoster)||added<0||added>MAX_RESPONDERS
                 ||status==Dispatch.DISPATCHED!=(added>0)||mayRequest&&(activeRoster<0||status==Dispatch.QUEUED||status==Dispatch.UNAVAILABLE)
                 ||recallable<0||recallable>responders.size()||withdrawn<0||withdrawn>MAX_RESPONDERS
+                ||(recallable==0?!recallReview.isEmpty():!com.huntersandgates.monster.RecallReview.valid(recallReview))
                 ||(status==Dispatch.WITHDRAWN)!=(withdrawn>0)
                 ||recallable>0&&(activeRoster<0||status==Dispatch.QUEUED||status==Dispatch.UNAVAILABLE)
                 ||candidates.size()>MAX_CANDIDATES||!mayRequest&&!candidates.isEmpty()

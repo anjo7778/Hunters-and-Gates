@@ -84,12 +84,31 @@ final class EmergencyOperationsTest {
         for(double invalid:new double[]{0,-1,1.01,Double.NaN,Double.POSITIVE_INFINITY})
             assertThrows(IllegalArgumentException.class,()->new WithdrawalReservation(id,invalid));
         var view=new IncidentOperationsView(0,8,8,0,1,1,List.of(),
-                List.of(new IncidentOperationsView.Responder(0,0)),IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),1,2);
+                List.of(new IncidentOperationsView.Responder(0,0)),IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),1,2,RecallReview.identity(id,List.of(id)));
         assertEquals(1,view.recallable());assertEquals(2,view.withdrawn());
         assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),
-                IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),0,0));
+                IncidentOperationsView.Dispatch.WITHDRAWN,false,0,List.of(),0,0,""));
         assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,0,List.of(),List.of(),
-                IncidentOperationsView.Dispatch.READY,true,0,List.of(),1,0));
+                IncidentOperationsView.Dispatch.READY,true,0,List.of(),1,0,RecallReview.identity(id,List.of(id))));
+    }
+    @Test void recallReviewBindsIncidentAndIdentitiesNotJustTeamSize(){
+        var id=UUID.randomUUID();var a=UUID.randomUUID();var b=UUID.randomUUID();var c=UUID.randomUUID();
+        String review=RecallReview.identity(id,List.of(a,b));
+        assertTrue(RecallReview.valid(review));
+        assertEquals(review,RecallReview.identity(id,List.of(b,a)));
+        assertTrue(RecallReview.matches(id,List.of(b,a),review));
+        assertFalse(RecallReview.matches(id,List.of(a,c),review));
+        assertFalse(RecallReview.matches(c,List.of(a,b),review));
+        assertFalse(RecallReview.matches(id,List.of(a,b,c),review));
+        assertFalse(RecallReview.matches(id,List.of(),""));
+        assertThrows(IllegalArgumentException.class,()->RecallReview.identity(id,List.of(a,a)));
+        var responder=new IncidentOperationsView.Responder(0,0);
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,1,List.of(),List.of(responder),
+                IncidentOperationsView.Dispatch.READY,true,0,List.of(),1,0,""));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,1,List.of(),List.of(responder),
+                IncidentOperationsView.Dispatch.READY,true,0,List.of(),0,0,review));
+        assertThrows(IllegalArgumentException.class,()->new IncidentOperationsView(0,8,8,0,1,1,List.of(),List.of(responder),
+                IncidentOperationsView.Dispatch.READY,true,0,List.of(),1,0,"z".repeat(64)));
     }
     @Test void staleAndOverCapacityResponseObservationsFailClosed(){
         var q=new EmergencyDispatchQueue();var ids=new ArrayList<UUID>();

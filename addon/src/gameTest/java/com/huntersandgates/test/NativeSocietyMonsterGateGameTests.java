@@ -341,8 +341,15 @@ public final class NativeSocietyMonsterGateGameTests {
                         com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_recall","outbreak-"+id,"0");
                 helper.assertTrue(com.huntersandgates.monster.IncidentOperationsService.handle(observer.player,forged,0,0).status().equals("denied"),
                         "A non-owner cannot withdraw a native response");
-                helper.assertTrue(NativeMonsterGateBridge.requestWithdrawal(f.server,id)&&!NativeMonsterGateBridge.requestWithdrawal(f.server,id),
-                        "One actual frozen withdrawal request is accepted, duplicate is refused");
+                var reviewed=com.huntersandgates.monster.RecallReview.identity(id,eligible);
+                var changed=new ArrayList<>(eligible);changed.set(0,UUID.randomUUID());
+                helper.assertTrue(!NativeMonsterGateBridge.requestWithdrawal(f.server,id,
+                                com.huntersandgates.monster.RecallReview.identity(id,changed))
+                        &&NativeMonsterGateBridge.responseView(f.server,id).canRecall()
+                        &&!NativeMonsterGateBridge.requestWithdrawal(f.server,id,"")
+                        &&NativeMonsterGateBridge.requestWithdrawal(f.server,id,reviewed)
+                        &&!NativeMonsterGateBridge.requestWithdrawal(f.server,id,reviewed),
+                        "An exact reviewed roster queues once; changed same-size roster, missing review and duplicate requests are refused");
                 invoke("driveCombat",new Class<?>[]{MinecraftServer.class,ServerLevel.class,HunterSocietySavedData.class,nativeIncident.getClass(),List.class},
                         f.server,f.level,f.society,nativeIncident,List.of(mob));
                 var receipt=NativeMonsterGateBridge.responseView(f.server,id);

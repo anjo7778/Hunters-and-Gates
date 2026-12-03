@@ -274,11 +274,14 @@ public final class NativeMonsterGateBridge {
         return total;
     }
     /** Request withdrawal of the exact currently loaded, recorded response members. */
-    public static boolean requestWithdrawal(MinecraftServer server,UUID id){
-        if(server==null||id==null||!server.isSameThread())return false;
+    public static boolean requestWithdrawal(MinecraftServer server,UUID id,String reviewed){
+        if(server==null||id==null||!server.isSameThread()||!RecallReview.valid(reviewed))return false;
         var queue=dispatches(server);long now=server.overworld().getGameTime();var response=queue.view(id,now);
         if(!response.canRecall())return false;
-        return queue.requestRecall(id,now,NativeWithdrawalService.recallable(server,id,response.roster()));
+        var exact=NativeWithdrawalService.recallable(server,id,response.roster());
+        // Same server thread: the comparison and freezing are a single command.
+        if(!RecallReview.matches(id,exact,reviewed))return false;
+        return queue.requestRecall(id,now,exact);
     }
     /** Cancel a request before its native callback consumes it. Never touch an existing native roster. */
     public static boolean cancelReinforcement(MinecraftServer server,UUID id){

@@ -27,6 +27,33 @@ class AssetTests(unittest.TestCase):
             manifest.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
 
+    def test_combined_localization_requires_both_original_notices(self):
+        import hashlib
+        relative = "addon/src/main/resources/assets/huntersgates/lang/en_us.json"
+        language = json.loads((ROOT / relative).read_text(encoding="utf-8"))
+        self.assertEqual(language["key.huntersgates.appearance"], "Open Appearance")
+        self.assertEqual(language["item.huntersgates.hunter_license"], "Hunter License")
+        self.assertIn("subtitles.huntersgates.gate_warning", language)
+        manifest = json.loads((ROOT / "asset-library/manifest.json").read_text(encoding="utf-8"))
+        entries = [item for item in manifest["assets"] if item["path"] == relative]
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["sha256"], hashlib.sha256((ROOT / relative).read_bytes()).hexdigest())
+        for name in ("Appearance-Original.txt", "Immersion-Original.txt"):
+            with self.subTest(notice=name), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                shutil.copytree(ROOT / "asset-library", root / "asset-library")
+                shutil.copytree(ROOT / "addon/src/main/resources", root / "addon/src/main/resources")
+                packed = root / "addon/src/main/resources/META-INF/licenses" / name
+                original = packed.read_bytes()
+                packed.unlink()
+                with self.assertRaisesRegex(ValueError, "License notice"):
+                    assets.verify(root)
+                packed.write_bytes(original + b"tampered")
+                with self.assertRaisesRegex(ValueError, "License notice"):
+                    assets.verify(root)
+                packed.write_bytes(original)
+                self.assertGreaterEqual(assets.verify(root), 23)
+
     def test_weapon_meshes_are_reproducible(self):
         for i,name in enumerate(("sword_golden","claymore","sword_2")):
             source=ROOT/"asset-library/sources/quaternius"

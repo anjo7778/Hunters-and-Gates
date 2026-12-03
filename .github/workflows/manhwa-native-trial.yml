@@ -2,7 +2,7 @@ name: Manhwa native dependency trial
 
 on:
   push:
-    branches: ['integration/manhwa-city-completion']
+    branches: ['integration/manhwa-city-completion', 'integration/manhwa-main-reconciliation']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   native-trial:
-    if: github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/integration/manhwa-city-completion'
+    if: github.repository == 'anjo7778/Hunters-and-Gates' && (github.ref == 'refs/heads/integration/manhwa-city-completion' || github.ref == 'refs/heads/integration/manhwa-main-reconciliation')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -28,6 +28,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Record exact source and verify source asset integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/manhwa
+          git rev-parse HEAD > test-results/manhwa/source-commit.txt
+          git rev-parse 'HEAD^{tree}' > test-results/manhwa/source-tree.txt
+          python tools/verify_asset_library.py
       - name: Verify native dependencies using existing locks
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Record exact native mining and equipment API signatures
@@ -45,6 +53,18 @@ jobs:
             com.nexshey.huntersociety.data.HunterSocietySavedData \
             > test-results/manhwa/native-api.txt
           cat test-results/manhwa/native-api.txt
+      - name: Record known native instance and raid signatures
+        shell: bash
+        run: |
+          set -euo pipefail
+          javap -public -s -classpath 'addon/.runtime-libs/*' \
+            net.solocraft.dungeon.runtime.DungeonInstanceSavedData \
+            'net.solocraft.dungeon.runtime.DungeonInstanceSavedData$Instance' \
+            net.solocraft.dungeon.runtime.DungeonEncounterRuntime \
+            com.nexshey.huntersociety.gate.GateWorldRuntime \
+            com.nexshey.huntersociety.presence.HunterPresenceManager \
+            > test-results/manhwa/native-instance-api.txt
+          cat test-results/manhwa/native-instance-api.txt
       - name: Inventory candidate native dungeon material API classes
         shell: bash
         run: |

@@ -219,6 +219,14 @@ class ReleaseTests(unittest.TestCase):
                     release.ReleaseError, "unexpected bundled file"):
                 release.inspect_jar(make_jar({unknown: b"unreviewed"}), VERSION)
 
+    def test_archive_accepts_both_combined_original_notices(self):
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        names = ("META-INF/licenses/Appearance-Original.txt", "META-INF/licenses/Immersion-Original.txt")
+        release.inspect_jar(make_jar({name: (root / name).read_bytes() for name in names}), VERSION)
+        for name in ("META-INF/licenses/Appearance-Unverified.txt", "META-INF/licenses/extra/Appearance-Original.txt"):
+            with self.subTest(name=name), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({name: b"unreviewed"}), VERSION)
+
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),
                          METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),

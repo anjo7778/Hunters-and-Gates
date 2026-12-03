@@ -78,7 +78,8 @@ final class WorkshopReservations {
         if(position==null)return false;
         int radius=perimeter?1:0;
         for(var job:state.workshopJobs.values())
-            if(within(position,job.station(),radius)||within(position,job.pylon(),radius))return true;
+            if(within(position,job.station(),radius)||within(position,job.pylon(),radius)
+                    ||within(position,job.pylon().above(),radius))return true;
         return false;
     }
     private static boolean within(BlockPos a,BlockPos b,int radius){

@@ -2709,6 +2709,32 @@ justify it.
   dungeon entry/exit, remote rescue, native outcome replacement, rendered
   acceptance, release or activation is implied by this correction.
 
+## Checkpoint 73: maximum-coverage physical casualty assignment
+
+- Replace the greedy nearest-carrier selection in actual opted-in native
+  quiet squad rescue with a bounded deterministic matching across the
+  existing two-to-six assault members. Maximize the number of living
+  casualties with a compatible carrier, prioritize the most critically
+  wounded if equally many can be carried, then use the existing distance,
+  health, fatigue and identity order. At most nine eligible pair visibility
+  checks before matching; check loaded line of sight again before native
+  startRiding. Preserve all existing admission, health, fatigue, quiet,
+  follow-range and exact owned-body restrictions. An obstructed carrier
+  no longer consumes a feasible alternative during selection. No extra
+  movement loop, healing, exit authority, rewards or new raid roster.
+- Actual Java 21 standalone execution passed 14,464 assertions across
+  all 512 possible three-patient/three-carrier eligibility graphs against
+  an independent maximum matching and urgency oracle, with 1,236 matched
+  casualties. Input permutations, edge sampling uniqueness and disabled
+  quiet condition checked. Exact tested RaidCasualtyTransport source
+  blob: 8e197a1dedbc4cbe22b4c78c40ded004a291d402. Added targeted JUnit
+  coverage. Native adapter compilation, visibility and physical riding
+  acceptance have not yet executed for this source.
+- Consolidated checkpoint 70 run 47035813839 remained queued at initial
+  inspection. The pinned native expansion player-only entry contract
+  remains a blocker to genuinely autonomous NPC interior creation and
+  lawful portal interaction. No release or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

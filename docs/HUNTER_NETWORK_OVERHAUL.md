@@ -911,3 +911,33 @@ An actually empty native candidate list remains valid: no populated visual
 or native Minecraft acceptance is claimed before the hosted run passes.
 All prior candidates and test requirements remain intact. No release or
 managed pack change.
+
+
+## Revision 22 — require a populated native Hunter roster in rendered acceptance
+
+Independent OpenJDK 21 compilation of the exact Revision 21 layout Git
+blob 4f5260d52a01df8a9edf4a6801ce66e65f34329e passed 742,203 additional
+geometry and page-coverage checks over every height 190–1080 and count
+0–12, including clamped requests, row separation and all reachable indices.
+This is independent pure-model verification, not a Minecraft run.
+
+The client gate now requires at least two genuine currently eligible native
+candidates. Use the actual projection; only if it contains fewer than two,
+prepare a disposable native guild and three ordinary native profiles using
+the same APIs as the regional GameTest, with the actual registered country.
+No synthetic candidate packet, test-only authorization, forced assignment,
+production policy changes or bypassed native geometry are used. Require the
+real projection to contain at least two candidates after preparation, then
+click a noninitial visible roster row, review the exact selection and dismiss
+without submitting. Require a populated roster and separate targeted-review
+frame with the actual READY state, plus the server observation that the native
+queue was not touched. Cleanup of the optional disposable profiles is allowed
+only if none acquired real assignments or outcomes; otherwise fail rather than
+erase native history. The ordinary country registration is retained only in
+the disposable test world, as in the regional fixture. Preserve the subsequent
+generic dispatch/recall journey and independent native positive targeted
+assignment GameTest. No changes to production command rules or the pack pin.
+These client and evidence-verifier changes are authored, not executed; the
+actual positive targeted command submission remains covered by the separate
+native GameTest, not claimed by these local review captures. Keep all earlier
+CI candidates intact and require full exact-source acceptance before merge.

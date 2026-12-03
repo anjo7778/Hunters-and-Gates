@@ -164,6 +164,7 @@ public final class NativeRaidRecon {
             lines.add("Verified native arrival marker: "+arrival.x()+", "+arrival.y()+", "+arrival.z()+".");
             lines.add("Arrival only; not a certified safe path or an unlocked return portal.");
         }else lines.add("Ordinary native raid; generated instance membership not certified.");
+        lines.addAll(NativeRaidHelperHandoff.describeMuster(viewer,scoped.access()));
         lines.add("Your squad has recorded "+ledger.sightings().size()+" distinct hostile sightings"
                 +(ledger.capped()?" (report capacity reached).":"."));
         lines.add("First sightings only; not a count of remaining enemies or a verified dungeon layout.");

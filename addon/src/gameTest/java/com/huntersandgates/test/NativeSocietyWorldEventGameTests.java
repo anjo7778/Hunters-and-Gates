@@ -47,8 +47,8 @@ import net.solocraft.init.SololevelingModEntities;
 public final class NativeSocietyWorldEventGameTests {
     @GameTest(template = "empty", timeoutTicks = 100, batch = "huntersgates_native_ecology_assessment")
     public static void publicMistakenAssessmentPersistsWhileNativeRankFeesAndEntryRemainAuthoritative(GameTestHelper helper) throws Exception {
-        try (var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, false); var hunter = TestHunters.awakened(helper)) {
-            var active = modern(); Boolean previous = active.put(fixture.level, true);
+        try (var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, false); var hunter = TestHunters.awakened(helper);
+             var activation = NativeRoadHookTestControl.activationOnly(fixture.level)) {
             DatapackGateEntity gate = SololevelingModEntities.DATAPACK_GATE.get().create(fixture.level);
             helper.assertTrue(gate != null, "Native datapack gate factory is loaded");
             try {
@@ -95,7 +95,7 @@ public final class NativeSocietyWorldEventGameTests {
                 helper.assertTrue(future.equals(restored.getPersistentData().getCompound(GateAssessmentService.KEY)),
                         "Future/malformed public observations remain intact and do not authorize rewritten ranks");
                 restored.discard(); helper.succeed();
-            } finally { gate.discard(); if (previous == null) active.remove(fixture.level); else active.put(fixture.level, previous); }
+            } finally { gate.discard(); }
         }
     }
 
@@ -207,8 +207,7 @@ public final class NativeSocietyWorldEventGameTests {
                     id[0] = generated.instanceId(); fixture.registerPlayer(hunter.player);
                     hunter.player.setPos(Vec3.atBottomCenterOf(generated.playerStart())); hunter.player.setNoGravity(true); hunter.player.getAbilities().invulnerable = true;
                     hunter.player.getPersistentData().putString("slr_dungeon_instance", id[0].toString()); level.addNewPlayer(hunter.player);
-                    var active = modern(); Boolean previous = active.put(level, true);
-                    try {
+                    try (var activation = NativeRoadHookTestControl.activationOnly(level)) {
                         ResourceLocation ordinary = ResourceLocation.fromNamespaceAndPath("slrdungeons", "blood_catacombs"); int variations = 0;
                         for (int n = 0; n < 1200; n++) {
                             BlockPos spot = origin.offset(n, 0, 0); var selected = HiddenDungeonService.select(level, spot, ordinary, "D");
@@ -218,7 +217,7 @@ public final class NativeSocietyWorldEventGameTests {
                                     "Native ordinary D-rank variation is stable per admitted location and never substitutes another rank");
                         }
                         helper.assertTrue(variations > 20 && variations < 90, "The native-admission selection supplies a bounded uncommon variation");
-                    } finally { if (previous == null) active.remove(level); else active.put(level, previous); }
+                    }
                     return;
                 }
                 var instance = DungeonInstanceSavedData.get(level).getInstance(id[0]).orElseThrow();
@@ -267,9 +266,6 @@ public final class NativeSocietyWorldEventGameTests {
         helper.assertTrue(encounter.completed(), "Actual living-death events commit the native encounter's complete state");
     }
 
-    @SuppressWarnings("unchecked") private static Map<ServerLevel, Boolean> modern() throws ReflectiveOperationException {
-        Field field = ModernWorldServer.class.getDeclaredField("ACTIVE"); field.setAccessible(true); return (Map<ServerLevel, Boolean>) field.get(null);
-    }
     private static void set(Object owner, String name, Object value) throws ReflectiveOperationException {
         Field field = owner.getClass().getDeclaredField(name); field.setAccessible(true); field.set(owner, value);
     }

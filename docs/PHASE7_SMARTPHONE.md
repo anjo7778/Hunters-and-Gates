@@ -2,6 +2,22 @@
 
 See [Phase 7 implemented scope and completion gates](PHASE7_COMPLETION.md) for the current status and exact-source acceptance authority. This document preserves the historical development checkpoints below; statements about missing features or pending tests apply to their recorded revisions. The roadmap remains the requirements authority, and this history does not authorize release or activation.
 
+## Recorded integration checkpoint — 2026-12-03
+
+Implementation is complete within the documented Phase 7 scope; current
+exact-source PR checks determine combined acceptance. At this checkpoint,
+[Canonical run 47101146169](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146169)
+finished 9/11 required jobs on merge `159160a3edd2928cfd28da425a2a2082cf5001e0`;
+its normal-client startup and full-modern native fixture failures remain
+preserved. The later test-only isolation tree
+`341282e043c5b89c8b7d851ba66d012cd2a64a37` passed 746/746 local full-modern
+native cases; no complete canonical result for that later tree is claimed by
+this dated note. The
+[completion record](PHASE7_COMPLETION.md#recorded-acceptance-checkpoint--2026-12-03)
+binds these distinct sources and profiles. Historical checkpoint statements
+below do not supersede that record, authorize promotion, or expand another
+phase's implementation scope.
+
 ## First playable slice
 
 - New nonstackable `huntersgates:smartphone`, craftable from vanilla iron, glass pane, redstone and copper.

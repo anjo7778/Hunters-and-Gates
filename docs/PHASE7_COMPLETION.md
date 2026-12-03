@@ -2,7 +2,48 @@
 
 Recorded checkpoint: 2026-12-03. The required [PR 182 checks](https://github.com/anjo7778/Hunters-and-Gates/pull/182/checks) and their exact-source artifacts are the authority for final combined acceptance. The table below records passed gates, failed candidates and narrower follow-up results on their named sources and runtime profiles. A result does not certify later changes or another profile; every required gate must pass on the final combined revision. This page records no release or pack activation.
 
-The [roadmap](ROADMAP.md#7-smartphones-communications-and-modern-services--planned) remains the requirements authority. [PHASE7_SMARTPHONE.md](PHASE7_SMARTPHONE.md) preserves the development history; its older statements about missing features and pending tests describe those earlier checkpoints.
+The [roadmap](ROADMAP.md#7-smartphones-communications-and-modern-services--implemented-acceptance-tracked-in-pr-182) remains the requirements authority. [PHASE7_SMARTPHONE.md](PHASE7_SMARTPHONE.md) preserves the development history; its older statements about missing features and pending tests describe those earlier checkpoints.
+
+## Recorded acceptance checkpoint — 2026-12-03
+
+Implementation is complete within the Phase 7 scope documented below. This
+dated checkpoint records incomplete combined acceptance on the following
+sources; the current exact-source PR checks determine acceptance of later
+revisions. The [completed canonical run, 47101146169](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146169),
+checked PR head `ebfe3a72c3ae1c6ea1d69ee0f4fc52e6b3f4e51d` through actual merge
+`159160a3edd2928cfd28da425a2a2082cf5001e0`, tree
+`f610952e87e2af6e55ecf41988c20bccd7c112f1`. **Nine of eleven required jobs passed.**
+The original failures remain part of this candidate's record:
+
+- [Normal rendered journeys](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146169/job/144234939876)
+  failed during NeoForge early-display initialization with a
+  `FileSystemNotFoundException`, before the journey fixture produced a result.
+  Its original artifact contains the startup crash and log, with no journey
+  result or flight observations.
+- [Full-modern native acceptance](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146169/job/144234939917)
+  failed during the Lost Cities isolation batch with
+  `Modern generation has no initialized failure boundary`. Source review found
+  fixture-wide partial activation visible to generation workers. The failed job
+  produced no final native XML and did not reach its Society-absence stage.
+
+The other nine required jobs passed, including the
+[canonical coastal ferry](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146169/job/144234939948):
+both paid native legs, the original 24-second native-clock pause, and same-world
+reopen passed the unchanged strict verifier. The separate
+[compatibility run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47101146185)
+validated the currently locked `0.5.0-alpha.5` pack; it does not certify the
+unpublished candidate JAR or activate a new pack.
+
+A subsequent test-only correction scopes the affected fixtures' activation and
+road-hook inputs to their owning server-thread calls. It preserves the original
+assertions, production failure boundary, native clocks and acceptance budgets.
+A fresh, unfiltered full-modern native run of author commit
+`2caf12a744ab891aab7a2576066dbac01281c2d9` passed **746/746 cases**, with zero
+failures, errors or skips, in a 7m 18s Gradle run. Root integration commit
+`f8d1d494def48c84264753647eaec6bbb4bd78f6` has the identical tree
+`341282e043c5b89c8b7d851ba66d012cd2a64a37`. This local result does not replace
+a later combined revision's complete canonical matrix. The linked PR checks
+and their actual checkout identities remain the acceptance authority.
 
 ## Current feature scope
 
@@ -36,7 +77,7 @@ Timber's world blocks and Society save remain separate persistence owners. A des
 
 | Evidence | Tested source and result | Boundary |
 |---|---|---|
-| [Original coastal gameplay reproduced successfully](evidence/phase7-coastal-gameplay-39470a45/README.md) | Diagnostic source `39470a45e54ddbc775f0dee30365ed2bf05c5043`, with all 3,117 original files identical to `e7145eadc`: both paid ferry legs, native clock-pause continuity and same-world reopen passed the original strict verifier. Endpoint exploration was observed at 201.625 seconds within the original 240-second limit. | The diagnostic job failed afterward while exporting JFR; no recordings survived and no CPU attribution or production performance fix is claimed. The existing noncombat customer guard recorded zero cancelled damage events and was removed before save/reopen. The latest combined source still requires its own complete canonical coastal job. |
+| [Original coastal gameplay reproduced successfully](evidence/phase7-coastal-gameplay-39470a45/README.md) | Diagnostic source `39470a45e54ddbc775f0dee30365ed2bf05c5043`, with all 3,117 original files identical to `e7145eadc`: both paid ferry legs, native clock-pause continuity and same-world reopen passed the original strict verifier. Endpoint exploration was observed at 201.625 seconds within the original 240-second limit. | The diagnostic job failed afterward while exporting JFR; no recordings survived and no CPU attribution or production performance fix is claimed. The existing noncombat customer guard recorded zero cancelled damage events and was removed before save/reopen. This diagnostic does not certify later combined sources; their results are recorded separately above. |
 | [Combined local build and optional-Society absence](evidence/phase7-runtime-boundaries/combined-preflight-778e430da.json) | `778e430daf3029be5524b34523d84ed6aade6d93`: complete build, 648 unit tests and actual fresh-world 398/398 ordinary Society-absent native cases passed. This source includes both the forge movement owner and ordinary-input platform waiting correction. | City and transport runtimes were disabled. Original reports and compressed logs are retained; this preflight does not replace the final canonical matrix or rendered boarding. |
 | [Native forge movement ownership](evidence/phase7-forge-idle-preemption/README.md) | `735bcf6ccce34ac303f797bd1af84891a673b2a4`: city prefix/control 9/9, ordinary 3/3 and full-modern 3/3 passed. The original smith reached its actual timed impact, released movement back to native wandering, and yielded to the original Society tactical combat goal and its distinct live route. | These are focused native cases with original 240/200/160-tick test/walk/approach limits. The receipt retains the observed idle preemption and the failed initial combat-control assumption. Complete profiles and rendered acceptance remain separate. |
 | [Canonical combined candidate — failed](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945) | Merge source `e7145eadc212f66037f95d459cfdb7bb1977ca48`: 7/11 required jobs passed. [Rendered client](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326565) passed 2,922 checks with 336 captures; [modern native](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326605) passed 744/744 full-modern and 473/473 modern-without-Society cases. Independent city orders (seeds 3/23), city-disabled control and independent modern orders (seeds 24/29) passed. | Four jobs failed: [build-and-test](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326245), [rendered-cities, at its native prerequisite](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326678), [rendered journeys](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326618), and [rendered coastal ferry](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326679). The candidate remains failed; its successful client, modern-native and order jobs do not establish the failed jobs' physical travel or save/rejoin requirements. |

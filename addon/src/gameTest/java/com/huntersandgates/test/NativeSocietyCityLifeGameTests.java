@@ -4,7 +4,6 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
-import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityFreightService;
 import com.huntersandgates.citylife.CityLifeService;
@@ -379,10 +378,7 @@ public final class NativeSocietyCityLifeGameTests {
             fixture.registerPlayer(customer.player);fixture.registerPlayer(other.player);
             customer.state().golds=1000;other.state().golds=1000;
             customer.player.setPos(Vec3.atCenterOf(fixture.shop.terminal()));other.player.setPos(customer.player.position());
-            var field=ModernWorldServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
-            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)field.get(null);
-            Boolean previous=active.put(fixture.level,true);
-            try{
+            try(var activation=NativeRoadHookTestControl.activationOnly(fixture.level)){
                 helper.assertTrue(com.huntersandgates.phone.PhoneShopService.offers(customer.player).isEmpty(),"No bank card, no phone checkout");
                 var card=new ItemStack(com.huntersandgates.phone.PhoneItems.BANK_CARD.get());var tag=new CompoundTag();
                 tag.putInt("credential_schema",1);tag.putUUID("holder",customer.player.getUUID());tag.putString("credential_target","wallet");
@@ -440,7 +436,7 @@ public final class NativeSocietyCityLifeGameTests {
                 customer.player.getInventory().setItem(8,ItemStack.EMPTY);
                 helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,fresh,1).ok()
                         &&PlayerGuildFunds.balance(customer.player)==988,"Removing the actual card invalidates the quote");
-            }finally{if(previous==null)active.remove(fixture.level);else active.put(fixture.level,previous);}
+            }
         }helper.succeed();
     }
 

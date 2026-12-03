@@ -220,6 +220,23 @@ final class WorkshopCollection {
         }
         state.workshopClosed.remove(receipt.job());state.changed();return true;
     }
+    /** Undo an unconfirmed in-memory release before returning to the
+     * server tick. No physical output is recreated or consumed again. */
+    static boolean restoreHold(CommerceState state,Closed receipt){
+        if(state.workshopClosed.containsKey(receipt.job())||state.workshopJobs.containsKey(receipt.job()))return false;
+        for(var entry:receipt.held().entrySet()){
+            var lot=state.lots.get(entry.getKey());
+            if(lot==null||lot.status!=LotStatus.STORED||lot.workshopFor!=null
+                    ||!lot.owner.equals(Owner.hunter(receipt.hunter()))||lot.stockCountry!=receipt.country()
+                    ||!lot.stack.equals(entry.getValue())||lot.equipped||lot.bidder!=null
+                    ||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null||!lot.accessorySlot.isEmpty()
+                    ||lot.uniqueAegis||lot.freight!=null||lot.regionalBid||lot.refining!=null||lot.refiningFor!=null)return false;
+        }
+        for(var id:receipt.held().keySet()){
+            var lot=state.lots.get(id);lot.status=LotStatus.WORKSHOP_SETTLED;lot.workshopFor=receipt.job();
+        }
+        state.workshopClosed.put(receipt.job(),receipt);state.changed();return true;
+    }
     private static boolean overlaps(Closed closed,WorkshopReservations.Job job){
         var a=Set.of(closed.station(),closed.pylon(),closed.pylon().above());
         return a.contains(job.station())||a.contains(job.pylon())||a.contains(job.pylon().above());

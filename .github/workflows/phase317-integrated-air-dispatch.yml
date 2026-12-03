@@ -1,0 +1,63 @@
+name: Phase 3.17 integrated native air dispatch
+on:
+  push:
+    branches: ['integration/phase317-native-air-dispatch-review']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-air:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify current release-gate and generated-evidence contracts
+        run: |
+          python -m unittest discover -s tests -p test_history_release_gate.py -v
+          python -m unittest discover -s tests -p test_generated_history_evidence.py -v
+      - name: Prepare verified complete runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile integrated sources and native departure tests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test --tests '*SingleTrackDispatchTest' compileClientTestJava
+      - name: Require original repeated native aircraft roundtrips in full runtime
+        working-directory: addon
+        run: |
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true '-PgameTestFilter=^bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock$' runGameTestServer
+          mkdir -p build/phase317-air-evidence
+          cp build/gametest-world/gametest-results.xml build/phase317-air-evidence/full.xml
+      - name: Require original repeated native aircraft roundtrips without Society
+        working-directory: addon
+        run: |
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true '-PgameTestFilter=^bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock$' runGameTestServer
+          cp build/gametest-without-society/gametest-results.xml build/phase317-air-evidence/without-society.xml
+      - name: Verify both exact native results
+        working-directory: addon
+        run: |
+          python - <<'PY'
+          import os,json,pathlib,xml.etree.ElementTree as E
+          root=pathlib.Path("build/phase317-air-evidence")
+          for name in ("full.xml","without-society.xml"):
+              report=E.parse(root/name).getroot()
+              cases=report.findall(".//testcase")
+              assert len(cases)==1 and cases[0].get("name","").lower().endswith("bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock")
+              assert not report.findall(".//failure") and not report.findall(".//error") and not report.findall(".//skipped")
+          (root/"source.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"scope":"Focused native aircraft regression only, not rendered or release acceptance"},indent=2)+"\n")
+          PY
+      - name: Preserve original native reports
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase317-air-native-${{ github.sha }}
+          path: addon/build/phase317-air-evidence/
+          if-no-files-found: warn
+          retention-days: 14

@@ -172,7 +172,12 @@ public final class TransportState {
     /** Public passenger routes cannot borrow a private vehicle reservation,
      * a rescue subsidy, or another customer's exclusive charter. */
     public static boolean publicPassengerRoute(Route r){
-        return r!=null&&r.status()==ServiceStatus.READY
+        return r!=null&&r.status()==ServiceStatus.READY&&hasPublicPassengerIdentity(r);
+    }
+    /** Public passenger mode and identity only; each caller must separately
+     * enforce service availability and its physical admission requirements. */
+    public static boolean hasPublicPassengerIdentity(Route r){
+        return r!=null
                 &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
                         Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
                 &&!r.id().startsWith("rescue/")&&!r.id().startsWith("charter/")

@@ -48,6 +48,7 @@ public final class ForgePresentation {
     }
     public static void tick(HunterEntity body){
         var sequence=ACTIVE.get(body);if(sequence==null)return;
+        if(com.huntersandgates.society.commerce.WorkshopPresentation.ownsActivity(body)){ACTIVE.remove(body);return;}
         if(!(body.level() instanceof ServerLevel level)){ACTIVE.remove(body);return;}
         var data=SocietyServices.nativeData(level.getServer());
         var smith=data.getHunterProfile(sequence.owner());

@@ -26,6 +26,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.hunter.HunterClassRegistry;
 import net.solocraft.api.skill.HunterAbilityRegistry;
@@ -37,9 +40,13 @@ import net.solocraft.network.SololevelingModVariables;
 public final class SansRemoteCueClientProbe {
     private static final String ID="sans_gaster_constellation";
     private static final int VIEW_CHUNKS=8;
+    private static volatile Fixture activeFixture;
     private SansRemoteCueClientProbe() {}
+    public static Map<String,Object> diagnostic(){var f=activeFixture;return f==null?Map.of("planned",false):f.diagnostic();}
     public static void plan(FamilyClientProbe.Host host){
         var f=new Fixture();
+        host.action("install bounded read-only remote fixture observations",()->{activeFixture=f;NeoForge.EVENT_BUS.addListener(f::serverFrame);});
+        host.observeFrames(f::observerFrame);
         host.action("apply native eight-chunk view for the remote tracking boundary",f::prepareView);
         host.serverAwait("actual client information and integrated server view distance are synchronized",player->f.viewSynchronized(player,VIEW_CHUNKS));
         host.serverAction("prepare a second actual survival Sans caster and bounded loaded ray corridor",f::prepare);
@@ -65,6 +72,10 @@ public final class SansRemoteCueClientProbe {
             var mc=Minecraft.getInstance();if(mc.player==null||mc.level==null||Math.abs(mc.player.getZ()-f.observerPoint.z)>1)return false;
             var source=mc.level.getEntity(f.sourceId);return tracked?source!=null&&source.getUUID().equals(f.sourceUuid):source==null;
         });
+        // Tracking acknowledgement can precede rendering at the new observer
+        // transform. Require actual settled world frames, with no remote head
+        // or paid cue prerequisite before the native payment.
+        host.await("actual observer world frames settle at "+distance,()->f.observerSettled(distance));
         host.serverAwait("the original remote hostile is alive, loaded, ticking and observed at "+distance,player->f.targetReady());
         host.armFrameCapture("probe_sans_gaster_constellation_remote_"+distance+"_warning",ID,()->f.ready(distance,tracked,false),()->{
             f.warningCaptured.add(distance);f.warningFrames.put(distance,FamilyRenderAudit.frame());return f.details("remote_charge_warning_"+distance,tracked);
@@ -90,6 +101,13 @@ public final class SansRemoteCueClientProbe {
         volatile int sourceId=-1,lastVolley=-100;volatile UUID sourceUuid;volatile Vec3 observerPoint=Vec3.ZERO,origin=Vec3.ZERO;
         volatile double deploymentPaid,volleyPaid;volatile Map<String,Object> qualification=Map.of(),nativeView=Map.of(),lastAdmission=Map.of();volatile boolean nearCaptured;
         int volleySerial;PaidVolley pendingVolley;volatile Volley currentVolley;
+        ServerPlayer observer;volatile int observationDistance;volatile Vec3 lookPoint=Vec3.ZERO;volatile boolean closed;
+        int observerDistance,settledFrames;long observerFrame=-1;
+        Map<String,Object> observerState=Map.of();
+        final Map<String,Map<String,Object>> firstReadiness=new LinkedHashMap<>(),lastReadiness=new LinkedHashMap<>(),firstPaidDraw=new LinkedHashMap<>();
+        final Map<String,Integer> rejectionCounts=new LinkedHashMap<>();
+        final Map<String,List<Integer>> paidAgeRanges=new LinkedHashMap<>();
+        volatile Map<String,Object> serverState=Map.of();volatile Map<String,Map<String,Object>> serverWindows=Map.of();
         void prepareView(){
             var options=Minecraft.getInstance().options;camera=options.getCameraType();previousRenderDistance=options.renderDistance().get();
             options.setCameraType(CameraType.FIRST_PERSON);options.renderDistance().set(VIEW_CHUNKS);options.broadcastOptions();
@@ -101,6 +119,7 @@ public final class SansRemoteCueClientProbe {
             return viewer.requestedViewDistance()==distance&&viewer.server.getPlayerList().getViewDistance()==distance;
         }
         void prepare(ServerPlayer viewer){
+            observer=viewer;
             require(viewSynchronized(viewer,VIEW_CHUNKS),"Remote fixture uses actual synchronized native view settings");
             returned=viewer.position();yaw=viewer.getYRot();pitch=viewer.getXRot();gravity=viewer.isNoGravity();priorTeam=viewer.getTeam();
             PowerCombat.clear(viewer);origin=viewer.position().add(0,0,8);viewer.setNoGravity(true);
@@ -148,8 +167,67 @@ public final class SansRemoteCueClientProbe {
             move(viewer,origin.add(0,0,-8),origin.add(0,3.5,0));
         }
         void observe(ServerPlayer viewer,int distance){
-            observerPoint=origin.add(6,2,distance);move(viewer,observerPoint,origin.add(0,3.5,166));
+            observerPoint=origin.add(6,2,distance);lookPoint=origin.add(0,3.5,166);move(viewer,observerPoint,lookPoint);observationDistance=distance;
         }
+        void observerFrame(RenderLevelStageEvent event){
+            var mc=Minecraft.getInstance();int distance=observationDistance;
+            if(closed||distance==0||mc.level==null||mc.player==null)return;
+            long frame=FamilyRenderAudit.frame();if(frame==observerFrame)return;
+            if(observerDistance!=distance){observerDistance=distance;settledFrames=0;}
+            var camera=event.getCamera();var position=camera.getPosition();var look=camera.getLookVector();
+            Vec3 actualLook=new Vec3(look.x(),look.y(),look.z()),expectedLook=lookPoint.subtract(position).normalize();
+            var entity=mc.level.getEntity(sourceId);boolean tracked=entity!=null&&entity.getUUID().equals(sourceUuid);
+            double playerError=mc.player.position().distanceToSqr(observerPoint);
+            double cameraError=position.distanceToSqr(observerPoint.add(0,mc.player.getEyeHeight(),0));
+            double lookDot=actualLook.dot(expectedLook);
+            boolean settled=mc.options.getCameraType()==CameraType.FIRST_PERSON&&mc.screen==null&&mc.getOverlay()==null
+                    &&playerError<.04&&cameraError<.04&&lookDot>.999&&tracked==(distance==110);
+            settledFrames=settled?Math.min(2,settledFrames+1):0;observerFrame=frame;
+            var state=new LinkedHashMap<String,Object>();state.put("distance",distance);state.put("frame",frame);
+            state.put("settled_frames",settledFrames);state.put("native_source_present",tracked);state.put("camera",mc.options.getCameraType().name());
+            state.put("player_position",point(mc.player.position()));state.put("camera_position",point(position));state.put("expected_position",point(observerPoint));
+            state.put("player_error_squared",playerError);state.put("camera_error_squared",cameraError);state.put("look_dot",lookDot);
+            observerState=Map.copyOf(state);
+        }
+        boolean observerSettled(int distance){return observerDistance==distance&&settledFrames>=2&&observerFrame==FamilyRenderAudit.frame();}
+        void serverFrame(ServerTickEvent.Post event){
+            if(closed||activeFixture!=this||source==null||owner==null||target==null||observer==null||observationDistance==0)return;
+            long now=owner.level().getGameTime();if(now%SansRemoteCues.REFRESH!=0)return;
+            var volley=currentVolley;var paid=volley==null?pendingVolley:volley.paid();
+            var state=new LinkedHashMap<String,Object>();state.put("tick",now);state.put("distance",observationDistance);
+            state.put("source",Map.of("uuid",source.getUUID().toString(),"age",source.controllerAge(),"removed",source.isRemoved(),
+                    "funded",source.fundedActive(),"lease_valid",source.leaseValid()));
+            state.put("owner",Map.of("alive",owner.isAlive(),"removed",owner.isRemoved(),"position",point(owner.position()),"mana",HunterMana.current(owner)));
+            state.put("observer_eye",point(observer.getEyePosition()));
+            state.put("target",Map.of("uuid",target.getUUID().toString(),"alive",target.isAlive(),"removed",target.isRemoved(),
+                    "health",target.getHealth(),"maximum_health",target.getMaxHealth(),"absorption",target.getAbsorptionAmount(),
+                    "position",point(target.position()),"velocity",point(target.getDeltaMovement()),"tick_count",target.tickCount));
+            String phase="unpublished";
+            var published=SansRemoteCues.auditFrame(source).orElse(null);
+            if(published!=null){
+                var packet=published.snapshot();var nodes=paid==null?List.<SansRemoteCues.Node>of():packet.nodes().stream().filter(n->paid.slots().contains(n.slot())).toList();
+                state.put("published_tick",packet.tick());state.put("published_controller_age",published.controllerAge());
+                // These are geometric eligibility observations, not delivery or
+                // acknowledgement. Actual receipt/draw proof stays client-side.
+                state.put("published_geometry_near_observer",SansRemoteCues.near(observer.getEyePosition(),packet.nodes()));
+                state.put("published_paid_geometry_near_observer",SansRemoteCues.near(observer.getEyePosition(),nodes));
+                state.put("published_paid_nodes",nodes.stream().map(n->Map.of("slot",n.slot(),"born",packet.tick()-n.age(),"age",n.age(),"charge",n.charge(),
+                        "origin",point(n.origin()),"direction",point(n.direction()),"length",n.length(),"preview_length",n.previewLength())).toList());
+                if(volley!=null&&volley.paid().distance()==observationDistance&&nodes.size()==3&&nodes.stream().allMatch(n->packet.tick()-n.age()==volley.born()))
+                    phase=nodes.stream().allMatch(n->n.age()<n.charge())?"charging":"firing";
+            }
+            state.put("phase",phase);serverState=Map.copyOf(state);
+            String key=observationDistance+"_"+phase;
+            if(!serverWindows.containsKey(key)&&serverWindows.size()<8){var windows=new LinkedHashMap<>(serverWindows);windows.put(key,serverState);serverWindows=Map.copyOf(windows);}
+        }
+        Map<String,Object> diagnostic(){
+            var out=new LinkedHashMap<String,Object>();out.put("planned",true);out.put("source_uuid",sourceUuid==null?"":sourceUuid.toString());
+            out.put("observer",observerState);out.put("first_readiness",Map.copyOf(firstReadiness));out.put("latest_readiness",Map.copyOf(lastReadiness));
+            out.put("first_same_volley_charging_draw",Map.copyOf(firstPaidDraw));out.put("paid_draw_age_ranges",Map.copyOf(paidAgeRanges));
+            out.put("rejection_counts",Map.copyOf(rejectionCounts));out.put("server",serverState);out.put("server_windows",serverWindows);
+            out.put("latest_native_admission",lastAdmission);return Map.copyOf(out);
+        }
+        private static List<Double> point(Vec3 p){return List.of(p.x,p.y,p.z);}
         boolean targetReady(){
             require(target!=null&&target.isAlive()&&!target.isRemoved(),
                     "The original remote hostile must survive until its actual native volley; admission="+(target==null?"missing":admissionState()));
@@ -197,6 +275,7 @@ public final class SansRemoteCueClientProbe {
             observed.put("uuid",target.getUUID().toString());observed.put("alive",target.isAlive());observed.put("removed",target.isRemoved());
             observed.put("removal_reason",String.valueOf(target.getRemovalReason()));observed.put("persistent",target.isPersistenceRequired());
             observed.put("tick_count",target.tickCount);observed.put("entity_loaded",level.getEntity(target.getUUID())==target);
+            observed.put("health",target.getHealth());observed.put("maximum_health",target.getMaxHealth());observed.put("absorption",target.getAbsorptionAmount());
             observed.put("chunk_loaded",level.hasChunkAt(target.blockPosition()));observed.put("entity_ticking",level.isPositionEntityTicking(target.blockPosition()));
             observed.put("native_valid",com.huntersandgates.integration.NativeHunterAccess.isValidTarget(owner,target));
             observed.put("distance",owner.distanceTo(target));observed.put("range",range);
@@ -211,20 +290,69 @@ public final class SansRemoteCueClientProbe {
             return Map.copyOf(state);
         }
         boolean ready(int distance,boolean tracked,boolean firing){
-            var mc=Minecraft.getInstance();if(mc.level==null||sourceUuid==null)return false;
-            var volley=currentVolley;if(volley==null||volley.paid().distance()!=distance)return false;
-            var draw=SansRemoteCuesClient.lastDraw(sourceUuid).orElse(null);
-            if(draw==null||draw.frame()!=FamilyRenderAudit.frame()||draw.tick()!=mc.level.getGameTime()||draw.heads()<1
-                    ||draw.nativeSourcePresent()!=tracked||tracked&&!draw.nativeDistanceCulled())return false;
+            var mc=Minecraft.getInstance();var volley=currentVolley;
+            var draw=sourceUuid==null?null:SansRemoteCuesClient.lastDraw(sourceUuid).orElse(null);
+            String reason=rejection(mc,volley,draw,distance,tracked,firing);
+            recordReadiness(mc,volley,draw,distance,tracked,firing,reason);
+            return reason.equals("READY");
+        }
+        private String rejection(Minecraft mc,Volley volley, SansRemoteCuesClient.Draw draw,int distance,boolean tracked,boolean firing){
+            if(mc.level==null||sourceUuid==null)return "WORLD_ABSENT";
+            if(volley==null||volley.paid().distance()!=distance)return "VOLLEY_UNPUBLISHED";
+            if(draw==null)return "DRAW_ABSENT";
+            if(draw.frame()!=FamilyRenderAudit.frame())return "FRAME_STALE";
+            if(draw.tick()!=mc.level.getGameTime())return "CLIENT_TICK_STALE";
+            if(draw.heads()<1)return "HEADS_ABSENT";
+            if(draw.nativeSourcePresent()!=tracked)return "TRACKING_STATE";
+            if(tracked&&!draw.nativeDistanceCulled())return "NATIVE_DISTANCE_VISIBLE";
             var nodes=draw.nodes().stream().filter(node->volley.paid().slots().contains(node.slot())).toList();
-            if(nodes.size()!=3||nodes.stream().anyMatch(node->!node.headDrawn()||node.born()!=volley.born()
-                    ||draw.packetTick()-node.age()!=volley.born()))return false;
-            if(!firing)return draw.chargingNodes()>0&&draw.warningSegments()>0
-                    &&nodes.stream().allMatch(node->node.age()>0&&node.age()<node.charge()&&node.warningSegments()>0);
-            return warningCaptured.contains(distance)&&warningFrames.getOrDefault(distance,Long.MAX_VALUE)<draw.frame()
-                    &&draw.firingNodes()>0&&draw.longestBeam()>256&&FamilyRenderAudit.inFrame(ID,"long_beam_geometry")
-                    &&nodes.stream().allMatch(node->node.age()>=node.charge()&&node.length()>0&&node.firstRayQuads()>0)
-                    &&nodes.stream().anyMatch(node->node.length()>256);
+            if(nodes.size()!=3)return "PAID_SLOTS_ABSENT";
+            if(nodes.stream().anyMatch(node->!node.headDrawn()))return "PAID_HEAD_NOT_DRAWN";
+            if(nodes.stream().anyMatch(node->node.born()!=volley.born()))return "PAID_BIRTH_MISMATCH";
+            if(nodes.stream().anyMatch(node->draw.packetTick()-node.age()!=volley.born()))return "PACKET_BIRTH_MISMATCH";
+            if(!firing){
+                if(draw.chargingNodes()<=0)return "NOT_CHARGING";
+                if(draw.warningSegments()<=0)return "WARNINGS_ABSENT";
+                if(nodes.stream().anyMatch(node->node.age()<=0||node.age()>=node.charge()))return "PAID_CHARGE_WINDOW";
+                if(nodes.stream().anyMatch(node->node.warningSegments()<=0))return "PAID_WARNINGS_ABSENT";
+            }else{
+                if(!warningCaptured.contains(distance))return "WARNING_NOT_CAPTURED";
+                if(warningFrames.getOrDefault(distance,Long.MAX_VALUE)>=draw.frame())return "WARNING_FRAME_NOT_EARLIER";
+                if(draw.firingNodes()<=0)return "NOT_FIRING";
+                if(!(draw.longestBeam()>256))return "LONG_BEAM_ABSENT";
+                if(!FamilyRenderAudit.inFrame(ID,"long_beam_geometry"))return "LONG_GEOMETRY_ABSENT";
+                if(nodes.stream().anyMatch(node->!(node.age()>=node.charge()&&node.length()>0&&node.firstRayQuads()>0)))return "PAID_FIRE_GEOMETRY_ABSENT";
+                if(nodes.stream().noneMatch(node->node.length()>256))return "PAID_LONG_BEAM_ABSENT";
+            }
+            return "READY";
+        }
+        private void recordReadiness(Minecraft mc,Volley volley, SansRemoteCuesClient.Draw draw,int distance,boolean tracked,boolean firing,String reason){
+            String stage=distance+"_"+(firing?"firing":"warning"),key=stage+":"+reason;
+            if(rejectionCounts.containsKey(key)||rejectionCounts.size()<64)rejectionCounts.merge(key,1,(a,b)->Math.min(20000,a+b));
+            var nodes=draw==null||volley==null?List.<SansRemoteCuesClient.NodeDraw>of():draw.nodes().stream().filter(n->volley.paid().slots().contains(n.slot())).toList();
+            boolean samePaid=volley!=null&&volley.paid().distance()==distance&&nodes.size()==3&&nodes.stream().allMatch(n->n.born()==volley.born());
+            boolean firstCharging=samePaid&&nodes.stream().allMatch(n->n.age()>0&&n.age()<n.charge())&&!firstPaidDraw.containsKey(stage);
+            if(samePaid){
+                int low=nodes.stream().mapToInt(SansRemoteCuesClient.NodeDraw::age).min().orElse(0),high=nodes.stream().mapToInt(SansRemoteCuesClient.NodeDraw::age).max().orElse(0);
+                var old=paidAgeRanges.get(stage);paidAgeRanges.put(stage,List.of(old==null?low:Math.min(old.get(0),low),old==null?high:Math.max(old.get(1),high)));
+            }
+            if(firstReadiness.containsKey(key)&&!firstCharging&&FamilyRenderAudit.frame()%4!=0)return;
+            var state=new LinkedHashMap<String,Object>();state.put("reason",reason);state.put("distance",distance);state.put("firing",firing);
+            state.put("frame",FamilyRenderAudit.frame());state.put("client_tick",mc.level==null?-1:mc.level.getGameTime());state.put("native_source_expected",tracked);
+            state.put("observer",observerState);
+            if(volley!=null)state.put("paid_identity",Map.of("distance",volley.paid().distance(),"serial",volley.paid().serial(),"source_age",volley.paid().sourceAge(),
+                    "born",volley.born(),"slots",volley.paid().slots(),"target",volley.paid().target().toString(),"cost",volley.paid().cost()));
+            if(draw!=null){
+                var seen=new LinkedHashMap<String,Object>();seen.put("frame",draw.frame());seen.put("tick",draw.tick());seen.put("packet_tick",draw.packetTick());
+                seen.put("heads",draw.heads());seen.put("warnings",draw.warningSegments());seen.put("charging",draw.chargingNodes());seen.put("firing",draw.firingNodes());
+                seen.put("longest_beam",draw.longestBeam());seen.put("native_source_present",draw.nativeSourcePresent());seen.put("native_distance_culled",draw.nativeDistanceCulled());
+                seen.put("selected_nodes",nodes.stream().map(n->Map.of("slot",n.slot(),"born",n.born(),"age",n.age(),"charge",n.charge(),
+                        "length",n.length(),"head_drawn",n.headDrawn(),"warning_segments",n.warningSegments(),"first_ray_quads",n.firstRayQuads())).toList());
+                state.put("actual_last_draw",Map.copyOf(seen));
+            }
+            var snapshot=Map.copyOf(state);lastReadiness.put(stage,snapshot);
+            if(firstReadiness.size()<64)firstReadiness.putIfAbsent(key,snapshot);
+            if(firstCharging)firstPaidDraw.put(stage,snapshot);
         }
         Map<String,Object> details(String phase,boolean tracked){
             var volley=currentVolley;
@@ -251,6 +379,7 @@ public final class SansRemoteCueClientProbe {
             return result;
         }
         void close(ServerPlayer viewer){
+            closed=true;
             if(owner!=null){PowerCombat.clear(owner);owner.discard();}if(target!=null)target.discard();
             if(team!=null){var board=viewer.serverLevel().getScoreboard();board.removePlayerFromTeam(viewer.getScoreboardName(),team);if(priorTeam!=null)board.addPlayerToTeam(viewer.getScoreboardName(),priorTeam);board.removePlayerTeam(team);}
             terrain.forEach((pos,state)->viewer.serverLevel().setBlock(pos,state,2));terrain.clear();

@@ -1,0 +1,65 @@
+name: Phase 2 alpha.6 independent public download verification
+on:
+  push:
+    branches: [verification/phase2-alpha6-public-download]
+permissions:
+  contents: read
+jobs:
+  verify-public-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Independently download public release and verify against exact tested source
+        run: |
+          python - <<'PY'
+          import hashlib
+          import pathlib
+          import subprocess
+          import sys
+          import urllib.request
+          sys.path.insert(0, 'tools')
+          from publish_power_release import inspect_jar, version_at
+          source = 'b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5'
+          tree = 'a110b4498ace7e8ddfbbf5cefd08014e619ceb81'
+          version = '0.5.0-alpha.6'
+          name = 'huntersgates-' + version + '.jar'
+          expected_sha = 'c7b14ec2ff89cc6a7e700d83887e47ec7fc97f83f16e6057c6181311eff186a2'
+          expected_size = 2793472
+          expected_checksums_sha = '38a1abed9bd676b59f1c07fa8b6b2d8acf364e8ad1fc314da1541005786e1c0f'
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          require(git('rev-parse', 'HEAD') == source, 'Incorrect source commit')
+          require(git('rev-parse', 'HEAD^{tree}') == tree, 'Incorrect source tree')
+          require(version_at(pathlib.Path.cwd()) == version, 'Incorrect source version')
+          url = 'https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v' + version + '/'
+          def download(filename, size):
+              request = urllib.request.Request(url + filename, headers={'User-Agent': 'huntersgates-public-verification'})
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  require(response.status == 200, 'Unexpected download status')
+                  data = response.read(size + 1)
+              require(len(data) == size, 'Incorrect download size: ' + filename)
+              return data
+          jar = download(name, expected_size)
+          sums = download('SHA256SUMS', 97)
+          require(hashlib.sha256(jar).hexdigest() == expected_sha, 'Incorrect public JAR SHA-256')
+          require(hashlib.sha256(sums).hexdigest() == expected_checksums_sha, 'Incorrect public checksum asset SHA-256')
+          require(sums == (expected_sha + '  ' + name + '\n').encode('ascii'), 'Published checksum contents mismatch')
+          inspect_jar(jar, version)
+          print('PASS: independent unauthenticated public JAR download, size, checksum, sole mod identity, native metadata and source version')
+          print('SOURCE=' + source)
+          print('TREE=' + tree)
+          print('VERSION=' + version)
+          print('JAR_SIZE=' + str(len(jar)))
+          print('JAR_SHA256=' + hashlib.sha256(jar).hexdigest())
+          print('CHECKSUMS_SHA256=' + hashlib.sha256(sums).hexdigest())
+          PY

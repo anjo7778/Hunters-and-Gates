@@ -258,6 +258,27 @@ public final class NativeSocietyGateRightsGameTests {
                 com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
                 helper.assertTrue(helper.getLevel().addFreshEntity(body),"Real resource worker is present");
                 p.presenceEntityId=body.getUUID();
+                // A specialist may participate only inside the native mining selector.
+                helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                        "Ordinary availability cannot inherit the mining-only exception");
+                var outer = com.huntersandgates.immersion.NativeMiningWork.enter(f.server,guild);
+                try {
+                    helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                            "The actual licensed guild specialist is eligible inside its native mining scope");
+                    var inner = com.huntersandgates.immersion.NativeMiningWork.enter(f.server,null);
+                    try {
+                        helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                                "An invalid nested selection cannot inherit another guild's mining authority");
+                    } finally {
+                        com.huntersandgates.immersion.NativeMiningWork.exit(inner);
+                    }
+                    helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                            "Unwinding the nested selection restores the correct outer scope");
+                } finally {
+                    com.huntersandgates.immersion.NativeMiningWork.exit(outer);
+                }
+                helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                        "Leaving the native selector clears the profession exception");
                 var before = f.operation(gate).save().copy();
                 var result = com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId);
                 helper.assertTrue(result.ok() && result.message().contains("native guild claim verified")
@@ -272,6 +293,13 @@ public final class NativeSocietyGateRightsGameTests {
                         "A miner is not an implicit collection request");
                 helper.assertTrue(life.changeCareer(p.hunterId,com.huntersandgates.society.life.LifeState.Career.PORTER,f.cycle()),
                         "Existing member can change job without changing ownership");
+                var porterScope = com.huntersandgates.immersion.NativeMiningWork.enter(f.server,guild);
+                try {
+                    helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                            "A porter cannot retain mining crew eligibility after a career change");
+                } finally {
+                    com.huntersandgates.immersion.NativeMiningWork.exit(porterScope);
+                }
                 helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId).ok(),
                         "Porter can report the existing claim without a collection mutation");
                 f.state.conceal(p.hunterId,true);

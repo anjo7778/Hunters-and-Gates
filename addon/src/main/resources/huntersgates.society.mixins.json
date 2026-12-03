@@ -7,6 +7,7 @@
     "SocietyHunterProfileMixin",
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",
+    "WorkshopDataStorageAccessor",
     "LifeCareerMixin",
     "LifeOutcomeMixin",
     "LifePartyMixin",

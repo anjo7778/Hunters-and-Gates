@@ -1401,8 +1401,8 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fundedRegionalAuctionCargoWaitsForLawfulTravelAndSurvivesReload(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
@@ -1482,8 +1482,8 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
     public static void regionalEquipmentAppraisalAndArtifactCargoRemainAuthoritative(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             seller.state().golds=1000;
@@ -1541,8 +1541,8 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void paidRegionalRefiningCreatesManufacturingEvidenceOnlyOnCompletedWork(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
             var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
@@ -1592,8 +1592,8 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
@@ -1740,8 +1740,8 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void autonomousRefiningConsumesOneUnitFromMultistackOwnedLots(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
@@ -1801,8 +1801,8 @@ public final class NativeSocietyCommerceGameTests {
     }
 
 
-    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void unqualifiedOwnedMetalDoesNotBlockQualifiedNativeRefining(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
             var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);

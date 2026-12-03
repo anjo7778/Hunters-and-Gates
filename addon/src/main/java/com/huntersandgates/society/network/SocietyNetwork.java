@@ -24,7 +24,7 @@ public final class SocietyNetwork {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         // Row presentation fields are a wire change. Require matching client/server protocol.
-        var registrar = event.registrar("10");
+        var registrar = event.registrar("11");
         registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
@@ -122,6 +122,9 @@ public final class SocietyNetwork {
                 case 10 -> new NewsArticle(ArticleKind.values()[bounded(b.readUnsignedByte(),0,ArticleKind.values().length-1)],
                         b.readUtf(48),b.readUtf(128),b.readVarLong(),b.readBoolean(),b.readBoolean(),b.readUtf(256));
                 case 11 -> readOperations(b);
+                case 12 -> new ServiceContract(ServiceKind.values()[bounded(b.readUnsignedByte(),0,ServiceKind.values().length-1)],
+                        ServiceStatus.values()[bounded(b.readUnsignedByte(),0,ServiceStatus.values().length-1)],
+                        nonnegative(b.readVarLong()),nonnegative(b.readVarLong()));
                 default -> throw new DecoderException("Unknown society card");
             };
         } catch(IllegalArgumentException invalid){throw new DecoderException("Invalid society card",invalid);}
@@ -173,6 +176,10 @@ public final class SocietyNetwork {
                 b.writeVarLong(article.day());b.writeBoolean(article.anonymous());b.writeBoolean(article.verified());b.writeUtf(article.body(),256);
             }
             case IncidentOperationsView operations -> {b.writeByte(11);writeOperations(b,operations);}
+            case ServiceContract contract -> {
+                b.writeByte(12);b.writeByte(contract.kind().ordinal());b.writeByte(contract.status().ordinal());
+                b.writeVarLong(contract.endsCycle());b.writeVarLong(contract.unusedRetainer());
+            }
             case Crisis crisis -> {
                 b.writeByte(6);b.writeByte(crisis.phase().ordinal());b.writeByte(crisis.severity());
                 b.writeInt(crisis.originX());b.writeInt(crisis.originZ());b.writeVarInt(crisis.witnessedAreas());

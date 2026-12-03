@@ -73,6 +73,10 @@ public final class SansGodQuestGameTests {
         int round,potions;
         double maximum,restored;
         long previousRoundLastTick=-1;
+        long preparationTick=Long.MIN_VALUE;
+        int stablePreparationTicks;
+        Vec3 preparationPosition;
+        String lastInitialWeaponSnapshot="none";
         String phase="preparation";
 
         Journey(GameTestHelper h){this.h=h;f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);arena=new Arena(h.getLevel());}
@@ -106,12 +110,15 @@ public final class SansGodQuestGameTests {
                 f.player.setHealth(f.player.getMaxHealth());
                 net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
                 f.player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(SololevelingModItems.LARGE_MANA_POTION.get(),4));
-                h.onEachTick(()->{if(!closed)guard(()->{f.player.doTick();f.acknowledgeNativeTeleports();});});
+                h.onEachTick(()->{if(!closed)guard(()->{
+                    f.player.doTick();f.acknowledgeNativeTeleports();
+                    if(weapon==null)observeNativePreparation();
+                });});
                 later(TIMEOUT-5,()->h.fail("God quest native journey exceeded its bounded fixture budget: "+diagnostics()));
-                waitFor("entity-ticking combat arena",()->f.player.serverLevel().isPositionEntityTicking(f.player.blockPosition()),100,()->{
+                waitFor("settled native combat arena",()->stablePreparationTicks>=2&&nativePreparationReady(),100,()->{
                     paidCast(OsteoforgeSkillRules.ID);
                     weapon=OsteoforgeManifestation.current(f.player).orElseThrow();
-                    waitFor("paid native weapon handoff",()->weapon.manifested()&&OsteoforgeNativeSwitchWindow.ready(f.player),80,()->{
+                    waitFor("paid native weapon handoff",this::initialWeaponReady,80,()->{
                         String started=SansGodQualification.start(f.player);
                         h.assertTrue(quest().started()&&quest().evidence().isEmpty(),"Real God quest starts with no historical certificate credit: "+started);
                         assertUnclaimed("A just-started quest");
@@ -339,7 +346,40 @@ public final class SansGodQuestGameTests {
                 +", weapon="+weaponStatus()+", evidence="+quest().evidence();}
         String weaponStatus(){return weapon==null?"none":"form="+weapon.form()+", generation="+weapon.generation()
                 +", manifested="+weapon.manifested()+", funded="+weapon.fundedActive()+", lease="+weapon.leaseValid()
-                +", removed="+weapon.isRemoved()+", sourcePos="+weapon.position()+", visual="+weapon.visualFrame();}
+                +", removed="+weapon.isRemoved()+", age="+weapon.controllerAge()+", sourcePos="+weapon.position()+", visual="+weapon.visualFrame();}
+        boolean nativePreparationReady(){
+            var p=f.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            return patch!=null&&p.serverLevel().isPositionEntityTicking(p.blockPosition())
+                    &&PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox())
+                    &&new Vec3(patch.getXOld(),patch.getYOld(),patch.getZOld()).distanceToSqr(p.position())<.000001
+                    &&NativeActionCastGate.reason(p)==null&&OsteoforgeNativeSwitchWindow.ready(p);
+        }
+        void observeNativePreparation(){
+            // Relocation and mode/equipment setup must settle through original
+            // player updates on two distinct server ticks before the first paid
+            // source. This shares the existing preparation budget; no native
+            // history, action state, controller or resource is advanced here.
+            long now=clock();if(preparationTick==now)return;
+            boolean stable=preparationTick==now-1&&preparationPosition!=null
+                    &&preparationPosition.distanceToSqr(f.player.position())<.000001;
+            stablePreparationTicks=nativePreparationReady()?(stable?Math.min(2,stablePreparationTicks+1):1):0;
+            preparationTick=now;preparationPosition=f.player.position();
+        }
+        boolean initialWeaponReady(){
+            // Retain only the latest live observation. Retirement clears the
+            // production visual/funding state, so a later timeout loses useful
+            // evidence; it must not trigger a replacement cast or extra ticks.
+            h.assertTrue(!weapon.isRemoved(),"Initial paid native source retired: "+weaponStatus()
+                    +"; last live observation: "+lastInitialWeaponSnapshot);
+            var p=f.player;var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            boolean switchReady=OsteoforgeNativeSwitchWindow.ready(p);
+            lastInitialWeaponSnapshot="tick="+clock()+", playerTick="+p.tickCount+", player="+p.position()
+                    +", previousNative="+(patch==null?"none":new Vec3(patch.getXOld(),patch.getYOld(),patch.getZOld()))
+                    +", action="+NativeActionCastGate.reason(p)+", switchReady="+switchReady
+                    +", bodyReady="+PowerCombat.isLoadedAndUnobstructed(p.serverLevel(),p,p.getBoundingBox())
+                    +", slot="+p.getInventory().selected+", held="+p.getMainHandItem()+", source="+weaponStatus();
+            return weapon.manifested()&&switchReady;
+        }
         void ready(Runnable action){waitFor("native action recovery",()->NativeActionCastGate.reason(f.player)==null
                 &&OsteoforgeNativeSwitchWindow.ready(f.player),100,action);}
         void waitFor(String label,BooleanSupplier condition,int remaining,Runnable next){

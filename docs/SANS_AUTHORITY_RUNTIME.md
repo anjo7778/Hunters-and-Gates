@@ -140,12 +140,16 @@ trips establish save/load behavior within the process, not an actual server
 restart.
 
 The [historical validation results](verification/sans-authority-god/README.md),
-[continued local verification](verification/sans-authority-god/continued-validation.md)
-and [first hosted round](verification/sans-authority-god/continued-hosted-first-round.md)
+[continued local verification](verification/sans-authority-god/continued-validation.md),
+[first hosted round](verification/sans-authority-god/continued-hosted-first-round.md)
+and [second hosted round](verification/sans-authority-god/continued-hosted-second-round.md)
 retain their original source identities, counts and acceptance boundaries.
 The first hosted round completed the full native suites, but failed packaging
 and rendered acceptance; the subsequent fixes address the exact notice allowlist,
 the airborne Levitation fixture and repeated Armageddon qualification work.
+The second round established complete paid Authority rendering and successful
+packaging on its recorded sources. Separate native-fixture and observer-arrival
+failures led to further preparation corrections, whose evidence remains separate.
 The current required CI results and source are tracked in
 [draft PR #196](https://github.com/anjo7778/Hunters-and-Gates/pull/196).
 Full human progression balance and the separate cinematic presentation still

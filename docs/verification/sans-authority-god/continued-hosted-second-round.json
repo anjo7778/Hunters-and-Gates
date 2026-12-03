@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "record_type": "historical_second_completed_hosted_round",
+  "date": "2026-12-03",
+  "overall": "failed powers workflows; PR full rendered-client and city acceptance passed",
+  "sources": {
+    "push_head": "65f8c30316fd89875a9701346fd4d86eee4a0407",
+    "push_tree": "e8c9291e9f888e93048333de567ca961c6cfdad0",
+    "pr_merge": "19ce2ef3284fc6cbce8f37fcbebee6d219b1d381",
+    "pr_merge_tree": "8c6af9836b109861a25aa4f7262dde36eb616329",
+    "pr_base": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "push_and_pr_trees_identical": false
+  },
+  "runs": {
+    "push": 47213574050,
+    "pr": 47213584345,
+    "compatibility_pr": 47213584132
+  },
+  "counts_are_per_corresponding_suite_not_summed": true,
+  "native_and_units": {
+    "push": {
+      "units": 585,
+      "full_pack_native": 734,
+      "without_optional_society_native": 490,
+      "failures_errors_skips": 0,
+      "archive_sha256": "eccd97747ee8e3a76cb1df3bb5704dd49aff926da9c3aabee387e30bfb673b62"
+    },
+    "pr": {
+      "units_passed": 585,
+      "full_pack_native_passed": 734,
+      "without_optional_society_native_executed": 490,
+      "without_optional_society_native_failures": 1,
+      "errors_skips": 0,
+      "failed_case": "nativetournamentreturnmovesonlyaftersectiontraversal",
+      "failure": "Safe departure restores only the owned return, grants no health and preserves other section occupants",
+      "archive_sha256": "ef5e98f5a65470e5b4a4ad038903c73f42ab66caf2b2edeb7d50eee176052627"
+    },
+    "god_quest_and_coordination_pass_once_in_all_four_main_native_suites": true
+  },
+  "packaged_push_addon": {
+    "status": "passed_independent_inspection",
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "size": 16940567,
+    "sha256": "37ca5cb5bc9b8b0ec760ccb3af7837dbe26b301168d1ef3a44b5b8dc57b78b66",
+    "checksum_and_source_binding_verified": true,
+    "strict_production_inspector": "passed",
+    "bundled_provider_receipt_matches": true,
+    "verified_assets": 79,
+    "pr_package_success_claimed": false
+  },
+  "full_rendered_client": {
+    "push": {
+      "artifact_id": 15777558099,
+      "status": "failed",
+      "step": "the real observer reaches the separate Authority arena",
+      "error": "java.lang.IllegalStateException: Timed out: the real observer reaches the separate Authority arena; screen=none",
+      "positive_paid_receipts": 0,
+      "positive_authority_accepted": false,
+      "full_client_accepted": false
+    },
+    "pr": {
+      "artifact_id": 15780111990,
+      "artifact_sha256": "8d5974589215636ba4375e3bc92875b358bf573593ec37be71d88dc759dbb44c",
+      "strict_whole_client": "passed",
+      "strict_authority": "passed",
+      "checks": 5521,
+      "screenshots": 636,
+      "abilities": 322,
+      "authority_phase_pngs": 6,
+      "paid_receipts": {
+        "sans_absolute_dominion": {"opening_paid": 4125.0, "upkeep_paid": 0.0, "cleanup_verified": true},
+        "sans_final_judgment": {"opening_paid": 4125.0, "upkeep_paid": 0.0, "cleanup_verified": true},
+        "sans_infinite_corridor": {"opening_paid": 1375.0, "upkeep_paid": 138.0, "cleanup_verified": true},
+        "sans_gaster_armageddon": {"opening_paid": 4125.0, "upkeep_paid": 3300.0, "cleanup_verified": true}
+      },
+      "all_receipts_native_survival_paid_once_and_cooldown_retained": true,
+      "claim_capacity_and_owner_profile_lifecycle_verified": true,
+      "observer_native_state_and_profile_preserved": true,
+      "final_judgment": {
+        "damage_budget_scope": "captured_victim",
+        "eligible_unselected_hostile_shared_intersections": 48,
+        "captured_target_unchanged": true,
+        "bystander_damage": 0.0
+      },
+      "armageddon": {
+        "source_age_at_completion": 261,
+        "elapsed_wall_ms": 13202,
+        "damage_budget_scope": "per_victim",
+        "upkeep_bills": 12,
+        "observed_native_ray_segments": 1440,
+        "off_ray_hostile_intersections": 0,
+        "off_ray_hostile_damage": 0.0
+      }
+    }
+  },
+  "city_staff_compatibility": {
+    "jobs_succeeded": 10,
+    "jobs_failed": 1,
+    "city_orders_seeds_3_and_23": "passed_on_push_and_pr",
+    "original_staff": "passed_on_push_and_pr",
+    "disabled_city_controls": "passed_diagnostic_only",
+    "compatibility_pr": "passed_required_CI_stages; checkout commit not independently verified",
+    "push_city": {
+      "job_id": 144637042465,
+      "artifact_id": 15779821900,
+      "artifact_sha256": "522f7d5566eb6c39229303fe238aae1144272e4fecf66e4fecf7adaa7a31bd17",
+      "native_executed": 768,
+      "native_failures": 1,
+      "errors_skips": 0,
+      "failed_case": "godquestrequiresthreerealpaidencountersandpersiststheirnativeevidence",
+      "failure": "Initial paid native weapon handoff: source removed, generation 0, no manifested form; exact retirement branch unknown",
+      "rendered_execution": "skipped",
+      "acceptance": false
+    },
+    "pr_city": {
+      "job_id": 144637078299,
+      "artifact_id": 15780340549,
+      "artifact_sha256": "30635140818a6e9f3f0fe9e74e8bce27c1c18d398815f14e4ae5a8c8fd6d30be",
+      "native_passed": 768,
+      "failures_errors_skips": 0,
+      "god_quest_and_coordination_each_once": true,
+      "pngs": 5,
+      "checks": 58,
+      "world_frames": 747,
+      "actual_save_rejoin": true,
+      "artifact_digest_source_and_existing_verifier_independently_checked": true
+    },
+    "unchanged_staff_order_and_compatibility_evidence_basis": "Completed jobs and required CI validators; earlier full artifact inspections remain historical"
+  },
+  "limits": [
+    "This record covers only the two distinct stated source trees. Subsequent fixture corrections require fresh source-bound evidence.",
+    "The rendered owner's prior mastery/room witnesses and 19 God observations are synthetic; native God quest and Coordination acceptance also disclose their prior prerequisites.",
+    "No complete natural human progression, human visual/cinematic acceptance or Sans quest server restart is established.",
+    "City-disabled controls are diagnostic. City checks exclude driveability, full connectivity and every generation order. Staff excludes Sans provider admission; compatibility excludes client gameplay."
+  ]
+}

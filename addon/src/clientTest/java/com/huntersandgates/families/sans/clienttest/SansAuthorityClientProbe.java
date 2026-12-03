@@ -63,7 +63,8 @@ public final class SansAuthorityClientProbe {
     private static volatile Fixture active;
     private SansAuthorityClientProbe() {}
     public static Map<String,Object> evidence(){var f=active;if(f==null)return Map.of();
-        var data=new LinkedHashMap<>(f.published);data.put("native_progress_diagnostic",f.progress);return Map.copyOf(data);}
+        var data=new LinkedHashMap<>(f.published);data.put("native_progress_diagnostic",f.progress);
+        data.put("observer_arrival_diagnostic",f.arrivalDiagnostic);return Map.copyOf(data);}
     public static void plan(Function<String,Host> hosts){
         var f=new Fixture();var first=hosts.apply(DOMINION);
         first.action("prepare separate earned Authority render observation",()->{
@@ -75,6 +76,11 @@ public final class SansAuthorityClientProbe {
         });
         first.serverAction("create a separate survival owner and commit actual Authority transactions",f::prepare);
         first.serverAwait("the actual Authority render arena becomes entity ticking",viewer->f.ready());
+        first.await("the real client receives supported Authority terrain and native actors",()->f.observerAt(f.arrival,"supported_ground"));
+        first.serverAction("place the observer on the received physical camera support",viewer->{
+            Fixture.require(!viewer.isNoGravity(),"The supported observer retains normal native gravity");
+            Fixture.move(viewer,f.viewpoint,f.origin.add(0,3,6));
+        });
         first.await("the real observer reaches the separate Authority arena",()->f.viewerReady());
         stage(hosts.apply(DOMINION),f,DOMINION,List.of("active"));
         stage(hosts.apply(FINAL),f,FINAL,List.of("bones","firing"));
@@ -116,18 +122,20 @@ public final class SansAuthorityClientProbe {
         private record Observation(long due,String goal,UUID encounter,UUID target) {}
         ServerPlayer owner,observer;EmbeddedChannel transport;Husk target,bystander;
         GameProfile viewerProfile;
-        Vec3 origin,returned,viewpoint;float yaw,pitch;boolean gravity;CameraType camera;
+        Vec3 origin,returned,viewpoint,arrival;float yaw,pitch;boolean gravity;CameraType camera;
         JudgmentNativeAccess.View viewerNative;CompoundTag viewerProgression;
         Set<UUID> previousWardens=Set.of();Set<String> previousObserverClaims=Set.of();
         int claimLimit,claimLimitAfter=-1,claimLimitCleanup=-1,claimsBefore,claimsAfter=-1,claimsCleanup=-1;
         boolean claimCreated,claimReleased,otherClaimsPreserved,observerClaimsPreserved,observerStatePreserved;
         final Map<BlockPos,BlockState> terrain=new LinkedHashMap<>();final Set<Long> forced=new LinkedHashSet<>();
+        final List<BlockPos> observerPad=new ArrayList<>();
         final Map<String,LeasedFamilyController> sources=new LinkedHashMap<>();
         final Map<String,Map<String,Object>> receipts=new LinkedHashMap<>();
         final Set<String> captured=Collections.synchronizedSet(new HashSet<>());
         final Map<String,Long> capturedFrames=new HashMap<>();
         final Queue<Observation> observations=new ArrayDeque<>();
         volatile Map<String,Object> published=Map.of();volatile Map<String,Object> currentReceipt=Map.of(),progress=Map.of();
+        volatile Map<String,Object> arrivalDiagnostic=Map.of();long lastArrivalSample;String lastArrivalPhase="";
         volatile int currentId=-1;volatile UUID currentUuid;volatile String currentAbility="";
         volatile boolean godReady,closed,clientRemoved;volatile AssertionError failure;
         volatile boolean clientOwnerProfileSeen,ownerPlayerInfoRemoved,observerPlayerInfoPreserved;
@@ -165,7 +173,19 @@ public final class SansAuthorityClientProbe {
             require(SansQualification.trueAuthority(owner)&&!SansQualification.godQualified(owner),"Actual fragment and Authority claim do not pre-grant God");
             target=enemy(origin.add(0,0,10));bystander=enemy(origin.add(12,0,10));
             targetSpeed=target.getAttributeValue(Attributes.MOVEMENT_SPEED);
-            viewer.setNoGravity(true);viewpoint=origin.add(-16,5,-16);move(viewer,viewpoint,origin.add(0,3,6));
+            viewpoint=origin.add(-16,5,-16);arrival=new Vec3(viewpoint.x,origin.y,viewpoint.z);
+            double supportTop=Math.rint(viewpoint.y);
+            require(Math.abs(supportTop-viewpoint.y)<.0000001,"Physical support must align with the unchanged camera height");
+            var support=BlockPos.containing(viewpoint.x,supportTop-1,viewpoint.z);
+            for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){
+                var pos=support.offset(x,0,z);var old=level.getBlockState(pos);observerPad.add(pos);terrain.putIfAbsent(pos,old);
+                if(!old.is(Blocks.STONE))level.setBlock(pos,Blocks.STONE.defaultBlockState(),2);
+            }
+            require(observerPad.stream().allMatch(terrain::containsKey),"Every changed observer support block retains its original terrain");
+            require(level.getBlockState(BlockPos.containing(arrival).below()).is(Blocks.STONE),"Initial observer arrival has real ground support");
+            // Receive distant chunks while standing on the arena floor. The
+            // final native teleport occurs only after this pad reaches the client.
+            viewer.setNoGravity(false);move(viewer,arrival,origin.add(0,3,6));
             publish();
         }
         Husk enemy(Vec3 at){
@@ -176,10 +196,32 @@ public final class SansAuthorityClientProbe {
         }
         boolean ready(){if(failure!=null)throw failure;return owner!=null&&owner.isAlive()&&!owner.isRemoved()&&target!=null&&target.isAlive()
                 &&owner.serverLevel().isPositionEntityTicking(owner.blockPosition())&&owner.serverLevel().isPositionEntityTicking(target.blockPosition());}
-        boolean viewerReady(){var mc=Minecraft.getInstance();if(mc.player==null||mc.level==null||mc.getConnection()==null
-                ||mc.player.position().distanceToSqr(viewpoint)>=.04||mc.level.getEntity(owner.getId())==null||mc.level.getEntity(target.getId())==null)return false;
-            var info=mc.getConnection().getPlayerInfo(owner.getUUID());if(info==null||!info.getProfile().getId().equals(owner.getUUID()))return false;
-            require(mc.level.getEntity(owner.getId()).getUUID().equals(owner.getUUID()),"Tracked client player is the exact separate native caster");
+        boolean observerAt(Vec3 expected,String phase){
+            var mc=Minecraft.getInstance();var caster=mc.level==null?null:mc.level.getEntity(owner.getId());
+            var victim=mc.level==null?null:mc.level.getEntity(target.getId());
+            var info=mc.getConnection()==null?null:mc.getConnection().getPlayerInfo(owner.getUUID());
+            boolean profile=info!=null&&info.getProfile().getId().equals(owner.getUUID());
+            boolean support=mc.level!=null&&observerPad.size()==9&&observerPad.stream()
+                    .allMatch(pos->mc.level.hasChunkAt(pos)&&mc.level.getBlockState(pos).is(Blocks.STONE));
+            boolean ready=mc.player!=null&&mc.level!=null&&mc.getConnection()!=null&&caster!=null&&victim!=null&&profile&&support
+                    &&mc.player.position().distanceToSqr(expected)<.04&&!mc.player.isNoGravity()&&mc.player.onGround();
+            long now=System.nanoTime();
+            if(ready||!phase.equals(lastArrivalPhase)||now-lastArrivalSample>=1_000_000_000L){
+                lastArrivalSample=now;lastArrivalPhase=phase;var data=new LinkedHashMap<String,Object>();
+                data.put("phase",phase);data.put("expected_position",point(expected));
+                data.put("client_position",mc.player==null?List.of():point(mc.player.position()));
+                data.put("distance_squared",mc.player==null?-1:mc.player.position().distanceToSqr(expected));
+                data.put("client_no_gravity",mc.player!=null&&mc.player.isNoGravity());data.put("client_on_ground",mc.player!=null&&mc.player.onGround());
+                data.put("owner_entity_seen",caster!=null);data.put("target_entity_seen",victim!=null);data.put("owner_profile_seen",profile);
+                data.put("support_blocks_received",support);data.put("client_game_time",mc.level==null?-1:mc.level.getGameTime());
+                arrivalDiagnostic=Map.copyOf(data);
+            }
+            if(!ready)return false;
+            require(caster.getUUID().equals(owner.getUUID())&&victim.getUUID().equals(target.getUUID())
+                    &&mc.player.getUUID().equals(observer.getUUID()),"Tracked client actors retain the exact native caster, target and observer identities");
+            return true;
+        }
+        boolean viewerReady(){if(!observerAt(viewpoint,"final_supported_viewpoint"))return false;
             clientOwnerProfileSeen=true;publish();return true;}
         void prepareCast(String id){
             require(ready(),"The same real paid owner and target remain alive");PowerCombat.clear(owner);SansCorridorController.clearSelection(owner);
@@ -375,7 +417,9 @@ public final class SansAuthorityClientProbe {
             recordNativeClaimCleanup();
             owner.discard();target.discard();bystander.discard();
             viewer.connection.send(new ClientboundPlayerInfoRemovePacket(List.of(owner.getUUID())));
-            terrain.forEach((pos,state)->viewer.serverLevel().setBlock(pos,state,2));terrain.clear();
+            terrain.forEach((pos,state)->viewer.serverLevel().setBlock(pos,state,2));
+            require(observerPad.stream().allMatch(pos->terrain.containsKey(pos)&&viewer.serverLevel().getBlockState(pos).equals(terrain.get(pos))),
+                    "Every physical observer support block restores its exact original terrain");terrain.clear();
             for(long key:forced)viewer.serverLevel().setChunkForced(ChunkPos.getX(key),ChunkPos.getZ(key),false);forced.clear();
             transport.finishAndReleaseAll();viewer.setNoGravity(gravity);viewer.connection.teleport(returned.x,returned.y,returned.z,yaw,pitch);
             require(viewerNative.equals(JudgmentNativeAccess.view(viewer).orElseThrow())&&viewerProgression.equals(viewer.getData(PowerProfiles.PROGRESSION)),

@@ -56,8 +56,8 @@ final class WorkshopReservations {
         // overlapping physical station/pylon cells across different deeds.
         return !a.hunter().equals(b.hunter())&&!a.presence().equals(b.presence())
             &&!a.facility().equals(b.facility())
-            &&!a.station().equals(b.station())&&!a.pylon().equals(b.pylon())
-            &&!a.station().equals(b.pylon())&&!a.pylon().equals(b.station());
+            &&Collections.disjoint(Set.of(a.station(),a.pylon(),a.pylon().above()),
+                Set.of(b.station(),b.pylon(),b.pylon().above()));
     }
     private static boolean unencumbered(Lot lot,Job job,Debit debit,boolean locked){
         return lot!=null&&lot.owner.equals(Owner.hunter(job.hunter()))&&lot.stockCountry==job.country()

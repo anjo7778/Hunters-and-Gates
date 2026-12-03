@@ -149,3 +149,107 @@ Checkpoint completed chambers, native death consequences, restart unfinished enc
 - Record exact source and actual gameplay evidence, compile/native/client tests, performance, save/rejoin/death and dependency checks. Merge, publish and activate in Minecraft Test Studio via release procedure only when accepted. No other family rollout before Sans release acceptance.
 
 This is a design handoff. Proposed values and unresolved native integration points need real evidence; no new gameplay or Test Studio activation is claimed.
+
+
+## 9. Approved design direction — intelligent Sans combat expansion (2026-12-02)
+
+This addendum records the user's requested expansion of the Sans design. The earlier release requirements, native progression and existing learned IDs remain intact. Numeric values below are design/balance targets, not present runtime behavior. Implement on reviewed successor branches; do not destabilize already-running release or native acceptance work. Existing player-only Sans admission remains the initial release policy. Future configurable NPC growth, stronger NPCs, ranks beyond God and possible NPC family access are explicitly supported by the design, not activated here.
+
+### 9.1 Three additional Gaster Blaster types
+
+Keep the existing Standard skull, model and abilities. Introduce a reusable variant profile (model, jaw animation, muzzle/beam alignment, charge, width, tracking limits, damage, cost, penetration, sound and presentation), not four copies of each registered skill. Use only original or permitted assets; references are inspiration, not licensed game assets. All beams retain real collision, visible charges, native damage/target checks and exposure budgets.
+
+| Variant | Role | Behavior | Progression target |
+|---|---|---|---|
+| Standard | General purpose | Balanced damage, cost, timing and tracking; existing identity | Existing unlock |
+| Phantom | Fast pursuit | Small agile skull, quick charge, low individual damage, blind-spot/pursuit attacks and melee follow-up | Advanced candidate |
+| Titan | Heavy artillery | Large reinforced skull, wider long-range beam, partial armor penetration, slower charge and high cost | Master candidate |
+| Judgment | Soul pressure | Distinct ivory/black skull, cyan/gold energy, soul-based magical damage, Karmic Retribution integration, partial magical penetration | Earned true Authority |
+
+Exact variant gates, damage and penetration are balance decisions; never let an earlier unlock or mixed formation bypass a later variant's entitlement. Choose variant independently of skill slots, with optional per-skill formation presets, automatic selection restricted to owned variants, and manual override. Support mixed formations (e.g. a fully qualified 24-node wall: 16 Standard, 4 Phantom, 3 Titan, 1 Judgment). Preserve old learned IDs, cooldown ownership, payment, exposure and formation behavior when using the legacy Standard profile. Firing profiles: continuous, sweeping, rapid pulse, charged, delayed, converging, pursuit and manual aim where supported; these are behavior profiles rather than mandatory new hotbar skills.
+
+### 9.2 Gaster Combat Intelligence — automatic execution
+
+Default interaction: the player aims/selects a valid target and casts the chosen ability; blasters execute the formation and individual positioning, aim and firing coordination automatically while the player can move, evade, fight with native Osteoforge, or use other permitted skills. Keep native commitment and brief casting gestures; do not immobilize the caster for an entire formation. Manual aim/positioning and variant choice remain optional.
+
+- Position modes: personal (beside/above owner), blind spot (relative to real target orientation/awareness), surround, aerial, ambush, predictive interception, manual aim, adaptive. Choose valid loaded locations with clear muzzle rays, sufficient collision clearance, dimension/encounter permission and no friendly fire. Re-evaluate after cover, movement, or target changes. Avoid appearance inside solid blocks, arbitrary through-wall beams, instant unseen damage and overlapping placements. Blind-spot attack is not permission to see hidden or unobserved targets; telegraphs and fair reaction windows still apply.
+- Shared server-side encounter director: stable target identity and eligibility, last observed position/velocity, current resistance and permitted soul-control state, expected path, beam charge/remaining time, candidate intercept point, shot/formation budget and Condemn priority. Individual skulls may select different targets/angles and fire at different times; no double hit/debit from duplicate events. Reserve finite attack lanes, prevent pointless overkill and avoid infinite resummon or retarget loops.
+- Automatically choose Tracking (follow real target position with angular/speed limits), Predictive (aim at reachable future position using observed velocity or committed soul impulse) and Execution (hold a telegraphed lane for an expected intersection). Recalculate while charging; firing lock, sweep speed and tracking behavior follow the actual profile. If a target escapes, resists or terrain blocks an expected trajectory, replan, miss, or safely expire; never teleport an opponent into a beam or guarantee a hit merely because the player cast.
+- Adaptive decisions: moving targets favor predictive/Phantom shots; protected targets favor eligible penetration profiles; evasive targets get staggered angles; target cover triggers safe reposition or loss of shot; group threats split the paid allocation. Defenses/counters require their own learned, enabled and paid ability, actual threat/interception and valid reserve. A normal cast never grants autonomous offense or unlimited extra skulls.
+- Use a common targeting/event interface for bones, blasters, soul abilities, Colossus and later families. Sans first; no premature cross-family rollout or new external AI dependency. Native server combat remains authoritative; client only presents effects and sends validated commands.
+
+### 9.3 Soul Marionette and Final Judgment
+
+Soul Marionette is an earned soul-branch technique built on existing Soul Grip, Blue Soul, Soul Slam, Gravity Reversal and Soul Crush; preserve those learned casts. Hold or toggle a finite target-bound grip, then issue directional impulses (forward/back/left/right/up/down relative to the caster's selected view) with configurable modifier-layer controls. Proposed W/S/A/D/Space/Shift mapping is only active while explicitly controlling a soul, must not silently consume ordinary movement, dodge, Epic Fight or other existing hotbar inputs. Permit alternate binds, immediate release and normal player movement outside that layer. No hardcoded unreviewed key conflicts.
+
+Publish actual committed impulses and collision-bounded projected trajectory to Gaster Combat Intelligence. Tracking handles a held soul; Predictive estimates interception after a throw; Execution holds a prepared lane for the throw. The player can cast paid bone/blaster abilities while holding an eligible soul, with native commitment, upkeep, strength-versus-resistance, diminishing returns, break-free and encounter rules. Forced motion is not voluntary movement for blue/orange bones. Large or stronger enemies may resist displacement entirely; no clipping through blocks or forced chunk loading. Clean up on release, expiry, death, unload, dimension change, disconnect or invalid target. This is real interactive movement and hit detection, not particles around a frozen mob.
+
+Final Judgment (existing true-Authority target in section 3) becomes the cinematic single-target finisher: soul seizure, sequential six-direction gravity onslaught with bone attacks, coordinated blaster execution, then aerial/converging finishing beam. Initial tuning target 12–15 seconds, 30% native maximum mana, 120-second base cooldown; actual native receipts and eligible damage scaling required. Use resistance-aware alternatives, charge telegraphs, escape/recovery windows and collision-safe impulses. Interrupt/cancel with valid cleanup; no immunity to a stronger opponent, free attacks, repeated permanent stun or unconditional kill.
+
+Earlier brainstorming candidates such as Gravity Ricochet, Karmic Reckoning, Gaster Relay, Bone Labyrinth, Soul Fracture, Soul Singularity, Shortcut Execution, Judgment Pursuit, Bad Time, Gaster Apocalypse, Last Corridor and Soul Cataclysm may be realized as mastery combos/presets or deferred backlog, not additional mandatory standalone registrations. Prefer composing existing systems (especially the chosen six below) over overlapping skills.
+
+### 9.4 Six selected advanced techniques
+
+The user narrowed the proposed divine additions to these six; prioritize their meaningful interactions over adding unrelated time/reality powers.
+
+| Technique | Proposed gate | Behavior and counterplay |
+|---|---|---|
+| Soul Shatter | Earned Master soul mastery | Valid soul attacks gradually apply a bounded, expiring resistance debuff. Strong opponents may become more susceptible, never guaranteed vulnerable; recovery, cleansing and opposing strength matter. No permanent stat loss or infinite stacking. |
+| Causality Lock | Transcendent | Mark a hostile's valid location; a later paid/qualified recall returns them if permitted, creating combo timing. Spatial anchor, not world-time rewind. Validate resistance, dimension, safe collision, age and distance; failed anchor cannot bypass protections. |
+| Infinite Corridor | True Authority | Temporary linked spatial apertures route eligible projectiles, paid own beams and permitted movement. Portal-aware blaster aiming uses validated entrance/exit paths, finite hop budget, obstruction/collision checks, native damage ownership and encounter boundaries. No arbitrary wall penetration, permanent loops, duplication or unauthorized travel. |
+| Gaster Constellation | Transcendent | Long-lived autonomous aerial formation; paid acquisition and finite upkeep/volleys, independently tracks and bombards hostile targets in an active radius. Cover, range, resource exhaustion and opposing defenses remain valid. |
+| Gaster Armageddon | Future God-class qualification | Large adaptive mixed legion, coordinated across heights and target groups; integrates souls, bones, spatial routing and Colossus. Native cost, bounded active node budget, reserve, telegraphs, target prioritization, staged deployment and graceful degradation. Not an unconditional map-wide attack. |
+| Condemn | True Authority | Visible target-bound Judgment Mark, prioritizing a valid enemy in active/authorized blasters, bones and Colossus. Configurable priority/retarget; mark expiry, death, loss of permission or detection clears it. Not free summons, an omniscient locator or an unconditional damage multiplier. |
+
+Example composition: Condemn -> Constellation -> Soul Shatter -> Soul Marionette + Causality Lock -> Armageddon -> Final Judgment. Infinite Corridor can relay eligible paid beams in the same system. Each part must be independently usable and counterable; no forced sequence or requirement to hold all six on the hotbar.
+
+### 9.5 Autonomy controls and future divine progression
+
+Expose a saved Sans combat settings interface; automatic positioning/aim and soul coordination are defaults for active offensive casts. Independent offense, defensive blasters, automatic bones, dodging, emergency teleport, regeneration and Colossus cooperation each have user-selectable permission and their own existing/proposed learned ability, finite cost, cooldown and real trigger. Modes Defensive / Balanced / Aggressive / Dominion express priority and willingness to initiate; they never unlock abilities, change faction permissions or bypass native costs. Include configurable minimum mana reserve (initial proposal 20%, UI range 0–90%), target/mark rules and dismiss/pause/manual override. Aggressive modes require actual valid hostile targets; no attacks on civilians, neutral entities or allies. Preserve movement and manual weapon control; player decisions remain meaningful.
+
+Reuse/extend existing Reflex Dodge, Emergency Shortcut, Autonomous Bone Barrage, Autonomous Blaster Legion, Absolute Soul Control, recovery, Colossus and Authority rather than duplicate passives. Divine Reflex, Gaster Sovereignty, Skeletal Sovereignty, Spatial Instinct, Soul Awareness, Judgment Perception, Soul Preservation, Divine Counter, Colossus Sovereignty and Absolute Resistance are concept names for possible qualified upgrades/behaviors, not independently approved new nodes. Keep the initial Absolute Judgment job evolution and earned Authority intact. A possible future God of Judgment ascension (and any higher ranks) requires a separate native-compatible qualification design, not automatic level or rank renaming. Do not include proposed temporal suspension/rewind, broad reality alteration, other Divine Edicts, Untouchable or Throne of Judgment as mandatory work: the user preferred a narrower six-technique expansion.
+
+Do not assume God is the final world rank or that Sans is guaranteed invincible against a lower rank. Use native stats, actual soul strength/resistance, opposing Authority, perception versus speed, penetration versus defense, resource economy and intelligence. Allow future NPCs to grow beyond today's limits via configurable world progression; initial player-only Sans rule remains until explicit NPC access policy is changed. No permanent immunity based solely on display rank. No artificial universal level ceiling; mastery, rank and earned Authority gates stay independent. Stronger enemies can resist, dodge, adapt, disrupt and overwhelm even a God-class character.
+
+### 9.6 Attack distance progression and remote summoning
+
+Baseline values observed in the Sans ability catalog: Standard beam 24 blocks, most multi-blaster beams 32, most bone fields 16, Soul Grip/Crush 14, Blue Soul/Soul Slam/Gravity Reversal 16, Soul Impact radius 6 and Judgment Domain radius 8. Colossus extension range 48 is not proof of its actual beam range. Preserve the current baseline until approved runtime migration and native tests.
+
+Separate distance dimensions: (1) targeting/acquisition distance from owner, (2) summon placement distance from owner, (3) actual beam length from muzzle, (4) sustained formation/activity radius, (5) valid soul link/anchor distance, (6) local area radius. Do not accidentally apply a targeting range to damage radius or multiply these dimensions into uncontrolled global range.
+
+| Progression | Proposed general blaster targeting range (blocks) |
+|---|---:|
+| Awakening | 24 |
+| Beginner | 32 |
+| Intermediate | 48 |
+| Advanced | 64 |
+| Expert | 96 |
+| Master | 128 |
+| Transcendent | 192 |
+| True Authority | 256 |
+| God class | 512 |
+
+The early 24/32 progression references range eligibility, not a new Gaster Blaster unlock before its existing prerequisites. Later scaling is based on earned mastery, perception/Authority and native progression rather than level alone. These are milestone targets and not permanent caps; post-God growth is supported through reviewed higher ranks/curves and configurable world policy.
+
+| Technique | Proposed God-class distance (blocks) | Dimension |
+|---|---:|---|
+| Soul Marionette | 128 | Owner-to-target/control link |
+| Soul Shatter | 128 | Acquisition |
+| Causality Lock | 256 | Acquisition/valid recall link; bound actual displacement independently |
+| Condemn | 512 | Acquisition/mark link |
+| Phantom Blaster | 256 | Variant maximum targeting/beam design target, independently validated |
+| Standard Blaster | 512 | Variant maximum targeting/beam design target, independently validated |
+| Judgment Blaster | 768 | Variant maximum targeting/beam design target, independently validated |
+| Titan Blaster | 1,024 | Variant maximum targeting/beam design target, independently validated |
+| Gaster Constellation | 512 | Formation activity radius |
+| Gaster Armageddon | 512 | Formation activity radius |
+
+Variant-specific distances override the generic progression milestone only when learned and qualified; no unearned access. Exact summon radius, real beam maximum, local damage radius, costs and interpolation between milestones require separate reviewed configuration and evidence. Prefer target-relative placement instead of a 500-block beam when appropriate: e.g. acquire a valid target 500 blocks away and summon an eligible variant 10 blocks behind them in a loaded safe space. A Phantom with a 256-block acquisition limit cannot perform that 500-block example unless later progression explicitly expands that limit or a separately qualified shared targeting technique allows it.
+
+Server performance and fairness: acquire only valid observed or explicitly authorized marked targets in the same allowed dimension/encounter; no automatic attacks into unexplored/unloaded chunks or across protected boundaries. Never bulk force-load a 512-block radius. Respect actual loaded/ticking chunks, visibility rules, world border, collision and ray clipping; gracefully defer or reject remote casts outside active simulation with an explicit result and native payment semantics. Use spatial indexing, bounded candidate and per-tick ray/AI budgets, scheduled updates, deterministic cleanup and client tracking/LOD; do not represent long beams with per-block particles. Technical resource budgets remain finite even when character progression is uncapped; greater progression can scale qualified power and efficiency without unbounded active entities or scan work. Larger-range simulated combat, if later desired, needs a separately reviewed server-side encounter model; no damage or loot claims against unloaded targets here.
+
+### 9.7 Enemy reaction and validation
+
+Enemy AI must not simply wait to be hit. Use readable attack cues and actual movement/defense capabilities; mindless mobs may charge, armored ones may tank, agile/intelligent mobs can dodge, experienced Hunters can flank/interrupt, bosses can adapt. Reaction time, stamina, perception, resistance and cooldowns determine outcomes; no reading player inputs, perfect dodges or free invulnerability. Use actual beam charge lanes and bone markers for limited hazard avoidance. Higher intelligence may remember bounded recent patterns; predictability and cover still work both ways. A shared AI hazard interface is intended for future families, with Sans validated first. Verify the existing movement allowance versus deliberate beam evasion; do not claim the latter is already present.
+
+Additional acceptance for the expansion: (a) every owned variant and mixed formation uses correct models, jaw/muzzle geometry, telegraphs and real native damage; (b) automatic blind-spot/predictive placement and fallback in moving, dodging, occluded and multiple-target encounters; (c) interactive six-direction soul control, manual release, resistance, trajectory interception, loss of target and paid coordinated Final Judgment; (d) all six chosen techniques and their interactions, native qualification and counterplay; (e) settings persistence, permissions, reserve, native payment/cooldowns, no friendly attacks and finite cleanup; (f) distance boundaries at each milestone/variant, target vs muzzle distance, unloaded targets, chunk transitions, portals, range changes, reconnect/death and high-level saves; (g) measured dedicated-server and rendered-client performance across many simultaneous summons and mixed formations; (h) actual enemy evasion, stronger opponent resistance and future-rank compatibility without enabling new NPC Sans bearers. Maintain all pre-existing release evidence and regression requirements. Record exact tested commits; no runtime completion or release claim from this documentation-only change.

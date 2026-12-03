@@ -97,14 +97,20 @@ remain Phase 2.5 work. The historical family-kit report and original society
 baseline report retain their source identities; [Phase 3 verification](PHASE3_VERIFICATION.md)
 records the combined release gates.
 
-## 2. Combat, appearance and movement baseline — planned
+## 2. Combat, appearance and movement baseline — verified development baseline; final acceptance pending
 
-The full-pack development fixture now includes hash-pinned WoM 2.0.178 with
-Epic Fight 21.17.3.1; WoM is not in the active eight-mod pack. Finish testing the
-Epic Fight/WoM/SLR combination before promotion, then add parkour. Verify normal
-walking, running, turning, weapon transitions, spell use, narrow interiors and
-camera behavior. Integrate the standalone 8K skin and custom torso/chest geometry
-against the selected Epic Fight skeleton before adding unrelated graphics mods.
+The development candidate uses hash-pinned Epic Fight 21.17.3.1, WoM 2.0.178,
+ParCool 3.4.3.3 and Epic ParCool 21.0.0. Real Minecraft tests established local
+64–8192 PNG import, slim/classic selection, Studio v2 JSON body contours,
+connected clothing edges, native skeletal rendering in both views, armor
+fallback, save/rejoin, walking/jumping, initial native Agony/Moonless attacks,
+fast run/slide/crawl/stairs and recovery. Native defense and no-cost/cooldown
+cast arbitration passed isolated server tests. See the source-specific
+[Phase 2 checkpoint](PHASE2_COMBAT_MOVEMENT_APPEARANCE.md).
+Remaining acceptance: full integrated source verification, chained native
+attacks and innates, live defense and interruption, camera/obstacle coverage,
+control/visual review with the private profile, published dependency pins and
+Windows delivery. The active managed release remains 0.5.0-alpha.5.
 
 ## 2.5. Power catalogue, mastery and awakening policy — partially implemented
 

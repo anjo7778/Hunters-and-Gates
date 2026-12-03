@@ -747,15 +747,17 @@
     {
       "id": "huntersgates/immersion/lang/en_us.json",
       "source": "Hunters & Gates original immersion props",
-      "source_path": "Original immersion development work, 2026-12-02",
+      "source_path": "Original immersion development work, 2026-12-02; Original English key and category labels authored for the Phase 2 native appearance control.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "be4930e81940000e0ee3c425baa8f87c6fb432e6aad06410ec9b0110ac5b3ad7",
-      "modifications": [],
-      "purpose": "English names of original immersion items and the Gate-break warning subtitle."
+      "sha256": "7219bf00557b785498b7defac354fc929359c1baaf329da0c1c850e424fa0abf",
+      "modifications": [
+        "Combined project-original Phase 2 appearance and immersion localization; both license notices retained."
+      ],
+      "purpose": "English names of original immersion items and the Gate-break warning subtitle. Includes native appearance key and category labels."
     },
     {
       "id": "huntersgates/immersion/textures/item/hunter_license.png",

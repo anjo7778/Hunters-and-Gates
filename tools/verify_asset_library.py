@@ -68,12 +68,15 @@ def verify(root=ROOT, jar=None):
             raise ValueError("Asset integrity mismatch: " + path)
         if path.startswith(PREFIX):
             packaged[path.removeprefix(PREFIX)] = data
-        notice = NOTICES[item["source"]]
-        source_notice = root / "asset-library/licenses" / notice
-        packed_notice = root / PREFIX / "META-INF/licenses" / notice
-        if not source_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
-            raise ValueError("License notice must be retained verbatim in the addon")
-        packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+        notices = [NOTICES[item["source"]]]
+        if path == PREFIX + "assets/huntersgates/lang/en_us.json":
+            notices.append("Appearance-Original.txt")
+        for notice in notices:
+            source_notice = root / "asset-library/licenses" / notice
+            packed_notice = root / PREFIX / "META-INF/licenses" / notice
+            if not source_notice.is_file() or not packed_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
+                raise ValueError("License notice must be retained verbatim in the addon")
+            packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
     for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources"):
         for file in folder.rglob("*"):
             if file.is_file() and file.name != "sounds.json" and file.relative_to(root).as_posix().lower() not in tracked:

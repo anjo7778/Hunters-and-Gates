@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "kind": "verified-hosted-combined-client-checkpoint",
+  "branch_head": "e144dcb72121b14441acb6cdfe679b14264391a1",
+  "source_commit": "3dcabbfa1addc1b275627daa2f2e24d8dc5d1145",
+  "source_tree": "aa15f9185d0b29d0ac4783d3df693947b60f7fcd",
+  "head_tree_matches_tested_merge": true,
+  "run_id": 46939163785,
+  "job_id": 143668955394,
+  "artifact_id": 15640239088,
+  "status": "passed",
+  "strict_phase2_verifier_passed": true,
+  "checks": 2701,
+  "world_frames": 7610,
+  "report_sha256": "c05fb3a20575cc42a1b87b52dea1964cae74397720d1609c68b0c7d71bc1f2e3",
+  "human_visual_acceptance": false,
+  "physical_input_acceptance": false,
+  "private_profile_tested": false,
+  "screenshots": {
+    "phase2_shaped_front.png": {
+      "sha256": "b3152ead51b20496be9bdf6eb27bd33eaa7d0b6167d00034e8104857948f42b8",
+      "width": 960,
+      "height": 540
+    },
+    "phase2_flat_front.png": {
+      "sha256": "462de914ea42c46ba3020ffbe5915c4a389c49c19da2a5453a4f81e3fc969f6b",
+      "width": 960,
+      "height": 540
+    },
+    "phase2_hands_interrupt.png": {
+      "sha256": "e82b1cfcc783b7ce9b8d064733c8a8c9f2277a1b390d8043522a2f19af7b8c9d",
+      "width": 960,
+      "height": 540
+    },
+    "phase2_hands_recovery.png": {
+      "sha256": "fbdf69b69ebb4393fbd5dde1b08a05a4da0540798a38a9caaaef5234f218943c",
+      "width": 960,
+      "height": 540
+    },
+    "phase2_camera_wall.png": {
+      "sha256": "24603deb668d3dedc2fed5f058eaf820cbc41080dba27096735135a7ec333bb7",
+      "width": 960,
+      "height": 540
+    },
+    "phase2_parkour_vault.png": {
+      "sha256": "d2e459e489d94b0980092af656467455dffbb9bfa13159f526ae2fccd45c4494",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "hand_lifecycle": {
+    "client_mainhand": "MAIN_HAND",
+    "recovery": {
+      "file": "phase2_hands_recovery.png",
+      "sha256": "fbdf69b69ebb4393fbd5dde1b08a05a4da0540798a38a9caaaef5234f218943c",
+      "client_animation": "epicfight:biped/combat/sword_auto1",
+      "primary_hand": "MAIN_HAND",
+      "camera": "THIRD_PERSON_FRONT",
+      "native_draws_this_frame": 1,
+      "server_animation": "epicfight:biped/combat/sword_auto1"
+    },
+    "interrupt_mapped": [
+      "epicfight:biped/combat/sword_airslash",
+      "epicfight:biped/combat/sword_auto1",
+      "epicfight:biped/combat/sword_auto2",
+      "epicfight:biped/combat/sword_auto3",
+      "epicfight:biped/combat/sword_dash"
+    ],
+    "swap_binding": {
+      "temporary": "key.keyboard.f6",
+      "unused_before_rebind": true,
+      "original": "key.keyboard.f"
+    },
+    "offhand_mapped": [
+      "epicfight:biped/combat/sword_airslash",
+      "epicfight:biped/combat/sword_auto1",
+      "epicfight:biped/combat/sword_auto2",
+      "epicfight:biped/combat/sword_auto3",
+      "epicfight:biped/combat/sword_dash"
+    ],
+    "recovery_mapped": [
+      "epicfight:biped/combat/sword_airslash",
+      "epicfight:biped/combat/sword_auto1",
+      "epicfight:biped/combat/sword_auto2",
+      "epicfight:biped/combat/sword_auto3",
+      "epicfight:biped/combat/sword_dash"
+    ],
+    "server_offhand": "OFF_HAND",
+    "server_mainhand": "MAIN_HAND",
+    "swap_binding_restored": true,
+    "offhand": {
+      "file": "phase2_hands_offhand.png",
+      "sha256": "8579f8f120dfa7ce96af4a03a413acef8f4f035c3a0b26dcc3d554278da53a2a",
+      "client_animation": "epicfight:biped/combat/sword_auto1",
+      "primary_hand": "OFF_HAND",
+      "camera": "FIRST_PERSON",
+      "native_draws_this_frame": 1,
+      "server_animation": "epicfight:biped/combat/sword_auto1"
+    },
+    "client_offhand": "OFF_HAND",
+    "interrupt": {
+      "file": "phase2_hands_interrupt.png",
+      "sha256": "e82b1cfcc783b7ce9b8d064733c8a8c9f2277a1b390d8043522a2f19af7b8c9d",
+      "client_animation": "epicfight:biped/combat/hit_long",
+      "primary_hand": "MAIN_HAND",
+      "camera": "THIRD_PERSON_FRONT",
+      "native_draws_this_frame": 1,
+      "interrupted_attack": "epicfight:biped/combat/sword_auto2",
+      "server_animation": "epicfight:biped/combat/hit_long",
+      "health_before": 20.0,
+      "health_after": 16.0,
+      "client_health": 16.0,
+      "native_hurt": true
+    }
+  },
+  "camera": {
+    "camera_open": {
+      "native_draws_this_frame": 1,
+      "sha256": "dfc5fe5917e1892666179ae4c9f3ee829d17f5e59b94f0790cbc0119849f73e4",
+      "file": "phase2_camera_open.png",
+      "eye_distance": 4.000000000000002,
+      "camera_position": [
+        0.5,
+        82.61999988555908,
+        -3.5
+      ],
+      "camera": "THIRD_PERSON_BACK",
+      "player_eye": [
+        0.5,
+        82.62000000476837,
+        0.5
+      ],
+      "outside_wall": true
+    },
+    "camera_wall": {
+      "native_draws_this_frame": 1,
+      "sha256": "24603deb668d3dedc2fed5f058eaf820cbc41080dba27096735135a7ec333bb7",
+      "file": "phase2_camera_wall.png",
+      "eye_distance": 1.4200000000000046,
+      "camera_position": [
+        0.5,
+        82.61999989241515,
+        -0.9200000000000002
+      ],
+      "camera": "THIRD_PERSON_BACK",
+      "player_eye": [
+        0.5,
+        82.62000000476837,
+        0.5
+      ],
+      "outside_wall": true
+    },
+    "turn": {
+      "before": 0.0,
+      "after": 90.0
+    },
+    "camera_first": {
+      "native_draws_this_frame": 1,
+      "sha256": "02f3147e39b8f0eb9c11b09fd8be98571be071103a98be5552311de839d23b94",
+      "file": "phase2_camera_first.png",
+      "eye_distance": 0.13734830757226985,
+      "camera_position": [
+        0.20711690557071288,
+        82.61999988555908,
+        0.5
+      ],
+      "camera": "FIRST_PERSON",
+      "player_eye": [
+        0.06976859799849477,
+        82.62000000476837,
+        0.5
+      ],
+      "outside_wall": true
+    }
+  },
+  "live_defense": {
+    "guard": {
+      "server": {
+        "stage": "GUARD",
+        "animation": "epicfight:biped/skill/guard_sword_hit",
+        "hurtReturned": false,
+        "incoming": {
+          "canceled": true,
+          "parried": false,
+          "result": "BLOCKED",
+          "damage": 12.0
+        },
+        "healthBefore": 20.0,
+        "healthAfter": 20.0,
+        "staminaBefore": 15.0,
+        "staminaAfter": 14.7
+      },
+      "client_animation": "epicfight:biped/skill/guard_sword_hit",
+      "camera": "THIRD_PERSON_FRONT",
+      "client_health": 20.0,
+      "native_draws_this_frame": 1,
+      "file": "phase2_live_guard.png",
+      "sha256": "cdbb5087fbb0851d5b0ff46616e3d6ff532be38d016fe0b5675be4d17b03434b"
+    },
+    "bindings": {
+      "guard_original": "key.mouse.right",
+      "distinct_unused": true,
+      "guard_temporary": "key.keyboard.f6",
+      "dodge_temporary": "key.keyboard.f7",
+      "dodge_original": "key.keyboard.left.alt"
+    },
+    "dodge": {
+      "server": {
+        "stage": "DODGE",
+        "animation": "epicfight:biped/skill/roll_forward",
+        "hurtReturned": false,
+        "healthBefore": 16.833334,
+        "healthAfter": 16.833334,
+        "staminaBefore": 15.0,
+        "staminaAfter": 11.000004
+      },
+      "client_animation": "epicfight:biped/skill/roll_forward",
+      "camera": "THIRD_PERSON_FRONT",
+      "client_health": 16.833334,
+      "native_draws_this_frame": 1,
+      "file": "phase2_live_dodge.png",
+      "sha256": "73ca6987c2f689c500508d1b105fcdd0381347fdaf686502ede857f2405a516f"
+    },
+    "parry": {
+      "server": {
+        "stage": "PARRY",
+        "animation": "epicfight:biped/skill/guard_sword_hit_active1",
+        "hurtReturned": false,
+        "incoming": {
+          "canceled": true,
+          "parried": true,
+          "result": "BLOCKED",
+          "damage": 12.0
+        },
+        "healthBefore": 20.0,
+        "healthAfter": 20.0,
+        "staminaBefore": 15.0,
+        "staminaAfter": 14.95
+      },
+      "client_animation": "epicfight:biped/skill/guard_sword_hit_active1",
+      "camera": "FIRST_PERSON",
+      "client_health": 20.0,
+      "native_draws_this_frame": 1,
+      "file": "phase2_live_parry.png",
+      "sha256": "23ff72f4cda6aff305b036dd9a9804e7d3fc34b91a75f913e35e1d76bb990124"
+    },
+    "rear": {
+      "server": {
+        "stage": "REAR",
+        "animation": "",
+        "hurtReturned": true,
+        "incoming": {
+          "canceled": false,
+          "parried": false,
+          "result": "SUCCESS",
+          "damage": 4.0
+        },
+        "healthBefore": 20.0,
+        "healthAfter": 16.0,
+        "staminaBefore": 14.95,
+        "staminaAfter": 14.95
+      },
+      "client_animation": "epicfight:biped/living/idle",
+      "camera": "THIRD_PERSON_FRONT",
+      "client_health": 16.0,
+      "native_draws_this_frame": 1,
+      "file": "phase2_live_rear.png",
+      "sha256": "2ac14a78f5ca093f71360554da8582ab4404a4b53abb547e6b798ec1c2c13827"
+    },
+    "bindings_restored": true
+  },
+  "project_settings": {
+    "enabled": true,
+    "layers": true,
+    "connectedLayers": true,
+    "chestProjection": 0.85,
+    "chestWidth": 1.0,
+    "chestHeight": 7.85,
+    "waistContour": 0.06,
+    "hipWidth": 1.075,
+    "shoulderWidth": 1.025,
+    "limbTaper": 0.12,
+    "layerGap": 0.08,
+    "clothShell": 0.14
+  },
+  "scope": "Combined saved baseline. No acceptance of subsequent controls, render-budget or exact-private-profile changes, and no release/managed-pack activation."
+}

@@ -86,7 +86,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
                 elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "huntersgates.lostcities.mixins.json", "huntersgates.transport.mixins.json", "huntersgates.aircraft.mixins.json", "huntersgates.modern.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt",
-                                 "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt", "META-INF/licenses/Modern-Original.txt", "META-INF/licenses/Immersion-Original.txt"}:
+                                 "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt", "META-INF/licenses/Modern-Original.txt", "META-INF/licenses/Immersion-Original.txt", "META-INF/licenses/Appearance-Original.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:

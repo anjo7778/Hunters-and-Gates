@@ -37,48 +37,52 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Compile the bounded read-only original air observer
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true compileClientTestJava
-      - name: Reproduce the paired-aircraft defect with the original controller
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test --tests "*SingleTrackDispatchTest" compileClientTestJava
+      - name: Reproduce the actual repeated-service blockage with the prior startup fix
         working-directory: addon
         shell: bash
         run: |
           set -euo pipefail
           source=src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java
+          admission=src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java
           mkdir -p build/air-start-native-diagnostic/negative
           cp "$source" build/air-start-fixed-controller.java
-          trap 'cp build/air-start-fixed-controller.java "$source"' EXIT
-          # Resolve from the repository root and pin the exact preserved blob.
-          # An explicit baseline fetch avoids a shallow boundary hiding its tree.
-          git -C .. fetch --no-tags --depth=1 origin 4d8d38bbbb0f45d733afa3b53e60e7152cf404b0
-          baseline_blob=$(git -C .. rev-parse 4d8d38bbbb0f45d733afa3b53e60e7152cf404b0:addon/"$source")
-          test "$baseline_blob" = 5750558620c3ad4a89d8917e993d1623efe90c10
-          git -C .. cat-file blob "$baseline_blob" > "$source"
-          test "$(git -C .. hash-object addon/"$source")" = "$baseline_blob"
+          cp "$admission" build/air-start-fixed-admission.java
+          trap 'cp build/air-start-fixed-controller.java "$source"; cp build/air-start-fixed-admission.java "$admission"' EXIT
+          git -C .. fetch --no-tags --depth=1 origin 76938fb1eae60f0643554c6658a9621a25e684f4
+          git -C .. cat-file blob df5058ebb76eadba1c423dd8851d9ead4a1c32f5 > "$source"
+          git -C .. cat-file blob 2ca5cc403f366c28cba41643026b1262b74fec9a > "$admission"
+          test "$(git -C .. hash-object addon/"$source")" = df5058ebb76eadba1c423dd8851d9ead4a1c32f5
+          test "$(git -C .. hash-object addon/"$admission")" = 2ca5cc403f366c28cba41643026b1262b74fec9a
           python - <<'PY'
           import hashlib,json,pathlib,os
-          source=pathlib.Path("src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java")
-          record={"scope":"Deliberately failing old-controller negative; not exact-head acceptance",
-                  "test_source":os.environ["GITHUB_SHA"],"controller_source":"4d8d38bbbb0f45d733afa3b53e60e7152cf404b0",
-                  "controller_sha256":hashlib.sha256(source.read_bytes()).hexdigest()}
+          files=["src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+                 "src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java"]
+          record={"scope":"Deliberately failing prior-startup-fix negative; not exact-head acceptance",
+                  "test_source":os.environ["GITHUB_SHA"],"controller_source":"76938fb1eae60f0643554c6658a9621a25e684f4",
+                  "production_hashes":{p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in files}}
           pathlib.Path("build/air-start-native-diagnostic/negative/source.json").write_text(json.dumps(record,indent=2)+chr(10),encoding="utf-8")
           PY
           set +e
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=twoGeneratedAirportsCompleteOriginalAircraftRoundtrip runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=bothOriginalAirSidingsSustainNativeRoundtripsWithoutOpposingDeadlock runGameTestServer
           control_exit=$?
           set -e
           cp "$source" build/air-start-native-diagnostic/negative/controller.java
+          cp "$admission" build/air-start-native-diagnostic/negative/admission.java
           cp build/air-start-fixed-controller.java "$source"
+          cp build/air-start-fixed-admission.java "$admission"
           trap - EXIT
-          git diff --exit-code -- "$source"
+          git diff --exit-code -- "$source" "$admission"
           cp build/gametest-world/gametest-results.xml build/air-start-native-diagnostic/negative/native.xml
+          test "$control_exit" -ne 0
           python - <<'PY'
           import xml.etree.ElementTree as E
           root=E.parse("build/air-start-native-diagnostic/negative/native.xml").getroot()
           cases=root.findall(".//testcase")
-          assert len(cases)==1 and cases[0].get("name")=="twogeneratedairportscompleteoriginalaircraftroundtrip"
+          assert len(cases)==1 and cases[0].get("name")=="bothoriginalairsidingssustainnative roundtripswithoutopposingdeadlock".replace(" ","")
           failures=root.findall(".//failure")
           text=" ".join(f.get("message","")+" "+"".join(f.itertext()) for f in failures)
-          assert len(failures)==1 and "Original paired native aircraft did not complete the A-B-A roundtrip" in text,text
+          assert len(failures)==1 and "Original paired native aircraft did not sustain A-B-A service from both unchanged max-two sidings" in text,text
           assert not root.findall(".//error") and not root.findall(".//skipped")
           PY
       - name: Prove ordinary native departures with the same two-aircraft capacity
@@ -93,31 +97,31 @@ jobs:
           assert world==build/"gametest-world"
           if world.exists():shutil.rmtree(world)
           PY
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=twoGeneratedAirportsCompleteOriginalAircraftRoundtrip runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=bothOriginalAirSidingsSustainNativeRoundtripsWithoutOpposingDeadlock runGameTestServer
           mkdir -p build/air-start-native-diagnostic/positive
           cp build/gametest-world/gametest-results.xml build/air-start-native-diagnostic/positive/full.xml
           python - <<'PY'
           import xml.etree.ElementTree as E
           r=E.parse("build/air-start-native-diagnostic/positive/full.xml").getroot();c=r.findall(".//testcase")
-          assert len(c)==1 and c[0].get("name")=="twogeneratedairportscompleteoriginalaircraftroundtrip"
+          assert len(c)==1 and c[0].get("name")=="bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock"
           assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")
           PY
       - name: Prove identical original aircraft operation without Hunter Society
         working-directory: addon
         run: |
-          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=twoGeneratedAirportsCompleteOriginalAircraftRoundtrip runGameTestServer
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true -PgameTestFilter=bothOriginalAirSidingsSustainNativeRoundtripsWithoutOpposingDeadlock runGameTestServer
           cp build/gametest-without-society/gametest-results.xml build/air-start-native-diagnostic/positive/without-society.xml
           python - <<'PY'
           import xml.etree.ElementTree as E
           r=E.parse("build/air-start-native-diagnostic/positive/without-society.xml").getroot();c=r.findall(".//testcase")
-          assert len(c)==1 and c[0].get("name")=="twogeneratedairportscompleteoriginalaircraftroundtrip"
+          assert len(c)==1 and c[0].get("name")=="bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock"
           assert not r.findall(".//failure") and not r.findall(".//error") and not r.findall(".//skipped")
           import hashlib,json,pathlib,os,subprocess
           source=pathlib.Path("src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java")
           tracked=subprocess.check_output(["git","show","HEAD:addon/"+source.as_posix()])
           assert tracked==source.read_bytes()
           record={"source_commit":os.environ["GITHUB_SHA"],"scope":"Exact-head positive native full and Society-absent proofs",
-                  "controller_sha256":hashlib.sha256(tracked).hexdigest(),"capacity_per_siding":2}
+                  "controller_sha256":hashlib.sha256(tracked).hexdigest(),"admission_sha256":hashlib.sha256(pathlib.Path("src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java").read_bytes()).hexdigest(),"capacity_per_siding":2}
           pathlib.Path("build/air-start-native-diagnostic/positive/source.json").write_text(json.dumps(record,indent=2)+chr(10),encoding="utf-8")
           PY
       - name: Prove original station and airport access geometry

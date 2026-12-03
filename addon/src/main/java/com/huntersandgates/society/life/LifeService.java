@@ -316,6 +316,21 @@ public final class LifeService {
         var profile=HunterSocietySavedData.get(server.overworld()).getHunterProfile(id);
         return profile!=null&&alive(profile)&&(registration==null||!registration.concealed());
     }
+    public static boolean hasAvailablePlayerInstructor(MinecraftServer server,int country){
+        requireThread(server);
+        var services=SocietyServices.state(server);if(services==null)return false;
+        var state=services.life();
+        var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
+        if(academy==null)return false;
+        var data=HunterSocietySavedData.get(server.overworld());
+        return academy.instructors().stream().anyMatch(id->{
+            var teacher=data.getHunterProfile(id);
+            var registration=services.civic().registration(id);
+            return teacher!=null&&publishedInstructor(server,state,country,id)&&rawIdle(teacher)
+                    &&teacher.isAvailable()&&registration!=null&&registration.status()
+                    ==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE;
+        });
+    }
     public static SocietyView.AcademyPanel academyPanel(ServerPlayer viewer,int country,String region){
         var server=viewer.getServer();requireThread(server);
         var services=SocietyServices.state(server);if(services==null)return null;

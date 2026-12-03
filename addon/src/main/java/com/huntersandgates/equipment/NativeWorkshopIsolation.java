@@ -63,6 +63,14 @@ public final class NativeWorkshopIsolation {
      * native network node. Check donor-reported energy from both endpoints.
      * Zero is only used to observe an already-started job after energy consumption. */
     public static boolean isolated(ServerLevel level,BlockPos station,BlockPos pylon,int requiredMana){
+        return isolatedFuel(level,station,pylon,requiredMana,net.minecraft.world.item.ItemStack.EMPTY);
+    }
+    /** For the separate fuel journal only: allow empty or the exact single
+     * witnessed fuel stack. All topology/menu checks remain identical. */
+    public static boolean isolatedFuel(ServerLevel level,BlockPos station,BlockPos pylon,int requiredMana,
+                                       net.minecraft.world.item.ItemStack expected){
+        if(expected==null||!expected.isEmpty()&&(expected.getCount()!=1||!WorkshopSupplyCatalog.plain(expected)
+                ||!WorkshopSupplyCatalog.FUEL.equals(WorkshopSupplyCatalog.id(expected))))return false;
         if(level==null||station==null||pylon==null||requiredMana<0||!level.getServer().isSameThread()
                 ||!ModList.get().isLoaded("slrforge")||station.getY()!=pylon.getY()
                 ||Math.abs((long)station.getX()-pylon.getX())+Math.abs((long)station.getZ()-pylon.getZ())!=1)
@@ -84,8 +92,9 @@ public final class NativeWorkshopIsolation {
                     return false;
             }
             var fuel=source.getClass().getMethod("getItemHandler",Direction.class).invoke(source,(Object)null);
-            if(!(fuel instanceof IItemHandler inventory)||inventory.getSlots()!=1||!inventory.getStackInSlot(0).isEmpty())
-                return false;
+            if(!(fuel instanceof IItemHandler inventory)||inventory.getSlots()!=1)return false;
+            var actual=inventory.getStackInSlot(0);
+            if(!actual.isEmpty()&&!net.minecraft.world.item.ItemStack.matches(actual,expected))return false;
             int stored=number(source.getClass().getMethod("storedMana"),source);
             int max=api.pylon().getField("CAPACITY").getInt(null);
             if(stored<requiredMana||max!=10000||stored>max)return false;

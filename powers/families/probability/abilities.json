@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "probability",
+  "abilities": [
+    {
+      "id": "probability_1",
+      "family": "probability",
+      "name": "Hunter Fortune Ward",
+      "summary": "Fortune Ward \u2014 Probability",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "chance",
+          "chance": 0.6,
+          "capacity": 8,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "probability_2",
+      "family": "probability",
+      "name": "Hunter Misfortune Field",
+      "summary": "Misfortune Field \u2014 Probability",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "weakness",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "probability_authority",
+      "family": "probability",
+      "name": "Hunter Probability Authority",
+      "summary": "God-class expression of Probability.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "chance",
+          "chance": 0.6,
+          "capacity": 16,
+          "duration_ticks": 320
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "saiyan",
+  "definition": {
+    "family": "saiyan",
+    "primary": "#ffcd26",
+    "secondary": "#ffffac",
+    "shape": "flame",
+    "glyph": "flame_01",
+    "form": "saiyan"
+  }
+}

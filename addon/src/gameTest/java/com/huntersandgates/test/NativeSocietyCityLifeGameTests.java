@@ -286,6 +286,48 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryRecordsFundedSansOnlyAfterActualNativePayment(GameTestHelper helper)throws Exception{
+        fundedLaboratoryExperiment(helper,false);helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void laboratoryCannotRecordARealPostAdmissionNativePaymentFailure(GameTestHelper helper)throws Exception{
+        fundedLaboratoryExperiment(helper,true);helper.succeed();
+    }
+
+    /** Qualification is initial component setup; payment is the genuine transformed SLR cast. */
+    private static void fundedLaboratoryExperiment(GameTestHelper helper,boolean drain)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.EXPERT)){
+            fixture.buildArena();actor.state().Level=100;actor.state().prevLevel=100;
+            com.huntersandgates.power.PowerProfiles.ensureAwakening(actor.player);
+            actor.state().golds=1_000;actor.player.setPos(Vec3.atCenterOf(fixture.training.entrance()));
+            net.solocraft.util.CooldownManager.set(actor.player,"mana_refresh",12000);
+            actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
+            helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"A qualified Sans opens a real native laboratory session");
+            fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+            String id="sans_battle_trance";double before=net.solocraft.api.HunterMana.current(actor.player);int[] joined={0};
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> listener=event->{
+                if(event.getEntity() instanceof com.huntersandgates.families.sans.SansStanceController stance&&stance.ownedBy(actor.player)){
+                    joined[0]++;
+                    if(drain)helper.assertTrue(net.solocraft.api.HunterMana.spend(actor.player,(int)net.solocraft.api.HunterMana.current(actor.player)),"The join callback spends the real remaining native reserve");
+                }
+            };
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,listener);
+            try{
+                net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId(id).name());
+            }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);}
+            var sources=fixture.level.getEntitiesOfClass(com.huntersandgates.families.sans.SansStanceController.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
+            boolean cooldown=net.solocraft.api.AbilityCooldowns.isOnCooldown(actor.player,"huntersgates",id);
+            helper.assertTrue(joined[0]==1,"The actual native cast attempts exactly one counted stance admission");
+            if(drain)helper.assertTrue(net.solocraft.api.HunterMana.current(actor.player)==0&&sources.isEmpty()&&!cooldown,"Failed native payment keeps the external spend and leaves no stance or cast cooldown");
+            else helper.assertTrue(sources.size()==1&&cooldown&&Math.abs(net.solocraft.api.HunterMana.current(actor.player)-(before-Math.ceil(net.solocraft.api.HunterMana.maximum(actor.player)*.1)))<.001,"One funded stance pays its exact native ten-percent price before cooldown and laboratory evidence");
+            TrainingService.stop(actor.player,true,"Funded laboratory integration complete");
+            var report=fixture.state.reports().stream().filter(r->r.actor().equals(actor.player.getUUID())&&r.scenario()==CityLifeState.Equipment.LABORATORY).findFirst().orElseThrow();
+            helper.assertTrue(report.reason().contains(id)!=drain&&sources.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),"Only an actually paid ability enters this actor's report; session cleanup removes its source");
+        }
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

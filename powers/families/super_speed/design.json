@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "super_speed",
+  "definition": {
+    "transcendence": {
+      "name": "Stillness at Velocity",
+      "mechanics": "Enter brief controllable sprint intervals with planned braking points. Preserve normal steering between intervals and turn residual momentum into afterimages; collision-safe rescue uses only a willing/eligible ally.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Momentum Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Brake Step",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Slipstream Trip",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rapid Rescue",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Passing Strikes",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Afterimage Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Seven-Step Circuit",
+        "mastery": "master",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stillness at Velocity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Walls, narrow corridors and bad braking choices matter; no permanent time dilation or movement-packet bypass; sustained sprinting spends energy.",
+    "npc_strategy": "Use short flank/retreat routes, stop before allies, and avoid running its full distance into a target that has already moved.",
+    "optional_artifact": "Runner's Anchor",
+    "id": "super_speed",
+    "name": "Super Speed",
+    "category": "physical",
+    "registered_ids": [
+      "super_speed_1",
+      "super_speed_2",
+      "super_speed_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "super_speed_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

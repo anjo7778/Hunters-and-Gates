@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "bloodcraft",
+  "definition": {
+    "transcendence": {
+      "name": "Living Blood Dominion",
+      "mechanics": "Connect bounded hostile tethers and voluntary allied recovery links. Convert a tether between restraint and recovery only after a real paid health cost; heal-back cannot exceed legitimate damage and the configured conversion cap.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Coagulated Edge",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Blood Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sanguine Threads",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Blood Sense",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crimson Pull",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Coagulation Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crimson Network",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Life Circuit",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Blood Dominion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Finite health costs, cleanse, separation and suppression break the circuit; cannot use civilians or self-harm loops as a source of free health/mana.",
+    "npc_strategy": "Avoid lethal self-cost, drain an eligible threat to stabilize a wounded ally, and sever links when a teammate needs to retreat.",
+    "optional_artifact": "Sanguine Lens",
+    "id": "bloodcraft",
+    "name": "Bloodcraft",
+    "category": "physical",
+    "registered_ids": [
+      "bloodcraft_1",
+      "bloodcraft_2",
+      "bloodcraft_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "bloodcraft_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

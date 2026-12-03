@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "chakra",
+  "definition": {
+    "family": "chakra",
+    "primary": "#52b8ef",
+    "secondary": "#d3f8ff",
+    "shape": "energy",
+    "glyph": "twirl_01",
+    "form": "none"
+  }
+}

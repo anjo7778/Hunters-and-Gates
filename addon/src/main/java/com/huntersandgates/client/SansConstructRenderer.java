@@ -1,6 +1,10 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.EffectMotion;
+import com.huntersandgates.client.appearance.ClientVisualSettings;
+import software.bernie.geckolib.util.Color;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.*;
@@ -23,20 +27,36 @@ public final class SansConstructRenderer extends GeoEntityRenderer<PowerConstruc
         });
         addRenderLayer(new GeoRenderLayer<>(this){
             @Override public void render(PoseStack pose,PowerConstructEntity e,BakedGeoModel model,RenderType type,MultiBufferSource buffers,VertexConsumer vertices,float partial,int light,int overlay){
+                if(e.kind()==PowerConstructEntity.BONE){
+                    // Same animated model/UVs, independent translucent emission.
+                    // Keep the base dark material visible and omit only this optional layer on Low.
+                    if(ClientVisualSettings.quality().glowPlanes()>0){
+                        RenderType glow=RenderType.entityTranslucentEmissive(resource("textures/entity/sans/bone.png"),false);
+                        int tint=EffectMotion.opacity(e.visualAppearance().glowArgb(SansAppearance.Channel.BONE_GLOW),.35);
+                        getRenderer().reRender(model,pose,buffers,e,glow,buffers.getBuffer(glow),partial,15728880,overlay,tint);
+                    }
+                    return;
+                }
                 if(e.kind()!=PowerConstructEntity.BLASTER)return;
                 RenderType eyes=RenderType.eyes(resource("textures/entity/sans/gaster_blaster_eyes.png"));
-                getRenderer().reRender(model,pose,buffers,e,eyes,buffers.getBuffer(eyes),partial,15728880,overlay,-1);
+                getRenderer().reRender(model,pose,buffers,e,eyes,buffers.getBuffer(eyes),partial,15728880,overlay,e.visualAppearance().glowArgb(SansAppearance.Channel.EYE));
             }
         });
     }
+    @Override public Color getRenderColor(PowerConstructEntity e,float partialTick,int packedLight){
+        var channel=e.kind()==PowerConstructEntity.BLASTER?SansAppearance.Channel.SKULL:SansAppearance.Channel.BONE;
+        return new Color(e.visualAppearance().opaqueArgb(channel));
+    }
     @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial,float nativeScale){
         if(e.kind()==PowerConstructEntity.BLASTER){
-            // GeckoLib 4.9.5 invokes this scale-aware hook. Follow the exact
-            // synchronized ray rather than Minecraft's differently signed body yaw.
+            // Entity.face uses atan2(+x,z), unlike Minecraft body yaw. Rotate
+            // the skull's -Z muzzle from the exact synchronized beam ray.
             var direction=e.visualDirection();
             var rotation=com.huntersandgates.families.sans.SansAim.rotation(direction.x,direction.y,direction.z);
+            var before=SansAimAudit.before(pose);
             pose.mulPose(Axis.YP.rotationDegrees(rotation.yawDegrees()));
             pose.mulPose(Axis.XP.rotationDegrees(rotation.pitchDegrees()));
+            SansAimAudit.drawn(e,pose,before);
         }else{
             super.applyRotations(e,pose,age,yaw,partial,nativeScale);
         }

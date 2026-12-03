@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "family": "ki",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Circulation",
+      "mechanics": "Route native energy between a charged attack, protective screen and short movement burst. Releasing or abandoning one channel changes the others; cancellation returns no more than an explicitly refundable unused portion.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Ki Sense",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ki Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ki Dash",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Lance",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Pressure Ring",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Energy Circulation",
+        "mastery": "advanced",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Wave Clash",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Spiral Wave",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ki Bastion",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Circulation",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Interruptible charge, native reserves and conflicting channels limit output; no charge-cancel mana multiplication or permanent flight.",
+    "npc_strategy": "Charge behind native cover, cancel an unsafe channel to defend, and avoid large beams against weak lone targets.",
+    "optional_artifact": "Ki Focus",
+    "id": "ki",
+    "name": "Ki",
+    "category": "energy",
+    "registered_ids": [
+      "ki_1",
+      "ki_2",
+      "ki_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "ki_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

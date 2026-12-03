@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "family": "nen",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Personal Hatsu",
+      "mechanics": "Choose one authored vow with a real mechanical restriction and one matching expression. Violating the vow disables its benefit for a bounded period; precision allocates defense/offense without creating another energy pool.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Ten",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Zetsu",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Gyo Strike",
+        "mastery": "intermediate",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ken",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ryu Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "In",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shu Binding",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ko Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Authored Vow",
+        "mastery": "expert",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "En Territory",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Personal Hatsu",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Vow restrictions, concealment counters, limited En radius and concentration prevent a universal toolkit; Native mana pays each expression.",
+    "npc_strategy": "Pick a role-fitting vow, maintain En only when useful, and avoid exposing its unguarded side during a Ko commitment.",
+    "optional_artifact": "Hatsu Seal",
+    "id": "nen",
+    "name": "Nen",
+    "category": "energy",
+    "registered_ids": [
+      "nen_1",
+      "nen_2",
+      "nen_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "nen_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

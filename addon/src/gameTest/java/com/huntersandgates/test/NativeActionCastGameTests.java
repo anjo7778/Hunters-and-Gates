@@ -98,9 +98,89 @@ public final class NativeActionCastGameTests {
         }
         helper.succeed();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void newSansManualMovementKeepsNativeTraversalOwnership(GameTestHelper helper){
+        try(var fixture=FormationGameTests.prepare(helper,com.huntersandgates.policy.PowerMastery.MASTER)){
+            var p=fixture.player;fixture.state().Level=100;fixture.state().prevLevel=100;PowerProfiles.ensureAwakening(p);
+            var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            helper.assertTrue(patch!=null,"Native combat patch required");
+            patch.toMode(PlayerPatch.PlayerMode.EPICFIGHT,false);patch.setStamina(patch.getMaxStamina());
+            helper.assertTrue(com.huntersandgates.families.sans.SansReactionPreferences.set(p,"reversal",true),
+                    "The qualified owner explicitly enables the manual reaction");
+            helper.assertTrue(com.huntersandgates.families.sans.SansCombatStates.safeExit(p),
+                    "The real actor has an otherwise available native movement boundary");
+            if(ModList.get().isLoaded("parcool"))Loaded.checkNewMovement(helper,p);
+            helper.assertTrue(com.huntersandgates.families.sans.SansNativeEvade.requestReflex(p),
+                    "The same manual native action becomes available after traversal recovery");
+            PowerCombat.clear(p);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void alreadyPaidLegacyDodgePreservesLaterNativeCrawlWithoutDeferredMovement(GameTestHelper h){lateDefense(h,"sans_instinctive_dodge");}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void alreadyPaidEmergencyShortcutPreservesLaterNativeCrawlWithoutDeferredMovement(GameTestHelper h){lateDefense(h,"sans_emergency_shortcut");}
+    private static void lateDefense(GameTestHelper h,String id){
+        if(!ModList.get().isLoaded("parcool")){h.succeed();return;}
+        var fixture=FormationGameTests.prepare(h,com.huntersandgates.policy.PowerMastery.MASTER);
+        var p=fixture.player;var attacker=h.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK,new BlockPos(8,2,11));
+        attacker.setNoGravity(true);fixture.state().Level=100;fixture.state().prevLevel=100;PowerProfiles.ensureAwakening(p);
+        net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);
+        try{
+            double before=HunterMana.current(p);
+            h.assertTrue(HunterAbilityRegistry.cast(p,PowerAbilities.byId(id).name())&&HunterMana.current(p)<before
+                    &&AbilityCooldowns.isOnCooldown(p,"huntersgates",id),"The original native defense must be paid before traversal starts");
+            p.setHealth(p.getMaxHealth()*.20f);p.invulnerableTime=0;
+            var position=p.position();float health=p.getHealth();double paidMana=HunterMana.current(p);
+            Loaded.lateDefense(h,p,attacker);
+            h.assertTrue(p.position().equals(position)&&p.getHealth()<health&&HunterMana.current(p)==paidMana,
+                    "A real hostile hit during later Crawl neither evades, teleports, repays nor suppresses actual damage");
+            h.runAfterDelay(2,()->{
+                try{
+                    h.assertTrue(p.position().equals(position),"Traversal recovery does not execute a queued movement from the old hit");
+                    float hp=p.getHealth();p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(attacker),1);
+                    h.assertTrue(p.position().distanceToSqr(position)>1&&p.getHealth()==hp&&HunterMana.current(p)==paidMana,
+                            "The still-paid legacy stance responds only to a new real hostile hit after native recovery");
+                    PowerCombat.clear(p);attacker.discard();fixture.close();h.succeed();
+                }catch(RuntimeException|Error failure){PowerCombat.clear(p);attacker.discard();fixture.close();throw failure;}
+            });
+        }catch(RuntimeException|Error failure){PowerCombat.clear(p);attacker.discard();fixture.close();throw failure;}
+    }
+
     /** Native action state setup is isolated to a GameTest; actual crawl input
      * is independently tested in the integrated client course. */
     private static final class Loaded{
+        private static void lateDefense(GameTestHelper h,ServerPlayer p,net.minecraft.world.entity.LivingEntity attacker){
+            var parkour=com.alrex.parcool.common.attachment.common.Parkourability.get(p);
+            var crawl=parkour.get(com.alrex.parcool.common.action.impl.Crawl.class);
+            crawl.start(p,parkour,ByteBuffer.allocate(0));
+            try{
+                h.assertTrue(crawl.isDoing()&&ParCoolTraversalBridge.isActionLocked(p),"Original native Crawl owns the player after defense payment");
+                p.hurt(p.damageSources().mobAttack(attacker),1);
+                h.assertTrue(crawl.isDoing(),"A prior paid Sans stance cannot end the current native Crawl action");
+            }finally{crawl.finish(p);}
+        }
+        private static void checkNewMovement(GameTestHelper helper,ServerPlayer p){
+            var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+            var parkour=com.alrex.parcool.common.attachment.common.Parkourability.get(p);
+            var crawl=parkour.get(com.alrex.parcool.common.action.impl.Crawl.class);
+            crawl.start(p,parkour,ByteBuffer.allocate(0));
+            try{
+                double mana=HunterMana.current(p);float stamina=patch.getStamina();var position=p.position();
+                helper.assertTrue(crawl.isDoing()&&ParCoolTraversalBridge.isActionLocked(p),
+                        "Actual native traversal owns the actor's full body");
+                helper.assertTrue(!com.huntersandgates.families.sans.SansCombatStates.safeExit(p)
+                        &&!com.huntersandgates.families.sans.SansNativeEvade.requestReflex(p)
+                        &&!com.huntersandgates.families.sans.SansSpatialReversal.requestReversal(p),
+                        "New manual movement and common safe-exit checks preserve native traversal ownership");
+                helper.assertTrue(crawl.isDoing()&&HunterMana.current(p)==mana&&patch.getStamina()==stamina
+                        &&p.position().equals(position)
+                        &&!AbilityCooldowns.isOnCooldown(p,"huntersgates",com.huntersandgates.families.sans.SansNativeEvade.ROOT)
+                        &&!AbilityCooldowns.isOnCooldown(p,"huntersgates",com.huntersandgates.families.sans.SansSpatialReversal.REVERSAL),
+                        "Rejected direct inputs neither cancel traversal nor spend resources, teleport or start recovery");
+            }finally{crawl.finish(p);}
+        }
         private static void checkCrawl(GameTestHelper helper,ServerPlayer p){
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             helper.assertTrue(patch!=null,"Native combat patch required");

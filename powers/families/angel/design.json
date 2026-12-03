@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "angel",
+  "definition": {
+    "transcendence": {
+      "name": "Seraphic Concord",
+      "mechanics": "Allocate manifested wings between movement, ally protection and a focused judgment channel. Giving full coverage to an ally reduces the actor's mobility channel; the choice is visible and reversible at a paid cadence.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Seraphic Poise",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Guiding Light",
+        "mastery": "intermediate",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Wing Aegis",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Graceful Ascent",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Radiant Restraint",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Protective Judgment",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Seraphic Sanctuary",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Seraphic Concord",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Limited wing allocation, native reserves, suppression and gaps in coverage prevent simultaneous perfect mobility/defense.",
+    "npc_strategy": "Cover a threatened teammate, preserve a landing route, and use judgment only when support obligations are satisfied.",
+    "optional_artifact": "Seraphic Pin",
+    "id": "angel",
+    "name": "Angel",
+    "category": "transformations",
+    "registered_ids": [
+      "angel_1",
+      "angel_2",
+      "angel_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "angel_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Retain the licensed Wings textures/rig and native actor skeleton. Assess a high-quality authored/permission-verified species model where a full creature form is intended; existing wing/aura starter evidence does not verify that future model."
+  }
+}

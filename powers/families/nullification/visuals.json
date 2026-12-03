@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "nullification",
+  "definition": {
+    "family": "nullification",
+    "primary": "#818b9c",
+    "secondary": "#e1e7ef",
+    "shape": "void",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

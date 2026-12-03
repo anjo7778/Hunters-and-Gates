@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "reflection",
+  "definition": {
+    "family": "reflection",
+    "primary": "#a8d3ed",
+    "secondary": "#ffffff",
+    "shape": "crystal",
+    "glyph": "star_01",
+    "form": "none"
+  }
+}

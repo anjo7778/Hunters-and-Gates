@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "family": "sealing",
+  "abilities": [
+    {
+      "id": "sealing_1",
+      "family": "sealing",
+      "name": "Hunter Binding Sigil",
+      "summary": "Binding Sigil \u2014 Sealing",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "sealing_2",
+      "family": "sealing",
+      "name": "Hunter Hex Lock",
+      "summary": "Hex Lock \u2014 Sealing",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "suppress",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 3
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "sealing_authority",
+      "family": "sealing",
+      "name": "Hunter Sealing Authority",
+      "summary": "God-class expression of Sealing.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

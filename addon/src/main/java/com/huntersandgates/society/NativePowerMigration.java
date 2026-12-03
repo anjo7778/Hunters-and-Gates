@@ -31,7 +31,8 @@ public record NativePowerMigration(NativePowerState powers, HumanRank previousPo
     public NativePowerMigration withFamily(String familyId) {
         if (hasFamily()) throw new IllegalStateException("A captured family cannot be replaced");
         return new NativePowerMigration(new NativePowerState(unassigned.hunterId(), familyId,
-                0, unassigned.readyAt()), previousPotential);
+                0, unassigned.readyAt(),com.huntersandgates.policy.PowerMastery.BEGINNER,
+                com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire(familyId)), previousPotential);
     }
 
     public NativePowerMigration withoutPreviousPotential() {

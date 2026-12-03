@@ -212,14 +212,66 @@ public final class TournamentSuppressionGameTests {
             helper.assertTrue(!PowerCombat.canUseStep(actor, starter.id(), forged),
                     "A forged high-power step cannot borrow a starter ability's authorization");
             for (var type : new PowerCatalog.Operator[]{PowerCatalog.Operator.REVIVE, PowerCatalog.Operator.PHASE,
-                    PowerCatalog.Operator.PORTAL, PowerCatalog.Operator.ANCHOR})
+                    PowerCatalog.Operator.PORTAL, PowerCatalog.Operator.ANCHOR, PowerCatalog.Operator.EXTENSION})
                 helper.assertTrue(!TournamentSuppression.allowsStep(actor, new PowerCatalog.Step(type, Map.of())),
                         "Nonlethal arena boundaries deny " + type);
+            var grouped = new PowerCatalog.Step(PowerCatalog.Operator.BEAM,
+                    Map.of("node_count", new JsonPrimitive(4)));
+            helper.assertTrue(!TournamentSuppression.allowsStep(actor, grouped)
+                            && !PowerCombat.constructBudget(actor, 4)
+                            && PowerCombat.constructBudget(actor, 3),
+                    "A grouped source cannot exceed the actual E-division construct allowance");
             helper.assertTrue(PowerEngine.damage(actor, 1000) <= 6
                             && TournamentSuppression.limitDamage(actor, Float.POSITIVE_INFINITY) == 0,
                     "Native-stat damage and malformed damage remain bounded");
             TournamentSuppression.end(actor);
             helper.assertTrue(TournamentSuppression.allowsAbility(actor, authority), "Tournament policy ends immediately with the lease");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "formation_arena", setupTicks = 4, timeoutTicks = 60)
+    public static void newSansExtensionsAndManualReactionsRespectExistingTournamentApproval(GameTestHelper helper) {
+        try (var fixture = FormationGameTests.prepare(helper, com.huntersandgates.policy.PowerMastery.MASTER)) {
+            var actor = fixture.player;
+            fixture.state().Level = 100; fixture.state().prevLevel = 100;
+            PowerProfiles.ensureAwakening(actor);
+            var ability = PowerCatalog.get().abilities().get("sans_bone_platform");
+            helper.assertTrue(ability != null && NativeHunterAccess.hasLearned(actor, ability.name())
+                            && com.huntersandgates.platform.PowerEvolution.canUse(actor, ability)
+                            && com.huntersandgates.families.sans.SansPassiveRules.qualified(actor, 50,
+                                com.huntersandgates.policy.PowerMastery.ADVANCED),
+                    "The native actor owns and qualifies for the new technique and reactions before the bout");
+            helper.assertTrue(com.huntersandgates.families.sans.SansReactionPreferences.set(actor, "reversal", true),
+                    "The owner explicitly enabled Reversal before entry");
+            var combat = yesman.epicfight.world.capabilities.EpicFightCapabilities.getServerPlayerPatch(actor);
+            helper.assertTrue(combat != null, "The real native stamina owner exists");
+            helper.assertTrue(TournamentSuppression.begin(actor, Rank.E, UUID.randomUUID()), "Clean Sans entrant is admitted");
+            double mana = HunterMana.current(actor); float stamina = combat.getStamina();
+            var position = actor.position();
+            var commits = new ArrayList<com.huntersandgates.power.NativeCastCommits.Receipt>();
+            try (var watcher = com.huntersandgates.power.NativeCastCommits.observe(actor, 20, commits::add).orElseThrow()) {
+                helper.assertTrue(HunterAbilityRegistry.byName(ability.name()).isPresent(), "The actual new root is registered");
+                HunterAbilityRegistry.cast(actor, ability.name());
+                helper.assertTrue(!com.huntersandgates.families.sans.SansNativeEvade.requestReflex(actor)
+                                && !com.huntersandgates.families.sans.SansSpatialReversal.requestReversal(actor),
+                        "Direct manual inputs cannot bypass the existing tournament operator approvals");
+            }
+            helper.assertTrue(commits.isEmpty() && HunterMana.current(actor) == mana && combat.getStamina() == stamina
+                            && actor.position().equals(position)
+                            && !AbilityCooldowns.isOnCooldown(actor, "huntersgates", ability.id())
+                            && !AbilityCooldowns.isOnCooldown(actor, "huntersgates", com.huntersandgates.families.sans.SansNativeEvade.ROOT)
+                            && !AbilityCooldowns.isOnCooldown(actor, "huntersgates", com.huntersandgates.families.sans.SansSpatialReversal.REVERSAL),
+                    "Rejected extensions and reaction inputs create no receipt, cost, movement or recovery clock");
+            helper.assertTrue(!com.huntersandgates.families.sans.SansPassiveRules.awakened(actor)
+                            && TournamentSuppression.allowsAbility(actor, PowerCatalog.get().abilities().get("bone_barrage")),
+                    "New slot-free combat effects are suppressed while reviewed legacy starters retain their existing approval");
+            TournamentSuppression.end(actor);
+            helper.assertTrue(com.huntersandgates.families.sans.SansPassiveRules.qualified(actor, 50,
+                                com.huntersandgates.policy.PowerMastery.ADVANCED)
+                            && NativeHunterAccess.hasLearned(actor, ability.name())
+                            && TournamentSuppression.allowsAbility(actor, ability),
+                    "Leaving restores ordinary qualification without relearning or replacing progression");
         }
         helper.succeed();
     }

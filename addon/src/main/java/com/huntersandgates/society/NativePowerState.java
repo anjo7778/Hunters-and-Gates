@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.progression.PowerPortfolio;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -9,13 +10,14 @@ import java.util.regex.Pattern;
 
 /** Immutable family and cast deadlines belonging to the character, not its current entity. */
 public record NativePowerState(UUID hunterId, String familyId, long globalReadyAt,
-                               Map<String, Long> readyAt, PowerMastery earnedMastery) {
+                               Map<String, Long> readyAt, PowerMastery earnedMastery,PowerPortfolio portfolio) {
     public static final int MAX_COOLDOWNS = 64;
     private static final Pattern ID = Pattern.compile("[a-z][a-z0-9_]{0,79}");
 
     public NativePowerState {
         Objects.requireNonNull(hunterId, "hunterId");
         Objects.requireNonNull(earnedMastery, "earnedMastery");
+        Objects.requireNonNull(portfolio,"portfolio");
         requireId(familyId);
         if (globalReadyAt < 0 || readyAt == null || readyAt.size() > MAX_COOLDOWNS) {
             throw new IllegalArgumentException("Invalid native power deadlines");
@@ -27,6 +29,20 @@ public record NativePowerState(UUID hunterId, String familyId, long globalReadyA
             copy.put(id, until);
         });
         readyAt = Map.copyOf(copy);
+        if(!portfolio.families().isEmpty()&&(!portfolio.primary().equals(familyId)
+                ||portfolio.families().get(familyId).earned()!=earnedMastery))throw new IllegalArgumentException("Native primary/mastery projection differs from its portfolio");
+    }
+
+    /** Existing schema-1/2 callers are legacy checkpoints until the owning profile migrates once. */
+    public NativePowerState(UUID id,String family,long global,Map<String,Long> ready,PowerMastery mastery){this(id,family,global,ready,mastery,PowerPortfolio.EMPTY);}
+
+    public static NativePowerState fresh(UUID id,String family){
+        return new NativePowerState(id,family,0,Map.of(),PowerMastery.BEGINNER,PowerPortfolio.EMPTY.acquire(family));
+    }
+
+    public NativePowerState withPortfolio(PowerPortfolio value){
+        if(value.families().isEmpty()||!value.owns(familyId)||!value.primary().equals(familyId))throw new IllegalArgumentException("Resource updates cannot replace the primary family");
+        return new NativePowerState(hunterId,familyId,globalReadyAt,readyAt,value.families().get(familyId).earned(),value);
     }
 
     /** Old saved state has no addon stage; normal native observation adopts its existing level. */
@@ -35,6 +51,7 @@ public record NativePowerState(UUID hunterId, String familyId, long globalReadyA
     }
 
     public NativePowerState observeMastery(int nativeLevel) {
+        if(!portfolio.families().isEmpty())return this;
         PowerMastery observed = PowerMastery.fromNativeLevel(nativeLevel);
         return observed.ordinal() <= earnedMastery.ordinal() ? this
                 : new NativePowerState(hunterId, familyId, globalReadyAt, readyAt, observed);
@@ -55,7 +72,7 @@ public record NativePowerState(UUID hunterId, String familyId, long globalReadyA
         var deadlines = new LinkedHashMap<String, Long>();
         readyAt.forEach((id, until) -> { if (until > now) deadlines.put(id, until); });
         deadlines.put(abilityId, saturatedAdd(now, cooldown));
-        return new NativePowerState(hunterId, familyId, saturatedAdd(now, globalDelay), deadlines, earnedMastery);
+        return new NativePowerState(hunterId, familyId, saturatedAdd(now, globalDelay), deadlines, earnedMastery,portfolio);
     }
 
     private static long saturatedAdd(long time, int duration) {

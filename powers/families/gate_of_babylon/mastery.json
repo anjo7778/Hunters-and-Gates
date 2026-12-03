@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "family": "gate_of_babylon",
+  "challenges": [
+    {
+      "id": "gate_of_babylon_intermediate",
+      "name": "Treasury Alignment",
+      "objective": "Use Hunter Royal Treasury for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "unlocks": "intermediate",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "gate_of_babylon_1"
+      ],
+      "outcomes": 3,
+      "targets": 2,
+      "encounters": 1,
+      "minimum_interval": 80,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "gate_of_babylon_advanced",
+      "name": "Golden Protection",
+      "objective": "Use Hunter Golden Bulwark for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "unlocks": "advanced",
+      "kinds": [
+        "guard"
+      ],
+      "abilities": [
+        "gate_of_babylon_2"
+      ],
+      "outcomes": 4,
+      "targets": 3,
+      "encounters": 2,
+      "minimum_interval": 100,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "gate_of_babylon_expert",
+      "name": "Distant Portal Volley",
+      "objective": "Use Hunter Royal Treasury for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "expert",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "gate_of_babylon_1"
+      ],
+      "outcomes": 6,
+      "targets": 3,
+      "encounters": 3,
+      "minimum_interval": 140,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "gate_of_babylon_master",
+      "name": "Treasury and Bulwark",
+      "objective": "Intercept 8 actual supported hostile threats across 4 targets and 4 encounters, combining another owned technique. Retired shutters are not replenished by a command.",
+      "unlocks": "master",
+      "kinds": [
+        "intercept"
+      ],
+      "abilities": [
+        "gate_of_babylon_golden_shutter",
+        "gate_of_babylon_returned_armament"
+      ],
+      "outcomes": 8,
+      "targets": 4,
+      "encounters": 4,
+      "minimum_interval": 180,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "combination"
+      ]
+    },
+    {
+      "id": "gate_of_babylon_transcendent",
+      "name": "Royal Treasury Coordination",
+      "objective": "Coordinate 12 confirmed weapon impacts or source-owned bindings across 5 targets and 5 separate encounters using an actual portal formation. Idle apertures, allies and temporary summons do not count.",
+      "unlocks": "transcendent",
+      "kinds": [
+        "hit",
+        "control"
+      ],
+      "abilities": [
+        "gate_of_babylon_kings_procession",
+        "gate_of_babylon_weapon_gate_net"
+      ],
+      "outcomes": 12,
+      "targets": 5,
+      "encounters": 5,
+      "minimum_interval": 240,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "formation"
+      ]
+    }
+  ]
+}

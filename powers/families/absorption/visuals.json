@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "absorption",
+  "definition": {
+    "family": "absorption",
+    "primary": "#379d9d",
+    "secondary": "#a6f4ef",
+    "shape": "spatial",
+    "glyph": "twirl_01",
+    "form": "none"
+  }
+}

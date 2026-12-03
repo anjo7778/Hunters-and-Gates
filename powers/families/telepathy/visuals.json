@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "telepathy",
+  "definition": {
+    "family": "telepathy",
+    "primary": "#a9a2f4",
+    "secondary": "#e7e3ff",
+    "shape": "soul",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

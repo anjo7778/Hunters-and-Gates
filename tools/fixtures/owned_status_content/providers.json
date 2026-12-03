@@ -1,0 +1,6 @@
+{
+  "module_provider": "com.huntersandgates.families.water.ReadyWaterModule",
+  "client_module_provider": "com.huntersandgates.families.water.client.ReadyWaterClientModule",
+  "game_test_provider": "com.huntersandgates.families.water.gametest.ReadyWaterNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.water.clienttest.ReadyWaterClientProbe"
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "family": "adaptation",
+  "abilities": [
+    {
+      "id": "adaptation_1",
+      "family": "adaptation",
+      "name": "Hunter Adaptive Carapace",
+      "summary": "Adaptive Carapace \u2014 Adaptation",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 2,
+          "duration_ticks": 160,
+          "mode": "adaptation",
+          "chance": 0.1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "adaptation_2",
+      "family": "adaptation",
+      "name": "Hunter Adaptive Recovery",
+      "summary": "Adaptive Recovery \u2014 Adaptation",
+      "detail": "Uses native hunter mana and cooldowns. heal, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 4,
+          "cleanse": 1
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "armor": 4
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "adaptation_authority",
+      "family": "adaptation",
+      "name": "Hunter Adaptation Authority",
+      "summary": "God-class expression of Adaptation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 320,
+          "mode": "adaptation",
+          "chance": 0.1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

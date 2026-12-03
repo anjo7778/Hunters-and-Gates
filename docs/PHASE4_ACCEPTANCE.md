@@ -561,3 +561,12 @@ ordinary walking, native geometry and actual open-door admission. It also record
 bounded client health/velocity and actual native rider IDs. This is a fixture
 correction to be verified, not a claim that the earlier death is accepted or that
 fresh combined flight/Phase4 release gates already pass.
+
+
+## Final old-base acceptance and current-main reconciliation
+
+PR52 head `27b62e8` passed all eleven required source gates, including the full
+1,376-check/58-capture journey at tested merge `4ef3e846`. Main then gained the
+completed Sans source and published alpha.1. The current combined candidate is
+alpha.2; its fresh gates, public release and installed-pack activation remain
+pending. See [the exact integration scope](PHASE4_MAIN_AFC_INTEGRATION.md).

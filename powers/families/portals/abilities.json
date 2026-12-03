@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "family": "portals",
+  "abilities": [
+    {
+      "id": "portals_1",
+      "family": "portals",
+      "name": "Hunter Gate Step",
+      "summary": "Gate Step \u2014 Portals",
+      "detail": "Uses native hunter mana and cooldowns. portal.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "portal",
+          "range": 12,
+          "duration_ticks": 140
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "portals_2",
+      "family": "portals",
+      "name": "Hunter Rift Crosscut",
+      "summary": "Rift Crosscut \u2014 Portals",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 8,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "mode": "crosscut"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "portals_authority",
+      "family": "portals",
+      "name": "Hunter Portals Authority",
+      "summary": "God-class expression of Portals.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "portal",
+          "range": 12,
+          "duration_ticks": 280
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

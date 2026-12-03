@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "family": "vector_manipulation",
+  "abilities": [
+    {
+      "id": "vector_manipulation_1",
+      "family": "vector_manipulation",
+      "name": "Hunter Vector Reversal",
+      "summary": "Vector Reversal \u2014 Vector Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "reflect_projectiles",
+          "capacity": 5,
+          "duration_ticks": 140
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "vector_manipulation_2",
+      "family": "vector_manipulation",
+      "name": "Hunter Vector Impulse",
+      "summary": "Vector Impulse \u2014 Vector Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 7,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "vector_manipulation_authority",
+      "family": "vector_manipulation",
+      "name": "Hunter Vector Manipulation Authority",
+      "summary": "God-class expression of Vector Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "reflect_projectiles",
+          "capacity": 10,
+          "duration_ticks": 280
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "family": "fire",
+  "challenges": [
+    {
+      "id": "fire_intermediate",
+      "name": "Cinder Control",
+      "objective": "Use Hunter Cinder Lance for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "unlocks": "intermediate",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "fire_1"
+      ],
+      "outcomes": 3,
+      "targets": 2,
+      "encounters": 1,
+      "minimum_interval": 80,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "fire_advanced",
+      "name": "Safe Flame Front",
+      "objective": "Use Hunter Flame Front for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "unlocks": "advanced",
+      "kinds": [
+        "domain"
+      ],
+      "abilities": [
+        "fire_2"
+      ],
+      "outcomes": 4,
+      "targets": 3,
+      "encounters": 2,
+      "minimum_interval": 100,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "fire_expert",
+      "name": "Distant Ignition",
+      "objective": "Use Hunter Cinder Lance for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "expert",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "fire_1"
+      ],
+      "outcomes": 6,
+      "targets": 3,
+      "encounters": 3,
+      "minimum_interval": 140,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "fire_master",
+      "name": "Interleaved Combustion",
+      "objective": "Use Hunter Flame Front for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "unlocks": "master",
+      "kinds": [
+        "domain"
+      ],
+      "abilities": [
+        "fire_2"
+      ],
+      "outcomes": 8,
+      "targets": 4,
+      "encounters": 4,
+      "minimum_interval": 180,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "combination"
+      ]
+    },
+    {
+      "id": "fire_transcendent",
+      "name": "Primordial Flame Discipline",
+      "objective": "Use Hunter Cinder Lance for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "transcendent",
+      "kinds": [
+        "hit"
+      ],
+      "abilities": [
+        "fire_1"
+      ],
+      "outcomes": 12,
+      "targets": 5,
+      "encounters": 5,
+      "minimum_interval": 240,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    }
+  ]
+}

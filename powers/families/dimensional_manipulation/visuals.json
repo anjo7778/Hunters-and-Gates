@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "dimensional_manipulation",
+  "definition": {
+    "family": "dimensional_manipulation",
+    "primary": "#9563df",
+    "secondary": "#b9ffff",
+    "shape": "spatial",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

@@ -16,8 +16,8 @@ repositories {
     mavenCentral()
 }
 
-// Third-party mods remain external dependencies. The downloader verifies the
-// pack's pinned byte size and SHA-256 before placing them in this ignored folder.
+// Downloaded mods remain exact external dependencies. The source-built LGPL
+// Wukong staff component is a separately identified, validated nested provider.
 def lockedPack = new JsonSlurper().parse(file('../pack.lock.json'))
 def addonDependencies = new JsonSlurper().parse(file('dependencies.lock.json'))
 if (addonDependencies.schema != 1 || addonDependencies.minecraft != minecraft_version) {
@@ -34,6 +34,45 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+// Optional local diagnosis reuses selected real gallery scenarios. Its receipt
+// is deliberately not a complete client acceptance result.
+def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
+if (clientSmokeGallery != null && clientSmokeGallery.trim().isEmpty()) {
+    throw new GradleException('clientSmokeGallery requires one or more exact gallery ability IDs.')
+}
+// Optional experimental shader jars are client-test-only, not localRuntime.
+def shaderSmokeMode = providers.gradleProperty('shaderSmokeMode').getOrElse('baseline')
+if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon'])) {
+    throw new GradleException('Unknown isolated shader smoke mode.')
+}
+def shaderTestRuntime = shaderSmokeMode != 'baseline'
+def activeShaderRole = shaderSmokeMode in ['complementary','photon'] ? shaderSmokeMode : null
+def shaderToggleSmoke = providers.gradleProperty('shaderToggleSmoke').map { it.toBoolean() }.getOrElse(false)
+if (shaderToggleSmoke && activeShaderRole == null) {
+    throw new GradleException('Shader toggle smoke requires an active pinned shader mode.')
+}
+if (shaderTestRuntime && !fullPackRuntime) {
+    throw new GradleException('Shader experiment requires -PfullPackRuntime=true.')
+}
+def shaderLock = new JsonSlurper().parse(file('shader-test.lock.json'))
+if (shaderLock.schema != 1 || shaderLock.minecraft != minecraft_version
+        || shaderLock.neoforge != neo_version || shaderLock.scope != 'disposable client test only; not managed delivery') {
+    throw new GradleException('Unsupported shader test lock.')
+}
+def shaderRoles = ['iris','sodium'] + (activeShaderRole == null ? [] : [activeShaderRole])
+def shaderTestArtifacts = shaderTestRuntime ? shaderLock.artifacts.findAll { it.role in shaderRoles } : []
+if (shaderTestRuntime && (shaderTestArtifacts.size() != shaderRoles.size()
+        || (shaderTestArtifacts.collect { it.role } as Set) != (shaderRoles as Set))) {
+    throw new GradleException('Incomplete or ambiguous shader test artifacts.')
+}
+def shaderTestMods = shaderTestArtifacts.findAll { it.role in ['iris','sodium'] }
+def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find { it.role == activeShaderRole }
+if (clientSmokeGallery != null && shaderTestRuntime) {
+    throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
+}
+def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
+        (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
+            "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
@@ -109,6 +148,33 @@ configurations {
     clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
 }
 
+// Reproduce the reviewed staff source before either archive is assembled. The
+// source companion remains unloaded; only NeoForge's exact Jar-in-Jar entry is
+// a runtime mod. Keeping this as a subproject prevents foreign classes from
+// entering the first-party class namespace.
+evaluationDependsOn(':wukongProvider')
+def wukongProvider = project(':wukongProvider')
+def prepareWukongProvider = tasks.register('prepareWukongProvider', Exec) {
+    group = 'build setup'
+    description = 'Reproduces the native staff from the reviewed, clean upstream commit.'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../tools/prepare_wukong_provider.py'),
+            file('../tools/prepare_wukong_staff_registry.mjs'),
+            file('../tools/prepare_wukong_staff_neoforge.mjs'),
+            file('../tools/migrate_wukong_staff_runtime.mjs'),
+            file('../tools/prepare_wukong_staff_resources.mjs')
+    outputs.dir file('../.wukong-port-work')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'tools/prepare_wukong_provider.py'
+    def upstream = providers.gradleProperty('wukongUpstream').orNull
+    if (upstream != null) args '--upstream', upstream
+}
+wukongProvider.tasks.named('compileJava').configure { dependsOn prepareWukongProvider }
+wukongProvider.tasks.named('processResources').configure { dependsOn prepareWukongProvider }
+wukongProvider.tasks.named('sourcesJar').configure { dependsOn prepareWukongProvider }
+def wukongRuntimeJar = wukongProvider.tasks.named('jar', Jar)
+def wukongSourcesJar = wukongProvider.tasks.named('sourcesJar', Jar)
+
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
@@ -149,8 +215,16 @@ neoForge {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
-            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            if (clientSmokeGallery != null) systemProperty 'huntersgates.clientSmokeGallery', clientSmokeGallery
+            systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
+            systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
+            if (selectedShader != null) {
+                systemProperty 'huntersgates.shaderSmokeName', selectedShader.filename
+                systemProperty 'huntersgates.shaderSmokeSha256', selectedShader.sha256
+                systemProperty 'huntersgates.shaderSmokeSize', selectedShader.size.toString()
+            }
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         cityClientSmoke {
@@ -247,6 +321,8 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
+    shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -272,6 +348,27 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
             if (artifact.length() != mod.size || digest.digest().encodeHex().toString() != mod.sha256) {
                 throw new GradleException("Pinned dependency integrity check failed: ${mod.filename}")
             }
+        }
+    }
+}
+
+def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
+    group = 'verification'
+    description = 'Checks reviewed test-only shader mod bytes without changing dependency metadata.'
+    doLast {
+        shaderTestArtifacts.each { mod ->
+            def extension = mod.role in ['iris','sodium'] ? '.jar' : '.zip'
+            if (!(mod.filename ==~ /[A-Za-z0-9_.+ -]+/) || mod.filename.startsWith('.')
+                    || !mod.filename.endsWith(extension) || !(mod.sha256 ==~ /[a-f0-9]{64}/)) {
+                throw new GradleException('Unsafe shader test mod lock.')
+            }
+            def artifact = file(".shader-test-libs/${mod.filename}")
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath())
+                    || artifact.length() != mod.size) {
+                throw new GradleException("Missing or changed test-only ${mod.filename}. Run tools/prepare_shader_test.py first.")
+            }
+            def hash = MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+            if (hash != mod.sha256) throw new GradleException("Shader test pin mismatch: ${mod.filename}")
         }
     }
 }
@@ -307,13 +404,118 @@ tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
 }
 
+// The environment packs are generated outside the real Prism profile. Only
+// the isolated run receives these files; the client test enables/disables them.
+def generateClientCityPacks = tasks.register('generateClientCityPacks', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.file file('../visuals/generate_city_packs.py')
+    outputs.dir layout.buildDirectory.dir('city-pack-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_city_packs.py', '--output',
+            layout.buildDirectory.dir('city-pack-fixture').get().asFile.absolutePath
+}
+
+def generateClientDungeonPack = tasks.register('generateClientDungeonPack', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_dungeon_pack.py')
+    outputs.dir layout.buildDirectory.dir('dungeon-pack-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_dungeon_pack.py', '--output',
+            layout.buildDirectory.dir('dungeon-pack-fixture').get().asFile.absolutePath
+}
+
+def generateClientSlrArtPack = tasks.register('generateClientSlrArtPack', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
+    outputs.dir layout.buildDirectory.dir('slr-art-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_slr_compat_pack.py', '--output',
+            layout.buildDirectory.dir('slr-art-fixture').get().asFile.absolutePath
+}
+
+def generateClientForgeworksPack = tasks.register('generateClientForgeworksPack', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_forgeworks_pack.py'), file('../pack.lock.json')
+    inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
+    outputs.dir layout.buildDirectory.dir('forgeworks-art-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_forgeworks_pack.py', '--output',
+            layout.buildDirectory.dir('forgeworks-art-fixture').get().asFile.absolutePath
+}
+
+def generateClientCombatArtPacks = tasks.register('generateClientCombatArtPacks', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
+    outputs.dir layout.buildDirectory.dir('combat-art-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_combat_compat_packs.py', '--output',
+            layout.buildDirectory.dir('combat-art-fixture').get().asFile.absolutePath
+}
+
+def generateClientSocietyPack = tasks.register('generateClientSocietyPack', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_forgeworks_pack.py'), file('../visuals/generate_hunter_society_pack.py'), file('../pack.lock.json')
+    inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
+    outputs.dir layout.buildDirectory.dir('society-art-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_hunter_society_pack.py', '--output',
+            layout.buildDirectory.dir('society-art-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, verifyShaderTestPins
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
-        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        def directory = layout.buildDirectory.dir(smokeDirectory).get().asFile
         delete directory
         directory.mkdirs()
+        copy {
+            from layout.buildDirectory.dir('city-pack-fixture')
+            include 'HG-City-Architecture.zip', 'HG-City-Roads.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('dungeon-pack-fixture')
+            include 'HG-Dungeon-Environments.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('slr-art-fixture')
+            include 'HG-SLR-Skill-Art.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('forgeworks-art-fixture')
+            include 'HG-Forgeworks-Materials.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('combat-art-fixture')
+            include 'HG-EpicFight-Skill-Art.zip', 'HG-WoM-Skill-Art.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('society-art-fixture')
+            include 'HG-HunterSociety-Office-Materials.zip'
+            into new File(directory, 'resourcepacks')
+        }
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
@@ -328,11 +530,53 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
         }
+        if (shaderTestRuntime) {
+            // These files exist only inside the disposable test directory.
+            // Use the original reviewed shader ZIP and its default settings;
+            // never add shader binaries to managed delivery or runtime JARs.
+            def configDir = new File(directory, 'config')
+            configDir.mkdirs()
+            def irisConfig = new File(configDir, 'iris.properties')
+            if (irisConfig.exists()) throw new GradleException('Locked override conflicts with isolated shader configuration.')
+            if (selectedShader == null) {
+                irisConfig.text = 'enableShaders=false\n'
+            } else {
+                def shaderDir = new File(directory, 'shaderpacks')
+                shaderDir.mkdirs()
+                def shaderFile = new File(shaderDir, selectedShader.filename)
+                if (shaderFile.exists()) throw new GradleException('Locked override conflicts with isolated shader artifact.')
+                shaderFile.bytes = file(".shader-test-libs/${selectedShader.filename}").bytes
+                irisConfig.text = "enableShaders=true\nshaderPack=${selectedShader.filename}\n"
+                if (activeShaderRole == 'photon') {
+                    // Upstream issue 357: SH Skylight exceeds the CI GPU's shared memory.
+                    // Verify the actual option exists; never rewrite the donor ZIP.
+                    new java.util.zip.ZipFile(shaderFile).withCloseable { archive ->
+                        def entry = archive.getEntry('shaders/settings.glsl')
+                        if (entry == null || entry.size <= 0 || entry.size > 1048576) {
+                            throw new GradleException('Pinned Photon settings not found or oversized.')
+                        }
+                        def settings = archive.getInputStream(entry).withCloseable { it.getText('UTF-8') }
+                        if (!(settings =~ /(?m)^\s*#define\s+SH_SKYLIGHT(?:\s|$)/).find()) {
+                            throw new GradleException('Pinned Photon SH_SKYLIGHT setting not found.')
+                        }
+                    }
+                    new File(shaderDir, selectedShader.filename + '.txt').text = 'SH_SKYLIGHT=false\n'
+                }
+            }
+        }
     }
 }
 
 tasks.named('runClientSmoke').configure {
     dependsOn prepareClientSmokeEnvironment
+}
+
+def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
+    group = 'verification'
+    description = 'Rejects stale generated catalogues and provider indexes; author powers/families, then generate explicitly.'
+    workingDir rootProject.projectDir.parentFile
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'tools/family_content.py', 'generate', '--check'
 }
 
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
@@ -491,12 +735,17 @@ tasks.named('runCityTerrainAudit').configure { dependsOn prepareCityTerrainAudit
 }
 
 tasks.withType(JavaCompile).configureEach {
-    dependsOn verifyPinnedDependencies
+    dependsOn verifyPinnedDependencies, verifyFamilySources
     options.encoding = 'UTF-8'
     options.release = 21
 }
 
 tasks.withType(ProcessResources).configureEach {
+    dependsOn verifyFamilySources
+    // Development loads the provider as localRuntime. Advertising a nested JAR
+    // in a loose resource directory would make NeoForge try to open a file
+    // which exists only in the assembled release archive.
+    exclude 'META-INF/jarjar/metadata.json'
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') {
         expand version: project.version
@@ -579,4 +828,8 @@ tasks.named('check').configure { dependsOn verifyCitySupportColumns }
 tasks.named('jar', Jar) {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
+    dependsOn wukongRuntimeJar, wukongSourcesJar
+    from('src/main/resources/META-INF/jarjar/metadata.json') { into 'META-INF/jarjar' }
+    from(wukongRuntimeJar.flatMap { it.archiveFile }) { into 'META-INF/jarjar' }
+    from(wukongSourcesJar.flatMap { it.archiveFile }) { into 'META-INF/sources' }
 }

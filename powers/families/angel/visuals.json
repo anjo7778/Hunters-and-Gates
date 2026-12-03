@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "angel",
+  "definition": {
+    "family": "angel",
+    "primary": "#fff0bc",
+    "secondary": "#ffffff",
+    "shape": "soul",
+    "glyph": "light_01",
+    "form": "angel"
+  }
+}

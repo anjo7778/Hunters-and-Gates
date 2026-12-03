@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "predator",
+  "definition": {
+    "transcendence": {
+      "name": "Apex Pursuit",
+      "mechanics": "Maintain a tactical prey dossier and intercept routes from observed motion. Exchange a mark between pursuit, feint and ally-warning roles; gain openings from observation instead of permanent damage bonuses against everything.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Trail Sense",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Prey Study",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Harrier Mark",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Predatory Feint",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Cutoff Pounce",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Exposed-Opening Strike",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Hunting Ground",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Apex Pursuit",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Line breaks, decoys, changed routes and suppression invalidate predictions; protected/neutral targets cannot become prey.",
+    "npc_strategy": "Pick the most useful hostile mark, cut off a runner, and release a chase that would leave the squad unprotected.",
+    "optional_artifact": "Hunter's Lens",
+    "id": "predator",
+    "name": "Predator",
+    "category": "physical",
+    "registered_ids": [
+      "predator_1",
+      "predator_2",
+      "predator_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "predator_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

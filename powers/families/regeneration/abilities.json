@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "family": "regeneration",
+  "abilities": [
+    {
+      "id": "regeneration_1",
+      "family": "regeneration",
+      "name": "Hunter Accelerated Recovery",
+      "summary": "Accelerated Recovery \u2014 Regeneration",
+      "detail": "Uses native hunter mana and cooldowns. aura.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "regeneration_2",
+      "family": "regeneration",
+      "name": "Hunter Second Wind",
+      "summary": "Second Wind \u2014 Regeneration",
+      "detail": "Uses native hunter mana and cooldowns. heal.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8,
+          "cleanse": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "regeneration_authority",
+      "family": "regeneration",
+      "name": "Hunter Regeneration Authority",
+      "summary": "God-class expression of Regeneration.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 320,
+          "pulse_ticks": 20,
+          "heal": 4,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

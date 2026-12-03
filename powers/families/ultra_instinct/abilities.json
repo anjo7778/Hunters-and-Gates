@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "family": "ultra_instinct",
+  "abilities": [
+    {
+      "id": "ultra_instinct_1",
+      "family": "ultra_instinct",
+      "name": "Hunter Autonomous Evasion",
+      "summary": "Autonomous Evasion \u2014 Ultra Instinct",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "dodge",
+          "chance": 0.75,
+          "duration_ticks": 160,
+          "capacity": 4
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "ultra_instinct_2",
+      "family": "ultra_instinct",
+      "name": "Hunter Reflex Counter",
+      "summary": "Reflex Counter \u2014 Ultra Instinct",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blink_strike",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 9
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "ultra_instinct_authority",
+      "family": "ultra_instinct",
+      "name": "Hunter Ultra Instinct Authority",
+      "summary": "God-class expression of Ultra Instinct.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "dodge",
+          "chance": 0.75,
+          "duration_ticks": 320,
+          "capacity": 8
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

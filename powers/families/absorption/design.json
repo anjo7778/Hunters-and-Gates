@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "absorption",
+  "definition": {
+    "transcendence": {
+      "name": "Selective Conversion",
+      "mechanics": "Keep provenance for a small set of legitimately intercepted hostile energy types and convert a bounded share into one authored discharge or allied reserve transfer. Unaccepted damage types still hurt.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Energy Profile",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Absorption",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Discharge Filter",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Stored Discharge",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reserve Transfer",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Overload Rejection",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Absorption Field",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Conversion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Conversion losses, native resource caps, decay and overload prevent positive-energy loops; self, ally and reflected-own attacks cannot refill it.",
+    "npc_strategy": "Accept a useful threat type, reject overload, and transfer only a reserve the native resource owner permits.",
+    "optional_artifact": "Conversion Crucible",
+    "id": "absorption",
+    "name": "Absorption",
+    "category": "energy",
+    "registered_ids": [
+      "absorption_1",
+      "absorption_2",
+      "absorption_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "absorption_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

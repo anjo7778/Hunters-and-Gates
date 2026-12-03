@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "family": "kinetic",
+  "abilities": [
+    {
+      "id": "kinetic_release",
+      "family": "kinetic",
+      "name": "Kinetic Release",
+      "summary": "Release energy stored from verified native guards.",
+      "detail": "Release energy stored from verified native guards. Uses native SLR mana, cooldowns, skill slots and target protection.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "operators": [
+        {
+          "type": "kinetic_release",
+          "range": 5.5,
+          "target_limit": 8,
+          "damage_per_energy": 0.65,
+          "visual": "kinetic_wave"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "kinetic_brace",
+      "family": "kinetic",
+      "name": "Impact Brace",
+      "summary": "Catch real impacts in a kinetic guard.",
+      "detail": "Stores energy only when an incoming hit is actually reduced.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 240,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160,
+          "mode": "kinetic_guard"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "kinetic_authority",
+      "family": "kinetic",
+      "name": "Hunter Kinetic Authority",
+      "summary": "God-class expression of Kinetic.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 320,
+          "mode": "kinetic_guard"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

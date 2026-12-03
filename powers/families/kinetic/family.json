@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "family": "kinetic",
+  "definition": {
+    "id": "kinetic",
+    "name": "Kinetic",
+    "category": "physical",
+    "awakening_weight": 4,
+    "enabled": true,
+    "authority": "kinetic_authority",
+    "authority_eligible": false,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": true,
+    "restricted": false,
+    "default_availability": "shared",
+    "rarity": "uncommon"
+  }
+}

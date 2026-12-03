@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "darkness",
+  "abilities": [
+    {
+      "id": "darkness_1",
+      "family": "darkness",
+      "name": "Hunter Umbral Bind",
+      "summary": "Umbral Bind \u2014 Darkness",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "darkness_2",
+      "family": "darkness",
+      "name": "Hunter Nightfall",
+      "summary": "Nightfall \u2014 Darkness",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "confuse",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "darkness_authority",
+      "family": "darkness",
+      "name": "Hunter Darkness Authority",
+      "summary": "God-class expression of Darkness.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

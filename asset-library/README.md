@@ -2,7 +2,10 @@
 
 `manifest.json` records every imported/derived file, original URL/path, author,
 license evidence, required credit, SHA-256, modifications and intended use. Only
-MIT and CC0 imports are currently admitted. Permissions were checked on the
+MIT and CC0 third-party imports are currently admitted. Original Hunters & Gates
+visual assets use a separate `first_party_assets` section with restricted paths,
+source-commit provenance and byte-identical source/bundled SHA-256 checks. This
+does not assign a new license to project-owned work or relax import permissions. Permissions were checked on the
 primary project/author sources; unresolved candidates remain research links and
 are not redistributed. Keep notices in `licenses/` and the addon JAR's matching
 `META-INF/licenses/` entries. Our addon code's rights do not replace these licenses.
@@ -13,6 +16,7 @@ are not redistributed. Keep notices in `licenses/` and the addon JAR's matching
 | Quaternius Medieval Weapons | Golden sword, claymore and sword 2, converted from original OBJ/MTL into bounded standalone floating meshes | [CC0](licenses/Quaternius-CC0.txt); voluntary credit retained |
 | Kenney Particle Pack | Twelve reviewed sprites used by the production family renderer | [CC0](licenses/Kenney-CC0.txt); voluntary credit retained |
 | Wings, Paul Fulham / pau101 | Four mantle textures and converted 16-part wing art; no donor equipment or flight code | [MIT](licenses/Wings-MIT.txt) |
+| Quaternius Ultimate Animated Animals | Reviewed wolf and stag geometry plus original idle, movement and attack clips, converted into bounded skinned meshes | [CC0](licenses/Quaternius-Animated-Animals-CC0.txt); voluntary credit retained |
 
 No FxUndertale Java classes, full mod, equippable items or donor mechanics are
 required. GeckoLib was already a pack dependency and is now declared directly.
@@ -58,9 +62,18 @@ handling and actual rendered-world tests remain separate acceptance gates.
 
 ## All-family development additions
 
-The library currently verifies 35 licensed records. Twelve Kenney CC0 sprites
+The library currently verifies 67 licensed records. Twelve Kenney CC0 sprites
 support themed family geometry; four MIT Wings textures and a converted 16-part
 rig supply Angel/Phoenix/Devil/Dragon mantles. Source URLs, authors, exact archive
 members, raw/derived hashes, license scope and notices are in `manifest.json`.
 `tools/import_family_particles.py` and `tools/import_wing_art.py` reproduce these
 bounded imports. No donor mod JAR or donor gameplay class is distributed.
+
+The independent soul-state markers use three unchanged MIT FxUndertale sprites.
+The wolf and stag preserve their original CC0 rigs and selected animations; only
+useful geometry/materials and sampled poses are packaged. Their actual native
+summon leases and opaque Minecraft rendering have local checkpoint evidence.
+That evidence does not complete the Ten Shadows moveset. Additional creature
+candidates, including a bull for Piercing Ox, remain explicitly unshipped until
+their conversion, Minecraft visuals and mechanics pass. Rejected candidates are
+retained only as provenance in `candidates/creature-models.json`.

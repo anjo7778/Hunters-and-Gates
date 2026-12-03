@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "teleportation",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Arrival",
+      "mechanics": "Preserve a few validated arrival frames with position, facing and collision clearance. Choose an eligible anchor to escape or intercept; moving geometry invalidates an arrival instead of allowing clipping.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Safe Anchor",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Blink Guard",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Linked Blink",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rescue Step",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Displaced Strike",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Return Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Instant Circuit",
+        "mastery": "master",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Arrival",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Anchor limits, unloaded areas, hostile seals and blocked destinations prevent universal escape; no forced ally teleport or dimension bypass.",
+    "npc_strategy": "Keep a retreat anchor, use native approach intent for strikes, and rescue only an eligible ally to clear ground.",
+    "optional_artifact": "Wayfinder Pin",
+    "id": "teleportation",
+    "name": "Teleportation",
+    "category": "spatial",
+    "registered_ids": [
+      "teleportation_1",
+      "teleportation_2",
+      "teleportation_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "teleportation_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

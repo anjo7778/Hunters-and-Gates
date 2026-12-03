@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "family": "reality",
+  "abilities": [
+    {
+      "id": "reality_1",
+      "family": "reality",
+      "name": "Hunter Rule of Stillness",
+      "summary": "Rule of Stillness \u2014 Reality",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "suppress",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "reality_2",
+      "family": "reality",
+      "name": "Hunter Restorative Rewrite",
+      "summary": "Restorative Rewrite \u2014 Reality",
+      "detail": "Uses native hunter mana and cooldowns. heal, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "reality_authority",
+      "family": "reality",
+      "name": "Hunter Reality Authority",
+      "summary": "God-class expression of Reality.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "suppress",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 240,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

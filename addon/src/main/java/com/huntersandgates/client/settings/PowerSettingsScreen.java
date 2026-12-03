@@ -629,6 +629,8 @@ public final class PowerSettingsScreen extends Screen {
         if (legacyUniqueBlocked && !layout.banner) list.row(new InfoRow("Unique claims paused in this upgraded world",
                 "Older saved hunters have not all been indexed. Existing holders keep their powers."));
         if (!canEdit && !notice.isBlank()) list.row(new InfoRow("World status", notice));
+        for(var info:catalog)for(String warning:info.progressionWarnings())
+            list.row(new InfoRow(info.name()+" progression",warning));
         if (!browsing()) {
             list.row(new StartRow());
             list.row(new InfoRow("Random rarity pools", "Player and NPC pools are separate. Empty groups are skipped; rarity changes frequency, never strength."));
@@ -930,6 +932,7 @@ public final class PowerSettingsScreen extends Screen {
             frame(graphics, left, top, rowWidth, rowHeight, 0xFF253B51, 0xFF192B3D, EDGE, false);
             line(graphics, name, left + 5, top + 5, rowWidth - 10, BLUE);
             wrapped(graphics, information, left + 5, top + 17, rowWidth - 10, layout.dense ? 2 : 3, MUTED);
+            if(hovered)setTooltipForNextRenderPass(Component.literal(information));
         }
     }
 

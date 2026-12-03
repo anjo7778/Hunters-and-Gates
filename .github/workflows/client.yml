@@ -29,11 +29,59 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete client pack
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Assemble source-only family PR contributions
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require current family sources and provider indexes
+        run: python tools/family_content.py generate --check
+      - name: Inspect exact pinned SLS artwork resolver
+        run: python tools/inspect_sls_icons.py
       - name: Exercise rendered client and real native skill connection
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke
       - name: Require current successful client evidence
         run: python tools/verify_client_smoke.py
+      - name: Assemble indexed optional visual ZIP collection
+        run: |
+          mkdir -p dist/full-visual-bundle
+          cp addon/build/client-test-world/resourcepacks/HG-*.zip dist/full-visual-bundle/
+          python visuals/build_pack.py --output dist/full-visual-bundle/HG-Visual-Starter.zip
+          python visuals/index_packs.py dist/full-visual-bundle/ --profile full
+      - name: Upload indexed optional visual ZIP collection
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-optional-visual-bundle-${{ github.sha }}
+          path: dist/full-visual-bundle/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional SLR compatibility artwork
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-slr-compatibility-art-${{ github.sha }}
+          path: addon/build/slr-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional Forgeworks materials
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-forgeworks-compatibility-art-${{ github.sha }}
+          path: addon/build/forgeworks-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional combat skill artwork
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-combat-compatibility-art-${{ github.sha }}
+          path: addon/build/combat-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional Hunter Society materials
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-society-office-materials-${{ github.sha }}
+          path: addon/build/society-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
       - name: Require current weighted body geometry and appearance evidence
         run: python tools/verify_phase2_appearance.py
       - name: Collect bounded scrubbed client diagnostics

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "light",
+  "definition": {
+    "transcendence": {
+      "name": "Prismatic Continuity",
+      "mechanics": "Route a bounded ray through temporary light facets, choosing an illumination, rescue marker or attack branch. Splitting divides exposure and a branch cannot simultaneously conceal and reveal the same target.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Revelation",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Light Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Prism Step",
+        "mastery": "intermediate",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Blind Angle",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Refraction Beam",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Guiding Ray",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Prismatic Return",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Radiant Lattice",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Prismatic Continuity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Opaque cover, disrupted facets and finite branches limit it; blinding respects bounded duration and accessibility settings.",
+    "npc_strategy": "Reveal a dangerous hidden threat, keep allies informed, and route a clean shot around friendly lanes.",
+    "optional_artifact": "Dawn Prism",
+    "id": "light",
+    "name": "Light",
+    "category": "energy",
+    "registered_ids": [
+      "light_1",
+      "light_2",
+      "light_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "light_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

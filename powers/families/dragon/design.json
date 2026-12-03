@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "family": "dragon",
+  "definition": {
+    "transcendence": {
+      "name": "Ancient Dragon",
+      "mechanics": "Choose an authored draconic aspect changing breath geometry, scales and movement limitations. A powerful breath commits the chosen aspect and exposes a matching weakness; native walking and weapon combat remain available where the form permits.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Draconic Senses",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Scale Guard",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Breath Sweep",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Wing Burst",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Dragon Pressure",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Tail Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Elemental Breath Choice",
+        "mastery": "expert",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Elder Breath",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ancient Scales",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ancient Dragon",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Aspect weaknesses, breath warm-up, tight terrain, native energy and suppression matter; no destructive boss grief or permanent size escalation.",
+    "npc_strategy": "Pick an aspect for the threat, sweep away from allies, and avoid giant-form casting in cramped native navigation lanes.",
+    "optional_artifact": "Dragonheart Scale",
+    "id": "dragon",
+    "name": "Dragon",
+    "category": "transformations",
+    "registered_ids": [
+      "dragon_1",
+      "dragon_2",
+      "dragon_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "dragon_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Retain the licensed Wings textures/rig and native actor skeleton. Assess a high-quality authored/permission-verified species model where a full creature form is intended; existing wing/aura starter evidence does not verify that future model."
+  }
+}

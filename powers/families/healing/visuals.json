@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "healing",
+  "definition": {
+    "family": "healing",
+    "primary": "#66dca3",
+    "secondary": "#ecfff2",
+    "shape": "leaf",
+    "glyph": "light_01",
+    "form": "none"
+  }
+}

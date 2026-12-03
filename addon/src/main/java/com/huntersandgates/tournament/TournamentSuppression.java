@@ -43,7 +43,8 @@ public final class TournamentSuppression {
             ResourceLocation.fromNamespaceAndPath("minecraft", "nsword"));
     private static final Set<PowerCatalog.Operator> UNSAFE = EnumSet.of(
             PowerCatalog.Operator.REVIVE, PowerCatalog.Operator.PORTAL,
-            PowerCatalog.Operator.ANCHOR, PowerCatalog.Operator.PHASE);
+            PowerCatalog.Operator.ANCHOR, PowerCatalog.Operator.PHASE,
+            PowerCatalog.Operator.EXTENSION);
     private static final Set<String> SAFE_ENCHANTMENTS = Set.of("sharpness", "smite", "bane_of_arthropods",
             "knockback", "sweeping_edge", "unbreaking", "mending", "protection", "projectile_protection",
             "blast_protection", "fire_protection", "feather_falling", "respiration", "aqua_affinity",
@@ -281,6 +282,9 @@ public final class TournamentSuppression {
         int index = cap(actor).ordinal();
         if (step.type() == PowerCatalog.Operator.DOMAIN && index < Rank.B.ordinal()) return false;
         if (step.type() == PowerCatalog.Operator.SUMMON && step.integer("count", 1) > summonLimit(actor)) return false;
+        // Grouped controllers do not turn many simultaneous weapons into one
+        // sanctioned construct. New extension handlers need a separate review.
+        if (step.integer("node_count", 0) > constructLimit(actor)) return false;
         if (step.type() == PowerCatalog.Operator.COPY && step.text("mode", "").equals("steal")) return false;
         if (step.type() == PowerCatalog.Operator.CONTROL && Set.of("execute", "seal", "suppress").contains(step.text("mode", ""))) return false;
         if (step.number("range", 0) > Math.min(32, 12 + index * 2)

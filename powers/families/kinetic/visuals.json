@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "kinetic",
+  "definition": {
+    "family": "kinetic",
+    "primary": "#ffad42",
+    "secondary": "#fff0c7",
+    "shape": "energy",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

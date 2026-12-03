@@ -43,6 +43,9 @@ public final class NativeKineticClientProbe {
     private static volatile Map<String, Object> evidence = Map.of();
 
     private NativeKineticClientProbe() {}
+    public static boolean isFixturePresence(net.minecraft.world.entity.Entity entity){
+        return hunterId!=null&&entity.getPersistentData().getString(HunterPresenceManager.TAG_PROFILE_ID).equals(hunterId.toString());
+    }
 
     /** Setup holds native support skills; it never deals damage or grants charge/resources. */
     public static void prepare(ServerPlayer player) {

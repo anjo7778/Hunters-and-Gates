@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "destruction",
+  "definition": {
+    "family": "destruction",
+    "primary": "#8e38bc",
+    "secondary": "#f9adff",
+    "shape": "void",
+    "glyph": "star_01",
+    "form": "none"
+  }
+}

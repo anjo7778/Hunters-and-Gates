@@ -13,6 +13,18 @@ import net.minecraft.world.phys.Vec3;
 /** Layered licensed masks and faceted geometry. No model is selected by arbitrary file input. */
 public final class FamilyGeometry {
     private FamilyGeometry() {}
+    /** Reference Minecraft's animated fire atlas; no copied texture or placed fire block. */
+    public static void animatedFlame(PoseStack pose,MultiBufferSource buffers,Vec3 at,float width,float height,int color){
+        var sprite=Minecraft.getInstance().getTextureAtlas(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS)
+                .apply(ResourceLocation.withDefaultNamespace("block/fire_0"));
+        pose.pushPose();pose.translate(at.x,at.y,at.z);pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+        var vertices=buffers.getBuffer(RenderType.entityCutoutNoCull(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS));
+        float[][] points={{-width,0,sprite.getU0(),sprite.getV1()},{width,0,sprite.getU1(),sprite.getV1()},
+                {width,height,sprite.getU1(),sprite.getV0()},{-width,height,sprite.getU0(),sprite.getV0()}};
+        for(var point:points)vertices.addVertex(pose.last().pose(),point[0],point[1],0).setColor(color|0xff000000)
+                .setUv(point[2],point[3]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(pose.last(),0,0,1);
+        pose.popPose();
+    }
     public static void sprite(PoseStack pose,MultiBufferSource buffers,Vec3 at,String glyph,int color,float alpha,float scale,float rotation){
         pose.pushPose();pose.translate(at.x,at.y,at.z);pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());pose.mulPose(Axis.ZP.rotationDegrees(rotation));
         var texture=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/particle/kenney_"+glyph+".png");

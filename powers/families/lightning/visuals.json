@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "lightning",
+  "definition": {
+    "family": "lightning",
+    "primary": "#53bfff",
+    "secondary": "#e9fbff",
+    "shape": "storm",
+    "glyph": "spark_01",
+    "form": "none"
+  }
+}

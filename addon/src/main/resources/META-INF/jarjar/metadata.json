@@ -1,0 +1,16 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "com.p1nero.wukong",
+        "artifact": "wukong-native-staff"
+      },
+      "version": {
+        "range": "[1.0.0-neoforge-staff-port.1]",
+        "artifactVersion": "1.0.0-neoforge-staff-port.1"
+      },
+      "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+      "isObfuscated": false
+    }
+  ]
+}

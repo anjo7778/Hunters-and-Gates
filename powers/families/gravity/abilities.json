@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "gravity",
+  "abilities": [
+    {
+      "id": "gravity_1",
+      "family": "gravity",
+      "name": "Hunter Gravitic Well",
+      "summary": "Gravitic Well \u2014 Gravity",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "gravity_2",
+      "family": "gravity",
+      "name": "Hunter Repulsion",
+      "summary": "Repulsion \u2014 Gravity",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 7,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "gravity_authority",
+      "family": "gravity",
+      "name": "Hunter Gravity Authority",
+      "summary": "God-class expression of Gravity.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 240,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "transcendent"
+    }
+  ]
+}

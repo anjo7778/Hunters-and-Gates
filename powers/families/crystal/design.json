@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "crystal",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Lattice",
+      "mechanics": "Route a beam through a limited graph of owned prisms. Splits divide a single damage budget, while sacrificing a prism changes the graph and opens a protected line for an ally.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Prism Anchor",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Resonant Facet",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crystal Cage",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Refracted Lance",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Clear Resonance",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Facet Return",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Prismatic Citadel",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sevenfold Refraction",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Lattice",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Prisms require clear paths and can break; splitting never duplicates full damage; tuning occupies finite nodes and cannot produce harvestable crystal blocks.",
+    "npc_strategy": "Build a short useful graph, favor clear angled shots over random prisms, and sacrifice outer facets when defending a teammate.",
+    "optional_artifact": "Prism Seed",
+    "id": "crystal",
+    "name": "Crystal",
+    "category": "elemental",
+    "registered_ids": [
+      "crystal_1",
+      "crystal_2",
+      "crystal_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "crystal_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

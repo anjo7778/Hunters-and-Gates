@@ -105,14 +105,9 @@ public final class TransportService {
         boolean emergency = purpose == Purpose.EMERGENCY && kind != ActorKind.PLAYER;
         Quote quote = quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
         if (emergency && quote.available()) {
-            List<Route> rescue = new ArrayList<>();
-            for (Route route : quote.legs()) {
-                Route free = new Route("rescue/" + route.id(), route.origin(), route.destination(), route.mode(), route.country(), route.distance(),
-                        0, route.duration(), 1, route.status(), route.verification(), route.roadEdges());
-                if (state.routes.size() >= TransportState.MAX_ROUTES && state.route(free.id()) == null) return fail("Emergency dispatch capacity is full.");
-                state.register(free); rescue.add(free);
-            }
-            quote = new Quote(true, "Public emergency dispatch", 0, quote.departure(), quote.arrival(), List.copyOf(rescue));
+            List<Route> rescue = state.emergencyItinerary(quote.legs());
+            if (rescue.isEmpty()) return fail("Emergency dispatch route or registry capacity is unavailable.");
+            quote = new Quote(true, "Public emergency dispatch", 0, quote.departure(), quote.arrival(), rescue);
         }
         if (!quote.available()) return fail(quote.message());
         var data = SocietyServices.nativeData(server); long cycle = clock(server);
@@ -204,7 +199,11 @@ public final class TransportService {
 
     private static void reroute(MinecraftServer server, TransportState state, Trip trip, long cycle) {
         Route current = state.route(trip.currentRoute()); if (current == null) return;
-        List<Route> alternative = state.itinerary(current.origin(), trip.destination(), cycle, trip.refundable(), EnumSet.allOf(Mode.class));
+        // Emergency passengers retain free dispatch on retry; the canonical
+        // quote still has its real fare before the emergency variant is derived.
+        long budget = trip.purpose() == Purpose.EMERGENCY && trip.actor().kind() != ActorKind.PLAYER
+                ? TransportState.MAX_MONEY : trip.refundable();
+        List<Route> alternative = state.itinerary(current.origin(), trip.destination(), cycle, budget, EnumSet.allOf(Mode.class));
         if (alternative.isEmpty()) return;
         // A disruption cannot silently debit a second fare. Cancel escrow and book a funded new itinerary.
         if (!state.cancel(trip.actor(), trip.id(), cycle)) return;

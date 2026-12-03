@@ -34,6 +34,73 @@ final class TransportStateTest {
         assertEquals(List.of("a","b"),s.itinerary("home","work",0,12,Set.of(Mode.BUS)).stream().map(Route::id).toList());
         assertTrue(s.itinerary("home","work",0,11,Set.of(Mode.BUS)).isEmpty());s.closeRoad("cell/0/0",true);assertTrue(s.itinerary("home","work",0,999,Set.of(Mode.BUS)).isEmpty());
     }
+    @Test void repeatedEmergencyDispatchReusesCanonicalVariantsWithoutLeakingFreeFares(){
+        var s=state();var modes=Set.of(Mode.BUS);
+        for(int i=0;i<96;i++){
+            var normal=s.itinerary("home","work",i*10,12,modes);
+            assertEquals(List.of("a","b"),normal.stream().map(Route::id).toList());
+            var free=s.emergencyItinerary(normal);
+            assertEquals(List.of("rescue/a","rescue/b"),free.stream().map(Route::id).toList());
+            assertEquals(0,free.stream().mapToLong(Route::fare).sum());
+            assertEquals(List.of("cell/0/0"),free.getFirst().roadEdges());
+            var actor=new Actor(ActorKind.CIVILIAN,new UUID(2,i+1));
+            var ticket=s.book(new UUID(3,i+1),actor,Purpose.EMERGENCY,free,i*10,"");
+            assertEquals(0,ticket.paid());assertEquals(0,ticket.refundable());
+            s.advanceOffscreen(ticket.id(),i*10+2);s.advanceOffscreen(ticket.id(),i*10+5);
+            assertEquals(Status.ARRIVED,s.trip(ticket.id()).status());
+            assertTrue(s.itinerary("home","work",i*10,11,modes).isEmpty());
+            assertEquals(4,s.routes().size());
+        }
+        assertEquals(0,s.revenue(0));
+        s.closeRoad("cell/0/0",true);
+        assertTrue(s.emergencyItinerary(List.of(s.route("a"),s.route("b"))).isEmpty());
+        assertTrue(s.itinerary("home","work",1000,TransportState.MAX_MONEY,modes).isEmpty());
+    }
+
+    @Test void maximumLengthRouteGetsStableBoundedEmergencyIdentityWithoutTruncation(){
+        var s=new TransportState();
+        var first=route("x".repeat(127)+"a","home","station",5,2);
+        var second=route("x".repeat(127)+"b","station","work",7,3);
+        s.register(first);s.register(second);
+        var free=s.emergencyItinerary(List.of(first,second));
+        assertEquals(2,free.size());assertNotEquals(free.get(0).id(),free.get(1).id());
+        assertTrue(free.stream().allMatch(r->r.id().startsWith("rescue/hashed/")&&r.id().length()<=128));
+        assertEquals(free,s.emergencyItinerary(List.of(first,second)));
+        assertEquals(first.mode(),free.getFirst().mode());
+        assertEquals(first.verification(),free.getFirst().verification());
+        assertEquals(first.roadEdges(),free.getFirst().roadEdges());
+        assertTrue(s.emergencyItinerary(free).isEmpty(),"An emergency route is never a quotation source");
+        assertEquals(4,s.routes().size());
+    }
+
+    @Test void legacyNestedEmergencyTicketsSurviveButCannotCreateNewAliases(){
+        var s=state();
+        var old=route("rescue/rescue/a","home","station",0,2);
+        s.register(old);
+        var ticket=s.book(new UUID(4,1),ACTOR,Purpose.EMERGENCY,List.of(old),0,"");
+        assertEquals(List.of("a"),s.itinerary("home","station",0,5,Set.of(Mode.BUS)).stream().map(Route::id).toList());
+        assertTrue(s.itinerary("home","station",0,0,Set.of(Mode.BUS)).isEmpty());
+        assertTrue(s.emergencyItinerary(List.of(old)).isEmpty());
+        s.advanceOffscreen(ticket.id(),2);
+        assertEquals(Status.ARRIVED,s.trip(ticket.id()).status());
+        assertEquals(List.of(old.id()),s.trip(ticket.id()).routes());
+        assertEquals(old,s.route(old.id()));
+    }
+
+    @Test void emergencyMultiLegRegistryCapacityAndConflictingIdentityFailWithoutPartialWrites(){
+        var s=state();
+        for(int i=0;i<TransportState.MAX_ROUTES-3;i++)s.register(route("unused/"+i,"other","elsewhere",1,1));
+        long revision=s.changes();
+        assertTrue(s.emergencyItinerary(List.of(s.route("a"),s.route("b"))).isEmpty());
+        assertEquals(TransportState.MAX_ROUTES-1,s.routes().size());assertEquals(revision,s.changes());
+        assertNull(s.route("rescue/a"));assertNull(s.route("rescue/b"));
+        var conflict=state();conflict.register(route("rescue/b","station","different",0,3));
+        long before=conflict.changes();
+        assertTrue(conflict.emergencyItinerary(List.of(conflict.route("a"),conflict.route("b"))).isEmpty());
+        assertNull(conflict.route("rescue/a"));assertEquals(before,conflict.changes());
+        assertTrue(conflict.emergencyItinerary(List.of(conflict.route("b"),conflict.route("a"))).isEmpty());
+    }
+
     @Test void incidentsCannotReopenEachOthersOrManualClosure(){
         var s=state();UUID one=UUID.randomUUID(),two=UUID.randomUUID();s.closeRoad("incident/"+one+"/cell/0/0",true);s.closeRoad("incident/"+two+"/cell/0/0",true);
         s.clearIncidentClosures(one);assertFalse(s.available(s.route("a")));s.closeRoad("cell/0/0",true);s.clearIncidentClosures(two);assertFalse(s.available(s.route("a")));

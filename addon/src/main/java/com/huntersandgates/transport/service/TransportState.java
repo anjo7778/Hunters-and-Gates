@@ -1,5 +1,6 @@
 package com.huntersandgates.transport.service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -119,12 +120,52 @@ public final class TransportState {
 
     public void register(Route route) {
         Route old = routes.get(route.id);
-        if (old != null && (!old.origin.equals(route.origin) || !old.destination.equals(route.destination)
-                || old.mode != route.mode || old.distance != route.distance || old.country != route.country
-                || old.fare != route.fare || old.duration != route.duration || old.interval != route.interval))
+        if (old != null && !sameServiceIdentity(old, route))
             throw new IllegalArgumentException("A saved service identity cannot change endpoints or physical mode");
         if (old == null && routes.size() >= MAX_ROUTES) throw new IllegalStateException("Transport route budget exhausted");
         if (!route.equals(old)) { routes.put(route.id, route); changed(); }
+    }
+
+    private static boolean sameServiceIdentity(Route a, Route b) {
+        return a.origin.equals(b.origin) && a.destination.equals(b.destination)
+                && a.mode == b.mode && a.distance == b.distance && a.country == b.country
+                && a.fare == b.fare && a.duration == b.duration && a.interval == b.interval;
+    }
+
+    private static boolean emergencyRoute(Route route) {
+        return route.id.startsWith("rescue/");
+    }
+
+    /** Convert a canonical public quotation exactly once. Existing saved emergency
+     * aliases remain readable, but can never become the source of new quotations.
+     * Preflight every leg and registry slot before publishing any new route. */
+    List<Route> emergencyItinerary(List<Route> quoted) {
+        if (quoted == null || quoted.isEmpty() || quoted.size() > MAX_LEGS) return List.of();
+        var prepared = new LinkedHashMap<String, Route>();
+        var result = new ArrayList<Route>();
+        String previousDestination = null;
+        for (Route route : quoted) {
+            if (route == null || emergencyRoute(route) || !route.equals(routes.get(route.id))
+                    || !available(route) || previousDestination != null && !previousDestination.equals(route.origin))
+                return List.of();
+            String id = "rescue/" + route.id;
+            // Preserve every existing ordinary-length rescue ID and the codec's
+            // 128-character limit, including for a valid maximum-length source ID.
+            if (id.length() > 128) id = "rescue/hashed/" + UUID.nameUUIDFromBytes(
+                    ("huntersgates:emergency-route:v1:" + route.id).getBytes(StandardCharsets.UTF_8));
+            Route free = new Route(id, route.origin, route.destination, route.mode, route.country, route.distance,
+                    0, route.duration, 1, route.status, route.verification, route.roadEdges);
+            Route pending = prepared.putIfAbsent(id, free), existing = routes.get(id);
+            if (pending != null && !pending.equals(free)
+                    || existing != null && !sameServiceIdentity(existing, free)) return List.of();
+            result.add(free);
+            previousDestination = route.destination;
+        }
+        long missing = prepared.keySet().stream().filter(id -> !routes.containsKey(id)).count();
+        long updates = prepared.values().stream().filter(r -> !r.equals(routes.get(r.id))).count();
+        if (missing > MAX_ROUTES - routes.size() || updates > Long.MAX_VALUE - changes) return List.of();
+        prepared.values().forEach(this::register);
+        return List.copyOf(result);
     }
 
     public boolean available(Route route) {
@@ -168,7 +209,10 @@ public final class TransportState {
         var queue = new java.util.PriorityQueue<>(order);
         Map<String, List<Label>> labels = new HashMap<>();
         queue.add(new Label(origin, now, 0, List.of()));
-        List<Route> sorted = routes.values().stream().filter(this::available).filter(r -> allowed.contains(r.mode))
+        // Emergency fare overrides are ticket-only variants, not public routes.
+        // Including them recursively clones rescue/rescue/... and leaks free fares.
+        List<Route> sorted = routes.values().stream().filter(r -> !emergencyRoute(r))
+                .filter(this::available).filter(r -> allowed.contains(r.mode))
                 .sorted(Comparator.comparing(Route::id)).toList();
         int expanded = 0;
         while (!queue.isEmpty() && expanded++ < MAX_ROUTES * 16) {
@@ -200,7 +244,7 @@ public final class TransportState {
         Set<String> used=new LinkedHashSet<>();trips.values().forEach(t->used.addAll(t.routes));int removed=0;
         var iterator=routes.entrySet().iterator();
         while(iterator.hasNext()&&removed<32){var entry=iterator.next();String id=entry.getKey();
-            if((id.startsWith("road/")||id.startsWith("rescue/road/")||id.startsWith("owned/")||id.startsWith("ownedwalk/"))&&!used.contains(id)){iterator.remove();removed++;}}
+            if((id.startsWith("road/")||id.startsWith("rescue/")||id.startsWith("owned/")||id.startsWith("ownedwalk/"))&&!used.contains(id)){iterator.remove();removed++;}}
         if(removed>0)changed();
     }
 

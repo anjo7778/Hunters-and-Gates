@@ -77,6 +77,9 @@ neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
     addModdingDependenciesTo sourceSets.clientTest
+    // Workshop persistence regressions use real Minecraft NBT and BlockPos.
+    // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.
+    addModdingDependenciesTo sourceSets.test
 
     mods {
         huntersgates {

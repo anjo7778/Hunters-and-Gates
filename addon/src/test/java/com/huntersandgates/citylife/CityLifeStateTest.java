@@ -67,6 +67,28 @@ final class CityLifeStateTest {
         var legacy=CityLifeCodec.decode(CityLifeCodec.encode(state));
         assertTrue(legacy.restock(workshop,9));assertEquals(8,legacy.business(workshop).stock().get(Good.IRON_INGOT));
     }
+    @Test void installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership(){
+        var state=populated();String workshop="f/0/0/workshop/0";
+        assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));
+        assertTrue(state.sharedNativeWorkshop(workshop));
+        assertFalse(state.sharedNativeWorkshop("f/0/0/shop/0"));
+        assertFalse(state.sharedNativeWorkshop("missing"));
+        var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),workshop));
+        person.location=workshop;person.routine=Routine.WORKING;
+        assertTrue(state.creditCivilian(person.id(),10_000));
+        var deed=state.property(workshop);long version=deed.version(),total=state.totalGold();
+        assertTrue(state.tryAcquireBusiness(person.id(),workshop));
+        assertEquals(person.id(),deed.owner().id());assertEquals(version+1,deed.version());
+        assertEquals(total,state.totalGold());assertTrue(state.sharedNativeWorkshop(workshop));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(restored.sharedNativeWorkshop(workshop));assertEquals(total,restored.totalGold());
+        deed.locked=true;assertFalse(state.sharedNativeWorkshop(workshop));deed.locked=false;
+        person.health=0;assertFalse(state.sharedNativeWorkshop(workshop));person.health=20;
+        state.business(workshop).employees.remove(person.id());assertFalse(state.sharedNativeWorkshop(workshop));
+        state.business(workshop).employees.add(person.id());assertTrue(state.sharedNativeWorkshop(workshop));
+        deed.owner=Owner.player(UUID.randomUUID());assertFalse(state.sharedNativeWorkshop(workshop));
+    }
     @Test void employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus(){
         var state=populated();String shop="f/0/0/shop/0";
         var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();

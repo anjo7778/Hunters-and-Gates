@@ -78,6 +78,28 @@ final class WorkshopCityFurnishing {
                 &&NpcWorkshopAdmission.CityAccess.proof(level,bay,site.pylon().above(),false);
         }catch(RuntimeException|LinkageError unavailable){return false;}
     }
+    /** No sale across a physical custody boundary, even if the scheduler is disabled. */
+    static boolean canTransfer(ServerLevel level,CommerceState state,String facility){
+        if(state.workshopJobs.values().stream().anyMatch(j->j.facility().equals(facility))
+                ||state.workshopFuel.values().stream().anyMatch(j->j.facility().equals(facility)))return false;
+        var site=state.workshopFurnishings.get(facility);
+        // With native manufacturing enabled, retain civic authority until the
+        // initial city bay has been furnished. Ordinary legacy businesses
+        // with no native installation remain tradable when it is disabled.
+        if(site==null)return !WorkshopScheduler.enabled()&&state.workshopClosed.isEmpty();
+        if(!site.complete()||state.workshopClosed.values().stream().anyMatch(j->
+                j.station().equals(site.station())||j.pylon().equals(site.pylon())))return false;
+        try{
+            if(!physical(level,site)||WorkshopAccess.denies(level,site.station(),true)
+                    ||WorkshopAccess.denies(level,site.pylon(),true)
+                    ||!NativeWorkshopIsolation.isolated(level,site.station(),site.pylon(),0))return false;
+            var station=WorkshopMachineCustody.anvil(level,site.station());
+            var raw=station.getClass().getMethod("getItemHandler",Direction.class).invoke(station,(Object)null);
+            if(!(raw instanceof WorkshopGuardedInventory handler))return false;
+            for(int slot=0;slot<handler.getSlots();slot++)if(!handler.getStackInSlot(slot).isEmpty())return false;
+            return true;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
+    }
     /** A receipt prevents automatic reinstallation after destruction or partial failure. */
     static boolean readyOrInstall(ServerLevel level,CommerceState state,NpcWorkshopAdmission.Bay bay){
         if(!ModList.get().isLoaded("slrforge")||level==null||!level.getServer().isSameThread())return false;
@@ -85,13 +107,15 @@ final class WorkshopCityFurnishing {
         if(prior!=null){
             if(!same(prior,planned)||!physical(level,prior))return false;
             if(prior.complete())return installed(level,state,bay);
+            if(!NpcWorkshopAdmission.CityAccess.publicDeed(level,bay))return false;
             var a=WorkshopMachineCustody.anvil(level,prior.station());var p=WorkshopMachineCustody.pylon(level,prior.pylon());
             if(!NativeWorkshopIsolation.isolated(level,prior.station(),prior.pylon(),0)
                     ||!WorkshopSaveCheckpoint.machines(level,a,p))return false;
             state.workshopFurnishings.put(prior.facility(),prior.completed());state.changed();
             return WorkshopSaveCheckpoint.society(level,state);
         }
-        if(state.workshopFurnishings.size()>=MAX_SITES||!pristine(level,bay))return false;
+        if(!NpcWorkshopAdmission.CityAccess.publicDeed(level,bay)
+                ||state.workshopFurnishings.size()>=MAX_SITES||!pristine(level,bay))return false;
         // Original civic installation authorization is saved before placement.
         state.workshopFurnishings.put(planned.facility(),planned);state.changed();
         if(!WorkshopSaveCheckpoint.society(level,state))return false;

@@ -56,8 +56,8 @@ final class WorkshopReservations {
         // overlapping physical station/pylon cells across different deeds.
         return !a.hunter().equals(b.hunter())&&!a.presence().equals(b.presence())
             &&!a.facility().equals(b.facility())
-            &&!a.station().equals(b.station())&&!a.pylon().equals(b.pylon())
-            &&!a.station().equals(b.pylon())&&!a.pylon().equals(b.station());
+            &&Collections.disjoint(Set.of(a.station(),a.pylon(),a.pylon().above()),
+                Set.of(b.station(),b.pylon(),b.pylon().above()));
     }
     private static boolean unencumbered(Lot lot,Job job,Debit debit,boolean locked){
         return lot!=null&&lot.owner.equals(Owner.hunter(job.hunter()))&&lot.stockCountry==job.country()
@@ -76,6 +76,7 @@ final class WorkshopReservations {
      */
     static boolean protects(CommerceState state,BlockPos position,boolean perimeter){
         if(position==null)return false;
+        if(WorkshopCollection.protects(state,position,perimeter))return true;
         int radius=perimeter?1:0;
         for(var job:state.workshopJobs.values())
             if(within(position,job.station(),radius)||within(position,job.pylon(),radius)
@@ -103,6 +104,8 @@ final class WorkshopReservations {
      */
     static boolean reserve(CommerceState state,Job job){
         if(state.workshopJobs.size()>=MAX_JOBS||state.workshopJobs.containsKey(job.id())
+                ||state.workshopClosed.containsKey(job.id())||WorkshopCollection.protects(state,job.station(),false)
+                ||WorkshopCollection.protects(state,job.pylon(),false)||WorkshopCollection.protects(state,job.pylon().above(),false)
                 ||otherWork(state,job.hunter())||!state.canReserveProduction(job.production())
                 ||state.workshopJobs.values().stream().anyMatch(old->!compatible(old,job)))return false;
         for(var debit:job.debits())if(!unencumbered(state.lots.get(debit.lot()),job,debit,false))return false;

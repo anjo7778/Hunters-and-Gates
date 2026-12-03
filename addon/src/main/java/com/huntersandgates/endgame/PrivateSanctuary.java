@@ -86,6 +86,12 @@ public final class PrivateSanctuary {
         if(saved==null)return Optional.empty();
         return SanctuaryLedger.get(player.getServer()).plot(player.getUUID()).filter(p->p.index()==saved.plot());
     }
+    /** Owner-only physical facilities must additionally verify current loaded signature and presence. */
+    static Optional<SanctuaryLedger.Plot> facilitiesPlot(ServerPlayer p){
+        if(p==null||!isSanctuary(p.level()))return Optional.empty();
+        return authorizedPlot(p).filter(plot->plot.contains(p.getX(),p.getY(),p.getZ())
+            &&SanctuaryLayout.signatureMatches(p.serverLevel(),plot));
+    }
     private static boolean outsideDanger(ServerPlayer p){
         var tag=p.getPersistentData();
         return p.serverLevel().dimension().equals(Level.OVERWORLD)&&!NativeHunterAccess.isInDungeon(p)
@@ -203,7 +209,8 @@ public final class PrivateSanctuary {
             .then(Commands.literal("enter").executes(c->{var p=c.getSource().getPlayerOrException();if(enter(p))return 1;
                 p.sendSystemMessage(Component.literal("[System] Sanctuary entry denied. Require native level, System access, safe Overworld location and available plot."));return 0;}))
             .then(Commands.literal("return").executes(c->leave(c.getSource().getPlayerOrException())?1:0))
-            .then(Commands.literal("emergency_return").executes(c->emergencyExit(c.getSource().getPlayerOrException())?1:0));
+            .then(Commands.literal("emergency_return").executes(c->emergencyExit(c.getSource().getPlayerOrException())?1:0))
+            .then(SanctuaryFacilities.commands());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void travel(EntityTravelToDimensionEvent event){
         if(!isSanctuary(event.getEntity().level())&&!event.getDimension().equals(DIMENSION))return;
@@ -211,7 +218,8 @@ public final class PrivateSanctuary {
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void join(EntityJoinLevelEvent event){
         if(isSanctuary(event.getLevel())&&event.getLevel() instanceof ServerLevel
-                &&!(event.getEntity() instanceof ServerPlayer)&&!(event.getEntity() instanceof ItemEntity))event.setCanceled(true);
+                &&!(event.getEntity() instanceof ServerPlayer)&&!(event.getEntity() instanceof ItemEntity)
+                &&!SanctuaryFacilities.admittingDisplay(event.getEntity()))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void blockBreak(BlockEvent.BreakEvent event){
         if(event.getLevel() instanceof ServerLevel level&&isSanctuary(level))event.setCanceled(true);
@@ -220,7 +228,10 @@ public final class PrivateSanctuary {
         if(event.getLevel() instanceof ServerLevel level&&isSanctuary(level))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void interact(PlayerInteractEvent.RightClickBlock event){
-        if(event.getEntity() instanceof ServerPlayer p&&isSanctuary(p.level()))event.setCanceled(true);
+        if(event.getEntity() instanceof ServerPlayer p&&isSanctuary(p.level())){
+            event.setCanceled(true);
+            if(event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND)SanctuaryFacilities.interact(p,event.getPos());
+        }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void use(PlayerInteractEvent.RightClickItem event){
         if(event.getEntity() instanceof ServerPlayer p&&isSanctuary(p.level())
@@ -238,6 +249,7 @@ public final class PrivateSanctuary {
         if(!(event.getEntity() instanceof ServerPlayer player)||!isSanctuary(player.level())||TRAVEL.get()==player)return;
         var plot=authorizedPlot(player).orElse(null);
         if(plot==null){
+            SanctuaryFacilities.close(player);
             if(Math.floorMod((long)player.tickCount+player.getId(),40)==0)emergencyExit(player);
             return;
         }
@@ -245,15 +257,16 @@ public final class PrivateSanctuary {
         // mismatched chunk/ledger snapshot must not become another owner's residence.
         if(Math.floorMod((long)player.tickCount+player.getId(),40)==0
                 &&!SanctuaryLayout.signatureMatches(player.serverLevel(),plot)){
-            emergencyExit(player);return;
+            SanctuaryFacilities.close(player);emergencyExit(player);return;
         }
         if(!plot.contains(player.getX(),player.getY(),player.getZ())){
+            SanctuaryFacilities.close(player);
             var destination=Vec3.atBottomCenterOf(SanctuaryLayout.landing(plot));
             if(safe(player.serverLevel(),player,destination)){
                 player.connection.teleport(destination.x,destination.y,destination.z,0,0);
                 player.fallDistance=0;player.setDeltaMovement(Vec3.ZERO);
             }else if(Math.floorMod((long)player.tickCount+player.getId(),40)==0)emergencyExit(player);
-        }
+        }else SanctuaryFacilities.tick(player,plot);
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){NEXT_PREPARE.remove(event.getServer());}
 }

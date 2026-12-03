@@ -142,6 +142,37 @@ public final class SystemSanctuaryGameTests {
                 mob.setPos(player.getX()+2,player.getY(),player.getZ());
                 helper.assertTrue(!target.addFreshEntity(mob),"The actual entity admission event denies mob spawn");
                 helper.assertTrue(!PrivateSanctuary.enter(player),"An active sanctuary visit cannot allocate another residence");
+                player.setPos(plot.x()-9.5,64,plot.z()-5.5);
+                helper.assertTrue(com.huntersandgates.endgame.SanctuaryFacilities.refreshGallery(player),
+                    "Actual authorized gallery creates native private achievement text displays");
+                var displayArea=new net.minecraft.world.phys.AABB(plot.x()-12,64,plot.z()-10,plot.x()-9,68,plot.z()-2);
+                var displays=target.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,displayArea,
+                    body->body.getPersistentData().hasUUID("huntersgates:sanctuary_display_owner")
+                        &&body.getPersistentData().getUUID("huntersgates:sanctuary_display_owner").equals(player.getUUID()));
+                helper.assertTrue(displays.size()==3,"Exactly three physical read-only owner trophy displays exist");
+                var display=net.minecraft.world.entity.EntityType.TEXT_DISPLAY.create(target);
+                helper.assertTrue(display!=null,"Native text display factory exists");
+                display.setPos(player.getX(),player.getY()+2,player.getZ());
+                display.getPersistentData().putUUID("huntersgates:sanctuary_display_owner",player.getUUID());
+                helper.assertTrue(!target.addFreshEntity(display),"Copied-looking display is not an admitted private trophy");
+                player.setPos(plot.x()+8.5,64,plot.z()-6.5);
+                var rawKey=net.minecraft.resources.ResourceLocation.parse("huntersgates:raw_mithril");
+                var raw=new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(rawKey),3);
+                var priorHand=player.getMainHandItem().copy();
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,raw);
+                var lab=com.huntersandgates.endgame.SanctuaryFacilities.labReport(player).orElseThrow();
+                helper.assertTrue(lab.stream().anyMatch(line->line.contains("huntersgates:mithril_ingot"))
+                    &&net.minecraft.world.item.ItemStack.matches(player.getMainHandItem(),raw),
+                    "Actual laboratory previews a native recipe without consuming or creating items");
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,priorHand);
+                helper.assertTrue(!com.huntersandgates.endgame.SanctuaryFacilities.beginCourse(player),
+                    "A player away from the physical start cannot start movement practice");
+                player.setPos(plot.x()+3.5,64,plot.z()-1.5);
+                helper.assertTrue(com.huntersandgates.endgame.SanctuaryFacilities.beginCourse(player),
+                    "The owner can start timed native movement practice at the actual training area");
+                com.huntersandgates.endgame.SanctuaryFacilities.close(player);
+                helper.assertTrue(displays.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved),
+                    "Closing private facilities retires their real physical displays");
                 fixture.state().Player=false;
                 helper.assertTrue(PrivateSanctuary.leave(player)&&player.serverLevel()==home
                     &&player.position().distanceToSqr(before)<1&&!player.hasData(PrivateSanctuary.RETURN)

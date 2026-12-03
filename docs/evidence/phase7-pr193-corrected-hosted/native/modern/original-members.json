@@ -1,0 +1,44 @@
+[
+  {
+    "path": "full-coarse-survey-cost.json",
+    "bytes": 1067,
+    "compressed_bytes": 438,
+    "crc32": "2145c1ed",
+    "sha256": "620a2a3849503bdd4dde5005370e67d820bdb386405278ca7f13375eccd6dc57"
+  },
+  {
+    "path": "full-latest.log.gz",
+    "bytes": 135412,
+    "compressed_bytes": 106504,
+    "crc32": "8dd6eac0",
+    "sha256": "cf1ee2f4ec73c48d52f09d7135b6f33a02e71248c99ed6026aa6161811880506"
+  },
+  {
+    "path": "full-native.xml",
+    "bytes": 89780,
+    "compressed_bytes": 18324,
+    "crc32": "fb337917",
+    "sha256": "523f25487f8f9474f6296de60c921693ab78aa1eb029c151ad6947a43b05eba9"
+  },
+  {
+    "path": "full-terrain-cost.json",
+    "bytes": 301,
+    "compressed_bytes": 210,
+    "crc32": "d22cbdec",
+    "sha256": "bf3a78d93721f65c4fe5f8aea2cc7abe16736d734268dcae058a4601c5142579"
+  },
+  {
+    "path": "server-logs.json",
+    "bytes": 395,
+    "compressed_bytes": 248,
+    "crc32": "35d70ef4",
+    "sha256": "ab1af8c09c8df2814810bfda9e1d98c6a87a95cb937ab02ea0d89697cc7747b5"
+  },
+  {
+    "path": "source.json",
+    "bytes": 167,
+    "compressed_bytes": 135,
+    "crc32": "fa03390e",
+    "sha256": "77c47142df59147f4389cbf66d5a57cc4ed25f822a27a664595f84b99383f1c8"
+  }
+]

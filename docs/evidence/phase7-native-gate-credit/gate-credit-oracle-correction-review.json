@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "status": "reviewed-plan-implemented-test-only-not-built-or-run",
+  "base_commit": "f9ba035fd0990c8f1ffd61289cd6bbd7f8961a0c",
+  "base_tree": "605d508c72d2b47fe051305f594ad78b32a1c44d",
+  "corresponding_hosted_source": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "changed_paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+      "before_bytes": 65548,
+      "before_sha256": "b7886444e480bbe1bc650b251b00987b21c849d86da847578fa71d5e472384e7",
+      "after_bytes": 68069,
+      "after_sha256": "91affa56b30becad6b427fdd9cfa699f05a1e903e261189e7dfbdd0b73a7f8af"
+    }
+  ],
+  "assertion_preservation": {
+    "original_total": 45,
+    "original_complete_calls_unchanged_verbatim": 44,
+    "frozen_total": 47,
+    "candidate_total": 47,
+    "frozen_complete_calls_unchanged_verbatim": 46,
+    "one_modified_call": "Actual scoped native return assertion",
+    "predicate_change": "Exactly the two transient current-queue presence/unique-occurrence conjuncts replaced; all six other predicate clauses byte-for-byte unchanged.",
+    "before_predicate": "!hunter.state().dungeoning\n                                && hunter.player.getPersistentData().getString(\"slr_dungeon_instance\").isEmpty()\n                                && !instance.participants().contains(hunter.player.getUUID())\n                                && hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100\n                                && cleared.contains(gate.getStringUUID())\n                                && cleared.indexOf(gate.getStringUUID()) == cleared.lastIndexOf(gate.getStringUUID())\n                                && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()\n                                && !GateEntryManager.isOccupied(gate)",
+    "after_predicate": "!hunter.state().dungeoning\n                                && hunter.player.getPersistentData().getString(\"slr_dungeon_instance\").isEmpty()\n                                && !instance.participants().contains(hunter.player.getUUID())\n                                && hunter.player.distanceToSqr(Vec3.atCenterOf(civic.fixtureOrigin)) < 100\n                                && nativeCompletionCreditedOnce()\n                                && nativeCompletionQueueConsistent(cleared)\n                                && DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isEmpty()\n                                && !GateEntryManager.isOccupied(gate)",
+    "other_diagnostic_assertions": "Old forced and new real-cadence assertions retained verbatim."
+  },
+  "implemented_requirements": {
+    "publication": "Actual matching published-callback string retained without mutation; one mark/publication; exact native GateCompletionTokens.contains plus original unique-occurrence check on captured publication string.",
+    "credit": "Baseline>=0; exactly one finishRaid HEAD/RETURN; before==baseline; after/current==baseline+1.",
+    "unconsumed_state": "One exact current token, nativeConsumptions==0, same live gate object still registered.",
+    "consumed_state": "No exact current token, nativeConsumptions==1, actual Event class EntityTickEvent$Post, gate removed.",
+    "no_null_queue_acceptance": true,
+    "no_production_guard": true
+  },
+  "observer_scope": "Only store actual immutable queued String and report accurate publication/queue/credit labels. Existing consumer operation, native calls and settlement observers untouched.",
+  "diagnostic_labels": {
+    "moments": [
+      "before-native-return-validation",
+      "native-return-validation-failed"
+    ],
+    "publication": [
+      "nativePublicationQueue",
+      "publicationTokenUnique"
+    ],
+    "queue": [
+      "completionTokenQueued",
+      "queuedCompletionTokenUnique",
+      "nativeCompletionQueue",
+      "completionQueueUsedByValidation",
+      "completionTokenQueuedAtValidation",
+      "queuedCompletionTokenUniqueAtValidation",
+      "nativeCompletionQueueConsistentAtValidation"
+    ],
+    "credit": [
+      "nativeCompletionCreditedOnce",
+      "nativeProfileBeforeJourney",
+      "nativeProfileCurrent",
+      "profileBeforeSettlement",
+      "profileAfterSettlement"
+    ]
+  },
+  "controls_preserved": {
+    "force_blocks": "identical",
+    "cadence_blocks": "identical",
+    "direct_consumer_calls": "same single old forced invocation only",
+    "publication_callback": "identical except actual queue snapshot assignment",
+    "consumer_and_settlement_callbacks": "identical",
+    "limits": "30000ticks/120seconds unchanged",
+    "production_and_workflow_edits": false
+  },
+  "protected_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeGateClearObservation.java",
+      "sha256": "c222a075c7f520d4e0cf12e13ea7c0d80be98a404aff435a34b9ae912cbcc38a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearPublicationObservationMixin.java",
+      "sha256": "fba547e4ab6eea45e21d5cb62145617b34479c22333e06f3fd53487345ab87c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearConsumptionObservationMixin.java",
+      "sha256": "027781e0208b6dd2596331e07cf2d21a3fec67a7b50bbaa60ff772cf21ec2df7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeGateClearSettlementObservationMixin.java",
+      "sha256": "bce660fb0787d95ce1b0476c332a375bb85b6ba8b51bc5da396582be3ff9218d"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+      "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java",
+      "sha256": "3c30bff4a293c9162f295b28306057c22f47a05ffe1a525703b80e84a2489ff0"
+    },
+    {
+      "path": "addon/build.gradle",
+      "sha256": "b4be4e4ee415833472206b822cf473d6495b63066c88dba5ad6d76a290ac71f4"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": ".github/workflows/phase7-native-transition-diagnostic.yml",
+      "sha256": "8ef0ceb3797e2065407da0b67141d348014e1d402b92c51669403174c468171c"
+    }
+  ],
+  "existing_evidence": {
+    "proof_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-2/modern-cadence/gate-semantic-review.json",
+    "proof_sha256": "09d527928beaf5a611cc47717d2afb94a2cb5ec1b5ae0e05444e44ef31f02e15",
+    "original_zip_sha256": "48e083826ce59838014f41e580edad09218a344283526f7503dfb551082f40d9",
+    "unchanged": true,
+    "outcome_remains_failed": true
+  },
+  "source_derived_expected_outcomes_not_new_test_results": [
+    "Previous natural profile+1/token-present path meets authentic publication, credit and live-unconsumed conditions.",
+    "Previous real-cadence profile+1/token-consumed/EntityTickEvent.Post path meets authentic publication, credit and ordinary-consumed conditions.",
+    "Previous forced profile0\u21920/null-event path remains rejected."
+  ],
+  "validation_performed": [
+    "git diff --check",
+    "Complete-assertion lexical extraction and multiset comparison",
+    "Exact non-token return predicate comparison",
+    "Exact forced/cadence control-body and native-callback comparison",
+    "Protected source/evidence hash checks"
+  ],
+  "native_build_or_test_run_performed": false,
+  "stage_commit_publication_performed": false,
+  "patch": "gate-credit-oracle-correction.patch",
+  "patch_sha256": "84f196f1a902697c07fb02185665240cf7c3d9dcb4291e5f9e5c172a2543294e"
+}

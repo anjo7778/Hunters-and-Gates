@@ -1,0 +1,16 @@
+[
+  {
+    "path": "native-city-tests.xml",
+    "bytes": 82676,
+    "compressed_bytes": 16814,
+    "crc32": "9be1ceb6",
+    "sha256": "181e08071c2f060ee89ae5f50eae18de9f0df272bbd1a6dabd1dc55766e5bdc5"
+  },
+  {
+    "path": "terrain-calibration.json",
+    "bytes": 133148,
+    "compressed_bytes": 8596,
+    "crc32": "6dbf867e",
+    "sha256": "d34c60fce0147e9de06183d9a0e16bb568f13821a312592b7e8d68248d48642e"
+  }
+]

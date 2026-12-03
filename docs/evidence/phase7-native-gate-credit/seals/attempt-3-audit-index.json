@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "run_id": 47206962628,
+  "job_id": 144613678191,
+  "workflow_conclusion": "success",
+  "source_commit": "b6e6f4ad310f4e974103332e2e4f6de11f3d6aa8",
+  "source_tree": "ee998b046f2dee9bbb6837682ac7e20a34d6373d",
+  "diagnostic_only": true,
+  "full_phase7_acceptance": false,
+  "profile": "modern-cadence",
+  "counts": {
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_returncode": 0,
+  "evidence_integrity_and_identity_passed": true,
+  "artifact": {
+    "id": 15774746945,
+    "bytes": 47473,
+    "sha256": "46154e8e28db2d80590327b34f172eab99f9f1fb45c76aa28099099f42e6a43c",
+    "members": 17
+  },
+  "verification": {
+    "path": "modern-cadence/verification.json",
+    "sha256": "7e361a9cde0032ac8c2a0e7d6a9ae1e3a57cd75e9500d9e5d68b32645d4c3c5a"
+  },
+  "previous_real_cadence_attempt": {
+    "run_id": 47204047728,
+    "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+    "outcome": "1PASS,1FAIL;native1;remains unchanged"
+  },
+  "limits": [
+    "This is the actual passing after result of two selected cases, not full Phase7 acceptance.",
+    "No artificial forced-consumption case was selected; no party/stale-session coverage is claimed.",
+    "Historical earlier profile values remain unobserved; no production handoff guard is established."
+  ]
+}

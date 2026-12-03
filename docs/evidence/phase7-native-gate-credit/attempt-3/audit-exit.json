@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-transition-diagnostic/hosted-attempt-3/audit-profile.py",
+    "modern-cadence"
+  ],
+  "exit_code": 0,
+  "scope": "Original evidence identity/integrity; actual2 selected native cases passed",
+  "script_sha256": "15d85504a98861f066b4fb810986f62be38c514a6611682a59a1fbac94db6f64",
+  "verification_sha256": "7e361a9cde0032ac8c2a0e7d6a9ae1e3a57cd75e9500d9e5d68b32645d4c3c5a",
+  "native_returncode": 0,
+  "diagnostic_only": true,
+  "full_acceptance": false
+}

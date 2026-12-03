@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "status": "failed_native_outcome_authenticated",
+  "acceptance": false,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "pr_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "run_id": 47190209551,
+  "job_id": 144553304008,
+  "job_conclusion": "failure",
+  "job_metadata": {
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/job-final.json",
+    "bytes": 2710,
+    "sha256": "477fa9a58788dccd7803fc8a325d0a4333bd735913696fa6c5fdaa5d3076f792"
+  },
+  "artifact": {
+    "id": 15767328968,
+    "name": "huntersgates-modern-native-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+    "original_zip": {
+      "path": "/tmp/phase7-corrected-ci-47190209551/native/modern/artifact-15767328968.zip",
+      "bytes": 126653,
+      "sha256": "47f2bbf94f73ea2200d7731cdf30e6a19ed2699de8e61c2d0310cb09795c3817"
+    },
+    "members": [
+      {
+        "path": "full-coarse-survey-cost.json",
+        "bytes": 1067,
+        "sha256": "620a2a3849503bdd4dde5005370e67d820bdb386405278ca7f13375eccd6dc57"
+      },
+      {
+        "path": "full-latest.log.gz",
+        "bytes": 135412,
+        "sha256": "cf1ee2f4ec73c48d52f09d7135b6f33a02e71248c99ed6026aa6161811880506"
+      },
+      {
+        "path": "full-native.xml",
+        "bytes": 89780,
+        "sha256": "523f25487f8f9474f6296de60c921693ab78aa1eb029c151ad6947a43b05eba9"
+      },
+      {
+        "path": "full-terrain-cost.json",
+        "bytes": 301,
+        "sha256": "bf3a78d93721f65c4fe5f8aea2cc7abe16736d734268dcae058a4601c5142579"
+      },
+      {
+        "path": "server-logs.json",
+        "bytes": 395,
+        "sha256": "ab1af8c09c8df2814810bfda9e1d98c6a87a95cb937ab02ea0d89697cc7747b5"
+      },
+      {
+        "path": "source.json",
+        "bytes": 167,
+        "sha256": "77c47142df59147f4389cbf66d5a57cc4ed25f822a27a664595f84b99383f1c8"
+      }
+    ]
+  },
+  "durable_original_zip": {
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/artifact-15767328968.zip",
+    "bytes": 126653,
+    "sha256": "47f2bbf94f73ea2200d7731cdf30e6a19ed2699de8e61c2d0310cb09795c3817"
+  },
+  "xml": {
+    "file": {
+      "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/original/full-native.xml",
+      "bytes": 89780,
+      "sha256": "523f25487f8f9474f6296de60c921693ab78aa1eb029c151ad6947a43b05eba9"
+    },
+    "cases": 771,
+    "passing": 770,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_identities": 0,
+    "nonpassing_cases": [
+      {
+        "case": {
+          "classname": "huntersgates:empty",
+          "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+          "time": "1.084"
+        },
+        "issues": [
+          {
+            "kind": "failure",
+            "attributes": {
+              "message": "(-10243060, -60, -13532131) The actual scoped native return restores the original world and clears the same native session once; dungeoning=false, instanceTag=, participant=false, distanceSquared=9.25, clearOccurrences=none, instancePresent=false, occupied=false"
+            },
+            "text": null
+          }
+        ]
+      }
+    ]
+  },
+  "ordinary_overlap": {
+    "ordinary": 673,
+    "within_modern_full": 673,
+    "modern_additional": 98,
+    "claim": "Identity overlap only; the shared red-gate case passed ordinary and failed modern."
+  },
+  "actual_server_log": {
+    "index": {
+      "profile": "full",
+      "source": "addon/build/gametest-world/logs/latest.log",
+      "archive": "full-latest.log.gz",
+      "original_bytes": 6700353,
+      "original_sha256": "350f9c2cfa2b1a2a6d7a5798403b10c12a4bec7e2b91027338682e0c96ebf5a4",
+      "compressed_bytes": 135412
+    },
+    "compressed": {
+      "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/original/full-latest.log.gz",
+      "bytes": 135412,
+      "sha256": "cf1ee2f4ec73c48d52f09d7135b6f33a02e71248c99ed6026aa6161811880506"
+    },
+    "original_bytes_verified": 6700353,
+    "original_sha256_verified": "350f9c2cfa2b1a2a6d7a5798403b10c12a4bec7e2b91027338682e0c96ebf5a4",
+    "gzip_crc_verified": true,
+    "original": {
+      "path": "/tmp/phase7-corrected-ci-47190209551/native/modern/original/full-latest.log.gz",
+      "bytes": 135412,
+      "sha256": "cf1ee2f4ec73c48d52f09d7135b6f33a02e71248c99ed6026aa6161811880506"
+    },
+    "actual_mods": [
+      {
+        "id": "automobility",
+        "version": "0.5.0.b",
+        "display": "Automobility"
+      },
+      {
+        "id": "curios",
+        "version": "9.5.1+1.21.1",
+        "display": "Curios API"
+      },
+      {
+        "id": "epicfight",
+        "version": "21.17.3.1",
+        "display": "Epic Fight"
+      },
+      {
+        "id": "epicparcool",
+        "version": "21.0.0",
+        "display": "Epic Parcool"
+      },
+      {
+        "id": "geckolib",
+        "version": "4.9.5",
+        "display": "GeckoLib 4"
+      },
+      {
+        "id": "huntersgates",
+        "version": "0.6.0-alpha.1",
+        "display": "Hunters and Gates"
+      },
+      {
+        "id": "huntersgates_test",
+        "version": "0.6.0-alpha.1",
+        "display": "Hunters and Gates Game Tests"
+      },
+      {
+        "id": "lostcities",
+        "version": "1.21-8.4.8",
+        "display": "LostCities"
+      },
+      {
+        "id": "minecraft",
+        "version": "1.21.1",
+        "display": "Minecraft"
+      },
+      {
+        "id": "mtr",
+        "version": "4.1.0-beta.2",
+        "display": "Minecraft Transit Railway"
+      },
+      {
+        "id": "neoforge",
+        "version": "21.1.259",
+        "display": "NeoForge"
+      },
+      {
+        "id": "parcool",
+        "version": "3.4.3.3",
+        "display": "ParCool!"
+      },
+      {
+        "id": "playeranimator",
+        "version": "2.0.4+1.21.1",
+        "display": "Player Animator"
+      },
+      {
+        "id": "simpleplanes",
+        "version": "5.3.9",
+        "display": "Simple Planes"
+      },
+      {
+        "id": "sls",
+        "version": "1.2.0",
+        "display": "Solo Leveling System [ADDON]"
+      },
+      {
+        "id": "hunter_society",
+        "version": "0.17.0.14",
+        "display": "Solo Leveling: Hunter Society"
+      },
+      {
+        "id": "slrdungeons",
+        "version": "0.34.1-beta",
+        "display": "SoloCraft: Dungeon Expansion"
+      },
+      {
+        "id": "slrforge",
+        "version": "1.0.0",
+        "display": "SoloCraft: Forgeworks"
+      },
+      {
+        "id": "sololeveling",
+        "version": "1.3.3",
+        "display": "SoloCraft: Reawakening"
+      },
+      {
+        "id": "wom",
+        "version": "2.0.178",
+        "display": "Weapons of miracle"
+      }
+    ],
+    "actual_ids": [
+      "automobility",
+      "curios",
+      "epicfight",
+      "epicparcool",
+      "geckolib",
+      "hunter_society",
+      "huntersgates",
+      "huntersgates_test",
+      "lostcities",
+      "minecraft",
+      "mtr",
+      "neoforge",
+      "parcool",
+      "playeranimator",
+      "simpleplanes",
+      "slrdungeons",
+      "slrforge",
+      "sls",
+      "sololeveling",
+      "wom"
+    ],
+    "expected_profile_match": true,
+    "native_completion_counts": [
+      771
+    ],
+    "native_required_pass_counts": [],
+    "native_required_failure_counts": [
+      1
+    ]
+  },
+  "console": {
+    "available": true,
+    "file": {
+      "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/job-original.log.gz",
+      "bytes": 157121,
+      "sha256": "927a738e05a0f9b72c67336236489849555f7469261c7305468d089bee3629e5"
+    },
+    "decoded_utf8_bytes": 6719716,
+    "decoded_utf8_sha256": "4c720424f0af1bb6a7605835afee1d48cfad681c84c0dad540788bc5775fdcaa",
+    "actual_checkout_line_present": true
+  },
+  "absence": {
+    "status": "not_executed",
+    "workflow_step": "skipped",
+    "xml_present": false,
+    "server_log_present": false,
+    "485_case_acceptance": false
+  },
+  "timber_cases": [
+    {
+      "case": {
+        "classname": "huntersgates:empty",
+        "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+        "time": "2.955"
+      },
+      "passing": true
+    },
+    {
+      "case": {
+        "classname": "huntersgates:empty",
+        "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+        "time": "1.457"
+      },
+      "passing": true
+    }
+  ],
+  "selected_original_log_lines": [
+    {
+      "line": 535,
+      "text": "[03Dec2026 19:58:59.242] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=240 worldTick=2403 bodyTicks=240 outputs=1 previousOutputs=0 replayTicks=0 position=(-4070.8093652178063, 100.0, -4063.778111400949) distanceSq=59.223209304425104"
+    },
+    {
+      "line": 543,
+      "text": "[03Dec2026 19:58:59.675] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=380 worldTick=2543 bodyTicks=380 outputs=2 previousOutputs=1 replayTicks=0 position=(-4070.8093652178063, 100.0, -4063.778111400949) distanceSq=59.223209304425104"
+    },
+    {
+      "line": 551,
+      "text": "[03Dec2026 19:58:59.879] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=520 worldTick=2683 bodyTicks=520 outputs=3 previousOutputs=2 replayTicks=0 position=(-4070.8093652178063, 100.0, -4063.778111400949) distanceSq=59.223209304425104"
+    },
+    {
+      "line": 557,
+      "text": "[03Dec2026 19:59:00.009] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_POST_CONTROL_BUSY_PATH bodyTicks=619 pathNodes=11 destination=BlockPos{x=-4081, y=100, z=-4064} navDone=false originalWorkComplete=true"
+    },
+    {
+      "line": 3660,
+      "text": "[03Dec2026 20:00:33.008] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=62681 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 3668,
+      "text": "[03Dec2026 20:00:33.221] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=360 worldTick=62830 bodyTicks=360 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "line": 3678,
+      "text": "[03Dec2026 20:00:33.300] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=531 worldTick=63001 bodyTicks=531 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.5666632549865, 100.0, -4062.606117482419) distanceSq=9.403490414883635"
+    },
+    {
+      "line": 4168,
+      "text": "[03Dec2026 20:00:53.772] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGateLifecycleGameTests$Fixture/]: HG_NATIVE_RED_RETURN {moment=original-return-assertion-failed, worldTick=71329, dungeonTick=71329, elapsedNativeTicks=25, playerTicks=25, player=45789f5f-86dc-4832-b351-a30e4efe61cf, dimension=minecraft:overworld, returnedOverworld=true, hasActiveGate=false, dungeoningCleared=true, bossKilled=false, instanceTag=, instanceTagCleared=true, participantRemoved=true, participants=[], position=(603.5, 80.0, 344.5), savedDunX=600.5, savedDunY=80.0, savedDunZ=344.5, nativeRequestedReturn=(603.5, 80.0, 344.5), expectedReturnOrigin=BlockPos{x=600, y=80, z=344}, gatePosition=(601.5, 80.0, 344.5), returnDistanceSquared=9.25, nearOriginalWorldPosition=true, gate=f78cd7f9-6426-4da7-85bd-8b0a8be2cb86, gateRemoved=true, gateClearRecorded=false, gateClearNotDuplicated=true, gatesCleared=, gatesClearedUsedByOriginalAssertion=, gateClearRecordedByOriginalAssertion=false, gateClearNotDuplicatedByOriginalAssertion=true, instance=faede2ab-9fcc-45fe-a3fb-abcc499218e0, nativeInstanceRemoved=true, sameNativeInstance=false, gateUnoccupied=true, playerPersistentData={PlayerPersisted:{slrdungeons_chronicle:[\"red_gate\"],slrdungeons_codex:{},slrdungeons_goals:{d:[{done:0b,ess:1,g:8,id:\"hunt_rank\",p:0,pts:62,r:4},{done:0b,ess:1,g:1,id:\"slay_boss\",p:0,pts:80,r:4},{done:0b,ess:1,g:2,id:\"clear_dungeons\",p:0,pts:90,r:4}],day:20790L,db:0b,rr:-9223372036854775808L,w:[{done:0b,ess:5,g:4,id:\"w_clear_rank\",p:0,pts:560,r:4},{done:0b,ess:4,g:8,id:\"w_bosses\",p:0,pts:480,r:4}],wb:0b,week:20787L},slrdungeons_last_run_surprise_red:1b,slrdungeons_world_quests:{}},dungeon_tag:\"f78cd7f9-6426-4da7-85bd-8b0a8be2cb86\",sl_t_stacks:0,sl_urgent_dungeon_id:\"slrdungeons:blood_catacombs\",slr_player_entry_generation:1L,slr_procedural_dungeon:0b,slr_procedural_red_gate:0b,sololeveling_shadow_monarch:{formations:[],shadows:[]}}, gatePersistentData={PortalLife:4.0d,hs_raid_ever_multiplayer:0b,hs_raid_occupied:1b,hs_raid_party_id:[I;-1730048652,-1054782085,-1164206650,159734639],hs_raid_party_members:[{id:[I;1165533023,-2032383950,-1286495474,1325294031],kind:\"PLAYER\",name:\"HG_Test\"}],hs_raid_party_owner:[I;1165533023,-2032383950,-1286495474,1325294031],hs_raid_party_owner_name:\"HG_Test\",hs_raid_party_started:71308L,hs_raid_party_type:\"SOLO\",slr_datapack_gate:1b,slr_datapack_gate_awaiting_selection:0b,slr_datapack_gate_bound_revision:1L,slr_datapack_gate_dungeon:\"slrdungeons:blood_catacombs\",slr_datapack_gate_generated:1b,slr_datapack_gate_generating:0b,slr_datapack_gate_instance:\"faede2ab-9fcc-45fe-a3fb-abcc499218e0\",slr_datapack_gate_manual:0b,slr_datapack_gate_rank:\"D\",slr_datapack_gate_start_x:24003.0d,slr_datapack_gate_start_y:81.0d,slr_datapack_gate_start_z:24006.0d,slr_guild_gate_interacted:1b,slr_procedural_rank:\"D\",slrdungeons_gate_affixes_considered:1b,slrdungeons_gate_level_settled:1b,slrdungeons_gate_named_dungeon:\"blood_catacombs\",slrdungeons_gate_named_rank:\"D\",slrdungeons_golden_considered:1b,tpx:24000.0d,tpy:80.0d,tpz:24000.0d}}"
+    },
+    {
+      "line": 4169,
+      "text": "[03Dec2026 20:00:54.057] [Server thread/ERROR] [com.huntersandgates.test.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath"
+    },
+    {
+      "line": 8371,
+      "text": "[03Dec2026 20:06:24.780] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 771 GAME TESTS COMPLETE IN 7.711 min ======================"
+    },
+    {
+      "line": 8372,
+      "text": "[03Dec2026 20:06:24.780] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 1 required tests failed :("
+    }
+  ],
+  "interpretation": {
+    "red_return": "Player return, instance/session cleanup and nearOriginalWorldPosition passed; recorded native gate-clear credit was missing. This receipt does not establish the cause.",
+    "timber": "Both cases passed modern. City-profile timber failure remains separate; firstStop is the first transition and includes the deliberate clearHands interruption."
+  },
+  "gameplay_rerun": false,
+  "source_mutation": false
+}

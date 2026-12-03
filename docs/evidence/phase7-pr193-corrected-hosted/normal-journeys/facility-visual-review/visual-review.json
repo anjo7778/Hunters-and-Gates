@@ -1,0 +1,813 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T21:51:22.462624+00:00",
+  "reviewer": "independent facility_verification agent",
+  "method": "Fresh direct individual inspection of all 9 facility PNGs and 3 passenger-flight PNGs. Original artifact extraction and existing durable selected originals hash-checked against the original report. No new rendering, source edits or full-validator rerun.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 193,
+  "run_id": 47190209551,
+  "job_id": 144553303950,
+  "artifact_id": 15775862587,
+  "artifact_sha256": "2cecd26c3dc919daa7425b51b8ea6b4a94bf6ca49b7ea2d3409a8e1de5f2c55b",
+  "artifact_bytes": 18410483,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "original_status": "failed",
+  "original_current_step": "wait for a real empty charter aircraft with open doors",
+  "full_original_validator_passed": false,
+  "full_phase7_acceptance": false,
+  "human_visual_acceptance": "not_claimed",
+  "review_counts": {
+    "original_facilities": 8,
+    "additive_airport_views": 1,
+    "passenger_flight_frames": 3,
+    "total_original_pngs_directly_reviewed": 12,
+    "new_png_copies_created": 0
+  },
+  "facility_visual_conclusion": {
+    "seven_non_airport_original_subjects_recognizable": true,
+    "original_airport_frame_unobstructed": false,
+    "supplement_documented_visibility_purpose_met": true,
+    "all_eight_original_frames_individually_clear": false,
+    "airport_comprehensive_footprint_coverage_claimed": false,
+    "finding": "The supplement resolves the original foreground-occlusion problem for a recognizable airport terminal and striped paved segment. The original occluded airport frame is preserved separately. The supplement remains sparse and hazy, with limited surroundings; no complete-footprint requirement or acceptance is inferred."
+  },
+  "airport_comparison": {
+    "same_facility": "f/1/0/airport/0",
+    "same_original_scan_sha256": "c2877eb2b04b319595f489dc8734c04dc3b16805a7d2d55b23ea18bfead766d0",
+    "scan_bounds": [
+      480,
+      67,
+      176,
+      671,
+      119,
+      271
+    ],
+    "scan_palette": {
+      "minecraft:gray_concrete": 15870,
+      "minecraft:iron_bars": 12,
+      "minecraft:lectern": 9,
+      "minecraft:light_blue_stained_glass": 1364,
+      "minecraft:sea_lantern": 36,
+      "minecraft:smooth_quartz": 3726,
+      "minecraft:smooth_quartz_stairs": 71,
+      "minecraft:smooth_stone": 73838,
+      "minecraft:white_concrete": 3123,
+      "mtr:platform": 114
+    },
+    "original_frame": 5052,
+    "supplement_frame": 5119,
+    "later_frame_delta": 67,
+    "original_pose": {
+      "roll": 0.0,
+      "requested_eye": [
+        575.5,
+        96.62000000476837,
+        150.0
+      ],
+      "same_player": true,
+      "pitch": 28.0,
+      "actual_eye": [
+        575.5,
+        96.61999988555908,
+        150.0
+      ],
+      "initialized": true,
+      "yaw": 0.0,
+      "detached": false,
+      "matches": true,
+      "requested_feet": [
+        575.5,
+        95.0,
+        150.0
+      ]
+    },
+    "supplement_pose": {
+      "roll": 0.0,
+      "requested_eye": [
+        567.5,
+        116.62000000476837,
+        180.0
+      ],
+      "same_player": true,
+      "pitch": 54.477386474609375,
+      "actual_eye": [
+        567.5,
+        116.61999988555908,
+        180.0
+      ],
+      "initialized": true,
+      "yaw": 45.0,
+      "detached": false,
+      "matches": true,
+      "requested_feet": [
+        567.5,
+        115.0,
+        180.0
+      ]
+    },
+    "supplement_target": [
+      547.5,
+      77.0,
+      200.0
+    ],
+    "supplement_feet_and_target_inside_recorded_scan_bounds": true,
+    "camera_clearance": {
+      "policy": "cached_camera_air_and_body_collision_v1",
+      "body_bounds": [
+        567.1999999880791,
+        115.0,
+        179.69999998807907,
+        567.8000000119209,
+        116.79999995231628,
+        180.30000001192093
+      ],
+      "cached_chunks": [
+        {
+          "position": [
+            35,
+            11
+          ],
+          "cached_full": true
+        }
+      ],
+      "eye_block": [
+        567,
+        116,
+        180
+      ],
+      "eye_cached_full": true,
+      "eye_state": "Block{minecraft:air}",
+      "eye_air": true,
+      "no_collision": true
+    },
+    "calculated_target_pitch_degrees": 54.477386490076206,
+    "maximum_requested_actual_eye_delta": 1.1920928955078125e-07,
+    "recorded_camera_mismatch": false,
+    "no_timing_or_pointing_fault_inferred_from_haze": true,
+    "mechanical_scope": "Four original scan samples and their native visible, nonempty, latest-successful completed meshes. Cached camera eye air and body no-collision apply additionally to the supplemental pose. These predicates do not certify every facility pixel or surrounding terrain."
+  },
+  "facilities": [
+    {
+      "capture_name": "rail_station",
+      "kind": "RAIL_STATION",
+      "facility": "f/1/0/rail_station/0",
+      "world_frame": 1476,
+      "original_file": "rail_station.png",
+      "original_bytes": 775087,
+      "sha256": "5e12e421a413fb21d92683ae2064455cf80a22688db5025708bdb85cfbb5d174",
+      "retained_original": "../original-selected/rail_station.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "Rail tracks, loop and branching approach, platforms, supports and station canopy are clearly visible. The foreground track occupies part of the frame.",
+      "visual_limits": "Does not establish service routing or interior access.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 1,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            423.5,
+            96.62000000476837,
+            -170.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            423.5,
+            96.61999988555908,
+            -170.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            423.5,
+            95.0,
+            -170.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          400,
+          67,
+          -144,
+          447,
+          103,
+          -113
+        ],
+        "sha256": "6f6be095eb167595f741b91d1e6dfbdd8d9aecebd2d5911df8b7170b9e53c308",
+        "complete": true,
+        "entrance": [
+          423,
+          72,
+          -113
+        ]
+      }
+    },
+    {
+      "capture_name": "bus_terminal",
+      "kind": "BUS_TERMINAL",
+      "facility": "f/1/0/bus_terminal/0",
+      "world_frame": 3600,
+      "original_file": "bus_terminal.png",
+      "original_bytes": 1223504,
+      "sha256": "68902ec58494672d00665696dc8ebe55125234fb3056d75a2aad8f9162d611db",
+      "retained_original": "../original-selected/bus_terminal.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "The broad rectangular roof and glazed terminal facade are clearly visible in the center, with adjacent paved roads. Trees obscure portions of the lower frontage.",
+      "visual_limits": "Does not independently establish bus boarding or entrance accessibility.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 1,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            543.5,
+            96.62000000476837,
+            -58.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            543.5,
+            96.61999988555908,
+            -58.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            543.5,
+            95.0,
+            -58.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          528,
+          67,
+          -32,
+          559,
+          84,
+          15
+        ],
+        "sha256": "1a83468a19dcd2af055ad50d2377232b6d3778846586181ddfe125a868ceec66",
+        "complete": true,
+        "entrance": [
+          528,
+          72,
+          -8
+        ]
+      }
+    },
+    {
+      "capture_name": "airport",
+      "kind": "AIRPORT",
+      "facility": "f/1/0/airport/0",
+      "world_frame": 5052,
+      "original_file": "airport.png",
+      "original_bytes": 622764,
+      "sha256": "af1ae422756d47693fce50a051fcff154567f8aa7916983130c8f7865dbff1c2",
+      "retained_original": "../original-selected/airport.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "occluded_original",
+      "observed": "Large close stone/dirt/terrain shapes cover much of the foreground and center-left. Only part of the terminal facade and paved area is visible on the right/below.",
+      "visual_limits": "This original frame alone is inadequate as an unobstructed airport exterior; it remains preserved and required. The PNG does not establish a production clearing defect.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 2,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            575.5,
+            96.62000000476837,
+            150.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            575.5,
+            96.61999988555908,
+            150.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            575.5,
+            95.0,
+            150.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          480,
+          67,
+          176,
+          671,
+          119,
+          271
+        ],
+        "sha256": "c2877eb2b04b319595f489dc8734c04dc3b16805a7d2d55b23ea18bfead766d0",
+        "complete": true,
+        "entrance": [
+          575,
+          72,
+          176
+        ]
+      }
+    },
+    {
+      "capture_name": "penthouse",
+      "kind": "PENTHOUSE",
+      "facility": "f/1/0/penthouse/0",
+      "world_frame": 6572,
+      "original_file": "penthouse.png",
+      "original_bytes": 594300,
+      "sha256": "48511c1cffb6925c099881eac9178b380fa470cbea1ce46cb0d1e2aa084322a9",
+      "retained_original": "../original-selected/penthouse.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "The tall multi-storey facade, repeated glazed floors and roof are clear. Lower building/ground portions extend beyond the bottom edge and foliage.",
+      "visual_limits": "Does not cover the complete height, interior or property transaction.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 1,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            207.5,
+            134.62000000476837,
+            -138.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            207.5,
+            134.61999988555908,
+            -138.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            207.5,
+            133.0,
+            -138.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          192,
+          67,
+          -112,
+          223,
+          129,
+          -81
+        ],
+        "sha256": "16d9bdd43122e98234fb9b2459734adf2997cabd27d8ef489f33a704df6d1660",
+        "complete": true,
+        "entrance": [
+          223,
+          72,
+          -96
+        ]
+      }
+    },
+    {
+      "capture_name": "training_center",
+      "kind": "TRAINING_CENTER",
+      "facility": "f/1/0/training_center/0",
+      "world_frame": 6820,
+      "original_file": "training_center.png",
+      "original_bytes": 723257,
+      "sha256": "f6dff0303890b51b569c5f4bb1fec4ab02e1658a4071d6ca42a42db168b71ddc",
+      "retained_original": "../original-selected/training_center.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "The broad low-rise building roof and windowed upper facade are clear. An elevated rail approach crosses and partly obscures its lower frontage.",
+      "visual_limits": "Does not establish ground-level entrance visibility or the training service.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 1,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            503.5,
+            96.62000000476837,
+            -186.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            503.5,
+            96.61999988555908,
+            -186.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            503.5,
+            95.0,
+            -186.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          480,
+          59,
+          -160,
+          527,
+          89,
+          -113
+        ],
+        "sha256": "7f191433ec0461673a154634244f2411bf424e8206b55e6c5cb8487c3b75ec67",
+        "complete": true,
+        "entrance": [
+          503,
+          72,
+          -113
+        ]
+      }
+    },
+    {
+      "capture_name": "hospital",
+      "kind": "HOSPITAL",
+      "facility": "f/1/0/hospital/0",
+      "world_frame": 7116,
+      "original_file": "hospital.png",
+      "original_bytes": 1251996,
+      "sha256": "4b33fd79b8085175299fc0f08092943f1b579eab0151734a54230a65b5d149d0",
+      "retained_original": "../original-selected/hospital.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "The central multi-storey building roof and windowed facade are clear above foreground trees; nearby terrain and water are visible.",
+      "visual_limits": "Does not identify clinical functionality from pixels alone; facility role is bound by original capture/scan metadata.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 1,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            303.5,
+            99.62000000476837,
+            -106.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            303.5,
+            99.61999988555908,
+            -106.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            303.5,
+            98.0,
+            -106.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          288,
+          67,
+          -80,
+          319,
+          94,
+          -33
+        ],
+        "sha256": "1a1068d8d13fed1fa4d3bec701743984a2bc4ac53fd645c886280820a48c4f60",
+        "complete": true,
+        "entrance": [
+          319,
+          72,
+          -56
+        ]
+      }
+    },
+    {
+      "capture_name": "supermarket",
+      "kind": "SUPERMARKET",
+      "facility": "f/1/0/supermarket/0",
+      "world_frame": 9801,
+      "original_file": "supermarket.png",
+      "original_bytes": 1715770,
+      "sha256": "63d310b3c6b725dd4e29cbfd2ff1cef0ad7661f3f236717f8ff28c7bc96e4bf5",
+      "retained_original": "../original-selected/supermarket.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "The low building roof, glazed front and entrance are visible beneath surrounding raised terrain, with paved approaches in front.",
+      "visual_limits": "Terrain overhangs and nearby structures remain visible. No world-generation defect is inferred from this frame.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 2,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            367.5,
+            96.62000000476837,
+            70.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            367.5,
+            96.61999988555908,
+            70.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            367.5,
+            95.0,
+            70.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          352,
+          67,
+          96,
+          383,
+          84,
+          127
+        ],
+        "sha256": "dd1157552294d17a66d93b3e27ba32bd9efd80821dc523f644aac705c02da452",
+        "complete": true,
+        "entrance": [
+          367,
+          72,
+          96
+        ]
+      }
+    },
+    {
+      "capture_name": "parking",
+      "kind": "PARKING",
+      "facility": "f/1/0/parking/0",
+      "world_frame": 9886,
+      "original_file": "parking.png",
+      "original_bytes": 1097733,
+      "sha256": "caeb4aa70f7895101d52d9eb56ace15fbc6529baa1733b6505bdaaf211336053",
+      "retained_original": "../original-selected/parking.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "recognizable_exterior",
+      "observed": "The dark paved lot and white parallel bay markings are clearly visible, with surrounding roads, trees and lighting.",
+      "visual_limits": "Foreground foliage obscures part of the lot edge; this does not prove parking use or complete surrounding terrain coverage.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 1,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            271.5,
+            96.62000000476837,
+            -170.0
+          ],
+          "same_player": true,
+          "pitch": 28.0,
+          "actual_eye": [
+            271.5,
+            96.61999988555908,
+            -170.0
+          ],
+          "initialized": true,
+          "yaw": 0.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            271.5,
+            95.0,
+            -170.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          256,
+          67,
+          -144,
+          287,
+          83,
+          -113
+        ],
+        "sha256": "6b76f1e16f1f563b0c5b45ea7870d7a05f4449d634ef0f3e112d34440e446f15",
+        "complete": true,
+        "entrance": [
+          287,
+          72,
+          -128
+        ]
+      }
+    },
+    {
+      "capture_name": "airport_exterior_supplement",
+      "kind": "AIRPORT",
+      "facility": "f/1/0/airport/0",
+      "world_frame": 5119,
+      "original_file": "airport_exterior_supplement.png",
+      "original_bytes": 270016,
+      "sha256": "c2d50583971de5ceb0c9a08e2f30903dac9f8e895f55baeb164622d365bb67ff",
+      "retained_original": "../original-selected/airport_exterior_supplement.png",
+      "width": 1280,
+      "height": 720,
+      "method": "Direct individual view_image inspection of this unchanged original PNG; no crop, montage, enhancement, edit or replacement.",
+      "visual_verdict": "unobstructed_recognizable_airport_exterior",
+      "observed": "A white/glazed terminal building and an adjoining dark striped paved segment are visible without the original foreground stone/dirt obstruction. The facility is recognizable when bound to the original airport scan/capture identity.",
+      "visual_limits": "Sparse composition: substantial gray haze/empty background, a diagonal partial paved segment, and limited surroundings. This is a focused exterior view, not comprehensive airport-footprint coverage.",
+      "mechanical_readiness": {
+        "standalone_original_predicate_result": "passed",
+        "scope": "Four original server-scan samples and their native visible compiled sections; human visual review remains required",
+        "sample_count": 4,
+        "sampled_section_count": 2,
+        "all_sampled_native_mesh_completion_predicates": true,
+        "camera": {
+          "roll": 0.0,
+          "requested_eye": [
+            567.5,
+            116.62000000476837,
+            180.0
+          ],
+          "same_player": true,
+          "pitch": 54.477386474609375,
+          "actual_eye": [
+            567.5,
+            116.61999988555908,
+            180.0
+          ],
+          "initialized": true,
+          "yaw": 45.0,
+          "detached": false,
+          "matches": true,
+          "requested_feet": [
+            567.5,
+            115.0,
+            180.0
+          ]
+        }
+      },
+      "original_scan": {
+        "bounds": [
+          480,
+          67,
+          176,
+          671,
+          119,
+          271
+        ],
+        "sha256": "c2877eb2b04b319595f489dc8734c04dc3b16805a7d2d55b23ea18bfead766d0",
+        "complete": true,
+        "entrance": [
+          575,
+          72,
+          176
+        ]
+      }
+    }
+  ],
+  "passenger_flight_visuals": [
+    {
+      "capture_name": "passenger_flight_leg1_boarded",
+      "world_frame": 37294,
+      "original_file": "passenger_flight_leg1_boarded.png",
+      "original_bytes": 153307,
+      "sha256": "575434e6052e9839ae4a0e97bf97ebdab13e075c08365707e99cf60d734966a6",
+      "width": 1280,
+      "height": 720,
+      "original_archive_member": "passenger_flight_leg1_boarded.png",
+      "directly_reviewed": true,
+      "observed": "A large white passenger aircraft, its open doorway and the avatar at the doorway/platform are clearly visible. The image is consistent with the named boarding scene; authoritative rider membership is not independently visible.",
+      "visual_only": true
+    },
+    {
+      "capture_name": "passenger_flight_leg1_moving",
+      "world_frame": 37514,
+      "original_file": "passenger_flight_leg1_moving.png",
+      "original_bytes": 137570,
+      "sha256": "0bf22b27b2043ff0a1c3ceb81eba1aaa97cdb1f41c3eaa518929eddf71c8effc",
+      "width": 1280,
+      "height": 720,
+      "original_archive_member": "passenger_flight_leg1_moving.png",
+      "directly_reviewed": true,
+      "observed": "The same style of aircraft and paved apron are visible with the door closed. The avatar head/body appears partly overlapping the doorway/fuselage. This is a visible presentation limit; a single static frame does not prove movement, airborne height or a gameplay fault.",
+      "visual_only": true
+    },
+    {
+      "capture_name": "passenger_flight_leg1_arrival",
+      "world_frame": 64189,
+      "original_file": "passenger_flight_leg1_arrival.png",
+      "original_bytes": 173653,
+      "sha256": "289c39a8992c011c08af1940f804a048f60f60197e442de4480b589f75fbf547",
+      "width": 1280,
+      "height": 720,
+      "original_archive_member": "passenger_flight_leg1_arrival.png",
+      "directly_reviewed": true,
+      "observed": "The avatar is visible on a raised yellow-edged platform beside a large passenger aircraft, with the fuselage, wing and engine visible. The image is consistent with an arrival/alighting scene but cannot alone identify the destination or confirm the journey route.",
+      "visual_only": true
+    }
+  ],
+  "scope_limits": [
+    "Facility role/identity is bound to the original scan/capture metadata; similar building exteriors do not independently establish their gameplay services.",
+    "Visual inspection does not prove complete terrain or mesh coverage, native flight route/rider identity, altitude, physics or motion.",
+    "The gray background and partial surrounding geometry are visible limitations; they do not by themselves establish an incorrect camera pose, incomplete generation, chunk-loading defect or terrain-clearing defect.",
+    "The full journey result is still failed and the unchanged full strict verifier rejects it. Charter flight, owned-aircraft and reopen acceptance are absent; these images do not replace them.",
+    "No human/user approval, all-image acceptance or completed Phase 7 matrix is claimed."
+  ],
+  "retention": {
+    "durable_archive": "../artifact-15775862587.zip",
+    "facility_pngs": "Existing ../original-selected/ originals reused without duplication.",
+    "passenger_pngs": "Exact original PNGs remain in the authenticated durable ZIP, with member names and SHA256 recorded here; no extra copies created."
+  },
+  "inputs": [
+    {
+      "path": "../facility-readiness-observations.json",
+      "bytes": 50466,
+      "sha256": "ef6c56ab00bb2f2ddc4221c2880fd4827768c14a613db26628453ebead3be018"
+    },
+    {
+      "path": "../verification-receipt.json",
+      "bytes": 7465,
+      "sha256": "c3acd8f29a72172a3f8523b3d80a3639f20d236595fc3e96efa038ce21baa73d"
+    },
+    {
+      "path": "../download-receipt.json",
+      "bytes": 695,
+      "sha256": "4911d3263746f82a53431270a1ef2dc265b3eacdcf929ec47f103fe375cf48e9"
+    },
+    {
+      "path": "../original-members.json",
+      "bytes": 10370,
+      "sha256": "e641d3c3ae35b39de4bd2d7d5744c28736d22dcf57104aead68950920d0c6b70"
+    },
+    {
+      "path": "../journey-observations.json",
+      "bytes": 201287,
+      "sha256": "6946fc036e9a6089c44d814d1184c1fca87b1b0db079779f9066a472bdbb86a7"
+    },
+    {
+      "path": "../original-selected/result.json",
+      "bytes": 1397328,
+      "sha256": "d011ec34aed5144c35f1d12eaff0e10447ec41fe6acd0d38e0e5ba1ffff011a8"
+    }
+  ]
+}

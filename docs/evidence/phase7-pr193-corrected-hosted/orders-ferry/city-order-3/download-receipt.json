@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-03T20:13:08.603880+00:00",
+  "artifact_id": 15767184210,
+  "artifact_name": "huntersgates-city-order-3-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "original_zip": "artifact-15767184210.zip",
+  "bytes": 2586885,
+  "sha256": "55ff4a494158887b3a60950459f3b7672ae1c482e17529eafd4b913edb9f46c9",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 9,
+  "uncompressed_bytes": 13055394,
+  "disposable_extraction": "/tmp/phase7-corrected-ci-47190209551/orders-ferry/city-order-3/original",
+  "download_source": "Exact connector-returned short-lived signed URL; not retained"
+}

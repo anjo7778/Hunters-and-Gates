@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T20:22:57.585781+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47190209551,
+  "job_id": 144553304219,
+  "job_name": "modern-smoke / independent-modern-orders (24)",
+  "job_conclusion": "success",
+  "artifact_id": 15770006116,
+  "artifact_sha256": "33ac3440e830cf46ed98e11af45618264ca1e18c9d7a3eaac3529e7bd97ed689",
+  "artifact_bytes": 288648,
+  "large_original_zip": "/tmp/phase7-corrected-ci-47190209551/orders-ferry/modern-order-24/artifact-15770006116.zip",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "source_tree_authenticated_by_merge_api_and_git": true,
+  "checkout_proof_from_original_job_log": [
+    [
+      "2026-12-03T19:55:02.5829935Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-03T19:55:02.5852304Z 56d2b098cba0545f1a461c052e045c56b00a6b3e"
+    ]
+  ],
+  "original_job_log_sha256": "ebaa70f44e154585e7c274c9319b5884cb5f296e9c1a1af7910c52e1ebcc7bd8",
+  "original_members": 7,
+  "original_member_bytes_unchanged": true,
+  "validator_module": "compare_modern_generation_order",
+  "validator_source_files": {
+    "tools/city_physical_evidence.py": {
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    "tools/city_terrain_evidence.py": {
+      "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+      "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+    },
+    "tools/compare_modern_generation_order.py": {
+      "sha256": "ab57908f3e91be01eda95d94708ba3adddd2677a8a5c9dad5a65c9bbdfa72080",
+      "git_blob": "cad6485e80da3e65b98440cac5dd50b0f7892f2b"
+    },
+    "tools/compatibility.py": {
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    "tools/packlib.py": {
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    "tools/road_topology_evidence.py": {
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    "tools/verify_city_smoke.py": {
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    "tools/verify_city_terrain_audit.py": {
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    "tools/verify_client_smoke.py": {
+      "sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+      "git_blob": "b9a0af1b8f1b93b10f5c6338732304727d1a23c3"
+    },
+    "tools/verify_interface_journeys.py": {
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    "tools/verify_modern_costs.py": {
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    "tools/verify_modern_smoke.py": {
+      "sha256": "fc0ca551403eac126670969dd8694414500f87fb3c9b3608fc1c61859021efe2",
+      "git_blob": "9e154eab811dec8e3de86df8998d27137e7e4242"
+    },
+    "tools/verify_tournament_enrollment.py": {
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    }
+  },
+  "frozen_input_inventory_sha256": "e6fef0226eb6ed5851def91ad5c1a537e0dbf9f1e2dfc9e12a635b2b49d45763",
+  "verification_script_sha256": "c18d6b022b3f342dcef62bbeb34120d78179251a8fa7e09987cddee3d9008d11",
+  "validation_method": "Unchanged original callable verifier; no collect hooks, substitutions or assertion changes.",
+  "independent_validation_exit_code": 0,
+  "validation_error": null,
+  "independent_comparison_equals_hosted": true,
+  "facts": {
+    "status": "passed",
+    "seed": 24,
+    "compared_chunks": 226,
+    "full_height_blocks_per_world": 22216704,
+    "differences": [],
+    "independent_worlds": [
+      "hunters-gates-modern-smoke-order-24-forward",
+      "hunters-gates-modern-smoke-order-24-reverse"
+    ],
+    "checks_per_world": [
+      123,
+      123
+    ],
+    "captures": 2,
+    "explicit_full_requests": 452,
+    "retained_tickets_per_world": [
+      0,
+      0
+    ],
+    "facilities": [
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "AIRPORT",
+        "country": 0,
+        "id": "f/0/1/airport/0"
+      },
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "BUS_TERMINAL",
+        "country": 0,
+        "id": "f/0/1/bus_terminal/0"
+      },
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "HELIPAD",
+        "country": 0,
+        "id": "f/0/1/helipad/0"
+      },
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "PARKING",
+        "country": 0,
+        "id": "f/0/1/parking/0"
+      },
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "RAIL_STATION",
+        "country": 0,
+        "id": "f/0/1/rail_station/0"
+      },
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "SUPERMARKET",
+        "country": 0,
+        "id": "f/0/1/supermarket/0"
+      },
+      {
+        "complete": true,
+        "city": 1,
+        "kind": "TRAINING_CENTER",
+        "country": 0,
+        "id": "f/0/1/training_center/0"
+      },
+      {
+        "complete": true,
+        "city": 0,
+        "kind": "AIRPORT",
+        "country": 1,
+        "id": "f/1/0/airport/0"
+      },
+      {
+        "complete": true,
+        "city": 0,
+        "kind": "BUS_TERMINAL",
+        "country": 1,
+        "id": "f/1/0/bus_terminal/0"
+      },
+      {
+        "complete": true,
+        "city": 0,
+        "kind": "HELIPAD",
+        "country": 1,
+        "id": "f/1/0/helipad/0"
+      },
+      {
+        "complete": true,
+        "city": 0,
+        "kind": "RAIL_STATION",
+        "country": 1,
+        "id": "f/1/0/rail_station/0"
+      },
+      {
+        "complete": true,
+        "city": 0,
+        "kind": "TRAINING_CENTER",
+        "country": 1,
+        "id": "f/1/0/training_center/0"
+      }
+    ],
+    "slowest_full_request_millis": {
+      "forward": 119060.24742,
+      "reverse": 93499.400522
+    },
+    "scope": "Independent fresh saves under opposite explicit FULL requests; not every internal scheduler order."
+  },
+  "human_visual_acceptance": "not_claimed",
+  "full_phase7_matrix_acceptance": false
+}

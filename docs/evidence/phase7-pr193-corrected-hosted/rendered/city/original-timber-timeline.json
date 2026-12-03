@@ -1,0 +1,135 @@
+{
+  "source_log_sha256": "4f5dd31da724e412f6694b91f6f00a1e5caf92d0201cab7021a0a232de5b5982",
+  "scope": "Exact selected original lines only; non-event progress bars omitted. Original full log retained separately.",
+  "events": [
+    {
+      "original_line": 1111,
+      "text": "2026-12-03T19:59:27.8961072Z [19:59:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_timber_post_control_isolation:0' (1 tests)..."
+    },
+    {
+      "original_line": 1126,
+      "text": "2026-12-03T19:59:30.2082097Z [19:59:30] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=1098 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "original_line": 1136,
+      "text": "2026-12-03T19:59:30.8999736Z [19:59:30] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=360 worldTick=1247 bodyTicks=360 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "original_line": 1144,
+      "text": "2026-12-03T19:59:31.1049657Z [19:59:31] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=500 worldTick=1387 bodyTicks=500 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+    },
+    {
+      "original_line": 1150,
+      "text": "2026-12-03T19:59:31.2970054Z [19:59:31] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_POST_CONTROL_BUSY_PATH bodyTicks=599 pathNodes=7 destination=BlockPos{x=-4070, y=100, z=-4064} navDone=false originalWorkComplete=true"
+    },
+    {
+      "original_line": 2030,
+      "text": "2026-12-03T20:03:43.3960487Z [20:03:43] [Server thread/INFO] [minecraft/LivingEntity]: Named entity YoungDragonEntity['Young Dragon [Lv. 1]'/673, l='ServerLevel[Test Level]', x=-6442747.50, y=-58.00, z=6442337.50] died: Young Dragon [Lv. 1] was slain by HG_Test"
+    },
+    {
+      "original_line": 2031,
+      "text": "2026-12-03T20:03:43.3961977Z [20:03:43] [Server thread/INFO] [minecraft/LivingEntity]: Named entity YoungDragonEntity['Young Dragon [Lv. 1]'/676, l='ServerLevel[Test Level]', x=-6442747.50, y=-58.00, z=6442337.50] died: Young Dragon [Lv. 1] was slain by HG_Test"
+    },
+    {
+      "original_line": 2034,
+      "text": "2026-12-03T20:03:43.3967767Z [20:03:43] [Server thread/INFO] [minecraft/LivingEntity]: Named entity GreenSlimeEntity['Green Slime [Lv. 1]'/679, l='ServerLevel[Test Level]', x=-6442721.50, y=-58.00, z=6442337.50] died: Green Slime [Lv. 1] was slain by HG_Test"
+    },
+    {
+      "original_line": 2035,
+      "text": "2026-12-03T20:03:43.3969168Z [20:03:43] [Server thread/INFO] [minecraft/LivingEntity]: Named entity GreenSlimeEntity['Green Slime [Lv. 1]'/682, l='ServerLevel[Test Level]', x=-6442721.50, y=-58.00, z=6442337.50] died: Green Slime [Lv. 1] was slain by HG_Test"
+    },
+    {
+      "original_line": 2036,
+      "text": "2026-12-03T20:03:43.3970365Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=E id=E numeric=1 beyondSoloCraft=false min=1 max=15"
+    },
+    {
+      "original_line": 2037,
+      "text": "2026-12-03T20:03:43.3971167Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=D id=D numeric=2 beyondSoloCraft=false min=10 max=30"
+    },
+    {
+      "original_line": 2038,
+      "text": "2026-12-03T20:03:43.3972167Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=C id=C numeric=3 beyondSoloCraft=false min=25 max=50"
+    },
+    {
+      "original_line": 2039,
+      "text": "2026-12-03T20:03:43.3973269Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=B id=B numeric=4 beyondSoloCraft=false min=45 max=75"
+    },
+    {
+      "original_line": 2040,
+      "text": "2026-12-03T20:03:43.3974337Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=A id=A numeric=5 beyondSoloCraft=false min=70 max=110"
+    },
+    {
+      "original_line": 2041,
+      "text": "2026-12-03T20:03:43.3975640Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=S id=S numeric=6 beyondSoloCraft=false min=100 max=180"
+    },
+    {
+      "original_line": 2042,
+      "text": "2026-12-03T20:03:43.3977001Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=SS id=SS numeric=7 beyondSoloCraft=true min=160 max=220"
+    },
+    {
+      "original_line": 2043,
+      "text": "2026-12-03T20:03:43.3978511Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=NATIONAL id=National numeric=8 beyondSoloCraft=true min=200 max=280"
+    },
+    {
+      "original_line": 2044,
+      "text": "2026-12-03T20:03:43.3979906Z [20:03:43] [Server thread/INFO] [co.hu.te.NativeExpansionRankGameTests/]: HG_PHASE6_EXPANSION_RANK name=GOD id=God numeric=9 beyondSoloCraft=true min=260 max=350"
+    },
+    {
+      "original_line": 2045,
+      "text": "2026-12-03T20:03:43.3981439Z [20:03:43] [Server thread/INFO] [minecraft/LivingEntity]: Named entity OrcWarriorEntity['Orc Warrior [Lv. 1]'/685, l='ServerLevel[Test Level]', x=-6442747.50, y=-58.00, z=6442351.50] died: Orc Warrior [Lv. 1] was slain by HG_Test"
+    },
+    {
+      "original_line": 2046,
+      "text": "2026-12-03T20:03:43.3983174Z [20:03:43] [Server thread/INFO] [minecraft/LivingEntity]: Named entity OrcWarriorEntity['Orc Warrior [Lv. 1]'/688, l='ServerLevel[Test Level]', x=-6442747.50, y=-58.00, z=6442351.50] died: Orc Warrior [Lv. 1] was slain by HG_Test"
+    },
+    {
+      "original_line": 2048,
+      "text": "2026-12-03T20:03:43.3987571Z [20:03:43] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_timber:0' (1 tests)..."
+    },
+    {
+      "original_line": 2058,
+      "text": "2026-12-03T20:03:44.6004746Z [20:03:44] [Server thread/INFO] [minecraft/MinecraftServer]: A portal appeared at X: \"-4018\" Y:\" -60\" Z:\" -4037 \"It will Disappear in 1 DAY!"
+    },
+    {
+      "original_line": 2066,
+      "text": "2026-12-03T20:03:44.7986731Z [20:03:44] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Independent raid party formed: 2 Hunters -> D-Rank Gate 659f38af-b703-469f-a8bf-bc062bada318 | Power 2426/2100"
+    },
+    {
+      "original_line": 2077,
+      "text": "2026-12-03T20:03:45.0019261Z [20:03:44] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=385 worldTick=14908 bodyTicks=385 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.5582039693204, 100.0, -4064.3261725805896) distanceSq=9.33672501904036"
+    },
+    {
+      "original_line": 2098,
+      "text": "2026-12-03T20:03:45.5129433Z [20:03:45] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=779 worldTick=15302 bodyTicks=779 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.7184834997047, 100.0, -4064.4683435012553) distanceSq=8.6745231778384"
+    },
+    {
+      "original_line": 2103,
+      "text": "2026-12-03T20:03:45.5969033Z [20:03:45] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE originalcollectorwalkschopsandlistsfiniteoriginaloak"
+    },
+    {
+      "original_line": 2104,
+      "text": "2026-12-03T20:03:45.5971128Z java.lang.RuntimeException: net.minecraft.gametest.framework.GameTestAssertException: Native timber did not complete; elapsed=866 original=(-4075.7184834997047, 100.0, -4064.4683435012553) nativeTicks=867 active=false remaining=1 stopped=tick=21 eligible=true hand=0 minecraft:air view=null navDone=true target=null ai=true ground=true idle=true independent=false damage=null now=tick=867 eligible=true hand=0 minecraft:air view=null navDone=true target=null ai=true ground=true idle=true independent=false damage=null"
+    },
+    {
+      "original_line": 2105,
+      "text": "2026-12-03T20:03:45.5973083Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.1/com.huntersandgates.test.NativeSocietyTimberGameTests.lambda$collectorWalksChopsAndListsFiniteOriginalOak$14(NativeSocietyTimberGameTests.java:255) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "original_line": 2117,
+      "text": "2026-12-03T20:03:45.5989582Z Caused by: net.minecraft.gametest.framework.GameTestAssertException: Native timber did not complete; elapsed=866 original=(-4075.7184834997047, 100.0, -4064.4683435012553) nativeTicks=867 active=false remaining=1 stopped=tick=21 eligible=true hand=0 minecraft:air view=null navDone=true target=null ai=true ground=true idle=true independent=false damage=null now=tick=867 eligible=true hand=0 minecraft:air view=null navDone=true target=null ai=true ground=true idle=true independent=false damage=null"
+    },
+    {
+      "original_line": 2119,
+      "text": "2026-12-03T20:03:45.5992554Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.1/com.huntersandgates.test.NativeSocietyTimberGameTests.lambda$collectorWalksChopsAndListsFiniteOriginalOak$14(NativeSocietyTimberGameTests.java:105) ~[%23129!/:?] {re:classloading}"
+    },
+    {
+      "original_line": 2121,
+      "text": "2026-12-03T20:03:46.6964596Z [20:03:46] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_mastery:0' (8 tests)..."
+    }
+  ],
+  "interpretation_limits": [
+    "firstStop is the first working-to-idle observation and includes the deliberate clearHands interruption; it is not proof of final stall onset.",
+    "The portal and independent raid party messages do not identify the collector and do not establish interference.",
+    "Original output observations show two successful outputs at elapsed385 and779; no third output was recorded before elapsed866 timeout."
+  ]
+}

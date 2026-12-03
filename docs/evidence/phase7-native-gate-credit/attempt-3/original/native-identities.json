@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "source_commit": "b6e6f4ad310f4e974103332e2e4f6de11f3d6aa8",
+  "profile": "modern-cadence",
+  "identities": [
+    [
+      "huntersgates:empty",
+      "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath"
+    ],
+    [
+      "huntersgates:empty",
+      "nativecompletedreturnremainscreditedafteroriginaltokenconsumption"
+    ]
+  ],
+  "identity_sha256": "8adc0abb0bd0665322b88946af89ce46729206550d50b0e04ac10d0ad395e0ec",
+  "original_city_baseline": null
+}

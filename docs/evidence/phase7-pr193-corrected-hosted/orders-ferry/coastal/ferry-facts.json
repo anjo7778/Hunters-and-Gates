@@ -1,0 +1,240 @@
+{
+  "schema": "phase7-coastal-independent-facts-v1",
+  "run_id": 47190209551,
+  "job_id": 144553304215,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "original_result_sha256": "1d2492e7b05bf1b637ffbd5723722a82f720d3e3b5c2331c568a939627fa4df8",
+  "unchanged_strict_verifier": "verify_modern_ferry.verify(..., expected_source,70,8,4096,3,require_clock_pause=True)",
+  "independent_result": "passed",
+  "legs": [
+    {
+      "name": "coastal_ferry_journey",
+      "ticket": "3c6436b6-b0aa-4884-a93d-eb1314d139bb",
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "paid": 2,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "native_vehicle": "-3055635438773717526",
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "193083844919638187",
+      "destination_platform": "7441132275521554563",
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 24,
+      "start_tick": 4150,
+      "arrival_tick": 4630,
+      "travelled_metres": 132.39476126750415,
+      "maximum_observed_step": 3.4081743704586613,
+      "samples": 13,
+      "native_wait_poll_count": 93,
+      "native_wait_budget_millis": 521500,
+      "boarding_native_elapsed_millis": 184300,
+      "boarding_wall_elapsed_millis": 219452,
+      "native_door": {
+        "native_platform_validation": true,
+        "world_target": [
+          2938.875,
+          64.05,
+          -1672.8125
+        ],
+        "car": 0,
+        "native_model": "oak_boat_medium_two_level",
+        "native_door_box": [
+          1.125,
+          1.0,
+          -1.0,
+          1.5,
+          1.0,
+          0.75
+        ]
+      },
+      "native_alighting": {
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "leg": 1,
+        "native_vehicle": "-3055635438773717526",
+        "server_on_ground": true,
+        "server_position": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "server_tick": 4696,
+        "journey": "coastal_ferry",
+        "client_tick_after_exit": 4696,
+        "expected_platform_position": [
+          2960.5,
+          64.0,
+          -1572.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "7441132275521554563",
+        "server_vertical_velocity": -0.0784000015258789
+      }
+    },
+    {
+      "name": "return_ferry_journey",
+      "ticket": "bfd041b2-a558-4cc8-aba4-c9c76b4f1b08",
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "paid": 2,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "native_vehicle": "52869143556754270",
+      "native_model": "oak_boat_medium_two_level",
+      "native_route": "6456240991227426451",
+      "origin_platform": "7441132275521554563",
+      "destination_platform": "193083844919638187",
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 24,
+      "start_tick": 8135,
+      "arrival_tick": 8630,
+      "travelled_metres": 133.98694358941026,
+      "maximum_observed_step": 3.2178035082651406,
+      "samples": 14,
+      "native_wait_poll_count": 84,
+      "native_wait_budget_millis": 577250,
+      "boarding_native_elapsed_millis": 166750,
+      "boarding_wall_elapsed_millis": 169544,
+      "native_door": {
+        "native_platform_validation": true,
+        "world_target": [
+          2954.875,
+          64.05,
+          -1574.1875
+        ],
+        "car": 0,
+        "native_model": "oak_boat_medium_two_level",
+        "native_door_box": [
+          -1.5,
+          1.0,
+          -1.0,
+          -1.125,
+          1.0,
+          0.75
+        ]
+      },
+      "native_alighting": {
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "leg": 1,
+        "native_vehicle": "52869143556754270",
+        "server_on_ground": true,
+        "server_position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "server_tick": 8697,
+        "journey": "return_ferry",
+        "client_tick_after_exit": 8696,
+        "expected_platform_position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "193083844919638187",
+        "server_vertical_velocity": -0.0784000015258789
+      }
+    }
+  ],
+  "clock_pause": {
+    "observed_wall_millis": 24000,
+    "server_position_after": [
+      2966.6406730026797,
+      63.5,
+      -1576.4196901574767
+    ],
+    "world_frames": 688,
+    "maximum_client_head_separation": 0.4166614339062812,
+    "native_millis_before": 1796328377552,
+    "allowed_distance": 48.0,
+    "native_head_before": [
+      2960.2220589604412,
+      63.0,
+      -1576.972780506496
+    ],
+    "server_tick_before": 8290,
+    "ticket": "bfd041b2-a558-4cc8-aba4-c9c76b4f1b08",
+    "native_head_after": [
+      2960.2220589604412,
+      63.0,
+      -1576.972780506496
+    ],
+    "kind": "controlled_integrated_server_pause_v1",
+    "maximum_client_passenger_separation": 5.664803853126899,
+    "requested_wall_millis": 24000,
+    "server_position_before": [
+      2966.6406730026797,
+      63.5,
+      -1576.4196901574767
+    ],
+    "native_vehicle": "52869143556754270",
+    "native_millis_after": 1796328377552,
+    "server_tick_after": 8290
+  },
+  "clock_pause_observation_count": 24,
+  "clock_pause_client_native_values": [
+    1796328377552
+  ],
+  "clock_pause_rendered_native_values": [
+    1796328377550,
+    1796328377602
+  ],
+  "save": {
+    "game_time_saved": 8719,
+    "gold_saved": 999996,
+    "native_fleet_saved": [
+      "-9210102427988387696",
+      "-5478351438963297374",
+      "-3055635438773717526",
+      "52869143556754270"
+    ],
+    "native_clock_saved": 1796328399002
+  },
+  "reopen": {
+    "native_millis_delta": 3000,
+    "game_tick_delta": 60,
+    "native_fleet": [
+      "-9210102427988387696",
+      "-5478351438963297374",
+      "-3055635438773717526",
+      "52869143556754270"
+    ],
+    "city_terrain_resampled": false,
+    "wallet": 999996,
+    "identities": {
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3"
+    }
+  },
+  "native_passenger_reload": {
+    "route_preload_requests": 0,
+    "duplicate_ticket_count": 0,
+    "tickets": [
+      "3c6436b6-b0aa-4884-a93d-eb1314d139bb",
+      "bfd041b2-a558-4cc8-aba4-c9c76b4f1b08"
+    ],
+    "arrived_count": 2
+  },
+  "frozen_geography_equal": true,
+  "saved_reopened_fleet_equal": true,
+  "full_phase7_acceptance": false,
+  "scope": "This separate coastal-ferry run passed its original native operation, pause, shutdown and actual same-world reopen gate. It does not establish full-normal journeys or other jobs."
+}

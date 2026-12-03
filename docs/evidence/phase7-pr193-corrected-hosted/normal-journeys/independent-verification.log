@@ -1,0 +1,14 @@
+Authenticated original artifact, full job log and frozen verifier inputs.
+{
+  "status": "failed",
+  "facts": null,
+  "original_status": "failed",
+  "original_current_step": "wait for a real empty charter aircraft with open doors",
+  "original_error": "Disposable city fixture watchdog: native-schedule deadline exceeded",
+  "validation_error": {
+    "type": "ValueError",
+    "message": "The modern-world run did not finish successfully.",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/verify-normal-journeys.py\", line 86, in <module>\n    facts = validator.verify(original, SOURCE, 24, 1024)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/frozen-verifier-source/tools/verify_modern_journeys.py\", line 404, in verify\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/frozen-verifier-source/tools/verify_modern_smoke.py\", line 335, in verify\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/frozen-verifier-source/tools/verify_modern_smoke.py\", line 196, in validate\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/frozen-verifier-source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: The modern-world run did not finish successfully.\n"
+  },
+  "receipt": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/verification-receipt.json"
+}

@@ -1,0 +1,632 @@
+{
+  "native/source-manifest.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/source-manifest.json",
+    "source_sha256": "a9e9c1d3ae6a36ef0fd7e04ac6b0fee07300f6044511e27b791039f0aa4e7548",
+    "source_bytes": 5478
+  },
+  "native/preparation-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/preparation-receipt.json",
+    "source_sha256": "69390a8deab3f0c8f12e319b7b905606c50973b8b7c3eae612050620a8f7aea7",
+    "source_bytes": 1062
+  },
+  "native/build/verification.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/verification.json",
+    "source_sha256": "1aee88c041431bc2e41df320f4508592f8e2b17236fa01adbf5840e99c51ffb4",
+    "source_bytes": 107781
+  },
+  "native/build/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/artifact.json",
+    "source_sha256": "ea91bcb69c9cd7a3acc70c4dadaaa8401ebae915a3cd93c3b5940803b6038e90",
+    "source_bytes": 818
+  },
+  "native/build/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/download-receipt.json",
+    "source_sha256": "d67652a34686a7784996931ca5cde684dac9be8ab040d3f2decc5332e3a69214",
+    "source_bytes": 565
+  },
+  "native/build/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/job-final.json",
+    "source_sha256": "048999790c35e4dbdf34d1da7b684f91977afa5b867935f0900eddefd4f25fa1",
+    "source_bytes": 3249
+  },
+  "native/build/job-original.log.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/job-original.log.gz",
+    "source_sha256": "e9715ca596a659f54c68ac06fda95b10af9143f1be40971664c0ccc7a0f66b7a",
+    "source_bytes": 107968
+  },
+  "native/build/timber-passed-counterfactual.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/timber-passed-counterfactual.json",
+    "source_sha256": "bf7987a1f5bb88713ba12afdfc64f76d8a5625aa04b06e8a46314788e3947bc7",
+    "source_bytes": 4374
+  },
+  "native/release/verification.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/release/verification.json",
+    "source_sha256": "3ad59f67a6db779a34ff1aaf2b067117b780c958f4f529661490c0ec9201576b",
+    "source_bytes": 4474
+  },
+  "native/modern/verification-failed.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/verification-failed.json",
+    "source_sha256": "164c046178c576db5c0784620a1d24cd1366b6d7285f564ed4bc09ec0d43ff5b",
+    "source_bytes": 15086
+  },
+  "native/modern/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/artifact.json",
+    "source_sha256": "49bca8421f03ff8e985f50299537af4e0d680e40cccc70a6dcdffa595180f3d2",
+    "source_bytes": 819
+  },
+  "native/modern/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/download-receipt.json",
+    "source_sha256": "665ebab9fe6e66099ffa5ab59c19b1eafd2a1b6a683f32e1cc8c7560df561a6d",
+    "source_bytes": 563
+  },
+  "native/modern/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/job-final.json",
+    "source_sha256": "477fa9a58788dccd7803fc8a325d0a4333bd735913696fa6c5fdaa5d3076f792",
+    "source_bytes": 2710
+  },
+  "native/modern/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/original-members.json",
+    "source_sha256": "05d3170487a9d773d97252b8988878d9cd88aeeb3b255f460fdc4957175c57ed",
+    "source_bytes": 1192
+  },
+  "native/modern/original/server-logs.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/original/server-logs.json",
+    "source_sha256": "ab1af8c09c8df2814810bfda9e1d98c6a87a95cb937ab02ea0d89697cc7747b5",
+    "source_bytes": 395
+  },
+  "native/modern/original/source.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/original/source.json",
+    "source_sha256": "77c47142df59147f4389cbf66d5a57cc4ed25f822a27a664595f84b99383f1c8",
+    "source_bytes": 167
+  },
+  "rendered/merge-original.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/merge-original.json",
+    "source_sha256": "d8550755d57af74caf4adaed75850bd35835d73567f07e20809528c3b62827f8",
+    "source_bytes": 2906
+  },
+  "rendered/client/acceptance-summary.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/acceptance-summary.json",
+    "source_sha256": "6fdda2acd9a4615821a72fa2f92174e35d9162ddee79d8fd583ce57e4ff65d58",
+    "source_bytes": 2133
+  },
+  "rendered/client/validation-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/validation-receipt.json",
+    "source_sha256": "019c13ee14c9a47db10c27ba72c8e4c6367d009d9003bf0c6b109473b0a2bc2e",
+    "source_bytes": 2239
+  },
+  "rendered/client/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/visual-review.json",
+    "source_sha256": "c5d03d52af723680710df2947e2e093e05ac6205de63657611771629c34b30c9",
+    "source_bytes": 29527
+  },
+  "rendered/client/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/artifact.json",
+    "source_sha256": "ee7febde74e7d8feda9f8a32eb70ea768090e9b5eb14057ff1442f7b9d9f308e",
+    "source_bytes": 823
+  },
+  "rendered/client/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/download-receipt.json",
+    "source_sha256": "96d354018a569055783b43583210bf0bced5613f146840735513ed53b64f7bf6",
+    "source_bytes": 571
+  },
+  "rendered/client/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/job-final.json",
+    "source_sha256": "35e7afe7deda6f12571a6597ac7e7a41a3f9ca40406c223e7dcd05011d271e46",
+    "source_bytes": 2553
+  },
+  "rendered/client/result-original.json.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/result-original.json.gz",
+    "source_sha256": "05ea0ed46f2461757a7a3d798ea15c37a7f14b754743539b71c40522c576d8f7",
+    "source_bytes": 102006
+  },
+  "rendered/client/verify_client_smoke.log": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/verify_client_smoke.log",
+    "source_sha256": "f8ea4be79597bbdcb94eeef2ad93538150ecc0c9795df529c088359542520ca6",
+    "source_bytes": 107
+  },
+  "rendered/client/verify_phase2_appearance.log": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/client/verify_phase2_appearance.log",
+    "source_sha256": "7aeea2c8c21b154ac962c16b81b3d42a952abc9ca9c81ac73470f15cefd6e0d0",
+    "source_bytes": 263
+  },
+  "rendered/city/failure-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/failure-receipt.json",
+    "source_sha256": "5f77ce6db726b29f8994485eab95c5085a947d8f894221e8760dcfa9e3cd786b",
+    "source_bytes": 4963
+  },
+  "rendered/city/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/artifact.json",
+    "source_sha256": "3a2ad7f2c077200021a48f10cdd07ade3c05616065c04bc34ef4a95d73b6d67e",
+    "source_bytes": 820
+  },
+  "rendered/city/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/download-receipt.json",
+    "source_sha256": "25a4077e513afc1790a98b774e57a3420ac6d5c5fdc5bd4eff72256bf0743d08",
+    "source_bytes": 564
+  },
+  "rendered/city/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/job-final.json",
+    "source_sha256": "00f9dea989bf4b3cc94ef1c934969fbdb0f64535ebee35d335decde65b01b93f",
+    "source_bytes": 2693
+  },
+  "rendered/city/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/original-members.json",
+    "source_sha256": "d59fb27ed0e080de58b74ec71ddb2cc863379372b777630ccff482f8afffc1da",
+    "source_bytes": 412
+  },
+  "rendered/city/native-city-tests.xml.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/native-city-tests.xml.gz",
+    "source_sha256": "9a9b10114291a5d76c744007ba2d11b5fcf0b6e45e076057e2b03c318242ea6a",
+    "source_bytes": 16802
+  },
+  "rendered/city/job-original.log.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/job-original.log.gz",
+    "source_sha256": "38c37553333cba965e5a5bab66d8cbadfd8677a69d6d880e547d81ddfddaa574",
+    "source_bytes": 62880
+  },
+  "rendered/city/original-timber-timeline.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/original-timber-timeline.json",
+    "source_sha256": "13a4bf26235319849d562a7d39774060d5f950e825f5d39b1b68651512388348",
+    "source_bytes": 10068
+  },
+  "rendered/city/source-comparison.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/source-comparison.json",
+    "source_sha256": "886e02667db3f60f62bcd746060078c73917878df3e563accee83fd07e1960b2",
+    "source_bytes": 2681
+  },
+  "rendered/city/verify_city_smoke.log": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/city/verify_city_smoke.log",
+    "source_sha256": "59dd3ef1d6901634935c11e07dd38375ae7f5473912a1ca19ac431a5e3981edd",
+    "source_bytes": 890
+  },
+  "orders-ferry/audit-index.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/audit-index.json",
+    "source_sha256": "7a9ef25fb61288cdbb7770aeca6c45113df1d805dc1063087b5f6c87fe850831",
+    "source_bytes": 15748
+  },
+  "orders-ferry/frozen-source-files.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/frozen-source-files.json",
+    "source_sha256": "e6fef0226eb6ed5851def91ad5c1a537e0dbf9f1e2dfc9e12a635b2b49d45763",
+    "source_bytes": 15138
+  },
+  "orders-ferry/source-merge-object.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/source-merge-object.json",
+    "source_sha256": "d8550755d57af74caf4adaed75850bd35835d73567f07e20809528c3b62827f8",
+    "source_bytes": 2906
+  },
+  "orders-ferry/coastal/ferry-facts.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/ferry-facts.json",
+    "source_sha256": "7a75308e12afe22b9b72fc565c1eb783f08dd8180688b2277f69b3f130da1cce",
+    "source_bytes": 7482
+  },
+  "orders-ferry/coastal/original-json/result.json.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/original-json/result.json.gz",
+    "source_sha256": "bc60b4e3a3fd4ed3fb8ff03b5346cadb96f63face14903f0844348fab4766e19",
+    "source_bytes": 21863
+  },
+  "orders-ferry/city-disabled-control/original-json/city-order-control-comparison.json.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-disabled-control/original-json/city-order-control-comparison.json.gz",
+    "source_sha256": "e4b718849ebfd9b6e5c644886d00d810533811901a7aed348e413809d55d9e43",
+    "source_bytes": 7798
+  },
+  "orders-ferry/modern-order-24/original-json/modern-order-24-comparison.json.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/original-json/modern-order-24-comparison.json.gz",
+    "source_sha256": "66fe99bf54018d6fdea9781e5681773fe9fb1d88f193a8333afd9538e45a3653",
+    "source_bytes": 1291
+  },
+  "orders-ferry/modern-order-29/original-json/modern-order-29-comparison.json.gz": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/original-json/modern-order-29-comparison.json.gz",
+    "source_sha256": "e7c8cc436060b066973bfaa01787c5a977f48b073c12e91fe9d20fef4210bab1",
+    "source_bytes": 1255
+  },
+  "orders-ferry/city-disabled-control/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-disabled-control/artifact.json",
+    "source_sha256": "f57962ff9e979da195e93115682ee60eb327adb976fa89a9dd38830e66b2ed72",
+    "source_bytes": 832
+  },
+  "orders-ferry/city-disabled-control/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-disabled-control/download-receipt.json",
+    "source_sha256": "5478b8964f6dcbf461a6bd030564224e8ce69ba7d9f09bd9fab93cd5704fb488",
+    "source_bytes": 663
+  },
+  "orders-ferry/city-disabled-control/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-disabled-control/job-final.json",
+    "source_sha256": "ffd1b5904501c8b48fb9299b5174b1ac277973b25a7a6cb37178c14ca1c30d1c",
+    "source_bytes": 2315
+  },
+  "orders-ferry/city-disabled-control/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-disabled-control/original-members.json",
+    "source_sha256": "288d90f7f7d9f91dde52caba191eca36a80c68f408c77d8c281902bcdaaba939",
+    "source_bytes": 716
+  },
+  "orders-ferry/city-disabled-control/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-disabled-control/verification-receipt.json",
+    "source_sha256": "290e5abb5d91b05698ffaec16613e9dcb652f0a17437c488f91518f52da62e1e",
+    "source_bytes": 4540
+  },
+  "orders-ferry/city-order-23/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-23/artifact.json",
+    "source_sha256": "4e05d2c7e62ad188d7dc4316bde38a0250b6665bc97d9ea154bcbad340c7092f",
+    "source_bytes": 820
+  },
+  "orders-ferry/city-order-23/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-23/download-receipt.json",
+    "source_sha256": "bf15ee7284012ad145e6043d8912939c2955bb6e13191f00c48cd176435c0279",
+    "source_bytes": 645
+  },
+  "orders-ferry/city-order-23/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-23/job-final.json",
+    "source_sha256": "05c16648ebb7fb696c6f8a63059741a4fd7e67205b9b93422c233ebf9d3cc03c",
+    "source_bytes": 2576
+  },
+  "orders-ferry/city-order-23/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-23/original-members.json",
+    "source_sha256": "d65a238a4b239f389c4ea225e14d541921f85edbe5797e8f777645526cfd1066",
+    "source_bytes": 1843
+  },
+  "orders-ferry/city-order-23/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-23/verification-receipt.json",
+    "source_sha256": "ca1c0e68cce200bd0d0cb0c1372b9301918d0e63fb8091e25491b40d3dc40d13",
+    "source_bytes": 5096
+  },
+  "orders-ferry/city-order-23/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-23/visual-review.json",
+    "source_sha256": "224e3e26930a18b93327be2404568b1c5500df495739d6642a30e1ad2b2f79e6",
+    "source_bytes": 3383
+  },
+  "orders-ferry/city-order-3/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-3/artifact.json",
+    "source_sha256": "8b30545568bffa1f2cf366da192d845f34ff87fa012175a9e542721022c5ccbb",
+    "source_bytes": 819
+  },
+  "orders-ferry/city-order-3/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-3/download-receipt.json",
+    "source_sha256": "cced39cdf19580c3bf71c4dd5c8083eea5d72e3a7d5d66f1473bd80e9dab0b87",
+    "source_bytes": 643
+  },
+  "orders-ferry/city-order-3/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-3/job-final.json",
+    "source_sha256": "45f3abbfbdb56d313569ca758104c598b68b44669504da76207276c1d822570b",
+    "source_bytes": 2575
+  },
+  "orders-ferry/city-order-3/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-3/original-members.json",
+    "source_sha256": "a0cc72a0e7b2386f2098b189563c35ccf4b94cba6c8998191b8c488dc362e244",
+    "source_bytes": 1843
+  },
+  "orders-ferry/city-order-3/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-3/verification-receipt.json",
+    "source_sha256": "edb001d06ccc0f26ab9ea73e193f8feac5e2a868d58ec78dd658d830b46f7689",
+    "source_bytes": 5091
+  },
+  "orders-ferry/city-order-3/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/city-order-3/visual-review.json",
+    "source_sha256": "c9dc89c60b6f8b75742da6c9b857e258a0f1833f153de04b6a3c0b99785a23d9",
+    "source_bytes": 3434
+  },
+  "orders-ferry/coastal/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/artifact.json",
+    "source_sha256": "b188876a792c717d9f9c459966b339ab9c9cc71273e488176943f99c229d24a2",
+    "source_bytes": 827
+  },
+  "orders-ferry/coastal/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/download-receipt.json",
+    "source_sha256": "9bd34f2f6a30ed47b799526fce85987c53556ca0ae946acc05968c5a278d0e4b",
+    "source_bytes": 646
+  },
+  "orders-ferry/coastal/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/job-final.json",
+    "source_sha256": "88a95f659f21ac0d144f959e0a5170e6cbef1d10dae68455b3df03dfaf3a562d",
+    "source_bytes": 2511
+  },
+  "orders-ferry/coastal/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/original-members.json",
+    "source_sha256": "b2da9ee86361df4212c7d9c5ce83a8a9d45dc7548dfa975ddfec9d8a393a7680",
+    "source_bytes": 2290
+  },
+  "orders-ferry/coastal/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/verification-receipt.json",
+    "source_sha256": "c1f625e0c0050cfeb211c61bc71984abdbbfbadcac862b9ab13c043c5cf51a56",
+    "source_bytes": 5361
+  },
+  "orders-ferry/coastal/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/coastal/visual-review.json",
+    "source_sha256": "9f19c9f1e5de18ad9d7ba6cdd143edb6763e79e154c698a5ddc6a54b16efe5b3",
+    "source_bytes": 4843
+  },
+  "orders-ferry/modern-order-24/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/artifact.json",
+    "source_sha256": "47baf855ac4335cbdfe6b20c11d3e093c3380fb3189d62bc0d05861685ef81ed",
+    "source_bytes": 821
+  },
+  "orders-ferry/modern-order-24/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/download-receipt.json",
+    "source_sha256": "885eda28c65802f614cf99d8e255403203f3d39bd915418e4f218014f2b1e6f8",
+    "source_bytes": 647
+  },
+  "orders-ferry/modern-order-24/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/job-final.json",
+    "source_sha256": "7215910daecca80f669ce4dabc40708a51a4705876f6c069175ac1c3e68398ba",
+    "source_bytes": 2644
+  },
+  "orders-ferry/modern-order-24/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/original-members.json",
+    "source_sha256": "9d181069ecdfb6f77a068e1d4737108be22ef3eb001bc5cac07f9a1daed7a246",
+    "source_bytes": 1646
+  },
+  "orders-ferry/modern-order-24/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/verification-receipt.json",
+    "source_sha256": "2715e9c56db2ccfd1e2894f569a9cb00721e1883badeefeb031719c2900cbb6b",
+    "source_bytes": 6797
+  },
+  "orders-ferry/modern-order-24/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-24/visual-review.json",
+    "source_sha256": "c6edb478ffb4d6146a475f9a2b6085767a4f9b3f57d5553d11eb2ff89bf1d20b",
+    "source_bytes": 1545
+  },
+  "orders-ferry/modern-order-29/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/artifact.json",
+    "source_sha256": "6f2ba9a67b9c15febfbafc9c4fa65f7e9216240c29e281182ec6a3840b1b3622",
+    "source_bytes": 821
+  },
+  "orders-ferry/modern-order-29/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/download-receipt.json",
+    "source_sha256": "cc66b61b3b290495332221c1c5b25e0bc7b7797fbc4724ecd70bf80d573225f9",
+    "source_bytes": 647
+  },
+  "orders-ferry/modern-order-29/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/job-final.json",
+    "source_sha256": "8ef7a1152bee03a2192c71abd36c2a787f5d1c15cac759eb4e778252c8f2bf21",
+    "source_bytes": 2644
+  },
+  "orders-ferry/modern-order-29/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/original-members.json",
+    "source_sha256": "e7b70237c56c2743d4e3e5f685ce026e847b5361c22d5c8e285a9a60c30ffa77",
+    "source_bytes": 1646
+  },
+  "orders-ferry/modern-order-29/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/verification-receipt.json",
+    "source_sha256": "3cf94b7d6838d182b31e8f7c18801abd934eaaa1fe59349aac4d9d6cc53f43f4",
+    "source_bytes": 7236
+  },
+  "orders-ferry/modern-order-29/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/orders-ferry/modern-order-29/visual-review.json",
+    "source_sha256": "bb3b2accbf95bf8e9fe9507948d12f0cecf40983def574a092b0ded0f617e499",
+    "source_bytes": 1546
+  },
+  "native/build/selected-originals/result.json.gz": {
+    "kind": "lossless_gzip_of_original_zip_member",
+    "artifact_id": 15767318743,
+    "archive_sha256": "19741a79a1eb4c57fffcac4d59192ae6c2e124af85fe218f604b6855043d3eec",
+    "member": "result.json",
+    "original_sha256": "bfad614f91d2b1db748dea581ee66088f3d955e1e1f4968d936ed1962fe82f0a",
+    "original_bytes": 16990,
+    "gzip_mtime": 0
+  },
+  "native/build/selected-originals/gametest-world/gametest-results.xml.gz": {
+    "kind": "lossless_gzip_of_original_zip_member",
+    "artifact_id": 15767318743,
+    "archive_sha256": "19741a79a1eb4c57fffcac4d59192ae6c2e124af85fe218f604b6855043d3eec",
+    "member": "gametest-world/gametest-results.xml",
+    "original_sha256": "cf7ca4ccdebb31d056739adb76a8beaa58702883a68f9ff645332ab96ccab688",
+    "original_bytes": 77030,
+    "gzip_mtime": 0
+  },
+  "native/build/selected-originals/gametest-without-society/gametest-results.xml.gz": {
+    "kind": "lossless_gzip_of_original_zip_member",
+    "artifact_id": 15767318743,
+    "archive_sha256": "19741a79a1eb4c57fffcac4d59192ae6c2e124af85fe218f604b6855043d3eec",
+    "member": "gametest-without-society/gametest-results.xml",
+    "original_sha256": "3faf8f86c150a01778ead723be2f9b4afcbd4cfccb03f9548958f9c45a92f84d",
+    "original_bytes": 44216,
+    "gzip_mtime": 0
+  },
+  "native/modern/original/full-native.xml.gz": {
+    "kind": "lossless_gzip_of_original_member",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/modern/original/full-native.xml",
+    "artifact_id": 15767328968,
+    "archive_sha256": "47f2bbf94f73ea2200d7731cdf30e6a19ed2699de8e61c2d0310cb09795c3817",
+    "member": "full-native.xml",
+    "original_sha256": "523f25487f8f9474f6296de60c921693ab78aa1eb029c151ad6947a43b05eba9",
+    "original_bytes": 89780,
+    "gzip_mtime": 0
+  },
+  "required-jobs-original-response.json": {
+    "kind": "original_connector_response_serialized_as_json",
+    "operation": "github.fetch_workflow_run_jobs",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "run_id": 47190209551,
+    "note": "Unmodified content and structuredContent fields; JSON serialization adds formatting only."
+  },
+  "required-matrix.json": {
+    "kind": "derived_summary",
+    "authored_for": "selected required-run evidence; not an original CI output"
+  },
+  "original-archive-catalog.json": {
+    "kind": "derived_summary",
+    "authored_for": "selected required-run evidence; not an original CI output"
+  },
+  "interpretation-and-scope.json": {
+    "kind": "derived_summary",
+    "authored_for": "selected required-run evidence; not an original CI output"
+  },
+  "README.md": {
+    "kind": "derived_explanation"
+  },
+  "normal-journeys/verification-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/verification-receipt.json",
+    "source_sha256": "c3acd8f29a72172a3f8523b3d80a3639f20d236595fc3e96efa038ce21baa73d",
+    "source_bytes": 7465
+  },
+  "normal-journeys/failure-timeline.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/failure-timeline.json",
+    "source_sha256": "2c90f634159bb285104ab3e584743ff3be426190df0a5b24b4ac634281bcc0ee",
+    "source_bytes": 3238
+  },
+  "normal-journeys/completed-receipts-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/completed-receipts-review.json",
+    "source_sha256": "ba9eedf6851a24f049bbce5ecc64696dfdf4c69e11e53bf1f0ddd07008c91b08",
+    "source_bytes": 20513
+  },
+  "normal-journeys/job-log-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/job-log-receipt.json",
+    "source_sha256": "f3472b2ff36e3e674b5bcb5d847d416641445fe5e2ca7b0aa5b9243a462c9cf6",
+    "source_bytes": 491
+  },
+  "normal-journeys/download-receipt.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/download-receipt.json",
+    "source_sha256": "4911d3263746f82a53431270a1ef2dc265b3eacdcf929ec47f103fe375cf48e9",
+    "source_bytes": 695
+  },
+  "normal-journeys/artifact.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/artifact.json",
+    "source_sha256": "046d61536baee71a6267c2d2972bb635273a3cdcaec433060417696ef0432437",
+    "source_bytes": 823
+  },
+  "normal-journeys/job-final.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/job-final.json",
+    "source_sha256": "81c685fc97f40c67676bde2d60acf1ab268c16c41d9a90256172838f46d87428",
+    "source_bytes": 2469
+  },
+  "normal-journeys/original-members.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/original-members.json",
+    "source_sha256": "e641d3c3ae35b39de4bd2d7d5744c28736d22dcf57104aead68950920d0c6b70",
+    "source_bytes": 10370
+  },
+  "normal-journeys/facility-readiness-observations.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/facility-readiness-observations.json",
+    "source_sha256": "ef6c56ab00bb2f2ddc4221c2880fd4827768c14a613db26628453ebead3be018",
+    "source_bytes": 50466
+  },
+  "normal-journeys/frozen-verifier-source-files.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/frozen-verifier-source-files.json",
+    "source_sha256": "b14a7f7c8ed2246725562a541fd82f40a5c241a938d833f453c84f8f1999d3b8",
+    "source_bytes": 12848
+  },
+  "normal-journeys/independent-verification.log": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/independent-verification.log",
+    "source_sha256": "ed61925187a6175c11cc6657b20872f4105415b7e9ee11de9367e76dd9bc4279",
+    "source_bytes": 2206
+  },
+  "normal-journeys/completed-receipts-analysis.log": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/completed-receipts-analysis.log",
+    "source_sha256": "56ca2434020375dc55d1ce3654f9b9feafc0056881682963b01b902e2488e627",
+    "source_bytes": 263
+  },
+  "normal-journeys/facility-visual-review/README.md": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/facility-visual-review/README.md",
+    "source_sha256": "e865f3d89d9f55ee7898809efa19a230a08993f4b8af7a296c36ebb09c20857f",
+    "source_bytes": 2252
+  },
+  "normal-journeys/facility-visual-review/visual-review.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/facility-visual-review/visual-review.json",
+    "source_sha256": "93012d50038812cfaf1b90c304d91fe1bda5c90cf1feeb6f2949de1109b9a03d",
+    "source_bytes": 28586
+  },
+  "normal-journeys/facility-visual-review/checksums.json": {
+    "kind": "unchanged_copy",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/normal-journeys/facility-visual-review/checksums.json",
+    "source_sha256": "a78efe514dd30525072492979da909b8e573072686883848797cdb7bbaa006b4",
+    "source_bytes": 440
+  },
+  "jobs-final.json.gz": {
+    "kind": "lossless_gzip_of_original_metadata",
+    "original_local_path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/jobs-final.json",
+    "original_sha256": "efd1f23d0dda4c4f362567b4e5df048830a8ab02bdc5312f1097de5748b52949",
+    "original_bytes": 33625,
+    "gzip_mtime": 0
+  }
+}

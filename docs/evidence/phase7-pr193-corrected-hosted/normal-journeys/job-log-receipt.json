@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-03T21:44:08.627851+00:00",
+  "job_id": 144553303950,
+  "run_id": 47190209551,
+  "source": "complete final connector job-log response after job completion",
+  "original_decoded_bytes": 3107434,
+  "original_decoded_sha256": "e708ba00ee873e9045c175d262121c8bd721e919c2d3274e61746041355319f9",
+  "gzip_bytes": 230506,
+  "gzip_sha256": "d0ff9cfa678b26daf7cc6d9e91a91f458424b17ac3155021d90c50a39b7f5263",
+  "original_log": "job.log",
+  "lossless_gzip": "job.log.gz"
+}

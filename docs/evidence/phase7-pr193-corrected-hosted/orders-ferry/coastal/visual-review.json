@@ -1,0 +1,80 @@
+{
+  "schema": "phase7-coastal-visual-review-v1",
+  "run_id": 47190209551,
+  "job_id": 144553304215,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "status": "all_nine_original_frames_reviewed",
+  "frames": [
+    {
+      "path": "original-png/coastal_ferry_leg1_arrival.png",
+      "bytes": 454790,
+      "sha256": "c797f7bd4fac0e5b1009ee2bacc4bffa7e2cadc32f0b97ffde655a222d0cd2c8",
+      "direct_original_viewed": true,
+      "observation": "Actual player stands on the generated waterfront platform with the ferry visible separately at the frame edge, consistent with the native alighting receipt."
+    },
+    {
+      "path": "original-png/coastal_ferry_leg1_boarded.png",
+      "bytes": 391360,
+      "sha256": "37c2b675a6081ab8b93b13b18c50eba93904d73cd8351149dd310d958948c0f2",
+      "direct_original_viewed": true,
+      "observation": "Actual player, wooden two-level ferry and generated waterfront platform are visible at boarding. Static pixels alone do not establish native rider identity; the strict native receipt supplies that binding."
+    },
+    {
+      "path": "original-png/coastal_ferry_leg1_moving.png",
+      "bytes": 507029,
+      "sha256": "6cf3f1d1148fac86db8bf452969cdbef00abc452ed901da658a88f9c975a1b16",
+      "direct_original_viewed": true,
+      "observation": "Actual player is visibly within/against the rendered wooden ferry over water alongside a waterfront platform/building. Motion magnitude and native rider identity are established by the retained samples, not inferred from this still image."
+    },
+    {
+      "path": "original-png/coastal_ferry_ticket.png",
+      "bytes": 106841,
+      "sha256": "8655cfcde1c4641a39a53958a247dd95e38d8f221975ade793e1f3c5172a4eb3",
+      "direct_original_viewed": true,
+      "observation": "Readable native terminal shows Ticket reserved for 2 gold and the expected post-debit wallet. Visible list cards are other destinations marked unavailable; this screenshot alone does not display or prove the selected country-5 itinerary."
+    },
+    {
+      "path": "original-png/creation.png",
+      "bytes": 97180,
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "direct_original_viewed": true,
+      "observation": "Readable native CountryScreen shows three regional sites and Physical cities: On; saved-settings confirmation is visible."
+    },
+    {
+      "path": "original-png/return_ferry_leg1_arrival.png",
+      "bytes": 416734,
+      "sha256": "9a58df71a5a6f88e2131574ee019cf6ac058c69f796a5459cb9fc0aefa456556",
+      "direct_original_viewed": true,
+      "observation": "Actual player stands on the generated waterfront platform with the ferry visible separately at the frame edge, consistent with the native alighting receipt."
+    },
+    {
+      "path": "original-png/return_ferry_leg1_boarded.png",
+      "bytes": 661495,
+      "sha256": "cf6656439ffec99e3f19e83173e9abf2a3b2b46c342a45a0c34758c416c9307f",
+      "direct_original_viewed": true,
+      "observation": "Actual player, wooden two-level ferry and generated waterfront platform are visible at boarding. Static pixels alone do not establish native rider identity; the strict native receipt supplies that binding."
+    },
+    {
+      "path": "original-png/return_ferry_leg1_moving.png",
+      "bytes": 493944,
+      "sha256": "2b5e48fa75bd5b28d88deefd89e10eb5cd087affb017369d3ca1d310122f2e5b",
+      "direct_original_viewed": true,
+      "observation": "Actual player is visibly within/against the rendered wooden ferry over water alongside a waterfront platform/building. Motion magnitude and native rider identity are established by the retained samples, not inferred from this still image."
+    },
+    {
+      "path": "original-png/return_ferry_ticket.png",
+      "bytes": 88849,
+      "sha256": "835377797720ec07fd75bff703ecab70a2ffa24e855f89b48f65a1c449c5f465",
+      "direct_original_viewed": true,
+      "observation": "Readable native terminal shows Ticket reserved for 2 gold and the expected post-debit wallet. Visible list cards are other destinations marked unavailable; this screenshot alone does not display or prove the selected country-5 itinerary."
+    }
+  ],
+  "scope": "Readable native setup/ticket screens and identifiable native ferry, player and waterfront-platform subjects. No loading-screen or foreground-terrain obstruction hides the required gameplay subjects.",
+  "limitations": [
+    "Images are individual captured viewpoints, not continuous-video proof of movement or fare settlement.",
+    "Native identity, paid itinerary, measured movement, real pause and save/reopen are established separately by the unchanged strict verifier and original receipts.",
+    "No full Phase7 or full-normal acceptance is claimed."
+  ],
+  "full_phase7_acceptance": false
+}

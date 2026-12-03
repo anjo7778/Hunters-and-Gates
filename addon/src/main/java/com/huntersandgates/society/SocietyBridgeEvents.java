@@ -5,6 +5,8 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -25,6 +27,18 @@ public final class SocietyBridgeEvents {
             NativeSocietyGrowthBridge.tick(event.getServer());
             SocietyServices.tick(event.getServer());
         }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void joined(EntityJoinLevelEvent event) {
+        if (!event.isCanceled() && ModList.get().isLoaded("hunter_society"))
+            com.huntersandgates.society.raid.NativeRaidPresence.observe(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void left(EntityLeaveLevelEvent event) {
+        if (ModList.get().isLoaded("hunter_society"))
+            com.huntersandgates.society.raid.NativeRaidPresence.observe(event.getEntity());
     }
 
     @SubscribeEvent

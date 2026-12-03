@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.raid.NativeRaidPresence;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +21,7 @@ public abstract class HunterPresenceManagerMixin {
     private static void huntersgates$captureBeforeNativeSave(SocietyHunterProfile profile,
                                                             HunterEntity hunter, long now,
                                                             CallbackInfo callback) {
+        NativeRaidPresence.observe(hunter,profile);
         NativePowerStorage.captureLegacy(hunter);
         CommerceService.captureOwnedEquipment(hunter, false);
     }
@@ -29,6 +31,7 @@ public abstract class HunterPresenceManagerMixin {
     private static void huntersgates$captureBeforeNativeDiscard(ServerLevel level,
                                                                HunterEntity hunter,
                                                                CallbackInfo callback) {
+        NativeRaidPresence.observe(hunter);
         NativePowerStorage.captureLegacy(hunter);
         CommerceService.captureOwnedEquipment(hunter, false);
     }

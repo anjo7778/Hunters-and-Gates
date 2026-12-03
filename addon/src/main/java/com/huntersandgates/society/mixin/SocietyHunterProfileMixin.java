@@ -1,6 +1,8 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.raid.NativeRaidPresence;
+import com.huntersandgates.society.raid.RaidPresenceCarrier;
 import com.huntersandgates.society.NativeGrowthState;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.NativePowerState;
@@ -19,7 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Stores the extension in the native character record, independent of its entity. */
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.data.SocietyHunterProfile", remap = false)
-public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
+public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, RaidPresenceCarrier {
+    @Unique private Tag huntersgates$raidPresenceEvidence;
+
+    @Override public Tag hg$getRaidPresenceEvidence(){return huntersgates$raidPresenceEvidence;}
+    @Override public void hg$setRaidPresenceEvidence(Tag value){huntersgates$raidPresenceEvidence=value;}
     @Unique
     private NativeGrowthState huntersgates$growth;
 
@@ -79,6 +85,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
         if (saved != null) {
             NativeSocietyGrowthBridge.writeProfile((SocietyHunterProfile) (Object) this, saved);
             NativePowerStorage.writeProfile((SocietyHunterProfile) (Object) this, saved);
+            NativeRaidPresence.write((SocietyHunterProfile) (Object) this, saved);
         }
     }
 
@@ -91,6 +98,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
         if (profile != null && saved != null) {
             NativeSocietyGrowthBridge.readProfile(profile, saved);
             NativePowerStorage.readProfile(profile, saved);
+            NativeRaidPresence.read(profile, saved);
         }
     }
 }

@@ -1,0 +1,7 @@
+# Phase 6 equipment market preview and exact filters
+
+Stacked on PR #146 exact head c9ffcc4518fc5bed18febc51624354bf8fdbb84b; parent CI remains intact. The Society and physical market-counter projection now reads grade, rarity, and type from the actual original escrow stack's reviewed appraisal profile; items outside the reviewed catalogue are explicitly ungraded, and unavailable originals are not assigned fabricated metadata. Damageable stacks show actual remaining/max durability. Auction and fixed-price transactions, regional custody, and packet shape are unchanged.
+
+Use the existing filter field with grade:S, rarity:RARE or type:WEAPON (one case-insensitive exact criterion). Ordinary text search is unchanged. Structured filters preserve payment, new listing, warehouse and service quote access; those controls are not merchandise matches. A custom item name cannot determine grade. Smartphone-specific display, enchantment/runestone preview, and more advanced filter controls remain separate work.
+
+Pure regression matrix covers every grade, rarity and kind combination, unknown/missing classifications, non-listing rows and five-line wire limit. The existing native fixed-price fixture includes actual damaged-stack preview, exact filter and no-mutation assertions. Full addon compilation, native/rendered, city and interrupted-process recovery acceptance remain unverified. Experimental workshops stay default-off. No merge, release or Test Studio activation.

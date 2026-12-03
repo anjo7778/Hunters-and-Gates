@@ -25,8 +25,10 @@ final class WorkshopMachineCustody {
         var entity=level.getBlockEntity(pos);
         return entity==null||entity.isRemoved()?null:entity;
     }
-    static BlockEntity anvil(ServerLevel level,WorkshopReservations.Job job){return controller(level,job.station(),ANVIL);}
-    static BlockEntity pylon(ServerLevel level,WorkshopReservations.Job job){return controller(level,job.pylon(),PYLON);}
+    static BlockEntity anvil(ServerLevel level,BlockPos pos){return controller(level,pos,ANVIL);}
+    static BlockEntity anvil(ServerLevel level,WorkshopReservations.Job job){return anvil(level,job.station());}
+    static BlockEntity pylon(ServerLevel level,BlockPos pos){return controller(level,pos,PYLON);}
+    static BlockEntity pylon(ServerLevel level,WorkshopReservations.Job job){return pylon(level,job.pylon());}
     private static boolean hasMarker(BlockEntity entity){
         return entity!=null&&entity.getPersistentData().contains(MARKER);
     }
@@ -50,6 +52,19 @@ final class WorkshopMachineCustody {
             entity.getPersistentData().putUUID(MARKER,job.id());entity.setChanged();
         }
         return marked(level,job);
+    }
+    /** A partially cleared checkpoint may be retried, never erase another job's marker. */
+    static boolean matchingOrAbsent(BlockEntity entity,UUID job){
+        return entity!=null&&(!hasMarker(entity)||marked(entity,job));
+    }
+    static boolean clearSettled(ServerLevel level,CommerceState state,WorkshopCollection.Closed receipt){
+        if(!WorkshopCollection.currentHeld(state,receipt))return false;
+        var station=anvil(level,receipt.station());var source=pylon(level,receipt.pylon());
+        if(!matchingOrAbsent(station,receipt.job())||!matchingOrAbsent(source,receipt.job()))return false;
+        for(var entity:java.util.List.of(station,source)){
+            entity.getPersistentData().remove(MARKER);entity.setChanged();
+        }
+        return !hasMarker(station)&&!hasMarker(source);
     }
     /** Includes the Pylon upper half, even when it has no block entity.
      * A malformed marker still protects the controller. */

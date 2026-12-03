@@ -79,6 +79,9 @@ class WorkshopReservationsTest {
         assertTrue(WorkshopReservations.currentOriginals(saved,loaded));
         assertTrue(WorkshopReservations.protects(saved,station,false));
         assertTrue(WorkshopReservations.protects(saved,pylon,false));
+        assertTrue(WorkshopReservations.protects(saved,pylon.above(),false));
+        assertTrue(WorkshopReservations.protects(saved,pylon.above().above(),true));
+        assertFalse(WorkshopReservations.protects(saved,pylon.above().above(),false));
         for(var direction:net.minecraft.core.Direction.values()){
             var neighbor=station.relative(direction);
             assertTrue(WorkshopReservations.protects(saved,neighbor,true));
@@ -91,6 +94,7 @@ class WorkshopReservationsTest {
         assertFalse(WorkshopReservations.currentOriginals(saved,loaded));
         assertFalse(WorkshopReservations.protects(saved,station,true));
         assertFalse(WorkshopReservations.protects(saved,pylon,true));
+        assertFalse(WorkshopReservations.protects(saved,pylon.above(),true));
         assertTrue(saved.productionEvidence(job.production()).isEmpty());
     }
 

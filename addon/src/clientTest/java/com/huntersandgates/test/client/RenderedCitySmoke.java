@@ -102,6 +102,7 @@ public final class RenderedCitySmoke {
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final long totalStart = System.nanoTime();
     private final CityFixtureWatchdog watchdog;
+    private final NativeRoadNetworkClientProbe roads = new NativeRoadNetworkClientProbe();
     private Step current;
     private long watchdogStep;
     private int tick;
@@ -245,6 +246,11 @@ public final class RenderedCitySmoke {
             publishSites();
             outsideEvidence = outsideMap(savedSamples.getLast());
         });
+        action("prepare connected client road feedback", roads::prepareClientStatus);
+        serverAction("inspect automatic road topology with real permission-zero commands", roads::beforeSave);
+        waitFor("actual road status and planned route feedback received", roads::clientStatusVisible);
+        capture("roads_status", false);
+        action("restore city observer chat options", roads::restoreClientStatus);
         action("save and close actual city world", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -254,13 +260,14 @@ public final class RenderedCitySmoke {
                 () -> fail(new IllegalStateException("The actual saved city world could not be reopened"))));
         waitFor("saved city world joined", this::joined);
         serverAction("rejoin preserves native profile and country geometry", this::beginRejoin);
+        serverAction("rejoin preserves automatic road graph and planned route", roads::afterReconnect);
         serverAwait("rejoin preserves all generated block hashes", this::probeRejoin);
         serverAction("position rejoined capital observer", player -> positionObserver(player, "capital"));
         waitFor("rejoined city chunks and observer synchronized", this::observerReady);
         waitTicks("rejoined scene settles", 60);
         capture("city_rejoined", false);
         action("city evidence complete", () -> {
-            check(screenshots.keySet().containsAll(List.of("cities_creation", "capital_skyline", "regional_skyline", "city_rejoined")),
+            check(screenshots.keySet().containsAll(List.of("cities_creation", "capital_skyline", "regional_skyline", "roads_status", "city_rejoined")),
                     "A required native UI or city screenshot is absent");
             check(Boolean.TRUE.equals(rejoinEvidence.get("hashes_unchanged")), "Save/rejoin did not verify actual generated blocks");
             check(chunkRequests <= MAX_CHUNK_REQUESTS, "Explicit chunk request bound exceeded");
@@ -270,12 +277,14 @@ public final class RenderedCitySmoke {
     }
 
     private void loaded(LevelEvent.Load event) {
-        if (reloading || physicalAudit != null || !(event.getLevel() instanceof ServerLevel level)
+        if (!(event.getLevel() instanceof ServerLevel level)
                 || !Level.OVERWORLD.equals(level.dimension())) return;
         if (!level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize()
                 .getFileName().toString().equals(savedWorldFolder)) return;
         try {
             check(level.getSeed() == SEED, "Physical capture attached to the wrong actual seed");
+            roads.loaded(level, reloading);
+            if (reloading || physicalAudit != null) return;
             var plan = WorldCityServer.planFor(level).orElseThrow();
             physicalAudit = CityPhysicalAudit.bind(level, CityPhysicalAudit.protectedChunksForSites(level, plan.sites()));
         } catch (Throwable error) { asynchronousFailure = error; }
@@ -673,7 +682,7 @@ public final class RenderedCitySmoke {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             // Keep native quest/chat HUDs from obscuring the generated city.
             // This changes only the disposable observer's presentation.
-            mc.options.hideGui = !gui;
+            mc.options.hideGui = !gui && !name.equals("roads_status");
         });
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
@@ -689,7 +698,8 @@ public final class RenderedCitySmoke {
             if (renderedFrames < captureAfterFrame || !(mc.screen instanceof CountryScreen screen)
                     || !screen.isCreationDraft() || !screen.physicalCitiesDraft()
                     || !screen.resultStatus().equals("draft_applied")) return;
-        } else if (worldFrames < captureAfterFrame || !observerReady()) return;
+        } else if (worldFrames < captureAfterFrame || !observerReady()
+                || captureName.equals("roads_status") && !roads.clientStatusVisible()) return;
         try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
             check(image.getWidth() >= 640 && image.getHeight() >= 360, "City framebuffer is too small");
             var colors = new HashSet<Integer>();
@@ -727,6 +737,11 @@ public final class RenderedCitySmoke {
                         "sha256", building.get("sha256")));
                 captured.put("street_sample", Map.of("chunk_x", observer.streetX(), "chunk_z", observer.streetZ(),
                         "sha256", street.get("sha256")));
+                if (name.equals("roads_status")) {
+                    captured.put("road_graph_fingerprint", roads.fingerprint());
+                    captured.put("road_command_count", roads.commandCount());
+                    captured.put("road_feedback_received", true);
+                }
             }
             screenshots.put(name, Map.copyOf(captured));
             captureName = null;
@@ -737,7 +752,7 @@ public final class RenderedCitySmoke {
         if (finished || !watchdog.active() || inTick) return;
         inTick = true;
         try {
-            if (asynchronousFailure != null) throw new IllegalStateException("City physical capture failed before native spawn generation", asynchronousFailure);
+            if (asynchronousFailure != null) throw new IllegalStateException("City or road capture failed before native spawn generation", asynchronousFailure);
             tick++;
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
@@ -832,6 +847,7 @@ public final class RenderedCitySmoke {
             cities.put("terrain", terrainEvidence);
             cities.put("generation_policy", generationEvidence);
             cities.put("physical_city_output", physicalAudit == null ? Map.of() : physicalAudit.evidence());
+            evidence.put("road_topology", roads.evidence());
             evidence.put("cities", cities); evidence.put("checks", List.copyOf(passed)); evidence.put("screenshots", Map.copyOf(screenshots));
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);

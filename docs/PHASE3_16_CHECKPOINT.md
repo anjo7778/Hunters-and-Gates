@@ -2787,6 +2787,40 @@ justify it.
   encounter outcomes are still incomplete. Do not invent native actor
   or participant mutation contracts. No main merge or pack activation.
 
+## Checkpoint 76: generated physical instance authority boundary
+
+- Corrected focused lifecycle audit 47044636474 passed. The actual
+  DatapackDungeonGateHandler.enter, teleportEntrants and enterInstance
+  use ServerPlayer, native PlayerEntryGenerationGuard and DungeonArrival;
+  the generation callback calls DungeonRuntimeGenerator.generate with
+  a Collection and records its instance UUID and playerStart.
+  enterInstance registers a UUID participant but also restores native
+  player completion through DungeonEncounterRuntime.restoreCompletionFor.
+  UUID participant storage alone is not proof that an NPC is admitted,
+  that encounter completion supports NPCs, or that native returns work.
+- The existing optional offscreen occupation token now refuses any
+  persisted slr_datapack_gate_instance binding (including malformed
+  evidence), even when the native live observer query is false. Guild
+  admission, independent candidate collection, revalidation and forecast
+  settlement cannot gain or retain optional abstract authority in this
+  state. Once revoked, clearing the marker does not restore the token.
+  The original native resolver, admission, instance metadata, costs,
+  completion and rewards remain unchanged. This does not disable native
+  offscreen behavior or create a new physical scheduler.
+- Added controlled native gate boundary assertions for valid-shaped
+  and malformed binding evidence, no forecast settlement or pressure
+  modification, unchanged native profile/schedule, token revocation and
+  independent same-invocation re-offer refusal. These are authored
+  regression assertions, not actual generated dungeon entry tests.
+- Expand the locked lifecycle inventory to the observed downstream
+  generator, generation result, encounter runtime, arrival, entry
+  generation guard and completion handler. Their actual interfaces and
+  consumers are needed for an NPC actor adapter; no fake ServerPlayer,
+  instance creation, teleport, participant mutation or payment.
+- Checkpoint 75 server run 47044679060 remained queued at inspection.
+  The new exact source needs native compilation and execution. No
+  main merge or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

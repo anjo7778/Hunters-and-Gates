@@ -131,4 +131,8 @@ def validate(value,leg,ticket_start,fleet):
     require(len(final_active)==1 and final_active[0][0]==completed[vehicle]["siding"],"AIR boarded vehicle differs from sole active siding")
     require(completed[vehicle]["next_platform"]==destination and route in (completed[vehicle]["current_route"],completed[vehicle]["next_route"]),"Actual boarded AIR body differs from paid route/destination")
     require(wait.get("boarded_native_vehicle")==vehicle and type(wait.get("boarded_server_tick")) is int and wait["boarded_server_tick"]==previous_tick and type(wait.get("boarded_native_millis")) is int and wait["boarded_native_millis"]==previous_native,"AIR boarding differs from final native observation")
+    require(type(wait.get("boarding_wall_limit_millis")) is int and wait["boarding_wall_limit_millis"]==TOTAL_LIMIT,"AIR boarding changed approved 45-minute wall cap")
+    delay=integer(wait.get("entry_wall_delay_millis"),0,TOTAL_LIMIT,"AIR initial server-observation delay")
+    actual_wall=integer(wait.get("boarding_wall_elapsed_millis"),0,TOTAL_LIMIT,"Actual AIR boarding wall duration")
+    require(abs(actual_wall-previous_wall-delay)<=1,"AIR wall duration omits initial native observation delay")
     return {"budget_millis":budget,"progress_samples":len(progress),"sidings":len(frozen),"observed_native_identities":len(known)}

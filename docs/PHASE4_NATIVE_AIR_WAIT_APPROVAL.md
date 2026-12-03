@@ -1,62 +1,59 @@
-# Native AIR boarding observation â€” explicit user approval
+# Native AIR boarding observation - user-approved exception
 
-On December 3, 2026 the user selected **"Approve bounded AIR boarding wait"**
-for this exact request: "Approve a timetable-based wait for public-flight and
-charter boarding, capped at 45 minutes, while keeping the 240-second clock-stall
-guard, all other 240-second steps and the 75-minute full-journey limit?"
-This extends only scheduled native MTR AIR boarding observation. It does not
-waive any actual journey,resource,physics,artifact or release gate.
+On December 3, 2026 the user selected **"Approve bounded AIR boarding wait"** for:
 
-## Actual failure and scope
+> Approve a timetable-based wait for public-flight and charter boarding, capped
+> at 45 minutes, while keeping the 240-second clock-stall guard, all other
+> 240-second steps and the 75-minute full-journey limit?
 
-Real hidden-client source af68a1c3d2eedbcc7bbfd62c513a2f7db8e36173 failed after
-240,030ms before boarding. 24 original server observations advanced 220,000 ms
-of native simulation. Original circuit durations were 297,662 ms and 574,764 ms,
-with 1,200,000 ms finite repeats and max-two capacity. The aircraft was moving
-on its original return circuit. The failed receipt remains FAILED; it does not
-certify the separate in-flight passenger physics compatibility fix.
+This applies only to scheduled native MTR AIR boarding. It does not waive any
+actual journey, payment, physics, image, save/reopen, artifact or release gate.
+The earlier [rail/metro decision](PHASE4_NATIVE_RAIL_WAIT_PROPOSAL.md) remains
+unchanged; this is a new explicit exception to the saved timeout prohibition.
 
-The earlier rail/metro-only exception is recorded in
-[its original decision](PHASE4_NATIVE_RAIL_WAIT_PROPOSAL.md). This AIR decision
-is a new explicit exception to the saved prohibition on weakening timeouts.
-It is not a claim that a fixed240-second AIR boarding allowance was retained.
+## Original failure
 
-## Approved implementation contract
+Real hidden-client source af68a1c3d2eedbcc7bbfd62c513a2f7db8e36173 failed at
+240,030 ms before boarding. Its 24 original server observations advanced
+220,000 ms of native time. Original circuits were 297,662 ms and 574,764 ms,
+with 1,200,000 ms repeats and max-two capacity. The aircraft was actually on
+its original return circuit. This result remains FAILED and does not accept
+the separate passenger physics compatibility fix.
 
-- Freeze one finite native deadline from the complete original connected service's
-  departure gaps, whole circuits and residual active circuit. Never extend it.
-- Cap that deadline at45 minutes of native time. The existing45-minute AIR component
-  and approved 75-minute complete journey wall limits still apply,with78-minute
-  full-process / 90-minute full-CI caps. Other ordinary steps remain 240 seconds.
-- Retain the 240-second wall guard against a native clock that stops advancing;
-  stale or late observations cannot revive the guard. No native ticks are driven.
-- Read only original MTR sidings, route/platform IDs, models, schedules and actual
-  native bodies. Retain original max-two pools and one active aircraft per
-  connected component. Only MTR may populate its bounded pool; no test vehicle
-  or scheduling owner is added. Reject identity rebinding and foreign models.
-- Keep TRAIN/BOAT observer behavior unchanged. AIR uses an explicit separate
-  receipt policy and independently checks every bounded pool observation.
-- Preserve original paid tickets, charter identity,actual open native doors,
-  passenger/body/speed continuity, arrival,required framebuffer captures and
-  actual common-world save/reopen. A timetable observation earns no flight credit.
-- Independent verification recomputes the same immutable deadline from retained
-  original inputs,and rejects changes to capacity,models, schedules, paid itinerary,
-  clock quantum,source component,deadline or actual boarded native body.
+## Required implementation and verification
 
-The measured snapshot yields a conservative 2,050,250 ms native budget using the
-existing per-siding rotation mathematics. This is not an exact next-landing ETA.
-Original AIR capacity two is never relabeled as the older max-one surface fleet.
-Read-only AIR samples use a bounded 5-second cadence with compact per-pool
-identity/occupancy evidence; entry/final snapshots retain native positions,
-routes and doors. Actual native timing remains 50 ms per real Minecraft tick.
+- Freeze a single finite native deadline from the complete original connected
+  service's departure gaps, whole circuits and residual active circuit. Never
+  extend it. The observed example yields 2,050,250 ms, a conservative bound,
+  not a next-landing estimate.
+- Cap native boarding at 45 minutes. Independently enforce 45 minutes of wall
+  time from the first boarding poll. Retain the 45-minute AIR-component and
+  75-minute full-journey wall limits, 78-minute full process and 90-minute CI.
+- Retain the 240-second wall guard against a stopped native clock. Stale or
+  late reads cannot revive it. Other ordinary steps retain 240 seconds.
+- Read original MTR sidings, models, routes, platforms, schedules and bodies.
+  Retain original max-two pools and one active aircraft per component. Only
+  MTR can populate its pool; no test vehicle, movement or scheduler is added.
+- Freeze topology, capacities, models and schedules. Reject excess bodies,
+  foreign models, ID rebinding, changed paid routes or destinations, fake
+  boarding, changed deadlines, native clock acceleration and missing proof.
+- AIR uses a distinct receipt policy. TRAIN/BOAT observers remain unchanged.
+  AIR uses bounded five-second reads with compact identity/occupancy evidence;
+  entry/final snapshots retain actual positions, routes and doors.
+- Receipts retain the initial observation delay and actual boarding wall time.
+  Independent verification recomputes both wall and immutable native bounds.
+- Preserve paid ticket/charter identity, actual native open doors, original
+  passenger continuity and speed limits, arrival, all required framebuffer
+  captures, and actual common-world save/reopen. Observation grants no credit.
 
-## Verification boundary
+## Acceptance boundary
 
-Focused synthetic validator positive/negative tests pass. The earlier prepared
-iteration passed 394 fresh JVM tests; final source verification is still required.
-These tests do not accept a real flight. The first complete
-Python run on the older isolated AIR branch had pre-existing Windows path,
-symlink-privilege and git-discovery failures,which remain preserved separately.
-Final-main verification,actual corrected rendered boarding/flight/charter and
-full75-minute journey acceptance remain pending until their exact artifacts pass.
-The user asked to target 08:00 Toronto for completion/merge; that is not a waiver.
+Focused synthetic AIR/canonical-journey validator controls pass. An earlier
+prepared iteration passed 394 fresh JVM tests; final combined-source checks
+remain required. The older isolated AIR branch's full Python run retained
+Windows path, symlink-privilege and Git-discovery failures. These are separate
+from final-main checks, which already contain accepted Windows corrections.
+
+No actual flight, full journey or release is accepted by these unit receipts.
+The user's target of 08:00 Toronto does not waive any gate. Phase 8 is authorized
+only after Phase 4 is finished and merged; other chats remain paused.

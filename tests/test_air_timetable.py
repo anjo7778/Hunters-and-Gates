@@ -18,7 +18,7 @@ def wait_for_leg(leg,elapsed=500):
     compact={k:deepcopy(full[k]) for k in gate.COMPACT}
     final=deepcopy(row);final["active_at_capture"]=final.pop("active_at_entry")
     offsets=[*range(0,elapsed,120_000),elapsed]
-    return {"schema":1,"policy":gate.POLICY,"native_transport_mode":"AIRPLANE","quantum_millis":50,"stop_grace_millis":10000,"stall_wall_limit_millis":240000,"fixture_total_limit_millis":2700000,
+    return {"boarding_wall_limit_millis":2700000,"entry_wall_delay_millis":0,"boarding_wall_elapsed_millis":elapsed,"schema":1,"policy":gate.POLICY,"native_transport_mode":"AIRPLANE","quantum_millis":50,"stop_grace_millis":10000,"stall_wall_limit_millis":240000,"fixture_total_limit_millis":2700000,
         "plan_fingerprint":"a"*64,"origin_platform":origin,"destination_platform":destination,"native_route":route,"entry_server_tick":tick,"entry_native_millis":entry,
         "component_section_count":32,"schedules":[row],"final_schedules":[final],"entry_fleet":[full],"final_fleet":[deepcopy(full)],
         "rotation_millis":1_010_050,"residual_millis":410_050,"budget_millis":1_420_100,"budget_ticks":28_402,"deadline_native_millis":entry+1_420_100,
@@ -100,3 +100,10 @@ class NativeAirTimetableContractTest(unittest.TestCase):
         for key in ("next_platform","current_route"):
             wait,leg=example();wait["final_fleet"][0][key]="99"
             with self.assertRaisesRegex(ValueError,"Actual boarded AIR body"):self.check(wait,leg)
+
+    def test_air_wall_cap_and_initial_observation_delay_cannot_be_omitted(self):
+        changes=[lambda w:w.update(boarding_wall_limit_millis=2700001),lambda w:w.update(boarding_wall_elapsed_millis=2700001),
+                 lambda w:w.pop("boarding_wall_elapsed_millis"),lambda w:w.update(entry_wall_delay_millis=100)]
+        for change in changes:
+            wait,leg=example();change(wait)
+            with self.assertRaises(ValueError):self.check(wait,leg)

@@ -110,6 +110,7 @@ public final class RenderedModernTransitJourneys {
         final List<Map<String,Object>> nativeProgress=new ArrayList<>();
         Map<String,Object> nativeWait=Map.of();
         long nativeRequestedAt,nativeFirstObservedAt;
+        long nativeAirWaitStartedAt,nativeAirEntryDelayMillis;
         String boardingStep;
         NativeTimetableObservation railObserver;
         CompletableFuture<NativeTimetableObservation.Reading> railPending;
@@ -578,6 +579,10 @@ public final class RenderedModernTransitJourneys {
         });
     }
     private boolean nativeWait(Ride ride,Leg leg){
+        if(airMode(ride)){
+            long now=System.nanoTime();if(leg.nativeAirWaitStartedAt==0)leg.nativeAirWaitStartedAt=now;
+            require(now-leg.nativeAirWaitStartedAt<2_700_000_000_000L,"Approved AIR boarding 45-minute wall limit exceeded");
+        }
         if(leg.nativePending!=null&&leg.nativePending.isDone()){
             var reading=leg.nativePending.join();leg.nativePending=null;
             long entryTick=((Number)reading.entry().get("entry_server_tick")).longValue();
@@ -594,6 +599,11 @@ public final class RenderedModernTransitJourneys {
             }).toList());
             leg.nativeProgress.add(Map.copyOf(progress));
             leg.nativeReading=reading;var facts=new LinkedHashMap<>(reading.entry());facts.put("progress",List.copyOf(leg.nativeProgress));
+            if(airMode(ride)){
+                if(leg.nativeProgress.size()==1)leg.nativeAirEntryDelayMillis=(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L;
+                facts.put("boarding_wall_limit_millis",2_700_000L);facts.put("entry_wall_delay_millis",leg.nativeAirEntryDelayMillis);
+                facts.put("boarding_wall_elapsed_millis",(reading.observedAtNanos()-leg.nativeAirWaitStartedAt)/1_000_000L);
+            }
             facts.put("schedule_revalidations",leg.nativeProgress.size());facts.put("final_schedules",reading.schedules());
             facts.put("final_fleet",reading.fleet());facts.put("final_client_visibility",reading.clientVisibility());
             if(!reading.ridingVehicle().isEmpty()){

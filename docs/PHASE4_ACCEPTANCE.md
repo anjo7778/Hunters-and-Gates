@@ -308,3 +308,16 @@ conditions and limits, with bounded field values added to its assertion for
 future diagnosis. The original 505-case ordinary failure and 600/399 passing
 modern native profiles remain separate receipts. Fresh combined-source gates,
 release publication and installed-pack activation are still pending.
+
+
+The original `35a8fef` hosted full journey also remained a failure: its
+75-minute total deadline expired during public-flight checkpoint 5,632 m. Its
+unaltered original artifact and watchdog report are retained separately from
+the local native completion. The two hosted rendered modern fixtures now use
+the existing supported 8 GiB client property, matching that local resource
+selection, with a 1.5 GiB Gradle heap and two Gradle workers. This public repository
+uses standard 16 GiB Ubuntu runners ([official runner specification](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)).
+No paid larger runner is selected. Native simulation clocks, routes, payments,
+20 TPS target, step/stall deadlines, whole-fixture and process/job limits are
+unchanged. This resource selection is a candidate to verify, not a claim that
+hosted performance or the coastal timeout is fixed.

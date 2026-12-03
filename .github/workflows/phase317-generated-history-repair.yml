@@ -1,0 +1,45 @@
+name: Phase 3.17 generated city repair history
+on:
+  push:
+    branches: ['diagnostic/phase317-generated-city-repair']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-generated-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install native display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Verify pinned native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Exercise generated workshop, actual explosion, normal reconstruction and world reopen
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 -PgeneratedHistoryRepairSmoke=true runModernClientSmoke
+      - name: Independently verify original block, causal records, native save and framebuffers
+        run: python tools/verify_generated_history_repair.py --expected-source "$GITHUB_SHA" --expected-seed 24
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_modern_smoke.py --collect-only
+      - name: Preserve generated-world evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase317-generated-repair-${{ github.sha }}
+          path: addon/build/modern-test-world/modern-evidence/
+          if-no-files-found: warn
+          retention-days: 14

@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 final class WorkshopMachineCustody {
     private static final String MARKER="huntersgates_workshop_transfer";
     private static final String CAPTURE="huntersgates_workshop_capture";
+    private static final String STAGED="huntersgates_workshop_staged";
     private static final ResourceLocation ANVIL=ResourceLocation.parse("slrforge:mana_anvil");
     private static final ResourceLocation PYLON=ResourceLocation.parse("slrforge:mana_pylon");
     private static boolean loaded(ServerLevel level,BlockPos pos){
@@ -33,7 +34,7 @@ final class WorkshopMachineCustody {
     static BlockEntity pylon(ServerLevel level,BlockPos pos){return controller(level,pos,PYLON);}
     static BlockEntity pylon(ServerLevel level,WorkshopReservations.Job job){return pylon(level,job.pylon());}
     private static boolean hasMarker(BlockEntity entity){
-        return entity!=null&&(entity.getPersistentData().contains(MARKER)||entity.getPersistentData().contains(CAPTURE));
+        return entity!=null&&(entity.getPersistentData().contains(MARKER)||entity.getPersistentData().contains(CAPTURE)||entity.getPersistentData().contains(STAGED));
     }
     static boolean marked(BlockEntity entity,UUID job){
         return entity!=null&&entity.getPersistentData().hasUUID(MARKER)&&job.equals(entity.getPersistentData().getUUID(MARKER));
@@ -55,6 +56,23 @@ final class WorkshopMachineCustody {
             entity.getPersistentData().putUUID(MARKER,job.id());entity.setChanged();
         }
         return marked(level,job);
+    }
+    /** Called only after observing the entire exact input inventory. */
+    static boolean recordStaged(ServerLevel level,CommerceState state,WorkshopReservations.Job job){
+        var transfer=state.workshopTransfers.get(job.id());
+        if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.INTENT||!marked(level,job)
+                ||!WorkshopReservations.currentOriginals(state,job))return false;
+        var station=anvil(level,job);var data=station.getPersistentData();
+        if(data.contains(STAGED)||data.contains(CAPTURE))return false;
+        data.putUUID(STAGED,job.id());station.setChanged();return true;
+    }
+    static boolean staged(ServerLevel level,WorkshopReservations.Job job){
+        if(!marked(level,job))return false;
+        var data=anvil(level,job).getPersistentData();
+        return data.hasUUID(STAGED)&&job.id().equals(data.getUUID(STAGED));
+    }
+    static boolean hasCapture(ServerLevel level,WorkshopReservations.Job job){
+        var station=anvil(level,job);return station!=null&&station.getPersistentData().contains(CAPTURE);
     }
     /**
      * Save the actual fully extracted output and pattern with the same
@@ -91,6 +109,7 @@ final class WorkshopMachineCustody {
         if(entity==null)return false;
         var data=entity.getPersistentData();
         if(data.contains(MARKER)&&!marked(entity,job))return false;
+        if(data.contains(STAGED)&&(!data.hasUUID(STAGED)||!job.equals(data.getUUID(STAGED))))return false;
         if(!data.contains(CAPTURE))return true;
         if(!data.contains(CAPTURE,Tag.TAG_COMPOUND))return false;
         var receipt=data.getCompound(CAPTURE);
@@ -101,7 +120,8 @@ final class WorkshopMachineCustody {
         var station=anvil(level,receipt.station());var source=pylon(level,receipt.pylon());
         if(!matchingOrAbsent(station,receipt.job())||!matchingOrAbsent(source,receipt.job()))return false;
         for(var entity:java.util.List.of(station,source)){
-            entity.getPersistentData().remove(MARKER);entity.getPersistentData().remove(CAPTURE);entity.setChanged();
+            entity.getPersistentData().remove(MARKER);entity.getPersistentData().remove(CAPTURE);
+            entity.getPersistentData().remove(STAGED);entity.setChanged();
         }
         return !hasMarker(station)&&!hasMarker(source);
     }

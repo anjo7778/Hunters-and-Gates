@@ -1174,3 +1174,57 @@ no speculative mixins or independent power system are installed.
 The preceding checkpoints remain unchanged. This source checkpoint is
 not a completed release, a passed combined gameplay build, or an activated
 Test Studio installation.
+
+
+## Native combat, skill and System presentation
+
+Use the publisher's exact NeoForge 1.21.1 source revision
+`Efkrdnz/SLR-Minecraft-Mod@00e55db6758ab9b573a25d6cfac4adb1d0f69051`
+(gradle.properties declares 1.3.3; September 9, 2026). This is an
+inspection of the upstream release source, not a byte comparison of the
+SLR JAR. The current locked SLR binary is fetched by the existing CI.
+The user's uploaded SLHS-1.0.11.jar was recovered from the Library;
+2,664,252 bytes, SHA-256
+f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd
+matches pack.lock.json exactly. javap inspected the native gate entry and
+both native tutorial classes and all relevant Minecraft.font field sites.
+No third-party assets or binaries are redistributed by this checkpoint.
+
+Restyle native MPOverlayOverlay's existing modern vitals panel and
+resource bars in-place. The original owner still supplies visibility,
+position, overlay-editor transform, HP/MP/maxima, armor, fatigue and
+food. The native legacy renderer remains unchanged. Native mana-only
+text uses the scoped body font. DisplayOverlay still renders its own
+eight active slots, native ability artwork, cooldown and lock overlays,
+native job ability controls and selection decisions. Substitute only
+the background/selected-slot chrome, show the actual synchronized
+native page number, and fit selected name/cooldown text inside the
+existing clear space; no second HUD or new skill page is introduced.
+The tiny-viewport fallback retains original skill chrome. Large resource
+values display bounded scientific notation rather than overflowing.
+The modern HUD loses the old decorative pulse/segment drawing in favor
+of the shared civic bar treatment; actual native values and costs are
+unchanged.
+
+Native SystemScreen and SystemContainerScreen initialization use scoped
+Inter metrics, including native System button/slider/title draws. The
+actual slot-management menu, native widgets, access gates, animation,
+input, network messages and overlay controls remain native. Missing
+font resources retain the original font. Optional Hunter Society gate
+entry/tutorial/welcome font redirects are based on exact bytecode and
+are pseudo mixins, preserving the optional-mod-absent path. Do not
+replace the global Minecraft font or the native Hub's deliberately
+unmodified full-size default.
+
+Java 21 independently compiled the exact committed NativeCombatLayout
+blob dccf61cf0648bf3b64e5e6c45f12e7c0477c4a1d and passed 8,779,485
+standalone assertions for logical viewports 0..1920 by 0..1080, both
+native pages, bounded label/strip placement, resource fill and extreme
+or nonfinite values. This is pure layout model execution, not compiled
+mixins or gameplay. Client acceptance now opens the actual equipped
+menu through its native OPEN_PANEL key and clicks its native page
+buttons, reads both native HUD pages after actual combat/page inputs,
+checks same-frame draw observations and native resource values, and
+restores the original HUD preferences. Strict framebuffer checks and
+negative evidence cases are authored. Exact integrated build, native
+rendered execution, visual inspection and release remain required.

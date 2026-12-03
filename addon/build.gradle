@@ -124,6 +124,16 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
+        npcLocomotionSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('npc-locomotion-world').get().asFile
+            systemProperty 'huntersgates.npcLocomotionSmoke', 'true'
+            systemProperty 'huntersgates.npcLocomotionSource', providers.gradleProperty('npcLocomotionSource')
+                    .getOrElse(providers.environmentVariable('GITHUB_SHA').getOrElse('local'))
+            programArguments.addAll('--username', 'HG_Npc_Test', '--width', '1280', '--height', '720')
+        }
         cityClientSmoke {
             client()
             sourceSet = sourceSets.clientTest
@@ -254,6 +264,32 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
 
 tasks.named('runClientSmoke').configure {
     dependsOn prepareClientSmokeEnvironment
+}
+
+def prepareNpcLocomotionEnvironment = tasks.register('prepareNpcLocomotionEnvironment') {
+    group = 'verification'
+    description = 'Prepares an isolated rendered NPC locomotion fixture without changing launcher profiles.'
+    doLast {
+        if (!fullPackRuntime) throw new GradleException('NPC locomotion smoke requires -PfullPackRuntime=true.')
+        def directory = layout.buildDirectory.dir('npc-locomotion-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes NPC locomotion directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+
+tasks.named('runNpcLocomotionSmoke').configure {
+    dependsOn prepareNpcLocomotionEnvironment
 }
 
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {

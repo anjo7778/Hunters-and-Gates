@@ -183,10 +183,11 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: CLASS}), VERSION)
 
-    def test_archive_accepts_our_native_society_mixin_configuration(self):
-        name = "huntersgates.society.mixins.json"
-        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
-        release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+    def test_archive_accepts_our_registered_native_mixin_configurations(self):
+        for name in ("huntersgates.society.mixins.json", "huntersgates.npc-locomotion.mixins.json"):
+            config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+            with self.subTest(name=name):
+                release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)

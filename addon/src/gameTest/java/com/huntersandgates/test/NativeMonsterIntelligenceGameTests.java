@@ -49,6 +49,8 @@ import net.solocraft.entity.HunterEntity;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
 import net.solocraft.api.skill.HunterAbilityRegistry;
+import yesman.epicfight.world.capabilities.EpicFightCapabilities;
+import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 
 /** Native geometry, entity, damage and save contracts for the intelligence adapter. */
 @GameTestHolder("huntersgates")
@@ -696,7 +698,11 @@ public final class NativeMonsterIntelligenceGameTests {
 
         var observer = EntityType.CAVE_SPIDER.create(level);
         helper.assertTrue(observer != null, "The reviewed native insectoid is registered");
-        observer.setPos(Vec3.atBottomCenterOf(center.offset(0, 0, 10)));
+        // Preserve an actual ranged encounter while ordinary native chase keeps
+        // running during the 10-tick decision interval and finite reaction delay.
+        // At ten blocks, approach and a 2.5-block native attack can consume the
+        // short paid beam warning before the next eligible defense decision.
+        observer.setPos(Vec3.atBottomCenterOf(center.offset(0, 0, 16)));
         observer.setYRot(180); observer.setYHeadRot(180); observer.setYBodyRot(180);
         // A larger fixture health pool permits checking movement even if the real
         // attack still lands; the intelligence layer must preserve this baseline.
@@ -705,18 +711,31 @@ public final class NativeMonsterIntelligenceGameTests {
         cleanup(helper, observer::discard);
         helper.assertTrue(level.addFreshEntity(observer), "The live movement observer joined the native level");
         observer.setTarget(caster.player);
+        var nativePatch = EpicFightCapabilities.getEntityPatch(observer, LivingEntityPatch.class);
+        helper.assertTrue(nativePatch != null && nativePatch.getOriginal() == observer,
+                "The actual cave spider retains its existing native Epic Fight action owner");
         double nativeSpeed = observer.getAttributeValue(Attributes.MOVEMENT_SPEED);
         double nativeDamage = observer.getAttributeValue(Attributes.ATTACK_DAMAGE);
         Vec3[] start = {null}, side = {null};
         boolean[] reacted = {false}, pending = {false};
-        double[] largestLateralMotion = {0};
+        double[] largestLateralMotion = {0}, distanceAtCast = {0};
+        long[] castAt = {0};
         var observations = new ArrayList<String>();
         var navigationSnapshots = new ArrayList<String>();
         // Sequence polling does not add thousands of scheduled tasks while the
         // GameTest callback map is itself being iterated.
         helper.startSequence().thenExecuteAfter(5, () -> {
-            helper.assertTrue(!observer.isNoAi() && observer.onGround(),
-                    "The observation starts with ordinary AI and actual physical ground support");
+            distanceAtCast[0] = observer.distanceTo(caster.player);
+            castAt[0] = level.getGameTime();
+            var nativeState = nativePatch.getEntityState();
+            helper.assertTrue(!observer.isNoAi() && observer.onGround() && observer.getTarget() == caster.player
+                            && distanceAtCast[0] > 12 && distanceAtCast[0] < 24
+                            && !observer.swinging && observer.hurtTime == 0 && !nativePatch.isStunned()
+                            && !nativeState.attacking() && !nativeState.inaction()
+                            && !nativeState.hurt() && !nativeState.knockDown(),
+                    "The paid ranged observation starts with ordinary AI, its real target and an uncommitted native body"
+                            + "; distance=" + distanceAtCast[0] + " native=" + nativeActionSnapshot(nativePatch)
+                            + " movement=" + movementSnapshot(observer));
             Vec3 aim = observer.getBoundingBox().getCenter().subtract(caster.player.getEyePosition()).normalize();
             caster.player.setYRot((float) Math.toDegrees(Math.atan2(-aim.x, aim.z)));
             caster.player.setYHeadRot(caster.player.getYRot());
@@ -738,6 +757,14 @@ public final class NativeMonsterIntelligenceGameTests {
                             + " afterCost=" + HunterMana.cost(caster.player, PowerAbilities.byId("gaster_blaster").cost())
                             + " caster=" + casterDetails(caster));
             var beam = beams.getFirst();
+            Vec3 beamEnd = PowerCombat.blockedEnd(level, beam, beam.position(),
+                    beam.position().add(beam.visualDirection().scale(24)));
+            helper.assertTrue(MonsterIntelligenceRuntime.canSee(observer, beam)
+                            && observer.getBoundingBox().inflate(.7).clip(beam.position(), beamEnd).isPresent(),
+                    "The actual paid construct is visible and its original warning lane threatens the moving observer"
+                            + "; distance=" + distanceAtCast[0] + " observer=" + observer.position()
+                            + " origin=" + beam.position() + " end=" + beamEnd
+                            + " native=" + nativeActionSnapshot(nativePatch));
             start[0] = observer.position();
             side[0] = new Vec3(-beam.visualDirection().z, 0, beam.visualDirection().x).normalize();
         }).thenExecuteFor(45, () -> {
@@ -746,8 +773,12 @@ public final class NativeMonsterIntelligenceGameTests {
                     var chosen = decision.orElseThrow();
                     String observed = chosen.action() + "/" + chosen.reason();
                     if (observations.size() < 12 && (observations.isEmpty() || !observations.getLast().startsWith(observed + " ")))
-                        observations.add(observed + " head=" + observer.getYHeadRot() + " body=" + observer.yBodyRot
-                                + " canSee=" + MonsterIntelligenceRuntime.canSee(observer, caster.player));
+                        observations.add(observed + " t=" + (level.getGameTime() - castAt[0])
+                                + " distance=" + observer.distanceTo(caster.player)
+                                + " head=" + observer.getYHeadRot() + " body=" + observer.yBodyRot
+                                + " canSee=" + MonsterIntelligenceRuntime.canSee(observer, caster.player)
+                                + " swinging=" + observer.swinging + " hurtTime=" + observer.hurtTime
+                                + " native=" + nativeActionSnapshot(nativePatch));
                     if (chosen.reason().equals("reaction_pending")) pending[0] = true;
                     if (chosen.action() == Action.DODGE) {
                         var now = level.getServer().overworld().getGameTime();
@@ -770,7 +801,9 @@ public final class NativeMonsterIntelligenceGameTests {
                 helper.assertTrue(pending[0] && reacted[0],
                         "Normal native ticks must pass through noticed reaction delay and then an actual dodge intent; last="
                                 + MonsterIntelligenceRuntime.lastDecision(observer) + " pending=" + pending[0]
-                                + " reacted=" + reacted[0] + " observed=" + observations);
+                                + " reacted=" + reacted[0] + " castDistance=" + distanceAtCast[0]
+                                + " finalDistance=" + observer.distanceTo(caster.player) + " observed=" + observations
+                                + " final=" + movementSnapshot(observer));
                 helper.assertTrue(largestLateralMotion[0] > .25,
                         "Native navigation physically moves across the observed beam lane; lateral="
                                 + largestLateralMotion[0] + " start=" + start[0] + " end=" + observer.position()
@@ -787,6 +820,13 @@ public final class NativeMonsterIntelligenceGameTests {
                                 && observer.getMaxHealth() == 100,
                         "The decision uses native locomotion without speed, damage or health promotion");
         }).thenSucceed();
+    }
+
+    private static String nativeActionSnapshot(LivingEntityPatch<?> patch) {
+        var state = patch.getEntityState();
+        return patch.getClass().getSimpleName() + "[stunned=" + patch.isStunned()
+                + ", attacking=" + state.attacking() + ", inaction=" + state.inaction()
+                + ", hurt=" + state.hurt() + ", knockDown=" + state.knockDown() + "]";
     }
 
     private static String movementSnapshot(Mob mob) {

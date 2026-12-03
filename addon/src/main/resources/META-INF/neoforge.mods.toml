@@ -19,6 +19,10 @@ requiredMods=["hunter_society"]
 [[mixins]]
 config="huntersgates.client.mixins.json"
 
+[[mixins]]
+config="huntersgates.npc-locomotion.mixins.json"
+requiredMods=["epicfight"]
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"

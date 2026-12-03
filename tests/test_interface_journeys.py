@@ -1,6 +1,7 @@
-"""Fast negative checks of synthetic transcripts; no rendered-gameplay claim."""
+"""Synthetic negative checks and one historical hosted milestone regression."""
 from copy import deepcopy
 from pathlib import Path
+import json
 import sys
 import unittest
 
@@ -27,6 +28,23 @@ class InterfaceJourneyTests(unittest.TestCase):
         self.verify()
         self.assertEqual(len(self.result["player_academy"]["certificates"]), 3)
         self.assertEqual(len(self.result["screenshots"]), 19)
+
+    def test_required_milestones_match_failed_hosted_transcript(self):
+        recorded = json.loads((Path(__file__).parent / "fixtures" /
+                               "hosted-interface-milestones-15698098201.json").read_text(encoding="utf-8"))
+        self.assertEqual(recorded["status"], "failed")
+        self.assertEqual(recorded["source_commit"], "a5d5ff419f819a09d46397e7358a5d8599267cb9")
+        self.assertEqual(recorded["artifact_id"], 15698098201)
+        self.assertFalse(recorded["rejoin_reached"])
+        # These labels were retained verbatim from the hosted result, independently
+        # of the synthetic fixture and the verifier constants being checked.
+        checks = recorded["checks"]
+        self.assertEqual(len(checks), 50)
+        required = journeys.ACADEMY_CHECK_ORDER + journeys.GUILD_CHECK_ORDER
+        for label in required:
+            self.assertEqual(checks.count(label), 1, label)
+        positions = [checks.index(label) for label in required]
+        self.assertEqual(positions, sorted(positions))
 
     def test_confirmation_receipt_and_save_order_cannot_be_omitted_or_repeated(self):
         label = "confirm earned personal academy examination 2"

@@ -21,7 +21,7 @@ CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/p
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 PROJECTILES={key for key,a in GALLERY.items() if any(s["type"]=="projectile" for s in a["operators"])}
-CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING",
+CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING", "NATIVE_ANNOUNCEMENT",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
@@ -639,10 +639,14 @@ def verify_tournaments(tournaments, screenshots, checks):
         raise ValueError("Tournament UI evidence must show authenticated construction, entry and withdrawal without new money.")
     frame = screenshots.get("tournament_arena", {})
     announcements = frame.get("native_announcement_state", {})
+    venue_dot = frame.get("venue_center_dot")
     if (frame.get("arena_uuid") != arena or frame.get("world_geometry_verified") is not True
             or frame.get("camera_type") != "FIRST_PERSON" or frame.get("construct_kind") != -1
             or frame.get("announcements_clear") is not True or announcements.get("active") is not False
-            or type(announcements.get("queued")) is not int or announcements["queued"] != 0):
+            or type(announcements.get("queued")) is not int or announcements["queued"] != 0
+            or type(announcements.get("clear_ticks")) is not int or announcements["clear_ticks"] < 10
+            or type(announcements.get("clear_world_frames")) is not int or announcements["clear_world_frames"] < 4
+            or type(venue_dot) not in (int, float) or not math.isfinite(venue_dot) or not .995 < venue_dot <= 1.000001):
         raise ValueError("Tournament arena evidence must show the synchronized packet-built physical venue from its unobstructed camera.")
     for stage in ("prepared_ranks", "entered_ranks"):
         ranks = tournaments.get(stage, {})

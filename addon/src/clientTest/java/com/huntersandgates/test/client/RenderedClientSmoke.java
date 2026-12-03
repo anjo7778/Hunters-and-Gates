@@ -155,6 +155,7 @@ public final class RenderedClientSmoke {
     private CameraType cameraBeforeLootCapture;
     private CameraType cameraBeforeArenaCapture;
     private boolean hudBeforeArenaCapture;
+    private int arenaClearTick=-1,arenaClearWorldFrame=-1;
     private java.lang.reflect.Field nativeCinematicCurrent;
     private java.lang.reflect.Field nativeCinematicQueue;
     private Vec3 lootViewPosition;
@@ -1228,16 +1229,16 @@ public final class RenderedClientSmoke {
         societyApplied("arena construction");
         serverAction("tournament arena packet creates actual organizer record", NativeTournamentClientProbe::arenaBuilt);
         action("close tournament panel to view actual arena", () -> mc.setScreen(null));
-        waitFor("native rank ascension finishes before arena capture", () -> nativeCinematicState().clear());
         serverAction("view packet-built arena from supported observation platform", NativeTournamentClientProbe::viewArena);
-        action("use unobstructed first-person arena camera", () -> {
-            cameraBeforeArenaCapture = mc.options.getCameraType(); hudBeforeArenaCapture = mc.options.hideGui;
-            mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true;
-        });
         waitFor("physical tournament arena geometry reaches the client", this::arenaGeometryReady);
+        waitFor("use unobstructed first-person arena camera", this::prepareArenaCamera);
         waitTicks("settle actual arena world frame", 8);
+        waitFor("native rank ascension finishes before arena capture", this::arenaCaptureReady);
         screenshot("tournament_arena", -1);
-        action("restore ordinary camera after arena inspection", this::restoreArenaCamera);
+        waitFor("restore ordinary camera after arena inspection", () -> {
+            if(!nativeCinematicState().clear())return false;
+            restoreArenaCamera();return true;
+        });
         serverAction("return from temporary arena observation platform", NativeTournamentClientProbe::returnFromArenaView);
         // Server execution is not an acknowledgement that the client has
         // consumed the position update or completed native cinematics.
@@ -1783,6 +1784,34 @@ public final class RenderedClientSmoke {
             }
             return tick - stable[0] >= 10 && worldFrames - stable[1] >= 4;
         });
+    }
+
+    /** Late native packets may start an announcement after a clear tick; observe a stable actual world view. */
+    private boolean arenaCaptureReady() {
+        boolean ready=mc.screen==null&&arenaGeometryReady()&&prepareArenaCamera();
+        if(!ready){arenaClearTick=arenaClearWorldFrame=-1;return false;}
+        if(arenaClearTick<0){arenaClearTick=tick;arenaClearWorldFrame=worldFrames;}
+        return tick-arenaClearTick>=10&&worldFrames-arenaClearWorldFrame>=4;
+    }
+
+    /** A native cinematic restores camera type and player angles; reapply this test view only after it releases them. */
+    private boolean prepareArenaCamera() {
+        if(mc.player==null||NativeTournamentClientProbe.pad()==null||!nativeCinematicState().clear())return false;
+        if(cameraBeforeArenaCapture==null){
+            cameraBeforeArenaCapture=mc.options.getCameraType();hudBeforeArenaCapture=mc.options.hideGui;
+        }
+        var aim=Vec3.atBottomCenterOf(NativeTournamentClientProbe.pad()).subtract(mc.player.getEyePosition());
+        float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));
+        float pitch=(float)-Math.toDegrees(Math.atan2(aim.y,Math.sqrt(aim.x*aim.x+aim.z*aim.z)));
+        if(mc.options.getCameraType()!=CameraType.FIRST_PERSON||!mc.options.hideGui
+                ||Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-yaw))>.01f
+                ||Math.abs(mc.player.getXRot()-pitch)>.01f){
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+            mc.player.setYRot(yaw);mc.player.yRotO=yaw;
+            mc.player.setXRot(pitch);mc.player.xRotO=pitch;
+            arenaClearTick=arenaClearWorldFrame=-1;return false;
+        }
+        return true;
     }
 
     private boolean arenaGeometryReady() {
@@ -2810,9 +2839,10 @@ public final class RenderedClientSmoke {
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
-        } else mc.options.setCameraType(name.equals("tournament_arena") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
+        } else if(!name.equals("tournament_arena"))mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
+        if(name.equals("tournament_arena"))arenaClearTick=arenaClearWorldFrame=-1;
         captureKind = kind;
         captureMinimumAge = isNpcBeamCapture(name) ? 0
                 : kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
@@ -3131,6 +3161,12 @@ public final class RenderedClientSmoke {
         if(diagnostic!=null)diagnostic.observe(captureSource,captureMinimumAge,frameConstructAge,
                 frameSourceConstructAge,frameSourceVisualAge,frameVisibleSourceConstructAge,
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
+        // Keep the capture armed while a late native announcement plays. The
+        // bounded step timeout and the final actual-frame assertions still apply.
+        if("tournament_arena".equals(captureName)&&!arenaCaptureReady()){
+            captureRejected(nativeCinematicState().clear()?CaptureBlocker.WORLD_SETTLING:CaptureBlocker.NATIVE_ANNOUNCEMENT);
+            return;
+        }
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen
@@ -3264,15 +3300,22 @@ public final class RenderedClientSmoke {
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 if (name.equals("tournament_arena")) {
                     var announcements = nativeCinematicState();
-                    check(arenaGeometryReady() && mc.options.getCameraType() == CameraType.FIRST_PERSON,
+                    var camera=mc.gameRenderer.getMainCamera();
+                    var look=camera.getLookVector();
+                    double venueDot=Vec3.atBottomCenterOf(NativeTournamentClientProbe.pad()).subtract(camera.getPosition())
+                            .normalize().dot(new Vec3(look.x(),look.y(),look.z()));
+                    check(arenaGeometryReady() && mc.options.getCameraType() == CameraType.FIRST_PERSON && mc.options.hideGui,
                             "Physical arena capture lost its synchronized geometry or unobstructed camera");
                     check(announcements.clear(), "A native announcement obscures the physical arena capture");
+                    check(venueDot>.995,"Physical arena capture must actually face the packet-built venue");
                     capture.put("viewpoint", "supported first-person observation platform outside the actual packet-built arena");
                     capture.put("arena_uuid", NativeTournamentClientProbe.arenaId().toString());
                     capture.put("camera_type", CameraType.FIRST_PERSON.name());
                     capture.put("world_geometry_verified", true);
+                    capture.put("venue_center_dot",venueDot);
                     capture.put("announcements_clear", true);
-                    capture.put("native_announcement_state", Map.of("active", announcements.active(), "queued", announcements.queued()));
+                    capture.put("native_announcement_state", Map.of("active", announcements.active(), "queued", announcements.queued(),
+                            "clear_ticks",tick-arenaClearTick,"clear_world_frames",worldFrames-arenaClearWorldFrame));
                 }
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (isNpcBeamCapture(name)) {
@@ -3515,7 +3558,7 @@ public final class RenderedClientSmoke {
     }
 
     private enum CaptureBlocker {
-        GUI_SCREEN,GUI_SETTLING,WORLD_ABSENT,SCREEN_OPEN,WORLD_SETTLING,
+        GUI_SCREEN,GUI_SETTLING,WORLD_ABSENT,SCREEN_OPEN,WORLD_SETTLING,NATIVE_ANNOUNCEMENT,
         KIND_NOT_VISIBLE,CAMERA_NOT_APPLIED,SOURCE_NOT_DRAWN,
         TRANSFORMATION_NOT_SYNCED,SUMMON_NOT_VISIBLE,CONSTRUCT_TOO_YOUNG,
         NPC_BEAM_NOT_FIRING,NPC_WAVE_NOT_READY,NAMEPLATES_NOT_READY,NATIVE_LOOT_NOT_READY,

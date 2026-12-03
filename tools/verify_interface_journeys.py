@@ -22,33 +22,33 @@ for index in range(1, 4):
     ACADEMY_CHECK_ORDER += [f"review actual personal academy enrollment {index}",
                           f"confirm personal academy enrollment {index}",
                           f"personal academy enrollment uses current native checkpoint {index}",
-                          f"society_player_enrolled_{index} screenshot saved",
+                          f"society_player_enrolled_{index} native screen captured",
                           f"record actual new native clears for academy course {index}",
-                          f"society_player_exam_ready_{index} screenshot saved"]
+                          f"society_player_exam_ready_{index} native screen captured"]
     if index == 1:
         ACADEMY_CHECK_ORDER += ["review first earned academy examination without submitting",
                                "cancel first earned academy examination review", "cancelled academy review awards nothing"]
     ACADEMY_CHECK_ORDER += [f"review earned personal academy examination {index}",
                           f"confirm earned personal academy examination {index}",
                           f"personal academy exam records one certificate without native rewards {index}",
-                          f"society_player_earned_{index} screenshot saved"]
+                          f"society_player_earned_{index} native screen captured"]
 ACADEMY_CHECK_ORDER += ["restore academy travel without rewriting citizenship"]
 GUILD_CHECK_ORDER = ["prepare actual native guild administration fixture",
-                     "society_guild_finances screenshot saved", "society_guild_logistics screenshot saved",
-                     "society_guild_diplomacy screenshot saved", "society_guild_personnel screenshot saved",
+                     "society_guild_finances native screen captured", "society_guild_logistics native screen captured",
+                     "society_guild_diplomacy native screen captured", "society_guild_personnel native screen captured",
                      "review exact native guild officer assignment", "guild grade review conserves native state",
-                     "society_guild_grade_review screenshot saved", "dismiss native guild officer assignment",
+                     "society_guild_grade_review native screen captured", "dismiss native guild officer assignment",
                      "cancelled guild grade review conserves native state", "reopen exact native guild officer assignment",
                      "confirm native guild officer assignment", "guild officer packet changes only administrative grade",
-                     "society_guild_grade_receipt screenshot saved",
+                     "society_guild_grade_receipt native screen captured",
                      "restore original player membership after guild administration"]
 REJOIN_CHECK_ORDER = ["save native progress before reconnect", "save and disconnect actual singleplayer session",
                       "world fully disconnected", "reopen saved test world", "saved singleplayer rejoins",
                       "native guild administration survives actual reconnect",
                       "earned personal academy certificates survive actual reconnect",
                       "verify three earned academy certificates after rejoin",
-                      "society_player_certificates_rejoined screenshot saved",
-                      "reopen persisted native guild owner account", "society_guild_rejoined screenshot saved",
+                      "society_player_certificates_rejoined native screen captured",
+                      "reopen persisted native guild owner account", "society_guild_rejoined native screen captured",
                       "restore original membership after rejoined guild read"]
 
 

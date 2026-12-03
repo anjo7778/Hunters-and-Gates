@@ -330,7 +330,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "result_status": "conflict" if name == "society_conflict" else "applied"})
         self.result["screenshots"]["tournament_arena"].update({"arena_uuid": self.result["tournaments"]["arena_uuid"],
             "camera_type": "FIRST_PERSON", "world_geometry_verified": True, "construct_kind": -1,
-            "announcements_clear": True, "native_announcement_state": {"active": False, "queued": 0}})
+            "venue_center_dot": 1.0,
+            "announcements_clear": True, "native_announcement_state": {"active": False, "queued": 0,
+                "clear_ticks": 10, "clear_world_frames": 4}})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -599,8 +601,12 @@ class ClientEvidenceTests(unittest.TestCase):
         good = deepcopy(self.result)
         for field, bad in (("arena_uuid", good["tournaments"]["event_uuid"]), ("world_geometry_verified", False),
                            ("camera_type", "THIRD_PERSON_BACK"), ("construct_kind", -2), ("announcements_clear", False),
+                           ("venue_center_dot", .5), ("venue_center_dot", True), ("venue_center_dot", float("nan")),
                            ("native_announcement_state", {"active": True, "queued": 0}),
-                           ("native_announcement_state", {"active": False, "queued": 1})):
+                           ("native_announcement_state", {"active": False, "queued": 1}),
+                           ("native_announcement_state", {"active": False, "queued": 0, "clear_ticks": 9, "clear_world_frames": 4}),
+                           ("native_announcement_state", {"active": False, "queued": 0, "clear_ticks": 10, "clear_world_frames": 3}),
+                           ("native_announcement_state", {"active": False, "queued": 0, "clear_ticks": True, "clear_world_frames": 4})):
             self.result = deepcopy(good)
             self.result["screenshots"]["tournament_arena"][field] = bad
             self.save()

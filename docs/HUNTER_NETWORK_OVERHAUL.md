@@ -1365,3 +1365,25 @@ restoring the render context in `finally` without changing entity identity.
 The client additionally verifies that native labels, skins and functional ranks
 remain intact. The corrected candidate still requires the complete hosted
 rendered journey and all exact-source release gates.
+
+The next hosted run at `4ff1b677` (merge `a5d5ff41`) passed the real portrait,
+all three academy examinations and all four guild tabs, including cancellation,
+officer assignment and the native receipt. Its 352 recorded PNG hashes were
+independently checked. The run then stopped at the tournament arena: a genuine
+native rank announcement arrived after an earlier clear-state check and covered
+the attempted frame. Save/rejoin had not yet run, so this was not acceptance.
+Arena capture now waits for the synchronized view to remain clear for ten client
+ticks and four actual world frames, and keeps that same guard active while the
+screenshot is armed. Late announcements play normally; the existing timeout,
+geometry/camera checks and final unobscured-frame assertion remain required.
+The evidence verifier now also requires the measured stable-clear interval.
+Because the native cinematic restores its earlier camera and angles, the test
+reapplies its observation view only after that native owner releases it. The
+saved frame must also point at the actual venue, measured from the rendered
+camera, before it can be accepted.
+
+Review of that actual transcript found that the new journey verifier expected
+world-screenshot milestone labels for native screen captures. Its required
+milestones now use the actual `native screen captured` events. An independently
+recorded, explicitly failed-run transcript tests the 50 observed academy/guild
+steps so synthetic verifier fixtures cannot hide a client/validator mismatch.

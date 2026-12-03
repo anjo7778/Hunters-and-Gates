@@ -4,6 +4,7 @@ import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.society.raid.NativeRaidRecon;
 import com.huntersandgates.society.raid.NativeRaidAssault;
 import com.huntersandgates.society.raid.NativeRaidHelperHandoff;
+import com.huntersandgates.society.raid.NativeRaidRescue;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -106,11 +107,16 @@ public abstract class CivicGateEntryMixin {
             AABB box,Predicate<LivingEntity> predicate,Operation<List<LivingEntity>> original,
             @Local(argsOnly=true) ServerPlayer viewer,@Local(argsOnly=true) double radius){
         var nativeCandidates=original.call(level,type,box,predicate);
+        NativeRaidRescue.observed(viewer,radius,nativeCandidates);
         return NativeRaidAssault.prefer(level,viewer,radius,nativeCandidates);
     }
 
-    @Inject(method="tickRaidSquad(Lnet/minecraft/server/level/ServerPlayer;J)V",at=@At("RETURN"),require=1)
-    private static void hg$observeRaidHostiles(ServerPlayer player,long now,CallbackInfo callback){
+    @WrapMethod(method="tickRaidSquad(Lnet/minecraft/server/level/ServerPlayer;J)V",remap=false,require=1)
+    private static void hg$observeRaidAndCarryLivingCasualties(ServerPlayer player,long now,Operation<Void> original){
+        var scope=NativeRaidRescue.begin(player,now);boolean returned=false;
+        try{
+            original.call(player,now);returned=true;
+        }finally{NativeRaidRescue.finish(scope,returned);}
         NativeRaidRecon.observeSquad(player,now);
         com.huntersandgates.society.raid.NativeRaidTraversal.observe(player,now);
     }

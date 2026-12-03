@@ -533,6 +533,31 @@ public final class NativeSocietyGateRightsGameTests {
                 helper.assertTrue(choose.invoke(null,helper.getLevel(),viewer.player,28.0)==nearest
                                 &&beforeRegroup.equals(profiles.stream().map(com.nexshey.huntersociety.data.SocietyHunterProfile::save).toList()),
                         "A recovered assault group resumes native targeting with no fabricated profile or reward changes");
+
+                // Actual native quiet squad query, not a mocked rescue state.
+                for(var hostile:monsters)hostile.discard();
+                for(var body:bodies)body.setTarget(null);
+                for(var profile:profiles)profile.combatFatigue=0;
+                var patient=bodies.get(2);var carrier=bodies.get(3);
+                patient.setHealth(patient.getMaxHealth()*.15f);carrier.setHealth(carrier.getMaxHealth());
+                patient.setPos(viewer.player.getX()+9,viewer.player.getY(),viewer.player.getZ());
+                carrier.setPos(viewer.player.getX()+8,viewer.player.getY(),viewer.player.getZ());
+                float woundedHealth=patient.getHealth();
+                var squadTick=GateEntryManager.class.getDeclaredMethod("tickRaidSquad",ServerPlayer.class,long.class);
+                squadTick.setAccessible(true);
+                long rescueTick=now+(5-now%5)%5;
+                squadTick.invoke(null,viewer.player,rescueTick);
+                helper.assertTrue(patient.getVehicle()==carrier&&carrier.getPassengers().size()==1
+                                &&patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
+                                &&patient.getHealth()==woundedHealth
+                                &&bodies.subList(0,2).stream().noneMatch(h->h.isPassenger()||!h.getPassengers().isEmpty()),
+                        "Native quiet follow permits one actual living casualty to ride the eligible assault carrier, without healing or using the bodyguards");
+                viewer.player.setPos(carrier.getX(),carrier.getY(),carrier.getZ()+1);
+                squadTick.invoke(null,viewer.player,rescueTick+5);
+                helper.assertTrue(!patient.isPassenger()&&carrier.getPassengers().isEmpty()
+                                &&!patient.getPersistentData().contains(com.huntersandgates.society.raid.NativeRaidRescue.KEY)
+                                &&patient.getHealth()==woundedHealth,
+                        "A real carrier near the party leader releases the living casualty without changing health");
             }finally{
                 for(var hostile:monsters)hostile.discard();
                 if(session.hasUUID("hs_active_gate"))finish(viewer.player,f.guilds);

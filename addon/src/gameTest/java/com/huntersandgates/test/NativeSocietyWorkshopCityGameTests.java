@@ -27,6 +27,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.entity.Visibility;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -61,6 +63,11 @@ public final class NativeSocietyWorkshopCityGameTests {
         var originalBlocks=new LinkedHashMap<BlockPos,BlockState>();
         var originalProof=new LinkedHashMap<LevelChunk,Optional<String>>();
         SocietyHunterProfile smith=null;HunterEntity actor=null;
+        // The distant disposable city fixture loads block chunks explicitly.
+        // That alone does not publish entities in the native visible UUID
+        // index; use the real native entity manager's section-status API.
+        var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();
+        ChunkPos workerChunk=null;Visibility originalVisibility=null;
         try{
             carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             var services=SocietyServices.state(server);var commerce=services.commerce();
@@ -108,13 +115,22 @@ public final class NativeSocietyWorkshopCityGameTests {
                 helper.assertTrue(expected!=null&&!expected.hasBlockEntity(),"Original bay is a clear template area: "+pos);
                 originalBlocks.put(pos,level.getBlockState(pos));level.setBlock(pos,expected,3);
             }
+            workerChunk=new ChunkPos(approach);
+            var workerLevelChunk=level.getChunk(workerChunk.x,workerChunk.z);
+            originalVisibility=Visibility.fromFullChunkStatus(workerLevelChunk.getFullStatus());
+            sections.updateChunkStatus(workerChunk,Visibility.TICKING);
             actor=(HunterEntity)SololevelingModEntities.HUNTER.get().create(level);
             helper.assertTrue(actor!=null,"Real native Hunter");
             actor.setPos(approach.getX()+.5,approach.getY(),approach.getZ()+.5);
             actor.setNoGravity(true);actor.setNoAi(false);HunterPresenceManager.syncIdentity(smith,actor,level.getGameTime());
             helper.assertTrue(level.addFreshEntity(actor),"Native specialist presence is physically loaded");
             smith.presenceEntityId=actor.getUUID();
+            helper.assertTrue(sections.isLoaded(actor.getUUID())&&level.getEntity(smith.presenceEntityId)==actor,
+                "Real native entity UUID lookup resolves the exact specialist, not just a loaded block chunk");
             var admission=Class.forName("com.huntersandgates.society.commerce.NpcWorkshopAdmission");
+            var eligible=admission.getDeclaredMethod("eligibleWorker",HunterEntity.class);eligible.setAccessible(true);
+            helper.assertTrue(((Optional<?>)eligible.invoke(null,actor)).filter(smith.hunterId::equals).isPresent(),
+                "The published original entity meets the native idle specialist boundary");
             var assigned=admission.getDeclaredMethod("assignedBay",HunterEntity.class);assigned.setAccessible(true);
             helper.assertTrue(((Optional<?>)assigned.invoke(null,actor)).isEmpty(),
                 "A registered deed without complete infrastructure never admits workshop installation");
@@ -162,6 +178,8 @@ public final class NativeSocietyWorkshopCityGameTests {
                 try{
                     System.setProperty(key,"true");
                     long wallet=smith.marketGold;
+                    helper.assertTrue(level.getEntity(smith.presenceEntityId)==actor,
+                        "Worker remains genuinely visible after native machine and Society checkpoints");
                     helper.assertTrue(!(Boolean)purchase.invoke(null,server,data,commerce,smith,
                             com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle,observer)
                             &&smith.marketGold==wallet&&commerce.lot(offered.id()).status==CommerceState.LotStatus.FIXED_PRICE,
@@ -172,6 +190,22 @@ public final class NativeSocietyWorkshopCityGameTests {
                         var listing=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(customer,data,commerce,1,3);
                         helper.assertTrue(listing.ok()&&customer.getMainHandItem().isEmpty(),"Real exact donor supply in funded market: "+listing.message());
                     }
+                    // A real hidden entity section still owns its UUID, but
+                    // must not authorize a remote procurement or create a replacement.
+                    sections.updateChunkStatus(workerChunk,Visibility.HIDDEN);
+                    helper.assertTrue(sections.isLoaded(actor.getUUID())&&level.getEntity(actor.getUUID())==null,
+                        "Hidden native specialist is not a visible purchasing actor");
+                    trace.clear();
+                    helper.assertTrue(!(Boolean)purchase.invoke(null,server,data,commerce,smith,
+                        com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle,observer)
+                        &&smith.marketGold==wallet&&commerce.payments().isEmpty()
+                        &&commerce.lot(offered.id()).status==CommerceState.LotStatus.FIXED_PRICE
+                        &&trace.contains("worker-not-visible"),
+                        "Even with complete supplies, hidden original cannot spend money or transfer stock: "+trace);
+                    sections.updateChunkStatus(workerChunk,Visibility.TICKING);
+                    helper.assertTrue(level.getEntity(smith.presenceEntityId)==actor
+                        &&((Optional<?>)eligible.invoke(null,actor)).filter(smith.hunterId::equals).isPresent(),
+                        "Native visibility restores the same qualified worker, never a replacement");
                     trace.clear();
                     helper.assertTrue((Boolean)purchase.invoke(null,server,data,commerce,smith,
                         com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(server,commerce,cycle),cycle,observer),
@@ -218,6 +252,7 @@ public final class NativeSocietyWorkshopCityGameTests {
                 "Removed public equipment cannot be minted again from a completed receipt");
         }finally{
             if(actor!=null)actor.discard();
+            if(workerChunk!=null&&originalVisibility!=null)sections.updateChunkStatus(workerChunk,originalVisibility);
             if(smith!=null)data.allHunterProfiles().remove(smith);
             for(var entry:originalBlocks.entrySet())level.setBlock(entry.getKey(),entry.getValue(),3);
             for(var entry:originalProof.entrySet()){

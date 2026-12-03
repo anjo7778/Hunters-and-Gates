@@ -86,10 +86,13 @@ public final class NativeAbstractIndependentRaid {
     }
     /** Read only the forecast still owned by this exact unobserved native settlement. */
     public static ExpeditionProgress.State settlementForecast(ServerLevel level,Entity gate,HunterSocietySavedData data,
-            UUID group,int rank,long now,boolean observed){
-        if(!validLevel(level,gate)||observed||group==null||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
+            UUID gateId,int rank,long now,boolean observed){
+        // The third native finishRaid argument is the GATE UUID, not the group UUID.
+        // capture() already proves the exact group and each native participant's activity.
+        if(!validLevel(level,gate)||observed||!gate.getUUID().equals(gateId)
+                ||!gate.getPersistentData().contains(TOKEN,Tag.TAG_COMPOUND))return null;
         var current=capture(level,gate,data);
-        if(current==null||rank!=current.rank()||now<current.due()||!group.equals(current.token().getUUID("group"))
+        if(current==null||rank!=current.rank()||now<current.due()
                 ||!current.token().equals(gate.getPersistentData().getCompound(TOKEN)))return null;
         return NativeRaidForecast.settlementState(level,gate,NativeRaidForecast.INDEPENDENT,current.token(),current.members(),
                 current.due(),current.rank(),false,FORECAST_INTERVAL,current.content(),now);
@@ -102,7 +105,7 @@ public final class NativeAbstractIndependentRaid {
         NativeRaidForecast.block(gate,NativeRaidForecast.INDEPENDENT);
     }
     public static boolean tracksForecast(Entity gate){
-        return gate!=null&&(gate.getPersistentData().contains(TOKEN)||NativeRaidForecast.tracked(gate,NativeRaidForecast.INDEPENDENT));
+        return NativeRaidForecast.validAccess(gate)&&(gate.getPersistentData().contains(TOKEN)||NativeRaidForecast.tracked(gate,NativeRaidForecast.INDEPENDENT));
     }
 
     public static void observeForecast(ServerLevel level,Entity gate,HunterSocietySavedData data,long now,boolean observed){

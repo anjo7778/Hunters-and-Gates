@@ -2,6 +2,7 @@ package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.raid.NativeAbstractIndependentRaid;
 import com.huntersandgates.society.raid.NativeForecastSettlement;
+import com.huntersandgates.society.raid.NativeRaidObservationBudget;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -66,10 +67,7 @@ public abstract class AbstractIndependentRaidPressureMixin {
     @Inject(method="loadedGates(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/List;",at=@At("RETURN"),require=1)
     private static void hg$advanceForecasts(ServerLevel level,CallbackInfoReturnable<List<Entity>> callback){
         if(!level.getServer().isSameThread())return;
-        int budget=5;
-        for(var gate:callback.getReturnValue()){
-            if(!NativeAbstractIndependentRaid.tracksForecast(gate))continue;
-            if(budget--<=0)break;
+        for(var gate:NativeRaidObservationBudget.select(level,callback.getReturnValue(),true)){
             NativeAbstractIndependentRaid.observeForecast(level,gate,HunterSocietySavedData.get(level.getServer().overworld()),
                     level.getGameTime(),hasActiveObservers(gate));
         }
@@ -81,11 +79,11 @@ public abstract class AbstractIndependentRaidPressureMixin {
             at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/hunter/IndependentHunterWorldRuntime;finishRaid("
                     +"Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Ljava/util/UUID;ILjava/util/List;"
                     +"Lcom/nexshey/huntersociety/data/HunterSocietySavedData;ZLjava/util/Random;)V"),require=1)
-    private static void hg$compareIndependentSettlement(ServerLevel level,Entity gate,UUID group,int rank,List<UUID> participants,
+    private static void hg$compareIndependentSettlement(ServerLevel level,Entity gate,UUID gateId,int rank,List<UUID> participants,
             HunterSocietySavedData data,boolean success,Random random,Operation<Void> original,@Local(argsOnly=true) long now){
-        var state=NativeAbstractIndependentRaid.settlementForecast(level,gate,data,group,rank,now,hasActiveObservers(gate));
+        var state=NativeAbstractIndependentRaid.settlementForecast(level,gate,data,gateId,rank,now,hasActiveObservers(gate));
         var before=NativeForecastSettlement.begin(data,state,participants,rank);
-        original.call(level,gate,group,rank,participants,data,success,random);
+        original.call(level,gate,gateId,rank,participants,data,success,random);
         NativeForecastSettlement.committed(data,before,success);
     }
 

@@ -16,24 +16,33 @@ final class NativeRaidForecast {
     static final String INDEPENDENT="huntersgates_independent_raid_forecast";
     private NativeRaidForecast(){}
 
+    static boolean validAccess(Entity gate){
+        return gate!=null&&gate.level() instanceof ServerLevel level&&level.getServer().isSameThread();
+    }
+
+    private static boolean validKey(String key){return GUILD.equals(key)||INDEPENDENT.equals(key);}
+
     static boolean tracked(Entity gate,String key){
-        return gate!=null&&gate.getPersistentData().contains(key)
+        return validAccess(gate)&&validKey(key)&&gate.getPersistentData().contains(key)
                 &&!gate.getPersistentData().contains(key+"_blocked");
     }
 
     static void clear(Entity gate,String key){
+        if(!validAccess(gate)||!validKey(key))return;
         gate.getPersistentData().remove(key);
         gate.getPersistentData().remove(key+"_blocked");
     }
 
     /** Keep malformed/stale forecast bytes until native occupation cleanup. */
     static void block(Entity gate,String key){
+        if(!validAccess(gate)||!validKey(key))return;
         if(gate.getPersistentData().contains(key))gate.getPersistentData().putBoolean(key+"_blocked",true);
     }
 
     static void begin(ServerLevel level,Entity gate,String key,CompoundTag token,HunterSocietySavedData data,
             List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,RaidDungeonProfile content){
-        if(roster==null||!level.getServer().isSameThread())return;
+        if(roster==null||token==null||data==null||!validAccess(gate)||gate.level()!=level
+                ||!validKey(key)||gate.isRemoved())return;
         // Only invoked by the successful native admission callback, not by a load or tick.
         if(gate.getPersistentData().contains(key)||gate.getPersistentData().contains(key+"_blocked"))return;
         try{
@@ -56,7 +65,7 @@ final class NativeRaidForecast {
     /** Do not advance or settle at this boundary; retain only the last valid observed state. */
     static ExpeditionProgress.State settlementState(ServerLevel level,Entity gate,String key,CompoundTag token,
             List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,RaidDungeonProfile content,long now){
-        if(roster==null||now<due||!level.getServer().isSameThread()||!tracked(gate,key))return null;
+        if(roster==null||token==null||now<due||!tracked(gate,key)||gate.level()!=level||gate.isRemoved())return null;
         var tags=gate.getPersistentData();
         if(!tags.contains(key,Tag.TAG_COMPOUND))return null;
         var envelope=tags.getCompound(key);int schema=envelope.getInt("schema");
@@ -73,7 +82,7 @@ final class NativeRaidForecast {
 
     static void observe(ServerLevel level,Entity gate,String key,CompoundTag token,
             List<AbstractRaidPressure.Member> roster,long due,int rank,boolean red,int interval,RaidDungeonProfile content,long now){
-        if(!tracked(gate,key)||!level.getServer().isSameThread())return;
+        if(token==null||roster==null||!tracked(gate,key)||gate.level()!=level||gate.isRemoved())return;
         var tags=gate.getPersistentData();
         if(!tags.contains(key,Tag.TAG_COMPOUND)){block(gate,key);return;}
         var envelope=tags.getCompound(key);

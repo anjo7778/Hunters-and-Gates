@@ -106,7 +106,7 @@ public final class NativeAbstractGuildRaid {
         NativeRaidForecast.block(gate,NativeRaidForecast.GUILD);
     }
     public static boolean tracksForecast(Entity gate){
-        return gate!=null&&(gate.getPersistentData().contains(TOKEN)||NativeRaidForecast.tracked(gate,NativeRaidForecast.GUILD));
+        return NativeRaidForecast.validAccess(gate)&&(gate.getPersistentData().contains(TOKEN)||NativeRaidForecast.tracked(gate,NativeRaidForecast.GUILD));
     }
 
     /** Called on the native loaded-gates observation only; forecasts never settle an operation. */

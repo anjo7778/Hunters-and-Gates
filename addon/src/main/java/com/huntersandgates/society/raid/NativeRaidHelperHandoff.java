@@ -27,6 +27,7 @@ public final class NativeRaidHelperHandoff {
     public static final class Capture {
         private final Session session;
         private final List<Pending> rows;
+        private boolean consumed;
         private Capture(Session session,List<Pending> rows){this.session=session;this.rows=List.copyOf(rows);}
     }
 
@@ -137,7 +138,8 @@ public final class NativeRaidHelperHandoff {
         var tags=viewer.getPersistentData();
         var server=viewer.getServer();
         var current=session(viewer,server,tags);
-        if(!capture.session.equals(current))return;
+        if(!capture.session.equals(current)||capture.consumed)return;
+        capture.consumed=true;
         var pending=existing(tags,current);
         if(pending==null)return; // Preserve unreadable evidence, not a new eligible checkpoint.
         boolean changed=false;

@@ -2531,6 +2531,45 @@ justify it.
   currently traversable return route from a generated instance. No main
   merge, publication or Test Studio activation.
 
+## Completion candidate integration corrections (checkpoint 68)
+
+- Review of actual CI: 54 passed 482/482 full-pack, 282/282
+  optional-absent and 119/119 required society evidence. Checkpoints
+  55–59, 61 and 62 failed compileTestJava on the same duplicate local
+  variable; the fix is already inherited from checkpoint 63. At the
+  initial inspection 60, 63 and 64 were queued. Do not claim the latest
+  source has passed Minecraft or that advanced raids are finished.
+- Verified the exact SLHS 1.0.11 JAR hash and the local variable table
+  of IndependentHunterWorldRuntime.finishRaid. Its third UUID is gateId,
+  and resolveLiveRaids passes gate.getUUID(); previous settlement
+  comparison incorrectly required the independent group UUID. Match
+  the exact native gate argument while the existing capture verifies
+  the actual independent group, admitted roster, due time and physical
+  evidence. Preserve original settlement arguments and rewards.
+- Rotate the bounded forecast observation budget across the actual
+  loaded native list in stable cyclic UUID order, retaining at most
+  three guild or five independent candidates per level/tick. Prevent
+  repeated same-tick native list calls from increasing that budget,
+  and prevent permanently prioritizing the first gates of a stable
+  loaded roster. No new chunk loads or scans; current native entity
+  identity is checked. Weak level keys avoid keeping closed worlds.
+  Guard all forecast NBT access by the actual server thread/level and
+  restrict the internal forecast keys. Make the physical transition
+  capture single-use, so a replayed callback cannot recreate consumed
+  pending health. No new native rewards, death, exit or spawn authority.
+- Actual standalone Java 21 execution of RaidObservationRotation
+  blob `cfd610aaaabb9a4f092c24875ded6292a2f3cfc8`: 2,000 randomized
+  loaded rosters, 107,072 selected entries and 180,474 assertions passed
+  against an independent sorted-list oracle, complete coverage,
+  duplicate handling and strict budget limits. Added JUnit regression.
+  The native rotation/identity correction requires exact-source CI.
+- Consolidated candidate acceptance still requires native compilation,
+  full/optional-absent GameTests, rendered client and long-run tests.
+  Actual autonomous interior routes/exit authorization, casualty rescue,
+  and an authoritative reviewed individual encounter outcome path
+  remain incomplete. The forecast and receipts are not actual clears.
+  Do not merge or publish a release before acceptance.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

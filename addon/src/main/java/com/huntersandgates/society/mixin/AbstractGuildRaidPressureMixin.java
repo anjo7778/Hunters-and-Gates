@@ -2,6 +2,7 @@ package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.raid.NativeAbstractGuildRaid;
 import com.huntersandgates.society.raid.NativeForecastSettlement;
+import com.huntersandgates.society.raid.NativeRaidObservationBudget;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -53,10 +54,7 @@ public abstract class AbstractGuildRaidPressureMixin {
     @Inject(method="loadedGates(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/List;",at=@At("RETURN"),require=1)
     private static void hg$advanceForecasts(ServerLevel level,CallbackInfoReturnable<List<Entity>> callback){
         if(!level.getServer().isSameThread())return;
-        int budget=3;
-        for(var gate:callback.getReturnValue()){
-            if(!NativeAbstractGuildRaid.tracksForecast(gate))continue;
-            if(budget--<=0)break;
+        for(var gate:NativeRaidObservationBudget.select(level,callback.getReturnValue(),false)){
             NativeAbstractGuildRaid.observeForecast(level,gate,GuildSavedData.get(level.getServer().overworld()),
                     HunterSocietySavedData.get(level.getServer().overworld()),level.getGameTime(),hasActiveObservers(gate));
         }

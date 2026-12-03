@@ -33,8 +33,11 @@ public final class SocietyCommerceEvents {
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tick(EntityTickEvent.Post event) {
-        if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society"))
+        if (!event.getEntity().level().isClientSide() && ModList.get().isLoaded("hunter_society")){
             CommerceService.entityTick(event.getEntity());
+            if(event.getEntity() instanceof net.solocraft.entity.HunterEntity hunter)
+                com.huntersandgates.society.commerce.WorkshopScheduler.offer(hunter);
+        }
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {

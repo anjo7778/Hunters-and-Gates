@@ -873,7 +873,8 @@ public final class CommerceService {
         ItemStack original=decode(lot.stack,server);
         if(original.isEmpty())return;
         if(!lot.materialProcessed){
-            if(IndustrialMaterialWork.available(server,data,hunter,cycle)){
+            var workstation=IndustrialMaterialWork.workstation(server,data,hunter,cycle);
+            if(workstation!=null){
                 ItemStack output=IndustrialMaterialWork.plan(server,original);
                 if(!output.isEmpty()){
                     CompoundTag exact=encode(output,server);
@@ -881,7 +882,9 @@ public final class CommerceService {
                     var services=SocietyServices.state(server);
                     if(services==null||!services.life().recordProfessionalWork(hunter.hunterId,cycle))return;
                     lot.stack=exact;lot.title=name(output);lot.materialProcessed=true;lot.endsCycle=cycle;
-                    state.changed();return;
+                    state.changed();
+                    IndustrialMaterialWork.presentCompletedWork(workstation);
+                    return;
                 }
             }
             // If a recipe, career or workplace becomes unavailable, preserve the original

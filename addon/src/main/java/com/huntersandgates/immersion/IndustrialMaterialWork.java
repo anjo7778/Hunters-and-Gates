@@ -1,6 +1,8 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.monster.MonsterTerrain;
+import com.huntersandgates.tournament.TournamentService;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.civic.CivicState;
@@ -10,7 +12,15 @@ import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.solocraft.entity.HunterEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -51,30 +61,59 @@ public final class IndustrialMaterialWork {
         return count==0?ItemStack.EMPTY:result.copyWithCount(count*result.getCount());
     }
 
-    /** Only a current public engineer actually present at a commissioned workshop can buy or process. */
+    /** A native workshop, original registered worker and physically accessible crafting table. */
+    public record Workstation(HunterEntity body,BlockPos position){}
     public static boolean available(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile profile,long cycle){
+        return workstation(server,data,profile,cycle)!=null;
+    }
+    public static Workstation workstation(MinecraftServer server,HunterSocietySavedData data,SocietyHunterProfile profile,long cycle){
         if(server==null||!server.isSameThread()||data==null||profile==null||profile.canonical
-                ||profile.hunterId==null||cycle!=data.getSimulationCycle()||cycle<0)return false;
+                ||profile.hunterId==null||cycle!=data.getSimulationCycle()||cycle<0)return null;
         var services=ProfessionDutyService.existingServices(data);
-        if(services==null)return false;
+        if(services==null)return null;
         var person=services.life().person(profile.hunterId);
         var registration=services.civic().registration(profile.hunterId);
         if(person==null||person.career()!=LifeState.Career.ENGINEER
                 ||registration==null||registration.player()||registration.concealed()
                 ||registration.status()!=CivicState.LicenseStatus.ACTIVE
                 ||!services.life().canRecordProfessionalWork(profile.hunterId,cycle)
-                ||CommerceService.securityReserved(profile.hunterId))return false;
+                ||CommerceService.securityReserved(profile.hunterId))return null;
         var body=ProfessionDutyService.availableBody(server,data,profile,registration.country());
-        if(body==null||body.isOnFire()||body.isPassenger()||body.getLastDamageSource()!=null)return false;
+        if(body==null||body.isOnFire()||body.isPassenger()||body.getLastDamageSource()!=null)return null;
         var journey=services.cityLife().hunterJourney(profile.hunterId);
-        if(journey!=null&&!journey.terminal())return false;
+        if(journey!=null&&!journey.terminal())return null;
         var level=server.overworld();var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(plan==null)return false;
-        return plan.facilities().stream().filter(f->f.countryId()==registration.country()
+        if(plan==null)return null;
+        if(body.isInWater()||TournamentService.protectedEntity(body)
+                ||!MonsterTerrain.loadedArea(level,body.blockPosition(),5))return null;
+        var facility=plan.facilities().stream().filter(f->f.countryId()==registration.country()
                 &&f.kind().name().equals("WORKSHOP")&&f.usableBounds().contains(body.position()))
-                .anyMatch(f->{var property=services.cityLife().property(f.id());
+                .filter(f->{var property=services.cityLife().property(f.id());
                     return property!=null&&property.kind().equals("WORKSHOP")
                             &&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&!property.locked()
-                            &&InfrastructureServer.isReady(level,f.id());});
+                            &&InfrastructureServer.isReady(level,f.id());})
+                .min(java.util.Comparator.comparing(com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility::id)).orElse(null);
+        if(facility==null)return null;
+        BlockPos origin=body.blockPosition(),nearest=null;double distance=Double.POSITIVE_INFINITY;
+        for(BlockPos candidate:BlockPos.betweenClosed(origin.offset(-4,-1,-4),origin.offset(4,2,4))){
+            Vec3 point=Vec3.atCenterOf(candidate);
+            double squared=body.distanceToSqr(point);
+            if(squared>16||squared>=distance||!facility.usableBounds().contains(point)
+                    ||TournamentService.protectedBlock(level,candidate)
+                    ||!level.getBlockState(candidate).is(Blocks.CRAFTING_TABLE))continue;
+            BlockHitResult hit=level.clip(new ClipContext(body.getEyePosition(),point,
+                    ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+            if(hit.getType()!=HitResult.Type.BLOCK||!hit.getBlockPos().equals(candidate))continue;
+            nearest=candidate.immutable();distance=squared;
+        }
+        return nearest==null?null:new Workstation(body,nearest);
+    }
+    /** Only after the existing exact-lot and professional receipt commit. Native
+     * hand swing is a basic visible work action, not a separate recipe owner. */
+    public static void presentCompletedWork(Workstation workstation){
+        if(workstation==null||!workstation.body().isAlive()||workstation.body().isRemoved())return;
+        workstation.body().lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,
+                Vec3.atCenterOf(workstation.position()));
+        workstation.body().swing(InteractionHand.MAIN_HAND,true);
     }
 }

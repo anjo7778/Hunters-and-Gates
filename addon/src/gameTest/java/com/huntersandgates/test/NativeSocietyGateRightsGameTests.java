@@ -353,6 +353,12 @@ public final class NativeSocietyGateRightsGameTests {
             var floor=helper.getLevel().getBlockState(work.below());
             var feet=helper.getLevel().getBlockState(work);
             var head=helper.getLevel().getBlockState(work.above());
+            BlockPos bench=work.offset(2,0,0);
+            var previousBench=helper.getLevel().getBlockState(bench);
+            var previousBenchAbove=helper.getLevel().getBlockState(bench.above());
+            var between=work.offset(1,0,0);
+            var previousBetween=helper.getLevel().getBlockState(between);
+            var previousBetweenAbove=helper.getLevel().getBlockState(between.above());
             var body=(net.solocraft.entity.HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             try {
                 services.cityLife().bind(plan.fingerprint());
@@ -392,8 +398,17 @@ public final class NativeSocietyGateRightsGameTests {
                     for(int cz=Math.floorDiv(bounds.minZ(),16);cz<=Math.floorDiv(bounds.maxZ(),16);cz++){
                         helper.getLevel().getChunk(cx,cz);checkpoint.markComplete(cx,cz);
                     }
-                helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.available(f.server,f.data,engineer,start),
-                        "Licensed worker and completed public workshop now satisfy the native eligibility boundary");
+                helper.getLevel().setBlock(bench,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                helper.getLevel().setBlock(bench.above(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                helper.getLevel().setBlock(between,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                helper.getLevel().setBlock(between.above(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.immersion.IndustrialMaterialWork.available(f.server,f.data,engineer,start)
+                        &&!com.huntersandgates.society.commerce.CommerceService.bidHunter(f.server,f.data,state,engineer.hunterId,id,20).ok()
+                        &&engineer.marketGold==1000,"A commissioned but unfurnished room cannot authorize industrial procurement");
+                helper.getLevel().setBlock(bench,net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState(),3);
+                var station=com.huntersandgates.immersion.IndustrialMaterialWork.workstation(f.server,f.data,engineer,start);
+                helper.assertTrue(station!=null&&station.body()==body&&station.position().equals(bench),
+                        "Licensed worker and completed public workshop contain the real reachable crafting table");
                 helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.bidHunter(f.server,f.data,state,engineer.hunterId,id,20).ok()
                         &&engineer.marketGold==980&&lot.bid==20,"Existing native wallet funds the actual material auction");
                 f.cycle(start+1);
@@ -439,6 +454,8 @@ public final class NativeSocietyGateRightsGameTests {
                 if(body!=null)body.discard();f.data.allHunterProfiles().remove(engineer);
                 if(old==null)active.remove(helper.getLevel());else active.put(helper.getLevel(),old);
                 helper.getLevel().setBlock(work.below(),floor,3);helper.getLevel().setBlock(work,feet,3);helper.getLevel().setBlock(work.above(),head,3);
+                helper.getLevel().setBlock(bench,previousBench,3);helper.getLevel().setBlock(bench.above(),previousBenchAbove,3);
+                helper.getLevel().setBlock(between,previousBetween,3);helper.getLevel().setBlock(between.above(),previousBetweenAbove,3);
             }
         });
     }

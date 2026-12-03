@@ -55,6 +55,20 @@ class FamilyContentTests(unittest.TestCase):
         with self.assertRaisesRegex(content.ContentError,'output drift'):content.generate(self.root,check=True)
         content.generate(self.root,write=True);self.assertEqual(content.generate(self.root,check=True)['changed'],[])
 
+    def test_sans_design_tracks_the_registered_catalogue_and_paid_active_roles(self):
+        generated=content.assemble(self.root)
+        catalogue=json.loads(generated[content.OUTPUTS['catalogue']])
+        design=next(family for family in json.loads(generated[content.OUTPUTS['design']])['families']
+                    if family['id']=='sans')
+        registered=[ability['id']for ability in catalogue['abilities']if ability['family']=='sans']
+        self.assertEqual(len(design['registered_ids']),len(set(design['registered_ids'])))
+        self.assertCountEqual(design['registered_ids'],registered)
+        techniques={item.get('registered_id'):item for item in design['additional_techniques']}
+        for key in ('sans_karmic_retribution','sans_absolute_judgment'):
+            self.assertIn('paid active',techniques[key]['role'],key)
+            self.assertNotIn('passive',techniques[key]['role'],key)
+            self.assertEqual(techniques[key]['status'],'registered_pending_full_family_acceptance')
+
     def test_all_six_lanes_and_sans_have_exactly_one_owner(self):
         baseline=content.load(self.root/'powers/baseline.json');lanes=content.load(self.root/'powers/lanes.json')
         owners=content.lane_inventory(baseline['families'],lanes)

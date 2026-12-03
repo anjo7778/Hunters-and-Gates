@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
+import yesman.epicfight.skill.SkillSlots;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
@@ -27,11 +28,17 @@ public final class OsteoforgeManifestationGameTests {
             var patch=EpicFightCapabilities.getServerPlayerPatch(p);
             h.assertTrue(patch!=null,"Native combat patch must exist");
             patch.toEpicFightMode(false);
+            h.assertTrue(patch.getSkill(SkillSlots.DODGE).isEmpty(),
+                    "This fixture must preserve the legitimate unlearned original Dodge slot");
             h.setBlock(new net.minecraft.core.BlockPos(8,1,8),net.minecraft.world.level.block.Blocks.STONE);
             p.setNoGravity(false);p.setOnGround(true);
             var original=new ItemStack(Items.DIAMOND_SWORD);
             original.setDamageValue(63);original.set(DataComponents.CUSTOM_NAME,Component.literal("Escrow fixture"));
             p.getInventory().setItem(p.getInventory().selected,original.copy());p.doTick();
+            // This in-memory connection is not in PlayerList: vanilla therefore
+            // does not call ServerPlayer.doTick for it through the connection.
+            // Keep actual native skills/equipment advancing throughout the trial.
+            h.onEachTick(()->{if(!p.isRemoved())p.doTick();});
             var ability=PowerCatalog.get().abilities().get(OsteoforgeSkillRules.ID);
             h.assertTrue(ability!=null,"Osteoforge must be a registered native contributed skill");
             h.assertTrue(!PowerEngine.execute(p,ability)&&OsteoforgeManifestation.current(p).isEmpty(),
@@ -64,7 +71,10 @@ public final class OsteoforgeManifestationGameTests {
             OsteoforgeNativeForms.Form form,long generation,double mana){
         var p=f.player;
         h.assertTrue(controller.manifested()&&controller.generation()==generation
-                &&controller.form().orElse(null)==form,"Actual paid custody must contain "+form.displayName());
+                &&controller.form().orElse(null)==form,"Actual paid custody must contain "+form.displayName()
+                    +" at generation "+generation+"; actual="+controller.form()+"/"+controller.generation()
+                    +", held="+net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem())
+                    +", playerTicks="+p.tickCount+", staffState="+OsteoforgeWukongSnapshot.capture(p).reason());
         var actual=OsteoforgeManifestation.request(p.getMainHandItem()).orElseThrow();
         h.assertTrue(controller.presentsHeld(actual),"Held visual belongs to the actual current native item generation");
         h.assertTrue(!controller.presentsHeld(new OsteoforgeManifestation.Request(java.util.UUID.randomUUID(),
@@ -81,9 +91,14 @@ public final class OsteoforgeManifestationGameTests {
         if(form==OsteoforgeNativeForms.Form.STAFF&&controller.staffProvider()==OsteoforgeSwitchLedger.StaffProvider.JINGUBANG){
             var nativeState=OsteoforgeWukongSnapshot.capture(p);
             h.assertTrue(nativeState.state().isPresent(),"Native original Wukong stance and slots: "+nativeState.reason());
+            h.assertTrue(nativeState.state().orElseThrow().previousDodge().equals(OsteoforgeWukongState.EMPTY_DODGE),
+                    "Native staff custody must remember that the original Dodge slot was empty");
         }else{
             var nativeState=OsteoforgeNativeSnapshot.inspect(p,form);
             h.assertTrue(nativeState.readout().isPresent(),"Native original weapon and skills: "+nativeState.reason());
+            if(controller.staffProvider()==OsteoforgeSwitchLedger.StaffProvider.JINGUBANG)
+                h.assertTrue(EpicFightCapabilities.getServerPlayerPatch(p).getSkill(SkillSlots.DODGE).isEmpty(),
+                        "The ordinary native form must retain or restore the original empty Dodge slot");
         }
         h.assertTrue(p.getMainHandItem().has(DataComponents.UNBREAKABLE)&&HunterMana.current(p)==mana,
                 "Manifested weapon is unbreakable; neither ordinary idle time nor form switch costs SLR mana");
@@ -98,7 +113,9 @@ public final class OsteoforgeManifestationGameTests {
                     "Retired weapon generation cannot retain its skeletal presentation");
             h.assertTrue(controller.isRemoved()&&OsteoforgeManifestation.current(p).isEmpty()
                     &&ItemStack.matches(original,p.getMainHandItem())&&!p.hasData(OsteoforgeEquipmentEscrow.STATE)
-                    &&HunterMana.current(p)==mana,"Dismiss returns exact original item without refund or duplicate");
+                    &&HunterMana.current(p)==mana
+                    &&EpicFightCapabilities.getServerPlayerPatch(p).getSkill(SkillSlots.DODGE).isEmpty(),
+                    "Dismiss returns exact original item and empty Dodge slot without refund or duplicate");
             close(f);h.succeed();return;
         }
         long prior=controller.generation();

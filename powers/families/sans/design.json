@@ -4,7 +4,7 @@
   "definition": {
     "transcendence": {
       "name": "Absolute Judgment",
-      "mechanics": "Coordinate independent offensive and defensive skulls, bone hazards and eligible evasions while the actor moves or attacks. Allocate a small threat-appropriate persistent squad, track targets independently, intercept real threats, obey reserve/priority controls, and leave massive wall attacks manual by default.",
+      "mechanics": "A paid finite coordinated stance uses native resource upkeep to coordinate independent offensive and defensive skulls, bone hazards and eligible evasions while the actor moves or attacks. Allocate a small threat-appropriate persistent squad, track targets independently, intercept real threats, obey reserve/priority controls, and leave massive wall attacks manual by default.",
       "status": "registered_pending_full_family_acceptance",
       "registered_id": "sans_absolute_judgment"
     },
@@ -173,7 +173,7 @@
       {
         "name": "Karmic Retribution",
         "mastery": "expert",
-        "role": "passive",
+        "role": "paid active finite lease",
         "status": "registered_pending_full_family_acceptance",
         "registered_id": "sans_karmic_retribution"
       },
@@ -229,7 +229,7 @@
       {
         "name": "Absolute Judgment",
         "mastery": "transcendent",
-        "role": "passive",
+        "role": "paid active coordinated stance",
         "status": "registered_pending_full_family_acceptance",
         "registered_id": "sans_absolute_judgment"
       },
@@ -423,7 +423,40 @@
       "sans_instinctive_dodge",
       "sans_karmic_retribution",
       "sans_judgment_domain",
-      "sans_absolute_judgment"
+      "sans_absolute_judgment",
+      "sans_gaster_colossus",
+      "sans_bone_lance",
+      "sans_soul_impact",
+      "sans_soul_restoration",
+      "sans_soul_grip",
+      "sans_bone_vortex",
+      "sans_soul_crush",
+      "sans_skeletal_cataclysm",
+      "sans_skeletal_reconstruction",
+      "sans_soul_dominion",
+      "sans_blastermination",
+      "sans_osteoforge",
+      "sans_bone_platform",
+      "sans_shortcut_anchor",
+      "sans_bone_cage",
+      "sans_spatial_pursuit",
+      "sans_spatial_exchange",
+      "sans_bone_fortress",
+      "sans_soul_drain",
+      "sans_soul_levitation",
+      "sans_soul_marionette",
+      "sans_soul_overdrive",
+      "sans_battle_trance",
+      "sans_causality_lock",
+      "sans_orange_bones",
+      "sans_phantom_step",
+      "sans_spatial_prison",
+      "sans_absolute_dominion",
+      "sans_gaster_constellation",
+      "sans_final_judgment",
+      "sans_gaster_armageddon",
+      "sans_dimensional_shortcut",
+      "sans_infinite_corridor"
     ],
     "authority_eligible": true,
     "fusion_paths": [

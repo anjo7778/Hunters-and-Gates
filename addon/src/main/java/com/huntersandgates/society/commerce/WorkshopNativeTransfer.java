@@ -57,9 +57,17 @@ final class WorkshopNativeTransfer {
     static boolean stage(HunterEntity actor,WorkshopReservations.Job job){
         var plan=NpcWorkshopAdmission.revalidate(actor,job).orElse(null);
         if(plan==null||!(actor.level() instanceof ServerLevel level))return false;
+        return stageRevalidated(level,job,plan);
+    }
+    // Private lower boundary; production callers must pass fresh native admission.
+    private static boolean stageRevalidated(ServerLevel level,WorkshopReservations.Job job,NativeStationWorkPlan.Plan plan){
         var server=level.getServer();var services=SocietyServices.state(server);
         if(services==null)return false;
         var state=services.commerce();var stage=plan.stage();
+        if(!WorkshopReservations.currentOriginals(state,job)||state.workshopTransfers.containsKey(job.id())
+                ||!stage.recipe().equals(job.production().recipe())||!stage.output().equals(job.production().item())
+                ||!WorkshopMachineCustody.unmarkedLoaded(level,job)
+                ||!NativeWorkshopIsolation.isolated(level,job.station(),job.pylon(),stage.mana()))return false;
         var site=NativeAnvilWorksite.inspect(level,job.station(),plan).orElse(null);
         if(site==null||!job.pylon().equals(site.pylon()))return false;
         var station=WorkshopMachineCustody.anvil(level,job);
@@ -83,7 +91,8 @@ final class WorkshopNativeTransfer {
                 if(!expected.isEmpty()&&!handler.insertReserved(state,job,slot,expected))
                     return quarantine(level,state,job);
             }
-            if(!exactInventory(level,handler,transfer,false)||!WorkshopSaveCheckpoint.machines(level,station,source)
+            if(!exactInventory(level,handler,transfer,false)||!WorkshopMachineCustody.recordStaged(level,state,job)
+                    ||!WorkshopSaveCheckpoint.machines(level,station,source)
                     ||!WorkshopTransfers.loaded(state,job.id()))return quarantine(level,state,job);
             return WorkshopSaveCheckpoint.society(level,state)||quarantine(level,state,job);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){
@@ -110,9 +119,13 @@ final class WorkshopNativeTransfer {
         if(transfer.phase()==WorkshopTransfers.Phase.QUARANTINED)return Observation.QUARANTINED;
         if(transfer.phase()!=WorkshopTransfers.Phase.LOADED||!WorkshopReservations.currentOriginals(state,job))
             return Observation.UNCERTAIN;
+        return inspectPhysical(level,job,transfer);
+    }
+    private static Observation inspectPhysical(ServerLevel level,WorkshopReservations.Job job,WorkshopTransfers.Transfer transfer){
         var station=WorkshopMachineCustody.anvil(level,job);var pylon=WorkshopMachineCustody.pylon(level,job);
         if(station==null||pylon==null)return Observation.UNAVAILABLE;
-        if(!WorkshopMachineCustody.marked(level,job)||level.getGameTime()<transfer.started())return Observation.UNCERTAIN;
+        if(!WorkshopMachineCustody.staged(level,job)||WorkshopMachineCustody.hasCapture(level,job)
+                ||level.getGameTime()<transfer.started())return Observation.UNCERTAIN;
         var stage=NativeStationWorkPlan.requirements(ResourceLocation.parse(job.production().recipe())).orElse(null);
         if(stage==null||stage.mana()!=transfer.manaCost()||stage.time()!=transfer.duration()
                 ||!stage.mode().equals(transfer.mode())||!stage.output().equals(job.production().item())
@@ -129,6 +142,20 @@ final class WorkshopNativeTransfer {
             if(exactInventory(level,handler,transfer,false))return Observation.PROCESSING;
             return Observation.UNCERTAIN;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return Observation.UNCERTAIN;}
+    }
+    /** Recover a complete staged witness from an older society INTENT.
+     * Never reinsert materials or infer staging from an empty machine. */
+    static boolean recoverIntent(ServerLevel level,WorkshopReservations.Job job){
+        if(level==null||job==null||!level.getServer().isSameThread())return false;
+        var services=SocietyServices.state(level.getServer());if(services==null)return false;
+        var state=services.commerce();var transfer=state.workshopTransfers.get(job.id());
+        if(transfer==null||transfer.phase()!=WorkshopTransfers.Phase.INTENT
+                ||!WorkshopReservations.currentOriginals(state,job))return false;
+        var observation=inspectPhysical(level,job,transfer);
+        if(observation!=Observation.PROCESSING&&observation!=Observation.READY)return false;
+        if(!WorkshopSaveCheckpoint.machines(level,WorkshopMachineCustody.anvil(level,job),WorkshopMachineCustody.pylon(level,job))
+                ||!WorkshopTransfers.loaded(state,job.id()))return false;
+        return WorkshopSaveCheckpoint.society(level,state);
     }
     private static boolean empty(WorkshopGuardedInventory inventory){
         for(int slot=0;slot<inventory.getSlots();slot++)if(!inventory.getStackInSlot(slot).isEmpty())return false;

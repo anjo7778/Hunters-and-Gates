@@ -406,6 +406,14 @@ function migrateStaffCombat(path,source){
                 && passive.getSkill() == WukongSkills.STAFF_SPIN;
     }
 
+    /** Read-only native configuration used for dormant state projection. */
+    public static float custodyChargingSpeed(ServerPlayerPatch patch) {
+        if (patch==null || !activeStaff(patch) || !patch.isEpicFightMode()
+                || patch.getOriginal().getServer()==null || !patch.getOriginal().getServer().isSameThread())
+            return Float.NaN;
+        return Config.CHARGING_SPEED.get().floatValue();
+    }
+
     /** Read-only custody bridge; no attachment or skill mutation is exposed. */
     public static String previousDodgeIdentity(ServerPlayerPatch patch) {
         if (patch==null || !activeStaff(patch) || !patch.isEpicFightMode()) return "";

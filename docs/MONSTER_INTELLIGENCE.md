@@ -6,6 +6,52 @@ a passing native scenario and an installed release are separate milestones.
 The existing [Monster Society Engine](MONSTER_SOCIETY_ENGINE.md) remains the
 owner of species, populations, factions, territories and conserved resources.
 
+## Supported runtime scope and remaining dependencies
+
+The candidate supplies bounded perception, memory, learning and legal tactical
+decisions for the reviewed physical creature adapters, the currently implemented
+attack cues, and the existing Monster Society and native Hunter profile owners.
+The roster and limits below define its support. Additional creatures, boss phases,
+prepared defenses, evolutions and counter techniques require their own reviewed
+native capabilities and encounter definitions. The twelve roadmap lanes describe
+the broader integration contract; listing a lane here does not declare every
+conceptual behavior or future content item implemented.
+
+### Existing Advanced Raids dependency
+
+**Advanced Raids / Phase 3.16.10 remains the owner dependency for individual
+offscreen enemy combat.** The installed Hunter Society
+`HunterLifeSimulation.resolveLiveRaids` resolves aggregate raid operations. It
+does not provide the stable individual enemy identities and committed per-enemy
+action/outcome events needed to give each offscreen enemy a durable mind and a
+verified combat history.
+
+The current integration authenticates the existing native operation counter
+change, checks survivor status and actual release/return, and debriefs facts that
+the Hunter really observed. `LifeOutcomeMixin`,
+`NativeHunterIntelligence.afterNativeRaid` and the existing life/academy owners
+provide that boundary. An aggregate raid result cannot create enemy sightings,
+invent individual monster experiences or run a second offscreen fight. Full
+individual offscreen tactical resolution requires Advanced Raids to expose its
+enemy identities, authoritative action/outcome events and ownership transitions.
+Existing loaded combat, guarded physical/offscreen survivor transfers and
+Monster Society's own bounded operation knowledge remain within their present
+owners.
+
+### Separate advanced Sans runtime
+
+**The advanced Sans power system remains separate runtime work.** This candidate
+exercises the existing paid `gaster_blaster`, committed construct/projectile
+cues, actual native control and existing compatible summon leases. Automatic
+Tracking/Predictive/Execution selection, Soul Marionette/Final Judgment, Gaster
+Colossus, Soul Shatter, Causality Lock, Infinite Corridor, Gaster Constellation,
+Gaster Armageddon and Condemn still require their own implemented power
+definitions and native acceptance. Their costs, ranges, firing/control geometry,
+observable warnings and legitimate counters must come from that power owner
+before intelligence can respond to those particular techniques. The encounter
+contract in roadmap 6.9.8 and 6.9.10 preserves those requirements without claiming
+that this intelligence update delivers the advanced abilities themselves.
+
 ## Invariants
 
 - Behavioral cognition is independent of Hunter rank, native magical
@@ -41,12 +87,12 @@ the roadmap alone.
 | 6.9.3 | Capability-limited physical tactics and reactions | `IntelligentMovementGoal` installs bounded native paths after reaction and ownership checks. `NativeAttackOutcomes` learns from actual final damage/block events and committed projectile/beam geometry. A focused native paid-blaster scenario has passed physical lateral movement and actual outcome assertions; final source-wide acceptance remains separate. |
 | 6.9.4 | Bounded learning, retention, decay and replay protection | Versioned `MonsterMind` records and `MonsterIntelligenceSavedData` preserve bounded knowledge, provenance, receipts, selected retention and fair expiry. Schema 2 compacts expired encounter knowledge into dormant development records that retain traits, experience, morale and the replay floor; schema 1 migrates, while corrupt/future native NBT is preserved read-only. |
 | 6.9.5 | Pack communication, leadership and morale | `GroupCommunication` and `GroupTactics` supply bounded local reports, actual-member roles, cohesion and command changes. Runtime reports require visible/heard eligible allies and witnessed losses. |
-| 6.9.6 | NPC Hunter opposition and existing expedition interfaces | Common monster perception applies to players and NPC Hunters. Native Hunter profiles gain private bounded knowledge, existing-skill preference, verified survivor debriefs and paid academy knowledge transfer through existing owners. |
+| 6.9.6 | NPC Hunter opposition and existing expedition interfaces | Common monster perception applies to players and NPC Hunters. Native Hunter profiles gain private bounded knowledge, existing-skill preference, verified survivor debriefs and paid academy knowledge transfer through existing owners. Individual offscreen enemy combat still depends on the Advanced Raids owner described above. |
 | 6.9.7 | Dungeon alarms, preparations, defense and retreat | `NativeDungeonIntelligence` requires a real native instance and tracked encounter population, retains only visited locations and yields to native ability/state ownership. Native encounter acceptance is pending. |
-| 6.9.8 | Adaptive bosses and real advanced-power counterplay | Exact reviewed boss/creature adapters retain native phase controllers and movement locks. Actual committed attacks provide counterplay cues. Future advanced Sans abilities still require their separate runtime definitions. |
+| 6.9.8 | Adaptive bosses and real advanced-power counterplay | Exact reviewed boss/creature adapters retain native phase controllers and movement locks. Actual implemented attacks provide counterplay cues. Advanced Sans techniques and additional encounter-specific counters require their separate runtime definitions. |
 | 6.9.9 | Existing Monster Society strategy and knowledge transmission | Existing colony, expedition, diplomacy and campaign owners use authenticated bounded knowledge, witnessed return reports and actual delivery timing. The saturated society checkpoint remains within the existing byte ceiling. |
-| 6.9.10 | Compatible summons and autonomous power metadata | Existing paid summon leases retain their owner, targets, duration and combat costs. `OwnedSummonIntelligence` gives eligible lease-owned summons private temporary cognition; resummoning does not copy a dismissed mind. |
-| 6.9.11 | Physical/offscreen ownership and persistent identity | Stable sentry identities, authenticated release/adoption and original-witness reports preserve existing body/population ownership. The continuity fixture includes compressed native-file round-trip and stale-body rejection; full client rejoin acceptance remains separate. |
+| 6.9.10 | Compatible summons and autonomous power metadata | Existing paid summon leases retain their owner, targets, duration and combat costs. `OwnedSummonIntelligence` gives eligible lease-owned summons private temporary cognition; resummoning does not copy a dismissed mind. The advanced Sans coordinator remains separate power runtime work. |
+| 6.9.11 | Physical/offscreen ownership and persistent identity | Stable sentry identities, authenticated release/adoption and original-witness reports preserve existing body/population ownership. The continuity fixture includes compressed native-file round-trip and stale-body rejection. Advanced Raids must supply its individual enemy owner/events before that offscreen combat contract can be completed; full client rejoin acceptance remains separate. |
 | 6.9.12 | Presets, memory policies, native verification and finite work | Owner configuration and diagnostics, finite decision/scan/path/state budgets and exact-case full/absence evidence are present. Final native, client and performance evidence must still be recorded below. |
 
 ## Runtime policy and settings
@@ -80,7 +126,7 @@ preserves existing records and leaves native gameplay owners in control.
 | Outcome receipts | 128 per mind by default, with a hard cap of 256 and a replay watermark protecting evicted old receipts. |
 | Decision work | 16 decisions per server tick, nominally every 10 ticks per eligible creature; a fair queue defers excess work. |
 | Stored individual minds | Default active admission cap 2,048; active and dormant identities together have a hard cap of 8,192 and a separate 32,000,000-byte encoded-state budget. Existing identities survive a lowered admission limit. |
-| Dormant development | An expired, unloaded identity retains a compact record of at most 256 encoded bytes. Expiry does not erase lifetime development or free a living identity slot; confirmed death retires that identity. |
+| Dormant development | An expired, unloaded identity retains a compact record of at most 256 encoded bytes. Expiry does not erase lifetime development or free a living identity slot. Confirmed permanent destruction retires an independently owned identity; verified physical/offscreen transfers preserve their actual survivor owner. |
 | Native attack watches | At most 256 live sources and 16 observers per source. These transient watches do not own or repeat combat effects. |
 
 All retention values count world ticks. Closed singleplayer worlds do not
@@ -134,11 +180,13 @@ a newly added regression, even if it contains many unrelated passing cases.
 | `NativeOwnedSummonIntelligenceGameTests` | 2 | Full and without optional Society |
 | `NativeDungeonIntelligenceGameTests` | 3 | Full and without optional Society |
 | `NativeSocietyHunterIntelligenceGameTests` | 6 | Full; requires the native Hunter Society owner |
-| `NativeSocietyContinuityIntelligenceGameTests` | 2 | Full; requires the native stale-body admission owner |
+| `NativeSocietyContinuityIntelligenceGameTests` | 3 | Full; requires the native stale-body admission owner |
 | `NativeBudgetIntelligenceGameTests` | 1 | Full and without optional Society |
 | `NativeDormantIntelligenceGameTests` | 3 | Full and without optional Society |
+| `NativePerceptionIntelligenceGameTests` | 2 | Full and without optional Society |
+| `NativeLifecycleIntelligenceGameTests` | 2 | Full and without optional Society |
 
-These 37 full-profile and 29 absence-profile cases are source requirements, not
+These 42 full-profile and 33 absence-profile cases are source requirements, not
 a claim of passing native runs. The common native fixtures cover:
 
 - Real forward sight, an opaque wall, a rear blind spot and bounded hearing.
@@ -182,24 +230,38 @@ a claim of passing native runs. The common native fixtures cover:
   retention changes, old-event replay and a saturated lifetime identity cap.
 - Copied physical guard identities must be rejected without retiring the
   legitimate live representative or transferring its private learning.
+- Native ground and wall-climber pursuit must stop using an unseen target's
+  changing coordinates, physically search its last observed point, retain the
+  native target owner and resume ordinary pursuit only after actual sight returns.
+- Ordinary permanent discard, native non-destroying unload/dimension reasons,
+  entity NBT rejoin and later dormant discard must preserve or retire only the
+  verified current identity. A real survivor transfer preserves identity even
+  when cognition is disabled and there are no learned facts to copy.
 
 The stationary sensing fixtures use disabled locomotion only to stabilize
 geometry. They are not evidence of normal-tick movement or successful attack
 avoidance. Controlled observation and NBT fixtures do not substitute for
 actual paid attack, native damage-event or world-rejoin evidence.
 
-Full Python unittest discovery currently passes **362 tests**, including
-**24 society evidence tests and 18 release tests**. These results verify the
-Python tooling and evidence gates; they do not establish that the new native
-gameplay fixtures have passed.
+The latest completed local Java unit run passed **456 tests**. The latest
+completed full Python discovery passed **364 tests**, including the expanded
+client attribution checks, **24 society evidence tests and 18 release tests**.
+The Python run preceded the final scalar/history consistency tightening in the
+client verifier, which still requires fresh verification. Unit/tooling results
+do not establish that the new native gameplay fixtures or rendered client have
+passed. The current **42 full-profile and 33 absence-profile native requirements
+remain pending acceptance** until their actual reports are recorded.
 
-A local focused native run has now passed **all 37 current intelligence
-scenarios** with zero failures. This includes the actual paid movement and
+A local focused native run of checkpoint `8fb71189` passed **all 37 then-current
+intelligence scenarios** with zero failures. This includes the actual paid movement and
 resolved attack outcomes, native commitment sequence, physical identity
 regressions, dormant development and all 16 workload configurations. This
-diagnostic profile is a preflight; the complete native suite, separate run
-without optional Society and rendered client/rejoin evidence are still required
-for final acceptance of the candidate release.
+diagnostic profile is a preflight. That checkpoint also passed the complete
+hosted native suite, the separate run without optional Society, evidence
+collection and verified packaging in workflow `47143525609`. The next candidate
+adds the perception and lifecycle regressions listed above and needs fresh
+acceptance evidence; the checkpoint's rendered-client probe failed and is being
+corrected without weakening its required physical proof.
 
 ### Required native workload measurements
 
@@ -227,14 +289,9 @@ as separate artifacts. Packaging re-reads the actual copied logs and compares
 their complete validated measurements with the recorded summary; XML test counts
 alone cannot substitute for this evidence.
 
-An initial local offline Gradle run passed all **450 existing and new unit
-tests** and compiled the then-current GameTest sources. Later native fixtures
-and runtime changes require fresh compilation and native runs. This preliminary
-check does not establish process-restart, rendered-play or performance acceptance.
-
 ## Evidence and release status
 
-No Phase 6.9 runtime acceptance, release publication or Test Studio activation
-is recorded by this initial implementation record. Exact results, source
-identity, remaining dependencies and limits must be filled from executed
-evidence before a completion claim.
+Final Phase 6.9 acceptance, release publication and Test Studio activation remain
+pending. Passing checks above belong to their identified checkpoint; complete
+native, absence and rendered/rejoin evidence must match the final candidate
+before a completion claim.

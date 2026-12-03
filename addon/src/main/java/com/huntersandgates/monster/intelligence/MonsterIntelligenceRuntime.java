@@ -114,6 +114,16 @@ public final class MonsterIntelligenceRuntime {
         return "attached="+mob.goalSelector.getAvailableGoals().stream().anyMatch(goal->goal.getGoal()==entry.movement)
                 +", "+entry.movement.diagnostics();
     }
+    /** Native perception gates consult an existing owner without allocating or teaching a mind. */
+    public static boolean perceptionOwned(Mob mob) {
+        if(!(mob.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        var state=WORLDS.get(level.getServer());var entry=state==null?null:state.entries.get(mob.getUUID());
+        var saved=SAVES.get(level.getServer());
+        return entry!=null&&entry.mob==mob&&entry.admittedIdentity!=null&&saved!=null
+                &&saved.healthy(level.getServer().overworld().getSeed())&&saved.enabled()
+                &&saved.find(entry.admittedIdentity).isPresent()
+                &&(!(mob instanceof MonsterGuardEntity guard)||MonsterGuardRuntime.activeIdentity(guard).isPresent());
+    }
     public static Diagnostics diagnostics(ServerLevel level) {
         var state=world(level.getServer());var saved=data(level);
         return new Diagnostics(state.entries.size(),saved.size(),state.queue.size(),state.lastWork,state.deferred,saved.encodedBytes(),saved.rejectedAdmissions(),
@@ -243,18 +253,21 @@ public final class MonsterIntelligenceRuntime {
     @SubscribeEvent public static void left(EntityLeaveLevelEvent event) {
         if(!(event.getLevel() instanceof ServerLevel level))return;
         var state=WORLDS.get(level.getServer());if(state==null)return;
-        Entry removed=state.entries.remove(event.getEntity().getUUID());
-        if(removed!=null) {
+        Entry removed=state.entries.get(event.getEntity().getUUID());
+        if(removed!=null&&removed.mob==event.getEntity()) {
+            state.entries.remove(event.getEntity().getUUID());
             removed.movement.cancel();removed.mob.goalSelector.removeGoal(removed.movement);state.queue.remove(removed.mob.getUUID());
-            if(removed.mob.getRemovalReason()==Entity.RemovalReason.KILLED) {
-                for(var other:state.entries.values())if(other.mob.level()==level&&other.knownAllies.contains(identity(removed.mob))
+            UUID lostId=removed.mob instanceof MonsterGuardEntity?removed.admittedIdentity:removed.mob.getUUID();
+            if(removed.mob.getRemovalReason()==Entity.RemovalReason.KILLED&&lostId!=null) {
+                for(var other:state.entries.values())if(other.mob.level()==level&&other.knownAllies.contains(lostId)
                         &&visibleGeometry(other.mob,removed.mob)) {
                     other.witnessedLosses=Math.min(32,other.witnessedLosses+1);
-                    if(identity(removed.mob).equals(other.previousCommander))other.witnessedCommanderLoss=true;
+                    if(lostId.equals(other.previousCommander))other.witnessedCommanderLoss=true;
                 }
-                var saved=data(level);if(saved.healthy(level.getServer().overworld().getSeed())
-                        &&(!(removed.mob instanceof MonsterGuardEntity)||removed.admittedIdentity!=null))saved.retire(identity(removed.mob));
             }
+            var saved=data(level);
+            if(saved.healthy(level.getServer().overworld().getSeed()))
+                MonsterIntelligenceLifecycle.retirementIdentity(level,removed.mob,removed.admittedIdentity).ifPresent(saved::retire);
         }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
@@ -311,7 +324,7 @@ public final class MonsterIntelligenceRuntime {
             saved.refreshTarget(identity(mob),new MonsterMind.TargetMemory(entry.seenTargetIdentity,point(target.position()),tick,
                     Observation.Sense.VISUAL,.95,identity(mob)),tick);
         }
-        UUID knownTargetIdentity=target!=null&&target.getUUID().equals(entry.seenTargetBody)?entry.seenTargetIdentity:null;
+        UUID knownTargetIdentity=target==null||target.getUUID().equals(entry.seenTargetBody)?entry.seenTargetIdentity:null;
         if(entry.warning!=null&&entry.warning.expires()<tick)entry.warning=null;
         var localCues=state.cues.values().stream().filter(cue->cue.visual().level()==level&&cue.caster()!=mob
                 &&mob.distanceToSqr(cue.visual())<=32*32).toList();

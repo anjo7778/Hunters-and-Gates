@@ -6,12 +6,14 @@ import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.monster.MonsterTerrain;
 import com.huntersandgates.monster.intelligence.MonsterIntelligenceRuntime;
 import com.huntersandgates.monster.intelligence.model.IntelligenceSettings;
+import com.huntersandgates.monster.intelligence.model.Observation;
 import com.huntersandgates.monster.intelligence.model.TacticalContext.Action;
 import com.huntersandgates.power.PowerAbilities;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +59,7 @@ public final class NativeIntelligenceClientProbe {
     private static boolean previousNoGravity;
     private static long preparedAt, spawnedAt, castAt = -1, lastSample = -1;
     private static long pendingAt = -1, dodgeAt = -1, firstObservedAt = -1;
+    private static UUID cueOpponentId;
     private static int reactionTicks;
     private static double speedBefore, damageBefore, maxHealthBefore, lateral;
     private static float healthBefore;
@@ -203,17 +206,30 @@ public final class NativeIntelligenceClientProbe {
                 var chosen = decision.orElseThrow();
                 long decidedAt = MonsterIntelligenceRuntime.lastDecisionTick(observer);
                 require(decidedAt >= 0 && decidedAt <= lastSample, "The observed native decision must have its actual server timestamp");
-                String key = chosen.action() + "/" + chosen.reason();
+                String key = chosen.action() + "/" + chosen.reason() + "/" + chosen.targetId();
                 if (!key.equals(lastDecision) && decisions.size() < 16) {
                     decisions.add(Map.of("game_tick", decidedAt, "sample_game_tick", lastSample,
-                            "action", chosen.action().name(), "reason", chosen.reason()));
+                            "action", chosen.action().name(), "reason", chosen.reason(),
+                            "target_uuid", chosen.targetId() == null ? "" : chosen.targetId().toString()));
                     lastDecision = key;
                 }
                 if (chosen.reason().equals("reaction_pending") && pendingAt < 0) pendingAt = decidedAt;
                 if (chosen.action() == Action.DODGE && dodgeAt < 0) {
-                    var fact = MonsterIntelligenceRuntime.mind(observer).orElseThrow().knowledge(player.getUUID(), ABILITY,
-                            lastSample, MonsterIntelligenceRuntime.settings(player.serverLevel())).orElseThrow();
-                    dodgeAt = decidedAt; firstObservedAt = fact.firstObservedTick(); reactionTicks = chosen.reactionTicks();
+                    var brain = MonsterIntelligenceRuntime.mind(observer).orElseThrow(() ->
+                            new IllegalStateException("The native dodge lost its admitted creature mind"));
+                    // A visible construct is a legitimate known hazard even when
+                    // its caster is not identifiable at the observation tick.
+                    // Read the actual recorded fact; never give the creature an
+                    // otherwise unseen caster identity just to satisfy the probe.
+                    var fact = brain.observationsForSharing(lastSample, MonsterIntelligenceRuntime.settings(player.serverLevel()))
+                            .stream().filter(seen -> seen.sourceId().equals(observerId) && seen.cue().equals(ABILITY)
+                                    && seen.sense() == Observation.Sense.VISUAL && seen.outcome() == Observation.Outcome.SEEN
+                                    && seen.observedTick() >= castAt && seen.observedTick() <= decidedAt
+                                    && (player.getUUID().equals(seen.opponentId()) || constructId.equals(seen.opponentId())))
+                            .min(Comparator.comparingLong(Observation::observedTick)).orElseThrow(() ->
+                                    new IllegalStateException("The native dodge has no actual visual fact for this paid caster or exact blaster"));
+                    dodgeAt = decidedAt; firstObservedAt = fact.observedTick(); reactionTicks = chosen.reactionTicks();
+                    cueOpponentId = fact.opponentId();
                     require(dodgeAt - firstObservedAt >= reactionTicks,
                             "A native reaction cannot predate its observed cue and finite reaction delay");
                 }
@@ -221,7 +237,23 @@ public final class NativeIntelligenceClientProbe {
             if (dodgeAt >= 0) lateral = Math.max(lateral, Math.abs(observer.position().subtract(start).dot(side)));
             require(!observer.isNoAi() && !observer.isNoGravity() && attributesUnchanged(observer),
                     "The combat proof must retain ordinary AI, gravity and its original native attributes");
-        } catch (RuntimeException error) { failure = error.getMessage() == null ? error.toString() : error.getMessage(); }
+        } catch (RuntimeException error) {
+            failure = error.getMessage() == null ? error.toString() : error.getMessage();
+            var record = new LinkedHashMap<>(serverEvidence);
+            Entity body = player.serverLevel().getEntity(observerId);
+            record.put("failure_game_tick", lastSample);
+            if (body instanceof CaveSpider observer) {
+                record.put("failure_position", point(observer.position()));
+                record.put("failure_alive", observer.isAlive());
+                record.put("failure_can_see_caster", MonsterIntelligenceRuntime.canSee(observer, player));
+                record.put("failure_movement", MonsterIntelligenceRuntime.movementDiagnostics(observer));
+            }
+            serverEvidence = Map.copyOf(record);
+        } finally {
+            var record = new LinkedHashMap<>(serverEvidence);
+            record.put("decision_history", List.copyOf(decisions));
+            serverEvidence = Map.copyOf(record);
+        }
     }
 
     public static boolean awaitOutcome(ServerPlayer player) {
@@ -232,19 +264,35 @@ public final class NativeIntelligenceClientProbe {
         require(pendingAt >= 0 && dodgeAt >= 0 && lateral > .25,
                 "Ordinary native ticks did not produce delayed dodge intent and physical sideways movement: "
                         + decisions + "; lateral=" + lateral);
-        var fact = MonsterIntelligenceRuntime.mind(observer).orElseThrow().knowledge(player.getUUID(), ABILITY,
-                now(player), MonsterIntelligenceRuntime.settings(player.serverLevel())).orElseThrow();
-        require(fact.dodges() + fact.failedCounters() == 1,
-                "Only the actual fired beam may record one successful or failed evasion: " + fact);
+        var brain = MonsterIntelligenceRuntime.mind(observer).orElseThrow(() ->
+                new IllegalStateException("The fired-beam outcome lost its admitted creature mind"));
+        var settings = MonsterIntelligenceRuntime.settings(player.serverLevel());
+        // The final impact can identify a caster that was not visible at the
+        // warning. These are the only two authentic source identities in this
+        // isolated single-cast encounter; never merge unrelated opponents.
+        var facts = List.of(player.getUUID(), constructId).stream()
+                .flatMap(id -> brain.knowledge(id, ABILITY, now(player), settings).stream()).toList();
+        int exposures = facts.stream().mapToInt(fact -> fact.exposures()).sum();
+        int dodges = facts.stream().mapToInt(fact -> fact.dodges()).sum();
+        int failedCounters = facts.stream().mapToInt(fact -> fact.failedCounters()).sum();
+        int hits = facts.stream().mapToInt(fact -> fact.hits()).sum();
+        require(dodges + failedCounters == 1 && exposures >= 2
+                        && facts.stream().allMatch(fact -> fact.sourceId().equals(observerId)
+                                && fact.firstObservedTick() >= castAt && fact.directExposures() == fact.exposures()),
+                "Only the actual fired beam may record one directly witnessed successful or failed evasion: " + facts);
         require(attributesUnchanged(observer), "Intelligence changed native combat attributes");
         var record = new LinkedHashMap<>(serverEvidence);
         record.put("reaction_pending", true); record.put("reaction_pending_tick", pendingAt);
         record.put("observed_game_tick", firstObservedAt); record.put("dodge_game_tick", dodgeAt);
         record.put("reaction_ticks", reactionTicks); record.put("measured_reaction_ticks", dodgeAt - firstObservedAt);
         record.put("maximum_lateral_displacement", lateral); record.put("end_position", point(observer.position()));
-        record.put("decision_history", List.copyOf(decisions)); record.put("cue_exposures", fact.exposures());
-        record.put("dodges", fact.dodges()); record.put("failed_counters", fact.failedCounters());
-        record.put("observed_hits", fact.hits()); record.put("outcome", fact.dodges() == 1 ? "evaded" : "failed_evasion");
+        record.put("decision_history", List.copyOf(decisions)); record.put("cue_exposures", exposures);
+        record.put("cue_opponent_uuid", cueOpponentId.toString());
+        record.put("caster_identified_from_cue", cueOpponentId.equals(player.getUUID()));
+        record.put("outcome_opponent_uuids", facts.stream().filter(fact -> fact.dodges() + fact.failedCounters() > 0)
+                .map(fact -> fact.opponentId().toString()).toList());
+        record.put("dodges", dodges); record.put("failed_counters", failedCounters);
+        record.put("observed_hits", hits); record.put("outcome", dodges == 1 ? "evaded" : "failed_evasion");
         record.put("health_after", observer.getHealth()); record.put("movement_speed_after", observer.getAttributeValue(Attributes.MOVEMENT_SPEED));
         record.put("attack_damage_after", observer.getAttributeValue(Attributes.ATTACK_DAMAGE));
         record.put("max_health_after", observer.getMaxHealth()); record.put("native_attributes_unchanged", true);

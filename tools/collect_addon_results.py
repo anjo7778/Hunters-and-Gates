@@ -28,9 +28,12 @@ SOCIETY_TESTS = {
     "monster_intelligence_continuity": "NativeSocietyContinuityIntelligenceGameTests",
     "monster_intelligence_budget": "NativeBudgetIntelligenceGameTests",
     "monster_intelligence_dormant": "NativeDormantIntelligenceGameTests",
+    "monster_intelligence_perception": "NativePerceptionIntelligenceGameTests",
+    "monster_intelligence_lifecycle": "NativeLifecycleIntelligenceGameTests",
 }
 INTELLIGENCE_DOMAINS = ("monster_intelligence", "monster_intelligence_adapters", "monster_intelligence_summons",
-                        "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant")
+                        "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant",
+                        "monster_intelligence_perception", "monster_intelligence_lifecycle")
 INTELLIGENCE_BENCHMARK_MARKER = "HG_INTELLIGENCE_BENCH "
 _INTELLIGENCE_PAIRS = {(sophistication, retention)
                        for sophistication in ("BASIC", "ADVANCED", "REALISTIC", "EXTREME")

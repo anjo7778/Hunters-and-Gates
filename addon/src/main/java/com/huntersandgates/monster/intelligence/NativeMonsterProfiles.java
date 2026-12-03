@@ -157,6 +157,8 @@ public final class NativeMonsterProfiles {
                 case SpellcasterIllager caster -> caster.isCastingSpell();
                 case Creeper creeper -> creeper.isIgnited() || creeper.getSwellDir() > 0 || creeper.getSwelling(1) > 0;
                 case Ravager ravager -> ravager.getAttackTick() > 0 || ravager.getStunnedTick() > 0 || ravager.getRoarTick() > 0;
+                // Pinned Blaze.isOnFire exposes its native charged-volley flag.
+                case Blaze blaze -> blaze.isOnFire();
                 default -> false;
             };
         }

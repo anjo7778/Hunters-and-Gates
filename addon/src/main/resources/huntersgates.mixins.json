@@ -3,6 +3,11 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["PlayerPhaseMixin", "TournamentManaMixin", "TournamentNativeStatsMixin", "TournamentTargetMixin", "TournamentSkillDispatchMixin", "TournamentSkillRegistryMixin", "NativeActionCastMixin"],
+  "mixins": ["PlayerPhaseMixin", "TournamentManaMixin", "TournamentNativeStatsMixin", "TournamentTargetMixin", "TournamentSkillDispatchMixin", "TournamentSkillRegistryMixin", "NativeActionCastMixin",
+    "NativeMeleePerceptionMixin", "NativeRangedPerceptionMixin", "NativeBowPerceptionMixin", "NativeCrossbowPerceptionMixin",
+    "NativeCachedRangedPerceptionMixin", "NativeLookGoalPerceptionMixin",
+    "NativeNavigationPerceptionMixin", "NativeClimberPerceptionMixin", "NativeLookControlPerceptionMixin", "NativeMobAimPerceptionMixin",
+    "NativeLeapPerceptionMixin", "NativeBlazePerceptionMixin", "NativeEndermanPerceptionMixin", "NativeEndermanLookPerceptionMixin", "NativeEndermanAggroPerceptionMixin",
+    "EpicChasePerceptionMixin", "EpicAttackPerceptionMixin"],
   "injectors": {"defaultRequire": 1}
 }

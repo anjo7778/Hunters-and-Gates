@@ -89,7 +89,7 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(set(result["domains"]), set(evidence.SOCIETY_TESTS))
         self.assertEqual(result["without_optional_society"]["passed"], 2)
         self.assertEqual(result["tournament_suppression_without_optional_society"]["passed"], 2)
-        self.assertEqual(result["monster_intelligence_without_optional_society"]["passed"], 12)
+        self.assertEqual(result["monster_intelligence_without_optional_society"]["passed"], 16)
         self.assertEqual(result["monster_intelligence_benchmarks"]["status"], "pass")
         self.assertEqual(release.verified_society_results(self.root)["civic"], 2)
 
@@ -107,9 +107,12 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_continuity"], "NativeSocietyContinuityIntelligenceGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_budget"], "NativeBudgetIntelligenceGameTests")
         self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_dormant"], "NativeDormantIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_perception"], "NativePerceptionIntelligenceGameTests")
+        self.assertEqual(evidence.SOCIETY_TESTS["monster_intelligence_lifecycle"], "NativeLifecycleIntelligenceGameTests")
         self.assertEqual(evidence.INTELLIGENCE_DOMAINS,
                          ("monster_intelligence", "monster_intelligence_adapters", "monster_intelligence_summons",
-                          "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant"))
+                          "monster_intelligence_dungeons", "monster_intelligence_budget", "monster_intelligence_dormant",
+                          "monster_intelligence_perception", "monster_intelligence_lifecycle"))
 
     def test_missing_intelligence_case_fails_despite_unrelated_passing_cases(self):
         for domain in evidence.INTELLIGENCE_DOMAINS:
@@ -245,7 +248,7 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.report(self.absent, self.absent_names + ["newlearningregression"])
         self.result.write_text(json.dumps({"society_coverage": self.coverage()}), encoding="utf-8")
         self.assertEqual(release.verified_society_results(self.root)["monster_intelligence"], 3)
-        self.assertEqual(self.coverage()["monster_intelligence_without_optional_society"]["passed"], 13)
+        self.assertEqual(self.coverage()["monster_intelligence_without_optional_society"]["passed"], 17)
 
     def test_new_annotated_regression_makes_older_xml_insufficient(self):
         path = self.sources / (evidence.SOCIETY_TESTS["civic"] + ".java")
@@ -379,7 +382,9 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(verified["monster_intelligence_continuity"], 2)
         self.assertEqual(verified["monster_intelligence_budget"], 2)
         self.assertEqual(verified["monster_intelligence_dormant"], 2)
-        self.assertEqual(collected["society_coverage"]["monster_intelligence_without_optional_society"]["passed"], 12)
+        self.assertEqual(verified["monster_intelligence_perception"], 2)
+        self.assertEqual(verified["monster_intelligence_lifecycle"], 2)
+        self.assertEqual(collected["society_coverage"]["monster_intelligence_without_optional_society"]["passed"], 16)
         for profile, heap in (("full", 123456), ("without_optional_society", 234567)):
             artifact = json.loads((self.result.parent / ("intelligence-benchmark-" + profile + ".json")).read_text())
             self.assertEqual(artifact["profile"], profile)

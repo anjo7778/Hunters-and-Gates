@@ -1653,7 +1653,14 @@ or source of unbounded resources. Validate dimension creation, containment,
 terrain templates, ownership, travel, exit on death/disconnect, save/reload
 and cleanup. Preserve existing world saves and normal solo gameplay.
 
-### Phase 6.9 — Universal Monster Intelligence and Adaptive Behavior (planned)
+### Phase 6.9 — Universal Monster Intelligence and Adaptive Behavior (implementation in review)
+
+The native implementation is under acceptance in
+[PR #191](https://github.com/anjo7778/Hunters-and-Gates/pull/191).
+[MONSTER_INTELLIGENCE.md](MONSTER_INTELLIGENCE.md) records the implemented
+adapters, executed evidence and remaining owner dependencies. The requirements
+below remain the acceptance contract; a passing focused test run does not by
+itself complete the full native, rendered, persistence and compatibility gates.
 
 Add the complete monster-intelligence expansion across individual creatures,
 packs, commanders, dungeon populations, bosses and compatible monster summons.

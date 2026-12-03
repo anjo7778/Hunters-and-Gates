@@ -358,6 +358,14 @@ def verify_monster_intelligence(record, screenshots, checks, world_frames):
         identities.append(raw)
     if len(set(identities)) != 3:
         raise ValueError("Monster intelligence caster, creature and attack must be distinct bodies.")
+    sources = {record["caster_uuid"], record["construct_uuid"]}
+    outcome_sources = record.get("outcome_opponent_uuids")
+    if (type(record.get("cue_opponent_uuid")) is not str or record["cue_opponent_uuid"] not in sources
+            or type(record.get("caster_identified_from_cue")) is not bool
+            or record["caster_identified_from_cue"] != (record["cue_opponent_uuid"] == record["caster_uuid"])
+            or type(outcome_sources) is not list or len(outcome_sources) != 1
+            or type(outcome_sources[0]) is not str or outcome_sources[0] not in sources):
+        raise ValueError("Monster intelligence must bind the actual seen hazard and resolved outcome to this caster or exact construct.")
 
     def number(key):
         value = record.get(key)
@@ -394,10 +402,15 @@ def verify_monster_intelligence(record, screenshots, checks, world_frames):
         raise ValueError("Monster intelligence must report an actual fired-beam outcome and rendered movement.")
     history = record.get("decision_history")
     if (type(history) is not list or not 2 <= len(history) <= 16
-            or any(type(step) is not dict or type(step.get("game_tick")) is not int for step in history)
+            or any(type(step) is not dict or type(step.get("game_tick")) is not int
+                   or type(step.get("sample_game_tick")) is not int
+                   or not 0 <= step["game_tick"] <= step["sample_game_tick"] <= record["cast_game_tick"] + record["observation_ticks"]
+                   or type(step.get("target_uuid")) is not str or step["target_uuid"] not in sources | {""} for step in history)
             or [step["game_tick"] for step in history] != sorted(step["game_tick"] for step in history)
-            or not any(step.get("reason") == "reaction_pending" for step in history)
-            or not any(step.get("action") == "DODGE" for step in history)):
+            or not any(step.get("reason") == "reaction_pending" and step["game_tick"] == record["reaction_pending_tick"]
+                       and step["target_uuid"] in sources for step in history)
+            or not any(step.get("action") == "DODGE" and step["game_tick"] == record["dodge_game_tick"]
+                       and step["target_uuid"] in sources for step in history)):
         raise ValueError("Monster intelligence requires the actual bounded reaction and decision history.")
     for key in ("start_position", "end_position", "beam_direction"):
         vector = record.get(key)

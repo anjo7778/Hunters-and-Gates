@@ -255,6 +255,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "caster_uuid": "11111111-1111-4111-8111-111111111111",
             "observer_uuid": "22222222-2222-4222-8222-222222222222",
             "construct_uuid": "33333333-3333-4333-8333-333333333333",
+            "cue_opponent_uuid": "11111111-1111-4111-8111-111111111111",
+            "caster_identified_from_cue": True,
+            "outcome_opponent_uuids": ["11111111-1111-4111-8111-111111111111"],
             "fixture_max_health": 100, "mana_before": 400, "mana_after": 350, "mana_cost": 50,
             "movement_speed_before": .3, "movement_speed_after": .3,
             "attack_damage_before": 2, "attack_damage_after": 2,
@@ -264,8 +267,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "dodge_game_tick": 114, "reaction_ticks": 8, "measured_reaction_ticks": 10,
             "observation_ticks": 45, "cue_exposures": 2, "dodges": 1, "failed_counters": 0,
             "observed_hits": 0, "body_render_frames": 20, "firing_render_frames": 2, "outcome": "evaded",
-            "decision_history": [{"game_tick": 104, "action": "CONTINUE_NATIVE", "reason": "reaction_pending"},
-                                 {"game_tick": 114, "action": "DODGE", "reason": "visible_threat"}],
+            "decision_history": [{"game_tick": 104, "sample_game_tick": 104, "action": "CONTINUE_NATIVE", "reason": "reaction_pending",
+                                  "target_uuid": "11111111-1111-4111-8111-111111111111"},
+                                 {"game_tick": 114, "sample_game_tick": 114, "action": "DODGE", "reason": "visible_threat",
+                                  "target_uuid": "11111111-1111-4111-8111-111111111111"}],
             "start_position": [0, 64, 10], "end_position": [1, 64, 10], "beam_direction": [0, 0, 1],
             "screenshot": "intelligence_combat"}
         intelligence.update({key: True for key in ("ordinary_ai", "native_tick_owner", "world_settings_unchanged",
@@ -751,6 +756,29 @@ class ClientEvidenceTests(unittest.TestCase):
         # attempted defense; it is not duplicated as a second HIT exposure.
         record.update({"observed_hits": 0, "health_after": 82})
         self.save(); client.verify(self.evidence, "abc123")
+
+    def test_intelligence_visible_hazard_does_not_require_unseen_caster_identity(self):
+        record = self.result["monster_intelligence"]
+        record.update({"cue_opponent_uuid": record["construct_uuid"], "caster_identified_from_cue": False})
+        for step in record["decision_history"]:
+            step["target_uuid"] = record["construct_uuid"]
+        # The real impact may identify its caster later; either authenticated
+        # source can hold the single factual outcome, never another opponent.
+        self.save(); client.verify(self.evidence, "abc123")
+        record["outcome_opponent_uuids"] = [record["construct_uuid"]]
+        self.save(); client.verify(self.evidence, "abc123")
+
+    def test_intelligence_rejects_unrelated_cue_or_outcome_identity(self):
+        original = deepcopy(self.result)
+        for field, value in (("cue_opponent_uuid", original["monster_intelligence"]["observer_uuid"]),
+                             ("caster_identified_from_cue", False),
+                             ("outcome_opponent_uuids", [original["monster_intelligence"]["observer_uuid"]]),
+                             ("outcome_opponent_uuids", [original["monster_intelligence"]["caster_uuid"],
+                                                         original["monster_intelligence"]["construct_uuid"]])):
+            with self.subTest(field=field, value=value):
+                self.result = deepcopy(original); self.result["monster_intelligence"][field] = value; self.save()
+                with self.assertRaisesRegex(ValueError, "Monster intelligence"):
+                    client.verify(self.evidence, "abc123")
 
     def test_intelligence_frame_costs_require_every_real_preset_and_native_budget(self):
         original = deepcopy(self.result)

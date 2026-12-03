@@ -104,15 +104,17 @@ public final class NativeSocietyContinuityIntelligenceGameTests {
             }
             var first=project(observer.player,owner,home,origin);helper.assertTrue(first!=null,"The actual native projection owner admits a supplied guard");bodies.add(first);first.setNoAi(true);
             UUID individual=MonsterGuardRuntime.activeIdentity(first).orElseThrow();
-            helper.assertTrue(MonsterGuardRuntime.finish(owner.state(),first),"The actual survivor release preserves its conserved individual");first.discard();
-            var returned=project(observer.player,owner,home,origin);helper.assertTrue(returned!=null,"The same owner reprojects the surviving guard through a fresh lease");bodies.add(returned);returned.setNoAi(true);
-            helper.assertTrue(!returned.getUUID().equals(individual)&&MonsterGuardRuntime.activeIdentity(returned).filter(individual::equals).isPresent()
-                    &&NativeHunterIntelligence.observedIdentity(returned).equals(individual)&&MonsterIntelligenceRuntime.observedIdentity(returned).equals(individual),
-                    "Both observed-opponent paths resolve the real current body to the survivor's unchanged durable identity");
-            var brain=MonsterIntelligenceRuntime.mind(returned).orElseThrow();UUID opponent=UUID.randomUUID();
+            var brain=MonsterIntelligenceRuntime.mind(first).orElseThrow();UUID opponent=UUID.randomUUID();
             helper.assertTrue(cognition.observe(individual,new Observation(UUID.randomUUID(),opponent,individual,"fixture:guard_survivor",
                     Observation.Sense.VISUAL,Observation.Outcome.SEEN,tick,new Observation.Point(position.getX(),position.getY(),position.getZ()+2),.9),tick),
                     "Only the actual owner records this survivor's first factual experience");
+            helper.assertTrue(MonsterGuardRuntime.finish(owner.state(),first),"The actual survivor release preserves its conserved individual");first.discard();
+            helper.assertTrue(cognition.find(individual).orElseThrow()==brain,"Discarding a released guard body preserves the living individual's development");
+            var returned=project(observer.player,owner,home,origin);helper.assertTrue(returned!=null,"The same owner reprojects the surviving guard through a fresh lease");bodies.add(returned);returned.setNoAi(true);
+            helper.assertTrue(!returned.getUUID().equals(individual)&&MonsterGuardRuntime.activeIdentity(returned).filter(individual::equals).isPresent()
+                    &&NativeHunterIntelligence.observedIdentity(returned).equals(individual)&&MonsterIntelligenceRuntime.observedIdentity(returned).equals(individual)
+                    &&MonsterIntelligenceRuntime.mind(returned).orElseThrow()==brain,
+                    "Both observed-opponent paths resolve the real current body to the survivor's unchanged durable identity");
             int population=owner.state().summary().population();
             var copied=MonsterGuardEntity.create(level,returned.lease());copied.setUUID(UUID.randomUUID());copied.individualId(individual);
             copied.setNoAi(true);copied.setNoGravity(true);copied.setPos(Vec3.atBottomCenterOf(position.offset(0,0,2)));bodies.add(copied);
@@ -132,6 +134,34 @@ public final class NativeSocietyContinuityIntelligenceGameTests {
             if(hadState)states.put(server,previousState);else states.remove(server);
             if(hadActive)active.put(server,previousActive);else active.remove(server);
             if(hadMind)minds.put(server,previousMind);else minds.remove(server);
+        }
+        helper.succeed();
+    }
+
+    @SuppressWarnings("unchecked")
+    @GameTest(template="empty",batch="monster_continuity_intelligence_native",timeoutTicks=80)
+    public static void actualEscapeTransferPreservesIdentityWithCognitionDisabledAndNoFacts(GameTestHelper helper)throws Exception{
+        var level=helper.getLevel();var server=level.getServer();long day=server.overworld().getGameTime()/24_000L;
+        var field=MonsterSocietyServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+        var cache=(Map<MinecraftServer,MonsterSocietySavedData>)field.get(null);boolean existed=cache.containsKey(server);var previous=cache.get(server);
+        var owner=new MonsterSocietySavedData(new MonsterSocietyState(server.overworld().getSeed(),day));cache.put(server,owner);
+        var cognition=MonsterIntelligenceRuntime.data(level);boolean enabled=cognition.enabled();cognition.enabled(true);
+        var source=EntityType.HUSK.create(level);helper.assertTrue(source!=null,"The native transferred-body fixture exists");UUID id=source.getUUID(),incident=UUID.randomUUID();
+        try{
+            var origin=helper.absolutePos(new BlockPos(3,2,3));source.setPos(Vec3.atBottomCenterOf(origin));source.setNoAi(true);source.setNoGravity(true);
+            helper.assertTrue(level.addFreshEntity(source),"The exact original source joins the native world");
+            source.getPersistentData().putUUID("hs_gate_break_id",incident);source.getPersistentData().putInt("hs_gate_break_rank",2);
+            source.getPersistentData().putInt("hs_gate_break_origin_x",origin.getX());source.getPersistentData().putInt("hs_gate_break_origin_y",origin.getY());source.getPersistentData().putInt("hs_gate_break_origin_z",origin.getZ());
+            MonsterSocietyServer.observeEscape(level,source,incident,2,"Disabled cognition continuity",origin);
+            var brain=MonsterIntelligenceRuntime.mind(source).orElseThrow();helper.assertTrue(brain.learnedExposures()==0,"This individual has no report or invented encounter history");
+            cognition.enabled(false);
+            helper.assertTrue(adopt(level,source,incident,day+2)&&source.getRemovalReason()==Entity.RemovalReason.DISCARDED
+                    &&owner.state().disasters().transferred(incident,id)&&owner.state().summary().population()==1,
+                    "The actual native census handoff commits independently of the disabled cognition adapter");
+            helper.assertTrue(cognition.find(id).orElseThrow()==brain&&brain.learnedExposures()==0,
+                    "The authoritative transfer tombstone preserves the survivor's identity even without enabled cognition or a debrief marker");
+        }finally{
+            source.discard();cognition.retire(id);cognition.enabled(enabled);if(existed)cache.put(server,previous);else cache.remove(server);
         }
         helper.succeed();
     }

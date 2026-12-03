@@ -47,6 +47,7 @@ REQUIRED |= SOCIETY_PAGES.keys()
 OPERATIONS_PAGES = {
     "society_command_live_terrain": (False, False),
     "society_command_hunter_picker": (False, False),
+    "society_command_hunter_picker_review": (False, True),
     "society_command_dispatch_review": (False, True),
     "society_command_dispatch_receipt": (False, False),
     "society_command_live_details": (True, False),
@@ -55,7 +56,11 @@ OPERATIONS_PAGES = {
 }
 OPERATIONS_CHECKS = {
     "actual loaded incident terrain received",
+    "prepare positive native Hunter candidate projection",
+    "real eligible candidates reach the live client",
     "open exact native Hunter picker without a request",
+    "review the exact selected native Hunter without submission",
+    "dismiss exact Hunter review without submission",
     "Hunter picker leaves the native dispatch queue untouched",
     "native dispatch remains available after picker",
     "verify the request is only a local confirmation",
@@ -201,7 +206,8 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
 def verify_incident_operations(response, screenshots, checks):
     """Require actual owner packet, native consumption and matching live-screen evidence."""
     flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated",
-             "owner_recall_packet", "withdrawal_held_for_debrief")
+             "owner_recall_packet", "withdrawal_held_for_debrief",
+             "picker_positive_native_projection", "picker_review_dismissed")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
     withdrawn = response.get("withdrawn_hunters")
@@ -227,25 +233,26 @@ def verify_incident_operations(response, screenshots, checks):
                 or type(tick) is not int or tick < 0):
             raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
         expected_feedback = ("NONE" if name in {"society_command_live_terrain",
-            "society_command_hunter_picker", "society_command_dispatch_review"} else "ACCEPTED")
+            "society_command_hunter_picker", "society_command_hunter_picker_review",
+            "society_command_dispatch_review"} else "ACCEPTED")
         if frame.get("command_feedback") != expected_feedback:
             raise ValueError("Emergency command acknowledgement evidence is missing or contradictory: " + name)
-        picker = name == "society_command_hunter_picker"
+        picker = name in {"society_command_hunter_picker", "society_command_hunter_picker_review"}
         count = frame.get("picker_candidates")
         selected, available = frame.get("picker_selected"), frame.get("picker_request_available")
         if (frame.get("hunter_picker") is not picker
                 or type(count) is not int or not 0 <= count <= 12
                 or type(selected) is not bool or type(available) is not bool
                 or not picker and (count != 0 or selected or available)
-                or selected and count == 0 or available and not selected):
+                or selected and count == 0 or available and not selected
+                or picker and (count < 2 or not selected or frame.get("dispatch_status") != "READY")):
             raise ValueError("Emergency Hunter picker evidence contradicts its native candidate selection: " + name)
         visible, first, selected_index, page, pages = (frame.get(key) for key in
             ("picker_visible_rows", "picker_first_index", "picker_selected_index", "picker_page", "picker_pages"))
         if (any(type(value) is not int for value in (visible, first, selected_index, page, pages))
                 or picker and not (1 <= pages <= 12 and 0 <= page < pages and 0 <= visible <= 8
                     and 0 <= first <= count and first + visible <= count
-                    and (visible > 0) == (count > 0)
-                    and (selected_index == -1 or 0 <= selected_index < count)
+                    and visible >= 2 and first <= selected_index < first + visible
                     and selected == (selected_index >= 0))
                 or not picker and (visible, first, selected_index, page, pages) != (0, 0, -1, 0, 0)):
             raise ValueError("Emergency Hunter roster pagination evidence is invalid: " + name)

@@ -70,6 +70,7 @@ public final class IncidentOperationsScreen extends Screen {
     // Read-only client evidence: never expose the selected identity in screenshots.
     public boolean showingHunterPicker(){return selecting;}
     public int pickerCandidateCount(){return selecting&&view!=null?view.candidates().size():0;}
+    public int currentEligibleCandidateCount(){return fresh()?view.candidates().size():0;}
     public boolean pickerHasSelection(){return selecting&&selectedCandidate()!=null;}
     public boolean pickerCanRequest(){return selecting&&!pending()&&canSubmit();}
     public int pickerFirstIndex(){return selecting&&pickerLayout!=null?pickerLayout.first:0;}

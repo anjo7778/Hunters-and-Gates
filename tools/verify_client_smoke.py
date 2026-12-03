@@ -95,6 +95,10 @@ PLAYER_ACADEMY_FRAMES = {"society_player_course": False, "society_player_certifi
 FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys()
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
+NATIVE_COMBAT_FRAMES = {"native_combat_hud_page1": 1, "native_combat_hud_page2": 2}
+NATIVE_EQUIPPED_FRAMES = {"native_equipped_slots_page1": 1, "native_equipped_slots_page2": 2}
+FLAT_DASHBOARDS |= NATIVE_EQUIPPED_FRAMES.keys()
+REQUIRED |= NATIVE_COMBAT_FRAMES.keys()
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
@@ -290,6 +294,38 @@ def verify_incident_operations(response, screenshots, checks):
         raise ValueError("Emergency recall receipt contradicts the actual native withdrawal.")
 
 
+def verify_native_combat_interface(screenshots, checks):
+    required = {"native modern vitals and first skill page actually render",
+                "native modern vitals and second skill page actually render",
+                "actual native equipped abilities menu and scoped font",
+                "switch actual native equipped menu to second page",
+                "native equipped menu retains second page and font",
+                "opening native skill pages preserves actual equipment and combat mode",
+                "restore original native custom HUD preference",
+                "restore original native legacy HUD preference"}
+    if not required.issubset(checks):
+        raise ValueError("Missing native combat interface interaction evidence.")
+    for name, page in NATIVE_COMBAT_FRAMES.items():
+        frame = screenshots.get(name, {})
+        values = frame.get("native_hud_values", {})
+        if (frame.get("construct_kind") != -1 or frame.get("native_scoped_font") is not True
+                or frame.get("native_state_matches") is not True
+                or type(frame.get("native_skill_page")) is not int or frame["native_skill_page"] != page
+                or type(frame.get("native_skill_strips")) is not int or frame["native_skill_strips"] != 1
+                or type(frame.get("native_vital_bars")) is not int or frame["native_vital_bars"] != 2
+                or not isinstance(values, dict)
+                or any(type(values.get(key)) not in (int, float) or not math.isfinite(values[key])
+                       or values[key] < 0 for key in ("hp", "max_hp", "mp", "max_mp"))
+                or values["max_hp"] <= 0 or values["max_mp"] <= 0):
+            raise ValueError("Invalid actual native combat interface HUD evidence: " + name)
+    for name, page in NATIVE_EQUIPPED_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("construct_kind") != -2 or frame.get("screen") != "sololeveling_equipped_abilities"
+                or frame.get("native_scoped_font") is not True or frame.get("native_menu_instance") is not True
+                or type(frame.get("native_skill_page")) is not int or frame["native_skill_page"] != page):
+            raise ValueError("Invalid native combat interface equipped menu evidence: " + name)
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -302,6 +338,7 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    verify_native_combat_interface(screenshots, result.get("checks", []))
     phone = result.get("phone", {})
     if (any(phone.get(key) is not True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
             "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored"))

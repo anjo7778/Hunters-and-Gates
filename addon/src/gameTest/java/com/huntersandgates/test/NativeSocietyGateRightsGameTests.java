@@ -313,6 +313,137 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    @SuppressWarnings("unchecked")
+    public static void engineerProcessesFundedOriginalMaterialAtReadyWorkshopAndResells(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            var services=SocietyServices.state(f.server);
+            var guild=f.guilds.createGuild("Industrial fixture "+UUID.randomUUID().toString().substring(0,8),
+                    UUID.randomUUID(),"Autonomous material supplier");
+            helper.assertTrue(guild!=null,"Real native supplier guild");
+            f.createdGuilds.add(guild);guild.level=10;
+            f.data.putProfile(new SocietyGuildProfile(guild.id,"hg_industry_"+guild.id,GuildStrategy.ECONOMIC,1_000_000,90));
+            f.countries.registerGuild(guild.id,0);f.data.getOrCreateGuildEconomyAccount(guild.id).treasury=1_000_000;
+            var engineer=new SocietyHunterProfile(UUID.randomUUID(),null,"Industrial engineer","E","Fighter");
+            engineer.markIndependent();engineer.marketGold=1000;f.data.putHunterProfile(engineer);
+            var life=services.life();
+            life.enroll(engineer.hunterId,com.huntersandgates.society.life.LifeState.Career.ENGINEER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,f.cycle(),0,0);
+            life.observe(engineer.hunterId,f.cycle(),0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+            f.countries.enroll(engineer.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(engineer.hunterId,false,engineer.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+
+            var kind=com.huntersandgates.city.infrastructure.FacilityKind.WORKSHOP;
+            int x=f.fixtureOrigin.getX()-16,z=f.fixtureOrigin.getZ()-16;
+            var bounds=new com.huntersandgates.city.infrastructure.InfrastructurePlan.Footprint(x,z,x+31,z+31);
+            var workshop=new com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility(
+                    "f/0/0/workshop/0",new com.huntersandgates.transport.RoadNetworkPlan.SiteKey(0,0),kind,bounds,80,
+                    net.minecraft.core.Direction.NORTH,com.huntersandgates.city.infrastructure.InfrastructurePlan.TEMPLATE_POLICY,
+                    com.huntersandgates.city.infrastructure.InfrastructurePlan.rooms(kind,bounds,80));
+            var ctor=com.huntersandgates.city.infrastructure.InfrastructurePlan.class.getDeclaredConstructor(
+                    long.class,String.class,String.class,List.class,List.class,List.class);
+            ctor.setAccessible(true);
+            var plan=(com.huntersandgates.city.infrastructure.InfrastructurePlan)ctor.newInstance(7L,"a".repeat(64),"b".repeat(64),
+                    List.of(workshop),List.of(),List.of());
+            var checkpoint=com.huntersandgates.city.infrastructure.InfrastructureSavedData.create(plan);
+            var field=com.huntersandgates.city.infrastructure.InfrastructureServer.class.getDeclaredField("ACTIVE");
+            field.setAccessible(true);
+            var active=(Map<ServerLevel,com.huntersandgates.city.infrastructure.InfrastructureSavedData>)field.get(null);
+            var old=active.put(helper.getLevel(),checkpoint);
+            BlockPos work=f.fixtureOrigin.above();
+            var floor=helper.getLevel().getBlockState(work.below());
+            var feet=helper.getLevel().getBlockState(work);
+            var head=helper.getLevel().getBlockState(work.above());
+            var body=(net.solocraft.entity.HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                services.cityLife().bind(plan.fingerprint());
+                services.cityLife().registerFacility(workshop.id(),kind.name(),0,0,workshop.address());
+                // Start from an exact controlled post-collection lot in an existing auction.
+                // No dungeon entry, extraction, or independent material generation is claimed.
+                UUID source=UUID.randomUUID();
+                var id=com.huntersandgates.society.commerce.CommerceState.materialLotId(source);
+                var original=new ItemStack(Items.STRING,8);long start=f.cycle();
+                var tag=services.commerce().toTag();var row=new CompoundTag();
+                row.putUUID("id",id);row.putUUID("dungeon_material_source",source);
+                var owner=new CompoundTag();owner.putString("kind","GUILD");owner.putUUID("id",guild.id);row.put("owner",owner);
+                row.put("stack",original.save(f.server.registryAccess()));row.putString("title","Exact recovered string");
+                row.putString("status","AUCTION");row.putLong("created",start);row.putLong("opened",start);
+                row.putLong("ends",start+1);row.putLong("reserve",20);row.putLong("bid",0);row.putInt("bids",0);
+                row.putBoolean("equipped",false);row.putString("previous_weapon","");row.putLong("last_action",-1);
+                ((ListTag)tag.get("lots")).add(row);
+                var state=com.huntersandgates.society.commerce.CommerceState.fromTag(tag);
+                f.carrier.hg$setServices(new SocietyServicesState(life,state,services.civic(),services.policyRevision(),services.cityLife(),services.transport()));
+                var lot=state.lot(id);
+                long treasury=GuildTreasuryManager.balance(guild,f.data);
+                helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.bidHunter(f.server,f.data,state,engineer.hunterId,id,20).ok()
+                        &&engineer.marketGold==1000&&lot.bidder==null,"Absent engineer cannot fund the industrial lot");
+                helper.assertTrue(body!=null,"Actual native Hunter factory");
+                helper.getLevel().setBlock(work.below(),net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                helper.getLevel().setBlock(work,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                helper.getLevel().setBlock(work.above(),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);
+                body.setPos(work.getX()+.5,work.getY(),work.getZ()+.5);
+                body.setNoAi(true);body.setNoGravity(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(engineer,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Native engineer body is present");
+                engineer.presenceEntityId=body.getUUID();
+                helper.assertTrue(workshop.usableBounds().contains(body.position()),"Body is physically inside the controlled workshop");
+                helper.assertTrue(!com.huntersandgates.society.commerce.CommerceService.bidHunter(f.server,f.data,state,engineer.hunterId,id,20).ok()
+                        &&engineer.marketGold==1000,"Uncommissioned workshop cannot authorize material procurement");
+                for(int cx=Math.floorDiv(bounds.minX(),16);cx<=Math.floorDiv(bounds.maxX(),16);cx++)
+                    for(int cz=Math.floorDiv(bounds.minZ(),16);cz<=Math.floorDiv(bounds.maxZ(),16);cz++){
+                        helper.getLevel().getChunk(cx,cz);checkpoint.markComplete(cx,cz);
+                    }
+                helper.assertTrue(com.huntersandgates.immersion.IndustrialMaterialWork.available(f.server,f.data,engineer,start),
+                        "Licensed worker and completed public workshop now satisfy the native eligibility boundary");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.bidHunter(f.server,f.data,state,engineer.hunterId,id,20).ok()
+                        &&engineer.marketGold==980&&lot.bid==20,"Existing native wallet funds the actual material auction");
+                f.cycle(start+1);
+                for(int i=0;i<16;i++)com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+                helper.assertTrue(lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(engineer.hunterId))
+                        &&GuildTreasuryManager.balance(guild,f.data)==treasury+20&&life.person(engineer.hunterId).workDays()==0
+                        &&!lot.materialProcessed&&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                        "Settlement moves the one original stack and price, but does not invent immediate production");
+                f.cycle(start+2);f.state.conceal(engineer.hunterId,true);
+                for(int i=0;i<16;i++)com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+                helper.assertTrue(!lot.materialProcessed&&life.person(engineer.hunterId).workDays()==0
+                        &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                        "Revoked public authorization preserves the exact raw materials");
+                f.state.conceal(engineer.hunterId,false);f.cycle(start+3);
+                for(int i=0;i<16;i++)com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+                var product=new ItemStack(Items.WHITE_WOOL,2);
+                helper.assertTrue(lot.materialProcessed&&lot.dungeonMaterialSource.equals(source)
+                        &&ItemStack.matches(product,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                        &&life.person(engineer.hunterId).workDays()==1&&engineer.marketGold==980,
+                        "One native daily work receipt consumes eight string and stores exactly two wool in the same lot");
+                var recovered=((SocietyServicesCarrier)(Object)load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess())).hg$getServices();
+                helper.assertTrue(recovered!=null&&recovered.life().person(engineer.hunterId).workDays()==1
+                        &&recovered.commerce().lot(id).materialProcessed&&recovered.commerce().lot(id).stack.equals(lot.stack),
+                        "The processed original lot and receipt survive the real native save/load");
+                f.cycle(start+5);
+                for(int i=0;i<16;i++)com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+                helper.assertTrue(lot.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.AUCTION&&lot.reserve>0,
+                        "Processed stock is relisted through the same auction owner");
+                try(var customer=TestHunters.unawakened(helper)){
+                    customer.state().golds=100_000;long price=lot.reserve;
+                    helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.bid(customer.player,f.data,state,id,price).ok(),
+                            "Actual player funds the manufactured product");
+                    f.cycle(lot.endsCycle);
+                    for(int i=0;i<16;i++)com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
+                    helper.assertTrue(engineer.marketGold==980+price&&PlayerGuildFunds.balance(customer.player)==100_000-price
+                            &&life.person(engineer.hunterId).workDays()==1,"Product proceeds conserve the native wallets with no duplicate work");
+                    helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimLot(customer.player,f.data,state,id).ok()
+                            &&!com.huntersandgates.society.commerce.CommerceService.claimLot(customer.player,f.data,state,id).ok()
+                            &&customer.player.getInventory().items.stream().anyMatch(stack->ItemStack.matches(product,stack)),
+                            "The purchaser receives exactly the crafted stack once");
+                }
+            }finally{
+                if(body!=null)body.discard();f.data.allHunterProfiles().remove(engineer);
+                if(old==null)active.remove(helper.getLevel());else active.put(helper.getLevel(),old);
+                helper.getLevel().setBlock(work.below(),floor,3);helper.getLevel().setBlock(work,feet,3);helper.getLevel().setBlock(work.above(),head,3);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void recoveredGuildMaterialEscrowListsAndSettlesExactlyOnce(GameTestHelper helper) throws Exception {
         withReadyFixture(helper,f->{
             var guild=f.guilds.createGuild("Material sale fixture "+UUID.randomUUID().toString().substring(0,8),

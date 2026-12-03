@@ -118,8 +118,10 @@ public final class NativeMonsterGateBridge {
         var watched = WATCHED.get(level.getServer());
         if (watched != null) watched.remove(entity.getUUID());
         unindexThreat(level.getServer(),(Mob)entity);
-        if (entity.getRemovalReason() == Entity.RemovalReason.KILLED)
-            confirmedDeath(level, (Mob) entity);
+        if (entity.getRemovalReason() == Entity.RemovalReason.KILLED) {
+            var pending=DEATHS.get(level.getServer());
+            confirmedDeath(level,(Mob)entity,pending==null?null:pending.get(entity.getUUID()));
+        }
         // Chunk unload, travel, or discard is not evidence of a death.
     }
     public static void deathPending(LivingDeathEvent event) {
@@ -135,7 +137,7 @@ public final class NativeMonsterGateBridge {
             // Read the final cancellation state after all event subscribers have run.
             if (!event.isCanceled() && event.getEntity().isDeadOrDying()
                     && event.getEntity().level() instanceof ServerLevel level)
-                confirmedDeath(level, (Mob) event.getEntity());
+                confirmedDeath(level, (Mob) event.getEntity(),event);
         }
         var watched = WATCHED.get(server);
         if (watched == null || server.overworld().getGameTime() % 20 != 0) return;
@@ -156,10 +158,27 @@ public final class NativeMonsterGateBridge {
                 watched.put(entry.getKey(), mob);
         }
     }
-    private static void confirmedDeath(ServerLevel level, Mob mob) {
+    private static void confirmedDeath(ServerLevel level, Mob mob, LivingDeathEvent event) {
         UUID incident = mob.getPersistentData().getUUID(INCIDENT);
-        if (firstParty(mob)) MonsterSocietyServer.colonyThreatDied(level, incident, mob.getUUID());
-        else MonsterSocietyServer.escapeDied(level, incident, mob.getUUID());
+        if (firstParty(mob)) {
+            MonsterSocietyServer.colonyThreatDied(level,incident,mob.getUUID());
+            return;
+        }
+        // Only a genuine transition of an existing tracked native escape can
+        // contribute to an optional private objective. The ecology owner still
+        // handles every native death regardless of private eligibility.
+        var server=level.getServer();
+        var saved=MonsterSocietyServer.existingData(server);
+        var before=saved==null?null:saved.state().disasters().incident(incident).orElse(null);
+        int episode=before!=null&&before.detected()
+                &&before.members().stream().anyMatch(m->m.id().equals(mob.getUUID())
+                    &&m.status()==MonsterDisasters.MemberStatus.TRACKED)?before.civilEpisode():-1;
+        MonsterSocietyServer.escapeDied(level,incident,mob.getUUID());
+        if(episode>=0&&event!=null&&event.getEntity()==mob&&!event.isCanceled()&&mob.isDeadOrDying()
+                &&event.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer player
+                &&player.serverLevel()==level){
+            com.huntersandgates.endgame.PrivateSystemObjectives.confirmEscape(player,incident,episode,mob.getUUID());
+        }
     }
     /** Only a proven outbreak descendant may use this; its population is already reserved by its lease. */
     public static void attachColonyThreat(Mob mob, UUID incident, int rank, String name, BlockPos origin) {

@@ -51,6 +51,10 @@ public final class PhoneScreen extends Screen {
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
     public String activePage(){return tab.name();}
+    /** Read-only selected server-projected market row; never grants transaction authority. */
+    public PhoneMarket.Row selectedMarketRow(){
+        return tab==Tab.MARKET&&page>=0&&page<marketMatches.size()?market.rows().get(marketMatches.get(page)):null;
+    }
     @Override protected void init() {
         up=null;down=null;
         frameWidth = Math.max(1, Math.min(310, width - 12));

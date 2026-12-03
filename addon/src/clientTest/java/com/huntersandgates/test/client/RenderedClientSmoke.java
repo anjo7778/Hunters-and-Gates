@@ -890,6 +890,30 @@ public final class RenderedClientSmoke {
                 &&phone.activePage().equals("MARKET")&&widgets(phone.children()).stream().anyMatch(w->w.visible
                 &&w.active&&w.getMessage().getString().equals("Cancel auction")));
         screenCapture("phone_market_original");
+        action("verify original native rarity and enchantment preview",()->{
+            var row=((PhoneScreen)mc.screen).selectedMarketRow();
+            check(row!=null&&row.title().equals("Society escrow verification")
+                    &&row.preview().rarity().name().equals(NativeSocietyServicesClientProbe.originalRarity())
+                    &&row.preview().enchantments().equals(List.of(new com.huntersandgates.phone.PhoneMarket.EnchantmentLine("minecraft:sharpness",3,false)))
+                    &&!row.preview().partial(),"Native preview must match the original enchanted auction item");
+        });
+        action("choose original item rarity and search by enchantment",()->{
+            clickWidget("Search / filter");
+            editWidget("Item or shop search").setValue("minecraft:sharpness");
+            var target=com.huntersandgates.phone.PhoneMarket.RarityFilter.valueOf(NativeSocietyServicesClientProbe.originalRarity());
+            var filter=com.huntersandgates.phone.PhoneMarket.RarityFilter.ANY;
+            for(int i=0;i<target.ordinal();i++){
+                clickWidget("Native rarity: "+filter.label());filter=filter.next();
+            }
+            check(widgets(mc.screen.children()).stream().anyMatch(w->w.visible&&w.active
+                    &&w.getMessage().getString().equals("Native rarity: "+target.label())),"Native rarity filter did not select actual item rarity");
+            clickWidget("Apply");
+        });
+        waitFor("rarity and enchantment filter retains the original authorized row",()->mc.screen instanceof PhoneScreen phone
+                &&phone.selectedMarketRow()!=null&&phone.selectedMarketRow().title().equals("Society escrow verification")
+                &&phone.selectedMarketRow().preview().rarity().name().equals(NativeSocietyServicesClientProbe.originalRarity())
+                &&widgets(phone.children()).stream().anyMatch(w->w.visible&&w.active&&w.getMessage().getString().equals("Cancel auction")));
+        screenCapture("phone_market_rarity");
         action("reset successful original auction search",()->{
             clickWidget("Search / filter");clickWidget("Reset");clickWidget("Apply");
         });
@@ -2353,6 +2377,15 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_phone");
                         capture.put("page",phone.activePage());
                         capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
+                        var selected=phone.selectedMarketRow();
+                        if(selected!=null){
+                            capture.put("market_item",selected.item());
+                            capture.put("market_title",selected.title());
+                            capture.put("market_native_rarity",selected.preview().rarity().name());
+                            capture.put("market_preview_partial",selected.preview().partial());
+                            capture.put("market_enchantments",selected.preview().enchantments().stream()
+                                    .map(e->Map.of("id",e.id(),"level",e.level(),"stored",e.stored())).toList());
+                        }
                     } else if(phoneScreen("PhoneFinanceScreen")||phoneScreen("PhoneTransactionScreen")
                             ||phoneScreen("PhoneMarketBrowseScreen")||phoneScreen("PhoneMapScreen")
                             ||phoneScreen("PhoneChatScreen")||phoneScreen("PhonePreferencesScreen")){

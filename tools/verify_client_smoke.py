@@ -51,7 +51,7 @@ REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
 PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET",
              "phone_market_search":"MARKET_SEARCH","phone_market_empty":"MARKET","phone_market_wide":"MARKET",
-             "phone_market_original":"MARKET","phone_market_expired":"MARKET",
+             "phone_market_original":"MARKET","phone_market_expired":"MARKET","phone_market_rarity":"MARKET",
              "phone_news":"NEWS","phone_inbox":"INBOX","phone_people":"CONTACTS","phone_ranks":"RANKINGS",
              "phone_alerts":"ALERTS","phone_map":"MAP","phone_homes":"ESTATE","phone_identity":"IDENTITY",
              "phone_safety":"SAFETY","phone_travel":"TRAVEL","phone_map_detail":"MAP_DETAIL",
@@ -67,6 +67,8 @@ PHONE_CHECKS={"open actual smartphone through native held-item packet","authenti
               "inspect phone at wide native GUI scale","restore ordinary phone GUI scale",
               "banking invalidation disables stale auction action","fresh owned phone opens after banking",
               "positive market search retains own auction action",
+              "verify original native rarity and enchantment preview",
+              "rarity and enchantment filter retains the original authorized row",
               "market browsing preserves original escrow ownership and balance"}
 PHONE_CHECKS |= {"actual phone app "+page+" is non-pausing" for page in
                  ("NEWS","INBOX","CONTACTS","RANKINGS","ALERTS","MAP","ESTATE","IDENTITY","SAFETY","TRAVEL")}
@@ -509,6 +511,16 @@ def verify_phone(screenshots, checks):
             raise ValueError("Missing actual rendered smartphone page: "+name)
     if screenshots["phone_market_wide"]["gui_width"] <= screenshots["phone_market"]["gui_width"]:
         raise ValueError("Phone wide layout must use a genuinely larger native GUI width.")
+    for name in ("phone_market_original","phone_market_rarity"):
+        frame=screenshots[name]
+        if (frame.get("market_item")!="minecraft:diamond_sword"
+                or frame.get("market_title")!="Society escrow verification"
+                or frame.get("market_native_rarity") not in {"COMMON","UNCOMMON","RARE","EPIC"}
+                or frame.get("market_preview_partial") is not False
+                or frame.get("market_enchantments")!=[{"id":"minecraft:sharpness","level":3,"stored":False}]):
+            raise ValueError("Missing actual original item rarity/enchantment preview: "+name)
+    if screenshots["phone_market_original"]["market_native_rarity"]!=screenshots["phone_market_rarity"]["market_native_rarity"]:
+        raise ValueError("Local filtering must retain the exact native item rarity.")
 
 
 def verify_gate_access(access, screenshots, checks):

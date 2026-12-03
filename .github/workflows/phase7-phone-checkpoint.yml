@@ -2,7 +2,7 @@ name: Phase 7 phone checkpoint diagnostic
 
 on:
   push:
-    branches: ['checkpoint/phase7-rendered-phone-20261202']
+    branches: ['checkpoint/phase7-rendered-phone-20261202', 'checkpoint/phase7-equipment-preview-20261202']
   workflow_dispatch:
 
 permissions:
@@ -15,3 +15,37 @@ concurrency:
 jobs:
   phone-rendered-diagnostic:
     uses: ./.github/workflows/client.yml
+
+  preview-native-diagnostic:
+    if: github.ref == 'refs/heads/checkpoint/phase7-equipment-preview-20261202'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate strict evidence verifier regressions
+        run: python -m unittest discover -s tests -v
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Test rarity filtering and exact native item preview codec
+        working-directory: addon
+        run: |
+          ./gradlew --no-daemon -PfullPackRuntime=true test --tests com.huntersandgates.phone.PhoneMarketTest
+          ./gradlew --no-daemon -PfullPackRuntime=true -PgameTestFilter=phoneFixedPriceListingPaysSellerOnceAndPreservesOriginalAcrossReload runGameTestServer
+      - name: Retain focused diagnostic test XML
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase7-equipment-preview-native-${{ github.sha }}
+          path: |
+            addon/build/test-results/test/*.xml
+            addon/build/gametest-world/*.xml
+          if-no-files-found: warn

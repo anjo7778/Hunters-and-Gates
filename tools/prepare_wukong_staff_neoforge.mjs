@@ -193,6 +193,43 @@ const itemStateSpecs={
   "epicfight/skill/custom/wukong/StaffPassive.java": "8e070cbff6b3753d4e0133dd0e2fd22d638dc5d6"
 };
 const staffItemStateSource="package com.p1nero.wukong.item;\n\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Map;\nimport java.util.WeakHashMap;\nimport net.minecraft.core.component.DataComponents;\nimport net.minecraft.nbt.CompoundTag;\nimport net.minecraft.world.item.ItemStack;\nimport net.minecraft.world.item.component.CustomData;\n\n/**\n * Server combat fields retain their original keys in 1.21.1 custom data.\n * Per-stack animation transforms stay local and do not change server inventory components.\n */\npublic final class StaffItemState {\n    private static final Map<ItemStack, CompoundTag> VISUALS = new WeakHashMap<>();\n    private StaffItemState() {}\n\n    public static void setEffectTimer(ItemStack stack, int ticks) {\n        if (stack.isEmpty()) return;\n        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag ->\n                tag.putInt(WukongMoveset.ITEM_HAS_EFFECT_TIMER_KEY, Math.max(0, ticks)));\n    }\n\n    public static void tickEffectTimer(ItemStack stack) {\n        if (stack.isEmpty()) return;\n        int timer = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)\n                .copyTag().getInt(WukongMoveset.ITEM_HAS_EFFECT_TIMER_KEY);\n        if (timer > 0) setEffectTimer(stack, timer - 1);\n    }\n\n    public static void setCharged(ItemStack stack, boolean charged) {\n        if (stack.isEmpty()) return;\n        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag ->\n                tag.putBoolean(\"playing_wk_charged\", charged));\n    }\n\n    public static synchronized void clearVisual(ItemStack stack) {\n        VISUALS.remove(stack);\n    }\n\n    public static synchronized void setVisual(ItemStack stack, float x, float y, float z,\n                                               float tx, float ty, float tz) {\n        if (stack.isEmpty()) return;\n        CompoundTag tag = new CompoundTag();\n        tag.putBoolean(\"WK_shouldScaleItem\", true);\n        tag.putBoolean(\"WK_shouldTranslateItem\", true);\n        tag.putFloat(\"WK_XScale\", x);\n        tag.putFloat(\"WK_YScale\", y);\n        tag.putFloat(\"WK_ZScale\", z);\n        tag.putFloat(\"WK_XTranslation\", tx);\n        tag.putFloat(\"WK_YTranslation\", ty);\n        tag.putFloat(\"WK_ZTranslation\", tz);\n        VISUALS.put(stack, tag);\n    }\n\n    public static synchronized CompoundTag readVisual(ItemStack stack) {\n        CompoundTag tag = VISUALS.get(stack);\n        return tag == null ? new CompoundTag() : tag.copy();\n    }\n}\n";
+
+function typedAnimationEvents(source, maskSource) {
+ const mask=maskSource(source);
+ const edits=[];let named=0;let ids=[];
+ for(const m of mask.matchAll(/AnimationEvent\.(SimpleEvent|InTimeEvent|InPeriodEvent)\.create\s*\(/g)){
+   const kind=m[1];const start=m.index+m[0].length;let depth=1,brace=0,square=0,close=-1;const comma=[];
+   for(let j=start;j<mask.length;j++){
+     const c=mask[j];if(c==="(")depth++;else if(c===")"){if(--depth===0){close=j;break;}}
+     else if(c==="{")brace++;else if(c==="}")brace--;else if(c==="[")square++;else if(c==="]")square--;
+     else if(c===","&&depth===1&&brace===0&&square===0)comma.push(j);
+   }
+   const n=kind==="SimpleEvent"?0:kind==="InTimeEvent"?1:2;
+   if(close<0||comma.length!==n+1)throw Error("Unexpected "+kind+" argument shape at "+m.index);
+   const from=n?comma[n-1]+1:start,to=comma[n];
+   const arg=mask.slice(from,to);
+   const lambda=arg.match(/^\s*\(*\s*\(\s*([A-Za-z_$][\w$]*)\s*,\s*([A-Za-z_$][\w$]*)\s*,\s*([A-Za-z_$][\w$]*)\s*\)\s*->/);
+   if(!lambda){
+     if(arg.includes("->"))throw Error("Unsupported callback shape: "+arg.slice(0,180));
+     if(!/^\s*[\w$.]+\s*$/.test(arg))throw Error("Unrecognized named animation event");
+     named++;continue;
+   }
+   const param=lambda[3];const escaped=param.replace(/[.*+?^${}()|[\]\\]/g,"\\const replacements={");
+   if(new RegExp("(?<![\\w$])"+escaped+"(?![\\w$])").test(arg.slice(lambda[0].length)))throw Error("Callback uses old untyped arguments: "+param);
+   const insert=m.index+m[0].indexOf("create");
+   edits.push(insert);ids.push({kind,timing:mask.slice(start,from).trim(),side:mask.slice(to+1,close).trim()});
+ }
+ let result=source;
+ for(const at of edits.reverse())result=result.slice(0,at)+"<AnimationEvent.E0>"+result.slice(at);
+ return {source:result,typed:edits.length,named,identities:ids};
+}
+const animationEventSpecs={
+  "epicfight/animation/WukongAnimations.java": "30121dda5ca77fe7aeb942c4cbe84aab53b124c3",
+  "epicfight/animation/WukongGreatSageAnimations.java": "2c056f246c301227e3262936168d1a4215dd1f55",
+  "epicfight/animation/custom/WukongDodgeAnimation.java": "e25ffb7a6048fb5fcf7aeb5d2ec9bed11aed0bb6",
+  "epicfight/animation/custom/StaffSpinAttackAnimation.java": "999732f2154316eac975313712664eaa6a516a55",
+  "epicfight/animation/custom/WukongChargedAttackAnimation.java": "76bd553dfdb7864775631e4270a0199b50c599cc"
+};
 const replacements={
   "capability/WKCapabilityProvider.java": "package com.p1nero.wukong.capability;\n\nimport com.mojang.serialization.Codec;\nimport com.p1nero.wukong.WukongMoveset;\nimport java.util.Optional;\nimport net.neoforged.bus.api.IEventBus;\nimport net.neoforged.neoforge.attachment.AttachmentType;\nimport net.neoforged.neoforge.registries.DeferredHolder;\nimport net.neoforged.neoforge.registries.DeferredRegister;\nimport net.neoforged.neoforge.registries.NeoForgeRegistries;\n\n/** Only the original last-dodge identity persists. No transient combat state copies on death. */\npublic final class WKCapabilityProvider {\n    private static final DeferredRegister<AttachmentType<?>> TYPES=DeferredRegister.create(\n            NeoForgeRegistries.ATTACHMENT_TYPES,WukongMoveset.MOD_ID);\n    private static final Codec<Optional<WKPlayer>> CODEC=Codec.STRING.xmap(value->{\n        WKPlayer player=new WKPlayer();player.setLastDodgeSkill(value);return Optional.of(player);\n    },value->value.map(WKPlayer::getLastDodgeSkill).orElse(\"\"));\n    public static final DeferredHolder<AttachmentType<?>,AttachmentType<Optional<WKPlayer>>> WK_PLAYER=\n            TYPES.register(\"wk_player\",()->AttachmentType.builder(()->Optional.of(new WKPlayer()))\n                    .serialize(CODEC).copyOnDeath().build());\n    private WKCapabilityProvider(){}\n    public static void register(IEventBus bus){TYPES.register(bus);}\n}\n",
   "network/packet/BasePacket.java": "package com.p1nero.wukong.network.packet;\nimport net.minecraft.network.FriendlyByteBuf;\nimport net.minecraft.world.entity.player.Player;\n/** Original message bodies. Invocation is restricted by direction-specific native registration. */\npublic interface BasePacket {\n    void encode(FriendlyByteBuf buffer);\n    void execute(Player player);\n}\n",
@@ -238,6 +275,17 @@ for(const [name,expectedHash] of Object.entries(itemStateSpecs)){
  itemStateAudit.push(name);
 }
 writeFileSync(join(javaRoot,"item/StaffItemState.java"),staffItemStateSource,{flag:"wx"});
+const animationEventAudit=[];
+for(const [name,expectedHash] of Object.entries(animationEventSpecs)){
+ const bytes=execFileSync("git",["-C",upstream,"show",upstreamCommit+":"+sourceRoot+name]);
+ if(hash(bytes)!==expectedHash)throw Error("Unexpected animation event source blob: "+name);
+ const path=join(javaRoot,name), before=readFileSync(path,"utf8");
+ const migrated=typedAnimationEvents(before,javaMask);
+ if(!migrated.typed||migrated.source.replaceAll("<AnimationEvent.E0>","")!==before)
+   throw Error("Animation event body or timing changed: "+name);
+ writeFileSync(path,migrated.source);
+ animationEventAudit.push({path:name,typed:migrated.typed,named:migrated.named});
+}
 const registry=join(javaRoot,"epicfight/skill/WukongSkillDataKeys.java");
 const keys=migrateDataKeyRegistry(readFileSync(registry,"utf8"));
 writeFileSync(registry,keys.source);
@@ -267,7 +315,7 @@ s=s.replace("PacketHandler.register();","bus.addListener(PacketHandler::register
 writeFileSync(main,s);
 const manifest=JSON.parse(readFileSync(join(output,"MIGRATION_STAGE.json"),"utf8"));
 Object.assign(manifest,{stage:"registry, configuration, typed skill data and direction-specific payload migration",playable:false,nativeDataKeys:keys.schema.length,
-    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,registryIds:keys.schema.map(x=>x.id),
+    migratedDataCalls:calls,migratedDataCallFiles:callFiles,migratedNativeRegistries:registryAudit,migratedConfig:true,migratedStaffItemState:itemStateAudit,migratedAnimationEvents:animationEventAudit,registryIds:keys.schema.map(x=>x.id),
     remaining:["Exact Epic Fight animation/accessor and event listener port","Native stance and dodge synchronization","Skill argument/callback and capability APIs","Weapon moveset registration and GeckoLib client renderer","Staff-only reachability and native input authorization audit","Compile, dedicated server, real client and combat/state equivalence","Asset permissions before distribution"]});
 writeFileSync(join(output,"MIGRATION_STAGE.json"),JSON.stringify(manifest,null,2)+"\n");
 console.log("Migrated "+keys.schema.length+" original native keys and "+calls+" call sites across "+callFiles+" source files. Compile-stage only.");

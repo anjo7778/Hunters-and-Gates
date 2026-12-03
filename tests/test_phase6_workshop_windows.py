@@ -43,7 +43,7 @@ class WindowsWorkshopQualificationTest(unittest.TestCase):
             def mutate(suite, document):
                 if not suite.endswith("AtomicSocietySaveProviderTest"):
                     return
-                case = next(node for node in document.findall("testcase") if node.get("name").startswith("windowsDelete"))
+                case = next(node for node in document.findall("testcase") if node.get("name").startswith("nativeDeleteSharingPolicy"))
                 if failure == "missing":
                     document.remove(case)
                 elif failure == "duplicate":

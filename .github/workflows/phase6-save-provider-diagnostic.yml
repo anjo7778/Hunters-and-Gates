@@ -1,0 +1,72 @@
+name: Phase 6 native save provider diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostic/phase6-save-provider-20261203
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-save-provider-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  original-provider:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            provider: Linux
+          - runner: windows-latest
+            provider: Windows
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require exact source and strict Windows proof negative controls
+        run: |
+          $actual = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual.Trim() -ne $env:EXACT_SOURCE) { throw 'Wrong source checkout.' }
+          python -m unittest discover -s tests -p test_phase6_workshop_windows.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Fetch hash-verified original native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute all nine native save and checkpoint units on this actual host
+        working-directory: addon
+        run: |
+          $java = Join-Path $env:JAVA_HOME 'bin/java'
+          if ($IsWindows) { $java += '.exe' }
+          & $java -Xmx64m -Xms64m -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test --tests 'com.huntersandgates.society.AtomicSocietySaveTest' --tests 'com.huntersandgates.society.AtomicSocietySaveProviderTest' --tests 'com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Independently require complete original provider evidence without skips
+        if: always()
+        run: >-
+          python tools/verify_phase6_save_provider_diagnostic.py --source "$env:EXACT_SOURCE"
+          --provider '${{ matrix.provider }}' --unit-reports addon/build/test-results/test
+          --output test-results/save-provider/qualification.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-save-provider-${{ matrix.provider }}-${{ env.EXACT_SOURCE }}
+          path: test-results/save-provider/
+          if-no-files-found: error
+          retention-days: 7

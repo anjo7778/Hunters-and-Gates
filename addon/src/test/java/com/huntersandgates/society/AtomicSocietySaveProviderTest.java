@@ -22,8 +22,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledOnOs;
-import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -117,27 +115,62 @@ class AtomicSocietySaveProviderTest {
     }
 
     @Test
-    @EnabledOnOs(OS.WINDOWS)
-    void windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal() throws Exception {
+    void nativeDeleteSharingPolicyPreservesOriginalAndAllowsRetry() throws Exception {
         var file = target();
         AtomicSocietySave.write(file, snapshot(1));
         byte[] original = Files.readAllBytes(file);
         Object originalKey = Files.readAttributes(file, BasicFileAttributes.class).fileKey();
-        try (var held = FileChannel.open(file, StandardOpenOption.READ, StandardOpenOption.WRITE,
-                     ExtendedOpenOption.NOSHARE_DELETE);
-             var lock = held.lock()) {
-            assertTrue(lock.isValid());
-            // NOSHARE_DELETE exercises the Windows sharing violation governing
-            // replacement, rather than assuming a byte-range lock forbids rename.
-            assertThrows(IOException.class, () -> AtomicSocietySave.write(file, snapshot(2)));
-            assertArrayEquals(original, heldBytes(held));
+        boolean windows = System.getProperty("os.name").startsWith("Windows");
+        if (windows) {
+            try (var held = FileChannel.open(file, StandardOpenOption.READ, StandardOpenOption.WRITE,
+                         ExtendedOpenOption.NOSHARE_DELETE);
+                 var lock = held.lock()) {
+                assertTrue(lock.isValid());
+                // NOSHARE_DELETE exercises the Windows sharing violation governing
+                // replacement, rather than assuming a byte-range lock forbids rename.
+                assertThrows(IOException.class, () -> AtomicSocietySave.write(file, snapshot(2)));
+                assertArrayEquals(original, heldBytes(held));
+                onlyNativeFile(file);
+            }
+            assertArrayEquals(original, Files.readAllBytes(file));
+            assertEquals(originalKey, Files.readAttributes(file, BasicFileAttributes.class).fileKey());
+            assertEquals(snapshot(1), read(file));
+        } else {
+            assertEquals("Linux", System.getProperty("os.name"), "This case requires a qualified native provider");
+            assertEquals("sun.nio.fs.LinuxFileSystemProvider",
+                    file.getFileSystem().provider().getClass().getName());
+            // Java 21's Linux provider rejects the Windows delete-sharing option.
+            // Require that real refusal before exercising its ordinary open-file semantics.
+            assertThrows(UnsupportedOperationException.class, () -> {
+                try (var ignored = FileChannel.open(file, StandardOpenOption.READ, StandardOpenOption.WRITE,
+                             ExtendedOpenOption.NOSHARE_DELETE)) {
+                    fail("Linux unexpectedly accepted Windows delete-sharing control");
+                }
+            });
+            assertArrayEquals(original, Files.readAllBytes(file));
+            assertNotNull(originalKey, "The native Linux original must have an inode identity");
+            assertEquals(originalKey, Files.readAttributes(file, BasicFileAttributes.class).fileKey());
+            assertEquals(snapshot(1), read(file));
             onlyNativeFile(file);
+            try (var held = FileChannel.open(file, StandardOpenOption.READ, StandardOpenOption.WRITE);
+                 var lock = held.lock()) {
+                assertTrue(lock.isValid());
+                AtomicSocietySave.write(file, snapshot(2));
+                assertTrue(held.isOpen());
+                assertTrue(lock.isValid(), "Atomic publication must not close the original inode lock");
+                assertArrayEquals(original, heldBytes(held));
+                assertEquals(snapshot(2), read(file));
+                assertNotEquals(originalKey, Files.readAttributes(file, BasicFileAttributes.class).fileKey(),
+                        "The current path must name the complete replacement, not rewrite the held original inode");
+                onlyNativeFile(file);
+            }
+            assertEquals(snapshot(2), read(file));
         }
-        assertArrayEquals(original, Files.readAllBytes(file));
-        assertEquals(originalKey, Files.readAttributes(file, BasicFileAttributes.class).fileKey());
-        assertEquals(snapshot(1), read(file));
-        AtomicSocietySave.write(file, snapshot(2));
-        assertEquals(snapshot(2), read(file));
+        // The ordinary retry follows the observed provider policy: Windows
+        // releases its sharing denial; Linux has already published snapshot 2.
+        int retryCheckpoint = windows ? 2 : 3;
+        AtomicSocietySave.write(file, snapshot(retryCheckpoint));
+        assertEquals(snapshot(retryCheckpoint), read(file));
         onlyNativeFile(file);
         var proof = new LinkedHashMap<String, Object>();
         proof.put("os_name", System.getProperty("os.name"));
@@ -145,7 +178,8 @@ class AtomicSocietySaveProviderTest {
         proof.put("java_version", System.getProperty("java.version"));
         proof.put("provider", file.getFileSystem().provider().getClass().getName());
         proof.put("file_store_type", Files.getFileStore(file).type());
-        proof.put("windows_lock_outcome", "denied_then_recovered");
+        if (windows) proof.put("windows_lock_outcome", "denied_then_recovered");
+        else proof.put("linux_lock_outcome", "unsupported_delete_sharing_then_atomic_replace_and_retry");
         proof.put("original_bytes_preserved", true);
         System.out.println("HG_WORKSHOP_SAVE_PROVIDER=" + new Gson().toJson(proof));
     }

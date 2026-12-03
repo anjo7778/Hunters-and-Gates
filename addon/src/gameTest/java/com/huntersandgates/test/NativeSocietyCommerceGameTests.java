@@ -1953,6 +1953,26 @@ public final class NativeSocietyCommerceGameTests {
                     "huntersgates:forgeworks/shaping/argentite_sword_blade","huntersgates:argentite_sword_blade")).isEmpty(),
                 "Protection performs no stock mutation or manufacturing");
             f.carrier.hg$setServices(current);
+            // Simulate a mismatched society snapshot after an ordinary
+            // controller save: the independent marker must still deny IO.
+            // The fixture does not claim disk-crash atomicity.
+            String marker="huntersgates_workshop_transfer";
+            try{
+                anvil.getPersistentData().putUUID(marker,job);anvil.setChanged();
+                power.getPersistentData().putUUID(marker,job);power.setChanged();
+                helper.assertTrue(com.huntersandgates.society.commerce.WorkshopAccess.denies(level,station,false)
+                    &&com.huntersandgates.society.commerce.WorkshopAccess.denies(level,pylon.above(),false),
+                    "An orphaned native machine marker is independently protected");
+                helper.assertTrue(direct.extractItem(0,1,false).isEmpty()
+                    &&direct.insertItem(1,handle.copy(),false).getCount()==1
+                    &&pylonDirect.insertItem(0,crystal.copy(),false).getCount()==1,
+                    "Cached handles cannot reclaim or overwrite marked machine stock after society rollback");
+                anvil.getPersistentData().putString(marker,"malformed");
+                helper.assertTrue(direct.extractItem(0,1,false).isEmpty(),"Malformed marker remains protected");
+            }finally{
+                anvil.getPersistentData().remove(marker);anvil.setChanged();
+                power.getPersistentData().remove(marker);power.setChanged();
+            }
             helper.assertTrue(ItemStack.matches(direct.extractItem(0,1,false),blade)
                     &&direct.getStackInSlot(0).isEmpty()&&direct.insertItem(1,handle.copy(),false).isEmpty(),
                 "Removing the controlled pre-transfer claim restores normal cached handler behavior");

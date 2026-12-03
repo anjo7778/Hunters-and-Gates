@@ -44,6 +44,9 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_tournaments": "TOURNAMENTS", "society_tournaments_wide": "TOURNAMENTS",
                  "society_tournaments_tablet": "TOURNAMENTS"}
 REQUIRED |= SOCIETY_PAGES.keys()
+MARKET_INSPECTION_FRAMES = {"society_market_inspect": False, "society_market_compare": True,
+                            "society_market_compare_wide": True}
+REQUIRED |= MARKET_INSPECTION_FRAMES.keys()
 OPERATIONS_PAGES = {
     "society_command_live_terrain": (False, False),
     "society_command_hunter_picker": (False, False),
@@ -80,6 +83,9 @@ OPERATIONS_CHECKS = {
     "client receives actual native withdrawal receipt",
 }
 FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARKET",
+               "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
+FLAT_DASHBOARDS |= PHONE_PAGES.keys()
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
@@ -284,6 +290,19 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    phone = result.get("phone", {})
+    if (any(phone.get(key) is not True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
+            "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored"))
+            or type(phone.get("native_wallet")) is not int or phone["native_wallet"] < 0
+            or type(phone.get("map_sites")) is not int or not 1 <= phone["map_sites"] <= 288):
+        raise ValueError("Missing actual smartphone ownership, native records or reconnect proof.")
+    for name, page in PHONE_PAGES.items():
+        frame = screenshots[name]
+        if (frame.get("screen") != "huntersgates_phone" or frame.get("page") != page
+                or frame.get("construct_kind") != -2 or frame.get("non_pausing") is not True
+                or frame.get("gui_scale") != (0 if name == "phone_map_auto" else 2)
+                or any(type(frame.get(key)) is not int or frame[key] < 1 for key in ("gui_width", "gui_height"))):
+            raise ValueError("Missing actual smartphone tab or scale capture: " + name)
     response = result.get("monster_response", {})
     if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
         raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")
@@ -630,7 +649,37 @@ def verify_gate_access(access, screenshots, checks):
         raise ValueError("Gate access needs the saved gate's actual connected-client status frame.")
 
 
+def verify_market_comparison(services, screenshots, checks):
+    required = {"auction comparison item through real client packet", "two exact items remain in native escrow",
+                "both authorized comparison previews received", "verify comparison mode",
+                "resize exact comparison to desktop scale", "market comparison preserves both exact lots and native wallet",
+                "comparison item returns once without disturbing original escrow"}
+    try:
+        first, second = [str(UUID(services.get(key, ""))) for key in ("auction_uuid", "comparison_auction_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing native market comparison identities.") from error
+    if (first == second or services.get("comparison_escrow_verified") is not True
+            or services.get("comparison_read_only") is not True
+            or type(services.get("comparison_returned_count")) is not int
+            or services["comparison_returned_count"] != 1 or not required.issubset(checks)):
+        raise ValueError("Missing two-item native market comparison and conservation evidence.")
+    for name, comparing in MARKET_INSPECTION_FRAMES.items():
+        frame = screenshots.get(name, {})
+        if (frame.get("screen") != "huntersgates_market_inspection" or frame.get("construct_kind") != -2
+                or frame.get("comparison") is not comparing or type(frame.get("comparison_count")) is not int
+                or frame["comparison_count"] != 1 or frame.get("selected_lot") != first or frame.get("comparison_lot") != second
+                or frame.get("item_type") != "minecraft:diamond_sword" or frame.get("comparison_type") != "minecraft:diamond_sword"
+                or frame.get("damage") != 87 or frame.get("comparison_damage") != 31
+                or frame.get("reserve") != 1_000_000_000 or frame.get("comparison_reserve") != 999_999_999
+                or type(frame.get("side_by_side")) is not bool or not comparing and frame["side_by_side"]
+                or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
+                or name.endswith("_wide") and (frame["gui_width"] < 640 or frame["gui_height"] < 340
+                    or not frame["side_by_side"])):
+            raise ValueError("Market comparison frame does not match the two native escrow lots: " + name)
+
+
 def verify_society_services(services, screenshots, checks):
+    verify_market_comparison(services, screenshots, checks)
     flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
              "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
     required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",

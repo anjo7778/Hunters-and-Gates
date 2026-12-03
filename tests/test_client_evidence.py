@@ -159,7 +159,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "service_packet": True, "owner_packet": True, "stale_rejected": True, "save_rejoin_verified": True,
             "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
             "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
-            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222",
+            "comparison_auction_uuid": "33333333-3333-4333-8333-333333333333", "comparison_escrow_verified": True,
+            "comparison_read_only": True, "comparison_returned_count": 1}
         self.result["tournaments"] = {"arena_packet": True, "create_packet": True, "enter_packet": True,
             "withdraw_packet": True, "wallet_before": 10000, "wallet_after": 10000,
             "license_country": 5, "venue_country": 5, "entry_preflight": True, "physical_venue_ready": True,
@@ -215,6 +217,13 @@ class ClientEvidenceTests(unittest.TestCase):
             "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
         self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
         self.result["checks"] += sorted(client.OPERATIONS_CHECKS)
+        self.result["checks"] += ["auction comparison item through real client packet", "two exact items remain in native escrow",
+            "both authorized comparison previews received", "verify comparison mode", "resize exact comparison to desktop scale",
+            "market comparison preserves both exact lots and native wallet",
+            "comparison item returns once without disturbing original escrow"]
+        self.result["phone"] = {key: True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
+            "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored")}
+        self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -223,6 +232,18 @@ class ClientEvidenceTests(unittest.TestCase):
             if name in client.FLAT_DASHBOARDS:
                 self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
                     "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
+        for name, comparing in client.MARKET_INSPECTION_FRAMES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_market_inspection", "construct_kind": -2,
+                "comparison": comparing, "comparison_count": 1, "selected_lot": self.result["society_services"]["auction_uuid"],
+                "comparison_lot": self.result["society_services"]["comparison_auction_uuid"],
+                "item_type": "minecraft:diamond_sword", "comparison_type": "minecraft:diamond_sword",
+                "damage": 87, "comparison_damage": 31, "reserve": 1_000_000_000, "comparison_reserve": 999_999_999,
+                "side_by_side": comparing, "gui_width": 960 if name.endswith("_wide") else 480,
+                "gui_height": 540 if name.endswith("_wide") else 270})
+        for name, page in client.PHONE_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
+                "construct_kind": -2, "non_pausing": True, "gui_width": 320, "gui_height": 240,
+                "gui_scale": 0 if name == "phone_map_auto" else 2})
         # Synthetic verifier inputs only, never actual Minecraft evidence.
         for index, (name, (details, confirming)) in enumerate(client.OPERATIONS_PAGES.items()):
             settled = name in {"society_command_dispatch_receipt", "society_command_live_details", "society_command_recall_review"}
@@ -434,6 +455,23 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Society"):
             client.verify(self.evidence, "abc123")
 
+    def test_market_comparison_requires_two_real_lots_and_read_only_conservation(self):
+        good = deepcopy(self.result)
+        for field, value in (("comparison_escrow_verified", False), ("comparison_read_only", False),
+                             ("comparison_returned_count", 2), ("comparison_auction_uuid", good["society_services"]["auction_uuid"])):
+            self.result = deepcopy(good); self.result["society_services"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Mm]arket comparison"):
+                client.verify(self.evidence, "abc123")
+        for name, field, value in (("society_market_compare", "comparison_count", 0),
+                ("society_market_compare", "comparison_lot", good["society_services"]["auction_uuid"]),
+                ("society_market_compare", "comparison_damage", 87), ("society_market_compare", "comparison_reserve", 1),
+                ("society_market_compare_wide", "side_by_side", False),
+                ("society_market_compare_wide", "gui_width", 480)):
+            self.result = deepcopy(good); self.result["screenshots"][name][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "Market comparison"):
+                client.verify(self.evidence, "abc123")
+        self.result = good; self.save()
+
     def test_tournament_evidence_requires_real_entry_and_no_training_money(self):
         good = deepcopy(self.result)
         for field, bad in (("enter_packet", False), ("withdraw_packet", False), ("wallet_after", 10001),
@@ -557,6 +595,20 @@ class ClientEvidenceTests(unittest.TestCase):
         sequence[first], sequence[last] = sequence[last], sequence[first]
         self.save()
         with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+            client.verify(self.evidence, "abc123")
+
+    def test_phone_requires_real_owner_and_original_reconnect(self):
+        good = deepcopy(self.result)
+        for key in ("foreign_denied", "owner_rejoined", "authenticated_payload"):
+            self.result = deepcopy(good)
+            self.result["phone"][key] = False
+            self.save()
+            with self.assertRaisesRegex(ValueError, "smartphone"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["phone_map_auto"]["gui_scale"] = 2
+        self.save()
+        with self.assertRaisesRegex(ValueError, "smartphone"):
             client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):

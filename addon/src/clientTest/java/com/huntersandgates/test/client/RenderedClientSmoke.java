@@ -1,6 +1,7 @@
 package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.client.PhoneScreen;
 import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
@@ -939,6 +940,7 @@ public final class RenderedClientSmoke {
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
+        phoneBeforeSave();
         action("persist selected appearance before actual disconnect", () -> {
             Phase2AppearanceProbe.installProject(mc, output);
             Phase2AppearanceProbe.beforeDisconnect();
@@ -961,6 +963,7 @@ public final class RenderedClientSmoke {
             Phase2AppearanceProbe.reset(mc);
         });
         serverAction("restore equipment after saved contour proof",Phase2AppearanceProbe::restore);
+        phoneAfterReconnect();
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
@@ -1251,7 +1254,20 @@ public final class RenderedClientSmoke {
         action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        serverAction("prepare distinct marked comparison item",NativeSocietyServicesClientProbe::prepareComparisonItem);
+        action("open second actual auction form",()->clickWidget("Auction held item"));
+        action("enter second exact auction reserve",()->editWidget("Amount or selection").setValue(
+                Long.toString(NativeSocietyServicesClientProbe.COMPARISON_RESERVE)));
+        action("auction comparison item through real client packet",()->clickWidget("Confirm action"));
+        societyApplied("comparison auction");
+        serverAction("two exact items remain in native escrow",NativeSocietyServicesClientProbe::comparisonEscrowed);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.AUCTIONS);
+        action("filter to both actual native comparison lots",()->{
+            editWidget("Search society records").setValue("Society escrow");clickWidget("Filter");
+        });
+        waitFor("both authorized comparison previews received",()->societyReady(SocietyView.Page.MARKET)
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString()))
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString())));
         action("market renders the exact escrow item type and condition", () -> {
             var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString())).findFirst().orElseThrow();
             check(row.card() instanceof SocietyView.ItemPreview preview
@@ -1271,12 +1287,36 @@ public final class RenderedClientSmoke {
         screenCapture("society_market_inspect");
         action("open read-only comparison mode",()->clickWidget("Compare"));
         action("verify comparison mode",()->check(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
-                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString()),
-                "Comparison lost its selected item"));
+                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString())
+                &&inspect.comparisonCount()==1
+                &&inspect.comparisonLotId().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString())
+                &&inspect.comparisonItemType().equals("minecraft:diamond_sword")&&inspect.comparisonDamage()==31
+                &&inspect.comparisonReserve()==NativeSocietyServicesClientProbe.COMPARISON_RESERVE,
+                "Comparison must show the distinct second actual auction with its own condition and reserve"));
         screenCapture("society_market_compare");
+        action("resize exact comparison to desktop scale",()->{
+            var screen=mc.screen;mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==screen&&screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                    &&inspect.showingComparison()&&inspect.showingSideBySide()
+                    &&inspect.comparisonLotId().equals(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()),
+                    "Desktop resize lost the exact two-item comparison");
+        });
+        screenCapture("society_market_compare_wide");
+        action("restore ordinary comparison scale",()->{mc.options.guiScale().set(2);mc.resizeDisplay();});
         action("return without bidding or claiming",()->mc.screen.onClose());
         action("verify retained market response",()->check(societyReady(SocietyView.Page.MARKET),"Inspection changed the directory request"));
         serverAction("market inspection preserves escrow and native wallet",NativeSocietyServicesClientProbe::auctionOpened);
+        serverAction("market comparison preserves both exact lots and native wallet",NativeSocietyServicesClientProbe::comparisonReadOnly);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.ALL);
+        action("scroll to distinct comparison auction",()->scrollSocietyRow(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()));
+        waitTicks("render comparison auction cancellation",3);
+        action("cancel comparison auction through real widget",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.comparisonAuctionId().toString(),"Cancel auction"));
+        societyApplied("comparison auction cancellation");
+        action("scroll to exact comparison warehouse lot",()->scrollSocietyRow(NativeSocietyServicesClientProbe.comparisonAuctionId().toString()));
+        waitTicks("render comparison item claim",3);
+        action("collect comparison item through real widget",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.comparisonAuctionId().toString(),"Collect item"));
+        societyApplied("comparison item claim");
+        serverAction("comparison item returns once without disturbing original escrow",NativeSocietyServicesClientProbe::comparisonReturned);
         societyPage(SocietyView.Page.SERVICES);
         societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
         action("insurance directory contains only the native insurance record", () ->
@@ -1867,6 +1907,45 @@ public final class RenderedClientSmoke {
             if (child instanceof ContainerEventHandler container) result.addAll(widgets(container.children()));
         }
         return result;
+    }
+
+    private void phoneBeforeSave() {
+        serverAction("prepare blank smartphone on real connected owner",PhoneClientProbe::prepare);
+        serverAwait("native phone cooldown permits initial use",PhoneClientProbe::ready);
+        serverAction("registered smartphone main-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.MAIN_HAND));
+        waitFor("phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
+        action("phone reads native wallet and public map",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("open actual phone News tab",()->clickWidget("News"));
+        screenCapture("phone_news");
+        action("open actual phone Bank tab",()->clickWidget("Bank"));
+        screenCapture("phone_bank");
+        action("open actual phone Market tab",()->clickWidget("Market"));
+        screenCapture("phone_market");
+        action("open actual phone Map tab",()->clickWidget("Map"));
+        screenCapture("phone_map");
+        action("resize actual phone to automatic GUI scale",()->{
+            mc.options.guiScale().set(0);mc.resizeDisplay();
+            check(mc.screen instanceof PhoneScreen phone&&phone.activeTab().equals("MAP"),"Phone scale change lost the selected tab");
+        });
+        screenCapture("phone_map_auto");
+        action("restore ordinary phone scale and close",()->{
+            mc.options.guiScale().set(2);mc.resizeDisplay();clickWidget("Close");
+        });
+        serverAwait("native phone cooldown expires without bypass",PhoneClientProbe::ready);
+        serverAction("real item use rejects foreign and malformed phone owners",PhoneClientProbe::invalidOwners);
+        action("denied phone use never opens a screen",()->check(mc.screen==null,"A denied device opened a screen"));
+    }
+
+    private void phoneAfterReconnect() {
+        serverAction("original bound phone survives actual reconnect",PhoneClientProbe::rejoined);
+        serverAwait("native phone cooldown permits off-hand use",PhoneClientProbe::ready);
+        serverAction("registered smartphone off-hand use sends native payload",p->PhoneClientProbe.use(p,InteractionHand.OFF_HAND));
+        waitFor("rejoined phone opens from actual server payload",()->mc.screen instanceof PhoneScreen);
+        action("rejoined phone reads the authoritative records",()->PhoneClientProbe.observe((PhoneScreen)mc.screen));
+        action("open rejoined phone News tab",()->clickWidget("News"));
+        screenCapture("phone_rejoined");
+        action("close rejoined phone",()->clickWidget("Close"));
+        serverAction("restore original hand items after phone proof",PhoneClientProbe::cleanup);
     }
 
     private void clickWidget(String message) {
@@ -2668,7 +2747,7 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof PhoneScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen
                     || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
@@ -2880,6 +2959,9 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_market_inspection");
                         capture.put("comparison",inspection.showingComparison());capture.put("comparison_count",inspection.comparisonCount());
                         capture.put("item_type",inspection.itemType());capture.put("damage",inspection.damage());capture.put("reserve",inspection.reserve());
+                        capture.put("selected_lot",inspection.selectedLotId());capture.put("comparison_lot",inspection.comparisonLotId());
+                        capture.put("comparison_type",inspection.comparisonItemType());capture.put("comparison_damage",inspection.comparisonDamage());
+                        capture.put("comparison_reserve",inspection.comparisonReserve());capture.put("side_by_side",inspection.showingSideBySide());
                         capture.put("gui_width",inspection.width);capture.put("gui_height",inspection.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard){
                         capture.put("screen","huntersgates_society_dashboard");
@@ -2927,6 +3009,12 @@ public final class RenderedClientSmoke {
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen article){
                         capture.put("screen","huntersgates_news_article");
                         capture.put("gui_width",article.width);capture.put("gui_height",article.height);
+                    } else if (mc.screen instanceof PhoneScreen phone) {
+                        capture.put("screen", "huntersgates_phone");
+                        capture.put("page", phone.activeTab());
+                        capture.put("gui_width",phone.width);capture.put("gui_height",phone.height);
+                        capture.put("gui_scale",mc.options.guiScale().get());
+                        capture.put("non_pausing",!phone.isPauseScreen());
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");
@@ -3111,6 +3199,7 @@ public final class RenderedClientSmoke {
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
             evidence.put("monster_society",MonsterClientProbe.evidence());
+            evidence.put("phone",PhoneClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("tournaments", NativeTournamentClientProbe.evidence());

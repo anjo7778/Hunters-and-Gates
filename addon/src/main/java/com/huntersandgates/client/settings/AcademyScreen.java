@@ -57,7 +57,7 @@ public final class AcademyScreen extends Screen {
                     "Students need compatible specialties and current residence in the same country. Instructors must be sufficiently experienced and available.",
                     "Each instructor may mentor up to four students. Native tuition, fatigue and work time govern actual completed lessons.",
                     academy.canAssign()?"Select a published instructor to assign a unique, compatible NPC student. Assignment itself does not charge tuition or grant experience.":"NPC mentorship assignments are managed by the world owner.",
-                    "Player enrollment, examinations and certificates are not implemented."))
+                    "Personal practical courses and examinations are available in the Your courses section. Your certificates do not change native rank or abilities."))
                 lines.addAll(font.split(Component.literal(text),w-20));
             summary=List.copyOf(lines);layout=new ReadingLayout(h,instructorLayout.compact?64:108,11,summary.size(),page);page=layout.page;
         }

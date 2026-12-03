@@ -10,7 +10,7 @@ def original_evidence():
     row = {flag: True for flag in FLAGS}
     row.update(schema=1, test=TEST, world_directory=WORLD, scope="native_npc_first_aegis_acquisition", status="pass",
                npc_system_or_god_access_granted=False, npc_rank="S", seven_elapsed_gameplay_days=False,
-               native_resale_cycle_threshold=7, native_cycle_before=1, native_cycle_after=19,
+               native_resale_cycle_threshold=7, native_cycle_before=1, native_cycle_after=19, fixture_loaded_chunks=12,
                cycle_control="HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance", actual_death_events=1, actual_drop_events=1,
                native_npc_refusals=1, npc_power=100_000, actual_player_altar_strikes=12, native_npc_attacks=30,
                native_npc_damage_hits=30, actual_funded_frame_price=20, final_revision=4, native_elapsed_ticks=1600,
@@ -40,6 +40,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
         for changed in (
             {"npc_system_or_god_access_granted": True}, {"seven_elapsed_gameplay_days": True},
             {"native_resale_cycle_threshold": 1}, {"native_cycle_after": 3}, {"npc_rank": "God"},
+            {"fixture_loaded_chunks": 0}, {"fixture_loaded_chunks": 17},
             {"actual_death_events": 0}, {"actual_drop_events": 2}, {"actual_death_events": True},
             {"native_npc_refusals": 0}, {"actual_player_altar_strikes": 0}, {"native_npc_damage_hits": 0},
             {"native_npc_damage": 0.0}, {"native_npc_damage": float("nan")},

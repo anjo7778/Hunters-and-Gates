@@ -59,6 +59,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
@@ -119,6 +120,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         Consumer<EntityJoinLevelEvent> helperObserver;
+        Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
         SocietyHunterProfile finderProfile;
         HunterEntity raidBody,homeBody;
         Mob threat;
@@ -165,6 +167,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         &&f.getMethodName().equals("spawnRaidHelpers"))))nativeHelpers.add(body);
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityJoinLevelEvent.class,helperObserver);
+            helperRemovalObserver=event->{
+                if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
+                    StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,helperRemovalObserver);
         }
         @Override void confirmEntry(){
             GateEntryManager.handleAction(hunter.player,gate.getStringUUID(),"public_team");
@@ -184,6 +191,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 helper.assertTrue(nativeHelpers.contains(body),"Only the donor's observed actual helper spawn supplies raid bodies");
                 var p=civic.data.getHunterProfile(row.getUUID("profile"));
                 if(raidBody==null&&profiles.contains(p)){raidBody=body;finderProfile=p;}
+                // The fixture moves directly to the original boss room. Keep
+                // these same native bodies loaded until their own combat move;
+                // never recreate a helper after chunk unload or native removal.
+                force(body.chunkPosition().x,body.chunkPosition().z);
                 body.setInvulnerable(true); // Controlled helper survival, never boss state or damage.
             }
             helper.assertTrue(raidBody!=null,"A controlled naturally bounded S helper was selected by native matchmaking");
@@ -375,6 +386,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("native_player_participant",hunter.player.getStringUUID());row.put("npc_profile",finder().toString());row.put("npc_raid_body",raidBody.getStringUUID());
             row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);
             row.put("controlled_entrant_and_helpers",true);row.put("nonwinning_helpers_ai_paused",true);
+            row.put("fixture_loaded_chunks",tickets.size());
             row.put("boss_health_unmodified",true);row.put("boss_ai_unmodified",true);row.put("boss_initial_health",initialBossHealth);
             row.put("native_god_protection_unchanged",dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE));
             row.put("native_npc_refusals",npcRefusals);row.put("actual_player_altar_strikes",altarStrikes);row.put("native_npc_attacks",attacks);
@@ -399,9 +411,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n");
             LogUtils.getLogger().info("HG_NPC_AEGIS_ACQUISITION_PASS {}",row);
         }
-        @Override String status(){return super.status()+" npcPhase="+afterPhase+" altarStrikes="+altarStrikes+" helpers="+nativeHelpers.size();}
+        @Override String status(){return super.status()+" npcPhase="+afterPhase+" altarStrikes="+altarStrikes+" helpers="+nativeHelpers.size()
+            +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
+            +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
+            if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(threat!=null&&!threat.isRemoved())threat.discard();
             for(var p:profiles){HunterPresenceManager.clearProfile(server,p);civic.data.allHunterProfiles().remove(p);}
             super.close();

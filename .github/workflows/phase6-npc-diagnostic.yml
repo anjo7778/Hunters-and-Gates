@@ -76,10 +76,13 @@ jobs:
             addon/build/gametest-god-acquisition/*acquisition*.json
             addon/build/gametest-god-acquisition/fresh-world.marker
             addon/build/gametest-god-acquisition/god-acquired-inventory.nbt
-            addon/build/gametest-god-acquisition/world/data/huntersgates*.dat
+            addon/build/gametest-god-acquisition/world/data/huntersgates_unique_aegis.dat
+            addon/build/gametest-god-acquisition/world/data/huntersgates_exceptional_crystals.dat
+            addon/build/gametest-god-acquisition/world/data/huntersgates_exceptional_treasure.dat
+            addon/build/gametest-god-acquisition/world/data/huntersgates_gate_deposits.dat
             addon/build/gametest-npc-aegis-acquisition/gametest-results.xml
             addon/build/gametest-npc-aegis-acquisition/logs/
             addon/build/gametest-npc-aegis-acquisition/*acquisition*.json
             addon/build/gametest-npc-aegis-acquisition/fresh-world.marker
             addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquired-inventory.nbt
-            addon/build/gametest-npc-aegis-acquisition/world/data/huntersgates*.dat
+            addon/build/gametest-npc-aegis-acquisition/world/data/huntersgates_unique_aegis.dat

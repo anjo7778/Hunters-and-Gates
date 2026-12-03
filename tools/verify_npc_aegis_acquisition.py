@@ -40,6 +40,7 @@ def verify_evidence(row: dict) -> dict:
             and row.get("cycle_control") == "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
             "The fixture must disclose its controlled native simulation clock and actual work processing")
     shared.integer(row, "native_resale_cycle_threshold", 7, 7)
+    shared.integer(row, "fixture_loaded_chunks", 1, 16)
     before = shared.integer(row, "native_cycle_before", 0, 2**63 - 1)
     after = shared.integer(row, "native_cycle_after", before + 7, 2**63 - 1)
     require(row.get("npc_rank") == "S", "The controlled native helper must retain its human S licence")
